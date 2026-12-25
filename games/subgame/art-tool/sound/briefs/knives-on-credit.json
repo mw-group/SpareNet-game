@@ -1,0 +1,232 @@
+{
+  "title": "Knives on Credit",
+  "zh": "赊刀娘子",
+  "game": "A pedlar throws knives that do nothing at first. Each carries a condition; when it comes true, all knives with it are paid at once.",
+  "player": "Anybody from ten up, on a phone or a computer, one road takes three minutes.",
+  "mood": "Unhurried and a little sly. Waiting has a light ticking patience; the bill is round, heavy and satisfying, never cruel.",
+  "music": [
+    {
+      "name": "road",
+      "seconds": 42,
+      "what": "Walking and waiting, in no hurry. No seam.",
+      "zh": "不急不忙地走"
+    },
+    {
+      "name": "last",
+      "seconds": 30,
+      "what": "The third clearing: the same tune, faster, with feet under it. No seam.",
+      "zh": "第三片空地"
+    },
+    {
+      "name": "stall",
+      "seconds": 24,
+      "what": "The tea stall: a few slow notes and wind. No seam.",
+      "zh": "茶摊"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.1,
+      "often": "on every button",
+      "what": "A small dry tick.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.06,
+      "often": "many times in a row",
+      "what": "The mark moves on.",
+      "zh": "换一样"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "throw",
+      "seconds": 0.25,
+      "often": "very often",
+      "what": "A light, clean throw: it has not hurt anybody yet.",
+      "zh": "掷刀"
+    },
+    {
+      "name": "stick",
+      "seconds": 0.16,
+      "often": "often",
+      "what": "Something sticks.",
+      "zh": "粘住"
+    },
+    {
+      "name": "flip",
+      "seconds": 0.24,
+      "often": "very often",
+      "what": "A page of the ledger turns.",
+      "zh": "翻账"
+    },
+    {
+      "name": "dodge",
+      "seconds": 0.24,
+      "often": "very often",
+      "what": "Cloth in the wind.",
+      "zh": "闪身"
+    },
+    {
+      "name": "bead",
+      "seconds": 0.16,
+      "often": "often",
+      "what": "One bead more: the debt grew.",
+      "zh": "算盘珠"
+    },
+    {
+      "name": "bill",
+      "seconds": 1,
+      "often": "very often",
+      "what": "The bill is paid: thick and round. It is played higher the more pay at once.",
+      "zh": "结清"
+    },
+    {
+      "name": "home",
+      "seconds": 0.4,
+      "often": "very often",
+      "what": "Knives return to the hand.",
+      "zh": "刀回手"
+    },
+    {
+      "name": "late",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "A knife drops to the ground. A pity.",
+      "zh": "烂账"
+    },
+    {
+      "name": "pick",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Picked up.",
+      "zh": "捡起"
+    },
+    {
+      "name": "ouch",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Orin is hit, soft.",
+      "zh": "挨打"
+    },
+    {
+      "name": "wind",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "Someone is about to strike.",
+      "zh": "要动手了"
+    },
+    {
+      "name": "spit",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Something flies.",
+      "zh": "喷水"
+    },
+    {
+      "name": "splash",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A puddle.",
+      "zh": "水花"
+    },
+    {
+      "name": "seg",
+      "seconds": 1.2,
+      "often": "nine times in all",
+      "what": "A third of a boss is settled, all knives fall.",
+      "zh": "收完一段"
+    },
+    {
+      "name": "rub",
+      "seconds": 0.7,
+      "often": "now and then",
+      "what": "Knives rubbed off on a stone.",
+      "zh": "蹭刀"
+    },
+    {
+      "name": "ring",
+      "seconds": 2,
+      "often": "now and then",
+      "what": "A clear small bell.",
+      "zh": "摇铃"
+    },
+    {
+      "name": "forgive",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A debt let go, a friend won.",
+      "zh": "免账"
+    },
+    {
+      "name": "tear",
+      "seconds": 0.9,
+      "often": "rarely",
+      "what": "The ledger is torn, one stands up again.",
+      "zh": "撕账本"
+    },
+    {
+      "name": "tea",
+      "seconds": 1,
+      "often": "twice a road",
+      "what": "A sip of tea.",
+      "zh": "喝茶"
+    },
+    {
+      "name": "gate",
+      "seconds": 0.6,
+      "often": "twice a road",
+      "what": "On to the next clearing.",
+      "zh": "下一片"
+    },
+    {
+      "name": "coin",
+      "seconds": 0.3,
+      "often": "very often",
+      "what": "Coins.",
+      "zh": "铜钱"
+    },
+    {
+      "name": "stamp",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A stamp comes down.",
+      "zh": "盖章"
+    },
+    {
+      "name": "page",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A page of paper.",
+      "zh": "翻页"
+    },
+    {
+      "name": "done",
+      "seconds": 2.2,
+      "often": "after a road",
+      "what": "All settled.",
+      "zh": "账清了"
+    },
+    {
+      "name": "fail",
+      "seconds": 1.8,
+      "often": "now and then",
+      "what": "Sitting at the crossroads. Not sad.",
+      "zh": "坐在路口"
+    },
+    {
+      "name": "end",
+      "seconds": 6,
+      "often": "once",
+      "what": "The last line of the ledger.",
+      "zh": "最后一行"
+    }
+  ]
+}

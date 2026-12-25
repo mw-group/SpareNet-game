@@ -1,0 +1,152 @@
+{
+  "en": {
+    "goal": "Your knives do nothing when they hit. Each carries a cloth with a term on it. Make the term come true, and everybody pays at once.",
+    "steps": [
+      "Throw knives at a creature. It owes you now.",
+      "Lead it to where the term on the cloth comes true: against a wall, into water, close to two others.",
+      "All knives with that cloth are paid together and fly back to your hand. More knives and longer waiting pay more.",
+      "After fifteen seconds a knife drops to the ground and must be picked up.",
+      "Walk through three clearings. With the coins you sharpen knives, buy more of them, or a thicker coat."
+    ],
+    "controls": [
+      {
+        "input": "Drag on the left",
+        "does": "Walk"
+      },
+      {
+        "input": "The knife button, held",
+        "does": "Throw, one after the other"
+      },
+      {
+        "input": "The round button beside it",
+        "does": "Next term; held: let the nearest off (from road 9)"
+      },
+      {
+        "input": "The button with Orin",
+        "does": "Dodge; held: ring the bell"
+      },
+      {
+        "input": "Arrow keys or W, A, S, D",
+        "does": "Walk"
+      },
+      {
+        "input": "Z or J, X or K, C or L",
+        "does": "Throw, next term, dodge"
+      },
+      {
+        "input": "Esc or P",
+        "does": "A short break"
+      },
+      {
+        "input": "Gamepad stick, A, X, B, Start",
+        "does": "The same with a gamepad"
+      }
+    ],
+    "tips": [
+      "Hares cannot stop: stand in front of a stone.",
+      "Toads make their own puddle and then sit in it.",
+      "Dodge right by a blow and the nearest debt grows by a second.",
+      "On a boss, change the term every time: the same one again is worth only half."
+    ]
+  },
+  "ja": {
+    "goal": "投げた刃は、当たっても痛くない。布に書いた「約束」のとおりになった時、まとめて払ってもらう。",
+    "steps": [
+      "相手に刃を投げると、貸しができます。",
+      "布の約束がかなう場所へ誘いましょう。壁ぎわ、水の中、仲間のそば。",
+      "同じ布の刃がまとめて払われ、手に戻ります。刃が多いほど、待つほど高くなります。",
+      "十五秒たつと刃は地面に落ちます。拾いに行きましょう。",
+      "原を三つ抜けたら道は終わり。銭で刃を研ぎ、本数をふやし、着物を厚くします。"
+    ],
+    "controls": [
+      {
+        "input": "左側をなぞる",
+        "does": "歩く"
+      },
+      {
+        "input": "刃のボタン（長押し）",
+        "does": "つづけて投げる"
+      },
+      {
+        "input": "となりの丸いボタン",
+        "does": "約束をめくる。長押しで帳消し（九つ目の道から）"
+      },
+      {
+        "input": "おりんのボタン",
+        "does": "かわす。長押しで鈴"
+      },
+      {
+        "input": "矢印キー、W・A・S・D",
+        "does": "歩く"
+      },
+      {
+        "input": "Z か J、X か K、C か L",
+        "does": "投げる、約束、かわす"
+      },
+      {
+        "input": "Esc、P",
+        "does": "ひと休み"
+      },
+      {
+        "input": "ゲームパッドのスティック、A・X・B・Start",
+        "does": "同じことができます"
+      }
+    ],
+    "tips": [
+      "うさぎは止まれない。岩の前に立とう。",
+      "蛙は自分で吐いた水に座りこむ。",
+      "攻撃をぎりぎりでかわすと、利息が一秒ぶん増える。",
+      "大物には、毎回ちがう約束を。同じものは半値になる。"
+    ]
+  },
+  "zh": {
+    "goal": "刀掷中了也不疼。每把刀挂着一条布，写着什么时候还。话应验的那一刻，大家一起结账。",
+    "steps": [
+      "把刀掷给妖怪，它就欠着你了。",
+      "把它引到话会应验的地方：墙边、水里、同伴旁边。",
+      "同色布条的刀一起结清，飞回手里。刀越多、等得越久，收得越多。",
+      "过了十五秒，刀会掉在地上，要自己去捡。",
+      "走过三片空地就到头。铜钱可以磨刀、添刀，或者把衣服加厚。"
+    ],
+    "controls": [
+      {
+        "input": "在左边拖动",
+        "does": "走路"
+      },
+      {
+        "input": "刀的按钮，按住",
+        "does": "连着掷"
+      },
+      {
+        "input": "旁边的圆按钮",
+        "does": "翻到下一句；按住：免掉最近那只的账（第九条路起）"
+      },
+      {
+        "input": "阿铃的按钮",
+        "does": "闪身；按住：摇铃"
+      },
+      {
+        "input": "方向键或 W、A、S、D",
+        "does": "走路"
+      },
+      {
+        "input": "Z 或 J，X 或 K，C 或 L",
+        "does": "掷刀，翻账，闪身"
+      },
+      {
+        "input": "Esc、P",
+        "does": "歇一会儿"
+      },
+      {
+        "input": "手柄摇杆、A、X、B、Start",
+        "does": "手柄上一样"
+      }
+    ],
+    "tips": [
+      "兔子收不住脚，站到石头前面等它。",
+      "水缸蟾会坐进自己吐的那摊水里。",
+      "贴着攻击闪过去，最近那笔账多算一秒利息。",
+      "对头目每次换一句话，同一句接着用只认一半。"
+    ]
+  }
+}

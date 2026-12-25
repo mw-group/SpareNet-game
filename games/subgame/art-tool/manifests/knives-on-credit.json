@@ -1,0 +1,1065 @@
+{
+  "style": "Style: ink drawing on an old account book. Uneven brush outlines in warm black #2a2622, cream paper #f1e6cc, sand and grey washes, a soft grey shade at the lower right of every form. Only the eight cloth strips and the seal red #b8382c have strong colour. Round, friendly figures with small eyes; nobody looks dangerous, no blood. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Evening on a country road, drawn with ink on old ledger paper: a small pedlar woman in a black coat and a pushed-back sedge hat sits in front, a pack of knives on her back. Behind her stand a two-faced ferryman, a bronze bell with legs, a masked raccoon dog, a pig with a sack, a hare and a toad with a jar, each with knives stuck to it from which bright cloth strips hang. A red sun behind pale grey hills."
+    },
+    {
+      "name": "hare",
+      "file": "assets/img/hare.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a white hare on its hind legs with a striped apron, ears upright like laundry, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "hare-up",
+      "file": "assets/img/hare-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "hare",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "crow",
+      "file": "assets/img/crow.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a dark crow with spread wings and a white purse on its breast, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "crow-up",
+      "file": "assets/img/crow-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "crow",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "pig",
+      "file": "assets/img/pig.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a white pig with a sack of grain on its back, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "pig-up",
+      "file": "assets/img/pig-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "pig",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "coon",
+      "file": "assets/img/coon.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a raccoon dog with a leaf on its head and a dark mask, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "coon-up",
+      "file": "assets/img/coon-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "coon",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "toad",
+      "file": "assets/img/toad.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a broad toad with a clay jar on its back, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "toad-up",
+      "file": "assets/img/toad-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "toad",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "mantis",
+      "file": "assets/img/mantis.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a thin mantis with two sickles, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "mantis-up",
+      "file": "assets/img/mantis-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "mantis",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "monk",
+      "file": "assets/img/monk.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a bronze bell with two feet, two white eyes in a dark opening, a wooden mallet, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "monk-up",
+      "file": "assets/img/monk-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "monk",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "twin",
+      "file": "assets/img/twin.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a shadow child made of grey wash with white eyes and a paper lantern, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "twin-up",
+      "file": "assets/img/twin-up.png",
+      "size": [
+        150,
+        150
+      ],
+      "transparent": true,
+      "ref": "twin",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "king",
+      "file": "assets/img/king.png",
+      "size": [
+        300,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a huge boar with a stiff mane and a crown of unpaid bills held by a red ribbon, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "king-up",
+      "file": "assets/img/king-up.png",
+      "size": [
+        300,
+        290
+      ],
+      "transparent": true,
+      "ref": "king",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "ferry",
+      "file": "assets/img/ferry.png",
+      "size": [
+        300,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a tall ferryman with one sedge hat over two faces, one smiling and one sour, two purses, a long oar, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "ferry-up",
+      "file": "assets/img/ferry-up.png",
+      "size": [
+        300,
+        290
+      ],
+      "transparent": true,
+      "ref": "ferry",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "clerk",
+      "file": "assets/img/clerk.png",
+      "size": [
+        300,
+        290
+      ],
+      "transparent": true,
+      "prompt": "Full figure, a thin bookkeeper with round glasses, a black gown, a ledger and a counting frame, standing, turned a little to the right, feet near the lower edge."
+    },
+    {
+      "name": "clerk-up",
+      "file": "assets/img/clerk-up.png",
+      "size": [
+        300,
+        290
+      ],
+      "transparent": true,
+      "ref": "clerk",
+      "refUse": "same",
+      "prompt": "The same figure at the moment before it strikes: crouched or with raised arms."
+    },
+    {
+      "name": "orin-stand",
+      "file": "assets/img/orin-stand.png",
+      "size": [
+        130,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A small pedlar woman in a black coat with a white belt, black hair, a sedge hat pushed back, a white pack with knives on her back, standing, one arm down, turned to the right. The only dark figure of the game."
+    },
+    {
+      "name": "orin-step",
+      "file": "assets/img/orin-step.png",
+      "size": [
+        130,
+        150
+      ],
+      "transparent": true,
+      "ref": "orin-stand",
+      "refUse": "same",
+      "prompt": "A small pedlar woman in a black coat with a white belt, black hair, a sedge hat pushed back, a white pack with knives on her back, walking, one leg forward, turned to the right. The only dark figure of the game."
+    },
+    {
+      "name": "orin-throw",
+      "file": "assets/img/orin-throw.png",
+      "size": [
+        130,
+        150
+      ],
+      "transparent": true,
+      "ref": "orin-stand",
+      "refUse": "same",
+      "prompt": "A small pedlar woman in a black coat with a white belt, black hair, a sedge hat pushed back, a white pack with knives on her back, throwing, the right arm stretched to the right, turned to the right. The only dark figure of the game."
+    },
+    {
+      "name": "orin-slip",
+      "file": "assets/img/orin-slip.png",
+      "size": [
+        130,
+        150
+      ],
+      "transparent": true,
+      "ref": "orin-stand",
+      "refUse": "same",
+      "prompt": "A small pedlar woman in a black coat with a white belt, black hair, a sedge hat pushed back, a white pack with knives on her back, leaping aside with bent legs, turned to the right. The only dark figure of the game."
+    },
+    {
+      "name": "orin-sit",
+      "file": "assets/img/orin-sit.png",
+      "size": [
+        130,
+        150
+      ],
+      "transparent": true,
+      "ref": "orin-stand",
+      "refUse": "same",
+      "prompt": "A small pedlar woman in a black coat with a white belt, black hair, a sedge hat pushed back, a white pack with knives on her back, sitting on the ground, one hand on a knee, turned to the right. The only dark figure of the game."
+    },
+    {
+      "name": "cloth-wall",
+      "file": "assets/img/cloth-wall.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of red cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-wall",
+      "file": "assets/img/mark-wall.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round red disc with ink outline, in it bricks in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-strike",
+      "file": "assets/img/cloth-strike.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of orange cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-strike",
+      "file": "assets/img/mark-strike.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round orange disc with ink outline, in it a lightning stroke in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-water",
+      "file": "assets/img/cloth-water.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of blue cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-water",
+      "file": "assets/img/mark-water.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round blue disc with ink outline, in it three waves in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-three",
+      "file": "assets/img/cloth-three.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of green cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-three",
+      "file": "assets/img/mark-three.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round green disc with ink outline, in it three dots in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-back",
+      "file": "assets/img/cloth-back.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of violet cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-back",
+      "file": "assets/img/mark-back.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round violet disc with ink outline, in it an arrow bent backwards in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-stop",
+      "file": "assets/img/cloth-stop.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of teal cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-stop",
+      "file": "assets/img/mark-stop.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round teal disc with ink outline, in it a square with a hole in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-fall",
+      "file": "assets/img/cloth-fall.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of pink cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-fall",
+      "file": "assets/img/mark-fall.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round pink disc with ink outline, in it an arrow pointing down on a line in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-bell",
+      "file": "assets/img/cloth-bell.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "prompt": "A hanging strip of ochre cloth with a notch at the lower end, ink outline."
+    },
+    {
+      "name": "mark-bell",
+      "file": "assets/img/mark-bell.png",
+      "size": [
+        56,
+        56
+      ],
+      "transparent": true,
+      "prompt": "A round ochre disc with ink outline, in it a bell in cream. Clear at 26 pixels."
+    },
+    {
+      "name": "cloth-late",
+      "file": "assets/img/cloth-late.png",
+      "size": [
+        34,
+        96
+      ],
+      "transparent": true,
+      "ref": "cloth-wall",
+      "refUse": "same",
+      "prompt": "The same strip of cloth, faded grey."
+    },
+    {
+      "name": "ground-0",
+      "file": "assets/img/ground-0.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above at a slant: a drying ground with round trees, painted in pale ink on ruled ledger paper with faint red lines. The far edge with grey hills lies at a quarter from the top. Below it calm open ground."
+    },
+    {
+      "name": "ground-1",
+      "file": "assets/img/ground-1.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above at a slant: an old kiln yard with three dome kilns and broken tiles, painted in pale ink on ruled ledger paper with faint red lines. The far edge with grey hills lies at a quarter from the top. Below it calm open ground."
+    },
+    {
+      "name": "ground-2",
+      "file": "assets/img/ground-2.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above at a slant: a wet field with reeds, painted in pale ink on ruled ledger paper with faint red lines. The far edge with grey hills lies at a quarter from the top. Below it calm open ground."
+    },
+    {
+      "name": "ground-3",
+      "file": "assets/img/ground-3.png",
+      "size": [
+        1660,
+        1000
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Seen from above at a slant: a bare pass with sparse grass, painted in pale ink on ruled ledger paper with faint red lines. The far edge with grey hills lies at a quarter from the top. Below it calm open ground."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1660,
+        930
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover without the pedlar: the same row of debtors on the evening road, the middle in front left free."
+    },
+    {
+      "name": "rock-0",
+      "file": "assets/img/rock-0.png",
+      "size": [
+        160,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A tree with a round crown."
+    },
+    {
+      "name": "rock-1",
+      "file": "assets/img/rock-1.png",
+      "size": [
+        160,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A stack of bricks."
+    },
+    {
+      "name": "rock-2",
+      "file": "assets/img/rock-2.png",
+      "size": [
+        160,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A big clay barrel."
+    },
+    {
+      "name": "rock-3",
+      "file": "assets/img/rock-3.png",
+      "size": [
+        160,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A boulder."
+    },
+    {
+      "name": "boat",
+      "file": "assets/img/boat.png",
+      "size": [
+        240,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A small wooden boat."
+    },
+    {
+      "name": "wall",
+      "file": "assets/img/wall.png",
+      "size": [
+        1680,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A long mud wall with a tiled top and white, sand and red-marked cloths hanging on it."
+    },
+    {
+      "name": "shadow",
+      "file": "assets/img/shadow.png",
+      "size": [
+        100,
+        40
+      ],
+      "transparent": true,
+      "prompt": "Only a soft flat shadow."
+    },
+    {
+      "name": "puddle",
+      "file": "assets/img/puddle.png",
+      "size": [
+        300,
+        230
+      ],
+      "transparent": true,
+      "prompt": "A flat pool of blue-grey water with light ripples."
+    },
+    {
+      "name": "knife",
+      "file": "assets/img/knife.png",
+      "size": [
+        78,
+        24
+      ],
+      "transparent": true,
+      "prompt": "A small kitchen knife, point to the right."
+    },
+    {
+      "name": "coin",
+      "file": "assets/img/coin.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A round brass coin with a square hole."
+    },
+    {
+      "name": "bowl",
+      "file": "assets/img/bowl.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A tea bowl, steaming."
+    },
+    {
+      "name": "receipt",
+      "file": "assets/img/receipt.png",
+      "size": [
+        78,
+        104
+      ],
+      "transparent": true,
+      "prompt": "A torn paper slip with ink lines and a red square seal."
+    },
+    {
+      "name": "warn",
+      "file": "assets/img/warn.png",
+      "size": [
+        40,
+        64
+      ],
+      "transparent": true,
+      "prompt": "An exclamation mark in ink."
+    },
+    {
+      "name": "dizzy",
+      "file": "assets/img/dizzy.png",
+      "size": [
+        84,
+        36
+      ],
+      "transparent": true,
+      "prompt": "Two loops of ink."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        140,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A small cloud of dust."
+    },
+    {
+      "name": "splash",
+      "file": "assets/img/splash.png",
+      "size": [
+        150,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Blue drops in a half circle."
+    },
+    {
+      "name": "drop",
+      "file": "assets/img/drop.png",
+      "size": [
+        54,
+        54
+      ],
+      "transparent": true,
+      "prompt": "One ball of water."
+    },
+    {
+      "name": "bead",
+      "file": "assets/img/bead.png",
+      "size": [
+        46,
+        46
+      ],
+      "transparent": true,
+      "prompt": "One bead of a counting frame."
+    },
+    {
+      "name": "oar",
+      "file": "assets/img/oar.png",
+      "size": [
+        120,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A curved blue wave."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        200,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A flat grey ring on the ground."
+    },
+    {
+      "name": "aim",
+      "file": "assets/img/aim.png",
+      "size": [
+        110,
+        50
+      ],
+      "transparent": true,
+      "prompt": "Four red corner pieces of a flat ring."
+    },
+    {
+      "name": "chime",
+      "file": "assets/img/chime.png",
+      "size": [
+        420,
+        220
+      ],
+      "transparent": true,
+      "prompt": "Two thin yellow rings, flat."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        100,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A red arrow to the right."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Two upright ink bars."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "An ink arrow head to the left."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        70,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A closed padlock."
+    },
+    {
+      "name": "heart",
+      "file": "assets/img/heart.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A red heart."
+    },
+    {
+      "name": "sharp",
+      "file": "assets/img/sharp.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A knife on a whetstone."
+    },
+    {
+      "name": "knives",
+      "file": "assets/img/knives.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Four knives in a basket."
+    },
+    {
+      "name": "guard",
+      "file": "assets/img/guard.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A quilted dark coat with white stitches."
+    },
+    {
+      "name": "letter",
+      "file": "assets/img/letter.png",
+      "size": [
+        130,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A page with upright ink lines and a red seal."
+    },
+    {
+      "name": "stamp",
+      "file": "assets/img/stamp.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A red round stamp with a tick."
+    },
+    {
+      "name": "stamp-no",
+      "file": "assets/img/stamp-no.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "An empty pale ring."
+    },
+    {
+      "name": "node-done",
+      "file": "assets/img/node-done.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A red dot in a cream disc."
+    },
+    {
+      "name": "node-now",
+      "file": "assets/img/node-now.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A yellow ring around a cream disc."
+    },
+    {
+      "name": "node-shut",
+      "file": "assets/img/node-shut.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A dull sand disc."
+    },
+    {
+      "name": "strip",
+      "file": "assets/img/strip.png",
+      "size": [
+        60,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A small blank paper strip."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream ledger paper with a thin red double rule inside the edge, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Seal red, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Sand, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Light cream, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dim",
+      "file": "assets/img/plate-dim.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dull sand, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Ink black, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-hint",
+      "file": "assets/img/plate-hint.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Plain cream, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-bubble",
+      "file": "assets/img/plate-bubble.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "White speech bubble, pointer below, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-bar",
+      "file": "assets/img/plate-bar.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Ink frame, grey inside, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dish",
+      "file": "assets/img/plate-dish.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Half transparent cream disc, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-knob",
+      "file": "assets/img/plate-knob.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Cream disc, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-round",
+      "file": "assets/img/plate-round.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Light cream disc, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-round-main",
+      "file": "assets/img/plate-round-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow disc, a slightly uneven ink line around. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only an ochre frame with a dark edge, empty and transparent inside. It will be cut in nine parts and stretched."
+    }
+  ]
+}

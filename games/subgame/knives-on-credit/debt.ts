@@ -31,14 +31,14 @@ export const ROADS: Road[] = [
   { mobs: { pig: 6, hare: 8 }, k: 1.5, fee: 120, boss: 'king', rocks: 4, water: 1, wall: false, big: 3, land: 3 },
   { mobs: { coon: 13, crow: 14 }, k: 1.55, fee: 60, rocks: 3, water: 1, wall: false, big: 4, land: 1 },
   { mobs: { coon: 9, pig: 9, toad: 6 }, k: 1.15, fee: 60, rocks: 4, water: 2, wall: false, big: 4, land: 3 },
-  { mobs: { mantis: 14, hare: 12 }, k: 1.25, fee: 70, rocks: 3, water: 1, wall: false, big: 4, land: 0 },
+  { mobs: { mantis: 14, hare: 12 }, k: 1.15, fee: 70, rocks: 3, water: 1, wall: false, big: 4, land: 0 },
   { mobs: { toad: 12, crow: 16, mantis: 5 }, k: 1.3, fee: 70, rocks: 1, water: 4, wall: false, big: 4, land: 2 },
   { mobs: { toad: 9, crow: 12 }, k: 1.8, fee: 200, boss: 'ferry', rocks: 1, water: 4, wall: false, big: 4, land: 2 },
   { mobs: { monk: 11, coon: 11 }, k: 1.6, fee: 90, rocks: 3, water: 1, wall: true, big: 5, land: 3 },
   { mobs: { twin: 22, mantis: 8 }, k: 1.35, fee: 90, rocks: 3, water: 2, wall: false, big: 5, land: 1 },
   { mobs: { pig: 14, crow: 16, twin: 8 }, k: 1.5, fee: 100, rocks: 3, water: 2, wall: false, big: 5, land: 0 },
   { mobs: { monk: 10, mantis: 12, pig: 8 }, k: 1.35, fee: 110, rocks: 4, water: 2, wall: true, big: 6, land: 3 },
-  { mobs: { twin: 8, monk: 6 }, k: 2.05, fee: 300, boss: 'clerk', rocks: 3, water: 2, wall: true, big: 6, land: 1 },
+  { mobs: { twin: 8, monk: 6 }, k: 1.95, fee: 300, boss: 'clerk', rocks: 3, water: 2, wall: true, big: 6, land: 1 },
 ];
 export const COST = { sharp: [80, 130, 190, 260, 340, 430, 530, 640, 760, 890], knives: [90, 160, 250, 360, 490, 640, 810, 1000], guard: [80, 140, 220, 320, 430, 560, 700, 850] };
 export type Gear = Record<keyof typeof COST, number>;
@@ -48,6 +48,8 @@ export const known = (done: number): Term[] => TERMS.filter((t) => TERM[t].road 
 /** The road (from 0) that brings each later rule. */
 export const RULE = { interest: 3, forgive: 8, tear: 11, move: 13, chain: 14 };
 
+/** What a blow costs, on top of the numbers above. */
+const SORE = 1.35;
 export const W = 22, H = 11.4, FLOOR = 0.8, TOP = 9.8, REACH = 7, LATE = 15;
 export interface Knife { id: number; state: 'hand' | 'fly' | 'on' | 'ground' | 'back' | 'lent'; x: number; y: number; on: number; term: Term; age: number; t: number }
 export interface Foe {
@@ -119,7 +121,7 @@ export class Debt {
       for (const x of [8.6, 11, 13.4]) for (const y of [3.4, 5.6, 7.8]) this.pools.push({ x, y, r: 1.6, t: 1e9 });
       this.rocks = [{ x: 6.4, y: 8, r: 0.8, kind: 'boat' }, { x: 15.6, y: 8, r: 0.8, kind: 'boat' }];
     } else {
-      const free = (x: number, y: number, gap: number): boolean => Math.hypot(x - 2, y - 5) > 2.6 && [...this.rocks, ...this.pools].every((o) => Math.hypot(o.x - x, o.y - y) > o.r + gap);
+      const free = (x: number, y: number, gap: number): boolean => Math.hypot(x - 2, y - 5) > 2.6 && Math.hypot(x - W / 2, y - 5) > 2.4 && [...this.rocks, ...this.pools].every((o) => Math.hypot(o.x - x, o.y - y) > o.r + gap);
       const place = (count: number, gap: number, put: (x: number, y: number) => void): void => { for (let i = 0, tries = 0; i < count && tries < 400; tries++) { const x = 4 + rnd() * (W - 7.5), y = 2 + rnd() * (TOP - 3.6); if (free(x, y, gap)) { put(x, y); i++; } } };
       place(bossHere ? Math.max(3, r.rocks) : r.rocks, 2.4, (x, y) => this.rocks.push({ x, y, r: 0.75, kind: 'rock' }));
       place(r.water, 2, (x, y) => this.pools.push({ x, y, r: 1.3 + rnd() * 0.5, t: 1e9 }));
@@ -129,7 +131,7 @@ export class Debt {
   private next(): void {
     const w = this.queue.shift(); if (!w) return; const { rnd } = this, first = this.n === 0 && this.mode === 'road' && this.time < 1; let pair: Foe | null = null;
     w.forEach((m, i) => {
-      const k = KIND[m.kind], boss = m.kind === 'king' || m.kind === 'ferry' || m.kind === 'clerk', hp = k.hp * this.road.k * (m.big ? 5 : 1), right = i % 3 !== 2 || this.time < 1;
+      const k = KIND[m.kind], boss = m.kind === 'king' || m.kind === 'ferry' || m.kind === 'clerk', hp = k.hp * this.road.k * (m.big ? 5 : 1) * (this.n >= 4 ? 1.15 : 1), right = i % 3 !== 2 || this.time < 1;
       const f: Foe = {
         id: this.ids++, kind: m.kind, big: m.big, boss, x: boss ? W - 5 : right ? W - 1 - rnd() * 4 : 5 + rnd() * 6, y: boss ? 5.4 : FLOOR + 1 + rnd() * (TOP - FLOOR - 2), r: k.r * (m.big ? 1.55 : 1), hp, max: hp,
         state: 'come', t: 0.6 + i * 0.12, cool: 0.8 + rnd() * 1.6, dx: -1, dy: 0, lx: -1, ly: 0, still: 0, back: 0, touch: false, wet: false, twin: 0, fast: 0, friend: 0, seg: 0, swings: 0, spin: rnd() < 0.5 ? 1 : -1, goal: 0, rub: 6, page: 12, no: null, paid: null, same: 0, gone: false,
@@ -259,7 +261,7 @@ export class Debt {
   /** A blow on Orin; true when it lands. */
   private blow(hit: number, x: number, y: number): boolean {
     const { me } = this; if (me.dodge > 0 || me.hurt > 0 || this.clear) return false;
-    me.hp -= hit * this.road.k * (this.mode === 'old' ? 0.75 : 1); me.hurt = 0.7; this.hits++; this.news.push({ k: 'ouch', x, y }); if (me.hp > 0) return true;
+    me.hp -= hit * this.road.k * SORE * (this.mode === 'road' ? 1 : 0.7); me.hurt = 0.7; this.hits++; this.news.push({ k: 'ouch', x, y }); if (me.hp > 0) return true;
     if (this.has('tear') && !this.torn && this.mode !== 'night') { this.torn = true; this.coins = 0; me.hp = me.max * 0.6; me.hurt = 2; this.news.push({ k: 'tear', x: me.x, y: me.y }); } else { me.hp = 0; this.over = 'down'; }
     return true;
   }

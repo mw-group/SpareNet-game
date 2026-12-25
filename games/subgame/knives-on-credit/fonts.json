@@ -1,0 +1,7 @@
+{
+  "title-ja": { "from": "yujiboku", "to": "fonts/title-ja.ttf" },
+  "title-zh": { "from": "mashanzheng", "to": "fonts/title-zh.ttf" },
+  "title-en": { "from": "lxgwwenkai", "to": "fonts/title-en.ttf", "extra": "×" },
+  "text-ja": { "from": "kaiseitokumin", "to": "fonts/text-ja.ttf", "weight": 700 },
+  "text": { "from": "lxgwwenkai", "to": "fonts/text.ttf", "extra": "×" }
+}
