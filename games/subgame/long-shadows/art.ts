@@ -70,10 +70,10 @@ export class Art {
   private brush: Paint; private names = new Map<string, string>();
   constructor(ctx: Ctx) { this.brush = paint(ctx); }
   get(name: string): string { const had = this.names.get(name); if (had) return had; if (HAVE[name]) { this.names.set(name, name); return name; } const row = PAINTINGS[name]; if (!row) throw new Error('no picture ' + name); const s = new Sheet(row[0], row[1], row[2]), g = row[3](s); if (g) while (!g.next().done); return this.keep(name, s, row); }
-  private work: { name: string; s: Sheet; g: Generator<undefined> } | null = null;
+  /** Pictures begun, each with its own place: two in work at once must not start each other again. */ private work = new Map<string, { s: Sheet; g: Generator<undefined> }>();
   part(name: string, ms: number): boolean {
-    if (this.has(name)) return true; if (HAVE[name]) { this.names.set(name, name); return true; } const row = PAINTINGS[name], end = Date.now() + ms; if (this.work?.name !== name) { const s = new Sheet(row[0], row[1], row[2]), g = row[3](s); if (!g) { this.keep(name, s, row); return true; } this.work = { name: name, s: s, g: g }; }
-    while (Date.now() < end) if (this.work.g.next().done) { this.keep(name, this.work.s, row); this.work = null; return true; } return false;
+    if (this.has(name)) return true; if (HAVE[name]) { this.names.set(name, name); return true; } const row = PAINTINGS[name], end = Date.now() + ms; let now = this.work.get(name); if (!now) { const s = new Sheet(row[0], row[1], row[2]), g = row[3](s); if (!g) { this.keep(name, s, row); return true; } now = { s: s, g: g }; this.work.set(name, now); }
+    while (Date.now() < end) if (now.g.next().done) { this.keep(name, now.s, row); this.work.delete(name); return true; } return false;
   }
   has(name: string): boolean { return this.names.has(name); }
   private keep(name: string, s: Sheet, [w, h]: Row): string { const made = 'ls-' + name; this.brush.write(made, s.pixels(), { width: w, height: h }); this.names.set(name, made); return made; }
