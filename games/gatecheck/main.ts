@@ -21,7 +21,7 @@ export default defineGame({
         ctx.save.set('count', count + 1);
         ctx.save.set('words', { text: 'start ' + (count + 1) });
         say('wrote', { count: ctx.save.get('count', 0) });
-        ctx.ui.text({ x: 0, y: 0, text: 'starts: ' + (count + 1), size: 40, color: '#ffffff' });
+        ctx.ui.text({ anchor: 'center', text: 'starts: ' + (count + 1), size: 40, color: '#ffffff' });
       },
     },
   },

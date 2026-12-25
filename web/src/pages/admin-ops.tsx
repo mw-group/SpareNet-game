@@ -8,10 +8,10 @@ import { useT, type T } from '../i18n';
 import { SearchBox, useList } from '../list';
 import { Button, Card, Empty, Field, Modal, PageHead, Pager, Pill, Stat, Table, copyText, cx, inputClass, toast, usePaged } from '../ui';
 
-interface Setting { key: string; kind: 'text' | 'number' | 'ips'; value: string; standard: string; min: number | null; max: number | null }
+interface Setting { key: string; kind: 'text' | 'number' | 'ips' | 'origins'; value: string; standard: string; min: number | null; max: number | null }
 
 /** Name and explanation of every setting the server knows. A key missing here still shows, under its own name. */
-function settingText(key: string, t: T): { group: 'models' | 'prices' | 'access'; label: string; hint: string } {
+function settingText(key: string, t: T): { group: 'models' | 'prices' | 'access' | 'gate'; label: string; hint: string } {
   switch (key) {
     case 'model_plan': return { group: 'models', label: t('common.gameDesign'), hint: t('adminOps.turnsTheCreatorS') };
     case 'model_code': return { group: 'models', label: t('adminOps.programAndFixes'), hint: t('adminOps.writesTheGameChanges') };
@@ -24,8 +24,60 @@ function settingText(key: string, t: T): { group: 'models' | 'prices' | 'access'
     case 'gen_total_limit_usd': return { group: 'prices', label: t('adminOps.stopAllGenerationsAt'), hint: t('adminOps.allGenerationsTogetherStop') };
     case 'invite_credit_usd': return { group: 'prices', label: t('adminOps.creditForANew'), hint: t('adminOps.appliesToInvitationsMade') };
     case 'admin_ips': return { group: 'access', label: t('staff.companyAddresses'), hint: t('staff.companyAddressesHint') };
+    case 'gate_origins': return { group: 'gate', label: t('gate.origins'), hint: t('gate.originsHint') };
+    case 'gate_token_minutes': return { group: 'gate', label: t('gate.tokenMinutes'), hint: t('gate.tokenMinutesHint') };
+    case 'gate_rotate_hours': return { group: 'gate', label: t('gate.rotateHours'), hint: t('gate.rotateHoursHint') };
+    case 'gate_overlap_hours': return { group: 'gate', label: t('gate.overlapHours'), hint: t('gate.overlapHoursHint') };
     default: return { group: 'prices', label: key, hint: '' };
   }
+}
+
+interface GateKey { n: number; made_at: string; until: string; voided_at: string | null; signing: boolean; good: boolean }
+interface GateState { keys: GateKey[]; reports: { day: string; game_id: string; reason: string; origin: string; n: number }[]; runs: { day: number; signed: number } }
+
+/** The gate's signing keys (numbers and times only) and the checks that failed. Super admins only. */
+function GateKeys() {
+  const t = useT();
+  const data = useApi<GateState>('/admin/gate');
+  const [busy, setBusy] = useState(false);
+  const act = async (path: string, done: string) => {
+    setBusy(true);
+    try { await api(path, {}); toast(done); data.reload(); } catch (e) { toast(errorText(e, t), true); }
+    setBusy(false);
+  };
+  if (!data.data) return data.error ? <Empty>{errorText(data.error, t)}</Empty> : null;
+  const { keys, reports, runs } = data.data;
+  const at = (iso: string) => new Date(iso).toLocaleString();
+  return (
+    <div className="mt-2 grid gap-5 lg:grid-cols-2" data-gate>
+      <div>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <div><h3 className="font-semibold">{t('gate.keys')}</h3><p className="text-[13px] text-mute">{t('gate.keysHint')}</p></div>
+          <Button kind="soft" disabled={busy} onClick={() => act('/admin/gate/rotate', t('gate.rotateAsked'))}><RotateCcw size={15} />{t('gate.rotateNow')}</Button>
+        </div>
+        {keys.length ? (
+          <Table head={<tr><th>{t('gate.keyNo')}</th><th>{t('gate.made')}</th><th>{t('gate.until')}</th><th>{t('common.state')}</th><th /></tr>}>
+            {keys.map((k) => (
+              <tr key={k.n}>
+                <td>{k.n}</td><td>{at(k.made_at)}</td><td>{at(k.until)}</td>
+                <td>{k.voided_at ? <Pill tone="err">{t('gate.voided')}</Pill> : k.signing && k.n === keys[0].n ? <Pill tone="ok">{t('gate.signing')}</Pill> : k.good ? <Pill>{t('gate.good')}</Pill> : <Pill>{t('gate.past')}</Pill>}</td>
+                <td className="text-right">{k.good && <Button kind="ghost" size="sm" disabled={busy} onClick={() => { if (window.confirm(t('gate.voidAsk', { n: k.n }))) void act(`/admin/gate/keys/${k.n}/void`, t('common.saved')); }}><Ban size={14} />{t('gate.void')}</Button>}</td>
+              </tr>
+            ))}
+          </Table>
+        ) : <Empty>{t('gate.noKeys')}</Empty>}
+        <p className="mt-3 text-[13px] text-mute">{t('gate.playsDay', { n: runs.day, signed: runs.signed })}</p>
+      </div>
+      <div>
+        <h3 className="mb-2 font-semibold">{t('gate.reports')}</h3>
+        {reports.length ? (
+          <Table head={<tr><th>{t('common.date')}</th><th>{t('common.game')}</th><th>{t('gate.reason')}</th><th>{t('gate.origin')}</th><th className="text-right">{t('adminOps.count')}</th></tr>}>
+            {reports.map((r, i) => <tr key={i}><td>{r.day}</td><td>{r.game_id || '-'}</td><td>{r.reason}</td><td className="break-all">{r.origin || '-'}</td><td className="text-right">{r.n}</td></tr>)}
+          </Table>
+        ) : <Empty>{t('gate.noReports')}</Empty>}
+      </div>
+    </div>
+  );
 }
 
 export function SettingsPage() {
@@ -45,7 +97,7 @@ export function SettingsPage() {
     } catch (e) { toast(errorText(e, t), true); }
     setBusy(false);
   };
-  const group = (name: 'models' | 'prices' | 'access') => list.filter((s) => settingText(s.key, t).group === name).map((s) => {
+  const group = (name: 'models' | 'prices' | 'access' | 'gate') => list.filter((s) => settingText(s.key, t).group === name).map((s) => {
     const text = settingText(s.key, t);
     const value = draft[s.key] ?? s.value;
     return (
@@ -68,6 +120,7 @@ export function SettingsPage() {
           <Card className="p-5"><h2 className="mb-4 text-lg font-semibold">{t('adminOps.models')}</h2>{group('models')}</Card>
           <Card className="p-5"><h2 className="mb-4 text-lg font-semibold">{t('adminOps.pricesAndLimits')}</h2>{group('prices')}</Card>
           <Card className="p-5 lg:col-span-2"><h2 className="mb-4 text-lg font-semibold">{t('staff.access')}</h2>{group('access')}</Card>
+          <Card className="p-5 lg:col-span-2"><h2 className="text-lg font-semibold">{t('gate.title')}</h2><p className="mb-4 mt-1 text-[13px] text-mute">{t('gate.sub')}</p><div className="grid gap-x-5 lg:grid-cols-2">{group('gate')}</div><GateKeys /></Card>
         </div>
       ) : <Empty>{data.error ? errorText(data.error, t) : t('common.loading')}</Empty>}
       <p className="mt-4 text-[13px] text-mute">{t('adminOps.theGenerationServiceIs')}</p>
@@ -243,6 +296,9 @@ function actionName(action: string, t: T): string {
     case 'suspend': return t('adminOps.creatorSuspended');
     case 'restore': return t('adminOps.creatorRestored');
     case 'setting': return t('adminOps.settingChanged');
+    case 'gate_rotate': return t('adminOps.gateRotate');
+    case 'gate_void': return t('adminOps.gateVoid');
+    case 'gate_level': return t('adminOps.gateLevel');
     case 'prompt_flagged': return t('adminOps.promptFlagged');
     case 'prompt_ok': return t('adminOps.promptReadFine');
     case 'prompt_unmarked': return t('adminOps.promptMarkRemoved');
