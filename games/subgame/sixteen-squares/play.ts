@@ -80,7 +80,7 @@ export function playScene(ctx: Ctx, data?: Go): void {
     tell(s.say(ctx.input.device === 'touch' ? 'skip' : 'skipKeys')); let cy = at(back ? 1 : 0)[1]; let u = 0; await new Promise<void>((end) => { let off = false; s.each((dt) => { if (off) return; u += dt / n; if (ctx.input.pressed('ok') || ctx.input.pointers.some((f) => f.pressed)) skip = true; const q = easeInOut(clamp(u, 0, 1)), [X, Y] = at(back ? 1 - q : q); cy += (Y - cy) * Math.min(1, dt * 5); v.look(X, cy, ctx.time.now); if (u >= 1.12 || skip) { off = true; end(); } }); });
     wantJump = false; camX = w.x + 7; base = w.y; v.look(camX, base + LOW, 0); pan = false; tell(''); live = true;
   };
-  const name = own >= 0 ? s.say('slot', own + 1) : `${k + 1}  ${s.pick(NAMES[k])}`, z = Math.min(60, 700 / s.wide(name)), plate = [s.sheet(0, 100, s.wide(name) * z + 110, 128, L.held, AREAS[v.area].deep), s.sign(0, 100, name, z, CREAM, L.held + 1)]; void s.run(0.3, (q) => { for (const a of plate) a.alpha = 1 - q; }, k === 0 ? 1.1 : 1.6).then(() => { for (const a of plate) a.kill(); });
+  const name = own >= 0 ? s.say('slot', own + 1) : `${k + 1}  ${s.pick(NAMES[k])}`, z = Math.min(60, 700 / s.wide(name)), plate = [s.sheet(0, -250, s.wide(name) * z + 110, 128, L.held, AREAS[v.area].deep), s.sign(0, -250, name, z, CREAM, L.held + 1)]; void s.run(0.3, (q) => { for (const a of plate) a.alpha = 1 - q; }, k === 0 ? 1.1 : 1.6).then(() => { for (const a of plate) a.kill(); });
   v.look(w.x + 7, LOW, 0); if (k > 0 && !data?.again && !little) void glide(true); else live = true;
   ctx.platform.event('level_start', { level: k + 1, squares: from });
 
