@@ -3,7 +3,7 @@ import type { Color, Ctx } from '../../../engine/api/core';
 import type { SkinStyle } from '../../../engine/api/skin';
 import type { Kind, Turn } from './cloth';
 
-export const W = 540, H = 960, CELL = 78, BY = 96;
+export const W = 540, H = 960, CELL = 82, BY = 96;
 export const LAYER = { back: -60, cloth: 0, ground: 2, bug: 6, flap: 30, sign: 50, drag: 80, hud: 200, note: 210, shade: 300, sheet: 302, text: 306 };
 export const C = { ink: '#2c2b30', red: '#c9452f', dark: '#96301f', indigo: '#2f4b73', gold: '#b9812a', pine: '#3f6140', soft: '#7a7264', white: '#fffaf0' };
 export const INK: Color = C.ink, BOLD = false, SHADE: Color = '#1c1a20';
