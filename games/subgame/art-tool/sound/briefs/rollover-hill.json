@@ -1,0 +1,246 @@
+{
+  "title": "The Hill Rolls Over",
+  "zh": "会翻身的山",
+  "game": "A few people live on a sleeping giant. Every five days he turns over; they tie up what they own and begin again on another side of him.",
+  "player": "Anybody from eight up, alone, one turn takes five to six minutes, the whole road about an hour and a half.",
+  "mood": "Very calm and warm, a little funny. Under everything one long slow breath. The giant is huge but never frightening: his sneeze is a joke, his turning a slow wave. The evening at the fire is the closest and warmest moment.",
+  "music": [
+    {
+      "name": "day",
+      "seconds": 46,
+      "what": "A lullaby by daylight, light on its feet. No seam.",
+      "zh": "白天"
+    },
+    {
+      "name": "night",
+      "seconds": 32,
+      "what": "The same lullaby at the fire, very slow, long low tones. No seam.",
+      "zh": "夜里围火"
+    },
+    {
+      "name": "sea",
+      "seconds": 27,
+      "what": "The same tune with waves, wide and bright. No seam.",
+      "zh": "海边"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.2,
+      "often": "on every button",
+      "what": "A small knock on wood.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "One person called back, the mark moves on.",
+      "zh": "叫回来"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "send",
+      "seconds": 0.3,
+      "often": "very often",
+      "what": "Somebody sets off.",
+      "zh": "派人"
+    },
+    {
+      "name": "place",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A building place is marked out.",
+      "zh": "开工"
+    },
+    {
+      "name": "pick",
+      "seconds": 0.3,
+      "often": "very often, soft",
+      "what": "Two more to eat.",
+      "zh": "摘到吃的"
+    },
+    {
+      "name": "chop",
+      "seconds": 0.4,
+      "often": "very often, soft",
+      "what": "Two more pieces of firewood.",
+      "zh": "砍到柴"
+    },
+    {
+      "name": "knock",
+      "seconds": 0.3,
+      "often": "very often, soft",
+      "what": "Two more pieces of stuff.",
+      "zh": "敲到料"
+    },
+    {
+      "name": "tied",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A knot holds, a stake goes in.",
+      "zh": "捆好"
+    },
+    {
+      "name": "built",
+      "seconds": 1,
+      "often": "often",
+      "what": "It stands.",
+      "zh": "盖好了"
+    },
+    {
+      "name": "people",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "Two more come to live here.",
+      "zh": "来新人"
+    },
+    {
+      "name": "task",
+      "seconds": 2,
+      "often": "once a turn",
+      "what": "The new thing is done.",
+      "zh": "新事办好"
+    },
+    {
+      "name": "mark",
+      "seconds": 2.2,
+      "often": "eight times in all",
+      "what": "An odd place, a story.",
+      "zh": "发现地方"
+    },
+    {
+      "name": "sneeze",
+      "seconds": 2,
+      "often": "now and then",
+      "what": "A gigantic, comical sneeze: two breaths in, one out.",
+      "zh": "打喷嚏"
+    },
+    {
+      "name": "stone",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "A stone falls on soft ground.",
+      "zh": "落石"
+    },
+    {
+      "name": "deer",
+      "seconds": 1.6,
+      "often": "now and then",
+      "what": "A deer out of a dream.",
+      "zh": "白鹿"
+    },
+    {
+      "name": "dusk",
+      "seconds": 1.8,
+      "often": "every day",
+      "what": "Evening.",
+      "zh": "天黑"
+    },
+    {
+      "name": "dawn",
+      "seconds": 1.6,
+      "often": "every day",
+      "what": "Morning, one bird.",
+      "zh": "天亮"
+    },
+    {
+      "name": "eat",
+      "seconds": 1,
+      "often": "every day",
+      "what": "Bowls round the fire.",
+      "zh": "吃饭"
+    },
+    {
+      "name": "hungry",
+      "seconds": 0.9,
+      "often": "now and then",
+      "what": "A stomach growls.",
+      "zh": "没吃饱"
+    },
+    {
+      "name": "birds",
+      "seconds": 1.8,
+      "often": "once a turn",
+      "what": "All birds fly up at once and are gone.",
+      "zh": "鸟飞了"
+    },
+    {
+      "name": "roll",
+      "seconds": 6.4,
+      "often": "once a turn",
+      "what": "He draws a deep breath and turns over; slow, low, like a wave.",
+      "zh": "翻身"
+    },
+    {
+      "name": "slide",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "Loose things slide away.",
+      "zh": "滚下去"
+    },
+    {
+      "name": "coal",
+      "seconds": 1.4,
+      "often": "now and then",
+      "what": "Under the ground wood has turned to coal.",
+      "zh": "变成炭"
+    },
+    {
+      "name": "breath",
+      "seconds": 6,
+      "often": "all the time, very soft",
+      "what": "In and out, once.",
+      "zh": "呼吸"
+    },
+    {
+      "name": "page",
+      "seconds": 0.2,
+      "often": "often",
+      "what": "A page.",
+      "zh": "翻页"
+    },
+    {
+      "name": "up",
+      "seconds": 1,
+      "often": "now and then",
+      "what": "Something got better.",
+      "zh": "长本事"
+    },
+    {
+      "name": "hum",
+      "seconds": 4.2,
+      "often": "now and then",
+      "what": "A few people hum him to sleep.",
+      "zh": "哼歌"
+    },
+    {
+      "name": "tickle",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A tickle with a blade of grass.",
+      "zh": "挠痒"
+    },
+    {
+      "name": "ear",
+      "seconds": 3,
+      "often": "now and then",
+      "what": "Everyone goes to rest inside the ear.",
+      "zh": "进耳朵洞"
+    },
+    {
+      "name": "final",
+      "seconds": 7.4,
+      "often": "once",
+      "what": "He sits up and one sees the sea.",
+      "zh": "结局"
+    }
+  ]
+}

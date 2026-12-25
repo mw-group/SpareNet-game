@@ -1,0 +1,1272 @@
+{
+  "style": "Style: a print from two drums on warm paper #fbf4e6, fluorescent pink #ff5a7d and teal #18a096; shades are visible halftone dots, where both inks meet a deep blue #27305e. A thin gap of bare paper runs round every shape. Yellow #ffd04a only for fire, light and what is chosen. Round friendly shapes, no black. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "A giant sleeps on his back, seen from the side, head with teal hair on the left, a little teal beard, feet on the right. He looks like a range of hills. On his belly stands a tiny village of three huts with red roofs, a fire, two trees and two people. Behind him the sea and a far island. Calm evening sky with flat clouds."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1560,
+        880
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover once more, a little wider on all sides."
+    },
+    {
+      "name": "sky",
+      "file": "assets/img/sky.png",
+      "size": [
+        1560,
+        880
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "Only the sky of the cover, the line of the sea and the far island. No giant."
+    },
+    {
+      "name": "giant",
+      "file": "assets/img/giant.png",
+      "size": [
+        940,
+        300
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "The sleeping giant of the cover alone, without the village."
+    },
+    {
+      "name": "giant-sits",
+      "file": "assets/img/giant-sits.png",
+      "size": [
+        560,
+        600
+      ],
+      "transparent": true,
+      "ref": "giant",
+      "refUse": "cast",
+      "prompt": "The giant sits upright and looks at us with open eyes, a small smile, teal shirt."
+    },
+    {
+      "name": "side-0",
+      "file": "assets/img/side-0.png",
+      "size": [
+        1420,
+        585
+      ],
+      "transparent": true,
+      "prompt": "One quarter of a round piece of ground seen from the side, like a broad slice of cake whose curved upper edge has a dark line: warm pale pink, short pink hairs like grass. Four terraces follow the curve. It darkens towards the bottom."
+    },
+    {
+      "name": "side-1",
+      "file": "assets/img/side-1.png",
+      "size": [
+        1420,
+        585
+      ],
+      "transparent": true,
+      "ref": "side-0",
+      "refUse": "cast",
+      "prompt": "One quarter of a round piece of ground seen from the side, like a broad slice of cake whose curved upper edge has a dark line: grey blue, many small stones, rows of ribs. Four terraces follow the curve. It darkens towards the bottom."
+    },
+    {
+      "name": "side-2",
+      "file": "assets/img/side-2.png",
+      "size": [
+        1420,
+        585
+      ],
+      "transparent": true,
+      "ref": "side-0",
+      "refUse": "cast",
+      "prompt": "One quarter of a round piece of ground seen from the side, like a broad slice of cake whose curved upper edge has a dark line: deep moss green with darker tufts. Four terraces follow the curve. It darkens towards the bottom."
+    },
+    {
+      "name": "side-3",
+      "file": "assets/img/side-3.png",
+      "size": [
+        1420,
+        585
+      ],
+      "transparent": true,
+      "ref": "side-0",
+      "refUse": "cast",
+      "prompt": "One quarter of a round piece of ground seen from the side, like a broad slice of cake whose curved upper edge has a dark line: pale ochre with small ripples. Four terraces follow the curve. It darkens towards the bottom."
+    },
+    {
+      "name": "side-4",
+      "file": "assets/img/side-4.png",
+      "size": [
+        1420,
+        585
+      ],
+      "transparent": true,
+      "ref": "side-0",
+      "refUse": "cast",
+      "prompt": "One quarter of a round piece of ground seen from the side, like a broad slice of cake whose curved upper edge has a dark line: pale mint, fine grass. Four terraces follow the curve. It darkens towards the bottom."
+    },
+    {
+      "name": "p0",
+      "file": "assets/img/p0.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "prompt": "A tiny villager with a big round head, a pink coat, dark blue hair, standing, seen from the front, turned a little to the right."
+    },
+    {
+      "name": "p0-step",
+      "file": "assets/img/p0-step.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p0",
+      "refUse": "same",
+      "prompt": "The same villager taking a step to the right."
+    },
+    {
+      "name": "p0-work",
+      "file": "assets/img/p0-work.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p0",
+      "refUse": "same",
+      "prompt": "The same villager with a hammer raised."
+    },
+    {
+      "name": "p1",
+      "file": "assets/img/p1.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p0",
+      "refUse": "cast",
+      "prompt": "A tiny villager with a big round head, a teal coat, a yellow straw hat, standing, seen from the front, turned a little to the right."
+    },
+    {
+      "name": "p1-step",
+      "file": "assets/img/p1-step.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p1",
+      "refUse": "same",
+      "prompt": "The same villager taking a step to the right."
+    },
+    {
+      "name": "p1-work",
+      "file": "assets/img/p1-work.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p1",
+      "refUse": "same",
+      "prompt": "The same villager with a hammer raised."
+    },
+    {
+      "name": "p2",
+      "file": "assets/img/p2.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p0",
+      "refUse": "cast",
+      "prompt": "A tiny villager with a big round head, a yellow coat, brown hair in a bun, standing, seen from the front, turned a little to the right."
+    },
+    {
+      "name": "p2-step",
+      "file": "assets/img/p2-step.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p2",
+      "refUse": "same",
+      "prompt": "The same villager taking a step to the right."
+    },
+    {
+      "name": "p2-work",
+      "file": "assets/img/p2-work.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p2",
+      "refUse": "same",
+      "prompt": "The same villager with a hammer raised."
+    },
+    {
+      "name": "p3",
+      "file": "assets/img/p3.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p0",
+      "refUse": "cast",
+      "prompt": "A tiny villager with a big round head, a dark blue coat, a pink cap, standing, seen from the front, turned a little to the right."
+    },
+    {
+      "name": "p3-step",
+      "file": "assets/img/p3-step.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p3",
+      "refUse": "same",
+      "prompt": "The same villager taking a step to the right."
+    },
+    {
+      "name": "p3-work",
+      "file": "assets/img/p3-work.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p3",
+      "refUse": "same",
+      "prompt": "The same villager with a hammer raised."
+    },
+    {
+      "name": "p4",
+      "file": "assets/img/p4.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p0",
+      "refUse": "cast",
+      "prompt": "A tiny villager with a big round head, a pale pink coat, a teal cap, standing, seen from the front, turned a little to the right."
+    },
+    {
+      "name": "p4-step",
+      "file": "assets/img/p4-step.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p4",
+      "refUse": "same",
+      "prompt": "The same villager taking a step to the right."
+    },
+    {
+      "name": "p4-work",
+      "file": "assets/img/p4-work.png",
+      "size": [
+        64,
+        76
+      ],
+      "transparent": true,
+      "ref": "p4",
+      "refUse": "same",
+      "prompt": "The same villager with a hammer raised."
+    },
+    {
+      "name": "f-marl",
+      "file": "assets/img/f-marl.png",
+      "size": [
+        120,
+        136
+      ],
+      "transparent": true,
+      "prompt": "Head and shoulders of a very old woman, grey hair in a knot, eyes shut from smiling. Friendly."
+    },
+    {
+      "name": "f-tick",
+      "file": "assets/img/f-tick.png",
+      "size": [
+        120,
+        136
+      ],
+      "transparent": true,
+      "ref": "f-marl",
+      "refUse": "cast",
+      "prompt": "Head and shoulders of a child with one dark lock standing up, pink cheeks, yellow shirt. Friendly."
+    },
+    {
+      "name": "f-post",
+      "file": "assets/img/f-post.png",
+      "size": [
+        120,
+        136
+      ],
+      "transparent": true,
+      "ref": "f-marl",
+      "refUse": "cast",
+      "prompt": "Head and shoulders of a broad man, dark cap and dark full beard, pink shirt. Friendly."
+    },
+    {
+      "name": "f-wren",
+      "file": "assets/img/f-wren.png",
+      "size": [
+        120,
+        136
+      ],
+      "transparent": true,
+      "ref": "f-marl",
+      "refUse": "cast",
+      "prompt": "Head and shoulders of a woman with a teal scarf over her head and a yellow band. Friendly."
+    },
+    {
+      "name": "f-slope",
+      "file": "assets/img/f-slope.png",
+      "size": [
+        120,
+        136
+      ],
+      "transparent": true,
+      "ref": "f-marl",
+      "refUse": "cast",
+      "prompt": "Head and shoulders of an old man with a yellow straw hat and a grey goatee. Friendly."
+    },
+    {
+      "name": "f-cole",
+      "file": "assets/img/f-cole.png",
+      "size": [
+        120,
+        136
+      ],
+      "transparent": true,
+      "ref": "f-marl",
+      "refUse": "cast",
+      "prompt": "Head and shoulders of a man with brown skin, pink cap and a smudge of coal on the cheek. Friendly."
+    },
+    {
+      "name": "bush",
+      "file": "assets/img/bush.png",
+      "size": [
+        110,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A round bush full of pink berries."
+    },
+    {
+      "name": "tree",
+      "file": "assets/img/tree.png",
+      "size": [
+        110,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A tree with three round leafy balls."
+    },
+    {
+      "name": "rock",
+      "file": "assets/img/rock.png",
+      "size": [
+        120,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Two rounded grey-blue rocks."
+    },
+    {
+      "name": "herb",
+      "file": "assets/img/herb.png",
+      "size": [
+        100,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A bunch of tall yellow flowers."
+    },
+    {
+      "name": "house",
+      "file": "assets/img/house.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A small hut with a pink roof, a chimney and one lit window."
+    },
+    {
+      "name": "field",
+      "file": "assets/img/field.png",
+      "size": [
+        150,
+        76
+      ],
+      "transparent": true,
+      "prompt": "A brown strip of soil with two rows of sprouts."
+    },
+    {
+      "name": "field-bare",
+      "file": "assets/img/field-bare.png",
+      "size": [
+        150,
+        76
+      ],
+      "transparent": true,
+      "prompt": "The same strip without sprouts."
+    },
+    {
+      "name": "black",
+      "file": "assets/img/black.png",
+      "size": [
+        150,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A flat patch of very dark soil."
+    },
+    {
+      "name": "rack",
+      "file": "assets/img/rack.png",
+      "size": [
+        110,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A wooden rack, vegetables hung up to dry."
+    },
+    {
+      "name": "wall",
+      "file": "assets/img/wall.png",
+      "size": [
+        130,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A low fence of broad boards."
+    },
+    {
+      "name": "trough",
+      "file": "assets/img/trough.png",
+      "size": [
+        120,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A wooden trough full of water."
+    },
+    {
+      "name": "shelter",
+      "file": "assets/img/shelter.png",
+      "size": [
+        140,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A teal roof on two posts, some stones lie on it."
+    },
+    {
+      "name": "ferry",
+      "file": "assets/img/ferry.png",
+      "size": [
+        130,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A swing on two tall posts."
+    },
+    {
+      "name": "wood",
+      "file": "assets/img/wood.png",
+      "size": [
+        110,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A stack of six logs."
+    },
+    {
+      "name": "coal",
+      "file": "assets/img/coal.png",
+      "size": [
+        110,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A stack of coal."
+    },
+    {
+      "name": "brick",
+      "file": "assets/img/brick.png",
+      "size": [
+        110,
+        80
+      ],
+      "transparent": true,
+      "prompt": "A stack of pale clay bricks."
+    },
+    {
+      "name": "brick-hard",
+      "file": "assets/img/brick-hard.png",
+      "size": [
+        110,
+        80
+      ],
+      "transparent": true,
+      "prompt": "The same stack, bricks burnt deep red."
+    },
+    {
+      "name": "site",
+      "file": "assets/img/site.png",
+      "size": [
+        120,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Two poles with a string and some planks."
+    },
+    {
+      "name": "empty",
+      "file": "assets/img/empty.png",
+      "size": [
+        120,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A dashed ring on the ground with a small plus."
+    },
+    {
+      "name": "stake",
+      "file": "assets/img/stake.png",
+      "size": [
+        60,
+        70
+      ],
+      "transparent": true,
+      "prompt": "A wooden stake with yellow rope."
+    },
+    {
+      "name": "sack",
+      "file": "assets/img/sack.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A tied sack."
+    },
+    {
+      "name": "fire",
+      "file": "assets/img/fire.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A camp fire."
+    },
+    {
+      "name": "glow",
+      "file": "assets/img/glow.png",
+      "size": [
+        420,
+        220
+      ],
+      "transparent": true,
+      "prompt": "Only a soft yellow glow."
+    },
+    {
+      "name": "cart",
+      "file": "assets/img/cart.png",
+      "size": [
+        150,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A two-wheeled cart with a white cover."
+    },
+    {
+      "name": "goat",
+      "file": "assets/img/goat.png",
+      "size": [
+        130,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A white goat with dark horns."
+    },
+    {
+      "name": "deer",
+      "file": "assets/img/deer.png",
+      "size": [
+        140,
+        150
+      ],
+      "transparent": true,
+      "prompt": "A white deer with golden antlers."
+    },
+    {
+      "name": "moon",
+      "file": "assets/img/moon.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A crescent moon."
+    },
+    {
+      "name": "sun",
+      "file": "assets/img/sun.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A round sun."
+    },
+    {
+      "name": "shadow",
+      "file": "assets/img/shadow.png",
+      "size": [
+        100,
+        30
+      ],
+      "transparent": true,
+      "prompt": "Only a flat shadow."
+    },
+    {
+      "name": "puff",
+      "file": "assets/img/puff.png",
+      "size": [
+        120,
+        90
+      ],
+      "transparent": true,
+      "prompt": "A small flat cloud."
+    },
+    {
+      "name": "bird",
+      "file": "assets/img/bird.png",
+      "size": [
+        60,
+        36
+      ],
+      "transparent": true,
+      "prompt": "A flying bird far away, two strokes."
+    },
+    {
+      "name": "zzz",
+      "file": "assets/img/zzz.png",
+      "size": [
+        90,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Two letters z, asleep."
+    },
+    {
+      "name": "wind",
+      "file": "assets/img/wind.png",
+      "size": [
+        200,
+        90
+      ],
+      "transparent": true,
+      "prompt": "Three curved lines of wind to the right."
+    },
+    {
+      "name": "rope-line",
+      "file": "assets/img/rope-line.png",
+      "size": [
+        60,
+        10
+      ],
+      "transparent": true,
+      "prompt": "A short straight piece of yellow rope."
+    },
+    {
+      "name": "chip",
+      "file": "assets/img/chip.png",
+      "size": [
+        40,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A splinter of wood."
+    },
+    {
+      "name": "trip",
+      "file": "assets/img/trip.png",
+      "size": [
+        90,
+        44
+      ],
+      "transparent": true,
+      "prompt": "A small pale oval."
+    },
+    {
+      "name": "mark-0",
+      "file": "assets/img/mark-0.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A warm pool in a soft hollow, a navel."
+    },
+    {
+      "name": "mark-1",
+      "file": "assets/img/mark-1.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A tuft of long teal grass."
+    },
+    {
+      "name": "mark-2",
+      "file": "assets/img/mark-2.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A cave in a soft pink mound, an ear."
+    },
+    {
+      "name": "mark-3",
+      "file": "assets/img/mark-3.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A valley with stitches of pink thread."
+    },
+    {
+      "name": "mark-4",
+      "file": "assets/img/mark-4.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A wood of thick dark green strands, a beard."
+    },
+    {
+      "name": "mark-5",
+      "file": "assets/img/mark-5.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A big round brown rock, a mole."
+    },
+    {
+      "name": "mark-6",
+      "file": "assets/img/mark-6.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A soft pink ridge with short dark lashes, a closed eyelid."
+    },
+    {
+      "name": "mark-7",
+      "file": "assets/img/mark-7.png",
+      "size": [
+        130,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A soft mound with one curved line, the palm of a hand."
+    },
+    {
+      "name": "food",
+      "file": "assets/img/food.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a bowl of rice."
+    },
+    {
+      "name": "fuel",
+      "file": "assets/img/fuel.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a flame."
+    },
+    {
+      "name": "stuff",
+      "file": "assets/img/stuff.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: three building blocks."
+    },
+    {
+      "name": "head",
+      "file": "assets/img/head.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a head with shoulders."
+    },
+    {
+      "name": "bed",
+      "file": "assets/img/bed.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a bed."
+    },
+    {
+      "name": "tired",
+      "file": "assets/img/tired.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a tired round face."
+    },
+    {
+      "name": "pack",
+      "file": "assets/img/pack.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a loaded cart."
+    },
+    {
+      "name": "tickle-left",
+      "file": "assets/img/tickle-left.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a pink feather leaning left."
+    },
+    {
+      "name": "tickle-right",
+      "file": "assets/img/tickle-right.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a teal feather leaning right."
+    },
+    {
+      "name": "hum",
+      "file": "assets/img/hum.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: two joined notes."
+    },
+    {
+      "name": "four",
+      "file": "assets/img/four.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a disc in four colours."
+    },
+    {
+      "name": "seeds",
+      "file": "assets/img/seeds.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Icon: a bag of seeds with a sprout."
+    },
+    {
+      "name": "tools",
+      "file": "assets/img/tools.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Icon: a hammer and a mallet, crossed."
+    },
+    {
+      "name": "rope",
+      "file": "assets/img/rope.png",
+      "size": [
+        170,
+        150
+      ],
+      "transparent": true,
+      "prompt": "Icon: a coil of yellow rope."
+    },
+    {
+      "name": "eye",
+      "file": "assets/img/eye.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a half-open eye."
+    },
+    {
+      "name": "blanket",
+      "file": "assets/img/blanket.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a patchwork blanket."
+    },
+    {
+      "name": "cloud",
+      "file": "assets/img/cloud.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a cloud with three strokes of writing."
+    },
+    {
+      "name": "lantern",
+      "file": "assets/img/lantern.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a yellow lantern."
+    },
+    {
+      "name": "feather",
+      "file": "assets/img/feather.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a feather."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        200,
+        160
+      ],
+      "transparent": true,
+      "prompt": "Icon: an open palm."
+    },
+    {
+      "name": "twin",
+      "file": "assets/img/twin.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: two huts."
+    },
+    {
+      "name": "bucket",
+      "file": "assets/img/bucket.png",
+      "size": [
+        100,
+        100
+      ],
+      "transparent": true,
+      "prompt": "Icon: a bucket of water."
+    },
+    {
+      "name": "plus",
+      "file": "assets/img/plus.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a plus."
+    },
+    {
+      "name": "minus",
+      "file": "assets/img/minus.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a minus."
+    },
+    {
+      "name": "pause",
+      "file": "assets/img/pause.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: two bars."
+    },
+    {
+      "name": "run1",
+      "file": "assets/img/run1.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: one arrow head to the right."
+    },
+    {
+      "name": "run2",
+      "file": "assets/img/run2.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: two arrow heads to the right."
+    },
+    {
+      "name": "run3",
+      "file": "assets/img/run3.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: three arrow heads to the right."
+    },
+    {
+      "name": "gear",
+      "file": "assets/img/gear.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: three lines."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: an arrow head to the left."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        60,
+        70
+      ],
+      "transparent": true,
+      "prompt": "Icon: a closed padlock."
+    },
+    {
+      "name": "tick",
+      "file": "assets/img/tick.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a tick."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        100,
+        80
+      ],
+      "transparent": true,
+      "prompt": "Icon: a pink arrow to the right."
+    },
+    {
+      "name": "finger",
+      "file": "assets/img/finger.png",
+      "size": [
+        90,
+        110
+      ],
+      "transparent": true,
+      "prompt": "Icon: a hand with the pointing finger up."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        60,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Icon: a star."
+    },
+    {
+      "name": "plate-paper",
+      "file": "assets/img/plate-paper.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Warm paper, a breath of pink dots at the lower edge, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-main",
+      "file": "assets/img/plate-main.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Bright pink, dark dots at the lower edge, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-side",
+      "file": "assets/img/plate-side.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale mint, teal dots at the lower edge, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-slot",
+      "file": "assets/img/plate-slot.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Nearly white, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-lit",
+      "file": "assets/img/plate-lit.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Pale yellow, stronger at the lower edge, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dim",
+      "file": "assets/img/plate-dim.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dull grey pink, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-dark",
+      "file": "assets/img/plate-dark.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Dark blue, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-hint",
+      "file": "assets/img/plate-hint.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Plain warm paper, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-bubble",
+      "file": "assets/img/plate-bubble.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Plain warm paper, thin dark blue edge, a narrow shadow of dots to the lower right. It will be cut in nine parts and stretched: corners inside the outer 48 pixels, an even plain middle."
+    },
+    {
+      "name": "plate-focus",
+      "file": "assets/img/plate-focus.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a yellow frame with a dark edge, empty and transparent inside. It will be cut in nine parts and stretched."
+    },
+    {
+      "name": "plate-pick",
+      "file": "assets/img/plate-pick.png",
+      "size": [
+        288,
+        288
+      ],
+      "transparent": true,
+      "prompt": "Only a flat yellow ring with a dark edge, an oval, empty and transparent inside."
+    }
+  ]
+}

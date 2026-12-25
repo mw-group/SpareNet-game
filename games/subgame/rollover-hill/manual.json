@@ -1,0 +1,182 @@
+{
+  "en": {
+    "goal": "A few people live on a hill that is a sleeping giant. Every five days he turns over. Tie up what you want to keep, choose which way he rolls, and build again on the next side.",
+    "steps": [
+      "Tap berries, trees and rocks: one free person goes there with every tap.",
+      "Every evening each person needs one meal, and the fire needs wood. Both numbers stand at the top: what you have / what tonight takes.",
+      "Tap an empty place to build. Every hut brings two more people.",
+      "Each turn brings one new thing to do. The card in the strip below shows how far it is.",
+      "Before the fifth evening send people to tie things up. Take along or stake down: you choose for each thing.",
+      "From the fifth turn on you decide the direction: more huts on one side, or a tickle on the other."
+    ],
+    "controls": [
+      {
+        "input": "Tap or click a place",
+        "does": "Send one person; an empty place opens the building cards"
+      },
+      {
+        "input": "The left part of a card",
+        "does": "Call one back"
+      },
+      {
+        "input": "Drag from the card of the free",
+        "does": "Carry one person to a place"
+      },
+      {
+        "input": "Drag sideways",
+        "does": "Look round the hill"
+      },
+      {
+        "input": "Arrow keys, W A S D or the stick",
+        "does": "Move the frame"
+      },
+      {
+        "input": "Enter, space or A",
+        "does": "Send one, choose"
+      },
+      {
+        "input": "X or minus; X on a gamepad",
+        "does": "Call one back"
+      },
+      {
+        "input": "B or backspace; B on a gamepad",
+        "does": "Back"
+      },
+      {
+        "input": "Y or tab; Y on a gamepad",
+        "does": "Speed"
+      },
+      {
+        "input": "Esc or P; Start",
+        "does": "A short break"
+      }
+    ],
+    "tips": [
+      "Roll back and forth and you see your old fields every ten days.",
+      "Roll on the same way and what you left lies under him for a while: wood becomes coal, mud bricks harden, a field turns into black soil.",
+      "Never take a pile of wood along. Leave it.",
+      "Too little time? Hum, and he sleeps two days longer.",
+      "If everybody is worn out, they rest in his ear. Nothing is lost."
+    ]
+  },
+  "ja": {
+    "goal": "ねむる巨人の上に、小さな村がある。巨人は五日にいちど寝返りをうつ。残したい物をしばり、どちらへ向くかを決めて、つぎの面でまた暮らそう。",
+    "steps": [
+      "木いちご、木、岩をおすと、ひまな人がひとりずつ向かう。",
+      "毎晩、人数ぶんの食べ物と、火にくべる薪がいる。上の数字は「いまある数 / 今夜いる数」。",
+      "あいた場所をおすと建てられる。小屋ひとつで、ふたり増える。",
+      "寝返りのたびに新しい出来事がひとつ。下のカードで、どこまで進んだかわかる。",
+      "五日目の夕方までに、物をしばる。持っていくか、杭で残すか、ひとつずつ選べる。",
+      "五回目からは向きを決められる。小屋の多いほうへころがり、くすぐられたほうから逃げる。"
+    ],
+    "controls": [
+      {
+        "input": "場所をおす",
+        "does": "ひとり送る。あいた場所なら、建てる物を選ぶ"
+      },
+      {
+        "input": "カードの左はし",
+        "does": "ひとり呼びもどす"
+      },
+      {
+        "input": "「ひま」のカードからなぞる",
+        "does": "ひとりを、その場所へ運ぶ"
+      },
+      {
+        "input": "横になぞる",
+        "does": "山の横を見る"
+      },
+      {
+        "input": "矢印キー、W・A・S・D、スティック",
+        "does": "枠を動かす"
+      },
+      {
+        "input": "Enter、スペース、A",
+        "does": "送る、決める"
+      },
+      {
+        "input": "X、マイナス、ゲームパッドの X",
+        "does": "ひとり呼びもどす"
+      },
+      {
+        "input": "B、バックスペース、ゲームパッドの B",
+        "does": "もどる"
+      },
+      {
+        "input": "Y、Tab、ゲームパッドの Y",
+        "does": "速さ"
+      },
+      {
+        "input": "Esc、P、Start",
+        "does": "ひと休み"
+      }
+    ],
+    "tips": [
+      "行ったり来たりなら、十日ごとに前の畑へもどれる。",
+      "同じほうへまわると、残した物がしばらく体の下になる。薪は炭に、れんがは固く、畑は黒い土に。",
+      "薪の山は持っていかず、残しておこう。",
+      "間に合わない時は子守唄を。二日よけいに寝てくれる。",
+      "みんながくたびれたら、耳の中で休む。なくなる物はない。"
+    ]
+  },
+  "zh": {
+    "goal": "一小群人住在一座山上，这座山是个睡着的巨人，每五天翻一次身。把要留的东西捆好，定下朝哪边翻，到下一面接着过日子。",
+    "steps": [
+      "点浆果丛、树和石头，每点一下去一个闲着的人。",
+      "每天晚上每人要一份饭，火要烧柴。上边的数字是“现在有的 / 今晚要的”。",
+      "点空地盖东西，每盖一间小屋会多来两个人。",
+      "每次翻身都有一件新事，下边的卡片上看得到做了多少。",
+      "第五天傍晚以前派人捆东西。带走还是钉桩留下，每样都能自己选。",
+      "从第五次翻身起方向由你定：哪边房子多往哪边翻，挠哪边就躲开哪边。"
+    ],
+    "controls": [
+      {
+        "input": "点一个地方",
+        "does": "派一个人去；点空地是选要盖的东西"
+      },
+      {
+        "input": "卡片左边那一块",
+        "does": "叫回一个人"
+      },
+      {
+        "input": "从“闲着”的卡片拖出去",
+        "does": "把一个人送到那里"
+      },
+      {
+        "input": "左右拖动",
+        "does": "看山的侧面"
+      },
+      {
+        "input": "方向键、W A S D 或摇杆",
+        "does": "移动选框"
+      },
+      {
+        "input": "回车、空格或 A",
+        "does": "派人、确定"
+      },
+      {
+        "input": "X 或减号；手柄 X",
+        "does": "叫回一个人"
+      },
+      {
+        "input": "B 或退格；手柄 B",
+        "does": "返回"
+      },
+      {
+        "input": "Y 或 Tab；手柄 Y",
+        "does": "快慢"
+      },
+      {
+        "input": "Esc 或 P；手柄 Start",
+        "does": "歇一会儿"
+      }
+    ],
+    "tips": [
+      "来回翻，每十天就能回到老田边。",
+      "一直朝一边翻，留下的东西会在他身下压一阵：木头变炭，泥砖变硬，田变黑土。",
+      "木头堆别带走，留下来。",
+      "来不及就哼歌，他会多睡两天。",
+      "大家累坏了就到耳朵洞里歇着，什么都不会丢。"
+    ]
+  }
+}
