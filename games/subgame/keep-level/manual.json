@@ -1,0 +1,113 @@
+{
+ "en": {
+  "goal": "You are the linesman. Run along the touchline, stay level with the second-last defender, and decide at every pass: flag, or no flag.",
+  "steps": [
+   "Offside: at the moment the ball is kicked to him, the forward is beyond the second-last defender. The keeper counts as a defender, arms do not count.",
+   "Level is onside, and so is every throw-in and every man in his own half.",
+   "If you stand askew, the nearer man seems further ahead than he is. Only from exactly level do you see the truth.",
+   "After the kick you have 1.2 seconds. Twelve attacks a match; eight, later nine and ten calls must be right."
+  ],
+  "controls": [
+   {
+    "input": "Left thumb: drag",
+    "does": "Run along the line"
+   },
+   {
+    "input": "Right side: swipe up, or tap",
+    "does": "Raise the flag; down takes it back"
+   },
+   {
+    "input": "Left, Right and Space",
+    "does": "The same on a keyboard"
+   },
+   {
+    "input": "Gamepad",
+    "does": "Stick runs, A is the flag"
+   },
+   {
+    "input": "Esc or P",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Listen for the kick: that is the moment.",
+   "A tape shows what the passer does before each kind of pass. Two tapes after every match, up to three before one.",
+   "After the match tap a fallen flag to see the call again.",
+   "All twelve right gives a straight flag. After the final there is one glance a day and the other touchline."
+  ]
+ },
+ "ja": {
+  "goal": "きみはラインズマン。ラインを走り、うしろから二人目の守りの真横にいて、パスのたびに決めます。旗を上げるか、上げないか。",
+  "steps": [
+   "オフサイド：ボールが蹴られた瞬間、受ける人がうしろから二人目の守りより前にいる。キーパーも守りの一人、腕は数えません。",
+   "横ならびはセーフ。スローインと、自陣にいる人もセーフ。",
+   "ななめから見ると、手前の人が実際より前に見えます。本当の差は真横からだけ。",
+   "蹴ってから1.2秒。一試合に攻めは十二回、八回、のちに九回、十回の正解で合格。"
+  ],
+  "controls": [
+   {
+    "input": "左の親指でなぞる",
+    "does": "ラインを走る"
+   },
+   {
+    "input": "右がわを上へはらう、またはタップ",
+    "does": "旗を上げる。下へで、もどす"
+   },
+   {
+    "input": "←→とスペース",
+    "does": "キーボードでも同じ"
+   },
+   {
+    "input": "ゲームパッド",
+    "does": "スティックで走る、Aで旗"
+   },
+   {
+    "input": "Esc／P",
+    "does": "ひと息"
+   }
+  ],
+  "tips": [
+   "蹴る音を聞いて。それが、その瞬間。",
+   "ビデオを見ると、蹴る前のくせがわかります。一試合ごとに二本、試合前に三本まで。",
+   "試合のあと、たおれた旗をタップすると、もう一度見られます。",
+   "十二回ぜんぶ正解で、まっすぐな旗。決勝のあとは「ひと目」と「反対がわ」。"
+  ]
+ },
+ "zh": {
+  "goal": "你是边裁。沿着边线跑，时时和倒数第二个防守的人站齐，每次传球都要定：举旗，还是不举。",
+  "steps": [
+   "越位：球踢出那一刻，接球的前锋过了倒数第二个防守的人。门将也算一个，胳膊不算。",
+   "齐平不算越位，界外球不算，人在自己半场也不算。",
+   "站斜了，近的人会显得更靠前，只有站得正齐看到的才是真的。",
+   "踢出以后有 1.2 秒。一场十二次进攻，先要对八次，后来九次、十次。"
+  ],
+  "controls": [
+   {
+    "input": "左手拇指拖",
+    "does": "沿边线跑"
+   },
+   {
+    "input": "右边往上划，或点一下",
+    "does": "举旗，往下划收回"
+   },
+   {
+    "input": "左右键和空格",
+    "does": "键盘也一样"
+   },
+   {
+    "input": "手柄",
+    "does": "摇杆跑，A 举旗"
+   },
+   {
+    "input": "Esc 或 P",
+    "does": "暂停"
+   }
+  ],
+  "tips": [
+   "听踢球那一声，就是那一瞬间。",
+   "录像里看得出每种传球前的小动作。每场得两盘，赛前最多看三盘。",
+   "赛后点倒下的旗，可以再看一遍。",
+   "十二次全对得一面直旗。决赛吹完有“一眼”和“换边”。"
+  ]
+ }
+}

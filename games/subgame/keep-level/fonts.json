@@ -1,0 +1,6 @@
+{
+ "title": { "from": "notosansjp", "to": "fonts/title.ttf", "weight": 900, "extra": "+-–×/.0123456789" },
+ "title-zh": { "from": "zcoolhuangyou", "to": "fonts/title-zh.ttf", "extra": "+-–×/.0123456789" },
+ "text": { "from": "notosansjp", "to": "fonts/text.ttf", "weight": 700 },
+ "text-zh": { "from": "notosanssc", "to": "fonts/text-zh.ttf", "weight": 700 }
+}

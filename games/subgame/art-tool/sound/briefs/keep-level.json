@@ -1,0 +1,101 @@
+{
+ "title": "Keep Level",
+ "zh": "边线上的旗",
+ "game": "A game about looking: a linesman runs along the touchline and decides within a second whether a forward was offside.",
+ "player": "Someone who likes to be right by half a foot while everybody shouts.",
+ "mood": "A football ground on a Sunday, near and dry; tense in the second before the kick, calm afterwards.",
+ "music": [],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "on every button",
+   "what": "A short wooden button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "crowd",
+   "seconds": 4,
+   "often": "a loop during the whole match, louder after a close call",
+   "what": "People far away, talking and murmuring, pleasant for minutes. Closes without a seam.",
+   "zh": "看台的人声"
+  },
+  {
+   "name": "kick",
+   "seconds": 0.26,
+   "often": "twelve times a match, the most important sound",
+   "what": "A foot hits a leather ball, clear and dry, a little clearer than in life.",
+   "zh": "脚碰球"
+  },
+  {
+   "name": "flag",
+   "seconds": 0.32,
+   "often": "whenever the flag goes up or down",
+   "what": "A small flag snaps open.",
+   "zh": "展旗"
+  },
+  {
+   "name": "up",
+   "seconds": 0.34,
+   "often": "before the line steps up",
+   "what": "A defender shouts one short syllable, no word.",
+   "zh": "后卫喊压上"
+  },
+  {
+   "name": "right",
+   "seconds": 0.5,
+   "often": "after a right call",
+   "what": "Two light rising tones, quiet.",
+   "zh": "判对"
+  },
+  {
+   "name": "wrong",
+   "seconds": 0.45,
+   "often": "after a wrong call",
+   "what": "Two low wooden tones, not mocking.",
+   "zh": "判错"
+  },
+  {
+   "name": "clap",
+   "seconds": 1.1,
+   "often": "after a right call without a flag",
+   "what": "A few people clap.",
+   "zh": "几个人拍手"
+  },
+  {
+   "name": "cheer",
+   "seconds": 1.6,
+   "often": "after a right flag",
+   "what": "The crowd cheers, not too near.",
+   "zh": "叫好"
+  },
+  {
+   "name": "boo",
+   "seconds": 1.5,
+   "often": "after a wrong call",
+   "what": "The crowd grumbles, funny rather than angry.",
+   "zh": "起哄"
+  },
+  {
+   "name": "whistle",
+   "seconds": 0.95,
+   "often": "at the start and the end",
+   "what": "A referee whistles, short and long.",
+   "zh": "哨子"
+  },
+  {
+   "name": "won",
+   "seconds": 1.9,
+   "often": "after a match that went well",
+   "what": "Four rising steps, walking off the pitch content.",
+   "zh": "称职"
+  },
+  {
+   "name": "lost",
+   "seconds": 1.4,
+   "often": "after a match that went badly",
+   "what": "Three soft falling steps.",
+   "zh": "不称职"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+// node make-sounds.mjs : computes every sound of Keep Level into assets/sfx.
+import { TAU, after, bell, chord, exp, low, min, rnd, sin, sounds, wood } from './synth.mjs';
+const { save, round } = sounds(new URL('./assets/sfx/', import.meta.url));
+save('tap', 0.1, (t) => wood(820, t, 55), 0.26);
+// People far away: slow waves of soft noise with a few voices in it. Four seconds that close.
+round('crowd', 4, (add) => { const n = low(0.09), m = low(0.03); add(0, 4, (t) => n() * (0.8 + 0.2 * sin(TAU * t / 2)) + 1.4 * m()); for (let i = 0; i < 60; i++) { const f = 240 + (rnd() + 1) * 200, a = 0.006 + (rnd() + 1) * 0.006, l = 0.3 + (rnd() + 1) * 0.3; add((rnd() + 1) * 2, l, (t) => a * sin(TAU * (f + 14 * sin(t * 9)) * t) * sin(Math.PI * t / l)); } }, 0.3);
+save('kick', 0.26, (t) => { const f = 150 * exp(-t * 14) + 58; return sin(TAU * f * t) * exp(-t * 19) + 0.6 * wood(900, t, 120) + 0.35 * rnd() * exp(-t * 130); }, 0.75);
+{ const n = low(0.5); save('flag', 0.32, (t) => n() * (exp(-t * 26) + 0.8 * (t > 0.09 ? exp(-(t - 0.09) * 34) : 0) + 0.6 * (t > 0.17 ? exp(-(t - 0.17) * 40) : 0)), 0.5); }
+/** A shouted vowel: a rough tone through two hollow places. */
+const voice = (f0, f1, len, a, b) => { let p = 0, x = 0, y = 0, u = 0, v = 0; return (t) => { const k = t / len, f = f0 + (f1 - f0) * k; p += f / 24000; const s = ((p % 1) * 2 - 1) * 0.6 + rnd() * 0.12, g = 2 * Math.cos(TAU * a / 24000) * 0.985, h = 2 * Math.cos(TAU * b / 24000) * 0.98; const o = s + g * x - 0.97 * y; y = x; x = o; const q = s + h * u - 0.96 * v; v = u; u = q; return (o * 0.05 + q * 0.04) * min(1, t / 0.03) * min(1, (len - t) / 0.08); }; };
+{ const a = voice(190, 250, 0.34, 700, 1150); save('up', 0.34, a, 0.42); }
+save('right', 0.5, after([0, (t) => bell(880, t, 9)], [0.1, (t) => bell(1318, t, 9)]), 0.34); save('wrong', 0.45, after([0, (t) => wood(196, t, 14)], [0.13, (t) => wood(165, t, 12)]), 0.42);
+{ const n = low(0.3); let g = []; for (let i = 0; i < 40; i++) g.push([(rnd() + 1) * 0.5, 0.4 + (rnd() + 1) * 0.3]); save('clap', 1.1, (t) => g.reduce((s, [a, v]) => s + (t < a ? 0 : v * n() * exp(-(t - a) * 60)), 0), 0.3); }
+{ const n = low(0.24), l = []; for (let i = 0; i < 12; i++) { const f = 220 + (rnd() + 1) * 150; l.push([(rnd() + 1) * 0.12, voice(f, f * 1.18, 1.3, 760, 1250)]); } save('cheer', 1.6, (t) => { const e = min(1, t / 0.2) * min(1, (1.6 - t) / 0.7); return e * (0.5 * n() + 0.35 * l.reduce((s, [a, f]) => s + (t < a || t > a + 1.3 ? 0 : f(t - a)), 0)); }, 0.42); }
+{ const n = low(0.1), l = []; for (let i = 0; i < 10; i++) { const f = 105 + (rnd() + 1) * 45; l.push([(rnd() + 1) * 0.15, voice(f * 1.1, f * 0.86, 1.2, 330, 780)]); } save('boo', 1.5, (t) => min(1, t / 0.15) * min(1, (1.5 - t) / 0.5) * (0.6 * n() + 0.4 * l.reduce((s, [a, f]) => s + (t < a || t > a + 1.2 ? 0 : f(t - a)), 0)), 0.4); }
+{ const pea = (t, len) => { const e = min(1, t / 0.01) * min(1, (len - t) / 0.04); return e * (sin(TAU * 2350 * t + 3 * sin(TAU * 32 * t)) + 0.4 * sin(TAU * 2820 * t) + 0.12 * rnd()); }; save('whistle', 0.95, after([0, (t) => (t < 0.18 ? pea(t, 0.18) : 0)], [0.28, (t) => (t < 0.62 ? pea(t, 0.62) : 0)]), 0.3); }
+save('won', 1.9, after([0, chord([0, 7, 12], 0.05, 0.9)], [0.28, chord([5, 9, 12], 0.05, 0.9)], [0.56, chord([7, 11, 14], 0.05, 0.9)], [0.84, chord([12, 16, 19, 24], 0.05, 1)]), 0.46); save('lost', 1.4, after([0, chord([7, 3], 0.16, 1, 0.35)], [0.42, chord([5, 0], 0.12, 0.9, 0.35)], [0.8, chord([-5], 0.05, 0.6, 0.35)]), 0.38);
