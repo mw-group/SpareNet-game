@@ -1,0 +1,34 @@
+{
+ "sign": {
+  "from": "ofl/playfairdisplaysc/PlayfairDisplaySC-Bold.ttf",
+  "to": "sign.ttf",
+  "extra": "×+−/·・★—，。、？?！："
+ },
+ "sign-ja": {
+  "from": "ofl/shipporiminchob1/ShipporiMinchoB1-ExtraBold.ttf",
+  "to": "sign-ja.ttf",
+  "extra": "×+−/·・★—，。、？?！："
+ },
+ "sign-zh": {
+  "from": "notoserifsc",
+  "to": "sign-zh.ttf",
+  "extra": "×+−/·・★—，。、？?！：",
+  "weight": 900
+ },
+ "body": {
+  "from": "notoserifsc",
+  "to": "body.ttf",
+  "extra": "×+−/·・★—，。、？?！：",
+  "weight": 700
+ },
+ "body-ja": {
+  "from": "ofl/zenoldmincho/ZenOldMincho-Black.ttf",
+  "to": "body-ja.ttf",
+  "extra": "×+−/·・★—，。、？?！："
+ },
+ "body-en": {
+  "from": "ofl/alegreyasans/AlegreyaSans-Bold.ttf",
+  "to": "body-en.ttf",
+  "extra": "×+−/·・★—，。、？?！："
+ }
+}

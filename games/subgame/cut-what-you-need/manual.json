@@ -1,0 +1,128 @@
+{
+ "en": {
+  "goal": "Guard ten fields of reeds that are taller than you. Cut enough for the village roofs, leave enough for next year, and see to it that whatever creeps through the reeds runs away again. Eight roofs, then it may rain.",
+  "steps": [
+   "Watch the tips: where they shake, something walks below. Snakes do not shake them.",
+   "Swing when it is next to you. If it has not noticed you, the stroke counts three times.",
+   "Between the waves hold to cut a round, or wait hidden. The board says who comes next.",
+   "Keep the bar on top between the two numbers: enough cut, enough standing.",
+   "Buy tools in the village. Grind the blade first."
+  ],
+  "controls": [
+   {
+    "input": "Left half of the screen, WASD, arrows, left stick",
+    "does": "Walk"
+   },
+   {
+    "input": "Tap right, click, X, gamepad X",
+    "does": "Swing"
+   },
+   {
+    "input": "Hold the same",
+    "does": "Cut around you"
+   },
+   {
+    "input": "Swipe right, Space, gamepad A",
+    "does": "Jump aside"
+   },
+   {
+    "input": "Sun button, Tab, gamepad Y",
+    "does": "Call the next ones"
+   },
+   {
+    "input": "Esc, gamepad B",
+    "does": "Pause"
+   }
+  ],
+  "tips": [
+   "Crows and thieves: stay in the reeds. Snakes and boars: open ground.",
+   "What you cut in the morning stays open all day.",
+   "A boar is out of breath after its run. Strike then.",
+   "After a lost day you have one heart more, up to three."
+  ]
+ },
+ "ja": {
+  "goal": "背より高い葦原を十枚、見張る。村の屋根のために足りるだけ刈り、来年のために足りるだけ残し、葦の中をしのび寄るものは追いかえす。屋根が八つできたら、雨が降ってもいい。",
+  "steps": [
+   "穂先を見る。ゆれる所の下を、何かが歩いている。へびだけは、ゆらさない。",
+   "すぐそばまで来たら鎌をふる。気づかれていなければ、一振りが三倍きく。",
+   "来ないあいだに、長押しでまわりを刈るか、かくれて待つ。次に来るものは札に書いてある。",
+   "上の帯を、二つの数のあいだにおさめる。足りるだけ刈り、足りるだけ残す。",
+   "村で道具を買う。まずは砥石。"
+  ],
+  "controls": [
+   {
+    "input": "画面の左半分、WASD、矢印キー、左スティック",
+    "does": "歩く"
+   },
+   {
+    "input": "右半分をタップ、クリック、X、パッドの X",
+    "does": "鎌をふる"
+   },
+   {
+    "input": "同じものを長押し",
+    "does": "まわりを刈る"
+   },
+   {
+    "input": "右半分をはらう、スペース、パッドの A",
+    "does": "とびのく"
+   },
+   {
+    "input": "太陽のボタン、Tab、パッドの Y",
+    "does": "次をよぶ"
+   },
+   {
+    "input": "Esc、パッドの B",
+    "does": "ひとやすみ"
+   }
+  ],
+  "tips": [
+   "からすと、どろぼうには、葦の中。へびと、いのししには、ひらけた所。",
+   "朝に刈った所は、一日ひらいたまま。",
+   "いのししは走ったあと息切れする。そこを打つ。",
+   "守れなかった次の日は、心がひとつ多い。三つまで。"
+  ]
+ },
+ "zh": {
+  "goal": "守十块比人还高的苇塘。割够村里盖屋顶的，留够明年长的，把苇子里悄悄过来的东西都赶跑。八间屋顶盖好，就让它下雨。",
+  "steps": [
+   "看苇子尖：哪里在晃，下面就有东西在走。只有蛇不碰尖。",
+   "等它到跟前再挥刀。它还没发现你，这一刀算三刀。",
+   "两拨中间，按住可以割一圈，也可以躲着等。牌子上写着下一拨是谁。",
+   "让上面的横条停在两个数中间：割得够，也留得够。",
+   "回村里买家什。先磨刀。"
+  ],
+  "controls": [
+   {
+    "input": "屏幕左半边、WASD、方向键、左摇杆",
+    "does": "走"
+   },
+   {
+    "input": "点右半边、左键、X、手柄 X",
+    "does": "挥刀"
+   },
+   {
+    "input": "同一个键按住",
+    "does": "割一圈"
+   },
+   {
+    "input": "右半边划一下、空格、手柄 A",
+    "does": "躲开"
+   },
+   {
+    "input": "太阳按钮、Tab、手柄 Y",
+    "does": "叫下一拨"
+   },
+   {
+    "input": "Esc、手柄 B",
+    "does": "坐一会儿"
+   }
+  ],
+  "tips": [
+   "乌鸦和偷苇子的人：躲在苇子里。蛇和野猪：站在割开的地方。",
+   "早上割开的，一整天都开着。",
+   "野猪冲完要喘气，那时候打。",
+   "没守住，第二天多一颗心，最多三颗。"
+  ]
+ }
+}

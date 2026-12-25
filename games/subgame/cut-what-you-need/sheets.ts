@@ -1,0 +1,65 @@
+// Front page, village with its roofs, the board for the day, tool shed, the cut fields, help, and the rain.
+import { C } from './art';
+import { fold, out, type Btn, type Stage } from './kit';
+import { ahead, mapPic, rect, wipe, type Made } from './play';
+import { PLOTS, roofs, type Tool } from './rules';
+import { hear, hum, music } from './sounds';
+import { begin, buy, fresh, load, price, store, type Saved } from './state';
+import { FIELDS, HELP, KEYS, TOOLWORDS } from './words';
+
+const DIM = '#6d5f45', cross = (s: Stage, x: number, y: number, go: () => void): Btn => s.button({ x, y, w: 72, h: 66, icon: 'i-back', kind: 'round', id: 'x', go });
+
+export function title(s: Stage): void {
+  const { ctx } = s, saved = load(ctx), had = saved.done > 0 || saved.day || saved.back > 0; music(ctx, 'title', 0.42); ctx.platform.mayLeave(true); s.pic('village', 0, 0, -40);
+  const band = [0, 1, 2, 3, 0, 2, 1, 3, 1, 0, 2, 3, 0, 1], rows = band.flatMap((n, i) => [{ n, x: -650 + i * 100, y: -196, l: 2, w: 150 }, { n: (n + 2) % 4, x: -600 + i * 100, y: -286, l: 8, w: 180 }]).map((q) => ({ q, a: s.pic('reed-' + q.n, q.x, q.y, q.l, { w: q.w }) })); const me = s.pic('me-s-0', -392, -120, 5, { w: 330 }); me.y = -96; let far = 0;
+  // The tips move, and something passes below them.
+  s.each((dt) => { far = (far + dt * 95) % 2600; for (const { q, a } of rows) { const H = q.w * 0.73, near = Math.abs(q.x - (900 - far)), v = Math.sin(s.now * 1.2 - q.x * 0.006) * 2.2 + (q.l > 5 && near < 90 ? Math.sin(s.now * 20 + q.x) * 8 * (1 - near / 90) : 0), m = (v * Math.PI) / 180; a.angle = v; a.x = q.x - Math.sin(m) * H; a.y = q.y - H + H + (Math.cos(m) - 1) * H; } });
+  s.face('sheet', 262, 178, 700, 300, 20); s.sign(s.say('title'), 262, 216, s.lang === 0 ? 72 : s.lang === 1 ? 84 : 116, { layer: 22, color: C.ink, fit: s.lang === 0 ? undefined : 620 }); rect(s, 262, 116, 420, 5, C.red, 21); s.text(s.say('sub'), 262, 78, 32, { layer: 22, fit: 560 });
+  s.button({ x: 262, y: -24, w: 440, h: 104, label: s.say(had ? 'on' : 'go'), id: 'go', size: 42, go: () => { if (!had) { begin(saved, 0); store(ctx, saved); ctx.goto('field'); } else ctx.goto(saved.day ? 'field' : saved.done >= 10 && !saved.seen.includes('rain') ? 'end' : 'village'); } });
+  s.button({ x: 150, y: -140, w: 214, h: 84, label: s.say('help'), kind: 'quiet', id: 'help', size: 30, go: () => helpSheet(s) }); s.button({ x: 376, y: -140, w: 214, h: 84, label: s.say('maps'), kind: 'quiet', id: 'maps', size: 30, go: () => mapSheet(s, saved) });
+  if (had) s.button({ x: 262, y: -238, w: 300, h: 70, label: s.say('fresh'), kind: 'quiet', id: 'fresh', size: 27, go: () => { const o = s.open({ w: 660, h: 400, back: () => o.close() }); s.text(fold(s.say('sure'), 30, 560), 0, 80, 30, { layer: 44 }); s.button({ x: -145, y: -110, w: 260, h: 88, label: s.say('no'), id: 'no', size: 32, go: () => o.close() }); s.button({ x: 145, y: -110, w: 260, h: 88, label: s.say('yes'), kind: 'quiet', id: 'yes', size: 30, go: () => { store(ctx, fresh()); ctx.goto('title'); } }); s.focus('no'); } });
+  s.focus('go'); ahead(s, ['sky', 'stub-0', 'stub-1', 'me-f-0', 'me-f-1', 'badger-0', 'round', 'sweep', 'arc', 'stick', 'knob']);
+}
+
+export function helpSheet(s: Stage): void {
+  let page = 0; const o = s.open({ w: 1060, h: 600, back: () => o.close() }), made: Made = [], n = HELP.length + 1; s.sign(s.say('help'), 0, 236, 46, { layer: 44, fit: 600 }); cross(s, 460, 236, () => o.close()); const next = s.button({ x: 0, y: -230, w: 260, h: 84, label: `1 / ${n}`, id: 'next', size: 34, go: () => { if (page >= n - 1) { o.close(); return; } page++; hear(s.ctx, 'page'); draw(); } });
+  const draw = (): void => { wipe(made); next.set(`${page + 1} / ${n}`); const h = HELP[page], p = (a: string, x: number, y: number, w: number): void => { made.push(s.pic(a, x, y, 45, { w })); }; if (!h) { made.push(s.text(KEYS[s.lang], 0, 16, 28, { layer: 44, fit: 960 })); return; } made.push(s.text(fold(h[0][s.lang], 30, 500), 220, 20, 30, { layer: 44 })); const X = -280; if (h[1] === 'tips') { p('reed-0', X - 120, 0, 130); p('reed-1', X, 0, 130); p('reed-3', X + 110, 0, 130); p('shade', X, -90, 130); made.push(rect(s, X, 130, 230, 60, C.blue, 44, 8)); p('rustle', X, 130, 110); } if (h[1] === 'bar') { made.push(rect(s, X - 90, 60, 130, 34, C.green, 45), rect(s, X + 35, 60, 120, 34, C.leaf, 45), rect(s, X + 130, 60, 70, 34, C.red, 45)); p('bundle', X + 20, 66, 74); p('house-2', X, -70, 210); } if (h[1] === 'who') { p('crow-0', X - 90, 100, 130); p('thief-2', X + 90, 100, 100); p('snake-2', X - 90, -60, 140); p('boar-0', X + 90, -60, 160); } }; draw(); s.focus('next');
+}
+
+/** The board: who comes today, in which order, and the two numbers. */
+export function today(s: Stage, saved: Saved, n: number, x: number, go: () => void): void {
+  const p = PLOTS[n], P = FIELDS[n], L = s.lang; s.text(s.say('field', n + 1), x, 262, 27, { layer: 44, color: DIM }); s.sign(P[0][L], x, 216, 50, { layer: 44, fit: 460 });
+  p.waves.forEach((w, i) => { const y = 142 - i * 62; rect(s, x, y, 500, 56, i % 2 ? '#efe3c4' : '#f3ead2', 43, 4); s.text(String(i + 1), x - 224, y, 29, { layer: 45, color: C.red }); w.forEach((k, j) => { s.pic(k + '-0', x - 150 + j * 96, y, 45, { w: k === 'thief' ? 48 : k === 'boar' || k === 'snake' ? 84 : 70 }); }); }); const y = 142 - p.waves.length * 62 - 6; s.pic('bundle', x - 210, y - 10, 45, { w: 46 }); s.text(p.need ? s.say('cutN', p.need) : s.say('cutNone'), x - 178, y - 10, 29, { layer: 45, align: 'left', fit: 200 }); s.pic('reed-0', x + 48, y - 6, 45, { w: 40 }); s.text(s.say('keepN', p.keep), x + 78, y - 10, 29, { layer: 45, align: 'left', fit: 180 }); s.text(fold(P[1][L], 26, 480), x, Math.min(y - 82, -134), 26, { layer: 44, fit: 490 }); s.button({ x, y: -244, w: 380, h: 92, label: s.say(s.layers > 1 ? 'goOn' : 'down'), id: 'down', size: 40, go }); if (s.layers > 1) s.focus('down'); void saved;
+}
+
+const SPOTS: [number, number][] = [[-520, 78], [-370, 104], [-216, 84], [-62, 106], [-484, -66], [-318, -44], [-150, -66], [10, -46]];
+function village0(s: Stage, done: number): void { const r = roofs(done); SPOTS.forEach(([x, y], i) => { const v = Math.max(0, Math.min(1, r - i)); s.pic('house-' + (v >= 0.999 ? 3 : v > 0.6 ? 2 : v > 0.15 ? 1 : 0), x, y, 4 + (i > 3 ? 2 : 0), { w: 168 }); }); }
+
+export function village(s: Stage): void {
+  const { ctx } = s, saved = load(ctx), n = Math.min(9, saved.done), L = s.lang, all = saved.done >= 10; music(ctx, 'title', 0.4); ctx.platform.mayLeave(true); s.pic('village', 0, 0, -40); village0(s, saved.done);
+  s.button({ x: -596, y: 316, w: 72, h: 66, icon: 'i-back', kind: 'round', id: 'back', go: () => ctx.goto('title') }); s.scope.back = () => ctx.goto('title'); s.face('band', -330, 316, 380, 62, 20); s.pic('coin', -486, 316, 22, { w: 42 }); const coins = s.text(String(saved.coins), -456, 316, 32, { layer: 22, align: 'left' }); s.text(s.say('roofs', Math.floor(roofs(saved.done) + 1e-6)), -378, 316, 26, { layer: 22, align: 'left', fit: 230 });
+  // Somebody has something to say
+  const line = all ? FIELDS[9][3] : saved.back ? FIELDS[n][2] : FIELDS[n][2]; s.face('say', -260, 212, 690, 92, 20); s.text(fold(line[L], 28, 600), -260, 212, 28, { layer: 22, fit: 640 });
+  s.face('sheet', 360, 0, 540, 664, 20); if (!all) today(s, saved, n, 360, () => { begin(saved, n); store(ctx, saved); ctx.goto('field'); }); else { s.sign(s.say('rainT').split(L === 0 ? ',' : L === 1 ? '。' : '。')[0], 360, 200, 44, { layer: 44, fit: 460 }); s.pic('house-3', 360, 60, 44, { w: 300 }); s.text(fold(s.say('mapsTip'), 29, 440), 360, -96, 29, { layer: 44, fit: 460 }); s.button({ x: 360, y: -244, w: 380, h: 92, label: s.say('rain'), id: 'down', size: 40, go: () => ctx.goto('end') }); }
+  s.button({ x: -428, y: -248, w: 330, h: 96, label: s.say('shop'), icon: 't-whet', kind: 'quiet', id: 'shop', size: 34, go: () => shopSheet(s, saved, () => { coins.setText(String(saved.coins)); }) }); s.button({ x: -82, y: -248, w: 330, h: 96, label: s.say('maps'), icon: 'i-map', kind: 'quiet', id: 'maps', size: 34, go: () => mapSheet(s, saved) }); if (saved.done && !saved.gear.whet && saved.coins >= 20) { s.face('tag', -428, -172, 330, 46, 46); s.text(s.say('shopTip'), -428, -172, 26, { layer: 47, color: C.white, fit: 310 }); } s.focus('down'); ahead(s, ['sky', 'stub-0', 'stub-1', 'me-f-0', 'round', 'sweep', 'arc', 'spot', 'reed-1', 'reed-2', 'reed-3']);
+}
+
+export function shopSheet(s: Stage, saved: Saved, paid: () => void): void {
+  const o = s.open({ w: 1080, h: 640, back: () => o.close() }), made: Made = [], L = s.lang; s.sign(s.say('shop'), -30, 256, 46, { layer: 44, fit: 600 }); cross(s, 474, 254, () => o.close()); s.text(s.say('shopTip'), -30, 204, 27, { layer: 44, color: C.red, fit: 700 });
+  const draw = (at?: string): void => { wipe(made); made.push(s.pic('coin', -470, 254, 45, { w: 46 }), s.text(String(saved.coins), -438, 254, 34, { layer: 45, align: 'left' })); (['whet', 'guard', 'haft', 'narrow'] as Tool[]).forEach((t, i) => { const y = 128 - i * 108, c = price(saved, t), [a, b] = TOOLWORDS[t], max = { whet: 3, guard: 3, haft: 2, narrow: 1 }[t]; made.push(s.face('card', 0, y, 990, 98, 43), s.pic('t-' + t, -420, y, 45, { w: 96 }), s.text(a[L], -350, y + 20, 32, { layer: 45, align: 'left', fit: 400 }), s.text(b[L], -350, y - 20, 25, { layer: 45, align: 'left', color: DIM, fit: 530 })); for (let k = 0; k < max; k++) made.push(rect(s, 214 + k * 26 - (max - 1) * 13, y, 18, 18, k < saved.gear[t] ? C.green : '#d9ccae', 45, 9)); if (c === null) made.push(s.pic('tick', 380, y, 45, { w: 60 }), ); else made.push(s.button({ x: 380, y, w: 196, h: 78, label: String(c), icon: 'coin', kind: c > saved.coins ? 'off' : 'main', id: t, size: 34, layer: 45, go: () => { if (buy(saved, t)) { store(s.ctx, saved); hear(s.ctx, t === 'whet' ? 'whet' : 'buy'); paid(); draw(t); } else { hear(s.ctx, 'nope'); note.setText(s.say('poor', c - saved.coins)); } } })); }); if (at) s.focus(price(saved, at as Tool) === null ? 'x' : at); };
+  const note = s.text('', 0, -272, 27, { layer: 44, color: C.red }); draw('whet');
+}
+
+/** Ten pictures from above, each as it was cut. Tapping one guards that field again. */
+export function mapSheet(s: Stage, saved: Saved): void {
+  const o = s.open({ w: 1200, h: 610, back: () => o.close() }), L = s.lang; s.sign(s.say('maps'), -30, 246, 46, { layer: 44, fit: 600 }); cross(s, 534, 242, () => o.close()); s.text(s.say('mapsTip'), -30, 196, 26, { layer: 44, color: DIM, fit: 800 });
+  FIELDS.forEach((f, i) => { const x = -460 + (i % 5) * 230, y = i < 5 ? 66 : -166, m = saved.maps[i], face = s.face(m ? 'on' : 'card', x, y, 218, 216, 43); if (m) { mapPic(s, m, x, y + 24, 194, 45); s.hot({ x, y, w: 218, h: 216, id: 'm' + i, press: (on) => { face.scaleX = face.scaleY = on ? 0.97 : 1; }, go: () => { begin(saved, i); store(s.ctx, saved); s.ctx.goto('field'); } }); } else { const a = s.pic('reed-' + (i % 4), x, y + 24, 45, { w: 74 }); a.alpha = 0.25; } s.text(`${i + 1} ${f[0][L]}`, x, y - 72, 25, { layer: 45, fit: 200, color: m ? C.ink : '#9b8c6c' }); }); s.focus('x');
+}
+
+/** The rain comes, and not a drop gets through. */
+export function end(s: Stage): void {
+  const { ctx } = s, saved = load(ctx); music(ctx, 'none'); ctx.platform.mayLeave(true); const sky = s.pic('village', 0, 0, -40); void sky; village0(s, 10); const grey = rect(s, 0, 0, 1500, 900, '#24345e', 14); grey.alpha = 0; let vol: (() => void) | null = null; const drops = Array.from({ length: 46 }, (_, i) => { const a = s.pic('drop', -640 + ((i * 211) % 1280), 400, 16); a.alpha = 0; return { a, v: 620 + ((i * 97) % 260), y: 360 - ((i * 173) % 720) }; }); let rain = 0, inside = false; vol = hum(ctx, 'rain', 0.32);
+  s.each((dt) => { rain = Math.min(1, rain + dt / 3); if (!inside) grey.alpha = rain * 0.42; for (const q of drops) { q.y -= q.v * dt; if (q.y < -380) q.y = 390; q.a.y = q.y; q.a.alpha = inside ? (Math.abs(q.a.x) < 372 && q.y > -158 && q.y < 246 ? 0.5 : 0) : rain * 0.8; } }); s.face('tag', 0, 250, 460, 76, 20); s.sign(s.say('end'), 0, 250, 42, { layer: 22, color: C.white, fit: 420 });
+  const go = s.button({ x: 0, y: -262, w: 380, h: 96, label: s.say('sit'), id: 'sit', size: 38, go: () => { go.remove(); inside = true; for (const a of [...s.scope.made]) if (!drops.some((q) => q.a === a) && a.alive) a.kill(); s.pic('inside', 0, 0, -20); s.pic('me-sit', 20, -150, 6, { w: 230 }); hear(ctx, 'fire'); if (!saved.seen.includes('rain')) { saved.seen.push('rain'); ctx.platform.rank.submit(saved.maps.reduce((a, m) => a + [...m].filter((c) => c === '1').length, 0)); } saved.ended = true; store(ctx, saved);
+    void s.wait(3.2).then(() => { const t = s.sign(s.say('drop'), 0, 240, 62, { layer: 22, color: C.leaf, fit: 900 }); void s.run(1.2, (k) => { t.alpha = k; }, out); return s.wait(3); }).then(() => { s.text(s.say('rainT'), 0, -262, 28, { layer: 22, color: C.white, fit: 760 }); s.button({ x: 470, y: -310, w: 280, h: 76, label: s.say('toVillage'), kind: 'quiet', id: 'home', size: 28, go: () => { vol?.(); ctx.goto('village'); } }); s.focus('home'); }); } }); s.focus('sit');
+}
