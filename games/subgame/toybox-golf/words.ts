@@ -66,6 +66,7 @@ export const WORDS: Record<string, Line> = {
   online: ['Online, all at once', 'オンラインで、いっせいに', '联机，大家同时打'],
   players: ['Players', '人数', '人数'],
   length: ['Holes', 'ホール数', '洞数'],
+  onlyOpen: ['Only holes you have opened alone come up', '出るのは、一人で開いたホールだけ', '只会抽到你单人已经打开的球洞'],
   begin: ['Start', 'はじめる', '开始'],
   create: ['Open a room', '部屋を作る', '开一个房间'],
   enterCode: ['Enter a code', 'コードを入れる', '输入房间号'],

@@ -1,16 +1,39 @@
 // Toybox Golf, pieces shared by the scenes: the room, panels, help, the saved progress.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import { HOLES } from './holes';
 import * as FX from './effects';
 import { CREAM, Group, H, INK, L, RED, Stage, W } from './kit';
 import { honey, look, puddle, tape, towel, type Part } from './look';
+import type { Hole } from './rules';
 
-/** `best` holds points, `stars` stars, both by hole. */
-export interface Progress { open: number; best: number[]; stars: number[]; seen: boolean }
-export const progress = (ctx: Ctx): Progress => ctx.save.get<Progress>('progress', { open: 1, best: [], stars: [], seen: false });
-export const total = (p: Progress): number => p.best.reduce((sum, v) => sum + (v || 0), 0);
-export const nextHole = (p: Progress): number => Math.min(p.open, HOLES.length);
+/** What this game remembers by itself: the stars by hole. The holes, how far they are open and the best scores are the platform's. */
+export interface Progress { stars: number[]; seen: boolean }
+export const progress = (ctx: Ctx): Progress => {
+  const p = ctx.save.get<Partial<Progress>>('progress', {});
+  return { stars: (p.stars ?? []).slice(), seen: !!p.seen };
+};
+export const holeCount = (ctx: Ctx): number => ctx.content.count('holes');
+/** The furthest hole that is open, counted from 1. */
+export const nextHole = (ctx: Ctx): number => ctx.content.reached('holes') + 1;
+export const total = (ctx: Ctx): number => {
+  let sum = 0;
+  for (let i = 0; i < holeCount(ctx); i++) sum += ctx.content.best('holes', i);
+  return sum;
+};
+/** Hole `n`, counted from 1. */
+export const holeOf = (ctx: Ctx, n: number): Promise<Hole> => ctx.content.get<Hole>('holes', n - 1);
+
+let opening = false;
+/** Fetches hole `n` and begins it. */
+export async function openHole(ctx: Ctx, n: number): Promise<void> {
+  if (opening) return;
+  opening = true;
+  try {
+    const board = await holeOf(ctx, n);
+    ctx.platform.event('level_start', { level: n });
+    ctx.goto('play', { hole: n, board: board });
+  } finally { opening = false; }
+}
 
 let musicOn = false;
 export function startMusic(ctx: Ctx): void {

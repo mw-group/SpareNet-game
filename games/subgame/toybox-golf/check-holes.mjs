@@ -1,7 +1,7 @@
 // Proves that every hole can be finished under par with shots a player has, that a near miss of the
 // last shot still goes in, and that a hole about a toy really takes more strokes without the toy.
 // node games/subgame/toybox-golf/check-holes.mjs [--ways]
-import { HOLES } from './holes.ts';
+import HOLES from './content/holes.ts';
 import { play, startOf } from './rules.ts';
 import { solve } from './solve.mjs';
 

@@ -1,7 +1,7 @@
 // Toybox Golf: miniature golf in a box of building blocks. The ball carries what it rolls through.
 //
 // rules.ts   how the ball rolls, in fixed steps, without any drawing
-// holes.ts   the 18 holes; check-holes.mjs proves each of them with solve.mjs
+// content/   the 18 holes, kept by the platform; check-holes.mjs proves each of them with solve.mjs
 // words.ts   every word in English, Japanese and Chinese
 // look.ts    every picture with its size on screen
 // effects.ts particles for every event
@@ -15,18 +15,12 @@
 
 import { defineGame, type Ctx } from '../../../engine/api/core';
 import { codeScene, friendsScene, invitation, roomScene } from './friends';
-import { HOLES } from './holes';
 import { BLUE, CREAM, easeBack, GREEN, GREY, Group, H, INK, L, PLUM, RED, Stage, W } from './kit';
 import { NAV } from './keys';
 import { brick, honey, IMAGES, look, puddle, tape } from './look';
-import { dust, nextHole, progress, room, showHelp, startMusic, total } from './pieces';
+import { dust, holeCount, nextHole, openHole, progress, room, showHelp, startMusic, total } from './pieces';
 import { playScene } from './play';
 import { hear, MUSIC, SOUNDS } from './sounds';
-
-const start = (ctx: Ctx, hole: number): void => {
-  ctx.platform.event('level_start', { level: hole });
-  ctx.goto('play', { hole: hole });
-};
 
 function titleScene(ctx: Ctx): void {
   const code = invitation(ctx);
@@ -36,7 +30,6 @@ function titleScene(ctx: Ctx): void {
   startMusic(ctx);
   s.pic('bg-title', 0, 0, L.back);
   dust(s);
-  const saved = progress(ctx);
   // An open box with a little course, and a ball that goes round and picks everything up.
   new Group(ctx, brick(620, 60, 2), 0, 292, L.wall);
   new Group(ctx, brick(620, 60, 0), 0, -88, L.wall);
@@ -61,14 +54,14 @@ function titleScene(ctx: Ctx): void {
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   s.caption(0, 400, s.say('subtitle'), 29, L.hud);
 
-  const hole = nextHole(saved);
-  s.button(0, -214, 460, 110, s.say('play', hole), RED, L.hud, 'start', () => start(ctx, hole));
+  const hole = nextHole(ctx);
+  s.button(0, -214, 460, 110, s.say('play', hole), RED, L.hud, 'start', () => void openHole(ctx, hole));
   s.button(0, -340, 460, 92, s.say('friends'), BLUE, L.hud, 'friends', () => ctx.goto('friends'));
   s.pic('pals', -190, -330, L.hud + 1);
   s.button(0, -452, 460, 80, s.say('holes'), GREEN, L.hud, 'holes', () => ctx.goto('holes'));
   s.button(-119, -550, 222, 80, s.say('help'), PLUM, L.hud, 'help', () => showHelp(s, () => undefined));
   s.button(119, -550, 222, 80, s.say('ranking'), PLUM, L.hud, 'ranking', () => ctx.platform.rank.show());
-  s.text(0, -622, s.say('total', total(saved)), 29, CREAM, L.hud);
+  s.text(0, -622, s.say('total', total(ctx)), 29, CREAM, L.hud);
 }
 
 function holesScene(ctx: Ctx): void {
@@ -77,29 +70,30 @@ function holesScene(ctx: Ctx): void {
   startMusic(ctx);
   room(s);
   const saved = progress(ctx);
-  s.keys.first = 'hole-' + nextHole(saved);
+  s.keys.first = 'hole-' + nextHole(ctx);
   s.skin('banner', 0, 622, 520, 104, L.hud - 2);
   s.sign(0, 628, s.say('holes'), 44, CREAM, L.hud);
-  HOLES.forEach((h, i) => {
+  for (let i = 0; i < holeCount(ctx); i++) {
+    const par = ctx.content.info<{ par: number }>('holes', i)?.par ?? 0;
     const x = -220 + (i % 3) * 220, y = 470 - Math.floor(i / 3) * 166;
-    const open = i < saved.open;
+    const open = ctx.content.open('holes', i);
     const face = s.skin('tile', x, y, 204, 142, L.hud + 1);
     if (!open) face.alpha = 0.45;
     s.sign(x - 46, y + 18, String(i + 1), 50, INK, L.hud + 2).alpha = open ? 1 : 0.5;
-    s.text(x + 42, y + 14, s.say('par', h.par), s.lang === 'zh' ? 22 : 26, GREY, L.hud + 2).alpha = open ? 1 : 0.6;
+    s.text(x + 42, y + 14, s.say('par', par), s.lang === 'zh' ? 22 : 26, GREY, L.hud + 2).alpha = open ? 1 : 0.6;
     if (open) for (let k = 0; k < 3; k++) {
-      const g = new Group(ctx, look(k < (saved.stars[i] || 0) ? 'star' : 'nostar'), x + (k - 1) * 40, y - 34, L.hud + 2);
+      const g = new Group(ctx, look(ctx.content.won('holes', i) && k < (saved.stars[i] || 0) ? 'star' : 'nostar'), x + (k - 1) * 40, y - 34, L.hud + 2);
       g.scale = 0.66;
       g.refresh();
     }
     ctx.world.spawn({ x: x, y: y, tags: ['button', 'hole-' + (i + 1)] });
     const go = (): void => {
       hear(ctx, open ? 'tap' : 'nope');
-      if (open) start(ctx, i + 1);
+      if (open) void openHole(ctx, i + 1);
     };
     face.onTap(go);
     if (open) s.keys.add(face, 'hole-' + (i + 1), 204, 142, go);
-  });
+  }
   s.button(0, -560, 340, 88, s.say('toTitle'), PLUM, L.hud, 'title', () => ctx.goto('title'));
 }
 

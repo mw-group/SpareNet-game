@@ -1,14 +1,13 @@
 // Toybox Golf, one hole: pulling the ball back, watching it roll, and what comes after.
 
 import type { Ctx } from '../../../engine/api/core';
-import { HOLES } from './holes';
 import * as FX from './effects';
 import { BLUE, clamp, CREAM, easeBack, easeIn, GOLD, GREEN, GREY, Group, INK, L, mix, PLUM, RED, Stage } from './kit';
 import { belt, brick, COATS, door, drum, honey, look, pit, puddle, tape, towel, train, type Part } from './look';
 import { Ghosts, listen, mateName, Sheet, tags } from './friends';
 import { party as current, tidy } from './party';
-import { Panel, progress, room, showHelp, startMusic, total } from './pieces';
-import { after, BOX, pointsOf, POWERS, shoot, SPARE, starsOf, startOf, step, STEP, trainAt, TURNS, type Box, type Coat, type Roll } from './rules';
+import { holeCount, openHole, Panel, progress, room, showHelp, startMusic } from './pieces';
+import { after, BOX, pointsOf, POWERS, shoot, SPARE, starsOf, startOf, step, STEP, trainAt, TURNS, type Box, type Coat, type Hole, type Roll } from './rules';
 import { hear } from './sounds';
 
 const HUD_Y = 622;
@@ -25,7 +24,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   // With friends the round says which hole it is; without, the one that was chosen.
   const party = (data as { friends?: boolean }).friends ? current() : null, online = !!party?.room, built = party?.k ?? 0;
   const index = party?.hole ?? (data as { hole: number }).hole;
-  const hole = HOLES[index - 1];
+  const hole = party ? party.board : (data as { board: Hole }).board;
   const saved = progress(ctx);
   const sound = (name: string, volume = 1, rate = 1): void => hear(ctx, name, { volume: volume, rate: rate });
   let state = party ? party.man.state : startOf(hole);
@@ -300,7 +299,7 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   });
 
   // ── panels ──
-  const go = (n: number): void => { ctx.platform.event('level_start', { level: n }); ctx.goto('play', { hole: n }); };
+  const go = (n: number): void => { void openHole(ctx, n); };
   let menu: Panel | null = null;
   const pause = (): void => {
     if (party) { if (!sheet && !menu) friendsMenu(); return; }
@@ -377,19 +376,20 @@ export function playScene(ctx: Ctx, data?: unknown): void {
   }
 
   const won = async (): Promise<void> => {
-    const stars = starsOf(hole, strokes), points = pointsOf(hole, strokes);
-    const old = saved.best[index - 1] || 0;
-    saved.best[index - 1] = Math.max(old, points);
-    saved.stars[index - 1] = Math.max(saved.stars[index - 1] || 0, stars);
-    saved.open = Math.max(saved.open, Math.min(HOLES.length, index + 1));
-    for (let i = 0; i < saved.open; i++) { saved.best[i] = saved.best[i] || 0; saved.stars[i] = saved.stars[i] || 0; }
-    ctx.save.set('progress', saved);
-    ctx.platform.rank.submit(total(saved));
-    ctx.platform.event('level_end', { level: index, won: true, score: points, stars: stars, strokes: strokes });
     covered = true;
+    const stars = starsOf(hole, strokes), points = pointsOf(hole, strokes);
+    const old = ctx.content.best('holes', index - 1);
+    const verdict = await ctx.content.result('holes', index - 1, { won: true, score: points });
+    if (verdict.ok) {
+      for (let i = 0; i < index; i++) saved.stars[i] = saved.stars[i] || 0;
+      saved.stars[index - 1] = Math.max(saved.stars[index - 1], stars);
+      ctx.save.set('progress', saved);
+    }
+    ctx.platform.event('level_end', { level: index, won: true, score: points, stars: stars, strokes: strokes });
     await s.run(0.7, () => undefined);
     sound('win');
-    const last = index === HOLES.length;
+    // A result the platform did not take opens nothing.
+    const last = index === holeCount(ctx), goesOn = !last && ctx.content.open('holes', index);
     const p = new Panel(s, 680, s.say(word(strokes)));
     for (let i = 0; i < 3; i++) {
       const x = (i - 1) * 140, y = 200 + (i === 1 ? 24 : 0);
@@ -402,9 +402,9 @@ export function playScene(ctx: Ctx, data?: unknown): void {
       });
     }
     p.text(0, 96, `${s.say('strokes', strokes)}  /  ${s.say('par', hole.par)}`, 30, GREY);
-    p.sign(0, 42, last ? s.say('all') : s.say('score', points) + (points > old && old ? '   ' + s.say('record') : ''), last ? 32 : 38);
-    p.button(0, -64, 440, 100, last ? s.say('toHoles') : s.say('next'), RED, 'next', () => {
-      void ctx.platform.ads.break().then(() => { if (last) ctx.goto('holes'); else go(index + 1); });
+    p.sign(0, 42, last ? s.say('all') : s.say('score', points) + (verdict.ok && points > old && old ? '   ' + s.say('record') : ''), last ? 32 : 38);
+    p.button(0, -64, 440, 100, s.say(goesOn ? 'next' : 'toHoles'), RED, 'next', () => {
+      void ctx.platform.ads.break().then(() => { if (goesOn) go(index + 1); else ctx.goto('holes'); });
     });
     p.button(-112, -196, 212, 80, s.say('again'), GREEN, 'again', () => go(index));
     p.button(112, -196, 212, 80, s.say(last ? 'toTitle' : 'toHoles'), GREEN, 'holes', () => ctx.goto(last ? 'title' : 'holes'));
@@ -416,7 +416,10 @@ export function playScene(ctx: Ctx, data?: unknown): void {
     sound('lose');
     const offered = !helped && ctx.platform.ads.rewardReady;
     const p = new Panel(s, offered ? 580 : 440, s.say('lost'));
-    const give = (): void => ctx.platform.event('level_end', { level: index, won: false, score: 0, strokes: strokes });
+    const give = async (): Promise<void> => {
+      ctx.platform.event('level_end', { level: index, won: false, score: 0, strokes: strokes });
+      await ctx.content.result('holes', index - 1, { won: false });
+    };
     if (offered) {
       p.button(0, 130, 540, 96, s.say('more', EXTRA), GOLD, 'more', () => {
         void ctx.platform.ads.reward().then((seen) => {
@@ -431,8 +434,8 @@ export function playScene(ctx: Ctx, data?: unknown): void {
         });
       });
     }
-    p.button(0, offered ? 0 : 70, 420, 92, s.say('again'), RED, 'again', () => { give(); void ctx.platform.ads.break().then(() => go(index)); });
-    p.button(0, offered ? -120 : -60, 420, 80, s.say('toHoles'), GREEN, 'holes', () => { give(); ctx.goto('holes'); });
+    p.button(0, offered ? 0 : 70, 420, 92, s.say('again'), RED, 'again', () => { void give().then(() => ctx.platform.ads.break()).then(() => go(index)); });
+    p.button(0, offered ? -120 : -60, 420, 80, s.say('toHoles'), GREEN, 'holes', () => { void give().then(() => ctx.goto('holes')); });
   };
 
   if ((index === 1 || party) && !saved.seen) {

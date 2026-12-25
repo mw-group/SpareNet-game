@@ -1,9 +1,9 @@
 // Toybox Golf, the 18 holes. Each one has its own idea, named in the line above it.
 // The box reaches from -320 to 320 and from -430 to 490. check-holes.mjs proves every par.
+// The platform keeps them (docs/内容迁移说明.md); they are not in the game's files.
+import type { Hole } from '../rules';
 
-import type { Hole } from './rules';
-
-export const HOLES: Hole[] = [
+const holes: Hole[] = [
   // Straight on.
   { ball: [0, -260], cup: [0, 200], par: 2, walls: [[-190, -30, 180, 60], [190, -30, 180, 60], [-120, 330, 60, 60], [120, 330, 60, 60]] },
   // Off the cushion: the direct way is shut.
@@ -41,3 +41,10 @@ export const HOLES: Hole[] = [
   // Everything in one box.
   { ball: [-250, -370], cup: [250, 430], par: 5, walls: [[-120, -200, 46, 360], [60, -60, 46, 360], [-60, 220, 480, 46]], water: [[-240, 60, 130, 90]], tape: [[-20, -340, 110, 90]], honey: [[250, 100, 110, 80]], drums: [[190, -330, 44]], belts: [[250, -130, 200, 110, 90]], trains: [{ box: [-160, 340, 130, 46], dx: 280, dy: 0, time: 3.2 }] },
 ];
+
+export default holes;
+/** What the list of holes shows. */
+export const index = holes.map((h) => ({ par: h.par }));
+// The most a hole can give: in with one stroke (pointsOf in rules.ts). A hole in one takes about two seconds.
+export const limits = holes.map((h) => ({ score: 600 + (h.par - 1) * 100, seconds: 1, rank: 'sum' }));
+export const batch = 3;

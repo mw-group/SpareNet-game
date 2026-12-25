@@ -3,9 +3,8 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import { net, type NetError, type Room } from '../../../engine/api/net';
 import { BLUE, CREAM, GOLD, GREEN, GREY, Group, INK, L, mix, PLUM, RED, Stage } from './kit';
-import { HOLES } from './holes';
 import { look } from './look';
-import { Panel, room as carpet, startMusic } from './pieces';
+import { holeCount, holeOf, nextHole, Panel, room as carpet, startMusic } from './pieces';
 import { joinRound, Party, party, pickHoles, setParty, type Mate, type Start, type Stroke } from './party';
 import { shoot, step, STEP, type Coat, type Hole, type Roll } from './rules';
 import { hear } from './sounds';
@@ -19,7 +18,6 @@ const called = (s: Stage, name: string): string => { const n = /^Player (\d)$/.e
 export const mateName = (s: Stage, p: Party, m: Mate): string => (p.room && m.seat === p.room.me.seat ? s.say('you') : called(s, m.name));
 const short = (text: string, most: number): string => (text.length > most ? text.slice(0, most - 1) + '…' : text);
 const wide = (text: string): number => { let w = 0; for (const c of text) w += c < '\u2000' ? 0.55 : 1.02; return w; };
-const parOf = (hole: number): number => HOLES[hole - 1].par;
 const peg = (p: Party, m: Mate): string => PEGS[p.mates.indexOf(m) % 4];
 
 // ───────── On the board ─────────
@@ -124,14 +122,14 @@ export class Sheet {
       q.add(s.skin(lead ? 'tile' : 'chip', 0, yy, w - 44, 68, L.panel + 1));
       const pin = q.art(look(peg(p, m)), -w / 2 + 54, yy + 2, 0.8); pin.layer = L.panel + 2;
       const name = short(mateName(s, p, m), s.lang === 'en' ? 11 : 8), a = q.text(-w / 2 + 146, yy, name, Math.min(26, 136 / wide(name)), m.gone ? GREY : INK); a.layer = L.panel + 2;
-      p.holes.forEach((_, k) => { const v = m.cards[k], par = v === undefined ? 0 : v - parOf(p.holes[k]); q.sign(x(k), yy + 1, v === undefined ? (k <= p.k ? '–' : '·') : String(v), small, v === undefined ? '#a9b2c6' : par < 0 ? '#1f8a55' : par > 0 ? '#c8462f' : INK, L.panel + 2); });
+      p.holes.forEach((_, k) => { const v = m.cards[k], par = v === undefined ? 0 : v - p.boards[k].par; q.sign(x(k), yy + 1, v === undefined ? (k <= p.k ? '–' : '·') : String(v), small, v === undefined ? '#a9b2c6' : par < 0 ? '#1f8a55' : par > 0 ? '#c8462f' : INK, L.panel + 2); });
       q.sign(w / 2 - 70, yy + 1, m.gone ? '–' : String(total), 34, lead ? '#b9780a' : INK, L.panel + 2);
       if (lead) s.fx.burst('confetti', 0, yy + 60, { layer: L.panel + 3 });
     });
     y -= 58 + n * 74 - 16;
     q.text(-w / 2 + 146, y, s.say('parRow'), 24, GREY);
-    p.holes.forEach((h, i) => q.text(x(i), y, String(parOf(h)), small * 0.86, GREY));
-    q.text(w / 2 - 70, y, String(p.holes.slice(0, p.k + 1).reduce((a, h) => a + parOf(h), 0)), 25, GREY);
+    p.boards.forEach((b, i) => q.text(x(i), y, String(b.par), small * 0.86, GREY));
+    q.text(w / 2 - 70, y, String(p.boards.slice(0, p.k + 1).reduce((a, b) => a + b.par, 0)), 25, GREY);
     const foot = -top + 76;
     if (!last) {
       if (!p.room || p.room.me.host) q.button(0, foot, 420, 96, s.say('next'), RED, 'next', () => p.next());
@@ -144,7 +142,7 @@ export class Sheet {
       q.button(-150, foot, 320, 92, s.say('toRoom'), RED, 'room', () => s.ctx.goto('room'));
       q.button(170, foot, 260, 80, s.say('leave'), GREEN, 'leave', () => { p.room!.leave(); setParty(null); s.ctx.goto('title'); });
     } else {
-      q.button(-150, foot, 320, 92, s.say('rematch'), RED, 'again', () => { begin(s.ctx, p.mates.length, p.holes.length); });
+      q.button(-150, foot, 320, 92, s.say('rematch'), RED, 'again', () => { void begin(s.ctx, p.mates.length, p.holes.length); });
       q.button(170, foot, 260, 80, s.say('toTitle'), GREEN, 'title', () => { setParty(null); s.ctx.goto('title'); });
     }
     if (last) { s.ctx.platform.event('level_end', { mode: p.room ? 'online' : 'one device', players: n, holes: cols }); ended = p.seed; }
@@ -153,10 +151,20 @@ export class Sheet {
 /** The round with this seed has been seen to its end here. */
 let ended = -1;
 
+let drawing = false;
+/** The holes of a new round, out of those this player has opened. */
+async function round(ctx: Ctx, count: number): Promise<Start> {
+  const holes = pickHoles(count, nextHole(ctx), () => ctx.random.range(0, 1));
+  return { holes: holes, boards: await Promise.all(holes.map((n) => holeOf(ctx, n))) };
+}
+/** The lengths to choose from: no longer than there are open holes. */
+const lengths = (ctx: Ctx): number[] => { const open = nextHole(ctx), l = [3, 6, 9].filter((n) => n <= open); return l.length ? l : [open]; };
+/** The one of them that is nearest to `n`. */
+const fitting = (ctx: Ctx, n: number): number => lengths(ctx).filter((v, i) => v <= n || !i).pop()!;
 /** One device: a new round. */
-function begin(ctx: Ctx, players: number, holes: number): void {
-  const names = Array.from({ length: players }, (_, i) => ({ seat: i, name: `Player ${i + 1}` }));
-  setParty(new Party(pickHoles(holes, () => ctx.random.range(0, 1)), names, null));
+async function begin(ctx: Ctx, players: number, holes: number): Promise<void> {
+  const start = await round(ctx, holes), names = Array.from({ length: players }, (_, i) => ({ seat: i, name: `Player ${i + 1}` }));
+  setParty(new Party(start, names, null));
   ctx.platform.event('level_start', { mode: 'one device', players: players, holes: holes });
   ctx.goto('play', { friends: true });
 }
@@ -190,13 +198,14 @@ export function friendsScene(ctx: Ctx): void {
   s.pic('one-device', -232, 438, L.hud + 1, 1.05); s.pic('online', -232, -190, L.hud + 1, 1.05);
   for (const [key, y] of [['oneDevice', 438], ['online', -190]] as const) { const t = s.say(key); s.text(72, y, t, fit(t, 32, 400), INK, L.hud + 1); }
   s.text(-200, 316, s.say('players'), 27, INK, L.hud + 1); s.text(-200, 218, s.say('length'), 27, INK, L.hud + 1);
+  if (nextHole(ctx) < holeCount(ctx)) { const t = s.say('onlyOpen'); s.text(0, -26, t, fit(t, 24, 580), GREY, L.hud + 1); }
   const draw = (): void => {
     page.clear();
     const set = (more: Partial<Kept>): void => { Object.assign(pick, more); ctx.save.set('friends', pick); draw(); };
     page.keys(104, 316, [2, 3, 4], pick.players, 'players', (v) => set({ players: v }));
-    page.keys(104, 218, [3, 6, 9], pick.holes, 'holes', (v) => set({ holes: v }));
+    page.keys(104, 218, lengths(ctx), fitting(ctx, pick.holes), 'holes', (v) => set({ holes: v }));
     for (let i = 0; i < pick.players; i++) page.art(PEGS[i], (i - (pick.players - 1) / 2) * 64, 128, 0.95);
-    page.button(0, 28, 420, 100, s.say('begin'), RED, 'start', () => begin(ctx, pick.players, pick.holes));
+    page.button(0, 46, 420, 94, s.say('begin'), RED, 'start', () => { if (drawing) return; drawing = true; void begin(ctx, pick.players, fitting(ctx, pick.holes)).finally(() => { drawing = false; }); });
     page.button(0, -308, 420, 94, s.say('create'), RED, 'create', () => ctx.goto('room', { open: true }));
     page.button(0, -416, 420, 80, s.say('enterCode'), PLUM, 'code', () => ctx.goto('code'));
     page.button(0, -576, 340, 84, s.say('toTitle'), PLUM, 'title', () => ctx.goto('title'));
@@ -232,7 +241,7 @@ export function roomScene(ctx: Ctx, data?: unknown): void {
   s.keys.free = true; startMusic(ctx); carpet(s);
   if (n.room) { inside(s, n.room); return; }
   const wait = s.sign(0, 60, s.say('connect'), 44, CREAM, L.hud);
-  holes = kept(ctx).holes;
+  holes = fitting(ctx, kept(ctx).holes);
   void (want.code ? n.join(want.code) : n.create({ max: 4 })).then((room) => { wait.kill(); inside(s, room); }, (e: NetError) => ctx.goto('code', { word: REASON[e.reason] ?? 'offline' }));
 }
 
@@ -257,10 +266,13 @@ function inside(s: Stage, room: Room): void {
       if (p) { const w = p.here ? s.say(p.ready ? 'isReady' : 'notReady') : '…'; page.add(s.text(205, y, w, fit(w, 27, 170), p.ready ? '#1f8a55' : GREY, L.hud + 2)); }
     }
     page.add(s.text(-200, -146, s.say('length'), 28, INK, L.hud + 2));
-    if (host) page.keys(104, -146, [3, 6, 9], holes, 'holes', (v) => { holes = v; ctx.save.set('friends', { ...kept(ctx), holes: v }); tell(); draw(); });
+    if (host) {
+      page.keys(104, -146, lengths(ctx), holes, 'holes', (v) => { holes = v; ctx.save.set('friends', { ...kept(ctx), holes: v }); tell(); draw(); });
+      if (nextHole(ctx) < holeCount(ctx)) { const w = s.say('onlyOpen'); page.add(s.text(0, -214, w, fit(w, 25, 600), GREY, L.hud + 2)); }
+    }
     else { page.add(s.sign(0, -146, String(holes), 42, INK, L.hud + 2)); const w = s.say('hostPicks'); page.add(s.text(0, -214, w, fit(w, 25, 600), GREY, L.hud + 2)); }
     if (host) {
-      if (all) page.button(0, -344, 440, 108, s.say('begin'), RED, 'start', () => { if (room.me.host) room.start({ holes: pickHoles(holes, () => ctx.random.range(0, 1)) } satisfies Start); });
+      if (all) page.button(0, -344, 440, 108, s.say('begin'), RED, 'start', () => { if (!drawing && room.me.host) { drawing = true; void round(ctx, holes).then((d) => { if (room.me.host && room.phase === 'lobby') room.start(d); }).finally(() => { drawing = false; }); } });
       else { const w = s.say(others.length ? 'notAll' : 'waiting'); page.add(s.text(0, -344, w, fit(w, 31, 600), INK, L.hud + 2)); }
     } else page.button(0, -344, 440, 108, s.say(room.me.ready ? 'unready' : 'ready'), room.me.ready ? PLUM : RED, 'ready', () => room.ready(!room.me.ready));
     page.button(0, -560, 340, 84, s.say('leave'), PLUM, 'leave', () => { room.leave(); setParty(null); ctx.goto('title'); });
@@ -269,7 +281,7 @@ function inside(s: Stage, room: Room): void {
   s.each((dt) => { calm = ctx.input.pointer.down ? 0 : calm + dt; if (again && calm > 0.3) draw(); });
   room.on('holes', (d, p) => { if (p.me || !p.host) return; holes = d as number; again = true; });
   room.onPeers(() => { if (room.peers.length !== count) { if (room.peers.length > count) hear(ctx, 'star', { volume: 0.6 }); count = room.peers.length; tell(); } again = true; });
-  room.onHost(() => { again = true; });
+  room.onHost(() => { if (room.me.host) { holes = fitting(ctx, holes); tell(); } again = true; });
   room.onLine((state) => { if (state === 'lost') ctx.goto('code', { word: 'offline' }); });
   room.onStart(() => play(ctx));
   if (room.round) {

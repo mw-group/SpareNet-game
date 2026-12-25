@@ -6,13 +6,12 @@
 
 import type { Ctx } from '../../../engine/api/core';
 import { net, type Peer, type Room } from '../../../engine/api/net';
-import { HOLES } from './holes';
-import { play, SPARE, startOf, type Roll, type State } from './rules';
+import { play, SPARE, startOf, type Hole, type Roll, type State } from './rules';
 
 export interface Mate { seat: number; name: string; strokes: number; state: State; /** Strokes for every hole played so far. */ cards: number[]; gone: boolean }
 export interface Stroke { state: State; turn: number; power: number }
-/** What the host sends to begin. */
-export interface Start { holes: number[] }
+/** What the host sends to begin: which holes, and the holes themselves. Only the host fetches them from the platform. */
+export interface Start { holes: number[]; boards: Hole[] }
 
 type Row = [x: number, y: number, coat: State['coat'], clock: number, open: number];
 const cut = (v: number): number => Math.round(v * 1000) / 1000;
@@ -26,10 +25,10 @@ export const LAST = 45_000, LONGEST = 165_000;
 /** The host goes on by itself after this time at the score sheet. */
 const READ = 12_000;
 
-/** Holes for a round: picked by the seed, from easy to hard. */
-export function pickHoles(count: number, luck: () => number): number[] {
-  const all = HOLES.map((_, i) => i + 1), out: number[] = [];
-  while (out.length < count) out.push(all.splice(Math.floor(luck() * all.length), 1)[0]);
+/** Holes for a round, from easy to hard, out of the first `open` ones. */
+export function pickHoles(count: number, open: number, luck: () => number): number[] {
+  const all = Array.from({ length: open }, (_, i) => i + 1), out: number[] = [];
+  while (out.length < Math.min(count, open)) out.push(all.splice(Math.floor(luck() * all.length), 1)[0]);
   return out.sort((a, b) => a - b);
 }
 
@@ -37,6 +36,7 @@ export class Party {
   readonly mates: Mate[];
   readonly room: Room | null;
   readonly holes: number[];
+  readonly boards: Hole[];
   readonly seed: number;
   /** Which of the holes is played now. */
   k = 0;
@@ -56,15 +56,16 @@ export class Party {
   private replay = true;
   private open: Stroke | null = null;
 
-  constructor(holes: number[], names: { seat: number; name: string }[], room: Room | null) {
-    this.holes = holes; this.room = room; this.seed = room?.round?.seed ?? 0;
-    this.mates = names.map((n) => ({ ...n, strokes: 0, state: startOf(HOLES[holes[0] - 1]), cards: [], gone: false }));
+  constructor({ holes, boards }: Start, names: { seat: number; name: string }[], room: Room | null) {
+    this.holes = holes; this.boards = boards; this.room = room; this.seed = room?.round?.seed ?? 0;
+    this.mates = names.map((n) => ({ ...n, strokes: 0, state: startOf(boards[0]), cards: [], gone: false }));
     if (room) { this.turn = Math.max(0, this.mates.findIndex((m) => m.seat === room.me.seat)); this.began = room.round!.at; }
   }
 
   get man(): Mate { return this.mates[this.turn]; }
   get hole(): number { return this.holes[this.k]; }
-  get limit(): number { return HOLES[this.hole - 1].par + SPARE; }
+  get board(): Hole { return this.boards[this.k]; }
+  get limit(): number { return this.board.par + SPARE; }
   get last(): boolean { return this.k === this.holes.length - 1; }
   done(m: Mate): boolean { return m.cards[this.k] !== undefined; }
   total(m: Mate): number { return m.cards.reduce((a, b) => a + (b ?? 0), 0); }
@@ -114,7 +115,7 @@ export class Party {
   }
   private move(k: number, at: number): void {
     this.k = k; this.began = at; this.first = 0; this.full = 0; this.open = null; this.asked = false;
-    for (const m of this.mates) { m.strokes = 0; m.state = startOf(HOLES[this.hole - 1]); }
+    for (const m of this.mates) { m.strokes = 0; m.state = startOf(this.board); }
     // On one device another one begins every time.
     if (!this.room) this.turn = k % this.mates.length;
   }
@@ -160,7 +161,7 @@ export class Party {
       const o = this.open, me = this.man;
       if (!o) return;
       this.open = null;
-      const r = play(HOLES[this.hole - 1], o.state, o.turn, o.power);
+      const r = play(this.board, o.state, o.turn, o.power);
       if (r.end === 'cup') this.card(me.strokes); else if (me.strokes >= this.limit) this.card(this.limit + 1); else this.lie(tidy(r.state), r.end);
     });
   }
@@ -189,5 +190,5 @@ export const setParty = (p: Party | null): void => { now = p; };
 export function joinRound(ctx: Ctx): void {
   const room = net(ctx).room!, round = room.round!;
   if (now?.room === room && now.seed === round.seed) return;
-  now = new Party((round.data as Start).holes, round.players.map((p) => ({ seat: p.seat, name: p.name })), room);
+  now = new Party(round.data as Start, round.players.map((p) => ({ seat: p.seat, name: p.name })), room);
 }
