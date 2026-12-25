@@ -278,7 +278,7 @@ export function victim(f: Field, h: HeroBody): { foe: Body; how: 'kill' | 'backs
     if (Math.abs(angle(bearing(h, o) - h.face)) > AHEAD) continue;
     if (isOpen(o) && m.moves.kill) { best = { foe: o, how: 'kill' }; near = d; continue; }
     const behind = Math.abs(angle(bearing(o, h) - o.face)) > 180 - BACK;
-    if (behind && d < 0.8 && !s.wary && !s.plate && m.moves.backstab && o.lift < 0.3 && (o.stance === 'idle' || o.stance === 'act')) { best = { foe: o, how: 'backstab' }; near = d; }
+    if (behind && d < 0.8 && !s.wary && !s.plate && m.moves.backstab && o.lift < 0.6 && (o.stance === 'idle' || o.stance === 'act')) { best = { foe: o, how: 'backstab' }; near = d; }
   }
   return best;
 }
