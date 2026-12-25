@@ -140,6 +140,8 @@ export class Stage {
       if (out.length >= n - 1) continue;
       const here = this.wide(line) * size, want = (all - done) / (n - out.length), sign = !en && stop.includes(text[i]);
       if (en ? text[i] !== ' ' : stop.includes(text[i + 1] ?? '-')) continue;
+      // Japanese words are not cut: a line ends between a kana and what is not one.
+      if (this.lang === 'ja' && !sign && here < room && !(/[\u3040-\u309f]/.test(text[i]) && !/[\u3040-\u309f\u30fc]/.test(text[i + 1] ?? 'あ'))) continue;
       // A sign a little after the even length is the better place.
       let near = false;
       if (!en && !sign) for (let j = 1; j < 5; j++) near ||= stop.includes(text[i + j] ?? '-') && here + j * size <= room * 1.12;

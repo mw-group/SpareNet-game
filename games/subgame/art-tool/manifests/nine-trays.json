@@ -1,0 +1,1977 @@
+{
+ "style": "Old Japanese woodblock print: flat blocks of colour with a wiped shade (bokashi) at one edge, one black line that swells and thins, faint grain of the board. Clean, bright, comical, never grim. Colours: ink #1f1a22, paper #f4e6c6, vermilion #c93f2b, indigo #2b4a6b, sea green-blue #6f9fa8, ochre #d9a23e, moss #70834f, pink #e2a496. No text, no letters on signs, no brands.",
+ "items": [
+  {
+   "name": "sky-day",
+   "file": "assets/sky-day.png",
+   "size": [
+    2000,
+    640
+   ],
+   "prompt": "Wide landscape for a horizon: clear day. A great single mountain left of the middle, low ridges in front, bands of cloud. The lowest edge is the horizon and fades into haze. No houses, no people.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "sky-dusk",
+   "file": "assets/sky-dusk.png",
+   "size": [
+    2000,
+    640
+   ],
+   "prompt": "Wide landscape for a horizon: sunset with a red sun low on the right. A great single mountain left of the middle, low ridges in front, bands of cloud. The lowest edge is the horizon and fades into haze. No houses, no people.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-day",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-night",
+   "file": "assets/sky-night.png",
+   "size": [
+    2000,
+    640
+   ],
+   "prompt": "Wide landscape for a horizon: night with a yellow moon and few stars. A great single mountain left of the middle, low ridges in front, bands of cloud. The lowest edge is the horizon and fades into haze. No houses, no people.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-day",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-rain",
+   "file": "assets/sky-rain.png",
+   "size": [
+    2000,
+    640
+   ],
+   "prompt": "Wide landscape for a horizon: grey rainy day. A great single mountain left of the middle, low ridges in front, bands of cloud. The lowest edge is the horizon and fades into haze. No houses, no people.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-day",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-hill",
+   "file": "assets/sky-hill.png",
+   "size": [
+    2000,
+    640
+   ],
+   "prompt": "Wide landscape for a horizon: soft morning over green hills. A great single mountain left of the middle, low ridges in front, bands of cloud. The lowest edge is the horizon and fades into haze. No houses, no people.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-day",
+   "refUse": "same"
+  },
+  {
+   "name": "sky-snow",
+   "file": "assets/sky-snow.png",
+   "size": [
+    2000,
+    640
+   ],
+   "prompt": "Wide landscape for a horizon: winter night with a moon. A great single mountain left of the middle, low ridges in front, bands of cloud. The lowest edge is the horizon and fades into haze. No houses, no people.",
+   "transparent": false,
+   "plain": true,
+   "ref": "sky-day",
+   "refUse": "same"
+  },
+  {
+   "name": "house-0",
+   "file": "assets/house-0.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains red with a white disc.",
+   "transparent": true
+  },
+  {
+   "name": "house-1",
+   "file": "assets/house-1.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains indigo with a white bar.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-2",
+   "file": "assets/house-2.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains ochre with two lines.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-3",
+   "file": "assets/house-3.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains moss green with a white disc.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-4",
+   "file": "assets/house-4.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains plum with a white bar.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-5",
+   "file": "assets/house-5.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains teal with two lines.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "pine",
+   "file": "assets/pine.png",
+   "size": [
+    600,
+    840
+   ],
+   "prompt": "Pine tree in four flat clouds of needles, crooked trunk.",
+   "transparent": true
+  },
+  {
+   "name": "willow",
+   "file": "assets/willow.png",
+   "size": [
+    640,
+    880
+   ],
+   "prompt": "Willow with long hanging branches.",
+   "transparent": true
+  },
+  {
+   "name": "lamp",
+   "file": "assets/lamp.png",
+   "size": [
+    220,
+    800
+   ],
+   "prompt": "Paper lantern on a wooden pole.",
+   "transparent": true
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    260,
+    840
+   ],
+   "prompt": "Tall red shop banner on a pole with plain white shapes.",
+   "transparent": true
+  },
+  {
+   "name": "stone",
+   "file": "assets/stone.png",
+   "size": [
+    320,
+    520
+   ],
+   "prompt": "Stone garden lantern.",
+   "transparent": true
+  },
+  {
+   "name": "torii",
+   "file": "assets/torii.png",
+   "size": [
+    1520,
+    1240
+   ],
+   "prompt": "Large vermilion shrine gate.",
+   "transparent": true
+  },
+  {
+   "name": "house-0-lit",
+   "file": "assets/house-0-lit.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains red with a white disc. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-1-lit",
+   "file": "assets/house-1-lit.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains indigo with a white bar. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-2-lit",
+   "file": "assets/house-2-lit.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains ochre with two lines. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "house-2",
+   "refUse": "same"
+  },
+  {
+   "name": "house-3-lit",
+   "file": "assets/house-3-lit.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains moss green with a white disc. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "house-3",
+   "refUse": "same"
+  },
+  {
+   "name": "house-4-lit",
+   "file": "assets/house-4-lit.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains plum with a white bar. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "house-4",
+   "refUse": "same"
+  },
+  {
+   "name": "house-5-lit",
+   "file": "assets/house-5-lit.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains teal with two lines. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "house-5",
+   "refUse": "same"
+  },
+  {
+   "name": "pine-lit",
+   "file": "assets/pine-lit.png",
+   "size": [
+    600,
+    840
+   ],
+   "prompt": "Pine tree in four flat clouds of needles, crooked trunk. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "pine",
+   "refUse": "same"
+  },
+  {
+   "name": "willow-lit",
+   "file": "assets/willow-lit.png",
+   "size": [
+    640,
+    880
+   ],
+   "prompt": "Willow with long hanging branches. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "willow",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-lit",
+   "file": "assets/lamp-lit.png",
+   "size": [
+    220,
+    800
+   ],
+   "prompt": "Paper lantern on a wooden pole. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "lamp",
+   "refUse": "same"
+  },
+  {
+   "name": "flag-lit",
+   "file": "assets/flag-lit.png",
+   "size": [
+    260,
+    840
+   ],
+   "prompt": "Tall red shop banner on a pole with plain white shapes. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "flag",
+   "refUse": "same"
+  },
+  {
+   "name": "stone-lit",
+   "file": "assets/stone-lit.png",
+   "size": [
+    320,
+    520
+   ],
+   "prompt": "Stone garden lantern. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "stone",
+   "refUse": "same"
+  },
+  {
+   "name": "torii-lit",
+   "file": "assets/torii-lit.png",
+   "size": [
+    1520,
+    1240
+   ],
+   "prompt": "Large vermilion shrine gate. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "torii",
+   "refUse": "same"
+  },
+  {
+   "name": "house-0-snow",
+   "file": "assets/house-0-snow.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains red with a white disc. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "house-0",
+   "refUse": "same"
+  },
+  {
+   "name": "house-1-snow",
+   "file": "assets/house-1-snow.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains indigo with a white bar. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "house-1",
+   "refUse": "same"
+  },
+  {
+   "name": "house-2-snow",
+   "file": "assets/house-2-snow.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains ochre with two lines. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "house-2",
+   "refUse": "same"
+  },
+  {
+   "name": "house-3-snow",
+   "file": "assets/house-3-snow.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains moss green with a white disc. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "house-3",
+   "refUse": "same"
+  },
+  {
+   "name": "house-4-snow",
+   "file": "assets/house-4-snow.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, two storeys, blue-grey tiles, half curtains plum with a white bar. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "house-4",
+   "refUse": "same"
+  },
+  {
+   "name": "house-5-snow",
+   "file": "assets/house-5-snow.png",
+   "size": [
+    840,
+    960
+   ],
+   "prompt": "Narrow wooden town house of an old Japanese street, straight from the front with a little of the right side wall, one storey, blue-grey tiles, half curtains teal with two lines. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "house-5",
+   "refUse": "same"
+  },
+  {
+   "name": "pine-snow",
+   "file": "assets/pine-snow.png",
+   "size": [
+    600,
+    840
+   ],
+   "prompt": "Pine tree in four flat clouds of needles, crooked trunk. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "pine",
+   "refUse": "same"
+  },
+  {
+   "name": "willow-snow",
+   "file": "assets/willow-snow.png",
+   "size": [
+    640,
+    880
+   ],
+   "prompt": "Willow with long hanging branches. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "willow",
+   "refUse": "same"
+  },
+  {
+   "name": "lamp-snow",
+   "file": "assets/lamp-snow.png",
+   "size": [
+    220,
+    800
+   ],
+   "prompt": "Paper lantern on a wooden pole. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "lamp",
+   "refUse": "same"
+  },
+  {
+   "name": "flag-snow",
+   "file": "assets/flag-snow.png",
+   "size": [
+    260,
+    840
+   ],
+   "prompt": "Tall red shop banner on a pole with plain white shapes. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "flag",
+   "refUse": "same"
+  },
+  {
+   "name": "stone-snow",
+   "file": "assets/stone-snow.png",
+   "size": [
+    320,
+    520
+   ],
+   "prompt": "Stone garden lantern. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "stone",
+   "refUse": "same"
+  },
+  {
+   "name": "torii-snow",
+   "file": "assets/torii-snow.png",
+   "size": [
+    1520,
+    1240
+   ],
+   "prompt": "Large vermilion shrine gate. Winter night: thick snow on top, windows glow.",
+   "transparent": true,
+   "ref": "torii",
+   "refUse": "same"
+  },
+  {
+   "name": "stall",
+   "file": "assets/stall.png",
+   "size": [
+    760,
+    660
+   ],
+   "prompt": "Festival stall with a red and white awning and three lanterns, straight from the front.",
+   "transparent": true
+  },
+  {
+   "name": "post",
+   "file": "assets/post.png",
+   "size": [
+    180,
+    380
+   ],
+   "prompt": "Short wooden bank post with an iron cap.",
+   "transparent": true
+  },
+  {
+   "name": "pole",
+   "file": "assets/pole.png",
+   "size": [
+    400,
+    1120
+   ],
+   "prompt": "Telegraph pole with two cross bars.",
+   "transparent": true
+  },
+  {
+   "name": "bamboo",
+   "file": "assets/bamboo.png",
+   "size": [
+    520,
+    880
+   ],
+   "prompt": "Clump of seven bamboo stems.",
+   "transparent": true
+  },
+  {
+   "name": "stall-lit",
+   "file": "assets/stall-lit.png",
+   "size": [
+    760,
+    660
+   ],
+   "prompt": "Festival stall with a red and white awning and three lanterns, straight from the front. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "stall",
+   "refUse": "same"
+  },
+  {
+   "name": "post-lit",
+   "file": "assets/post-lit.png",
+   "size": [
+    180,
+    380
+   ],
+   "prompt": "Short wooden bank post with an iron cap. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "post",
+   "refUse": "same"
+  },
+  {
+   "name": "pole-lit",
+   "file": "assets/pole-lit.png",
+   "size": [
+    400,
+    1120
+   ],
+   "prompt": "Telegraph pole with two cross bars. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "pole",
+   "refUse": "same"
+  },
+  {
+   "name": "bamboo-lit",
+   "file": "assets/bamboo-lit.png",
+   "size": [
+    520,
+    880
+   ],
+   "prompt": "Clump of seven bamboo stems. At night: lamps and windows glow yellow, everything else dark blue.",
+   "transparent": true,
+   "ref": "bamboo",
+   "refUse": "same"
+  },
+  {
+   "name": "kerb",
+   "file": "assets/kerb.png",
+   "size": [
+    1280,
+    68
+   ],
+   "prompt": "Low stone kerb across a road, seen from the front, very flat.",
+   "transparent": true
+  },
+  {
+   "name": "rails",
+   "file": "assets/rails.png",
+   "size": [
+    1280,
+    140
+   ],
+   "prompt": "Two rails with sleepers across a road, flat.",
+   "transparent": true
+  },
+  {
+   "name": "bar",
+   "file": "assets/bar.png",
+   "size": [
+    1400,
+    180
+   ],
+   "prompt": "Red and white barrier pole with three small lamps.",
+   "transparent": true
+  },
+  {
+   "name": "signal",
+   "file": "assets/signal.png",
+   "size": [
+    240,
+    760
+   ],
+   "prompt": "Railway crossing sign with a white cross and one red lamp.",
+   "transparent": true
+  },
+  {
+   "name": "tub",
+   "file": "assets/tub.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Wooden water tub.",
+   "transparent": true
+  },
+  {
+   "name": "cat",
+   "file": "assets/cat.png",
+   "size": [
+    340,
+    300
+   ],
+   "prompt": "White cat with ochre patches, sitting.",
+   "transparent": true
+  },
+  {
+   "name": "cart",
+   "file": "assets/cart.png",
+   "size": [
+    520,
+    420
+   ],
+   "prompt": "Vegetable cart from the front.",
+   "transparent": true
+  },
+  {
+   "name": "puddle",
+   "file": "assets/puddle.png",
+   "size": [
+    520,
+    140
+   ],
+   "prompt": "Flat puddle.",
+   "transparent": true
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    320,
+    100
+   ],
+   "prompt": "Soft dark oval shadow.",
+   "transparent": true
+  },
+  {
+   "name": "face-master",
+   "file": "assets/face-master.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: old soba master, white hair, white headband with a red dot, indigo coat with dots, stern brows. Everyday face.",
+   "transparent": true
+  },
+  {
+   "name": "face-master-glad",
+   "file": "assets/face-master-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: old soba master, white hair, white headband with a red dot, indigo coat with dots, stern brows. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tetsu",
+   "file": "assets/face-tetsu.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: young fried-prawn boy, headband, ochre coat, wide eyes. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tetsu-glad",
+   "file": "assets/face-tetsu-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: young fried-prawn boy, headband, ochre coat, wide eyes. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-tetsu",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tsuru",
+   "file": "assets/face-tsuru.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: calm udon girl, high bun with a red pin, pale blue coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tsuru-glad",
+   "file": "assets/face-tsuru-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: calm udon girl, high bun with a red pin, pale blue coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-tsuru",
+   "refUse": "same"
+  },
+  {
+   "name": "face-shige",
+   "file": "assets/face-shige.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: old sushi man, moss green cap, grey moustache, closed eyes. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-shige-glad",
+   "file": "assets/face-shige-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: old sushi man, moss green cap, grey moustache, closed eyes. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-shige",
+   "refUse": "same"
+  },
+  {
+   "name": "face-twins",
+   "file": "assets/face-twins.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: two dumpling brothers side by side, one with a topknot, one with a headband, brick red coats. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-twins-glad",
+   "file": "assets/face-twins-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: two dumpling brothers side by side, one with a topknot, one with a headband, brick red coats. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-twins",
+   "refUse": "same"
+  },
+  {
+   "name": "face-yae",
+   "file": "assets/face-yae.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: mistress of the other soba shop, bun with a red flower, purple coat, one brow raised. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-yae-glad",
+   "file": "assets/face-yae-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: mistress of the other soba shop, bun with a red flower, purple coat, one brow raised. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-yae",
+   "refUse": "same"
+  },
+  {
+   "name": "face-cobbler",
+   "file": "assets/face-cobbler.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: old cobbler, bald with tufts at the sides, round glasses, brown coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-cobbler-glad",
+   "file": "assets/face-cobbler-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: old cobbler, bald with tufts at the sides, round glasses, brown coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-cobbler",
+   "refUse": "same"
+  },
+  {
+   "name": "face-bath",
+   "file": "assets/face-bath.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: bath house man, headband, wide face, sea blue coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-bath-glad",
+   "file": "assets/face-bath-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: bath house man, headband, wide face, sea blue coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-bath",
+   "refUse": "same"
+  },
+  {
+   "name": "face-sketcher",
+   "file": "assets/face-sketcher.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: painter, straw hat, a pencil behind the ear. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-sketcher-glad",
+   "file": "assets/face-sketcher-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: painter, straw hat, a pencil behind the ear. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-sketcher",
+   "refUse": "same"
+  },
+  {
+   "name": "face-school",
+   "file": "assets/face-school.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: teacher on night duty, round glasses, dark blue coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-school-glad",
+   "file": "assets/face-school-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: teacher on night duty, round glasses, dark blue coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-school",
+   "refUse": "same"
+  },
+  {
+   "name": "face-inn",
+   "file": "assets/face-inn.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: landlady, bun, red dotted coat, eyes closed with pride. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-inn-glad",
+   "file": "assets/face-inn-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: landlady, bun, red dotted coat, eyes closed with pride. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-inn",
+   "refUse": "same"
+  },
+  {
+   "name": "face-press",
+   "file": "assets/face-press.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: newspaper man on night shift, tousled brown hair, a drop of sweat, grey coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-press-glad",
+   "file": "assets/face-press-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: newspaper man on night shift, tousled brown hair, a drop of sweat, grey coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-press",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tofu",
+   "file": "assets/face-tofu.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: tofu maker's wife, headband, white coat, mouth turned down. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tofu-glad",
+   "file": "assets/face-tofu-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: tofu maker's wife, headband, white coat, mouth turned down. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-tofu",
+   "refUse": "same"
+  },
+  {
+   "name": "face-drums",
+   "file": "assets/face-drums.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: festival drummer, headband, black beard, red coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-drums-glad",
+   "file": "assets/face-drums-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: festival drummer, headband, black beard, red coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-drums",
+   "refUse": "same"
+  },
+  {
+   "name": "face-soup",
+   "file": "assets/face-soup.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: grandmother, white bun, purple dotted coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-soup-glad",
+   "file": "assets/face-soup-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: grandmother, white bun, purple dotted coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-soup",
+   "refUse": "same"
+  },
+  {
+   "name": "face-bridge",
+   "file": "assets/face-bridge.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: ferryman, straw hat, short beard, green coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-bridge-glad",
+   "file": "assets/face-bridge-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: ferryman, straw hat, short beard, green coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-bridge",
+   "refUse": "same"
+  },
+  {
+   "name": "face-rails",
+   "file": "assets/face-rails.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: railway man, blue cap and coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-rails-glad",
+   "file": "assets/face-rails-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: railway man, blue cap and coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-rails",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tea",
+   "file": "assets/face-tea.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: tea house girl, black bob, light green coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-tea-glad",
+   "file": "assets/face-tea-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: tea house girl, black bob, light green coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-tea",
+   "refUse": "same"
+  },
+  {
+   "name": "face-both",
+   "file": "assets/face-both.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: hungry carpenter, brown topknot, ochre coat, round eyes. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-both-glad",
+   "file": "assets/face-both-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: hungry carpenter, brown topknot, ochre coat, round eyes. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-both",
+   "refUse": "same"
+  },
+  {
+   "name": "face-stage",
+   "file": "assets/face-stage.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: actor, white painted face, long black hair, crimson coat. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-stage-glad",
+   "file": "assets/face-stage-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: actor, white painted face, long black hair, crimson coat. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-stage",
+   "refUse": "same"
+  },
+  {
+   "name": "face-temple",
+   "file": "assets/face-temple.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: monk, shaven head, ochre robe with a violet collar. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-temple-glad",
+   "file": "assets/face-temple-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: monk, shaven head, ochre robe with a violet collar. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-temple",
+   "refUse": "same"
+  },
+  {
+   "name": "face-eve",
+   "file": "assets/face-eve.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: child on New Year's Eve, black bob, pink coat, open mouth. Everyday face.",
+   "transparent": true,
+   "ref": "face-master",
+   "refUse": "same"
+  },
+  {
+   "name": "face-eve-glad",
+   "file": "assets/face-eve-glad.png",
+   "size": [
+    760,
+    800
+   ],
+   "prompt": "Head and shoulders from the front: child on New Year's Eve, black bob, pink coat, open mouth. Laughing with closed eyes and open mouth.",
+   "transparent": true,
+   "ref": "face-eve",
+   "refUse": "same"
+  },
+  {
+   "name": "bike-0",
+   "file": "assets/bike-0.png",
+   "size": [
+    400,
+    660
+   ],
+   "prompt": "Bicycle wheel, saddle and two indigo trouser legs from behind, pedals at step 1 of 4 of one turn; nothing above the saddle.",
+   "transparent": true
+  },
+  {
+   "name": "bike-1",
+   "file": "assets/bike-1.png",
+   "size": [
+    400,
+    660
+   ],
+   "prompt": "Bicycle wheel, saddle and two indigo trouser legs from behind, pedals at step 2 of 4 of one turn; nothing above the saddle.",
+   "transparent": true,
+   "ref": "bike-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bike-2",
+   "file": "assets/bike-2.png",
+   "size": [
+    400,
+    660
+   ],
+   "prompt": "Bicycle wheel, saddle and two indigo trouser legs from behind, pedals at step 3 of 4 of one turn; nothing above the saddle.",
+   "transparent": true,
+   "ref": "bike-0",
+   "refUse": "same"
+  },
+  {
+   "name": "bike-3",
+   "file": "assets/bike-3.png",
+   "size": [
+    400,
+    660
+   ],
+   "prompt": "Bicycle wheel, saddle and two indigo trouser legs from behind, pedals at step 4 of 4 of one turn; nothing above the saddle.",
+   "transparent": true,
+   "ref": "bike-0",
+   "refUse": "same"
+  },
+  {
+   "name": "back",
+   "file": "assets/back.png",
+   "size": [
+    520,
+    500
+   ],
+   "prompt": "Upper body of a delivery rider from behind: indigo coat with a white disc and a red bowl, left arm raised with an open palm, right hand forward; no head, no legs.",
+   "transparent": true
+  },
+  {
+   "name": "nape",
+   "file": "assets/nape.png",
+   "size": [
+    260,
+    300
+   ],
+   "prompt": "Head of the rider from behind with a white knotted headband; only the head and neck.",
+   "transparent": true
+  },
+  {
+   "name": "tray-0",
+   "file": "assets/tray-0.png",
+   "size": [
+    340,
+    100
+   ],
+   "prompt": "One flat noodle tray from the front, noodles looking over the edge: black lacquer with a red rim.",
+   "transparent": true
+  },
+  {
+   "name": "tray-1",
+   "file": "assets/tray-1.png",
+   "size": [
+    340,
+    100
+   ],
+   "prompt": "One flat noodle tray from the front, noodles looking over the edge: woven bamboo.",
+   "transparent": true,
+   "ref": "tray-0",
+   "refUse": "same"
+  },
+  {
+   "name": "tray-2",
+   "file": "assets/tray-2.png",
+   "size": [
+    340,
+    100
+   ],
+   "prompt": "One flat noodle tray from the front, noodles looking over the edge: blue-grey box with ochre clasps.",
+   "transparent": true,
+   "ref": "tray-0",
+   "refUse": "same"
+  },
+  {
+   "name": "tray-hot",
+   "file": "assets/tray-hot.png",
+   "size": [
+    360,
+    112
+   ],
+   "prompt": "Thin glowing yellow outline of a tray, nothing inside.",
+   "transparent": true,
+   "ref": "tray-0",
+   "refUse": "same"
+  },
+  {
+   "name": "soup",
+   "file": "assets/soup.png",
+   "size": [
+    380,
+    440
+   ],
+   "prompt": "Wooden soup bucket with two ochre hoops, lid and rope handle.",
+   "transparent": true
+  },
+  {
+   "name": "splash",
+   "file": "assets/splash.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "Four drops of ochre broth.",
+   "transparent": true
+  },
+  {
+   "name": "yoke",
+   "file": "assets/yoke.png",
+   "size": [
+    1120,
+    120
+   ],
+   "prompt": "Long slightly bent carrying pole.",
+   "transparent": true
+  },
+  {
+   "name": "cord",
+   "file": "assets/cord.png",
+   "size": [
+    300,
+    240
+   ],
+   "prompt": "Two cords running apart downwards from one point.",
+   "transparent": true
+  },
+  {
+   "name": "rider-0-0",
+   "file": "assets/rider-0-0.png",
+   "size": [
+    600,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: ochre coat, three linked boxes on the raised hand. Pedal step 1 of 2.",
+   "transparent": true
+  },
+  {
+   "name": "rider-0-1",
+   "file": "assets/rider-0-1.png",
+   "size": [
+    600,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: ochre coat, three linked boxes on the raised hand. Pedal step 2 of 2.",
+   "transparent": true,
+   "ref": "rider-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-1-0",
+   "file": "assets/rider-1-0.png",
+   "size": [
+    600,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: pale blue coat, hair in a bun, a wooden bucket on the raised hand. Pedal step 1 of 2.",
+   "transparent": true,
+   "ref": "rider-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-1-1",
+   "file": "assets/rider-1-1.png",
+   "size": [
+    600,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: pale blue coat, hair in a bun, a wooden bucket on the raised hand. Pedal step 2 of 2.",
+   "transparent": true,
+   "ref": "rider-1-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-2-0",
+   "file": "assets/rider-2-0.png",
+   "size": [
+    600,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: green coat and cap, two round lacquer bowls on the raised hand. Pedal step 1 of 2.",
+   "transparent": true,
+   "ref": "rider-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-2-1",
+   "file": "assets/rider-2-1.png",
+   "size": [
+    600,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: green coat and cap, two round lacquer bowls on the raised hand. Pedal step 2 of 2.",
+   "transparent": true,
+   "ref": "rider-2-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-3-0",
+   "file": "assets/rider-3-0.png",
+   "size": [
+    920,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: two riders side by side in brick red, tied together with a rope, one bamboo tray each. Pedal step 1 of 2.",
+   "transparent": true,
+   "ref": "rider-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-3-1",
+   "file": "assets/rider-3-1.png",
+   "size": [
+    920,
+    1040
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: two riders side by side in brick red, tied together with a rope, one bamboo tray each. Pedal step 2 of 2.",
+   "transparent": true,
+   "ref": "rider-3-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-4-0",
+   "file": "assets/rider-4-0.png",
+   "size": [
+    600,
+    1280
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: purple coat, hair in a bun, nine trays on the raised hand. Pedal step 1 of 2.",
+   "transparent": true,
+   "ref": "rider-0-0",
+   "refUse": "same"
+  },
+  {
+   "name": "rider-4-1",
+   "file": "assets/rider-4-1.png",
+   "size": [
+    600,
+    1280
+   ],
+   "prompt": "Delivery rider on a bicycle from behind: purple coat, hair in a bun, nine trays on the raised hand. Pedal step 2 of 2.",
+   "transparent": true,
+   "ref": "rider-4-0",
+   "refUse": "same"
+  },
+  {
+   "name": "child-0",
+   "file": "assets/child-0.png",
+   "size": [
+    460,
+    840
+   ],
+   "prompt": "Small child from the front, both arms up, black bob, red coat, waiting.",
+   "transparent": true
+  },
+  {
+   "name": "child-0-glad",
+   "file": "assets/child-0-glad.png",
+   "size": [
+    460,
+    840
+   ],
+   "prompt": "Small child from the front, both arms up, black bob, red coat, laughing, two noodle trays held over the head.",
+   "transparent": true,
+   "ref": "child-0",
+   "refUse": "same"
+  },
+  {
+   "name": "child-1",
+   "file": "assets/child-1.png",
+   "size": [
+    460,
+    840
+   ],
+   "prompt": "Small child from the front, both arms up, topknot, green coat, waiting.",
+   "transparent": true
+  },
+  {
+   "name": "child-1-glad",
+   "file": "assets/child-1-glad.png",
+   "size": [
+    460,
+    840
+   ],
+   "prompt": "Small child from the front, both arms up, topknot, green coat, laughing, two noodle trays held over the head.",
+   "transparent": true,
+   "ref": "child-1",
+   "refUse": "same"
+  },
+  {
+   "name": "catch-0",
+   "file": "assets/catch-0.png",
+   "size": [
+    460,
+    880
+   ],
+   "prompt": "Passer-by from the front, laughing, holding a red bowl over the head to catch something.",
+   "transparent": true,
+   "ref": "folk-0",
+   "refUse": "same"
+  },
+  {
+   "name": "catch-1",
+   "file": "assets/catch-1.png",
+   "size": [
+    460,
+    880
+   ],
+   "prompt": "Passer-by from the front, laughing, holding a straw hat over the head to catch something.",
+   "transparent": true,
+   "ref": "folk-0",
+   "refUse": "same"
+  },
+  {
+   "name": "catch-2",
+   "file": "assets/catch-2.png",
+   "size": [
+    460,
+    880
+   ],
+   "prompt": "Passer-by from the front, laughing, holding a blue umbrella over the head to catch something.",
+   "transparent": true,
+   "ref": "folk-0",
+   "refUse": "same"
+  },
+  {
+   "name": "folk-0",
+   "file": "assets/folk-0.png",
+   "size": [
+    400,
+    800
+   ],
+   "prompt": "Festival visitor from the front, standing, laughing: landlady in red.",
+   "transparent": true
+  },
+  {
+   "name": "folk-1",
+   "file": "assets/folk-1.png",
+   "size": [
+    400,
+    800
+   ],
+   "prompt": "Festival visitor from the front, standing, laughing: old man in green with a cap.",
+   "transparent": true,
+   "ref": "folk-0",
+   "refUse": "same"
+  },
+  {
+   "name": "folk-2",
+   "file": "assets/folk-2.png",
+   "size": [
+    400,
+    800
+   ],
+   "prompt": "Festival visitor from the front, standing, laughing: carpenter in ochre.",
+   "transparent": true,
+   "ref": "folk-0",
+   "refUse": "same"
+  },
+  {
+   "name": "folk-3",
+   "file": "assets/folk-3.png",
+   "size": [
+    400,
+    800
+   ],
+   "prompt": "Festival visitor from the front, standing, laughing: girl in light green.",
+   "transparent": true,
+   "ref": "folk-0",
+   "refUse": "same"
+  },
+  {
+   "name": "folk-4",
+   "file": "assets/folk-4.png",
+   "size": [
+    400,
+    800
+   ],
+   "prompt": "Festival visitor from the front, standing, laughing: bearded drummer in red.",
+   "transparent": true,
+   "ref": "folk-0",
+   "refUse": "same"
+  },
+  {
+   "name": "door",
+   "file": "assets/door.png",
+   "size": [
+    1280,
+    1040
+   ],
+   "prompt": "Wide open lit shop front with red half curtains and two lanterns, inside only warm light.",
+   "transparent": true
+  },
+  {
+   "name": "paper",
+   "file": "assets/paper.png",
+   "size": [
+    2000,
+    1100
+   ],
+   "prompt": "Empty cream paper with a sea-blue shade along the top, bands of white cloud and a pink shade at the bottom.",
+   "transparent": false,
+   "plain": true
+  },
+  {
+   "name": "street",
+   "file": "assets/street.png",
+   "size": [
+    3000,
+    660
+   ],
+   "prompt": "Winding pale road as a closed band.",
+   "transparent": true
+  },
+  {
+   "name": "seal",
+   "file": "assets/seal.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Blank round paper seal.",
+   "transparent": true
+  },
+  {
+   "name": "seal-ok",
+   "file": "assets/seal-ok.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Blank round vermilion seal.",
+   "transparent": true,
+   "ref": "seal",
+   "refUse": "same"
+  },
+  {
+   "name": "seal-now",
+   "file": "assets/seal-now.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Blank round ochre seal.",
+   "transparent": true,
+   "ref": "seal",
+   "refUse": "same"
+  },
+  {
+   "name": "i-pause",
+   "file": "assets/i-pause.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Two cream strokes: pause.",
+   "transparent": true
+  },
+  {
+   "name": "i-back",
+   "file": "assets/i-back.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream triangle pointing left.",
+   "transparent": true
+  },
+  {
+   "name": "i-next",
+   "file": "assets/i-next.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream triangle pointing right.",
+   "transparent": true
+  },
+  {
+   "name": "i-more",
+   "file": "assets/i-more.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream plus.",
+   "transparent": true
+  },
+  {
+   "name": "i-less",
+   "file": "assets/i-less.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Cream minus.",
+   "transparent": true
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Old coin with a square hole.",
+   "transparent": true
+  },
+  {
+   "name": "tick",
+   "file": "assets/tick.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Moss green tick with black outline.",
+   "transparent": true
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Vermilion heart.",
+   "transparent": true
+  },
+  {
+   "name": "steam",
+   "file": "assets/steam.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "One curl of steam.",
+   "transparent": true
+  },
+  {
+   "name": "chip",
+   "file": "assets/chip.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "Small splinter of paper.",
+   "transparent": true
+  },
+  {
+   "name": "petal",
+   "file": "assets/petal.png",
+   "size": [
+    60,
+    60
+   ],
+   "prompt": "Pink petal.",
+   "transparent": true
+  },
+  {
+   "name": "flake",
+   "file": "assets/flake.png",
+   "size": [
+    40,
+    40
+   ],
+   "prompt": "Snowflake as a plain round dot.",
+   "transparent": true
+  },
+  {
+   "name": "palm",
+   "file": "assets/palm.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "Open cream hand, fingers up, no outline.",
+   "transparent": true
+  },
+  {
+   "name": "pad",
+   "file": "assets/pad.png",
+   "size": [
+    460,
+    460
+   ],
+   "prompt": "Round indigo button plate, empty.",
+   "transparent": true
+  },
+  {
+   "name": "pad-on",
+   "file": "assets/pad-on.png",
+   "size": [
+    460,
+    460
+   ],
+   "prompt": "Round vermilion button plate, empty.",
+   "transparent": true,
+   "ref": "pad",
+   "refUse": "same"
+  },
+  {
+   "name": "pad-give",
+   "file": "assets/pad-give.png",
+   "size": [
+    460,
+    460
+   ],
+   "prompt": "Round ochre button plate, empty.",
+   "transparent": true,
+   "ref": "pad",
+   "refUse": "same"
+  },
+  {
+   "name": "ring",
+   "file": "assets/ring.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "Large thin cream ring, inside slightly dark.",
+   "transparent": true
+  },
+  {
+   "name": "knob",
+   "file": "assets/knob.png",
+   "size": [
+    260,
+    260
+   ],
+   "prompt": "Round cream knob.",
+   "transparent": true
+  },
+  {
+   "name": "i-give",
+   "file": "assets/i-give.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "Two stacked noodle trays.",
+   "transparent": true
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    220,
+    260
+   ],
+   "prompt": "Pointing hand, one finger up.",
+   "transparent": true
+  },
+  {
+   "name": "part-0",
+   "file": "assets/part-0.png",
+   "size": [
+    280,
+    240
+   ],
+   "prompt": "Red bicycle from the side.",
+   "transparent": true
+  },
+  {
+   "name": "part-1",
+   "file": "assets/part-1.png",
+   "size": [
+    280,
+    240
+   ],
+   "prompt": "Indigo shoulder pad with two white waves.",
+   "transparent": true
+  },
+  {
+   "name": "part-2",
+   "file": "assets/part-2.png",
+   "size": [
+    280,
+    240
+   ],
+   "prompt": "Three thin lacquer trays with noodles.",
+   "transparent": true
+  },
+  {
+   "name": "part-3",
+   "file": "assets/part-3.png",
+   "size": [
+    280,
+    240
+   ],
+   "prompt": "Bicycle wheel with a thick tyre.",
+   "transparent": true
+  },
+  {
+   "name": "cloth-0",
+   "file": "assets/cloth-0.png",
+   "size": [
+    600,
+    260
+   ],
+   "prompt": "Shop curtain of four strips on a pole: red with white discs.",
+   "transparent": true
+  },
+  {
+   "name": "cloth-1",
+   "file": "assets/cloth-1.png",
+   "size": [
+    600,
+    260
+   ],
+   "prompt": "Shop curtain of four strips on a pole: indigo with white waves.",
+   "transparent": true,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cloth-2",
+   "file": "assets/cloth-2.png",
+   "size": [
+    600,
+    260
+   ],
+   "prompt": "Shop curtain of four strips on a pole: purple with ochre moons.",
+   "transparent": true,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cloth-3",
+   "file": "assets/cloth-3.png",
+   "size": [
+    600,
+    260
+   ],
+   "prompt": "Shop curtain of four strips on a pole: moss with white leaves.",
+   "transparent": true,
+   "ref": "cloth-0",
+   "refUse": "same"
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1200,
+    675
+   ],
+   "transparent": false,
+   "plain": true,
+   "prompt": "A delivery rider from behind on a bicycle in the middle of an old town street, one palm raised with a tower of nine black and red noodle trays that leans to the right, head bent to the other side. Wooden shops left and right, a great mountain and a pale blue sky, a child in red waving at the left, a white cat watching at the right."
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "title": "Nine Trays High",
+ "game": "A bicycle ride through an old town with a leaning tower of noodle trays on one shoulder. Push it back, lose a few, brake at the door.",
+ "player": "Watches the stack and the bend at once, holds the breath, laughs when a tray flies.",
+ "mood": "The brisk hour when shops open. Busy at the festival, but the bicycle bell stays on top. When the stack leans badly nothing gets louder: only the trays touch each other faster. A fallen tray is funny, never a punishment.",
+ "music": [
+  {
+   "name": "road",
+   "seconds": 60,
+   "what": "On the way and in the shop. Light-footed, a steady turn of pedals, much air. Loops without a seam.",
+   "zh": "骑车的轻快劲"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every button",
+   "what": "Finger on a wooden tray.",
+   "count": 1,
+   "zh": "按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Not possible, friendly.",
+   "count": 1,
+   "zh": "不行"
+  },
+  {
+   "name": "page",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A sheet of thick paper is turned.",
+   "count": 1,
+   "zh": "翻纸"
+  },
+  {
+   "name": "coin",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Coins into a wooden box.",
+   "count": 1,
+   "zh": "面钱"
+  },
+  {
+   "name": "clack",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "One lacquer tray set on another, dry and light; three variations.",
+   "count": 3,
+   "zh": "放盘子"
+  },
+  {
+   "name": "kerb",
+   "seconds": 0.25,
+   "often": "sometimes",
+   "what": "A tyre rolls over a stone edge, trays jump once.",
+   "count": 1,
+   "zh": "过路沿"
+  },
+  {
+   "name": "plank",
+   "seconds": 0.12,
+   "often": "in rows",
+   "what": "One loose bridge plank under a tyre.",
+   "count": 1,
+   "zh": "桥板"
+  },
+  {
+   "name": "bump",
+   "seconds": 0.35,
+   "often": "sometimes",
+   "what": "The bicycle bumps into something wooden.",
+   "count": 1,
+   "zh": "撞到"
+  },
+  {
+   "name": "catch",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Something flat lands safely in a bowl.",
+   "count": 1,
+   "zh": "接住"
+  },
+  {
+   "name": "push",
+   "seconds": 0.15,
+   "often": "all the time, soft",
+   "what": "A shoulder pushes cloth against wood.",
+   "count": 1,
+   "zh": "顶肩"
+  },
+  {
+   "name": "splash",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "A gulp of broth goes over the edge.",
+   "count": 1,
+   "zh": "洒汤"
+  },
+  {
+   "name": "meow",
+   "seconds": 0.5,
+   "often": "rare",
+   "what": "A cat that got what it wanted.",
+   "count": 1,
+   "zh": "猫"
+  },
+  {
+   "name": "bell",
+   "seconds": 0.6,
+   "often": "once a ride",
+   "what": "Bicycle bell, twice, short.",
+   "count": 1,
+   "zh": "车铃"
+  },
+  {
+   "name": "go",
+   "seconds": 0.8,
+   "often": "once a ride",
+   "what": "A sliding door opens and the bicycle rolls off.",
+   "count": 1,
+   "zh": "出门"
+  },
+  {
+   "name": "slurp",
+   "seconds": 0.8,
+   "often": "once a ride",
+   "what": "The first mouthful of noodles, with pleasure.",
+   "count": 1,
+   "zh": "吸面"
+  },
+  {
+   "name": "win",
+   "seconds": 1.2,
+   "often": "once a ride",
+   "what": "Enough has arrived.",
+   "count": 1,
+   "zh": "够了"
+  },
+  {
+   "name": "lost",
+   "seconds": 1,
+   "often": "sometimes",
+   "what": "Not enough, a shrug.",
+   "count": 1,
+   "zh": "不够"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A new part clicks into the bicycle.",
+   "count": 1,
+   "zh": "换零件"
+  },
+  {
+   "name": "grand",
+   "seconds": 2.5,
+   "often": "once",
+   "what": "The ninth tray, two shops are one again.",
+   "count": 1,
+   "zh": "结局"
+  }
+ ]
+}
