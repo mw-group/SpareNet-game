@@ -95,7 +95,7 @@ const PAL = {
 
 // ───────── Text ─────────
 
-type Lang = 'ja' | 'en' | 'zh';
+export type Lang = 'ja' | 'en' | 'zh';
 
 const TEXT = {
   title: { ja: '狐火夜祭', en: 'Foxfire Festival', zh: '狐火夜祭' },
@@ -142,12 +142,6 @@ const TEXT = {
   leapPoor: { ja: '灯りが足りない', en: 'Not enough flame', zh: '灯火不够' },
 } as const;
 
-const LEVEL_NAMES: Record<Lang, string>[] = [
-  { ja: '参道', en: 'Lantern Road', zh: '参道' },
-  { ja: '屋台通り', en: 'Stall Street', zh: '摊贩街' },
-  { ja: '石段', en: 'Stone Stairs', zh: '石阶' },
-];
-
 const HINTS: Record<Lang, string>[] = [
   { ja: '左右でうごく', en: 'Move left and right', zh: '左右移动' },
   { ja: 'ジャンプ　長く押すと高くとぶ', en: 'Jump: hold to go higher', zh: '跳跃：按得越久跳得越高' },
@@ -165,6 +159,8 @@ function langOf(ctx: Ctx): Lang {
 
 // ───────── Levels ─────────
 //
+// The levels themselves are in content/levels.ts. The platform keeps them and hands one out when it is open.
+//
 // A level is a list of segments from left to right: [width, ground height, things].
 // Units are tiles. Ground height 0 is a pit. A thing is "<kind><column>,<height>,<extra>";
 // column counts from the segment's left edge, height from its ground (in a pit, from the
@@ -174,9 +170,9 @@ function langOf(ctx: Ctx): Lang {
 //   U umbrella ghost   W moth   ^ bamboo spikes   D drum   h hint, extra is the index
 //   t pine tree   b bamboo   s festival stall   l lantern string, extra is its length
 
-type Segment = [number, number, string];
+export type Segment = [number, number, string];
 
-interface Level {
+export interface Level {
   /** Flame lost per second. */
   drain: number;
   /** Seconds under which the clear earns a time bonus. */
@@ -184,88 +180,15 @@ interface Level {
   segments: Segment[];
 }
 
-const LEVELS: Level[] = [
-  {
-    drain: 0.017,
-    par: 75,
-    segments: [
-      [15, 3, '@3 t1 h7,3.4,0 l5,5,8 *9,0.7 *10,0.7 *11,0.7 s13'],
-      [5, 4, 'h2,3.4,1 *1,1.2 *2,1.6 *3,1.2'],
-      [4, 5, '*1,0.8 *2,0.8 t3'],
-      [9, 3, 's3 l1,5,7 *4,0.7 *5,0.7 *6,0.7'],
-      [2, 0, '*0,1.8 *1,1.8'],
-      [10, 3, 'h5,3.4,2 *3,0.7 *5,0.7 *7,0.7 t8'],
-      [3, 0, '*0,1.7 *1,2.2 *2,1.7'],
-      [14, 3, 'h5,3.4,3 U8 b1 l3,5,9 *10,0.7 *11,0.7'],
-      [15, 3, '=2,2,4 *3,2.7 *4,2.7 =7,4,4 M8.5,4.8 *7,4.7 *10,4.7 b0 U11'],
-      [11, 3, 'C5 h5,3.4,6 t8'],
-      [10, 3, 'h5,3.4,4 *4,0.7 *7,0.7'],
-      [5, 0, '*0,1.8 *1,2.6 *2,3 *3,2.6 *4,1.8'],
-      [9, 3, 'b2 ^5 ^6 *5,2 *6,2 l1,5,6'],
-      [8, 3, 'U4 *3,0.7 *6,0.7'],
-      [7, 3, 'D4 h3,3.4,5 *4,2.4 *4,3.4 *4,4.4'],
-      [8, 7, 'M1,3.2 *3,0.7 *4,0.7 *5,0.7 t6'],
-      [4, 5, '*1,0.7 *2,0.7'],
-      [3, 0, '*1,1.8'],
-      [10, 3, 'U4 U7 b1 *5,2.2'],
-      [4, 0, '=1,1,2 *1,1.8 *2,1.8'],
-      [6, 3, '=1,3,3 M2,3.8 *4,0.7'],
-      [14, 3, 'l1,5,9 s2 s5 *3,0.7 *4,0.7 *5,0.7 G9'],
-    ],
-  },
-  {
-    drain: 0.019,
-    par: 85,
-    segments: [
-      [12, 3, '@3 s2 s6 l1,5,10 *7,0.7 *8,0.7 *9,0.7'],
-      [6, 0, '=1,1,2 =4,2,2 *1,1.8 *2,1.8 *4,2.8 *5,2.8'],
-      [9, 4, 'U5 s2 *3,0.7 *7,0.7'],
-      [8, 0, 'x4,0.4,2 *2,2 *4,2 *6,2'],
-      [10, 3, 'b1 W5,1.6 *4,0.7 *5,0.7 *6,0.7 t8'],
-      [16, 3, '=1,2,4 =6,4,4 =11,2,4 *2,2.7 *3,2.7 *7,4.7 *8,4.7 *12,2.7 *13,2.7 M8,6 ^6 ^7 ^8 ^9 b0 t15'],
-      [7, 3, 'C3 t5'],
-      [7, 0, 'x3,0.2,2 W3,3.2 *1,1.8 *5,1.8'],
-      [8, 3, 'D4 s1 *4,2.4 *4,3.6 *4,4.8'],
-      [9, 8, 'U5 *2,0.7 *3,0.7 *7,0.7 l1,4,7'],
-      [6, 0, 'M3,1.7 *1,1.6 *5,1.2 =2,-3,3'],
-      [10, 4, 'U3 U7 b8 *5,2.2'],
-      [5, 0, 'y2,1,2 *2,3'],
-      [8, 7, 'W4,1.7 *2,0.7 *5,0.7 t7'],
-      [7, 3, 'C2 *4,0.7 *5,0.7'],
-      [5, 0, '*0,1.8 *1,2.6 *2,3 *3,2.6 *4,1.8'],
-      [12, 3, '^3 ^4 U8 *3,2 *4,2 =6,3,3 M7,3.8 t10'],
-      [9, 0, '=1,1,2 x5,1,1.5 *1,1.8 *2,1.8 *5,2.4'],
-      [16, 3, 'l1,5,12 s2 s5 s8 *3,0.7 *4,0.7 *5,0.7 *6,0.7 G12'],
-    ],
-  },
-  {
-    drain: 0.021,
-    par: 95,
-    segments: [
-      [10, 3, '@3 b1 b5 *6,0.7 *7,0.7'],
-      [3, 4, '*1,0.7'],
-      [3, 5, '*1,0.7'],
-      [7, 6, 'U4 b2 *5,2.2'],
-      [4, 0, '*0,1.8 *1,2.2 *2,2.2 *3,1.8'],
-      [9, 6, '^4 W6,2 *4,2 b8'],
-      [4, 0, 'y1.5,1,2 *1.5,3.4'],
-      [7, 9, 'C3 t5 *5,0.7'],
-      [7, 0, 'x3,0,2 W3,2.8 *1,1.8 *3,1.8 *5,1.8'],
-      [8, 8, 'U3 U6 b1 =2,3,3 M3,3.8 *5,2.2'],
-      [5, 0, '*0,1.8 *1,2.6 *2,3 *3,2.6 *4,1.8'],
-      [7, 8, 'D4 ^5 *4,2.4 *4,3.6 *4,4.8'],
-      [8, 13, 'U4 b2 *2,0.7 *6,0.7 t7'],
-      [9, 0, '=1,-1,2 =4,-3,2 =7,-1,1 W5,0.5 *1,-0.2 *4,-2.2 *5,-2.2 M5,-1'],
-      [8, 11, 'C3 *5,0.7 *6,0.7 b7'],
-      [3, 12, '^1 *1,2'],
-      [4, 13, 'U2 *2,2.2'],
-      [10, 0, 'x2,0,1.5 x7,1,1.5 W5,3 *2,1.8 *5,2.2 *7,2.6'],
-      [6, 14, '^3 *3,2 b1'],
-      [6, 0, '=2,1,2 *2,1.8 *3,1.8 M3,4'],
-      [16, 14, 'l1,5,12 s2 s5 *3,0.7 *4,0.7 *5,0.7 *6,0.7 G11'],
-    ],
-  },
-];
+/** What the menu shows of a level before it is open. */
+export interface LevelInfo { name: Record<Lang, string> }
+
+const levelName = (ctx: Ctx, i: number, lang: Lang): string => ctx.content.info<LevelInfo>('levels', i)?.name[lang] ?? '';
+
+/** Fetch a level and play it. Only for levels that are open. */
+function play(ctx: Ctx, data: Omit<PlayData, 'map'>): void {
+  void ctx.content.get<Level>('levels', data.level).then((map) => ctx.goto('play', { ...data, map } satisfies PlayData));
+}
 
 interface Thing { kind: string; x: number; y: number; extra: number; segL: number; segR: number }
 interface Block { x: number; w: number; top: number }
@@ -462,14 +385,12 @@ function warmSounds(ctx: Ctx): void {
 }
 
 // Prefixed: games served from one address share the same device storage.
-const SAVE = 'kitsunebi.progress';
+const SAVE = 'kitsunebi.masks';
 
-interface Progress { cleared: number; best: number[]; masks: boolean[][] }
-
-function loadProgress(ctx: Ctx): Progress {
-  const p = ctx.save.get<Progress | null>(SAVE, null);
-  if (p && Array.isArray(p.best) && Array.isArray(p.masks)) return p;
-  return { cleared: 0, best: LEVELS.map(() => 0), masks: LEVELS.map(() => [false, false, false]) };
+/** The fox masks found so far, by level. What is open and the best scores are kept by the platform. */
+function loadMasks(ctx: Ctx): boolean[][] {
+  const kept = ctx.save.get<boolean[][] | null>(SAVE, null);
+  return Array.from({ length: ctx.content.count('levels') }, (_, i) => [0, 1, 2].map((m) => Array.isArray(kept) && kept[i]?.[m] === true));
 }
 
 // ───────── Particles ─────────
@@ -912,6 +833,7 @@ class Menu {
 
 interface PlayData {
   level: number;
+  map: Level;
   /** World x of the stone lantern to start from; absent at the start of a level. */
   from?: number;
   score?: number;
@@ -925,6 +847,9 @@ interface ResultData {
   won: boolean;
   level: number;
   score: number;
+  /** The score with the bonuses for flame and time. */
+  total: number;
+  newBest: boolean;
   flies: number;
   flame: number;
   time: number;
@@ -942,7 +867,7 @@ function follow(ctx: Ctx, line: Actor, texts: Record<'keys' | 'pad' | 'touch', R
 
 function enterTitle(ctx: Ctx, raw?: unknown): void {
   const lang = langOf(ctx);
-  const progress = loadProgress(ctx);
+  const levels = ctx.content, count = levels.count('levels'), reached = levels.reached('levels'), masks = loadMasks(ctx);
   const sky = backdrop(ctx, 0);
   const sparks = fx(ctx, { layer: 20 });
   const fox = new Fox(ctx);
@@ -961,22 +886,22 @@ function enterTitle(ctx: Ctx, raw?: unknown): void {
   follow(ctx, label(ctx, 30, -84, TEXT.pick[lang], 19, PAL.dim), { keys: TEXT.pick, pad: TEXT.pickPad, touch: TEXT.pickTouch }, lang);
 
   const asked = (raw as { level?: number } | undefined)?.level;
-  const menu = new Menu(ctx, LEVELS.map((_, i) => ({
+  const menu = new Menu(ctx, Array.from({ length: count }, (_, i) => ({
     x: (i - 1) * 236, y: 32, w: 212, h: 134, text: '',
-    enabled: i <= progress.cleared,
-    onPick: () => ctx.goto('play', { level: i } satisfies PlayData),
-  })), clamp(asked ?? progress.cleared, 0, LEVELS.length - 1));
-  LEVELS.forEach((_, i) => {
-    const x = (i - 1) * 236, open = i <= progress.cleared;
-    label(ctx, x, 68, LEVEL_NAMES[i][lang], 25, open ? PAL.text : PAL.dim);
+    enabled: i <= reached,
+    onPick: () => play(ctx, { level: i }),
+  })), clamp(asked ?? reached, 0, count - 1));
+  for (let i = 0; i < count; i++) {
+    const x = (i - 1) * 236, open = i <= reached, best = levels.best('levels', i);
+    label(ctx, x, 68, levelName(ctx, i, lang), 25, open ? PAL.text : PAL.dim);
     if (!open) {
       if (IMAGES.ic_lock) picture(ctx, 'ic_lock', x, 27, 60);
       label(ctx, x, IMAGES.ic_lock ? -8 : 20, TEXT.locked[lang], IMAGES.ic_lock ? 16 : 18, PAL.dim);
-      return;
+      continue;
     }
-    for (let m = 0; m < 3; m++) mask(ctx, x + (m - 1) * 42, progress.best[i] ? 29 : 16, 0.85, 60, progress.masks[i][m]);
-    if (progress.best[i]) label(ctx, x, -6, `${TEXT.best[lang]} ${progress.best[i]}`, 17, PAL.lantern);
-  });
+    for (let m = 0; m < 3; m++) mask(ctx, x + (m - 1) * 42, best ? 29 : 16, 0.85, 60, masks[i][m]);
+    if (best) label(ctx, x, -6, `${TEXT.best[lang]} ${best}`, 17, PAL.lantern);
+  }
 
   // The fox strolls along the bottom while the player decides.
   const p: FoxPose = { x: -40, foot: -214, face: 1, vx: 0, vy: 0, grounded: true, flame: 1 };
@@ -1013,22 +938,8 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   const sky = backdrop(ctx, r.won ? 0 : 1);
   const sparks = fx(ctx, { layer: 24 });
   const fox = new Fox(ctx);
-  const last = r.level === LEVELS.length - 1;
-  const progress = loadProgress(ctx);
-  const flameBonus = r.won ? Math.round(r.flame * 500) : 0;
-  const timeBonus = r.won ? Math.max(0, Math.round((LEVELS[r.level].par - r.time) * 10)) : 0;
-  const total = r.score + flameBonus + timeBonus;
-  const newBest = r.won && total > progress.best[r.level];
-
-  if (r.won) {
-    progress.cleared = Math.max(progress.cleared, r.level + 1);
-    progress.best[r.level] = Math.max(progress.best[r.level], total);
-    progress.masks[r.level] = progress.masks[r.level].map((m, i) => m || r.masks[i]);
-    ctx.save.set(SAVE, progress);
-  }
-  ctx.platform.event(r.won ? 'level_end' : 'game_over', { level: r.level + 1, score: total, time: Math.round(r.time) });
-  // The ranking counts the sum of the best result of every level.
-  ctx.platform.rank.submit(Math.max(progress.best.reduce((a, b) => a + b, 0), total));
+  const last = r.level === ctx.content.count('levels') - 1;
+  const total = r.total, newBest = r.newBest;
   if (r.won) ctx.audio.music('festival', { volume: 0.42 });
 
   const cx = 30;
@@ -1060,29 +971,29 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
 
   let leaving = false;
   /** Leave through the platform's ad break: this is the natural pause of the game. */
-  const leave = (scene: string, data: unknown): void => {
+  const leave = (go: () => void): void => {
     if (leaving) return;
     leaving = true;
-    void ctx.platform.ads.break().then(() => ctx.goto(scene, data));
+    void ctx.platform.ads.break().then(go);
   };
-  const back: PlayData = {
+  const back: Omit<PlayData, 'map'> = {
     level: r.level, from: r.from, flies: r.flies, masks: r.masks, time: r.time, score: Math.floor(r.score / 2), flame: 0.8,
   };
   const saved = !r.won && r.from !== undefined;
   const items: Pick<MenuItem, 'text' | 'primary' | 'onPick'>[] = [];
-  if (r.won && !last) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave('play', { level: r.level + 1 }) });
-  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave('play', back) });
+  if (r.won && ctx.content.reached('levels') > r.level) items.push({ text: TEXT.next[lang], primary: true, onPick: () => leave(() => play(ctx, { level: r.level + 1 })) });
+  if (saved) items.push({ text: TEXT.goOn[lang], primary: true, onPick: () => leave(() => play(ctx, back)) });
   items.push({
     text: r.won ? TEXT.again[lang] : TEXT.restart[lang],
     primary: items.length === 0,
-    onPick: () => leave('play', { level: r.level }),
+    onPick: () => leave(() => play(ctx, { level: r.level })),
   });
   if (saved && ctx.platform.ads.rewardReady) {
     items.push({
       text: TEXT.relight[lang],
       onPick: () => {
         void ctx.platform.ads.reward().then((seen) => {
-          if (seen) ctx.goto('play', { ...back, score: r.score, flame: 1 });
+          if (seen) play(ctx, { ...back, score: r.score, flame: 1 });
           else menu.again();
         });
       },
@@ -1090,7 +1001,7 @@ function enterResult(ctx: Ctx, raw?: unknown): void {
   } else {
     items.push({ text: TEXT.rank[lang], onPick: () => { ctx.platform.rank.show(); menu.again(); } });
   }
-  items.push({ text: TEXT.toTitle[lang], onPick: () => leave('title', { level: r.level }) });
+  items.push({ text: TEXT.toTitle[lang], onPick: () => leave(() => ctx.goto('title', { level: r.level })) });
   const menu: Menu = new Menu(ctx, items.map((it, i) => ({
     ...it, x: 40 + (i - (items.length - 1) / 2) * 164, y: -46, w: 150, h: 60,
   })));
@@ -1136,8 +1047,8 @@ interface MaskItem { x: number; y: number; parts: Actor[]; index: number; taken:
 type Mode = 'play' | 'won' | 'out' | 'fallen';
 
 function enterPlay(ctx: Ctx, raw?: unknown): void {
-  const data = (raw as PlayData | undefined) ?? { level: 0 };
-  const level = LEVELS[data.level];
+  const data = raw as PlayData;
+  const level = data.map;
   const lang = langOf(ctx);
   const map = layout(level);
   const pf = platformer(ctx, { gravity: { x: 0, y: -GRAVITY_FALL } });
@@ -1558,15 +1469,15 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
     if (mode !== 'play') return;
     void ctx.ui.dialog({
       title: TEXT.paused[lang],
-      text: LEVEL_NAMES[data.level][lang],
+      text: levelName(ctx, data.level, lang),
       buttons: [TEXT.resume[lang], TEXT.restart[lang], TEXT.toTitle[lang]], back: 0,
     }).then((i) => {
-      if (i === 1) ctx.goto('play', { level: data.level } satisfies PlayData);
+      if (i === 1) play(ctx, { level: data.level });
       if (i === 2) ctx.goto('title', { level: data.level });
     });
   };
   pauseButton.onTap(pause);
-  const banner = ctx.ui.text({ anchor: 'center', dy: 80, text: LEVEL_NAMES[data.level][lang], size: 52, gradient: ['#fffdf2', '#ffc766'], ...inked(52) });
+  const banner = ctx.ui.text({ anchor: 'center', dy: 80, text: levelName(ctx, data.level, lang), size: 52, gradient: ['#fffdf2', '#ffc766'], ...inked(52) });
   ctx.time.after(1.6, () => { banner.visible = false; });
 
   // ── Actions ──
@@ -1659,7 +1570,20 @@ function enterPlay(ctx: Ctx, raw?: unknown): void {
   const finish = (won: boolean): void => {
     if (finished) return;
     finished = true;
-    ctx.goto('result', { won, level: data.level, score, flies: caught, flame, time: elapsed, masks: got, from } satisfies ResultData);
+    const c = ctx.content, i = data.level;
+    const total = score + (won ? Math.round(flame * 500) + Math.max(0, Math.round((level.par - elapsed) * 10)) : 0);
+    const before = c.best('levels', i);
+    if (won) {
+      const masks = loadMasks(ctx);
+      masks[i] = masks[i].map((m, k) => m || got[k]);
+      ctx.save.set(SAVE, masks);
+    }
+    ctx.platform.event(won ? 'level_end' : 'game_over', { level: i + 1, score: total, time: Math.round(elapsed) });
+    // The best of a level is that of a clear, so a lost try hands in no score for it. The ranking counts the sum of
+    // the best of every level, which the platform adds up itself (`limits` in content/levels.ts).
+    void c.result('levels', i, { won, score: won ? total : 0 }).then((v) => ctx.goto('result', {
+      won, level: i, score, total, newBest: won && v.ok && total > before, flies: caught, flame, time: elapsed, masks: got, from,
+    } satisfies ResultData));
   };
 
   // ── Frame steps ──
