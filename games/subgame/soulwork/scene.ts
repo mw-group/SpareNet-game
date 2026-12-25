@@ -20,8 +20,10 @@ import type { World } from './world';
 const FLOORS: Record<string, string> = { stone: '#a8a39a', mud: '#837e77', planks: '#79736a', steps: '#afaaa1', tiles: '#9f9b92', crate: '#777065', pan: '#908b83', rock: '#928e85', wood: '#767069', earth: '#8c867d', lead: '#66645f', iron: '#6c6965', water: '#7b7a77', roof: '#5f5c58' };
 const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d' };
 /** The sky is the paper itself, and what is far away fades into it. */
-export const WARM = '#f0a040', SKY = { top: '#e6e1d6', horizon: '#ebe7dd', bottom: '#dcd7cc' }, FOG = { color: '#e8e4da', near: 10, far: 330 };
+export const WARM = '#f0a040', SKY = { top: '#d8d3c8', horizon: '#e2ddd3', bottom: '#e2ddd3' }, FOG = { color: '#e2ddd3', near: 9, far: 260 };
 const CELL = 20;
+/** From here on a cell of the land shows its simple forms. */
+const PLAIN = 40;
 
 const hue = (table: Record<string, string>, look: string, other: string): string => table[look] ?? table[look.split('-')[0]] ?? other;
 type V = [number, number, number];
@@ -55,7 +57,7 @@ export class Scene {
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut;
-    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, light: { dir: [0.4, -1, 0.3], sun: 0.62, ambient: 0.44 } });
+    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, tint: '#cfccc6', light: { dir: [0.4, -1, 0.3], sun: 0.62, ambient: 0.44 } });
     s.model('lamp', [{ kind: 'cylinder', radius: 0.06, height: 1.7, at: [0, 0.85, 0], color: '#3a3632' }, { kind: 'cylinder', radius: 0.4, top: 0.3, height: 0.12, at: [0, 0.06, 0], color: '#3f3c3a' }, { kind: 'cylinder', radius: 0.05, top: 0.3, height: 0.16, at: [0, 1.74, 0], color: '#4a443c' }]);
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
     s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#f0a04040', bright: true }, { kind: 'sphere', radius: 0.6, detail: 12, color: '#f0a04022', bright: true }, { kind: 'sphere', radius: 0.95, detail: 12, color: '#f0a04014', bright: true }], 'clear');
@@ -94,11 +96,18 @@ export class Scene {
     if (low) {
       const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const k = `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
-      for (const p of a.props) if (MODELS[p.model]) lay(p.at[0], p.at[2], { kind: 'glb', name: p.model, at: p.at, turn: [0, p.yaw ?? 0, 0], scale: p.scale ?? 1 });
-      for (const [k, parts] of drawn) { const name = `k-${a.id}-${k}`; s.model(name, parts, { image: SHEETS[a.id], fit: 'file', lamps }); s.add(name); }
+      for (const [k, parts] of drawn) {
+        // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
+        const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [cx, cz] = k.split(',').map((q) => (Number(q) + 0.5) * CELL), look = { image: SHEETS[a.id], fit: 'file' as const };
+        s.model(name, parts, look); s.model(name + '-far', plain, look); this.swaps.push({ x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }) });
+      }
     }
     for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; s.model(name, parts, { cut: 3, lamps }); s.add(name); }
-    for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
+    if (kit) for (const r of a.rests) {
+      // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
+      s.model('scale-lamp', [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: SHEETS[a.id], fit: 'file' }); s.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'glow' });
+      const post = s.add('scale-lamp', { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }); this.lamps.push({ it, id: r.id });
+    } else for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
     for (const q of a.walls) if (q.door) {
       const name = `d-${q.door}-${this.doors.length}`; s.model(name, [upright(q)]); this.doors.push({ it: s.add(name), id: q.door });
     }
@@ -128,7 +137,7 @@ export class Scene {
   // ───────── Every frame ─────────
   private make(sort: string, tall: number): Puppet | BoxFoe | Figure { const f = FIGURES[sort]; return f ? new Figure(this.stage, sort, f.model, tall, f.parts) : BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall); }
   /** What was thrown flies as a small dark lump. */
-  private thrown: Thing[] = [];
+  private thrown: Thing[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
@@ -142,6 +151,7 @@ export class Scene {
     s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye);
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss();
+    for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z), far = d > PLAIN + (q.far.visible ? -2 : 2); on(q.near, !far); on(q.far, far); }
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
     for (const i of this.items) { on(i.it, !w.did(i.id)); }
