@@ -80,7 +80,7 @@ foe('cellar-1', 'leadback', -46, -4, -172, 120, { once: true });
 foe('cellar-2', 'tethered', -52, -4, -185, 60);
 item('maul', 'maul', -39.4, -4, -171.4); item('rivet-1', 'rivet', -52.6, -4, -171.4); item('bearer-terms', 'bearer-terms', -39.2, -4, -180);
 // The first thing that wants weight: a hoist that goes down only under a laden body. Below lies nothing one needs.
-pad(-58, -180.5, -54, -177.5, -4, 'planks', { thick: 0.3 }); wall(-58, -177.5, -54, -177.5, -4, 4.4); wall(-58, -180.5, -54, -180.6, -4, 4.4); wall(-58, -180.5, -58, -177.5, -4, 4.4); pad(-58.2, -180.8, -54.3, -177.2, 0.8, 'roof');
+pad(-58, -180.5, -54, -177.5, -4, 'planks', { thick: 0.3 }); wall(-58, -177.5, -54, -177.5, -4, 4.4); wall(-58, -180.5, -54, -180.5, -4, 4.4); wall(-58, -180.5, -58, -177.5, -4, 4.4); pad(-58.2, -180.8, -54.3, -177.2, 0.8, 'roof');
 pad(-62, -184, -54, -174, -12, 'mud', THICK); walls(-62, -184, -54, -174, -12, 7.6, { look: 'cliff', t: 0.8 });
 t.lift('hoist', [-56, -12, -179], [-56, -4, -179], 90, { needs: 2 });
 item('plate-body', 'plate-body', -60.4, -12, -175.6); item('ankle-stone', 'ankle-stone', -60.6, -12, -182.6); sign('board-lift', -53.2, -4, -181.8, 90);
