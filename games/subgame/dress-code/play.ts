@@ -90,7 +90,7 @@ class Evening {
   private t(key: string, ...v: (string | number)[]): string { return say(W[key], this.lang, ...v); }
   private face(name: string): string { return this.now.kind === 'own' && this.k.wear ? 'uniform' : name; }
   private mood(name: string): void { const f = this.face(name); picture(this.ctx, f); this.porter.setImage(f); }
-  private speak(text: string): void { this.said.kill(); this.said = new Sheet(); const below = this.s.sheet; this.s.sheet = this.said; this.s.text(0, 74, text, 29, CREAM, 6, { width: 680, max: 1 }); this.s.sheet = below; }
+  private speak(text: string): void { this.said.kill(); this.said = new Sheet(); const below = this.s.sheet; this.s.sheet = this.said; const line = this.s.text(0, 74, text, 29, CREAM, L.walk + 4, { width: 680, max: 1 }); void line; this.s.plate('dark', 0, 74, 706, 50, L.walk + 3); this.s.sheet = below; }
   private save(): void { this.k.now = this.now; keep(this.ctx, this.k); }
   private count(): number { return this.now.seen.filter((g) => g.who < FRIENDLY).length; }
 
