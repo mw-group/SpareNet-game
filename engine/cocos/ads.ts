@@ -3,6 +3,7 @@
 // the play address offers a small file (config.json next to the game folders) that names the
 // provider. Without that file, or with a provider this build does not know, nothing is shown and
 // the game simply goes on. Known today: 'adsense' (Google's H5 Games Ads, Ad Placement API).
+// Inside the Nendory app the app shows the ads itself (AdMob): the game asks it and waits for its word.
 
 import { playConfig, type PlayConfig } from './config';
 
@@ -40,14 +41,51 @@ export function adsOff(on: boolean): void { off = on; }
 export function createAds(hold: (on: boolean) => void): AdsDriver {
   if (typeof window === 'undefined' || typeof document === 'undefined') return NONE;
   let driver: AdsDriver = NONE;
+  const app = (window as { NendoryShell?: Shell }).NendoryShell;
+  if (app) driver = inApp(app, hold);
   // The game does not wait for this: until the answer is there, no ads are shown.
-  void playConfig().then((c) => {
+  else void playConfig().then((c) => {
     if (c.ads?.provider === 'adsense' && /^ca-pub-\d{6,20}$/.test(c.ads.client ?? '')) driver = adsense(c.ads, hold);
   });
   return {
     break: () => (off ? Promise.resolve() : driver.break()),
     reward: () => (off ? Promise.resolve(true) : driver.reward()),
     get rewardReady() { return off || driver.rewardReady; },
+  };
+}
+
+interface Shell { postMessage(text: string): void }
+
+/** The app around the game shows the ads. Each request carries a number; the app answers by calling
+ *  `window.__mwAd(id, state, ok)`: 'show' when the ad covers the screen, 'done' when the game may go on
+ *  (ok: a reward was earned), and with id 0 'ready' (ok: a rewarded ad could start now). An app that does
+ *  not know the question stays silent, and the game goes on. */
+function inApp(app: Shell, hold: (on: boolean) => void): AdsDriver {
+  let ready = false, next = 1;
+  const waiting = new Map<number, (state: string, ok: boolean) => void>();
+  (window as unknown as { __mwAd?: (id: number, state: string, ok?: boolean) => void }).__mwAd = (id, state, ok) => {
+    if (state === 'ready') ready = !!ok;
+    else waiting.get(id)?.(state, !!ok);
+  };
+  const say = (kind: string, id: number): boolean => {
+    try { app.postMessage(JSON.stringify({ mw: 'ad', data: { kind, id } })); return true; } catch { return false; }
+  };
+  const ask = (kind: 'break' | 'reward'): Promise<boolean> => new Promise<boolean>((done) => {
+    const id = next++;
+    let over = false, showing = false;
+    const finish = (ok: boolean): void => { if (over) return; over = true; clearTimeout(silent); waiting.delete(id); if (showing) hold(false); done(ok); };
+    const silent = setTimeout(() => { if (!showing) finish(false); }, SILENCE);
+    waiting.set(id, (state, ok) => {
+      if (state === 'show') { if (!showing) { showing = true; clearTimeout(silent); hold(true); } }
+      else if (state === 'done') finish(ok);
+    });
+    if (!say(kind, id)) finish(false);
+  });
+  say('ask', 0);
+  return {
+    break: () => ask('break').then(() => undefined),
+    reward: () => ask('reward'),
+    get rewardReady() { return ready; },
   };
 }
 
