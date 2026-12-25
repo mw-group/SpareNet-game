@@ -1,0 +1,30 @@
+{
+  "game": "soulwork",
+  "what": "Two weapons of a slow, melancholy sword game, held by a hero of 1.80 m. Both were made from the tools of an old weighing gate.\n\nONE FAMILY. refs/style-sw-hero.jpg, style-sw-leadback.jpg and style-sw-swallower.jpg show the three figures of this game that are finished and loved: same brush, same values, same amount of detail,\nsame kind of faces. The new ones must stand beside them as if the same hand had made it in the same week.\nIT ALSO STANDS IN FRONT OF BLACK. The world has large patches of deep wet ink close by. So the broken paper white rim along every long edge is not decoration: on a black ground\nthe whole weapon must be recognised by it alone, on a pale ground by its dark patches. Prove both in the sheet.\n\nTHE LOOK. refs/ink-a.jpg is the chosen picture of this game and binding: a dark, melancholy world painted with brush and ink on old paper, and yet a\nreal 3D world. (Where the general text below says bright and friendly, this picture counts instead.) Broad wet and dry brush strokes that follow the form,\ndeep ink black in the folds, warm greys, paper white where light falls from above left, edges that break up into dry brush. NO colour except where it is\nnamed here. No clean gradients, no cartoon outline round everything, no plastic. The strokes must be large enough to be read at 5 metres on a phone;\nfine hatching turns into noise there.\nREADABLE IN GREY: walls, floor and mist of the world are grey too, so the figure must stand out at one glance. (1) A clear silhouette of its own. (2) Along\nthe upper and outer edges (head, shoulders, back, forearms, thighs) a broken rim of paper white, 1.5 to 3 cm wide, as if light came from behind and above, painted into the texture.\n(3) The hand or weapon that strikes is much darker or much lighter than the body. (4) Large calm patches of three values: dark, middle, light;\nsquint at your render on a middle grey ground, on a dark ground and on a pale one: it must read on all three.\nReal bodies and real proportions, not chibi, no large heads or hands where it is not said. The design is original: no known creature or hero of another game or film. No blood, no gore.",
+  "size": "Seen in the hands of the hero from 4 to 6 metres, and alone and large in the menu.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 700,
+  "keep": "- Each weapon is a file of its own, one mesh with the name of the file, no skeleton. ORIGIN IN THE MIDDLE OF THE RIGHT HAND'S GRIP, the weapon points up along +Y of the glb (Blender's +Z), its broad side or striking face to +Z of the glb (Blender's -Y); refs/sw-sword.glb is the hero's sword and shows exactly this.\n  (The sentences above about the origin on the floor and the outer size of an old file do not count here.) Where a hand holds it, it is round and 3.4 to 4.2 cm thick. A texture of its own of 512 x 512 for each.\n- Dark handle, light head: the part that strikes must be seen at any distance on black and on pale ground.",
+  "sheet": ", each beside the sword of refs/sw-sword.glb in the same scale and in the fist of refs/sw-hero.glb in its ready pose, on a black, a middle grey and a pale ground",
+  "refs": [
+    "soulwork/art/concepts/ink-a.jpg",
+    "art-tool/models/style-sw-hero.jpg",
+    "art-tool/models/style-sw-leadback.jpg",
+    "art-tool/models/style-sw-swallower.jpg",
+    "art-tool/models/sw-hero/out/sw-hero.glb",
+    "art-tool/models/sw-hero/out/sw-sword.glb"
+  ],
+  "models": [
+    {
+      "name": "sw-maul",
+      "triangles": 700,
+      "what": "The weight maul: a big scale weight lashed to a wooden handle. The bearers beat other people's lead flat with it. The handle 1.35 m long, dark, hand worn wood, from 0.25 m below the origin to 1.10 m above it; on top crosswise-heavy a cast weight like a bell with a flat worn striking face and a thick ring on top, 0.42 m high, 0.30 m thick, lead with paper white broken edges,\nits underside and face polished pale by use, hammer dents; held on by many turns of thick rope that run crosswise over it. It must look as if it could hardly be lifted."
+    },
+    {
+      "name": "sw-pole",
+      "triangles": 700,
+      "what": "The steelyard beam: the iron beam of a large hand scale used as a spear. 2.30 m long, from 0.60 m below the origin to 1.70 m above it, slender (4 cm in the middle, 2.5 cm near the ends), dark iron with a row of small pale notches of the scale along its whole length; the upper end was ground later to a long flat point, 0.40 m, nearly white; 0.35 m below the point a\ncross pin 0.30 m wide on which the pan used to hang, with one short torn piece of chain; near the lower end the ring and a short loop of cord by which it was held, tied visibly a finger's breadth beside the old wear mark."
+    }
+  ]
+}
