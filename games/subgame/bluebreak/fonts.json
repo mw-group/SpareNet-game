@@ -1,5 +1,5 @@
 {
-  "sign": { "from": "rocknroll", "to": "sign.ttf" },
-  "sign-zh": { "from": "zcoolhuangyou", "to": "sign-zh.ttf" },
-  "body": { "from": "lxgwwenkai", "to": "body.ttf" }
+  "sign": {"from": "rocknroll", "to": "sign.ttf", "files": ["bullets.ts", "effects.ts", "kit.ts", "load.ts", "look.ts", "main.ts", "panels.ts", "pilot.ts", "play.ts", "sim.ts", "sounds.ts", "stages.ts", "swarm.ts", "words.ts", "content/stages.ts"]},
+  "sign-zh": {"from": "zcoolhuangyou", "to": "sign-zh.ttf", "files": ["bullets.ts", "effects.ts", "kit.ts", "load.ts", "look.ts", "main.ts", "panels.ts", "pilot.ts", "play.ts", "sim.ts", "sounds.ts", "stages.ts", "swarm.ts", "words.ts", "content/stages.ts"]},
+  "body": {"from": "lxgwwenkai", "to": "body.ttf", "files": ["bullets.ts", "effects.ts", "kit.ts", "load.ts", "look.ts", "main.ts", "panels.ts", "pilot.ts", "play.ts", "sim.ts", "sounds.ts", "stages.ts", "swarm.ts", "words.ts", "content/stages.ts"]}
 }

@@ -8,7 +8,7 @@ import { CREAM, GOLD, H, imagesOf, L, RED, SIZES, SKY, W } from './look';
 import { overPanel, pausePanel, wonPanel } from './panels';
 import { FH, HEART, LEVEL, MOST_BOTTLES, Sim, STEP, type Foe, type Hand, type Item, type Plane } from './sim';
 import { hear, MUSIC } from './sounds';
-import { BOSSES, STAGES } from './stages';
+import type { Stage as Plan } from './stages';
 import { Swarm } from './swarm';
 
 export interface Flight { stage: number; two: boolean; planes?: Partial<Plane>[]; total?: number; from?: number }
@@ -27,10 +27,10 @@ export function playScene(): SceneDef {
       const mine = ++turn, f = data as Flight | undefined;
       if (!f) { ctx.goto('title'); return; }
       const wait = ctx.world.spawn({ x: 0, y: 0, shape: { kind: 'rect', width: W + 40, height: H + 40, color: '#223a52' }, layer: L.ground - 5 });
-      await ctx.load(imagesOf(f.stage));
+      const [plan] = await Promise.all([ctx.content.get<Plan>('stages', f.stage - 1), ctx.load(imagesOf(f.stage))]);
       if (mine !== turn) return;
       wait.kill();
-      new Play(ctx, f);
+      new Play(ctx, f, plan);
       // The next place is fetched while this one is flown.
       if (f.stage < 8) ctx.time.after(12, () => { void ctx.load(imagesOf(f.stage + 1)); });
     },
@@ -63,10 +63,10 @@ class Play {
   private stopped = false; private ended = false;
   private heard = '';
 
-  constructor(private ctx: Ctx, private f: Flight) {
+  constructor(private ctx: Ctx, private f: Flight, private plan: Plan) {
     const s = (this.s = new Stage(ctx)), i = f.stage - 1;
     s.menu = false;
-    this.sim = new Sim(f.stage, LEVEL, f.planes ?? (f.two ? [{}, {}] : [{}]), ctx.random.int(1, 1e9), f.from ?? 0);
+    this.sim = new Sim(f.stage, plan, LEVEL, f.planes ?? (f.two ? [{}, {}] : [{}]), ctx.random.int(1, 1e9), f.from ?? 0);
     for (const k of [0, 1]) this.grounds.push(s.pic('ground' + f.stage, 0, k * 1440, L.ground));
     this.veil = s.box(0, 0, W + 40, H + 40, '#0d1b2e', L.veil); this.veil.alpha = VEIL[i];
     this.dawn = s.box(0, 0, W + 40, H + 40, '#8fd6ff', L.veil + 1); this.dawn.alpha = 0;
@@ -111,7 +111,7 @@ class Play {
   /** The name of the place, while one flies in. */
   private card(): void {
     const s = this.s, n = this.f.stage, k = this.f.from ? 0.7 : 1;
-    const parts = [s.sign(0, 236, s.say('ready', n), 34, GOLD, L.word), s.sign(0, 176, s.say('name' + n), s.lang === 'en' ? 50 : 60, CREAM, L.word), s.text(0, 92, s.say('news' + n), 28, CREAM, L.word)];
+    const parts = [s.sign(0, 236, s.say('ready', n), 34, GOLD, L.word), s.sign(0, 176, s.say('name' + n), s.lang === 'en' ? 50 : 60, CREAM, L.word), s.text(0, 92, s.pick(this.plan.news), 28, CREAM, L.word)];
     const back = s.box(0, 156, W + 40, 260, '#0f1f35', L.word - 1);
     void s.run(0.5, (t) => { back.alpha = 0.55 * t; for (const a of parts) a.alpha = t; }).then(() => s.run(0.6, (t) => { back.alpha = 0.55 * (1 - t); for (const a of parts) a.alpha = 1 - t; }, 2.6 * k)).then(() => { back.kill(); for (const a of parts) a.kill(); });
   }
@@ -172,8 +172,8 @@ class Play {
     this.happen();
     this.swarm.show(this.owed); this.own.show(this.owed);
     this.sky(dt); this.showFoes(dt); this.showItems(dt); this.showPlanes(dt); this.showHud(dt);
-    if (!this.ended && sim.state === 'clear' && sim.since > 3.4) { this.ended = true; wonPanel(this.s, this.f, sim); }
-    if (!this.ended && sim.state === 'lost' && sim.since > 1.6) { this.ended = true; overPanel(this.s, this.f, sim, STAGES[this.f.stage - 1].mark); }
+    if (!this.ended && sim.state === 'clear' && sim.since > 3.4) { this.ended = true; void wonPanel(this.s, this.f, sim); }
+    if (!this.ended && sim.state === 'lost' && sim.since > 1.6) { this.ended = true; void overPanel(this.s, this.f, sim, this.plan.mark); }
   }
 
   private sky(dt: number): void {
@@ -268,7 +268,7 @@ class Play {
     if (this.scoreAt <= 0 && total !== this.scoreNow) { this.scoreAt = 0.25; this.scoreNow = total; this.score.setText(String(total)); }
     const b = sim.boss, on = !!b && sim.state === 'boss';
     this.bar.visible = this.barBack.visible = on;
-    this.pips.forEach((a, k) => { a.visible = on && k < BOSSES[this.f.stage - 1].phases.length - 1 - sim.phase; });
+    this.pips.forEach((a, k) => { a.visible = on && k < this.plan.boss.phases.length - 1 - sim.phase; });
     if (on) { const k = clamp(b!.hp / b!.full, 0.001, 1); this.bar.scaleX = k; this.bar.x = -230 * (1 - k); }
   }
 

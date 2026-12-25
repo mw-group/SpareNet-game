@@ -6,9 +6,11 @@ import { DUSK, INK } from './look';
 import type { Flight } from './play';
 import { LEVEL, PLANES, type Sim } from './sim';
 
-/** `open`: the furthest stage reached. `medals`: 0 to 3 for each stage, under level-stage: older saves hold three levels, and the best counts. */
-export interface Saved { open: number; best: number; medals: Record<string, number> }
-export const saved = (ctx: Ctx): Saved => ({ open: 1, best: 0, medals: {}, ...ctx.save.get<Partial<Saved>>('sky', {}) });
+/** `medals`: 0 to 3 for each stage, under level-stage: older saves hold three levels, and the best counts. How far one has got is the platform's to say. */
+export interface Saved { best: number; medals: Record<string, number> }
+export const saved = (ctx: Ctx): Saved => ({ best: 0, medals: {}, ...ctx.save.get<Partial<Saved>>('sky', {}) });
+/** The furthest stage that may be flown, 1 to 8. */
+export const furthest = (ctx: Ctx): number => ctx.content.reached('stages') + 1;
 const keep = (ctx: Ctx, more: Partial<Saved>): void => ctx.save.set('sky', { ...saved(ctx), ...more });
 
 export function pausePanel(s: Stage, done: () => void, f: Flight): void {
@@ -22,25 +24,27 @@ export function pausePanel(s: Stage, done: () => void, f: Flight): void {
 /** The planes as they go into the next stage. Whoever has none left gets one. */
 const crew = (sim: Sim): Flight['planes'] => sim.planes.map((p) => ({ lives: Math.max(1, p.lives), bottles: Math.max(p.bottles, 2), badge: p.badge, power: p.power, meter: p.meter }));
 
-export function wonPanel(s: Stage, f: Flight, sim: Sim): void {
+export async function wonPanel(s: Stage, f: Flight, sim: Sim): Promise<void> {
   const { ctx } = s, old = saved(ctx), key = LEVEL + '-' + f.stage, total = (f.total ?? 0) + sim.score, last = f.stage === 8;
   const medals = 1 + (sim.losses === 0 ? 1 : 0) + (sim.opened === 0 ? 1 : 0);
-  keep(ctx, { open: Math.max(old.open, Math.min(8, f.stage + 1)), best: Math.max(old.best, total), medals: { ...old.medals, [key]: Math.max(old.medals[key] ?? 0, medals) } });
-  ctx.platform.event('level_end', { stage: f.stage, level: LEVEL }); ctx.platform.rank.submit(total);
+  keep(ctx, { best: Math.max(old.best, total), medals: { ...old.medals, [key]: Math.max(old.medals[key] ?? 0, medals) } });
+  ctx.platform.event('level_end', { stage: f.stage, level: LEVEL });
+  await ctx.content.result('stages', f.stage - 1, { won: true, score: sim.score, rank: total });
   const next = (): void => { if (last) ctx.goto('over', { ...f, total: total }); else ctx.goto('play', { stage: f.stage + 1, two: f.two, planes: crew(sim), total: total } satisfies Flight); };
   const p = new Panel(s, 820, s.say('name' + f.stage), 620);
   for (let i = 0; i < 3; i++) { const m = p.pic('medal', (i - 1) * 136, 262, 1.15); if (i >= medals) m.alpha = 0.16; }
   const lines: [string, string][] = [['score', String(total)], ['downed', String(sim.downed)], ['suns', String(sim.suns)], ['grazed', String(sim.grazes)], ['hits', String(sim.losses)]];
   lines.forEach(([k, v], i) => { p.text(-236, 142 - i * 54, s.say(k), 28, { align: 'left' }); p.sign(236, 142 - i * 54, v, 30, INK, 'right'); });
-  p.button(0, -196, 400, 100, s.say(last ? 'ok' : 'next'), 'orange', 'next', next);
+  if (last || furthest(ctx) > f.stage) p.button(0, -196, 400, 100, s.say(last ? 'ok' : 'next'), 'orange', 'next', next);
   p.button(-126, -318, 230, 84, s.say('again'), 'blue', 'again', () => ctx.goto('play', { ...f, from: 0 }));
   p.button(126, -318, 230, 84, s.say('toTitle'), 'navy', 'title', () => ctx.goto('title'));
 }
 
-export function overPanel(s: Stage, f: Flight, sim: Sim, mark: number): void {
+export async function overPanel(s: Stage, f: Flight, sim: Sim, mark: number): Promise<void> {
   const { ctx } = s, total = (f.total ?? 0) + sim.score, end = sim.state === 'lost' && !!sim.boss;
   if (total > saved(ctx).best) keep(ctx, { best: total });
-  ctx.platform.event('game_over', { stage: f.stage, level: LEVEL }); ctx.platform.rank.submit(total);
+  ctx.platform.event('game_over', { stage: f.stage, level: LEVEL });
+  await ctx.content.result('stages', f.stage - 1, { won: false, score: sim.score, rank: total });
   // One goes on shortly before the place where the last plane was lost, with full hands.
   const from = end ? 1000 : sim.t > mark ? mark : 0;
   const p = new Panel(s, 700, s.say('over'), 600);
@@ -58,12 +62,12 @@ export function fly(s: Stage, stage: number, two: boolean): void {
 }
 
 export function stagesPanel(s: Stage): void {
-  const p = new Panel(s, 1120, s.say('stages'), 660), old = saved(s.ctx);
+  const p = new Panel(s, 1120, s.say('stages'), 660), old = saved(s.ctx), open = furthest(s.ctx), done = s.ctx.content.done('stages');
   for (let n = 1; n <= 8; n++) {
-    const y = 420 - (n - 1) * 112, free = n <= old.open;
+    const y = 420 - (n - 1) * 112, free = n <= open;
     const face = p.button(-46, y, 486, 94, free ? s.say('name' + n) : '?', free ? 'blue' : 'navy', 'stage-' + n, () => { if (free) fly(s, n, false); });
     if (!free) for (const a of face) a.alpha = 0.45;
-    const best = Math.max(0, ...[0, 1, 2].map((l) => old.medals[l + '-' + n] ?? 0));
+    const best = n > done ? 0 : Math.max(0, ...[0, 1, 2].map((l) => old.medals[l + '-' + n] ?? 0));
     for (let i = 0; i < best; i++) p.pic('medal', 216 + i * 33, y, 0.46).layer += 2;
   }
   p.button(0, -484, 240, 80, s.say('back'), 'navy', 'back', () => p.close());

@@ -1,10 +1,11 @@
 // Bluebreak: a small plane against the machines that make the weather. Eight places, a big machine at the end of each.
 //
 // bullets.ts  thousands of bullets in plain arrays        swarm.ts   their picture
-// sim.ts      the rules, without screen or sound          stages.ts  machines, waves, attacks of the big ones
+// sim.ts      the rules, without screen or sound          stages.ts  how the machines fly and shoot
 // play.ts     hands, picture and sound of a flight        panels.ts  pause, results, way in, help, what is saved
 // load.ts     the bullet test (numbers: load.md)          pilot.ts   a pilot for check-stages.mjs, which proves the stages
 // kit.ts      animation, words, buttons, panels           look.ts    pictures, sizes, colours, layers
+// content/stages.ts  the eight places: waves, machines, the big ones. The platform hands them out one by one
 // words.ts    every word in three languages               effects.ts particles, the weather
 // sounds.ts   written by art-tool/sound/install.mjs       art/       list of pictures for Codex, the sheet of bullets
 
@@ -13,12 +14,12 @@ import * as FX from './effects';
 import { easeBack, Stage } from './kit';
 import { CREAM, GOLD, H, IMAGES, L, LATER, W } from './look';
 import { loadScene } from './load';
-import { fly, helpPanel, saved, stagesPanel } from './panels';
+import { fly, furthest, helpPanel, saved, stagesPanel } from './panels';
 import { playScene, type Flight } from './play';
 import { MUSIC, SOUNDS } from './sounds';
 
 function titleScene(ctx: Ctx): void {
-  const s = new Stage(ctx), old = saved(ctx);
+  const s = new Stage(ctx), old = saved(ctx), open = furthest(ctx);
   if (MUSIC.title) ctx.audio.music('title', { volume: 0.42 });
   s.pic('bg-title', 0, 0, L.ground);
   s.fx.emitter(FX.motes, { x: 0, y: 120, rate: 3, layer: L.spark });
@@ -27,7 +28,7 @@ function titleScene(ctx: Ctx): void {
   void s.run(0.5, (k) => { name.scaleX = name.scaleY = Math.max(0.01, easeBack(k)); });
   let y = -176;
   s.button(0, y, 430, 106, s.say('start'), 'orange', L.hud, 'start', () => fly(s, 1, false));
-  if (old.open > 1) { y -= 112; s.button(0, y, 430, 92, s.say('goon', old.open), 'orange', L.hud, 'goon', () => fly(s, old.open, false)); }
+  if (open > 1) { y -= 112; s.button(0, y, 430, 92, s.say('goon', open), 'orange', L.hud, 'goon', () => fly(s, open, false)); }
   s.button(-112, y - 108, 212, 84, s.say('two'), 'blue', L.hud, 'two', () => fly(s, 1, true));
   s.button(112, y - 108, 212, 84, s.say('stages'), 'blue', L.hud, 'stages', () => stagesPanel(s));
   s.button(-112, y - 206, 212, 84, s.say('help'), 'blue', L.hud, 'help', () => helpPanel(s));

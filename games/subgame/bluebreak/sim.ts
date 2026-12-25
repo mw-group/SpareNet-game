@@ -2,7 +2,7 @@
 // check-stages.mjs can fly whole stages with it. It is stepped 60 times a second; what happened stands in `events`.
 
 import { Bullets, OWN, type Extra } from './bullets';
-import { BOSSES, KINDS, STAGES, type Kind, type Wave, type Way } from './stages';
+import { ATTACKS, SHOTS, type Kind, type Stage, type Wave, type Way } from './stages';
 
 export const STEP = 1 / 60;
 /** Half the width and height of the field. */
@@ -51,7 +51,7 @@ export interface Happening { k: string; x: number; y: number; what?: string; n?:
 export type Attack = (s: Sim, f: Foe) => Generator<number, void, unknown>;
 
 export class Sim {
-  readonly stage: number; readonly level: Level;
+  readonly stage: number; readonly plan: Stage; readonly level: Level;
   t = 0;
   planes: Plane[] = [];
   readonly shots = new Bullets(300);
@@ -77,10 +77,10 @@ export class Sim {
   private ids = 1;
   private seed: number;
 
-  constructor(stage: number, level: Level, planes: Partial<Plane>[], seed: number, from = 0) {
-    this.stage = stage; this.level = level; this.seed = seed >>> 0 || 1;
+  constructor(stage: number, plan: Stage, level: Level, planes: Partial<Plane>[], seed: number, from = 0) {
+    this.stage = stage; this.plan = plan; this.level = level; this.seed = seed >>> 0 || 1;
     this.planes = planes.map((p, i) => ({ id: i, x: planes.length > 1 ? (i ? 110 : -110) : 0, y: -FH - 60, up: true, lives: PLANES[level], bottles: BOTTLES, badge: i ? 1 : 0, power: 1, safe: 2.2, back: 0, doom: 0, fire: 0, lean: 0, meter: 0, ...p }) as Plane);
-    this.waves = STAGES[stage - 1].waves;
+    this.waves = plan.waves;
     this.t = from;
     while (this.next < this.waves.length && this.waves[this.next].at < from) this.next++;
   }
@@ -194,7 +194,7 @@ export class Sim {
       while (this.next < this.waves.length && this.waves[this.next].at <= this.t) { const w = this.waves[this.next++]; for (let i = 0; i < (w.n ?? 1); i++) this.queue.push({ at: w.at + i * (w.gap ?? 0.4), wave: w, i: i }); }
       const due = this.queue.filter((q) => q.at <= this.t);
       if (due.length) { this.queue = this.queue.filter((q) => q.at > this.t); for (const q of due) this.enter(q.wave, q.i); }
-      if (this.t >= STAGES[this.stage - 1].until && !this.queue.length) { this.go('warn'); this.tell('warn'); }
+      if (this.t >= this.plan.until && !this.queue.length) { this.go('warn'); this.tell('warn'); }
     } else if (this.state === 'warn') {
       if (this.since > 2.6) { this.go('boss'); this.big(); }
     } else if (this.state === 'boss') this.command(dt);
@@ -205,7 +205,7 @@ export class Sim {
     }
   }
   private enter(w: Wave, i: number): void {
-    const def = KINDS[w.kind], side = w.side ?? (w.x < 0 ? 1 : -1), odd = w.mirror && i % 2 ? -1 : 1;
+    const def = this.plan.kinds[w.kind], side = w.side ?? (w.x < 0 ? 1 : -1), odd = w.mirror && i % 2 ? -1 : 1;
     const x = (w.x + (w.dx ?? 0) * i) * odd;
     this.foes.push({
       id: this.ids++, kind: w.kind, def: def, x: x, y: w.way === 'arc' ? (w.y ?? 420) : FH + 70, hp: def.hp * TOUGH[this.level] * (this.two ? 1.6 : 1), full: def.hp, age: 0, r: def.r,
@@ -225,34 +225,35 @@ export class Sim {
     else { f.y += Math.min(320, (f.age - f.hold) * 200) * dt; }
     if (f.y < -FH - 80 || f.y > FH + 130 || f.x < -FW - 130 || f.x > FW + 130) { f.alive = false; return; }
     // Machines that are low, or right on top of a plane, hold their fire: nobody is shot from behind or at arm's length.
-    if (!f.def.attack || this.state === 'fall' || this.state === 'clear') return;
+    const shot = SHOTS[f.kind];
+    if (!shot || this.state === 'fall' || this.state === 'clear') return;
     f.wait -= dt;
     if (f.wait > 0) return;
     if (f.y < -160 || f.y > FH - 30 || Math.abs(f.x) > FW - 6) { f.wait = 0.1; return; }
     const p = this.prey(f.x, f.y);
     if (Math.hypot(p.x - f.x, p.y - f.y) < 150) { f.wait = 0.2; return; }
     if (f.def.times && f.shots >= f.def.times) return;
-    f.def.attack(this, f);
+    shot(this, f);
     f.shots++; f.wait += (f.def.every ?? 2) * WAIT[this.level];
     if ((f.def.every ?? 2) > 0.7) this.tell('spray', f.x, f.y);
   }
 
   // ───────── The big machine ─────────
   private big(): void {
-    const def = BOSSES[this.stage - 1];
+    const def = this.plan.boss;
     this.foes.push(this.boss = { id: this.ids++, kind: 'boss' + this.stage, def: { hp: 1, r: def.r, speed: 0, points: 20000 }, x: 0, y: FH + 260, hp: 1, full: 1, age: 0, r: def.r, way: 'hover', x0: 0, y0: 0, side: 1, hold: 0, gift: '', wait: 0, shots: 0, angle: 0, spin: 0, alive: true, sore: 9, tx: 0, ty: 380, pace: 0.9 });
     this.phase = -1;
     this.shed(2.4);
   }
   /** The next part of the shell. */
   private shed(pause: number): void {
-    const b = this.boss!, def = BOSSES[this.stage - 1].phases[++this.phase];
+    const b = this.boss!, def = this.plan.boss.phases[++this.phase];
     this.runs = [];
     if (!def) { this.fell(); return; }
     b.full = b.hp = def.hp * TOUGH[this.level] * (this.two ? 1.6 : 1);
     b.pace = 1; b.tx = 0; b.ty = 380;
     this.left = 48 + pause;
-    this.runs = def.attacks.map((a, i) => ({ gen: a(this, b), wait: pause + i * 0.4 }));
+    this.runs = def.attacks.map(([name, ...n], i) => ({ gen: ATTACKS[name](...n)(this, b), wait: pause + i * 0.4 }));
   }
   private command(dt: number): void {
     this.left -= dt;
@@ -301,7 +302,7 @@ export class Sim {
     if (this.state !== 'boss') return;
     this.wipe();
     this.score += 5000 * this.stage;
-    if (this.phase + 1 < BOSSES[this.stage - 1].phases.length) { this.tell('shift', f.x, f.y); this.give(this.phase % 2 ? 'bomb' : 'badge', f.x, f.y - 60); }
+    if (this.phase + 1 < this.plan.boss.phases.length) { this.tell('shift', f.x, f.y); this.give(this.phase % 2 ? 'bomb' : 'badge', f.x, f.y - 60); }
     for (let i = 0; i < 10; i++) this.give('sun', f.x + this.range(-120, 120), f.y + this.range(-80, 80));
     this.shed(1.7);
   }

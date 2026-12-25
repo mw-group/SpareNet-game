@@ -1,8 +1,10 @@
-// Bluebreak, the eight places: the machines and how they attack, when they come, and the big machine at each end.
+// Bluebreak, how the machines fly and shoot, the small ones and the big ones, and what a place is made of. The eight
+// places themselves stand in content/stages.ts and come from the platform.
 // Speeds are pixels per second, angles radians (down is -PI/2). The level changes counts, speeds and waits: see sim.ts.
 
 import { BEAD, DROP, RING, SEED } from './bullets';
 import type { Attack, Foe, Sim } from './sim';
+import type { Line } from './words';
 
 const PI = Math.PI, DOWN = -PI / 2, TAU = PI * 2;
 /** Colours on the sheet. */
@@ -17,7 +19,6 @@ export interface Kind {
   hp: number; r: number; speed: number; points: number;
   /** Seconds to the first attack and between attacks, and how many there are at most. */
   first?: number; every?: number; times?: number;
-  attack?: (s: Sim, f: Foe) => void;
 }
 export interface Wave {
   /** Seconds since the beginning of the stage. */
@@ -30,87 +31,42 @@ export interface Wave {
   gift?: string;
 }
 
-export const KINDS: Record<string, Kind> = {
-  // Terraces
-  brolly: { hp: 3, r: 32, speed: 150, points: 200, first: 0.9, every: 2.4, times: 2, attack: (s, f) => s.one(BEAD + ROSE, f.x, f.y, s.aim(f.x, f.y), 190) },
-  can: { hp: 15, r: 40, speed: 120, points: 700, first: 1.1, every: 1.7, attack: (s, f) => s.fan(DROP + VIOLET, f.x, f.y - 30, DOWN, 5, 0.9, 120, { push: 120, to: 300 }) },
-  // Harbour
-  buoy: { hp: 10, r: 36, speed: 85, points: 500, first: 1, every: 2.3, attack: (s, f) => s.ring(RING + AMBER, f.x, f.y, 10, 120, f.shots * 0.3) },
-  gull: { hp: 4, r: 34, speed: 190, points: 300, first: 0.5, every: 0.75, attack: (s, f) => s.one(SEED + ROSE, f.x, f.y - 16, DOWN + f.side * 0.12, 210) },
-  // Hills
-  pinwheel: { hp: 9, r: 38, speed: 95, points: 500, first: 0.7, every: 0.34, attack: (s, f) => { f.spin += 0.42; s.ring(BEAD + VIOLET, f.x, f.y, 3, 135, f.spin); } },
-  kite: { hp: 16, r: 40, speed: 120, points: 800, first: 1, every: 1.5, attack: (s, f) => { const a = s.aim(f.x, f.y); for (const k of [-1, 1]) s.row(SEED + ROSE, f.x, f.y, a + k * 0.7, 3, 150, 220, { turn: -k * 0.62, turns: 2.1 }); } },
-  // Pass
-  flake: { hp: 9, r: 36, speed: 100, points: 500, first: 0.9, every: 2, attack: (s, f) => { s.ring(BEAD + AMBER, f.x, f.y, 6, 105, f.shots * 0.5); s.ring(BEAD + ROSE, f.x, f.y, 6, 155, f.shots * 0.5); } },
-  blower: { hp: 22, r: 42, speed: 110, points: 900, first: 1, every: 1.5, attack: (s, f) => { const a = s.aim(f.x, f.y); for (let i = s.level === 0 ? 4 : 7; i > 0; i--) s.one(BEAD + VIOLET, f.x, f.y - 20, a + s.range(-0.55, 0.55), s.range(110, 230)); } },
-  // Desert
-  lens: { hp: 14, r: 38, speed: 120, points: 800, first: 1, every: 1.8, attack: (s, f) => s.row(SEED + RED, f.x, f.y, s.aim(f.x, f.y), 7, 170, 340) },
-  scarab: { hp: 16, r: 40, speed: 110, points: 800, first: 0.8, every: 1.9, attack: (s, f) => { s.ring(RING + AMBER, f.x, f.y, 9, 60, f.shots * 0.35, { push: 90, to: 210 }); } },
-  // City
-  coil: { hp: 17, r: 38, speed: 120, points: 900, first: 1, every: 1.4, attack: (s, f) => { const a = s.aim(f.x, f.y); for (const k of [-1, 1]) for (let i = 0; i < 3; i++) s.one(SEED + VIOLET, f.x, f.y, a + k * 0.5 + i * k * 0.08, 190 + i * 25, { turn: -k * 1.1, turns: 0.9 }); } },
-  cloud: { hp: 28, r: 46, speed: 100, points: 1100, first: 1, every: 0.46, attack: (s, f) => { if (f.shots % 7 > 4) return; for (const k of [-1, 0, 1]) s.one(DROP + AMBER, f.x + k * 30, f.y - 34, DOWN, 170, { push: 160, to: 330 }); } },
-  // Sea
-  ray: { hp: 18, r: 46, speed: 125, points: 1000, first: 0.5, every: 0.24, attack: (s, f) => { f.spin += 0.3; for (const k of [-1, 1]) s.one(SEED + ROSE, f.x + k * 40, f.y, DOWN + k * Math.sin(f.spin) * 0.9, 170); } },
-  shell: { hp: 18, r: 40, speed: 85, points: 1000, first: 0.7, every: 0.12, attack: (s, f) => { f.spin += 0.52; if (s.level > 0 || f.shots % 2) s.one(BEAD + AMBER, f.x, f.y, f.spin, 130); } },
-  // Weather Office
-  clockbird: { hp: 14, r: 38, speed: 165, points: 1000, first: 0.7, every: 1.6, attack: (s, f) => s.ring(BEAD + ROSE, f.x, f.y, 12, 140, f.shots * 0.13) },
-  vane: { hp: 30, r: 42, speed: 110, points: 1300, first: 1, every: 0.36, attack: (s, f) => { f.spin += 0.23; s.ring(SEED + VIOLET, f.x, f.y, 4, 175, f.spin); } },
-  // Everywhere
-  bellows: { hp: 170, r: 64, speed: 100, points: 5000, first: 1.4, every: 1.15, attack: (s, f) => {
+/** A part of the shell of a big machine: its life, and the attacks that run side by side, each by its name in ATTACKS with its numbers. */
+export interface Phase { hp: number; attacks: [name: string, ...numbers: number[]][] }
+export interface Stage {
+  /** `until`: when the waves are over. `mark`: where one goes on after losing in the second half. */
+  until: number; mark: number;
+  /** What one hears about the place while flying in. */
+  news: Line;
+  /** The machines that come here. */
+  kinds: Record<string, Kind>;
+  waves: Wave[];
+  boss: { r: number; phases: Phase[] };
+}
+
+/** One attack of a small machine. */
+export const SHOTS: Record<string, (s: Sim, f: Foe) => void> = {
+  brolly: (s, f) => s.one(BEAD + ROSE, f.x, f.y, s.aim(f.x, f.y), 190),
+  can: (s, f) => s.fan(DROP + VIOLET, f.x, f.y - 30, DOWN, 5, 0.9, 120, { push: 120, to: 300 }),
+  buoy: (s, f) => s.ring(RING + AMBER, f.x, f.y, 10, 120, f.shots * 0.3),
+  gull: (s, f) => s.one(SEED + ROSE, f.x, f.y - 16, DOWN + f.side * 0.12, 210),
+  pinwheel: (s, f) => { f.spin += 0.42; s.ring(BEAD + VIOLET, f.x, f.y, 3, 135, f.spin); },
+  kite: (s, f) => { const a = s.aim(f.x, f.y); for (const k of [-1, 1]) s.row(SEED + ROSE, f.x, f.y, a + k * 0.7, 3, 150, 220, { turn: -k * 0.62, turns: 2.1 }); },
+  flake: (s, f) => { s.ring(BEAD + AMBER, f.x, f.y, 6, 105, f.shots * 0.5); s.ring(BEAD + ROSE, f.x, f.y, 6, 155, f.shots * 0.5); },
+  blower: (s, f) => { const a = s.aim(f.x, f.y); for (let i = s.level === 0 ? 4 : 7; i > 0; i--) s.one(BEAD + VIOLET, f.x, f.y - 20, a + s.range(-0.55, 0.55), s.range(110, 230)); },
+  lens: (s, f) => s.row(SEED + RED, f.x, f.y, s.aim(f.x, f.y), 7, 170, 340),
+  scarab: (s, f) => { s.ring(RING + AMBER, f.x, f.y, 9, 60, f.shots * 0.35, { push: 90, to: 210 }); },
+  coil: (s, f) => { const a = s.aim(f.x, f.y); for (const k of [-1, 1]) for (let i = 0; i < 3; i++) s.one(SEED + VIOLET, f.x, f.y, a + k * 0.5 + i * k * 0.08, 190 + i * 25, { turn: -k * 1.1, turns: 0.9 }); },
+  cloud: (s, f) => { if (f.shots % 7 > 4) return; for (const k of [-1, 0, 1]) s.one(DROP + AMBER, f.x + k * 30, f.y - 34, DOWN, 170, { push: 160, to: 330 }); },
+  ray: (s, f) => { f.spin += 0.3; for (const k of [-1, 1]) s.one(SEED + ROSE, f.x + k * 40, f.y, DOWN + k * Math.sin(f.spin) * 0.9, 170); },
+  shell: (s, f) => { f.spin += 0.52; if (s.level > 0 || f.shots % 2) s.one(BEAD + AMBER, f.x, f.y, f.spin, 130); },
+  clockbird: (s, f) => s.ring(BEAD + ROSE, f.x, f.y, 12, 140, f.shots * 0.13),
+  vane: (s, f) => { f.spin += 0.23; s.ring(SEED + VIOLET, f.x, f.y, 4, 175, f.spin); },
+  bellows: (s, f) => {
     if (f.shots % 4 < 3) for (const k of [-1, 1]) s.fan(BEAD + ROSE, f.x + k * 44, f.y - 50, DOWN + k * 0.25, 5, 0.9 - (f.shots % 4) * 0.2, 150 + (f.shots % 4) * 25);
     else s.ring(RING + VIOLET, f.x, f.y, 20, 125, s.random());
-  } },
-  balloon: { hp: 9, r: 46, speed: 75, points: 500 },
+  },
 };
-
-const w = (at: number, kind: string, way: Way, x: number, more: Partial<Wave> = {}): Wave => ({ at: at, kind: kind, way: way, x: x, ...more });
-/** `until`: when the waves are over. `mark`: where one goes on after losing in the second half. */
-export const STAGES: { until: number; mark: number; waves: Wave[] }[] = [
-  { until: 78, mark: 41, waves: [
-    w(2.5, 'brolly', 'fall', -200, { n: 5, gap: 0.6, dx: 40 }), w(6.5, 'brolly', 'fall', 200, { n: 5, gap: 0.6, dx: -40 }), w(11, 'balloon', 'drop', -120, { gift: 'badge' }),
-    w(12, 'brolly', 'fall', -260, { n: 8, gap: 0.45, mirror: true, dx: 25 }), w(17, 'can', 'hover', 0, { y: 400, hold: 8 }), w(20, 'brolly', 'dive', -240, { n: 6, gap: 0.5, dx: 96 }),
-    w(26, 'can', 'hover', -170, { n: 2, gap: 0.3, dx: 340, y: 420, hold: 8 }), w(30, 'brolly', 'arc', -430, { n: 7, gap: 0.35, y: 360 }), w(34, 'balloon', 'drop', 150, { gift: 'badge' }),
-    w(35, 'brolly', 'arc', 430, { n: 7, gap: 0.35, y: 300 }), w(41, 'brolly', 'fall', 0, { n: 9, gap: 0.4, dx: 32, mirror: true }), w(45, 'can', 'hover', -200, { n: 3, gap: 0.5, dx: 200, y: 440, dy: -30, hold: 9 }),
-    w(53, 'balloon', 'drop', 0, { gift: 'bomb' }), w(54, 'bellows', 'hover', 0, { y: 380, hold: 16, gift: 'badge' }), w(60, 'brolly', 'arc', -430, { n: 5, gap: 0.5, y: 260 }), w(65, 'brolly', 'arc', 430, { n: 5, gap: 0.5, y: 260 }),
-    w(71, 'brolly', 'dive', 260, { n: 7, gap: 0.35, dx: -86 }) ] },
-  { until: 82, mark: 40, waves: [
-    w(2.5, 'gull', 'arc', -430, { n: 6, gap: 0.45, y: 420 }), w(6, 'gull', 'arc', 430, { n: 6, gap: 0.45, y: 360 }), w(10, 'buoy', 'fall', -180, { n: 2, gap: 0.5, dx: 360 }), w(12, 'balloon', 'drop', 60, { gift: 'badge' }),
-    w(15, 'buoy', 'fall', 0, { n: 3, gap: 1.6, dx: 130, mirror: true }), w(21, 'gull', 'arc', -430, { n: 9, gap: 0.35, y: 450, mirror: true }), w(25, 'can', 'hover', -190, { n: 2, gap: 0.3, dx: 380, y: 410, hold: 9 }),
-    w(31, 'buoy', 'fall', -240, { n: 4, gap: 0.7, dx: 160 }), w(35, 'balloon', 'drop', -160, { gift: 'badge' }), w(40, 'brolly', 'dive', -250, { n: 8, gap: 0.3, dx: 70 }), w(44, 'gull', 'arc', 430, { n: 8, gap: 0.4, y: 440 }),
-    w(48, 'balloon', 'drop', 180, { gift: 'bomb' }), w(49, 'bellows', 'hover', -110, { y: 400, hold: 15, gift: 'badge' }), w(54, 'buoy', 'fall', 220, { n: 3, gap: 2.4, dx: -60 }), w(63, 'can', 'hover', -210, { n: 3, gap: 0.4, dx: 210, y: 430, hold: 9 }),
-    w(68, 'gull', 'arc', -430, { n: 10, gap: 0.35, y: 400, mirror: true }), w(74, 'buoy', 'fall', -120, { n: 3, gap: 0.4, dx: 120 }) ] },
-  { until: 84, mark: 42, waves: [
-    w(2.5, 'pinwheel', 'fall', -160, { n: 2, gap: 0.8, dx: 320 }), w(7, 'gull', 'arc', 430, { n: 7, gap: 0.4, y: 400 }), w(11, 'pinwheel', 'fall', 0, { n: 3, gap: 1, dx: 140, mirror: true }), w(13, 'balloon', 'drop', -200, { gift: 'badge' }),
-    w(17, 'kite', 'hover', -180, { n: 2, gap: 0.4, dx: 360, y: 420, hold: 9 }), w(22, 'pinwheel', 'fall', -60, { n: 2, gap: 2, dx: 120 }), w(28, 'kite', 'hover', -220, { n: 3, gap: 0.5, dx: 220, y: 440, dy: -20, hold: 9 }),
-    w(35, 'gull', 'arc', -430, { n: 10, gap: 0.3, y: 380, mirror: true }), w(38, 'balloon', 'drop', 100, { gift: 'badge' }), w(42, 'pinwheel', 'fall', -240, { n: 5, gap: 0.8, dx: 120 }), w(50, 'balloon', 'drop', -60, { gift: 'bomb' }),
-    w(51, 'bellows', 'hover', 120, { y: 410, hold: 15, gift: 'badge' }), w(53, 'kite', 'hover', -220, { y: 440, hold: 10 }), w(60, 'pinwheel', 'fall', -200, { n: 3, gap: 1.6, dx: 60 }), w(68, 'kite', 'hover', -240, { n: 4, gap: 0.3, dx: 160, y: 430, hold: 9 }),
-    w(75, 'gull', 'arc', 430, { n: 9, gap: 0.3, y: 440 }) ] },
-  { until: 86, mark: 43, waves: [
-    w(2.5, 'flake', 'fall', -200, { n: 4, gap: 0.8, dx: 130 }), w(8, 'blower', 'hover', 0, { y: 430, hold: 9 }), w(12, 'flake', 'fall', 200, { n: 3, gap: 1, dx: -200 }), w(14, 'balloon', 'drop', 160, { gift: 'badge' }),
-    w(18, 'blower', 'hover', -200, { n: 2, gap: 0.5, dx: 400, y: 440, hold: 10 }), w(24, 'pinwheel', 'fall', 0, { n: 2, gap: 2, dx: 90, mirror: true }), w(30, 'flake', 'arc', -430, { n: 5, gap: 0.8, y: 420 }), w(36, 'balloon', 'drop', -160, { gift: 'badge' }),
-    w(37, 'flake', 'arc', 430, { n: 5, gap: 0.8, y: 360 }), w(43, 'blower', 'hover', -210, { n: 3, gap: 0.4, dx: 210, y: 450, dy: -20, hold: 10 }), w(50, 'balloon', 'drop', 0, { gift: 'heart' }), w(53, 'bellows', 'hover', 0, { y: 400, hold: 16, gift: 'bomb' }),
-    w(57, 'flake', 'fall', -260, { n: 4, gap: 2, dx: 520, mirror: false }), w(66, 'kite', 'hover', -190, { n: 2, gap: 0.3, dx: 380, y: 420, hold: 9 }), w(70, 'flake', 'fall', -160, { n: 5, gap: 0.6, dx: 80 }), w(77, 'pinwheel', 'fall', -200, { n: 3, gap: 0.3, dx: 200 }) ] },
-  { until: 88, mark: 44, waves: [
-    w(2.5, 'scarab', 'fall', -170, { n: 3, gap: 0.8, dx: 170 }), w(8, 'lens', 'hover', -200, { n: 2, gap: 0.6, dx: 400, y: 430, hold: 9 }), w(13, 'balloon', 'drop', 0, { gift: 'badge' }), w(15, 'scarab', 'arc', -430, { n: 5, gap: 0.8, y: 400 }),
-    w(21, 'lens', 'hover', -220, { n: 3, gap: 0.5, dx: 220, y: 450, dy: -20, hold: 9 }), w(27, 'flake', 'fall', -120, { n: 3, gap: 1, dx: 120 }), w(32, 'scarab', 'arc', 430, { n: 6, gap: 0.7, y: 440 }), w(37, 'balloon', 'drop', -190, { gift: 'badge' }),
-    w(39, 'blower', 'hover', 0, { y: 430, hold: 8 }), w(44, 'lens', 'hover', -260, { n: 4, gap: 0.4, dx: 173, y: 440, hold: 10 }), w(51, 'balloon', 'drop', 200, { gift: 'bomb' }), w(53, 'bellows', 'hover', -150, { n: 2, gap: 6, dx: 300, y: 410, hold: 15, gift: 'badge' }),
-    w(66, 'scarab', 'fall', -240, { n: 5, gap: 0.6, dx: 120 }), w(73, 'lens', 'hover', -150, { n: 3, gap: 0.3, dx: 150, y: 430, hold: 8 }), w(79, 'scarab', 'arc', -430, { n: 6, gap: 0.5, y: 380, mirror: true }) ] },
-  { until: 90, mark: 45, waves: [
-    w(2.5, 'coil', 'hover', -180, { n: 2, gap: 0.5, dx: 360, y: 430, hold: 8 }), w(7, 'gull', 'arc', -430, { n: 8, gap: 0.3, y: 420, mirror: true }), w(11, 'cloud', 'hover', 0, { y: 440, hold: 9 }), w(14, 'balloon', 'drop', -120, { gift: 'badge' }),
-    w(17, 'coil', 'fall', -200, { n: 3, gap: 1.2, dx: 200 }), w(23, 'cloud', 'hover', -200, { n: 2, gap: 0.5, dx: 400, y: 430, hold: 10 }), w(28, 'scarab', 'arc', 430, { n: 4, gap: 0.9, y: 360 }), w(34, 'coil', 'hover', -230, { n: 3, gap: 0.4, dx: 230, y: 450, dy: -25, hold: 9 }),
-    w(39, 'balloon', 'drop', 170, { gift: 'badge' }), w(45, 'cloud', 'hover', -230, { n: 3, gap: 0.6, dx: 230, y: 440, hold: 10 }), w(52, 'balloon', 'drop', 0, { gift: 'bomb' }), w(54, 'bellows', 'hover', 0, { y: 390, hold: 17, gift: 'badge' }),
-    w(58, 'coil', 'hover', -250, { n: 2, gap: 0.4, dx: 500, y: 460, hold: 11 }), w(70, 'lens', 'hover', -120, { n: 2, gap: 0.3, dx: 240, y: 430, hold: 8 }), w(74, 'cloud', 'fall', -200, { n: 3, gap: 0.8, dx: 200 }), w(81, 'coil', 'fall', -120, { n: 3, gap: 0.5, dx: 120 }) ] },
-  { until: 92, mark: 46, waves: [
-    w(2.5, 'ray', 'arc', -430, { n: 3, gap: 1.6, y: 430 }), w(8, 'shell', 'fall', 0, { n: 2, gap: 2, dx: 160, mirror: true }), w(14, 'balloon', 'drop', -200, { gift: 'badge' }), w(15, 'ray', 'arc', 430, { n: 4, gap: 1.3, y: 400 }),
-    w(22, 'shell', 'fall', -180, { n: 3, gap: 1.2, dx: 180 }), w(29, 'cloud', 'hover', -200, { n: 2, gap: 0.4, dx: 400, y: 440, hold: 9 }), w(33, 'ray', 'arc', -430, { n: 4, gap: 1.2, y: 360, mirror: true }), w(40, 'balloon', 'drop', 120, { gift: 'badge' }),
-    w(41, 'coil', 'hover', -160, { n: 2, gap: 0.4, dx: 320, y: 430, hold: 8 }), w(46, 'shell', 'fall', -240, { n: 4, gap: 1, dx: 160 }), w(54, 'balloon', 'drop', 0, { gift: 'heart' }), w(56, 'bellows', 'hover', -160, { n: 2, gap: 1, dx: 320, y: 420, hold: 18, gift: 'bomb' }),
-    w(64, 'ray', 'arc', 430, { n: 3, gap: 2, y: 300 }), w(74, 'shell', 'fall', -120, { n: 3, gap: 0.6, dx: 120 }), w(80, 'ray', 'arc', -430, { n: 5, gap: 0.9, y: 430, mirror: true }) ] },
-  { until: 94, mark: 47, waves: [
-    w(2.5, 'clockbird', 'arc', -430, { n: 5, gap: 0.7, y: 430 }), w(8, 'vane', 'hover', 0, { y: 430, hold: 9 }), w(12, 'clockbird', 'arc', 430, { n: 6, gap: 0.6, y: 380 }), w(15, 'balloon', 'drop', 200, { gift: 'badge' }),
-    w(19, 'vane', 'hover', -200, { n: 2, gap: 0.6, dx: 400, y: 440, hold: 10 }), w(26, 'flake', 'fall', -200, { n: 5, gap: 0.6, dx: 100 }), w(31, 'coil', 'hover', -220, { n: 3, gap: 0.4, dx: 220, y: 440, hold: 9 }), w(38, 'clockbird', 'arc', -430, { n: 8, gap: 0.5, y: 420, mirror: true }),
-    w(41, 'balloon', 'drop', -100, { gift: 'badge' }), w(47, 'vane', 'hover', -230, { n: 3, gap: 0.6, dx: 230, y: 440, hold: 11 }), w(55, 'balloon', 'drop', 80, { gift: 'bomb' }), w(57, 'bellows', 'hover', -170, { n: 2, gap: 0.6, dx: 340, y: 420, hold: 18, gift: 'badge' }),
-    w(66, 'shell', 'fall', 0, { n: 3, gap: 1.6, dx: 110, mirror: true }), w(76, 'clockbird', 'arc', 430, { n: 8, gap: 0.45, y: 440, mirror: true }), w(80, 'coil', 'hover', -120, { n: 2, gap: 0.3, dx: 240, y: 440, hold: 8 }), w(84, 'balloon', 'drop', 0, { gift: 'bomb' }) ] },
-];
 
 // ───────── The big machines ─────────
 // Every attack is a loop that says how long to wait. Several of them run side by side.
@@ -168,16 +124,6 @@ const doors: Attack = function* (s, f) { let d = DOWN; for (let i = 0; ; i++) { 
 const hands: Attack = function* (s, f) { for (let i = 0; ; i++) { f.spin -= 0.02; const long = f.spin, short = f.spin * -0.62; for (const a of [long, long + PI]) s.one(SEED + ROSE, f.x, f.y, a, 235); for (const a of [short, short + PI]) for (const k of [-0.05, 0.05]) s.one(SEED + AMBER, f.x, f.y, a + k, 210); if (i % 24 === 0) { s.tell('spray', f.x, f.y); s.ring(RING + VIOLET, f.x, f.y, 12, 115, i * 0.07); } yield 0.11; } };
 const hours: Attack = function* (s, f) { for (let i = 0; ; i++) { const a = PI / 2 - (i * TAU) / 12, x = f.x + Math.cos(a) * 215, y = f.y + Math.sin(a) * 215; s.ring(BEAD + (i % 2 ? ROSE : AMBER), x, y, 12, 130, a); yield 0.42; } };
 
-export interface Phase { hp: number; attacks: Attack[] }
-export const BOSSES: { r: number; phases: Phase[] }[] = [
-  { r: 128, phases: [{ hp: 560, attacks: [taps, sway(110)] }, { hp: 620, attacks: [sprinkler, aimed(SEED + AMBER, 3, 0.3, 230, 1.6)] }, { hp: 700, attacks: [curtain, aimed(BEAD + ROSE, 7, 1.1, 150, 1.7), sway(80, 3)] }] },
-  { r: 130, phases: [{ hp: 640, attacks: [lamp, horns(11, 1.7)] }, { hp: 700, attacks: [horns(24, 0.72), sway(130)] }, { hp: 800, attacks: [fog, aimed(SEED + AMBER, 3, 0.4, 215, 1.6)] }] },
-  { r: 120, phases: [{ hp: 700, attacks: [arms(4, SEED + ROSE, 185, 0.062, 0.075)] }, { hp: 780, attacks: [petals(11, BEAD + ROSE, 1.25), sway(120)] }, { hp: 860, attacks: [gust, arms(5, BEAD + AMBER, 145, 0.17, 0.13)] }] },
-  { r: 130, phases: [{ hp: 760, attacks: [snowfall(0.042), aimed(SEED + ROSE, 5, 0.7, 220, 1.3), sway(120)] }, { hp: 840, attacks: [crystal] }, { hp: 940, attacks: [snowfall(0.1), blowers, sway(60, 3)] }] },
-  { r: 132, phases: [{ hp: 820, attacks: [walls, burn] }, { hp: 900, attacks: [sunflower(0.042, 135)] }, { hp: 1000, attacks: [flares, sunflower(0.085, 120), aimed(SEED + ROSE, 3, 0.24, 300, 1.5)] }] },
-  { r: 132, phases: [{ hp: 880, attacks: [pipes, aimed(BEAD + ROSE, 5, 0.9, 170, 1.8)] }, { hp: 960, attacks: [lightning, sway(100)] }, { hp: 1080, attacks: [bursts(18, 0.62), pipes] }] },
-  { r: 130, phases: [{ hp: 940, attacks: [whirl(1, SEED + ROSE, 0.14, 7)] }, { hp: 1020, attacks: [whirl(1, BEAD + ROSE, 0.22, 6), whirl(-1, BEAD + AMBER, 0.22, 6)] }, { hp: 1140, attacks: [doors, aimed(SEED + AMBER, 3, 0.35, 250, 1.6)] }] },
-  { r: 135, phases: [
-    { hp: 800, attacks: [curtain, aimed(BEAD + ROSE, 9, 1.4, 160, 1.5)] }, { hp: 860, attacks: [petals(10, BEAD + ROSE, 1.2), sway(110)] }, { hp: 900, attacks: [crystal, snowfall(0.16)] },
-    { hp: 980, attacks: [sunflower(0.045, 140), aimed(SEED + ROSE, 3, 0.2, 310, 1.5)] }, { hp: 1150, attacks: [hands] }, { hp: 1200, attacks: [hours, aimed(SEED + VIOLET, 5, 0.6, 210, 1.7)] } ] },
-];
+export const ATTACKS: Record<string, (...n: number[]) => Attack> = {
+  sway, taps: () => taps, sprinkler: () => sprinkler, aimed, curtain: () => curtain, lamp: () => lamp, horns, fog: () => fog, arms, petals, gust: () => gust, snowfall, crystal: () => crystal, blowers: () => blowers, burn: () => burn, walls: () => walls, sunflower, flares: () => flares, pipes: () => pipes, lightning: () => lightning, bursts, whirl, doors: () => doors, hands: () => hands, hours: () => hours,
+};
