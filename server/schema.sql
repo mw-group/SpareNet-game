@@ -20,7 +20,9 @@ create table if not exists game_users (
   can_sell    integer not null default 0,
   -- For company accounts: 'ops' or 'finance'. Null on a company account means super admin.
   admin_level text,
-  created_at  text not null
+  created_at  text not null,
+  -- 1 when the player keeps to themselves which games they played and what they play right now.
+  hide_plays  integer not null default 0
 );
 
 -- A player's own picture, made small in the browser before it is sent (base64 of a JPEG, PNG or WebP).
@@ -94,6 +96,27 @@ create table if not exists game_plus (
   updated_at text not null
 );
 create index if not exists game_plus_user on game_plus(user_id, until);
+
+-- What a signed-in player is playing right now, as their page last said. Older than a few minutes means: nothing.
+create table if not exists game_presence (
+  user_id text primary key references game_users(id),
+  game_id text not null references game_games(id),
+  at      text not null
+);
+
+-- A player calling a friend into a call beside a game. The friend's pages ask for these every few seconds;
+-- a ring that nobody answered within half a minute counts as missed.
+create table if not exists game_call_rings (
+  id      integer primary key autoincrement,
+  code    text not null,
+  game_id text not null references game_games(id),
+  from_id text not null references game_users(id),
+  to_id   text not null references game_users(id),
+  at      text not null,
+  state   text not null default 'ringing' check (state in ('ringing', 'accepted', 'declined', 'ended')),
+  unique (code, to_id)
+);
+create index if not exists game_call_rings_to on game_call_rings(to_id, at);
 
 -- Calls with friends: the rooms we hold on the shared call server, so that we never hold more than allowed.
 create table if not exists game_call_rooms (

@@ -1062,3 +1062,86 @@ test('the call server: passes say exactly what is allowed, and only rooms of our
   const { createHmac } = await import('node:crypto');
   assert.equal(token.split('.')[2], createHmac('sha256', 's3cret').update(token.split('.').slice(0, 2).join('.')).digest('base64url'));
 });
+
+test('ringing friends: only friends, three at most, answered once, missed after half a minute; the pulse tells both sides', async () => {
+  let clock = new Date('2026-12-26T00:00:00Z');
+  const { db, call, login } = await world({ calls: fakeCalls(), now: () => clock });
+  const player = await login('player@dev.local'), nova = await login('nova@dev.local'), kai = await login('kai@dev.local');
+  // Signed out, the pulse is empty and writes nothing.
+  assert.deepEqual((await call('GET', '/api/pulse?playing=dew-dye')).body, { rings: [], calling: [] });
+  const ring = (to: string[], who = player) => call('POST', '/api/call/ring', { code: 'ABCDEF12', game: 'dew-dye', to }, who);
+  assert.equal((await ring(['dev-nova'])).status, 403);
+  // Player and nova become friends: nova asks by id, player says yes.
+  assert.equal((await call('POST', '/api/friends', { id: 'dev-player' }, nova)).status, 200);
+  assert.equal((await call('GET', '/api/users/dev-nova', undefined, player)).body.player.friend, 'asking');
+  assert.equal((await call('GET', '/api/users/dev-player', undefined, nova)).body.player.friend, 'asked');
+  assert.equal((await ring(['dev-nova'])).status, 403);
+  await call('POST', '/api/friends/dev-nova/accept', {}, player);
+  assert.equal((await call('GET', '/api/users/dev-nova', undefined, player)).body.player.friend, 'friends');
+  assert.equal((await call('POST', '/api/friends', { id: 'nobody-here' }, nova)).status, 404);
+  for (const to of [[], ['a', 'b', 'c', 'd'], 'dev-nova']) assert.equal((await ring(to as string[])).status, 400);
+  assert.equal((await call('POST', '/api/call/ring', { code: 'ABCDEF12', game: 'no-such-game', to: ['dev-nova'] }, player)).status, 404);
+  assert.equal((await ring(['dev-nova', 'dev-kai'])).status, 403);
+  assert.equal((await ring(['dev-nova'])).status, 200);
+  // Nova's pages see the ring; kai's do not.
+  let seen = (await call('GET', '/api/pulse', undefined, nova)).body.rings;
+  assert.equal(seen.length, 1);
+  assert.deepEqual([seen[0].code, seen[0].game.id, seen[0].from.id], ['ABCDEF12', 'dew-dye', 'dev-player']);
+  assert.equal((await call('GET', '/api/pulse', undefined, kai)).body.rings.length, 0);
+  assert.deepEqual((await call('GET', '/api/pulse?call=ABCDEF12', undefined, player)).body.calling.map((c: any) => [c.id, c.state]), [['dev-nova', 'ringing']]);
+  // Only the one who was rung can answer, and only once.
+  assert.equal((await call('POST', `/api/call/rings/${seen[0].id}/answer`, { accept: true }, kai)).status, 404);
+  const yes = await call('POST', `/api/call/rings/${seen[0].id}/answer`, { accept: true }, nova);
+  assert.deepEqual([yes.body.code, yes.body.game], ['ABCDEF12', 'dew-dye']);
+  assert.equal((await call('POST', `/api/call/rings/${seen[0].id}/answer`, { accept: false }, nova)).status, 404);
+  assert.equal((await call('GET', '/api/pulse', undefined, nova)).body.rings.length, 0);
+  assert.equal((await call('GET', '/api/pulse?call=ABCDEF12', undefined, player)).body.calling[0].state, 'accepted');
+  // Rung again and not answered: missed after half a minute, for both sides.
+  await ring(['dev-nova']);
+  clock = new Date(clock.getTime() + 31_000);
+  assert.equal((await call('GET', '/api/pulse', undefined, nova)).body.rings.length, 0);
+  assert.equal((await call('GET', '/api/pulse?call=ABCDEF12', undefined, player)).body.calling[0].state, 'missed');
+  // Rung and the caller hangs up: it stops ringing.
+  await ring(['dev-nova']);
+  await call('POST', '/api/call/ring/stop', { code: 'ABCDEF12' }, player);
+  assert.equal((await call('GET', '/api/pulse', undefined, nova)).body.rings.length, 0);
+  assert.equal(Number((await db.get(`select count(*) as n from game_call_rings`))!.n), 1);
+});
+
+test('a player\'s card: games played lately for everyone, the game played now for friends, both kept on request; the Plus mark', async () => {
+  let clock = new Date('2026-12-26T00:00:00Z');
+  const pay = fakePay();
+  const { call, login } = await world({ pay, now: () => clock });
+  const player = await login('player@dev.local'), nova = await login('nova@dev.local'), kai = await login('kai@dev.local');
+  await call('POST', '/api/friends', { id: 'dev-player' }, nova);
+  await call('POST', '/api/friends/dev-nova/accept', {}, player);
+  await call('POST', '/api/games/dew-dye/play', {}, player);
+  clock = new Date(clock.getTime() + 1000);
+  await call('POST', '/api/games/meteor/play', {}, player);
+  await call('GET', '/api/pulse?playing=meteor', undefined, player);
+  const card = async (who?: string) => (await call('GET', '/api/users/dev-player', undefined, who)).body;
+  assert.deepEqual((await card()).recent.map((g: any) => g.id), ['meteor', 'dew-dye']);
+  assert.equal((await card()).playing, null);
+  assert.equal((await card(kai)).playing, null);
+  assert.deepEqual((await card(nova)).playing, { id: 'meteor', title: (await card(nova)).recent[0].title });
+  assert.equal((await card(player)).player.friend, 'self');
+  // Some minutes without a word from the page: not playing any more.
+  clock = new Date(clock.getTime() + 151_000);
+  assert.equal((await card(nova)).playing, null);
+  // Kept to oneself: nothing for others, everything still for the player.
+  await call('GET', '/api/pulse?playing=meteor', undefined, player);
+  assert.equal((await call('POST', '/api/me/profile', { hidePlays: true }, player)).status, 200);
+  assert.equal((await call('GET', '/api/me', undefined, player)).body.user.hidePlays, true);
+  assert.deepEqual([(await card(nova)).recent.length, (await card(nova)).playing, (await card(nova)).player.hidden], [0, null, true]);
+  assert.equal((await card(player)).recent.length, 2);
+  await call('GET', '/api/pulse?playing=meteor', undefined, player);
+  await call('POST', '/api/me/profile', { hidePlays: false }, player);
+  assert.equal((await card(nova)).playing, null);
+  // The Plus mark follows the subscription.
+  assert.equal((await card()).player.plus, false);
+  assert.equal((await call('GET', '/api/me', undefined, player)).body.user.plus, false);
+  const page = await call('POST', '/api/plus/subscribe', {}, player);
+  await call('POST', '/api/plus/confirm', { session: new URL(page.body.url).searchParams.get('plus') }, player);
+  assert.equal((await card()).player.plus, true);
+  assert.equal((await call('GET', '/api/me', undefined, player)).body.user.plus, true);
+});

@@ -20,6 +20,7 @@ export function openLocal(file: string): Db {
   if (!has('game_games', 'screen_w')) db.exec('alter table game_games add column screen_w integer not null default 0');
   if (!has('game_games', 'online')) db.exec('alter table game_games add column online integer not null default 0');
   if (!has('game_games', 'screen_h')) db.exec('alter table game_games add column screen_h integer not null default 0');
+  if (!has('game_users', 'hide_plays')) db.exec('alter table game_users add column hide_plays integer not null default 0');
   if (!has('game_users', 'bio')) db.exec(`alter table game_users add column bio text not null default ''`);
   if (!has('game_games', 'tags')) db.exec(`alter table game_games add column tags text not null default ''`);
   if (!has('game_users', 'markup_percent')) db.exec('alter table game_users add column markup_percent integer');

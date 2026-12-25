@@ -199,7 +199,11 @@ const levelOf = (u: { admin_level: string | null }): AdminLevel => (u.admin_leve
 export const adminParts = (level: AdminLevel): string[] =>
   level === 'super' ? [...Object.keys(ADMIN_RIGHTS), 'settings', 'admins', 'log'] : Object.keys(ADMIN_RIGHTS).filter((k) => ADMIN_RIGHTS[k].read.includes(level));
 
-interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; admin_level: string | null; banned_at: string | null; birth: string | null; bio: string; can_upload?: number; can_sell?: number }
+interface User { id: string; email: string; name: string; role: 'player' | 'creator' | 'admin'; admin_level: string | null; banned_at: string | null; birth: string | null; bio: string; can_upload?: number; can_sell?: number; hide_plays?: number }
+
+/** Seconds a ring waits for an answer, and seconds a player counts as still playing after their page last said so. */
+export const RING_S = 30;
+export const PLAYING_S = 150;
 
 /** Age ratings: for everyone, or from 12, 15 or 18 years. */
 export const RATINGS = ['all', '12', '15', '18'];
@@ -445,7 +449,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   const sessionToken = cookie(req, 'mw_session');
   const me = sessionToken
-    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio, u.can_upload, u.can_sell from game_sessions s join game_users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
+    ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio, u.can_upload, u.can_sell, u.hide_plays from game_sessions s join game_users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
     : undefined;
   const ip = deps.ip ? deps.ip(req) : req.headers.get('cf-connecting-ip');
   /** Company accounts may be tied to the company's own addresses. With an empty list any address will do. */
@@ -584,6 +588,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       need(age !== null && Number(birth.slice(5)) >= 1 && Number(birth.slice(5)) <= 12 && age >= 0 && age <= 120, 400, 'bad_birth', 'Please choose the year and month you were born.');
       if (!u.birth) { await db.run(`update game_users set birth = ? where id = ?`, birth, u.id); await record('birth_set', u.id); }
     }
+    if (typeof b.hidePlays === 'boolean') {
+      await db.run(`update game_users set hide_plays = ? where id = ?`, b.hidePlays ? 1 : 0, u.id);
+      if (b.hidePlays) await db.run(`delete from game_presence where user_id = ?`, u.id);
+    }
     return json({ ok: true });
   }
   if (is('POST', '/api/me/avatar')) {
@@ -611,17 +619,35 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     return new Response(bytes, { headers: { 'content-type': String(a.mime), 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
   }
   if ((m = match('GET', /^\/api\/users\/([A-Za-z0-9_-]+)$/))) {
-    const p = await db.get(`select u.id, u.name, u.bio, u.role, u.created_at, ${AVATAR} from game_users u where u.id = ? and u.banned_at is null`, m[1]);
+    const p = await db.get(`select u.id, u.name, u.bio, u.role, u.created_at, u.hide_plays, ${AVATAR} from game_users u where u.id = ? and u.banned_at is null`, m[1]);
     need(p, 404, 'no_user', 'This player does not exist.');
+    // How the reader and this player stand: 'self', 'friends', 'asked' (the reader asked), 'asking' (this player asked), 'none'.
+    let friend = 'none';
+    if (user && user.id === p.id) friend = 'self';
+    else if (user) {
+      const f = await db.get(`select from_id, accepted_at from game_friends where (from_id = ? and to_id = ?) or (from_id = ? and to_id = ?)`, user.id, p.id, p.id, user.id);
+      if (f) friend = f.accepted_at ? 'friends' : f.from_id === user.id ? 'asked' : 'asking';
+    }
+    // Games played lately are for everyone unless the player keeps them; what is played right now is for friends only.
+    const open = friend === 'self' || !Number(p.hide_plays);
+    const recent = open ? await db.all(`select g.id, g.title, g.cover_a, g.cover_b, max(pl.at) as at from game_plays pl join game_games g on g.id = pl.game_id where pl.user_id = ? and g.status = 'listed' group by g.id order by at desc limit 6`, p.id) : [];
+    const now_ = open && (friend === 'friends' || friend === 'self')
+      ? await db.get(`select g.id, g.title from game_presence pr join game_games g on g.id = pr.game_id where pr.user_id = ? and pr.at > ? and g.status = 'listed'`, p.id, new Date(Date.parse(now) - PLAYING_S * 1000).toISOString())
+      : undefined;
     const made = await db.all(`select ${GAME_COLUMNS} from game_games g join game_users u on u.id = g.owner_id where g.owner_id = ? and g.status = 'listed' order by g.plays desc limit 24`, m[1]);
     const best = await db.all(`select g.id, g.title, s.score, s.at from game_scores s join game_games g on g.id = s.game_id where s.user_id = ? and s.board = 'main' and g.status = 'listed' order by s.at desc limit 12`, m[1]);
-    return json({ player: { id: p.id, name: p.name, bio: p.bio ?? '', creator: p.role !== 'player', joined: p.created_at, avatar: p.avatar ?? null }, games: made.map((g) => publicGame(g)), scores: best });
+    return json({
+      player: { id: p.id, name: p.name, bio: p.bio ?? '', creator: p.role !== 'player', joined: p.created_at, avatar: p.avatar ?? null, plus: !!(await plusOf(db, String(p.id), now)), friend, hidden: !open },
+      games: made.map((g) => publicGame(g)), scores: best,
+      recent: recent.map((g) => ({ id: g.id, title: g.title, cover: [g.cover_a, g.cover_b], at: g.at })),
+      playing: now_ ? { id: now_.id, title: now_.title } : null,
+    });
   }
 
   if (is('GET', '/api/me')) {
     const site = { devLogin: !!deps.devLogin, accounts: deps.verifyAccount && deps.accounts ? deps.accounts : null, terms };
     if (!user) return json({ user: null, ...site });
-    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), agreed: await hasAgreed(user), creditMicro: user.role === 'creator' ? await balance(user.id) : 0,
+    return json({ user: { id: user.id, email: user.email, name: user.name, role: user.role, level, parts: level ? adminParts(level) : [], bio: user.bio ?? '', birth: user.birth, age: ageOf(user.birth, now), avatar: await avatarOf(user.id), plus: !!(await plusOf(db, user.id, now)), hidePlays: Number(user.hide_plays) > 0, agreed: await hasAgreed(user), creditMicro: user.role === 'creator' ? await balance(user.id) : 0,
       rights: { upload: user.role === 'creator' && Number(user.can_upload) > 0, sell: user.role === 'creator' && Number(user.can_sell) > 0 } }, ...site });
   }
   // The subscription. Anyone signed in may take it; it lets a member show a camera picture in a call with friends.
@@ -712,6 +738,66 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       console.error('[call]', e instanceof Error ? e.message : e);
       throw new Fail(502, 'call_failed', 'The call could not be opened. Please try again in a moment.');
     }
+  }
+  // Calling friends into the call: the caller names up to three friends, and each of them sees the ring on
+  // whatever page of the site they have open. Only friends can be rung, so nobody is rung by a stranger.
+  if (is('POST', '/api/call/ring')) {
+    const u = signedIn();
+    need(deps.calls, 503, 'call_closed', 'Calls with friends are not open yet.');
+    await limit('ring', 20, 600);
+    const b = await body(req);
+    const code = str(b.code, 20).toUpperCase();
+    need(/^[A-Z0-9]{6,12}$/.test(code), 400, 'bad_call', 'This invitation is not valid.');
+    const game = await db.get(`select id from game_games where id = ? and status = 'listed'`, str(b.game, 80));
+    need(game, 404, 'no_game', 'This game does not exist.');
+    const to = [...new Set((Array.isArray(b.to) ? b.to : []).map((x) => str(x, 80)).filter(Boolean))];
+    need(to.length >= 1 && to.length <= CALL_MAX_PEOPLE - 1, 400, 'bad_ring', `Choose one to ${CALL_MAX_PEOPLE - 1} friends.`);
+    for (const id of to) {
+      const f = await db.get(`select 1 as ok from game_friends where ((from_id = ? and to_id = ?) or (from_id = ? and to_id = ?)) and accepted_at is not null`, u.id, id, id, u.id);
+      need(f, 403, 'not_friends', 'You can only call your friends.');
+    }
+    for (const id of to) await db.run(`insert into game_call_rings(code, game_id, from_id, to_id, at, state) values (?, ?, ?, ?, ?, 'ringing') on conflict(code, to_id) do update set at = excluded.at, state = 'ringing', from_id = excluded.from_id, game_id = excluded.game_id`, code, game.id, u.id, id, now);
+    await db.run(`delete from game_call_rings where at < ?`, new Date(Date.parse(now) - 86_400_000).toISOString());
+    return json({ ok: true, rung: to.length });
+  }
+  // The caller hung up or stopped waiting: rings that nobody answered stop ringing.
+  if (is('POST', '/api/call/ring/stop')) {
+    const u = signedIn();
+    await db.run(`update game_call_rings set state = 'ended' where from_id = ? and code = ? and state = 'ringing'`, u.id, str((await body(req)).code, 20).toUpperCase());
+    return json({ ok: true });
+  }
+  if ((m = match('POST', /^\/api\/call\/rings\/(\d+)\/answer$/))) {
+    const u = signedIn();
+    const yes = (await body(req)).accept === true;
+    const ring = await db.get(`select code, game_id from game_call_rings where id = ? and to_id = ? and state = 'ringing' and at > ?`, Number(m[1]), u.id, new Date(Date.parse(now) - RING_S * 1000).toISOString());
+    need(ring, 404, 'no_ring', 'This call is no longer ringing.');
+    await db.run(`update game_call_rings set state = ? where id = ?`, yes ? 'accepted' : 'declined', Number(m[1]));
+    return json({ ok: true, code: ring.code, game: ring.game_id });
+  }
+  // What a signed-in player's page asks every few seconds: is anyone calling me, and how do my own rings stand.
+  // On the way it says which game is being played, which friends may see on the player's card.
+  if (is('GET', '/api/pulse')) {
+    if (!user) return json({ rings: [], calling: [] });
+    const playing = url.searchParams.get('playing') ?? '';
+    if (playing && !Number(user.hide_plays) && /^[a-z0-9][a-z0-9-]{0,79}$/.test(playing)) {
+      // Written once a minute at most, however often the page asks.
+      const was = await db.get(`select game_id, at from game_presence where user_id = ?`, user.id);
+      if (!was || was.game_id !== playing || Date.parse(String(was.at)) < Date.parse(now) - 60_000) {
+        if (await db.get(`select id from game_games where id = ? and status = 'listed'`, playing)) await db.run(`insert into game_presence(user_id, game_id, at) values (?, ?, ?) on conflict(user_id) do update set game_id = excluded.game_id, at = excluded.at`, user.id, playing, now);
+      }
+    }
+    const fresh = new Date(Date.parse(now) - RING_S * 1000).toISOString();
+    const rings = await db.all(`select r.id, r.code, g.id as game_id, g.title, u.id as from_id, u.name, ${AVATAR} from game_call_rings r join game_users u on u.id = r.from_id join game_games g on g.id = r.game_id
+      where r.to_id = ? and r.state = 'ringing' and r.at > ? and u.banned_at is null order by r.at desc limit 5`, user.id, fresh);
+    const code = (url.searchParams.get('call') ?? '').toUpperCase();
+    const calling = /^[A-Z0-9]{6,12}$/.test(code)
+      ? await db.all(`select u.id, u.name, r.state, r.at from game_call_rings r join game_users u on u.id = r.to_id where r.from_id = ? and r.code = ? and r.at > ? order by r.id`, user.id, code, new Date(Date.parse(now) - 120_000).toISOString())
+      : [];
+    return json({
+      rings: rings.map((r) => ({ id: r.id, code: r.code, game: { id: r.game_id, title: r.title }, from: { id: r.from_id, name: r.name, avatar: r.avatar ?? null } })),
+      // A ring nobody answered in time is told as 'missed'.
+      calling: calling.map((r) => ({ id: r.id, name: r.name, state: r.state === 'ringing' && String(r.at) <= fresh ? 'missed' : r.state })),
+    });
   }
   if (is('POST', '/api/auth/session')) {
     need(deps.verifyAccount, 501, 'no_accounts', 'Account sign-in is not set up on this server.');
@@ -934,9 +1020,13 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   if (is('POST', '/api/friends')) {
     const u = signedIn();
     await limit('friend', 20, 3600);
-    const code = String((await body(req)).code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const other = await db.get(`select u.id, u.name from game_friend_codes c join game_users u on u.id = c.user_id where c.code = ? and u.banned_at is null`, code);
-    need(other, 404, 'no_friend_code', 'Nobody has this friend code.');
+    const b = await body(req);
+    const code = String(b.code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    // By the friend's code, or straight from a player's card by their id. Company accounts are nobody's friends.
+    const other = typeof b.id === 'string'
+      ? await db.get(`select u.id, u.name from game_users u where u.id = ? and u.banned_at is null and u.role <> 'admin'`, str(b.id, 80))
+      : await db.get(`select u.id, u.name from game_friend_codes c join game_users u on u.id = c.user_id where c.code = ? and u.banned_at is null`, code);
+    need(other, 404, 'no_friend_code', typeof b.id === 'string' ? 'This player does not exist.' : 'Nobody has this friend code.');
     need(other.id !== u.id, 400, 'own_code', 'This is your own code.');
     const n = Number((await db.get(`select count(*) as n from game_friends where from_id = ? or to_id = ?`, u.id, u.id))!.n);
     need(n < MAX_FRIENDS, 400, 'friends_full', 'Your friends list is full.');
