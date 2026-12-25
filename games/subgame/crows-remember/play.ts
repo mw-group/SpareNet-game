@@ -122,10 +122,10 @@ class FieldDay {
       row.forEach((i, q) => {
         const x = x0 + q * w, slot = THINGS[i].slot, on = k.wear[p][slot] === i, by = k.wear.findIndex((v, z) => z !== p && z < n && v[slot] === i), lost = away(k, i), c = s.plate(on ? 'worn' : by >= 0 || lost ? 'away' : 'card', x, y, w - 6, h - 6, 8), z = Math.min((w - 18) / THINGBOX[i][2], (big ? 96 : 58) / THINGBOX[i][3]), a = s.pic('t' + i, x, y + (big ? 32 : 12), 9, z);
         if (by >= 0 || lost) a.alpha = 0.4; natures(s, THINGS[i].is, x, y - h / 2 + (big ? 28 : 16), big ? 27 : Math.min(22, (w - 14) / 4.4), 9, 0.5); if (big) s.print(x, y - 34, THING[i][this.L], 24, INK, 9, w - 14); if (by >= 0) { s.plate('chip', x + w / 2 - 22, y + h / 2 - 22, 34, 34, 9); s.print(x + w / 2 - 22, y + h / 2 - 22, String(by + 1), 24, INK, 10, 28); } if (lost) s.pic('b4-0', x, y + 14, 10, big ? 0.6 : 0.36); if (k.lent?.i === i && !k.own.includes(i)) s.pic('house', x - w / 2 + 20, y + h / 2 - 20, 10, 0.4);
-        s.press([c], w - 8, h - 8, 'wear-' + i, () => this.carry(i, k.wear[this.at][slot] === i, () => this.wear(i)), { quiet: true });
+        s.press([c], w - 8, h - 8, 'wear-' + i, () => this.carry(i, k.wear[this.at][slot] === i, () => this.wear(i)), { quiet: true, first: !r && !q });
       });
     });
-    const ok = Array.from({ length: n }, (_v, i) => see(k, i)).every((v) => v.all); s.button(545, -217, 178, 116, this.t('goShort'), 8, 'go', () => this.begin(), { look: ok ? 'primary' : undefined, icon: 'go', stack: true, size: 30, first: true });
+    const ok = Array.from({ length: n }, (_v, i) => see(k, i)).every((v) => v.all); s.button(545, -217, 178, 116, this.t('goShort'), 8, 'go', () => this.begin(), { look: ok ? 'primary' : undefined, icon: 'go', stack: true, size: 30 });
     if (n > 1) s.button(500, -317, 90, 72, '', 8, 'swap', () => { const a = this.at, b = (a + 1) % n; [k.wear[a], k.wear[b]] = [k.wear[b], k.wear[a]]; hear(this.ctx, 'wear', { volume: 0.5 }); this.word = `${this.t('swap')}: ${MEN[a][this.L]}, ${MEN[b][this.L]}`; this.changed(); }, { icon: 'swap' });
     s.button(n > 1 ? 592 : 545, -317, n > 1 ? 88 : 178, 72, n > 1 ? '' : this.t('bare'), 8, 'bare', () => { k.wear[this.at] = BARE.slice() as Wear; this.word = ''; hear(this.ctx, 'off', { volume: 0.5 }); this.changed(); }, { icon: n > 1 ? 'cross' : undefined, size: 26 });
   }
