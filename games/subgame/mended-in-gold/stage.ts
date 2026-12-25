@@ -123,7 +123,7 @@ export class Stage {
     if (input.device === 'keys' && (p.x !== this.last.x || p.y !== this.last.y)) { if (this.last.x < 1e8) this.hover = true; this.last = { x: p.x, y: p.y }; }
     const over = this.hover && input.device === 'keys' ? this.under(p.x, p.y) : undefined, v = input.device === 'touch' || (!this.steer && !this.deep) ? null : this.at;
     for (const s of this.spots) { const to = s === over || s === v ? 1 : 0; if (s.k !== to) { s.k = clamp(s.k + (to ? dt : -dt) * 9, 0, 1); s.big?.(s.k); } }
-    this.ring.visible = !!v && !over;
+    this.ring.visible = !!v && !over && v.w < 2000;
     if (v) { this.ring.x = v.x; this.ring.y = v.y; this.ring.layer = v.layer - 1; this.ring.alpha = v.layer < 0 ? 0.42 : 1; this.ring.scaleX = (v.w + 12) / 100; this.ring.scaleY = (v.h + 12) / 100; }
   }
   private shift(dx: number, dy: number): void {
