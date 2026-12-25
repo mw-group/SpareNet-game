@@ -15,7 +15,7 @@ import { LETTER, PLACE, TERMN, W, say, type T3 } from './words';
 let desk: Desk | null = null, play: Play | null = null, tick: ((dt: number) => void) | null = null, visit = 0;
 const page = (enter: (ctx: Ctx, data?: unknown) => void) => ({ controls: 'none' as const, enter(ctx: Ctx, data?: unknown) { visit++; desk = null; play = null; tick = null; enter(ctx, data); }, update(_: Ctx, dt: number) { tick?.(dt); desk?.update(dt); } });
 const fit = (a: Actor, room: number, left?: number): Actor => { if (a.width > room) { a.scaleX = a.scaleY = room / a.width; if (left !== undefined) a.x = left + room / 2; } return a; };
-const image = (ctx: Ctx, n: string, x: number, y: number, k = 1, layer = 0): Actor => { const { w, h } = sizeOf(n); return ctx.world.spawn({ x, y, image: pic(ctx, n), size: { width: w * k, height: h * k }, layer }); };
+const image = (ctx: Ctx, n: string, x: number, y: number, k = 1, layer = 0): Actor => { const { w, h } = sizeOf(n), f = ctx.screen.full; if (w > 1500 && k === 1 && !x && !y) k = Math.max(1, f.width / w, f.height / h); return ctx.world.spawn({ x, y, image: pic(ctx, n), size: { width: w * k, height: h * k }, layer }); };
 const L = { color: PAL.sheet };
 
 function title(ctx: Ctx): void {
@@ -76,7 +76,7 @@ function end(ctx: Ctx): void {
 }
 
 export default defineGame({
-  screen: { width: 1280, height: 720, orientation: 'landscape' },
+  screen: { width: 1280, height: 720, orientation: 'landscape', fill: true },
   assets: { images: IMAGES, fonts: { title: { ja: 'fonts/title-ja.ttf', zh: 'fonts/title-zh.ttf', en: 'fonts/title-en.ttf' }, text: { ja: 'fonts/text-ja.ttf', zh: 'fonts/text.ttf', en: 'fonts/text.ttf' } }, sounds: SOUNDS, music: MUSIC },
   // In the order of a gamepad's buttons: A, X, B, Y. On sheets `grab` confirms and `put` goes back.
   actions: { move: { kind: 'stick', label: '+', keys: 'both' }, grab: { kind: 'button', label: 'A', keys: ['KeyZ', 'KeyJ', 'Space', 'Enter'] }, next: { kind: 'button', label: 'X', keys: ['KeyX', 'KeyK'] }, put: { kind: 'button', label: 'B', keys: ['KeyC', 'KeyL', 'Backspace'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] } },

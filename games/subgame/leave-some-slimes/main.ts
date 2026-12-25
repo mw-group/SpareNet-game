@@ -17,7 +17,7 @@ const page = (enter: (ctx: Ctx, data?: unknown) => void) => ({ controls: 'none' 
 const fit = (a: Actor, room: number, left?: number): Actor => { if (a.width > room) { a.scaleX = a.scaleY = room / a.width; if (left !== undefined) a.x = left + room / 2; } return a; };
 /** A paragraph from the left edge, made smaller when it is too high. */
 const para = (s: Sheet, left: number, y: number, t: string, size: number, w: number, h: number, color: string = PAL.ink): Actor => { const a = s.text(left, y, t, size, { width: w, align: 'left', color }); if (a.height > h) a.scaleX = a.scaleY = h / a.height; a.x = left + (a.width * a.scaleX) / 2; return a; };
-const image = (ctx: Ctx, n: string, x: number, y: number, k = 1, layer = 0): Actor => { const { w, h } = sizeOf(n); return ctx.world.spawn({ x, y, image: pic(ctx, n), size: { width: w * k, height: h * k }, layer }); };
+const image = (ctx: Ctx, n: string, x: number, y: number, k = 1, layer = 0): Actor => { const { w, h } = sizeOf(n), f = ctx.screen.full; if (w > 1500 && k === 1 && !x && !y) k = Math.max(1, f.width / w, f.height / h); return ctx.world.spawn({ x, y, image: pic(ctx, n), size: { width: w * k, height: h * k }, layer }); };
 const icon = (ctx: Ctx, s: Sheet, n: string, x: number, y: number, size: number, up = 3): Actor => { const { w, h } = sizeOf(n), k = size / Math.max(w, h); return s.pic(pic(ctx, n), x, y, w * k, h * k, up); };
 const L = { color: PAL.cream }, WHO = ['mayor-stand', 'minnow-stand', 'sheaf-stand', 'keeper-stand'];
 
@@ -93,7 +93,7 @@ function end(ctx: Ctx): void {
 }
 
 export default defineGame({
-  screen: { width: 1280, height: 720, orientation: 'landscape' },
+  screen: { width: 1280, height: 720, orientation: 'landscape', fill: true },
   assets: { images: IMAGES, fonts: { title: { ja: 'fonts/title-ja.ttf', zh: 'fonts/title-zh.ttf', en: 'fonts/title-en.ttf' }, text: { ja: 'fonts/text-ja.ttf', zh: 'fonts/text.ttf', en: 'fonts/text-en.ttf' } }, sounds: SOUNDS, music: MUSIC },
   // In the order of a gamepad's buttons.
   actions: {

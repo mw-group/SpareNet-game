@@ -78,7 +78,7 @@ function end(ctx: Ctx): void {
 }
 
 export default defineGame({
-  screen: { width: 1280, height: 720, orientation: 'landscape' },
+  screen: { width: 1280, height: 720, orientation: 'landscape', fill: true },
   assets: { images: IMAGES, fonts: { title: { ja: 'fonts/title-ja.ttf', zh: 'fonts/title-zh.ttf', en: 'fonts/title-en.ttf' }, text: { ja: 'fonts/text-ja.ttf', zh: 'fonts/text.ttf', en: 'fonts/text-en.ttf' } }, sounds: SOUNDS, music: MUSIC },
   // In the order of a gamepad's buttons.
   actions: { move: { kind: 'stick', label: '+', keys: 'both' }, ok: { kind: 'button', label: 'A', keys: ['Space', 'Enter', 'KeyZ'] }, listen: { kind: 'button', label: 'X', keys: ['KeyX'] }, back: { kind: 'button', label: 'B', keys: ['Backspace', 'KeyC'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] } },

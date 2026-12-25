@@ -14,7 +14,7 @@ import { ENDS, W, say, type T3 } from './words';
 
 let desk: Desk | null = null, play: Play | null = null, tick: ((dt: number) => void) | null = null, visit = 0;
 const page = (enter: (ctx: Ctx, data?: unknown) => void) => ({ controls: 'none' as const, enter(ctx: Ctx, data?: unknown) { visit++; desk = null; play = null; tick = null; enter(ctx, data); }, update(_: Ctx, dt: number) { tick?.(dt); desk?.update(dt); } });
-const image = (ctx: Ctx, n: string, x: number, y: number, k = 1, layer = 0): Actor => { const { w, h } = sizeOf(n); return ctx.world.spawn({ x, y, image: pic(ctx, n), size: { width: w * k, height: h * k }, layer }); };
+const image = (ctx: Ctx, n: string, x: number, y: number, k = 1, layer = 0): Actor => { const { w, h } = sizeOf(n), f = ctx.screen.full; if (w > 1500 && k === 1 && !x && !y) k = Math.max(1, f.width / w, f.height / h); return ctx.world.spawn({ x, y, image: pic(ctx, n), size: { width: w * k, height: h * k }, layer }); };
 const L = { color: PAL.paper };
 
 function title(ctx: Ctx): void {
@@ -35,10 +35,10 @@ function end(ctx: Ctx): void {
 }
 
 export default defineGame({
-  screen: { width: 1280, height: 720, orientation: 'landscape' },
+  screen: { width: 1280, height: 720, orientation: 'landscape', fill: true },
   assets: { images: IMAGES, fonts: { title: { ja: 'fonts/title-ja.ttf', zh: 'fonts/title-zh.ttf', en: 'fonts/title-en.ttf' }, text: { ja: 'fonts/text-ja.ttf', zh: 'fonts/text.ttf', en: 'fonts/text-en.ttf' } }, sounds: SOUNDS, music: MUSIC },
   // In the order of a gamepad's buttons: A sends one there, X calls one back, B goes back, Y changes the speed.
-  actions: { move: { kind: 'stick', label: '+', keys: 'both' }, ok: { kind: 'button', label: 'A', keys: ['Enter', 'Space'] }, less: { kind: 'button', label: 'X', keys: ['KeyX', 'Minus'] }, back: { kind: 'button', label: 'B', keys: ['Backspace', 'KeyB'] }, speed: { kind: 'button', label: 'Y', keys: ['KeyY', 'Tab'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] } },
+  actions: { move: { kind: 'stick', label: '+', keys: 'both' }, ok: { kind: 'button', label: 'A', keys: ['Enter', 'Space'] }, less: { kind: 'button', label: 'X', keys: ['KeyX', 'Dash'] }, back: { kind: 'button', label: 'B', keys: ['Backspace', 'KeyB'] }, speed: { kind: 'button', label: 'Y', keys: ['KeyY', 'Tab'] }, pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] } },
   start: 'title',
   scenes: { title: page(title), end: page(end), play: { controls: 'none', enter(ctx, data) { visit++; desk = null; tick = null; play = new Play(ctx, !!(data as { sea?: boolean } | undefined)?.sea); }, update(_, dt) { play?.update(dt); } } },
 });

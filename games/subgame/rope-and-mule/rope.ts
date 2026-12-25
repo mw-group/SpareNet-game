@@ -63,7 +63,7 @@ export class Rope {
   /** The rope as it lies, from the child to the mule, and its length. */
   line: { x: number; y: number }[] = []; used = 0; L: number; eff: number; taut = false; tautTime = 0; time = 0;
   queue: Kind[] = []; clear = false; over: '' | 'won' | 'lost' = ''; money = 0; bells: Kind[] = []; news: News[] = []; wind = { t: 0, on: false }; snow = { t: 0, x: -9 }; tugs = 0; wantTugs = 3; helped = false; friends: { kind: string; x: number; y: number; t: number }[] = [];
-  knots = { on: false, a: 0, last: 0 }; falls = 0; shared: { hp: number; max: number } | null = null; power: number; private r: () => number; private ids = 0; private wasTaut = false; private spawnT = 0; private held = false;
+  knots = { on: false, a: 0, last: 0 }; falls = 0; shared: { hp: number; max: number } | null = null; power: number; private r: () => number; private ids = 0; private wasTaut = false; private spawnT = 0; /** Nothing comes while the first lesson is on. */ hush = false; private held = false;
 
   constructor(way: Way, r: () => number) {
     this.way = way; this.r = r; this.val = VALLEYS[way.valley]; this.power = force(way.bag, way.walked) * (way.knot === 'pulley' ? 1 : 1); this.L = Math.min(ropeOf(way.bag), way.length || 99) * (way.knot === 'double' ? 0.7 : 1); this.L = Math.max(5, this.L); this.eff = this.L; const top = life(way.bag);
@@ -210,7 +210,7 @@ export class Rope {
 
   // ───────── The beasts ─────────
   private beasts(dt: number): void {
-    const { child, mule } = this, alive = this.foes.filter((f) => !f.big).length, most = this.now.boss ? Math.min(2, this.val.most) : this.val.most; if (this.queue.length && alive < most && (this.spawnT -= dt) <= 0) { let at = this.queue.length - 1; while (at > 0 && this.foes.filter((q) => q.kind === this.queue[at]).length >= (CAP[this.queue[at]] ?? 9)) at--; const k = this.queue.splice(at, 1)[0], side = this.r() < 0.7; this.spawn(k, side ? 18 + this.r() * 5 : 8 + this.r() * 8, side ? 1.4 + this.r() * 7.2 : this.r() < 0.5 ? 0.9 : 9); this.spawnT = 0.5; }
+    const { child, mule } = this, alive = this.foes.filter((f) => !f.big).length, most = this.now.boss ? Math.min(2, this.val.most) : this.val.most; if (!this.hush && this.queue.length && alive < most && (this.spawnT -= dt) <= 0) { let at = this.queue.length - 1; while (at > 0 && this.foes.filter((q) => q.kind === this.queue[at]).length >= (CAP[this.queue[at]] ?? 9)) at--; const k = this.queue.splice(at, 1)[0], side = this.r() < 0.7; this.spawn(k, side ? 18 + this.r() * 5 : 8 + this.r() * 8, side ? 1.4 + this.r() * 7.2 : this.r() < 0.5 ? 0.9 : 9); this.spawnT = 0.5; }
     for (const f of [...this.foes]) {
       if (!this.foes.includes(f)) continue; const s = KIND[f.kind]; f.t -= dt; f.safe -= dt; f.hurt -= dt; f.swept -= dt; const bound = f.turns >= 2, slow = Math.max(0.15, 1 - 0.3 * f.turns), hit = s.hit * this.val.k * BLOW * (s.big ? 0.72 : 1), go = (x: number, y: number, sp: number): number => { const dx = x - f.x, dy = y - f.y, d = Math.hypot(dx, dy); if (d > 0.05) { const m = Math.min(d, sp * slow * dt); f.x += (dx / d) * m; f.y += (dy / d) * m; f.lx = dx / d; f.ly = dy / d; } return d; };
       // Whatever pushed it last must not wake it again.

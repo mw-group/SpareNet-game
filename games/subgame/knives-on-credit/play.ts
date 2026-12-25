@@ -9,6 +9,8 @@ import { HELP, PLACE, TERMN, W, say, type T3 } from './words';
 
 export interface Trip { n: number; terms: Term[]; mode: Mode }
 /** Points per metre across and into the picture: seen from above at a slant. */
+/** The ground goes on past its edges, mirrored, for screens of another shape. */
+const ROUND = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as const;
 const MX = 66, MY = 50, X = (x: number): number => (x - 11) * MX, Y = (y: number): number => (y - 5.6) * MY - 45;
 export const theme = (font = 'text') => ({ font, ink: PAL.ink, plate, nine, hear });
 /** How large each is drawn, and where its feet are below the middle of the picture. */
@@ -18,7 +20,7 @@ interface Pad { x: number; y: number; r: number; back: Actor; face: Actor; key: 
 const depth = (y: number): number => 20 + (12 - y) * 3;
 
 export class Play {
-  sim: Debt; private keep: Kept; private desk: Desk; private base: Sheet; private camX = 0;
+  sim: Debt; private keep: Kept; private desk: Desk; private base: Sheet; private camX = 0; private around: Actor[] = [];
   private ground: Actor; private wall: Actor; private rocks: Actor[] = []; private pools: Actor[] = []; private shots: Actor[] = []; private shotTargets: Actor[] = []; private looks = new Map<number, Look>(); private blades: Actor[] = []; private cloths: Actor[] = []; private links: Actor[] = [];
   private me: Actor; private myShade: Actor; private aim: Actor; private bowl: Actor; private arrow: Actor; private lead: Actor; private words: Actor[] = [];
   private hp!: Actor; private coins!: Actor; private shown = -1; private dots: Actor[] = []; private strip: Actor[] = []; private stripKey = ''; private boss: { parts: Actor[]; fill: Actor } | null = null; private count!: Actor;
@@ -28,7 +30,7 @@ export class Play {
   constructor(private ctx: Ctx, private trip: Trip) {
     const keep = (this.keep = load(ctx)), { world } = ctx, put = (n: string, w: number, h: number, layer: number): Actor => world.spawn({ x: 0, y: 0, image: pic(ctx, n), size: { width: w, height: h }, layer });
     this.sim = new Debt(trip.n, trip.terms, keep.gear, () => ctx.random.next(), { mode: trip.mode, learned: trip.mode === 'road' ? Math.max(trip.n, Math.min(14, keep.done)) : 14 });
-    const g = sizeOf('ground-0'); this.ground = put('ground-' + this.sim.road.land, g.w, g.h, 0); this.wall = put('wall', 1680, 150, 2); this.myShade = put('shadow', 122, 48, 6); this.me = put('orin-stand', 160, 185, 20); this.aim = put('aim', 110, 50, 7); this.bowl = put('bowl', 110, 100, 20); this.arrow = put('arrow', 100, 90, 90); this.lead = put('mark-wall', 74, 74, 90); this.lead.visible = false;
+    const g = sizeOf('ground-0'); this.ground = put('ground-' + this.sim.road.land, g.w, g.h, 0); this.around = ROUND.map(([dx, dy]) => { const a = put('ground-' + this.sim.road.land, g.w, g.h, 0); a.scaleX = dx ? -1 : 1; a.scaleY = dy ? -1 : 1; return a; }); this.wall = put('wall', 1680, 150, 2); this.myShade = put('shadow', 122, 48, 6); this.me = put('orin-stand', 160, 185, 20); this.aim = put('aim', 110, 50, 7); this.bowl = put('bowl', 110, 100, 20); this.arrow = put('arrow', 100, 90, 90); this.lead = put('mark-wall', 74, 74, 90); this.lead.visible = false;
     for (const k of this.sim.knives) { this.cloths[k.id] = put('cloth-wall', 34, 96, 30); this.blades[k.id] = put('knife', 78, 24, 30); }
     this.desk = new Desk(ctx, theme(), { move: 'move', ok: 'grab', back: 'put', shut: 'pause' }); this.base = this.desk.sheet(100); this.base.own = true;
     this.dish = put(plate(ctx, 'dish', 190, 190), 190, 190, 101); this.knob = put(plate(ctx, 'knob', 92, 92), 92, 92, 102); this.dish.visible = this.knob.visible = false; this.hud(); this.enter(); this.update(0);
@@ -61,7 +63,7 @@ export class Play {
   /** A new clearing. */
   private enter(): void {
     const { sim: s, ctx } = this; this.field = s.field + s.li * 100; for (const a of this.rocks) a.kill(); this.dots.forEach((d, i) => { if (this.trip.mode !== 'night') d.alpha = i <= s.field ? 1 : 0.28; }); if (this.trip.mode === 'night') this.dots[0].setText(`${s.li + 1} li`.replace('li', say(ctx, ['li', '里', '里'])));
-    this.ground.setImage(pic(ctx, 'ground-' + s.road.land)); this.wall.visible = s.road.wall; this.rocks = s.rocks.map((r) => { const n = r.kind === 'boat' ? 'boat' : 'rock-' + s.road.land, z = sizeOf(n), k = r.kind === 'boat' ? 1.1 : 0.92; return ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, n), size: { width: z.w * k, height: z.h * k }, layer: depth(r.y) }); });
+    this.ground.setImage(pic(ctx, 'ground-' + s.road.land)); for (const a of this.around) a.setImage(pic(ctx, 'ground-' + s.road.land)); this.wall.visible = s.road.wall; this.rocks = s.rocks.map((r) => { const n = r.kind === 'boat' ? 'boat' : 'rock-' + s.road.land, z = sizeOf(n), k = r.kind === 'boat' ? 1.1 : 0.92; return ctx.world.spawn({ x: 0, y: 0, image: pic(ctx, n), size: { width: z.w * k, height: z.h * k }, layer: depth(r.y) }); });
     const boss = s.foes.find((f) => f.boss); if (boss && !this.boss) { const p = this.base, y = 250, back = p.put(ctx.world.spawn({ x: 80, y, shape: { kind: 'rect', width: 500, height: 24, color: PAL.ink, radius: 3 }, layer: 101 })), fill = p.put(ctx.world.spawn({ x: 80, y, shape: { kind: 'rect', width: 492, height: 16, color: '#e0614e', radius: 2 }, layer: 102 })), cuts = [-1, 1].map((q) => p.put(ctx.world.spawn({ x: 80 + q * 82, y, shape: { kind: 'rect', width: 5, height: 24, color: PAL.ink }, layer: 103 }))); this.boss = { parts: [back, fill, ...cuts], fill }; this.tip('boss', W.tBoss); this.tip('boss-' + boss.kind, boss.kind === 'king' ? W.tKing : boss.kind === 'ferry' ? W.tFerry : W.tClerk); if (boss.kind === 'clerk') this.speak(W.c1, () => this.foeAt(boss)); }
     if (s.foes.some((f) => f.big)) this.tip('big', W.tBig);
     const t = this.trip.mode === 'night' || s.field === 2 ? 'last' : 'road'; if (t !== this.lastTune) { this.lastTune = t; tune(ctx, this.keep.sound, t); }
@@ -120,7 +122,7 @@ export class Play {
   // The picture of this moment.
   private draw(dt: number): void {
     const { sim: s, ctx } = this, { me } = s, now = ctx.time.now; this.tick += dt; this.camX += (Math.max(-86, Math.min(86, X(me.x) * 0.16)) - this.camX) * (dt ? 1 - Math.exp(-dt * 5) : 1); const cx = this.camX;
-    this.ground.x = -cx; this.ground.y = -66; this.wall.x = -cx; this.wall.y = Y(9.8) + 72; s.rocks.forEach((r, i) => { const a = this.rocks[i]; if (a) { a.x = X(r.x) - cx; a.y = Y(r.y) + (r.kind === 'boat' ? 6 : 30); } });
+    this.ground.x = -cx; this.ground.y = -66; { const z = sizeOf('ground-0'); this.around.forEach((a, i) => { a.x = this.ground.x + ROUND[i][0] * (z.w - 2); a.y = this.ground.y + ROUND[i][1] * (z.h - 2); }); } this.wall.x = -cx; this.wall.y = Y(9.8) + 72; s.rocks.forEach((r, i) => { const a = this.rocks[i]; if (a) { a.x = X(r.x) - cx; a.y = Y(r.y) + (r.kind === 'boat' ? 6 : 30); } });
     this.pool(this.pools, s.pools, 'puddle', 300, 3, (a, p) => { a.x = X(p.x) - cx; a.y = Y(p.y) - 4; a.scaleX = (p.r * 2 * MX) / 262; a.scaleY = (p.r * 2 * MY) / 184; a.alpha = Math.min(1, p.t); });
     // Orin.
     const down = s.over === 'down', going = Math.hypot(me.x - (this.me.state.wx as number ?? me.x), me.y - (this.me.state.wy as number ?? me.y)) > 0.01 && dt > 0; this.me.state.wx = me.x; this.me.state.wy = me.y; this.step += going ? dt * 11 : 0; this.toss -= dt; const bob = going ? Math.abs(Math.sin(this.step)) * 7 : Math.sin(now * 2.4) * 1.5, px = X(me.x) - cx, py = Y(me.y);
