@@ -1,0 +1,20 @@
+{
+  "sign-ja": {
+    "from": "pottaone",
+    "to": "sign-ja.ttf"
+  },
+  "sign-zh": {
+    "from": "mashanzheng",
+    "to": "sign-zh.ttf"
+  },
+  "body-ja": {
+    "from": "notosansjp",
+    "to": "body-ja.ttf",
+    "weight": 600
+  },
+  "body-zh": {
+    "from": "notosanssc",
+    "to": "body-zh.ttf",
+    "weight": 600
+  }
+}

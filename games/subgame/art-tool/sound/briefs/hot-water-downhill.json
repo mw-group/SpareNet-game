@@ -1,0 +1,211 @@
+{
+ "title": "Hot Water Runs Down",
+ "zh": "一锅热水往下流",
+ "game": "A quiet puzzle in a snowy mountain town: a few buckets of hot spring water go from door to door, a little cooler each time, until everybody is warm. One day takes about five minutes.",
+ "player": "Somebody tired who wants to work something out in a warm place.",
+ "mood": "Warm, homely, wintry, unhurried; wood, water and steam, nothing sudden",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 40,
+   "what": "The title: a snowy evening from inside a warm room, slow and friendly",
+   "zh": "标题，下雪的傍晚，屋里是暖的"
+  },
+  {
+   "name": "town",
+   "seconds": 60,
+   "what": "Under the thinking all day: very light, walking pace, much silence, must not tire after an hour",
+   "zh": "白天送水时的底子，很轻，走路的快慢，留很多空"
+  },
+  {
+   "name": "end",
+   "seconds": 45,
+   "what": "The thaw: the same feeling opened wide, moved but not grand",
+   "zh": "雪化了，心里一宽，不要隆重"
+  }
+ ],
+ "loops": [
+  {
+   "name": "wind",
+   "seconds": 12,
+   "what": "Winter wind high over roofs, soft",
+   "zh": "屋顶上的冬风"
+  },
+  {
+   "name": "bubbles",
+   "seconds": 10,
+   "what": "Water boiling in wooden buckets, close and lively",
+   "zh": "桶里滚着的水，近，热闹"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "very often",
+   "what": "A button of cut wood",
+   "count": "one",
+   "zh": "按木头按钮"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "A dull knock on a wooden door: not this",
+   "count": "one",
+   "zh": "闷闷敲一下木门，不对"
+  },
+  {
+   "name": "pail",
+   "seconds": 0.2,
+   "often": "very often",
+   "what": "A full wooden bucket put down, water moves in it",
+   "count": "three",
+   "zh": "木桶放下，水晃一下"
+  },
+  {
+   "name": "carry",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "Several buckets carried off, wooden handles creak a little",
+   "count": "two",
+   "zh": "几只桶提走，提手吱呀一声"
+  },
+  {
+   "name": "pour",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "Hot water poured into a wooden tub; played higher for hot and lower for lukewarm water",
+   "count": "three",
+   "zh": "热水倒进木盆，热的亮，凉的闷"
+  },
+  {
+   "name": "paper",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A slip of thick paper taken off a wall",
+   "count": "one",
+   "zh": "揭下一张条子"
+  },
+  {
+   "name": "use0",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "The lid of a bamboo steamer is pushed up by steam",
+   "count": "one",
+   "zh": "蒸笼盖顶起来"
+  },
+  {
+   "name": "use1",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "Eggs roll into water and knock softly",
+   "count": "one",
+   "zh": "鸡蛋滚进水里，轻轻碰"
+  },
+  {
+   "name": "use2",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "Heavy wet cloth lifted and dropped back",
+   "count": "one",
+   "zh": "湿布提起又落下"
+  },
+  {
+   "name": "use3",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "A warm draught through wooden trays, dry leaves of fruit",
+   "count": "one",
+   "zh": "热气穿过晒盘"
+  },
+  {
+   "name": "use4",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "A sliding door closes and it becomes quiet",
+   "count": "one",
+   "zh": "推门拉上，静下来"
+  },
+  {
+   "name": "use5",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "Clothes rubbed on a washboard",
+   "count": "one",
+   "zh": "搓衣板"
+  },
+  {
+   "name": "use6",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "Three very small chicks",
+   "count": "two",
+   "zh": "三只小鸡叫"
+  },
+  {
+   "name": "use7",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "Many people sigh with relief in a tiled hall",
+   "count": "two",
+   "zh": "澡堂里大家叹一口气"
+  },
+  {
+   "name": "use8",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "Water drips on large leaves",
+   "count": "one",
+   "zh": "水滴在大叶子上"
+  },
+  {
+   "name": "use9",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "Feet splash in shallow water",
+   "count": "one",
+   "zh": "脚在浅水里拨"
+  },
+  {
+   "name": "chime",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "One glass wind chime, clear, tuned to A so that thirty of them can play a tune",
+   "count": "one",
+   "zh": "一只玻璃风铃，准准的 A 音，三十只连起来是曲子"
+  },
+  {
+   "name": "build",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "Wood set down and hammered twice",
+   "count": "one",
+   "zh": "木头放下，敲两锤"
+  },
+  {
+   "name": "morning",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "A wooden well wheel turns, a bucket comes up",
+   "count": "one",
+   "zh": "井轱辘转，桶上来"
+  },
+  {
+   "name": "night",
+   "seconds": 1.5,
+   "often": "sometimes",
+   "what": "Water runs away into a pond, evening",
+   "count": "one",
+   "zh": "剩水流进池子，傍晚"
+  },
+  {
+   "name": "granted",
+   "seconds": 2.0,
+   "often": "sometimes",
+   "what": "All windows are warm: a small happy phrase",
+   "count": "one",
+   "zh": "全镇都暖了，短短一句高兴"
+  }
+ ]
+}

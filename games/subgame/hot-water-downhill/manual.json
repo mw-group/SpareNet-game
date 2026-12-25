@@ -1,0 +1,125 @@
+{
+  "en": {
+    "goal": "A few buckets of boiling water serve a whole street, because used water is still warm enough for the next door.",
+    "steps": [
+      "Tap the buckets you want. Poured together, they become equally warm.",
+      "Tap a house, or drag the buckets there. Its slip says how many buckets it takes and how warm.",
+      "The water comes back cooler. Find a door that wants just that.",
+      "Serve every slip and a chime is hung at the well. Then night falls."
+    ],
+    "controls": [
+      {
+        "input": "Tap a bucket",
+        "does": "Choose it or put it back"
+      },
+      {
+        "input": "Tap a house, or drag the buckets to it",
+        "does": "Pour"
+      },
+      {
+        "input": "1 to 6",
+        "does": "Choose buckets"
+      },
+      {
+        "input": "Arrow keys, then Space or Enter",
+        "does": "Go to a bucket or a door, choose it"
+      },
+      {
+        "input": "Z, Q, N, Esc",
+        "does": "Step back, slate, night, pause"
+      },
+      {
+        "input": "Gamepad",
+        "does": "Stick chooses, A presses, X steps back, B pause, Y slate, RB night"
+      }
+    ],
+    "tips": [
+      "Every carry cools the water a little. The number with the minus sign says how much.",
+      "From hottest to coolest works for eight days. After that, mix.",
+      "Cold water is not lost: one hot bucket can rescue two.",
+      "You can step back as often as you like until night. Old days can be played again from the calendar."
+    ]
+  },
+  "ja": {
+    "goal": "わずかな桶のお湯で、通りじゅうをまかないます。使ったお湯も、次の家にはまだ温かいのです。",
+    "steps": [
+      "使う桶にふれて選びます。いっしょに注ぐと、みな同じ温度になります。",
+      "家にふれるか、桶をその家まで運びます。札に、桶の数と温度が書いてあります。",
+      "桶は少しぬるくなって戻ってきます。その温度でちょうどいい家をさがします。",
+      "札をぜんぶ片づけると、井戸に風鈴がひとつふえて、夜になります。"
+    ],
+    "controls": [
+      {
+        "input": "桶にふれる",
+        "does": "選ぶ、もどす"
+      },
+      {
+        "input": "家にふれる、または桶を運ぶ",
+        "does": "お湯を注ぐ"
+      },
+      {
+        "input": "1〜6",
+        "does": "桶を選ぶ"
+      },
+      {
+        "input": "矢印キー、それからスペースかEnter",
+        "does": "桶や家を選んで決める"
+      },
+      {
+        "input": "Z、Q、N、Esc",
+        "does": "一手もどす、黒板、夜にする、休む"
+      },
+      {
+        "input": "ゲームパッド",
+        "does": "スティックで選ぶ、Aで決定、X一手もどす、B休む、Y黒板、RB夜"
+      }
+    ],
+    "tips": [
+      "運ぶたびに少し冷めます。何度冷めるかは、上のマイナスの数字です。",
+      "熱い順に配るだけでいいのは八日目まで。そのあとは、まぜてみてください。",
+      "ぬるくなった桶も、熱い桶をひとつ足せば助かります。",
+      "夜になるまでは、何度でもやり直せます。過ぎた日も、暦からもう一度できます。"
+    ]
+  },
+  "zh": {
+    "goal": "几桶滚水要伺候一整条街。用过的水还热着，下一家正好用得上。",
+    "steps": [
+      "点几只桶。倒在一起，就都一样热了。",
+      "再点一户人家，或者把桶拖过去。门口的条子写着要几桶、要几度。",
+      "桶回来的时候凉了一截，看看哪家正要这个热度。",
+      "条子都送完，井边多一只风铃，天就黑了。"
+    ],
+    "controls": [
+      {
+        "input": "点桶",
+        "does": "选上，再点放下"
+      },
+      {
+        "input": "点人家，或把桶拖过去",
+        "does": "倒水"
+      },
+      {
+        "input": "1 到 6",
+        "does": "选桶"
+      },
+      {
+        "input": "方向键，再按空格或回车",
+        "does": "走到桶或门前，选定"
+      },
+      {
+        "input": "Z、Q、N、Esc",
+        "does": "退一步、黑板、天黑、暂停"
+      },
+      {
+        "input": "手柄",
+        "does": "摇杆选，A 确定，X 退一步，B 暂停，Y 黑板，RB 天黑"
+      }
+    ],
+    "tips": [
+      "每送一趟，路上都要凉几度，上面带减号的数就是。",
+      "从热到凉挨着送，头八天都行。往后得学着兑水。",
+      "凉了的水没有白费，添一桶滚的，又救回来两桶。",
+      "天黑以前随便退。过去的日子，也能从日历里再送一遍。"
+    ]
+  }
+}
