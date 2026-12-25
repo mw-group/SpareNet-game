@@ -11,6 +11,9 @@ export const APART = 0.75;
 /** With this many awake, two may be at it at once. */
 export const MANY = 3;
 
+/** Metres from a boss's own place: towards the pit, to the sides (the way in); nearer to it than `near` he is fought all the same. */
+const EDGE = { ahead: 4, side: 20, near: 3.5 };
+
 interface Mind {
   awake: boolean; home: { x: number; z: number; face: number };
   wait: number; phase: number;
@@ -96,8 +99,8 @@ export class Pack {
     if (f.stance === 'act') { this.follow(f, m, s, p.pace, share, hero, o, up); return o; }
     if (f.stance !== 'idle') { m.wait = Math.max(m.wait, 0.25); return o; }
 
-    // Outside of its room it lets him go: it stands there, and after a while it takes back what it lost.
-    if (m.awake && s.boss && Math.hypot(hero.x - m.home.x, hero.z - m.home.z) > s.sight) {
+    // Whoever goes back to where he came from is let go: it stands there, and after a while it takes back what it lost.
+    if (m.awake && s.boss && f.stance === 'idle' && field?.place(f)?.room && this.leaves(f, m, s, hero)) {
       m.away += dt; o.face = bearing(f, hero); o.turn = s.turn;
       if (m.away > 4 && f.hp < s.hp) { o.heal = s.hp * 0.06 * dt; while (m.shed > 0 && share > (s.sheds as number[])[m.shed - 1] + 0.02) m.shed--; if (m.phase > 0 && share > s.phases[m.phase].below + 0.05) m.phase--; }
       return o;
@@ -131,6 +134,13 @@ export class Pack {
     }
     this.place(dt, f, m, s, hero, up, o);
     return o;
+  }
+
+  /** A boss waits with its face to the side it guards (the pit). Beyond that edge, or out of the room, he is not followed. */
+  private leaves(f: Body, m: Mind, s: Sort, hero: HeroBody): boolean {
+    const dx = hero.x - m.home.x, dz = hero.z - m.home.z, sin = Math.sin(m.home.face / DEG), cos = Math.cos(m.home.face / DEG);
+    const ahead = dx * sin + dz * cos, side = Math.abs(dx * cos - dz * sin);
+    return side > EDGE.side || (ahead > EDGE.ahead && Math.hypot(hero.x - f.x, hero.z - f.z) - s.radius > EDGE.near);
   }
 
   private pace(range: [number, number], phase: number, s: Sort, share: number): number {
