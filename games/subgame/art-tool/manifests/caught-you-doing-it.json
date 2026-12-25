@@ -1,0 +1,1331 @@
+{
+ "style": "Soft vinyl toy figures at a picnic: round bodies modelled only by light and shade, no outlines at all, one small white gleam at the upper left, warm colours. Tomato red and cream gingham, grass green, butter yellow, pale sky blue. No text, no numbers, no logo, no border.",
+ "items": [
+  {
+   "name": "a0-body",
+   "file": "assets/a0-body.png",
+   "size": [
+    288,
+    336
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: the egg-shaped body alone from the front, no head, no limbs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-back",
+   "file": "assets/a0-back.png",
+   "size": [
+    288,
+    336
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: the egg-shaped body alone from behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-head",
+   "file": "assets/a0-head.png",
+   "size": [
+    352,
+    312
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-snout",
+   "file": "assets/a0-snout.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-snout-o",
+   "file": "assets/a0-snout-o.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-arm",
+   "file": "assets/a0-arm.png",
+   "size": [
+    220,
+    344
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: one arm or wing alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-leg",
+   "file": "assets/a0-leg.png",
+   "size": [
+    220,
+    296
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: one leg alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-tail",
+   "file": "assets/a0-tail.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: the tail alone, growing out of the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a0-ear",
+   "file": "assets/a0-ear.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a tan dog with darker hanging ears and one dark patch: the right ear alone, attached at the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-body",
+   "file": "assets/a1-body.png",
+   "size": [
+    288,
+    344
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: the egg-shaped body alone from the front, no head, no limbs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-back",
+   "file": "assets/a1-back.png",
+   "size": [
+    288,
+    344
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: the egg-shaped body alone from behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-head",
+   "file": "assets/a1-head.png",
+   "size": [
+    296,
+    312
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-snout",
+   "file": "assets/a1-snout.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-snout-o",
+   "file": "assets/a1-snout-o.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-arm",
+   "file": "assets/a1-arm.png",
+   "size": [
+    220,
+    368
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: one arm or wing alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-leg",
+   "file": "assets/a1-leg.png",
+   "size": [
+    220,
+    320
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: one leg alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-tail",
+   "file": "assets/a1-tail.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: the tail alone, growing out of the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-ear",
+   "file": "assets/a1-ear.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: the right ear alone, attached at the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a1-top",
+   "file": "assets/a1-top.png",
+   "size": [
+    360,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a cream coloured goat with a small beard: only what sits on the top of its head: horns, comb, crest or forelock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-body",
+   "file": "assets/a2-body.png",
+   "size": [
+    368,
+    352
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: the egg-shaped body alone from the front, no head, no limbs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-back",
+   "file": "assets/a2-back.png",
+   "size": [
+    368,
+    352
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: the egg-shaped body alone from behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-head",
+   "file": "assets/a2-head.png",
+   "size": [
+    240,
+    232
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-snout",
+   "file": "assets/a2-snout.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-snout-o",
+   "file": "assets/a2-snout-o.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-arm",
+   "file": "assets/a2-arm.png",
+   "size": [
+    220,
+    360
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: one arm or wing alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-leg",
+   "file": "assets/a2-leg.png",
+   "size": [
+    220,
+    280
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: one leg alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-tail",
+   "file": "assets/a2-tail.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: the tail alone, growing out of the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a2-top",
+   "file": "assets/a2-top.png",
+   "size": [
+    360,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a white hen with grey-brown speckles: only what sits on the top of its head: horns, comb, crest or forelock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-body",
+   "file": "assets/a3-body.png",
+   "size": [
+    264,
+    328
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: the egg-shaped body alone from the front, no head, no limbs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-back",
+   "file": "assets/a3-back.png",
+   "size": [
+    264,
+    328
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: the egg-shaped body alone from behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-head",
+   "file": "assets/a3-head.png",
+   "size": [
+    336,
+    280
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-snout",
+   "file": "assets/a3-snout.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-snout-o",
+   "file": "assets/a3-snout-o.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-arm",
+   "file": "assets/a3-arm.png",
+   "size": [
+    220,
+    328
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: one arm or wing alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-leg",
+   "file": "assets/a3-leg.png",
+   "size": [
+    220,
+    288
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: one leg alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-tail",
+   "file": "assets/a3-tail.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: the tail alone, growing out of the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a3-ear",
+   "file": "assets/a3-ear.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a slate grey cat with white chest and paws: the right ear alone, attached at the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-body",
+   "file": "assets/a4-body.png",
+   "size": [
+    280,
+    384
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: the egg-shaped body alone from the front, no head, no limbs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-back",
+   "file": "assets/a4-back.png",
+   "size": [
+    280,
+    384
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: the egg-shaped body alone from behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-head",
+   "file": "assets/a4-head.png",
+   "size": [
+    280,
+    264
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-snout",
+   "file": "assets/a4-snout.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-snout-o",
+   "file": "assets/a4-snout-o.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-arm",
+   "file": "assets/a4-arm.png",
+   "size": [
+    220,
+    424
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: one arm or wing alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-leg",
+   "file": "assets/a4-leg.png",
+   "size": [
+    220,
+    248
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: one leg alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-tail",
+   "file": "assets/a4-tail.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: the tail alone, growing out of the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a4-top",
+   "file": "assets/a4-top.png",
+   "size": [
+    360,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a teal parrot with yellow belly: only what sits on the top of its head: horns, comb, crest or forelock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-body",
+   "file": "assets/a5-body.png",
+   "size": [
+    256,
+    416
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: the egg-shaped body alone from the front, no head, no limbs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-back",
+   "file": "assets/a5-back.png",
+   "size": [
+    256,
+    416
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: the egg-shaped body alone from behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-head",
+   "file": "assets/a5-head.png",
+   "size": [
+    296,
+    248
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-snout",
+   "file": "assets/a5-snout.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-snout-o",
+   "file": "assets/a5-snout-o.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-arm",
+   "file": "assets/a5-arm.png",
+   "size": [
+    220,
+    304
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: one arm or wing alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-leg",
+   "file": "assets/a5-leg.png",
+   "size": [
+    220,
+    256
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: one leg alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-tail",
+   "file": "assets/a5-tail.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: the tail alone, growing out of the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a5-ear",
+   "file": "assets/a5-ear.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a brown otter: the right ear alone, attached at the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-body",
+   "file": "assets/a6-body.png",
+   "size": [
+    336,
+    384
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: the egg-shaped body alone from the front, no head, no limbs. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-back",
+   "file": "assets/a6-back.png",
+   "size": [
+    336,
+    384
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: the egg-shaped body alone from behind. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-head",
+   "file": "assets/a6-head.png",
+   "size": [
+    256,
+    320
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-snout",
+   "file": "assets/a6-snout.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-snout-o",
+   "file": "assets/a6-snout-o.png",
+   "size": [
+    260,
+    220
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-arm",
+   "file": "assets/a6-arm.png",
+   "size": [
+    220,
+    416
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: one arm or wing alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-leg",
+   "file": "assets/a6-leg.png",
+   "size": [
+    220,
+    344
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: one leg alone, hanging straight down from the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-tail",
+   "file": "assets/a6-tail.png",
+   "size": [
+    400,
+    400
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: the tail alone, growing out of the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-ear",
+   "file": "assets/a6-ear.png",
+   "size": [
+    240,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: the right ear alone, attached at the exact middle of the picture. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a6-top",
+   "file": "assets/a6-top.png",
+   "size": [
+    360,
+    300
+   ],
+   "prompt": "A part of a jointed toy figure, a chestnut horse with a dark mane and a white blaze: only what sits on the top of its head: horns, comb, crest or forelock. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-head",
+   "file": "assets/a7-head.png",
+   "size": [
+    424,
+    424
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: the round head alone without ears, eyes, nose or mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-head1",
+   "file": "assets/a7-head1.png",
+   "size": [
+    424,
+    424
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: its head in golden yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-head2",
+   "file": "assets/a7-head2.png",
+   "size": [
+    424,
+    424
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: its head in green. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-head3",
+   "file": "assets/a7-head3.png",
+   "size": [
+    424,
+    424
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: its head in blue. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-bead",
+   "file": "assets/a7-bead.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: one round ball, a joint of its arm. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-bead1",
+   "file": "assets/a7-bead1.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: the same ball in golden yellow. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-bead2",
+   "file": "assets/a7-bead2.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: the same ball in green. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-bead3",
+   "file": "assets/a7-bead3.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: the same ball in blue. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-cuff",
+   "file": "assets/a7-cuff.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: a butter yellow ball-shaped cuff. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-cuff-x",
+   "file": "assets/a7-cuff-x.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: a blue ball-shaped cuff. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-snout",
+   "file": "assets/a7-snout.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: only the muzzle or beak with nose and closed smiling mouth. Only this object, no people, no scenery."
+  },
+  {
+   "name": "a7-snout-o",
+   "file": "assets/a7-snout-o.png",
+   "size": [
+    160,
+    120
+   ],
+   "prompt": "A part of a jointed toy figure, a coral pink octopus: only the muzzle or beak with the mouth open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "eyes-open",
+   "file": "assets/eyes-open.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "A pair of oval dark brown toy eyes with white gleams, wide apart. Only this object, no people, no scenery."
+  },
+  {
+   "name": "eyes-glad",
+   "file": "assets/eyes-glad.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "The same pair of eyes as two happy arches. Only this object, no people, no scenery."
+  },
+  {
+   "name": "eyes-shut",
+   "file": "assets/eyes-shut.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "The same pair of eyes closed, two arcs curving down. Only this object, no people, no scenery."
+  },
+  {
+   "name": "eyes-odd",
+   "file": "assets/eyes-odd.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "The same pair of eyes with one raised eyebrow, puzzled. Only this object, no people, no scenery."
+  },
+  {
+   "name": "eyes-bored",
+   "file": "assets/eyes-bored.png",
+   "size": [
+    220,
+    160
+   ],
+   "prompt": "The same pair of eyes half closed. Only this object, no people, no scenery."
+  },
+  {
+   "name": "shade",
+   "file": "assets/shade.png",
+   "size": [
+    520,
+    120
+   ],
+   "prompt": "A flat soft oval shadow, dark green, half transparent. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-hand",
+   "file": "assets/p-hand.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "A child's open hand from the right, red cuff. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-barrel",
+   "file": "assets/p-barrel.png",
+   "size": [
+    300,
+    260
+   ],
+   "prompt": "A small wooden barrel with two iron hoops. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-ring",
+   "file": "assets/p-ring.png",
+   "size": [
+    720,
+    160
+   ],
+   "prompt": "A red ring lying on the ground, seen from the side as a flat oval. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-dot",
+   "file": "assets/p-dot.png",
+   "size": [
+    200,
+    80
+   ],
+   "prompt": "A yellow round spot on the ground with a red centre, flat oval. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-rope",
+   "file": "assets/p-rope.png",
+   "size": [
+    1120,
+    60
+   ],
+   "prompt": "A straight rope lying on the ground. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-skip",
+   "file": "assets/p-skip.png",
+   "size": [
+    460,
+    460
+   ],
+   "prompt": "A skipping rope seen as one large oval loop with two red handles at left and right. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "p-piano",
+   "file": "assets/p-piano.png",
+   "size": [
+    420,
+    260
+   ],
+   "prompt": "A blue toy piano, keys on top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-door",
+   "file": "assets/p-door.png",
+   "size": [
+    380,
+    660
+   ],
+   "prompt": "A teal door with yellow handle at the left. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-ball",
+   "file": "assets/p-ball.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A red ball with cream stripes. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-jar",
+   "file": "assets/p-jar.png",
+   "size": [
+    260,
+    340
+   ],
+   "prompt": "A glass jar with apricot jam, no lid. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-lid",
+   "file": "assets/p-lid.png",
+   "size": [
+    200,
+    100
+   ],
+   "prompt": "A red jar lid from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-hat",
+   "file": "assets/p-hat.png",
+   "size": [
+    260,
+    180
+   ],
+   "prompt": "A red hat with a yellow band. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-bucket",
+   "file": "assets/p-bucket.png",
+   "size": [
+    460,
+    300
+   ],
+   "prompt": "A large tin bucket from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-plank",
+   "file": "assets/p-plank.png",
+   "size": [
+    1240,
+    100
+   ],
+   "prompt": "A long wooden plank from the side. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-arm",
+   "file": "assets/p-arm.png",
+   "size": [
+    480,
+    160
+   ],
+   "prompt": "A stretched arm in a purple sleeve coming from the right, hand at the left. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-note",
+   "file": "assets/p-note.png",
+   "size": [
+    120,
+    140
+   ],
+   "prompt": "A blue music note. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-voice",
+   "file": "assets/p-voice.png",
+   "size": [
+    240,
+    240
+   ],
+   "prompt": "Three blue sound arcs opening to the right. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-scissors",
+   "file": "assets/p-scissors.png",
+   "size": [
+    220,
+    180
+   ],
+   "prompt": "Small red barber scissors, half open. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-brush",
+   "file": "assets/p-brush.png",
+   "size": [
+    240,
+    140
+   ],
+   "prompt": "A wooden back brush. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-foam",
+   "file": "assets/p-foam.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "One soap bubble. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-puff",
+   "file": "assets/p-puff.png",
+   "size": [
+    240,
+    180
+   ],
+   "prompt": "A small white puff of air. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-hoop",
+   "file": "assets/p-hoop.png",
+   "size": [
+    520,
+    520
+   ],
+   "prompt": "A red and cream striped hoop from the front, empty inside. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-ladder",
+   "file": "assets/p-ladder.png",
+   "size": [
+    360,
+    680
+   ],
+   "prompt": "A wooden ladder, straight from the front. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-seat",
+   "file": "assets/p-seat.png",
+   "size": [
+    440,
+    660
+   ],
+   "prompt": "A swing: two ropes and a red seat. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-trough",
+   "file": "assets/p-trough.png",
+   "size": [
+    560,
+    240
+   ],
+   "prompt": "A wooden trough full of water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "p-drop",
+   "file": "assets/p-drop.png",
+   "size": [
+    80,
+    100
+   ],
+   "prompt": "One drop of water. Only this object, no people, no scenery."
+  },
+  {
+   "name": "yard",
+   "transparent": false,
+   "file": "assets/yard.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A green garden with a cream fence, bushes, low hills and small clouds. The lower half is empty grass. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "cloth",
+   "file": "assets/cloth.png",
+   "size": [
+    1800,
+    420
+   ],
+   "prompt": "A red and cream gingham picnic cloth in perspective, its upper edge a wide arch. Everything outside the cloth transparent. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair0",
+   "transparent": false,
+   "file": "assets/fair0.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A village gate with two small houses. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair1",
+   "transparent": false,
+   "file": "assets/fair1.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A stone bridge over a small river. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair2",
+   "transparent": false,
+   "file": "assets/fair2.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A threshing floor with golden stacks of straw and scattered grain. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair3",
+   "transparent": false,
+   "file": "assets/fair3.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A class room with an empty blackboard and wooden floor. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair4",
+   "transparent": false,
+   "file": "assets/fair4.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A pink barber's shop with three round mirrors and a striped pole. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair5",
+   "transparent": false,
+   "file": "assets/fair5.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A market street with two large bronze gongs and red and yellow pennants. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair6",
+   "transparent": false,
+   "file": "assets/fair6.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A ferry landing, water and a red boat with a sail. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair7",
+   "transparent": false,
+   "file": "assets/fair7.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A tiled bath house full of steam. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair8",
+   "transparent": false,
+   "file": "assets/fair8.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A fish market with three stalls of fish on ice. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "fair9",
+   "transparent": false,
+   "file": "assets/fair9.png",
+   "size": [
+    1700,
+    720
+   ],
+   "prompt": "A small theatre stage with red curtains and warm lamps. The lower half is an empty floor. Nobody there. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "crowd",
+   "file": "assets/crowd.png",
+   "size": [
+    1700,
+    130
+   ],
+   "prompt": "A row of seventeen spectators from behind, only heads and shoulders, hats and hair in many colours. The whole picture is filled to its edges, no people, no text."
+  },
+  {
+   "name": "girl0",
+   "file": "assets/girl0.png",
+   "size": [
+    340,
+    520
+   ],
+   "prompt": "A girl with brown bunches and a mustard yellow dress, both arms down, front view. Only this object, no people, no scenery."
+  },
+  {
+   "name": "girl1",
+   "file": "assets/girl1.png",
+   "size": [
+    340,
+    520
+   ],
+   "prompt": "The same girl throwing something with her left arm, happy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gran0",
+   "file": "assets/gran0.png",
+   "size": [
+    340,
+    520
+   ],
+   "prompt": "An old lady with grey bun and purple dress, front view. Only this object, no people, no scenery."
+  },
+  {
+   "name": "gran1",
+   "file": "assets/gran1.png",
+   "size": [
+    340,
+    520
+   ],
+   "prompt": "The same old lady waving, happy. Only this object, no people, no scenery."
+  },
+  {
+   "name": "clicker",
+   "file": "assets/clicker.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A small red clicker with a cream button and a metal ring. Only this object, no people, no scenery."
+  },
+  {
+   "name": "clicker-in",
+   "file": "assets/clicker-in.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "The same clicker, button pressed in. Only this object, no people, no scenery."
+  },
+  {
+   "name": "treat",
+   "file": "assets/treat.png",
+   "size": [
+    80,
+    80
+   ],
+   "prompt": "A small bone-shaped biscuit. Only this object, no people, no scenery."
+  },
+  {
+   "name": "bag",
+   "file": "assets/bag.png",
+   "size": [
+    220,
+    240
+   ],
+   "prompt": "A blue treat jar with yellow band. Only this object, no people, no scenery."
+  },
+  {
+   "name": "clap",
+   "file": "assets/clap.png",
+   "size": [
+    112,
+    112
+   ],
+   "prompt": "Two clapping hands. Only this object, no people, no scenery."
+  },
+  {
+   "name": "coin",
+   "file": "assets/coin.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A golden coin. Only this object, no people, no scenery."
+  },
+  {
+   "name": "mud",
+   "file": "assets/mud.png",
+   "size": [
+    1920,
+    148
+   ],
+   "prompt": "A long flat strip of wet brown mud with round ends. Only this object, no people, no scenery."
+  },
+  {
+   "name": "print",
+   "file": "assets/print.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "A dark brown paw print. Only this object, no people, no scenery."
+  },
+  {
+   "name": "print-f",
+   "file": "assets/print-f.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "A thin cream ring, a mark. Only this object, no people, no scenery."
+  },
+  {
+   "name": "print-l",
+   "file": "assets/print-l.png",
+   "size": [
+    104,
+    104
+   ],
+   "prompt": "The same paw print in cream white. Only this object, no people, no scenery."
+  },
+  {
+   "name": "flag",
+   "file": "assets/flag.png",
+   "size": [
+    140,
+    200
+   ],
+   "prompt": "A small red flag on a wooden pole. Only this object, no people, no scenery."
+  },
+  {
+   "name": "glass",
+   "file": "assets/glass.png",
+   "size": [
+    220,
+    340
+   ],
+   "prompt": "An empty hour glass with wooden ends. Only this object, no people, no scenery."
+  },
+  {
+   "name": "sand",
+   "file": "assets/sand.png",
+   "size": [
+    160,
+    140
+   ],
+   "prompt": "A cone of orange sand, wide at the top. Only this object, no people, no scenery."
+  },
+  {
+   "name": "pointer",
+   "file": "assets/pointer.png",
+   "size": [
+    140,
+    180
+   ],
+   "prompt": "A hand pointing up with one finger, red cuff. Only this object, no people, no scenery."
+  },
+  {
+   "name": "heart",
+   "file": "assets/heart.png",
+   "size": [
+    88,
+    88
+   ],
+   "prompt": "A red heart. Only this object, no people, no scenery."
+  },
+  {
+   "name": "query",
+   "file": "assets/query.png",
+   "size": [
+    88,
+    120
+   ],
+   "prompt": "A blue question sign, soft and round. Only this object, no people, no scenery."
+  },
+  {
+   "name": "star",
+   "file": "assets/star.png",
+   "size": [
+    120,
+    120
+   ],
+   "prompt": "A yellow star. Only this object, no people, no scenery."
+  },
+  {
+   "name": "book",
+   "file": "assets/book.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A blue note book with a clock on it. Only this object, no people, no scenery."
+  },
+  {
+   "name": "ruler",
+   "file": "assets/ruler.png",
+   "size": [
+    180,
+    180
+   ],
+   "prompt": "A yellow ruler. Only this object, no people, no scenery."
+  },
+  {
+   "name": "cover",
+   "transparent": false,
+   "file": "cover.png",
+   "size": [
+    1200,
+    900
+   ],
+   "prompt": "On a red and cream gingham picnic cloth in a green garden a tan dog spins round, a slate grey cat gives a high five, a coral pink octopus waves an arm with a yellow cuff; a red clicker lies large in the foreground, a biscuit flies through the air. Soft vinyl toy figures without outlines. No text."
+  }
+ ]
+}

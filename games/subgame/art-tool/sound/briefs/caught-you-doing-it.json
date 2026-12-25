@@ -1,0 +1,377 @@
+{
+ "title": "Click, That's It",
+ "game": "You cannot command an animal. It does things by itself, and in the right half second you press a clicker: click, a treat. So it learns to look, to spin, to somersault. Markets with an hour glass, eight animals, at the end tricks nobody has a name for.",
+ "player": "Watches closely and waits; laughs when it turns out right; never scolded.",
+ "mood": "A sunny yard, friendly, light, funny. The click must be the clearest sound of all.",
+ "music": [
+  {
+   "id": "amb-yard",
+   "seconds": 13.4,
+   "loop": true,
+   "what": "The yard while an animal is taught. Calm and sunny, leaves much room for the click. Under everything.",
+   "label": "院子"
+  },
+  {
+   "id": "amb-fair",
+   "seconds": 6.7,
+   "loop": true,
+   "what": "A market or the stage: livelier, people around, still room for the click.",
+   "label": "集市"
+  }
+ ],
+ "effects": [
+  {
+   "id": "click",
+   "seconds": 0.16,
+   "often": "very often",
+   "what": "The clicker: two hard snaps close together. Crisp, never tiring.",
+   "label": "响板"
+  },
+  {
+   "id": "throw",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A biscuit is thrown.",
+   "label": "扔零食"
+  },
+  {
+   "id": "crunch",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "It eats the biscuit.",
+   "label": "嚼零食"
+  },
+  {
+   "id": "yes",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "It understood: that was better.",
+   "label": "更好"
+  },
+  {
+   "id": "so",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "It understood, nothing new.",
+   "label": "差不多"
+  },
+  {
+   "id": "huh",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "It does not know what it was praised for. Funny.",
+   "label": "疑惑"
+  },
+  {
+   "id": "act",
+   "seconds": 0.18,
+   "often": "very often",
+   "what": "It moves. Very soft.",
+   "label": "动一下"
+  },
+  {
+   "id": "o0",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "A small animal sneezes.",
+   "label": "喷嚏"
+  },
+  {
+   "id": "o1",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "It scratches itself.",
+   "label": "挠痒"
+  },
+  {
+   "id": "o2",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "It yawns.",
+   "label": "哈欠"
+  },
+  {
+   "id": "o3",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "It shakes itself.",
+   "label": "抖毛"
+  },
+  {
+   "id": "steps",
+   "seconds": 1.4,
+   "often": "sometimes",
+   "what": "It walks away, or a new one comes in.",
+   "label": "走路"
+  },
+  {
+   "id": "tick",
+   "seconds": 0.06,
+   "often": "sometimes",
+   "what": "One of the last ten seconds of the hour glass.",
+   "label": "沙漏最后十秒"
+  },
+  {
+   "id": "sand",
+   "seconds": 1,
+   "often": "rarely",
+   "what": "The sand has run out. No blame.",
+   "label": "漏完"
+  },
+  {
+   "id": "clap",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "A small crowd claps.",
+   "label": "掌声"
+  },
+  {
+   "id": "cheer",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "It knows it now! Joy.",
+   "label": "学会了"
+  },
+  {
+   "id": "glow",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "The moment once more in slow motion.",
+   "label": "慢动作"
+  },
+  {
+   "id": "bell",
+   "seconds": 1.6,
+   "often": "sometimes",
+   "what": "A market opens.",
+   "label": "开市"
+  },
+  {
+   "id": "buy",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Something new for the yard.",
+   "label": "换东西"
+  },
+  {
+   "id": "wheel",
+   "seconds": 0.07,
+   "often": "often",
+   "what": "A word wheel turns by one.",
+   "label": "换字"
+  },
+  {
+   "id": "tap",
+   "seconds": 0.12,
+   "often": "very often",
+   "what": "A button.",
+   "label": "按钮"
+  },
+  {
+   "id": "move",
+   "seconds": 0.07,
+   "often": "very often",
+   "what": "The mark moves on.",
+   "label": "移动"
+  },
+  {
+   "id": "nope",
+   "seconds": 0.22,
+   "often": "sometimes",
+   "what": "Not possible now. Friendly.",
+   "label": "不行"
+  },
+  {
+   "id": "amb-gong",
+   "seconds": 3.6,
+   "often": "rarely",
+   "what": "LOOP. Somebody next door sells gongs. Far away.",
+   "label": "锣",
+   "loop": true
+  },
+  {
+   "id": "amb-snip",
+   "seconds": 2,
+   "often": "rarely",
+   "what": "LOOP. Barber scissors.",
+   "label": "剪刀",
+   "loop": true
+  },
+  {
+   "id": "amb-water",
+   "seconds": 3.5,
+   "often": "rarely",
+   "what": "LOOP. Water at a ferry or in a bath house.",
+   "label": "水声",
+   "loop": true
+  },
+  {
+   "id": "w0-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 1 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 1-1"
+  },
+  {
+   "id": "w0-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 1 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 1-2"
+  },
+  {
+   "id": "w0-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 1 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 1-3"
+  },
+  {
+   "id": "w1-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 2 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 2-1"
+  },
+  {
+   "id": "w1-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 2 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 2-2"
+  },
+  {
+   "id": "w1-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 2 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 2-3"
+  },
+  {
+   "id": "w2-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 3 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 3-1"
+  },
+  {
+   "id": "w2-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 3 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 3-2"
+  },
+  {
+   "id": "w2-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 3 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 3-3"
+  },
+  {
+   "id": "w3-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 4 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 4-1"
+  },
+  {
+   "id": "w3-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 4 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 4-2"
+  },
+  {
+   "id": "w3-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 4 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 4-3"
+  },
+  {
+   "id": "w4-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 5 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 5-1"
+  },
+  {
+   "id": "w4-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 5 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 5-2"
+  },
+  {
+   "id": "w4-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 5 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 5-3"
+  },
+  {
+   "id": "w5-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 6 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 6-1"
+  },
+  {
+   "id": "w5-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 6 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 6-2"
+  },
+  {
+   "id": "w5-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 6 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 6-3"
+  },
+  {
+   "id": "w6-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 7 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 7-1"
+  },
+  {
+   "id": "w6-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 7 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 7-2"
+  },
+  {
+   "id": "w6-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 7 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 7-3"
+  },
+  {
+   "id": "w7-0",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 8 of 8 of one single merry tune, its first two notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 8-1"
+  },
+  {
+   "id": "w7-1",
+   "seconds": 1.1,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 8 of 8 of one single merry tune, its first three notes. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 8-2"
+  },
+  {
+   "id": "w7-2",
+   "seconds": 1.7,
+   "often": "sometimes",
+   "what": "A whistled phrase, part 8 of 8 of one single merry tune, the whole phrase. All eight whole phrases one after the other must make the complete tune.",
+   "label": "口哨 8-3"
+  }
+ ]
+}
