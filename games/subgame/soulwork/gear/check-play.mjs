@@ -15,6 +15,8 @@ const { Pack, bearing, angle } = await import('../foes/pack.ts');
 const G = await import('./gear.ts');
 const gear = (await import('../content/gear.ts')).default, blows = (await import('../content/blows.ts')).default;
 const SORTS = existsSync(fileURLToPath(new URL('../content/foes.ts', import.meta.url))) ? (await import('../content/foes.ts')).default : (await import('../foes/grey.ts')).GREY;
+// GEAR='{"hook":{"damage":17}}' for a weapon.
+for (const [id, change] of Object.entries(JSON.parse(process.env.GEAR ?? '{}'))) Object.assign(gear.weapons[id], change);
 G.learn(gear, blows);
 // Trying a number without touching anybody's table: TRY='{"calm":8}' for the common ones, FOE='{"swallower":{"poise":120}}' for a foe.
 Object.assign(blows.common, JSON.parse(process.env.TRY ?? '{}'));
@@ -22,7 +24,7 @@ for (const [id, change] of Object.entries(JSON.parse(process.env.FOE ?? '{}'))) 
 F.prepare(blows.common);
 
 const DT = 1 / 60, DEG = 180 / Math.PI;
-const rnd = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+export const rnd = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 /** read: share of blows seen in time. late: seconds of error. greed: chance to strike into a windup. knows: has learnt the answer to this foe. */
 export const WHO = {
   masher: { read: 0, late: 0, greed: 1, knows: 0 }, first: { read: 0.55, late: 0.1, greed: 0.35, knows: 0.3 },
@@ -38,19 +40,10 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
   return d;
 }
 
-export function play(kinds, who, seed, d, { picks = true, seconds = 480, style = 'roll' } = {}) {
-  const r = rnd(seed), p = WHO[who], boss = kinds.some((k) => SORTS[k].boss);
-  let build = G.build(d), stale = false;
-  const lumps = [], field = new Yard(build, SORTS, [], seed + 7, boss ? 12 : 9), h = field.hero;
-  kinds.forEach((k, i) => field.call(k, { x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: (boss ? 7 : 6) + (k === 'hookarm' ? 2 : 0) }, 180));
-  const pack = new Pack(SORTS, rnd(seed + 11)), plans = new Map(), out = { rolls: 0, taken: 0, blows: 0, opened: 0, hits: {}, spent: 0 };
-  let side = 1, was = '';
-  const end = (won) => ({ won, s: field.now, hp: h.hp, drinks: h.drinks, weight: d.weight, ...out });
-  while (field.now < seconds) {
-    const up = field.foes.filter((b) => b.stance !== 'dead');
-    if (h.stance === 'dead' || h.hp <= 0) return end(false);
-    if (!up.length) return end(true);
-    const orders = pack.step(DT, h, field.foes, field);
+/** One who plays: is asked every step what he does now. `up`: the foes he has to do with. */
+export function fighter(who, style, r) {
+  const p = WHO[who], plans = new Map(); let side = 1;
+  return ({ field, h, up, build, lumps }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
     const soft = (b) => { const m = mv(b); return b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > 0.55 && b.t > m.miss); };
@@ -92,7 +85,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
       const s = SORTS[t.sort], behind = Math.abs(angle(bearing(t, h) - t.face)) > 100;
       const plate = s.plate && t.stance !== 'down' && t.stance !== 'open' && !(m && m.open) && behind;
       const breath = h.stamina > (first.cost ?? 18) + 4;
-      const lump = picks && lumps.find((l) => !l.gone && Math.hypot(l.x - h.x, l.z - h.z) < 6);
+      const lump = lumps.find((l) => !l.gone && Math.hypot(l.x - h.x, l.z - h.z) < 6);
       if (who === 'masher') { if (gap > reach) go(to); else if (h.stamina > 5) w.light = true; }
       else {
         const calm = !danger || danger.left > 1.1, open = soft(t) || (t.stance === 'idle' && r() < 0.03);
@@ -109,6 +102,24 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
         else { if (r() < 0.004) side = -side; go(to + 1.6 * side, 0.4); }
       }
     }
+    return w;
+  };
+}
+
+export function play(kinds, who, seed, d, { picks = true, seconds = 480, style = 'roll' } = {}) {
+  const r = rnd(seed), boss = kinds.some((k) => SORTS[k].boss);
+  let build = G.build(d), stale = false;
+  const lumps = [], field = new Yard(build, SORTS, [], seed + 7, boss ? 12 : 9), h = field.hero;
+  kinds.forEach((k, i) => field.call(k, { x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: (boss ? 7 : 6) + (k === 'hookarm' ? 2 : 0) }, 180));
+  const pack = new Pack(SORTS, rnd(seed + 11)), mind = fighter(who, style, r), out = { rolls: 0, taken: 0, blows: 0, opened: 0, hits: {}, spent: 0 };
+  let was = '';
+  const end = (won) => ({ won, s: field.now, hp: h.hp, drinks: h.drinks, weight: d.weight, ...out });
+  while (field.now < seconds) {
+    const up = field.foes.filter((b) => b.stance !== 'dead');
+    if (h.stance === 'dead' || h.hp <= 0) return end(false);
+    if (!up.length) return end(true);
+    const orders = pack.step(DT, h, field.foes, field);
+    const w = mind({ field, h, up, build, lumps: picks ? lumps : [] });
     for (const b of field.foes) for (let i = 0; i < (orders.get(b.id)?.drop ?? 0); i++) { const a = r() * 6.28; lumps.push({ x: b.x + Math.sin(a) * 2.4, z: b.z + Math.cos(a) * 2.4, n: gear.lump, gone: false }); }
     field.step(w, orders);
     for (const l of lumps) if (!l.gone && picks && Math.hypot(l.x - h.x, l.z - h.z) < 0.9) { l.gone = true; d = { ...d, weight: d.weight + l.n }; stale = true; }

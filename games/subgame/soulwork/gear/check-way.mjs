@@ -1,0 +1,188 @@
+// A whole journey without a picture: node gear/check-way.mjs [runs] [weapon] [first|usual|skilled]
+// From waking to the fallen boss through the real world, by the real rules. He always goes to the nearest thing he has
+// not seen yet, fights whoever comes, drinks, rests, levels, dies, comes back for his heap. LOG=1 tells every event.
+// It knows the map, so it says nothing about getting lost; it says where the deaths, the long walks and the empty
+// stretches are, how heavy he goes, and what he has when he stands before the boss.
+import { registerHooks } from 'node:module';
+registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
+const { fighter, rnd } = await import('./check-play.mjs');
+const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
+const get = async (n) => (await import(`../content/${n}.ts`)).default;
+const AREAS = await get('areas'), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
+
+// Until the map is mended: two doorways at x -24 have a gap of 0.4 m one falls through.
+for (const a of AREAS) for (const f of a.floors) if (f.look !== 'roof') for (const c of f.p) if (c[0] === -24.4 && c[2] === 2) c[0] = -24;
+
+const G = 0.5, R = 0.35, HZ = 60, all = (k) => AREAS.flatMap((a) => a[k] ?? []);
+const far = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]) + Math.abs(a[1] - b[1]) * 2, pos = (b) => [b.x, b.y, b.z];
+
+/** The shortest walk over a grid half a metre wide, ladders and lifts included. */
+function guide(w) {
+  let grid = new Map(), marks = '';
+  const near = ([x, y, z], wide = 3) => {
+    let best = null, d = 9;
+    for (let u = -wide; u <= wide; u++) for (let v = -wide; v <= wide; v++) {
+      const i = Math.round(x / G) + u, j = Math.round(z / G) + v, g = w.ground.floorAt(i * G, j * G, y + 0.3), q = Math.hypot(i * G - x, j * G - z);
+      if (g !== null && Math.abs(g - y) < 1 && q < d && !w.ground.blocked(i * G, j * G, g, R)) { d = q; best = [i, j, g]; }
+    }
+    return best;
+  };
+  const steps = (i, j, y) => {
+    const k = `${i},${j},${Math.round(y * 2)}`; let l = grid.get(k); if (l) return l; l = [];
+    let edge = 0;
+    for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const x = (i + u) * G, z = (j + v) * G, to = w.ground.move(i * G, j * G, y, u * G, v * G, R), g = w.ground.floorAt(x, z, y);
+      if (g === null || y - g > 1) { edge++; if (g === null || y - g > 3.4) continue; }
+      if (Math.hypot(to.x - x, to.z - z) > 0.02 || w.ground.blocked(x, z, g, R)) continue;
+      l.push({ bears: w.ground.under(x, z, g + 0.1)?.floor.bears, at: [i + u, j + v, g], cost: Math.hypot(u, v) * G + (y - g > 1 ? 6 : 0) });
+    }
+    for (const s of l) s.cost += edge * 0.4;
+    grid.set(k, l); return l;
+  };
+  return (from, goals) => {
+    const now = w.deeds.done.length + ':' + w.gone.size; if (now !== marks) { marks = now; grid = new Map(); }
+    const heavy = w.hero.load > 0;
+    const jumps = new Map(), k = (n) => `${n[0]},${n[1]},${Math.round(n[2] * 2)}`;
+    for (const l of all('links')) for (const [a, b, low] of [[l.low, l.high, true], [l.high, l.low, false]]) {
+      if (l.first && !w.did(l.id) && (l.first === 'low') !== low) continue;
+      if (l.needs && !low && w.parts.grade(w.deeds, 0) < l.needs) continue;
+      const p = near(a), q = near(b); if (p && q) jumps.set(k(p), { link: l, low, at: q, cost: 6 + Math.abs(l.high[1] - l.low[1]) });
+    }
+    const ends = new Map(); for (const g of goals) { const n = near(g.at, 4); if (n) ends.set(k(n), g); }
+    const s = near(pos(from), 4); if (!s) return null;
+    const cost = new Map([[k(s), 0]]), back = new Map(), buckets = [[s]];
+    for (let c = 0; c < buckets.length; c++) for (const n of buckets[c] ?? []) {
+      const kn = k(n), cn = cost.get(kn); if (Math.floor(cn * 2) !== c) continue;
+      if (ends.has(kn)) { const way = []; let q = kn; while (back.has(q)) { const b = back.get(q); way.unshift({ at: b.at, link: b.link, low: b.low }); q = b.from; } return { goal: ends.get(kn), way, long: cn }; }
+      const go = (at, more, link, low) => { const q = k(at), v = cn + more; if (v < (cost.get(q) ?? 1e9) - 1e-6) { cost.set(q, v); back.set(q, { from: kn, at, link, low }); (buckets[Math.floor(v * 2)] ??= []).push(at); } };
+      for (const e of steps(...n)) go(e.at, e.cost + (heavy && e.bears !== undefined ? 60 : 0));
+      const j = jumps.get(kn); if (j) go(j.at, j.cost, j.link, j.low);
+    }
+    return null;
+  };
+}
+
+const LIKES = { sword: ['bone', 'arm', 'breath'], maul: ['shoulder', 'arm', 'bone'], pole: ['breath', 'arm', 'bone'], hook: ['hand', 'bone', 'breath'], shears: ['hand', 'breath', 'bone'] };
+
+export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log = false } = {}) {
+  const w = new World(parts(T), [AREAS[0]], { ...fresh(''), ...gear.freshGear() }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero;
+  const out = { won: false, deaths: [], levels: 0, falls: 0, drinks: 0, quiet: [], grades: [0, 0, 0, 0], times: {}, lost: 0, bossTries: 0, seen: new Set(), stuck: [] };
+  const lead = [], clock = () => `${Math.floor(w.now / 60)}:${String(Math.floor(w.now % 60)).padStart(2, '0')}`;
+  const say = (...s) => { if (log) console.log(clock().padStart(6), `hp ${Math.round(h.hp)}/${h.hpMax} drinks ${h.drinks} weight ${w.deeds.weight} grade ${h.load}`.padEnd(48), ...s); };
+  const given = new Set(); let plan = null, planT = 0, lastFight = 0, build = gear.build(w.deeds), stood = 0, last = pos(h), home = false, step = 0, by = '';
+  const dress = () => {
+    let d = w.deeds; const bag = d.bag;
+    const want = bag[weapon] ? weapon : ['sword', 'hook', 'pole', 'maul', 'shears'].find((k) => bag[k]);
+    const put = (slot, id) => { if (id && bag[id] && d.worn[slot] !== id) { const n = gear.wear(d, slot, id); if (n) d = n; } };
+    put('right', want); if (want && !T.gear.weapons[want].both) put('left', 'lid');
+    // Better clothes only as long as he stays in the same grade with some room to carry.
+    for (const [id, c] of Object.entries(T.gear.clothes)) if (bag[id] && c.less > (T.gear.clothes[d.worn[c.slot]]?.less ?? -1)) { const n = gear.wear(d, c.slot, id); if (n && (gear.wornWeight(n) + 15) / gear.bears(n) < 0.7) d = n; }
+    if (d !== w.deeds) { w.deeds = d; w.changed(); say('wears', JSON.stringify(d.worn)); } build = gear.build(w.deeds);
+  };
+  const raise = () => {
+    for (let n = 0; ; n++) { const l = LIKES[weapon], d = gear.raise(w.deeds, l[out.levels % l.length]); if (!d) break; w.deeds = d; out.levels++; w.changed(); }
+    for (;;) { const d = gear.improve?.(w.deeds, w.deeds.worn.right); if (!d) break; w.deeds = d; w.changed(); say('improves', w.deeds.worn.right); }
+    build = gear.build(w.deeds);
+  };
+  const goals = () => {
+    if (w.deeds.drop && !(out.laid && [...all('items'), ...all('people'), ...all('links').filter((q) => q.first)].some((q) => Math.abs((q.at ?? q.low)[1] - h.y) < 1 && far(q.at ?? q.low, pos(h)) < 45 && far(q.at ?? q.low, w.deeds.drop.at) > 8 && !w.did(q.id) && !given.has(q.id) && !out.seen.has(q.id)))) return [{ id: 'weight', at: w.deeds.drop.at }];
+    const lamps = all('rests').filter((q) => w.deeds.lit.includes(q.id));
+    if (home && lamps.length) return lamps.map((q) => ({ id: q.id, at: q.at, rest: true }));
+    // A lamp in sight draws him before anything else.
+    const light = all('rests').filter((q) => !w.deeds.lit.includes(q.id) && far(q.at, pos(h)) < 30 && Math.abs(q.at[1] - h.y) < 3); if (light.length && !out.dark) return light.map((q) => ({ id: q.id, at: q.at }));
+    const l = [...all('rests').filter((q) => !w.deeds.lit.includes(q.id)), ...all('items').filter((q) => !w.did(q.id)), ...all('doors').filter((q) => !w.did(q.id) && !q.key).map((q) => ({ ...q, at: q.side ?? q.at })), ...all('signs'), ...all('people').filter((q) => !q.stage), ...all('links').filter((q) => q.first && !w.did(q.id) && !out.seen.has(q.id)).map((q) => ({ id: q.id, at: q.first === 'low' ? q.low : q.high, link: q }))].filter((q) => !given.has(q.id) && !out.seen.has(q.id));
+    return l;
+  };
+  dress();
+  while (w.now < minutes * 60) {
+    step++;
+    if (h.stance === 'dead') { w.step(still()); if (w.dead > 2) { out.deaths.push({ s: w.now, by, many: out.many ?? 0, at: pos(h).map(Math.round) }); w.wake(); build = gear.build(w.deeds); plan = null; home = false; by = ''; dress(); } }
+    else {
+      out.grades[h.load] += 1 / HZ;
+      const up = w.foes.filter((b) => b.stance !== 'dead' && b.way !== 'fall' && Math.abs(b.y - h.y) < 1.8 && Math.hypot(b.x - h.x, b.z - h.z) < (w.room ? 30 : 9) && (w.parts.awake(b) || Math.hypot(b.x - h.x, b.z - h.z) < 4.5) && w.ground.ray({ x: h.x, y: h.y + 1.2, z: h.z }, { x: b.x, y: b.y + 1.2, z: b.z }) >= 0.99);
+      let wish;
+      if (up.length && h.way === 'ground') {
+        if (w.now - lastFight > 60) out.quiet.push([Math.round(lastFight), Math.round(w.now - lastFight)]); lastFight = w.now; out.many = up.length; out.fights = out.fights ?? {}; out.fights[up.length] = (out.fights[up.length] ?? 0) + 1 / HZ; wish = mind({ field: w, h, up, build, lumps: lead.filter((l) => !w.did(l.id)) });
+        // He sees the edge: whatever he does, he does it towards the floor.
+        const n = Math.hypot(wish.x, wish.z), reach = wish.roll ? 4.2 : 1, holds = (a) => { for (let q = 0.5; q <= reach; q += 0.5) { const f = w.ground.floorAt(h.x + Math.sin(a) * q, h.z + Math.cos(a) * q, h.y + 0.3); if (f === null || h.y - f > 1.2) return false; } return true; };
+        if (n > 0.1) { const a = Math.atan2(wish.x, wish.z), turn = [0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6, Math.PI].find((q) => holds(a + q)); if (turn === undefined) { wish.roll = false; wish.x = wish.z = 0; } else { wish.x = Math.sin(a + turn) * n; wish.z = Math.cos(a + turn) * n; } }
+        plan = null;
+      } else {
+        wish = still();
+        if (h.way === 'climb') { const l = w.walk.ride?.link; if (l) { const k = w.walk.ride.up ? 1 : -1; wish.x = Math.sin(l.yaw * Math.PI / 180) * k; wish.z = Math.cos(l.yaw * Math.PI / 180) * k; } }
+        else if (h.way === 'still') w.free();
+        else if (h.way === 'ground' && h.stance === 'idle') {
+          if (h.hp < h.hpMax * 0.5 && h.drinks > 0 && !w.room) wish.drink = true;
+          else {
+            if (!home && !w.deeds.drop && w.deeds.lit.length && ((h.drinks === 0 && h.hp < h.hpMax * 0.7) || w.deeds.weight >= gear.levelPrice(w.deeds) * (who === 'first' ? 1 : 1.5))) { home = true; plan = null; }
+            if (!plan || --planT < 0) {
+              let l = goals(); plan = l.length ? way(h, l) : null; planT = 600;
+              if (!plan && !home && !w.deeds.drop) { out.dark = true; l = goals(); out.dark = false; plan = l.length ? way(h, l) : null; }
+              if (!plan && home) home = false;
+              else if (!plan && w.deeds.drop) { say('cannot reach the heap'); out.stuck.push('heap ' + w.deeds.drop.at.map(Math.round)); w.deeds.drop = null; }
+              else if (!plan) {
+                const boss = all('foes').find((q) => q.room && !w.did(q.id)); if (!boss) break;
+                // Nothing left to see: once more to the lamp, then the boss.
+                if (!out.ready) { out.ready = { s: w.now, levels: out.levels, up: w.deeds.up ?? {}, worn: { ...w.deeds.worn }, deaths: out.deaths.length, left: [...all('items'), ...all('signs')].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id) }; home = true; continue; }
+                plan = way(h, [{ id: boss.id, at: boss.at }]); if (!plan) { out.stuck.push('boss from ' + pos(h).map(Math.round)); break; }
+              }
+            }
+            const thin = plan?.way.slice(0, 5).some((n) => !n.link && (w.ground.under(n.at[0] * G, n.at[1] * G, n.at[2] + 0.2)?.floor.bears ?? 9) < h.load);
+            if (thin && out.knows && w.deeds.weight && !out.laid) { w.layDown(1); build = gear.build(w.deeds); out.laid = [...w.deeds.drop.at]; say('lays it all down before the boards', 'grade now', h.load); }
+            if (plan) {
+              while (plan.way.length && !plan.way[0].link && Math.hypot(plan.way[0].at[0] * G - h.x, plan.way[0].at[1] * G - h.z) < 0.35) plan.way.shift();
+              const n = plan.way[0];
+              if (n?.link) { const e = n.low ? n.link.low : n.link.high; if (w.near?.id === n.link.id) { if (step % 20 === 0) wish.use = true; if (h.way !== 'ground') plan = null; } else { const d = Math.max(0.3, Math.hypot(e[0] - h.x, e[2] - h.z)); wish.x = (e[0] - h.x) / d * 0.5; wish.z = (e[2] - h.z) / d * 0.5; } }
+              else if (n) { const d = Math.hypot(n.at[0] * G - h.x, n.at[1] * G - h.z) || 1; wish.x = (n.at[0] * G - h.x) / d; wish.z = (n.at[1] * G - h.z) / d; wish.run = home || !!w.deeds.drop; }
+              else {
+                const g = plan.goal, d = Math.hypot(g.at[0] - h.x, g.at[2] - h.z) || 1;
+                if (w.near?.id === g.id) { if (step % 20 === 0) { wish.use = true; if (g.rest) { home = false; } } } else if (d > 0.5) { wish.x = (g.at[0] - h.x) / d * 0.5; wish.z = (g.at[2] - h.z) / d * 0.5; }
+              }
+            }
+          }
+        }
+      }
+      if (h.way !== 'ground' && plan?.way[0]?.link) plan = null;
+      const wasStill = h.way, was = [...pos(h), h.stance, h.busy];
+      w.step(wish);
+      if (h.way === 'fall' && wasStill === 'ground') { say('steps off at', was.slice(0, 3).map((v) => v.toFixed(1)).join(' '), was[3], was[4], up.length ? 'fighting ' + up.map((b) => b.sort + '.' + (b.move || b.stance)) : 'walking to ' + plan?.goal.id, 'wish', wish.x.toFixed(1), wish.z.toFixed(1), wish.roll ? 'roll' : ''); }
+      if (h.way === 'still' && wasStill !== 'still') plan = null;
+      if (far(pos(h), last) > 1 || up.length || h.way !== 'ground') { stood = 0; last = pos(h); } else if (++stood > HZ * 12) { const g = plan?.goal; out.stuck.push(`${g?.id} at ${pos(h).map((v) => v.toFixed(1))} way ${plan?.way.length} near ${w.near?.id}`); say('stuck', out.stuck.at(-1)); if (g) out.seen.add(g.id); plan = null; home = false; stood = 0; if (out.stuck.length > 30) break; }
+    }
+    for (const n of w.take()) {
+      if (n.t === 'hit' && n.who === h) by = n.by ? `${n.by.sort}.${n.by.move || '?'}` : 'fall';
+      if (n.t === 'drank' || n.t === 'drink') out.drinks++;
+      if (n.t === 'found') { say('found', n.item); out.times[n.item] ??= w.now; dress(); plan = null; }
+      if (n.t === 'read') { given.add(n.id); say('reads', n.id); plan = null; }
+      if (n.t === 'talk') { given.add(w.near?.id); given.add(all('people').find((q) => q.who === n.who && far(q.at, pos(h)) < 6)?.id); say('talks', n.who); w.free(); plan = null; }
+      if (n.t === 'lit') { say('lamp', n.rest); out.times[n.rest] = w.now; plan = null; home = true; }
+      if (n.t === 'rested') { raise(); say('rests, levels', out.levels); w.free(); plan = null; home = false; }
+      if (n.t === 'opened') { say('opens', n.id); plan = null; } if (n.t === 'other-side' || n.t === 'locked' || n.t === 'too-light') { say(n.t, n.id); out.seen.add(n.id); plan = null; }
+      if (n.t === 'moved') { given.add(n.id); }
+      if (n.t === 'died' && n.who !== h) { say('beats', n.who.sort, w.place(n.who)?.id ?? ''); }
+      if (n.t === 'died' && n.who === h) say('DIES by', by, 'at', pos(h).map(Math.round).join(' '));
+      if (n.t === 'landed' && n.who === h && n.deep > 3) { out.falls++; by = 'fall'; say('falls', n.deep.toFixed(1)); }
+      if (n.t === 'dropped') { build = gear.build(w.deeds); } if (n.t === 'lost-weight') { out.lost += n.count; say('loses for good', n.count); }
+      if (n.t === 'picked-up') { out.laid = null; say('takes back', n.count); build = gear.build(w.deeds); plan = null; } if (n.t === 'weight') build = gear.build(w.deeds);
+      if (n.t === 'room') { out.bossTries++; if (out.bossFrom === undefined) { out.bossFrom = w.now; out.bossLevels = out.levels; out.bossDeaths = out.deaths.length; out.bossUp = Math.max(0, ...Object.values(w.deeds.up ?? {})); } say('the mist shuts'); } if (n.t === 'won') { out.won = true; say('THE BOSS FALLS'); }
+      if (n.t === 'broke') { say('a board breaks'); out.broke = (out.broke ?? 0) + 1; out.knows = true; }
+    }
+    if (out.won) break;
+  }
+  return { ...out, s: w.now, deeds: w.deeds, clock: clock() };
+}
+
+if (process.argv[1].endsWith('check-way.mjs')) {
+  const runs = +(process.argv[2] ?? 5), weapon = process.argv[3] ?? 'sword', whos = process.argv[4] ? [process.argv[4]] : ['first', 'usual', 'skilled'], count = (l) => Object.entries(l.reduce((o, k) => ((o[k] = (o[k] ?? 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ');
+  for (const who of whos) {
+    const l = Array.from({ length: runs }, (_, i) => journey(who, 501 + i * 91, weapon, { style: process.env.STYLE ?? 'roll', minutes: +(process.env.MIN ?? 90), log: !!process.env.LOG })), mid = (f) => { const q = l.map(f).filter((v) => v !== undefined && v !== null && !Number.isNaN(v)).sort((a, b) => a - b); return q.length ? q[q.length >> 1] : NaN; }, m = (s) => (s / 60).toFixed(1);
+    const g = [0, 1, 2, 3].map((k) => l.reduce((n, x) => n + x.grades[k], 0)), sum = g.reduce((a, b) => a + b, 0);
+    console.log(`\n${who} with ${weapon}: ${l.filter((x) => x.won).length}/${runs} reach the end, middle ${m(mid((x) => x.s))} min, deaths ${mid((x) => x.deaths.length)}, boss tries ${mid((x) => x.bossTries)}, boss first met at ${m(mid((x) => x.bossFrom))} min after ${mid((x) => x.bossDeaths)} deaths with ${mid((x) => x.bossLevels)} levels, weapon +${mid((x) => x.bossUp)}`);
+    console.log('  grades light/even/heavy/pressed %:', g.map((v) => Math.round(v / sum * 100)).join(' / '), ' lost for good', mid((x) => x.lost));
+    console.log('  first found at min:', ['gate-lamp', 'sword', 'hook', 'lid', 'maul', 'pole', 'coat-body', 'apron-body', 'shears', 'gate-lamp2'].map((k) => `${k} ${m(mid((x) => x.times[k]))}`).join(', '));
+    console.log('  deaths by:', count(l.flatMap((x) => x.deaths.map((d) => d.by))));
+    console.log('  foes at once when he died:', count(l.flatMap((x) => x.deaths.filter((d) => !d.by.startsWith('swallower') && d.by !== 'fall').map((d) => d.many + ' foes'))), ' minutes of fight against 1/2/3/4:', [1, 2, 3, 4].map((k) => (l.reduce((n, x) => n + (x.fights?.[k] ?? 0), 0) / 60 / l.length).toFixed(1)).join(' / '));
+    console.log('  deaths at:', count(l.flatMap((x) => x.deaths.map((d) => d.at.map((v) => Math.round(v / 6) * 6).join(' ')))));
+    console.log('  over a minute without a fight:', JSON.stringify(l[0].quiet), ' stuck:', count(l.flatMap((x) => x.stuck.map((s) => s.slice(0, 70)))), ' never seen:', count(l.flatMap((x) => x.ready?.left ?? [])));
+  }
+}

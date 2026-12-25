@@ -29,7 +29,7 @@ const tables: GearTables = {
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.4, 1.67, 1.22], heavy: [1.9, 2.5, 1.55], 'run-hit': [1.3, 1.5, 1.22], 'roll-hit': [1, 1, 1], 'fall-hit': [3, 5, 1.1] },
     },
     hook: {
-      weight: 3, damage: 14, poise: 8, stamina: 12, arm: 0.3, hand: 0.7, kill: 6.5, backstab: 5.5,
+      weight: 3, damage: 18, poise: 14, stamina: 12, arm: 0.3, hand: 0.7, kill: 6.5, backstab: 5.5,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.3, 1.1], heavy: [1.4, 2.6, 1.8], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1.1, 1, 0.9], 'fall-hit': [2.8, 3, 1.5] },
     },
     pole: {
@@ -37,13 +37,13 @@ const tables: GearTables = {
       blows: { light1: [1, 1, 1], light2: [1.06, 1.1, 1], poke: [0.8, 0.8, 1.2], heavy: [1.53, 2.6, 1.88], 'run-hit': [1.65, 2, 1.53], 'roll-hit': [0.94, 1, 1], 'fall-hit': [3.76, 6, 1.18] },
     },
     maul: {
-      weight: 16, damage: 40, poise: 34, stamina: 32, arm: 0.9, hand: 0.1, kill: 2.4, backstab: 1.8,
+      weight: 16, damage: 40, poise: 28, stamina: 32, arm: 0.9, hand: 0.1, kill: 2.4, backstab: 1.8,
       blows: { light1: [1, 1, 1], light2: [1.05, 1.06, 1], heavy: [1.45, 1.76, 1.25], 'run-hit': [1.15, 1.3, 1.12], 'roll-hit': [0.9, 0.82, 0.94], 'fall-hit': [2.25, 2.65, 0.94] },
       // Every ten of carried weight make it press harder on the other's balance.
       fed: { per: 10, more: 0.1, most: 0.5 },
     },
     shears: {
-      weight: 4, damage: 22, poise: 7, stamina: 17, arm: 0, hand: 1, kill: 5, backstab: 5.5, both: true,
+      weight: 4, damage: 19, poise: 7, stamina: 17, arm: 0, hand: 1, kill: 5, backstab: 5.5, both: true,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.2, 1.1], heavy: [1.6, 1.6, 1.6], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.5, 3, 1.5] },
       // Only while he is light, the cut out of a roll goes right through.
       through: { tier: 'light', blow: 'roll-hit', damage: 1.8 },
