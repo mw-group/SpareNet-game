@@ -1,0 +1,101 @@
+{
+  "en": {
+    "goal": "Aki is sixty-nine and knows nine sword strokes. She walks up a river through nine places, finds nine pupils and gives each of them one stroke. What she has given away she never uses again: the same button calls the pupil.",
+    "steps": [
+      "Each place has a road with three encounters and then a duel with a weapon that has a name. In the middle of the duel you choose which stroke to give.",
+      "The same stroke is another one in other hands: Kai is hasty, Mai is slow and heavy, Rook only comes from behind.",
+      "In the tea house you change what lies on the three buttons, train with rust iron, try strokes on posts and go along with the pupils in their own small affairs.",
+      "Afterwards you float down the river and see what everybody does with your stroke. There are eighty-one such pictures."
+    ],
+    "controls": [
+      {
+        "input": "Walk",
+        "does": "left side of the screen, W A S D or arrow keys, left stick."
+      },
+      {
+        "input": "Three strokes",
+        "does": "the three round buttons; J K L; X Y B. Hold a pupil’s button to send him ahead of you first."
+      },
+      {
+        "input": "Step aside",
+        "does": "push twice in one direction, the small arrow button, Space or A."
+      },
+      {
+        "input": "Break",
+        "does": "the button at the upper right, Esc, Start."
+      }
+    ],
+    "tips": [
+      "Red shapes on the ground show where a blow will land.",
+      "Pupils need breath. When the face is bright again, call.",
+      "If a duel is too hard, change the three buttons first; evening practice makes all pupils stronger at once.",
+      "No way of giving the strokes away leads to a dead end."
+    ]
+  },
+  "ja": {
+    "goal": "あき婆は六十九歳。太刀の技を九つ、ぜんぶ知っている。川をのぼって九つの土地を歩き、九人の弟子に、ひとつずつ譲っていく。譲った技はもう自分では使わない。おなじボタンで、弟子が出てくる。",
+    "steps": [
+      "土地ごとに、道での三つの場面と、名のある古い武器との勝負がある。勝負のまんなかで、どの技を譲るかを選ぶ。",
+      "おなじ技でも、持つ人でちがう。海はせっかち、麦穂はゆっくりで重い、六は背中からしか出ない。",
+      "茶屋では、三つのボタンの中身を替え、さび鉄でけいこをし、杭で技をためし、弟子の小さな用事につきあう。",
+      "おわったら舟で川をくだり、みんなが譲られた技をどう使っているかを見る。絵は八十一枚。"
+    ],
+    "controls": [
+      {
+        "input": "歩く",
+        "does": "画面の左側、WASD か矢印、左スティック。"
+      },
+      {
+        "input": "三つの技",
+        "does": "丸いボタン三つ、J K L、X Y B。弟子のボタンを長押しすると、向いた先まで行ってから出す。"
+      },
+      {
+        "input": "かわす",
+        "does": "おなじ向きへ二度はじく、小さい矢印ボタン、Space、A。"
+      },
+      {
+        "input": "ひと休み",
+        "does": "右上のボタン、Esc、Start。"
+      }
+    ],
+    "tips": [
+      "地面の赤い形が、これから打たれるところ。",
+      "弟子には息つぎがいる。顔が明るくなったら呼べる。",
+      "勝てないときは、まず三つのボタンを替える。夜のけいこは、弟子みんなに効く。",
+      "どう譲っても、行きどまりにはならない。"
+    ]
+  },
+  "zh": {
+    "goal": "秋婆六十九岁，九招刀法全会。她沿河往上走，走过九个地方，收九个徒弟，每人传一招。传出去的招自己不再用，按同一个按钮，出来的是徒弟。",
+    "steps": [
+      "每个地方先走一段路，打三场，再和一件有名字的旧兵器比试。比到一半，由你选传哪一招。",
+      "同一招换个人就不一样：阿海急，麦穗慢而重，陆六只从背后来。",
+      "茶棚里换三个按钮上的招，用锈铁练功，对着木桩试招，陪徒弟办他们自己的小事。",
+      "走完以后坐船顺流回去，看每个人拿你教的那一招在过什么日子。这样的画一共八十一幅。"
+    ],
+    "controls": [
+      {
+        "input": "走",
+        "does": "屏幕左侧，WASD 或方向键，左摇杆。"
+      },
+      {
+        "input": "三招",
+        "does": "三个圆按钮，J K L，X Y B。徒弟的按钮按住不放，他会先走到你面前再出手。"
+      },
+      {
+        "input": "让开",
+        "does": "同一方向快推两下，或按小箭头按钮、空格、A。"
+      },
+      {
+        "input": "歇一歇",
+        "does": "右上角按钮，Esc，Start。"
+      }
+    ],
+    "tips": [
+      "地上红色的形状，是马上要打到的地方。",
+      "徒弟要缓气，脸亮回来就能再喊。",
+      "打不过先换三个按钮；夜练能让所有徒弟一起变强。",
+      "不管怎么传，都不会走进死路。"
+    ]
+  }
+}

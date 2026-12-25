@@ -1,0 +1,9 @@
+{
+  "title-ja": { "from": "yujiboku", "to": "fonts/title-ja.ttf", "extra": "0123456789+%" },
+  "title-zh": { "from": "zhimangxing", "to": "fonts/title-zh.ttf", "extra": "0123456789+%" },
+  "head-zh": { "from": "mashanzheng", "to": "fonts/head-zh.ttf", "extra": "0123456789+%" },
+  "title-en": { "from": "mashanzheng", "to": "fonts/title-en.ttf" },
+  "text-ja": { "from": "notosansjp", "to": "fonts/text-ja.ttf", "weight": 700, "extra": "+−×<>/:%0123456789" },
+  "text": { "from": "notosanssc", "to": "fonts/text.ttf", "weight": 700, "extra": "+−×<>/:%0123456789" },
+  "text-en": { "from": "notosansjp", "to": "fonts/text-en.ttf", "weight": 700, "extra": "+−×<>/:%0123456789" }
+}

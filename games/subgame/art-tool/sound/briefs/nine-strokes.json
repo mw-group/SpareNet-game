@@ -1,0 +1,378 @@
+{
+  "title": "Nine Strokes to Give Away",
+  "zh": "九刀传完",
+  "game": "An old sword woman walks up a river and gives her nine strokes to nine pupils, one by one. In the end her hands are empty.",
+  "player": "Alone, phone or computer, a chapter at a time.",
+  "mood": "Quiet and dry, a little funny, never sad for long. A brush on paper, one plucked string, a bamboo flute, old iron. Her own strokes are almost silent; the pupils are not. No flash, no fright, no blood.",
+  "music": [
+    {
+      "name": "m-tea",
+      "seconds": 27,
+      "what": "A slow tune in five tones for sitting down, a lot of air between the notes. No seam.",
+      "zh": "茶棚、标题"
+    },
+    {
+      "name": "m-road",
+      "seconds": 42,
+      "what": "The same tune walking along a river, light steps. No seam.",
+      "zh": "路上"
+    },
+    {
+      "name": "m-duel",
+      "seconds": 30,
+      "what": "The same tune running, low string and drum, tense but not loud. No seam.",
+      "zh": "比试"
+    },
+    {
+      "name": "m-end",
+      "seconds": 29,
+      "what": "The same tune once more, alone, floating down the river. No seam.",
+      "zh": "结尾、画册"
+    }
+  ],
+  "effects": [
+    {
+      "name": "tap",
+      "seconds": 0.15,
+      "often": "on every button",
+      "what": "A knuckle on wood.",
+      "zh": "按钮"
+    },
+    {
+      "name": "move",
+      "seconds": 0.1,
+      "often": "often",
+      "what": "A short dry brush.",
+      "zh": "移动选框"
+    },
+    {
+      "name": "no",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "Not possible. Kind.",
+      "zh": "不行"
+    },
+    {
+      "name": "page",
+      "seconds": 0.2,
+      "often": "now and then",
+      "what": "A page turns.",
+      "zh": "翻页"
+    },
+    {
+      "name": "word",
+      "seconds": 0.3,
+      "often": "often",
+      "what": "Somebody says two low syllables, no words.",
+      "zh": "说话"
+    },
+    {
+      "name": "cut",
+      "seconds": 0.2,
+      "often": "very often",
+      "what": "A clean cut, almost only air.",
+      "zh": "起手"
+    },
+    {
+      "name": "water",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "A curved cut like turning water.",
+      "zh": "回水"
+    },
+    {
+      "name": "leaf",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "One turn, two breaths of air.",
+      "zh": "落叶"
+    },
+    {
+      "name": "bridge",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A dash of air, a foot at the end.",
+      "zh": "过桥"
+    },
+    {
+      "name": "snow",
+      "seconds": 0.42,
+      "often": "often",
+      "what": "A low broad sweep.",
+      "zh": "扫雪"
+    },
+    {
+      "name": "lamp",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A thin quick thrust, a tiny bright ring.",
+      "zh": "点灯"
+    },
+    {
+      "name": "umbrella",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "An umbrella snaps into place.",
+      "zh": "合伞"
+    },
+    {
+      "name": "shout",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "One short deep shout with an echo.",
+      "zh": "断声"
+    },
+    {
+      "name": "sheath",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A blade slides home and clicks.",
+      "zh": "收刀"
+    },
+    {
+      "name": "step",
+      "seconds": 0.2,
+      "often": "often",
+      "what": "Half a step aside.",
+      "zh": "让开"
+    },
+    {
+      "name": "hit",
+      "seconds": 0.3,
+      "often": "very often",
+      "what": "A blow on rusty iron, dull.",
+      "zh": "打中"
+    },
+    {
+      "name": "clang",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "A blow on thick iron.",
+      "zh": "打在硬壳上"
+    },
+    {
+      "name": "guard",
+      "seconds": 0.5,
+      "often": "often",
+      "what": "A blow is held off.",
+      "zh": "挡住"
+    },
+    {
+      "name": "hurt",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The old woman is hit. A thud and a short breath.",
+      "zh": "挨打"
+    },
+    {
+      "name": "warn",
+      "seconds": 0.2,
+      "often": "now and then",
+      "what": "A light knock: watch out.",
+      "zh": "提醒"
+    },
+    {
+      "name": "fall",
+      "seconds": 1,
+      "often": "often",
+      "what": "Old iron falls and lies still.",
+      "zh": "锈兵倒下"
+    },
+    {
+      "name": "ring",
+      "seconds": 2.4,
+      "often": "now and then",
+      "what": "A deep old bell.",
+      "zh": "锈钟"
+    },
+    {
+      "name": "hoof",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "Four hoof beats.",
+      "zh": "马冲过来"
+    },
+    {
+      "name": "arrow",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A string and an arrow.",
+      "zh": "箭"
+    },
+    {
+      "name": "stamp",
+      "seconds": 0.3,
+      "often": "now and then",
+      "what": "One foot stamps.",
+      "zh": "跺脚"
+    },
+    {
+      "name": "call0",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: a boy, too early. No words.",
+      "zh": "喊 阿海"
+    },
+    {
+      "name": "call1",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: a deep breath first, then a calm word. No words.",
+      "zh": "喊 麦穗"
+    },
+    {
+      "name": "call2",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: two girls, one after the other. No words.",
+      "zh": "喊 林林兰兰"
+    },
+    {
+      "name": "call3",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: a knock, then a short low word. No words.",
+      "zh": "喊 松哥"
+    },
+    {
+      "name": "call4",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: a shy half word. No words.",
+      "zh": "喊 陆六"
+    },
+    {
+      "name": "call5",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: a big soft grunt. No words.",
+      "zh": "喊 大宝"
+    },
+    {
+      "name": "call6",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: a tiny copied syllable. No words.",
+      "zh": "喊 小学"
+    },
+    {
+      "name": "call7",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: a quick sure word. No words.",
+      "zh": "喊 阿棘"
+    },
+    {
+      "name": "call8",
+      "seconds": 0.45,
+      "often": "often",
+      "what": "The call of a pupil: an old man, one word, late. No words.",
+      "zh": "喊 霜伯"
+    },
+    {
+      "name": "breath",
+      "seconds": 0.3,
+      "often": "very often",
+      "what": "A breath drawn: ready again.",
+      "zh": "缓过气来"
+    },
+    {
+      "name": "give",
+      "seconds": 3,
+      "often": "nine times in a game",
+      "what": "A stroke is given away. Everything goes quiet, one string, a few notes of the flute.",
+      "zh": "传招"
+    },
+    {
+      "name": "won",
+      "seconds": 3.6,
+      "often": "now and then",
+      "what": "It lies still. Warm, not loud.",
+      "zh": "赢了"
+    },
+    {
+      "name": "lost",
+      "seconds": 2.6,
+      "often": "now and then",
+      "what": "Carried back. Soft.",
+      "zh": "倒下"
+    },
+    {
+      "name": "iron",
+      "seconds": 0.6,
+      "often": "often",
+      "what": "Pieces of iron in a bag.",
+      "zh": "得锈铁"
+    },
+    {
+      "name": "train",
+      "seconds": 0.8,
+      "often": "often",
+      "what": "Three strokes in the air and a wooden post.",
+      "zh": "练功"
+    },
+    {
+      "name": "tea",
+      "seconds": 1.2,
+      "often": "now and then",
+      "what": "Hot tea is poured.",
+      "zh": "喝茶"
+    },
+    {
+      "name": "boat",
+      "seconds": 1.4,
+      "often": "seldom",
+      "what": "Two strokes of an oar.",
+      "zh": "坐船"
+    },
+    {
+      "name": "pull",
+      "seconds": 0.5,
+      "often": "seldom",
+      "what": "A rope is pulled.",
+      "zh": "拉"
+    },
+    {
+      "name": "good",
+      "seconds": 0.7,
+      "often": "often",
+      "what": "Right.",
+      "zh": "对了"
+    },
+    {
+      "name": "miss",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "Not quite. Kind.",
+      "zh": "差一点"
+    },
+    {
+      "name": "bird",
+      "seconds": 0.6,
+      "often": "now and then",
+      "what": "A sea bird flies up.",
+      "zh": "鸟飞"
+    },
+    {
+      "name": "drip",
+      "seconds": 0.4,
+      "often": "often",
+      "what": "A drop falls.",
+      "zh": "滴水"
+    },
+    {
+      "name": "done",
+      "seconds": 2.4,
+      "often": "now and then",
+      "what": "An affair is settled.",
+      "zh": "办好一件事"
+    },
+    {
+      "name": "picture",
+      "seconds": 1.6,
+      "often": "now and then",
+      "what": "A picture is unrolled.",
+      "zh": "看一幅画"
+    }
+  ]
+}

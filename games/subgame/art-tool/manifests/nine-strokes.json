@@ -1,0 +1,3307 @@
+{
+  "style": "Big loose ink painting on white paper. Thick black outlines of a wet brush that swell and thin out, wet wash inside, dry bristles at the end of a stroke. Paper white, ink black and vermilion everywhere; only the nine pupils have one colour each, and rust is brown. Round simple figures with small dot eyes, a little funny. Much empty paper, no texture noise, no letters, no blood. No text, no letters, no numbers, no logo, no signature.",
+  "items": [
+    {
+      "name": "cover",
+      "file": "cover.png",
+      "size": [
+        1280,
+        720
+      ],
+      "transparent": true,
+      "prompt": "An old woman in a grey robe with a red sash, white hair in a bun with a red pin, a short sword at her side, standing at the lower left by a wide pale blue river that comes winding down from misty ink mountains. On the far bank nine small people in nine colours look at her: blue, wheat yellow, pink, clay, moss green in a wide hat, orange and round, a small teal child, purple with a pony tail, pale blue with a white beard. Ink pines. Much empty white paper above."
+    },
+    {
+      "name": "opening",
+      "file": "assets/img/opening.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "cover",
+      "refUse": "same",
+      "prompt": "The cover once more, a little wider on all sides."
+    },
+    {
+      "name": "land-0",
+      "file": "assets/img/land-0.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "prompt": "Wide landscape in ink wash, salt flats: a strip of grey-blue sea, five white cones of salt, pale blue sky. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-1",
+      "file": "assets/img/land-1.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, mill valley: ochre hills, wheat, a big black water wheel beside a small hut, warm yellow sky. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-2",
+      "file": "assets/img/land-2.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, town of two bridges: six small dark roofs, two arched black bridges with red rails, green mist. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-3",
+      "file": "assets/img/land-3.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, kiln slope: four round clay kilns with a small glow in the mouth and grey smoke, dusk orange. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-4",
+      "file": "assets/img/land-4.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, the old camp: a long grey palisade, three poles with torn red flags, overcast. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-5",
+      "file": "assets/img/land-5.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, halfway temple: maple-red trees, stone steps up to a red gate, red-brown hills. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-6",
+      "file": "assets/img/land-6.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, echo gorge: tall round blue cliffs with dark cracks, a pale moon, indigo sky. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-7",
+      "file": "assets/img/land-7.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, bramble inn: one low house with a wide dark roof, a lantern on a post, a hedge of thorny arcs, violet dusk. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "land-8",
+      "file": "assets/img/land-8.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "Wide landscape in ink wash, the source: four pointed snow mountains, a thin waterfall in the middle, white sky. The horizon lies a little above the middle; everything below it is almost empty paper with a few faint stains: people fight there."
+    },
+    {
+      "name": "room",
+      "file": "assets/img/room.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-1",
+      "refUse": "cast",
+      "prompt": "A tea house open to the river: dark ink roof along the top, two black posts, three yellow paper lanterns, a wooden floor in the lower third with an empty mat in the middle, mill valley very pale behind. Nobody."
+    },
+    {
+      "name": "river",
+      "file": "assets/img/river.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": false,
+      "plain": true,
+      "ref": "land-0",
+      "refUse": "cast",
+      "prompt": "A map in ink: one pale blue river winds from the lower left to the upper right over white paper; few small mountain marks and pines. Large empty places along the river."
+    },
+    {
+      "name": "p0-stand",
+      "file": "assets/img/p0-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "cover",
+      "refUse": "part",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p0-walk",
+      "file": "assets/img/p0-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "same",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p0-step",
+      "file": "assets/img/p0-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "same",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p0-cut",
+      "file": "assets/img/p0-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "same",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p0-raise",
+      "file": "assets/img/p0-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "same",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p0-sit",
+      "file": "assets/img/p0-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "same",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p0-empty",
+      "file": "assets/img/p0-empty.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "same",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. Standing with empty hands, no sword at all. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-0",
+      "file": "assets/img/face-0.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "part",
+      "prompt": "An old woman of sixty-nine, grey robe, red sash, white hair in a bun with a red pin, kind closed-up eyes. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p1-stand",
+      "file": "assets/img/p1-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A quick boy of fifteen, blue robe, blue headband with a loose end, spiky black hair. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p1-walk",
+      "file": "assets/img/p1-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p1-stand",
+      "refUse": "same",
+      "prompt": "A quick boy of fifteen, blue robe, blue headband with a loose end, spiky black hair. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p1-step",
+      "file": "assets/img/p1-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p1-stand",
+      "refUse": "same",
+      "prompt": "A quick boy of fifteen, blue robe, blue headband with a loose end, spiky black hair. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p1-cut",
+      "file": "assets/img/p1-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p1-stand",
+      "refUse": "same",
+      "prompt": "A quick boy of fifteen, blue robe, blue headband with a loose end, spiky black hair. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p1-raise",
+      "file": "assets/img/p1-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p1-stand",
+      "refUse": "same",
+      "prompt": "A quick boy of fifteen, blue robe, blue headband with a loose end, spiky black hair. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p1-sit",
+      "file": "assets/img/p1-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p1-stand",
+      "refUse": "same",
+      "prompt": "A quick boy of fifteen, blue robe, blue headband with a loose end, spiky black hair. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-1",
+      "file": "assets/img/face-1.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p1-stand",
+      "refUse": "part",
+      "prompt": "A quick boy of fifteen, blue robe, blue headband with a loose end, spiky black hair. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p2-stand",
+      "file": "assets/img/p2-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A sturdy young woman, wheat-yellow robe, pale kerchief. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p2-walk",
+      "file": "assets/img/p2-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p2-stand",
+      "refUse": "same",
+      "prompt": "A sturdy young woman, wheat-yellow robe, pale kerchief. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p2-step",
+      "file": "assets/img/p2-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p2-stand",
+      "refUse": "same",
+      "prompt": "A sturdy young woman, wheat-yellow robe, pale kerchief. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p2-cut",
+      "file": "assets/img/p2-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p2-stand",
+      "refUse": "same",
+      "prompt": "A sturdy young woman, wheat-yellow robe, pale kerchief. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p2-raise",
+      "file": "assets/img/p2-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p2-stand",
+      "refUse": "same",
+      "prompt": "A sturdy young woman, wheat-yellow robe, pale kerchief. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p2-sit",
+      "file": "assets/img/p2-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p2-stand",
+      "refUse": "same",
+      "prompt": "A sturdy young woman, wheat-yellow robe, pale kerchief. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-2",
+      "file": "assets/img/face-2.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p2-stand",
+      "refUse": "part",
+      "prompt": "A sturdy young woman, wheat-yellow robe, pale kerchief. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p3-stand",
+      "file": "assets/img/p3-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A girl of ten, pink robe, black hair with one side bun. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p3-walk",
+      "file": "assets/img/p3-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p3-stand",
+      "refUse": "same",
+      "prompt": "A girl of ten, pink robe, black hair with one side bun. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p3-step",
+      "file": "assets/img/p3-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p3-stand",
+      "refUse": "same",
+      "prompt": "A girl of ten, pink robe, black hair with one side bun. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p3-cut",
+      "file": "assets/img/p3-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p3-stand",
+      "refUse": "same",
+      "prompt": "A girl of ten, pink robe, black hair with one side bun. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p3-raise",
+      "file": "assets/img/p3-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p3-stand",
+      "refUse": "same",
+      "prompt": "A girl of ten, pink robe, black hair with one side bun. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p3-sit",
+      "file": "assets/img/p3-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p3-stand",
+      "refUse": "same",
+      "prompt": "A girl of ten, pink robe, black hair with one side bun. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-3",
+      "file": "assets/img/face-3.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p3-stand",
+      "refUse": "part",
+      "prompt": "A girl of ten, pink robe, black hair with one side bun. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p4-stand",
+      "file": "assets/img/p4-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A tiler, clay-brown robe and headcloth, eyes shut, a small moustache. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p4-walk",
+      "file": "assets/img/p4-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p4-stand",
+      "refUse": "same",
+      "prompt": "A tiler, clay-brown robe and headcloth, eyes shut, a small moustache. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p4-step",
+      "file": "assets/img/p4-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p4-stand",
+      "refUse": "same",
+      "prompt": "A tiler, clay-brown robe and headcloth, eyes shut, a small moustache. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p4-cut",
+      "file": "assets/img/p4-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p4-stand",
+      "refUse": "same",
+      "prompt": "A tiler, clay-brown robe and headcloth, eyes shut, a small moustache. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p4-raise",
+      "file": "assets/img/p4-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p4-stand",
+      "refUse": "same",
+      "prompt": "A tiler, clay-brown robe and headcloth, eyes shut, a small moustache. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p4-sit",
+      "file": "assets/img/p4-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p4-stand",
+      "refUse": "same",
+      "prompt": "A tiler, clay-brown robe and headcloth, eyes shut, a small moustache. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-4",
+      "file": "assets/img/face-4.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p4-stand",
+      "refUse": "part",
+      "prompt": "A tiler, clay-brown robe and headcloth, eyes shut, a small moustache. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p5-stand",
+      "file": "assets/img/p5-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A thin man, moss-green robe, wide worn hat pulled down. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p5-walk",
+      "file": "assets/img/p5-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p5-stand",
+      "refUse": "same",
+      "prompt": "A thin man, moss-green robe, wide worn hat pulled down. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p5-step",
+      "file": "assets/img/p5-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p5-stand",
+      "refUse": "same",
+      "prompt": "A thin man, moss-green robe, wide worn hat pulled down. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p5-cut",
+      "file": "assets/img/p5-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p5-stand",
+      "refUse": "same",
+      "prompt": "A thin man, moss-green robe, wide worn hat pulled down. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p5-raise",
+      "file": "assets/img/p5-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p5-stand",
+      "refUse": "same",
+      "prompt": "A thin man, moss-green robe, wide worn hat pulled down. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p5-sit",
+      "file": "assets/img/p5-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p5-stand",
+      "refUse": "same",
+      "prompt": "A thin man, moss-green robe, wide worn hat pulled down. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-5",
+      "file": "assets/img/face-5.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p5-stand",
+      "refUse": "part",
+      "prompt": "A thin man, moss-green robe, wide worn hat pulled down. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p6-stand",
+      "file": "assets/img/p6-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A very round young monk, orange robe, bald, a string of beads. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p6-walk",
+      "file": "assets/img/p6-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p6-stand",
+      "refUse": "same",
+      "prompt": "A very round young monk, orange robe, bald, a string of beads. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p6-step",
+      "file": "assets/img/p6-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p6-stand",
+      "refUse": "same",
+      "prompt": "A very round young monk, orange robe, bald, a string of beads. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p6-cut",
+      "file": "assets/img/p6-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p6-stand",
+      "refUse": "same",
+      "prompt": "A very round young monk, orange robe, bald, a string of beads. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p6-raise",
+      "file": "assets/img/p6-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p6-stand",
+      "refUse": "same",
+      "prompt": "A very round young monk, orange robe, bald, a string of beads. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p6-sit",
+      "file": "assets/img/p6-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p6-stand",
+      "refUse": "same",
+      "prompt": "A very round young monk, orange robe, bald, a string of beads. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-6",
+      "file": "assets/img/face-6.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p6-stand",
+      "refUse": "part",
+      "prompt": "A very round young monk, orange robe, bald, a string of beads. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p7-stand",
+      "file": "assets/img/p7-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A tiny child, teal robe, a mop of black hair over the brow. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p7-walk",
+      "file": "assets/img/p7-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p7-stand",
+      "refUse": "same",
+      "prompt": "A tiny child, teal robe, a mop of black hair over the brow. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p7-step",
+      "file": "assets/img/p7-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p7-stand",
+      "refUse": "same",
+      "prompt": "A tiny child, teal robe, a mop of black hair over the brow. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p7-cut",
+      "file": "assets/img/p7-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p7-stand",
+      "refUse": "same",
+      "prompt": "A tiny child, teal robe, a mop of black hair over the brow. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p7-raise",
+      "file": "assets/img/p7-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p7-stand",
+      "refUse": "same",
+      "prompt": "A tiny child, teal robe, a mop of black hair over the brow. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p7-sit",
+      "file": "assets/img/p7-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p7-stand",
+      "refUse": "same",
+      "prompt": "A tiny child, teal robe, a mop of black hair over the brow. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-7",
+      "file": "assets/img/face-7.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p7-stand",
+      "refUse": "part",
+      "prompt": "A tiny child, teal robe, a mop of black hair over the brow. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p8-stand",
+      "file": "assets/img/p8-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A young woman, purple robe, black pony tail with a purple tie. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p8-walk",
+      "file": "assets/img/p8-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p8-stand",
+      "refUse": "same",
+      "prompt": "A young woman, purple robe, black pony tail with a purple tie. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p8-step",
+      "file": "assets/img/p8-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p8-stand",
+      "refUse": "same",
+      "prompt": "A young woman, purple robe, black pony tail with a purple tie. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p8-cut",
+      "file": "assets/img/p8-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p8-stand",
+      "refUse": "same",
+      "prompt": "A young woman, purple robe, black pony tail with a purple tie. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p8-raise",
+      "file": "assets/img/p8-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p8-stand",
+      "refUse": "same",
+      "prompt": "A young woman, purple robe, black pony tail with a purple tie. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p8-sit",
+      "file": "assets/img/p8-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p8-stand",
+      "refUse": "same",
+      "prompt": "A young woman, purple robe, black pony tail with a purple tie. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-8",
+      "file": "assets/img/face-8.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p8-stand",
+      "refUse": "part",
+      "prompt": "A young woman, purple robe, black pony tail with a purple tie. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "p9-stand",
+      "file": "assets/img/p9-stand.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p0-stand",
+      "refUse": "cast",
+      "prompt": "A tall old man, pale blue robe, white hair, long white beard. Standing, the short sword held low behind. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p9-walk",
+      "file": "assets/img/p9-walk.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p9-stand",
+      "refUse": "same",
+      "prompt": "A tall old man, pale blue robe, white hair, long white beard. Walking, one leg far forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p9-step",
+      "file": "assets/img/p9-step.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p9-stand",
+      "refUse": "same",
+      "prompt": "A tall old man, pale blue robe, white hair, long white beard. Walking, legs together. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p9-cut",
+      "file": "assets/img/p9-cut.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p9-stand",
+      "refUse": "same",
+      "prompt": "A tall old man, pale blue robe, white hair, long white beard. Lunging to the right, sword stretched forward. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p9-raise",
+      "file": "assets/img/p9-raise.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p9-stand",
+      "refUse": "same",
+      "prompt": "A tall old man, pale blue robe, white hair, long white beard. The sword lifted over the head. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "p9-sit",
+      "file": "assets/img/p9-sit.png",
+      "size": [
+        220,
+        220
+      ],
+      "transparent": true,
+      "ref": "p9-stand",
+      "refUse": "same",
+      "prompt": "A tall old man, pale blue robe, white hair, long white beard. Kneeling, a small cup in both hands, no sword. Whole figure from the side, looking to the right, feet on one line."
+    },
+    {
+      "name": "face-9",
+      "file": "assets/img/face-9.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "ref": "p9-stand",
+      "refUse": "part",
+      "prompt": "A tall old man, pale blue robe, white hair, long white beard. Only the head, on a round disc of the pale colour of the robe."
+    },
+    {
+      "name": "foe-blade",
+      "file": "assets/img/foe-blade.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "prompt": "A chipped old sword standing upright, a red rag at the grip, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-spear",
+      "file": "assets/img/foe-spear.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "An old spear upright, red tassel under the point, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-fists",
+      "file": "assets/img/foe-fists.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "Two iron gauntlets, fists closed, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-bow",
+      "file": "assets/img/foe-bow.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "An old bow with a laid arrow, pointing right, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-plate",
+      "file": "assets/img/foe-plate.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "An empty suit of armour, helmet with a red plume, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-brolly",
+      "file": "assets/img/foe-brolly.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "An iron umbrella, open, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-shut",
+      "file": "assets/img/foe-shut.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-brolly",
+      "refUse": "same",
+      "prompt": "The same iron umbrella, closed, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-bell",
+      "file": "assets/img/foe-bell.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "A big bronze bell on the ground, one red spot, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "foe-horse",
+      "file": "assets/img/foe-horse.png",
+      "size": [
+        220,
+        260
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "An iron horse looking right, red bridle, mane of ink, rusty brown, moving by itself: under it a coat of loose dry ink strokes with nobody in it. Not frightening, more tired."
+    },
+    {
+      "name": "named-tide",
+      "file": "assets/img/named-tide.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "A long notched sword, a wet blue rag, a line of blue water at its foot. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-stones",
+      "file": "assets/img/named-stones.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "Two millstone hammers, crossed handles. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-pair",
+      "file": "assets/img/named-pair.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "A slim short sword with a pink bow. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-dark",
+      "file": "assets/img/named-dark.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "A black spear in a dark coat of ink, two small yellow eyes. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-flag",
+      "file": "assets/img/named-flag.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "An old red army flag on a pole, one black sign that is no real letter. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-gate",
+      "file": "assets/img/named-gate.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "Two bronze lion-face door knockers with big rings. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-bowman",
+      "file": "assets/img/named-bowman.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "A tall bow with teal arrow feathers, pointing right. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-ride",
+      "file": "assets/img/named-ride.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "A big iron horse looking right, violet mane, golden stirrups. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "named-master",
+      "file": "assets/img/named-master.png",
+      "size": [
+        290,
+        330
+      ],
+      "transparent": true,
+      "ref": "foe-blade",
+      "refUse": "cast",
+      "prompt": "A straight bright old sword with a red grip and golden guard, eight coloured dots in an arc above. Rusty, large, standing in a coat of dry ink strokes with nobody in it."
+    },
+    {
+      "name": "fx-slash-0",
+      "file": "assets/img/fx-slash-0.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "prompt": "One stroke of a dry brush, only black: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-1",
+      "file": "assets/img/fx-slash-1.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-2",
+      "file": "assets/img/fx-slash-2.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-3",
+      "file": "assets/img/fx-slash-3.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-4",
+      "file": "assets/img/fx-slash-4.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-5",
+      "file": "assets/img/fx-slash-5.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-6",
+      "file": "assets/img/fx-slash-6.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-7",
+      "file": "assets/img/fx-slash-7.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-8",
+      "file": "assets/img/fx-slash-8.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-slash-9",
+      "file": "assets/img/fx-slash-9.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: a crescent cut opening to the left, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-0",
+      "file": "assets/img/fx-water-0.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-1",
+      "file": "assets/img/fx-water-1.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-2",
+      "file": "assets/img/fx-water-2.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-3",
+      "file": "assets/img/fx-water-3.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-4",
+      "file": "assets/img/fx-water-4.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-5",
+      "file": "assets/img/fx-water-5.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-6",
+      "file": "assets/img/fx-water-6.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-7",
+      "file": "assets/img/fx-water-7.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-8",
+      "file": "assets/img/fx-water-8.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-water-9",
+      "file": "assets/img/fx-water-9.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-water-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: three curved lines like a turning wave, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-ring-0",
+      "file": "assets/img/fx-ring-0.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-1",
+      "file": "assets/img/fx-ring-1.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-2",
+      "file": "assets/img/fx-ring-2.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-3",
+      "file": "assets/img/fx-ring-3.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-4",
+      "file": "assets/img/fx-ring-4.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-5",
+      "file": "assets/img/fx-ring-5.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-6",
+      "file": "assets/img/fx-ring-6.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-7",
+      "file": "assets/img/fx-ring-7.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-8",
+      "file": "assets/img/fx-ring-8.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-ring-9",
+      "file": "assets/img/fx-ring-9.png",
+      "size": [
+        340,
+        240
+      ],
+      "transparent": true,
+      "ref": "fx-ring-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: one turn of the brush, a flat oval ring. Nothing else."
+    },
+    {
+      "name": "fx-dash-0",
+      "file": "assets/img/fx-dash-0.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-1",
+      "file": "assets/img/fx-dash-1.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-2",
+      "file": "assets/img/fx-dash-2.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-3",
+      "file": "assets/img/fx-dash-3.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-4",
+      "file": "assets/img/fx-dash-4.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-5",
+      "file": "assets/img/fx-dash-5.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-6",
+      "file": "assets/img/fx-dash-6.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-7",
+      "file": "assets/img/fx-dash-7.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-8",
+      "file": "assets/img/fx-dash-8.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-dash-9",
+      "file": "assets/img/fx-dash-9.png",
+      "size": [
+        380,
+        90
+      ],
+      "transparent": true,
+      "ref": "fx-dash-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: one long straight stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-low-0",
+      "file": "assets/img/fx-low-0.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-1",
+      "file": "assets/img/fx-low-1.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-2",
+      "file": "assets/img/fx-low-2.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-3",
+      "file": "assets/img/fx-low-3.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-4",
+      "file": "assets/img/fx-low-4.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-5",
+      "file": "assets/img/fx-low-5.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-6",
+      "file": "assets/img/fx-low-6.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-7",
+      "file": "assets/img/fx-low-7.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-8",
+      "file": "assets/img/fx-low-8.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-low-9",
+      "file": "assets/img/fx-low-9.png",
+      "size": [
+        400,
+        400
+      ],
+      "transparent": true,
+      "ref": "fx-low-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: a wide low crescent with drops, the bulge on the right. Nothing else."
+    },
+    {
+      "name": "fx-point-0",
+      "file": "assets/img/fx-point-0.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-1",
+      "file": "assets/img/fx-point-1.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-2",
+      "file": "assets/img/fx-point-2.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-3",
+      "file": "assets/img/fx-point-3.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-4",
+      "file": "assets/img/fx-point-4.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-5",
+      "file": "assets/img/fx-point-5.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-6",
+      "file": "assets/img/fx-point-6.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-7",
+      "file": "assets/img/fx-point-7.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-8",
+      "file": "assets/img/fx-point-8.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-point-9",
+      "file": "assets/img/fx-point-9.png",
+      "size": [
+        340,
+        70
+      ],
+      "transparent": true,
+      "ref": "fx-point-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: a thin pointed stroke from left to right. Nothing else."
+    },
+    {
+      "name": "fx-guard-0",
+      "file": "assets/img/fx-guard-0.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-1",
+      "file": "assets/img/fx-guard-1.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-2",
+      "file": "assets/img/fx-guard-2.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-3",
+      "file": "assets/img/fx-guard-3.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-4",
+      "file": "assets/img/fx-guard-4.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-5",
+      "file": "assets/img/fx-guard-5.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-6",
+      "file": "assets/img/fx-guard-6.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-7",
+      "file": "assets/img/fx-guard-7.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-8",
+      "file": "assets/img/fx-guard-8.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-guard-9",
+      "file": "assets/img/fx-guard-9.png",
+      "size": [
+        190,
+        220
+      ],
+      "transparent": true,
+      "ref": "fx-guard-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: half an umbrella seen from the side, the bulge on the right, pale inside. Nothing else."
+    },
+    {
+      "name": "fx-shout-0",
+      "file": "assets/img/fx-shout-0.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-1",
+      "file": "assets/img/fx-shout-1.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-2",
+      "file": "assets/img/fx-shout-2.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-3",
+      "file": "assets/img/fx-shout-3.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-4",
+      "file": "assets/img/fx-shout-4.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-5",
+      "file": "assets/img/fx-shout-5.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-6",
+      "file": "assets/img/fx-shout-6.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-7",
+      "file": "assets/img/fx-shout-7.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-8",
+      "file": "assets/img/fx-shout-8.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-shout-9",
+      "file": "assets/img/fx-shout-9.png",
+      "size": [
+        780,
+        540
+      ],
+      "transparent": true,
+      "ref": "fx-shout-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: three thin flat oval rings, one in the other. Nothing else."
+    },
+    {
+      "name": "fx-mark-0",
+      "file": "assets/img/fx-mark-0.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-slash-0",
+      "refUse": "cast",
+      "prompt": "One stroke of a dry brush, only black: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-1",
+      "file": "assets/img/fx-mark-1.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only blue: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-2",
+      "file": "assets/img/fx-mark-2.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only wheat yellow: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-3",
+      "file": "assets/img/fx-mark-3.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pink: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-4",
+      "file": "assets/img/fx-mark-4.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only clay: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-5",
+      "file": "assets/img/fx-mark-5.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only moss green: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-6",
+      "file": "assets/img/fx-mark-6.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only orange: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-7",
+      "file": "assets/img/fx-mark-7.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only teal: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-8",
+      "file": "assets/img/fx-mark-8.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only purple: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "fx-mark-9",
+      "file": "assets/img/fx-mark-9.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "ref": "fx-mark-0",
+      "refUse": "same",
+      "prompt": "One stroke of a dry brush, only pale blue: two short crossing strokes. Nothing else."
+    },
+    {
+      "name": "mark-0",
+      "file": "assets/img/mark-0.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "prompt": "A sign written with a thick black brush, no real letter: one short falling stroke."
+    },
+    {
+      "name": "mark-1",
+      "file": "assets/img/mark-1.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: an open turn like a hook."
+    },
+    {
+      "name": "mark-2",
+      "file": "assets/img/mark-2.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: a ring with a red dot inside."
+    },
+    {
+      "name": "mark-3",
+      "file": "assets/img/mark-3.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: an arch over a flat line."
+    },
+    {
+      "name": "mark-4",
+      "file": "assets/img/mark-4.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: a flat stroke with three dots above."
+    },
+    {
+      "name": "mark-5",
+      "file": "assets/img/mark-5.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: a flat stroke that ends in a red dot."
+    },
+    {
+      "name": "mark-6",
+      "file": "assets/img/mark-6.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: an umbrella in two strokes."
+    },
+    {
+      "name": "mark-7",
+      "file": "assets/img/mark-7.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: one upright stroke and two sound arcs."
+    },
+    {
+      "name": "mark-8",
+      "file": "assets/img/mark-8.png",
+      "size": [
+        110,
+        110
+      ],
+      "transparent": true,
+      "ref": "mark-0",
+      "refUse": "cast",
+      "prompt": "A sign written with a thick black brush, no real letter: a cross with a small red stroke."
+    },
+    {
+      "name": "day-0",
+      "file": "assets/img/day-0.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "prompt": "Split logs on a block and an axe."
+    },
+    {
+      "name": "day-1",
+      "file": "assets/img/day-1.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "A wooden bucket full of water, drops above."
+    },
+    {
+      "name": "day-2",
+      "file": "assets/img/day-2.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "A flat basket, wheat and leaves in the air."
+    },
+    {
+      "name": "day-3",
+      "file": "assets/img/day-3.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "A small arched bridge over water."
+    },
+    {
+      "name": "day-4",
+      "file": "assets/img/day-4.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "A broom and small heaps of snow."
+    },
+    {
+      "name": "day-5",
+      "file": "assets/img/day-5.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "A lantern on a pole, lit."
+    },
+    {
+      "name": "day-6",
+      "file": "assets/img/day-6.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "An open red umbrella in light rain."
+    },
+    {
+      "name": "day-7",
+      "file": "assets/img/day-7.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "A small bell with sound arcs."
+    },
+    {
+      "name": "day-8",
+      "file": "assets/img/day-8.png",
+      "size": [
+        220,
+        180
+      ],
+      "transparent": true,
+      "ref": "day-0",
+      "refUse": "cast",
+      "prompt": "A closed wooden chest tied with a pink cord."
+    },
+    {
+      "name": "prop-0-0",
+      "file": "assets/img/prop-0-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "prompt": "A rack with blue cloths, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-0-1",
+      "file": "assets/img/prop-0-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A white cone of salt with a rake, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-0-2",
+      "file": "assets/img/prop-0-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A beached flat boat, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-1-0",
+      "file": "assets/img/prop-1-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A pine, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-1-1",
+      "file": "assets/img/prop-1-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "Two bound sheaves of wheat, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-1-2",
+      "file": "assets/img/prop-1-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A flour barrel with a scoop, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-2-0",
+      "file": "assets/img/prop-2-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A red paper lantern on a post, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-2-1",
+      "file": "assets/img/prop-2-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A line with three cloths, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-2-2",
+      "file": "assets/img/prop-2-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A pine, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-3-0",
+      "file": "assets/img/prop-3-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A stack of six roof tiles, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-3-1",
+      "file": "assets/img/prop-3-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A pile of kindling, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-3-2",
+      "file": "assets/img/prop-3-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A bare tree, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-4-0",
+      "file": "assets/img/prop-4-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A wooden barrier, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-4-1",
+      "file": "assets/img/prop-4-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A grey tent, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-4-2",
+      "file": "assets/img/prop-4-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A torn grey flag, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-5-0",
+      "file": "assets/img/prop-5-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A stone lantern, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-5-1",
+      "file": "assets/img/prop-5-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A maple with red leaves, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-5-2",
+      "file": "assets/img/prop-5-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A small pile of round stones, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-6-0",
+      "file": "assets/img/prop-6-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A tall cracked rock, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-6-1",
+      "file": "assets/img/prop-6-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A low rock, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-6-2",
+      "file": "assets/img/prop-6-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A bare tree, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-7-0",
+      "file": "assets/img/prop-7-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "Thorny arcs with red berries, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-7-1",
+      "file": "assets/img/prop-7-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A sign post with an arrow board, no letters, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-7-2",
+      "file": "assets/img/prop-7-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A wooden crate, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-8-0",
+      "file": "assets/img/prop-8-0.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A fir with snow, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-8-1",
+      "file": "assets/img/prop-8-1.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "A snowed-in rock, standing by the road, ink with little colour."
+    },
+    {
+      "name": "prop-8-2",
+      "file": "assets/img/prop-8-2.png",
+      "size": [
+        260,
+        290
+      ],
+      "transparent": true,
+      "ref": "prop-0-0",
+      "refUse": "cast",
+      "prompt": "Three spikes of ice, standing by the road, ink with little colour."
+    },
+    {
+      "name": "iron",
+      "file": "assets/img/iron.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A lump of rusty iron."
+    },
+    {
+      "name": "tea",
+      "file": "assets/img/tea.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A small brown teapot with steam."
+    },
+    {
+      "name": "stone",
+      "file": "assets/img/stone.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A whetstone with a short blade on it."
+    },
+    {
+      "name": "night",
+      "file": "assets/img/night.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A yellow paper lantern."
+    },
+    {
+      "name": "boat",
+      "file": "assets/img/boat.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A small wooden boat with a pale sail."
+    },
+    {
+      "name": "book",
+      "file": "assets/img/book.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A blue thread-bound book."
+    },
+    {
+      "name": "back",
+      "file": "assets/img/back.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A cream arrow to the left."
+    },
+    {
+      "name": "stop",
+      "file": "assets/img/stop.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "Two cream upright strokes."
+    },
+    {
+      "name": "star",
+      "file": "assets/img/star.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A red tick made with a brush."
+    },
+    {
+      "name": "hand",
+      "file": "assets/img/hand.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "An open hand, palm to us."
+    },
+    {
+      "name": "foot",
+      "file": "assets/img/foot.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A black arrow to the right."
+    },
+    {
+      "name": "lock",
+      "file": "assets/img/lock.png",
+      "size": [
+        120,
+        120
+      ],
+      "transparent": true,
+      "prompt": "A small grey padlock."
+    },
+    {
+      "name": "post",
+      "file": "assets/img/post.png",
+      "size": [
+        130,
+        190
+      ],
+      "transparent": true,
+      "prompt": "A wooden practice post with a cross bar and ropes."
+    },
+    {
+      "name": "kettle",
+      "file": "assets/img/kettle.png",
+      "size": [
+        150,
+        190
+      ],
+      "transparent": true,
+      "prompt": "A black kettle on two stones over a small fire."
+    },
+    {
+      "name": "do-rake",
+      "file": "assets/img/do-rake.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A wooden salt rake."
+    },
+    {
+      "name": "do-bird",
+      "file": "assets/img/do-bird.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A white sea bird with orange legs."
+    },
+    {
+      "name": "do-wheel",
+      "file": "assets/img/do-wheel.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A black water wheel, one spoke red."
+    },
+    {
+      "name": "do-donkey",
+      "file": "assets/img/do-donkey.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "An old grey donkey, eyes closed, looking right."
+    },
+    {
+      "name": "do-tile",
+      "file": "assets/img/do-tile.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "One curved grey roof tile."
+    },
+    {
+      "name": "do-drip",
+      "file": "assets/img/do-drip.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "One big blue drop."
+    },
+    {
+      "name": "do-shoes",
+      "file": "assets/img/do-shoes.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A pair of straw sandals with red cords."
+    },
+    {
+      "name": "do-bell",
+      "file": "assets/img/do-bell.png",
+      "size": [
+        170,
+        200
+      ],
+      "transparent": true,
+      "prompt": "A big old temple bell."
+    },
+    {
+      "name": "do-pot",
+      "file": "assets/img/do-pot.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "An iron pot with a wooden lid and steam."
+    },
+    {
+      "name": "do-echo",
+      "file": "assets/img/do-echo.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A teal dot with three sound arcs."
+    },
+    {
+      "name": "do-ledger",
+      "file": "assets/img/do-ledger.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A page of an account book with three plain strokes."
+    },
+    {
+      "name": "do-cabbage",
+      "file": "assets/img/do-cabbage.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A cabbage."
+    },
+    {
+      "name": "do-wave",
+      "file": "assets/img/do-wave.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "A curling wave."
+    },
+    {
+      "name": "do-eye",
+      "file": "assets/img/do-eye.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "One eye, ink."
+    },
+    {
+      "name": "do-spot",
+      "file": "assets/img/do-spot.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "An empty flat oval of paper with an ink edge."
+    },
+    {
+      "name": "do-notch",
+      "file": "assets/img/do-notch.png",
+      "size": [
+        130,
+        130
+      ],
+      "transparent": true,
+      "prompt": "One short red stroke."
+    },
+    {
+      "name": "spark",
+      "file": "assets/img/spark.png",
+      "size": [
+        40,
+        40
+      ],
+      "transparent": true,
+      "prompt": "A small flake of rust."
+    },
+    {
+      "name": "arrow",
+      "file": "assets/img/arrow.png",
+      "size": [
+        120,
+        30
+      ],
+      "transparent": true,
+      "prompt": "An old arrow flying to the right."
+    },
+    {
+      "name": "rock",
+      "file": "assets/img/rock.png",
+      "size": [
+        330,
+        160
+      ],
+      "transparent": true,
+      "prompt": "A flat wide grey rock."
+    },
+    {
+      "name": "steps",
+      "file": "assets/img/steps.png",
+      "size": [
+        60,
+        330
+      ],
+      "transparent": true,
+      "prompt": "Three stone steps seen from the side, going down."
+    },
+    {
+      "name": "ring",
+      "file": "assets/img/ring.png",
+      "size": [
+        140,
+        140
+      ],
+      "transparent": true,
+      "prompt": "A thin red ring."
+    },
+    {
+      "name": "me",
+      "file": "assets/img/me.png",
+      "size": [
+        130,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A thin red flat oval ring for the ground."
+    },
+    {
+      "name": "tuft-0",
+      "file": "assets/img/tuft-0.png",
+      "size": [
+        120,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A small tuft of pale grass."
+    },
+    {
+      "name": "tuft-1",
+      "file": "assets/img/tuft-1.png",
+      "size": [
+        120,
+        60
+      ],
+      "transparent": true,
+      "prompt": "Three pale pebbles."
+    },
+    {
+      "name": "tuft-2",
+      "file": "assets/img/tuft-2.png",
+      "size": [
+        120,
+        60
+      ],
+      "transparent": true,
+      "prompt": "A wider tuft of pale grass."
+    },
+    {
+      "name": "warn-arc-8",
+      "file": "assets/img/warn-arc-8.png",
+      "size": [
+        420,
+        420
+      ],
+      "transparent": true,
+      "prompt": "A mark on the ground: a narrow slice of a circle opening to the right, very pale vermilion, thin rough red edge. Flat."
+    },
+    {
+      "name": "warn-arc-11",
+      "file": "assets/img/warn-arc-11.png",
+      "size": [
+        420,
+        420
+      ],
+      "transparent": true,
+      "prompt": "A mark on the ground: a middle slice of a circle opening to the right, very pale vermilion, thin rough red edge. Flat."
+    },
+    {
+      "name": "warn-arc-16",
+      "file": "assets/img/warn-arc-16.png",
+      "size": [
+        420,
+        420
+      ],
+      "transparent": true,
+      "prompt": "A mark on the ground: a half circle opening to the right, very pale vermilion, thin rough red edge. Flat."
+    },
+    {
+      "name": "warn-ring",
+      "file": "assets/img/warn-ring.png",
+      "size": [
+        420,
+        420
+      ],
+      "transparent": true,
+      "prompt": "A mark on the ground: a full circle, very pale vermilion, thin rough red edge. Flat."
+    },
+    {
+      "name": "warn-line",
+      "file": "assets/img/warn-line.png",
+      "size": [
+        420,
+        100
+      ],
+      "transparent": true,
+      "prompt": "A mark on the ground: a long bar with a pointed right end, very pale vermilion, thin rough red edge. Flat."
+    },
+    {
+      "name": "dark",
+      "file": "assets/img/dark.png",
+      "size": [
+        1580,
+        890
+      ],
+      "transparent": true,
+      "prompt": "A plain sheet of very dark blue, half see-through."
+    },
+    {
+      "name": "glow",
+      "file": "assets/img/glow.png",
+      "size": [
+        420,
+        300
+      ],
+      "transparent": true,
+      "prompt": "A soft pale yellow spot of light, fading to nothing at the edge."
+    }
+  ]
+}
