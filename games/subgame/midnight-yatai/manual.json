@@ -11,12 +11,21 @@
       {
         "input": "Drag a piece with mouse or finger",
         "does": "Swap it with its neighbour"
+      },
+      {
+        "input": "Arrow keys or WASD, Enter or Space",
+        "does": "Choose a piece and lift it; the next arrow swaps it that way"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
       }
     ],
     "tips": [
       "Swap two special pieces with each other for a bigger effect.",
       "Moves left over give more stars.",
-      "Touch a dish on the order to see where its ingredient lies on the board."
+      "Touch a dish on the order to see where its ingredient lies on the board.",
+      "Finish a night to open the next one. There are 20 nights. Three stars need 8 moves left."
     ]
   },
   "ja": {
@@ -31,12 +40,21 @@
       {
         "input": "食材をマウスか指でドラッグ",
         "does": "となりと入れかえる"
+      },
+      {
+        "input": "矢印キーか WASD、Enter かスペース",
+        "does": "食材を選んで持ち上げる。次の矢印の方向と入れかえる"
+      },
+      {
+        "input": "Esc、P",
+        "does": "一時停止"
       }
     ],
     "tips": [
       "特別なもの同士を入れかえると、効果がもっと大きくなります。",
       "手数をのこすほど星が増えます。",
-      "注文の食材にふれると、盤のどこにあるかがわかります。"
+      "注文の食材にふれると、盤のどこにあるかがわかります。",
+      "一夜を終えると次の夜が開きます。全部で20夜。8手以上のこすと星3つです。"
     ]
   },
   "zh": {
@@ -51,12 +69,21 @@
       {
         "input": "用鼠标或手指拖动食材",
         "does": "和旁边的交换"
+      },
+      {
+        "input": "方向键或 WASD，回车或空格",
+        "does": "选中并拿起食材，再按方向键就朝那边交换"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
       }
     ],
     "tips": [
       "把两个特殊食材互相交换，效果更大。",
       "剩下的步数越多，星星越多。",
-      "点一下订单上的食材，棋盘上的同种食材会鼓一下，告诉你在哪里。"
+      "点一下订单上的食材，棋盘上的同种食材会鼓一下，告诉你在哪里。",
+      "做完一夜才开下一夜，一共二十夜。剩 8 步以上得三颗星。"
     ]
   }
 }

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Tide Solitaire",
+    "ja": "しおどきソリティア",
+    "zh": "潮汐接龙"
+  },
+  "blurb": {
+    "en": "Black cards bring the tide, red cards send it back. Clear the beach before the water covers the card you need.",
+    "ja": "黒いカードで潮が満ち、赤いカードで引いていく。水の動きを読んで、浜のカードを全部取ろう。",
+    "zh": "拿黑牌涨潮，拿红牌退潮。看准水位，把沙滩上的牌全部拿走。"
+  },
+  "about": {
+    "en": "Someone has laid out a game of cards on the beach, and the sea wants to join in. Take the cards one after another, always one higher or one lower than the open card, and clear the sand before the stock runs out.\n\nEvery card you take moves the water. A black one lifts the tide by a row, a red one sends it back by a row, and wet cards stay where they are until the sea lets go of them. So the question is never only which card fits, but what will be under water afterwards. Turning a card from the stock lowers the tide too. Take five in a row and you get a bucket, to push the sea back at a moment you choose. The shell card goes with everything.\n\nThere are 40 levels on 20 beaches, laid out as castles, boats, shells and steps down to the sea. Every deal can be cleared, and the later ones ask for more care. You can undo three times in a level. Clearing a level opens the next, cards left in the stock give more stars, and your best scores add up for the ranking. For one player.",
+    "ja": "浜辺にカードを並べたら、海もまざりたくなったようです。めくったカードより1つ大きいか1つ小さいカードを次々に取って、山札がなくなる前に砂浜を空っぽにしましょう。\n\nカードを取るたびに、水が動きます。黒なら潮が1段満ち、赤なら1段引きます。ぬれたカードは、水が引くまで取れません。だから考えるのは「どれがつながるか」だけではなく、「取ったあと、どこが水の下になるか」です。山札をめくっても水は1段下がります。続けて5枚取るとバケツがもらえて、ここぞという時に潮を引かせられます。貝のカードは、どのカードともつながります。\n\nお城、船、貝がら、海へおりる階段など、20種類の浜で全40レベル。どの配り方にも、必ず取りきる道があります。先へ進むほど、じっくり読むことが必要です。1レベルにつき3回まで手を戻せます。クリアすると次のレベルが開き、山札を多く残すほど星が増えます。各レベルの最高得点の合計がランキングになります。一人用です。",
+    "zh": "有人在沙滩上摆了一局牌，大海也想来凑热闹。照着翻开的那张，一张接一张拿走大一或小一的牌，在牌堆用完之前把沙滩清空。\n\n每拿一张牌，水位都会变。黑牌让潮水涨一行，红牌让它退一行，泡在水里的牌要等水退了才能拿。所以要想的不只是哪张接得上，还有拿完以后哪些牌会被淹。翻牌堆也会让水退一行。连续拿五张，会得到一个水桶，留到关键时候把海水推回去。贝壳牌什么都能接。\n\n一共 40 关，20 种沙滩：城堡、小船、贝壳、通向大海的台阶。每一局都有办法清空，越往后越要看得远。每关可以撤销三次。过了一关才开下一关，牌堆剩得越多，星星越多，各关最高分相加就是排行榜成绩。单人游玩。"
+  }
+}

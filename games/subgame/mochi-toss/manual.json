@@ -31,12 +31,17 @@
       {
         "input": "Touch screen",
         "does": "Touch to aim, then use the buttons on the screen"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
       }
     ],
     "tips": [
       "Aim at the place where two things meet.",
       "After two rolls the Hint button shows one throw of a plan that works.",
-      "Fewer mochi and fewer rolls give a better score."
+      "Fewer mochi and fewer rolls give a better score.",
+      "Levels open one after another, but you may leave one for later and go on."
     ]
   },
   "ja": {
@@ -71,12 +76,17 @@
       {
         "input": "タッチ操作",
         "does": "画面にふれてねらい、画面のボタンを使う"
+      },
+      {
+        "input": "Esc、P",
+        "does": "一時停止"
       }
     ],
     "tips": [
       "物と物のさかいめをねらいましょう。",
       "2回転がしたあとは「ヒント」で、うまくいく投げ方が1つずつ見られます。",
-      "使うもちと転がす回数が少ないほど高得点です。"
+      "使うもちと転がす回数が少ないほど高得点です。",
+      "面は順に開きます。解けない面は1つだけ残して先へ進めます。"
     ]
   },
   "zh": {
@@ -111,12 +121,17 @@
       {
         "input": "触屏",
         "does": "碰屏幕瞄准，再用画面上的按钮"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
       }
     ],
     "tips": [
       "瞄准两样东西相接的地方。",
       "滚过两次以后可以按“提示”，每次告诉你一个可行的投法。",
-      "年糕用得少、滚的次数少，分数更高。"
+      "年糕用得少、滚的次数少，分数更高。",
+      "关卡依次打开，卡住时可以先留下一关往后玩。"
     ]
   }
 }

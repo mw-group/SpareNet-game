@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Toy Train Yard",
+    "ja": "おもちゃの操車場",
+    "zh": "玩具调车场"
+  },
+  "blurb": {
+    "en": "Turn the switches, hold the signals and bring each toy train to its own station. Every waggon makes the train longer.",
+    "ja": "ポイントと信号を切りかえて、おもちゃの列車を同じ色の駅へ。貨車をひろうほど列車は長くなります。",
+    "zh": "扳道岔、按信号灯，把玩具火车送到同色的车站。每带上一节车厢，火车就更长。"
+  },
+  "about": {
+    "en": "Little wooden trains come out of the tunnels one after another, and you are the one at the switches. Each train wants the station with its own colour and mark. The golden rail shows where it will go next, and a tap changes its mind.\n\nThe straight way is short, but the way round has waggons, and a train takes along every one it meets. More waggons mean more points, and also a longer train that blocks the crossing for the next one, or even runs into its own tail. Signals let a train wait its turn. When everything happens at once, stop the clock: the trains stand still, you look around, and the switches still work.\n\nThere are 24 levels in 12 yards, from a single switch to three tunnels at the same time. Crashes and wrong stations cost hearts, and you have three. Finish a level to open the next one. The stars are for bringing all trains in, for making no mistake, and for bringing home enough waggons. Your best scores add up for the ranking. For one player.",
+    "ja": "トンネルから、小さなおもちゃの列車が次々に出てきます。ポイントを受け持つのはあなたです。どの列車にも、同じ色と印の駅があります。金色のレールが次に進む道で、押せば行き先が変わります。\n\nまっすぐ行けば近道ですが、遠回りには貨車が待っています。列車は通り道の貨車をぜんぶつないで走ります。貨車が多いほど得点は高く、そのぶん列車は長くなって、次の列車の道をふさいだり、自分のしっぽにぶつかったりします。信号を使えば、列車を待たせられます。いそがしくなったら時計を止めましょう。列車が止まっている間にゆっくり見回して、ポイントを切りかえられます。\n\n12の操車場で全24レベル。ポイント1つの線路から始まり、最後は3つのトンネルから列車が来ます。ぶつかったり駅をまちがえたりすると、3つあるハートが減ります。クリアすると次のレベルが開きます。星は、全列車が走りおわること、ミスをしないこと、目標の数の貨車を運ぶことでもらえます。各レベルの最高得点の合計がランキングになります。一人用です。",
+    "zh": "小小的玩具火车一列接一列从隧道里开出来，扳道岔的人是你。每列火车都有自己的车站，颜色和记号要对得上。金色的铁轨就是它接下来要走的路，点一下，路就变了。\n\n直走最近，可车厢都停在绕远的路上，火车经过时会把它们全带走。车厢越多分越高，车身也越长，会挡住后面火车的路口，甚至撞上自己的尾巴。信号灯能让火车停下等一等。忙不过来就把时钟停住，火车都不动，你慢慢看，道岔照样能扳。\n\n12 个调车场，一共 24 关，从只有一个道岔，到三个隧道同时来车。撞车或进错站会丢一颗心，你有三颗。过了一关才开下一关。三颗星分别给开完所有火车、没有失误、带回足够的车厢，各关最高分相加就是排行榜成绩。单人游玩。"
+  }
+}

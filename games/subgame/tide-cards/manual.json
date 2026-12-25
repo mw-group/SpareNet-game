@@ -31,11 +31,17 @@
       {
         "input": "Z or U",
         "does": "Undo"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
       }
     ],
     "tips": [
       "The shell card goes with every card.",
-      "Cards left in the stock give more stars."
+      "Cards left in the stock give more stars.",
+      "You can undo three times in a level and keep two buckets at most.",
+      "Finish a level to open the next one. There are 40 levels."
     ]
   },
   "ja": {
@@ -70,11 +76,17 @@
       {
         "input": "Z、U",
         "does": "一手戻す"
+      },
+      {
+        "input": "Esc、P",
+        "does": "一時停止"
       }
     ],
     "tips": [
       "貝のカードはどれとでもつながります。",
-      "山札をのこすほど星が増えます。"
+      "山札をのこすほど星が増えます。",
+      "戻せるのは1レベルに3回まで、持てるバケツは2つまでです。",
+      "クリアすると次のレベルが開きます。全部で40レベルです。"
     ]
   },
   "zh": {
@@ -109,11 +121,17 @@
       {
         "input": "Z 或 U",
         "does": "撤销"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
       }
     ],
     "tips": [
       "贝壳牌可以接任何牌。",
-      "牌堆剩得越多，星星越多。"
+      "牌堆剩得越多，星星越多。",
+      "每关可以撤销三次，水桶最多存两个。",
+      "过了一关才开下一关，一共 40 关。"
     ]
   }
 }

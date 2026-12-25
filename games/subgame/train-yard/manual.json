@@ -23,11 +23,16 @@
       {
         "input": "Space",
         "does": "Stop the clock and go on"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
       }
     ],
     "tips": [
       "Stop the clock at any time to look around. Switches still work.",
-      "Stars: all trains done, no mistake, and enough waggons brought home."
+      "Stars: all trains done, no mistake, and enough waggons brought home.",
+      "Finish a level to open the next one. There are 24 levels."
     ]
   },
   "ja": {
@@ -54,11 +59,16 @@
       {
         "input": "スペース",
         "does": "時計を止める、動かす"
+      },
+      {
+        "input": "Esc、P",
+        "does": "一時停止"
       }
     ],
     "tips": [
       "いつでも時計を止めて考えられます。止めている間も切りかえできます。",
-      "星は、全列車おわり、ミスなし、目標の数の貨車、でもらえます。"
+      "星は、全列車おわり、ミスなし、目標の数の貨車、でもらえます。",
+      "クリアすると次のレベルが開きます。全部で24レベルです。"
     ]
   },
   "zh": {
@@ -85,11 +95,16 @@
       {
         "input": "空格",
         "does": "停下或开动时钟"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
       }
     ],
     "tips": [
       "随时可以停下时钟慢慢看，停着的时候也能扳道岔。",
-      "三颗星分别是：开完所有火车、没有失误、带回足够的车厢。"
+      "三颗星分别是：开完所有火车、没有失误、带回足够的车厢。",
+      "过了一关才开下一关，一共 24 关。"
     ]
   }
 }

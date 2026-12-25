@@ -36,12 +36,17 @@
       {
         "input": "Gamepad: left stick, A, X, B, Y",
         "does": "Move the stones, turn, drop at once, use the moon, pause"
+      },
+      {
+        "input": "Esc or P",
+        "does": "Pause"
       }
     ],
     "tips": [
       "When the moon is full, use it: your piece turns into moon stones, which join every colour.",
       "Keep one side of the river for each colour.",
-      "Tap the moon before it is full to see how many stones it has gathered."
+      "Tap the moon before it is full to see how many stones it has gathered.",
+      "The 15 stages open one after another. The endless river is open from the start, and only its best score goes to the ranking."
     ]
   },
   "ja": {
@@ -81,12 +86,17 @@
       {
         "input": "ゲームパッド：左スティック、A、X、B、Y",
         "does": "移動、回転、すぐ落とす、月を使う、ひと休み"
+      },
+      {
+        "input": "Esc、P",
+        "does": "一時停止"
       }
     ],
     "tips": [
       "月が満ちたら使いましょう。落ちている星が、どの色ともつながる月の石になります。",
       "色ごとに置く側を決めておきましょう。",
-      "満ちる前の月をタップすると、集まった星の数が見えます。"
+      "満ちる前の月をタップすると、集まった星の数が見えます。",
+      "15のステージは順に開きます。エンドレスは最初から遊べて、その最高得点だけがランキングに載ります。"
     ]
   },
   "zh": {
@@ -126,12 +136,17 @@
       {
         "input": "手柄：左摇杆、A、X、B、Y",
         "does": "移动、旋转、直接落下、使用月亮、暂停"
+      },
+      {
+        "input": "Esc 或 P",
+        "does": "暂停"
       }
     ],
     "tips": [
       "月亮圆了就用它，正在落下的星石会变成能连接任何颜色的月石。",
       "给每种颜色留好固定的位置。",
-      "月亮没圆时点一下，可以看到攒了多少颗星石。"
+      "月亮没圆时点一下，可以看到攒了多少颗星石。",
+      "15 关依次打开。无尽模式一开始就能玩，只有它的最高分进排行榜。"
     ]
   }
 }
