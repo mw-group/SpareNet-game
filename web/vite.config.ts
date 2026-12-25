@@ -28,6 +28,8 @@ function localGames(env: Record<string, string>): Plugin {
   // and where a game opened on its own sends its statistics (engine/cocos/analytics.ts).
   const config = {
     analytics: { url: '/api/track' },
+    // Where a game asks the platform while it runs (server/gate.ts).
+    gate: { url: '/gate' },
     ...(env.VITE_AD_PROVIDER === 'adsense' && env.VITE_ADSENSE_CLIENT
       ? { ads: { provider: 'adsense', client: env.VITE_ADSENSE_CLIENT, test: env.VITE_AD_TEST === 'on', frequency: env.VITE_AD_FREQUENCY || '120s' } }
       : {}),
@@ -74,6 +76,7 @@ function localApi(): Plugin {
       const { devApi } = await import(/* @vite-ignore */ pathToFileURL(resolve(here, '..', 'server', 'dev.ts')).href);
       const api = await devApi();
       server.middlewares.use('/api', (req, res) => { void api(req, res, '/api' + (req.url ?? '/')); });
+      server.middlewares.use('/gate', (req, res) => { void api(req, res, '/gate' + (req.url ?? '/')); });
       // Rooms for playing together, kept in this program's memory (see server/relay.ts).
       const { relay } = await import(/* @vite-ignore */ pathToFileURL(resolve(here, '..', 'server', 'relay.ts')).href);
       const rooms = relay();

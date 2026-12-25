@@ -12,6 +12,7 @@ import { ACCOUNTS } from './config.ts';
 import { openLocal } from './local.ts';
 import { seed } from './seed.ts';
 import { fakePay, stripePay } from './stripe.ts';
+import { gate, randomId, type GateDeps } from './gate.ts';
 
 /**
  * The generation worker, inside the development server. It only ever runs jobs a member of staff has started
@@ -92,6 +93,11 @@ export async function devApi(file?: string) {
     }
   };
 
+  // The gate's master secret on this machine: made once, kept beside the database, never in the repository.
+  const masterFile = resolve(here, '..', '.data', 'gate-master.key');
+  if (!existsSync(masterFile)) { mkdirSync(dirname(masterFile), { recursive: true }); writeFileSync(masterFile, randomId(32) + '\n', { mode: 0o600 }); }
+  const gateDeps: GateDeps = { db, master: readFileSync(masterFile, 'utf8').trim(), local: true, ip: () => null };
+
   await generation(db, resolve(here, '..'));
 
   return async (req: IncomingMessage, res: ServerResponse, url: string) => {
@@ -101,7 +107,9 @@ export async function devApi(file?: string) {
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
     const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
-    const out = await handle(new Request(`http://${req.headers.host ?? '127.0.0.1'}${url}`, { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined }), deps);
+    const asked = new Request(`http://${req.headers.host ?? '127.0.0.1'}${url}`, { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined });
+    // Online the gate lives at the address the games are served from; here everything shares one address.
+    const out = url.startsWith('/gate/') ? await gate(asked, gateDeps) : await handle(asked, deps);
     res.statusCode = out.status;
     out.headers.forEach((v, k) => res.setHeader(k, v));
     res.end(Buffer.from(await out.arrayBuffer()));

@@ -115,6 +115,8 @@ create table if not exists game_games (
   about        text not null default '',
   manual_ok    integer not null default 0,
   about_ok     integer not null default 0,
+  -- How much the game leans on the platform while it runs (server/gate.ts): 'none', 'weak', 'medium' or 'strong'.
+  gate         text not null default 'weak',
   created_at   text not null,
   updated_at   text not null
 );
@@ -349,4 +351,58 @@ create table if not exists game_settings (
   value      text not null,
   updated_by text,
   updated_at text not null
+);
+
+-- The gate (server/gate.ts): what the platform decides and keeps while a game is played.
+
+-- Saves of signed-in players: one row per key, the value as JSON text. `at` is when the player's device wrote it
+-- (milliseconds); of two writings the later one stays.
+create table if not exists game_saves (
+  game_id text not null references game_games(id),
+  user_id text not null references game_users(id),
+  key     text not null,
+  value   text not null,
+  at      integer not null,
+  primary key (game_id, user_id, key)
+);
+
+-- One row per play that passed the gate. The token of a play names its row. Kept for 30 days.
+create table if not exists game_runs (
+  id         text primary key,
+  game_id    text not null references game_games(id),
+  version    text not null default '',
+  user_id    text,                         -- null for a guest
+  origin     text not null default '',     -- the address the game was opened from
+  started_at text not null
+);
+create index if not exists game_runs_started on game_runs(started_at);
+
+-- How the site tells the game who is signed in: a ticket that is good for a minute and for one use.
+create table if not exists game_tickets (
+  ticket     text primary key,
+  user_id    text not null references game_users(id),
+  game_id    text not null references game_games(id),
+  expires_at text not null
+);
+
+-- Signing keys of the gate, one per day. The private half is stored encrypted and removed once the key is out of
+-- use; the public half and the times stay as a record.
+create table if not exists game_sign_keys (
+  n          integer primary key,
+  public     text not null,
+  secret_enc text,
+  slot       integer not null,             -- the stretch of time the key was made for
+  made_at    text not null,
+  until      text not null,                -- tokens signed with it pass until then
+  voided_at  text
+);
+
+-- Checks that failed, counted per day (Japan time), game, reason and calling address.
+create table if not exists game_gate_reports (
+  day     text not null,
+  game_id text not null,
+  reason  text not null,
+  origin  text not null,
+  n       integer not null,
+  primary key (day, game_id, reason, origin)
 );

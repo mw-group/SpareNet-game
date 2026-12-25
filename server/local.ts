@@ -29,6 +29,7 @@ export function openLocal(file: string): Db {
   for (const column of ['manual_ok', 'about_ok']) if (!has('game_games', column)) db.exec(`alter table game_games add column ${column} integer not null default 0`);
   for (const column of ['can_upload', 'can_sell']) if (!has('game_users', column)) db.exec(`alter table game_users add column ${column} integer not null default 0`);
   if (!has('game_assets', 'source')) db.exec(`alter table game_assets add column source text not null default 'made'`);
+  if (!has('game_games', 'gate')) db.exec(`alter table game_games add column gate text not null default 'weak'`);
   if (!has('game_jobs', 'progress')) db.exec(`alter table game_jobs add column progress text not null default ''`);
   return {
     all: async (sql, ...p) => db.prepare(sql).all(...p).map((r) => ({ ...r })) as never,

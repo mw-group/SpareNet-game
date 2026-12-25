@@ -5,6 +5,7 @@ import type { Db, Row, Value } from './db.ts';
 import { CATEGORIES, cleanTags, packTags, unpackTags, type Category } from './taxonomy.ts';
 import { cleanTexts, type GameTexts } from './texts.ts';
 import { SUPER_ADMINS, TERMS_VERSION } from './config.ts';
+import { GATE_LEVELS, GATE_SETTINGS, newTicket, originList } from './gate.ts';
 
 export interface Deps {
   db: Db;
@@ -110,7 +111,9 @@ function friendCode(): string {
 }
 
 /** What the company can change without a release. Values are stored as text; these are the defaults. */
-export const SETTINGS: Record<string, { kind: 'text' | 'number' | 'ips'; value: string; min?: number; max?: number }> = {
+export const SETTINGS: Record<string, { kind: 'text' | 'number' | 'ips' | 'origins'; value: string; min?: number; max?: number }> = {
+  // What the gate checks while games run: see server/gate.ts.
+  ...GATE_SETTINGS,
   model_plan: { kind: 'text', value: 'claude-opus-5-5' },
   model_code: { kind: 'text', value: 'claude-opus-5-5' },
   model_review: { kind: 'text', value: 'claude-opus-5-5' },
@@ -714,6 +717,13 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await db.run(`update game_games set plays = plays + 1 where id = ? and status = 'listed'`, m[1]);
     await db.run(`insert into game_plays(game_id, user_id, at) values (?, ?, ?)`, m[1], user?.id ?? null, now);
     return json({ ok: true });
+  }
+  // The game runs on another address and cannot see who is signed in. The page asks for a ticket here and hands
+  // it to the game, which shows it once at the gate (server/gate.ts).
+  if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/ticket$/))) {
+    const u = signedIn();
+    await openTo(m[1]);
+    return json({ ticket: await newTicket(db, u.id, m[1], new Date(now)) });
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/score$/))) {
     const u = signedIn();
@@ -1504,6 +1514,38 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     await record('voucher_void', null, m[1]);
     return json({ ok: true });
   }
+  // The gate: its signing keys (numbers and times only, never the keys themselves) and the checks that failed.
+  if (is('GET', '/api/admin/gate')) {
+    admin();
+    const keys = await db.all(`select n, made_at, until, voided_at, secret_enc is not null as signing from game_sign_keys order by n desc limit 30`);
+    const since = new Date(Date.parse(now) + 9 * 3_600_000 - 7 * 86_400_000).toISOString().slice(0, 10);
+    const reports = await db.all(`select day, game_id, reason, origin, n from game_gate_reports where day >= ? order by day desc, n desc limit 200`, since);
+    const runs = await db.get(`select count(*) as n, count(user_id) as signed from game_runs where started_at >= ?`, new Date(Date.parse(now) - 86_400_000).toISOString());
+    return json({ keys: keys.map((k) => ({ ...k, signing: !!k.signing, good: !k.voided_at && String(k.until) >= now })), reports, runs: { day: Number(runs?.n ?? 0), signed: Number(runs?.signed ?? 0) } });
+  }
+  // A new key at the next start of a play. The gate makes it; this only leaves the wish.
+  if (is('POST', '/api/admin/gate/rotate')) {
+    admin();
+    await db.run(`insert into game_settings(key, value, updated_by, updated_at) values ('gate_rotate_asked', ?, ?, ?) on conflict(key) do update set value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`, now, user!.id, now);
+    await record('gate_rotate', null);
+    return json({ ok: true });
+  }
+  // Takes one key out of use at once: tokens signed with it stop passing, and running games ask for new ones.
+  if ((m = match('POST', /^\/api\/admin\/gate\/keys\/(\d{1,9})\/void$/))) {
+    admin();
+    const hit = await db.run(`update game_sign_keys set voided_at = ?, secret_enc = null where n = ? and voided_at is null`, now, Number(m[1]));
+    need(hit === 1, 400, 'bad_key', 'This key is not in use.');
+    await record('gate_void', m[1]);
+    return json({ ok: true });
+  }
+  if ((m = match('POST', /^\/api\/admin\/games\/([a-z0-9-]+)\/gate$/))) {
+    admin();
+    const level = str((await body(req)).level, 10);
+    need((GATE_LEVELS as readonly string[]).includes(level), 400, 'bad_level', 'Choose none, weak, medium or strong.');
+    need((await db.run(`update game_games set gate = ? where id = ?`, level, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
+    await record('gate_level', m[1], level);
+    return json({ ok: true });
+  }
   if (is('GET', '/api/admin/settings')) {
     admin();
     const saved = new Map((await db.all(`select key, value from game_settings`)).map((r) => [String(r.key), String(r.value)]));
@@ -1521,6 +1563,11 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       if (d.kind === 'number') {
         const n = Number(value);
         need(value !== '' && Number.isFinite(n) && n >= (d.min ?? -Infinity) && n <= (d.max ?? Infinity), 400, 'bad_settings', `${key} must be a number between ${d.min} and ${d.max}.`);
+      } else if (d.kind === 'origins') {
+        const typed = String(raw ?? '').split(/[\s,]+/).filter(Boolean), list = originList(String(raw ?? ''));
+        need(list.length === typed.length && list.length <= 50, 400, 'bad_settings', `${key} is a list of addresses such as https://example.com, separated by commas.`);
+        changes.push([key, list.join(',')]);
+        continue;
       } else if (d.kind === 'ips') {
         const list = ipList(String(raw ?? ''));
         need(list.every((a) => ipRange(a)) && list.length <= 50, 400, 'bad_settings', `${key} is a list of addresses or networks separated by commas.`);
