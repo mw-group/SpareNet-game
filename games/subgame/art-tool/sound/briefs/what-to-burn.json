@@ -1,0 +1,184 @@
+{
+ "title": "What Shall We Burn",
+ "game": "A house cut open from the side, thirty nights of snow, one stove. A girl keeps the fire and burns the things of the house; polite strangers knock and ask for one of them.",
+ "player": "At dusk chooses without a clock. At night drags wood or a thing into the stove, goes to dark rooms, answers at the window.",
+ "mood": "Warm small light in a large cold quiet. Uneasy, because everybody outside is so polite. Never a sudden loud sound. How strong the fire is must be heard.",
+ "music": [
+  {
+   "name": "title",
+   "seconds": 60,
+   "what": "Title: snow, a house, somebody is awake. Sparse and warm. Loops, must join without a seam.",
+   "zh": "标题"
+  },
+  {
+   "name": "dawn",
+   "seconds": 60,
+   "what": "Morning after a night that was survived: relief, a little sad about what is gone. Loops, must join without a seam.",
+   "zh": "天亮"
+  }
+ ],
+ "effects": [
+  {
+   "name": "fire",
+   "seconds": 12,
+   "often": "always",
+   "what": "The fire in the stove: low crackle, louder or quieter with the heat. Loops, must join without a seam.",
+   "zh": "炉火"
+  },
+  {
+   "name": "wind",
+   "seconds": 16,
+   "often": "always",
+   "what": "Snow wind around a wooden house, far away. Loops, must join without a seam.",
+   "zh": "风"
+  },
+  {
+   "name": "knock",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "Three knocks on wood, slow and polite, not loud.",
+   "zh": "敲三下"
+  },
+  {
+   "name": "step",
+   "seconds": 0.3,
+   "often": "many times a second",
+   "what": "A child in socks on old boards.",
+   "count": 3,
+   "zh": "脚步"
+  },
+  {
+   "name": "creak",
+   "seconds": 0.7,
+   "often": "every minute",
+   "what": "A door is opened.",
+   "zh": "开门"
+  },
+  {
+   "name": "shut",
+   "seconds": 0.6,
+   "often": "every minute",
+   "what": "A door is closed and wind is shut out.",
+   "zh": "关门"
+  },
+  {
+   "name": "burn",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "Something of the house goes into the fire: it catches, a soft roar.",
+   "zh": "烧东西"
+  },
+  {
+   "name": "wood",
+   "seconds": 0.6,
+   "often": "every 20 s",
+   "what": "A bundle of logs goes into the stove.",
+   "zh": "添柴"
+  },
+  {
+   "name": "sing",
+   "seconds": 1.5,
+   "often": "every 10 min",
+   "what": "A thing that sounds is burnt or played once more: one soft trembling tone, sad.",
+   "zh": "会响的东西"
+  },
+  {
+   "name": "nod",
+   "seconds": 0.6,
+   "often": "every minute",
+   "what": "The visitor is content and bows.",
+   "zh": "点头走了"
+  },
+  {
+   "name": "took",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "The visitor takes something away: a breath is drawn in.",
+   "zh": "带走一样"
+  },
+  {
+   "name": "gust",
+   "seconds": 1.2,
+   "often": "every 10 min",
+   "what": "A window flies open, wind comes in.",
+   "zh": "窗开了"
+  },
+  {
+   "name": "say",
+   "seconds": 0.5,
+   "often": "every minute",
+   "what": "The visitor speaks: a low soft murmur without words.",
+   "zh": "说话声"
+  },
+  {
+   "name": "shiver",
+   "seconds": 0.9,
+   "often": "every 10 min",
+   "what": "The small brother is afraid: teeth, a small breath.",
+   "zh": "弟弟怕了"
+  },
+  {
+   "name": "calm",
+   "seconds": 1,
+   "often": "every 10 min",
+   "what": "He is calm again, somebody hums.",
+   "zh": "安静下来"
+  },
+  {
+   "name": "dark",
+   "seconds": 1.2,
+   "often": "every minute",
+   "what": "A room falls dark: the sound leaves it.",
+   "zh": "房间暗了"
+  },
+  {
+   "name": "light",
+   "seconds": 0.8,
+   "often": "every minute",
+   "what": "A room becomes light again.",
+   "zh": "房间亮了"
+  },
+  {
+   "name": "out",
+   "seconds": 1.6,
+   "often": "every 10 min",
+   "what": "The fire goes out: a last hiss.",
+   "zh": "火灭了"
+  },
+  {
+   "name": "snow",
+   "seconds": 0.4,
+   "often": "every 5 min",
+   "what": "A hand clears snow from the step.",
+   "zh": "扫雪"
+  },
+  {
+   "name": "chop",
+   "seconds": 0.5,
+   "often": "every 5 min",
+   "what": "One stroke of an axe outside.",
+   "zh": "砍柴"
+  },
+  {
+   "name": "page",
+   "seconds": 0.6,
+   "often": "every 5 min",
+   "what": "A page is turned.",
+   "zh": "翻页"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "every 5 s",
+   "what": "A finger on wood.",
+   "zh": "点一下"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.3,
+   "often": "every minute",
+   "what": "That does not work: two dull taps.",
+   "zh": "不行"
+  }
+ ]
+}

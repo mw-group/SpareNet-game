@@ -1,0 +1,1483 @@
+{
+ "style": "Scraperboard: black coated card, the picture is scratched out with a knife in thin cream lines #f0e6d2 and hatching, a little snow blue #9fb4c4, fire in orange #ff9b3d and red #e2572b as the only warm colour. Shadows stay black. Simple round heads, few lines. Quiet and eerie, never ugly. No blood. No writing, no letters or digits.",
+ "items": [
+  {
+   "name": "t_chair1",
+   "file": "assets/art/t_chair1.png",
+   "size": [
+    104,
+    155
+   ],
+   "prompt": "A wooden chair with a worn seat edge."
+  },
+  {
+   "name": "t_chair2",
+   "file": "assets/art/t_chair2.png",
+   "size": [
+    104,
+    155
+   ],
+   "prompt": "The same kind of chair, a small towel over the back.",
+   "ref": "t_chair1",
+   "refUse": "same"
+  },
+  {
+   "name": "t_chair3",
+   "file": "assets/art/t_chair3.png",
+   "size": [
+    104,
+    155
+   ],
+   "prompt": "The same kind of chair, a scratch mark on the back.",
+   "ref": "t_chair1",
+   "refUse": "same"
+  },
+  {
+   "name": "t_chair4",
+   "file": "assets/art/t_chair4.png",
+   "size": [
+    104,
+    155
+   ],
+   "prompt": "The same kind of chair with a flat cushion.",
+   "ref": "t_chair1",
+   "refUse": "same"
+  },
+  {
+   "name": "t_stool",
+   "file": "assets/art/t_stool.png",
+   "size": [
+    97,
+    79
+   ],
+   "prompt": "A low four-legged stool."
+  },
+  {
+   "name": "t_rocker",
+   "file": "assets/art/t_rocker.png",
+   "size": [
+    151,
+    173
+   ],
+   "prompt": "A rocking chair, from the side."
+  },
+  {
+   "name": "t_bed",
+   "file": "assets/art/t_bed.png",
+   "size": [
+    245,
+    166
+   ],
+   "prompt": "A grown-up bed, from the side, with a blanket."
+  },
+  {
+   "name": "t_bunk",
+   "file": "assets/art/t_bunk.png",
+   "size": [
+    169,
+    126
+   ],
+   "prompt": "A small bed for a child, from the side."
+  },
+  {
+   "name": "t_cradle",
+   "file": "assets/art/t_cradle.png",
+   "size": [
+    151,
+    119
+   ],
+   "prompt": "A cradle on curved runners."
+  },
+  {
+   "name": "t_table",
+   "file": "assets/art/t_table.png",
+   "size": [
+    216,
+    133
+   ],
+   "prompt": "A kitchen table with a bowl on it."
+  },
+  {
+   "name": "t_tub",
+   "file": "assets/art/t_tub.png",
+   "size": [
+    151,
+    90
+   ],
+   "prompt": "A round wooden wash tub."
+  },
+  {
+   "name": "t_bucket",
+   "file": "assets/art/t_bucket.png",
+   "size": [
+    97,
+    108
+   ],
+   "prompt": "A wooden bucket with a handle."
+  },
+  {
+   "name": "t_wardrobe",
+   "file": "assets/art/t_wardrobe.png",
+   "size": [
+    173,
+    263
+   ],
+   "prompt": "A tall wardrobe with two doors."
+  },
+  {
+   "name": "t_pills",
+   "file": "assets/art/t_pills.png",
+   "size": [
+    97,
+    90
+   ],
+   "prompt": "A small medicine chest with three drawers."
+  },
+  {
+   "name": "t_shelf",
+   "file": "assets/art/t_shelf.png",
+   "size": [
+    137,
+    245
+   ],
+   "prompt": "A tall book shelf full of books."
+  },
+  {
+   "name": "t_chest",
+   "file": "assets/art/t_chest.png",
+   "size": [
+    169,
+    108
+   ],
+   "prompt": "A wooden chest with a lock."
+  },
+  {
+   "name": "t_cage",
+   "file": "assets/art/t_cage.png",
+   "size": [
+    104,
+    151
+   ],
+   "prompt": "An empty bird cage."
+  },
+  {
+   "name": "t_diary",
+   "file": "assets/art/t_diary.png",
+   "size": [
+    115,
+    83
+   ],
+   "prompt": "A row of note books."
+  },
+  {
+   "name": "t_album",
+   "file": "assets/art/t_album.png",
+   "size": [
+    108,
+    86
+   ],
+   "prompt": "A photo album."
+  },
+  {
+   "name": "t_letters",
+   "file": "assets/art/t_letters.png",
+   "size": [
+    108,
+    79
+   ],
+   "prompt": "A bundle of letters with a red string."
+  },
+  {
+   "name": "t_family",
+   "file": "assets/art/t_family.png",
+   "size": [
+    101,
+    97
+   ],
+   "prompt": "A family book with a tree on the cover."
+  },
+  {
+   "name": "t_recipes",
+   "file": "assets/art/t_recipes.png",
+   "size": [
+    94,
+    94
+   ],
+   "prompt": "A recipe book with a spoon on the cover."
+  },
+  {
+   "name": "t_frame",
+   "file": "assets/art/t_frame.png",
+   "size": [
+    119,
+    101
+   ],
+   "prompt": "A framed picture of the sea."
+  },
+  {
+   "name": "t_shrine",
+   "file": "assets/art/t_shrine.png",
+   "size": [
+    112,
+    119
+   ],
+   "prompt": "A small house shrine with a round-headed figure."
+  },
+  {
+   "name": "t_violin",
+   "file": "assets/art/t_violin.png",
+   "size": [
+    94,
+    137
+   ],
+   "prompt": "A violin with its bow."
+  },
+  {
+   "name": "t_clock",
+   "file": "assets/art/t_clock.png",
+   "size": [
+    104,
+    263
+   ],
+   "prompt": "A tall standing clock with an orange pendulum."
+  },
+  {
+   "name": "t_abacus",
+   "file": "assets/art/t_abacus.png",
+   "size": [
+    115,
+    86
+   ],
+   "prompt": "An abacus with orange beads."
+  },
+  {
+   "name": "t_puppet",
+   "file": "assets/art/t_puppet.png",
+   "size": [
+    90,
+    133
+   ],
+   "prompt": "A string puppet in a red dress."
+  },
+  {
+   "name": "t_kite",
+   "file": "assets/art/t_kite.png",
+   "size": [
+    133,
+    140
+   ],
+   "prompt": "A diamond-shaped kite with a red tail."
+  },
+  {
+   "name": "t_loom",
+   "file": "assets/art/t_loom.png",
+   "size": [
+    220,
+    234
+   ],
+   "prompt": "A standing loom with cloth."
+  },
+  {
+   "name": "t_sled",
+   "file": "assets/art/t_sled.png",
+   "size": [
+    209,
+    86
+   ],
+   "prompt": "A low wooden sled."
+  },
+  {
+   "name": "t_rod",
+   "file": "assets/art/t_rod.png",
+   "size": [
+    166,
+    126
+   ],
+   "prompt": "A fishing rod with a reel."
+  },
+  {
+   "name": "t_skates",
+   "file": "assets/art/t_skates.png",
+   "size": [
+    108,
+    86
+   ],
+   "prompt": "A pair of ice skates."
+  },
+  {
+   "name": "t_ladder",
+   "file": "assets/art/t_ladder.png",
+   "size": [
+    86,
+    281
+   ],
+   "prompt": "A wooden ladder."
+  },
+  {
+   "name": "t_cane",
+   "file": "assets/art/t_cane.png",
+   "size": [
+    61,
+    194
+   ],
+   "prompt": "A walking cane."
+  },
+  {
+   "name": "t_pantry",
+   "file": "assets/art/t_pantry.png",
+   "size": [
+    86,
+    248
+   ],
+   "prompt": "A narrow pantry door."
+  },
+  {
+   "name": "t_hatch",
+   "file": "assets/art/t_hatch.png",
+   "size": [
+    155,
+    108
+   ],
+   "prompt": "A roof hatch lying flat."
+  },
+  {
+   "name": "t_rail",
+   "file": "assets/art/t_rail.png",
+   "size": [
+    101,
+    223
+   ],
+   "prompt": "A stair rail."
+  },
+  {
+   "name": "t_shutter",
+   "file": "assets/art/t_shutter.png",
+   "size": [
+    119,
+    112
+   ],
+   "prompt": "A pair of window shutters."
+  },
+  {
+   "name": "t_floor",
+   "file": "assets/art/t_floor.png",
+   "size": [
+    227,
+    61
+   ],
+   "prompt": "A few loose floor boards."
+  },
+  {
+   "name": "t_plank",
+   "file": "assets/art/t_plank.png",
+   "size": [
+    144,
+    48
+   ],
+   "prompt": "One torn-out floor board."
+  },
+  {
+   "name": "t_wood",
+   "file": "assets/art/t_wood.png",
+   "size": [
+    144,
+    112
+   ],
+   "prompt": "A pile of split logs."
+  },
+  {
+   "name": "house",
+   "file": "assets/art/house.png",
+   "size": [
+    1400,
+    868
+   ],
+   "prompt": "A wooden house cut open from the side: kitchen and living room below, two bed rooms above, an attic under the roof, all rooms empty, windows, stove pipe, snow on the roof. Outside is transparent.",
+   "transparent": true
+  },
+  {
+   "name": "stairs",
+   "file": "assets/art/stairs.png",
+   "size": [
+    160,
+    310
+   ],
+   "prompt": "A steep wooden stair from the side."
+  },
+  {
+   "name": "rim",
+   "file": "assets/art/rim.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "Four corner marks that frame a chosen thing."
+  },
+  {
+   "name": "stove",
+   "file": "assets/art/stove.png",
+   "size": [
+    166,
+    179
+   ],
+   "prompt": "An iron stove on four feet with an open fire door, inside empty."
+  },
+  {
+   "name": "stove_cover",
+   "file": "assets/art/stove_cover.png",
+   "size": [
+    166,
+    179
+   ],
+   "prompt": "Only the closed fire door of that stove, with a few holes that glow.",
+   "ref": "stove",
+   "refUse": "same"
+  },
+  {
+   "name": "flame",
+   "file": "assets/art/flame.png",
+   "size": [
+    54,
+    74
+   ],
+   "prompt": "One flame."
+  },
+  {
+   "name": "fire0_0",
+   "file": "assets/art/fire0_0.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, only embers, moment 1 of 3."
+  },
+  {
+   "name": "fire0_1",
+   "file": "assets/art/fire0_1.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, only embers, moment 2 of 3.",
+   "ref": "fire0_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire0_2",
+   "file": "assets/art/fire0_2.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, only embers, moment 3 of 3.",
+   "ref": "fire0_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire1_0",
+   "file": "assets/art/fire1_0.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, low, moment 1 of 3.",
+   "ref": "fire0_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "fire1_1",
+   "file": "assets/art/fire1_1.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, low, moment 2 of 3.",
+   "ref": "fire1_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire1_2",
+   "file": "assets/art/fire1_2.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, low, moment 3 of 3.",
+   "ref": "fire1_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire2_0",
+   "file": "assets/art/fire2_0.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, good, moment 1 of 3.",
+   "ref": "fire0_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "fire2_1",
+   "file": "assets/art/fire2_1.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, good, moment 2 of 3.",
+   "ref": "fire2_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire2_2",
+   "file": "assets/art/fire2_2.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, good, moment 3 of 3.",
+   "ref": "fire2_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire3_0",
+   "file": "assets/art/fire3_0.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, high, moment 1 of 3.",
+   "ref": "fire0_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "fire3_1",
+   "file": "assets/art/fire3_1.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, high, moment 2 of 3.",
+   "ref": "fire3_0",
+   "refUse": "same"
+  },
+  {
+   "name": "fire3_2",
+   "file": "assets/art/fire3_2.png",
+   "size": [
+    83,
+    67
+   ],
+   "prompt": "The fire seen through the stove door, high, moment 3 of 3.",
+   "ref": "fire3_0",
+   "refUse": "same"
+  },
+  {
+   "name": "glow",
+   "file": "assets/art/glow.png",
+   "size": [
+    300,
+    300
+   ],
+   "prompt": "A round soft warm light, orange in the middle, fades to nothing."
+  },
+  {
+   "name": "murk_0",
+   "file": "assets/art/murk_0.png",
+   "size": [
+    480,
+    190
+   ],
+   "prompt": "A cloud of darkness made of thick black strokes, ragged rim, nothing in it."
+  },
+  {
+   "name": "murk_1",
+   "file": "assets/art/murk_1.png",
+   "size": [
+    480,
+    190
+   ],
+   "prompt": "A cloud of darkness made of thick black strokes, ragged rim, nothing in it.",
+   "ref": "murk_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "eyes",
+   "file": "assets/art/eyes.png",
+   "size": [
+    96,
+    32
+   ],
+   "prompt": "Two small pale points in the dark."
+  },
+  {
+   "name": "gone_attic",
+   "file": "assets/art/gone_attic.png",
+   "size": [
+    1466,
+    320
+   ],
+   "prompt": "The same boards in the shape of an attic under a roof.",
+   "ref": "gone",
+   "refUse": "same"
+  },
+  {
+   "name": "gone",
+   "file": "assets/art/gone.png",
+   "size": [
+    480,
+    190
+   ],
+   "prompt": "A dark room that was given up: boards nailed across."
+  },
+  {
+   "name": "door_open",
+   "file": "assets/art/door_open.png",
+   "size": [
+    96,
+    90
+   ],
+   "prompt": "A small sign: a door that stands open."
+  },
+  {
+   "name": "door_shut",
+   "file": "assets/art/door_shut.png",
+   "size": [
+    96,
+    90
+   ],
+   "prompt": "A small sign: a closed door.",
+   "ref": "door_open",
+   "refUse": "same"
+  },
+  {
+   "name": "sky_night",
+   "file": "assets/art/sky_night.png",
+   "size": [
+    1360,
+    656
+   ],
+   "prompt": "A snowy hill at night with fir trees and mountains, calm sky.",
+   "transparent": false
+  },
+  {
+   "name": "sky_storm",
+   "file": "assets/art/sky_storm.png",
+   "size": [
+    1360,
+    656
+   ],
+   "prompt": "The same hill in a storm, snow blown sideways.",
+   "ref": "sky_night",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "sky_day",
+   "file": "assets/art/sky_day.png",
+   "size": [
+    1360,
+    656
+   ],
+   "prompt": "The same hill in pale morning light.",
+   "ref": "sky_night",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "flake",
+   "file": "assets/art/flake.png",
+   "size": [
+    19,
+    19
+   ],
+   "prompt": "One small snow flake."
+  },
+  {
+   "name": "girl_0",
+   "file": "assets/art/girl_0.png",
+   "size": [
+    112,
+    204
+   ],
+   "prompt": "Whole small figure, stands: a girl of twelve, dark hair in a side tail, orange scarf, dark dress."
+  },
+  {
+   "name": "girl_1",
+   "file": "assets/art/girl_1.png",
+   "size": [
+    112,
+    204
+   ],
+   "prompt": "Whole small figure, walks: a girl of twelve, dark hair in a side tail, orange scarf, dark dress.",
+   "ref": "girl_0",
+   "refUse": "same"
+  },
+  {
+   "name": "girl_2",
+   "file": "assets/art/girl_2.png",
+   "size": [
+    112,
+    204
+   ],
+   "prompt": "Whole small figure, both arms up, carries something: a girl of twelve, dark hair in a side tail, orange scarf, dark dress.",
+   "ref": "girl_0",
+   "refUse": "same"
+  },
+  {
+   "name": "boy_0",
+   "file": "assets/art/boy_0.png",
+   "size": [
+    108,
+    140
+   ],
+   "prompt": "Whole small figure, sits in a blanket: a boy of five, short dark hair with a tuft, ear muffs, rosy cheeks."
+  },
+  {
+   "name": "boy_1",
+   "file": "assets/art/boy_1.png",
+   "size": [
+    108,
+    140
+   ],
+   "prompt": "Whole small figure, sits and shivers: a boy of five, short dark hair with a tuft, ear muffs, rosy cheeks.",
+   "ref": "boy_0",
+   "refUse": "same"
+  },
+  {
+   "name": "gran_0",
+   "file": "assets/art/gran_0.png",
+   "size": [
+    120,
+    164
+   ],
+   "prompt": "Whole small figure, sits in a blanket: a grandmother, white hair in a bun, round glasses, orange collar."
+  },
+  {
+   "name": "girl_p0",
+   "file": "assets/art/girl_p0.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, calm: a girl of twelve, dark hair in a side tail, orange scarf, dark dress.",
+   "ref": "girl_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "girl_p1",
+   "file": "assets/art/girl_p1.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, happy, eyes closed: a girl of twelve, dark hair in a side tail, orange scarf, dark dress.",
+   "ref": "girl_p0",
+   "refUse": "same"
+  },
+  {
+   "name": "girl_p2",
+   "file": "assets/art/girl_p2.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, worried: a girl of twelve, dark hair in a side tail, orange scarf, dark dress.",
+   "ref": "girl_p0",
+   "refUse": "same"
+  },
+  {
+   "name": "boy_p0",
+   "file": "assets/art/boy_p0.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, calm: a boy of five, short dark hair with a tuft, ear muffs, rosy cheeks.",
+   "ref": "boy_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "boy_p1",
+   "file": "assets/art/boy_p1.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, happy, eyes closed: a boy of five, short dark hair with a tuft, ear muffs, rosy cheeks.",
+   "ref": "boy_p0",
+   "refUse": "same"
+  },
+  {
+   "name": "boy_p2",
+   "file": "assets/art/boy_p2.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, worried: a boy of five, short dark hair with a tuft, ear muffs, rosy cheeks.",
+   "ref": "boy_p0",
+   "refUse": "same"
+  },
+  {
+   "name": "gran_p0",
+   "file": "assets/art/gran_p0.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, calm: a grandmother, white hair in a bun, round glasses, orange collar.",
+   "ref": "gran_0",
+   "refUse": "cast"
+  },
+  {
+   "name": "gran_p1",
+   "file": "assets/art/gran_p1.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, happy, eyes closed: a grandmother, white hair in a bun, round glasses, orange collar.",
+   "ref": "gran_p0",
+   "refUse": "same"
+  },
+  {
+   "name": "gran_p2",
+   "file": "assets/art/gran_p2.png",
+   "size": [
+    420,
+    420
+   ],
+   "prompt": "Half figure from the front, worried: a grandmother, white hair in a bun, round glasses, orange collar.",
+   "ref": "gran_p0",
+   "refUse": "same"
+  },
+  {
+   "name": "who_seat",
+   "file": "assets/art/who_seat.png",
+   "size": [
+    300,
+    405
+   ],
+   "prompt": "A strange polite visitor in the night: a round quiet figure with a bald round head, hands folded, no feet that step. Black with thin pale lines, not ugly, no teeth."
+  },
+  {
+   "name": "who_letter",
+   "file": "assets/art/who_letter.png",
+   "size": [
+    300,
+    405
+   ],
+   "prompt": "A strange polite visitor in the night: a postman with a wide hat, a bag and one letter, stands on one leg like a stamp. Black with thin pale lines, not ugly, no teeth."
+  },
+  {
+   "name": "who_ear",
+   "file": "assets/art/who_ear.png",
+   "size": [
+    300,
+    405
+   ],
+   "prompt": "A strange polite visitor in the night: a round figure with one very large ear, head bent to listen. Black with thin pale lines, not ugly, no teeth."
+  },
+  {
+   "name": "who_count",
+   "file": "assets/art/who_count.png",
+   "size": [
+    300,
+    405
+   ],
+   "prompt": "A strange polite visitor in the night: a tall flat figure whose face is a domino with five dots. Black with thin pale lines, not ugly, no teeth."
+  },
+  {
+   "name": "who_person",
+   "file": "assets/art/who_person.png",
+   "size": [
+    300,
+    405
+   ],
+   "prompt": "A strange polite visitor in the night: a tall slim figure with a pointed hood and no face, only an outline. Black with thin pale lines, not ugly, no teeth."
+  },
+  {
+   "name": "print_seat",
+   "file": "assets/art/print_seat.png",
+   "size": [
+    532,
+    280
+   ],
+   "prompt": "Prints in fresh snow: two round dents that never step."
+  },
+  {
+   "name": "print_letter",
+   "file": "assets/art/print_letter.png",
+   "size": [
+    532,
+    280
+   ],
+   "prompt": "Prints in fresh snow: a line of single holes."
+  },
+  {
+   "name": "print_ear",
+   "file": "assets/art/print_ear.png",
+   "size": [
+    532,
+    280
+   ],
+   "prompt": "Prints in fresh snow: prints that stop again and again and turn."
+  },
+  {
+   "name": "print_count",
+   "file": "assets/art/print_count.png",
+   "size": [
+    532,
+    280
+   ],
+   "prompt": "Prints in fresh snow: prints in neat groups of five."
+  },
+  {
+   "name": "print_person",
+   "file": "assets/art/print_person.png",
+   "size": [
+    532,
+    280
+   ],
+   "prompt": "Prints in fresh snow: almost normal bare foot prints, all of the left foot."
+  },
+  {
+   "name": "print_small",
+   "file": "assets/art/print_small.png",
+   "size": [
+    64,
+    54
+   ],
+   "prompt": "A tiny foot print sign."
+  },
+  {
+   "name": "kid_seat",
+   "file": "assets/art/kid_seat.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper, a cheerful stick figure: a round quiet figure with a bald round head, hands folded, no feet that step.",
+   "ref": "who_seat",
+   "refUse": "cast"
+  },
+  {
+   "name": "kid_letter",
+   "file": "assets/art/kid_letter.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper, a cheerful stick figure: a postman with a wide hat, a bag and one letter, stands on one leg like a stamp.",
+   "ref": "who_letter",
+   "refUse": "cast"
+  },
+  {
+   "name": "kid_ear",
+   "file": "assets/art/kid_ear.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper, a cheerful stick figure: a round figure with one very large ear, head bent to listen.",
+   "ref": "who_ear",
+   "refUse": "cast"
+  },
+  {
+   "name": "kid_count",
+   "file": "assets/art/kid_count.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper, a cheerful stick figure: a tall flat figure whose face is a domino with five dots.",
+   "ref": "who_count",
+   "refUse": "cast"
+  },
+  {
+   "name": "kid_person",
+   "file": "assets/art/kid_person.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper, a cheerful stick figure: a tall slim figure with a pointed hood and no face, only an outline.",
+   "ref": "who_person",
+   "refUse": "cast"
+  },
+  {
+   "name": "vow_words",
+   "file": "assets/art/vow_words.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper: an open book.",
+   "ref": "kid_seat",
+   "refUse": "cast"
+  },
+  {
+   "name": "vow_truth",
+   "file": "assets/art/vow_truth.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper: a smiling mouth.",
+   "ref": "kid_seat",
+   "refUse": "cast"
+  },
+  {
+   "name": "vow_planks",
+   "file": "assets/art/vow_planks.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper: four boards.",
+   "ref": "kid_seat",
+   "refUse": "cast"
+  },
+  {
+   "name": "vow_tracks",
+   "file": "assets/art/vow_tracks.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper: foot prints that are crossed out.",
+   "ref": "kid_seat",
+   "refUse": "cast"
+  },
+  {
+   "name": "vow_ten",
+   "file": "assets/art/vow_ten.png",
+   "size": [
+    272,
+    304
+   ],
+   "prompt": "A small child's crayon drawing on cream paper: ten short strokes.",
+   "ref": "kid_seat",
+   "refUse": "cast"
+  },
+  {
+   "name": "job_chop",
+   "file": "assets/art/job_chop.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: an axe."
+  },
+  {
+   "name": "job_tracks",
+   "file": "assets/art/job_tracks.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: three foot prints."
+  },
+  {
+   "name": "job_seal1",
+   "file": "assets/art/job_seal1.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a window with a board nailed over the top."
+  },
+  {
+   "name": "job_flue",
+   "file": "assets/art/job_flue.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a stove pipe with smoke."
+  },
+  {
+   "name": "job_seal2",
+   "file": "assets/art/job_seal2.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a window sealed all round."
+  },
+  {
+   "name": "job_sledge",
+   "file": "assets/art/job_sledge.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a sledge with logs."
+  },
+  {
+   "name": "job_grind",
+   "file": "assets/art/job_grind.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a round grinding stone."
+  },
+  {
+   "name": "job_bench",
+   "file": "assets/art/job_bench.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a low warm bench built of bricks."
+  },
+  {
+   "name": "job_wall",
+   "file": "assets/art/job_wall.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a brick wall with a hole that is closed."
+  },
+  {
+   "name": "job_shadow",
+   "file": "assets/art/job_shadow.png",
+   "size": [
+    160,
+    138
+   ],
+   "prompt": "Small sign for a job by day: a small shadow of a boy."
+  },
+  {
+   "name": "btn",
+   "file": "assets/art/btn.png",
+   "size": [
+    480,
+    134
+   ],
+   "prompt": "A button like a thin hand-cut frame on black."
+  },
+  {
+   "name": "btn_on",
+   "file": "assets/art/btn_on.png",
+   "size": [
+    480,
+    134
+   ],
+   "prompt": "The same button as \"btn\", filled with orange scratches: it is chosen.",
+   "ref": "btn",
+   "refUse": "same"
+  },
+  {
+   "name": "row",
+   "file": "assets/art/row.png",
+   "size": [
+    960,
+    154
+   ],
+   "prompt": "A long flat row like a thin hand-cut frame."
+  },
+  {
+   "name": "row_on",
+   "file": "assets/art/row_on.png",
+   "size": [
+    960,
+    154
+   ],
+   "prompt": "The same button as \"row\", filled with orange scratches: it is chosen.",
+   "ref": "row",
+   "refUse": "same"
+  },
+  {
+   "name": "card",
+   "file": "assets/art/card.png",
+   "size": [
+    448,
+    240
+   ],
+   "prompt": "A card like a thin hand-cut frame."
+  },
+  {
+   "name": "card_on",
+   "file": "assets/art/card_on.png",
+   "size": [
+    448,
+    240
+   ],
+   "prompt": "The same button as \"card\", filled with orange scratches: it is chosen.",
+   "ref": "card",
+   "refUse": "same"
+  },
+  {
+   "name": "cell",
+   "file": "assets/art/cell.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "A square place for one thing, thin frame."
+  },
+  {
+   "name": "cell_on",
+   "file": "assets/art/cell_on.png",
+   "size": [
+    208,
+    208
+   ],
+   "prompt": "The same button as \"cell\", filled with orange scratches: it is chosen.",
+   "ref": "cell",
+   "refUse": "same"
+  },
+  {
+   "name": "plate",
+   "file": "assets/art/plate.png",
+   "size": [
+    1440,
+    896
+   ],
+   "prompt": "A large black sheet with a thin cream frame, scratch marks in one corner.",
+   "transparent": true
+  },
+  {
+   "name": "strip",
+   "file": "assets/art/strip.png",
+   "size": [
+    1920,
+    112
+   ],
+   "prompt": "A long black band with thin lines above and below."
+  },
+  {
+   "name": "sun",
+   "file": "assets/art/sun.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A small sun: one hour of daylight."
+  },
+  {
+   "name": "sun_half",
+   "file": "assets/art/sun_half.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sun, half of it dark.",
+   "ref": "sun",
+   "refUse": "same"
+  },
+  {
+   "name": "sun_no",
+   "file": "assets/art/sun_no.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "The same sun, only its outline.",
+   "ref": "sun",
+   "refUse": "same"
+  },
+  {
+   "name": "moon",
+   "file": "assets/art/moon.png",
+   "size": [
+    96,
+    96
+   ],
+   "prompt": "A crescent moon."
+  },
+  {
+   "name": "dial",
+   "file": "assets/art/dial.png",
+   "size": [
+    320,
+    176
+   ],
+   "prompt": "The upper half of a clock face without digits."
+  },
+  {
+   "name": "hand",
+   "file": "assets/art/hand.png",
+   "size": [
+    144,
+    19
+   ],
+   "prompt": "One clock hand."
+  },
+  {
+   "name": "gauge",
+   "file": "assets/art/gauge.png",
+   "size": [
+    480,
+    64
+   ],
+   "prompt": "A long empty heat gauge with three marks."
+  },
+  {
+   "name": "mark",
+   "file": "assets/art/mark.png",
+   "size": [
+    38,
+    48
+   ],
+   "prompt": "A small orange pointer, tip down."
+  },
+  {
+   "name": "arrow",
+   "file": "assets/art/arrow.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "A round button with an arrow to the right."
+  },
+  {
+   "name": "arrow_l",
+   "file": "assets/art/arrow_l.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same button, arrow to the left.",
+   "ref": "arrow",
+   "refUse": "same"
+  },
+  {
+   "name": "pause",
+   "file": "assets/art/pause.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "A round button with two bars."
+  },
+  {
+   "name": "arrow_on",
+   "file": "assets/art/arrow_on.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same button as \"arrow\", filled with orange scratches: it is chosen.",
+   "ref": "arrow",
+   "refUse": "same"
+  },
+  {
+   "name": "arrow_l_on",
+   "file": "assets/art/arrow_l_on.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same button as \"arrow_l\", filled with orange scratches: it is chosen.",
+   "ref": "arrow_l",
+   "refUse": "same"
+  },
+  {
+   "name": "pause_on",
+   "file": "assets/art/pause_on.png",
+   "size": [
+    134,
+    134
+   ],
+   "prompt": "The same button as \"pause\", filled with orange scratches: it is chosen.",
+   "ref": "pause",
+   "refUse": "same"
+  },
+  {
+   "name": "finger",
+   "file": "assets/art/finger.png",
+   "size": [
+    134,
+    160
+   ],
+   "prompt": "A hand that points up with one finger."
+  },
+  {
+   "name": "halo",
+   "file": "assets/art/halo.png",
+   "size": [
+    160,
+    160
+   ],
+   "prompt": "A soft small orange light."
+  },
+  {
+   "name": "tick",
+   "file": "assets/art/tick.png",
+   "size": [
+    96,
+    80
+   ],
+   "prompt": "A tick mark."
+  },
+  {
+   "name": "wave",
+   "file": "assets/art/wave.png",
+   "size": [
+    80,
+    96
+   ],
+   "prompt": "Three thin sound lines."
+  },
+  {
+   "name": "gust",
+   "file": "assets/art/gust.png",
+   "size": [
+    192,
+    96
+   ],
+   "prompt": "A gust of wind with snow in it."
+  },
+  {
+   "name": "end_all",
+   "file": "assets/art/end_all.png",
+   "size": [
+    912,
+    396
+   ],
+   "prompt": "The house in spring snow: everybody by the stove, both parents came home, the room is full of things.",
+   "transparent": false
+  },
+  {
+   "name": "end_known",
+   "file": "assets/art/end_known.png",
+   "size": [
+    912,
+    396
+   ],
+   "prompt": "The same room, half of the things are gone.",
+   "ref": "end_all",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "end_people",
+   "file": "assets/art/end_people.png",
+   "size": [
+    912,
+    396
+   ],
+   "prompt": "The same room, empty but for the stove and the people.",
+   "ref": "end_all",
+   "refUse": "same",
+   "transparent": false
+  },
+  {
+   "name": "cover",
+   "file": "cover.png",
+   "size": [
+    1280,
+    720
+   ],
+   "prompt": "The house cut open at night: girl, small brother and grandmother by the glowing stove, dark rooms above with two pale eyes, a round figure stands outside in the snow.",
+   "ref": "girl_0",
+   "refUse": "cast",
+   "transparent": false
+  }
+ ]
+}
