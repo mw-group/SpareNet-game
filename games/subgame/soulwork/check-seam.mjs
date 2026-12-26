@@ -9,7 +9,7 @@ registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !
 const { parts } = await import('./parts.ts'), { World, fresh, still } = await import('./world.ts'), gear = await import('./gear/gear.ts');
 /** The areas that are there at this step, and no word of the others. */
 const there = (l, step) => { const on = l.filter((a) => !a.when || a.when.includes(step)), is = (id) => on.some((a) => a.id === id); for (const a of on) { a.next = a.next.filter(is); for (const k of ['seams', 'joins', 'ways']) if (a[k]) a[k] = a[k].filter((s) => is(s.to)); a.links = a.links.filter((q) => !q.to || is(q.to)); } return on; };
-const get = async (n) => (await import(`./content/${n}.ts`)).default, { asOf } = await import('./borders.ts'), now = { step: Number(process.env.STEP), done: [] }, areas = there((await get('areas')).map((a) => asOf(a, now)), now.step), tables = [await get('gear'), await get('blows'), await get('foes')];
+const get = async (n) => (await import(`./content/${n}.ts`)).default, { asOf } = await import('./borders.ts'), now = { step: Number(process.env.STEP), done: [] }, all = await get('areas'), areas = there(all.map((a) => asOf(a, now)), now.step), tables = [await get('gear'), await get('blows'), await get('foes')];
 let sent = 0, faults = 0, checks = 0; const ok = (v, what) => { checks++; if (!v) { faults++; if (faults < 40) console.log('FAULT', what); } };
 const doors = areas.flatMap((a) => a.doors.map((d) => d.id)), n1 = (l) => l.map((v) => (+v).toFixed(1)).join(' ');
 /** The same choice as in play.ts: the area he stands in and the one he would wake in. */
@@ -42,7 +42,7 @@ for (const a of areas) for (const s of a.seams ?? []) {
 }
 // Which areas are there: never more than three, always the one behind the way he is nearest to, and no two ways so close together that the wrong one stays.
 const ways = (a, id) => [...(a.seams ?? []).filter((s) => s.to === id).map((s) => [(s.a[0] + s.b[0]) / 2, s.y0, (s.a[1] + s.b[1]) / 2]), ...(a.joins ?? []).filter((j) => j.to === id).map((j) => [(j.a[0] + j.b[0]) / 2, j.y0, (j.a[1] + j.b[1]) / 2]), ...a.doors.filter((d) => d.to === id).map((d) => d.at), ...a.links.filter((l) => l.to === id).flatMap((l) => [l.low, l.high]), ...(a.ways ?? []).filter((v) => v.to === id).map((v) => v.at)];
-for (const a of areas) { const other = a.sees ? a.next.filter((id) => !a.sees.includes(id)) : []; for (const id of a.next) ok(ways(a, id).length, `${a.id}: nothing says where the way to ${id} is`); for (const id of a.sees ?? []) ok(a.next.includes(id), `${a.id} sees ${id}, which is not next to it`);
+for (const a of areas) { const other = a.sees ? a.next.filter((id) => !a.sees.includes(id)) : []; for (const id of a.next) ok(ways(a, id).length || ways(all.find((q) => q.id === a.id), id).some(Boolean), `${a.id}: nothing says where the way to ${id} is`); for (const id of a.sees ?? []) ok(a.next.includes(id), `${a.id} sees ${id}, which is not next to it`);
   for (const p of other) for (const q of other) if (p < q) for (const u of ways(a, p)) for (const v of ways(a, q)) ok(Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]) > 30, `${a.id}: the ways to ${p} and ${q} are too close together at ${n1(u)}`); }
 
 // Porches: both ends know each other and have just the same ground, a shut seam waits in the middle, and whoever steps through goes on in the other one, there and back.

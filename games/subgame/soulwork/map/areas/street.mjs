@@ -153,7 +153,7 @@ road(26, 44, 36, 54, 44); wall(26, 44, 26, 54, 44, 5, HOUSE); wall(26, 44, 36, 4
 slope(36, 50, 78, 54, 11.2, 44, 'w', 'slide', { thick: 0.8 });
 const N = 6; for (let i = 0; i < N; i++) { const a = 36 + 42 * i / N, b = 36 + 42 * (i + 1) / N, y = 44 - 32.8 * (i + 1) / N; for (const z of [49.8, 54.2]) wall(a, z, b === 78 ? 77.4 : b, z, y - 0.6, 9.2, { ...ROCK, t: 0.4 }); }
 slope(36, 49.4, 77.4, 54.6, 14.9, 47.2, 'w', 'roof');
-t.data.ways = [{ to: 'chain', at: [40, 56, 3.4], when: [2, 3] }]; // The rope comes down from the broken link: it is written down there.
+t.data.ways = [{ to: 'chain', at: [40, 92, 3.4], when: [2, 3] }]; // The rope comes down from the broken link: it is written down there. Said high up on it, so that at the third step the berth beside its foot is the nearer one.
 t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100, near: 18 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }, { to: 'high', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, when: [2, 3] }, ...(BEAM ? [{ to: 'beam', a: [23.2, 34.6], b: [26, 34.6], y0: 112, y1: 115.3, when: [3] }] : [])];
 
 // ───── Behind the lit windows. The last one speaks only once the great one in the low pan is down, and is the first on the way back into the street.
@@ -193,6 +193,6 @@ sight([-37.4, 75.6, -26], [-41, 95, -31], 'the patch of sky over the yard');
 // What the flask can become (docs/GUIDE.md, part eight): of either thing one in every area. An end of rope, and salt where somebody sat.
 t.item('flask-more', 'flask-more', 24.6, 104, 49); t.item('flask-better', 'flask-better', -37.5, 90.5, 41.4);
 
-t.data.joins = [{ id: 'street-berth', to: 'low', at: 'low-berth-3', ...line(...GATE), when: [3] }];
+t.data.joins = [{ id: 'street-berth', to: 'low', at: 'low-berth-3', ...line(...GATE), when: [3] }]; t.data.seams.push({ to: 'low', ...line(...GATE), y1: line(...GATE).y0 + 3.4, when: [3] });
 t.soffits();
 export default t.data;
