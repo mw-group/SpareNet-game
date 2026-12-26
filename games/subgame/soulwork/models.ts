@@ -6,7 +6,7 @@ import { PICTURES } from './far';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
-  hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb',
+  hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb',
   ...Object.fromEntries('buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */

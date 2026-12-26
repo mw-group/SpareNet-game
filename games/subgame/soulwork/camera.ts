@@ -30,14 +30,19 @@ export class Eye {
   private bend = 0; private steep = 0; private wayO = 0; private wayP = 0; private tight = 0; private stay = 0;
   /** With his back to a wall the eye would sit in his neck, and what the foe lifts its hand for would be out of the picture. Then it goes round to the side with the most room. */
   private round(dt: number, h: Body, ground: Ground, foe: Body | null): void {
-    const head = { x: h.x, y: h.y + HEAD, z: h.z }, room = (o: number, p: number): number => { const a = (this.yaw + o) / DEG, q = p / DEG, c = Math.cos(q) * ROUND; return ground.ray(head, { x: head.x - Math.sin(a) * c, y: head.y + Math.sin(q) * ROUND, z: head.z - Math.cos(a) * c }, 0.2) * ROUND; };
+    const head = { x: h.x, y: h.y + HEAD, z: h.z }, room = (o: number, p: number): number => {
+      const a = (this.yaw + o) / DEG, q = p / DEG, c = Math.cos(q) * ROUND, k = ground.ray(head, { x: head.x - Math.sin(a) * c, y: head.y + Math.sin(q) * ROUND, z: head.z - Math.cos(a) * c }, 0.2), eye = { x: head.x - Math.sin(a) * c * k, y: head.y + Math.sin(q) * ROUND * k, z: head.z - Math.cos(a) * c * k };
+      // From a doorway behind him the post would hide him: both his shoulders must be seen from there.
+      const seen = k * ROUND < 1 || [-0.28, 0.28].every((w) => ground.ray(eye, { x: h.x + Math.cos(a) * w, y: h.y + 1.1, z: h.z - Math.sin(a) * w }) >= 1);
+      return seen ? k * ROUND : 1;
+    };
     const plain = foe ? room(0, this.pitch) : ROUND; this.stay -= dt; this.tight = !foe ? 0 : plain < 2.1 ? 0.6 : plain > 2.8 ? this.tight - dt : this.tight;
     if (this.tight > 0) {
       const was = this.wayO || this.wayP; let best = -9, o = 0, p = 0;
-      for (const u of [0, 25, -25, 45, -45, 65, -65, 80, -80, 100, -100]) for (const v of [18, 34, 50, 87]) {
-        // Much room is good, a long way round and a steep look are not, and the way once taken is kept. In a corner only the way straight up is free.
+      for (const u of [0, 25, -25, 45, -45, 65, -65, 80, -80, 100, -100]) for (const v of [4, 18, 34, 50, 87]) {
+        // Much room is good, a long way round and a steep look are not, and the way once taken is kept. In a corner only the way straight up is free, under a low roof only a low one.
         const same = was && u === this.wayO && v === this.wayP, side = was && Math.sign(u) === Math.sign(this.wayO); if (this.stay > 0 && was && !side) continue;
-        const k = Math.min(room(u, v), 3.2) - Math.abs(u) / 70 - (v > 60 ? 1.5 : v / 90) + (same ? 0.35 : 0) + (side ? 0.4 : 0); if (k > best) { best = k; o = u; p = v; }
+        const k = Math.min(room(u, v), 3.2) - Math.abs(u) / 70 - (v > 60 ? 1.5 : v < 9 ? 0.3 : v / 90) + (same ? 0.35 : 0) + (side ? 0.4 : 0); if (k > best) { best = k; o = u; p = v; }
       }
       if (!was || Math.sign(o) !== Math.sign(this.wayO)) this.stay = 1.2; if (best > -9) { this.wayO = o; this.wayP = p; }
     } else this.wayO = this.wayP = 0;

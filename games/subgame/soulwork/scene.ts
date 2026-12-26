@@ -293,7 +293,8 @@ export class Scene {
     for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z), far = d > PLAIN + (q.far.visible ? -2 : 2); on(q.near, !far); on(q.far, far); }
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
-    for (const i of this.items) { on(i.it, !w.did(i.id)); }
+    // What the eye itself runs into is left out.
+    for (const i of this.items) on(i.it, !w.did(i.id) && Math.hypot(i.it.x - look.eye.x, i.it.y + 0.3 - look.eye.y, i.it.z - look.eye.z) > 0.8);
     this.folk(dt, look); this.seenOnce = !w.dead;
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);

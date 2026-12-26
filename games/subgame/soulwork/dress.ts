@@ -137,7 +137,8 @@ export function dress(a: Area, kit: Kit): Dressed {
     for (let i = 0; i < n; i++) for (let q = 0; q < m + (cap ? 1 : 0); q++) for (const f of ways) {
       const u = (i + 0.5) / n, name = q === m ? s.top : s.mid[(i + q) % s.mid.length], out = s.front ? (behind(f) ? 0.1 : fore) * (f ? -1 : 1) : 0;
       // Far down nobody sees more than the simple form.
-      put(behind(f) || m - q > 3 ? plain(s.mid[0] ?? name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4, q === m ? ck : k, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep)], s.front ? shadeOf(nx * (f ? -1 : 1), nz * (f ? -1 : 1), pale) : undefined);
+      // Pieces side by side reach a finger into each other, one a little thicker, or the sky would shine through as a thin line.
+      put(behind(f) || m - q > 3 ? plain(s.mid[0] ?? name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? shadeOf(nx * (f ? -1 : 1), nz * (f ? -1 : 1), pale) : undefined);
     }
     // Two faces back to back are open at their ends: a pier closes them there.
     const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn);
