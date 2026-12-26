@@ -576,5 +576,240 @@ const items: Record<string, Item> = {
       '「零彫り　一つ」が四十枚、綴じてある。\n二枚めからは、もう一行ある。「零削り　一つ」',
       '“刻零一个。”这样的账单钉了四十张。\n从第二张起，每张都多一行：“去零一个。”',
     ] },
+
+  // ═════════ The fourth area, Morning Scale Street: docs/STREET.md ═════════
+  'hand-scale': {
+    name: ['Collector\'s Hand Scale', '取り立ての手秤', '收秤的手秤'],
+    use: ['Light and weak. Every blow that lands takes a little of the foe\'s weight and puts it on you. Mind how heavy you grow.', '軽くて弱い。当てるたび、相手の重みを少し取り、自分に足す。重くなりすぎないように。', '又轻又弱。每打中一下，从对方身上拿一点重量，加到你身上。当心越来越沉。'],
+    text: [
+      'For going from door to door.\nThe marks end at the weight of a sleeping cat. No house on this street ever owned up to more.',
+      '戸口を回るための、小さな竿秤。\n目盛りは、眠った猫一匹ぶんまで。それより多いと言う家は、一軒もなかった。',
+      '挨家挨户收早秤用的。\n刻度只到一只睡着的猫那么重。没有一家承认过比这更多。',
+    ] },
+  'smoothing-iron': {
+    name: ['Lead Smoothing Iron', '鉛の火熨斗', '铅熨斗'],
+    use: ['Short and heavy. Hot for a while after you rest at a lamp: strike then. Once cold it is only a lump of lead.', '短くて重い。灯で休んだあと、しばらく熱い。熱いうちに打つこと。冷めれば、ただの鉛。', '又短又沉。在灯旁歇过，会烫一阵子，趁热打才疼。凉了就是一块铅。'],
+    text: [
+      'For pressing a hem flat, until nothing shows.\nA button has left its ring on the underside.',
+      '裾を平らに押さえる道具。中に何かあると、見えなくなるまで。\n底に、釦の跡がひとつ、丸く残っている。',
+      '用来熨衣摆，熨到看不出里面有东西。\n底面上，印着一颗扣子的圆痕。',
+    ] },
+  'lined-head': {
+    name: ['Lined Cap', '綿入れの帽子', '夹层帽'],
+    text: [
+      'Something crackles in the lining. Paper.\nSlips from the morning scale, folded very small.',
+      '裏地の中で、かさかさ鳴る。紙だ。\n朝の秤札が、小さく小さく畳んである。',
+      '夹层里沙沙响。是纸。\n每天早上的秤条，叠得很小很小。',
+    ] },
+  'lined-body': {
+    name: ['Lined Coat', '綿入れの上着', '夹衣'],
+    use: ['What is sewn into the hem stays with you: when you fall, a little of your weight is not dropped.', '裾に縫いこんだぶんは、身を離れない。倒れても、重みを少しだけ落とさずにすむ。', '缝在衣摆里的不会掉。倒下的时候，身上的重量留得住一点。'],
+    text: [
+      'Everyone on the street wears one, in summer too.\nThe hem has been unpicked and sewn up more often than the elbows.',
+      '通りの者は、夏でもこれを着る。\n肘よりも、裾のほうが、何度もほどいて縫いなおしてある。',
+      '这条街上人人一件，夏天也穿。\n衣摆拆了又缝的次数，比手肘还多。',
+    ] },
+  'lined-arms': {
+    name: ['Double Cuffs', '二重の袖口', '双层袖口'],
+    text: [
+      'The left cuff is heavier than the right.\nOne learns to swing that arm a little less.',
+      '左の袖口が、右より重い。\nそのうち、左の腕をあまり振らずに歩くようになる。',
+      '左边的袖口比右边沉。\n穿久了，走路时左手就摆得少一点。',
+    ] },
+  'lined-legs': {
+    name: ['Lined Trousers', '綿入れの袴', '夹裤'],
+    text: [
+      'The knees are patched three deep.\nOne has to kneel to get at what is under the floor.',
+      '膝に、つぎが三枚重ねてある。\n床下のものは、膝をつかないと取れない。',
+      '膝盖补了三层。\n地板底下的东西，要跪着才拿得到。',
+    ] },
+  'clothes-peg': {
+    name: ['Clothes Peg', '洗濯ばさみ', '晾衣夹'],
+    use: ['Keeps you on your feet at an edge: a blow will not send you over it.', '縁に立っていても、打たれて落ちることがなくなる。', '站在边沿上挨了打，也不会被打下去。'],
+    text: [
+      'Split once, and bound up with thread.\nIn pencil, very small: "Not too tight."',
+      '一度割れて、糸で巻いてある。\n鉛筆で、とても小さく。「きつすぎないように」',
+      '裂过一次，用线缠好了。\n上面有很小的铅笔字：“别夹太紧。”',
+    ] },
+  'slip-street': {
+    name: ['Yesterday\'s Slips', 'きのうの秤札', '昨日的秤条'],
+    text: [
+      'One for every morning, and the same number on every one.\nThe last reads: "No weighing today."',
+      '朝ごとに一枚。どれにも、同じ数が書いてある。\n最後の一枚。「本日は、量るに及ばず」',
+      '一天一张，张张都是同一个数。\n最后一张写着：“今天不用称了。”',
+    ] },
+  'hem-notes': {
+    name: ['How to Sew a Hem', '裾の縫い方', '衣摆的缝法'],
+    text: [
+      '"No more than an ounce or two at a time, or you will walk aslant."\n"If anybody asks, you feel the cold."',
+      '「一度に十匁まで。それより多いと、歩くとき傾く」\n「訊かれたら、寒がりだと言うこと」',
+      '“一次不要超过一两，不然走路会偏。”\n“有人问，就说怕冷。”',
+    ] },
+  neighbours: {
+    name: ['Paint Money', '戸の塗り代', '漆钱账'],
+    text: [
+      '"For the door of number nine. Every house gave. We are so glad for them."\nBelow, somebody has already worked out the next door.',
+      '「九番の戸の塗り代。どの家も出した。ほんとうに、おめでたい」\nその下に、隣の戸のぶんも、もう見積もってある。',
+      '“九号的门漆，家家都出了钱。真替他们高兴。”\n下面一行，隔壁那扇门的也已经算好了。',
+    ] },
+
+  // ═════════ The fifth area, the Cold Foundry: docs/FOUNDRY.md ═════════
+  ladle: {
+    name: ['Long Ladle', '長柄の柄杓', '长柄勺'],
+    use: ['Rather heavy. Heavy blow: pours out lead that slows whoever steps in it. One ladleful; fills again at a pool or a lamp.', 'やや重い。強攻撃で鉛をまき、踏んだ者を鈍らせる。一杯きりで、池か灯でまた満ちる。', '有点重。重击泼出一勺冷铅，谁踩谁慢。只有一勺，在池边或灯旁再满。'],
+    text: [
+      'Tilt it as you like, the lead inside lies level.\nA hand has left its shape in the handle.',
+      'どう傾けても、中の鉛は水平のまま。\n柄に、握った手の形が残っている。',
+      '怎么歪，勺里的铅面都是平的。\n柄上留着一只手握出来的形状。',
+    ] },
+  'casting-spike': {
+    name: ['Sprue Spike', '湯口の釘', '浇口钉'],
+    use: ['Thrown. Each costs a little of the weight you carry, and makes the foe heavier and slower. Fetch them once it is down.', '投げて使う。一本ごとに抱えた重みを少し使い、相手を重く、遅くする。倒せば拾える。', '投出去用。每支花掉身上一点重量，钉中的怪变沉变慢。打倒以后捡得回来。'],
+    text: [
+      'What stays in the channel when a mould is full. One breaks it off and throws it back in the pool.\nSomebody ground this one to a point, and took a long time over it.',
+      '鋳型が満ちたあと、注ぎ口に残る切れ端。折って、池に戻す決まりだ。\nこの一本は、誰かが尖らせてある。ずいぶん時間をかけて。',
+      '铅灌满以后留在浇口里的一截，掰下来要扔回池子。\n这一支有人磨尖了。看得出，磨了很久。',
+    ] },
+  'half-mold': {
+    name: ['Half a Mould', '片側の鋳型', '半只模子'],
+    use: ['Takes the print of each blow it stops. The same blow from the same kind of foe is far easier to stop again.', '防いだ一撃の形が残る。同じ敵の同じ技なら、二度目からは、ほとんど疲れずに防げる。', '挡过的招会印在里面。同一种怪的同一招，第二次起挡得几乎不费力。'],
+    text: [
+      'For casting blocks. The other half is missing.\nThe inside is not quite square. Somebody has rounded one corner with a thumb.',
+      '四角い鉛を鋳る型。もう片側はない。\n内側は、あまり四角くない。角がひとつ、親指でまるめてある。',
+      '铸方铅用的，另一半不见了。\n里面不算太方。有一个角，被人拿拇指抹圆了。',
+    ] },
+  'caster-head': {
+    name: ['Caster\'s Hood', '鋳方の頭巾', '铸工的兜帽'],
+    text: [
+      'Oilcloth, with a slit for the eyes.\nThrough it one sees the mould. One does not see the shelves.',
+      '油をひいた布。目のところに、細い隙間がある。\nそこから、鋳型は見える。棚は見えない。',
+      '油布做的，眼睛那里留一道缝。\n从缝里看得见模子，看不见架子。',
+    ] },
+  'caster-body': {
+    name: ['Caster\'s Apron', '鋳方の前掛け', '铸工的围裙'],
+    use: ['Cold lead will not cling to you.', '冷たい鉛が、身につかない。', '冷铅沾不到身上。'],
+    text: [
+      'Oiled so often that it stands up by itself.\nThere is a pocket on the inside, as large as the spout of a jug.',
+      '何度も油をひいて、ひとりで立つほど固い。\n裏に、隠しがひとつ。水差しの口が、ちょうど入る大きさだ。',
+      '上过太多次油，自己就能立住。\n里侧缝了一个口袋，正好放得下一只壶嘴。',
+    ] },
+  'caster-arms': {
+    name: ['Caster\'s Gloves', '鋳方の手袋', '铸工的手套'],
+    text: [
+      'They reach to the elbow.\nOnly the right thumb has worn through.',
+      '肘まである長い手袋。\n穴があいているのは、右の親指だけだ。',
+      '长到手肘。\n只有右手的拇指磨穿了。',
+    ] },
+  'caster-legs': {
+    name: ['Caster\'s Clogs', '鋳方の木靴', '铸工的木鞋'],
+    text: [
+      'Thick wooden soles, to stand clear of the lead.\nThe heels are worn round, from turning on one spot.',
+      '鉛に浸からないよう、底を厚くした木の靴。\n同じ場所でふり返ってばかりいて、かかとが丸い。',
+      '木底很厚，站在铅水里也不沾脚。\n总在同一个地方回头，鞋跟磨圆了。',
+    ] },
+  'gate-short': {
+    name: ['Intake Book, a Page', '受け入れ帳の一枚', '收料账的一页'],
+    text: [
+      '"From the Weighing Gate: short again." The same line, every day.\nThe last one reads: "Never mind. Leave him be."',
+      '「量り関より。また足りない」毎日、同じ一行。\n最後の行。「もういい。あの人には訊くな」',
+      '“验重口送来的，又少了。”天天都是这一句。\n最后一句：“算了，别问他了。”',
+    ] },
+  'square-order': {
+    name: ['Three Orders', '三通の指図', '三封来信'],
+    text: [
+      '"Square ones." "Still not square." "Very good."\nThe first two are full of pin holes. The third was never put up.',
+      '「四角いものを」「まだ四角くない」「たいへんよろしい」\nはじめの二通は、鋲の穴だらけだ。三通めは、一度も貼られていない。',
+      '“要方的。”“还是不方。”“甚好。”\n前两封上全是钉眼。第三封没有往墙上钉过。',
+    ] },
+  seventeen: {
+    name: ['Recasting Slip', '鋳直しの札', '重铸的单子'],
+    text: [
+      '"Jug. Cast again." Seventeen lines, each with its date. The spout is still a spout.\nUnder them, in another hand: "Keep it."',
+      '「水差し、鋳直し」日付をつけて、十七行。注ぎ口は、まだ注ぎ口のままだ。\nその下に、別の筆跡で。「とっておけ」',
+      '“水壶，重铸。”一共十七行，行行有日子。壶嘴还是壶嘴。\n底下是另一个人的字：“留着吧。”',
+    ] },
+
+  // ═════════ The sixth area, the Low Pan: docs/LOWPAN.md ═════════
+  'prop-post': {
+    name: ['House Prop', '家の支え柱', '撑屋柱'],
+    use: ['Very heavy. Heavy blow: stands it in the ground, a post that stops whatever charges. Go back and pull it out.', 'とても重い。強攻撃で地面に立て、突っこんでくる者を止める柱にする。抜きに戻ること。', '非常重。重击把它立在地上，挡得住冲过来的。要自己走回去拔。'],
+    text: [
+      'Notched at one end, where a beam used to rest.\nIn chalk: "Only until spring."',
+      '片端に、梁を受けていた切り込みがある。\n白墨で一行。「春まで」',
+      '一头有槽，从前架着一根梁。\n上面有粉笔字：“只撑到开春。”',
+    ] },
+  'paving-shield': {
+    name: ['Paving Slab', '敷石の盾', '铺路石'],
+    use: ['Heavy. Keep it raised and you crouch beneath it: no blow gets in from any side, but you cannot move.', '重い。構えつづけると下にうずくまる。どこから打たれても通さないが、動けない。', '很沉。一直举着就趴到底下，四面和头顶都打不进来，可是动不了。'],
+    text: [
+      'One side has been worn smooth by shoes.\nSo has the other.',
+      '片面は、靴に踏まれて、つるつるになっている。\nもう片面も、つるつるだ。',
+      '一面被鞋底磨得很光。\n另一面，也很光。',
+    ] },
+  'bearer-head': {
+    name: ['Carrying Ring', '頭当て', '头垫'],
+    text: [
+      'A ring of cloth, to set a load on.\nIt is pressed flat on one side only.',
+      '荷を載せるための、輪にした布。\n片側だけが、ぺしゃんこだ。',
+      '一圈布，顶东西用的。\n只有一边压扁了。',
+    ] },
+  'bearer-body': {
+    name: ['Quilted Shoulders', '肩当ての厚着', '垫肩厚衣'],
+    use: ['The more weight you carry, the less a blow hurts.', '重みを抱えているほど、打たれても痛くない。', '身上带得越重，挨打越不疼。'],
+    text: [
+      'A tag is pinned to the lining. "Your turn."\nThe pin has rusted fast.',
+      '裏地に、小さな札が留めてある。「次はあなた」\n留め針は、錆びて動かない。',
+      '里子上别着一块小牌：“轮到你了。”\n别针已经锈住了。',
+    ] },
+  'bearer-arms': {
+    name: ['Bearer\'s Mitts', '担ぎ手の手甲', '背负人的手套'],
+    text: [
+      'The palms are whole. The backs are worn through.\nThey must have lain under something for years.',
+      '手のひらは、傷んでいない。甲のほうが、すり切れている。\n長いあいだ、何かの下に敷かれていたらしい。',
+      '手心是好的，手背磨穿了。\n像是在什么东西下面垫了很多年。',
+    ] },
+  'bearer-legs': {
+    name: ['Bearer\'s Leggings', '担ぎ手の脚絆', '背负人的绑腿'],
+    text: [
+      'Bound tight from ankle to knee.\nThe knots are at the back, where somebody else had to tie them.',
+      '足首から膝まで、固く巻いてある。\n結び目は後ろ。誰かに結んでもらわないと、できない場所だ。',
+      '从脚踝缠到膝盖，缠得很紧。\n结打在后面，要别人帮忙才打得上。',
+    ] },
+  'carry-strap': {
+    name: ['Carrying Strap', '背負い紐', '背带'],
+    use: ['However hard you are pressed down, you can still walk and roll, though not far.', 'どれほど重みに潰されそうでも、歩けるし、転がれる。遠くへは行けない。', '压得再重，也还走得动，滚得动，只是滚不远。'],
+    text: [
+      'Broad across the shoulders, worn thin where the hands held it.\nThere is no buckle.',
+      '肩に当たるところは広く、手で握るところは、すり減って細い。\n留め金は、ない。',
+      '压在肩上的地方很宽，手抓的地方磨细了。\n没有扣子。',
+    ] },
+  turns: {
+    name: ['An Agreement', '取り決め', '两个人的约定'],
+    text: [
+      '"Each of us one stretch, as far as the lamp."\nTally marks on the back, by two hands. After the first row, by one.',
+      '「一人ひと区切りずつ。灯のところまで」\n裏に、二通りの筆で正の字。二列めからは、一通りだけ。',
+      '“一人一段，背到灯那里换。”\n背面的正字有两种笔迹。从第二行起，只剩一种。',
+    ] },
+  'fifth-street': {
+    name: ['Notice of Moving', '引っ越しのお知らせ', '搬家的告示'],
+    text: [
+      '"The Fifth Street opens tomorrow."\n"Residents of the Fourth are asked to leave by the window."',
+      '「五番通り、明日より通行できます」\n「四番通りの皆さまは、窓からお出ましください」',
+      '“第五条街，明日起通行。”\n“第四条街的各位，请从窗口出来。”',
+    ] },
+  'put-it-here': {
+    name: ['Chalked Board', '白墨の板', '粉笔写的木板'],
+    text: [
+      '"Leave it with me."\nThe letters have been gone over so often that they are grooves by now.',
+      '「ここに、置いていきな」\n何度もなぞられて、字が溝になっている。',
+      '“先放我这儿。”\n字描过很多遍，木头上都描出了沟。',
+    ] },
+  'shoe-tag': {
+    name: ['Claim Tag for Shoes', '靴の預かり札', '寄鞋的牌子'],
+    text: [
+      'A wooden tag with the same number on both sides. "Shoes. Twenty-six pairs."\nIt hangs on a thong of thick oxhide.',
+      '表にも裏にも同じ番号を彫った木の札。「靴、二十六足」\n厚い牛革の紐がついている。',
+      '一块木牌，正反两面同一个号码。“鞋，二十六双。”\n系牌子的，是一条厚牛皮。',
+    ] },
 };
 export default items;
