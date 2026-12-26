@@ -89,7 +89,7 @@ t.lift('basket', [-37.4, 74, -24], [-37.4, 96, -24], 0, { first: 'low' }); board
 
 // ───── 5. The craftsmen, on the south side: the grinder a few steps down, the empty shoemaker's.
 boards(-39, -44, -36, -40, 74, 0.8); road(-42, -50, -20, -44, 74); steps(-20, -50, -12, -44, 68, 74, 'w'); road(-12, -50, 20, -44, 68); low(-42, -50, -20, -50, 74); low(-42, -50, -42, -44, 74); rail(-20, -50, -12, -50, 74, 68, 'low'); low(-12, -50, 20, -50, 68); low(20, -50, 20, -44, 68);
-wall(-42, -44, -39, -44, 74, 5, HOUSE); wall(-39.4, -43.6, -39.4, -40.4, 74, 5, HOUSE); house(-36, -44, -28, -40, 74, 6, 'b'); steps(-26, -44, -23, -42, 72.5, 74, 's'); road(-26, -42, -23, -40.8, 72.5); house(-28, -44, -26, -40, 74, 6); house(-26, -40.8, -23, -40, 72.5, 7, 'd'); house(-23, -44, -12, -40, 74, 6, 'c', 7); house(-12, -44, -4, -40, 68, 7, 'e');
+wall(-42, -44, -39, -44, 74, 5, HOUSE); wall(-39.4, -43.6, -39.4, -40.4, 74, 5, HOUSE); house(-36, -44, -28, -40, 74, 6, 'b'); steps(-26, -44, -23, -42, 72.5, 74, 's'); road(-26, -42, -23, -38, 72.5); house(-28, -44, -26, -40, 74, 6); house(-26, -38, -23, -37.2, 72.5, 7, 'd'); wall(-26.4, -40, -26.4, -37.2, 71.7, 7.8, HOUSE); wall(-22.6, -40, -22.6, -37.2, 71.7, 7.8, HOUSE); house(-23, -44, -12, -40, 74, 6, 'c', 7); house(-12, -44, -4, -40, 68, 7, 'e');
 // The shoemaker's: open, dark, swept.
 boards(-4, -44, 4, -36, 68); wall(-4, -44, -4, -36, 68, 4, HOUSE); wall(4, -44, 4, -36, 68, 4, HOUSE); wall(-4, -36, 4, -36, 68, 4, HOUSE); wall(-4, -44, 4, -44, 68, 4, { ...HOUSE, gaps: [[2.6, 5.4, 2.8]] }); pad(-4.4, -44.4, 4.4, -35.6, 72, 'roof'); block(-3, -37.4, 3, -36.4, 68, 1.4, 'shelf'); sign('look-lasts', 0, 68, -38.2, 180); item('neighbours', 'neighbours', 3, 68, -42.8);
 shop('b', 4, -44, 15, -40, 68, 6, [[0, -1], 9, 10.8]); sign('look-rings', -8, 68, -47.4, 180); block(-9.6, -49, -6.4, -48, 68, 0.8, 'counter');
@@ -134,7 +134,7 @@ lit('lighter', -23, 97.6, 43.8); lit('steps', -41.5, 93.6, 43.8); lit('coat', -4
 item('slip-street', 'slip-street', -17.4, 96, 49); item('crumbs-2', 'crumb', -48.8, 92, -0.6, { count: 6 }); item('crumbs-3', 'crumb', -40.8, 74, -48.8, { count: 6 });
 
 // ───── Who lives here (docs/PEOPLE.md, part twelve). She works in the shop that hangs low; the other measures the street where her cord meets its own beginning.
-t.person('grinder', 'grinder', -24.4, 72.5, -41.3, 180); t.body(-24.4, 72.5, -41.3, 180, 0.7, -0.3, 0.4, 1.3);
+t.person('grinder', 'grinder', -24.5, 72.5, -38.8, 180); t.body(-24.5, 72.5, -38.8, 180, 1.6, -0.5, 1, 1.3);
 t.person('measurer', 'measurer-street', -22, 96, 47.4, 120); t.body(-22, 96, 47.4, 120, 0.7, -0.3, 0.3, 1.7);
 
 // ───── What one is to see.
