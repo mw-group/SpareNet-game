@@ -1,11 +1,11 @@
 # Writes the briefs of the second area of soulwork, the Dropfields: three foes, the Household in both its shapes, five new things to hold or throw.
 # What they are follows soulwork/docs/FIELD.md. Do NOT queue them before 05 has walked the grey box once: sizes and moves may still change.
 # The blows come later, on the accepted rigs, in a file of their own (names agreed with 02, times: soulwork/content/foes.ts):
-#   shutin    gulp slam fall tip
+#   shutin    gulp slam fall tip whirl
 #   catcher   listen catch crush missed sweep
-#   rummager  throw run swing scatter heavy
-#   household lurch kick grab catch sit collapse, limp1 limp2 limp3 (one, two, three legs gone: standing and walking)
-#   kin       ring close fling relink count2, each for 6, 5, 4 and 3 people
+#   rummager  throw run swing swing2 scatter heavy
+#   household lurch kick kick2 grab catch sit collapse, limp1 limp2 limp3 (one, two, three legs gone: standing and walking)
+#   kin       ring ringback close fling relink count2, each for 6, 5, 4 and 3 people
 #             count2: one after the other stamps a foot on the boards, six times, the first at 0.35 s, 0.35 s apart, then a rest of 0.9 s, at 3.0 s all reach out together
 #   all       notice hurt open killed rise die
 import json, os, runpy
@@ -33,7 +33,7 @@ to fit, knees at the chin, a mild shy face, hair flat from the lid. The inside i
 - """ + RIG + """
   'wait' 5.0 s loop: furniture. Only once in it the gap closes by one finger's breadth and opens again, slowly, as with a breath.
   'idle' 3.0 s loop: stands on its legs, a little bent under the case, doors closed to the gap, one hand holds the door from inside.
-  'walk' 1.2 s loop, two steps at 1.8 m/s: waddles, the case rocks from side to side; planted feet travel backwards at exactly 1.8 m/s, slip under 15 mm.
+  'walk' 1.3 s loop, two steps at 1.2 m/s: waddles, the case rocks from side to side; planted feet travel backwards at exactly 1.2 m/s, slip under 15 mm.
 - The skin must survive this: doors wide open and the person leaning out to the hips, both arms stretched 1.2 m ahead; the case lying flat on its front, doors under it, legs and arms searching for hold; the case lying on its back; one knee on the floor.""",
   SHEET + '; closed between two plain wardrobes of the same size, at 8 metres', BODY)
 
@@ -45,7 +45,7 @@ A dark work smock down to the calf, sleeves torn off, a wide middle grey apron t
 - MESH: 'body', one texture 1024 x 1024; the face and the palms get a generous share.
 - """ + RIG + """
   'idle' 4.0 s loop: looks up; the weight goes from one foot to the other as if something up there were moving; the palms correct their place under it by a hand's breadth.
-  'walk' 1.0 s loop, two steps at 2.6 m/s: quick steps of someone who runs under a falling thing, face to the sky, arms half raised ahead; planted feet travel backwards at exactly 2.6 m/s, slip under 15 mm.
+  'walk' 1.0 s loop, two steps at 2.0 m/s: quick steps of someone who runs under a falling thing, face to the sky, arms half raised ahead; planted feet travel backwards at exactly 2.0 m/s, slip under 15 mm.
 - The skin must survive this: both arms straight up; both arms closed in a hug before the breast until each hand lies on the other shoulder; the trunk level in a leap with arms ahead; the head bent forward to look into the hands; lying on the belly.""",
   SHEET + '; the same from 6 metres above', BODY)
 
@@ -57,7 +57,7 @@ On the back, nearly as big as itself, a BUNDLE: a pale bedsheet tied over the ch
 - """ + RIG + """
   'idle' 2.4 s loop: squats, turns the head in jerks, sniffs, scratches one foot with the other.
   'rummage' 2.0 s loop: digs with both hands in something in front of it, like a dog, lifts something to its eyes, no, throws it over the shoulder without looking (hand empty; the game makes the thing; the moment of release is 1.30 s).
-  'walk' 0.7 s loop, two steps at 3.0 m/s: scurries, bent deep, the bundle sways and nearly topples it; planted feet travel backwards at exactly 3.0 m/s, slip under 15 mm.
+  'walk' 0.62 s loop, two steps at 3.5 m/s: scurries, bent deep, the bundle sways and nearly topples it; planted feet travel backwards at exactly 3.5 m/s, slip under 15 mm.
 - The skin must survive this: the bundle swung over the head with both hands down to the floor in front; sitting on the floor with legs apart; lying on the back on the bundle.""",
   SHEET, BODY)
 
@@ -88,7 +88,7 @@ faces gentle, tired, eager, alike as if by long living together. The hands are t
 """ + PARTS + """- MESHES: 'body' (all but the head, at most 550 triangles), 'headA', 'headB', 'headC' (an old man with side whiskers, a woman with a tight bun, a round faced man with a cap; at most 170 each, one shown), 'skirt' (worn over the trousers, shown on some), 'knotR', 'knotL', and 'stumpR', 'stumpL': the closed ends that are shown instead of a knot. One texture 512 x 512, also for the table.
 - """ + RIG + """
   'n-idle' 2.4 s loop for each n: swaying together, a wave runs once round the ring (person k plays the same clip k/n of its length later, and the knots still meet), heads turn outwards to the enemy.
-  'n-walk' 0.8 s loop for each n: steps sideways to their own left round the circle at 2.0 m/s, feet follow the arc, slip under 20 mm.
+  'n-walk' 0.8 s loop for each n: steps sideways to their own left round the circle at 2.7 m/s, feet follow the arc, slip under 20 mm.
 - The skin must survive this: both arms stretched level sideways; both knots high above the head; one arm torn far ahead while the other stays; hanging outwards by the hands, leaning back 40 degrees; fallen on the knees.""",
   ', and below it: rings of 6, 5, 4 and 3 people set together with changing heads round the table, from the front, from above and from behind the hero, on a black, a middle grey and a pale ground; the knots large; the hard poses', BODY)
 p = os.path.join(here, 'sw-kin.json'); d = json.load(open(p)); d['models'] = [
