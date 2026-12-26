@@ -3342,7 +3342,7 @@ const areas: Area[] = [
       {"id":"foundry-strike-2","kind":"striker","at":[146,-40,30.5],"yaw":180,"pose":"work"},
       {"id":"foundry-strike-3","kind":"striker","at":[157,-40,41.5],"yaw":0,"pose":"work"},
       {"id":"foundry-strike-4","kind":"striker","at":[157,-40,44.5],"yaw":180,"pose":"work"},
-      {"id":"foundry-road-1","kind":"leadback","at":[74,-52,28.5],"yaw":90,"patrol":[[74,-52,28.5],[104,-52,28.5]]},
+      {"id":"foundry-road-1","kind":"tethered","at":[84,-52,28.5],"yaw":90},
     ],
     items: [
       {"id":"foundry-crumbs-pool","item":"crumb","at":[122,-50,40],"count":6},

@@ -137,7 +137,8 @@ block(108.6, 29.6, 111.4, 32.6, -24, 0.8, 'counter'); ladler('ladler-2', 107.6, 
 foe('trimmer-3', 'trimmer', 97.4, -32, 32.6, 270); foe('trimmer-4', 'trimmer', 118, -36, 33, 270); foe('trimmer-5', 'trimmer', 122, -36, 26.4, 270); foe('miscast-2', 'miscast', 113, -36, 26.4, 270);
 block(161.4, 41.6, 163.4, 44.4, -40, 0.8, 'counter'); ladler('ladler-3', 160.6, -40, 43, 90);
 for (const [n, x, z] of [[1, 146, 29], [3, 157, 43]]) { block(x - 0.6, z - 0.6, x + 0.6, z + 0.6, -40, 0.9, 'counter'); foe(`strike-${n}`, 'striker', x, -40, z - 1.5, 0, { pose: 'work' }); foe(`strike-${n + 1}`, 'striker', x, -40, z + 1.5, 180, { pose: 'work' }); }
-foe('road-1', 'leadback', 74, -52, 28.5, 90, { patrol: [[74, -52, 28.5], [104, -52, 28.5]] });
+// Only three metres wide, and he comes here with all the lead of the foundry on him: no leadback here (docs/NUMBERS.md 17).
+foe('road-1', 'tethered', 84, -52, 28.5, 90);
 
 // ───── The same six things on every storey, always in the same order; on the second and the fourth nothing is said about them.
 const { sign } = t;
