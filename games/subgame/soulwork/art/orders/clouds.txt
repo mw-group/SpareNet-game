@@ -1,0 +1,26 @@
+Three pictures of clouds for the sky round a wide, pale, windswept plain. They are laid round the whole land and drift very slowly, the far ones behind the near ones, and the player looks at
+them for hours. The mountains and the great balance of this game are painted already with the same brush: refs/hills.png and refs/balance.png if they are there, otherwise see the top of
+refs/ink-a.jpg. The clouds must look like the same hand on the same day.
+
+A program turns lightness into transparency afterwards: the ground must be ONE flat paper colour, #e2ddd3, without fibres, stains, darker corners or a gradient over the whole picture, and
+everything on it only grey-black ink, darker than the paper, fading out softly into exactly that colour. The bright body of a cloud is bare paper: one sees a cloud only by the thin wash along its
+shaded underside and round its folds. That is how ink painters leave clouds white.
+
+high.png - THE FAR, HIGH CLOUDS, as wide as the tool gives (3:1 if possible). Long thin veils and a few torn streaks, all drawn the same way by the wind, from left to right, a little rising. Very
+pale: the darkest place is about 18 % grey. Two thirds of the picture stay bare paper.
+
+banks.png - THE NEARER CLOUDS, as wide as the tool gives. Five or six separate cloud banks of different size and height, lying flat, long and low, with a soft rounded upper side that is
+left as paper and a wet, uneven wash below, running out into dry brush at the ends. Between them wide gaps of bare paper, one of them much wider than the others. The darkest place is about
+35 % grey, and only in a few small spots. More than half of the picture stays bare paper.
+
+sea.png - A SEA OF CLOUDS SEEN FROM ABOVE, from the edge of a cliff, as wide as the tool gives. No land, no water, no waves: calm, rounded ridges of cloud one behind the other, large and
+clear at the bottom of the picture, smaller, flatter and paler upwards, until in the upper quarter nothing is left but bare paper. No line of a horizon. Only the hollows between the ridges carry
+wash, the backs of the clouds stay paper. The darkest place, at the bottom, is about 35 % grey. The lower edge may be cut through a cloud.
+
+For all three:
+- The left and the right border continue each other without a visible seam: the picture is repeated side by side. Check it by putting two copies next to each other. Repair it in a program if the
+  image tool does not manage it.
+- high.png and banks.png: the upper eighth and the lower eighth are bare paper, so that no cloud is cut off there.
+- NOT: a storm, a sky full of dark cloud, cotton balls, cartoon clouds, outlines drawn round a cloud, hard edges, curls and spirals, a sun, a moon, rays, birds, mountains, houses, any colour, red, writing, a seal.
+- No single cloud that is so striking that one notices its return when the picture is repeated. No cloud looks like an animal or a face.
+sheet.jpg - all three below one another, each repeated twice side by side, so that the seams can be seen.
