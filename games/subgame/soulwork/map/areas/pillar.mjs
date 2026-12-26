@@ -71,8 +71,8 @@ for (const [x, z, y] of [[-24, 31.6, 12], [-34.8, 1.4, 0.06], [-32.2, -2, 0.06]]
 alongX(10, -10, 15, 20, 24, 0, 34, T1); for (let i = 1; i < 10; i++) block(8 - i * 2, 15.1, 10 - i * 2, 19.9, 24, i - 0.7, 'ledge');
 edge(8, 15, -10, 15, 25, 34 - T1 * 10); sign('look-noughts', 11.6, 24, 18.6, 180);
 flat(-20, 15, -10, 20, 34, T1); edge(-10, 15, -15, 15, 34 - T1 * 10, 34 - T1 * 15);
-flat(-20, 9, -15, 15, 34, T1); alongZ(9, -3, -20, -15, 34, 40, T1); flat(-20, -15, -15, -3, 40, T1); edge(-15, 15, -15, 9, 33.74); edge(-15, 9, -15, -3, 33.74, 39.74); edge(-15, -3, -15, -15, 39.74);
-flat(-20, -20, -3, -15, 40, T1); edge(-15, -15, -13.4, -15, 39.74); edge(-11, -15, -3, -15, 39.85, 39.95);
+flat(-20, 9, -15, 15, 34, T1); alongZ(9, -3, -20, -15, 34, 40, T1); flat(-20, -15, -15, -3, 40, T1); edge(-15, 15, -15, 9, 33.74); edge(-15, 9, -15, -3, 33.74, 39.74); edge(-15, -3, -15, -9, 39.74); edge(-15, -11.4, -15, -15, 39.74);
+flat(-20, -20, -3, -15, 40, T1); edge(-15, -15, -3, -15, 39.74, 39.95);
 alongX(-3, 9, -20, -15, 40, T1, 46, T2); edge(-3, -15, 0.6, -15, 39.95, 41.8); edge(2.8, -15, 9, -15, 43, 46.3);
 // One sits and looks up, before there is anybody to hear it. Then the wall with the first of the masons, seen from across the shaft.
 foe('call-0', 'caller', -18.4, 34, 13, 180, { calls: ['pillar-carve-1'] });
@@ -97,17 +97,17 @@ sign('look-props', 6.4, 46, -8.6, 270); sign('look-feet', 9.4, 46, -3, 270);
 for (const x of [6.6, 8.2]) for (let i = 0; i < 6; i++) for (const s of [-0.16, 0.16]) flat(x + s * 0.6, -6.4 + i * 1.05 + s - 0.06, x + s * 0.6 + 0.32, -6.4 + i * 1.05 + s + 0.06, 46.015, T2, 'worn', { thick: 0.03 });
  sign('look-rail', 5.8, 46, 5.8, 270); item('orders', 'prop-orders', 18.6, 46, 12.6);
 alongX(15, -1, 15, 20, 46, T2, 54, T2); edge(15, 15, -1, 15, 46.5, 54);
-flat(-20, 15, -1, 20, 54, T2); edge(-1, 15, -15, 15, 53.97, 53.48); flat(-20, 10, -15, 15, 54, T2); alongZ(10, -6, -20, -15, 54, 62, T2); flat(-20, -15, -15, -6, 62, T2); edge(-15, 15, -15, 10, 53.48); edge(-15, 10, -15, -6, 53.48, 61.48); edge(-15, -6, -15, -15, 61.48);
+flat(-20, 15, -1, 20, 54, T2); edge(-1, 15, -15, 15, 53.97, 53.48); flat(-20, 10, -15, 15, 54, T2); alongZ(10, -6, -20, -15, 54, 62, T2); flat(-20, -15, -15, -6, 62, T2); edge(-15, 15, -15, 10, 53.48); edge(-15, 10, -15, -6, 53.48, 61.48); edge(-15, -6, -15, -6.6, 61.48); edge(-15, -8.8, -15, -15, 61.48);
 foe('lean-3', 'leaner', -12, 54, 17.5, 90); foe('carve-3', 'recarver', -19.3, 55.5, 12.4, 90); item('crumbs-3', 'crumb', -18.8, 54, 18.8, { count: 5 }); item('rivet-2', 'rivet', -18.8, 62, -13.4);
 
 // ───── 3 degrees. The callers, one to a storey, each looking up to the next. Unheard, one finds the others with their backs turned.
 flat(-20, -20, -12, -15, 62, T2); edge(-15, -15, -12, -15, 61.48, 61.58);
-alongX(-12, 2, -20, -15, 62, T2, 69, T3); edge(-12, -15, 2, -15, 61.6, 69.1); flat(2, -20, 20, -15, 69, T3); edge(5, -15, 15, -15, 69.26, 69.79);
+alongX(-12, 2, -20, -15, 62, T2, 69, T3); edge(-12, -15, 2, -15, 61.6, 69.1); flat(2, -20, 20, -15, 69, T3); edge(2, -15, 15, -15, 69.1, 69.79);
 flat(15, -15, 20, -12, 69, T3); alongZ(-12, 2, 15, 20, 69, 76, T3); flat(15, 2, 20, 20, 76, T3); edge(15, -15, 15, -12, 69.79); edge(15, -12, 15, 2, 69.79, 76.79); edge(15, 2, 15, 15, 76.79);
 flat(12, 15, 15, 20, 76, T3); edge(15, 15, 12, 15, 76.79, 76.63); alongX(12, -4, 15, 20, 76, T3, 84, T4); edge(12, 15, -4, 15, 76.63, 83.72); flat(-20, 15, -4, 20, 84, T4); edge(-4, 15, -15, 15, 83.72, 82.95);
 sign('board-stairs', -13.4, 62, -19, 0); sign('board-call', 4, 69, -19, 0);
 foe('call-1', 'caller', 18, 69, -18, 300, { calls: ['pillar-lean-4', 'pillar-carve-4', 'pillar-lead-3'] }); foe('teth-1', 'tethered', 9, 69, -18.6, 270);
-foe('lean-4', 'leaner', 17.5, 76, 9, 0, { watch: 180 }); foe('carve-4', 'recarver', 19.3, 77.5, 5, 270); foe('lead-3', 'leadback', 17.5, 76, 13.4, 0, { watch: 180 });
+foe('lean-4', 'leaner', 17.5, 76, 9, 0, { watch: 180 }); foe('carve-4', 'recarver', 19.3, 77.5, 5, 270); foe('lead-3', 'leadback', 13, 76, 17.5, 90, { watch: 90 });
 foe('call-2', 'caller', 18.4, 76, 18.4, 200, { calls: ['pillar-lean-5', 'pillar-carve-5', 'pillar-teth-2'] });
 foe('lean-5', 'leaner', -9, 84, 17.5, 270, { watch: 90 }); foe('carve-5', 'recarver', -13, 85, 19.3, 180); foe('teth-2', 'tethered', -17, 84, 17, 270, { watch: 90 });
 item('crumbs-4', 'crumb', 18.8, 76, 3.4, { count: 6 }); item('rivet-3', 'rivet', -18.8, 84, 18.6);
@@ -156,8 +156,8 @@ prop('p-nought-new', 9.6, 97.6, 19.98, 180);
 
 // ───── What one is to see.
 sight([-3, 25.7, 3], [0.3, 60, 0.8], 'the needle, going up into the light');
-sight([-12.2, 41.6, -15.3], [-4.2, 25.6, 2.6], 'the lamp, from the first gallery');
-sight([3.5, 71.2, -15.3], [-4.2, 25.6, 2.6], 'the lamp, from the first caller');
+sight([-15.3, 41.6, -10.2], [-4.2, 25.6, 2.6], 'the lamp, from the first gallery');
+sight([-15.3, 63.2, -7.7], [-4.2, 25.6, 2.6], 'the lamp, before the stairs of the callers');
 sight([-15.3, 84.9, 0], [-4.2, 25.6, 2.6], 'the lamp, from before the keepers\' room');
 sight([-32.4, 84, 1], [-190, 3, -62], 'the plain and the rope, from the window');
 sight([-16.4, 35.8, 14], [-9, 42, -19], 'the first mason, across the shaft');

@@ -124,13 +124,13 @@ item('umbrella', 'umbrella', -119, -1, -20.6); sight([-117.4, 4.9, -16.9], [-119
 slope(-106, -28, -96, -24, -1, 4, 'e', 'steps', { thick: 0.8 }); heap(-104, -24, -96, -22, -1, 5.4);
 
 // ───── 5. The gable. The only wall of a house on the whole plain, with a window in it, and nothing behind.
-slope(-104, -20, -102, -12, 3, 4, 'e', 'steps', { thick: 0.8 }); pad(-102, -22, -96, -12, 4, 'junk', THICK); pad(-96, -28, -90, -12, 4, 'junk', THICK);
-wall(-89.4, -36, -89.4, -21.2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -21.2, -89.4, -12.8, -1, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -28, -89.4, -21.2, 3.6, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -4, 3.6, 4, { look: 'heap', t: 1.2 });
+slope(-104, -20, -102, -12, 3, 4, 'e', 'steps', { thick: 0.8 }); pad(-102, -22, -96, -12, 4, 'junk', THICK); pad(-96, -28, -90, -12, 4, 'junk', THICK); pad(-90, -21.2, -89.4, -12.8, 4, 'junk', { thick: 0.9 }); // up to the leaf of the gable: nobody may step in between
+wall(-89.4, -36, -89.4, -21.2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -21.2, -89.4, -12.8, -1, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -36, -89.4, -21.2, 3.6, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -4, 3.6, 4, { look: 'heap', t: 1.2 });
 t.door('gable', -89.4, -21.2, -89.4, -12.8, 3.6, 9.4, [-91, 4, -17]); t.data.walls.at(-1).y0 = 3;
 slope(-90, -21, -81, -13, 0, 4, 'w', 'plaster', { thick: 0.4, door: 'field-gable' });
 foe('shut-3', 'shutin', -91.6, 4, -25.6, 300); item('crumbs-3', 'crumb', -100.8, 4, -20.8, { count: 5 });
 // Down on the other side.
-slope(-96, -36, -91, -28, 0, 4, 'n', 'steps', { thick: 0.8 }); wall(-96.4, -36.4, -96.4, -28, 0, 4.2, { look: 'heap', t: 0.8 });
+slope(-96, -36, -90, -28, 0, 4, 'n', 'steps', { thick: 0.8 }); wall(-96.4, -36.4, -96.4, -28, 0, 4.2, { look: 'heap', t: 0.8 });
 
 // ───── 6. Where things fall. Flat, and nothing to hide behind.
 wall(-164, -36.6, -96.4, -36.6, 0, 3.4, { look: 'heap', t: 1.6 }); wall(-90, -86, -90, -36, 0, 4.4, HEAP); wall(-166, -85, -90, -85, 0, 4, { look: 'earth', t: 1.6 });
