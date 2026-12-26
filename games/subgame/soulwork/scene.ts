@@ -314,7 +314,7 @@ export class Scene {
         const groups = new Map<string, Loose['pieces']>(); for (const p of parts) { const q = alone.get(p); if (!q) continue; const c = `${Math.floor(q.x / HANDFUL)},${Math.floor(q.z / HANDFUL)}`; let g = groups.get(c); if (!g) groups.set(c, g = []); g.push(q); }
         for (const [c, pieces] of groups) { const name = `l-${a.id}-${k}-${c}`; s.model(name, pieces.map((q) => q.part), { image, fit: 'file', twoSided }); const each = pieces.length < 2 ? [] : pieces.map((q, i) => { s.model(`${name}-${i}`, [q.part], { image, fit: 'file', twoSided }); return s.add(`${name}-${i}`, { visible: false }); }); this.loose.push({ it: s.add(name), swap, pieces, each, own }); }
       };
-      for (const q of kit?.blocks ?? []) put(q.at[0], q.at[2], { kind: 'box', size: q.size, at: [...q.at], turn: q.turn ?? [0, 0, 0], color: '#ffffff' }, q.look);
+      for (const q of kit?.blocks ?? []) put(q.at[0], q.at[2], { ...(q.round ? { kind: 'cylinder', radius: q.round[0], top: q.round[1], height: q.round[2], sides: 16 } : { kind: 'box', size: q.size ?? [1, 1, 1] }), at: [...q.at], turn: q.turn ?? [0, 0, 0], color: q.color ?? '#ffffff' }, q.look);
       if (!rock) for (const h of holes) lay(h.x, h.z, h.part);
       // Only what somebody has written up stands on a board. What is merely looked at has none: it would point at the answer.
       if (MODELS['p-sign']) for (const q of a.signs ?? []) { const name = (a.id === 'gate' && q.id !== 'look-bolt') || q.id.startsWith('board-') || BOARDS.includes(q.id) ? 'p-sign' : PAPERS.includes(q.id) ? 'p-find-paper' : ''; if (name) lay(q.at[0], q.at[2], { kind: 'glb', name, at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] }); }

@@ -48,6 +48,8 @@ export function area(id, next = []) {
     low(x0, z0, x1, z1, y, more = {}) { t.wall(x0, z0, x1, z1, y, 1.1, { t: 0.4, look: 'low', ...more }); },
     /** A railing along an edge whose height goes from y0 at a to y1 at b: in pieces, each as high as its upper end asks. */
     rail(x0, z0, x1, z1, y0, y1, look = 'rail') {
+      // The painted rail leans from a up to b (dress.ts).
+      if (look === 'rail' && y0 > y1) return t.rail(x1, z1, x0, z0, y1, y0, look);
       const n = Math.max(1, Math.round(Math.abs(y1 - y0) / 1)), at = (i) => [r3(x0 + (x1 - x0) * i / n), r3(z0 + (z1 - z0) * i / n)], h = (i) => y0 + (y1 - y0) * i / n;
       for (let i = 0; i < n; i++) a.walls.push({ a: at(i), b: at(i + 1), y0: r3(Math.min(h(i), h(i + 1)) - 0.2), y1: r3(Math.max(h(i), h(i + 1)) + 1), t: look === 'rail' ? 0.2 : 0.4, look });
     },

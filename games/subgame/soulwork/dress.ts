@@ -40,8 +40,8 @@ export interface Kit {
   pole?: { look: string; mid: string; tip: string; high: number; foot: number; bright?: boolean; wide?: number ; /** The tip is painted lighter than the rest and gets this colour. */ tint?: string };
   /** The chair, which is tipped back on two stones, does that only in here (x0, z0, x1, z1). Elsewhere it stands level, the stones in the ground. */
   tips?: [number, number, number, number];
-  /** Small blocks that the map does not have, painted like the ground of that look. */
-  blocks?: { look: string; size: [number, number, number]; at: [number, number, number]; turn?: [number, number, number] }[];
+  /** Small blocks that the map does not have, painted like the ground of that look. `round`: not a box but a cone, how wide at its foot, how wide at its top, how high. A look without a picture has the colour given. */
+  blocks?: { look: string; size?: [number, number, number]; round?: [number, number, number]; color?: string; at: [number, number, number]; turn?: [number, number, number] }[];
   /** A cord on the ground (floors of that look), in pieces of 4 m. */
   cord?: { look: string; name: string };
   /** The parts that are hung on what the map calls `house` (houses.ts). */

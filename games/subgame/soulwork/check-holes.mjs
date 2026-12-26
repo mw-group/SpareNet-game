@@ -38,6 +38,9 @@ class Soup {
     } else if (p.kind === 'box') {
       const [x, y, z] = p.size.map((v) => v / 2);
       for (const s of [-1, 1]) for (const [a, b, c, d, n] of [[[s * x, -y, -z], [s * x, y, -z], [s * x, y, z], [s * x, -y, z], [s, 0, 0]], [[-x, s * y, -z], [x, s * y, -z], [x, s * y, z], [-x, s * y, z], [0, s, 0]], [[-x, -y, s * z], [x, -y, s * z], [x, y, s * z], [-x, y, s * z], [0, 0, s]]]) { const [A, B, C, D] = [a, b, c, d].map(put), N = t(n); this.face(A, B, C, N, id); this.face(A, C, D, N, id); }
+    } else if (p.kind === 'cylinder') {
+      const n = p.sides ?? 12, h = p.height / 2, r = p.radius, r1 = p.top ?? r, at2 = (i, k, y) => { const a = i / n * 2 * Math.PI; return [Math.cos(a) * k, y, Math.sin(a) * k]; };
+      for (let i = 0; i < n; i++) { const a = put(at2(i, r, -h)), b = put(at2(i + 1, r, -h)), c = put(at2(i + 1, r1, h)), d = put(at2(i, r1, h)), N = t(at2(i + 0.5, 1, (r - r1) / p.height)); this.face(a, b, c, N, id); this.face(a, c, d, N, id); this.face(put([0, -h, 0]), a, b, t([0, -1, 0]), id); this.face(put([0, h, 0]), c, d, t([0, 1, 0]), id); }
     } else if (p.kind === 'plate') {
       const z = p.depth / 2, q = p.points, m = q.reduce((o, c) => [o[0] + c[0] / q.length, o[1] + c[1] / q.length], [0, 0]);
       for (const s of [-1, 1]) for (let i = 1; i + 1 < q.length; i++) this.face(put([...q[0], s * z]), put([...q[i], s * z]), put([...q[i + 1], s * z]), t([0, 0, s]), id);

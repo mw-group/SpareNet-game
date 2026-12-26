@@ -62,7 +62,7 @@ wall(262, 48, 262, 62, -90, 8, { look: HOUSE, t: 1 }); wall(262, 62, 350, 62, -9
 for (const [x, z] of [[276, 49], [288, 49], [276, 60.4], [288, 60.4]]) block(x, z, x + 0.8, z + 0.8, -90, 8, 'pillar');
 for (const x of [298, 310, 319.8, 331]) for (const z of [53.4, 58.4]) block(x, z, x + 0.5, z + 0.5, x === 319.8 ? -90.3 : -90, x === 310 ? 10.6 : x === 319.8 ? 10.9 : 8.6, 'beam');
 foe('sunk-1', 'sunk', 303.4, -90.25, 55, 270); foe('sunk-2', 'sunk', 325.8, -90.25, 55, 270); item('paving-shield', 'paving-shield', 322.8, -90, 55); item('crumbs-2', 'crumb', 264, -90, 60, { count: 6 });
-cliff(262, 61.4, 350, 61.4, BED, -90);
+cliff(262, 61.4, 350, 61.4, BED, -90.5);
 
 // ───── 5. Under the props: a roof on posts, on it a street, on that a roof. South along the east side, always a little lower.
 pad(350, 30, 364, 62, -90, 'stone', THICK); slope(350, 18, 364, 30, -94, -90, 'n', 'steps', THICK); pad(350, -2, 364, 18, -94, 'stone', THICK); slope(350, -14, 364, -2, -98, -94, 'n', 'steps', THICK); pad(350, -60, 364, -14, -98, 'stone', THICK);
@@ -74,12 +74,14 @@ cliff(363.4, -60, 363.4, 62, BED, -98); cliff(350.6, -46, 350.6, 46, BED, -98); 
 foe('pave-3', 'paving', 356.6, -98, -22, 0); foe('turn-2', 'turntaker', 357.4, -98, -27, 0); item('bearer-body', 'bearer-body', 362.4, -98, -58.6); item('bearer-legs', 'bearer-legs', 351.6, -98, -58.8); item('bearer-arms', 'bearer-arms', 362.6, -94, 0); item('bearer-head', 'bearer-head', 351.4, -90, 60.6); item('turns', 'turns', 362.6, -98, -36);
 
 // ───── 6. West again along the south side, and the wellhead: dry ground, lead on three sides of it.
-pad(262, -60, 350, -46, -98, 'stone', THICK); wall(262, -60, 364, -60, -98, 9, { look: HOUSE, t: 1 }); wall(288, -46, 350, -46, -98, 5, { look: HOUSE, t: 1 }); cliff(222, -59.4, 350, -59.4, BED, -98); cliff(262, -46.6, 350, -46.6, BED, -98);
+pad(262, -60, 350, -46, -98, 'stone', THICK); wall(262, -60, 364, -60, -98, 9, { look: HOUSE, t: 1 }); wall(288, -46, 350, -46, -98, 5, { look: HOUSE, t: 1 }); cliff(222, -59.4, 262, -59.4, BED, -98.5); cliff(262, -59.4, 350, -59.4, BED, -98); cliff(262, -46.6, 350, -46.6, BED, -98);
 block(318, -56, 324, -52, -98, 3, HOUSE); block(296, -60, 302, -54, -98, 4, HOUSE);
 foe('turn-3', 'turntaker', 308, -98, -50, 90); foe('pave-4', 'paving', 330, -98, -49, 90);
 const pool = (x0, z0, x1, z1) => pad(x0, z0, x1, z1, -98.25, 'lead', THICK);
 pad(222, -44, 262, -14, -98, 'stone', THICK); pool(222, -60, 262, -52); pad(240, -52, 262, -44, -98, 'stone', THICK); pool(222, -52, 240, -44);
-wall(222, -60, 222, -14, -98, 5, { look: HOUSE, t: 1 }); wall(222, -60, 262, -60, -98, 5, { look: HOUSE, t: 1 }); wall(238, -14, 262, -14, -98, 5, { look: HOUSE, t: 1 }); wall(262, -30, 262, -14, -98, 1.1, { look: 'low', t: 0.4 }); cliff(222.6, -60, 222.6, -14, BED, -98); cliff(222, -14.6, 254, -14.6, BED, -98); cliff(259, -14.6, 262, -14.6, BED, -98); cliff(254, -14.6, 259, -14.6, -112.6, -98); cliff(261.4, -30, 261.4, -14, BED, -98);
+wall(222, -60, 222, -14, -98, 5, { look: HOUSE, t: 1 }); wall(222, -60, 262, -60, -98, 5, { look: HOUSE, t: 1 }); wall(238, -14, 262, -14, -98, 5, { look: HOUSE, t: 1 }); wall(262, -30, 262, -14, -98, 1.1, { look: 'low', t: 0.4 }); cliff(222.6, -60, 222.6, -44, BED, -98.5); cliff(222.6, -44, 222.6, -14, BED, -98); cliff(222, -14.6, 254, -14.6, BED, -98); cliff(259, -14.6, 262, -14.6, BED, -98); cliff(254, -14.6, 259, -14.6, -112.6, -98); cliff(261.4, -30, 261.4, -14, BED, -98);
+// Lead lies lower than paving: beside it the walls go down as far.
+for (const [a, b, c, d, y] of [[222, -60, 222, -44, -98], [222, -60, 262, -60, -98], [262, 62, 350, 62, -90], [262, 47.4, 350, 47.4, -90], [262, 48, 262, 62, -90]]) wall(a, b, c, d, y - 1, 1, { look: HOUSE, t: 1 });
 t.rest('wellhead', 246, -98, -24, 120, [246.2, -98, -22.4, 130]);
 t.ladder('up', [231, -98, -14.4], [231, -75, -12.4], 0, { first: 'low' });
 foe('sunk-3', 'sunk', 252, -98.25, -56, 0); foe('sunk-4', 'sunk', 232, -98.25, -56, 0); foe('sunk-5', 'sunk', 228, -98.25, -47, 0); sign('look-swept', 250, -98, -40, 90);
@@ -172,7 +174,8 @@ for (const [x0, z0, x1, z1, y] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -
 /** A thing with its body: half its width and half its depth as it stands. */
 const put = (what, x, y, z, yaw, w, d, high) => { prop('p-' + what, x, y, z, yaw); block(x - w, z - d, x + w, z + d, y, high, 'unseen'); };
 /** What has been set down, neatly: bars, two courses and one. `up`: how many such lie on each other. */
-const load = (x, y, z, yaw = 0, up = 1) => { for (let i = 0; i < up; i++) prop('p-load', x, y + i, z, yaw + (i % 2) * 180); const w = yaw % 180 ? 0.62 : 1; block(x - w, z - (yaw % 180 ? 1 : 0.62), x + w, z + (yaw % 180 ? 1 : 0.62), y, up, 'unseen'); };
+const load = (x, y, z, yaw = 0, up = 1) => { // More than one: the lower ones have been set close and level, and only the last is a heap.
+  if (up > 1) { const [p, q] = yaw % 180 ? [0.62, 1] : [1, 0.62]; block(x - p, z - q, x + p, z + q, y, up - 1, 'lead'); } prop('p-load', x, y + up - 1, z, yaw); const w = yaw % 180 ? 0.62 : 1; block(x - w, z - (yaw % 180 ? 1 : 0.62), x + w, z + (yaw % 180 ? 1 : 0.62), y, up, 'unseen'); };
 /** Pigs of lead somebody took off his back here. */
 const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [-0.06, 0.45, 0.04, 64], [0.2, 0, -0.44, 80]].slice(turn % 2, 4).forEach(([u, h, v, yaw]) => prop('p-burden', x + u, y + h, z + v, yaw + turn * 37)); block(x - 0.5, z - 0.5, x + 0.5, z + 0.5, y, 0.8, 'unseen'); };
 /** Doors and windows of the buried houses: [what, x, y, z, yaw]. */
@@ -199,7 +202,7 @@ put('wardrobe', 281.6, -90, 48.42, 0, 0.56, 0.32, 2.1); load(312, -90, 60.65); p
 // Under the props. What is not a post has become one: a wardrobe, two beds with a load on top, and the bars themselves, one load on the other.
 fronts([['halfdoor', 363.5, -90, 56, 270], ['lowwindow', 363.5, -90, 44.6, 270], ['halfdoor', 350.5, -90, 44.8, 90], ['lowwindow', 350.5, -90, 38.4, 90], ['halfdoor', 363.5, -94, 4.6, 270], ['lowwindow', 363.5, -94, 13.6, 270], ['lowwindow', 350.5, -94, 10.6, 90], ['halfdoor', 350.5, -98, -24, 90], ['lowwindow', 350.5, -98, -36, 90], ['lowwindow', 363.5, -98, -20, 270], ['halfdoor', 363.5, -98, -46.6, 270], ['lowwindow', 363.5, -98, -54, 270], ['halfdoor', 357.6, -98, -59.5, 0]]);
 put('bed', 362.3, -90, 50.6, 0, 1, 1.5, 0.9); prop('p-mat', 360.6, -90, 50.4, 0); seat(362.8, -90, 47.6, 250); pigs(362.4, -90, 58.8, 4); block(361.98, 8.64, 362.62, 9.76, -94, 2.6, 'unseen'); prop('p-mat', 362.8, -94, 4.6, 268);
-for (const [i, w] of [[0, 90], [1, 270]]) prop('p-bed', 362.3, -98 + i * 1.16, -42, w === 90 ? 0 : 180); prop('p-load', 362.3, -95.68, -42, 90); block(361.3, -43.5, 363.3, -40.5, -98, 3.3, 'unseen'); load(351.7, -98, -29.6, 90, 3); load(362.3, -98, -28.6, 90, 3);
+for (const [i, w] of [[0, 90], [1, 270]]) prop('p-bed', 362.3, -98 + i * 1.16, -42, w === 90 ? 0 : 180); for (const x of [361.4, 363.08]) for (const z of [-43.38, -40.74]) block(x, z, x + 0.12, z + 0.12, -98, 1.08, 'beam'); pad(361.3, -43.5, 363.3, -40.5, -96.86, 'planks', { thick: 0.06 }); prop('p-load', 362.3, -96.16, -42, 90); block(361.3, -43.5, 363.3, -40.5, -98, 3.3, 'unseen'); load(351.7, -98, -29.6, 90, 3); load(362.3, -98, -28.6, 90, 3);
 // Two who took turns, up to the lamp: two seats face to face, and one bed, for one of them was always under way.
 seat(362.7, -98, -33.9, 180); seat(362.7, -98, -38.1, 0); put('bed', 352, -98, -52, 0, 1, 1.5, 0.9); prop('p-mat', 357.6, -98, -58.75, 4);
 

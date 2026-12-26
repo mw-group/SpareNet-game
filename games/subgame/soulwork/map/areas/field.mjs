@@ -212,7 +212,8 @@ block(-141, -111.5, -139.4, -110.1, 0, 1, 'wardrobe'); block(-101.2, -113.9, -99
   for (let i = 0; i < 27; i++) { const [a, b] = [on(i * 4), on(i * 4 + 4)]; prop(i % 2 ? 'p-path-b' : 'p-path', Math.round((a[0] + b[0]) * 50) / 100, 0.015 + (i % 2) * 0.004, Math.round((a[1] + b[1]) * 50) / 100, Math.round(Math.atan2(b[1] - a[1], a[0] - b[0]) * 57.29578 * 10) / 10); }
 }
 slope(-70, -114, -34, -110, -9, 0, 'w', 'earth', THICK); slope(-34, -114, -30, -110, -10, -9, 'w', 'earth', THICK); pad(-30, -114, -24, -110, -10, 'earth', THICK);
-wall(-70, -109.6, -24, -109.6, -11, 11.5, EARTH); wall(-70, -114.4, -24, -114.4, -11, 11.5, EARTH);
+// Five centimetres before the edges of the ground on either side.
+wall(-70, -109.65, -24, -109.65, -11, 11.5, EARTH); wall(-70, -114.35, -24, -114.35, -11, 11.5, EARTH);
 // Behind the painted rock, which has gaps, solid ground.
 for (const z of [-108.9, -115.1]) wall(-70, z, -23.6, z, -11.4, 10.6, { t: 0.7, look: 'earth-back' });
 // Near the pit the land beside it lies lower: there its banks are seen from behind.
