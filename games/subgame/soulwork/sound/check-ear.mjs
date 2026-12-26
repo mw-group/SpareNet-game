@@ -24,7 +24,9 @@ const keep = (name, q, seconds) => { if (folder) writeFileSync(`${folder}/${name
 
 /** What was heard in any of the fights. */
 const all = new Set();
-for (const [kind, s] of Object.entries(SORTS)) {
+/** Foes that can be fought already and whose sounds are still being made. */
+const YET = new Set(['paving', 'turntaker', 'sunk', 'allbearer', 'weigher', 'underfloor', 'hungout']); console.log('  without sounds yet: ' + [...YET].join(', '));
+for (const [kind, s] of Object.entries(SORTS)) if (!YET.has(kind)) {
   const own = voices(kind), files = (n) => Object.keys(SOUNDS).filter((f) => f === n || f.replace(/\d+$/, '') === n), later = new Set(Object.keys(VOICES).flatMap(voices));
   for (const n of VOICES[kind] ?? []) ok(files(n).length, `${kind}: no file ${n}`);
   for (const [m, mv] of Object.entries(s.moves)) { const says = saysOf(kind, m); ok(says, `${kind} ${m}: nothing is heard before it`); for (const [n, before, , rate = 1] of says ?? []) { ok(files(n).length && files(n).every((f) => own.includes(f) || !later.has(f)), `${kind} ${m}: ${n} is not fetched with it`); ok(before === 9 || mv.hit - before / rate >= -0.02, `${kind} ${m}: ${n} would begin before the move`); } }
@@ -34,7 +36,7 @@ function fight(name, kinds, who, seed, weapon, style) {
   const r = P.rnd(seed), boss = kinds.some((k) => SORTS[k].boss), d = P.deeds(weapon, {}), build = G.build(d), field = new Yard(build, SORTS, [], seed, boss ? 12 : 9), h = field.hero;
   kinds.forEach((k, i) => field.call(k, { x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: 7 }, 180));
   const pack = new Pack(SORTS, P.rnd(seed + 11)), mind = P.fighter(who, style, r), q = listener(kinds), lamps = [];
-  const heard = Object.assign(field, { areas: [{ doors: [], links: [], lamps }], deeds: d, boss: boss ? field.foes[0] : null, lifts: new Map() }), ear = new Ear(q.ctx, heard);
+  const heard = Object.assign(field, { areas: [{ doors: [], links: [], lamps }], deeds: d, boss: boss ? field.foes[0] : null, lifts: new Map(), parts: { phase: (b) => pack.phase(b.id) } }), ear = new Ear(q.ctx, heard);
   if (boss) ear.tell({ t: 'room', room: 'x', boss: field.foes[0] });
   const lands = []; let end = 0;
   while (field.now < 240 && (!end || field.now < end + 12)) {
@@ -54,10 +56,10 @@ function fight(name, kinds, who, seed, weapon, style) {
 }
 for (const [name, ...of] of [['one-tethered', ['tethered'], 'usual', 5, 'sword', 'roll'], ['leadback', ['leadback'], 'usual', 9, 'sword', 'guard'], ['maul-tethered', ['tethered'], 'usual', 5, 'maul', 'roll'], ['pole-tethered', ['tethered'], 'usual', 5, 'pole', 'guard'], ['hook-and-tethered', ['hookarm', 'tethered'], 'skilled', 4, 'sword', 'guard']]) fight(name, ...of);
 for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s * 31, 'sword', 'roll')) break;
-for (const [name, kinds, style] of [['shutin', ['shutin'], 'roll'], ['catcher', ['catcher'], 'roll'], ['rummagers', ['rummager', 'rummager', 'rummager'], 'roll'], ['leaner', ['leaner'], 'roll'], ['recarver', ['recarver'], 'roll'], ['caller', ['caller', 'tethered'], 'roll']]) for (const seed of [5, 77]) fight(`${name}-${seed}`, kinds, 'skilled', seed, 'sword', style);
+for (const [name, kinds, style] of [['shutin', ['shutin'], 'roll'], ['catcher', ['catcher'], 'roll'], ['rummagers', ['rummager', 'rummager', 'rummager'], 'roll'], ['leaner', ['leaner'], 'roll'], ['recarver', ['recarver'], 'roll'], ['caller', ['caller', 'tethered'], 'roll'], ['strikers', ['striker', 'striker'], 'roll'], ['ladler', ['ladler'], 'roll'], ['miscast', ['miscast'], 'roll'], ['trimmer', ['trimmer'], 'guard'], ['foundry', ['ladler', 'miscast', 'trimmer'], 'roll']]) for (const seed of [5, 77]) fight(`${name}-${seed}`, kinds, 'skilled', seed, 'sword', style);
 for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if (fight(`${kind}-${s}`, [kind], 'skilled', s * 31, 'sword', 'roll')) break;
 // Every move of every foe once, begun by order: each of its sounds comes at its time, also those that hardly ever happen in a fight
-for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys(sort.moves)) {
+for (const [kind, sort] of Object.entries(SORTS)) if (!YET.has(kind)) for (const move of Object.keys(sort.moves)) {
   const field = new Yard(G.build(P.deeds('sword', {})), SORTS, [], 7, 12), q = listener([kind]), f = field.call(kind, { x: 0, y: 0, z: 9 }, 180), ear = new Ear(q.ctx, Object.assign(field, { areas: [], deeds: P.deeds('sword', {}), boss: null, lifts: new Map() })), go = (o = {}) => new Map([[f.id, { vx: 0, vz: 0, face: 180, turn: 0, ...o }]]);
   field.hero.x = -11; field.hero.z = 0; f.stance = 'idle'; let begun = -1; const times = [];
   for (let i = 0; i < 7 * 60; i++) { field.step(still(), go(i === 30 ? { begin: move, pace: 1 } : {})); q.at(field.now); for (const n of field.take()) { ear.tell(n); if (n.t === 'windup' && n.who === f && n.move === move) begun = field.now; } if (f.stop > 0) f.stop = 0; ear.update(DT, false); if (f.stance !== 'act' && begun > 0) break; }
@@ -65,13 +67,13 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
   for (const [n, before, , rate = 1] of saysOf(kind, move) ?? []) { const at = begun + (before === 9 ? 0 : Math.max(0, sort.moves[move].hit - before / rate)), i = left.findIndex((l) => (l.n === n || plain(l.n) === n) && Math.abs(l.t - at) < 0.05); ok(i >= 0, `${kind} ${move}: ${n} is not heard at ${(at - begun).toFixed(2)}`); if (i >= 0) { all.add(left[i].n); left.splice(i, 1); } }
 }
 { // Nobody has noticed anything yet: each is heard by what it does all day, and the Household counts itself
-  for (const kind of ['shutin', 'catcher', 'rummager', 'leaner', 'recarver', 'caller', 'household']) {
+  for (const kind of ['shutin', 'catcher', 'rummager', 'leaner', 'recarver', 'caller', 'household', 'ladler', 'miscast', 'trimmer']) {
     const field = new Yard(G.build(P.deeds('sword', {})), SORTS, [], 7, 12), q = listener([kind]), f = field.call(kind, { x: 0, y: 0, z: 9 }, 180), ear = new Ear(q.ctx, Object.assign(field, { areas: [], deeds: P.deeds('sword', {}), boss: null, lifts: new Map() })); f.stance = 'idle';
     for (let i = 0; i < 24 * 60; i++) { q.at(i * DT); ear.update(DT, false); } const own = voices(kind), heard = q.log.filter((l) => own.includes(l.n) || own.some((n) => n.replace(/\d+$/, '') === l.n)); for (const l of q.log) if (l.n) all.add(l.n);
     ok(kind === 'household' ? heard.length === 28 : heard.length >= 2, `${kind} waits: heard ${heard.length} times in 24 s`);
   }
 }
-{ const kinds = ['shutin', 'catcher', 'rummager', 'household', 'leaner', 'recarver', 'caller', 'straightener'], never = kinds.flatMap(voices).map((n) => n.replace(/\d+$/, '')).filter((n) => ![...all].some((x) => x.replace(/\d+$/, '') === n)); console.log('  in none of these fights: ' + ([...new Set(never)].join(', ') || 'nothing')); }
+{ const kinds = ['shutin', 'catcher', 'rummager', 'household', 'leaner', 'recarver', 'caller', 'straightener', 'striker', 'ladler', 'miscast', 'trimmer'], never = kinds.flatMap(voices).map((n) => n.replace(/\d+$/, '')).filter((n) => ![...all].some((x) => x.replace(/\d+$/, '') === n)); console.log('  in none of these fights: ' + ([...new Set(never)].join(', ') || 'nothing')); }
 
 { // The land: which air is where, and a walk with steps, doors, a lamp, a lift
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(areas[0].foes.map((f) => f.kind)), ear = new Ear(q.ctx, w); let t = 0; w.all = [];

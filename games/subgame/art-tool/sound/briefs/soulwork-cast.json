@@ -1,0 +1,335 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for the fifth region, the Cold Foundry: the weights taken from people are cast here into bars. There is no fire. The lead is liquid and cold, white, quiet as milk. It does not want to become square: whatever is cast sets as the thing it once clung to, half a window, a kettle, an umbrella, so it is melted and cast again, over and over, until it has forgotten. The creatures here are no people any more. The foundry is a deep black shaft of stone and iron, hard and still; there is no wind.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS). Here he must be able to dodge by ear alone.",
+ "mood": "Cold, black, hard, exact. Lead has no ring: it is dead, dense and short; only hammers, ladles and shears of iron ring a little. Never a hiss, never steam, never fire. No reverberation in the files beyond a very short cold stone answer. No comic sounds, no blood, no voices, no breath.",
+ "music": [],
+ "note": "No music in this order. Every warning must hold its presence from its first 0.1 s to its end above 300 Hz (about -21 LUFS on a phone speaker), brighter than the thud of a blow, since the tail of the last blow, the ring of a parry and hits of the player lie over it. A file whose blow is said to come at its end is cut off there: the blow is a file of its own.",
+ "effects": [
+  {
+   "name": "strike-lifts",
+   "seconds": 0.55,
+   "often": "very often",
+   "what": "THE TWO STRIKERS. Two who have been striking the same lump of lead for centuries, one after the other, and have never lost the beat; the first with the higher, lighter hammer, the second with the lower, heavier one. Now they strike at the player, who stands between them as if he were the lump: first at 0.80 s, second at 1.45, first again at 2.10, second again at 2.75, always 0.65 s apart. He must learn to dodge the four by ear. Both hammers go up: two iron heads on long wooden handles leave the lead together, and at 0.45 s they hang still overhead. Clear from the first moment.",
+   "zh": "两把锤举起来",
+   "count": 2
+  },
+  {
+   "name": "strike-falls-high",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "THE TWO STRIKERS. Two who have been striking the same lump of lead for centuries, one after the other, and have never lost the beat; the first with the higher, lighter hammer, the second with the lower, heavier one. Now they strike at the player, who stands between them as if he were the lump: first at 0.80 s, second at 1.45, first again at 2.10, second again at 2.75, always 0.65 s apart. He must learn to dodge the four by ear. The FIRST one lets his hammer fall: a narrow bright rush that quickens; the blow comes exactly at the end of the file.",
+   "zh": "甲的锤落下"
+  },
+  {
+   "name": "strike-falls-low",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "THE TWO STRIKERS. Two who have been striking the same lump of lead for centuries, one after the other, and have never lost the beat; the first with the higher, lighter hammer, the second with the lower, heavier one. Now they strike at the player, who stands between them as if he were the lump: first at 0.80 s, second at 1.45, first again at 2.10, second again at 2.75, always 0.65 s apart. He must learn to dodge the four by ear. The SECOND one lets his hammer fall: a broader, darker rush that quickens; the blow comes exactly at the end. One must know at once that it is not the first.",
+   "zh": "乙的锤落下"
+  },
+  {
+   "name": "strike-high",
+   "seconds": 0.6,
+   "often": "very often",
+   "what": "THE TWO STRIKERS. Two who have been striking the same lump of lead for centuries, one after the other, and have never lost the beat; the first with the higher, lighter hammer, the second with the lower, heavier one. Now they strike at the player, who stands between them as if he were the lump: first at 0.80 s, second at 1.45, first again at 2.10, second again at 2.75, always 0.65 s apart. He must learn to dodge the four by ear. The blow of the FIRST: iron on a block of cold lead, short, hard, a small high ring that dies within 0.25 s. Loudest within the first 0.01 s. About -18 LUFS.",
+   "zh": "甲的一下",
+   "count": 2
+  },
+  {
+   "name": "strike-low",
+   "seconds": 0.6,
+   "often": "very often",
+   "what": "THE TWO STRIKERS. Two who have been striking the same lump of lead for centuries, one after the other, and have never lost the beat; the first with the higher, lighter hammer, the second with the lower, heavier one. Now they strike at the player, who stands between them as if he were the lump: first at 0.80 s, second at 1.45, first again at 2.10, second again at 2.75, always 0.65 s apart. He must learn to dodge the four by ear. The blow of the SECOND: the answer to it, on the same block: a fourth lower, rounder, heavier. Loudest within the first 0.01 s. High and low together are question and answer; anyone could clap along.",
+   "zh": "乙的一下",
+   "count": 2
+  },
+  {
+   "name": "strike-both",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "THE TWO STRIKERS. Two who have been striking the same lump of lead for centuries, one after the other, and have never lost the beat; the first with the higher, lighter hammer, the second with the lower, heavier one. Now they strike at the player, who stands between them as if he were the lump: first at 0.80 s, second at 1.45, first again at 2.10, second again at 2.75, always 0.65 s apart. He must learn to dodge the four by ear. For once they do not take turns: both spread their arms and heave up together, slowly, much higher. The missing beat itself is the threat. It draws together, holds, and rushes down on both sides; the blow comes exactly at the end of the file.",
+   "zh": "两把一起举"
+  },
+  {
+   "name": "strike-ring",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "THE TWO STRIKERS both hit the ground at once: the entire floor of cast lead answers, and the shock runs outwards along the ground, away from the player. The picture will NOT shake, so the weight must be heard: dense, deep, with a body between 300 and 900 Hz that a phone can play. Loudest within the first 0.02 s. About -16 LUFS.",
+   "zh": "两把一起砸"
+  },
+  {
+   "name": "strike-amiss",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "THE TWO STRIKERS: the player has turned one hammer aside and the other has come down on his mate's back. For the first time in centuries the beat is broken: one dull wrong blow, a hammer head turns over on stone, then nothing where the next should be. Satisfying for the player and a little sad.",
+   "zh": "乱了拍子"
+  },
+  {
+   "name": "strike-alone",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE TWO STRIKERS, one of them has fallen. The one who is left goes on: his blow on the block, exact as ever, loudest within the first 0.01 s, and afterwards one hears that he waits for the other: a tiny settling of the handle in his hands. The saddest sound of the region.",
+   "zh": "剩下一个，对着空处打"
+  },
+  {
+   "name": "strike-dies",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "One of THE TWO STRIKERS falls: first the hammer goes down, its handle after it, then the heavy one who held it, without haste.",
+   "zh": "对锤的倒下",
+   "count": 2
+  },
+  {
+   "name": "strike-far",
+   "seconds": 10.4,
+   "often": "loops for minutes",
+   "what": "THE TWO STRIKERS from far away through the shaft of the foundry, before anybody has seen them: high, low, high, low, one stroke exactly every 0.65 s (sixteen strokes, the loop closes exactly), soft, round, patient, with a little cold stone round it. It teaches the beat long before he meets them. About -32 LUFS.",
+   "zh": "远处两把锤",
+   "loop": true
+  },
+  {
+   "name": "ladle-back",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. He takes the full ladle far back: the lead creeps over the rim and hangs down, longer and longer, and he hurls it; the lead lands exactly at the end of the file. Clear from the start, rising.",
+   "zh": "勺往身后带"
+  },
+  {
+   "name": "ladle-pours",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. Six metres of cold lead fall along the ground in one strip and are still at once: a long heavy flat slap that runs away from him, no splashing, no hiss, then a skin that sets. Loudest within the first 0.05 s.",
+   "zh": "泼出一条铅"
+  },
+  {
+   "name": "ladle-over",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. The player is too near: he turns the ladle over, lifts it high and brings its bottom down; the blow comes exactly at the end of the file. Iron bowl, long wooden handle, a small dry knock as it turns over.",
+   "zh": "空勺翻过来举高"
+  },
+  {
+   "name": "ladle-strikes",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. The bottom of the iron ladle comes down: a stifled bell with a hand upon it. Loudest within the first 0.02 s. About -18 LUFS.",
+   "zh": "勺底砸下来"
+  },
+  {
+   "name": "ladle-fills",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. His ladle is empty. He kneels at the pool and dips it: it goes under slowly (0 to 0.6 s), fills without a gurgle, and at 1.3 s comes up heavy, one thick drop falling back. For the player it says: now, behind him. It must be known from ten metres away.",
+   "zh": "回池边舀满"
+  },
+  {
+   "name": "ladle-walks",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. He runs back to his pool with the empty ladle over his shoulder: one step, and the hollow iron knocks against his back. Tells the player that he is harmless now.",
+   "zh": "扛着空勺跑",
+   "count": 3
+  },
+  {
+   "name": "ladle-near",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. Nobody is there. He looks into the ladle; one drop gathers at the rim and falls back into it.",
+   "zh": "没看见你的时候",
+   "count": 2
+  },
+  {
+   "name": "ladle-dies",
+   "seconds": 1.7,
+   "often": "now and then",
+   "what": "THE LADLER. A caster whose two arms have grown together into one long-handled ladle; the lead in it is always level, however crooked he stands. He falls: the ladle comes down first and rolls half round on its rim, and what was in it runs out and sets.",
+   "zh": "舀铅的倒下"
+  },
+  {
+   "name": "mis-low",
+   "seconds": 0.85,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. LOW: it draws back along the ground, scraping on many short legs, is quite still from 0.4 to 0.65 s (but one hears it is taut), and leaps; it lands exactly at the end of the file.",
+   "zh": "矮的要扑"
+  },
+  {
+   "name": "mis-snaps",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. LOW: its front lifts and opens like two chairs folded apart; it snaps shut exactly at the end of the file.",
+   "zh": "矮的要夹"
+  },
+  {
+   "name": "mis-high",
+   "seconds": 1.25,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. TALL: it stretches both arms up and leans back, the joints of the frame complain higher and higher, at 0.85 s it stands on the edge, and then it comes over; it lands exactly at the end of the file.",
+   "zh": "高的要倒下来"
+  },
+  {
+   "name": "mis-lifts",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. TALL: one long leg is pulled up from the ground, and stamps; the stamp comes exactly at the end of the file.",
+   "zh": "高的抬起一条腿"
+  },
+  {
+   "name": "mis-long",
+   "seconds": 0.95,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. LONG: the long arm goes round behind its back, rib after rib spreads, seven small dry clicks that come quicker and quicker; it sweeps exactly at the end of the file.",
+   "zh": "长的要扫"
+  },
+  {
+   "name": "mis-folds",
+   "seconds": 0.75,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. LONG: one arm is folded up on end, three clicks shut like an umbrella, one held moment, and it lashes out exactly at the end of the file.",
+   "zh": "长的要抽"
+  },
+  {
+   "name": "mis-hit-low",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. LOW: many short legs land at once, a bundle of dead lead. Loudest within the first 0.02 s.",
+   "zh": "矮的扑到"
+  },
+  {
+   "name": "mis-hit-high",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. TALL: a whole window frame of lead falls flat on stone; after 0.15 s one loose bar settles. Loudest within the first 0.02 s. About -17 LUFS.",
+   "zh": "高的砸下来"
+  },
+  {
+   "name": "mis-hit-long",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. LONG: thin ribs of lead cut through the air one behind the other, a comb of wind. Loudest at 0.1 s.",
+   "zh": "长的扫过去"
+  },
+  {
+   "name": "mis-scatters",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. The player has shaken it apart: a room full of old things falls to the floor and lies there, each piece of a different size, all of dead lead. Loudest within the first 0.05 s, the last piece rolls until 1.1 s.",
+   "zh": "被打散"
+  },
+  {
+   "name": "mis-heart",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. It lies scattered, and for two seconds what it really is lies bright in the middle: a small, near, steady, almost warm hum of something held for a very long time, not loud and not a chime; it says: here. Over the last 0.4 s the pieces round it begin to stir.",
+   "zh": "中间那一小块亮的"
+  },
+  {
+   "name": "mis-gathers",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. The pieces find together again, each into a place that is not its old one: many small quick clacks of lead, then it stands.",
+   "zh": "换一个样子凝起来",
+   "count": 2
+  },
+  {
+   "name": "mis-steps-low",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. One step of the LOW shape: three or four chair legs, close together.",
+   "zh": "矮的走",
+   "count": 2
+  },
+  {
+   "name": "mis-steps-high",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. One step of the TALL shape: one long leg set down, the frame above follows.",
+   "zh": "高的走",
+   "count": 2
+  },
+  {
+   "name": "mis-steps-long",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. One step of the LONG shape: a dragging rib, a click.",
+   "zh": "长的走",
+   "count": 2
+  },
+  {
+   "name": "mis-near",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. Nobody is there. One of its pieces tries to be what it was: a small window latch turns and closes, of lead.",
+   "zh": "没看见你的时候",
+   "count": 2
+  },
+  {
+   "name": "mis-dies",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "THE MISCAST. Things that would not become square after many castings have crept together: the shoulders are a window frame, the arms umbrella ribs, the legs those of chairs, all of dull lead. It has three shapes and changes among them. With closed eyes one must know which it is: LOW is chair legs and short wood-like knocks of lead near the floor; TALL is a big window frame that rises and groans in its joints; LONG is umbrella ribs that open one after another. All falls away and lies still, piece by piece, until only one thing is left, which rocks, and stands upright: what it was in the beginning. A small dignified end.",
+   "zh": "不成形的倒下"
+  },
+  {
+   "name": "trim-opens",
+   "seconds": 0.62,
+   "often": "very often",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. Both shears open wide while it darts forward: thin steel slides along steel, exact, rising, a held tension; they close exactly at the end of the file. It must be heard clearly from the first 0.05 s and never whistle.",
+   "zh": "剪子张开",
+   "count": 2
+  },
+  {
+   "name": "trim-cuts",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. The shears close: one clean cut through something firm, and it is even. Loudest within the first 0.01 s. About -18 LUFS.",
+   "zh": "剪下去",
+   "count": 3
+  },
+  {
+   "name": "trim-shield",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. The shears bite on the rim of the player's shield, a wooden lid with an iron band: a strip of it goes. One understands: do not hold it up a second time.",
+   "zh": "剪在盾上"
+  },
+  {
+   "name": "trim-circles",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. You keep your hands to yourself, and it does not know what to cut. It walks round you and snips at nothing: two or three small quick empty cuts, uncertain. Soft.",
+   "zh": "绕着你空剪",
+   "count": 3
+  },
+  {
+   "name": "trim-lead",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. It cuts the crust of cold lead off the player's leg: one cut, and a slab falls off all in one piece and breaks neatly. Sounds as if it had helped him.",
+   "zh": "剪掉腿上的铅"
+  },
+  {
+   "name": "trim-sweeps",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. A crumb of lead lies on the ground and it cannot bear that: it is down on its knees (0 to 0.2 s) and picks it up, grain by grain, quick, thorough, seven or eight tiny ticks, and at the end wipes the stone once.",
+   "zh": "跪下捡碎铅"
+  },
+  {
+   "name": "trim-near",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. Nobody is there. It goes along an edge that is already straight and takes off one more hair.",
+   "zh": "没看见你的时候",
+   "count": 2
+  },
+  {
+   "name": "trim-dies",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "THE TRIMMER. Small, quick, spotless; for centuries it has cut off whatever stuck out over the edge of the bars; both hands are shears. It falls, light; the shears close one last time and have cut nothing.",
+   "zh": "修边的倒下"
+  }
+ ]
+}
