@@ -84,7 +84,7 @@ export class Slip {
   /** Laid down quickly: a hand's breadth of way and a small turn, then it lies still. */
   come(wait = 0, span = 0.17): this { this.k = 0; this.all(); this.s.run(span, (k) => { if (this.alive) { this.k = k; this.all(); } }, wait); return this; }
   /** Taken away; nothing on it can be pressed any more. */
-  go(span = 0.11): void { if (!this.alive) return; this.alive = false; if (!this.seen) { this.clear(); return; } this.s.run(span, (k) => { this.k = 1 - k; this.all(); if (k >= 1) { this.clear(); this.gone?.(); } }); }
+  go(span = 0.11): void { if (!this.alive) return; this.alive = false; if (!this.seen) { this.clear(); this.gone?.(); return; } this.s.run(span, (k) => { this.k = 1 - k; this.all(); if (k >= 1) { this.clear(); this.gone?.(); } }); }
   /** Told when it has been taken away. */
   gone: (() => void) | null = null;
 }
