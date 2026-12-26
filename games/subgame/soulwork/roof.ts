@@ -90,7 +90,7 @@ export function roofs(a: Area): Piece[] {
         for (let i = 0; i < rows; i++) { const c = luck(j, i, side * 3 + s.z0); piece(c < (r.broken ? 0.34 - i * 0.05 : 0.09) ? 'p-roof-slates-gone' : c < 0.55 ? 'p-roof-slates-a' : 'p-roof-slates-b', side, u, first + i * deep, w, [w / 4, 1, deep]); }
       }
       // A net with stones lies on it here and there, where the wind gets under the slates.
-      for (let k = 0; k < Math.floor(long * down / 60); k++) piece('p-roof-weight', side, (luck(k, 3, s.z0) - 0.5) * (long - 3), down * (0.35 + luck(k, 5, s.x0) * 0.4), 1.6, [1.1, 1, 1.1], {}, (luck(k, 7, 1) - 0.5) * 24);
+      if (s.y < TALL) for (let k = 0; k < Math.floor(long * down / 60); k++) piece('p-roof-weight', side, (luck(k, 3, s.z0) - 0.5) * (long - 3), down * (0.35 + luck(k, 5, s.x0) * 0.4), 1.6, [1.1, 1, 1.1], {}, (luck(k, 7, 1) - 0.5) * 24);
       for (const e of [-1, 1] as const) if (!joins(e) && free(e, true)) { const m = Math.max(1, Math.round(down)), q = down / m, turned = alongX ? side : -side; for (let i = 0; i < m; i++) piece('p-roof-verge', side, e * long / 2, i * q, 1, [e * turned, 1, q]); }
       if (r.net && hangs) piece('p-roof-hang', side, (r.net === 'n' || r.net === 'e' ? 1 : -1) * (long / 2 - 0.3), -0.3, 1, [1, 1, 1]);
       quad('rock', -long / 2, long / 2, crest, crest + side * (run + (hangs ? OUT : 0)), (_, v) => top(0, v) + 0.1, 0.14, { far: true, dim: 0.7 });

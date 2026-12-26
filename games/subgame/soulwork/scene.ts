@@ -41,6 +41,8 @@ const CELL = 20;
 const HOLES = 0.46;
 /** Metres from the way between two areas at which the other one is shown whole. */
 const SEAM = 32;
+/** Small things on the roofs that are not drawn from afar. */
+const NIGH = new Set(['p-roof-hang', 'p-roof-weight']);
 /** A way that lies higher or lower than this shows nothing of the land behind it but the sill: metres beyond that count threefold. */
 const LEVEL = 6;
 /** A wall that falls over and becomes a slope: seconds it takes. */
@@ -241,6 +243,8 @@ export class Scene {
     const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
     // What some foes throw is painted on a picture that goes when all is built.
+    // What comes down from above in the plain: a wardrobe, held by its middle. It falls too fast for more than its simple form.
+    if (a.falls?.length && MODELS['p-wardrobe']) s.model('junk-falls', [{ kind: 'glb', name: MODELS['p-wardrobe-far'] ? 'p-wardrobe-far' : 'p-wardrobe', at: [0, -1.05, 0] }], { image: sheetOf('field', 'p-wardrobe'), fit: 'file' });
     if (a.foes.some((f) => FIGURES[f.kind]?.foe?.tosses)) for (const [part] of JUNK) if (MODELS[part]) s.model('junk-' + part, [{ kind: 'glb', name: part }], { image: sheetOf('field', part), fit: 'file' });
     // Only what a lamp reaches is cut into small pieces for its light.
     const lit = new Set<string>(), fills = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
@@ -309,7 +313,7 @@ export class Scene {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
         const rest = parts.filter((p) => !alone.has(p)); if (k.startsWith('parts:')) { if (rest.length) { s.model(`k-${a.id}-${k}`, rest, { image: 'parts', fit: 'file', twoSided: true }); s.add(`k-${a.id}-${k}`); } apart(k, parts, null, 'parts', true); yield; continue; }
-        const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far', ...(p.name.startsWith('p-roof-') ? { color: dimmed(p.color ?? '#ffffff', 0.85) } : {}) } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic) };
+        const name = `k-${a.id}-${k}`, plain = parts.filter((p) => p.kind !== 'glb' || !NIGH.has(p.name)).map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far', ...(p.name.startsWith('p-roof-') ? { color: dimmed(p.color ?? '#ffffff', 0.85) } : {}) } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic) };
         if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : pic === 'cast' ? 1.5 : pic === 'lane' ? 0.5 : 1) }; this.swaps.push(swap); apart(k, parts, swap, pic, look.twoSided);
         const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) * sizeOf(pic) / WIDE / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...(pic === 'lane' ? plain.filter((p) => p.kind !== 'glb' || !/^p-(tie|post)-far$/.test(p.name)) : plain)); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
@@ -470,7 +474,7 @@ export class Scene {
   private rain(): void {
     const w = this.world, l = w.falls, on = (t: Thing, v: boolean): void => { if (t.visible !== v) t.visible = v; };
     for (let i = 0; i < Math.max(l.length, this.falling.length); i++) {
-      const q = l[i], t = this.falling[i] ??= { dark: this.stage.add('shade'), it: this.stage.add('junk') }, left = q ? q.at - w.now : 9, at = q && w.areas.flatMap((a) => a.falls ?? []).find((f) => f.at[0] === q.x && f.at[2] === q.z)?.at; on(t.dark, !!at); on(t.it, !!at && left < 1); if (!q || !at) continue;
+      const q = l[i], t = this.falling[i] ??= { dark: this.stage.add('shade'), it: this.stage.add(MODELS['p-wardrobe'] ? 'junk-falls' : 'junk') }, left = q ? q.at - w.now : 9, at = q && w.areas.flatMap((a) => a.falls ?? []).find((f) => f.at[0] === q.x && f.at[2] === q.z)?.at; on(t.dark, !!at); on(t.it, !!at && left < 1); if (!q || !at) continue;
       t.dark.x = q.x; t.dark.y = at[1] + 0.05; t.dark.z = q.z; t.dark.scale(q.r * (0.25 + 0.75 * Math.max(0, 1 - left / 3)));
       // As fast as anything falls after so long a way.
       t.it.x = q.x; t.it.z = q.z; t.it.y = at[1] + left * 34 + 0.4; t.it.scale(q.r * 0.8); t.it.rx = left * 160; t.it.rz = 20 + left * 90;
