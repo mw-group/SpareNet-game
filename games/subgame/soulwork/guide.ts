@@ -1,0 +1,65 @@
+// The lamplighter: whether she is at the lamp, how high she floats, what she says. Words: content/guide.ts, what is settled about her: docs/GUIDE.md.
+// No picture (lamplighter.ts), no sound. She is only there now and then, and nothing waits for her.
+// Kept in the save: the ids of the talks in `deeds.done`, and in `deeds.people` what stands under the keys below, so that opening the game again changes nothing.
+
+import { MODELS } from './models';
+import type { Area, Deeds, Rest } from './types';
+
+type Words = [en: string, ja: string, zh: string];
+interface Talk { id: string; after?: string; at?: string; area?: string; by?: string; deaths?: number; lamps?: number; carries?: true; pressed?: true; empty?: true; road?: true; lines: Words[] }
+/** content/guide.ts. */
+export interface GuideWords { meet: Words[]; lit: Words[]; woke: [deaths: number, line: Words][]; talks: Talk[]; idle: Words[] }
+/** Where he meets her, and how laden he is. */
+export interface Seen { at: string; area: string; load: number }
+
+/** NOW: she is there ('1') or not ('0'), as he sees it. NEXT: the same from the moment he does not look. MISSED: rests without her. LUCK: something happened that brings her sooner. */
+const NOW = 'guide', NEXT = 'guide-next', MISSED = 'guide-missed', LUCK = 'guide-luck', BY = 'guide-by', ROAD = 'guide-road', WOKE = 'guide-woke', IDLE = 'guide-idle';
+/** Until there is a figure of her nobody hears of her. */
+const MADE = !!MODELS.guide;
+/** One rest in three, twice as likely after a lamp was lit or a boss is down; never twice running, and at the latest after so many without her. */
+const CHANCE = 1 / 3, MOST = 4;
+const count = (d: Deeds, k: string): number => Number(d.people[k] ?? 0);
+
+/** Until he has sat down once she is there for certain. */
+export const present = (d: Deeds): boolean => MADE && (d.people[NOW] ?? '1') === '1';
+export const leaving = (d: Deeds): boolean => present(d) && d.people[NEXT] === '0';
+/** Whether it is settled that this changes as soon as nobody sees it. */
+export const turns = (d: Deeds): boolean => (d.people[NEXT] ?? d.people[NOW] ?? '1') !== (d.people[NOW] ?? '1');
+export function turned(d: Deeds): void { if (d.people[NEXT] !== undefined) d.people[NOW] = d.people[NEXT]; }
+/** He has sat down, or woken after a death: settled once each time. */
+export function roll(d: Deeds, chance: () => number = Math.random): void {
+  if (!MADE) return; const was = d.people[NEXT] ?? d.people[NOW] ?? '1', missed = count(d, MISSED), here = was !== '1' && (missed >= MOST || chance() < CHANCE * (d.people[LUCK] ? 2 : 1));
+  d.people[NOW] ??= '1'; d.people[NEXT] = here ? '1' : '0'; if (was === '1') d.people[MISSED] = '1'; else if (here) { d.people[MISSED] = '0'; delete d.people[LUCK]; } else d.people[MISSED] = String(missed + 1);
+}
+export function lucky(d: Deeds): void { d.people[LUCK] = '1'; }
+export function fell(d: Deeds, by: string): void { d.people[BY] = by; }
+/** He has laid down so much at once. */
+export function laid(d: Deeds, weight: number, price: number): void { if (weight > price) d.people[ROAD] = '1'; }
+
+/** Metres her toes hang above the ground: what burns in the lamps is hers, and with every one that is lit they come down a little. */
+export const floats = (d: Deeds): number => 0.1 * Math.max(0, 1 - Math.max(0, d.lit.length - 1) / 9);
+/** Whether she can stand at this lamp: where it burns, and at the very first one before that. */
+export const waits = (a: Area, r: Rest, d: Deeds): boolean => MADE && (d.lit.includes(r.id) || (!!a.start && r === a.rests[0]));
+/** Where she stands and looks: beside the lamp, off the way he comes, if the map does not say it. */
+export function stand(r: Rest): [x: number, y: number, z: number, yaw: number] {
+  if (r.guide) return r.guide; const yaw = r.yaw ?? 0, a = (yaw + 90) / 57.29578; return [r.at[0] + Math.sin(a) * 1.5, r.at[1], r.at[2] + Math.cos(a) * 1.5, yaw];
+}
+
+export class Guide {
+  private all: GuideWords;
+  constructor(all: GuideWords) { this.all = all; }
+  /** He comes near the first lamp for the first time. */
+  meet(d: Deeds): Words[] { if (d.done.includes('guide-met')) return []; d.done.push('guide-met'); return d.lit.length ? this.all.meet.slice(0, 1) : this.all.meet; }
+  lit(d: Deeds): Words[] { return d.lit.length === 1 && present(d) ? this.all.lit : []; }
+  /** The next talk. When all is said, a short line. */
+  speak(d: Deeds, q: Seen): Words[] {
+    const has = (m: string): boolean => d.done.includes(m), t = this.all.talks.find((o) => !has(o.id) && (!o.after || has(o.after)) && (!o.at || o.at === q.at) && (!o.area || o.area === q.area) && (!o.by || o.by === d.people[BY])
+      && (!o.deaths || d.deaths >= o.deaths) && (!o.lamps || d.lit.length >= o.lamps) && (!o.carries || d.weight > 0) && (!o.pressed || q.load >= 3) && (!o.empty || d.weight === 0) && (!o.road || !!d.people[ROAD]));
+    if (t) { d.done.push(t.id); if (t.by) delete d.people[BY]; if (t.road) delete d.people[ROAD]; return t.lines; }
+    const n = count(d, IDLE); d.people[IDLE] = String(n + 1); return this.all.idle.slice(n % this.all.idle.length, (n % this.all.idle.length) + 1);
+  }
+  /** He comes floating back to her lamp. */
+  woke(d: Deeds): Words[] {
+    if (!present(d) || !d.lit.length) return []; const l = [...this.all.woke].reverse().find(([n]) => d.deaths >= n); if (!l || l[0] <= count(d, WOKE)) return []; d.people[WOKE] = String(l[0]); return [l[1]];
+  }
+}

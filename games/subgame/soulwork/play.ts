@@ -13,6 +13,7 @@ import { due, ending } from './ending';
 import { needs, Scene } from './scene';
 import { ALWAYS, LATER } from './models';
 import { first } from './near';
+import { fell, Guide, laid, lucky, present, roll, stand, turned, waits, type GuideWords } from './guide';
 import { Ear, VOICED } from './sound/ear';
 import { SOFT } from './fight/index';
 import { chips, drives, feel, gives } from './fight/weight';
@@ -50,8 +51,31 @@ export class Play {
   /** Lines still to be said by whoever the hero talks with; null while he talks with nobody. */
   private talk: string[] | null = null; private folk: Folk; private cries: { who: Body; at: number; text: string }[] = [];
 
-  constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[], folk: Folk) {
-    this.folk = world.folk = folk;
+  /** The lamplighter: her words come and go by themselves, and nobody has to wait for them. */
+  private guide: Guide;
+  private aside(lines: [string, string, string][]): void { const l = lines.map((q) => this.s.pick(q)); this.hud.aside(l); if (l.length) this.scene.guide.says(l.length * 3.5); }
+  /** While she speaks, the eye goes over to her: she is seen from near, a little to the side. */
+  private sit = 0; private face: Look | null = null;
+  private facing(rest: string): Look | null {
+    const w = this.world, r = w.areas.flatMap((a) => a.rests).find((q) => q.id === rest), h = w.hero; if (!r) return null; const [x, y, z, yaw] = stand(r), fov = 36, far = 3.3, head = { x, y: y + 1.45, z };
+    const wide = Math.atan(0.16 * Math.tan(fov / 2 / DEG) * Math.max(1, (this.s.edge.r - this.s.edge.l) / (this.s.edge.t - this.s.edge.b)));
+    // Nothing may stand between, neither the lamp nor he himself.
+    const free = (e: Spot): boolean => w.ground.ray(head, e, 0.2) >= 1 && [h, { x: r.at[0], z: r.at[2] }].every((o) => { const dx = x - e.x, dz = z - e.z, k = Math.max(0, Math.min(1, ((o.x - e.x) * dx + (o.z - e.z) * dz) / (dx * dx + dz * dz))); return Math.hypot(e.x + dx * k - o.x, e.z + dz * k - o.z) > 0.6; });
+    for (const turn of [15, -15, 35, -35, 55, -55, 75, -75, 100, -100]) {
+      const a = (yaw + turn) / DEG, eye = { x: x + Math.sin(a) * far, y: y + 1.5, z: z + Math.cos(a) * far }; if (!free(eye)) continue;
+      const b = Math.atan2(x - eye.x, z - eye.z) - wide; return { eye, at: { x: eye.x + Math.sin(b) * 4, y: eye.y - 0.28, z: eye.z + Math.cos(b) * 4 }, fov };
+    }
+    return null;
+  }
+
+  /** He comes to the first lamp and has not touched it yet. */
+  private meets(): void {
+    const w = this.world, h = w.hero; if (w.deeds.done.includes('guide-met') || !present(w.deeds) || h.way !== 'ground' || w.foes.some((f) => w.parts.awake(f))) return;
+    for (const a of w.areas) for (const r of a.rests) if (waits(a, r, w.deeds)) { const [x, y, z] = stand(r); if (Math.hypot(h.x - x, h.z - z) < 5 && Math.abs(h.y - y) < 1.5) { this.aside(this.guide.meet(w.deeds)); return; } }
+  }
+
+  constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[], folk: Folk, guide: Guide) {
+    this.folk = world.folk = folk; this.guide = guide;
     this.ear = new Ear(ctx, world);
     this.ctx = ctx; this.world = world; this.t = t; this.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
@@ -62,7 +86,7 @@ export class Play {
   save(): void { this.ctx.save.set('deeds', this.world.keep()); }
 
   // ───────── Sheets ─────────
-  private halt(): void { this.open = true; this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
+  private halt(): void { this.open = true; this.hud.aside([]); this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
   private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.held = true; this.world.free(); this.save(); };
   /** The button that has closed a sheet is still down: on a gamepad the one for going back is the one for rolling. */
   private held = false;
@@ -74,7 +98,8 @@ export class Play {
   /** The world goes on; the hero stands and listens. One line for each press. */
   private listen(who: string): void {
     const bag = this.world.deeds.bag, has = (): number => Object.values(bag).reduce((n, c) => n + c, 0), before = has();
-    this.talk = this.folk.speak(who, this.world.deeds).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
+    const w = this.world, lamp = this.scene.guide.lamp; if (who === 'guide' && lamp) this.face = this.facing(lamp.id);
+    this.talk = (who === 'guide' ? this.guide.speak(w.deeds, { at: lamp?.id ?? '', area: w.here, load: w.hero.load }) : this.folk.speak(who, w.deeds)).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
   }
   private further = (): void => {
     const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null, this.low()); return; }
@@ -83,9 +108,9 @@ export class Play {
   /** How low on the screen whoever speaks is seen, at the height of the breast of one who sits: the paper must not lie over that. */
   private low(): number { const p = this.world.areas.flatMap((a) => a.people ?? []).find((q) => q.who === this.scene.speaker), q = p && this.scene.stage.toScreen(p.at[0], p.at[1] + 0.8, p.at[2]); return q ? q.y : 0; }
   private hush(): void { if (!this.talk) return; this.talk = null; this.scene.speaker = ''; this.hud.speech(''); this.world.free(); this.ctx.input.controls(this.buttons()); this.wish = still(); this.rollFor = 0; }
-  private hears(): void { const { input } = this.ctx; this.wish = still(); const away = this.caught && !input.captured; this.caught = input.captured; if (away || input.pressed('menu')) { this.hush(); this.pause(); } else if (input.pressed('use') || input.pressed('light')) this.further(); }
+  private hears(): void { const { input } = this.ctx; this.wish = still(); const away = this.caught && !input.captured; this.caught = input.captured; if (away || input.pressed('menu')) { this.hush(); this.pause(); } else if (input.pressed('use') || input.pressed('light')) this.further(); else if (this.scene.speaker === 'guide' && this.sit >= 1 && Math.hypot(input.stick('move').x, input.stick('move').y) > 0.6) this.hush(); }
   /** The eye goes a little to the side, so that the hero does not hide whoever speaks. */
-  private aside(dt: number): void { const e = this.eye, off = (((e.yaw - this.world.hero.face) % 360) + 540) % 360 - 180, to = off < 0 ? -32 : 32; if (Math.abs(off) < 32) e.yaw += (to - off) * (1 - Math.exp(-3 * dt)); }
+  private side(dt: number): void { const e = this.eye, off = (((e.yaw - this.world.hero.face) % 360) + 540) % 360 - 180, to = off < 0 ? -32 : 32; if (Math.abs(off) < 32) e.yaw += (to - off) * (1 - Math.exp(-3 * dt)); }
   /** The words of a foe come up half a second before its blow falls. */
   private cryOut(dt: number): void {
     this.cries = this.cries.filter((c) => { if (c.who.stance !== 'act') return false; if (c.who.t < c.at) return true; this.hud.cry(c.who, c.text); return false; });
@@ -164,9 +189,9 @@ export class Play {
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {
-      if (this.talk) { this.hears(); this.aside(dt); } else this.hands(dt); this.left = Math.min(0.1, this.left + dt);
+      if (this.talk) { this.hears(); if (this.scene.speaker !== 'guide') this.side(dt); } else this.hands(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
-      this.learn(dt);
+      this.learn(dt); this.meets();
       if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
       if (w.dead > 3.4) void this.wake();
     }
@@ -174,8 +199,9 @@ export class Play {
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     const f = feel(w.deeds.worn.right); this.eye.near = h.stance === 'act' && (h.move === 'kill' || h.move === 'backstab') && h.t < 0.95 ? f.end.near : 0;
     if (!this.view) this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
-    this.ear.update(dt, this.open);
-    this.scene.update(this.open || this.sinks ? 0 : dt, this.view ?? this.eye.look, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
+    this.ear.update(dt, this.open); this.sit = Math.max(0, Math.min(1, this.sit + (this.talk && this.scene.speaker === 'guide' ? dt : -dt) / 0.9));
+    const k = this.sit * this.sit * (3 - 2 * this.sit), sight = this.view ?? (k && this.face ? between(this.eye.look, this.face, k) : this.eye.look);
+    this.scene.update(this.open || this.sinks ? 0 : dt, sight, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
     this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
     if (this.hud.graded(grade)) { if (grade >= 2) this.hud.teach('try-lay'); else this.lighter(); }
     // Whoever takes up what he lost and is laden by it is told once more that weight can be laid down.
@@ -205,7 +231,7 @@ export class Play {
     const w = this.world, home = w.deeds.restArea || this.known[0].id;
     while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
     if (!this.ready) return;
-    this.target = null; w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
+    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
   }
 
   // ───────── First steps ─────────
@@ -233,7 +259,7 @@ export class Play {
         break;
       }
       case 'hit':
-        if (n.who === h) this.hush();
+        if (n.who === h) { this.hush(); this.hud.aside([]); }
         if (n.by === null) break;
         // The finishing thrust has its own picture, see 'riposte'.
         if (n.by === h && (h.move === 'kill' || h.move === 'backstab')) break;
@@ -262,18 +288,18 @@ export class Play {
       case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
       case 'died':
-        if (n.who === h) { u.big('dead', 3.6, 20, 0.3); this.target = null; } else { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
+        if (n.who === h) { u.big('dead', 3.6, 20, 0.3); this.target = null; fell(w.deeds, n.by?.sort ?? 'fall'); } else { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
         break;
       case 'landed': if (n.deep > 2) s.landed(n.who); s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
       case 'weight': s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
       case 'dropped': break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
       case 'picked-up': this.took = true; u.tell(say('regained'), 2.6); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
-      case 'laid-down': u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
-      case 'lit': u.big('lit', 2.8, 170); this.save(); break;
+      case 'laid-down': laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
+      case 'lit': u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); lucky(w.deeds); this.save(); break;
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
-      case 'woke': s.shows('wake'); break;
-      case 'rested': s.seat(); this.target = null; this.halt(); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); } break;
+      case 'woke': s.shows('wake'); this.aside(this.guide.woke(w.deeds)); this.save(); break;
+      case 'rested': s.seat(); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); } break;
       case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
@@ -294,7 +320,7 @@ export class Play {
       case 'read': { const p = this.t.places[n.id]?.text; if (p) { this.halt(); menu.reading(this.s, this.s.pick(p), this.go); } break; }
       case 'talk': this.listen(n.who); break;
       case 'room': this.target ??= n.boss; break;
-      case 'won': u.big('won', 4, 150); this.target = null; this.save(); break;
+      case 'won': lucky(w.deeds); u.big('won', 4, 150); this.target = null; this.save(); break;
       case 'area': { const place = menu.placed(this.s, this.t, 'area-' + n.id); if (place) u.enter(n.id, place); break; }
       default: break;
     }
@@ -308,7 +334,7 @@ export function playScene(): SceneDef {
       play = null; const c = ctx.content, old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null);
       const all = parts({ gear: await c.get<gear.GearTables>('gear'), blows: await c.get<gear.BlowTables>('blows'), foes: await c.get<Tables['foes']>('foes') });
       const texts = { items: await c.get<menu.Texts['items']>('items'), places: await c.get<menu.Texts['places']>('places') };
-      const folk = new Folk(await c.get<People>('people'));
+      const folk = new Folk(await c.get<People>('people')), guide = new Guide(await c.get<GuideWords>('guide'));
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
       const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear() };
       // The one he stands in and the one he would wake in.
@@ -316,7 +342,7 @@ export function playScene(): SceneDef {
       for (const i of need) areas.push(await c.get<Area>('areas', i));
       // What an earlier play has left behind goes first.
       const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap(needs), ...first(areas, world.hero, deeds.worn)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
-      play = new Play(ctx, world, texts, known, folk); play.start();
+      play = new Play(ctx, world, texts, known, folk, guide); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },
     leave() { play?.stop(); play = null; },

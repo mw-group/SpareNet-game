@@ -10,6 +10,7 @@ import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
 import { Far } from './far';
 import { fewer } from './fewer';
 import { Swish } from './fight/swish';
+import { Lamplighter } from './lamplighter';
 import { Lines } from './lines';
 import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
@@ -143,7 +144,7 @@ export class Scene {
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   /** What is seen in his hands. */
   private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  readonly near: Near; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
+  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx;
@@ -170,7 +171,7 @@ export class Scene {
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
-    this.swish = new Swish(s); this.lines = new Lines(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
+    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
     ctx.release(COPIED);
   }
@@ -208,12 +209,13 @@ export class Scene {
     const of = (p: { sort: string }): boolean => p !== this.hero && filesOf(p.sort).includes(file), off = (p: Puppet | BoxFoe | Figure | Family): void => { if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); };
     for (const [i, p] of this.bodies) if (of(p)) { off(p); this.bodies.delete(i); } this.spare = this.spare.filter((p) => { if (of(p)) off(p); return !of(p); });
     for (const p of this.people) if (p.man && folkOf(p.place.who).includes(file)) { p.man.remove(); p.man = null; }
-    if (file === 'held-pillow') { for (const it of this.soft) it.remove(); this.soft = []; } return true;
+    this.guide.strip(file); if (file === 'held-pillow') { for (const it of this.soft) it.remove(); this.soft = []; } return true;
   }
   /** Everybody whose file may be needed here. */
   private all = (): Who[] => [
     ...this.world.all.map((f): Who => ({ files: filesOf(f.sort), at: { x: f.x, y: f.y + f.lift, z: f.z }, far: this.away(f) })).filter((q) => q.files.length > 0),
     ...this.people.filter((p) => this.world.there(p.place) && PEOPLE[p.place.who]).map((p): Who => ({ files: folkOf(p.place.who), at: { x: p.it.x, y: p.it.y, z: p.it.z }, folk: true })),
+    ...this.guide.who(),
   ];
 
   /** Builds an area; it may be interrupted at every yield. */
@@ -504,7 +506,7 @@ export class Scene {
       if (i.far) { const far = d > SMALL + (i.far.visible ? -1 : 1); on(i.near, !far); on(i.far, far && d < 25); }
       if (i.turn && d < 40) { i.turn = false; i.it.ry = this.open(i.it); }
     }
-    this.folk(dt, look); this.seenOnce = !w.dead;
+    this.folk(dt, look); this.guide.update(real, w, look, this.speaker === 'guide', (b, d) => this.covered(b, d, look, real)); this.seenOnce = !w.dead;
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; on(l.it, l.id !== this.leadOf); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });

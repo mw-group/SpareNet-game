@@ -330,11 +330,14 @@ export class World implements Field {
       if (calm) for (const r of a.rests) see(d.lit.includes(r.id) ? 'rest' : 'light', r.id, r.at, 2);
       for (const i of a.items) if (!this.did(i.id)) see(i.chest ? 'chest' : 'item', i.id, i.at, 1.7, i.item);
       for (const q of a.doors) if (!this.did(q.id)) see('door', q.id, q.at, q.wide / 2 + 1.3);
+      if (calm && this.guest) see('talk', 'guide', this.guest, 1.9, 'guide');
       if (calm) for (const p of a.people) if (this.there(p) && !this.folk?.silent(p.who, d)) see('talk', p.id, p.at, 2.2, p.who);
       for (const q of a.signs ?? []) see('read', q.id, q.at, 1.8);
       for (const l of a.links) if (!l.door || this.did(l.door)) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
     }
   }
+  /** Where the lamplighter is to be spoken to; null while she is away (lamplighter.ts). */
+  guest: readonly number[] | null = null;
   /** Whether this person stands at this place now. */
   there(p: PersonPlace): boolean { return (!p.stage || (this.deeds.people[p.who] ?? '') === p.stage) && !this.folk?.gone(p.who, this.deeds); }
   private find<T extends { id: string }>(of: (a: Area) => T[], id: string): T { for (const a of this.areas) { const q = of(a).find((o) => o.id === id); if (q) return q; } throw new Error(id); }
