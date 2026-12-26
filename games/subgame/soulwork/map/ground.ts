@@ -76,6 +76,7 @@ export class Land implements Ground {
     for (const area of areas) {
       for (const f of area.floors) { const s = slab(f); put(s, (c) => c.slabs.push(s)); }
       for (const w of area.walls) { const u = upright(w); u.gone = u.door !== '' && this.opened.has(u.door); stand(u); }
+      for (const s of area.seams ?? []) if (!areas.some((o) => o.id === s.to)) stand(upright({ ...s, t: 0.4 }));
       for (const r of area.rooms) for (const m of r.mist) stand(upright({ ...m, t: 0.4 }, r.id));
     }
   }

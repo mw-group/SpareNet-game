@@ -83,7 +83,7 @@ console.log('order in which the ways open:', log.join(', '));
 
 const need = (what, p, far) => { if (at(f, p, far) === null) fault(`not reached: ${what} at ${p}`); };
 /** A person with a body of their own stands in that, and in nothing else. */
-const own = (o) => all('walls').some((w) => w.look === 'unseen' && Math.hypot((w.a[0] + w.b[0]) / 2 - o.at[0], (w.a[1] + w.b[1]) / 2 - o.at[2]) < 0.02);
+const own = (o) => all('walls').some((w) => w.look === 'unseen' && Math.hypot((w.a[0] + w.b[0]) / 2 - o.at[0], (w.a[1] + w.b[1]) / 2 - o.at[2]) < 0.5);
 for (const [what, far] of [['rests', 1.8], ['foes', 1], ['items', 1.2], ['people', 2], ['signs', 1.8]]) for (const o of all(what)) {
   need(`${what} ${o.id}`, o.at, far);
   const g = land.floorAt(o.at[0], o.at[2], o.at[1] + 0.2);

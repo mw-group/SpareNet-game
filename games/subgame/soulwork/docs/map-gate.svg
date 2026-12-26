@@ -78,7 +78,7 @@
 <line x1="524.8" y1="579.2" x2="550.4" y2="579.2" stroke="#07090a" stroke-width="19.2" />
 <line x1="437.8" y1="528.0" x2="576.0" y2="528.0" stroke="#07090a" stroke-width="5.1" />
 <line x1="576.0" y1="716.8" x2="576.0" y2="528.0" stroke="#07090a" stroke-width="5.1" />
-<line x1="513.7" y1="615.4" x2="510.3" y2="613.4" stroke="#07090a" stroke-width="3.8" />
+<line x1="514.2" y1="614.5" x2="510.8" y2="612.6" stroke="#07090a" stroke-width="5.8" />
 <line x1="514.4" y1="620.4" x2="505.6" y2="615.3" stroke="#07090a" stroke-width="2.9" />
 <line x1="546.6" y1="686.1" x2="546.6" y2="670.7" stroke="#8fa0a8" stroke-width="1.5" />
 <line x1="546.6" y1="686.1" x2="563.2" y2="686.1" stroke="#8fa0a8" stroke-width="1.5" />
@@ -233,6 +233,7 @@
 <line x1="677.1" y1="627.2" x2="704.0" y2="627.2" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="649.0" y1="627.2" x2="665.6" y2="627.2" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="698.9" y1="627.2" x2="698.9" y2="550.4" stroke="#07090a" stroke-width="7.7" opacity="0"/>
+<line x1="688.4" y1="572.2" x2="686.6" y2="567.3" stroke="#07090a" stroke-width="4.1" />
 <line x1="678.4" y1="550.4" x2="704.0" y2="550.4" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="678.4" y1="550.4" x2="678.4" y2="527.4" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="649.0" y1="527.4" x2="678.4" y2="527.4" stroke="#8fa0a8" stroke-width="2.6" />
@@ -257,6 +258,7 @@
 <line x1="537.6" y1="268.8" x2="665.6" y2="268.8" stroke="#8fa0a8" stroke-width="2.6" />
 <line x1="660.5" y1="512.0" x2="660.5" y2="268.8" stroke="#07090a" stroke-width="7.7" opacity="0"/>
 <line x1="541.4" y1="509.4" x2="541.4" y2="371.2" stroke="#07090a" stroke-width="7.7" />
+<line x1="639.8" y1="297.9" x2="636.5" y2="294.0" stroke="#07090a" stroke-width="7.9" />
 <line x1="281.6" y1="166.4" x2="390.4" y2="166.4" stroke="#07090a" stroke-width="7.7" />
 <line x1="390.4" y1="166.4" x2="428.8" y2="166.4" stroke="#07090a" stroke-width="7.7" />
 <line x1="428.8" y1="166.4" x2="537.6" y2="166.4" stroke="#07090a" stroke-width="7.7" />

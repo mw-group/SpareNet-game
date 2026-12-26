@@ -51,7 +51,7 @@ block(-13, -128, -9.6, -125, 0, 2); foe('rim-1', 'tethered', -11.4, 0, -130, 330
 pad(-20, -152, 22, -122.5, 0, 'stone', THICK); low(-20, -160, -20, -122.5, 0); block(-19, -146, -15.4, -141, 0, 1.6); block(14, -132, 18, -129, 0, 2.2);
 wall(0.4, -122.5, 22, -122.5, 0, 15.8, ROCK); wall(22, -152, 22, -122.5, 0, 15.8, ROCK);
 t.rest('lamp', 8, 0, -140, 200);
-person('bowls', 'bowls', 12, 0, -136, 210); t.body(12, 0, -136, 210, 0.6, -0.3, 0.3, 1.2); t.body(12, 0, -136, 210, 1.6, 0.4, 0.85, 0.57);
+person('bowls', 'bowls', 12, 0, -136, 210); t.body(12, 0, -136, 210, 0.6, -0.61, 0.3, 1.2); t.body(12, 0, -136, 210, 1.6, 0.4, 0.85, 0.57);
 item('cloth', 'fish', -16, 0, -148, { chest: true });
 pad(17.4, -147.2, 20, -144.8, 16, 'planks', { thick: 0.2 }); rail(17.4, -147.2, 17.4, -144.8, 16, 16); rail(17.4, -147.2, 20, -147.2, 16, 16); rail(17.4, -144.8, 20, -144.8, 16, 16);
 t.lift('basket', [18.6, 0, -146], [18.6, 16, -146], 90, { first: 'high' });
@@ -158,7 +158,7 @@ foe('under-1', 'tethered', 38.4, 9, -158, 190);
 sign('board-bridge', 38.8, 9, -155.2, 180);
 pad(36, -154, 37.8, -138, 9, 'planks', { thick: 0.2, bears: 0 });
 pad(33.4, -138, 42, -126, 9, 'rock', THICK); wall(33.4, -138, 33.4, -126, 9, 5.8, ROCK); low(42, -138, 42, -126, 9); low(33.4, -126, 42, -126, 9); low(37.8, -138, 42, -138, 9); low(33.4, -138, 36, -138, 9); cliff(41.2, -138, 41.2, -126, -60, 9);
-person('scribe', 'scribe', 39.5, 9, -129, 250);
+person('scribe', 'scribe', 39.5, 9, -129, 250); t.body(39.5, 9, -129, 250, 0.82, -0.24, 0.4, 1.3); // one may walk over the papers
 item('shears', 'shears', 40.6, 9, -133.4); item('rivet-3', 'rivet', 40.8, 9, -136.6); item('slip-last', 'slip-last', 40.8, 9, -127.2);
 pad(33.4, -126, 38, -122.4, 9, 'rock', THICK); t.data.walls = t.data.walls.filter((w) => !(w.a[1] === -126 && w.b[1] === -126 && w.y0 === 9)); low(38, -126, 42, -126, 9); low(38, -126, 38, -122.4, 9); low(33.4, -122.4, 38, -122.4, 9); wall(33.4, -126, 33.4, -122.4, 9, 13, ROCK);
 t.ladder('underladder', [36.7, 9, -124.2], [35, 24, -119], 0, { first: 'low' });
@@ -168,7 +168,7 @@ slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120,
 foe('steps-1', 'tethered', 28, 24, -116, 180);
 pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -120, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -120, 34, -120, 24); low(16, -120, 26, -120, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
 cliff(35.2, -120, 35.2, -82, -60, 24); cliff(16.6, -119.6, 16.6, -98, 0, 24);
-person('ahead', 'ahead', 32, 24, -86, 230);
+person('ahead', 'ahead', 32, 24, -86, 230); t.body(32, 24, -86, 230, 0.8, -0.23, 1, 1); // the sword beside them lies flat and stops nobody
 item('rivet-4', 'rivet', 34.6, 24, -84); item('crumbs-3', 'crumb', 17.6, 24, -118.4, { count: 8 }); item('crumbs-4', 'crumb', 24, 16, -138, { count: 5 }); item('crumbs-5', 'crumb', -18.6, 0, -99, { count: 5 });
 
 // ───── 8. The yard of the swallower. South: the pit, and the stool. North: the city.
