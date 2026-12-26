@@ -108,7 +108,7 @@ export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('hel
 
 /** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', junk: 'planks', table: 'planks', beam: 'planks', plaster: 'stone', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks', shaft: 'rock' };
-const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain' }, pillar: { shaft: 'runs', 'shaft-old': 'runs-old', ledge: 'ledge', under: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' } };
+const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain', path: 'plain' }, pillar: { shaft: 'runs', 'shaft-old': 'runs-old', ledge: 'ledge', under: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' } };
 /** The picture for a look in an area, if there is one. */
 export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
 /** The pictures that only this area lies on. */

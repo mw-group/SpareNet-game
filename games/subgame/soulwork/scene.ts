@@ -43,7 +43,7 @@ const PAN = 0.55;
 /** Painted blocks that are darker than their picture. */
 /** The upper edge of a slab. The old wall is painted darker by so much; where the two meet it is made as light as the other. */
 const EDGE = 0.12, OLD = 1.2;
-const SHADE: Record<string, string> = { 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', under: '#8f8c86', counter: '#b5afa4', rail: '#dedad2' };
+const SHADE: Record<string, string> = { path: '#c6c0b4', 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', under: '#8f8c86', counter: '#b5afa4', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms. */
 const PLAIN = 32;
 /** From here on a thing that lies about shows its simple form. */
