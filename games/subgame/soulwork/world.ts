@@ -606,7 +606,7 @@ export class World implements Field {
         const grade = this.parts.grade(d, heap ? q!.weight : 0), down = grade >= l.needs; if (l.to && !this.has(l.to)) continue;
         // At rest under somebody it will not carry: said once, or he takes it for a thing that only lies there.
         if (down !== (at > 0.5)) { if (Math.abs(at - home) < 0.02 && !this.still.has(l.id)) { on = true; if ((this.stood += dt) > 1.2) { this.stood = 0; this.still.add(l.id); this.tell({ t: l.floats ? 'too-heavy' : 'too-light', id: l.id }); } } continue; }
-        on = true; if ((this.stood += dt) > 0.6) { this.stood = 0; this.called.delete(l.id); this.tell({ t: 'moved', id: l.id }); this.walk.mount(h, l); this.near = null; }
+        on = true; if ((this.stood += dt) > 0.6) { this.stood = 0; if (home && !down) this.still.add(l.id); this.called.delete(l.id); this.tell({ t: 'moved', id: l.id }); this.walk.mount(h, l); this.near = null; }
       // Never down onto his head. What lies on a mat comes down with it, so it is waiting for nobody up there.
       } else if (Math.abs(at - home) > 0.02 && (!heap || !home) && !this.called.has(l.id) && (home || h.y > p.y - 0.5 || flat(h, l.low[0], l.low[2]) > 2) && (flat(h, p.x, p.z) > 6 || Math.abs(h.y - p.y) > 3)) this.called.set(l.id, home);
     }

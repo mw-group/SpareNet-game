@@ -58,21 +58,21 @@ const snug = (x, z) => {
   const of = (q) => { const l = [0, 1, 2].map((i) => Math.hypot(q[(i + 1) % 3][0] - q[(i + 2) % 3][0], q[(i + 1) % 3][1] - q[(i + 2) % 3][1])), s = l[0] + l[1] + l[2]; return [0, 1].map((k) => (q[0][k] * l[0] + q[1][k] * l[1] + q[2][k] * l[2]) / s); };
   return tris.map((q) => { const m = of(q); return { q, x: m[0], z: m[1], d: Math.hypot(m[0] - x, m[1] - z) }; }).reduce((a, b) => (b.d < a.d ? b : a));
 };
-const round = (x, z, a, b, yaw, n = 8) => Array.from({ length: n }, (_, i) => { const k = (i + 0.5) / n * Math.PI * 2, r = yaw / 57.29578, p = Math.sin(k) * a, q = Math.cos(k) * b; return [r3(x + p * Math.cos(r) + q * Math.sin(r)), r3(z - p * Math.sin(r) + q * Math.cos(r))]; });
+const round = (x, z, a, b, yaw, n = 14) => Array.from({ length: n }, (_, i) => { const k = (i + 0.5) / n * Math.PI * 2, r = yaw / 57.29578, p = Math.sin(k) * a, q = Math.cos(k) * b; return [r3(x + p * Math.cos(r) + q * Math.sin(r)), r3(z - p * Math.sin(r) + q * Math.cos(r))]; });
 /** Pressed into the grass: `a` half as wide, `b` half as long, lying towards `yaw`. A wreath of bent grass, and in it the paler ground. */
 const hollow = (s, a, b, yaw, dx = 0, dz = 0, more = {}) => {
-  const x = s.x + dx, z = s.z + dz; for (const [k, up, look] of [[1.35, 0.03, 'grass'], [1, 0.05, 'mud']]) t.floor(round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)]), look, { thick: 0.04, ...more });
-  return [r3(x), r3(plane(s.q, x, z) + 0.05), r3(z)];
+  const x = s.x + dx, z = s.z + dz; for (const [k, up, look] of [[1.35, 0.014, 'grass'], [1, 0.034, 'mud']]) t.floor(round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)]), look, { thick: 0.04, ...more });
+  return [r3(x), r3(plane(s.q, x, z) + 0.034), r3(z)];
 };
 /** The rim of a deep one: bent grass that rises round it, so that it holds something. */
-const rim = (s, a, b, yaw, dx, dz, high) => { const x = s.x + dx, z = s.z + dz, l = [[1.02, high], [1.42, 0.02]].map(([k, up]) => round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)])); for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; t.floor([l[1][i], l[1][j], l[0][j]], 'grass', { thick: 0.04 }); t.floor([l[1][i], l[0][j], l[0][i]], 'grass', { thick: 0.04 }); } };
+const rim = (s, a, b, yaw, dx, dz, high) => { const x = s.x + dx, z = s.z + dz, l = [[1.02, high], [1.42, 0.02]].map(([k, up]) => round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)])); for (let i = 0; i < 14; i++) { const j = (i + 1) % 14; t.floor([l[1][i], l[1][j], l[0][j]], 'grass', { thick: 0.04 }); t.floor([l[1][i], l[0][j], l[0][i]], 'grass', { thick: 0.04 }); } };
 /** A tuft: a few blades that lean apart. One walks through it. */
 const tuft = (x, z, high = 0.3) => { const y = top(x, z); for (let i = 0; i < 5; i++) { const a = i * 2.4 + x, r = 0.07 + (i % 3) * 0.05, X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r; block(r3(X - 0.02), r3(Z - 0.03), r3(X + 0.02), r3(Z + 0.03), r3(y - 0.02), r3(high * (0.6 + (i % 3) * 0.2)), 'blade'); } };
 /** The hollow of somebody who has been beaten: full, and grown over. Till then it lies there empty. */
 const mound = (mark, x, z, a, b, yaw, high = 0.85, [lx, lz] = [0, 0]) => {
   const s = snug(x, z), at = hollow(s, a, b, yaw, 0, 0, { when: ['!' + mark] }), ring = round(s.x, s.z, a * 1.25, b * 1.25, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) - 0.1)]), crest = round(s.x, s.z, a * 0.5, b * 0.5, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, s.x, s.z) + high + (X - s.x) * lx + (Z - s.z) * lz)]);
   // Its flanks: each is halved, so that every slab is even.
-  for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; t.floor([ring[i], ring[j], crest[j]], 'grass', { thick: 0.3, when: [mark] }); t.floor([ring[i], crest[j], crest[i]], 'grass', { thick: 0.3, when: [mark] }); }
+  for (let i = 0; i < 14; i++) { const j = (i + 1) % 14; t.floor([ring[i], ring[j], crest[j]], 'grass', { thick: 0.3, when: [mark] }); t.floor([ring[i], crest[j], crest[i]], 'grass', { thick: 0.3, when: [mark] }); }
   t.floor(crest, 'grass', { thick: 0.3, when: [mark] }); return at;
 };
 
@@ -93,7 +93,7 @@ t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { t
   const [x, z] = [-4, -208], R = 5.4; for (const [y0, y1, look] of [[-70, 0.9, 'shaft'], [-140, -70, 'earth'], [-201, -140, 'cliff']]) for (const [a, b, c, d] of [[-R, -R, R, -R], [-R, R, R, R], [-R, -R, -R, R], [R, -R, R, R]]) wall(x + a, z + b, x + c, z + d, y0, y1 - y0, { look, t: 0.8 });
   for (const [a, b, w, y] of [[-7, -4, 0.7, -206], [6.6, 5, 0.5, -207.4], [2, -8, 0.4, -205]]) block(x + a - w, z + b - w, x + a + w, z + b + w, y, 40, 'beam');
 }
-const first = snug(-34, -236); sign('look-hollows', ...hollow(first, 0.8, 1.2, 40), 220); for (const [a, b, w] of [[1.3, 0.4, 0.12], [1.6, -0.3, 0.09], [1.0, 1.1, 0.07]]) { const [x, y, z] = P(first.x + a, first.z + b); block(x - w, z - w, x + w, z + w, y - 0.05, 0.13, 'lead'); }
+const first = snug(-34, -236); sign('look-hollows', ...hollow(first, 0.8, 1.2, 40), 220); for (const [a, b, yaw, lean] of [[1.3, 0.4, 20, 14], [1.6, -0.3, 130, -9], [1.0, 1.1, 255, 6]]) { const [x, y, z] = P(first.x + a, first.z + b); t.prop('p-find-scrap', x, y, z, yaw, 1, lean); }
 
 // ───── 2. The meadow, and the only lamp.
 t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });
@@ -151,10 +151,10 @@ foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('re
   // Those who came too early dug for themselves. Beside each of their hollows lies what they took out, and nothing has grown on it.
   for (const [n, a, d] of [['rest-1', 1.1, 1.75], ['rest-2', 2.4, 1.7], ['rest-3', 4.3, 1.7], ['rest-4', 5.6, 1.7]]) {
     const at = t.data.foes.find((q) => q.id === 'mud-' + n).at, x = at[0] + Math.sin(a) * d, z = at[2] + Math.cos(a) * d, l = round(x, z, 0.5, 0.75, a * 57).map(([X, Z]) => [X, Z, r3(top(X, Z) + 0.01)]), c = [r3(x + 0.08), r3(z - 0.05), r3(top(x, z) + 0.24)];
-    for (let i = 0; i < 8; i++) t.floor([l[i], l[(i + 1) % 8], c], 'mud', { thick: 0.04 });
+    for (let i = 0; i < 14; i++) t.floor([l[i], l[(i + 1) % 14], c], 'mud', { thick: 0.04 });
   }
 }
 sight([6, top(6, -174) + 1.7, -174], [-6, -208.6, -206], 'where one came down, from the brow');
-t.data.ways = [{ to: 'gate', at: [-4, 2.3, -208] }];
+t.data.ways = [{ to: 'gate', at: [-4, -210.4, -208] }]; // Where one stands down here: from it the scale is brought, or it neither lies there nor ever rises again.
 t.soffits();
 export default t.data;
