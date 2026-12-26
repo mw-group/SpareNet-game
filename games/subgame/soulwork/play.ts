@@ -8,6 +8,7 @@ import { H, L, PAPER, Screen, W } from './kit';
 import { UI_LATER } from './slips';
 import * as menu from './menu';
 import { parts, type Tables } from './parts';
+import { probe, type Probe } from './probe';
 import type { Cut } from './puppet';
 import { due, ending } from './ending';
 import { flatGround, needs, Scene } from './scene';
@@ -87,8 +88,9 @@ export class Play {
     this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? this.beside() : 0);
   }
-  stop(): void { this.ready = false; this.ear.stop(); this.scene.stop(); }
-  start(): void { this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  private probe: Probe | null = null;
+  stop(): void { this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.scene.stop(); }
+  start(): void { this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
   /** What people talk about later: the first weapon that is improved so far. Saves from before get it as soon as they are kept again. */
   private marks(): void { const d = this.world.deeds, most = Math.max(0, ...Object.values(d.up)); for (const n of [3, 4]) if (most >= n && !d.done.includes('up-' + n)) d.done.push('up-' + n); }
@@ -226,7 +228,7 @@ export class Play {
   private lighter(): void { if (this.again) { this.again = false; this.hud.learned('now-lay'); } }
 
   update(dt: number): void {
-    if (!this.ready) return;
+    this.probe?.tick(dt); if (!this.ready) return;
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {
@@ -418,7 +420,7 @@ let play: Play | null = null;
 export function playScene(): SceneDef {
   return {
     async enter(ctx, data) {
-      play = null; const c = ctx.content, old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null);
+      probe?.save(ctx); play = null; const c = ctx.content, old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null);
       const all = parts({ gear: await c.get<gear.GearTables>('gear'), blows: await c.get<gear.BlowTables>('blows'), foes: await c.get<Tables['foes']>('foes') });
       const texts = { items: await c.get<menu.Texts['items']>('items'), places: await c.get<menu.Texts['places']>('places') };
       const people = await c.get<People>('people'), folk = new Folk(people), guide = new Guide(await c.get<GuideWords>('guide'));

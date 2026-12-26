@@ -88,7 +88,7 @@ export const FIGURES: Record<string, Shape> = {
   // It lies in the road like any other stone until somebody steps on it.
   paving: { model: 'paving', parts: [], foe: { pace: { trudge: 1.5 }, die: 3, hides: true, phases: [{ show: '', prefix: '', suffix: '-lies', walk: 'trudge', idle: 'lies' }, { show: '', prefix: '', walk: 'trudge', idle: 'stoops' }] } },
   // One carries the other; after the knee the clips of the second.
-  turntaker: { model: 'turntaker', parts: [], foe: { pace: { walks: 2.1, walks2: 1.6 }, die: 3, phases: [{ show: '', prefix: '', walk: 'walks', idle: 'carries' }, { show: '', prefix: '', suffix: '2', walk: 'walks2', idle: 'carries2' }] } },
+  turntaker: { model: 'turntaker', parts: [], foe: { pace: { walks: 2.1, walks2: 1.6 }, die: 3, as: { sag: 'sag2' }, phases: [{ show: '', prefix: '', walk: 'walks', idle: 'carries' }, { show: '', prefix: '', suffix: '2', walk: 'walks2', idle: 'carries2' }] } },
   // All of it is below the lead but a wave.
   sunk: { model: 'sunk', parts: [], foe: { pace: { ripples: 2.5 }, die: 3, hides: true, phases: [{ show: '', prefix: '', walk: 'ripples', idle: 'still' }] } },
   // Lower from street to street. The lump he has taken is in his hand until it lies with the rest.
