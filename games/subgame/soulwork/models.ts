@@ -54,6 +54,8 @@ export interface Shape {
     flat?: Record<string, number>;
     /** Between these seconds of a move, and only while it holds somebody, the clip with `-hold` behind its name. */
     held?: Record<string, [from: number, to: number]>;
+    /** Moves with which it runs off with somebody, and how fast its feet go in the clip `<move>-carry`; it sets him down in `<move>-set`. */
+    carries?: Record<string, number>;
     /** Moves that are the same clip as another one, and moves that never come up and so need none. */
     as?: Record<string, string>; never?: string[];
     /** Poses that two do in turns while they wait, and how long one round is: the second begins half a round later. */
@@ -98,7 +100,7 @@ export const FIGURES: Record<string, Shape> = {
   sunk: { model: 'sunk', parts: [], foe: { pace: { ripples: 2.5 }, die: 3, hides: true, phases: [{ show: '', prefix: '', walk: 'ripples', idle: 'still' }] } },
   // Lower from street to street. The lump he has taken is in his hand until it lies with the rest.
   allbearer: { model: 'allbearer', parts: [], foe: { pace: { treads: 1.9, treads2: 1.6, treads3: 1.1 }, die: 7, notice: 2.4, swaps: { move: 'hoist', until: 2.2, shows: 'lump' }, phases: [{ show: '', prefix: '', walk: 'treads', idle: 'stoops' }, { show: '', prefix: '', suffix: '2', walk: 'treads2', idle: 'leans' }, { show: '', prefix: 'low-', walk: 'treads3', idle: 'crawls' }] } },
-  swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.7, 'light-fly': 4.2 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
+  swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.2, 'walk-left': 0.8, 'walk-right': 0.8, 'light-fly': 4.2 }, carries: { gulp: 3.4 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };
 
 /** People from files. Besides stay, talk and flinch: `takes`, once when something is given; `now`, every so many seconds while nobody speaks with them; `ends`, once when a talk is over; `gift`, once after the talk of that name, with the thing in the hand from the first to the second moment, and from then on the clips stay2 and talk2. */

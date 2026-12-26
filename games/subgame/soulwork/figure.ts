@@ -201,6 +201,8 @@ export class Figure {
   /** Whether the file has a clip for each of these moves, in one of its phases. */
   can(moves: string[]): boolean { const has = this.man.clips, heads = ['', ...(this.shape.foe?.phases ?? []).map((p) => p.prefix)]; const q = this.shape.foe; return moves.every((m) => q?.never?.includes(m) || heads.some((h) => has.includes(h + (q?.as?.[m] ?? m)))); }
 
+  /** From which second of its move on it sets down whom it has carried off; -1 as long as it has carried nobody. */
+  private hauls = -1;
   /** The move it has just been in. */
   private cut = '';
   /** It has become another one, and still has to come up as that. */
@@ -277,6 +279,11 @@ export class Figure {
     // One with no such clip for the state it is in falls as when it is stabbed.
     if (b.stance === 'dead') return { name: [own('die'), own('killed')].find((c) => c.endsWith('die') || c.endsWith('killed')) ?? own('die'), at: b.t + (this.lain && !q.rises ? 1 : 0) }; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
     const h = this.holds && b.stance === 'act' ? q.held?.[b.move] : undefined; if (h && b.t >= h[0] && b.t < h[1]) return { name: own(b.move + '-hold'), at: b.t - h[0] };
+    // It runs off with whom it has caught in its hands and sets him down where it stops.
+    const far = b.stance === 'act' ? q.carries?.[b.move] : undefined, load = own(b.move + '-carry');
+    if (!far || b.t < 0.5 || !load.endsWith('-carry')) this.hauls = -1;
+    else if (this.holds) { if (v > 1) { this.hauls = b.t; return { name: load, speed: v / far }; } if (this.hauls >= 0) return { name: own(b.move + '-set'), at: 0 }; }
+    else if (this.hauls >= 0) { this.hauls = Math.min(this.hauls, b.t); return { name: own(b.move + '-set'), at: b.t - this.hauls }; }
     if (b.stance === 'act') { this.cut = b.move; return { name: own(q.as?.[b.move] ?? b.move), at: b.t }; }
     if (b.stance === 'open') return { name: own('open'), at: b.t };
     const c = q.broken?.[this.cut]; if (c && b.stance === 'hurt' && (!c[1] || b.move === c[1])) return { name: own(c[0]), at: b.t }; if (b.stance === 'idle') this.cut = '';
