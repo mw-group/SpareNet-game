@@ -121,7 +121,7 @@ const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(
   pad(266.6, -3, 281.2, 7, y + 9.4, 'roof', { thick: 0.4 }); wall(281.3, -2.6, 281.3, 2.6, y, 9, IRON); wall(281.2, 6.2, 281.2, 6.6, y, 9, IRON);
   // The little chain between the two, straight down through the hole on the side of the gap (C), where a short blade reaches it, until it is cut or slips. He reaches it through the gap; and south of the
   // hole the iron is trodden bright and thin: who stands there heavy bends it, and the chain slides off its edge.
-  const C = 274.9; { const n = t.data.walls.length; block(C - 0.04, Z - 0.04, C + 0.04, Z + 0.04, y - 6, 11, 'iron'); for (const w of t.data.walls.slice(n)) w.when = ['!chain-cut', '!chain-pulled']; }
+  const C = 274.9;  // drawn by chain-link.ts, from six metres below the floor up to the roof
   t.floor([[X - 0.7, Z + 2.25, y + 0.015], [X + 0.62, Z + 2.2, y + 0.015], [X + 0.74, Z + 3.1, y + 0.015], [X - 0.1, Z + 3.4, y + 0.015], [X - 0.76, Z + 3, y + 0.015]], 'bright', { thick: 0.03 });
   // A lip of iron across the gap: the step that goes with a blow would carry him into the hole.
   wall(275.75, 1.2, 275.75, 2.8, y, 0.3, { t: 0.2, look: 'low' });
