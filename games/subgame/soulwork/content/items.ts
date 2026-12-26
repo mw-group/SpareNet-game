@@ -955,6 +955,13 @@ const items: Record<string, Item> = {
       '「変わりなし」。年に一行、どの行も同じ。\n最後の行だけ、続きがある。「変わりなし。少し、細くなった」',
       '“照旧。”一年一行，行行一样。\n最后一行多了半句。“照旧。细了一点。”',
     ] },
+  'escort-order': {
+    name: ['Escort Order', '護送の書状', '押送的文书'],
+    text: [
+      '"One prisoner, one escort. Neither is to let go."\nWhere the names stood, a shoe has worn a hole.',
+      '「囚人一名、付き添い一名。どちらも、手を離さぬこと」\n名前のところだけ、靴に擦れて穴があいている。',
+      '“押送一名，随行一名。两人都不得松手。”\n写名字的地方，被鞋底磨穿了。',
+    ] },
   'first-creak': {
     name: ['Page from a Diary', '日記の一枚', '一页日记'],
     text: [
