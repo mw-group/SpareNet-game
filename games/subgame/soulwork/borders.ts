@@ -1,0 +1,45 @@
+// How far the great scale has come back to level, what of an area is there at that step, and the porches that lead from one area
+// into another that lies somewhere else (docs/SCALE.md). No state of its own.
+
+import type { Area, Deeds } from './types';
+
+/** The great ones that move the scale, in this order, by their places in the areas. */
+const MOVES = ['gate-swallower', 'low-bearer'];
+/** 0 to 2, and 3 once the last one is made. Only read when he rests, wakes or goes on with a journey: nothing changes under his feet. */
+export const stepOf = (d: Deeds): number => MOVES.reduce((n, id, i) => (d.done.includes(id) ? i + 1 : n), 0);
+
+type Timed = { when?: number[] };
+const LISTS = ['floors', 'walls', 'rests', 'foes', 'items', 'people', 'doors', 'links', 'signs', 'falls', 'airs', 'props', 'lamps', 'seams', 'joins'] as const;
+const there = (step: number) => (q: Timed): boolean => !q.when || q.when.includes(step);
+/** The area as it is at this step. The same object if nothing in it depends on the step. */
+export function asOf(a: Area, step: number): Area {
+  const now: Record<string, unknown> = {};
+  for (const k of LISTS) { const all = a[k] as Timed[] | undefined; if (all?.some((q) => !there(step)(q))) now[k] = all.filter(there(step)); }
+  return Object.keys(now).length ? { ...a, ...now } : a;
+}
+/** Whether it has to be built anew between two steps: another porch behind the same door is nothing one sees. */
+export const differs = (a: Area, one: number, two: number): boolean => LISTS.some((k) => k !== 'joins' && (a[k] as Timed[] | undefined)?.some((q) => there(one)(q) !== there(two)(q)));
+
+type Join = NonNullable<Area['joins']>[number];
+type Spot = { x: number; y: number; z: number };
+/** What a step through the middle of a porch does: every place and every heading of the one porch as it is in the other. */
+export interface Passage { to: string; /** Degrees to add to every heading. */ turn: number; at(p: Spot): Spot; /** A direction or a speed on the ground. */ way(x: number, z: number): [x: number, z: number] }
+
+/** How high above its floor a porch still counts. */
+const HIGH = 5;
+function passage(from: Join, to: Join, area: string): Passage {
+  const ax = from.b[0] - from.a[0], az = from.b[1] - from.a[1], bx = to.b[0] - to.a[0], bz = to.b[1] - to.a[1], l = Math.hypot(ax, az) * Math.hypot(bx, bz);
+  const cos = (ax * bx + az * bz) / l, sin = (ax * bz - az * bx) / l, way = (x: number, z: number): [number, number] => [x * cos - z * sin, x * sin + z * cos];
+  // Headings go the other way round than x to z: 0 looks along z, 90 along x.
+  return { to: area, turn: -Math.atan2(sin, cos) * 180 / Math.PI, way, at: (p) => { const [x, z] = way(p.x - from.a[0], p.z - from.a[1]); return { x: to.a[0] + x, y: p.y - from.y0 + to.y0, z: to.a[1] + z }; } };
+}
+/** If the way from `p` to `q` goes through the middle of a porch, what leads on; `areas`: those that are there, as they are at this step. */
+export function through(areas: Area[], here: string, p: Spot, q: Spot): Passage | null {
+  for (const j of areas.find((a) => a.id === here)?.joins ?? []) {
+    if (q.y < j.y0 - 1 || q.y > j.y0 + HIGH) continue;
+    const dx = j.b[0] - j.a[0], dz = j.b[1] - j.a[1], side = (s: Spot): number => dx * (s.z - j.a[1]) - dz * (s.x - j.a[0]), u = side(p), v = side(q); if (u === 0 || u * v > 0 || u === v) continue;
+    const t = u / (u - v), x = p.x + (q.x - p.x) * t, z = p.z + (q.z - p.z) * t, k = ((x - j.a[0]) * dx + (z - j.a[1]) * dz) / (dx * dx + dz * dz); if (k < 0 || k > 1) continue;
+    const to = areas.find((a) => a.id === j.to), other = to?.joins?.find((o) => o.id === j.at); if (other) return passage(j, other, to!.id);
+  }
+  return null;
+}

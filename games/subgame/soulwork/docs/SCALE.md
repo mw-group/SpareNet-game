@@ -21,11 +21,13 @@
 写法（types.ts 加，旧数据不用动）：
 
 ```
-/** 片里：走过 a-b 这条线就挪到 to 那一片的 id 那一段去。两段门廊形状完全一样，方向可以转 90 的倍数。 */
-joins?: { id: string; to: string; a: [x, z]; b: [x, z]; y0: number; when?: number[] }[]
+/** 片里：走过 a-b 这条线，就到 to 那一片里名字叫 at 的那一段去。两段门廊形状完全一样，a、b 是同样的两个角，方向可以转。 */
+joins?: { id: string; to: string; at: string; a: [x, z]; b: [x, z]; y0: number; when?: number[] }[]
 /** 地面、墙、门、梯子、摆的东西、灯、牌子都可以写：只在这几档有。不写就一直有。 */
 when?: number[]
 ```
+
+低盘那一段写两条，同一条线：`{ id: 'low-berth-1', to: 'low', at: 'deep-berth', when: [1] }` 和 `{ id: 'low-berth-2', to: 'foundry', at: 'foundry-berth', when: [2] }`；对面各写一条指回来。低盘大怪在片里的名字请用 `low-bearer`，档是照它算的。
 
 挪的时候，丢在地上的重量、还没落地的东西都留在原处，不跟着走。门廊里不放怪、不放东西（MAP.md 第六节第 5 条）。
 

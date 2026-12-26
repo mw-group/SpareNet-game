@@ -1,0 +1,31 @@
+// The steps of the great scale and the porches between areas: node games/subgame/soulwork/check-borders.mjs
+import { registerHooks } from 'node:module';
+registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
+const { stepOf, asOf, differs, through } = await import('./borders.ts'), areas = (await import('./content/areas.ts')).default;
+let faults = 0, checks = 0; const ok = (v, what) => { checks++; if (!v) { faults++; console.log('FAULT', what); } }, near = (a, b) => Math.abs(a - b) < 1e-6;
+const deeds = (...done) => ({ done });
+ok(stepOf(deeds()) === 0 && stepOf(deeds('gate-swallower')) === 1 && stepOf(deeds('gate-swallower', 'low-bearer')) === 2, 'steps');
+
+// A porch in one area and the same one in others, turned by every quarter.
+const plain = (id, more) => ({ id, next: [], floors: [], walls: [], rests: [], foes: [], items: [], people: [], doors: [], links: [], rooms: [], props: [], lamps: [], sights: [], ...more });
+for (const deg of [0, 90, 180, 270]) {
+  const c = Math.round(Math.cos(deg * Math.PI / 180)), s = Math.round(Math.sin(deg * Math.PI / 180)), put = (x, z) => [500 + x * c - z * s, -300 + x * s + z * c];
+  const one = plain('one', { joins: [{ id: 'p', to: 'two', at: 'q', a: [10, 0], b: [10, 4], y0: 5, when: [1] }] }), two = plain('two', { joins: [{ id: 'q', to: 'one', at: 'p', a: put(10, 0), b: put(10, 4), y0: -115 }] }), all = [one, two];
+  const p = { x: 9.9, y: 5, z: 1 }, q = { x: 10.1, y: 5, z: 1.1 }, go = through(all, 'one', p, q); ok(go?.to === 'two', `${deg}: does not lead on`); if (!go) continue;
+  const at = go.at(q), want = put(10.1, 1.1); ok(near(at.x, want[0]) && near(at.y, -115) && near(at.z, want[1]), `${deg}: comes out at ${JSON.stringify(at)}`);
+  // Whoever looks along his way still does: 0 looks along z, 90 along x.
+  const [vx, vz] = go.way(1, 0), face = (90 + go.turn) * Math.PI / 180; ok(near(Math.sin(face), vx) && near(Math.cos(face), vz), `${deg}: looks another way than he goes`);
+  const back = through(all, 'two', at, go.at(p)); ok(back?.to === 'one', `${deg}: no way back`); if (back) { const e = back.at(go.at(p)); ok(near(e.x, p.x) && near(e.y, p.y) && near(e.z, p.z) && near(((go.turn + back.turn) % 360 + 360) % 360 % 360, 0), `${deg}: not back where he was`); }
+  ok(!through(all, 'two', at, go.at({ x: 11, y: 5, z: 1 })), `${deg}: goes over twice`); ok(!through(all, 'one', { ...p, z: 5 }, { ...q, z: 5 }), `${deg}: beside the porch`); ok(!through(all, 'one', { ...p, y: 15 }, { ...q, y: 15 }), `${deg}: on another storey`); ok(!through([one], 'one', p, q), `${deg}: into an area that is not there`);
+  ok(asOf(one, 2).joins.length === 0 && asOf(one, 1) === one && !differs(one, 1, 2), `${deg}: a porch at another step`);
+}
+const lamp = { at: [0, 0, 0], radius: 1 }, a = plain('a', { lamps: [lamp, { ...lamp, when: [1] }, { ...lamp, when: [2, 3] }] }); ok(asOf(a, 1).lamps.length === 2 && asOf(a, 0).lamps.length === 1 && a.lamps.length === 3 && differs(a, 1, 2) && !differs(a, 2, 3), 'things of one step');
+
+// The real land: every way into a neighbour can be found, every porch has its other half of the same width, and no step leaves an area without ground.
+const byId = new Map(areas.map((q) => [q.id, q])), long = (j) => Math.hypot(j.b[0] - j.a[0], j.b[1] - j.a[1]);
+for (const q of areas) {
+  for (const id of q.next) if (byId.has(id)) ok([q.seams, q.doors, q.links, q.joins].some((l) => l?.some((o) => o.to === id)), `${q.id}: no way to ${id} is written down`);
+  for (const j of q.joins ?? []) { const o = byId.get(j.to)?.joins?.find((k) => k.id === j.at); ok(o && o.to === q.id, `${j.id}: the other half does not lead back`); if (o) ok(Math.abs(long(o) - long(j)) < 0.01, `${j.id}: the two halves are not alike`); ok(q.next.includes(j.to), `${q.id}: ${j.to} is not next`); }
+  for (const step of [0, 1, 2]) ok(asOf(q, step).floors.length > 0, `${q.id}: no ground at step ${step}`);
+}
+console.log(`${checks} checks, ${faults} faults`); process.exit(faults ? 1 : 0);
