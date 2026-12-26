@@ -83,7 +83,7 @@ wall(-50.4, -40.4, -50.4, -17.6, 73, 26, HOUSE); wall(-50.4, -40.4, -35.6, -40.4
 low(-47, -22, -35.6, -22, 88); rail(-47, -36, -47, -22, 81, 88, 'low'); low(-47, -36.6, -47, -36, 81); rail(-47, -36.8, -37, -36.8, 81, 74, 'low');
 for (const [z, y] of [[-25, 78], [-28.6, 77], [-32.2, 76.6]]) { block(-46, z - 0.03, -36.4, z + 0.03, y + 9, 0.06, 'rope'); for (const x of [-44.6, -41.6, -38.6]) block(x, z - 0.04, x + 2.2, z + 0.04, y, 8.8, 'sheet'); }
 // Their own lines, low, as far apart as one can stand between: `patrol` is the line from end to end.
-for (const [n, z, x] of [[1, -28.6, -41.4], [2, -32.2, -43]]) { block(-46, z + 0.05, -36.4, z + 0.09, 76.4, 0.04, 'rope'); foe(`hung-${n}`, 'hungout', x, 74, z, 0, { patrol: [[-45.4, 74, z], [-37, 74, z]] }); } item('smoothing-iron', 'smoothing-iron', -46, 74, -23.6); item('rivet-1', 'rivet', -49, 74, -24); t.data.airs.push({ air: 'air-well', at: [-43, 80, -30], r: 13 });
+for (const [n, z, x] of [[1, -28.6, -41.4], [2, -32.2, -43], [3, -25, -39.4]]) { block(-46, z + 0.05, -36.4, z + 0.09, 76.4, 0.04, 'rope'); foe(`hung-${n}`, 'hungout', x, 74, z, 0, { patrol: [[-45.4, 74, z], [-37, 74, z]] }); } item('smoothing-iron', 'smoothing-iron', -46, 74, -23.6); item('rivet-1', 'rivet', -49, 74, -24); t.data.airs.push({ air: 'air-well', at: [-43, 80, -30], r: 13 });
 // The basket on the washing line: up to the roofs, and over them back to the first lamp.
 t.lift('basket', [-37.4, 74, -24], [-37.4, 96, -24], 0, { first: 'low' }); boards(-39, -26, -35.6, 40, 96); boards(-35.6, 35.6, -20, 40, 96); low(-39, -26, -39, 40, 96); low(-39, -26, -35.6, -26, 96); low(-39, 40, -26, 40, 96);
 
@@ -94,11 +94,21 @@ wall(-42, -44, -39, -44, 74, 5, HOUSE); house(-36, -44, -28, -40, 74, 6, 'b'); s
 boards(-4, -44, 4, -36, 68); wall(-4, -44, -4, -36, 68, 4, HOUSE); wall(4, -44, 4, -36, 68, 4, HOUSE); wall(-4, -36, 4, -36, 68, 4, HOUSE); wall(-4, -44, 4, -44, 68, 4, { ...HOUSE, gaps: [[2.6, 5.4, 2.8]] }); pad(-4.4, -44.4, 4.4, -35.6, 72, 'roof'); block(-3, -37.4, 3, -36.4, 68, 1.4, 'shelf'); sign('look-lasts', 0, 68, -38.2, 180); item('neighbours', 'neighbours', 3, 68, -42.8);
 shop('b', 4, -44, 15, -40, 68, 6, [[0, -1], 9, 10.8]); sign('look-rings', -8, 68, -47.4, 180); block(-9.6, -49, -6.4, -48, 68, 0.8, 'counter');
 // The lane on the south side. The first weigher is seen from the far end of it, before he has seen anybody.
-boards(15, -44, 19, -36, 68); steps(19, -40, 31, -36, 62, 68, 'w'); boards(31, -44, 38, -35.6, 62); wall(15, -36, 31, -36, 62, 11, HOUSE); wall(15, -44, 15, -40, 68, 5, HOUSE); wall(15, -40, 15, -36, 68, 5, HOUSE); wall(19, -44, 19, -40, 62, 11, HOUSE); wall(19, -40, 31, -40, 62, 11, HOUSE); wall(31, -44, 31, -40, 62, 5, HOUSE); wall(31, -44, 38, -44, 62, 5, HOUSE);
+boards(15, -44, 19, -36, 68); steps(19, -40, 31, -36, 62, 68, 'w'); boards(31, -44, 38, -35.6, 62); wall(15, -36, 31, -36, 62, 11, HOUSE); wall(15, -44, 15, -40, 68, 5, HOUSE); wall(15, -40, 15, -36, 68, 5, HOUSE); wall(19, -44, 19, -40, 62, 11, HOUSE); wall(19, -40, 31, -40, 62, 11, HOUSE); wall(31, -44, 31, -40, 62, 5, HOUSE); wall(31, -44, 38, -44, 62, 5, { ...HOUSE, gaps: [[1.4, 5.4, 4]] });
 foe('weigh-1', 'weigher', 34.5, 62, -39.4, 0, { patrol: [[33.4, 62, -38.2], [36.4, 62, -41.6]] });
 
+// A second row of houses hangs farther out, and between them there is a yard. Here all three are together for the first time: he who weighs walks along
+// the far side, two hang on their lines across the middle, and there is no way round the boards.
+boards(32, -50, 37, -44, 62, 0.5); steps(32, -58, 37, -50, 58, 62, 'n'); wall(31.6, -58, 31.6, -44.4, 58, 9, HOUSE); wall(37.4, -58, 37.4, -44.4, 58, 9, HOUSE);
+boards(18, -78, 40, -58, 58, 0.5); house(18, -57.9, 31.2, -51, 58, 7, 'e', 0.5); house(14, -78, 18, -58, 58, 8, '', 0.5); wall(18, -78.4, 28, -78.4, 57.5, 5.5, HOUSE); low(28, -78, 40, -78, 58); low(40, -78, 40, -76, 58);
+for (const [n, z, x, a, b] of [[4, -63, 34, 26, 39], [5, -67, 24, 19, 33]]) { block(18.4, z + 0.05, 39.8, z + 0.09, 60.4, 0.04, 'rope'); foe(`hung-${n}`, 'hungout', x, 58, z, 0, { patrol: [[a, 58, z], [b, 58, z]] }); }
+for (const [x, z] of [[19.4, -63], [22, -63], [35, -67], [37.4, -67]]) block(x, z - 0.04, x + 2.2, z + 0.04, 58.3, 2.1, 'sheet');
+foe('weigh-4', 'weigher', 24, 58, -73.4, 90, { patrol: [[23, 58, -73.4], [35, 58, -73.4]] }); foe('under-3', 'underfloor', 30.6, 58, -65, 0); foe('under-4', 'underfloor', 21, 58, -70, 0); item('crumbs-5', 'crumb', 19.6, 58, -76.6, { count: 8 });
+boards(40, -76, 48, -70, 58, 0.5); steps(43, -70, 48, -58, 58, 62, 'n'); boards(43, -58, 48, -50, 62, 0.5); low(40, -76, 48, -76, 58); low(48, -76, 48, -70, 58); wall(48.4, -70, 48.4, -50.4, 57.5, 10, HOUSE);
+house(40.2, -69.9, 42.6, -58, 58, 9, 'b', 0.5); house(38, -58, 42.6, -50.6, 58, 9, '', 0.5); foe('under-5', 'underfloor', 45, 58, -72.4, 0); t.data.airs.push({ air: 'air-well', at: [29, 60, -68], r: 12 });
+
 // ───── 6. The windy corner. No mist here: one looks down on the low pan and sees how it sinks.
-road(38, -50, 50, -36, 62); low(38, -50, 50, -50, 62); low(50, -50, 50, -45, 62); rail(50, -45, 50, -38, 62, 62); low(50, -38, 50, -36, 62); wall(38, -50, 38, -44, 62, 4, HOUSE); shop('c', 38, -36, 44, -32, 62, 7, [[0, -1], 40.2, 42]);
+road(38, -50, 50, -36, 62); low(38, -50, 50, -50, 62, { gaps: [[5.4, 9.6]] }); low(50, -50, 50, -45, 62); rail(50, -45, 50, -38, 62, 62); low(50, -38, 50, -36, 62); wall(38, -50, 38, -35.9, 62, 4, { ...HOUSE, gaps: [[8, 9.9, 2.9]] }); t.door('lane', 38, -41.95, 38, -40.15, 62, 2.85, [39.4, 62, -41]); shop('c', 38, -36, 44, -32, 62, 7, [[0, -1], 40.2, 42]);
 t.rest('corner', 41.4, 62, -47, 60, [39.8, 62, -46.8, 50]); sign('board-hems', 46.6, 62, -49, 180); t.data.airs.push({ air: 'air-turn', at: [44, 63, -43], r: 9 }, { air: 'air-turn', at: [43, 57, -12], r: 13 }); item('hem-notes', 'hem-notes', 39, 62, -42.6);
 
 // ───── 7. The bell. Under it the floor is polished by feet; two weighers wait there.
@@ -117,7 +127,7 @@ road(26, 44, 36, 54, 44); wall(26, 44, 26, 54, 44, 5, HOUSE); wall(26, 44, 36, 4
 slope(36, 50, 78, 54, 11.2, 44, 'w', 'slide', { thick: 0.8 });
 const N = 6; for (let i = 0; i < N; i++) { const a = 36 + 42 * i / N, b = 36 + 42 * (i + 1) / N, y = 44 - 32.8 * (i + 1) / N; for (const z of [49.8, 54.2]) wall(a, z, b === 78 ? 77.4 : b, z, y - 0.6, 9.2, { ...ROCK, t: 0.4 }); }
 slope(36, 49.4, 77.4, 54.6, 14.9, 47.2, 'w', 'roof');
-t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6 }];
+t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }];
 
 // ───── Behind the lit windows. The last one speaks only once the great one in the low pan is down, and is the first on the way back into the street.
 lit('lighter', -23, 97.6, 43.8); lit('steps', -41.5, 93.6, 43.8); lit('coat', -43.8, 93.4, 28); lit('same', -43.8, 93.6, 16); lit('sum', -32, 75.6, -44.2); lit('paint', -8, 69.6, -44.2); lit('horn', 41, 59.6, -23.8);

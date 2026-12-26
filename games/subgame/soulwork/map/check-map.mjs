@@ -214,6 +214,7 @@ for (const [name, g] of [['at first', first], ['with everything open', f], ['wit
 
 // What is said to be seen.
 for (const s of all('sights')) {
+  if (s.when && !s.when.includes(Number(process.env.STEP ?? 1))) continue;
   const k = land.ray({ x: s.from[0], y: s.from[1], z: s.from[2] }, { x: s.to[0], y: s.to[1], z: s.to[2] });
   if (k < 0.97) fault(`not seen (${(k * 100).toFixed(0)} % of the way): ${s.what}`);
 }

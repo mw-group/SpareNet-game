@@ -72,7 +72,7 @@ export interface Area {
   kit?: string;
   /** Across every open way into another area: nobody passes while that one is not there yet. */
   /** `one`: a slide that is only gone down. true: from here, false: here one arrives. */
-  seams?: ({ to: string; a: [number, number]; b: [number, number]; y0: number; y1: number; one?: boolean } & Timed)[];
+  seams?: ({ to: string; a: [number, number]; b: [number, number]; y0: number; y1: number; one?: boolean; when?: (number | string)[] } & Timed)[];
   /** Lines across the middle of a porch: whoever steps over one goes on in the porch `at` of the area `to`, which has just the same shape and may lie anywhere (docs/SCALE.md, part two). `a` and `b` are the same two corners in both. */
   joins?: { id: string; to: string; at: string; a: [number, number]; b: [number, number]; y0: number; when?: (number | string)[] }[];
   /** Where a new journey begins, in the first area. */

@@ -9,24 +9,14 @@
 //   y  -98              south and west: the wellhead, second lamp, a ladder up to the first
 //   y  -98 > -106       down to the middle
 //   y -106, -111, -116  x 286..314  the place of the Bearer: three round floors, one under the other
-import { readFileSync } from 'node:fs';
 import { area } from '../build.mjs';
+import { berth, line } from './berth.mjs';
 
 const t = area('low', ['foundry']);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;
 t.data.sees = [];
 
-/** Half and half of one passage: here a door, a bend, the line across the middle, a bend, there a door. The same twice, dx, dy, dz apart. */
-function berth(dx, dy, dz, open) {
-  const X = (x) => x + dx, Y = -60 + dy, Z = (z) => z + dz, H = 3.4, w = (a, b, c, d) => wall(X(a), Z(b), X(c), Z(d), Y, H, { look: 'berth', t: 0.6 });
-  pad(X(14), Z(-14), X(20), Z(-11), Y, 'planks', THICK); pad(X(17), Z(-11), X(20), Z(-4), Y, 'planks', THICK); pad(X(17), Z(-4), X(30), Z(-1), Y, 'planks', THICK);
-  w(14, -14.3, 20.3, -14.3); w(14, -10.7, 16.7, -10.7); w(16.7, -10.7, 16.7, -0.7); w(20.3, -14.3, 20.3, -4.3); w(20.3, -4.3, 30, -4.3); w(16.7, -0.7, 30, -0.7);
-  if (open === 'e') w(14, -14.3, 14, -10.7); else w(30, -4.3, 30, -0.7);
-  pad(X(13.8), Z(-14.6), X(20.6), Z(-0.4), Y + H, 'roof'); pad(X(20.6), Z(-4.6), X(30.2), Z(-0.4), Y + H, 'roof');
-}
-/** The two ends of the line across the middle of a berth. */
-const line = (dx, dy, dz) => ({ a: [17 + dx, -7.5 + dz], b: [20 + dx, -7.5 + dz], y0: -60 + dy });
 const HERE = [0, 0, 0], THERE = [188, -15, 2.5];
 
 // ───── 1. The foot of the pillar. The oldest stone, rubbed bright at the height of a shoulder.
@@ -37,10 +27,10 @@ for (const [x, z] of [[-7, -27], [7, -27], [-7, -13], [7, -13]]) block(x - 1.2, 
 // The dead wall: it will be opened from the mud, one day.
 block(-13.4, -22, -12.8, -18, -60, 3.6, 'door'); sign('look-root', -11.6, -60, -20, 270);
 foe('foot-1', 'leadback', 0, -60, -20, 90, { patrol: [[0, -60, -20], [10, -60, -20]] });
-berth(...HERE, 'w');
+berth(t, ...HERE, 'w');
 
 // ───── 2. The mooring gate. The lamp stands where one sees all of it: lights, and every one of them in the ground.
-berth(...THERE, 'e');
+berth(t, ...THERE, 'e');
 pad(218, -14, 238, 14, -75, 'stone', THICK); wall(218, -14, 218, 14, -75, 7, { look: HOUSE, t: 1, gaps: [[12.5, 15.5, 3.4]] });
 low(218, -14, 229.6, -14, -75); low(232.4, -14, 238, -14, -75); low(238, -14, 238, 14, -75); wall(218, 14, 226, 14, -75, 4, { look: HOUSE }); low(236, 14, 238, 14, -75);
 cliff(218, -13.4, 238, -13.4, BED, -75); cliff(237.4, -14, 237.4, 14, BED, -75); cliff(218.6, -14, 218.6, 14, BED, -75);
@@ -111,10 +101,9 @@ const south = (x, z) => z < -14 && Math.abs(x - 300) < 1, west = (x, z) => x < 2
 ring(14.5, BED - 5, -96 - BED, (x, z) => south(x, z) || west(x, z)); ring(14.5, -112.4, 11.4, (x, z) => !west(x, z)); ring(14.5, BED - 5, -101.6 - BED, (x, z) => !south(x, z)); ring(14.5, BED - 5, -112.1 - BED, (x, z) => !west(x, z));
 // What is left over at the entrance, beside the opening of one side of the ring.
 for (const [a, b] of [[295, 297.2], [302.8, 305]]) wall(a, -14.1, b, -14.1, -106, 4, ROCK);
-// `things`: what can still be told apart in the lowest floor. Until he can move, somebody else stands in for him.
-const BOSS = /^\s+id: 'allbearer'|allbearer[:,]/m.test(readFileSync(new URL('../../content/foes.ts', import.meta.url), 'utf8')) ? 'allbearer' : 'straightener';
-foe('bearer', BOSS, 300, -106, 4, 180, { room: 'low-middle', things: [[296, 5], [304.6, 4], [306.6, -1.6], [303, -5.8], [296.6, -5], [293.6, 1.6], [300.6, 7.2]] });
-t.room('middle', BOSS, round(13.6), -122, -98, [{ a: [297, -14.7], b: [303, -14.7], y0: -106, y1: -101 }], { gives: 'shoe-tag' });
+// `things`: what can still be told apart in the lowest floor; he takes care not to step on it.
+foe('bearer', 'allbearer', 300, -106, 4, 180, { room: 'low-middle', things: [[296, 5], [304.6, 4], [306.6, -1.6], [303, -5.8], [296.6, -5], [293.6, 1.6], [300.6, 7.2]] });
+t.room('middle', 'allbearer', round(13.6), -122, -98, [{ a: [297, -14.7], b: [303, -14.7], y0: -106, y1: -101 }], { gives: 'shoe-tag' });
 // The way out, at the bottom: a door that yields to who has the tag, a passage, a hoist beside the second lamp.
 pad(258, -1.5, 285.5, 1.5, -116, 'ledge', THICK); pad(255, -26, 258, 1.5, -116, 'ledge', THICK);
 wall(258, 1.5, 285, 1.5, -116, 3, ROCK); wall(258, -1.5, 285, -1.5, -116, 3, ROCK); wall(254.4, 1.5, 258, 1.5, -116, 3, ROCK); wall(255, -26, 255, 1.5, -116, 3, ROCK); wall(258, -26, 258, -1.5, -116, 3, ROCK); wall(255, -26, 258, -26, -116, 3, ROCK);
@@ -129,7 +118,9 @@ for (const [x0, z0, x1, z1] of [[222, -84, 262, 84], [262, 16, 380, 84], [262, -
 for (const [x0, z0, x1, z1, top] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -95], [320, -28, 344, 16, -90], [240, -8, 258, 12, -86], [262, -26, 284, 14, -101]]) { const y = x0 < 270 && z0 < 0 ? -112.6 : BED; block(x0, z0, x1, z1, y, top - y, HOUSE); }
 
 t.data.seams = [{ to: 'foundry', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
-t.data.joins = [{ id: 'deep-berth', to: 'low', at: 'low-berth-1', ...line(...HERE), when: [1] }, { id: 'low-berth-1', to: 'low', at: 'deep-berth', ...line(...THERE), when: [1] }];
+t.data.joins = [{ id: 'deep-berth', to: 'low', at: 'low-berth-1', ...line(...HERE), when: [1] }, { id: 'low-berth-1', to: 'low', at: 'deep-berth', ...line(...THERE), when: [1] },
+  { id: 'low-berth-2', to: 'foundry', at: 'foundry-berth', ...line(...THERE), when: [2] }];
+t.data.seams.push({ to: 'foundry', ...line(...THERE), y1: -71.6, when: [2] });
 
 // ───── What one is to see.
 sight([237.4, -73.3, 0], [300, -101, 0], 'the middle, from before the first lamp');

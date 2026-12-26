@@ -9,6 +9,7 @@
 //   y -40   the loading mouth, east; the broken quay; the lead road, y -40 > -52, back west under everything to the lift and the pillar
 //   y -50   the pool at the bottom of the well, and a ladder out of it
 import { area } from '../build.mjs';
+import { berth, line, QUAY } from './berth.mjs';
 
 const t = area('foundry', ['pillar', 'street', 'low']);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sight } = t;
@@ -47,7 +48,7 @@ slope(88, 58, 94, 74, -16, -8, 'n', 'steps', THICK); wall(88, 58, 88, 74, -16, 1
 
 // ───── The lamp. One black wall behind it, the well before it.
 pad(80, 40, 94, 58, -16, 'stone', THICK); wall(80, 40, 80, 58, -16, 9, ROCK); wall(80, 40, 93.5, 40, -16, 9, ROCK); wall(80, 58, 94, 58, -16, 15.6, { ...ROCK, gaps: [[8, 14, 5]] }); pad(79.4, 39.4, 93.5, 57.4, -7, 'roof');
-pad(94, 36, 100, 62, -16, 'ledge', THICK); pad(100, 36, 126, 42, -16, 'ledge', THICK); low(100, 42, 100, 62, -16); low(94, 62, 100, 62, -16); low(100, 42, 120, 42, -16);
+pad(94, 36, 100, 62, -16, 'ledge', THICK); pad(100, 36, 126, 42, -16, 'ledge', THICK); low(100, 42, 100, 62, -16); low(94, 62, 100, 62, -16, { gaps: [[2.1, 3.9]] }); low(100, 42, 120, 42, -16);
 t.rest('well', 85, -16, 49, 90, [83.4, -16, 49.3, 80]);
 
 
@@ -57,6 +58,9 @@ rail(120, 42, 120, 58, -16, -24, 'low'); low(120, 58, 120, 62, -24); rail(120, 6
 // The wide floor right under the lamp: here the first of the miscast is to stand alone.
 pad(84, 36, 100, 68, -32, 'stone', THICK); wall(84, 36, 84, 68, -32, 15, ROCK); wall(84, 68, 93.5, 68, -32, 15, ROCK); wall(84, 36, 93.5, 36, -32, 15, { ...ROCK, gaps: [[2, 9.5, 5]] }); low(100, 36, 100, 62, -32, { gaps: [[11.1, 12.9]] }); pad(83.4, 35.4, 94, 68.6, -17, 'roof', { thick: 0.5 });
  block(84.6, 60, 88, 67.4, -32, 2.2, 'ledge'); item('ladle', 'ladle', 85.4, -32, 38); item('half-mold', 'half-mold', 86, -32, 57.6);
+
+// From here straight up to the lamp, once it has been let down.
+wall(95.4, 61.5, 98.6, 61.5, -32, 14.8, { ...ROCK, t: 1 }); t.ladder('floor-ladder', [97, -32, 62.3], [97, -16, 60.4], 180, { first: 'low' });
 
 // ───── 5. Out on the cliff: boards on brackets, wind, the quay on the left below and the weighing gate across the void.
 pad(126, 60, 142, 63, -24, 'stone', THICK); wall(126.5, 60, 142, 60, -24, 3.4, ROCK); wall(126.5, 63, 145.4, 63, -24, 3.4, ROCK); pad(126.5, 59.4, 142, 63.6, -20.6, 'roof', THICK);
@@ -84,6 +88,8 @@ pad(139.4, 23.4, 164.6, 48.6, -30.2, 'roof', { thick: 0.6 }); cliff(163.4, 24, 1
 
 // ───── 8. The broken quay: nobody on it. Two grooves run out to where it ends.
 pad(164, 30, 208, 42, -40, 'stone', THICK); low(164.6, 30, 208, 30, -40); low(164.6, 42, 208, 42, -40); low(208, 30, 208, 34, -40); low(208, 38, 208, 42, -40);
+// Once the pan has come up it lies here: where the grooves end there is a door, and one sees that the quay was never broken.
+berth(t, ...QUAY, 'w', [2]);
 cliff(164, 30.6, 208, 30.6, -52, -40, 0.8); cliff(164, 41.4, 208, 41.4, -52, -40, 0.8); cliff(207.4, 30, 207.4, 42, -52, -40, 0.8); for (const x of [172, 184, 196]) for (const z of [32, 40]) block(x - 1, z - 1, x + 1, z + 1, -96, 55, 'pillar');
 item('casting-spike', 'casting-spike', 206, -40, 36); item('crumbs-6', 'crumb', 206.6, -40, 40.8, { count: 6 });
 item('gate-short', 'gate-short', 130.4, 8, 66.4); item('square-order', 'square-order', 124.6, -8, 78.6);
@@ -106,7 +112,8 @@ slope(44, -22, 47, -6, -60, -52, 'n', 'steps', THICK); pad(44, -26, 47, -22, -60
 wall(47, -26, 47, -6.6, -60, 10.8, ROCK); wall(44, -23, 44, -6.6, -60, 10.8, ROCK); wall(22, -26, 47, -26, -60, 2.8, ROCK); wall(22, -23, 44, -23, -60, 2.8, ROCK);
 slope(43.4, -22, 47.6, -6.6, -57.2, -49.5, 'n', 'roof'); pad(22, -26.6, 47.6, -22, -57.2, 'roof');
 t.data.sees = [];
-t.data.seams = [{ to: 'street', a: [78, 50], b: [78, 54], y0: 11.2, y1: 13.8 }, { to: 'pillar', a: [33.4, -2], b: [33.4, 2], y0: 24, y1: 28 }, { to: 'low', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
+t.data.joins = [{ id: 'foundry-berth', to: 'low', at: 'low-berth-2', ...line(...QUAY), when: [2] }];
+t.data.seams = [{ to: 'low', ...line(...QUAY), y1: -36.6, when: [2] }, { to: 'street', a: [78, 50], b: [78, 54], y0: 11.2, y1: 13.8, one: false }, { to: 'pillar', a: [33.4, -2], b: [33.4, 2], y0: 24, y1: 28 }, { to: 'low', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
 
 // ───── What one is to see.
 sight([99, 9.7, 52], [125, 9, 45], 'the ladler across the well, from the first gallery');
@@ -114,7 +121,7 @@ sight([97, -6.3, 62.5], [97, -15, 51], 'the storey of the lamp, through the rail
 sight([99.4, -14.3, 58], [118, -23.6, 65], 'the way down round the well, from beside the lamp');
 sight([148, -22.3, 14], [36, 9, -200], 'the cliff of the weighing gate, from the lookout');
 sight([149.4, -22.3, 16], [206, -36, 36], 'the end of the quay, from the lookout');
-sight([207.4, -38.3, 36], [236, -74, 8], 'down to where the low pan lies');
+sight([207.4, -38.3, 36], [236, -74, 8], 'down to where the low pan lies'); t.data.sights.at(-1).when = [0, 1];
 
 // ───── Who is here (docs/FOUNDRY.md, part five). Only the lead-bearer walks the road: he goes on into the pillar.
 // A ladler kneels at its basin, the first point of its round, and never goes far from it. The two strikers stand face to face over their block.
@@ -124,7 +131,7 @@ foe('trimmer-1', 'trimmer', 124, -8, 76, 270); foe('teth-1', 'tethered', 102, -8
 foe('lead-1', 'leadback', 100, -8, 77, 90); foe('trimmer-2', 'trimmer', 116, -16, 39, 270);
 foe('miscast-1', 'miscast', 92, -32, 54, 60);
 block(108.6, 29.6, 111.4, 32.6, -24, 0.8, 'counter'); ladler('ladler-2', 107.6, -24, 31, 90); foe('teth-2', 'tethered', 147, -24, 16, 300);
-foe('trimmer-3', 'trimmer', 104, -34, 33, 270); foe('trimmer-4', 'trimmer', 118, -36, 33, 270); foe('trimmer-5', 'trimmer', 122, -36, 26.4, 270); foe('miscast-2', 'miscast', 136, -40, 30, 270);
+foe('trimmer-3', 'trimmer', 104, -34, 33, 270); foe('trimmer-4', 'trimmer', 118, -36, 33, 270); foe('trimmer-5', 'trimmer', 122, -36, 26.4, 270); foe('miscast-2', 'miscast', 113, -36, 26.4, 270);
 block(153, 25.4, 157, 28.2, -40, 0.8, 'counter'); ladler('ladler-3', 155, -40, 29.2, 180);
 for (const [n, x, z] of [[1, 148.5, 31], [3, 153, 38]]) { block(x - 0.6, z - 0.6, x + 0.6, z + 0.6, -40, 0.9, 'counter'); foe(`strike-${n}`, 'striker', x, -40, z - 1.5, 0, { pose: 'work' }); foe(`strike-${n + 1}`, 'striker', x, -40, z + 1.5, 180, { pose: 'work' }); }
 foe('road-1', 'leadback', 74, -52, 28.5, 90, { patrol: [[74, -52, 28.5], [104, -52, 28.5]] });
