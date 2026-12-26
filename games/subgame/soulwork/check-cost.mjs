@@ -5,7 +5,7 @@
 import { registerHooks } from 'node:module'; import fs from 'node:fs';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 /** The most a picture may have. SCREEN: what the bars, words and buttons on the screen draw, counted in the game. FIGHT: kept free for foes that have come together, blows, sparks and dust. MEMORY: megabytes of pictures on the graphics card, among them PAGES for the interface and LEFT for files that go only some seconds after he has left. */
-const PAGES = 15, LEFT = 6, TRIS = { gate: 100000, field: 95000, pillar: 95000 }, DRAWS = 150, MEMORY = 150, SCREEN = 22, FIGHT = { tris: 4000, draws: 7 };
+const PAGES = 15, LEFT = 6, TRIS = { gate: 100000, field: 95000, pillar: 95000, street: 95000, foundry: 95000, low: 95000 }, DRAWS = 150, MEMORY = 150, SCREEN = 22, FIGHT = { tris: 4000, draws: 7 };
 const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args.splice(i, 2)[1]; }, all = args.includes('--all'); if (all) args.splice(args.indexOf('--all'), 1); const STEP = Number(flag('step', 8));
 const { parts } = await import('./parts.ts'), { World, fresh } = await import('./world.ts'), gear = await import('./gear/gear.ts'), { Scene } = await import('./scene.ts'), { Eye } = await import('./camera.ts'), { MODELS, IMAGES, ALWAYS } = await import('./models.ts'), { needs } = await import('./scene.ts'), { filesOf, folkOf, wanted, seen: sent } = await import('./near.ts');
 const get = async (n) => (await import(`./content/${n}.ts`)).default, areas = await get('areas'), tables = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
