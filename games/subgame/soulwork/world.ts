@@ -52,6 +52,8 @@ export interface Parts {
   pads(): readonly { x: number; y: number; z: number }[];
   /** Strips of cold lead that lie about. */
   pools(hero: HeroBody): NonNullable<Field['pools']>;
+  /** Spikes that lie about, how many hold in a foe, whether there is something in his ladle: for the picture. */
+  nails(hero: HeroBody): readonly { x: number; y: number; z: number; count: number }[]; stuckIn(foe: Body): number; ladleful(hero: HeroBody): boolean;
   /** Moves on what falls from above and says what has landed; `soon`: what is on its way; `clear`: all of it begins anew. */
   above(field: Field, falls: NonNullable<Area['falls']>, dt: number): { at: Spot; r: number }[];
   soon(now: number): NonNullable<Field['falls']>; clear(): void;
@@ -143,8 +145,8 @@ export class World implements Field {
   /** Through the middle of a porch he goes on in the other one, which lies elsewhere and looks just the same (docs/SCALE.md). What lies about or flies stays behind. */
   private passes(was: Spot): void {
     const h = this.hero; if (h.way !== 'ground' || h.stance === 'dead') return; const p = through(this.areas, this.here, was, h); if (!p) return;
-    Object.assign(h, p.at(h)); h.from = h.y; this.parts.turnBy(h, p.turn, p.way); this.walk.safe = this.walk.safe.map((q) => p.at(q));
-    this.near = null; this.held = null; this.tell({ t: 'passed', to: p.to, turn: p.turn }); this.look();
+    const from = { x: h.x, y: h.y, z: h.z }, at = p.at(h); Object.assign(h, at); h.from = h.y; this.parts.turnBy(h, p.turn, p.way); this.walk.safe = this.walk.safe.map((q) => p.at(q));
+    this.near = null; this.held = null; this.tell({ t: 'passed', to: p.to, turn: p.turn, from, at: { x: at.x, y: at.y, z: at.z } }); this.look();
   }
   /** More of the world is there: the ground is laid anew, its foes take their places. */
   add(areas: Area[]): void {

@@ -4,6 +4,8 @@
 // Metres, seconds, degrees. x east, y up, z north; 0 looks north (+z), 90 looks east (+x). One set of coordinates for the whole world.
 // The rules run in fixed steps of STEP seconds and know nothing of pictures, so every check can play them alone.
 
+import type { Pool } from './fight/types';
+
 export interface Spot { x: number; y: number; z: number }
 
 // ───────── The land (written by 06 in content/areas, see map/ground.ts) ─────────
@@ -230,12 +232,21 @@ export type News =
   /** Cold lead was poured over the ground; somebody stepped into some; what had set on his legs came off. */
   | { t: 'poured'; who: Body; at: Spot }
   | { t: 'mired' | 'cracked'; who: Body }
+  /** The ladle is full again. */
+  | { t: 'filled'; who: Body }
+  /** A weapon was thrown; it holds in somebody, who has so many in him now; it sprang off or fell down; he has fetched so many. */
+  | { t: 'cast'; who: Body }
+  | { t: 'stuck'; who: Body; count: number; at: Spot }
+  | { t: 'glanced'; at: Spot }
+  | { t: 'fetched'; count: number }
+  /** The blow he stopped was the one his shield has the print of. */
+  | { t: 'printed'; who: Body; at: Spot }
   /** Lumps of lead fall out of it. */
   | { t: 'shed'; who: Body; count: number }
   | { t: 'room' | 'won'; room: string; boss: Body }
   | { t: 'area'; id: string }
-  /** He has gone through the middle of a porch and is in the other one now: every heading, that of the eye as well, turns by so many degrees, and nobody is kept in view any more. */
-  | { t: 'passed'; to: string; turn: number }
+  /** He has gone through the middle of a porch and is in the other one now: every heading, that of the eye as well, turns by so many degrees, and nobody is kept in view any more. `from`, `at`: where he stood and where he stands. */
+  | { t: 'passed'; to: string; turn: number; from: Spot; at: Spot }
   | { t: 'woke' };
 
 /** What every part may see and do. world.ts makes it; the parts get it handed in and keep nothing of it. */
@@ -257,7 +268,7 @@ export interface Field {
   /** What is about to come down from above: where, how wide, and at what `now`. Known about three seconds before. */
   falls?: readonly { x: number; z: number; r: number; at: number }[];
   /** Strips of cold lead that lie about. */
-  pools?: readonly import('./fight/types').Pool[];
+  pools?: readonly Pool[];
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
   /** The boss's room whose mist is shut. */

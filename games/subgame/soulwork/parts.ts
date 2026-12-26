@@ -23,7 +23,7 @@ export function parts(t: Tables): Parts {
   return {
     ground: (areas) => new Land(areas),
     hero: (d) => fight.heroBody(gear.build(d)),
-    refit: (f, d, full) => { fight.refit(f.hero, gear.build(d)); if (full) fight.refresh(f.hero); },
+    refit: (f, d, full) => { fight.refit(f.hero, gear.build(d)); if (!full) return; const back = fight.refund(f.hero); fight.refresh(f.hero); if (back) f.weight += back; },
     foe: (sort) => fight.foeBody(sort, t.foes[sort]),
     moves: (sort) => Object.keys(t.foes[sort].moves),
     worth: (sort) => t.foes[sort].weight,
@@ -31,7 +31,7 @@ export function parts(t: Tables): Parts {
     forget: (ids) => (ids ? pack.forget(ids) : pack.reset()),
     awake: (b) => pack.awake(b.id), rouse: (b) => pack.wake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => pack.shed(b.id),
     heroStep: fight.heroStep, foeStep: fight.foeStep, heroFalls: fight.heroFalls, land: fight.land, yields: fight.yields, fallen: fight.fallen, turnBy: fight.turnBy,
-    fly: (f, dt) => { for (const d of fight.fly(f, dt)) { if (fight.soft(d.what)) continue; pack.hear(d.at, d.who); f.tell({ t: 'lead-fell', at: d.at }); } }, flying: () => (field ? fight.flying(field.hero) : []), pads: () => (field ? fight.pads(field.hero) : []), pools: (h) => fight.pools(h),
+    fly: (f, dt) => { for (const d of fight.fly(f, dt)) { if (fight.soft(d.what)) continue; pack.hear(d.at, d.who); f.tell({ t: 'lead-fell', at: d.at }); } }, flying: () => (field ? fight.flying(field.hero) : []), pads: () => (field ? fight.pads(field.hero) : []), pools: (h) => fight.pools(h), nails: (h) => fight.nails(h), stuckIn: fight.stuckIn, ladleful: fight.ladleful,
     above: (f, falls, dt) => above.step(f, falls, dt).map((at) => { pack.hear(at, null); return { at, r: falls.find((q) => q.at[0] === at.x && q.at[2] === at.z)!.r }; }),
     soon: (now) => above.soon(now), clear: () => above.forget(),
     leave: gear.leave, loud: gear.loudness,

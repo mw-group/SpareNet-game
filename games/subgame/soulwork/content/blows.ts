@@ -132,6 +132,29 @@ const plumb: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 90, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 80, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }),
 };
 
+/** The long ladle of the casters: it swings wide and unhurried, the third blow comes down with the bowl. The strong one pours: a strip of cold lead stays before him, one ladleful. */
+const ladle: Record<string, Move> = {
+  light1: m('light1', 0.4, 0.54, 1.08, 23, 14, 19, { shape: 'sweep', path: [85, -70], inner: 0.5, reach: 2.8, step: 0.5, from: 0.2, to: 0.46, next: 0.7, roll: 0.7, block: 0.76, turn: 320, hard: 2, stop: 0.07, shove: 0.6, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.36, 0.5, 1.06, 24, 14, 19, { shape: 'sweep', path: [-85, 70], inner: 0.5, reach: 2.8, step: 0.5, from: 0.16, to: 0.42, next: 0.7, roll: 0.68, block: 0.74, turn: 320, hard: 2, stop: 0.07, shove: 0.6, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.54, 0.64, 1.34, 31, 22, 23, { shape: 'thrust', wide: 0.4, reach: 2.8, step: 0.7, from: 0.3, to: 0.56, next: 0.98, roll: 0.96, block: 1.02, force: 2, turn: 260, hard: 2, stop: 0.11, shove: 0.9, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.62, 0.78, 1.4, 12, 14, 27, { shape: 'thrust', wide: 0.9, reach: 2.6, turn: 260, lock: 0.5, roll: 1, block: 1.06, force: 1, parry: false, through: true, stop: 0.03, shove: 0.5, pours: { long: 2.6, wide: 2, secs: 8 }, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.42, 0.56, 1.2, 30, 21, 23, { shape: 'sweep', path: [90, -60], inner: 0.4, reach: 2.8, step: 2, from: 0, to: 0.5, next: 0.86, roll: 0.84, force: 2, turn: 120, hard: 2, stop: 0.09, shove: 1, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.32, 0.44, 0.98, 22, 14, 18, { shape: 'sweep', path: [-80, 60], band: [0, 1], reach: 2.6, step: 0.4, from: 0.06, to: 0.36, next: 0.66, roll: 0.66, turn: 260, hard: 2, stop: 0.06, shove: 0.6, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 1.1, 69, 64, 21, { shape: 'burst', reach: 1.7, force: 3, parry: false, roll: 0.86, stop: 0.14, shove: 1 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 78, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }), backstab: m('backstab', 0.55, 0.55, 1.5, 62, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }),
+};
+
+/** A spike of lead: two quick stabs from close by. The strong blow throws it, and it stays where it strikes, for one of the weight he carries. */
+const spike: Record<string, Move> = {
+  light1: m('light1', 0.18, 0.27, 0.6, 16, 8, 13, { shape: 'thrust', wide: 0.3, reach: 1.6, step: 0.5, from: 0.04, to: 0.2, next: 0.36, roll: 0.36, block: 0.4, hard: 1, stop: 0.04, shove: 0.15, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.16, 0.25, 0.62, 16, 8, 13, { shape: 'thrust', wide: 0.3, reach: 1.7, step: 0.5, from: 0.02, to: 0.18, next: 0.38, roll: 0.36, block: 0.4, hard: 1, stop: 0.04, shove: 0.2, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.42, 0.42, 0.96, 14, 6, 16, { reach: 0, turn: 540, lock: 0.38, next: 0.72, roll: 0.62, block: 0.68, parry: false, stop: 0.03, shove: 0.2, throws: { speed: 18, far: 12 }, then: { light: 'light1', heavy: 'heavy' } }),
+  'run-hit': m('run-hit', 0.22, 0.34, 0.78, 19, 10, 16, { shape: 'thrust', wide: 0.3, reach: 1.7, step: 1.7, from: 0, to: 0.28, next: 0.5, roll: 0.5, hard: 1, stop: 0.05, shove: 0.3, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.14, 0.24, 0.56, 16, 8, 12, { shape: 'thrust', wide: 0.3, reach: 1.7, step: 0.6, from: 0, to: 0.16, next: 0.32, roll: 0.36, hard: 1, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 0.85, 45, 24, 18, { shape: 'burst', reach: 1.3, force: 3, parry: false, roll: 0.64, stop: 0.12, shove: 0.6 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 86, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 77, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }),
+};
+
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
 /** Nothing in the left hand: the weapon itself is held up. It turns a blow aside, but it stops little. */
@@ -146,5 +169,8 @@ const casement: Shield = { keeps: 0.9, steady: 0.5, hard: 1, parry: [0.02, 0.17]
 /** The face of a gauge: a little longer to turn a blow aside with, and not much else. */
 const dial: Shield = { keeps: 0.4, steady: 0.25, hard: 1, parry: [0.02, 0.24], turns: 60 };
 
-const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb }, shields: { lid, door, blade, umbrella, casement, dial } };
+/** One half of a mould: it takes the print of the last blow it stopped, and the same blow does next to nothing the second time. */
+const mold: Shield = { keeps: 0.6, steady: 0.3, hard: 2, parry: [0.02, 0.15], turns: 42, print: { keeps: 0.95, steady: 0.67 } };
+
+const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb, ladle, 'casting-spike': spike }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold } };
 export default blows;

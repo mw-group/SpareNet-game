@@ -28,7 +28,7 @@ export function prepare(common: Common): void { C = common; }
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
   build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
-  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], coat: 0,
+  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], coat: 0, poured: false, print: '', out: 0, nails: [], stuck: 0,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
   id: 0, sort, key: '', x: 0, y: 0, z: 0, face: 0, r, tall, stance: 'idle', t: 0, way: 'ground', wayT: 0, move: '', landed: '', vx: 0, vz: 0, vy: 0, from: 0,
@@ -125,7 +125,7 @@ function goOn(f: Field, b: Body, dt: number): void {
   const c = mv.charge;
   if (c && m.holding && was < c.at && was + dt >= c.at && m.held < c.most) { m.held = Math.min(c.most, m.held + dt); m.times = 1 + (c.times - 1) * m.held / c.most; b.t = c.at - 1e-4; return; }
   b.t += dt;
-  if (was < mv.hit && b.t >= mv.hit && (mv.reach > 0 || mv.lob || mv.pours)) { f.tell({ t: 'swing', who: b, move: mv.id }); if (mv.lob) hurl(f, b, mv); if (mv.pours) pour(f, b, mv.pours); }
+  if (was < mv.hit && b.t >= mv.hit && (mv.reach > 0 || mv.lob || mv.pours || mv.throws)) { f.tell({ t: 'swing', who: b, move: mv.id }); if (mv.lob) hurl(f, b, mv); if (mv.pours) pour(f, b, mv.pours); if (mv.throws) cast(f, mv, mv.throws); }
 }
 
 // ───────── The hero ─────────
@@ -139,7 +139,7 @@ export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
   // What is pressed while a blow is let loose waits until the hand is free again.
   const kept = h.stance === 'act' && !!m.mv && h.t >= m.mv.hit * 0.7 && h.t < (m.mv.next ?? m.mv.free);
   if (m.want && !kept && (m.wantT -= dt) <= 0) m.want = '';
-  mire(f, dt);
+  mire(f, dt); if (m.nails.length) fetch(f);
   m.rest += dt; m.calm += dt; m.rolledT += dt; m.keen = Math.max(0, m.keen - dt);
   shield(h, w, dt);
   if (h.stance === 'idle') walking(f, w, dt); else busy(f, w, dt);
@@ -236,6 +236,8 @@ function strike(f: Field, w: Wish, id: string): boolean {
   const h = f.hero, m = mind(h), mv = m.moves[id]; if (!mv || !spend(f, mv.cost ?? 0)) return false;
   // A blow goes where he wants it: at whom he keeps in view, where the stick points, or at whoever stands about there.
   const n = Math.hypot(w.x, w.z);
+  // Without any weight there is nothing to throw.
+  if (mv.throws && f.weight < (m.build?.thrown?.price ?? 1)) { f.tell({ t: 'empty', who: h }); return false; }
   begin(f, h, id); h.busy = 'swing'; m.swing = 0; m.runT = 0; m.rolledT = 9; m.gx = m.gz = 0;
   m.dx = n > 0.3 ? w.x / n : Math.sin(h.face / DEG); m.dz = n > 0.3 ? w.z / n : Math.cos(h.face / DEG);
   return true;
@@ -336,6 +338,42 @@ function hurl(f: Field, b: Body, mv: Move): void {
   const d = Math.hypot(h.x - x, h.z - z) || 1, T = Math.max(0.12, d / l.speed);
   m.shots.push({ id: m.shot++, what: l.what, x, y, z, was: { x, y, z }, vx: Math.sin(a) * d / T, vz: Math.cos(a) * d / T, vy: Math.max(-14, Math.min(12, (h.y + 1.1 - y) / T)) + PULL * T / 2, t: 0, by: b, mv });
 }
+/** The numbers of what he throws, and has thrown even when it is no longer in his hand. */
+const NAILS = { price: 1, most: 5, slow: 0.04, boss: 0.02 };
+const nailsOf = (f: Field): NonNullable<Build['thrown']> => mind(f.hero).build?.thrown ?? NAILS;
+/** A weapon leaves the hand: at whom he keeps in view or whoever stands ahead, else straight on. */
+function cast(f: Field, mv: Move, q: NonNullable<Move['throws']>): void {
+  const h = f.hero, m = mind(h), a = h.face / DEG, x = h.x + Math.sin(a) * 0.5 + Math.cos(a) * 0.25, z = h.z + Math.cos(a) * 0.5 - Math.sin(a) * 0.25, y = h.y + 1.5; let o = h.target, near = q.far;
+  if (!o) for (const b of f.foes) { const d = flat(b, h); if (b.stance !== 'dead' && d < near && Math.abs(angle(bearing(h, b) - h.face)) < 14 && Math.abs(b.y - h.y) < 3) { near = d; o = b; } }
+  const to = o ? { x: o.x, y: o.y + o.lift + Math.min(2, o.tall * 0.6), z: o.z } : { x: h.x + Math.sin(a) * q.far, y: h.y + 0.6, z: h.z + Math.cos(a) * q.far }, dx = to.x - x, dz = to.z - z, d = Math.hypot(dx, dz) || 1, k = Math.min(1, q.far * 1.3 / d), T = Math.max(0.05, d * k / q.speed);
+  f.weight -= nailsOf(f).price; m.out++; f.tell({ t: 'cast', who: h });
+  m.shots.push({ id: m.shot++, what: 'casting-spike', x, y, z, was: { x, y, z }, vx: dx * k / T, vz: dz * k / T, vy: Math.max(-14, Math.min(12, (to.y - y) / T)) + PULL * T / 2, t: 0, nail: mv });
+}
+/** It meets a foe: it holds, or springs off lead, off a shell, and off whoever is full of them. */
+function nailed(f: Field, o: Body, s: Shot, at: Drop['at']): void {
+  const h = f.hero, q = mind(o), S = q.sort as Sort, mv = s.nail as Move, off = Math.abs(angle(bearing(o, { x: o.x - s.vx, z: o.z - s.vz }) - o.face)), bare = o.stance === 'act' && q.mv?.bare && o.t >= q.mv.bare[0] && o.t <= q.mv.bare[1];
+  const shut = S.plate && !bare && (off > 180 - S.plate.back || (o.stance !== 'open' && off <= (S.plate.front ?? -1)));
+  if (shut || q.stuck >= nailsOf(f).most) { lies(f, at, 1); return; }
+  q.stuck++; f.tell({ t: 'stuck', who: o, count: q.stuck, at }); const soft = o.stance === 'act' && !!q.mv && o.t >= (q.mv.soft ?? 0) && q.mv.taken !== undefined;
+  if (harm(f, o, h, mv.damage * (soft ? (q.mv as Move).taken as number : S.taken ?? 1), false, at)) { q.stuck--; spill(f, o, 1); return; }
+  q.calm = 0; o.poise -= mv.push; shake(f, h, mv, o, off > 90);
+}
+/** They lie there until he comes by. */
+function lies(f: Field, at: Drop['at'], count: number): void { const y = f.ground.floorAt(at.x, at.z, at.y + 0.1); mind(f.hero).nails.push({ x: at.x, y: y ?? f.hero.y, z: at.z, count }); if (count === 1) f.tell({ t: 'glanced', at }); }
+/** Whoever is struck down lets go of all that were in it. */
+function spill(f: Field, o: Body, more = 0): void { const q = mind(o), n = q.stuck + more; q.stuck = 0; if (n) mind(f.hero).nails.push({ x: o.x, y: o.y, z: o.z, count: n }); }
+/** He walks over them and has them again; what fell where nobody can go comes back at the next rest (refund). */
+function fetch(f: Field): void {
+  const h = f.hero, m = mind(h); if (h.stance === 'dead' || h.way !== 'ground') return; const got = m.nails.filter((q) => flat(q, h) < 1.1 && Math.abs(q.y - h.y) < 1.2); if (!got.length) return;
+  m.nails = m.nails.filter((q) => !got.includes(q)); const n = Math.min(m.out, got.reduce((a, q) => a + q.count, 0)); m.out -= n; f.weight += n * nailsOf(f).price; f.tell({ t: 'fetched', count: n });
+}
+/** Before a rest makes everything new: the weight of what is still out there. */
+export function refund(h: HeroBody): number { const m = mind(h), n = m.out * (m.build?.thrown ?? NAILS).price; m.out = 0; m.nails = []; m.shots = m.shots.filter((s) => !s.nail); return n; }
+/** What he has thrown and where it lies, for the picture; `stuckIn`: how many hold in a foe. */
+export function nails(h: HeroBody): readonly { x: number; y: number; z: number; count: number }[] { return mind(h).nails; }
+export function stuckIn(b: Body): number { return mind(b).stuck; }
+/** Whether his ladle still has something in it. */
+export function ladleful(h: HeroBody): boolean { return !mind(h).poured; }
 /** Whether a thing makes no sound where it falls, and lies there. */
 export function soft(what: string): boolean { return !!C.toss.things?.[what]?.lies; }
 /** What lies about and will break a fall. */
@@ -348,7 +386,7 @@ export function fly(f: Field, dt: number): Drop[] {
     // What is soft goes ever more straight down.
     if (q?.lies) { const k = Math.exp(-1.6 * dt); s.vx *= k; s.vz *= k; }
     s.x += s.vx * dt; s.z += s.vz * dt; s.y += s.vy * dt - PULL * dt * dt / 2; s.vy -= PULL * dt;
-    const drop = (at: Drop['at'], who: Body | null): boolean => { down.push({ what: s.what, at, who }); return false; };
+    const drop = (at: Drop['at'], who: Body | null): boolean => { if (s.nail) { if (who) nailed(f, who, s, at); else lies(f, at, 1); return false; } down.push({ what: s.what, at, who }); return false; };
     const wall = f.ground.ray(a, s), below = q?.lies && s.vy < 0 ? f.ground.floorAt(s.x, s.z, a.y) : null;
     // Soft things lie where they come down, whether the ray or the height says so first.
     if (below !== null && s.y <= below + 0.05) { m.pads.push({ x: s.x, y: below, z: s.z }); if (m.pads.length > 6) m.pads.shift(); return drop({ x: s.x, y: below, z: s.z }, null); }
@@ -360,7 +398,7 @@ export function fly(f: Field, dt: number): Drop[] {
       if (Math.hypot(a.x + (s.x - a.x) * n - o.x, a.z + (s.z - a.z) * n - o.z) > o.r + (s.mv?.lob?.r ?? 0.12)) continue;
       const at = { x: s.x, y: s.y, z: s.z };
       if (s.by && s.mv) { if (safe(f.hero)) continue; flung(f, s.by, s.mv, at); return drop(at, o); }
-      const hurt = (q ?? C.toss).damage; if (hurt > 0) harm(f, o, f.hero, hurt * (mind(o).sort?.taken ?? 1), false, at); return drop(at, o);
+      const hurt = s.nail ? 0 : (q ?? C.toss).damage; if (hurt > 0) harm(f, o, f.hero, hurt * (mind(o).sort?.taken ?? 1), false, at); return drop(at, o);
     }
     const floor = s.vy < 0 ? f.ground.floorAt(s.x, s.z, a.y) : null;
     if (floor !== null && s.y <= floor) return drop({ x: s.x, y: floor, z: s.z }, null);
@@ -437,7 +475,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
     }
   }
   const deep = b.stance !== 'dead' && b.lift < 0.3 && swims(f, b); if (deep !== (b.mired === 2)) { b.mired = deep ? 2 : 0; if (deep) f.tell({ t: 'mired', who: b }); }
-  if (deep) { b.vx *= WADES; b.vz *= WADES; }
+  const slow = (deep ? WADES : 1) * (1 - m.stuck * (s.big ? nailsOf(f).boss : nailsOf(f).slow)); if (slow < 1) { b.vx *= slow; b.vz *= slow; }
   shoved(b, dt); if (b.stance !== 'dead') apart(f, b, dt);
 }
 
@@ -448,7 +486,8 @@ const WADES = 0.65, POOLS = 3, COAT = 6, ANKLES = 0.6;
 export function pools(h: HeroBody): readonly Pool[] { return mind(h).pools; }
 /** It runs out before whoever pours, as far as there is ground on the same height and no wall. */
 function pour(f: Field, b: Body, q: NonNullable<Move['pours']>): void {
-  const m = mind(f.hero), a = b.face / DEG, own = b === f.hero, x0 = b.x + Math.sin(a) * b.r, z0 = b.z + Math.cos(a) * b.r; let long = 0;
+  const m = mind(f.hero), a = b.face / DEG, own = b === f.hero; if (own) { if (m.poured) return; m.poured = true; if (m.build?.pool) q = { ...q, wide: m.build.pool.wide, secs: m.build.pool.stays }; }
+  const x0 = b.x + Math.sin(a) * b.r, z0 = b.z + Math.cos(a) * b.r; let long = 0;
   while (long < q.long) { const x = x0 + Math.sin(a) * (long + 0.25), z = z0 + Math.cos(a) * (long + 0.25), y = f.ground.floorAt(x, z, b.y + 0.3); if (y === null || Math.abs(y - b.y) > ANKLES || f.ground.blocked(x, z, b.y + 0.3, 0.05, 0.5)) break; long = Math.min(q.long, long + 0.25); }
   if (long < 0.5) return; const mine = m.pools.filter((p) => p.own === own); if (mine.length >= (own ? 1 : POOLS)) m.pools.splice(m.pools.indexOf(mine[0]), 1);
   m.pools.push({ id: m.shot++, x: x0, y: b.y, z: z0, face: b.face, long, wide: q.wide, secs: q.secs, left: q.secs, own });
@@ -462,6 +501,7 @@ function swims(f: Field, b: Body): boolean {
 /** The strips dry; what has set on his legs cracks after a while. */
 function mire(f: Field, dt: number): void {
   const h = f.hero, m = mind(h); if (m.pools.length) { for (const p of m.pools) p.left -= dt; m.pools = m.pools.filter((p) => p.left > 0); }
+  if (m.poured && [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, z]) => f.ground.under?.(h.x + x, h.z + z, h.y + 0.1)?.floor.look === 'lead')) { m.poured = false; f.tell({ t: 'filled', who: h }); }
   if (!m.build?.oiled && swims(f, h)) { if (h.mired !== 2) f.tell({ t: 'mired', who: h }); h.mired = 2; m.coat = COAT; return; }
   if (m.coat <= 0) { h.mired = 0; return; } h.mired = 1; if ((m.coat -= dt) <= 0) crack(f, h);
 }
@@ -555,10 +595,11 @@ function harm(f: Field, o: Body, by: Body | null, damage: number, heavy: boolean
   const n = Math.max(1, Math.round(damage)); o.hp = Math.max(0, o.hp - n);
   f.tell({ t: 'hit', who: o, by, damage: n, heavy, at });
   if (o.hp > 0) return false;
-  suffer(o, 'dead', ''); f.tell({ t: 'died', who: o, by }); return true;
+  suffer(o, 'dead', ''); if (!isHero(o)) spill(f, o); f.tell({ t: 'died', who: o, by }); return true;
 }
 function guarded(f: Field, b: Body, mv: Move, h: HeroBody, share: number, at: { x: number; y: number; z: number }): void {
-  const m = mind(h), B = m.build as Build, S = guardOf(m) as Shield;
+  const m = mind(h), B = m.build as Build, G = guardOf(m) as Shield, key = `${b.sort}/${mv.id}`, known = !!G.print && m.print === key, S = known ? { ...G, ...G.print } : G;
+  if (G.print) m.print = key; if (known) f.tell({ t: 'printed', who: h, at });
   b.landed = 'guarded'; m.rest = 0; const cost = mv.guard * share * (1 - S.steady);
   // Raised a moment too early for a turn and just too late for rest: that costs a little more.
   h.stamina -= cost * (S.parry && mv.parry && m.up < S.parry[1] + 0.12 && m.up > S.parry[1] ? 1.25 : 1);

@@ -94,6 +94,8 @@ export interface Move extends Edge {
   lob?: { what: string; speed: number; r: number };
   /** At `hit` a strip of cold lead stays before whoever strikes: metres, and seconds until it is gone. */
   pours?: { long: number; wide: number; secs: number };
+  /** The weapon itself leaves the hand at `hit`: so many metres a second, so far without an aim. What it costs and does stands in Build.thrown. */
+  throws?: { speed: number; far: number };
   /** Cuts off the lead that has set on his legs, through a guard as well. */
   trims?: boolean;
 }
@@ -106,6 +108,8 @@ export interface Shield {
   hard: number;
   /** Seconds after raising it in which it turns a blow aside, and what that takes off the other's balance; null: too heavy for that. */
   parry: readonly [from: number, to: number] | null; turns: number;
+  /** The last blow it stopped has left its print: the same one from the same kind of foe is stopped like this. */
+  print?: { keeps: number; steady: number };
   /** Held up it also keeps off small things that come down from above. */
   over?: boolean;
   /** Held up while falling it carries whoever is light. */
@@ -146,6 +150,10 @@ export interface Build {
   sting?: number;
   /** Setting weight down carries him one step back, for no breath at all. */
   yields?: boolean;
+  /** A weapon that is thrown: the weight each one costs, how many hold in one foe, what each takes off its pace, and off that of a large one. Each comes back to whoever fetches it. */
+  thrown?: { price: number; most: number; slow: number; boss: number };
+  /** What his weapon pours out: how wide, for how many seconds. */
+  pool?: { wide: number; stays: number };
   /** Cold lead does not take to him. */
   oiled?: boolean;
   /** What a blow of a weapon with a beat still does when asked for too early, against 1. */
@@ -205,7 +213,9 @@ export interface Toss { toss?: string; aim?: { x: number; y: number; z: number }
 /** Something in the air: where it is, where it was a step ago, and how fast it goes. */
 export interface Shot { id: number; what: string; x: number; y: number; z: number; was: { x: number; y: number; z: number }; vx: number; vy: number; vz: number; t: number;
   /** Thrown by a foe, with this move: it is meant for the hero. */
-  by?: Body; mv?: Move }
+  by?: Body; mv?: Move;
+  /** A weapon he has thrown, with this move. */
+  nail?: Move }
 /** Something heavy comes down from above. `small`: a guard that covers the head keeps it off. */
 export interface Falling { r: number; damage: number; push: number; small?: boolean }
 /** Where it came down, and whom it struck. */
@@ -245,6 +255,8 @@ export interface Mind {
   keen: number; cracked: boolean; pads: { x: number; y: number; z: number }[];
   /** The hero: cold lead that lies about, and seconds until what has set on his legs cracks. */
   pools: Pool[]; coat: number;
+  /** The ladle is empty; which blow his shield has the print of; what he has thrown and not fetched yet, and where it lies. A foe: how many are in it. */
+  poured: boolean; print: string; out: number; nails: { x: number; y: number; z: number; count: number }[]; stuck: number;
   /** How often it was interrupted in a row. */
   row: number;
 }
