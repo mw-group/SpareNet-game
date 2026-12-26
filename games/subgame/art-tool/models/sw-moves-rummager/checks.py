@@ -70,7 +70,7 @@ def tests(film):
         for s in sides:
             k='foot'+side(s)
             ranges={'run':[(-.25+(7.5 if s<0 else 0),3+(7.5 if s<0 else 0))],
-              'notice':[(0,18)],'throw':[(0,1),(7,21),(27,45)],
+              'notice':[(0,18)],'throw':[(0,1),(7,9),(7,21),(20.92,21),(27,45)],
               'hurt':[(0,1.3),(6.35+s*.21,12)],
               'scatter':[(0,2+.32*s),(13.2+.32*s,79+.32*s),(83.6+.32*s,90)],
               'swing':[(0,2-.33*s),(6.8-.33*s,16.45),(32.1,38.3),(43.4-.33*s,48)],
@@ -79,7 +79,11 @@ def tests(film):
                 target=[]
                 for t in np.linspace(start,end,round((end-start)*8)+1):
                     f=film.pose(name,t%15 if name=='run' else t)
-                    P=c.sole[s]@f.R[k].T+f.H[k]
+                    vertices=c.sole[s]
+                    if name=='throw' and (start,end)==(7,21):
+                        # Only the front toe bears weight while the heel is up.
+                        vertices=vertices[[np.argmin(vertices[:,1])]]
+                    P=vertices@f.R[k].T+f.H[k]
                     if name=='run':P[:,1]-=5*t/30
                     target.append(P)
                 err=np.linalg.norm(np.ptp(target,axis=0),axis=1).max()
@@ -138,6 +142,19 @@ def validate(source,film):
     assert source.raw[:size]==film.raw[:size]
     assert source.g['accessors'][:n]==film.g['accessors'][:n]
     assert source.g['bufferViews'][:m]==film.g['bufferViews'][:m]
+    # Optional regression test against the pre-revision export. It is never
+    # an input to the bake, so a clean checkout only needs refs/.
+    if os.path.isfile('tmp/accepted.glb'):
+        old=type(film)('tmp/accepted.glb')
+        assert old.g['animations']==film.g['animations']
+        for name,(times,tracks) in old.anim.items():
+            new,values=film.anim[name]
+            keep=(times<9.0001)|(times>23.9999) if name=='throw' else np.ones(len(times),bool)
+            take=(new<9.0001)|(new>23.9999) if name=='throw' else np.ones(len(new),bool)
+            assert times[keep].tobytes()==new[take].tobytes(),name
+            for key,data in tracks.items():
+                assert data[keep].tobytes()==values[key][take].tobytes(),(name,key)
+        print('All nine unchanged clips, pickup and digging match the accepted bake.')
     assert set(film.anim)==set(duration)
     pos=film.ids['root']
     for name,(times,channels) in film.anim.items():
@@ -186,16 +203,19 @@ def report(film,checks,metric,immutable,image_size):
         rows.append(f'| {name} | {T/30:.2f} | {s} | {max(0.,-p.min()*1000):.2f} | {q[:,0].max():.1f} | {q[:,1].max():.1f} |')
     table='\n'.join(rows)
     hit,swingSpeed=strike['swing']
-    toss,handSpeed=strike['throw']
+    from throw_proof import passage
+    proof=passage(film)
     dist=-c.pack.skin(film.pose('swing',21.9))[:,1].min()
-    f=film.pose('throw',18.6)
-    height=(grip(f,1)+grip(f,-1))[2]/2
     ntests=sum(len(x['pts']) for x in checks.values())
     Path('out/notes.md').write_text(f"""# Rummager motions
 
 {total:,} triangles in {sum(parts.values())} closed shells. The body is one connected shell, the bundle has four, and lead and rags have one each. One embedded {image_size[0]} × {image_size[1]} JPEG. The first {size:,} binary bytes match the reference, including geometry, skinning, inverse binds and image. Scene nodes, rest transforms and materials also match.
 
 Blender 5.1 reimported ten actions at 30 fps. Every action keys all 20 bones with linear interpolation. Root translation stays zero. All idle joins, open → killed → rise and both ends of run match. Run closes at 0 mm with a maximum bone-origin velocity difference of {speed*1000:.2f} mm/s across the seam.
+
+The nine other actions match the accepted animation data byte for byte. The 1.50 s throw also matches through 0.30 s and from 0.80 s onward.
+
+{proof}
 
 ## Playback checks
 
@@ -205,15 +225,14 @@ The table gives maxima from the exported GLB. Floor depth includes hidden meshes
 | --- | ---: | ---: | ---: | ---: | ---: |
 {table}
 
-Slip bounds the travel of each sole vertex during planted intervals, sampled eight times per frame. Run includes 5 m/s of forward travel. The left foot plants at frame −0.25 through 3 across the wrap and the right at 7.25 through 10.5. In killed both feet are airborne.
+Slip bounds the travel of each planted sole vertex at eight samples per frame. In throw the front toe stays planted from frames 7 to 21 while the heel lifts from 9 to 20.92. Run includes 5 m/s of forward travel. The left foot plants at frame −0.25 through 3 across the wrap and the right at 7.25 through 10.5. In killed both feet are airborne.
 
 ## Combat timing
 
-- **Throw** picks up at 0.30 s and inspects at 0.45 s. The last two frames of the inspection lift the hands to release at 0.620 s, {height:.2f} m above ground, moving backwards. The midpoint between the hands peaks at {handSpeed:.1f} m/s at {toss:.3f} s. The game supplies the projectile and its 0.85–0.95 s hit.
 - **Swing** holds low from 0.28 to 0.55 s. The bundle centre peaks at {swingSpeed:.1f} m/s at {hit:.3f} s inside the 0.62–0.84 s hit. The outer cloth reaches {dist:.2f} m forward.
 - **Scatter** uses rags until the 2.60 s retie. **Killed** reacts to the external thrust at 0.60 s and withdrawal at 1.05 s.
 
 ## What still shows
 
-The rigid fingers and cuffs clip the sheet in close grips, especially during the run and final hug. The coat stretches between widely separated knees. The rear view still hides part of the throw inspection.
+From behind, the bundle still hides the ground pickup. The lift takes just 2.4 frames. In the unchanged run and final hug, rigid fingers and cuffs clip the sheet.
 """)

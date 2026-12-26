@@ -1,6 +1,7 @@
 """node blender.mjs make.py builds the complete delivery.
 Optional flags after -- are study, proof, detail, large, check, metrics, verify, warn,
-sheet, reuse, final. Add individual clip names to bake a diagnostic subset.
+sheet, rear, review, audit, trial, reuse, final. Add clip names to bake only
+that diagnostic subset to tmp/trial.glb.
 """
 import os,sys,bpy
 path=os.path.dirname(os.path.realpath(__file__))
@@ -98,7 +99,7 @@ def bake(names):
     for name in names:
         T=duration[name]
         t=np.arange(0,T+.01,.125 if name=='run' else .5)
-        extra={'throw':np.arange(16,22,.1),'swing':np.arange(15.5,29,.125),'run':[.025,14.975,2.5,6.52,10,14.02],'hurt':np.arange(0,12,.25)}
+        extra={'throw':np.r_[np.arange(9,11.6,.05),np.arange(11.6,16.5,.2),np.arange(16.5,24,.05)],'swing':np.arange(15.5,29,.125),'run':[.025,14.975,2.5,6.52,10,14.02],'hurt':np.arange(0,12,.25)}
         t=np.unique(np.r_[t,extra.get(name,[])].round(5))
         poses=[ch.act(name,x) for x in t]
         axis=accessor(t/30,'SCALAR')
@@ -168,9 +169,17 @@ def proof(film,names,n):
     for ob in list(board.scene.objects):bpy.data.objects.remove(ob,do_unlink=True)
 if 'study' not in sys.argv:
     names=[k for k in duration if k in sys.argv] or list(duration)
+    subset=len(names)!=len(duration)
+    if 'trial' in sys.argv or (subset and 'reuse' not in sys.argv):out='tmp/trial.glb'
     if 'reuse' not in sys.argv:bake(names)
     film=Film(out)
-    final='final' in sys.argv or not any(k in sys.argv for k in ('proof','metrics','detail','warn','check','sheet','large','reuse','verify'))
+    if "audit" in sys.argv:
+        import throw_proof
+        print(throw_proof.passage(film))
+    if "review" in sys.argv:
+        import throw_proof
+        throw_proof.review(film,skins)
+    final=not subset and ('final' in sys.argv or not any(k in sys.argv for k in ('proof','metrics','detail','warn','check','sheet','large','reuse','verify','trial','review','rear','audit')))
     if 'detail' in sys.argv:inspect(film)
     if final or 'proof' in sys.argv:
         for i in range(0,len(names),2):proof(film,names[i:i+2],i//2)
@@ -181,6 +190,7 @@ if 'study' not in sys.argv:
         import checks
         metric=checks.tests(film)
     import layout
+    if 'rear' in sys.argv:layout.rear_preview(film,skins)
     if final or 'warn' in sys.argv:layout.warn(film,skins)
     if final or 'sheet' in sys.argv:layout.sheet(film,skins)
     if 'large' in sys.argv:layout.detail(film,skins)

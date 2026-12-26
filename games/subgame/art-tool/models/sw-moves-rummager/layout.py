@@ -19,11 +19,20 @@ def warn(film,skins):
     board.render('tmp/warnings.png')
     clear()
 
+def rear_preview(film,skins):
+    from throw_proof import rear_strip
+    clear()
+    board=Board(skins,film.texture(),1600,440)
+    board.scene.cycles.samples=18
+    rear_strip(board,film,0)
+    board.render('tmp/rear.png')
+    clear()
+
 def sheet(film,skins):
     clear()
-    W,H=1600,2912
+    W,H=1600,3352
     board=Board(skins,film.texture(),W,H)
-    board.scene.cycles.samples=14
+    board.scene.cycles.samples=20
     fig=board.figure;txt=board.text;b=board.block
     b(0,0,W,82,dark)
     txt(34,40,'THE RUMMAGER',42,cream,'LEFT',1.15)
@@ -49,11 +58,13 @@ def sheet(film,skins):
             fig(x,634,161,a,p,film.pose(name,t),box=(250,191))
             txt(x,750,['PLAYER','PROFILE','FROM ABOVE'][i],12,ink,spacing=1.36)
     board.mat=textile
+    from throw_proof import rear_strip
+    rear_strip(board,film,772)
     captions=['0.60 S','1.50 S      /      RELEASE   0.62      /      HIT   0.85 - 0.95',
        '0.50 S      /      5 M/S      /      LOOP','1.60 S      /      HIT   0.62 - 0.84',
        '3.00 S      /      RETIE   2.60','0.40 S','2.20 S','1.60 S      /      THRUST   0.60 - 1.05','0.80 S','2.20 S']
     for i,(name,T) in enumerate(duration.items()):
-        y=772+214*i
+        y=1212+214*i
         b(0,y,W,38,ink)
         b(0,y+38,W,176,paper if i%2==0 else (207,208,193))
         txt(28,y+19,str(i+1).zfill(2),16,(230,175,127),'LEFT',1.27)
