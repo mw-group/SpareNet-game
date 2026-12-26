@@ -160,6 +160,10 @@ export interface Order {
   drop?: number;
   /** Life that comes back in this step. */
   heal?: number;
+  /** During a move, until its `lock`: turn to these degrees and not to the hero. For one that cannot see him. */
+  aim?: number;
+  /** It stands at the heap the hero left and takes it on its back; when it dies the heap lies there again. */
+  take?: boolean;
 }
 
 // ───────── What happens ─────────
@@ -208,6 +212,10 @@ export interface Field {
   weight: number;
   /** How far the foes hear the hero, against 1. */
   loud?: number;
+  /** Where the weight lies that the hero dropped or laid down; null while somebody carries it. */
+  heap?: Spot | null;
+  /** What is about to come down from above: where, how wide, and at what `now`. Known about three seconds before. */
+  falls?: readonly { x: number; z: number; r: number; at: number }[];
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
   /** The place of a foe in the area, with its round and its room; null for what was called up. */
