@@ -27,7 +27,7 @@
   {
    "name": "sw-mat",
    "triangles": 20,
-   "what": "A door mat, x -0.4..0.4, y -0.28..0.28, height 0..0.045, thick, worn through in two places where feet stood, edge a little uneven. No underside.",
+   "what": "A door mat, x -0.6..0.6, y -0.5..0.5, height 0..0.045, thick, worn through in two places where feet stood, edge a little uneven. No underside.",
    "far": "one simple closed form of at most 2 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
   },
   {
@@ -59,6 +59,24 @@
    "triangles": 130,
    "what": "A small plot of ground fenced off with chair legs and one string: a square ring x -3..3, y -3..3, 0.7 high, ten thin crooked posts, one string from post to post, open on the side -Y between x -0.6 and 0.6; inside, off the middle, a spade standing upright in the ground, 1.1 high. No earth moved, no mound, no stone.",
    "far": "one simple closed form of at most 30 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-crate-open",
+   "triangles": 110,
+   "what": "A great travelling box that burst when it fell: x -1.7..1.7, y -1.4..1.4, height 0..1.5: thick planks, corner irons, no lid (it lies leaning against the back), the side at -X has fallen outwards and lies flat on the ground in front of it (x -3.1..-1.7, 5 cm thick). One looks and walks to the opening: the inside is painted too, a folded grey felt blanket on its floor. Closed walls with thickness.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-marks",
+   "triangles": 70,
+   "what": "A door frame standing by itself without a door, x -1..1, y -0.12..0.12, height 0..2.65, jambs 0.22 wide, seen from both sides and walked through. On the front of the left jamb a ladder of short horizontal pencil strokes, as one marks how tall a child grew: they begin at height 0.8, come at shorter and shorter distances, and go on past the top of the jamb onto the lintel. No figures.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-line",
+   "triangles": 40,
+   "what": "A measuring line lying on the ground, for laying in a row: x -2..2, y within -0.25..0.25, 0.12 thick, a loose rope that wanders a little and has one knot at x 0.3; borders at x -2 and x 2 at y 0, open there, fitting each other. No underside.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
   }
  ],
  "refs": [
