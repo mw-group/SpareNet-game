@@ -10,6 +10,7 @@ import { Family, FAMILY } from './family';
 import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
 import { Far } from './far';
 import { fewer } from './fewer';
+import { roofs } from './roof';
 import { Swish } from './fight/swish';
 import { Lamplighter } from './lamplighter';
 import { Lead } from './lead';
@@ -152,7 +153,7 @@ interface Loose { it: Thing; swap: Swap | null; pieces: { x: number; z: number; 
 interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; grow: number }
 
 /** The most of each kind in the air at once. */
-const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, bead: 20, flash: 2 };
+const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, ink: 9, bead: 20, flash: 2 };
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
   private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
@@ -176,8 +177,8 @@ export class Scene {
     s.model('person', [{ kind: 'cylinder', radius: 0.32, top: 0.2, height: 1.35, at: [0, 0.68, 0], color: '#7e7468' }, { kind: 'sphere', radius: 0.15, at: [0, 1.56, 0], color: '#c9ab90' }]);
     if (!this.painted('plate', 'basket')) s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
-    s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
-    s.model('flash', [{ kind: 'sphere', radius: 0.14, detail: 10, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('bead', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.model('spark', [{ kind: 'sphere', radius: 0.034, detail: 8, color: '#d98f3a', bright: true }], 'shine'); s.model('ink', [{ kind: 'sphere', radius: 0.05, detail: 8, color: '#26221e', bright: true }]); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
+    s.model('flash', [{ kind: 'sphere', radius: 0.14, detail: 10, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('bead', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.045, detail: 8, color: WARM, bright: true }], 'shine');
     // Edges darker than the middle would look like a hole: it is one even wash.
     s.model('shade', [{ kind: 'cylinder', radius: 1, height: 0.02, color: '#1b1a187a', bright: true }], 'clear'); s.model('pillow', [{ kind: 'box', size: [0.72, 0.2, 0.46], at: [0, 0.11, 0], color: '#cfcabf', bevel: 0.09 }]);
     s.model('junk', [{ kind: 'box', size: [1.1, 1.5, 0.6], color: '#4a443d', bevel: 0.04 }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [-0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [0.45, -0.9, 0.2], color: '#37322d' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [-0.45, -0.9, 0.2], color: '#37322d' }]);
@@ -242,11 +243,12 @@ export class Scene {
     // Only what a lamp reaches is cut into small pieces for its light.
     const lit = new Set<string>(), fills = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
-    const put = (x: number, z: number, p: Part, look = '', floor = false): void => {
+    const put = (x: number, z: number, p: Part, look = '', floor = false, only = ''): void => {
       // The boards over the lamp on the plain stay grey: its light would turn so dark a ceiling brown.
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
       const fresh = kit && (!floor || look === 'under') ? WALLPICS[kitOf(a)]?.looks[look] : undefined, pic = fresh ?? (kit ? groundOf(a.id, look) : ''), near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), wide = (near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL) * (kit?.wide ?? 1), k = `${pic}:${(floor && kit && SLABS.has(look) || fresh) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = kit?.tints?.[look] ?? (fresh ? undefined : SHADE[look]) ?? '#ffffff'; if (fresh) fills.add(k); if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), soft = (v: number): number => (fresh ? 0.45 + 0.55 * v : v), t = soft(tone(a, kit, x, y + high, z)); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') && !fresh ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, soft(tone(a, kit, x, y - high, z))); }
-      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
+      if (only === 'far') { afar(pic, p); return; }
+      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (only !== 'near' && !shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
     for (const f of a.floors) if (f.bears !== undefined || f.door || f.layer) {
       const name = `f-${a.id}-${own.models.length}`, xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]), long = Math.max(...zs) - Math.min(...zs), wide = Math.max(...xs) - Math.min(...xs);
@@ -263,6 +265,7 @@ export class Scene {
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); const n = f.p.length, mx = f.p.reduce((q, c) => q + c[0], 0) / n, mz = f.p.reduce((q, c) => q + c[1], 0) / n, wide = 1.006; lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [mx + (x - mx) * wide, mz + (z - mz) * wide, y - EDGE]) }); }
       else if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
+    if (kit) for (const q of roofs(a)) { const p = q.floor ? slab(q.floor) : q.part!; put(q.x, q.z, p, q.look, false, q.far ? 'far' : q.near ? 'near' : ''); if (q.dim) p.color = dimmed(p.color ?? '#ffffff', q.dim); }
     // Blocks under a stair and beams under a gallery are as dark as the slabs they carry, and reach a hair into each other, so that no light comes through between them.
     // The posts under one flight stand side by side: all of them in one plane and a little into one another, or the narrow side of each shows as a bright thread. Those of another flight lie in another plane.
     const flight = (q: Wall): number => (Math.round(Math.min(...(Math.abs(q.a[0] - q.b[0]) > Math.abs(q.a[1] - q.b[1]) ? [q.a[0], q.b[0]] : [q.a[1], q.b[1]]))) % 3 + 3) % 3;
@@ -363,7 +366,7 @@ export class Scene {
     s.t = 0; s.long = long; s.x = x; s.y = y; s.z = z; s.size = size; s.vx = s.vy = s.vz = s.grow = 0; s.it.visible = true; (s as Spark & { model: string }).model = model; this.sparks.push(s); return s;
   }
   /** To all sides, or `to` one side in degrees, within a fan of `fan`. */
-  burst(model: 'spark' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1, to = 0, fan = 360): void {
+  burst(model: 'spark' | 'ink' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1, to = 0, fan = 360): void {
     for (let i = 0; i < Math.min(count, MOST[model]); i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = (to + (Math.random() - 0.5) * fan) / DEG, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
   }
   /** What the big one throws up: dark water and small weights, far out while it bites, and once in a heap before its feet. */
