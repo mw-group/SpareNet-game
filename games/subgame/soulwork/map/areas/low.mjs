@@ -97,7 +97,7 @@ sign('board-load', 306.6, -104, -34, 60); sign('look-nolist', 311, -104, -39, 90
 
 // Here stands who has come down to take back his own piece (content/people.ts, claimer), as soon as he has a body: person at 308.4, -104, -37.4, facing 300.
 // They all look the same.
-for (const [x, z, w, d, h] of [[309.4, -36.6, 1.4, 1, 0.7], [309.6, -38.6, 1, 1.2, 0.9], [307.6, -35, 1.2, 0.9, 0.5], [306.6, -39.4, 0.9, 0.9, 0.6]]) block(x, z, x + w, z + d, -104, h, 'lead');
+for (const [x, z, w, d, h] of [[309.4, -36.6, 1.4, 1, 0.7], [309.6, -38.6, 1, 1.2, 0.9], [307.6, -35, 1.2, 0.9, 0.5], [306.6, -39.4, 0.9, 0.9, 0.6]]) block(x, z, x + w, z + d, -104, h, 'pigs');
 
 // ───── 8. The middle. Three round floors, one straight under the other, no edge left of the two upper ones: whoever stands anywhere falls.
 const round = (r, n = 16) => Array.from({ length: n }, (_, i) => { const a = (i + 0.5) / n * 2 * Math.PI; return [300 + Math.sin(a) * r / Math.cos(Math.PI / n), Math.cos(a) * r / Math.cos(Math.PI / n)]; });
