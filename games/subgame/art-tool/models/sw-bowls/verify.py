@@ -26,9 +26,16 @@ def near(V,F,T):
             for k in adj[j]-seen:group.append(k);seen.add(k)
         shells.append(len(group))
     print('Shells',shells,'crossing',len(crossing),'near',len(tight),tight[:15])
+    assert not crossing and not tight
 def validate(skins,D):
     bindings=list(map(bind,skins))
     for (p,w),key in zip(bindings,D):
+        F,tag,st,uv,N=D[key]
+        xyz=np.c_[uv.reshape(-1,2)*1024,np.zeros(3*len(F))]
+        tree=BVHTree.FromPolygons(xyz.tolist(),np.arange(3*len(F)).reshape(-1,3).tolist(),all_triangles=True)
+        hits=[(i,j) for i,j in tree.overlap(tree) if i<j and set(F[i]).isdisjoint(F[j])]
+        print(key,'UV overlaps',len(hits))
+        assert not hits
         print('rest',key,p[:,:3].min(0),p[:,:3].max(0));near(p[:,:3],*D[key][:2])
         print('talk',key);near(skin((p,w),matrices(frame())),*D[key][:2])
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -89,3 +96,4 @@ def between_samples(skins,D):
             moving_bowl.append(bowl)
         a=np.array(moving_bowl)
         print('Interframe',n,'seat and shins',np.ptp(legs,axis=0).max(),'fixed table',np.ptp(pot,axis=0).max(),'bowl travel',np.ptp(a,axis=0),'hits',len(cross),cross[:9])
+        assert not cross and np.ptp(legs,axis=0).max()<5 and np.ptp(pot,axis=0).max()<.01

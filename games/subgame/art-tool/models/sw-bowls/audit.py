@@ -1,7 +1,7 @@
-"""Independent checks on the shipped binary. Run python3 audit.py after make.py."""
+"""Run python3 audit.py [path-to-accepted.glb] after make.py."""
 from pathlib import Path
 import numpy as np
-import struct,json,io
+import struct,json,io,sys
 from PIL import Image
 def read(path):
     b=Path(path).read_bytes()
@@ -40,12 +40,38 @@ for mesh in g['meshes']:
     assert np.max(abs(a['WEIGHTS_0'].sum(1)-1))<.00001
     assert a['TEXCOORD_0'].max()<=1 and a['TEXCOORD_0'].min()>=0
     f=read_array(g,b,p['indices']).reshape(-1,3)
+    # Weld only UV splits, then check the directed incidence of every edge.
+    _,weld=np.unique(a['POSITION'],axis=0,return_inverse=True)
+    faces=weld[f]
+    edges=np.stack([faces,np.roll(faces,1,axis=1)],axis=2).reshape(-1,2)
+    assert len(np.unique(edges,axis=0))==len(edges)
+    assert np.array_equal(np.unique(edges,axis=0),np.unique(edges[:,::-1],axis=0))
+    parent=np.arange(weld.max()+1)
+    for i,j in edges:
+        if parent[i]!=parent[j]:parent[parent==parent[j]]=parent[i]
+    _,sizes=np.unique(parent[faces[:,0]],return_counts=True)
+    print('Closed shells in',mesh['name'],sorted(sizes.tolist()))
+    if mesh['name']=='body':
+        assert len(sizes)==2
+    else:
+        assert len(sizes)==11
+        bowls=0
+        for shell in set(parent):
+            vtx=parent[weld]==shell
+            points=np.unique(a['POSITION'][vtx],axis=0)
+            if not np.isclose(points[:,1].max(),.433):continue
+            bowls+=1
+            assert (parent[faces[:,0]]==shell).sum()==50
+            lip=points[points[:,1]==points[:,1].max()]
+            assert len(lip)==8 and np.isclose(np.ptp(lip[:,0]),.14)
+        assert bowls==7
     triangles+=len(f)
     print(mesh['name'],len(f),'triangles, maximum weights',np.count_nonzero(a['WEIGHTS_0'],axis=1).max())
     if mesh['name']=='table':
         j=a['JOINTS_0'][:,0]
         print('Table joint names',[g['nodes'][i]['name'] for i in np.unique(j)])
-assert triangles==4990
+assert 3300<=triangles<=3500
+print('Total',triangles,'triangles')
 ends=[]
 for a in g['animations']:
     n=a['name'];frames={'stay':180,'talk':120,'give':72,'flinch':36}[n]
@@ -67,4 +93,21 @@ for a in g['animations']:
 for pose in ends:
     for key in pose:assert np.allclose(pose[key],ends[0][key],atol=1e-7,rtol=0)
 print('Clips share a common stationary seam')
+if len(sys.argv)>1:
+    old,buf=read(sys.argv[1])
+    for key in ('nodes','skins','materials','textures','animations'):
+        assert g[key]==old[key],key
+    assert get_view(g,b,g['images'][0]['bufferView'])==get_view(old,buf,old['images'][0]['bufferView'])
+    for clip in g['animations']:
+        for sampler in clip['samplers']:
+            for key in ('input','output'):
+                idx=sampler[key]
+                assert np.array_equal(read_array(g,b,idx),read_array(old,buf,idx))
+    def samples(doc,data):
+        attrs=doc['meshes'][0]['primitives'][0]['attributes']
+        rows=np.column_stack([read_array(doc,data,attrs[k]) for k in
+                              ('POSITION','TEXCOORD_0','JOINTS_0','WEIGHTS_0')])
+        return set(map(bytes,rows))
+    assert samples(g,b)<=samples(old,buf)
+    print('Matched prior skeleton, all animation tracks and JPEG. Every surviving body sample retains its position, UV and skinning.')
 

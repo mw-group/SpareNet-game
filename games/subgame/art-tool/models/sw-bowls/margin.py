@@ -1,9 +1,9 @@
 """Minimum gutter measured in texels, using distances to boundary segments."""
 import numpy as np
-def measure():
+def measure(data):
     islands=[]
     for ob in ('body','table'):
-        uv=np.load('tmp/'+ob+'.npz')['uv']*1024.
+        uv=data[ob][3]*1024.
         edge={}
         point={}
         for j,tr in enumerate(uv):
@@ -35,5 +35,4 @@ def measure():
         result=min(result,np.linalg.norm(d-t[...,None]*u,axis=2).min())
     print(len(islands),'islands, gutter',result)
     return result
-if __name__=='__main__':measure()
 

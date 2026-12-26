@@ -1,7 +1,7 @@
 """Arrange the actual unlit PNG passes, without grading the asset."""
 from PIL import Image,ImageDraw,ImageFont
 from sequence import selection
-from pathlib import Path
+import sys
 import numpy as np
 page=Image.new('RGB',(1600,2972),(200,196,188))
 def field(x,y,w,h,color,grain=1.65):
@@ -34,7 +34,8 @@ def bar(y,title,detail,h=42):
     text(1570,y+h/2,detail,14,2,pale,'right')
 field(0,0,1600,76,dark,.8)
 text(31,38,'THE BOWL SETTER',32,4,pale)
-text(1568,38,'THE FIRST LAMP     /     4,990 TRIANGLES     /     1024 PX',15,2,pale,'right')
+triangles=int(sys.argv[1]) if len(sys.argv)>1 else 3500
+text(1568,38,f'THE FIRST LAMP     /     {triangles:,} TRIANGLES     /     1024 PX',15,2,pale,'right')
 field(0,76,980,730,(199,195,187))
 field(980,76,620,730,(154,151,145))
 place('three',0,76,980,730)

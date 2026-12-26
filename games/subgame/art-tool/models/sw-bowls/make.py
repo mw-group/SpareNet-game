@@ -79,7 +79,11 @@ if stage in ('paint','all'):
     paint.bake(skins,D)
 if stage not in ('fit','paint'):
     import tailor
+    # Drive the accepted performance from its original contact surfaces.
+    # Reduce only after computing the wipe and baking the full UV atlas.
     tailor.touch(skins,D)
+    from reduce_mesh import reduce
+    reduce(skins,D)
 if stage in ('check','render','all','scan','glb'):
     import motion
     motion.publish(skins,D,stage)
@@ -90,13 +94,15 @@ if stage=='contact':
 if stage in ('verify','all','render'):
     from margin import measure
     from verify import validate,between_samples
-    assert measure()>=8
+    assert measure(D)>=8
     if stage=='all':between_samples(skins,D)
     else:validate(skins,D)
 if stage in ('all','render','sheet'):
-    subprocess.run(['python3','sheet.py'],check=True)
+    body,table=(len(D[key][0]) for key in ('body','table'))
+    subprocess.run(['python3','sheet.py',str(body+table)],check=True)
     from pathlib import Path
-    Path('out/notes.md').write_text(Path('notes-source.md').read_text())
+    template=Path('notes-source.md').read_text()
+    Path('out/notes.md').write_text(template.format(body=body,table=table,total=body+table))
 if stage in ('inbetweens','glb'):
     import verify
     verify.between_samples(skins,D)
