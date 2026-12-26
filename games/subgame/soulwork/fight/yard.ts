@@ -1,6 +1,6 @@
 // An empty yard to try the fight in, with walls where one wants them: for the checks and for the grey room. Not part of the game.
 
-import type { Body, Field, Ground, HeroBody, News, Order, Spot, Wish } from '../types';
+import type { Body, Cord, Field, Ground, HeroBody, News, Order, Spot, Wish } from '../types';
 import { STEP } from '../types';
 import { Walk } from '../walk';
 import { fallen, foeBody, foeStep, heroBody, heroFalls, heroStep, isHero, land, lumps, pools, post, rope } from './index';
@@ -30,7 +30,10 @@ export class Yard implements Field {
   get pools(): ReturnType<typeof pools> { return pools(this.hero); }
   get lumps(): ReturnType<typeof lumps> { return lumps(this.hero); }
   get rope(): ReturnType<typeof rope> { return rope(this.hero); }
-  rings: Spot[] = [];
+  rings: Spot[] = []; cords: Cord[] = [];
+  /** Which sheet of iron is where; without it there is none. */
+  sheet: ((x: number, z: number) => number | null) | null = null;
+  plate(at: Spot): number | null { return this.sheet?.(at.x, at.z) ?? null; }
   get post(): ReturnType<typeof post> { return post(this.hero); }
   place(): null { return null; }
 

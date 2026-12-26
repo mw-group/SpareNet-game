@@ -391,7 +391,7 @@ export class Play {
       case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
-      case 'other-side': case 'too-light': u.tell(say(n.t)); break;
+      case 'other-side': case 'too-light': case 'too-heavy': u.tell(say(n.t)); break;
       case 'sunk-in': { const h = this.world.hero; for (const [x, z] of [[2.5, 1], [-2, 2.5], [-1.5, -3], [3, -2.5], [0, 5], [-5, 0]]) { const at = { x: h.x + x, y: h.y, z: h.z + z }; s.burst('chip', at, 5, 3.4, 1, 2); s.burst('dust', at, 2, 1.6, 0.9, 2.2); } break; }
       case 'broke': s.burst('chip', n.at, 11, 3, 0.8, 1.6); s.burst('dust', n.at, 5, 1.6, 0.7, 1.4); break;
       case 'beat': s.burst('lead', chest(h), 2 + n.row, 1.4, 0.4, 0.5); break;

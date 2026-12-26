@@ -48,6 +48,8 @@ export interface Door extends Timed { id: string; at: [number, number, number]; 
 export interface Link extends Timed { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
   /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
   needs?: number;
+  /** With `needs`, the other way round: it rests at its lower end and carries up only who is less laden than that (docs/HIGHPAN.md, part three). */
+  floats?: true;
   /** With `needs`: nobody lets it go. It sinks by itself under whoever stands on it and is laden enough, and lifts him up again once he is not; empty it goes back up when he has left. */
   self?: true;
   /** The first time it goes down by itself, and who let it go stays where he is. After that it is a lift like others. */
@@ -73,6 +75,8 @@ export interface Area {
   /** Across every open way into another area: nobody passes while that one is not there yet. */
   /** `one`: a slide that is only gone down. true: from here, false: here one arrives. */
   seams?: ({ to: string; a: [number, number]; b: [number, number]; y0: number; y1: number; one?: boolean; when?: (number | string)[] } & Timed)[];
+  /** Iron rings in the ground, for who throws ropes; and the ropes that stand up from some of them, somebody floating at the other end, `high` metres up: a blow cuts them. In a boss's room they are there again with him; anywhere else a cut one stays cut, and its id opens what it held shut, like a door's. */
+  rings?: [number, number, number][]; ropes?: { id: string; at: [number, number, number]; high: number }[];
   /** Lines across the middle of a porch: whoever steps over one goes on in the porch `at` of the area `to`, which has just the same shape and may lie anywhere (docs/SCALE.md, part two). `a` and `b` are the same two corners in both. */
   joins?: { id: string; to: string; at: string; a: [number, number]; b: [number, number]; y0: number; when?: (number | string)[] }[];
   /** Where a new journey begins, in the first area. */
@@ -220,6 +224,10 @@ export interface Order {
   lump?: { x: number; z: number; r: number; secs: number; damage: number; push: number };
   /** The one with this id is gone; -1: all of them. */
   breaks?: number;
+  /** It pushes the heap the hero left before it: here it lies after this step. Never over an edge, and never far at once. */
+  sweeps?: { x: number; z: number };
+  /** It has come to an end by itself, as if struck down. */
+  ends?: true;
   /** In this step it breaks through the floors of its room that are marked so; everybody comes down one storey, and nobody is hurt by it. */
   sinks?: 1 | 2;
 }
@@ -278,6 +286,10 @@ export type News =
   | { t: 'planted' | 'post-hit' | 'toppled' | 'pulled'; at: Spot }
   /** A rope is round him; it is drawn tight; a blow slid off it; it is cut; it came loose by itself. `at`: where on it. */
   | { t: 'roped' | 'taut' | 'rope-slid' | 'rope-cut' | 'rope-loose'; who: Body; at: Spot }
+  /** Somebody else's rope was cut through; its upper part goes up. */
+  | { t: 'cord-cut'; id: string; at: Spot }
+  /** His foot, or all of him, rang on a sheet of iron: 1 a step while running, 2 a roll, 3 a landing. */
+  | { t: 'rang'; at: Spot; loud: 1 | 2 | 3 }
   /** The ladle is full again. */
   | { t: 'filled'; who: Body }
   /** A weapon was thrown; it holds in somebody, who has so many in him now; it sprang off or fell down; he has fetched so many. */
@@ -294,6 +306,9 @@ export type News =
   /** He has gone through the middle of a porch and is in the other one now: every heading, that of the eye as well, turns by so many degrees, and nobody is kept in view any more. `from`, `at`: where he stood and where he stands. */
   | { t: 'passed'; to: string; turn: number; from: Spot; at: Spot }
   | { t: 'woke' };
+
+/** Somebody's rope from a ring in the ground straight up. The object stays the same while it is there: `cut` turns true. */
+export interface Cord { id: string; x: number; y: number; z: number; cut: boolean }
 
 /** What every part may see and do. world.ts makes it; the parts get it handed in and keep nothing of it. */
 export interface Field {
@@ -321,6 +336,12 @@ export interface Field {
   lumps?: readonly Lump[];
   /** Rings of iron in the ground, for ropes. */
   rings?: readonly Spot[];
+  /** Ropes of others that go up from the ground: while a room is shut only those in it. */
+  cords?: readonly Cord[];
+  /** Where he was last loud on iron, on which sheet, and at what `now`. Whoever listens there hears it. */
+  rung?: { x: number; y: number; z: number; plate: number; now: number; loud: 1 | 2 | 3 } | null;
+  /** The sheet of iron under a place, by its number; null where it is soft or anything else. */
+  plate?(at: Spot): number | null;
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
   /** The boss's room whose mist is shut. */

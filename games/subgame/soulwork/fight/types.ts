@@ -88,6 +88,10 @@ export interface Move extends Edge {
   heedless?: readonly [from: number, to: number];
   /** Behind the raised shield he is driven back by it, the less the more he carries. */
   heft?: boolean;
+  /** What it drives back goes straight and no faster than one can see, and stops at the first thing in the way: nobody slides along a railing to the gap in it. */
+  straight?: boolean;
+  /** It runs through iron: it touches only whoever stands on the same sheet, with nothing soft in between. */
+  iron?: boolean;
   /** It goes round what is held in front: a hard front does not stop it. */
   round?: boolean;
   /** Lets something fly at `hit` instead of touching by itself: at the chest of whom it is meant for. `speed` in metres a second, `r` half its width. */
@@ -268,7 +272,7 @@ export interface Mind {
   /** Direction of a roll, and whether it is a step back. */
   dx: number; dz: number;
   /** How far it is still pushed, and which way. */
-  sx: number; sz: number; left: number;
+  sx: number; sz: number; left: number; straight: boolean;
   /** Its walking speed now: nobody starts or stops at once. */
   gx: number; gz: number;
   /** Seconds without a blow, without an effort, of running, since a roll. */

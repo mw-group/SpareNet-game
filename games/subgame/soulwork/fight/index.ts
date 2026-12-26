@@ -7,6 +7,7 @@
 
 import type { Body, Field, HeroBody, Order, Wish } from '../types';
 import { DEG, STEP } from '../types';
+import { carries as runsIn } from '../iron';
 import { angle, bearing, flat, gap, meet, touches, turned } from './reach';
 import type { Act, Build, Common, Drop, Edge, Falling, Grade, Load, Lump, Mind, Move, Pool, Post, Rope, Shield, Shot, Sort, Toss } from './types';
 import { hold, spot, tie } from './rope';
@@ -29,7 +30,7 @@ export function prepare(common: Common): void { C = common; }
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
   build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
-  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0,
+  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
   id: 0, sort, key: '', x: 0, y: 0, z: 0, face: 0, r, tall, stance: 'idle', t: 0, way: 'ground', wayT: 0, move: '', landed: '', vx: 0, vz: 0, vy: 0, from: 0,
@@ -85,11 +86,16 @@ function suffer(b: Body, s: Body['stance'], move: string): void {
   const m = mind(b); m.mv = null; m.pair = null; m.want = ''; m.gx = m.gz = 0; b.running = false; b.guard = false; stance(b, s, move);
   if (isHero(b)) b.busy = s === 'down' ? 'down' : 'hurt';
 }
-function push(b: Body, x: number, z: number, metres: number): void { const m = mind(b), d = Math.hypot(x, z) || 1; if (metres > 0.02) { m.sx = x / d; m.sz = z / d; m.left = metres; } }
+function push(b: Body, x: number, z: number, metres: number, straight = false): void { const m = mind(b), d = Math.hypot(x, z) || 1; if (metres > 0.02) { m.sx = x / d; m.sz = z / d; m.left = metres; m.straight = straight; } }
+/** Away from b; what goes straight goes where b looks. */
+function drive(b: Body, mv: Move, o: Body, metres: number): void { if (mv.straight) push(o, Math.sin(b.face / DEG), Math.cos(b.face / DEG), metres, true); else push(o, o.x - b.x, o.z - b.z, metres); }
+/** Metres a second of a push that is meant to be seen. */
+const DRIVES = 7;
 /** A shove spends itself: fast at first. */
-function shoved(b: Body, dt: number): void {
+function shoved(f: Field, b: Body, dt: number): void {
   const m = mind(b); if (m.left <= 0) return;
-  const step = Math.min(m.left, Math.max(m.left * 11, 0.5) * dt); m.left -= step; b.vx += m.sx * step / dt; b.vz += m.sz * step / dt;
+  if (m.straight) { const to = f.ground.move(b.x, b.z, b.y, m.sx * 0.15, m.sz * 0.15, b.r); if (Math.hypot(to.x - b.x - m.sx * 0.15, to.z - b.z - m.sz * 0.15) > 0.03) { m.left = 0; return; } }
+  const step = Math.min(m.left, Math.min(Math.max(m.left * 11, 0.5), m.straight ? DRIVES : 999) * dt); m.left -= step; b.vx += m.sx * step / dt; b.vz += m.sz * step / dt;
 }
 /** Nobody stands in anybody. The heavier one stays. */
 function apart(f: Field, b: Body, dt: number): void {
@@ -146,7 +152,7 @@ export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
   const h = f.hero, m = mind(h), B = m.build as Build;
   h.target = w.target && w.target.stance !== 'dead' ? w.target : null;
   listen(h, w);
-  if (h.stance === 'dead') { h.t += dt; shoved(h, dt); return; }
+  if (h.stance === 'dead') { h.t += dt; shoved(f, h, dt); return; }
   if (h.stop > 0) { h.stop -= dt; return; }
   // What is pressed while a blow is let loose waits until the hand is free again.
   const kept = h.stance === 'act' && !!m.mv && h.t >= m.mv.hit * 0.7 && h.t < (m.mv.next ?? m.mv.free);
@@ -157,7 +163,7 @@ export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
   if (h.stance === 'idle') walking(f, w, dt); else busy(f, w, dt);
   breath(f, B, dt);
   h.clings = !!B.pegged && (h.stance === 'hurt' || h.stance === 'down' || h.stance === 'open' || h.move === 'guard-hit' || m.left > 0);
-  shoved(h, dt); apart(f, h, dt); beside(f, h, dt); tethered(f, dt);
+  shoved(f, h, dt); apart(f, h, dt); beside(f, h, dt); tethered(f, dt);
 }
 /** While the hero falls: only what he wants is noted. A light blow wanted in the air is struck on landing. */
 export function heroFalls(f: Field, w: Wish, dt = STEP): void {
@@ -479,6 +485,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   if (o.grown !== undefined && o.grown !== (b.grown ?? 1)) { b.grown = o.grown; m.moves = grow(s.moves, o.grown); }
   if (o.breaks !== undefined) clear(f, (l) => o.breaks === -1 || l.id === o.breaks);
   if (o.lump && b.stance !== 'dead') throwDown(f, b, o.lump);
+  if (o.ends && b.stance !== 'dead') { b.hp = 0; suffer(b, 'dead', ''); spill(f, b); f.tell({ t: 'died', who: b, by: null }); return; }
   if (o.lift !== undefined) b.lift += Math.max(-3 * dt, Math.min(3 * dt, o.lift - b.lift));
   const heal = (o as Order & { heal?: number }).heal; if (heal && b.stance !== 'dead') b.hp = Math.min(b.hpMax, b.hp + heal);
   if (b.stop > 0) { b.stop -= dt; return; }
@@ -505,7 +512,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   }
   const deep = b.stance !== 'dead' && !b.hidden && b.lift < 0.3 && swims(f, b); if (deep !== (b.mired === 2)) { b.mired = deep ? 2 : 0; if (deep) f.tell({ t: 'mired', who: b }); }
   const slow = (deep ? WADES : 1) * (1 - m.stuck * (s.big ? nailsOf(f).boss : nailsOf(f).slow)); if (slow < 1) { b.vx *= slow; b.vz *= slow; }
-  shoved(b, dt); rams(f, b); if (b.stance !== 'dead') { apart(f, b, dt); beside(f, b, dt); }
+  shoved(f, b, dt); rams(f, b); if (b.stance !== 'dead') { apart(f, b, dt); beside(f, b, dt); }
 }
 /** The same blows by somebody so many times as large. */
 function grow(moves: Record<string, Move>, k: number): Record<string, Move> {
@@ -659,7 +666,9 @@ function edge(f: Field, b: Body, mv: Move, e: Edge & { hit: number; miss: number
     if (far < 1) { m.touched.add('wall'); f.tell({ t: 'clang', who: b, at: { x: b.x + Math.sin(a) * r * far, y, z: b.z + Math.cos(a) * r * far } }); suffer(b, 'hurt', 'clang'); return; }
   }
   const P = mind(f.hero).post; if (P && !P.down && !isHero(b) && !m.touched.has('post') && touches(b, e, { ...P, tall: 2, hidden: false } as unknown as Body, k0, k1)) { m.touched.add('post'); struck(f); }
+  if (b === f.hero) for (const c of f.cords ?? []) if (!c.cut && touches(b, e, { ...c, r: 0.05, tall: 3, lift: 0, hidden: false } as unknown as Body, k0, k1) && f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: b.x + (c.x - b.x) * 0.8, y: b.y + 1.1, z: b.z + (c.z - b.z) * 0.8 }) === 1) { c.cut = true; f.tell({ t: 'cord-cut', id: c.id, at: { x: c.x, y: c.y + 1.1, z: c.z } }); }
   for (const o of others) {
+    if (mv.iron && !(f.plate && runsIn((q) => f.plate!(q), b, o))) continue;
     if (o.hidden || o.stance === 'dead' || o.stance === 'down' || m.touched.has(`${o.id}/${n}`) || !touches(b, e, o, k0, k1)) continue;
     const om = mind(o).mv, up = o.stance === 'act' ? om?.aloft : undefined; if (up && o.t >= up[0] && o.t < up[1]) continue;
     if (f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: o.x, y: o.y + 1.1, z: o.z }) < 1 || (isHero(o) && !mv.grab && e.shape !== 'burst' && !m.sort?.big && behindPost(f, b, o))) continue;
@@ -694,7 +703,7 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
     harm(f, o, b, hurt * s.plate.taken, false, at);
     if (!mv.through && (mv.hard ?? 0) <= 2) { f.tell({ t: 'bounced', who: b, at }); b.landed = 'guarded'; push(b, b.x - o.x, b.z - o.z, 0.5); suffer(b, 'hurt', 'bounce'); b.stop = 0.06; return; }
     wear *= 0.5;
-  } else harm(f, o, b, hurt * (1 - (q.build?.absorb ?? s?.absorb ?? 0)), mv.force === 3, at);
+  } else if (mv.damage) harm(f, o, b, hurt * (1 - (q.build?.absorb ?? s?.absorb ?? 0)), mv.force === 3, at);
   if (isHero(b) && m.build?.skims) skim(f, m.build.skims, o, at);
   b.landed = 'hit'; const hold = mv.stop * (m.times > 1.2 ? 1.4 : 1); b.stop = Math.max(b.stop, hold); o.stop = Math.max(o.stop, hold);
   if (o.stance === 'dead') { push(o, o.x - b.x, o.z - b.z, mv.shove * 0.9 * (s?.mass ?? 1)); return; }
@@ -703,8 +712,8 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
 }
 /** What the blow does to the stand of o. */
 function shake(f: Field, b: Body, mv: Move, o: Body, behind: boolean): void {
-  const q = mind(o), s = q.sort, away = mv.shove * (1 + (o.eased ? o.eased / Math.max(1, s?.weight ?? 1) : 0)) * (s?.mass ?? (o.load === 0 ? 1.15 : o.load >= 2 ? 0.75 : 1)), at = meet(b, o);
-  const to = (): void => { if (mv.pull && !q.build?.slick) push(o, b.x - o.x, b.z - o.z, flat(b, o) - mv.pull); else push(o, o.x - b.x, o.z - b.z, away); };
+  const q = mind(o), s = q.sort, away = mv.shove * (1 + (o.eased ? o.eased / Math.max(1, s?.weight ?? 1) : 0)) * (s?.mass ?? (mv.straight && mv.heft ? HEFT[o.load] : o.load === 0 ? 1.15 : o.load >= 2 ? 0.75 : 1)), at = meet(b, o);
+  const to = (): void => { if (mv.pull && !q.build?.slick) push(o, b.x - o.x, b.z - o.z, flat(b, o) - mv.pull); else drive(b, mv, o, away); };
   if (o.stance === 'open') { to(); return; }
   if (s && o.poise <= 0) { o.poise = 0; to(); suffer(o, 'open', 'open'); f.tell({ t: 'opened-up', who: o, at }); return; }
   const arm = q.mv?.armour, inArm = o.stance === 'act' && arm && o.t >= arm[0] && o.t < arm[1] ? arm[2] : 0;
@@ -750,7 +759,7 @@ function guarded(f: Field, b: Body, mv: Move, h: HeroBody, share: number, at: { 
   }
   f.tell({ t: 'guarded', who: h, by: b, at }); b.stop = Math.max(b.stop, 0.05); h.stop = 0.05;
   if (h.stamina <= 0) { h.stamina = 0; m.rest = -0.35; suffer(h, 'hurt', 'guard-broken'); f.tell({ t: 'guard-broken', who: h }); push(h, h.x - b.x, h.z - b.z, 1.1); return; }
-  if (!S.lies) push(h, h.x - b.x, h.z - b.z, mv.shove * (S.hard >= 2 ? 0.35 : 0.6) * (mv.heft ? HEFT[h.load] : 1));
+  if (!S.lies) drive(b, mv, h, mv.shove * (S.hard >= 2 ? 0.35 : 0.6) * (mv.heft ? HEFT[h.load] : 1));
   if (h.stance === 'idle' || h.move === 'guard-hit') { stance(h, 'act', 'guard-hit'); h.busy = 'guard'; m.mv = null; }
 }
 function turnedAside(f: Field, b: Body, mv: Move, h: HeroBody, turns: number, at: { x: number; y: number; z: number }): void {
