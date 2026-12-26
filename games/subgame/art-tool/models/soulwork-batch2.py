@@ -9,7 +9,7 @@ brief, RIG, ONCE, DULL, note, HUMAN = (pillar[k] for k in ('brief', 'RIG', 'ONCE
 SHEET = ', and below it: the figure from the front on a black, a middle grey and a pale ground at 3 and at 10 metres with a man of 1.8 m as a grey outline beside it; the hard poses; 10 moments of every motion'
 ART = 'soulwork/art/concepts/'
 BODY = pillar['BODY']
-SAD = ' They were careful, tired, ordinary people, never savages. All are grown-ups. Strange and sad, never disgusting: where a body has changed it is dry and worn like an old tool; no wound, no blood, no bones laid bare.'
+SAD = ' They were careful, tired, ordinary people, never savages. All are grown-ups. BUT NOBODY OF THEM IS A NORMAL MAN ANY MORE: what they did for centuries has grown into head, skin and hands, so that even the face alone, seen close, is not an ordinary human face; blank, patient, never fierce. Strange and sad, never disgusting: where a body has changed it is dry and worn like an old tool; no wound, no blood, no bones laid bare.'
 HUES = '\n- Only black, grey and white of ink; no colour anywhere on it.'
 
 FOUNDRY = """
@@ -22,7 +22,7 @@ WHERE IT STANDS. The lower pan of a huge scale, which has been sinking for centu
 
 # ───────── the cold foundry ─────────
 
-brief('sw-striker', """The striker: one of the two who beat the same piece of lead, turn about, for centuries; the game puts TWO of the same model round the hero, one to each side. They never look at each other, only at the piece. 1.80 m, square, heavy forearms, thick neck, head sunk forward, face without expression, eyes fixed on one point on the floor 1.3 m ahead. Hair shorn, ears stopped with wool.
+brief('sw-striker', """The striker: one of the two who beat the same piece of lead, turn about, for centuries; the game puts TWO of the same model round the hero, one to each side. They never look at each other, only at the piece. 1.80 m, square, heavy forearms, thick neck, head sunk forward, the face turned to one point on the floor 1.3 m ahead: cold lead has set over forehead, eyes, nose and ears as a smooth pale mask, no eyes any more, the old shut mouth below it. The hands have grown round the haft, the upper edge of the apron into neck and shirt.
 The sign of it: AN APRON OF LEAD, stiff as a board, from the breast to the shins, pale grey, dented by a thousand splashes, hung on two straps, and a LONG SLEDGE HAMMER, haft 1.40 m, with a big square lead head 0.34 x 0.30 x 0.60 m, its striking faces almost WHITE and polished. Dark work shirt with sleeves rolled up, bare forearms, trousers, wooden soles. The right arm has grown a third thicker than the left.""",
   'Two of them at right angles to each other, 1.5 to 3 metres from the hero, the hammer high over the head or on the floor.' + FOUNDRY, 2800,
   f"""- SKELETON: an armature of its own, 'sw-striker', {HUMAN}: root (on the floor, never moves), hips, spine, chest, neck, head; per side shoulder, arm, fore, hand, leg, shin, foot; gripR, gripL (as in refs/sw-body.glb); 'apron1' (child of chest), 'apron2' (child of hips): the apron does not bend, it swings as two boards. The hammer hangs on gripR, the left hand is led along the haft.
