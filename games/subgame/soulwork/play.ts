@@ -114,6 +114,8 @@ export class Play {
     const b = this.world.deeds.bag, h = this.world.hero, g = this.world.ground, a = h.face / DEG; if (!b.pillow) return b.crumb ? 'crumb' : '';
     if (!b.crumb) return 'pillow'; if (this.target) return 'crumb';
     const at = (d: number, up: number): Spot => ({ x: h.x + Math.sin(a) * d, y: h.y + up, z: h.z + Math.cos(a) * d }); if ([0.5, 1].some((up) => g.ray(at(0, up), at(2, up), 0.1) < 1)) return 'crumb';
+    // What sticks out on the way down catches it, and there one cannot lie.
+    if ([1.4, 2.4].some((d) => g.ray(at(d, 0.2), at(d, -SOFT[h.load]), 0.05) < 1)) return 'crumb';
     return [1.4, 2.4].some((d) => { const p = at(d, 0), y = g.floorAt(p.x, p.z, p.y); return y !== null && h.y - y > SOFT[h.load]; }) ? 'pillow' : 'crumb';
   }
   /** The round buttons: throwing only while there is something to throw. */

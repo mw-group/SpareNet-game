@@ -25,7 +25,7 @@ const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: 
 /** The sky is the paper itself, and what is far away fades into it. */
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
 /** A cell of painted parts, near by and in its simple form, and the wider cell that stands for it when all around it is far off. */
-interface Swap { x: number; z: number; near: Thing; far: Thing; plain: boolean; wide?: Wide }
+interface Swap { x: number; z: number; near: Thing; far: Thing; plain: boolean; /** From how many metres on it is the simple form. */ from: number; wide?: Wide }
 interface Wide { it: Thing; of: Swap[] }
 const CELL = 20;
 /** How far from the climber's feet the face of the rock is that holes are cut into. */
@@ -36,10 +36,14 @@ const SEAM = 32;
 const TOPPLE = 1.1;
 /** The same for the painted parts, which are light. */
 const WIDE = 32;
+/** The heaps of furniture lie close together and are all relief: in smaller cells, so that fewer of them are near. */
+const sizeOf = (sheet: string): number => (sheet === 'drop' ? WIDE / 2 : WIDE);
 /** The share of its distance at which the great pan is drawn. */
 const PAN = 0.55;
 /** Painted blocks that are darker than their picture. */
-const SHADE: Record<string, string> = { 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', counter: '#b5afa4', rail: '#dedad2' };
+/** The upper edge of a slab. The old wall is painted darker by so much; where the two meet it is made as light as the other. */
+const EDGE = 0.12, OLD = 1.2;
+const SHADE: Record<string, string> = { 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', under: '#8f8c86', counter: '#b5afa4', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms. */
 const PLAIN = 32;
 /** From here on a thing that lies about shows its simple form. */
@@ -187,7 +191,7 @@ export class Scene {
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
     const put = (x: number, z: number, p: Part, look = ''): void => {
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
+      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
     for (const f of a.floors) if (f.bears !== undefined || f.door) {
@@ -201,7 +205,9 @@ export class Scene {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
       const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
-      if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
+      // Where light falls down a shaft, only the upper edge of a slab takes it.
+      if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - EDGE]) }); }
+      else if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
     for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) for (const o of bands(kit, low?.body.get(q) ?? q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(o), o.look);
     if (!kit?.ladder) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
@@ -210,7 +216,7 @@ export class Scene {
       for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#6a6055' });
     }
     if (low) {
-      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const k = `${sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', ''))}:${Math.floor(x / WIDE)},${Math.floor(z / WIDE)}`.replace(/^parts:.*/, `parts:${Math.floor(x / WIDE / 2)},${Math.floor(z / WIDE / 2)}`); let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
+      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * 2 : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
       // Holes cut into the rock, a piece for every 1.8 metres: close together below, farther and farther apart above.
       if (MODELS['p-holes']) for (const l of a.links) if (l.look === 'holes') {
@@ -223,9 +229,9 @@ export class Scene {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
         if (k.startsWith('parts:')) { s.model(`k-${a.id}-${k}`, parts, { image: 'parts', fit: 'file' }); s.add(`k-${a.id}-${k}`); yield; continue; }
-        const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * WIDE), look = { image: pic, fit: 'file' as const };
-        s.model(name, parts, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }), plain: false }; this.swaps.push(swap);
-        const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
+        const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const };
+        s.model(name, parts, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }), plain: false, from: PLAIN * (sizeOf(pic) < WIDE ? 0.7 : 1) }; this.swaps.push(swap);
+        const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) * sizeOf(pic) / WIDE / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
       // Four cells that are all far off are drawn at once.
       for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, g.parts, g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
@@ -250,7 +256,7 @@ export class Scene {
       const it = s.add(null, { ...at, ry: i.yaw ?? 0 }), near = s.add(name, { parent: it, ...LYING[name] }); s.add('gleam', { parent: it, y: GLEAM[name] ?? 0.28, face: 'viewer' });
       this.items.push({ it, id: i.id, near, far: held ? undefined : s.add(name + '-far', { parent: it, visible: false }), turn: i.yaw === undefined });
     }
-    for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: q.yaw ?? 0 }), at: [...q.at] as V }; }
+    for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, color: '#b4b1ac' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: q.yaw ?? 0 }), at: [...q.at] as V }; }
     for (const p of a.people) this.people.push({ clip: '', t: 0, it: s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
     for (const l of a.links) if (l.kind === 'lift') { const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 })); }
@@ -368,7 +374,7 @@ export class Scene {
       // As fast as anything falls after so long a way.
       t.it.x = q.x; t.it.z = q.z; t.it.y = at[1] + left * 34 + 0.4; t.it.scale(q.r * 0.8); t.it.rx = left * 160; t.it.rz = 20 + left * 90;
     }
-    const p = w.parts.pads(); for (let i = 0; i < Math.max(p.length, this.soft.length); i++) { const it = this.soft[i] ??= this.stage.add('pillow'), q = p[i]; on(it, !!q); if (q) { it.x = q.x; it.y = q.y; it.z = q.z; } }
+    const p = w.parts.pads(); for (let i = 0; i < Math.max(p.length, this.soft.length); i++) { const it = this.soft[i] ??= this.stage.add(MODELS['held-pillow'] ? 'held-pillow' : 'pillow'), q = p[i]; on(it, !!q); if (q) { it.x = q.x; it.y = q.y + 0.09; it.z = q.z; } }
   }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
@@ -410,7 +416,7 @@ export class Scene {
     }
     // Far off the pool of light draws in and is gone, so that it costs nothing.
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
-    for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); q.plain = d > PLAIN + (q.plain ? -2 : 2); }
+    for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); q.plain = d > q.from + (q.plain ? -2 : 2); }
     for (const q of this.swaps) { const all = !!q.wide && q.wide.of.every((o) => o.plain); on(q.near, !q.plain); on(q.far, q.plain && !all); if (q.wide) on(q.wide.it, all); }
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const q of this.topples) {

@@ -34,7 +34,7 @@ const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-
 const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 /** What is thrown out of a heap of furniture, how large; when it is taken up, let go and down, and how high the hands are then. */
-const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]], TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.22;
+const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]], TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
 
 /** Whose clips a weapon borrows. */
 const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole' };
@@ -91,15 +91,27 @@ export class Figure {
 
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {
-      if (this.held[side] === name) continue; this.held[side] = name; if (side === 'right') this.known.clear(); this.tool[side]?.remove(); this.tool[side] = null; if (side === 'left') this.plate = null;
+      if (this.held[side] === name) continue; this.held[side] = name; if (side === 'right') { this.known.clear(); this.line?.remove(); this.line = null; } this.tool[side]?.remove(); this.tool[side] = null; if (side === 'left') this.plate = null;
       const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.man.show(mesh, own);
       const blocks = TOOLS[name]; if (own || !blocks?.length) continue;
       // In the hand the blade runs along the bone's y. The painted weapons are made that way, the blocks point along z.
       const tool = MODELS['held-' + name] ? 'held-' + name : 'tool-' + name; if (tool.startsWith('tool-')) this.stage.model(tool, inked(blocks));
-      if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: tool.startsWith('held-') ? 0 : -90 });
-      else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add(tool, { parent: hung }); this.bear(); }
+      if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: tool.startsWith('held-') ? 0 : -90 }), this.string(tool);
+      else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add(tool, { parent: hung }); this.bear(); this.spread(false, true); if (name === 'casement') this.plate.show('shards', false); }
     }
   }
+
+  /** The bob on its line, thrown: a second one that hangs on the root of the body and plays the clip of the same name. In between it is wound up in the hand. */
+  private line: Thing | null = null;
+  private string(tool: string): void { const hand = this.tool.right; if (tool !== 'held-plumb' || !hand) return; hand.show('line', false); hand.show('bob', false); const l = this.line = this.stage.add(tool, { parent: this.root, visible: false }); l.show('held', false); }
+  private swing(clip: string, t: number, anew: boolean): void {
+    const l = this.line; if (!l) return; const flies = l.clips.includes(clip); if (l.visible !== flies) { l.visible = flies; this.tool.right!.visible = !flies; }
+    if (flies) { l.play(clip, { loop: false, fade: 0, restart: anew, flow: false }); l.speed = 0; l.time = t; }
+  }
+
+  /** An umbrella is open only while he holds it up. */
+  private wide = false;
+  private spread(on: boolean, anew = false): void { if (this.held.left !== 'umbrella' || !this.plate || (on === this.wide && !anew)) return; this.wide = on; this.plate.show('open', on); this.plate.show('closed', !on); }
 
   /** Whether the file has a clip for each of these moves, in one of its phases. */
   can(moves: string[]): boolean { const has = this.man.clips, heads = ['', ...(this.shape.foe?.phases ?? []).map((p) => p.prefix)]; const q = this.shape.foe; return moves.every((m) => q?.never?.includes(m) || heads.some((h) => has.includes(h + (q?.as?.[m] ?? m)))); }
@@ -186,8 +198,8 @@ export class Figure {
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
-    if (this.plate) { const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
-    if (timed) this.man.time = w.at as number; this.last = w.name; this.lastT = w.at ?? 0;
+    if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
+    if (timed) this.man.time = w.at as number; this.swing(timed ? clip : '', w.at ?? 0, anew); this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
     const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face;
     if (go) this.nod *= Math.exp(-this.nodBack * dt); this.bent += (this.nod - this.bent) * (1 - Math.exp(-45 * dt)); const push = (this.nodTo - this.face) / DEG; r.rx = this.bent * Math.cos(push); r.rz = -this.bent * Math.sin(push);

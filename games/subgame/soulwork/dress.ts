@@ -34,7 +34,7 @@ export interface Kit {
   /** How light it is at which height, inside (kit.skin): the light comes from above. */
   tones?: [y: number, light: number][];
   /** Something thin and very high (a block of that look), in pieces of `high` metres on its lower end, which is `foot` high. */
-  pole?: { look: string; mid: string; tip: string; high: number; foot: number; bright?: boolean; wide?: number };
+  pole?: { look: string; mid: string; tip: string; high: number; foot: number; bright?: boolean; wide?: number ; /** The tip is painted lighter than the rest and gets this colour. */ tint?: string };
   /** A cord on the ground (floors of that look), in pieces of 4 m. */
   cord?: { look: string; name: string };
   /** One part for several blocks: these looks, walls and floors, within `r` of x, z are left out. */
@@ -85,7 +85,7 @@ function level(f: Floor, x: number, z: number): number {
 }
 
 /** The same for any floor; what is no rectangle is taken as flat. */
-const high = (f: Floor, x: number, z: number): number => (box(f) ? level(f, x, z) : f.p.reduce((n, c) => n + c[2], 0) / f.p.length);
+const ground = (f: Floor, x: number, z: number): number => (box(f) ? level(f, x, z) : f.p.reduce((n, c) => n + c[2], 0) / f.p.length);
 
 /** A colour with so much of its light, 0 to 1. */
 export const dimmed = (color: string, k: number): string => '#' + [1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * Math.min(1, k)).toString(16).padStart(2, '0')).join('') + color.slice(7);
@@ -103,7 +103,7 @@ export function tone(a: Area, kit: Kit, x: number, y: number, z: number): number
 }
 
 /** Whether a roof or a slab lies close over the top of this wall: a lintel under a ceiling. */
-const ceiled = (a: Area, w: Wall): boolean => w.y1 - w.y0 < 2 && a.floors.some((f) => { const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; return f.look !== 'rail' && over(f, x, z) && Math.abs(high(f, x, z) - w.y1) < 1; });
+const ceiled = (a: Area, w: Wall): boolean => w.y1 - w.y0 < 2 && a.floors.some((f) => { const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; return f.look !== 'rail' && over(f, x, z) && Math.abs(ground(f, x, z) - w.y1) < 1; });
 
 /** How far x, z is from the middle line of a wall. */
 function apart(w: Wall, x: number, z: number): number {
@@ -141,7 +141,7 @@ export function dress(a: Area, kit: Kit): Dressed {
         put(kit.steps, b.x0 + (long ? u : v), low + step * rise + tilt * v / across, b.z0 + (long ? v : u), turn, [across / m / 4, rise / 2, along / n / 4], undefined, lean);
       }
       // The stone that carries them would look out between the steps.
-      out.lower.set(f, 0.3); const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; for (const q of a.floors) if (q !== f && q.look === 'ledge' && over(q, x, z) && Math.abs(high(q, x, z) - level(f, x, z)) < 0.12) out.lower.set(q, 0.34);
+      out.lower.set(f, 0.3); const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; for (const q of a.floors) if (q !== f && q.look === 'ledge' && over(q, x, z) && Math.abs(ground(q, x, z) - level(f, x, z)) < 0.12) out.lower.set(q, 0.34);
     }
   }
 
@@ -222,7 +222,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     if (k < 0.3 || k > MOST || ck < LEAST || ck > (s.tall ?? MOST)) continue;
     // Whether somebody who stands beside it, on one side or the other, has a roof over him: else it lies in the light, whatever covers it.
     const mx = (w.a[0] + w.b[0]) / 2, mz = (w.a[1] + w.b[1]) / 2, sheltered = [1, -1].some((d) => {
-      const x = mx + nx * d * (w.t / 2 + 0.8), z = mz + nz * d * (w.t / 2 + 0.8), lows = a.floors.filter((f) => f.look !== 'unseen' && over(f, x, z)).map((f) => high(f, x, z)).filter((y) => y > w.y0 - 1 && y < w.y1);
+      const x = mx + nx * d * (w.t / 2 + 0.8), z = mz + nz * d * (w.t / 2 + 0.8), lows = a.floors.filter((f) => f.look !== 'unseen' && over(f, x, z)).map((f) => ground(f, x, z)).filter((y) => y > w.y0 - 1 && y < w.y1);
       return !lows.length || under(x, Math.min(...lows), z);
     });
     for (let i = 0; i < n; i++) for (const f of ways) {
@@ -306,9 +306,12 @@ function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y
     for (const w of a.walls) if (w.look === 'beam' && w.y1 - w.y0 > 3 && w.y1 - w.y0 < 4 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) < 1 && w.a[0] > b.x0 - 0.3 && w.a[0] < b.x1 + 0.3 && w.a[1] > b.z0 - 0.3 && w.a[1] < b.z1 + 0.3 && Math.abs(w.y1 - y) < 1) out.gone.add(w);
   }
   const piled = (w: Wall): boolean => w.look === 'heap' || (!!kit.heap?.also?.includes(w.look) && w.y0 > -0.5 && w.y1 - w.y0 > 3), heaps = a.walls.filter(piled);
+  /** Whether anybody comes close enough to see more than the simple form. */
+  const paths = a.floors.filter((f) => f.look !== 'unseen').map((f) => { const q = (i: number): number[] => f.p.map((c) => c[i]); return { x0: Math.min(...q(0)), x1: Math.max(...q(0)), z0: Math.min(...q(1)), z1: Math.max(...q(1)), y0: Math.min(...q(2)), y1: Math.max(...q(2)) }; });
+  const nigh = (x: number, y: number, z: number, nx = 0, nz = 0): boolean => paths.some((f) => y > f.y0 - 3 && y < f.y1 + 4.5 && Math.hypot(Math.max(f.x0 - x, 0, x - f.x1), Math.max(f.z0 - z, 0, z - f.z1)) < 6 && (!(nx || nz) || (nx > 0 ? f.x1 - x : x - f.x0) * Math.abs(nx) + (nz > 0 ? f.z1 - z : z - f.z0) * Math.abs(nz) > 0.4));
   for (const w of a.walls) {
     if (w.door || out.gone.has(w) || out.body.has(w)) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, ux = dx / long, uz = dz / long, nx = -uz, nz = ux, turn = Math.atan2(-dz, dx) * DEG, all = w.y1 - w.y0, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
-    const pole = kit.pole; if (pole && w.look === pole.look && made(pole.mid) && made(pole.tip)) { const n = Math.round((all - pole.foot) / pole.high), k = (all - pole.foot) / n / pole.high, c = pole.bright ? '#ffffff' : undefined; const s = pole.wide ?? 1; put(pole.tip, x, w.y0, z, 0, [s, 1, s], c); for (let i = 0; i < n; i++) put(i > 5 ? plain(pole.mid) : pole.mid, x, w.y0 + pole.foot + i * pole.high * k, z, 0, [s, k, s], c); out.gone.add(w); continue; }
+    const pole = kit.pole; if (pole && w.look === pole.look && made(pole.mid) && made(pole.tip)) { const n = Math.round((all - pole.foot) / pole.high), k = (all - pole.foot) / n / pole.high, c = pole.bright ? '#ffffff' : undefined; const s = pole.wide ?? 1; put(pole.tip, x, w.y0, z, 0, [s, 1, s], pole.tint ?? c); for (let i = 0; i < n; i++) put(i > 5 ? plain(pole.mid) : pole.mid, x, w.y0 + pole.foot + i * pole.high * k, z, 0, [s, k, s], c); out.gone.add(w); continue; }
 
     const skin = kit.skin?.[w.look]; if (skin?.laid && Math.hypot(x - skin.at[0], z - skin.at[1]) <= skin.out) continue; if (skin && skin.mid.every(made)) {
       const outer = Math.hypot(x - skin.at[0], z - skin.at[1]) > skin.out, side = ((skin.at[0] - x) * nx + (skin.at[1] - z) * nz > 0) !== outer ? 1 : -1, size = outer ? skin.big : 1, n = Math.max(1, Math.round(long / skin.wide / size)), m = Math.max(1, Math.round(all / skin.high / size)); if (long / n / skin.wide / size < 0.25) continue;
@@ -323,19 +326,19 @@ function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y
 
     if (piled(w) && kit.heap && made(kit.heap.face) && made(kit.heap.top)) {
       // Under a floor it ends straight; in the open its upper edge is furniture that lies as it fell.
-      const open = !a.floors.some((f) => over(f, x, z) && f.p.every((c) => c[2] > w.y1 - 0.8)) && all > 2, cap = open ? Math.min(1, all / 4) : 0, high = all - cap * 1.2, m = Math.max(1, Math.round(high / 3)), deep = 0.7;
+      const open = !a.floors.some((f) => over(f, x, z) && f.p.every((c) => c[2] > w.y1 - 0.8)) && all > 2, cap = open && !heaps.some((o) => o !== w && o.y1 > w.y1 + 1 && Math.abs(o.y0 - w.y1) < 1.2 && apart(o, x, z) < o.t / 2 + 0.1 && ((x - o.a[0]) * (x - o.b[0]) + (z - o.a[1]) * (z - o.b[1])) < 0) ? Math.min(1, all / 4) : 0, high = all - cap * 1.2, m = Math.max(1, Math.round(high / 3)), deep = 0.7;
       const inside = (px: number, py: number, pz: number): boolean => heaps.some((o) => o !== w && o.y0 < py && o.y1 > py + 0.5 && apart(o, px, pz) < o.t / 2 && ((px - o.a[0]) * (px - o.b[0]) + (pz - o.a[1]) * (pz - o.b[1])) < 0);
       for (const [side, size, off, ax, az, ox, oz] of [[0, long, w.t / 2, ux, uz, nx, nz], [180, long, w.t / 2, ux, uz, -nx, -nz], [90, w.t, long / 2, nx, nz, ux, uz], [-90, w.t, long / 2, nx, nz, -ux, -uz]] as const) {
         if (size < 0.5) continue; const wide = size + 0.36, n = Math.max(1, Math.round(wide / 4)), over = (wide + 0.7) / wide;
         for (let i = 0; i < n; i++) {
           const u = ((i + 0.5) / n - 0.5) * wide, px = x + ax * u + ox * off, pz = z + az * u + oz * off;
-          for (let k = 0; k < m; k++) { const y = w.y0 + k * high / m; if ([-0.35, 0, 0.35].some((e) => !inside(px + ox * 0.4 + ax * e * wide / n, y + high / m / 2, pz + oz * 0.4 + az * e * wide / n))) put(made(kit.heap.other) && (i * 7 + k * 5 + Math.round(x * 3 + z)) % 4 === 2 ? kit.heap.other : kit.heap.face, px, y, pz, turn + side, [wide / n / 4 * (((i + k) % 2) || side % 180 ? 1 : 1.004), high / m / 3, deep]); }
-          if (cap) for (let q = 0, r = side % 180 ? 1 : Math.max(1, Math.round(w.t / 2 / 1.2)); q < r; q++) { const inn = side % 180 ? 0 : w.t / 2 / r, back = q * inn; put(q ? plain(kit.heap.top) : kit.heap.top, px + ax * u * (over - 1) - ox * back, w.y0 + high - (0.12 + ((i * 5 + q * 3) % 4) * 0.05) * cap, pz + az * u * (over - 1) - oz * back, turn + side, [wide * over / n / 4, cap, side % 180 ? 0.7 : Math.max(0.3, inn / 1.2)]); }
+          for (let k = 0; k < m; k++) { const y = w.y0 + k * high / m; if ([-0.35, 0, 0.35].some((e) => !inside(px + ox * 0.4 + ax * e * wide / n, y + high / m / 2, pz + oz * 0.4 + az * e * wide / n))) { const face = made(kit.heap.other) && (i * 7 + k * 5 + Math.round(x * 3 + z)) % 4 === 2 ? kit.heap.other! : kit.heap.face; put(nigh(px, y, pz, ox, oz) ? face : plain(face), px, y, pz, turn + side, [wide / n / 4 * (((i + k) % 2) || side % 180 ? 1 : 1.004), high / m / 3, deep]); } }
+          if (cap) for (let q = 0, r = side % 180 ? 1 : Math.max(1, Math.round(w.t / 2 / 1.2)); q < r; q++) { const inn = side % 180 ? 0 : w.t / 2 / r, back = q * inn; put(q || !nigh(px, w.y1, pz, ox, oz) ? plain(kit.heap.top) : kit.heap.top, px + ax * u * (over - 1) - ox * back, w.y0 + high - (0.12 + ((i * 5 + q * 3) % 4) * 0.05) * cap, pz + az * u * (over - 1) - oz * back, turn + side, [wide * over / n / 4, cap, side % 180 ? 0.7 : Math.max(0.3, inn / 1.2)]); }
         }
       }
       const crests = (kit.heap.crests ?? []).filter(made); if (cap && crests.length) for (const side of w.t > 1.6 ? [1, -1] : [1]) for (let u = 2.5 + Math.abs(Math.round(x + z)) % 4, c = side + 1; u < long - 1; u += 9 + (c * 5) % 4, c++) {
         const px = w.a[0] + ux * u + nx * side * (w.t / 2 - 0.35), pz = w.a[1] + uz * u + nz * side * (w.t / 2 - 0.35); if (a.floors.some((f) => f.look !== 'unseen' && [0, 1, 2, 3].some((q) => over(f, px + [1.2, -1.2, 0, 0][q], pz + [0, 0, 1.2, -1.2][q])) && Math.abs(f.p.reduce((q, c) => q + c[2], 0) / f.p.length - w.y1) < 2)) continue;
-        put(crests[c % crests.length], px, w.y1 - 0.5, pz, turn + (side > 0 ? 0 : 180) + ((c * 37) % 50) - 25, [1, 1, 1]);
+        put(nigh(px, w.y1, pz) ? crests[c % crests.length] : plain(crests[c % crests.length]), px, w.y1 - 0.5, pz, turn + (side > 0 ? 0 : 180) + ((c * 37) % 50) - 25, [1, 1, 1]);
       }
       out.body.set(w, { ...w, y1: w.y0 + high + 0.1 * cap - 0.04, t: Math.max(0.1, w.t - 0.06), a: [w.a[0] + ux * 0.03, w.a[1] + uz * 0.03], b: [w.b[0] - ux * 0.03, w.b[1] - uz * 0.03] }); continue;
     }

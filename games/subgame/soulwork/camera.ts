@@ -29,6 +29,17 @@ export class Eye {
 
   /** Seconds that he still counts as on a lift: the point the eye hangs on comes after him. */
   private ride = 0;
+  /** On a lift: the direction in which the most room stays all the way up and down, so that it need not come close at every gallery. It goes there by itself unless a hand turns it. */
+  private open: number | null = null;
+  private openest(h: Body, ground: Ground): number {
+    let best = -9, way = this.yaw; const y = h.y + HEAD, p = this.pitch / DEG;
+    for (let o = 0; o < 360; o += 15) {
+      const a = (this.yaw + o) / DEG, off = Math.min(o, 360 - o); let least = FAR, sum = 0, n = 0;
+      for (let d = -24; d <= 24; d += 1.5) { const m = ground.ray({ x: h.x, y: y + d, z: h.z }, { x: h.x - Math.sin(a) * Math.cos(p) * FAR, y: y + d + Math.sin(p) * FAR, z: h.z - Math.cos(a) * Math.cos(p) * FAR }, SKIN) * FAR; if (m < 0.95) continue; least = Math.min(least, m); sum += m; n++; }
+      const k = least + sum / Math.max(1, n) - off / 200; if (k > best) { best = k; way = this.yaw + o; }
+    }
+    return way;
+  }
   private rise = 0; private top = { x: 0, y: 0, z: 0 }; private dir: [number, number, number] = [0, 0, 1]; private wide = FOV; private slow = 0;
   /** Going round a wall: how far the eye stands to the side of its own direction and above it, and where it is bound for. `yaw` stays as it is, so that "ahead" does not turn under his hand. */
   private bend = 0; private steep = 0; private wayO = 0; private wayP = 0; private tight = 0; private stay = 0;
@@ -59,6 +70,7 @@ export class Eye {
     const up = h.y + HEAD * (h.way === 'still' ? 0.8 : 1);
     this.x = soft(this.x, h.x, 14, dt); this.z = soft(this.z, h.z, 14, dt); this.y = soft(this.y, up, Math.max(Math.abs(up - this.y) > 2 ? 16 : 8, h.way === 'fall' ? h.vy * 1.6 : 0, this.ride > 0 ? 40 : 0), dt); // Down a deep fall it stays with him.
     this.locked = soft(this.locked, foe ? 1 : 0, foe ? 5 : 3, dt);
+    if (h.way !== 'lift') this.open = null; else { this.open ??= this.openest(h, ground); if (!foe && this.idle > 1) this.yaw += turn(this.yaw, this.open) * (1 - Math.exp(-2.2 * dt)); }
     this.rise = soft(this.rise, foe ? 0 : Math.min(1, air), 1.6, dt);
     let far = FAR + this.rise * 1.7, mx = 0, my = 0, mz = 0;
     if (foe) {
