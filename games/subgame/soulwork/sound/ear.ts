@@ -110,7 +110,7 @@ const DOWN = ['drop-wardrobe', 'drop-bed', 'drop-chairs'], WHISTLE = 1.2;
 /** Of what a floor is made; everything else is stone. */
 const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', junk: 'junk', pan: 'iron', rail: 'iron', iron: 'iron', water: 'water' };
 /** How far a kind of place is heard, and how loud. */
-const AIR: Record<string, number> = { 'air-pit': 0.55, 'air-gate': 0.5, 'air-hall': 0.55, 'air-cliff': 0.6, 'air-field': 0.5, 'air-heap-top': 0.6, 'air-heap-in': 0.5, 'air-below-pan': 0.5, 'air-shaft': 0.55, 'air-stairs': 0.45 };
+const AIR: Record<string, number> = { 'air-pit': 0.95, 'air-gate': 0.45, 'air-hall': 0.7, 'air-cliff': 0.36, 'air-field': 0.8, 'air-heap-top': 0.9, 'air-heap-in': 1, 'air-below-pan': 1, 'air-shaft': 0.55, 'air-stairs': 0.45 };
 /** The pieces of a great fight; it goes from one to the next and never back to the first. All of one fight have the same bars. */
 const SONGS: Record<string, string[]> = { swallower: ['boss1', 'boss2', 'boss3'], household: ['house1', 'house2'], straightener: ['ruler1', 'ruler2'] }, GREAT = new Set(Object.values(SONGS).flat());
 /** How loud they are: quiet enough that every warning stands above them. */
@@ -137,12 +137,13 @@ const OVER: Record<string, string[]> = { parry: ['block', 'block-heavy', 'hit-ir
 export class Ear {
   private ctx: Ctx; private w: Heard;
   private due: Due[] = []; private now = new Map<string, { volume: number; rate: number }>(); private later: { in: number; name: string; volume: number }[] = [];
-  private air = ''; private airNext = ''; private airFor = 0; private airT = 0; private wind: Loop | null = null; private old: { l: Loop; v: number; name: string }[] = [];
+  private air = ''; private airNext = ''; private airFor = 0; private airT = 0; private wind: Loop | null = null; private old: { l: Loop; v: number; name: string; t: number; long: number }[] = [];
+  private airLoading = ''; private land = ''; private turn = { t: 1, long: 1 }; private airV = 0;
   private flame: Loop | null = null; private lift: Loop | null = null; private liftT = 0; private liftAt = '';
   private song = ''; private resting = false; private steps = 0; private sip = false; private creaks = false; private load = -1;
   private walks = new Map<number, { x: number; z: number; far: number; t: number }>();
   private got = new Set<string>(); private home = false; private gustT = 9; private gusts = 0; private doorsIn = -1;
-  private second = false; private rush: Loop | null = null; private needle: Loop | null = null; private tower: Loop | null = null; private aware = new Set<number>();
+  private toned: '' | 'coming' | 'there' = ''; private second = false; private rush: Loop | null = null; private needle: Loop | null = null; private tower: Loop | null = null; private aware = new Set<number>();
   private clock: Loop | null = null; private cloth: Loop | null = null; private stays = 0; private rung = new Set<string>(); private ropeIn = 5; private hush = false;
   private count = { id: -1, t: 0 }; private aboveT = 20; private belowT = 90; private propsT = 4;
   /** Seconds since the last gust began, for the grass and the cloth; it is upon the hero at 2.5 and gone at 6. */
@@ -156,8 +157,9 @@ export class Ear {
   /** The song of the title ends here. */
   constructor(ctx: Ctx, w: Heard) { this.ctx = ctx; this.w = w; ctx.audio.music(null); }
 
+  private over = false;
   /** Everything running ends: the scene is left. */
-  stop(): void { for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth]) l?.stop(0.4); for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
+  stop(): void { this.over = true; for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth]) l?.stop(0.4); for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
 
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
@@ -316,10 +318,15 @@ export class Ear {
   /** The two long tones of the pillar: at its foot they are one. */
   private tones(dt: number): void {
     const on = this.w.here === 'pillar'; if (!on && !this.needle) return;
-    if (!this.needle || !this.tower) { for (const n of ['needle', 'tower']) this.idle.set(n, 0); this.needle = this.ctx.audio.loop('needle', { volume: 0 }); this.tower = this.ctx.audio.loop('tower', { volume: 0 }); }
+    if (!this.needle || !this.tower) {
+      for (const n of ['needle', 'tower']) this.idle.set(n, 0);
+      // Both begin in the same moment, else they would not be one at the foot.
+      if (this.toned !== 'there') { if (!this.toned) { this.toned = 'coming'; void this.ctx.load(['needle', 'tower']).then(() => { this.toned = 'there'; }).catch(() => { this.toned = ''; }); } return; }
+      this.needle = this.ctx.audio.loop('needle', { volume: 0 }); this.tower = this.ctx.audio.loop('tower', { volume: 0 });
+    }
     const y = this.w.hero.y; let bent = 0; for (let i = 1; i < CROOKED.length; i++) { const [a, from] = CROOKED[i - 1], [b, to] = CROOKED[i]; if (y > a) bent = from + (to - from) * Math.min(1, (y - a) / (b - a)); }
     const to = on ? (this.song === 'lamp' ? 0.5 : 0.9) : 0; for (const l of [this.needle, this.tower]) l.volume += (to - l.volume) * Math.min(1, dt * 0.6); this.tower.rate = 1 + bent * OFF;
-    if (!on && this.needle.volume < 0.01) { this.needle.stop(0.3); this.tower.stop(0.3); this.needle = this.tower = null; }
+    if (!on && this.needle.volume < 0.01) { this.needle.stop(0.3); this.tower.stop(0.3); this.needle = this.tower = null; this.toned = ''; }
   }
   /** The pillar is lived in above and deep below. */
   private inside(dt: number): void {
@@ -345,7 +352,7 @@ export class Ear {
   /** Lets the long ones go that nobody hears any more. */
   private rests(dt: number): void {
     if ((this.idleT += dt) < 1) return;
-    const used = new Set([this.song, this.wind ? this.air : '', this.lift ? 'lift' : '', ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...this.old.map((o) => o.name)]);
+    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? 'lift' : '', ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...this.old.map((o) => o.name)]);
     // All pieces of a great fight stay to its end.
     for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song)))) this.idle.set(n, 0);
     for (const [n, t] of this.idle) if (t < RESTS) this.idle.set(n, t + this.idleT); else { this.idle.delete(n); this.ctx.release([n]); }
@@ -407,6 +414,16 @@ export class Ear {
     }
     return shut === 8 ? 'air-pit' : open >= 2 ? 'air-cliff' : 'air-gate';
   }
+  /** Another air. Its file may still be on its way: until it is there the old one goes on. From one land into the next it takes longer. */
+  private changes(to: string): void {
+    if (this.airLoading === to) return; this.airLoading = to; this.idle.set(to, 0);
+    void this.ctx.load([to]).then(() => {
+      if (this.over || this.airLoading !== to) return; this.airLoading = '';
+      const long = !this.air ? 1.5 : this.w.here !== this.land ? 5 : 2.5, was = this.wind;
+      if (was) this.old.push({ l: was, v: was.volume, name: this.air, t: 0, long });
+      this.air = to; this.land = this.w.here ?? ''; this.airV = was ? this.airV : 0; this.turn = { t: 0, long }; this.idle.set(to, 0); this.wind = this.ctx.audio.loop(to, { volume: 0 });
+    }).catch(() => { if (this.airLoading === to) this.airLoading = ''; });
+  }
   /** Is there furniture above his head, or the boards that were laid over it? */
   private buried(): boolean {
     const h = this.w.hero;
@@ -420,11 +437,13 @@ export class Ear {
       this.airT = 0.7; const s = this.shape();
       // Only a place one stays in changes the air.
       this.airFor = s === this.airNext ? this.airFor + 1 : 0; this.airNext = s;
-      if (s !== this.air && (this.airFor >= 2 && !GREAT.has(this.song) || !this.air)) { if (this.wind) this.old.push({ l: this.wind, v: this.wind.volume, name: this.air }); this.air = s; this.idle.set(s, 0); this.wind = this.ctx.audio.loop(s, { volume: 0 }); }
+      if (s !== this.air && (this.airFor >= 2 && !GREAT.has(this.song) || !this.air)) this.changes(s);
     }
-    const quiet = this.song === '' ? 1 : this.song === 'lamp' ? 0.5 : 0.35, to = (AIR[this.air] ?? 0.5) * quiet * (this.home ? 0.2 : this.hush ? 0.45 : 1);
-    if (this.wind) this.wind.volume += (to - this.wind.volume) * Math.min(1, dt * 0.9);
-    for (const o of this.old) { o.v -= dt * 0.25; if (o.v <= 0) o.l.stop(0.1); else o.l.volume = o.v; } this.old = this.old.filter((o) => o.v > 0);
+    const quiet = this.song === '' ? 1 : this.song === 'lamp' ? 0.5 : 0.35, to = (AIR[this.air] ?? 0.5) * quiet * (this.home ? 0.2 : this.hush ? 0.45 : 1), q = this.turn;
+    q.t = Math.min(q.long, q.t + dt); this.airV += (to - this.airV) * Math.min(1, dt * 0.9);
+    // One rises as the other sinks, so that their sum stays as loud.
+    if (this.wind) this.wind.volume = this.airV * Math.sin(q.t / q.long * Math.PI / 2);
+    for (const o of this.old) { o.t += dt; if (o.t >= o.long) o.l.stop(0.1); else o.l.volume = o.v * Math.cos(o.t / o.long * Math.PI / 2); } this.old = this.old.filter((o) => o.t < o.long);
     let near = 0; for (const a of this.w.areas) for (const l of a.lamps) near = Math.max(near, this.loud({ x: l.at[0], y: l.at[1] - 1.7, z: l.at[2] }, 14));
     const v = near * 0.8; if (v > 0.02) { this.flame ??= this.ctx.audio.loop('lamp-near', { volume: 0 }); this.flame.volume = v; } else if (this.flame) { this.flame.stop(0.2); this.flame = null; }
   }
