@@ -34,7 +34,7 @@ const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-
 const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 /** What is thrown out of a heap of furniture, how large; when it is taken up, let go and down, and how high the hands are then. */
-const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]], TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
+export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]]; const TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
 
 /** Whose clips a weapon borrows. */
 const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole' };

@@ -300,7 +300,7 @@ export function dress(a: Area, kit: Kit): Dressed {
 }
 
 /** How near pieces of one kind can run into each other. */
-const REACH: Record<string, number> = { 'p-heap-top': 4.6, 'p-heap': 4.6, 'p-low': 4.2, 'p-parapet': 4.2, 'p-corner': 1.2 };
+const REACH: Record<string, number> = { 'p-heap-top': 4.6, 'p-heap': 4.6, 'p-low': 4.2, 'p-parapet': 4.2, 'p-corner': 0.9 };
 /** Where the face of a pier lies in the plane of the wall beside it. */
 const FLUSH = [[0, -66.6], [-27.8, 26.8]];
 /** Two faces in one plane flicker while one walks. Of pieces that run into each other every one stands a few millimetres off the others. */
@@ -313,7 +313,7 @@ function unglued(parts: Dressed['parts']): void {
     const before = done.get(n) ?? [], [x, y, z] = p.at, used = new Set(before.filter((q) => Math.abs(q.at[0] - x) < reach && Math.abs(q.at[2] - z) < reach && Math.abs(q.at[1] - y) < 12 && (n !== 'p-corner' || q.at[0] !== x || q.at[2] !== z)).map((q) => q.k));
     let k = n === 'p-corner' && FLUSH.some(([u, v]) => Math.hypot(u - x, v - z) < 1.2) || n === 'p-parapet' ? 1 : 0; while (used.has(k)) k++;
     before.push({ at: [x, y, z], k }); done.set(n, before); if (!k) continue;
-    if (n === 'p-corner') p.scale = [p.scale[0] * (1 + k * 0.02), p.scale[1], p.scale[2] * (1 + k * 0.02)];
+    if (n === 'p-corner') p.scale = [p.scale[0] * (1 - k * 0.02), p.scale[1], p.scale[2] * (1 - k * 0.02)];
     else if (n === 'p-low' || n === 'p-parapet') { p.at = [x, y + k * 0.007, z]; p.scale = [p.scale[0], p.scale[1], p.scale[2] * (1 + k * 0.02)]; }
     else p.at = [x + k * 0.007, y - k * 0.007, z + k * 0.007];
   }

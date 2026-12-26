@@ -6,14 +6,15 @@ import { stage3d, type Lamp, type ModelLook, type Paint, type Part, type Stage3D
 import type { Look } from './camera';
 import { BoxFoe } from './boxfoe';
 import { Family, FAMILY } from './family';
+import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
 import { Far } from './far';
 import { fewer } from './fewer';
 import { Swish } from './fight/swish';
 import { Lines } from './lines';
 import { BOXES } from './foes/boxes';
-import { Figure } from './figure';
+import { Figure, JUNK } from './figure';
 import { bands, dimmed, dress, LIGHT, shadeOf, tone, type Dressed } from './dress';
-import { ALWAYS, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
+import { ALWAYS, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
@@ -99,14 +100,12 @@ const kitOf = (a: Area): string => a.kit ?? a.id;
 const LAID = new WeakMap<Area, Dressed>();
 function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) LAID.set(a, d = dress(a, kit)); return d; }
 /** The files an area is made of, besides those that always stay. */
-/** The files of a foe. */
-const filesOf = (kind: string): string[] => (kind === 'household' ? FAMILY.filter((n) => MODELS[n]) : FIGURES[kind] ? [FIGURES[kind].model] : []);
 export function needs(a: Area): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-lowdoor'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) part('p-holes'); }
   for (const n of landOf(a.id)) out.add(n);
-  for (const f of a.foes) { for (const n of filesOf(f.kind)) out.add(n); for (const n of voices(f.kind)) out.add(n); }
-  for (const p of a.people) { const q = PEOPLE[p.who]; if (q) out.add(q.model); if (q?.lays) out.add(q.lays[0]); }
+  for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
+  for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
   return [...out].filter((n) => !ALWAYS.includes(n));
 }
 /** Sheets of things that are closed all round. The others hold walls, stairs, rock and heaps, thin sheets that one may come to stand behind. */
@@ -133,12 +132,13 @@ interface Item extends Shown { near?: Thing; far?: Thing; /** Has still to be tu
 interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; grow: number }
 
 /** The most of each kind in the air at once. */
-const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, drop: 20, flash: 2 };
+const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, bead: 20, flash: 2 };
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
-  private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
+  /** What is seen in his hands. */
+  private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
+  readonly near: Near; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx;
@@ -157,28 +157,30 @@ export class Scene {
     if (!this.painted('plate', 'basket')) s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
-    s.model('flash', [{ kind: 'sphere', radius: 0.14, detail: 10, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.model('flash', [{ kind: 'sphere', radius: 0.14, detail: 10, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('bead', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     // Edges darker than the middle would look like a hole: it is one even wash.
     s.model('shade', [{ kind: 'cylinder', radius: 1, height: 0.02, color: '#1b1a187a', bright: true }], 'clear'); s.model('pillow', [{ kind: 'box', size: [0.72, 0.2, 0.46], at: [0, 0.11, 0], color: '#cfcabf', bevel: 0.09 }]);
     s.model('junk', [{ kind: 'box', size: [1.1, 1.5, 0.6], color: '#4a443d', bevel: 0.04 }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [-0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [0.45, -0.9, 0.2], color: '#37322d' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [-0.45, -0.9, 0.2], color: '#37322d' }]);
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
+    const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
     this.swish = new Swish(s); this.lines = new Lines(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
+    ctx.release(COPIED);
   }
   /** The play is left: what is still on its way is not built any more. */
-  stop(): void { this.over = true; }
+  stop(): void { this.over = true; this.near.stop(); }
 
   /** A thing that stands alone, from the painted parts; false if there is none. */
   private painted(name: string, part = name): boolean { if (!MODELS['p-' + part]) return false; this.stage.model(name, [{ kind: 'glb', name: 'p-' + part }], { image: 'parts', fit: 'file' }); return true; }
   /** Fetches the files of an area and builds it, a little in every frame, so that the play does not stand still. */
   async bring(a: Area): Promise<boolean> {
     if (this.built.has(a.id)) return true; const breath = (): Promise<void> => this.ctx.time.wait(0.01);
-    await this.ctx.load(needs(a)); await breath(); let from = Date.now();
+    await this.ctx.load([...needs(a), ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); let from = Date.now();
     // A file that did not come is only missed here: then nothing of the area stays, and it is fetched again later.
-    try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { await breath(); if (!this.over) this.drop(a.id); return false; }
-    this.built.get(a.id)!.whole = true; return true;
+    try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { await breath(); if (!this.over) { this.drop(a.id); this.ctx.release(COPIED); } return false; }
+    this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
   }
   /** Takes an area away that the world has let go, with every file no other area uses. */
   drop(id: string): void {
@@ -192,16 +194,30 @@ export class Scene {
     this.spare = this.spare.filter((p) => { if (kinds.has(p.sort)) return true; if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); return false; });
     for (const t of b.things) t.remove(); for (const m of b.models) this.stage.drop(m);
     if (this.pan && b.things.has(this.pan.it)) this.pan = null;
-    const used = new Set([...this.built.values()].flatMap((q) => q.needs)), free = b.needs.filter((n) => !used.has(n)); if (free.length) this.ctx.release(free);
+    const used = new Set([...this.built.values()].flatMap((q) => q.needs)), free = b.needs.filter((n) => !used.has(n) && !this.near.keeps(n)); if (free.length) this.ctx.release(free);
   }
+
+  /** This file goes: whoever is made of it is taken off the stage, and made anew when it is back. False if an area itself has need of it, as of a weapon that lies there. */
+  private strip(file: string): boolean {
+    if ([...this.built.values()].some((b) => b.needs.includes(file))) return false;
+    const of = (p: { sort: string }): boolean => p !== this.hero && filesOf(p.sort).includes(file), off = (p: Puppet | BoxFoe | Figure | Family): void => { if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); };
+    for (const [i, p] of this.bodies) if (of(p)) { off(p); this.bodies.delete(i); } this.spare = this.spare.filter((p) => { if (of(p)) off(p); return !of(p); });
+    for (const p of this.people) if (p.man && folkOf(p.place.who).includes(file)) { p.man.remove(); p.man = null; }
+    if (file === 'held-pillow') { for (const it of this.soft) it.remove(); this.soft = []; } return true;
+  }
+  /** Everybody whose file may be needed here. */
+  private all = (): Who[] => [
+    ...this.world.all.map((f): Who => ({ files: filesOf(f.sort), at: { x: f.x, y: f.y + f.lift, z: f.z }, far: this.away(f) })).filter((q) => q.files.length > 0),
+    ...this.people.filter((p) => this.world.there(p.place) && PEOPLE[p.place.who]).map((p): Who => ({ files: folkOf(p.place.who), at: { x: p.it.x, y: p.it.y, z: p.it.z }, folk: true })),
+  ];
 
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
     const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
-    // After it is noted down: if a file is missing, everything is let go again with the area, and can be fetched anew.
-    for (const n of new Set([...a.foes.flatMap((f) => filesOf(f.kind)), ...a.people.map((p) => PEOPLE[p.who]?.model)])) if (n && !ALWAYS.includes(n)) { this.stage.add(n, { visible: false }).remove(); yield; }
     const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
+    // What some foes throw is painted on a picture that goes when all is built.
+    if (a.foes.some((f) => FIGURES[f.kind]?.foe?.tosses)) for (const [part] of JUNK) if (MODELS[part]) s.model('junk-' + part, [{ kind: 'glb', name: part }], { image: sheetOf('field', part), fit: 'file' });
     // Only what a lamp reaches is cut into small pieces for its light.
     const lit = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
@@ -278,7 +294,7 @@ export class Scene {
     }
     for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, bright: true, color: '#c8c5c0' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: (q.yaw ?? 0) + 60 }), at: [...q.at] as V }; }
     for (const p of a.people) {
-      const it = s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p });
+      const it = s.add(PEOPLE[p.who] ? null : 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p });
       if (lays) for (let i = 0; i < lays[1]; i++) s.add(lays[0], { parent: it, y: 0.02, z: lays[2] + 2 * i });
     }
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
@@ -310,7 +326,7 @@ export class Scene {
     const c = b.stance === 'act' ? this.cut(b) : null, spew = !!c && b.move === 'spew' && b.t > c.hit - 0.1 && b.t < c.miss, all = b.move === 'retch' && b.stance === 'act' && b.t > 1.9 && b.t < 2.9; if (dt <= 0 || (!spew && !all)) return;
     this.spill = Math.min(3, this.spill + dt * 34);
     for (; this.spill >= 1; this.spill--) {
-      const a = (b.face + (Math.random() - 0.5) * (spew ? 44 : 60)) / DEG, v = spew ? 6 + Math.random() * 9 : 1.2 + Math.random() * 2.4, m = Math.random() < 0.15 ? 'chip' : 'drop', out = b.r * 0.75;
+      const a = (b.face + (Math.random() - 0.5) * (spew ? 44 : 60)) / DEG, v = spew ? 6 + Math.random() * 9 : 1.2 + Math.random() * 2.4, m = Math.random() < 0.15 ? 'chip' : 'bead', out = b.r * 0.75;
       const s = this.one(m, b.x + Math.sin(b.face / DEG) * out, b.y + b.tall * (spew ? 0.62 : 0.4), b.z + Math.cos(b.face / DEG) * out, 0.62, 0.7 + Math.random()); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = spew ? -1.5 + Math.random() * 1.5 : 0.5;
     }
   }
@@ -347,7 +363,7 @@ export class Scene {
   private ropes: Thing[] = []; private lead: { it: Thing; rope: Thing } | null = null; private leadOf = ''; private leadAt = 0;
   /** The plumb on its way down beside the lift `id`: 1 above, 0 in its hollow. Without a name it is over. */
   plumb(id: string, k: number): void { this.leadOf = id; this.leadAt = k; }
-  private people: { it: Thing; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number }[] = [];
+  private people: { /** The place he sits or stands at, and himself, once his file is there. */ it: Thing; man?: Thing | null; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number }[] = [];
   /** Who is speaking with the hero now, '' if nobody. */
   speaker = '';
   /** The talk is over, to its last word. */
@@ -365,12 +381,13 @@ export class Scene {
   private folk(dt: number, look: Look): void {
     const h = this.world.hero, blade = h.busy === 'swing';
     for (const p of this.people) {
-      const it = p.it, of = PEOPLE[p.place.who], there = (this.world.there(p.place) && (!of || this.shown(p, look, dt))) || (it.visible && this.seenOnce && this.inView(it, look)); if (it.visible !== there) it.visible = there; if (!there || !it.clips.length) continue;
+      const it = p.it, of = PEOPLE[p.place.who], there = (this.world.there(p.place) && (!of || this.shown(p, look, dt))) || (it.visible && this.seenOnce && this.inView(it, look)); if (it.visible !== there) it.visible = there;
+      if (of && !p.man && this.near.has([of.model])) p.man = this.stage.add(of.model, { parent: it }); const man = p.man; if (!there || !man?.clips.length) continue;
       if (!p.clip && blade && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }
       if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
       if (of?.now && !p.clip) { p.idle = this.speaker === p.place.who ? 0 : (p.idle ?? 0) + dt; if (p.idle > of.now[1]) { p.idle = 0; p.clip = of.now[0]; p.t = 0; } }
       if (p.clip && (p.t += dt) > (ONCE[p.clip] ?? 2.4)) p.clip = '';
-      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : 'stay'), name = it.clips.includes(clip) ? clip : 'stay'; it.play(name, { loop: !p.clip, fade: 0.25 });
+      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : 'stay'), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: 0.25 });
     }
   }
   /** Not in the first moment of a play or after waking: nobody has seen them there yet. */
@@ -397,7 +414,7 @@ export class Scene {
       // As fast as anything falls after so long a way.
       t.it.x = q.x; t.it.z = q.z; t.it.y = at[1] + left * 34 + 0.4; t.it.scale(q.r * 0.8); t.it.rx = left * 160; t.it.rz = 20 + left * 90;
     }
-    const p = w.parts.pads(); for (let i = 0; i < Math.max(p.length, this.soft.length); i++) { const it = this.soft[i] ??= this.stage.add(MODELS['held-pillow'] ? 'held-pillow' : 'pillow'), q = p[i]; on(it, !!q); if (q) { it.x = q.x; it.y = q.y + 0.09; it.z = q.z; } }
+    const p = this.near.has(['held-pillow']) ? w.parts.pads() : []; for (let i = 0; i < Math.max(p.length, this.soft.length); i++) { const it = this.soft[i] ??= this.stage.add(MODELS['held-pillow'] ? 'held-pillow' : 'pillow'), q = p[i]; on(it, !!q); if (q) { it.x = q.x; it.y = q.y + 0.09; it.z = q.z; } }
   }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
@@ -473,11 +490,13 @@ export class Scene {
     }
     // Carried off, it rides on somebody's back, and its light is seen from afar.
     const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
-    this.hero.hold(show.right ?? '', show.left ?? ''); if (this.hero instanceof Figure) this.hero.dress(show); on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+    // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
+    this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '']));
+    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(this.arms.right, this.arms.left); if (this.hero instanceof Figure) this.hero.dress(show); on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     for (const f of w.foes) {
-      const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z);
+      if (!this.near.has(filesOf(f.sort))) continue; const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z);
       // Behind the eye nobody is posed.
       if (d > 5 && (f.x - look.eye.x) * (look.at.x - look.eye.x) + (f.z - look.eye.z) * (look.at.z - look.eye.z) < 0) { p.visible = false; continue; }
       if (d > 26 && this.away(f)) { p.visible = false; continue; }

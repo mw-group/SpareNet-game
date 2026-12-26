@@ -12,6 +12,7 @@ import type { Cut } from './puppet';
 import { due, ending } from './ending';
 import { needs, Scene } from './scene';
 import { ALWAYS, LATER } from './models';
+import { first } from './near';
 import { Ear, VOICED } from './sound/ear';
 import { SOFT } from './fight/index';
 import { chips, drives, feel, gives } from './fight/weight';
@@ -204,7 +205,7 @@ export class Play {
     const w = this.world, home = w.deeds.restArea || this.known[0].id;
     while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
     if (!this.ready) return;
-    this.target = null; w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); this.lidTo = 0; this.waking = false;
+    this.target = null; w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
   }
 
   // ───────── First steps ─────────
@@ -314,8 +315,8 @@ export function playScene(): SceneDef {
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), areas: Area[] = [];
       for (const i of need) areas.push(await c.get<Area>('areas', i));
       // What an earlier play has left behind goes first.
-      const files = [...ALWAYS, ...areas.flatMap(needs)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
-      play = new Play(ctx, new World(all, areas, deeds), texts, known, folk); play.start();
+      const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap(needs), ...first(areas, world.hero, deeds.worn)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
+      play = new Play(ctx, world, texts, known, folk); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },
     leave() { play?.stop(); play = null; },
