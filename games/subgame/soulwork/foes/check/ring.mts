@@ -14,7 +14,8 @@ const ENV = (globalThis as unknown as { process: { env: Record<string, string | 
 export type Told = News & { at2: number };
 
 export class Ring {
-  open = 99; size: number; field: Field; deeds: Deeds; news: Told[] = []; sorts: Record<string, Sort>;
+  felt: (x: number, z: number) => boolean = () => true; clouds: { id: number; x: number; y: number; z: number; r: number; secs: number; left: number }[] = [];
+  private heard = 0; private trod = 0; open = 99; size: number; field: Field; deeds: Deeds; news: Told[] = []; sorts: Record<string, Sort>;
   constructor(sorts: Record<string, Sort>, place: { sort: string; x: number; z: number }[], rnd: () => number, weapon = 'sword', size = 13) {
     this.sorts = sorts; this.size = size;
     let d = { weight: +(ENV.W ?? 0), drop: null, ...freshGear() } as unknown as Deeds;
@@ -29,7 +30,9 @@ export class Ring {
       ground: { floorAt: () => 0, blocked: () => false, move: (x, z, _y, dx, dz) => cut(x + dx, z + dz), 
         // A ceiling at 3.7 metres, up to 11 metres behind the place he comes from (`open`: from there on there is none).
         ray: (a, b) => (b.y > a.y + 3 && a.z < this.open ? (3.7 - a.y) / (b.y - a.y) : 1), open: () => {}, mist: () => {} },
-      rnd, tell: (n) => { this.news.push({ ...n, at2: this.field.now }); }, weight: d.weight, call: () => { throw new Error('nobody to call'); }, 
+      rnd, tell: (n) => { this.news.push({ ...n, at2: this.field.now }); }, weight: d.weight, call: (sort, at, face) => { const b = Object.assign(foeBody(sort, sorts[sort]), { id: this.field.foes.length + 1, key: `${sort}+`, x: at.x, y: at.y, z: at.z, face }); this.field.foes.push(b); return b; },
+      // All of it iron, but for what `felt` says.
+      plate: (at) => (this.felt(at.x, at.z) ? null : 1), rung: null, dusts: [],
       // The washing hangs on a line that runs across the yard.
       place: (f: Body) => (sorts[f.sort]?.line ? { patrol: [[-6, 0, 6], [6, 0, 6]] } : null),
     } as Field;
@@ -43,13 +46,17 @@ export class Ring {
     const f = this.field, all: Body[] = [f.hero, ...f.foes];
     // What a foe has taken off him he does not carry.
     if (f.weight !== this.deeds.weight) { this.deeds.weight = f.weight; refit(f.hero, build(this.deeds)); }
-    f.lumps = lumps(f.hero);
+    f.lumps = lumps(f.hero); this.clouds = this.clouds.filter((d) => (d.left -= STEP) > 0); f.dusts = this.clouds;
     for (const b of all) { b.vx = 0; b.vz = 0; }
     heroStep(f, w, STEP);
     // The room of the one who breaks through gets smaller: 14, 11 and 9 metres.
-    for (const b of f.foes) { const o = orders.get(b.id) as Order; if (o.sinks) this.size = o.sinks === 1 ? 11 : 9; foeStep(f, b, o, STEP); }
+    for (const b of f.foes) { const o = orders.get(b.id) as Order; if (o.sinks) this.size = o.sinks === 1 ? 11 : 9; if (o.dust) this.clouds.push({ id: this.clouds.length, y: 0, left: o.dust.secs, ...o.dust }); foeStep(f, b, o, STEP); }
     for (const b of all) { const p = f.ground.move(b.x, b.z, b.y, b.vx * STEP, b.vz * STEP, b.r); b.x = p.x; b.z = p.z; }
     land(f, STEP); fly(f, STEP); f.now += STEP;
+    // Running, rolling and landing ring on iron.
+    const h = f.hero, rolls = this.news.slice(this.heard).some((n) => n.t === 'roll' && n.who === h); this.trod = h.running && Math.hypot(h.vx, h.vz) > 1 ? this.trod + STEP : 0;
+    if (rolls || this.trod > 0.33) { this.trod = 0; const plate = f.plate?.(h) ?? null; if (plate !== null) f.rung = { x: h.x, y: h.y, z: h.z, plate, now: f.now, loud: rolls ? 2 : 1 }; }
+    this.heard = this.news.length;
   }
 }
 export { angle, bearing };

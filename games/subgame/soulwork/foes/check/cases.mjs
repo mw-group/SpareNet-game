@@ -170,4 +170,24 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   const d = make([{ sort: 'gatherer', x: 0, z: 9 }]); d.ring.hero.z = 4; d.run(1, well); d.ring.foes[0].hp = 80; let ends = 0; d.run(16, well); d.run(0.1, (r) => { well(r); }); const mv = d.seen.at(-1).move; say('gatherer: at the end he ties his knots', mv === 'ties', d.seen.map((q) => q.move).join(' '));
   const e = make([{ sort: 'gatherer', x: 0, z: 9 }]); e.ring.hero.z = 4; e.run(1, well); e.ring.foes[0].hp = 900; e.run(12, well); say('gatherer: late there is one rope left', e.seen.some((q) => q.move === 'gather') && e.seen.some((q) => q.move === 'tether'), e.seen.map((q) => q.move).join(' '));
 }
+// The hauling chain. The one who listens: nothing while he walks; a run on its iron, and it strikes there and not at him; felt stops it.
+{
+  const go = (wish, felt = () => false, each = () => {}) => { const q = make([{ sort: 'listener', x: 0, z: 14 }]); q.ring.felt = felt; q.ring.hero.z = 2; q.run(9, (r) => { well(r); each(r); }, wish); return q; }, told = (q, t) => q.ring.news.filter((n) => n.t === t).length;
+  const a = go(() => ({ ...NO, x: 0.4 })), b = go((r) => ({ ...NO, x: r.now < 0.6 ? 1 : 0, run: r.now < 0.6 })), c = go((r) => ({ ...NO, x: r.now < 0.6 ? 1 : 0.45, run: r.now < 0.6 })), d = go((r) => ({ ...NO, x: r.now < 0.6 ? 1 : 0, run: r.now < 0.6 }), (x, z) => z > 5 && z < 7), e = go(() => NO, undefined, (r) => { r.hero.z = 13; });
+  say('listener: does not hear one who walks', !a.seen.length, a.seen.map((q) => q.move).join(' ')); say('listener: strikes at one who ran and stands there', b.seen.length === 1 && told(b, 'hit') === 1, `${b.seen.map((q) => q.at.toFixed(1)).join(' ')}, hit ${told(b, 'hit')}`);
+  say('listener: he walks on and it passes him', c.seen.length === 1 && !told(c, 'hit'), `${c.seen.length}, hit ${told(c, 'hit')}`); say('listener: felt in between stops it', d.seen.length === 1 && !told(d, 'hit'), `${d.seen.length}, hit ${told(d, 'hit')}`); say('listener: does nothing to one who stands before it', !e.seen.length);
+}
+// Hand over hand: heavy, he pulls it down; struck through, it falls apart; three each time, and they lie there first.
+{
+  const go = (load, each = () => {}) => { const q = make([{ sort: 'linked', x: 0, z: 4 }]); q.run(14, (r) => { well(r); r.hero.load = load; if (r.hero.stance === 'idle' && r.foes.length < 2) { r.hero.x = 0; r.hero.z = 2.6; } each(r); }); return q; };
+  const a = go(3), b = go(0, (r) => { if (r.now > 3) r.foes[0].hp = Math.min(r.foes[0].hp, 90); }), first = (q) => q.seen.find((n) => n.move === 'clutch')?.at ?? 99, end = (q, n) => q.seen.find((m) => m.move === n)?.at ?? -99;
+  say('linked: a heavy one pulls it down', a.seen.some((q) => q.move === 'pulled') && a.ring.foes.length === 4 && a.ring.foes[0].stance === 'dead' && first(a) - end(a, 'pulled') > 3.2, `${a.seen.map((q) => q.move + q.at.toFixed(1)).join(' ')}`);
+  say('linked: struck through it falls apart', b.seen.some((q) => q.move === 'torn') && b.ring.foes.length === 4 && b.ring.foes[0].stance === 'dead', b.seen.map((q) => q.move + q.at.toFixed(1)).join(' '));
+}
+// The scraper: rust, and it strikes where he was; the bag, struck from behind, runs out for good.
+{
+  const a = make([{ sort: 'scraper', x: 0, z: 5 }]); a.run(40, well); const n = a.seen.filter((q) => q.move === 'puff').length; say('scraper: throws up rust', n >= 2 && n < 6, a.seen.map((q) => q.move).join(' '));
+  const b = make([{ sort: 'scraper', x: 0, z: 6 }]); b.ring.hero.z = 0; let off = 0; b.run(8, (r) => { well(r); const f = r.foes[0]; if (r.now > 1) { r.clouds = [{ id: 1, x: 0, y: 0, z: f.z - 2, r: 2.5, secs: 3, left: 3 }]; if (r.now > 1.2) { r.hero.x = 6; r.hero.z = f.z - 4; } } if (r.now > 1.6 && r.now < 1.7) off = Math.abs(((bearing(f, r.hero) - f.face + 540) % 360) - 180); }); say('scraper: does not see him through the rust', off > 25, `${off.toFixed(0)} degrees past him`);
+  const c = make([{ sort: 'scraper', x: 0, z: 5 }]); let hit = false; c.run(40, (r) => { well(r); const f = r.foes[0]; if (r.now > 3 && !hit && f.stance === 'idle') { f.face = bearing(f, r.hero) + 180; f.hp -= 32; hit = true; } }); const i = c.seen.findIndex((q) => q.move === 'burst'); say('scraper: the bag runs out, and there is no more rust', i >= 0 && !c.seen.slice(i).some((q) => q.move === 'puff') && c.seen.length > i + 4, c.seen.map((q) => q.move).join(' '));
+}
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

@@ -676,5 +676,66 @@ const gatherer: Sort = {
   links: [{ after: 'noose', at: 3.0, when: 'near', do: 'press', chance: 1 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer, inverted, sweeper, knotter, gatherer };
+// ───────── The Hauling Chain ─────────
+
+/** 贴着听的. Listens all night whether the joint creaks. Its answer: walk, or keep to the felt; standing before it, there is nothing it can do. */
+const listener: Sort = {
+  id: 'listener', hp: 95, radius: 0.55, poise: 40, tall: 1.7, firm: 0, mass: 0, taken: 1, weight: 3, sight: 0, view: 0, hears: 0, turn: 60,
+  rings: { do: 'knock', quiet: 6 },
+  phases: [phase(1, 0, [0, 30], [0.5, 0.9])],
+  moves: table([
+    // The hand goes up and stops; a line of rust leaps up towards the place it has heard; then it runs along there, as fast as one can see. Under its hands it does not begin.
+    move('knock', 1.4, 2.3, 3.1, 26, 0, 34, { shape: 'thrust', wide: 0.5, inner: 1.6, iron: true, turn: 200, lock: 0.6, guard: 26, shove: 1.2, soft: 1.5, taken: 1.1 }),
+  ]),
+  choices: [], links: [],
+};
+
+/** 一个拉一个的. Four who hold on to each other, hand in hand, from a beam far up. Its answer: light, let it take you up; heavy, let it take hold, and down it comes. */
+const linked: Sort = {
+  id: 'linked', hp: 180, radius: 0.45, poise: 60, tall: 2.6, firm: 1, mass: 0, taken: 1, weight: 6, sight: 6, view: 180, hears: 5, turn: 70, wary: true,
+  joined: { hands: 'reach', torn: 'torn', pulled: 'pulled', below: 100, into: 'linked-one', count: 3, lie: { cut: 1.3, pulled: 2.8 } },
+  phases: [phase(1, 0, [0, 30], [1.0, 1.9])],
+  moves: table([
+    // Both hands open, and sink, and wait a little. Can you reach?
+    move('reach', 1.1, 1.35, 2.9, 1.5, 45, 4, { grab: true, hold: 0.7, hoists: true, turn: 70, lock: 0.85, soft: 1.4, taken: 1.15 }),
+    move('clap', 0.85, 1.0, 2.1, 1.8, 55, 28, { parry: true, turn: 90, lock: 0.6, soft: 1.05, taken: 1.1 }),
+    // What holds lets go: struck through, or too heavy.
+    move('torn', 0.7, 0.7, 1.4, 0, 0, 0, { turn: 0, lock: 0 }),
+    move('pulled', 0.9, 0.9, 1.6, 0, 0, 0, { turn: 0, lock: 0 }),
+  ]),
+  choices: [{ do: 'reach', gap: [0, 1.3], side: [0, 40], weight: 3, cool: 3.2 }, { do: 'clap', gap: [0, 1.5], side: [0, 60], weight: 1.6, cool: 2.4 }],
+  links: [],
+};
+/** One of them by itself, on the ground. It only wants a hand to hold. */
+const linkedOne: Sort = {
+  id: 'linked-one', hp: 40, radius: 0.4, poise: 20, tall: 0.7, firm: 0, mass: 1, taken: 1, weight: 0, sight: 14, view: 180, hears: 6, turn: 150,
+  phases: [phase(1, 1.3, [0.2, 1.0], [0.9, 1.9])],
+  moves: table([move('clutch', 0.8, 0.95, 1.9, 1.35, 45, 16, { parry: true, step: 0.7, from: 0.55, to: 0.85, turn: 150, lock: 0.58, soft: 1.0, taken: 1.15 })]),
+  choices: [{ do: 'clutch', gap: [0, 1.4], side: [0, 35], weight: 1, cool: 1.8 }],
+  links: [],
+};
+
+/** 刮锈的. Afraid that the chain rusts through, and so it scrapes it thin. Its answer: out of the red cloud and wait at its edge, or round it, to the bag. */
+const scraper: Sort = {
+  id: 'scraper', hp: 115, radius: 0.45, poise: 55, tall: 1.55, firm: 1, mass: 0.8, taken: 1, weight: 4, sight: 12, view: 75, hears: 3.5, turn: 260,
+  rusts: { do: 'puff', burst: 'burst', r: 2.2, secs: 3, holds: 30 },
+  phases: [phase(1, 3.3, [0.3, 1.3], [0.7, 1.5]), phase(0, 3.5, [0.3, 1.3], [0.7, 1.4])],
+  moves: table([
+    // One blade across, the other after it; then it scrapes over the ground and is slow for once.
+    move('scrape', 0.55, 0.68, 1.35, 1.6, 65, 18, { parry: true, step: 0.8, from: 0.3, to: 0.58, turn: 260, lock: 0.36, soft: 0.75 }),
+    move('scrape2', 0.5, 0.63, 1.65, 1.7, 65, 30, { parry: true, force: 2, step: 0.6, from: 0.28, to: 0.52, turn: 200, lock: 0.3, soft: 0.7, taken: 1.15 }),
+    // Both together from above, pushed on along the ground.
+    move('plane', 0.95, 1.2, 2.2, 1.7, 30, 30, { parry: true, step: 2.6, from: 0.75, to: 1.15, turn: 200, lock: 0.72, soft: 1.25, taken: 1.2 }),
+    // A hand into the bag, a step back, and nobody sees anybody.
+    move('puff', 0.5, 0.5, 1.1, 0, 0, 0, { turn: 200, lock: 0.4, step: -1.4, from: 0.5, to: 0.85 }),
+    move('burst', 0.1, 0.1, 2.2, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.3 }),
+  ]),
+  choices: [
+    { do: 'scrape', gap: [0, 1.9], weight: 3, cool: 1.0, thirst: 2 }, { do: 'plane', gap: [1.2, 3.6], weight: 2, cool: 4, thirst: 3 },
+    { do: 'puff', gap: [0, 2], side: [0, 60], weight: 1.6, cool: 8, phase: 0 },
+  ],
+  links: [{ after: 'scrape', at: 0.72, when: 'any', do: 'scrape2', chance: 0.7 }],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer, inverted, sweeper, knotter, gatherer, listener, linked, 'linked-one': linkedOne, scraper };
 export default foes;

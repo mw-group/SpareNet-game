@@ -15,6 +15,8 @@ export interface Move extends Blow {
   heedless?: readonly [from: number, to: number];
   /** How far it shoves him depends on what he carries: the heavier, the less. */
   heft?: boolean;
+  /** Whom it grabs goes up with it, to the storey above, if he is light enough, and is set down on his feet. */
+  hoists?: boolean;
   /** Calls to the storey above at `hit`. */
   calls?: boolean;
   /** Between these moments its shell stands open: `plate` does not count. */
@@ -160,6 +162,13 @@ export interface Sort extends Kind {
    *  each time shorter by `less` seconds, and after `most` times only `glance`. In its last phase it does `tether` as soon as he is free. Its life down to `last` it turns away
    *  and does `ties`; at the `hit` of that it is over, whether anybody has struck it or not. */
   reels?: { noose: string; tether: string; snapped: string; grasp: string; glance: string; less: number; most: number; ties: string; last: number };
+  /** It stands where it is and hears nothing but iron: where he was loud on its own sheet, or something fell on it, there it sends `do`. After `quiet` seconds it has forgotten him. */
+  rings?: { do: string; quiet: number };
+  /** Several who hold on to each other. Its life down to `below`, or a heavy one in its hands, and it does `torn`: at the `hit` of that it is gone, and `count` of the sort `into` lie
+   *  there, a little apart, for so many seconds: `cut` when it was struck through, `pulled` when he pulled it down. */
+  joined?: { hands: string; torn: string; pulled: string; below: number; into: string; count: number; lie: { cut: number; pulled: number } };
+  /** Throws up rust that hides both: `do`. On its back is the bag it comes out of: `holds` life of its own, struck from behind; then all of it runs out at once, `burst`, and it has none left (its second phase). */
+  rusts?: { do: string; burst: string; r: number; secs: number; holds: number };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

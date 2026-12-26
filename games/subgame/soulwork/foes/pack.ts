@@ -73,6 +73,8 @@ interface Mind {
   mate: number; cue: string; jam: boolean; lost: { x: number; z: number; hp: number } | null;
   /** It lies apart and will come together in another shape; when it picked something up last. */
   apart: boolean; tidied: number;
+  /** Where it saw him last, before the rust; what is left of its bag. */
+  seen: { x: number; z: number } | null; bag: number;
   /** So much heavier than it came, what it held a step ago, heaps it has fetched, floors that are gone; the one blow it turned aside; this move has let go of its lump. */
   /** 0 he has not been weighed yet, 1 he had something, 2 he had nothing and may pass; the heap it has weighed. */
   weighed: number; heap?: string;
@@ -105,6 +107,7 @@ export class Pack {
   phase(id: number): number { return this.minds.get(id)?.phase ?? 0; }
   /** Pieces it has lost: lumps, broken legs, those who stood in the ring. */
   shed(id: number): number { const m = this.minds.get(id); return m ? m.shed + m.broken : 0; }
+  private born: { sort: string; count: number; x: number; y: number; z: number; face: number; lie: number }[] = [];
   private fell: { at: { x: number; y: number; z: number }; who: Body | null }[] = [];
   /** Something was thrown and came down here; `who`: the one it struck. That one wakes, the others near by go and look. Bosses do not care. */
   hear(at: { x: number; y: number; z: number }, who: Body | null = null): void { this.fell.push({ at, who }); }
@@ -122,11 +125,17 @@ export class Pack {
     if (looks) for (const f of up) (this.minds.get(f.id) as Mind).looks = true;
     for (const f of foes) orders.set(f.id, this.one(dt, f, hero, up, field));
     for (const f of alive) this.calls(f, alive, field);
+    // Those that came out of one that fell apart: they lie there for a while first.
+    for (const n of this.born.splice(0)) if (field) for (let i = 0; i < n.count; i++) {
+      const a = (n.face + 360 / n.count * (i + 0.5)) / DEG, x = n.x + Math.sin(a) * 1.1, z = n.z + Math.cos(a) * 1.1, y = field.ground.floorAt(x, z, n.y + 0.5), near = y !== null && Math.abs(y - n.y) < 0.6;
+      const b = field.call(n.sort, near ? { x, y: n.y, z } : { x: n.x, y: n.y, z: n.z }, a * DEG), m = this.mind(b); m.awake = true; m.forms = this.now + n.lie + i * 0.35; m.wait = 0.5 + i * 0.6;
+      this.minds.set(b.id, m); orders.set(b.id, { vx: 0, vz: 0, face: b.face, turn: 0, lift: 0 });
+    }
     return orders;
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0, up: -1, roofed: { x: f.x, z: f.z }, greeted: false, cords: 0, grasps: 0, mourns: 0, pulls: false, ends: false };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, seen: null, bag: 1, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0, up: -1, roofed: { x: f.x, z: f.z }, greeted: false, cords: 0, grasps: 0, mourns: 0, pulls: false, ends: false };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -150,15 +159,30 @@ export class Pack {
     else if (m.awake && (!m.heard || m.heard.ago > SILENCE || hero.stance === 'dead')) { m.awake = false; m.heard = null; field?.tell({ t: 'lost', who: f }); }
   }
 
+  /** Only what rings on its own sheet of iron: the last noise counts. */
+  private harks(dt: number, f: Body, hero: HeroBody, thuds: { at: { x: number; y: number; z: number } }[], field?: Field): void {
+    const m = this.minds.get(f.id) as Mind, q = this.sorts[f.sort].rings as NonNullable<Sort['rings']>, mine = field?.plate?.(f) ?? null; if (m.heard) m.heard.ago += dt; if (!field || mine === null) return;
+    const r = field.rung; let at: { x: number; z: number } | null = r && r.plate === mine && field.now - r.now < this.dt * 1.5 && hero.stance !== 'dead' ? r : null;
+    for (const n of thuds) if (field.plate?.(n.at) === mine) at = n.at;
+    if (at) { m.heard = { x: at.x, z: at.z, ago: 0 }; if (!m.awake) { m.awake = true; m.wait = 0.15; field.tell({ t: 'notice', who: f }); } }
+    else if (m.awake && (!m.heard || m.heard.ago > q.quiet || hero.stance === 'dead')) { m.awake = false; m.heard = null; field.tell({ t: 'lost', who: f }); }
+  }
+  /** Whether rust hangs between the two. */
+  private hidden(a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }, field?: Field): boolean {
+    const dx = b.x - a.x, dz = b.z - a.z, n = dx * dx + dz * dz || 1;
+    return !!field?.dusts?.some((d) => { if (Math.abs(d.y - a.y) > 2) return false; const k = Math.max(0, Math.min(1, ((d.x - a.x) * dx + (d.z - a.z) * dz) / n)); return Math.hypot(a.x + dx * k - d.x, a.z + dz * k - d.z) < d.r * 0.85; });
+  }
+
   private senses(dt: number, hero: HeroBody, alive: Body[], field?: Field): void {
     // Whoever creeps up slowly gets close enough to strike from behind; walking, running and rolling carry further.
     // Behind a raised shield one walks slowly too, so a keyboard can do it as well.
     const noise = hero.busy === 'roll' || hero.busy === 'swing' ? 2 : hero.running ? 1.6 : Math.hypot(hero.vx, hero.vz) > 2.5 ? 1 : 0.4;
     const down = this.high !== null && hero.way !== 'fall' ? this.high - hero.y : 0; this.high = hero.way === 'fall' ? Math.max(this.high ?? hero.y, hero.y) : null;
     const thuds = this.fell.splice(0);
+    for (const f of alive) if (this.sorts[f.sort].rings) this.harks(dt, f, hero, thuds, field);
     for (const f of alive) if (this.sorts[f.sort].blind) this.listens(dt, f, hero, noise * (field?.loud ?? 1), down, thuds, field);
     for (const n of thuds) for (const f of alive) {
-      if (this.sorts[f.sort].blind) continue;
+      if (this.sorts[f.sort].blind || this.sorts[f.sort].rings) continue;
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(n.at.x - f.x, n.at.z - f.z);
       if (s.hangs && n.who === f) m.cut = true;
       if (m.awake && s.tidies && d < s.tidies.far && Math.abs(n.at.y - f.y) < 1.5 && this.now > m.tidied + s.tidies.cool) { m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 }; continue; }
@@ -167,7 +191,7 @@ export class Pack {
       else if (d < DROP && Math.abs(n.at.y - f.y) < 3) m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 };
     }
     for (const f of alive) {
-      if (this.sorts[f.sort].blind) continue;
+      if (this.sorts[f.sort].blind || this.sorts[f.sort].rings) continue;
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(hero.x - f.x, hero.z - f.z);
       if (m.awake) {
         if (!s.tidies) m.lure = null;
@@ -189,8 +213,10 @@ export class Pack {
 
   private one(dt: number, f: Body, him: HeroBody, up: Body[], field?: Field): Order {
     // A blind one has to do with the noise, not with him.
-    const ear = (this.minds.get(f.id) as Mind).heard, hero = ear ? { ...him, x: ear.x, z: ear.z, y: f.y } : him;
-    const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort];
+    const ear = (this.minds.get(f.id) as Mind).heard, m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort];
+    // In the rust it goes by where it saw him last. Who touches it is found all the same.
+    const blur = !ear && !s.boss && this.hidden(f, him, field) && Math.hypot(him.x - f.x, him.z - f.z) > f.r + 0.7 && f.stance !== 'hurt'; if (!blur) m.seen = { x: him.x, z: him.z };
+    const at = ear ?? (blur ? m.seen : null), hero = at ? { ...him, x: at.x, z: at.z, y: f.y } : him;
     const share = f.hp / s.hp, p = s.phases[m.phase];
     const o: Order = { vx: 0, vz: 0, face: f.face, turn: 0, lift: p.lift };
     if (f.hp < m.hp) { m.struck++; if (s.fells && f.stance !== 'act' && f.stance !== 'open' && this.now > m.tipped + s.fells.cool && Math.abs(angle(bearing(f, him) - f.face)) > (s.plate?.front ?? 90)) m.tips = true; }
@@ -204,6 +230,7 @@ export class Pack {
     if (s.paves) { const lies = m.phase === 0 && f.move !== s.paves.heave; o.shell = lies ? { taken: 0.05, plate: f.move === s.paves.pinned ? null : { back: 180, front: 180, taken: 0.05 } } : {}; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r; }
     if (s.weighs) { const n = Math.round((f.holds ?? 0) / 5); m.grade = n; if (n) o.pace = f.pace > 0 ? 1 - s.weighs.slower * Math.min(3, n) : 1; if (m.struck && m.weighed === 2) m.weighed = 1; if (m.struck && !m.weighed) m.weighed = 1; }
     if (s.bears) this.bears(f, m, s, s.bears, hero, o, field);
+    if (s.rusts) this.rusts(f, m, s, s.rusts, him, o);
     if (s.ceils) this.ceils(f, m, s, s.ceils, o, field);
     if (s.broom && f.stance === 'act' && f.move === s.broom.do && field?.heap) { const mv = s.moves[f.move], a = f.face / DEG; if (f.t > (mv.from ?? 0) && f.t < (mv.to ?? 0) && Math.hypot(field.heap.x - f.x, field.heap.z - f.z) < f.r + 1.6) o.sweeps = { x: f.x + Math.sin(a) * (f.r + 0.9), z: f.z + Math.cos(a) * (f.r + 0.9) }; }
     if (s.under) o.shell = { hidden: f.stance === 'idle' || (f.stance === 'act' && f.t < s.moves[f.move].hit && f.move === s.under.do) };
@@ -217,9 +244,12 @@ export class Pack {
     // In the short halt of a blow that landed the fight listens to nobody.
     if (f.stop > 0) return o;
     if (f.stance !== 'act') m.linked = '';
-    if (ear && f.stance === 'act') o.aim = bearing(f, hero);
+    if (at && f.stance === 'act') o.aim = bearing(f, hero);
+    // One hears it as far as a pace or two: who stopped there stands there still.
+    if (s.rings && ear && f.stance === 'act' && Math.hypot(him.x - ear.x, him.z - ear.z) < 2.6) o.aim = bearing(f, him);
     if (s.pair && m.jam && this.jammed(f, m, s, s.pair, up, o)) return o;
     if (m.lost && f.stance === 'act' && f.hp >= m.lost.hp) o.aim = bearing(f, m.lost);
+    if (s.joined && this.joined(f, m, s, s.joined, him, o)) return o;
     if (s.reels && this.reels(f, m, s, s.reels, share, o, field)) return o;
     if (o.begin) return o;
     if (f.stance === 'act') { this.follow(f, m, s, p.pace, share, hero, o, up); return o; }
@@ -250,6 +280,10 @@ export class Pack {
       return o;
     }
 
+    if (s.rings) {
+      m.wait -= dt; o.turn = 0; if (m.wait <= 0 && ear && ear.ago < 1.2) { o.face = bearing(f, ear); this.begin(o, f, m, s, s.rings.do, 1); }
+      return o;
+    }
     if (s.greets && !m.greeted) { m.greeted = true; o.face = bearing(f, hero); this.begin(o, f, m, s, s.greets, 1); return o; }
     o.face = bearing(f, hero); o.turn = s.turn;
     for (const [k, v] of m.cool) m.cool.set(k, v - dt);
@@ -412,6 +446,23 @@ export class Pack {
     }
     if (cut && f.stance === 'act' && f.move === q.noose) { this.begin(o, f, m, s, q.snapped, 1); return true; }
     if (f.stance === 'idle' && m.awake && m.phase === s.phases.length - 1 && !r && m.wait <= this.dt * 3 && (m.cool.get(q.tether) ?? 0) <= 0) { m.cool.set(q.tether, 4); this.begin(o, f, m, s, q.tether, 1); return true; }
+    return false;
+  }
+  /** A handful of rust at the `hit`; and the bag on its back, as long as there is something in it. */
+  private rusts(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['rusts']>, him: HeroBody, o: Order): void {
+    if (f.hp < m.hp && m.bag > 0 && f.stance !== 'dead' && Math.abs(angle(bearing(f, him) - f.face)) > 100) {
+      m.bag -= (m.hp - f.hp) / q.holds; if (m.bag <= 0) { m.tips = false; m.phase = 1; m.shed = 1; m.cool.clear(); m.cue = q.burst; o.dust = { x: f.x, z: f.z, r: q.r, secs: q.secs }; }
+    }
+    if (m.cue && f.stop <= 0 && (f.stance === 'idle' || (f.stance === 'act' && f.t >= s.moves[f.move].hit))) { m.cue = ''; this.begin(o, f, m, s, q.burst, 1); return; }
+    if (f.stance !== 'act' || f.move !== q.do) { m.let = false; return; }
+    if (!m.let && f.t >= s.moves[q.do].hit) { m.let = true; const a = f.face / DEG; o.dust = { x: f.x + Math.sin(a) * 0.9, z: f.z + Math.cos(a) * 0.9, r: q.r, secs: q.secs }; }
+  }
+  /** As long as they hold. True: they do not any more. */
+  private joined(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['joined']>, him: HeroBody, o: Order): boolean {
+    const apart = f.stance === 'act' && (f.move === q.torn || f.move === q.pulled);
+    if (apart) { if (!m.let && f.t >= s.moves[f.move].hit) { m.let = true; this.born.push({ sort: q.into, count: q.count, x: f.x, y: f.y, z: f.z, face: f.face, lie: f.move === q.pulled ? q.lie.pulled : q.lie.cut }); o.ends = true; } return true; }
+    if (f.stance === 'act' && f.move === q.hands && f.landed === 'hit' && laden(him) >= 2 && f.t >= s.moves[q.hands].miss) { this.begin(o, f, m, s, q.pulled, 1); return true; }
+    if (f.hp <= q.below && (f.stance === 'idle' || (f.stance === 'act' && f.landed !== 'hit' && f.t >= s.moves[f.move].hit))) { this.begin(o, f, m, s, q.torn, 1); return true; }
     return false;
   }
   /** Below the surface, straight at him, as far as the lead goes. */

@@ -20,6 +20,7 @@ const SETS = {
   ladler: ['ladler'], miscast: ['miscast'], trimmer: ['trimmer'], 'trimmers3': ['trimmer', 'trimmer', 'trimmer'], foundry: ['ladler', 'miscast', 'trimmer'], lastroom: ['striker', 'striker', 'striker', 'striker', 'ladler'],
   weigher: ['weigher'], weighers: ['weigher', 'weigher'], hungout: ['hungout'], underfloor: ['underfloor'], street: ['weigher', 'hungout', 'underfloor'], allbearer: ['allbearer'], paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
   inverted: ['inverted'], sweeper: ['sweeper'], knotter: ['knotter'], 'knot+sweep': ['knotter', 'sweeper'], highpan: ['knotter', 'sweeper', 'inverted'], gatherer: ['gatherer'],
+  linked: ['linked'], 'linked-one': ['linked-one', 'linked-one', 'linked-one'], scraper: ['scraper'], scrapers: ['scraper', 'scraper'], 'listen+scrape': ['listener', 'scraper'],
   strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
