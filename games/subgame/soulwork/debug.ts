@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-// The panel for trying things out, on the key 0. Only in the copy that is played on this computer: a build for the public leaves this file out altogether.
+// The panel for trying things out, on the key 0; what the picture costs, on the key 9, and 8 copies it. Only in the copy that is played on this computer: a build for the public leaves this file out altogether.
 // It is drawn by the browser, not by the game, so it costs the game neither letters nor pictures. Chinese only.
 // From the moment it is opened the game keeps another save, a copy of the real one, until 回到原来的存档 is pressed.
 //
@@ -37,10 +37,10 @@ function begin(ctx: Ctx, deeds: Deeds): void {
   if (on) return; const was = ctx.save.get<Deeds | null>('debug-deeds', null), known = ctx.save.get<string[]>('learned', []); if (was) ctx.save.set(BEFORE, was);
   on = true; ctx.save.set(ON, true); ctx.save.set('deeds', deeds); ctx.save.set('learned', known); sign();
 }
-let mark: HTMLElement | null = null;
+let mark: HTMLElement | null = null, show = false;
 function sign(): void {
-  if (!on) { mark?.remove(); mark = null; return; }
-  if (!mark) { mark = el('div', '调试中', 'position:fixed;right:10px;bottom:8px;z-index:99998;font:14px sans-serif;color:#eee;background:#0009;padding:3px 8px;border-radius:4px;pointer-events:none;white-space:pre'); }
+  if (!on && !show) { mark?.remove(); mark = null; return; }
+  if (!mark) { mark = el('div', on ? '调试中' : '', 'position:fixed;right:10px;bottom:8px;z-index:99998;font:14px sans-serif;color:#eee;background:#0009;padding:3px 8px;border-radius:4px;pointer-events:none;white-space:pre;text-align:left'); }
   if (!mark.isConnected || mark.parentElement !== home()) home().append(mark);
 }
 
@@ -48,7 +48,6 @@ function sign(): void {
 const CHEATS = { safe: '无敌', kill: '一击必杀', breath: '体力不减', flask: '血瓶不减', calm: '怪不动手' };
 type Cheat = keyof typeof CHEATS;
 const cheat: Record<Cheat, boolean> = { safe: false, kill: false, breath: false, flask: false, calm: false };
-let show = false;
 /** The rules stay as they are; what goes into a step and comes out of it is changed. */
 function cheats(w: World): void {
   const p = w.parts as { think(f: Field, dt: number): Map<number, Order>; land(f: Field, dt: number): void }, own = w as unknown as Land, think = p.think, land = p.land, step = w.step.bind(w);
@@ -78,17 +77,61 @@ function meter(): void {
   if (many) { const c = many.drawElementsInstancedANGLE.bind(many), d = many.drawArraysInstancedANGLE.bind(many); many.drawElementsInstancedANGLE = (m, k, t, o, i) => { count(m, k, i); c(m, k, t, o, i); }; many.drawArraysInstancedANGLE = (m, f, k, i) => { count(m, k, i); d(m, f, k, i); }; }
   timer = g.getExtension('EXT_disjoint_timer_query') as Timer | null;
 }
+/** How much the pictures take on the card, counted from the first one as they are handed over and let go. */
+const held = new Map<object, number>(); let bytes = 0;
+function weigh(): void {
+  const P = globalThis.WebGLRenderingContext?.prototype as unknown as Record<string, (...a: unknown[]) => unknown> | undefined; if (!P) return;
+  const over = (name: string, then: (g: WebGLRenderingContext, a: unknown[]) => void): void => { const was = P[name]; if (was) P[name] = function (this: WebGLRenderingContext, ...a: unknown[]) { const r = was.apply(this, a); try { then(this, a); } catch { /* Only counted, never in the way. */ } return r; }; };
+  const bound = (g: WebGLRenderingContext, to: unknown): object | null => (to === g.TEXTURE_2D ? g.getParameter(g.TEXTURE_BINDING_2D) : null) as object | null, note = (t: object | null, n: number): void => { if (t) { bytes += n - (held.get(t) ?? 0); held.set(t, n); } };
+  const deep = (g: WebGLRenderingContext, format: unknown): number => (format === g.LUMINANCE || format === g.ALPHA ? 1 : format === g.LUMINANCE_ALPHA ? 2 : 4);
+  over('texImage2D', (g, a) => { if (a[1]) return; const p = a[5] as { width?: number; height?: number } | undefined, [w, h, f] = a.length > 6 ? [Number(a[3]), Number(a[4]), a[6]] : [p?.width ?? 0, p?.height ?? 0, a[3]]; note(bound(g, a[0]), w * h * deep(g, f)); });
+  over('compressedTexImage2D', (g, a) => { if (!a[1]) note(bound(g, a[0]), (a[6] as ArrayBufferView | undefined)?.byteLength ?? 0); });
+  // The smaller versions of a picture are a third of it.
+  over('generateMipmap', (g, a) => { const t = bound(g, a[0]), n = t && held.get(t); if (t && n && !small.has(t)) { small.add(t); note(t, (n * 4) / 3); } });
+  over('deleteTexture', (_, [t]) => { const n = held.get(t as object); if (n === undefined) return; bytes -= n; held.delete(t as object); });
+}
+const small = new WeakSet<object>();
+weigh();
+
+/** The pictures of the last ten seconds and how long each was waited for; and the last few that took very long, with the place where he was. */
+const OFTEN = 500, SPAN = 10000, LONG = 100, KEPT = 8;
+let last = 0, waits: [at: number, ms: number][] = [], halts: string[] = [], where = '', view = '', told = 0;
+document.addEventListener('visibilitychange', () => { last = 0; });
+const clock = (): string => new Date().toLocaleTimeString('ja-JP', { hour12: false });
+const worst = (): number => waits.reduce((n, q) => Math.max(n, q[1]), 0);
 /** Once in every picture, before it is drawn. */
-function measure(h: Body, here: string): void {
-  if (!mark) return; if (!show) { if (mark.textContent !== '调试中') mark.textContent = '调试中'; return; }
-  meter(); const now = performance.now(); frames++; if (now - since > 500) {
-    fps = Math.round((frames * 1000) / (now - since)); frames = 0; since = now;
-    mark.textContent = `调试中　${fps} 帧　显卡 ${gpu < 0 ? '量不到' : gpu.toFixed(1) + ' 毫秒'}　${Math.round(faces)} 面　${draws} 次绘制\n${here}　x ${h.x.toFixed(1)}　y ${h.y.toFixed(1)}　z ${h.z.toFixed(1)}　朝向 ${Math.round(((h.face % 360) + 360) % 360)}`;
+function measure(h: Body, here: string, eye: { yaw: number; pitch: number }): void {
+  if (!mark) return; if (!show) { if (mark.textContent !== '调试中') mark.textContent = '调试中'; last = 0; waits = []; return; }
+  const round = (a: number): number => Math.round(((a % 360) + 360) % 360);
+  meter(); const now = performance.now(), took = last ? now - last : 0; last = now; frames++; where = `${here}　x ${h.x.toFixed(1)}　y ${h.y.toFixed(1)}　z ${h.z.toFixed(1)}　朝向 ${round(h.face)}`; view = `镜头 ${round(eye.yaw)}，俯仰 ${Math.round(eye.pitch)}`;
+  if (took) { waits.push([now, took]); while (waits.length && now - waits[0]![0] > SPAN) waits.shift(); if (took >= LONG) { halts.push(`${clock()}　${Math.round(took)} 毫秒　${where}`); if (halts.length > KEPT) halts.shift(); } }
+  if (now - since > OFTEN) {
+    if (since) { fps = Math.round((frames * 1000) / (now - since)); count = [Math.round(faces), draws]; } frames = 0; since = now;
+    mark.textContent = `${on ? '调试中　' : ''}${numbers()}\n${where}\n${now < told ? '已复制，贴给我们就行' : '按 8 复制　按 9 关掉'}`;
   }
   faces = draws = 0; if (!gl || !timer) return; const g = gl, t = timer;
   while (asked.length && t.getQueryObjectEXT(asked[0]!, t.QUERY_RESULT_AVAILABLE_EXT)) { const q = asked.shift()!; if (!g.getParameter(t.GPU_DISJOINT_EXT)) { const ms = Number(t.getQueryObjectEXT(q, t.QUERY_RESULT_EXT)) / 1e6; gpu = gpu < 0 ? ms : gpu * 0.9 + ms * 0.1; } t.deleteQueryEXT(q); }
   // Asked now, answered some pictures later. The drawing is done before anything else that waits gets its turn.
   if (asked.length > 4) return; const q = t.createQueryEXT(); if (!q) return; asked.push(q); t.beginQueryEXT(t.TIME_ELAPSED_EXT, q); void Promise.resolve().then(() => t.endQueryEXT(t.TIME_ELAPSED_EXT));
+}
+
+let count = [0, 0];
+const numbers = (): string => `每秒 ${fps} 帧　十秒里最慢 ${Math.round(worst())} 毫秒　显卡 ${gpu < 0 ? '量不到' : gpu.toFixed(1) + ' 毫秒'}\n${count[0]} 面　${count[1]} 次绘制　图占显存 ${(bytes / 1e6).toFixed(0)} MB`;
+let built = '';
+function turn(): void {
+  // Not every copy has this file.
+  if (!built) void fetch('build.json').then((r) => r.json()).then((q: { built?: string }) => { built = q.built ?? ''; }, () => undefined);
+  show = !show; frames = since = last = 0; waits = []; halts = []; sign();
+}
+/** Everything one has to know to stand in the same place, as text to be pasted. */
+async function copy(): Promise<boolean> { // Nothing is waited for before the copying: a browser allows it only right after a key or a click.
+  const info = gl?.getExtension('WEBGL_debug_renderer_info'), card = info ? String(gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '', c = document.querySelector('canvas');
+  const text = ['比死者更轻　画面数字　' + new Date().toLocaleString('ja-JP', { hour12: false }), where + '　' + view, numbers(), ...(halts.length ? ['顿过的几下：', ...halts] : ['没有超过 0.1 秒的停顿']), `画面 ${c?.width ?? 0}×${c?.height ?? 0}　${card}`, built && '打包时间 ' + built].filter(Boolean).join('\n');
+  let done = false; try { await navigator.clipboard.writeText(text); done = true; } catch {
+    // Where the browser does not allow it, the old way.
+    const t = el('textarea', '', 'position:fixed;opacity:0') as HTMLTextAreaElement; t.value = text; home().append(t); t.select(); done = document.execCommand('copy'); t.remove(); document.querySelector('canvas')?.focus();
+  }
+  if (done) told = performance.now() + 2500; return done;
 }
 
 // ───────── The panel ─────────
@@ -103,9 +146,12 @@ class Debug implements Probe {
   constructor(hold: Hold) {
     this.play = hold.play; this.p = hold.play as unknown as Inner; this.w = hold.world; cheats(this.w); sign(); window.addEventListener('keydown', this.key, true);
   }
-  tick(): void { measure(this.w.hero, this.place('area-' + this.w.here)); }
+  tick(): void { measure(this.w.hero, this.place('area-' + this.w.here), this.play.eye); }
   stop(): void { this.gone = true; window.removeEventListener('keydown', this.key, true); this.box?.remove(); this.box = null; }
-  private key = (e: KeyboardEvent): void => { if ((e.code !== 'Digit0' && e.code !== 'Numpad0') || e.repeat) return; if (this.box) this.close(); else this.open(); };
+  private key = (e: KeyboardEvent): void => {
+    if (e.repeat) return; if (e.code === 'Digit9' || e.code === 'Numpad9') { turn(); this.draw(); return; } if (show && (e.code === 'Digit8' || e.code === 'Numpad8')) { void copy(); return; }
+    if ((e.code !== 'Digit0' && e.code !== 'Numpad0')) return; if (this.box) this.close(); else this.open();
+  };
   private open(): void {
     const { p, w, play } = this; if (!play.ready || play.open || w.dead || p.talk || p.waking || p.sinks || this.busy) return;
     p.halt(); play.save(); begin(p.ctx, w.keep()); this.said = '';
@@ -132,7 +178,12 @@ class Debug implements Probe {
     const top = line(); act(top, '关（0）', () => this.close()); act(top, '回到原来的存档', () => this.back()); if (this.p.ctx.save.get(BEFORE, null)) act(top, '接着上次的调试存档', () => this.before());
     out.push(el('div', this.said || (this.busy ? '正在过去……' : '现在用的是另一份存档，原来的不动。'), 'color:#ffd27a;margin:4px 3px'));
 
-    if (head('开关')) { const q = line(); for (const k of Object.keys(CHEATS) as Cheat[]) act(q, CHEATS[k] + (cheat[k] ? '：开' : '：关'), () => { cheat[k] = !cheat[k]; }, cheat[k]); act(q, '显示帧数和坐标' + (show ? '：开' : '：关'), () => { show = !show; }, show); }
+    if (head('开关')) { const q = line(); for (const k of Object.keys(CHEATS) as Cheat[]) act(q, CHEATS[k] + (cheat[k] ? '：开' : '：关'), () => { cheat[k] = !cheat[k]; }, cheat[k]); }
+
+    if (head('画面数字')) {
+      const q = line(); act(q, '显示（9）' + (show ? '：开' : '：关'), () => turn(), show); if (show) act(q, '复制（8）', () => { void copy().then((ok) => { this.said = ok ? '已复制，贴给我们就行。' : '浏览器不让复制。'; this.draw(); }); });
+      q.append(el('span', '碰到卡或难看的地方，站着不动按 8。', 'color:#bbb'));
+    }
 
     if (head('血瓶')) {
       const f = gear.flask(d), h = gear.flaskHolds(f), q = line(`喝 ${w.hero.drinks}/${h.drinks} 次`), set = (more: number, better: number): void => { const m = T.flask.most, c = (n: number): number => Math.max(0, Math.min(m, n)); w.deeds.flask = { more: c(more), better: c(better) }; w.changed(); w.hero.drinks = Math.min(w.hero.drinks, gear.flaskHolds(gear.flask(w.deeds)).drinks); };
