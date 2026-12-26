@@ -66,6 +66,8 @@ export interface Kit {
   wide?: number;
   /** A light so far off that it falls on everything alike, for blocks painted with one of these pictures: it keeps those in the shade from going black. */
   glow?: { pics: string[]; at: [number, number, number]; radius: number; power: number; color: string };
+  /** Painted parts farther off than this are not drawn: for a land that lies in two places. */
+  hides?: number;
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */

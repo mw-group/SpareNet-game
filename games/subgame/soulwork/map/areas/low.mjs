@@ -67,7 +67,8 @@ cliff(262, 61.4, 350, 61.4, BED, -90);
 // ───── 5. Under the props: a roof on posts, on it a street, on that a roof. South along the east side, always a little lower.
 pad(350, 30, 364, 62, -90, 'stone', THICK); slope(350, 18, 364, 30, -94, -90, 'n', 'steps', THICK); pad(350, -2, 364, 18, -94, 'stone', THICK); slope(350, -14, 364, -2, -98, -94, 'n', 'steps', THICK); pad(350, -60, 364, -14, -98, 'stone', THICK);
 wall(364, -60, 364, 62, -98, 16, { look: HOUSE, t: 1 }); wall(350, 62, 364, 62, -90, 8, { look: HOUSE, t: 1 }); wall(350, 30, 350, 48, -98, 16, { look: HOUSE, t: 1 }); wall(350, -46, 350, 30, -98, 16, { look: HOUSE, t: 1 }); pad(349.4, -60.6, 364.6, 48, -82, 'roof', THICK);
-for (const z of [40, 24, 12, 4, -20, -30, -40, -50]) for (const x of [353.4, 360]) { const y = z > 30 ? -90 : z > 18 ? -94 : z > -2 ? -94 : -98; block(x, z, x + 0.6, z + 0.6, y, -83 - y, 'brace'); }
+// What is seen of the posts are props one on the other (models.ts, LOW).
+for (const z of [40, 24, 12, 4, -20, -30, -40, -50]) for (const x of [353.4, 360]) { const y = z > 30 ? -90 : z > 18 ? -94 : z > -2 ? -94 : -98; block(x, z, x + 0.6, z + 0.6, y, -83 - y, 'unseen'); }
 for (const [z0, z1, y] of [[-46, -18, -88.4], [2, 16, -87.4]]) pad(350.5, z0, 363.5, z1, y, 'planks', THICK);
 cliff(363.4, -60, 363.4, 62, BED, -98); cliff(350.6, -46, 350.6, 46, BED, -98); cliff(350.6, 46, 350.6, 62, BED, -90); sign('board-props', 351.4, -90, 34, 270); sign('look-layers', 354.8, -94, 8, 90);
 foe('pave-3', 'paving', 356.6, -98, -22, 0); foe('turn-2', 'turntaker', 357.4, -98, -27, 0); item('bearer-body', 'bearer-body', 362.4, -98, -58.6); item('bearer-legs', 'bearer-legs', 351.6, -98, -58.8); item('bearer-arms', 'bearer-arms', 362.6, -94, 0); item('bearer-head', 'bearer-head', 351.4, -90, 60.6); item('turns', 'turns', 362.6, -98, -36);
@@ -148,7 +149,7 @@ prop('p-pane', 231.6, -75, 18, 5); prop('p-pane', 229.4, -75, 25.4, 85); prop('p
 // The one that is wiped from below. Three metres round it there is no other.
 prop('p-pane-clean', 235, -78, 50, 0); prop('p-pane', 229.4, -78, 55.6, 90); prop('p-pane-dark', 241.8, -78, 57, 0);
 prop('p-lowwindow', 226.5, -78, 48.6, 90); prop('p-halfdoor', 238.6, -78, 59.5, 180); prop('p-lowsign', 240.4, -78, 59.15, 180);
-prop('p-halfdoor', 259.4, -81, 48.5, 0); prop('p-lowwindow', 266, -81, 59.5, 180); prop('p-halfdoor', 283.2, -81, 59.5, 180); prop('p-pane', 264.4, -81, 56.8, 90); prop('p-pane', 279.4, -81, 51, 0);
+prop('p-halfdoor', 259.4, -81, 48.5, 0); prop('p-lowwindow', 266, -81, 59.5, 180); prop('p-halfdoor', 283.2, -81, 59.5, 180); prop('p-pane', 264.4, -81, 56.8, 90); prop('p-pane', 278, -81, 52.4, 0);
 // The fourth, older: here the doors have sunk as well, and more of the windows are dark.
 prop('p-halfdoor', 270.4, -90, 61.5, 180); prop('p-lowwindow', 283, -90, 61.5, 180); prop('p-halfdoor', 281.6, -90, 47.9, 0); prop('p-lowsign', 283.4, -90, 48.25, 0); prop('p-halfdoor', 312, -90, 61.5, 180); prop('p-lowwindow', 340, -90, 61.5, 180); prop('p-lowwindow', 335.4, -90, 47.9, 0);
 prop('p-pane', 267.4, -90, 52, 0); prop('p-pane-dark', 284.4, -90, 56.4, 90); prop('p-pane', 295.4, -90, 51.4, 0); prop('p-pane-dark', 337, -90, 59.4, 0);
@@ -159,6 +160,68 @@ for (let i = 0; i < 46; i++) {
   const a = i * 2.39996, far = 1.25 + Math.sqrt(i / 46) * 2.6, x = 250 + Math.sin(a) * far, z = -40 + Math.cos(a) * far, wide = 0.1 + ((i * 7) % 5) * 0.045, n = 3 + (i % 3);
   t.floor(Array.from({ length: n }, (_, k) => { const b = a + k / n * 2 * Math.PI; return [x + Math.sin(b) * wide, z + Math.cos(b) * wide * (0.6 + (i % 4) * 0.15), -97.985 + (i % 5) * 0.004]; }), 'lead', { thick: 0.04 });
 }
+
+// ───── Who lives here. The first look at all of it: he steps off the boat on to roofs, and light comes out of every one of them.
+for (const [x, z, yaw] of [[221.6, -2.4, 92], [225.8, 1.2, 4], [227.2, -4.8, 85], [231.6, -1.2, 8], [235.6, 1.8, 96], [232.4, 5.4, 0], [227.4, 6.4, 88], [235.2, 9.6, 10], [230.6, 9.4, 95], [230.6, -7.6, 0], [235.4, -9.4, 84], [226.4, -11.8, 6], [231.4, -11.6, 90]]) prop('p-pane', x, -75, z, yaw);
+prop('p-pane-dark', 221.4, -75, 6.4, 2);
+// And over the railing the roofs go on down to the middle: windows in all of them, two or three to a house, some dark, never a row.
+for (const [x0, z0, x1, z1, y] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -95], [320, -28, 344, 16, -90], [240, -8, 258, 12, -86], [262, -26, 284, 14, -101]]) for (let i = 0; i * 5.2 < x1 - x0 - 3; i++) for (let k = 0; k * 4.7 < z1 - z0 - 3; k++) {
+  const n = (i * 37 + k * 61 + Math.round(x0)) % 23, x = x0 + 2 + i * 5.2 + (n % 5) * 0.32, z = z0 + 1.9 + k * 4.7 + (n % 7) * 0.21; if (n % 4 === 3 || t.data.props.some((q) => /^p-pane/.test(q.model) && Math.abs(q.at[1] - y) < 0.1 && Math.hypot(q.at[0] - x, q.at[2] - z) < 2.4)) continue;
+  prop(n % 6 === 1 ? 'p-pane-dark' : 'p-pane', x, y, z, (n % 2) * 90 + (n % 3) * 4 - 4);
+}
+/** A thing with its body: half its width and half its depth as it stands. */
+const put = (what, x, y, z, yaw, w, d, high) => { prop('p-' + what, x, y, z, yaw); block(x - w, z - d, x + w, z + d, y, high, 'unseen'); };
+/** What has been set down, neatly: bars, two courses and one. `up`: how many such lie on each other. */
+const load = (x, y, z, yaw = 0, up = 1) => { for (let i = 0; i < up; i++) prop('p-load', x, y + i, z, yaw + (i % 2) * 180); const w = yaw % 180 ? 0.62 : 1; block(x - w, z - (yaw % 180 ? 1 : 0.62), x + w, z + (yaw % 180 ? 1 : 0.62), y, up, 'unseen'); };
+/** Pigs of lead somebody took off his back here. */
+const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [-0.06, 0.45, 0.04, 64], [0.2, 0, -0.44, 80]].slice(turn % 2, 4).forEach(([u, h, v, yaw]) => prop('p-burden', x + u, y + h, z + v, yaw + turn * 37)); block(x - 0.5, z - 0.5, x + 0.5, z + 0.5, y, 0.8, 'unseen'); };
+/** Doors and windows of the buried houses: [what, x, y, z, yaw]. */
+const fronts = (l) => { for (const [what, x, y, z, yaw] of l) prop('p-' + what, x, y, z, yaw); };
+const seat = (x, y, z, yaw) => put('chair', x, y, z, yaw, 0.35, 0.35, 1);
+
+// The foot of the pillar: they rest their backs before the last stretch, and some leave it at that.
+pigs(11.8, -60, -31.6, 1); pigs(-12.2, -60, -8.6, 2);
+// The mooring: what goes into the next street, and when it is laid the lamp will have to move up again.
+load(236.7, -75, -12.2, 90); load(236.7, -75, 11.8, 90); load(219.6, -75, 9.6, 90);
+
+// The fifth street, opened yesterday. Everybody has carried up what stands before a door: a mat, a seat, a clock that was set again.
+fronts([['lowwindow', 235.5, -75, 17.4, 270], ['halfdoor', 226.5, -75, 28, 90], ['halfdoor', 226.5, -78, 55.4, 90], ['lowwindow', 232.4, -78, 59.5, 180], ['lowwindow', 253.6, -81, 59.5, 180], ['halfdoor', 258.6, -81, 59.5, 180], ['lowwindow', 274.4, -81, 59.5, 180], ['lowwindow', 289.2, -81, 59.5, 180]]);
+prop('p-mat', 227.15, -75, 16.6, 90); seat(227.1, -75, 18.4, 80); load(234.8, -75, 27, 90); seat(227.2, -78, 53.6, 100); prop('p-mat', 227.15, -78, 55.4, 92);
+put('clock', 242.2, -78, 59.05, 180, 0.32, 0.32, 2); prop('p-mat', 258.6, -81, 58.85, 181); put('bed', 280.6, -81, 49.75, 90, 1.5, 1, 0.9); prop('p-mat', 282.9, -81, 49.8, 90); prop('p-mat', 283.2, -81, 58.85, 178);
+// On the eaves one seat, turned to the middle. Whoever sits here has seen it go down five times.
+seat(310.2, -79, 53.9, 180);
+
+// The fourth street. "Those of the fourth, please go through the window": so the mats lie under the windows now, with a chair to step on, and before the doors stands whatever was too large for a window.
+fronts([['lowwindow', 265.2, -90, 61.5, 180], ['lowwindow', 268, -90, 47.9, 0], ['halfdoor', 292.8, -90, 61.5, 180], ['halfdoor', 295.6, -90, 47.9, 0], ['lowwindow', 304.2, -90.25, 61.5, 180], ['lowwindow', 304.6, -90.25, 47.9, 0], ['halfdoor', 312.4, -90, 47.9, 0], ['lowwindow', 318.4, -90.25, 61.5, 180], ['lowwindow', 325.6, -90.25, 47.9, 0], ['halfdoor', 331.6, -90, 61.5, 180], ['halfdoor', 343.4, -90, 47.9, 0], ['lowwindow', 347.4, -90, 61.5, 180]]);
+prop('p-mat', 283, -90, 60.75, 182); seat(284.4, -90, 60.9, 200); prop('p-mat', 268, -90, 48.65, 3); seat(269.3, -90, 48.4, 10); prop('p-mat', 340, -90, 60.75, 177); seat(338.7, -90, 60.9, 170); prop('p-mat', 335.4, -90, 48.65, 0);
+put('wardrobe', 281.6, -90, 48.42, 0, 0.56, 0.32, 2.1); load(312, -90, 60.65); put('clock', 296.9, -90, 48.3, 0, 0.32, 0.32, 2); put('wardrobe', 292.6, -90, 60.95, 180, 0.56, 0.32, 2.1); put('bed', 331.6, -90, 60.35, 90, 1.5, 1, 0.9); put('mirror', 313.8, -90, 48.3, 0, 0.36, 0.26, 1.7); pigs(344, -90, 48.9, 3);
+
+// Under the props. What is not a post has become one: a wardrobe, two beds with a load on top, and the bars themselves, one load on the other.
+fronts([['halfdoor', 363.5, -90, 56, 270], ['lowwindow', 363.5, -90, 44.6, 270], ['halfdoor', 350.5, -90, 44.8, 90], ['lowwindow', 350.5, -90, 38.4, 90], ['halfdoor', 363.5, -94, 4.6, 270], ['lowwindow', 363.5, -94, 13.6, 270], ['lowwindow', 350.5, -94, 10.6, 90], ['halfdoor', 350.5, -98, -24, 90], ['lowwindow', 350.5, -98, -36, 90], ['lowwindow', 363.5, -98, -20, 270], ['halfdoor', 363.5, -98, -46.6, 270], ['lowwindow', 363.5, -98, -54, 270], ['halfdoor', 357.6, -98, -59.5, 0]]);
+put('bed', 362.3, -90, 50.6, 0, 1, 1.5, 0.9); prop('p-mat', 360.6, -90, 50.4, 0); seat(362.8, -90, 47.6, 250); pigs(362.4, -90, 58.8, 4); block(361.98, 8.64, 362.62, 9.76, -94, 2.6, 'unseen'); prop('p-mat', 362.8, -94, 4.6, 268);
+for (const [i, w] of [[0, 90], [1, 270]]) prop('p-bed', 362.3, -98 + i * 1.16, -42, w === 90 ? 0 : 180); prop('p-load', 362.3, -95.68, -42, 90); block(361.3, -43.5, 363.3, -40.5, -98, 3.3, 'unseen'); load(351.7, -98, -29.6, 90, 3); load(362.3, -98, -28.6, 90, 3);
+// Two who took turns, up to the lamp: two seats face to face, and one bed, for one of them was always under way.
+seat(362.7, -98, -33.9, 180); seat(362.7, -98, -38.1, 0); put('bed', 352, -98, -52, 0, 1, 1.5, 0.9); prop('p-mat', 357.6, -98, -58.75, 4);
+
+// The south side: here they live between two loads, and each house has kept one thing out of doors.
+fronts([['halfdoor', 343.6, -98, -46.5, 180], ['lowwindow', 335.4, -98, -46.5, 180], ['halfdoor', 312.6, -98, -46.5, 180], ['lowwindow', 304.4, -98, -46.5, 180], ['lowwindow', 292.4, -98, -46.5, 180], ['halfdoor', 339, -98, -59.5, 0], ['lowwindow', 331.2, -98, -59.5, 0], ['lowwindow', 310.2, -98, -59.5, 0], ['halfdoor', 288.6, -98, -59.5, 0], ['lowwindow', 280.4, -98, -59.5, 0], ['halfdoor', 268.4, -98, -59.5, 0],
+  ['halfdoor', 321.4, -98, -52, 0], ['lowwindow', 318, -98, -54, 270], ['halfdoor', 302, -98, -57, 90], ['lowwindow', 299, -98, -54, 0]]);
+prop('p-pane', 341.6, -98, -54.6, 0); prop('p-pane', 326.6, -98, -50.4, 90); prop('p-pane-dark', 313, -98, -52, 4); prop('p-pane', 292, -98, -51.6, 86); prop('p-pane', 284, -98, -55.4, 0); prop('p-pane-dark', 274.4, -98, -50, 92);
+put('clock', 345.1, -98, -46.95, 180, 0.32, 0.32, 2); prop('p-mat', 339, -98, -58.75, 2); seat(337.4, -98, -59, 20); seat(311.2, -98, -47.1, 150); seat(314, -98, -47.2, 205); prop('p-mat', 321.4, -98, -51.25, 3); put('wardrobe', 288.6, -98, -58.95, 0, 0.56, 0.32, 2.1); load(270.8, -98, -58.7); seat(302.8, -98, -55.4, 100);
+
+// The wellhead. Whoever looks after the lamp sleeps beside it; the rest of them live on the far side of the lead.
+fronts([['halfdoor', 222.5, -98, -31.6, 90], ['lowwindow', 222.5, -98, -22, 90], ['halfdoor', 243.4, -98, -14.5, 180], ['lowwindow', 253.6, -98, -14.5, 180], ['halfdoor', 238.4, -98.25, -59.5, 0], ['lowwindow', 246.6, -98.25, -59.5, 0], ['lowwindow', 222.5, -98.25, -51, 90]]);
+for (const [x, z, yaw] of [[229, -22, 4], [236.4, -31.4, 88], [228.6, -39.6, 0], [257, -32.6, 92]]) prop('p-pane', x, -98, z, yaw); prop('p-pane-dark', 252.8, -98, -48.6, 0); prop('p-pane-dark', 244.6, -98, -47.4, 90);
+put('bed', 224, -98, -27, 0, 1, 1.5, 0.9); prop('p-mat', 223.25, -98, -31.6, 90); put('mirror', 245, -98, -15.1, 180, 0.36, 0.26, 1.7);
+// "Put it with me": so they did, beginning beside the board, and it goes on all the way down to him. Bars at first, whole things nearer to him.
+load(260.6, -98, -18.8, 90, 2); pigs(260.2, -98, -21.6, 2); load(268.6, -98, -44.6); load(290, -104, -43.6, 0, 2); load(292.8, -104, -43.7); load(296.6, -104, -43.6, 0, 3); load(299.4, -104, -43.7, 0, 2); load(303.2, -104, -43.6); load(289.4, -104, -34.4, 90);
+load(296.1, -106, -18.6, 90, 2); load(304, -106, -18.4, 90); seat(304.2, -106, -16.2, 260); put('clock', 296, -106, -16.2, 90, 0.32, 0.32, 2);
+// The lowest floor, trodden flat: an umbrella, a window, a kettle, a chair.
+for (const [i, [x, z]] of [[296, 5], [304.6, 4], [306.6, -1.6], [303, -5.8], [296.6, -5], [293.6, 1.6], [300.6, 7.2]].entries()) prop('p-oldfloor', x, -116, z, (i * 3 % 4) * 90);
+// Where paving ends and lead begins, the lead has come over the edge.
+const lap = (a, c, b, d, y, nx, nz) => { const long = Math.hypot(b - a, d - c), n = Math.round(long / 0.9), at = (i, out) => { const u = i / n; return [a + (b - a) * u + nx * out, c + (d - c) * u + nz * out, y + 0.014]; }; for (let i = 0; i < n; i += 5) { const m = Math.min(n, i + 5), top = Array.from({ length: m - i + 1 }, (_, k) => at(i + k, 0.12 + ((i + k) * 7 % 5) * 0.09 + ((i + k) % 3) * 0.05)); for (let k = 0; k + 1 < top.length; k++) t.floor([at(i + k, -0.02), at(i + k + 1, -0.02), top[k + 1], top[k]], 'lead', { thick: 0.262 }); } };
+for (const [x, way] of [[300, -1], [308, 1], [316, -1], [328, 1]]) lap(x, 48.6, x, 61.4, -90, way, 0);
+lap(222.6, -44, 240, -44, -98, 0, 1); lap(240, -52, 262, -52, -98, 0, 1);
 
 // ───── The chain that holds the pan (docs/CHAIN.md). Once nobody down here carries everything any more, a basket goes up along it, out of the
 // middle and through the open air to a landing at the lowest link, and through the same porch as elsewhere into the chain itself.

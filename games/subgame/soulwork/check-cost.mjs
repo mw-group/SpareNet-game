@@ -56,11 +56,12 @@ function cutUp(a, b, c, most, depth = 0) {
   if (l === ab) { const m = mid(a, b); return cutUp(a, m, c, most, depth + 1) + cutUp(m, b, c, most, depth + 1); } if (l === bc) { const m = mid(b, c); return cutUp(a, b, m, most, depth + 1) + cutUp(a, m, c, most, depth + 1); } const m = mid(c, a); return cutUp(a, b, m, most, depth + 1) + cutUp(m, b, c, most, depth + 1);
 }
 const fan = (l, cut) => { let n = 0; for (let i = 1; i + 1 < l.length; i++) n += cut ? cutUp(l[0], l[i], l[i + 1], cut) : 1; return n; };
+const drawn = new Set();
 function built(list, look) {
   const cut = typeof look === 'object' ? look.cut ?? 0 : 0, box = new Box(); let tris = 0;
   for (const p of list) {
     const t = turner(p.turn), at = p.at ?? [0, 0, 0], put = (v) => { const q = t(v); box.add(q[0] + at[0], q[1] + at[1], q[2] + at[2]); };
-    if (p.kind === 'glb') { const f = file(p.name), s = typeof p.scale === 'number' ? [p.scale, p.scale, p.scale] : p.scale ?? [1, 1, 1]; tris += f.tris; for (const v of f.box.corners()) put(v.map((q, k) => q * s[k])); continue; }
+    if (p.kind === 'glb') { drawn.add(p.name); const f = file(p.name), s = typeof p.scale === 'number' ? [p.scale, p.scale, p.scale] : p.scale ?? [1, 1, 1]; tris += f.tris; for (const v of f.box.corners()) put(v.map((q, k) => q * s[k])); continue; }
     if (p.kind === 'box') { const [x, y, z] = p.size.map((v) => v / 2); for (let c = 0; c < 8; c++) put([c & 1 ? x : -x, c & 2 ? y : -y, c & 4 ? z : -z]); const side = (u, v) => [[-u, -v, 0], [u, -v, 0], [u, v, 0], [-u, v, 0]]; tris += p.bevel ? 44 : 2 * (fan(side(x, y), cut) + fan(side(y, z), cut) + fan(side(x, z), cut)); }
     else if (p.kind === 'plate') { const n = p.points.length, z = p.depth / 2; for (const [x, y] of p.points) for (const s of [-z, z]) put([x, y, s]); tris += 2 * fan(p.points.map(([x, y]) => [x, y, 0]), cut); for (let i = 0; i < n; i++) { const a = p.points[i], b = p.points[(i + 1) % n]; tris += fan([[a[0], a[1], -z], [b[0], b[1], -z], [b[0], b[1], z], [a[0], a[1], z]], cut); } }
     else { const r = p.radius + (p.thick ?? 0), h = p.kind === 'cylinder' ? p.height / 2 : r, n = p.sides ?? (p.kind === 'ring' ? 24 : 12), d = p.detail ?? 8; for (let c = 0; c < 8; c++) put([c & 1 ? r : -r, c & 2 ? h : -h, c & 4 ? r : -r]); tris += p.kind === 'cylinder' ? 2 * n + (n - 2) * (p.top === 0 ? 1 : 2) : p.kind === 'ring' ? n * 12 : (d + d % 2 + 2) * (2 * d - 2); }
@@ -100,9 +101,12 @@ for (const area of areas) if (!args.length || args.includes(area.id)) for (const
   stage.root.kids.clear(); stage.models.clear(); const scene = new Scene(ctx, world, () => null), /* Nothing is fetched here: whoever would be sent for is there. */ _ = Object.assign(scene.near, { has: () => true, update() {} }), eye = new Eye(), spots = [], had = new Set();
   const put = (x, z, top) => { const y = world.ground.floorAt(x, z, top + 0.3); if (y === null || y === undefined || y < top - 3) return; const k = [x, y, z].map((v) => Math.round(v / 2)).join(); if (!had.has(k)) { had.add(k); spots.push([x, y, z]); } };
   for (const f of area.floors) { const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), top = Math.max(...f.p.map((q) => q[2])), x0 = Math.min(...xs), z0 = Math.min(...zs), x1 = Math.max(...xs), z1 = Math.max(...zs); for (let x = Math.ceil(x0 / STEP) * STEP; x <= x1; x += STEP) for (let z = Math.ceil(z0 / STEP) * STEP; z <= z1; z += STEP) put(x, z, top); put((x0 + x1) / 2, (z0 + z1) / 2, top); }
+  /** What the scene draws has to be among the files that are fetched for these areas, or the game stops where one enters. */
+  const missing = () => { const l = [...drawn].filter((n) => !land.includes(n) && !ALWAYS.includes(n) && !who.some((q) => q.files.includes(n)) && !/^held-/.test(n)); if (l.length) { faults += l.length; console.log(`FAULT ${name}: drawn but never fetched: ${l.join(' ')}`); } drawn.clear(); };
   const rows = []; let full = { mb: 0 };
   for (const s of spots) { world.walk.put(hero, ...s, 0); world.look(); world.take(); if (world.here !== area.id) continue; const c = card(hero, world.ground, land, who); if (c.mb > full.mb) full = { ...c, s };
     for (let k = 0; k < 8; k++) { hero.face = k * 45; eye.behind(hero); eye.yaw = k * 45; for (let i = 0; i < 4; i++) { eye.update(1 / 60, hero, world.ground, null, { x: 0, y: 0 }, false); scene.update(0.05, eye.look, eye.room, null, world.deeds.worn, 0.05); } const l = seen(); rows.push({ s, way: k * 45, tris: l.reduce((n, q) => n + q[1], 0) + FIGHT.tris, draws: l.length + SCREEN + FIGHT.draws, l }); } }
+  missing();
   const bad = rows.filter((r) => r.tris > TRIS[area.id] || r.draws > DRAWS), most = (k) => rows.reduce((a, b) => (b[k] > a[k] ? b : a)), at = (r) => `${r.s.map((v) => v.toFixed(1)).join(' ')} looking ${r.way}`, a = most('tris'), b = most('draws'); faults += bad.length;
   console.log(`${name}: ${rows.length} pictures from ${rows.length / 8} places; most triangles ${a.tris} of ${TRIS[area.id]} at ${at(a)}; most draws ${b.draws} of ${DRAWS} at ${at(b)}; too heavy: ${bad.length}`);
   if (full.mb > MEMORY) faults++;
