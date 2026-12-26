@@ -134,7 +134,10 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
   'coat-stand': { plain: ['hit', 0.9, 1.04], strong: ['hit', 1, 0.96], ring: 1.08, end: 1.03 },
   // The hand of a clock, as long as he is tall.
   'minute-hand': { plain: ['hit-great', 0.8, 1.1], strong: ['hit-great', 0.95, 1], ring: 0.92, end: 0.94 },
-  rule: { plain: ['hit-rule', 0.9, 1], strong: ['hit-rule', 1, 0.9], ring: 0.94, end: 0.96 },
+  // The other great sword, broader; the axe; the one short knife.
+  rule: { plain: ['hit-great', 0.85, 1], strong: ['hit-great', 1, 0.9], ring: 0.86, end: 0.9 },
+  hook: { plain: ['hit-axe', 0.8, 1], strong: ['hit-axe', 1, 0.9], ring: 0.95, end: 0.94 },
+  shears: { plain: ['hit', 0.85, 1.12], strong: ['hit', 1, 1.02], ring: 1.1, end: 1.08 },
   plumb: { plain: ['hit-plumb', 0.85, 1], strong: ['hit-plumb', 1, 0.92], ring: 1.02, end: 1.02 },
   // An iron spoon, a small spike of lead, a thin pan, a flat iron, a timber.
   ladle: { plain: ['hit-ladle', 0.75, 1], strong: ['hit-ladle', 0.95, 0.94], ring: 0.93, end: 0.98 },
@@ -150,7 +153,7 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
 /** Files that came out louder than their like in the first three areas, measured over their loudest fifth of a second: a foe goes down no louder than about -18, a blow no louder than about -13. */
 const LEVEL: Record<string, number> = { 'strike-dies': 0.54, 'ladle-dies': 0.6, 'mis-dies': 0.54, 'trim-dies': 0.85, 'hung-dies': 0.56, 'mis-scatters': 0.55, 'strike-ring': 0.72, 'strike-amiss': 0.85, 'ladle-pours': 0.8, 'mis-hit-high': 0.85, 'pave-slams': 0.58, 'invert-drops': 0.8, 'listen-strikes': 0.8 };
 /** The air of a weapon that is not swung like the others: name, how long before the blow it is loudest. */
-const AIRY: Record<string, [name: string, before: number]> = { rule: ['rule-swing', 0.12], 'minute-hand': ['great-swing', 0.24], plumb: ['plumb-swing', 0.18] };
+const AIRY: Record<string, [name: string, before: number]> = { rule: ['great-swing', 0.26], hook: ['axe-swing', 0.13], 'minute-hand': ['great-swing', 0.24], plumb: ['plumb-swing', 0.18] };
 /** Kills and finishing thrusts have a sound of their own. */
 const MUTE = new Set(['kill', 'backstab']);
 const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies',
@@ -343,7 +346,7 @@ export class Ear {
         if (n.who === h) { this.play('hurt', null, n.heavy ? 1 : 0.85, n.heavy ? 0.92 : 1); break; }
         // What is thrown or falls has no weight of a weapon.
         if (n.by !== h || h.stance !== 'act' || !mvOf(h)) { this.play(n.heavy ? 'hit-heavy' : 'hit', n.at); break; }
-        { const [name, volume, rate] = this.bite[n.heavy || h.move === 'heavy' ? 'strong' : 'plain']; this.play(name, n.at, volume, rate); } break;
+        { const [name, volume, rate] = this.bite[n.heavy || h.move === 'heavy' ? 'strong' : 'plain']; this.play(name, n.at, volume, rate); if (h.move === 'heavy' && w.deeds.worn.right === 'hook') this.after(0.16, 'axe-pulls', 0.9); } break;
       case 'guarded': if (n.who === h && w.deeds.worn.left === 'quilt') this.play('quilt-takes', n.at, (mvOf(n.by)?.force ?? 1) >= 3 ? 1 : 0.8); else if (n.by.sort === 'trimmer') this.play('trim-shield', n.at); else this.play((mvOf(n.by)?.force ?? 1) >= 3 ? 'block-heavy' : 'block', n.at); break;
       case 'guard-broken': this.play('guard-break'); break;
       case 'parried': if (h.move === 'heavy' && h.stance === 'act' && w.deeds.worn.right === 'coat-stand') this.play('hooks-catch', n.at, 0.5); else this.play('parry', n.at, 1, this.bite.ring); break;
