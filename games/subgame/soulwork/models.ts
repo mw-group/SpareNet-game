@@ -40,6 +40,8 @@ export interface Shape {
     hangs?: boolean;
     /** How long it looks up when it notices somebody, if not 0.9 seconds. */
     notice?: number;
+    /** Its standing clip hardly moves: it sways by so many degrees besides. */
+    sways?: number;
     /** What it does until it wakes. */
     ear?: string;
     /** The clip that goes on from a move which a hit has cut short, and what kind of hit, if not any. */
@@ -74,7 +76,7 @@ export const FIGURES: Record<string, Shape> = {
   shutin: { model: 'shutin', parts: [], foe: { pace: { walk: 1.2 }, die: 3, hides: true, flat: { tip: 1.4, fall: 0.7, open: 0, killed: 0 }, held: { gulp: [1.32, 2.3] } } },
   // It hangs on its rope 1.5 metres up, and once the rope is broken goes on below, with the end of it round its body.
   recarver: { model: 'recarver', parts: ['rope', 'end'], foe: { pace: { walk2: 2 }, die: 3, notice: 0.8, hangs: true, phases: [{ show: 'rope', prefix: '', walk: 'idle' }, { show: 'end', prefix: '', suffix: '2', walk: 'walk2', idle: 'idle2' }] } },
-  caller: { model: 'caller', parts: [], foe: { pace: { walk: 1 }, notice: 0.6, broken: { call: ['choke'] } } },
+  caller: { model: 'caller', parts: [], foe: { pace: { walk: 1 }, notice: 0.6, sways: 0.8, broken: { call: ['choke'] } } },
   // First it stands crooked, then straight.
   straightener: { model: 'straightener', parts: [], foe: { pace: { walk: 1.7, walk2: 2 }, die: 6, notice: 2.4, broken: { plumb: ['plumb-parried', 'bounce'] }, phases: [{ show: '', prefix: '', walk: 'walk' }, { show: '', prefix: 'up-', walk: 'walk2', idle: 'idle2' }] } },
   leaner: { model: 'leaner', parts: [], foe: { pace: { walk: 1.3 }, die: 2.6, notice: 0.8 } },

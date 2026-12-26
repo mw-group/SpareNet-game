@@ -49,6 +49,8 @@ export class Family {
     for (const l of LEGS) { this.house.show('leg' + l, true); this.house.show('stub' + l, false); } this.house.show('stubM2', false); this.legs = 0;
   }
   private legs = 0;
+  /** How fast it turns, degrees a second. */
+  private turns = 0;
   nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
   /** What lies on the ground is no higher than this. */
   get flat(): boolean { return false; }
@@ -59,7 +61,7 @@ export class Family {
 
   update(dt: number, _cut: Cut | null, mood: Mood): void {
     const b = this.body; if (!b) return; const go = b.stop <= 0, v = Math.hypot(b.vx, b.vz); if (go) this.clock += dt;
-    if (go) { this.face += way(this.face, b.face) * (1 - Math.exp(-22 * dt)); const dy = b.y - this.y; this.y += Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt)); }
+    if (go) { const by = way(this.face, b.face) * (1 - Math.exp(-22 * dt)); this.face += by; if (dt > 0) this.turns += (Math.abs(by) / dt - this.turns) * (1 - Math.exp(-8 * dt)); const dy = b.y - this.y; this.y += Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt)); }
     const now = b.stance === 'idle' ? '' : `${b.stance}-${b.move}`, anew = now !== this.told || b.t < this.toldT - 0.05; if (now !== this.told) { this.told = now; this.from = this.spin; } this.toldT = b.t;
     const falls = b.stance === 'act' && b.move === 'collapse'; if (!mood.phase && this.apart) this.whole();
     if (!this.apart) this.walks(dt, b, mood, v, falls, anew);
@@ -78,7 +80,8 @@ export class Family {
     if (b.stance === 'act') return b.move === 'grab' && b.t > 1.46 && b.t < 2.5 && this.holds ? this.pose(h, 'grab-hold', (b.t - 1.46) / 1.04 * 1.2, false, 0.05) : this.pose(h, h.clips.includes(b.move) ? b.move : 'idle', b.t, false, 0.12, anew);
     if (b.stance === 'open' || b.stance === 'dead') { const up = b.t - (LIES - UP[0]); return b.stance === 'open' && up > 0 ? this.pose(h, 'rise', up, false, 0.12) : this.pose(h, 'open', b.t, false, 0.12, anew); }
     if (b.stance === 'hurt' || b.stance === 'down') { const c = b.move === 'rise' ? 'rise' : b.move === 'killed' || b.move === 'stabbed' ? 'killed' : 'hurt'; return this.pose(h, c, b.t, false, 0.08, anew); }
-    if (v > 0.3) { this.clock += (v / HOUSE - 1) * dt; return this.pose(h, lame || 'walk', round(this.clock, lame ? LIMP : WALK), true, 0.25); }
+    // A house that turns on the spot has to step round too, as fast as its rim goes.
+    const rim = Math.max(v, this.turns > 15 ? this.turns / DEG * b.r : 0); if (rim > 0.3) { this.clock += (Math.max(0.35, Math.min(1.2, rim / HOUSE)) - 1) * dt; return this.pose(h, lame || 'walk', round(this.clock, lame ? LIMP : WALK), true, 0.25); }
     this.pose(h, lame ? lame + '-idle' : mood.awake ? 'idle' : 'count', round(this.clock, lame || mood.awake ? IDLE : COUNT), true, 0.35);
   }
   /** It has got hold of somebody. */
