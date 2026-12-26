@@ -193,7 +193,7 @@ export class Eye {
       fov += (Math.max(66, Math.min(78, apart + 8)) - FOV) * both;
     }
     const off = Math.acos(Math.max(-1, Math.min(1, (n[0] * this.dir[0] + n[1] * this.dir[1] + n[2] * this.dir[2]) / Math.hypot(...n) / Math.hypot(...this.dir)))) * DEG, share = this.slow = Math.max(both, this.slow - 1.5 * dt);
-    const part = share > 0.001 ? Math.min(1 - Math.exp(-(9 + 200 * (1 - share) ** 4) * dt), (180 + 3000 * (1 - share) ** 8) * dt / Math.max(off, 0.01)) : 1; for (const c of [0, 1, 2]) this.dir[c] += (n[c] - this.dir[c]) * part; this.wide = soft(this.wide, fov, 6, dt);
+    const part = share > 0.001 ? Math.min(1 - Math.exp(-(9 + 200 * (1 - share) ** 4) * dt), ((foe && foe.r > 0.9 ? 120 : 180) + 3000 * (1 - share) ** 8) * dt / Math.max(off, 0.01)) : 1; for (const c of [0, 1, 2]) this.dir[c] += (n[c] - this.dir[c]) * part; this.wide = soft(this.wide, fov, 6, dt);
     at.x = eye.x + this.dir[0] * 4; at.y = eye.y + this.dir[1] * 4; at.z = eye.z + this.dir[2] * 4;
     this.look = { eye, at, fov: this.wide };
   }
