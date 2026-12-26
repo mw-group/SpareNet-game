@@ -3,6 +3,7 @@
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
 const { Ring, NO } = await import('./ring.mts');
+const { rope } = await import('../../fight/index.ts');
 const { Pack, bearing, angle } = await import('../pack.ts');
 const GREY = (await import('../../content/foes.ts')).default;
 const runs = +(process.argv[2] ?? 60), only = process.argv[3] ?? '', arm = process.argv[4] ?? 'sword', DT = 1 / 60, DEG = 180 / Math.PI;
@@ -18,6 +19,7 @@ const SETS = {
   leaner: ['leaner'], recarver: ['recarver'], 'lean+carve': ['leaner', 'recarver'], pillar: ['leaner', 'recarver', 'caller'], straightener: ['straightener'],
   ladler: ['ladler'], miscast: ['miscast'], trimmer: ['trimmer'], 'trimmers3': ['trimmer', 'trimmer', 'trimmer'], foundry: ['ladler', 'miscast', 'trimmer'], lastroom: ['striker', 'striker', 'striker', 'striker', 'ladler'],
   weigher: ['weigher'], weighers: ['weigher', 'weigher'], hungout: ['hungout'], underfloor: ['underfloor'], street: ['weigher', 'hungout', 'underfloor'], allbearer: ['allbearer'], paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
+  inverted: ['inverted'], sweeper: ['sweeper'], knotter: ['knotter'], 'knot+sweep': ['knotter', 'sweeper'], highpan: ['knotter', 'sweeper', 'inverted'], gatherer: ['gatherer'],
   strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
@@ -47,7 +49,9 @@ export function play(set, who, seed, watch) {
     // What is coming, and what this one makes of it.
     let danger = null;
     for (const b of up) {
-      let m = f.move(b); if (!m || !m.damage) continue;
+      let m = f.move(b); if (!m || (!m.damage && !m.lob && !m.force)) continue;
+      // A rope flies: it is there a moment after the hand has let go, and is over once it has gone by.
+      if (m.lob) m = { ...m, reach: m.ropes.long, hit: m.hit + dist(b) / m.lob.speed, miss: m.hit + dist(b) / m.lob.speed + 0.15 };
       if (m.path && m.path[0] === m.path[1]) { const next = [m, ...(m.more ?? [])].find((e) => b.t < e.miss && lined(b, e)); if (!next) continue; m = { ...m, ...next, line: true, id: m.id + next.hit }; }
       // A second ring runs out after the first one.
       if (m.shape === 'burst' && m.more && b.t > m.miss) { const next = m.more.find((e) => b.t < e.miss); if (next) m = { ...m, ...next, id: m.id + next.hit }; }
@@ -64,6 +68,8 @@ export function play(set, who, seed, watch) {
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan };
     }
     const safe = !danger || danger.left > 0.95;
+    // Tied, he strikes at the rope as soon as it is taut: whoever knows it at once, the others after a while.
+    const tie = rope(h); if (tie && (tie.taut || tie.since < 0.3) && r() < 0.03 + 0.1 * p.knows && !(danger && danger.left < 0.5)) { w.heavy = true; f.step(w, orders); continue; }
     const over = f.field.lumps?.find((l) => !l.down && l.left < p.sees && Math.hypot(l.x - h.x, l.z - h.z) < l.r + h.r + 0.5);
     if (over && who !== 'masher' && !(danger && danger.left < 0.4)) go(bearing(over, h) / DEG);
     else if (danger && danger.plan.read && who !== 'masher') {

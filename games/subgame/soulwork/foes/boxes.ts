@@ -850,7 +850,154 @@ const allbearer: Figure = {
   },
 };
 
-export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer };
+// It holds on with all fours, back downwards; what it is measured from hangs 1.1 metres under the ceiling.
+const HOLD: Record<string, Put> = { armL: r(0, 0, 14), armR: r(0, 0, -14), legL: r(0, 0, 98), legR: r(0, 0, -98), shinL: r(0, 0, -98), shinR: r(0, 0, 98) };
+// Head first, hanging by its long legs.
+const HUNG: Record<string, Put> = { all: m(0, 0.5, 0), body: r(90), head: r(-12), hair: r(-80), armL: r(94, 0, 6), armR: r(94, 0, -6), legL: r(-90, 0, 0), legR: r(-90, 0, 0), shinL: r(0), shinR: r(0) };
+const HUG: Record<string, Put> = { all: m(0, 0.4, 0), body: r(-72), head: r(-10), hair: r(-20), armL: r(150, 0, -20), armR: r(150, 0, 20), legL: r(140, 0, 14), legR: r(140, 0, -14), shinL: r(-70), shinR: r(-70) };
+const BACK: Record<string, Put> = { ...HOLD, all: m(0, -0.4, 0) };
+const inverted: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'skin' },
+    { id: 'body', on: 'all', at: [0, 0.55, 0], size: [0.34, 0.2, 0.72], look: 'cloth' },
+    { id: 'hem', on: 'body', at: [0, 0.06, -0.3], size: [0.42, 0.34, 0.05], mid: [0, 0.16, 0], look: 'cloth' },
+    // From below only the back of the head is to be seen; the face is a cloth.
+    { id: 'head', on: 'body', at: [0, -0.02, 0.36], size: [0.22, 0.24, 0.24], mid: [0, 0, 0.14], look: 'skin' }, { id: 'veil', on: 'head', at: [0, 0.13, 0.14], size: [0.18, 0.04, 0.2], look: 'face' },
+    { id: 'hair', on: 'head', at: [0, 0.06, 0.24], size: [0.2, 0.44, 0.07], mid: [0, 0.22, 0], look: 'cloth' },
+    { id: 'armL', on: 'body', at: [-0.21, 0, 0.3], size: [0.08, 0.62, 0.08], mid: [0, 0.29, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.21, 0, 0.3], size: [0.08, 0.62, 0.08], mid: [0, 0.29, 0], look: 'skin' },
+    { id: 'handL', on: 'armL', at: [0, 0.6, 0], size: [0.16, 0.06, 0.24], look: 'skin' }, { id: 'handR', on: 'armR', at: [0, 0.6, 0], size: [0.16, 0.06, 0.24], look: 'skin' },
+    { id: 'legL', on: 'body', at: [-0.13, 0, -0.32], size: [0.1, 0.8, 0.1], mid: [0, 0.38, 0], look: 'skin' }, { id: 'legR', on: 'body', at: [0.13, 0, -0.32], size: [0.1, 0.8, 0.1], mid: [0, 0.38, 0], look: 'skin' },
+    { id: 'shinL', on: 'legL', at: [0, 0.76, 0], size: [0.085, 0.72, 0.085], mid: [0, 0.34, 0], look: 'skin' }, { id: 'shinR', on: 'legR', at: [0, 0.76, 0], size: [0.085, 0.72, 0.085], mid: [0, 0.34, 0], look: 'skin' },
+  ],
+  stand: ['holds'], walk: ['crawls'], loops: { holds: 3.6, crawls: 1.2 },
+  poses: {
+    holds: [k(0, HOLD), k(1.8, { ...HOLD, body: r(3), head: r(8, 14) }), k(3.6, HOLD)],
+    crawls: [k(0, { ...HOLD, armL: r(34, 0, 12), armR: r(-26, 0, -12), legL: r(20, 0, 98), legR: r(-20, 0, -98), body: r(0, 6) }), k(0.6, { ...HOLD, armL: r(-26, 0, 12), armR: r(34, 0, -12), legL: r(-20, 0, 98), legR: r(20, 0, -98), body: r(0, -6) }), k(1.2, { ...HOLD, armL: r(34, 0, 12), armR: r(-26, 0, -12), legL: r(20, 0, 98), legR: r(-20, 0, -98), body: r(0, 6) })],
+    // It stands still; one hand lets go, then the other; and it is there.
+    drop: [k(0, HOLD), k(0.2, { ...HOLD, head: r(16) }), k(0.42, { ...HOLD, body: r(14), armL: r(96, 0, 10) }), k(0.62, { ...HOLD, body: r(26), armL: r(100, 0, 10), armR: r(100, 0, -10) }), k(0.95, { ...HUNG, armL: r(70, 0, 34), armR: r(70, 0, -34) }), k(1.08, { ...HUNG, armL: r(86, 0, -10), armR: r(86, 0, 10) }), k(1.7, HUNG), k(2.3, { ...HUNG, body: r(90, 0, 5) }), k(2.9, HOLD)],
+    leap: [k(0, HOLD), k(0.34, { ...HOLD, body: r(12), legL: r(-34, 0, 98), legR: r(-34, 0, -98), armL: r(-20, 0, 14), armR: r(-20, 0, -14) }), k(0.62, { ...HOLD, body: r(16), legL: r(-44, 0, 96), legR: r(-44, 0, -96), armL: r(-26, 0, 14), armR: r(-26, 0, -14) }), k(0.9, { body: r(20), armL: r(84, 0, 40), armR: r(84, 0, -40), legL: r(-80, 0, 12), legR: r(-80, 0, -12) }), k(1.12, { body: r(4), armL: r(80, 0, -10), armR: r(80, 0, 10), legL: r(-74, 0, 14), legR: r(-74, 0, -14) }), k(1.7, HUG)],
+    // Nothing above it any more. It holds on to what stands there and does not look.
+    cling: [k(0, HUG), k(0.9, { ...HUG, body: r(-72, 0, 6), head: r(-34) }), k(1.8, HUG), k(2.7, { ...HUG, body: r(-72, 0, -6), head: r(-34) }), k(3.6, HUG)],
+    climb: [k(0, BACK), k(0.3, { ...BACK, all: m(0, -0.3, 0), armL: r(-10, 0, 40), armR: r(-10, 0, -40) }), k(0.95, { ...HOLD, all: m(0, 0.1, 0), armL: r(6, 0, 4), armR: r(6, 0, -4), legL: r(0, 0, 60), legR: r(0, 0, -60), shinL: r(0, 0, -60), shinR: r(0, 0, 60) }), k(1.7, HOLD)],
+    hurt: [k(0, { ...HOLD, body: r(-10, 24, 16), armL: r(60, 0, 40) }), k(0.6, HOLD)],
+    // Off its hold it lies there on its back, and all four still feel for something above.
+    open: [k(0, { ...BACK, body: r(0, 20, 20) }), k(0.5, { ...BACK, armL: r(-30, 0, 30), armR: r(20, 0, -30) }), k(1.2, { ...BACK, armL: r(24, 0, 20), armR: r(-30, 0, -34) }), k(2, { ...BACK, armL: r(-20, 0, 30), armR: r(20, 0, -20) }), k(2.2, BACK)],
+    dead: [k(0, BACK), k(0.7, { ...BACK, armL: r(-10, 0, 6), armR: r(-10, 0, -6) }), k(1.8, { all: m(0, -0.44, 0), armL: r(10, 0, 96), armR: r(10, 0, -96), legL: r(-84, 0, 20), legR: r(-84, 0, -20) }), k(3, { all: m(0, -0.44, 0), armL: r(10, 0, 98), armR: r(10, 0, -98), legL: r(-88, 0, 22), legR: r(-88, 0, -22) })],
+  },
+};
+
+const sweeper: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 1.02, 0], size: [0.44, 1.1, 0.26], mid: [0, 0.54, 0], look: 'cloth' },
+    { id: 'apron', on: 'body', at: [0, 0.8, 0.17], size: [0.56, 1.5, 0.05], mid: [0, -0.74, 0], look: 'skin' }, { id: 'strap', on: 'body', at: [0, 0.1, -0.16], size: [0.5, 0.1, 0.05], look: 'skin' },
+    // No head: a collar, and in it a bell.
+    { id: 'collar', on: 'body', at: [0, 1.12, 0], size: [0.34, 0.14, 0.32], look: 'skin' }, { id: 'bell', on: 'body', at: [0, 1.24, 0], size: [0.15, 0.17, 0.15], mid: [0, -0.02, 0], look: 'iron' },
+    { id: 'legL', on: 'all', at: [-0.12, 1.0, 0], size: [0.15, 0.98, 0.17], mid: [0, -0.5, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.12, 1.0, 0], size: [0.15, 0.98, 0.17], mid: [0, -0.5, 0], look: 'cloth' },
+    // As wide as a door, and grown together with both arms.
+    { id: 'board', on: 'all', at: [0, 0.1, 0.82], size: [1.5, 1.02, 0.09], mid: [0, 0.45, 0], look: 'lead' }, { id: 'rim', on: 'board', at: [0, -0.04, 0.02], size: [1.56, 0.1, 0.17], look: 'iron' },
+  ],
+  ropes: [{ from: 'body', a: [-0.27, 0.92, 0], to: 'board', b: [-0.44, 0.6, -0.04], thick: 0.13 }, { from: 'body', a: [0.27, 0.92, 0], to: 'board', b: [0.44, 0.6, -0.04], thick: 0.13 }],
+  stand: ['waits'], walk: ['goes'], loops: { waits: 4, goes: 1.4 },
+  poses: {
+    waits: [k(0), k(2, { body: r(2), bell: r(0, 0, 6) }), k(4)],
+    goes: [k(0, { legL: r(-20), legR: r(20), body: r(4), board: m(0, 0.1, 0) }), k(0.7, { legL: r(20), legR: r(-20), body: r(4), board: m(0, 0.14, 0) }), k(1.4, { legL: r(-20), legR: r(20), body: r(4), board: m(0, 0.1, 0) })],
+    // The board stands aside, and it bows, slowly and all the way.
+    bow: [k(0), k(0.35, { board: m(0.5, 0.1, -0.2, [0, 50, 0]) }), k(0.9, { body: r(58), board: m(0.62, 0.1, -0.3, [0, 62, 0]), bell: r(0, 0, 20) }), k(1.25, { body: r(60), board: m(0.62, 0.1, -0.3, [0, 62, 0]), bell: r(0, 0, -16) }), k(1.7)],
+    sweep: [k(0), k(0.4, { body: r(-14), board: m(0, 0.5, -0.12, [-16, 0, 0]), legR: r(16) }), k(0.62, { body: r(10), board: m(0, -0.02, 0), legR: r(24) }), k(0.95, { all: m(0, -0.1, -0.2), body: r(34), board: m(0, 0.08, 0, [-12, 0, 0]), legL: r(-34), legR: r(34) }), k(1.05, { all: m(0, -0.12, 0), body: r(44), board: m(0, 0.1, 0.1, [-10, 0, 0]), legL: r(-40), legR: r(40) }), k(1.35, { all: m(0, -0.12, 0), body: r(44), board: m(0, 0.1, 0.1, [-10, 0, 0]), legL: r(40), legR: r(-40) }), k(1.65, { all: m(0, -0.12, 0), body: r(44), board: m(0, 0.1, 0.1, [-10, 0, 0]), legL: r(-40), legR: r(40) }), k(1.95, { all: m(0, -0.1, 0), body: r(40), board: m(0, 0.08, 0.1, [-10, 0, 0]), legL: r(-34), legR: r(30) }),
+      // Back with it, dragged behind along its side: the front is bare.
+      k(2.3, { body: r(6), board: m(0.86, 0.05, -0.7, [0, 78, 0]), legL: r(-6), legR: r(8) }), k(3.1, { body: r(2), board: m(0.86, 0.05, -0.74, [0, 78, 0]) }), k(3.5)],
+    nudge: [k(0), k(0.42, { body: r(-8, -30), board: m(-0.3, 0.6, -0.5, [0, -40, 0]) }), k(0.68, { body: r(-8, -34), board: m(-0.3, 0.62, -0.52, [0, -44, 0]) }), k(0.8, { body: r(14, 20), board: m(0.2, 0.4, 0.32, [0, 14, 0]) }), k(1.1, { body: r(8, 14), board: m(0.6, 0.1, -0.3, [0, 60, 0]) }), k(1.5)],
+    hurt: [k(0, { body: r(-16), bell: r(0, 0, 40) }), k(0.6)],
+    open: [k(0, { body: r(-20), board: m(0.8, 0, -0.3, [60, 40, 0]) }), k(0.5, { all: m(0, -0.5, 0), body: r(40), legL: r(-70), legR: r(50), board: m(0.7, 0, 0, [70, 20, 0]) }), k(2, { all: m(0, -0.5, 0), body: r(44), legL: r(-70), legR: r(50), board: m(0.7, 0, 0, [70, 20, 0]) }), k(2.2)],
+    // Once more it bows, and goes on bowing.
+    dead: [k(0, { body: r(-8) }), k(1.0, { body: r(62), board: m(0, 0, 0.3, [30, 0, 0]) }), k(2.2, { all: m(0, -0.62, 0), body: r(104), legL: r(-80), legR: r(44), board: m(0, 0.0, 0.5, [84, 0, 0]) }), k(3, { all: m(0, -0.66, 0), body: r(108), legL: r(-84), legR: r(44), board: m(0, 0.0, 0.5, [86, 0, 0]) })],
+  },
+};
+
+/** The noose in the air: there only while it goes round. */
+const AWAY: Record<string, Put> = { loop1: no, loop2: no, loop3: no, loop4: no }, THERE: Record<string, Put> = { loop1: {}, loop2: {}, loop3: {}, loop4: {} };
+const cr = (t: number, p: Record<string, Put> = {}): Key => k(t, { ...AWAY, ...p });
+const knotter: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 0.36, 0], size: [0.46, 0.52, 0.34], mid: [0, 0.24, 0.02], look: 'cloth' }, { id: 'head', on: 'body', at: [0, 0.5, 0.14], size: [0.24, 0.25, 0.24], mid: [0, 0.08, 0.08], look: 'skin' },
+    // All the knots it has ever made.
+    { id: 'knots', on: 'body', at: [0, 0.34, -0.36], size: [0.74, 0.66, 0.5], look: 'cloth' }, { id: 'knots2', on: 'knots', at: [0.12, 0.42, -0.02], size: [0.42, 0.36, 0.36], look: 'lead' }, { id: 'knots3', on: 'knots', at: [-0.3, -0.2, -0.1], size: [0.36, 0.34, 0.42], look: 'lead' },
+    { id: 'armL', on: 'body', at: [-0.28, 0.42, 0.06], size: [0.1, 0.5, 0.1], mid: [0, -0.24, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.28, 0.42, 0.06], size: [0.1, 0.5, 0.1], mid: [0, -0.24, 0], look: 'skin' },
+    // Fingers that are ends of rope.
+    ...['L', 'R'].flatMap((s) => [-0.07, 0, 0.07].map((x, i): Part => ({ id: `f${s}${i}`, on: `arm${s}`, at: [x, -0.48, 0], size: [0.035, 0.62, 0.035], mid: [0, -0.29, 0], look: 'cloth' }))),
+    { id: 'thighL', on: 'all', at: [-0.2, 0.36, 0.04], size: [0.18, 0.2, 0.46], mid: [0, 0, 0.18], look: 'cloth' }, { id: 'thighR', on: 'all', at: [0.2, 0.36, 0.04], size: [0.18, 0.2, 0.46], mid: [0, 0, 0.18], look: 'cloth' },
+    { id: 'footL', on: 'thighL', at: [0, -0.06, 0.34], size: [0.13, 0.3, 0.13], mid: [0, -0.15, 0], look: 'skin' }, { id: 'footR', on: 'thighR', at: [0, -0.06, 0.34], size: [0.13, 0.3, 0.13], mid: [0, -0.15, 0], look: 'skin' },
+    { id: 'loop', on: 'all', at: [0.1, 1.5, 0.1], look: 'cloth' }, { id: 'loop1', on: 'loop', at: [0.42, 0, 0], size: [0.05, 0.05, 0.86], look: 'cloth' }, { id: 'loop2', on: 'loop', at: [-0.42, 0, 0], size: [0.05, 0.05, 0.86], look: 'cloth' }, { id: 'loop3', on: 'loop', at: [0, 0, 0.42], size: [0.8, 0.045, 0.05], look: 'cloth' }, { id: 'loop4', on: 'loop', at: [0, 0, -0.42], size: [0.8, 0.045, 0.05], look: 'cloth' },
+  ],
+  stand: ['squats'], walk: ['waddles'], loops: { squats: 2.8, waddles: 0.9 },
+  poses: {
+    squats: [cr(0, { armL: r(-50, 0, 14), armR: r(-50, 0, -14), fL0: r(-20), fR0: r(-20) }), cr(1.4, { body: r(4), armL: r(-58, 0, 18), armR: r(-44, 0, -10), fL1: r(-30), fR1: r(-24), head: r(6, 10) }), cr(2.8, { armL: r(-50, 0, 14), armR: r(-50, 0, -14), fL0: r(-20), fR0: r(-20) })],
+    waddles: [cr(0, { all: r(0, 0, 6), armL: r(-40), armR: r(-60), thighL: r(-24), thighR: r(6) }), cr(0.45, { all: r(0, 0, -6), armL: r(-60), armR: r(-40), thighL: r(6), thighR: r(-24) }), cr(0.9, { all: r(0, 0, 6), armL: r(-40), armR: r(-60), thighL: r(-24), thighR: r(6) })],
+    // Twice slowly round above its head, once more quickly, and it is gone.
+    noose: [cr(0, { armR: r(-60) }), k(0.2, { armR: r(-170, 0, -8), armL: r(-40), loop: {} }), k(0.5, { body: r(-6), armR: r(-176, 0, -8), armL: r(-60), loop: m(0, 0.1, -0.1, [6, 360, 0]) }), k(0.76, { body: r(-10), armR: r(-178, 0, -8), armL: r(-70), loop: m(0, 0.14, -0.2, [10, 720, 0]) }), k(0.96, { body: r(-14), armR: r(-190, 0, -8), armL: r(-80), loop: m(0, 0.12, -0.3, [14, 1080, 0]) }), cr(1.06, { body: r(24), armR: r(-96), armL: r(-30) }), cr(1.7, { body: r(16), armR: r(-80), armL: r(-60), fR1: r(-20) }), cr(2.2)],
+    slap: [cr(0), cr(0.4, { body: r(-10, 50), armR: r(-100, 0, 50) }), cr(0.6, { body: r(-10, 56), armR: r(-100, 0, 56) }), cr(0.74, { body: r(14, -36), armR: r(-90, 0, -20) }), cr(1.1, { body: r(10, -30), armR: r(-70, 0, -10) }), cr(1.7)],
+    hurt: [cr(0, { body: r(-20), armL: r(-90, 0, 30), armR: r(-90, 0, -30) }), cr(0.6)],
+    open: [cr(0, { body: r(-24) }), cr(0.5, { all: r(-24), armL: r(-20, 0, -60), armR: r(-20, 0, 60), thighL: r(-30), thighR: r(-20) }), cr(2, { all: r(-24), armL: r(-20, 0, -50), armR: r(-20, 0, 50), thighL: r(-30), thighR: r(-20) }), cr(2.2)],
+    // It winds its arms round its own knees and is tied.
+    dead: [cr(0, { body: r(-14) }), cr(1, { body: r(40), head: r(30), armL: r(-60, 0, -30), armR: r(-60, 0, 30) }), cr(3, { all: m(0, -0.06, 0, [0, 0, 78]), body: r(46), head: r(34), armL: r(-64, 0, -30), armR: r(-64, 0, 30) })],
+  },
+};
+
+// He has grown together with his winch. Everything above it is `top`.
+const gt = (t: number, p: Record<string, Put> = {}): Key => k(t, { ...AWAY, whip: no, armL: r(-24, 0, 12), armR: r(-24, 0, -12), foreL: r(-50), foreR: r(-50), top: r(8), ...p });
+const FREE: Record<string, Put> = { armL: r(-170, 0, 10), armR: r(-170, 0, -10), foreL: r(-20), foreR: r(-20) };
+const flung = (t: number, turn: number, s: 'L' | 'R', p: Record<string, Put> = {}): Key => gt(t, { top: r(20, turn), [`arm${s}`]: r(-82), [`fore${s}`]: r(6), [`arm${s === 'L' ? 'R' : 'L'}`]: r(-20, 0, s === 'L' ? -40 : 40), ...p });
+const round = (s: 'L' | 'R', q: 1 | -1): Key[] => [gt(0), flung(0.5, 80 * q, s, { [`fore${s}`]: r(-70) }), flung(1.15, 115 * q, s), flung(1.42, -115 * q, s), flung(2.2, -100 * q, s, { [`arm${s}`]: r(-60) }), gt(3.0)];
+const tying = (t: number, n: number): Key => gt(t, { top: r(46, 180, n % 2 ? 7 : -7), armL: r(n % 2 ? -64 : -40, 0, 8), armR: r(n % 2 ? -40 : -64, 0, -8), foreL: r(n % 2 ? -10 : -50), foreR: r(n % 2 ? -50 : -10), head: r(16) });
+const gatherer: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    // The wooden drum, full of rope, and its two cheeks.
+    { id: 'drum', on: 'all', at: [0, 0.62, 0], size: [1.9, 0.78, 1.9], look: 'cloth' }, { id: 'drum2', on: 'drum', at: [0, 0, 0], size: [1.86, 0.7, 1.86], look: 'cloth' }, { id: 'cheek1', on: 'all', at: [0, 0.12, 0], size: [2.5, 0.2, 2.5], look: 'lead' }, { id: 'cheek2', on: 'all', at: [0, 1.12, 0], size: [2.3, 0.18, 2.3], look: 'lead' },
+    { id: 'top', on: 'all', at: [0, 1.2, 0], look: 'cloth' },
+    { id: 'body', on: 'top', at: [0, 0, 0], size: [1.3, 1.36, 0.94], mid: [0, 0.66, 0], look: 'cloth' }, { id: 'coil1', on: 'body', at: [0, 0.42, 0], size: [1.46, 0.2, 1.1], look: 'skin' }, { id: 'coil2', on: 'body', at: [0, 0.86, 0], size: [1.52, 0.22, 1.16], look: 'skin' },
+    // No neck: the head sinks into the turns of rope, and where an eye would be there is a knot.
+    { id: 'head', on: 'body', at: [0, 1.36, 0.1], size: [0.66, 0.46, 0.62], mid: [0, 0.12, 0], look: 'cloth' }, { id: 'coil3', on: 'body', at: [0, 1.4, 0.02], size: [0.98, 0.24, 0.86], look: 'skin' }, { id: 'eye', on: 'head', at: [0.12, 0.2, 0.32], size: [0.17, 0.17, 0.12], look: 'lead' },
+    { id: 'armL', on: 'body', at: [-0.92, 1.1, 0.1], size: [0.5, 1.5, 0.5], mid: [0, -0.66, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.92, 1.1, 0.1], size: [0.5, 1.5, 0.5], mid: [0, -0.66, 0], look: 'skin' },
+    { id: 'foreL', on: 'armL', at: [0, -1.4, 0], size: [0.72, 1.4, 0.72], mid: [0, -0.62, 0], look: 'cloth' }, { id: 'foreR', on: 'armR', at: [0, -1.4, 0], size: [0.72, 1.4, 0.72], mid: [0, -0.62, 0], look: 'cloth' },
+    { id: 'handL', on: 'foreL', at: [0, -1.4, 0], size: [0.34, 0.6, 0.26], mid: [0, -0.2, 0], look: 'skin' }, { id: 'handR', on: 'foreR', at: [0, -1.4, 0], size: [0.34, 0.6, 0.26], mid: [0, -0.2, 0], look: 'skin' },
+    // All the ropes of the town in one bundle through the skylight.
+    { id: 'sheaf', on: 'top', at: [0, 1.6, -0.5], look: 'skin' },
+    { id: 'loop', on: 'all', at: [0, 4.4, 0], look: 'cloth' }, { id: 'loop1', on: 'loop', at: [0.6, 0, 0], size: [0.09, 0.09, 1.26], look: 'skin' }, { id: 'loop2', on: 'loop', at: [-0.6, 0, 0], size: [0.09, 0.09, 1.26], look: 'skin' }, { id: 'loop3', on: 'loop', at: [0, 0, 0.6], size: [1.14, 0.08, 0.09], look: 'skin' }, { id: 'loop4', on: 'loop', at: [0, 0, -0.6], size: [1.14, 0.08, 0.09], look: 'skin' },
+    { id: 'whip', on: 'all', at: [0, 0.12, 1.4], size: [0.16, 0.14, 1], mid: [0, 0, 0.5], look: 'skin' },
+  ],
+  ropes: [{ from: 'all', a: [0, 11, 0], to: 'sheaf', b: [0, 0, 0], thick: 0.4 }],
+  stand: ['sits', 'grips'], walk: ['sits', 'grips'], loops: { sits: 4.2, grips: 3 },
+  poses: {
+    sits: [gt(0), gt(2.1, { top: r(11, 0, 2), armL: r(-28, 0, 14), foreL: r(-54), head: r(6) }), gt(4.2)],
+    // One arm holds all of them down against his chest.
+    grips: [gt(0, { armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2) }), gt(1.5, { top: r(12, 0, -3), armL: r(-64, 0, 30), foreL: r(-114), sheaf: m(0, -0.3, 1.2) }), gt(3, { armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2) })],
+    noose: [gt(0), gt(0.35, { ...THERE, top: r(-4, 40), armR: r(-150, 0, -14), foreR: r(-20), loop: {} }), gt(0.7, { ...THERE, top: r(-8, 50), armR: r(-172, 0, -14), foreR: r(-10), loop: m(0, 0.4, 0, [4, 360, 0]) }), gt(1.0, { ...THERE, top: r(-12, 56), armR: r(-178, 0, -14), foreR: r(-10), loop: m(0, 0.5, -0.3, [8, 740, 0]) }), gt(1.2, { ...THERE, top: r(-14, 60), armR: r(-190, 0, -14), foreR: r(-10), loop: m(0, 0.4, -0.6, [14, 1080, 0]) }), gt(1.32, { top: r(26, -16), armR: r(-90), foreR: r(-4) }), gt(1.9, { top: r(22, -10), armR: r(-86), foreR: r(-6) }),
+      // The arm itself is the drum: it turns, and he comes.
+      gt(2.3, { top: r(-6, 10), armR: r(-80), foreR: r(-6, 220) }), gt(2.8, { top: r(-10, 14), armR: r(-78), foreR: r(-8, 520) }), gt(3.3, { top: r(-8, 14), armR: r(-70), foreR: r(-14, 760) }), gt(4, { foreR: r(-50, 720) })],
+    press: [gt(0), gt(0.5, { top: r(-10, -14), armL: r(-150, 0, 6), foreL: r(-30) }), gt(0.92, { top: r(-16, -18), armL: r(-176, 0, 4), foreL: r(-14) }), gt(0.99, { top: r(30, 10), armL: r(-76, 0, -14), foreL: r(-2) }), gt(1.8, { top: r(32, 10), armL: r(-78, 0, -14), foreL: r(-2) }), gt(2.9)],
+    spool: round('R', 1), spool2: round('L', -1),
+    lash: [gt(0), gt(0.5, { top: r(-10, 24), armR: r(-170, 0, -10), foreR: r(-10) }), gt(1.15, { top: r(-20, 20), armR: r(-200, 0, -10), foreR: r(-24) }), gt(1.21, { top: r(24, -10), armR: r(-92), foreR: r(-4), whip: { s: [1, 1, 12] } }), gt(1.6, { top: r(30, -10), armR: r(-84), foreR: r(-4), whip: { s: [1, 1, 12] } }), gt(1.9, { top: r(24), armR: r(-70), foreR: r(-20), whip: { s: [1, 1, 0.1] } }), gt(2.5)],
+    unwind: [gt(0), gt(0.6, { top: r(14, -50), armL: r(-60, 0, 40), armR: r(-60, 0, -40), foreL: r(-90), foreR: r(-90) }), gt(1.2, { top: r(18, -80), armL: r(-60, 0, 44), armR: r(-60, 0, -44), foreL: r(-100), foreR: r(-100) }), gt(1.45, { top: r(4, 250), armL: r(0, 0, -84), armR: r(0, 0, 84), foreL: r(0), foreR: r(0) }), gt(1.7, { top: r(4, 340), armL: r(0, 0, -80), armR: r(0, 0, 80), foreL: r(0), foreR: r(0) }), gt(3, { top: r(8, 360) })],
+    // The rope comes back at him.
+    snapped: [gt(0, { top: r(-10) }), gt(0.3, { top: r(-34, 16), armR: r(-150, 0, 40), foreR: r(-60), armL: r(-60, 0, -50) }), gt(1.0, { top: r(-26, 12, 8), armR: r(-90, 0, 50), foreR: r(-70), armL: r(-40, 0, -50) }), gt(2.2, { top: r(-10, 0, 4), armR: r(-50, 0, 20) }), gt(2.9)],
+    // Away from everything, up, after it: both hands, open.
+    grasp: [gt(0), gt(0.35, { ...FREE, top: r(-20), head: r(-40) }), gt(1.0, { ...FREE, top: m(0, 0.24, 0, [-24, 0, 0]), foreL: r(0), foreR: r(0), head: r(-50) }), gt(2.4, { ...FREE, top: m(0, 0.2, 0, [-24, 0, 4]), foreL: r(-4), foreR: r(-4), head: r(-50) }), gt(3.0, { top: r(30), armL: r(-20, 0, -8), armR: r(-20, 0, 8), foreL: r(-10), foreR: r(-10), head: r(20) }), gt(3.4)],
+    glance: [gt(0), gt(0.4, { top: r(2), head: r(-44) }), gt(0.8, { top: r(2), head: r(-44) }), gt(1.1)],
+    gather: [gt(0), gt(0.5, { ...FREE, top: r(-14), head: r(-40) }), gt(1.0, { ...FREE, top: r(10, 20), armL: r(-60, 0, 30), foreL: r(-100), sheaf: m(0, -0.1, 0.6), head: r(-20) }), gt(1.5, { ...FREE, top: r(16, -20), armR: r(-60, 0, -30), foreR: r(-100), armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.0) }), gt(2.2, { top: r(24), armL: r(-60, 0, 34), foreL: r(-116), armR: r(-60, 0, -34), foreR: r(-116), sheaf: m(0, -0.3, 1.2) }), gt(3.0, { armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2) })],
+    // Low this time and short, from the hip; the other arm does not let go.
+    tether: [gt(0, { armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2) }), gt(0.4, { ...THERE, top: r(12, 60), armR: r(10, 0, 40), foreR: r(-10), armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2), loop: m(1.9, -2.6, -0.6, [0, 200, 70]) }), gt(0.92, { ...THERE, top: r(14, 70), armR: r(26, 0, 40), foreR: r(-10), armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2), loop: m(1.7, -2.6, -1.4, [0, 560, 70]) }), gt(1.04, { top: r(20, -20), armR: r(-80), foreR: r(-4), armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2) }), gt(2.0, { armL: r(-60, 0, 30), foreL: r(-110), sheaf: m(0, -0.3, 1.2) })],
+    // His back to everybody, one end after the other to the rings in the ground.
+    ties: [gt(0), tying(0.9, 0), ...[1, 2, 3, 4, 5, 6].map((n) => tying(0.9 + n * 0.86, n)), gt(6.6, { top: r(24, 180), armL: r(-6), armR: r(-6), foreL: r(-6), foreR: r(-6), head: r(30) }), gt(60, { top: r(26, 180), armL: r(-4), armR: r(-4), foreL: r(-6), foreR: r(-6), head: r(32) })],
+    hurt: [gt(0, { top: r(-6, 0, 5) }), gt(0.5)],
+    open: [gt(0, { top: r(-16) }), gt(0.6, { top: r(40), armL: r(-60, 0, -10), armR: r(-60, 0, 10), foreL: r(-16), foreR: r(-16), head: r(20) }), gt(2.6, { top: r(42), armL: r(-62, 0, -10), armR: r(-62, 0, 10), foreL: r(-16), foreR: r(-16), head: r(22) }), gt(3)],
+    dead: [gt(0, { top: r(24, 180), armL: r(-6), armR: r(-6), foreL: r(-6), foreR: r(-6), head: r(30) }), gt(2.5, { top: r(44, 180), armL: r(-40), armR: r(-40), foreL: r(-4), foreR: r(-4), head: r(38) }), gt(6, { top: r(46, 180), armL: r(-42), armR: r(-42), foreL: r(-4), foreR: r(-4), head: r(40) })],
+  },
+};
+
+export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer, inverted, sweeper, knotter, gatherer };
 
 const NONE: Required<Put> = { r: [0, 0, 0], m: [0, 0, 0], s: [1, 1, 1] };
 /** How every part is put at this moment of a pose. Between two keys it eases in and out; loops go round. */

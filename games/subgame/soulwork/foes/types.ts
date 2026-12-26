@@ -149,6 +149,17 @@ export interface Sort extends Kind {
    *  `grown`: the same by its phases. `shed` lets a lump come down on his place; run into one with `rush` it does `stub`. Entering a phase, at the `hit` of that
    *  move, the ground gives way. `spare`, once in the last phase: he stands beside one of the things of its place, and the blow goes past him. */
   bears?: { offer: string; empty: string; gaze: string; stoop: string; most: number; more: number; grown: number[]; shed: string; lump: { r: number; secs: number; damage: number; push: number }; rush: string; stub: string; press: string; spare: string };
+  /** It lives on the ceiling, `below` metres under it, and comes along there until it is straight above him: `drop`. Where there is no ceiling it cannot follow;
+   *  at the edge it lets itself fall towards him, `leap`, and then holds on to whatever stands there, `cling`. Knocked down it goes up again with `climb`. */
+  ceils?: { drop: string; leap: string; cling: string; climb: string; below: number };
+  /** Says good morning before anything else: once, when it has seen him. */
+  greets?: string;
+  /** Weight that lies on the ground within `far` it pushes away from the middle of its round before it minds him: goes round it and does `do`. */
+  broom?: { do: string; far: number };
+  /** It holds what is tied to it. The noose cut while it draws somebody in: `snapped`. Somebody else's rope in its room cut: it lets go of everything and does `grasp`,
+   *  each time shorter by `less` seconds, and after `most` times only `glance`. In its last phase it does `tether` as soon as he is free. Its life down to `last` it turns away
+   *  and does `ties`; at the `hit` of that it is over, whether anybody has struck it or not. */
+  reels?: { noose: string; tether: string; snapped: string; grasp: string; glance: string; less: number; most: number; ties: string; last: number };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

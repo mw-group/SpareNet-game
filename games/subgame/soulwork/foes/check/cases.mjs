@@ -143,4 +143,31 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
 }
 // The other striker fell behind a bench: the one that is left does not walk against it for ever.
 { const q = make([{ sort: 'striker', x: -1.5, z: 4 }, { sort: 'striker', x: 1.5, z: 4 }]); q.ring.hero.z = 1; let n = 0; q.run(20, (r) => { well(r); const [a, b] = r.foes; if (r.now > 3 && b.stance !== 'dead') { b.x = 4; b.z = 9; b.hp = 0; b.stance = 'dead'; } if (r.now > 3) { if (a.stance === 'idle') { a.x = -1.5; a.z = 4; } else n++; } }); say('striker: the last one strikes though it cannot get there', n > 60, `${n}`); }
+// The high pan. The one on the ceiling: comes above him and drops; aside, and it hangs there to be struck; at the end of the ceiling it leaps and lies in the open.
+{
+  const a = make([{ sort: 'inverted', x: 0, z: 6 }]), f = a.ring.foes[0]; a.ring.hero.z = 1; let low = 9, high = 0; a.run(6, (r) => { well(r); if (f.stance === 'idle') high = Math.max(high, f.lift); low = Math.min(low, f.lift); });
+  say('inverted: along the ceiling, down on him', a.seen.some((q) => q.move === 'drop') && a.ring.news.some((q) => q.t === 'caught' || q.t === 'hit') && high > 2.4 && low < 1, `${a.seen.map((q) => q.move).join(' ')}, hangs ${high.toFixed(1)}, comes to ${low.toFixed(1)}`);
+  const b = make([{ sort: 'inverted', x: 0, z: 6 }]), g = b.ring.foes[0]; b.ring.open = 8; b.ring.hero.z = 10.5; b.run(9, well, (r) => (g.move === 'leap' && g.stance === 'act' && g.t > 0.6 && g.t < 1.2 ? { ...NO, x: 1 } : NO));
+  say('inverted: beyond the ceiling it leaps, clings and climbs again', ['leap', 'cling', 'climb'].every((n) => b.seen.some((q) => q.move === n)), `${b.seen.map((q) => q.move).join(' ')}, z ${g.z.toFixed(1)}`);
+}
+// The sweeper bows first, pushes and never hurts; blades spring off its board but not off its side.
+{
+  const { ring, run, seen } = make([{ sort: 'sweeper', x: 0, z: 5 }]); ring.hero.z = 1; const from = ring.hero.z; run(5); const h = ring.hero;
+  say('sweeper: good morning, then five metres', seen[0]?.move === 'bow' && seen[1]?.move === 'sweep' && h.hp === h.hpMax && from - h.z > 3, `${seen.map((q) => q.move).join(' ')}, ${(from - h.z).toFixed(1)} m, life ${h.hp} of ${h.hpMax}`);
+  const c = make([{ sort: 'sweeper', x: 0, z: 5 }]); c.ring.hero.z = -3; c.ring.field.heap = { x: 3, y: 0, z: 7 }; c.run(9, well, () => NO); say('sweeper: what lies about goes out first', c.seen[1]?.move === 'sweep' && Math.abs(c.ring.foes[0].face - 180) > 60, c.seen.map((q) => q.move).join(' '));
+}
+// The knotter ties him; not again while he is tied, and three seconds after.
+{
+  const { ring, run, seen } = make([{ sort: 'knotter', x: 0, z: 6 }]); ring.hero.z = 1; run(20, well); const n = ring.news.filter((q) => q.t === 'windup' && q.move === 'noose').map((q) => ({ at: q.at2 })), told = ring.news.filter((q) => q.t === 'roped').length;
+  say('knotter: ties him, and waits', told >= 1 && n.length === 2 && n[1].at - n[0].at > 11, `${n.map((q) => q.at.toFixed(1)).join(' ')}, tied ${told}`);
+}
+// The one who holds them all: draws him in and strikes; cut, he staggers; somebody else's cut, he forgets everything; at the end he turns away.
+{
+  const a = make([{ sort: 'gatherer', x: 0, z: 9 }]); a.ring.hero.z = -2; a.run(12, well); const i = a.seen.findIndex((q) => q.move === 'noose'); say('gatherer: draws him in, then the arm', a.ring.news.some((q) => q.t === 'roped') && a.seen.some((q, n) => n > i && q.move === 'press'), a.seen.map((q) => q.move).join(' '));
+  const b = make([{ sort: 'gatherer', x: 0, z: 9 }]); b.ring.hero.z = -2; let tied = -1; b.run(12, (r) => { well(r); if (tied < 0 && r.news.some((q) => q.t === 'roped')) tied = r.now; }, (r) => ({ ...NO, heavy: tied > 0 && r.now - tied > 0.1 && r.now - tied < 0.14 })); say('gatherer: cut while he draws', b.ring.news.some((q) => q.t === 'rope-cut') && b.seen.some((q) => q.move === 'snapped'), b.seen.map((q) => q.move).join(' '));
+  const c = make([{ sort: 'gatherer', x: 0, z: 9 }]); c.ring.hero.z = 4; const cords = Array.from({ length: 6 }, (_, k) => ({ x: k, y: 0, z: 0, cut: false })); c.ring.field.cords = cords; c.run(48, (r) => { well(r); cords.forEach((q, k) => { if (r.now > 3 + k * 7) q.cut = true; }); });
+  say('gatherer: runs after each rope that is not his, and at last only looks', c.seen.filter((q) => q.move === 'grasp').length === 4 && c.seen.filter((q) => q.move === 'glance').length === 2, c.seen.filter((q) => /grasp|glance/.test(q.move)).map((q) => q.at.toFixed(0)).join(' '));
+  const d = make([{ sort: 'gatherer', x: 0, z: 9 }]); d.ring.hero.z = 4; d.run(1, well); d.ring.foes[0].hp = 80; let ends = 0; d.run(16, well); d.run(0.1, (r) => { well(r); }); const mv = d.seen.at(-1).move; say('gatherer: at the end he ties his knots', mv === 'ties', d.seen.map((q) => q.move).join(' '));
+  const e = make([{ sort: 'gatherer', x: 0, z: 9 }]); e.ring.hero.z = 4; e.run(1, well); e.ring.foes[0].hp = 900; e.run(12, well); say('gatherer: late there is one rope left', e.seen.some((q) => q.move === 'gather') && e.seen.some((q) => q.move === 'tether'), e.seen.map((q) => q.move).join(' '));
+}
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

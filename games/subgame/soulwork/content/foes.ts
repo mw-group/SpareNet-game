@@ -592,5 +592,89 @@ const allbearer: Sort = {
   links: [{ after: 'offer', at: 1.95, when: 'hit', do: 'hoist', chance: 1 }, { after: 'empty', at: 1.62, when: 'always', do: 'gaze', chance: 1 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer };
+// ───────── The High Pan ─────────
+
+/** 倒着走的. It lives on the ceiling and wants somebody who holds it down. Its answer: watch its shadow on the ground, and lead it to where there is no ceiling. */
+const inverted: Sort = {
+  id: 'inverted', hp: 85, radius: 0.4, poise: 45, tall: 1.2, firm: 0, mass: 2, wary: true, taken: 1, weight: 1, sight: 9, view: 200, hears: 4, turn: 200,
+  ceils: { drop: 'drop', leap: 'leap', cling: 'cling', climb: 'climb', below: 1.1 },
+  phases: [phase(1, 2.7, [0, 0.4], [1.0, 2.0])],
+  moves: table([
+    // The shadow stands still on him: both hands let go, a breath, and it hangs down to his shoulders. The hands are at his height then, and they stay there.
+    move('drop', 0.95, 1.1, 2.9, 0.95, 180, 30, { shape: 'burst', grab: true, hold: 1.0, turn: 0, lock: 0, soft: 1.12, taken: 1.25 }),
+    move('leap', 0.9, 1.15, 1.7, 1.2, 60, 26, { grab: true, hold: 0.8, step: 2.4, from: 0.62, to: 1.0, turn: 120, lock: 0.6 }),
+    // No ceiling: it lies in the air and holds on to whatever stands there.
+    move('cling', 0.2, 0.2, 3.6, 0, 0, 0, { turn: 0, lock: 0, soft: 0.1, taken: 1.4, open: true }),
+    move('climb', 1.0, 1.0, 1.7, 0, 0, 0, { turn: 0, lock: 0, taken: 1.1 }),
+  ]),
+  choices: [],
+  links: [{ after: 'leap', at: 1.2, when: 'missed', do: 'cling', chance: 1 }],
+};
+
+/** 打扫的. The politest of all. It never hurts anybody, it only pushes. Its answer: not between it and the edge; to its side, while it draws the board back. */
+const sweeper: Sort = {
+  id: 'sweeper', hp: 130, radius: 0.5, poise: 65, tall: 2.3, firm: 1, mass: 0.4, taken: 0.9, weight: 3, sight: 12, view: 80, hears: 3, turn: 110,
+  plate: { back: 0, taken: 0.12, front: 48 }, greets: 'bow', broom: { do: 'sweep', far: 9 },
+  phases: [phase(1, 1.8, [1.4, 2.8], [0.9, 1.8])],
+  moves: table([
+    move('bow', 1.2, 1.2, 1.7, 0, 0, 0, { turn: 60, lock: 0.4 }),
+    // The board is set down on the ground, the shoulders come over it; then five metres straight on.
+    move('sweep', 1.05, 1.95, 3.5, 1.5, 38, 0, { force: 3, push: 0, guard: 14, heft: true, shove: 5, straight: true, stop: 0.04, step: 4.6, from: 1.05, to: 1.95, turn: 110, lock: 0.86, bare: [2.0, 3.4], soft: 2.0, taken: 1.15 }),
+    // One who has come round: the handle, short.
+    move('nudge', 0.7, 0.82, 1.5, 1.7, 75, 0, { force: 2, push: 0, guard: 10, parry: true, shove: 2.2, turn: 190, lock: 0.48, bare: [0.84, 1.45], soft: 0.86, taken: 1 }),
+  ]),
+  choices: [{ do: 'sweep', gap: [0.6, 4.6], side: [0, 30], weight: 3, cool: 2.4, thirst: 2 }, { do: 'nudge', gap: [0, 1.2], side: [0, 120], weight: 2, cool: 1.6 }],
+  links: [],
+};
+
+/** 打结的. Ties up everybody so that nobody gets lost. Its answer: aside while its hand goes round; tied, pull the rope tight and strike it. */
+const knotter: Sort = {
+  id: 'knotter', hp: 65, radius: 0.45, poise: 35, tall: 1.25, firm: 0, mass: 1, taken: 1, weight: 2, sight: 13, view: 80, hears: 4, turn: 220, back: true,
+  phases: [phase(1, 2.2, [3.6, 6.4], [0.9, 1.8])],
+  moves: table([
+    // The hand goes round twice above its head, then once more, and it flies.
+    move('noose', 1.0, 1.05, 2.2, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 200, lock: 0.9, soft: 1.1, taken: 1.1, lob: { what: 'noose', speed: 9, r: 0.35 }, ropes: { long: 4, stays: 8 } }),
+    move('slap', 0.6, 0.74, 1.7, 1.6, 50, 17, { parry: true, turn: 200, lock: 0.42, soft: 0.8 }),
+  ]),
+  choices: [{ do: 'noose', gap: [1.6, 9], side: [0, 40], weight: 3, cool: 11.5, open: true, seen: 100 }, { do: 'slap', gap: [0, 1.2], side: [0, 60], weight: 2, cool: 2.2 }],
+  links: [],
+};
+
+/** 收绳的. He holds all of them and cannot let go. He never leaves his winch; whoever is tied to him comes to him. Its answers: cut the rope while it draws, or run along with it and strike first;
+ *  cut somebody else's, and he forgets everybody; and at the end let him tie his knots. */
+const gatherer: Sort = {
+  id: 'gatherer', hp: 2200, radius: 1.5, poise: 210, calm: 8, tall: 3.4, firm: 3, mass: 0, big: true, wary: true, taken: 0.8, weight: 130, sight: 26, view: 200, hears: 26, turn: 70, boss: true, stays: true, open: 3,
+  edge: { ahead: 60, side: 60, near: 4 },
+  reels: { noose: 'noose', tether: 'tether', snapped: 'snapped', grasp: 'grasp', glance: 'glance', less: 0.4, most: 4, ties: 'ties', last: 0.05 },
+  phases: [phase(1, 0, [0, 30], [0.8, 1.7]), phase(0.52, 0, [0, 30], [0.6, 1.3], { pace: [1, 1.12], enter: 'gather' })],
+  moves: table([
+    // One arm winds up behind him, the loop goes round in the air; then it flies, holds, and the arm turns.
+    move('noose', 1.25, 1.3, 4.0, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 90, lock: 1.1, soft: 1.4, taken: 1.05, lob: { what: 'noose', speed: 13, r: 0.4 }, ropes: { long: 24, stays: 8, hauls: { after: 0.5, speed: 9 } } }),
+    // Whoever he has drawn in is held under his arm; it comes down late enough to be gone.
+    move('press', 0.95, 1.02, 2.9, 1.3, 0, 78, { shape: 'burst', at: [0, 2.9], turn: 110, lock: 0.74, shove: 1.5, soft: 1.15, taken: 1.15 }),
+    move('spool', 1.15, 1.42, 3.0, 4.7, 0, 72, { shape: 'sweep', path: [115, -115], turn: 60, lock: 0.7, shove: 1.6, soft: 1.45, taken: 1.15 }),
+    move('spool2', 1.15, 1.42, 3.0, 4.7, 0, 72, { shape: 'sweep', path: [-115, 115], turn: 60, lock: 0.7, shove: 1.6, soft: 1.45, taken: 1.15 }),
+    // A rope's end, straight down over the whole place.
+    move('lash', 1.2, 1.26, 2.5, 13, 0, 68, { shape: 'thrust', wide: 0.55, inner: 2, turn: 80, lock: 0.95, soft: 1.35, taken: 1.05 }),
+    // All of him turns once: whoever stood in his back is thrown off.
+    move('unwind', 1.25, 1.45, 3.0, 3.6, 180, 75, { shape: 'burst', turn: 0, lock: 0, shove: 2.2, soft: 1.5, taken: 1.25 }),
+    move('snapped', 0.3, 0.3, 2.9, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.35 }),
+    // Somebody flies away. He has nothing left for the one who stands before him.
+    move('grasp', 0.5, 0.5, 2.6, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.25 }),
+    move('glance', 0.2, 0.2, 1.1, 0, 0, 0, { turn: 0, lock: 0, taken: 1.1 }),
+    // All the ropes into one hand; from now on there is only one between him and you.
+    move('gather', 1.8, 1.8, 3.0, 0, 0, 0, { turn: 0, lock: 0, taken: 0.2 }),
+    move('tether', 1.0, 1.05, 2.0, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 120, lock: 0.9, soft: 1.1, taken: 1.05, lob: { what: 'noose', speed: 15, r: 0.45 }, ropes: { long: 7, stays: 20 } }),
+    // One end after the other to the rings in the ground, his back to everybody.
+    move('ties', 6.2, 6.2, 60, 0, 0, 0, { turn: 0, lock: 0, taken: 1 }),
+  ]),
+  choices: [
+    { do: 'noose', gap: [1.2, 24], side: [0, 60], weight: 6, cool: 7, phase: 0, thirst: 2 }, { do: 'press', gap: [0, 2.8], side: [0, 40], weight: 2.6, cool: 2 },
+    { do: 'spool', gap: [0, 3.4], side: [0, 120], weight: 2.2, cool: 3 }, { do: 'spool2', gap: [0, 3.4], side: [0, 120], weight: 2.2, cool: 3 },
+    { do: 'lash', gap: [2.4, 12], side: [0, 30], weight: 2.2, cool: 3, thirst: 2 }, { do: 'unwind', gap: [0, 2.2], side: [0, 180], weight: 1.6, cool: 5 }, { do: 'unwind', gap: [0, 2.6], side: [110, 180], weight: 5, cool: 3 },
+  ],
+  links: [{ after: 'noose', at: 3.0, when: 'near', do: 'press', chance: 1 }],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer, inverted, sweeper, knotter, gatherer };
 export default foes;

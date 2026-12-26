@@ -4,6 +4,7 @@
 
 import type { Body, Field, HeroBody, Order } from '../types';
 import type { Choice, Move, Sort } from './types';
+import { rope } from '../fight/index';
 
 const DEG = 180 / Math.PI;
 /** Seconds that must lie between two blows of different foes. */
@@ -54,6 +55,10 @@ interface Mind {
   tips: boolean; tipped: number;
   /** Until then it puts itself together into its new shape and does nothing else. */
   forms: number;
+  /** On the ceiling, how high above the ground it hangs now; it has said good morning. */
+  up: number; roofed: { x: number; z: number }; greeted: boolean;
+  /** Ropes of others that were cut, as far as it has seen; how many it still has to look after; the one round him was drawing him in a step ago; it has turned away for good. */
+  cords: number; grasps: number; mourns: number; pulls: boolean; ends: boolean;
   /** Carries his weight. */
   laden: boolean;
   /** A laden one struck into its open door and broke through the floor. */
@@ -121,7 +126,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0 };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0, up: -1, roofed: { x: f.x, z: f.z }, greeted: false, cords: 0, grasps: 0, mourns: 0, pulls: false, ends: false };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -199,6 +204,8 @@ export class Pack {
     if (s.paves) { const lies = m.phase === 0 && f.move !== s.paves.heave; o.shell = lies ? { taken: 0.05, plate: f.move === s.paves.pinned ? null : { back: 180, front: 180, taken: 0.05 } } : {}; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r; }
     if (s.weighs) { const n = Math.round((f.holds ?? 0) / 5); m.grade = n; if (n) o.pace = f.pace > 0 ? 1 - s.weighs.slower * Math.min(3, n) : 1; if (m.struck && m.weighed === 2) m.weighed = 1; if (m.struck && !m.weighed) m.weighed = 1; }
     if (s.bears) this.bears(f, m, s, s.bears, hero, o, field);
+    if (s.ceils) this.ceils(f, m, s, s.ceils, o, field);
+    if (s.broom && f.stance === 'act' && f.move === s.broom.do && field?.heap) { const mv = s.moves[f.move], a = f.face / DEG; if (f.t > (mv.from ?? 0) && f.t < (mv.to ?? 0) && Math.hypot(field.heap.x - f.x, field.heap.z - f.z) < f.r + 1.6) o.sweeps = { x: f.x + Math.sin(a) * (f.r + 0.9), z: f.z + Math.cos(a) * (f.r + 0.9) }; }
     if (s.under) o.shell = { hidden: f.stance === 'idle' || (f.stance === 'act' && f.t < s.moves[f.move].hit && f.move === s.under.do) };
     if (s.weighs && f.stance === 'act' && f.move === s.weighs.weigh && !m.weighed && f.t >= s.moves[f.move].hit) m.weighed = field && field.weight <= 0 ? 2 : 1;
     if (s.paves && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.paves.heave) m.phase = 1; else if (f.move === s.paves.shell) { m.phase = 0; m.wait = Math.max(m.wait, 1.4); } }
@@ -213,6 +220,7 @@ export class Pack {
     if (ear && f.stance === 'act') o.aim = bearing(f, hero);
     if (s.pair && m.jam && this.jammed(f, m, s, s.pair, up, o)) return o;
     if (m.lost && f.stance === 'act' && f.hp >= m.lost.hp) o.aim = bearing(f, m.lost);
+    if (s.reels && this.reels(f, m, s, s.reels, share, o, field)) return o;
     if (o.begin) return o;
     if (f.stance === 'act') { this.follow(f, m, s, p.pace, share, hero, o, up); return o; }
     if (this.now < m.forms) { o.turn = 0; return o; }
@@ -242,6 +250,7 @@ export class Pack {
       return o;
     }
 
+    if (s.greets && !m.greeted) { m.greeted = true; o.face = bearing(f, hero); this.begin(o, f, m, s, s.greets, 1); return o; }
     o.face = bearing(f, hero); o.turn = s.turn;
     for (const [k, v] of m.cool) m.cool.set(k, v - dt);
     // A new phase begins as soon as it stands free.
@@ -260,6 +269,8 @@ export class Pack {
     m.wait -= dt * (hero.busy === 'drink' ? 3 : 1);
     if (s.bears && this.fetches(f, m, s, s.bears, o, field)) return o;
     if (s.weighs && this.weighs(f, m, s, s.weighs, hero, o, field)) return o;
+    if (s.ceils) { this.crawls(f, m, s, s.ceils, hero, up, o, field); return o; }
+    if (s.broom && this.brooms(f, m, s, s.broom, o, field)) return o;
     // Struck again and again it answers at once, if nobody else's blow is on its way.
     if (s.answer && m.struck >= s.answer.after && !(m.last === s.answer.do && m.again > 0) && this.clear(f, up, s.moves[s.answer.do])) { this.begin(o, f, m, s, s.answer.do, this.pace(p.pace, m.phase, s, share)); return o; }
     if (m.wait <= 0) {
@@ -336,6 +347,71 @@ export class Pack {
     const d = Math.hypot(hero.x - f.x, hero.z - f.z);
     if (m.phase === 0) { o.face = f.face; m.ran = d < 3 ? m.ran + dt : 0; if (m.wait <= 0 && (d < 0.95 || m.ran > 2.6)) { m.ran = 0; this.begin(o, f, m, s, q.tremble, 1); } return true; }
     m.away = d > 4.5 ? m.away + dt : 0; if (m.away > 1.6) { m.away = 0; this.begin(o, f, m, s, q.shell, 1); return true; }
+    return false;
+  }
+  /** Metres from the ground here to the ceiling, 0 where there is none that it could reach. */
+  private roof(x: number, y: number, z: number, field?: Field): number {
+    if (!field) return 0; const k = field.ground.ray({ x, y: y + 1.6, z }, { x, y: y + 6, z }); return k >= 1 ? 0 : 1.6 + 4.4 * k;
+  }
+  /** How high it hangs. In its own blows it comes down as far as its arms need, and struck off its hold it lies on the ground. */
+  private ceils(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['ceils']>, o: Order, field?: Field): void {
+    const h = this.roof(f.x, f.y, f.z, field); if (m.up < 0) f.lift = h ? h - q.below : 0; if (h) m.up = Math.max(0, h - q.below); else if (m.up < 0) m.up = 0;
+    const mv = f.stance === 'act' ? s.moves[f.move] : null; o.shell = { hidden: f.lift > 1.7 };
+    if (f.stance === 'open' || f.stance === 'down' || f.stance === 'dead' || (f.stance === 'hurt' && f.lift < 1)) o.lift = 0;
+    else if (mv && f.move === q.drop) o.lift = f.t > mv.hit - 0.75 && f.t < mv.free - 0.5 ? 0.9 : m.up;
+    else if (mv && (f.move === q.leap || f.move === q.cling)) o.lift = f.move === q.leap && f.t < (mv.from ?? 0) ? m.up : 0.15;
+    else if (mv && f.move === q.climb) o.lift = f.t < mv.hit ? 0 : m.up;
+    else if (!m.awake) o.lift = h ? m.up : 0.15;
+    // Up again only through the move: without a ceiling it stays below.
+    else o.lift = h && f.lift > 0.6 ? m.up : f.lift < 0.6 ? 0 : h ? m.up : 0.15;
+  }
+  /** Along the ceiling to where he is, a little ahead of him when he walks. Over the open it does not go. */
+  private crawls(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['ceils']>, hero: HeroBody, up: Body[], o: Order, field?: Field): void {
+    const v = s.phases[m.phase].speed, h = this.roof(f.x, f.y, f.z, field);
+    if (f.lift < 0.6) {
+      if (h) { this.begin(o, f, m, s, q.climb, 1); return; }
+      const d = Math.hypot(m.roofed.x - f.x, m.roofed.z - f.z); if (d > 0.3) { o.face = bearing(f, m.roofed); walk(o, o.face, v * 0.35); } return;
+    }
+    if (h) m.roofed = { x: f.x, z: f.z };
+    if (Math.abs(hero.y - f.y) > 1.5 || hero.way === 'fall' || hero.stance === 'down') return;
+    const to = bearing(f, hero), d = Math.hypot(hero.x - f.x, hero.z - f.z), x = f.x + Math.sin(to / DEG) * 0.7, z = f.z + Math.cos(to / DEG) * 0.7;
+    if (d > 0.7 && !this.roof(x, f.y, z, field)) {
+      const mv = s.moves[q.leap]; if (m.wait <= 0 && d < (mv.step ?? 2) + 1.4 && this.clear(f, up, mv)) this.begin(o, f, m, s, q.leap, 1); return;
+    }
+    if (d < 0.55 && m.wait <= 0 && this.clear(f, up, s.moves[q.drop])) { this.begin(o, f, m, s, q.drop, 1); return; }
+    if (d > 0.3) walk(o, to, v * Math.min(1, d));
+    for (const b of up) if (b !== f && this.sorts[b.sort].ceils) { const n = Math.hypot(b.x - f.x, b.z - f.z); if (n < 1.6 && n > 0.01) { o.vx += (f.x - b.x) / n * 1.4; o.vz += (f.z - b.z) / n * 1.4; } }
+  }
+  /** Round to the inner side of what lies there, and then before the board with it, out to the edge. */
+  private brooms(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['broom']>, o: Order, field?: Field): boolean {
+    const h = field?.heap; if (!h || Math.abs(h.y - f.y) > 1.5 || Math.hypot(h.x - f.x, h.z - f.z) > q.far || m.fetched >= 3) return false;
+    const round = field?.place(f)?.patrol ?? [], mid = round.length ? { x: round.reduce((n, p) => n + p[0], 0) / round.length, z: round.reduce((n, p) => n + p[2], 0) / round.length } : m.home;
+    const out = Math.hypot(h.x - mid.x, h.z - mid.z) > 0.3 ? bearing(mid, h) : m.home.face, x = h.x - Math.sin(out / DEG) * (f.r + 1), z = h.z - Math.cos(out / DEG) * (f.r + 1), d = Math.hypot(x - f.x, z - f.z), v = s.phases[m.phase].speed;
+    if (d > 0.35) {
+      // Not straight through it.
+      const to = bearing(f, { x, z }), way = bearing(f, h), near = Math.hypot(h.x - f.x, h.z - f.z), cut = near < f.r + 1.1 && Math.abs(angle(way - to)) < 60;
+      o.face = to; walk(o, cut ? way + 90 * (angle(to - way) > 0 ? 1 : -1) : to, v); return true;
+    }
+    o.face = out; if (Math.abs(angle(out - f.face)) < 8) { m.fetched++; this.begin(o, f, m, s, q.do, 1); } return true;
+  }
+  /** Ropes, his and those of others. True: it has something else to do now than to fight. */
+  private reels(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['reels']>, share: number, o: Order, field?: Field): boolean {
+    if (!field) return false;
+    const r = rope(field.hero), pulls = !!r && r.by === f && !!r.hauls && (r.drawn === null || r.drawn > 0.3);
+    const cut = m.pulls && !r && field.hero.stance !== 'dead'; m.pulls = pulls;
+    const gone = field.cords?.filter((c) => c.cut).length ?? 0; if (gone > m.cords && !(f.stance === 'act' && f.move === q.grasp)) m.grasps = 1; m.cords = gone; // One at a time: what is cut while he still reaches after another he does not see.
+    if (f.stance === 'act' && m.ends) { if (f.move === q.ties) { o.aim = f.face; if (f.t >= s.moves[f.move].hit) o.ends = true; } return true; }
+    // In the middle of a blow it finishes that one first; the arm that holds a noose is free at once.
+    const can = f.stance === 'idle' || (f.stance === 'act' && f.t >= s.moves[f.move].hit);
+    if (!can) return false;
+    if (m.awake && share <= q.last) { m.ends = true; this.begin(o, f, m, s, q.ties, 1); return true; }
+    if (m.grasps > 0 && f.move !== q.grasp) {
+      m.grasps--; m.mourns++; const g = s.moves[q.grasp], n = Math.max(0, m.mourns - 2), long = Math.max(1.2, g.free - q.less * n);
+      if (m.mourns > q.most) this.begin(o, f, m, s, q.glance, 1); else this.begin(o, f, m, s, q.grasp, g.free / long);
+      return true;
+    }
+    if (cut && f.stance === 'act' && f.move === q.noose) { this.begin(o, f, m, s, q.snapped, 1); return true; }
+    if (f.stance === 'idle' && m.awake && m.phase === s.phases.length - 1 && !r && m.wait <= this.dt * 3 && (m.cool.get(q.tether) ?? 0) <= 0) { m.cool.set(q.tether, 4); this.begin(o, f, m, s, q.tether, 1); return true; }
     return false;
   }
   /** Below the surface, straight at him, as far as the lead goes. */
@@ -489,7 +565,7 @@ export class Pack {
       const fits = l.when === 'blocked' ? m.stuck > 0.06 : l.when === 'always' ? true : l.when === 'any' ? gap < next.reach + 1.5
         : l.when === 'missed' ? f.landed === '' || f.landed === 'dodged'
         : l.when === 'greedy' ? m.struck >= (l.struck ?? 2)
-        : l.when === 'near' ? gap < Math.max(0.6, next.reach - f.r)
+        : l.when === 'near' ? gap < Math.max(0.6, next.reach + (s.reels ? next.at?.[1] ?? 0 : 0) - f.r)
         : f.landed === l.when;
       if (!fits) continue;
       m.linked = f.move;
