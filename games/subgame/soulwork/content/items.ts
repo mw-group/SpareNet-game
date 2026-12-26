@@ -754,7 +754,7 @@ const items: Record<string, Item> = {
       '一圈布，顶东西用的。\n只有一边压扁了。',
     ] },
   'bearer-body': {
-    name: ['Quilted Shoulders', '肩当ての厚着', '垫肩厚衣'],
+    name: ['Quilted Shoulders', '肩当てつきの綿入れ', '垫肩厚衣'],
     use: ['The more weight you carry, the less a blow hurts.', '重みを抱えているほど、打たれても痛くない。', '身上带得越重，挨打越不疼。'],
     text: [
       'A tag is pinned to the lining. "Your turn."\nThe pin has rusted fast.',
@@ -777,7 +777,7 @@ const items: Record<string, Item> = {
     ] },
   'carry-strap': {
     name: ['Carrying Strap', '背負い紐', '背带'],
-    use: ['However hard you are pressed down, you can still walk and roll, though not far.', 'どれほど重みに潰されそうでも、歩けるし、転がれる。遠くへは行けない。', '压得再重，也还走得动，滚得动，只是滚不远。'],
+    use: ['However hard you are pressed down, you can still walk and roll, though not far.', 'どれほど重みに潰されそうでも、歩けるし、転がれる。ただし、転がる幅は短い。', '压得再重，也还走得动，滚得动，只是滚不远。'],
     text: [
       'Broad across the shoulders, worn thin where the hands held it.\nThere is no buckle.',
       '肩に当たるところは広く、手で握るところは、すり減って細い。\n留め金は、ない。',
