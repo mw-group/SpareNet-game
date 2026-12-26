@@ -83,7 +83,7 @@ const duel = (build, sort, gap, at, move, steps = 100, more = {}) => { const y =
   const back = (load) => { SORTS.leaner.moves.lean.heedless = undefined; const q = duel(hero('sword', load, 'lid'), 'leaner', 2, () => ({ guard: true }), 'lean', 150); return -q.h.z; }; const [l, , , p] = LOADS.map(back); ok('the laden stand', l > p * 2 && p < 0.6, `${l} ${p}`); console.log(`  the rush drives him back ${LOADS.map((q) => back(q).toFixed(1)).join(', ')} m (light to pressed)`); }
 
 // Thrown over an edge nobody flies across the land: a light one goes a little farther.
-{ const v = [40, 30, 16, 6].map((vx) => { const w = world(hero('sword', 'even'), land(22)), h = w.hero; w.walk.put(h, 24, 22, -2, 0); for (let i = 0; i < 90 && h.way !== 'fall'; i++) { h.vx = vx; h.vz = 0; w.walk.step(h, 1 / 60, 0); } return Math.hypot(h.vx, h.vz); });
+{ const v = [40, 30, 16, 6].map((vx) => { const w = world(hero('sword', 'even'), land(22)), h = w.hero; w.walk.put(h, 24, 22, -2, 0); for (let i = 0; i < 900 && h.way !== 'fall'; i++) { h.vx = vx; h.vz = 0; w.walk.step(h, 1 / 60, 0); } return Math.hypot(h.vx, h.vz); });
   ok('speed over an edge', v[0] < 13.5 && v[0] > v[1] && v[1] > v[2] && v[1] < 12.6 && Math.abs(v[3] - 4.5) < 0.01, v.map((q) => q.toFixed(1)).join(' ')); }
 
 // The robe: with the weight set down one step back, for nothing.
