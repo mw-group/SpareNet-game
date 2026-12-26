@@ -1,5 +1,5 @@
 // What the people of the second three areas say (docs/PEOPLE.md twelve, docs/STREET.md): Morning Scale Street, the Cold Foundry, the Low Pan. Same rules as content/people.ts, into which it goes when the areas are there.
-// Marks still to be made: pillar-streetdoor (door), up-3 and up-4 (first weapon that far), shop-<name>-1, -2, -3 (paid there so far; at the last the house is empty; street-shop-a, -b below stand for the last mark of two shops until 06 has named them), low-bearer (the boss of the Low Pan). Things: shoe-tag, neighbours.
+// Marks still to be made: pillar-streetdoor (door), up-3 and up-4 (first weapon that far), shop-a-1 to shop-c-3 (paid there so far, street.ts; at -3 the house is empty), low-bearer (the boss of the Low Pan). Things: shoe-tag, neighbours.
 type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; /** Handed to the hero after the last line. */ gives?: string; /** How many of it, one if left out. */ many?: number; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
 interface Person { until?: string; away?: [string, string]; talks: Talk[] }
@@ -24,7 +24,7 @@ export const people: Record<string, Person> = {
           ['The rest you do yourself. I will stand here and scold.', 'あとは自分でやりな。横で叱ってやる。', '剩下的你自己来。我在边上骂。'],
         ],
         again: [['Crooked.', '曲がってる。', '歪了。'], ['Again.', 'もう一度。', '重来。']] },
-      { id: 'grinder-shop', after: ['grinder-first', 'street-shop-b'],
+      { id: 'grinder-shop', after: ['grinder-first', 'shop-b-3'],
         lines: [
           ['The shop across has closed. I helped to paint the door.', '向かいが閉まった。戸は、わたしも塗ったよ。', '对面关了门。漆，我也去刷了。'],
           ['A small knife was left with me, to be ground. It is done.', '小刀を一本、預かったままだ。研ぎあがってる。', '还有把小刀放在我这儿。磨好了。'],
@@ -51,7 +51,7 @@ export const people: Record<string, Person> = {
           ['The street is shorter. No door is missing.', '通りが縮んだ。戸は、ひとつも減っていない。', '街短了。门一扇也没少。'],
         ],
         again: [['Seven.', '七歩。', '七步。']] },
-      { id: 'measurer-street-shop', after: ['measurer-street-first', 'street-shop-a'],
+      { id: 'measurer-street-shop', after: ['measurer-street-first', 'shop-a-3'],
         lines: [
           ['That window was three steps down yesterday. Today, three steps up.', 'あの窓は、きのう三段低かった。今日は、三段高い。', '那扇窗，昨天低三级。今天高三级。'],
           ['By the stair, six steps. By the road, none.', '段で数えれば、六段。歩けば、零歩。', '数台阶，六级。走路，零步。'],
