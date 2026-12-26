@@ -121,7 +121,7 @@ road(36, 0, 44, 8, 56); wall(36, 2, 36, 8, 56, 7, HOUSE); wall(36, 8, 44, 8, 56,
 
 // ───── 8. Down to the slide. A scale as large as a house stands before it, and one has to stand on it.
 steps(44, 0, 50, 24, 44, 56, 's'); rail(50, 0, 50, 24, 56, 44, 'low'); rail(44, 8, 44, 24, 52, 44, 'low'); road(36, 24, 50, 48, 44); low(50, 24, 50, 48, 44); low(36, 24, 44, 24, 44); wall(36, 24, 36, 44, 44, 6, HOUSE); wall(36, 48, 50, 48, 44, 6, HOUSE);
-pad(40, 32, 46, 38, 44.12, 'pan', { thick: 0.12 }); sign('board-chute', 37.2, 44, 42, 270);
+pad(40, 32, 46, 38, 44.12, 'pan', { thick: 0.12 }); for (const z of [30.6, 38.8]) block(42.7, z, 43.3, z + 0.6, 44, 7, 'beam'); block(42.6, 30.4, 43.4, 39.6, 51, 0.7, 'beam'); for (const x of [40.1, 45.8]) for (const z of [32.1, 37.8]) block(x, z, x + 0.1, z + 0.1, 44.12, 5.4, 'rope'); block(42.95, 34.95, 43.05, 35.05, 49.7, 1.3, 'rope'); block(40, 34.8, 46, 35.2, 49.5, 0.2, 'beam'); sign('board-chute', 37.2, 44, 42, 270);
 foe('lead-1', 'leadback', 47.6, 44, 42, 180, { patrol: [[47.6, 44, 42], [47.6, 44, 27]] });
 road(26, 44, 36, 54, 44); wall(26, 44, 26, 54, 44, 5, HOUSE); wall(26, 44, 36, 44, 44, 5, HOUSE); wall(26, 54, 34, 54, 44, 5, HOUSE); pad(25.6, 43.6, 36.4, 54.4, 49, 'roof'); wall(36, 44, 36, 48, 44, 5, { ...HOUSE, gaps: [[0.4, 3.6, 3.4]] }); wall(36, 48, 36, 50, 44, 5, HOUSE);
 slope(36, 50, 78, 54, 11.2, 44, 'w', 'slide', { thick: 0.8 });
