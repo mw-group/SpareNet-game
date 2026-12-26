@@ -82,6 +82,10 @@ const duel = (build, sort, gap, at, move, steps = 100, more = {}) => { const y =
   const a = run(true), b = run(false); ok('over the edge', a.o.stance === 'dead' && a.o.y === 0, `${a.o.stance} ${a.o.y}`); ok('its load stays above', a.w.deeds.drop?.at[1] === 22 && a.w.deeds.drop.at[0] > 20.5 && a.w.deeds.drop.at[0] <= 22 && !a.w.bearer, JSON.stringify(a.w.deeds.drop)); ok('the others mind the edge', b.o.y === 22 && b.o.stance !== 'dead', b.o.y);
   const back = (load) => { SORTS.leaner.moves.lean.heedless = undefined; const q = duel(hero('sword', load, 'lid'), 'leaner', 2, () => ({ guard: true }), 'lean', 150); return -q.h.z; }; const [l, , , p] = LOADS.map(back); ok('the laden stand', l > p * 2 && p < 0.6, `${l} ${p}`); console.log(`  the rush drives him back ${LOADS.map((q) => back(q).toFixed(1)).join(', ')} m (light to pressed)`); }
 
+// Thrown over an edge nobody flies across the land: a light one goes a little farther.
+{ const v = [40, 30, 16, 6].map((vx) => { const w = world(hero('sword', 'even'), land(22)), h = w.hero; w.walk.put(h, 24, 22, -2, 0); for (let i = 0; i < 90 && h.way !== 'fall'; i++) { h.vx = vx; h.vz = 0; w.walk.step(h, 1 / 60, 0); } return Math.hypot(h.vx, h.vz); });
+  ok('speed over an edge', v[0] < 13.5 && v[0] > v[1] && v[1] > v[2] && v[1] < 12.6 && Math.abs(v[3] - 4.5) < 0.01, v.map((q) => q.toFixed(1)).join(' ')); }
+
 // The robe: with the weight set down one step back, for nothing.
 for (const yields of [false, true]) { const w = world(hero('sword', 'even', 'lid', { yields })), h = w.hero; w.walk.put(h, -20, 0, -20, 0); go(w, 0.2, () => ({})); w.weight = 10; const was = h.stamina; w.parts.leave = (d, n, at) => ({ deeds: { ...d, weight: d.weight - n, drop: { weight: n, at } }, lost: 0 }); w.layDown(1); const free = h.stamina; go(w, 0.8, () => ({}));
   ok(`laying down ${yields ? 'with' : 'without'} the robe`, w.deeds.drop?.at[2] === -20 && free === was && (yields ? h.z < -21 : Math.abs(h.z + 20) < 0.01) && h.stance === 'idle', `${h.z} ${free} ${was} ${h.stance}`); }

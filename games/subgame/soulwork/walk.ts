@@ -64,7 +64,9 @@ export class Walk {
           if (!hero && !b.loose) return;
           this.brink = { x: b.x, y: b.y, z: b.z }; b.x = to.x; b.z = to.z; b.from = b.y; b.vy = 0; this.go(b, 'fall');
           // Over the edge with a little less speed, so that one falls beside it and not far out.
-          b.vx *= 0.75; b.vz *= 0.75; this.field.tell({ t: 'fell', who: b, deep: 0 });
+          // Nothing slows him down out there: whoever is thrown over goes about as fast as one can run, a light one a little faster.
+          const v = Math.hypot(b.vx, b.vz) * 0.75, k = v > 11 ? 0.75 * (11 + (v - 11) * 0.1) / v : 0.75;
+          b.vx *= k; b.vz *= k; this.field.tell({ t: 'fell', who: b, deep: 0 });
           return;
         }
         b.x = to.x; b.z = to.z; b.y = y;
