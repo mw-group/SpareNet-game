@@ -1,0 +1,180 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "His later weapons, the flask, the way from lamp to lamp. Not made by Codex: the program is sound/tools.py.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker.",
+ "mood": "No voice, no blood.",
+ "music": [],
+ "effects": [
+  {
+   "name": "hit-ladle",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A spoon of iron strikes.",
+   "zh": "舀铅勺打到",
+   "count": 3
+  },
+  {
+   "name": "hit-spike",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A spike of lead strikes.",
+   "zh": "铅钉打到",
+   "count": 3
+  },
+  {
+   "name": "hit-pan",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A small pan on chains strikes.",
+   "zh": "手秤打到",
+   "count": 3
+  },
+  {
+   "name": "hit-flat",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A flat iron strikes and hisses.",
+   "zh": "熨斗打到，滋一声",
+   "count": 3
+  },
+  {
+   "name": "hit-post",
+   "seconds": 0.55,
+   "often": "often",
+   "what": "A post that held a house up strikes.",
+   "zh": "撑屋柱打到",
+   "count": 3
+  },
+  {
+   "name": "hit-board",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A board as wide as a door strikes.",
+   "zh": "推板打到",
+   "count": 3
+  },
+  {
+   "name": "hit-spool",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A spool of rope strikes.",
+   "zh": "绳轴打到",
+   "count": 3
+  },
+  {
+   "name": "hit-rust",
+   "seconds": 0.32,
+   "often": "often",
+   "what": "A scraper strikes.",
+   "zh": "刮锈刀打到",
+   "count": 3
+  },
+  {
+   "name": "spike-holds",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "It sticks.",
+   "zh": "铅钉扎住"
+  },
+  {
+   "name": "spike-springs",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "It springs off.",
+   "zh": "铅钉弹开"
+  },
+  {
+   "name": "spikes-back",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "He pulls them out.",
+   "zh": "铅钉收回来"
+  },
+  {
+   "name": "mold-prints",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "The mould has taken the print of the blow.",
+   "zh": "模子印下来"
+  },
+  {
+   "name": "pan-takes",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "The pan takes one weight.",
+   "zh": "秤盘拿走一份重量"
+  },
+  {
+   "name": "post-stands",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "The post is rammed in.",
+   "zh": "柱子立住"
+  },
+  {
+   "name": "post-struck",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "The standing post is struck.",
+   "zh": "立着的柱子被打"
+  },
+  {
+   "name": "post-falls",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "It falls.",
+   "zh": "柱子倒下"
+  },
+  {
+   "name": "post-out",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "He pulls it out.",
+   "zh": "拔出柱子"
+  },
+  {
+   "name": "quilt-takes",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A blow sinks into feathers.",
+   "zh": "被子接住一下",
+   "count": 2
+  },
+  {
+   "name": "flask-passes",
+   "seconds": 2.2,
+   "often": "often",
+   "what": "She puts the flask into his hand.",
+   "zh": "她把瓶子交给他"
+  },
+  {
+   "name": "flask-holds-more",
+   "seconds": 1.8,
+   "often": "often",
+   "what": "Room for one draught more.",
+   "zh": "瓶子能多装一口"
+  },
+  {
+   "name": "flask-does-more",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "It does him more good.",
+   "zh": "瓶子更养人"
+  },
+  {
+   "name": "way-goes",
+   "seconds": 1.7,
+   "often": "often",
+   "what": "The flame draws in and takes him along.",
+   "zh": "从一盏灯走"
+  },
+  {
+   "name": "way-comes",
+   "seconds": 2.2,
+   "often": "often",
+   "what": "It opens again at the other lamp.",
+   "zh": "到另一盏灯"
+  }
+ ]
+}

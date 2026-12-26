@@ -94,7 +94,7 @@ ear.stop();                         // 离开场景
 
 ## 高盘和吊链（第三批，地图还没搭，先接好）
 
-程序是 `high.py`、`chain.py`，自己写的，没有用 Codex。片子的编号认 `highpan` 和 `chain`。
+程序是 `high.py`、`chain.py`，自己写的，没有用 Codex。片子的编号认 `high` 和 `chain`。
 
 **给 06：摆好这些地方，声音就自己响**
 

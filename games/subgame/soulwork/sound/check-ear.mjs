@@ -121,10 +121,14 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
 { // What his own weapons say: every message has a sound that is there in every area, and a foe that pours is not heard twice
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w), at = { x: h.x, y: h.y, z: h.z }, foe = {}; let t = 0;
   const says = (n) => { const from = q.log.length; q.at(t += 1); ear.tell(n); ear.update(DT, false); return q.log.slice(from).filter((x) => x.n).map((x) => x.n.replace(/\d$/, '')); };
-  for (const [kind, want, more] of [['poured', 'ladle-pours'], ['filled', 'ladle-fills'], ['cast', 'swing'], ['stuck', 'hit-plumb', { count: 3 }], ['glanced', 'hit-iron'], ['fetched', 'gear', { count: 2 }], ['printed', 'hit-stone'], ['skimmed', 'scale-small', { count: 1 }], ['planted', 'land'], ['post-hit', 'block-heavy'], ['toppled', 'laden-topple'], ['pulled', 'bar']]) {
+  for (const [kind, want, more] of [['poured', 'ladle-pours'], ['filled', 'ladle-fills'], ['cast', 'swing'], ['stuck', 'spike-holds', { count: 3 }], ['glanced', 'spike-springs'], ['fetched', 'spikes-back', { count: 2 }], ['printed', 'mold-prints'], ['skimmed', 'pan-takes', { count: 1 }], ['planted', 'post-stands'], ['post-hit', 'post-struck'], ['toppled', 'post-falls'], ['pulled', 'post-out']]) {
     const got = says({ t: kind, who: h, at, ...more }); ok(got.includes(want), `${kind}: ${got}`); ok(!LATER_HEARD.some((n) => n.replace(/\d+$/, '') === want), want + ' is not always there');
   }
-  for (const [n, want] of [[{ t: 'flask-given' }, 'found'], [{ t: 'flask-raised', what: 'more', level: 3 }, 'found'], [{ t: 'flask-raised', what: 'better', level: 3 }, 'grow'], [{ t: 'travelled', from: 'a', to: 'b' }, 'lamp-lit'], [{ t: 'arrived', rest: 'b' }, 'wake']]) { const got = says(n); ok(got.length === 1 && got[0] === want, `${n.t}: ${got}`); }
+  for (const [n, want] of [[{ t: 'flask-given' }, 'flask-passes'], [{ t: 'flask-raised', what: 'more', level: 3 }, 'flask-holds-more'], [{ t: 'flask-raised', what: 'better', level: 3 }, 'flask-does-more'], [{ t: 'travelled', from: 'a', to: 'b' }, 'way-goes'], [{ t: 'arrived', rest: 'b' }, 'way-comes']]) { const got = says(n); ok(got.length === 1 && got[0] === want, `${n.t}: ${got}`); }
+  // Every weapon bites with its own voice, and a quilt takes a blow as a quilt.
+  const was = { ...w.deeds.worn }; h.stance = 'act';
+  for (const id of Object.keys(gears.weapons)) { w.deeds.worn.right = id; for (const heavy of [false, true]) { h.move = heavy ? 'heavy' : 'light1'; const got = says({ t: 'hit', who: foe, by: h, at, heavy }); ok(got.length === 1 && got[0] && !LATER_HEARD.some((n) => n.replace(/\d+$/, '') === got[0]) && (id === 'sword' || ['maul', 'pole', 'pendulum', 'coat-stand'].includes(id) || !['hit', 'hit-heavy'].includes(got[0])), `${id} bites: ${got}`); } }
+  w.deeds.worn.left = 'quilt'; { const got = says({ t: 'guarded', who: h, by: foe, at }); ok(got.length === 1 && got[0] === 'quilt-takes', 'quilt: ' + got); } Object.assign(w.deeds.worn, was); h.stance = 'idle';
   ok(!says({ t: 'poured', who: foe, at }).includes('ladle-pours'), 'a foe that pours is heard twice'); keep('tools', q, t);
 }
 { // The slab that sinks under whoever is heavy: heard from its first moment until it is down
@@ -188,8 +192,8 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
     console.log(`  the real street: ${Object.entries(seen).map(([n, of]) => n + ' at ' + of.size).join(', ')}; bell ${plain('bell-morning')}, carts ${plain('street-far')}, houses stopped ${plain('home-stops')}`); keep('street-real', q, t);
   }
 }
-for (const id of ['highpan', 'chain']) { // The High Pan and the Chain, made up until they are built: airs, what is said once and what every time, the taut rope, iron against felt
-  const flat = (x, z, X, Z, y, look) => ({ p: [[x, z, y], [x, Z, y], [X, Z, y], [X, z, y]], look, thick: 0.3 }), none = { next: [], start: [0, 0, 0, 0], walls: [], rests: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], lamps: [], foes: [] }, city = id === 'highpan';
+for (const id of ['high', 'chain']) { // The High Pan and the Chain, made up until they are built: airs, what is said once and what every time, the taut rope, iron against felt
+  const flat = (x, z, X, Z, y, look) => ({ p: [[x, z, y], [x, Z, y], [X, Z, y], [X, z, y]], look, thick: 0.3 }), none = { next: [], start: [0, 0, 0, 0], walls: [], rests: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], lamps: [], foes: [] }, city = id === 'high';
   const land = { ...none, id, rests: [{ id: 'x-rest', at: [0, 0, 0] }], floors: [flat(-30, -30, 30, 30, 0, city ? 'stone' : 'iron'), flat(40, -10, 60, 10, 0, city ? 'stone' : 'felt'), flat(39, -11, 61, 11, 6, 'planks'), flat(-10, 60, 10, 80, 47.4, city ? 'stone' : 'iron')],
     signs: [{ id: city ? 'look-tautrope' : 'look-thin', at: [-20, 1, -20] }], airs: city ? [{ air: 'morning', at: [50, 0, 0], r: 4 }, { air: 'morning-lost', at: [44, 0, 0], r: 2 }, { air: 'air-dome', at: [0, 47.4, 70], r: 9 }] : [{ air: 'joint-bare', at: [50, 0, 0], r: 4 }] };
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w), had = (n) => q.log.filter((l) => l.n === n || l.n?.replace(/\d+$/, '') === n).length; let t = 0; w.here = id; w.foes = []; w.all = [];

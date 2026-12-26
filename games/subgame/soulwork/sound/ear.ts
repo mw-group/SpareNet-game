@@ -121,11 +121,15 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
   rule: { plain: ['hit-rule', 0.9, 1], strong: ['hit-rule', 1, 0.9], ring: 0.94, end: 0.96 },
   plumb: { plain: ['hit-plumb', 0.85, 1], strong: ['hit-plumb', 1, 0.92], ring: 1.02, end: 1.02 },
   // An iron spoon, a small spike of lead, a thin pan, a flat iron, a timber.
-  ladle: { plain: ['hit-heavy', 0.7, 1.1], strong: ['hit-heavy', 0.9, 1], ring: 0.93, end: 0.98 },
-  'casting-spike': { plain: ['hit-plumb', 0.75, 1.18], strong: ['hit-plumb', 0.85, 1.08], ring: 1.1, end: 1.08 },
-  'hand-scale': { plain: ['hit', 0.75, 1.18], strong: ['hit', 0.95, 1.04], ring: 1.14, end: 1.08 },
-  'smoothing-iron': { plain: ['hit-heavy', 0.8, 1.06], strong: ['hit-heavy', 1, 0.92], ring: 0.96, end: 0.94 },
-  'prop-post': { plain: ['hit-heavy', 0.95, 0.88], strong: ['hit-heavy', 1, 0.8], ring: 0.88, end: 0.88 },
+  ladle: { plain: ['hit-ladle', 0.75, 1], strong: ['hit-ladle', 0.95, 0.94], ring: 0.93, end: 0.98 },
+  'casting-spike': { plain: ['hit-spike', 0.75, 1], strong: ['hit-spike', 0.9, 0.93], ring: 1.1, end: 1.08 },
+  'hand-scale': { plain: ['hit-pan', 0.8, 1], strong: ['hit-pan', 0.95, 0.94], ring: 1.14, end: 1.08 },
+  'smoothing-iron': { plain: ['hit-flat', 0.65, 1], strong: ['hit-flat', 0.85, 0.92], ring: 0.96, end: 0.94 },
+  'prop-post': { plain: ['hit-post', 0.8, 1], strong: ['hit-post', 0.95, 0.92], ring: 0.88, end: 0.88 },
+  // A board like a door leaf, a spool with its rope, a scraper for rust.
+  'push-board': { plain: ['hit-board', 0.7, 1], strong: ['hit-board', 0.95, 0.9], ring: 0.9, end: 0.9 },
+  'rope-spool': { plain: ['hit-spool', 0.9, 1], strong: ['hit-spool', 1, 0.94], ring: 1.04, end: 1.04 },
+  'rust-knife': { plain: ['hit-rust', 0.7, 1], strong: ['hit-rust', 0.9, 0.93], ring: 1.12, end: 1.1 },
 };
 /** The air of a weapon that is not swung like the others: name, how long before the blow it is loudest. */
 const AIRY: Record<string, [name: string, before: number]> = { rule: ['rule-swing', 0.12], plumb: ['plumb-swing', 0.18] };
@@ -179,7 +183,7 @@ const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-i
   foundry: ['lead-drips', 'shelf-1', 'shelf-3', 'shelf-5', 'bucket-pull', 'bucket-pours', 'bucket-sets', 'cast-breaks'],
   street: ['home-stops', 'home-again', 'street-far', 'bell-morning', 'horn', 'door-scale', 'house-sinks', 'house-lighter', 'hand-out', 'hand-takes', 'hand-gives', 'window-shuts', 'grind-stop', 'chute-slide'],
   low: ['press-far', 'below-lives', 'street-sinks'],
-  highpan: ['above-walks', 'rope-hums', 'morning', 'morning-light', 'morning-lost', 'robe-rises', 'mat-stops', 'load-swept'],
+  high: ['above-walks', 'rope-hums', 'morning', 'morning-light', 'morning-lost', 'robe-rises', 'mat-stops', 'load-swept'],
   chain: ['chain-bears', 'chain-drags', 'joint-padded', 'joint-bare', 'step-link', 'land-link', 'roll-link', 'wall-knock', 'wall-answer', 'crumb-rings', 'tube-hears', 'two-parted', 'two-freed'] };
 const local = (id: string): string[] => { const of = PLACES[id] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); };
 /** What is not fetched at the start of the game. */
@@ -312,7 +316,7 @@ export class Ear {
         // What is thrown or falls has no weight of a weapon.
         if (n.by !== h || h.stance !== 'act' || !mvOf(h)) { this.play(n.heavy ? 'hit-heavy' : 'hit', n.at); break; }
         { const [name, volume, rate] = this.bite[n.heavy || h.move === 'heavy' ? 'strong' : 'plain']; this.play(name, n.at, volume, rate); } break;
-      case 'guarded': if (n.by.sort === 'trimmer') this.play('trim-shield', n.at); else this.play((mvOf(n.by)?.force ?? 1) >= 3 ? 'block-heavy' : 'block', n.at); break;
+      case 'guarded': if (n.who === h && w.deeds.worn.left === 'quilt') this.play('quilt-takes', n.at, (mvOf(n.by)?.force ?? 1) >= 3 ? 1 : 0.8); else if (n.by.sort === 'trimmer') this.play('trim-shield', n.at); else this.play((mvOf(n.by)?.force ?? 1) >= 3 ? 'block-heavy' : 'block', n.at); break;
       case 'guard-broken': this.play('guard-break'); break;
       case 'parried': if (h.move === 'heavy' && h.stance === 'act' && w.deeds.worn.right === 'coat-stand') this.play('hooks-catch', n.at, 0.5); else this.play('parry', n.at, 1, this.bite.ring); break;
       case 'riposte': case 'backstab': this.play('riposte', n.at, 1, this.bite.end); break;
@@ -327,7 +331,7 @@ export class Ear {
       case 'unbound': this.play('noose-slack', n.at, 0.8); break;
       case 'dazed': this.play('stagger', n.at, 1, 0.8); break;
       // Somebody else's: the rope breaks as dully as his own, and the robe goes up.
-      case 'cord-cut': this.play('noose-parts', n.at); if (this.got.has('highpan')) this.after(0.35, 'robe-rises', this.loud(n.at)); break;
+      case 'cord-cut': this.play('noose-parts', n.at); if (this.got.has('high')) this.after(0.35, 'robe-rises', this.loud(n.at)); break;
       case 'robbed': this.play('weigh-takes', null, 0.9); break;
       case 'repaid': this.after(0.5, 'weigh-returns'); break;
       case 'mired': if (n.who === h) this.play('lead-clings', null, 0.9); break;
@@ -338,15 +342,15 @@ export class Ear {
       case 'filled': this.play('ladle-fills', null, 0.55); break;
       case 'cast': this.play('swing', null, 0.8, 1.2); break;
       // Each one more sits a little higher: at the fifth it is full.
-      case 'stuck': this.play('hit-plumb', n.at, 0.7, 1 + 0.06 * n.count); break;
-      case 'glanced': this.play('hit-iron', n.at, 0.45, 1.25); break;
-      case 'fetched': this.play('gear', null, 0.7, 1.1); break;
-      case 'printed': this.play('hit-stone', n.at, 0.7, 0.85); break;
-      case 'skimmed': this.play('scale-small', null, 0.3, 1.25); break;
-      case 'planted': this.play('hit-stone', n.at, 0.9, 0.75); this.play('land', n.at, 0.9, 0.8); break;
-      case 'post-hit': this.play('block-heavy', n.at, 0.9, 0.85); break;
-      case 'toppled': this.play('laden-topple', n.at, 0.7, 1.25); break;
-      case 'pulled': this.play('bar', null, 0.5, 1.25); break;
+      case 'stuck': this.play('spike-holds', n.at, 0.8, 0.94 + 0.06 * n.count); break;
+      case 'glanced': this.play('spike-springs', n.at, 0.8); break;
+      case 'fetched': this.play('spikes-back', null, 0.8); break;
+      case 'printed': this.play('mold-prints', n.at, 0.8); break;
+      case 'skimmed': this.play('pan-takes', null, 0.7); break;
+      case 'planted': this.play('post-stands', n.at); break;
+      case 'post-hit': this.play('post-struck', n.at, 0.9); break;
+      case 'toppled': this.play('post-falls', n.at, 0.9); break;
+      case 'pulled': this.play('post-out', null, 0.8); break;
       case 'clang': this.play('hit-stone', n.at ?? n.who); break;
       case 'bounced': this.play('hit-iron', n.at ?? n.who); break;
       case 'opened-up': if (n.who.sort === 'miscast') { this.play('mis-scatters', n.who); this.lies.push({ b: n.who, t: 0, heart: null }); } else if (n.who !== h) { this.play('opened', n.who); if (n.who.sort === 'household' && !this.second) this.play('house-leg', n.who); } break;
@@ -370,11 +374,11 @@ export class Ear {
       case 'rested': this.after(this.now.has('lamp-lit') ? 1.6 : 0, 'rest', 0.9); this.resting = true; this.music('lamp', 2.5, 0.5); this.moves(2.5);
         for (const a of w.areas) for (const q of a.shops ?? []) if (w.deeds.done.includes(q.id + '-3') && !this.rung.has('risen ' + q.id)) { this.rung.add('risen ' + q.id); this.after(4, 'house-lighter', 0.8); } break;
       // The flask passes into his hand; what makes it hold more is a small clear thing, what makes it better goes into the body. Each step sits a little higher.
-      case 'flask-given': this.play('found'); break;
-      case 'flask-raised': n.what === 'more' ? this.play('found', null, 0.9, 1.03 + 0.03 * n.level) : this.play('grow', null, 0.8, 0.88 + 0.03 * n.level); break;
+      case 'flask-given': this.play('flask-passes'); break;
+      case 'flask-raised': n.what === 'more' ? this.play('flask-holds-more', null, 0.9, 0.94 + 0.015 * n.level) : this.play('flask-does-more', null, 0.9, 0.94 + 0.015 * n.level); break;
       // The flame takes him away and he breathes at another one.
-      case 'travelled': this.play('lamp-lit', null, 0.6, 0.78); this.due = []; this.liftAt = ''; break;
-      case 'arrived': this.play('wake', null, 0.7, 1.06); this.moves(4); this.walks.clear(); this.aware.clear(); break;
+      case 'travelled': this.play('way-goes', null, 0.9); this.due = []; this.liftAt = ''; break;
+      case 'arrived': this.play('way-comes', null, 0.9); this.moves(4); this.walks.clear(); this.aware.clear(); break;
       case 'woke': this.play('wake'); this.moves(4); this.walks.clear(); this.aware.clear(); break;
       case 'opened': { if (n.id === 'pillar-plumb') { this.play('plumb-falls'); break; }
         // A wall that turns over and lies as a slope lands after a little more than a second.
@@ -383,7 +387,7 @@ export class Ear {
       case 'locked': case 'other-side': this.play('door-shut'); break;
       case 'too-light': this.play('too-light'); break;
       case 'too-heavy': this.play('too-heavy'); break;
-      case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.self))) { if (w.here !== 'highpan') this.play('street-sinks'); this.liftAt = n.id; this.slab = true; break; }
+      case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.self))) { if (w.here !== 'high') this.play('street-sinks'); this.liftAt = n.id; this.slab = true; break; }
         if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) { this.liftAt = n.id; this.slab = false; } break;
       case 'found': this.after(this.now.has('house-ends') ? 9.2 : this.now.has('bear-falls') ? 24 : this.now.has('gate-dies') || this.now.has('ruler-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'crashed': this.play(w.boss?.sort === 'allbearer' || w.here === 'low' ? 'bear-lump' : this.what(n.at), n.at, 1, 1, 60); break;
@@ -532,7 +536,7 @@ export class Ear {
   }
   /** The High Pan and the Chain: what stays taut, what is said through a ceiling, what a joint does as he passes it, and what comes from overhead now and then. */
   private hangs(dt: number): void {
-    const w = this.w, h = w.hero, id = w.here === 'highpan' || w.here === 'chain' ? w.here : '', of = id && this.got.has(id) ? w.areas.find((a) => a.id === id) : undefined, far = (at: readonly number[]): number => Math.hypot(at[0] - h.x, (at[1] - h.y) * 1.5, at[2] - h.z);
+    const w = this.w, h = w.hero, id = w.here === 'high' || w.here === 'chain' ? w.here : '', of = id && this.got.has(id) ? w.areas.find((a) => a.id === id) : undefined, far = (at: readonly number[]): number => Math.hypot(at[0] - h.x, (at[1] - h.y) * 1.5, at[2] - h.z);
     if (!of && !this.hold.size) return;
     for (const [sign, [name, near, after]] of Object.entries(HELD)) {
       const at = of?.signs?.find((q) => q.id === sign)?.at, there = at && (!after || w.deeds.done.some((d) => d.endsWith(after))), v = there ? Math.max(0, 1 - far(at) / near) ** 1.2 * 0.9 : 0, l = this.hold.get(sign);
@@ -544,7 +548,7 @@ export class Ear {
       if (d < q.r && !this.rung.has(key)) { this.rung.add(key); this.play(q.air, null, 0.8); } else if (again && d > q.r + 5) this.rung.delete(key);
     }
     if (this.song || w.foes.some((f) => f.stance === 'act')) return; const t = this.hangT, wait = (n: keyof typeof HANGS): number => HANGS[n][0] + Math.random() * HANGS[n][1];
-    if (id === 'highpan') {
+    if (id === 'high') {
       if ((t.rope -= dt) <= 0) { t.rope = wait('rope'); this.play('rope-hums', null, 0.7); }
       if ((t.walks -= dt) <= 0) { t.walks = wait('walks'); if (this.air === 'air-rooms') this.play('above-walks', null, 0.8); }
     } else {
@@ -629,7 +633,7 @@ export class Ear {
     const id = this.liftAt; if (!id) return;
     const at = this.w.lifts.get(id) ?? 0, on = at > 0.001 && at < 0.999; this.liftT += dt;
     // On the High Pan it is a mat on four cords.
-    if (on && !this.lift) { const mat = this.slab && this.w.here === 'highpan'; this.liftOf = mat ? 'mat-goes' : 'lift'; this.idle.set(this.liftOf, 0); this.lift = this.ctx.audio.loop(this.liftOf, mat ? { volume: 0.7 } : this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
+    if (on && !this.lift) { const mat = this.slab && this.w.here === 'high'; this.liftOf = mat ? 'mat-goes' : 'lift'; this.idle.set(this.liftOf, 0); this.lift = this.ctx.audio.loop(this.liftOf, mat ? { volume: 0.7 } : this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
     if (!on && (this.lift || this.liftT > 1)) { if (this.lift) this.play(this.liftOf === 'lift' ? 'lift-stop' : 'mat-stops'); this.lift?.stop(0.15); this.lift = null; this.liftAt = ''; this.liftT = 0; }
   }
 
@@ -693,7 +697,7 @@ export class Ear {
     // A low road through the rock, the storeys round the well, or out on the cliff.
     if (this.w.here === 'foundry') return h.y < -44 && g.ray(eye, { x: h.x, y: h.y + 6, z: h.z }) < 1 ? 'air-leadway' : g.ray(eye, { x: h.x, y: h.y + 60, z: h.z }) < 1 ? 'air-foundry' : 'air-outside';
     if (this.w.here === 'street') return roof ? 'air-under' : 'air-street';
-    if (this.w.here === 'highpan') return roof ? 'air-rooms' : 'air-float';
+    if (this.w.here === 'high') return roof ? 'air-rooms' : 'air-float';
     // On felt and straw, under quilts, every sound ends where it is made.
     if (this.w.here === 'chain') return ['felt', 'straw'].includes(this.floor(h)) ? 'air-padded' : 'air-link';
     if (this.w.here === 'low') return h.y < -114 ? 'air-old' : roof ? 'air-porch' : 'air-press';
@@ -740,7 +744,7 @@ export class Ear {
   }
   /** Single sounds from far away, when nothing else happens. */
   private far(dt: number): void {
-    if (this.song || this.w.here === 'foundry' || this.w.here === 'low' || this.w.here === 'street' || this.w.here === 'highpan' || this.w.here === 'chain' || this.w.foes.some((f) => f.stance === 'act')) return;
+    if (this.song || this.w.here === 'foundry' || this.w.here === 'low' || this.w.here === 'street' || this.w.here === 'high' || this.w.here === 'chain' || this.w.foes.some((f) => f.stance === 'act')) return;
     const one = (of: string[]): string => of[Math.floor(Math.random() * of.length)], inside = this.air === 'air-hall';
     if ((this.farT -= dt) <= 0) { this.farT = 55 + Math.random() * 65; this.got.has('field') && this.w.here === 'field' ? this.play('drop-far', null, 0.8) : this.play(inside ? 'far-chain' : one(['far-chain', 'far-chain', 'far-fall']), null, inside ? 0.4 : 0.75); }
     if (this.w.here !== 'gate' && this.w.here !== undefined) return;
