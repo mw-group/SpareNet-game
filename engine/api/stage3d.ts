@@ -130,7 +130,9 @@ export interface ModelLook {
    * flat again; it is fully carved up to half of it (default 12). `steps` is the longest walk along the line of sight
    * per pixel, 4 to 32 (default 16): more is smoother at flat angles and costs more; 0 draws the face flat.
    * `shade` darkens the sides of the dips and what lies deep, 0 to 1 (default 0); the sides are also drawn from a
-   * smoother copy of the picture, so that they read as one stroke and not as stretched dots. The light stays the one worked out when the model was
+   * smoother copy of the picture, so that they read as one stroke and not as stretched dots. Which parts are sides
+   * can be told in the green of `height` (white: face of the stone, black: rim and joint), red being the height; in
+   * a grey picture everything that lies low counts as side, which suits thin joints and blurs a worn face. The light stays the one worked out when the model was
    * built. Edges do not change: where a carved floor meets a wall or ends, it still ends in a straight line.
    * Costs a good deal more per pixel than a plain picture: use it for ground near the viewer, not for everything.
    */
