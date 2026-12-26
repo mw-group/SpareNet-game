@@ -173,8 +173,8 @@ export class Play {
     for (const d of [1.4, 1.9, 2.4]) { const p = at(d, 1.4), y = g.floorAt(p.x, p.z, h.y + 0.2), low = y !== null && h.y - y > SOFT[h.load]; deep ||= low; if (g.ray(p, { ...p, y: low ? y + 0.3 : h.y - SOFT[h.load] }, 0.3) < 1) return 'crumb'; }
     return deep ? 'pillow' : 'crumb';
   }
-  /** The round buttons: throwing only while there is something to throw. */
-  private buttons(): string[] { return this.world.deeds.bag.crumb || this.world.deeds.bag.pillow ? [...BUTTONS, 'toss'] : BUTTONS; }
+  /** The round buttons, only what he can do: the flask once she has given it, the throw once he has something to throw. */
+  private buttons(): string[] { const d = this.world.deeds, l = gear.flask(d) ? BUTTONS : BUTTONS.filter((b) => b !== 'drink'); return d.bag.crumb || d.bag.pillow ? [...l, 'toss'] : l; }
   private dived = 0;
   private lock(): void {
     if (this.target) { this.target = null; return; }
@@ -352,7 +352,7 @@ export class Play {
         break;
       case 'guarded': s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
       case 'guard-broken': break;
-      case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (this.buttons().length === BUTTONS.length) this.ctx.input.controls(this.buttons()); break;
+      case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (!this.buttons().includes('toss')) this.ctx.input.controls(this.buttons()); break;
       case 'poured': s.burst('lead', n.at, 8, 1.6, 0.5, 0.8); break;
       case 'cracked': s.burst('lead', feet(n.who), 9, 1.8, 0.6, 0.7); break;
       case 'stuck': s.burst('chip', n.at, 3, 1.4, 0.3, 0.7); break;
@@ -382,7 +382,7 @@ export class Play {
       case 'laid-down': laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
       case 'passed': this.eye.pass(n.from, n.at, n.turn); this.target = null; break;
       case 'lit': lucky(w.deeds); if (!gear.flask(w.deeds)) this.receives(n.rest); else { u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); this.save(); } break;
-      case 'flask-given': s.guide.does('raise'); s.shows('take'); u.got('flask', name('flask')); break;
+      case 'flask-given': s.guide.does('raise'); s.shows('take'); u.got('flask', name('flask')); this.ctx.input.controls(this.buttons()); break;
       case 'flask-raised': s.guide.does('nod'); s.burst('lead', chest(h), 6, 1, 0.6, 0.6); break;
       case 'arrived': s.guide.does('raise'); break;
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;

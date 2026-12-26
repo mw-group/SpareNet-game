@@ -616,7 +616,7 @@ export class Scene {
     this.bare(look, dt);
     this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground);
     const aim = target && this.bodies.get(target.id), sits = aim instanceof Figure && aim.marked(true); if (this.aim !== aim) { if (this.aim instanceof Figure) this.aim.marked(false); this.aim = aim ?? null; }
-    on(this.lock, !!target && !sits); if (target && !sits) { this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
+    on(this.lock, !!target && !sits); if (target && !sits) { this.lock.scale(this.ctx.input?.device === 'touch' ? 1.8 : 1); this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
       q.t += dt; const k = q.t / q.long; if (k >= 1) { q.it.visible = false; this.pool[(q as Spark & { model: string }).model].push(q); return false; }
       q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if (!q.grow) q.vy -= 9 * dt; q.it.x = q.x; q.it.y = q.y; q.it.z = q.z; q.it.scale(Math.max(0.01, q.size * (q.grow ? 1 + q.grow * k : 1 - k * k))); return true;
