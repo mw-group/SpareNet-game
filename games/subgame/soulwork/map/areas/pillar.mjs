@@ -176,7 +176,7 @@ sight([-16.4, 35.8, 14], [-9, 42, -19], 'the first mason, across the shaft');
   for (const list of [t.data.items, t.data.people, t.data.signs, t.data.rests]) for (const o of list) down(o.at);
   for (const [xa, za, ya, xb, zb, yb, yaw] of NOUGHTS) {
     const n = Math.round(Math.hypot(xb - xa, zb - za) / 2.6), s = Math.sin(yaw / 57.29578), c = Math.cos(yaw / 57.29578);
-    for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n, z = za + (zb - za) * i / n, y = land.floorAt(x + s, z + c, ya + (yb - ya) * i / n + 2.4); if (y !== null) prop('p-nought', Math.round(x * 100) / 100, Math.round((y + 1.7) * 100) / 100, Math.round(z * 100) / 100, yaw); }
+    for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n, z = za + (zb - za) * i / n, about = ya + (yb - ya) * i / n, y = land.floorAt(x + s, z + c, about + 4.5); if (y !== null && y > about - 2.5) prop('p-nought', Math.round(x * 100) / 100, Math.round((y + 1.7) * 100) / 100, Math.round(z * 100) / 100, yaw); }
   }
   // The masons hang a metre and a half up.
   for (const o of t.data.foes) { down(o.at); for (const p of o.patrol ?? []) down(p); }

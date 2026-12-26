@@ -73,6 +73,8 @@ t.door('larder', -113, 1.2, -111, 1.2, 0, 2.4, null, { key: 'house-keys' });
   for (const [x, z] of [[-153.8, 25], [-153.8, 27], [-149.2, 24.6], [-149.2, 27]]) block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0.05, 0.8, 'chair');
   block(-156.8, 18, -155.8, 23, 0.05, 1, 'counter'); for (let i = 0; i < 9; i++) block(-156.7, 27.4 + i * 0.9, -156.1, 28 + i * 0.9, 0.05, 1.1 + (i * 7 % 4) * 0.35, 'clock');
 }
+// Two of them have a mirror. There is no glass in it: one sees the plain.
+for (const [x, z, yaw] of [[-126.6, 34.5, 270], [-142.4, 16, 90]]) { block(x - 0.15, z - 0.35, x + 0.15, z + 0.35, 0.05, 1.75, 'mirror'); prop('p-mirror', x, 0.05, z, yaw); }
 item('gown-head', 'gown-head', -118.8, 0.05, 38.4); item('gown-body', 'gown-body', -127.8, 0.05, 38.4); item('gown-arms', 'gown-arms', -118.8, 0.05, 12.6); item('gown-legs', 'gown-legs', -127.8, 0.05, 12.6);
 // Right third bed. Under the left third there is nothing.
 item('keys', 'house-keys', -139.8, 0.05, 39.4); item('letter-up', 'letter-up', -141.4, 0.05, 37.2); item('jam', 'jam', -155.2, 0.05, 20.4);
