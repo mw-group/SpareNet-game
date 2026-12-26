@@ -481,7 +481,10 @@ export const FILL = { at: [LIGHT.dir[0] * 1e4, LIGHT.dir[1] * 1e4, LIGHT.dir[2] 
 /** Parts that keep their shape and take the new picture. */
 function lays(a: Area, out: Dressed): void {
   const pics = wallpics(a)?.parts; if (!pics) return;
-  out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } if (wallpics(a).gloom) q.color = dimmed(q.color ?? '#ffffff', 0.56); out.faces.push({ ...o, pic, part: asFace(o.part) }); } return !pic; });
+  out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } if (wallpics(a).gloom) q.color = dimmed(q.color ?? '#ffffff', 0.56);
+      // Where houses stand so close, every other stone of a parapet has a whole edge.
+      const face = asFace(o.part) as Part & { name: string }; if (a.id === 'street' && face.name === 'p-low' && Math.round(o.x / 3 + o.z / 3) % 2) face.name = 'p-low-far';
+      out.faces.push({ ...o, pic, part: face }); } return !pic; });
 }
 /** Lead that has gone cold: at the foot of the walls it stopped in a bent, uneven edge, and its skin has a few shallow folds. Where it ran on into more lead there is no edge, and over a kerb it hangs down. `tone`: '-w' for the parts of a white pool. */
 function cooled(a: Area, f: Floor, tone: string, out: Dressed): void {
@@ -563,8 +566,44 @@ function within(w: Wall, x: number, z: number): boolean {
 /** The dark strip at the foot of a wall (art/joints.py): how high it is, how light its upper edge, and how light a dark corner of a face is. */
 const FOOT = 0.5, TOP = 0.559, SHADOW = 0.375;
 /** A wall as flat faces: dark at its foot, in its corners and under what covers it, lighter in between. */
+/** Over the rooms of the street: boards on beams instead of the underside of whatever is walked on above. */
+function ceilings(a: Area, out: Dressed): void {
+  const floors = a.floors.filter((f) => !f.door && f.look !== 'unseen'), flat = (f: Area['floors'][0]): number | null => (f.p.every((c) => Math.abs(c[2] - f.p[0][2]) < 0.01) ? f.p[0][2] : null);
+  for (const f of floors) {
+    const b = box(f), y = flat(f); if (!b || y === null || f.look === 'planks' || f.bears !== undefined || f.layer) continue;
+    const wide = b.x1 - b.x0, deep = b.z1 - b.z0, foot = y - (f.thick ?? 0.4) - 0.004; if (wide < 1.6 || deep < 1.6 || (f.thick ?? 0.4) < 0.15) continue;
+    if (![0.2, 0.5, 0.8].some((u) => [0.2, 0.5, 0.8].some((v) => { const x = b.x0 + wide * u, z = b.z0 + deep * v; return floors.some((g) => g !== f && over(g, x, z) && foot - ground(g, x, z) > 2 && foot - ground(g, x, z) < 6); }))) continue;
+    const n = Math.max(1, Math.round(wide / 4.4)), z = (b.z0 + b.z1) / 2;
+    for (let i = 0; i < n; i++) { const x = b.x0 + (i + 0.5) * wide / n; out.faces.push({ x, z, pic: 'planks', look: 'beam', part: { kind: 'glb', name: 'p-ceiling', at: [x, foot, z], turn: [0, 0, 0], scale: [wide / n / 4 - 0.002, 1, deep - 0.01] } });
+      // The beams are the timbers of the houses' fronts, laid on their backs.
+      const m = Math.max(1, Math.round(deep / 4)); for (const u of [-1.33, 0, 1.33]) for (let k = 0; k < m; k++) { const bx = x + u * wide / n / 4 + 0.12, bz = b.z0 + (k + 0.5) * deep / m; out.parts.push({ x: bx, z: bz, part: { kind: 'glb', name: 'p-tie', at: [bx, foot + 0.01, bz], turn: [90, k % 2 ? 90 : -90, 0], scale: [deep / m / 3 + 0.004, 1, 2.7 + k % 2 * 0.1], bright: true, color: '#b4b4b4' } }); if (k % 2) out.parts[out.parts.length - 1].part.at![0] -= 0.24; } }
+  }
+}
+
+/** The joints between the courses of oldstone.jpg, metres above a multiple of its five. */
+const COURSES = [0.2, 0.86, 1.17, 2.07, 2.7, 3.09, 3.63, 3.98, 4.79];
+/** Where masonry goes over into rock in one plane, whole stones of it reach over the rock, in some courses far and in some hardly: as if it had been built up against it. */
+function teeth(out: Dressed): void {
+  type Seen = { x: number; z: number; yaw: number; off: number; from: number; to: number; y0: number; y1: number; color?: string };
+  const all: Record<string, Seen[]> = { oldstone: [], crag: [] };
+  for (const q of out.faces) {
+    const p = q.part; if (q.side === 'far' || !all[q.pic] || p.kind !== 'glb' || !p.name.startsWith('p-face-') || !p.at || p.turn?.[0]) continue;
+    const yaw = p.turn?.[1] ?? 0, t = yaw / DEG, u = p.at[0] * Math.cos(t) - p.at[2] * Math.sin(t), [wide, high] = p.scale as [number, number, number]; all[q.pic].push({ x: p.at[0], z: p.at[2], yaw: ((yaw % 360) + 360) % 360, off: p.at[0] * Math.sin(t) + p.at[2] * Math.cos(t), from: u - wide / 2, to: u + wide / 2, y0: p.at[1], y1: p.at[1] + high, color: p.color });
+  }
+  for (const s of all.oldstone) for (const side of [-1, 1]) {
+    const end = side > 0 ? s.to : s.from, met = all.crag.filter((r) => Math.abs(r.yaw - s.yaw) < 1 && Math.abs(r.off - s.off) < 0.35 && Math.abs((side > 0 ? r.from : r.to) - end) < 0.7 && r.to - r.from > 0.9 && Math.min(r.y1, s.y1) - Math.max(r.y0, s.y0) > 0.4); if (!met.length) continue;
+    const y0 = Math.max(s.y0, Math.min(...met.map((r) => r.y0))), y1 = Math.min(s.y1, Math.max(...met.map((r) => r.y1))), front = Math.max(s.off, ...met.map((r) => r.off)), t = s.yaw / DEG;
+    for (let five = Math.floor(y0 / 5) * 5; five < y1; five += 5) COURSES.forEach((c, i) => {
+      const low = Math.max(y0, five + c), top = Math.min(y1, five + (COURSES[i + 1] ?? 5 + COURSES[0])); if (top - low < 0.2) return;
+      const v = Math.sin((five + c) * 12.9898 + end * 7.13) * 43758.5453, over = 0.12 + 0.75 * (v - Math.floor(v)), wide = over + 0.3; if (over < 0.27) return; const u = end + side * (over - 0.3) / 2, x = u * Math.cos(t) + front * Math.sin(t), z = -u * Math.sin(t) + front * Math.cos(t);
+      out.faces.push({ x, z, pic: 'oldstone', side: 'near', part: { kind: 'glb', name: 'p-slab', at: [x, (low + top) / 2, z], turn: [0, s.yaw, 0], scale: [wide, top - low - 0.015, 0.06 + 0.05 * over], color: s.color } });
+    });
+  }
+}
+
 function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(a, f, kit.tints?.lead ? '' : '-w', out);
+  if (a.id === 'street') ceilings(a, out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const sides: Side[] = [];
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
@@ -684,5 +723,6 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
   }
   const small = yield* joints(a, sides, { over, ground, apart, groundOf, under, deep, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } });
   // Hewn rock is not split: no loose slabs lean on its edges, and what lies at its foot is as dark as it is.
+  if (hewn) teeth(out);
   if (hewn) for (const q of small) { if (q.part.kind === 'glb' && q.part.name.startsWith('p-knag')) continue; out.faces.push({ ...q, part: { ...q.part, color: dimmed(q.part.color ?? '#ffffff', 0.8 * deep(q.part.at![1])) } }); } else out.faces.push(...small);
 }

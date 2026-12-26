@@ -108,6 +108,8 @@ export function* houses(a: Area, k: Houses, put: Put): Generator<void, { gone: S
       if (!thin && open && walk > -Infinity && walk > base - 1.6 && walk < base + 2) for (const q of [0.22, long - 0.22]) {
         const [x, z] = at(q, 0.2), free = covers.reduce((n, f) => (over(f, x, z) && mean(f) > base + 2 ? Math.min(n, mean(f) - (f.thick ?? 0.4)) : n), w.y1 + 9), /* Its lower end is in the ground. */ from = Math.min(base, walk) - 0.1, n = Math.max(1, Math.round((free - from) / 4)), s = (free - from) / n / 4;
         for (let i = 0; i < n; i++) put(risen ? k.slack : k.taut, x, from + i * 4 * s, z, q < 1 ? turn : turn + 180, [risen ? 0.55 : stout, s, stout]);
+        // Nothing above it to hang from: it goes on up, thinner and thinner, until the eye loses it.
+        if (free > w.y1 + 8.99) { const lid = covers.reduce((n, f) => (over(f, x, z) && mean(f) > free ? Math.min(n, mean(f) - (f.thick ?? 0.4)) : n), free + 28); if (lid > free + 0.5) put('p-rope-up', x, free, z, turn, [stout, (lid - free) / 4, stout]); }
       }
       // The edge of the roof, where no floor lies on the house.
       if (open && !covers.some((f) => over(f, ex, ez) && mean(f) > w.y1 - 0.6 && mean(f) < w.y1 + 1)) for (const [from, to] of cut(long, WIDE)) { const [x, z] = at((from + to) / 2, 0); put(k.eave, x, w.y1 - 0.4, z, turn, [(to - from) / WIDE, 1, 1]); }

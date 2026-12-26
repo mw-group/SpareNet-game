@@ -25,6 +25,9 @@ for n in ('', '-far'):
     j, (p, m, u, i) = read('mattress' + n); low = m[:, 1] < -0.8; x, z = p[low, 0], p[low, 2]
     u[low] = np.stack([np.interp(z, [-1.98, 1.95], [10, 216]) / 1024, np.interp(x, [-2.57, 2.57], [690, 791]) / 1024], 1); write('mattress' + n, j, [p, m, u, i])
 
+# The rope of a house where it goes up into the mist: it grows thin.
+j, (p, m, u, i) = read('rope-taut-far'); p[p[:, 1] > 2] *= [0.2, 1, 0.2]; write('rope-up', j, [p, m, u, i])
+
 # The dial lies round this point of the picture; a plain disc covers the painted hands, and new ones lie on it.
 DIAL, R = np.array([868, 76]) / 1024, 34 / 1024
 j, (P, N, U, I) = read('clock')

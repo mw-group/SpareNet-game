@@ -151,6 +151,11 @@ ridge('ridge-a', [(-2.05, 0.12, 0), (-1.5, 0.62, 0.3), (-0.9, 0.5, -0.2), (-0.35
 ridge('ridge-b', [(-2.05, 0.1, 0), (-1.2, 0.3, -0.3), (-0.5, 0.24, 0.2), (0.3, 0.7, -0.1), (0.9, 0.88, 0.25), (1.45, 0.36, 0.1), (2.05, 0.12, 0)])
 # ───── Lead that ran to the foot of a wall and stopped: 4 m along X, the wall at Z 0. EVEN is the light at which it is as grey as the pool; where the pool is white (names in -w) that is 1 ─────
 EVEN = 0.6
+# The ceiling of a room, 4 m of it, 1 m deep: boards, dark where the three beams lie that ceilings() in dress.ts puts under them.
+m = Mesh(); xs = [-2, -1.75, -1.33, -0.91, -0.42, 0, 0.42, 0.91, 1.33, 1.75, 2]; ls = [0.24, 0.2, 0.07, 0.2, 0.2, 0.07, 0.2, 0.2, 0.07, 0.2, 0.24]
+for (a, p), (b, q) in zip(zip(xs, ls), zip(xs[1:], ls[1:])): m.poly([(a, 0, -0.5), (b, 0, -0.5), (b, 0, 0.5), (a, 0, 0.5)], (0, -1, 0), [p, q, q, p], n=UP)
+m.save('ceiling')
+
 def white(m, name): m.c = [[{0.2: 0.3, 0.72: 0.66}.get(c[0], min(1, 1 - (EVEN - c[0]) * 2.4))] * 3 + [1] for c in m.c]; m.save(name + '-w')
 def shore(name, gaps, highs, wides):
     """`gaps`: how far from the wall it stopped; `highs`: how thick its edge is; `wides`: where it is level again. Both ends are alike in all of them."""
