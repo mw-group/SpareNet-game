@@ -10,6 +10,8 @@ type V = [x: number, y: number, z: number];
 /** The bottoms of the two pans for the four states of the scale (docs/MAP.md): it comes back to level. Lower than the map has them, so that they stand in the picture and not above it. */
 const PANS: [white: number, lead: number][] = [[40, -58], [34, -50], [16, -30], [-12, -12]];
 const WHITE: V = [-400, 0, -172], LEAD: V = [190, 0, 170], TALL = 125, WIDE = 104;
+/** For one who stands on the beam: both towns hang from it at the same height, so many metres below; and the lead town as far to the one side as the white one to the other, so far out that the boards under his feet do not hide them. */
+const UNDER = 254 - TALL, EAST: V = [400, 0, 270], WEST: V = [-400, 0, -270];
 /** So many seconds the scale takes to come to another state while one looks on. */
 const TURNS = 6;
 /** The share, and how far off the hills stand. */
@@ -24,7 +26,7 @@ const TILT = 56, LOOSE = 0.414, CHAINS = [-0.31, -0.02, 0.02, 0.31];
 export const PICTURES = ['white', 'lead', 'beam', 'pillar', 'hills'].map((n) => 'far-' + n);
 
 export class Far {
-  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null;
+  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private told = false;
   /** `state`: 0 to 3, how far the scale has come back to level. */
   constructor(stage: Stage3D, state: number) {
     const s = this.stage = stage, [white, lead] = PANS[state], paint = 'clear' as const; this.at = this.to = this.from = PANS[state]; this.root = s.add(null); this.root.scale(SHARE); this.hills = s.add(null);
@@ -42,6 +44,7 @@ export class Far {
   turn(state: number, slow: boolean): void { if (this.to === PANS[state]) return; this.from = this.at; this.to = PANS[state]; this.k = slow ? 0 : 1; if (!slow) this.hang(this.to); }
   /** The looks of the endings: `level` the beam lies level and the low pan is gone; `cut` it leans the other way, further than it ever did, the white town has not moved, its chains are slack and only the rope below it is taut; `stood` all of it level, and somebody very small stands on the middle. null: as it was. */
   last(kind: 'level' | 'cut' | 'stood' | null): void {
+    this.told = kind !== null; this.on(this.above);
     const e = this.ending ??= this.endings(); this.lead.visible = kind === null || kind === 'stood'; this.white.visible = kind !== 'cut'; e.cut.visible = kind === 'cut'; e.man.visible = kind === 'stood';
     if (kind === null) { this.hang(this.to); this.k = 1; return; }
     this.k = 1; this.hang(PANS[3]); if (kind !== 'cut') return;
@@ -62,7 +65,10 @@ export class Far {
   private hang(at: [number, number]): void {
     this.at = at; const flat = Math.hypot(LEAD[0] - WHITE[0], LEAD[2] - WHITE[2]), mid = (at[0] + at[1]) / 2 + TALL, lean = (q: [number, number]): number => Math.hypot(flat, q[1] - q[0]);
     this.white.y = at[0]; this.lead.y = at[1]; this.beam.y = mid; this.beam.rz = Math.atan2(at[1] - at[0], flat) * DEG; const k = lean(at) / this.long; this.beam.scale(k, 1, 1); this.pillar.y = mid - 242;
+    if (this.above) this.white.y = this.lead.y = UNDER;
   }
+  /** The eye is on the beam itself, and no ending is being shown. */
+  on(beam: boolean): void { const up = beam && !this.told; if (this.above === up) return; this.above = up; const l = up ? EAST : LEAD, r = up ? WEST : WHITE; this.lead.x = l[0]; this.lead.z = l[2]; this.white.x = r[0]; this.white.z = r[2]; this.hang(this.at); }
   /** Only the hills: the scale itself hangs above. */
   alone(on: boolean): void { if (this.root.visible === on) this.root.visible = !on; }
   /** Under the ground there is no land far off and no cloud either. */
@@ -74,7 +80,7 @@ export class Far {
   }
   /** `there`: the real pillar stands before the eye, and the painted one is left out. `within`: the eye is inside it, and the beam would go right through its walls. */
   update(eye: { x: number; y: number; z: number }, there: boolean, within = false): void {
-    if (this.pillar.visible === there) this.pillar.visible = !there; const beam = !within && !this.through(eye); if (this.beam.visible !== beam) this.beam.visible = beam;
+    if (this.pillar.visible === there) this.pillar.visible = !there; const beam = !within && !this.above && !this.through(eye); if (this.beam.visible !== beam) this.beam.visible = beam;
     const k = 1 - SHARE; this.root.x = eye.x * k; this.root.y = eye.y * k; this.root.z = eye.z * k; this.sky.x = eye.x; this.sky.y = eye.y; this.sky.z = eye.z; this.hills.x = eye.x; this.hills.y = eye.y * 0.8; this.hills.z = eye.z;
   }
 }
