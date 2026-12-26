@@ -9,7 +9,7 @@ import { registerHooks } from 'node:module';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const { fighter, rnd } = await import('./check-play.mjs');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
-const { Eye } = await import('../camera.ts'), { asOf } = await import('../borders.ts');
+const { Eye } = await import('../camera.ts'), { asOf } = await import('../borders.ts'), her = await import('../guide.ts'), { Folk } = await import('../talk.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 // HIGH=1: he would rather not go down into the dark under the heap.
 // AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
@@ -111,16 +111,17 @@ function witness(w) {
 const NOTICE = { masher: 0.5, first: 1, usual: 1.6, skilled: 2.5 };
 const unfair = (d) => (d.by === 'fall' || d.by === 'from above' || !d.sight ? '' : d.sight.wall ? 'through a wall' : d.sight.seen < Math.min(0.5, d.sight.long * 0.8) ? `not in the picture (${d.sight.no})` : d.sight.free < 0.25 ? 'still reeling from the last blow' : '');
 
+const PEOPLE = await get('people');
 /** Out of the first area he comes with five levels, a stranger to such games with ten; the weapon once made better, the lid, the coat, two rivets left; FLASK=1,1 are the steps of the flask, more sips and better ones. */
 const FLASK = (process.env.FLASK ?? '1,1').split(',').map(Number);
 function begins(who, weapon) {
-  const g = gear.freshGear(); if (AREA === 'gate') return g;
+  const g = gear.freshGear(); if (AREA === 'gate') return { ...g, flask: null };
   const n = +(process.env.LEVELS ?? (who === 'first' ? 10 : 5)), l = LIKES[weapon], stats = { ...g.stats }; for (let i = 0; i < n; i++) stats[l[i % l.length]]++;
   const wear = (process.env.WEAR ?? 'coat') + '-', cloth = Object.fromEntries(Object.keys(T.gear.clothes).filter((k) => k.startsWith(wear)).map((k) => [k, 1]));
   return { ...g, stats, up: { [weapon]: +(process.env.UP ?? 1) }, bag: { ...g.bag, ...cloth, [weapon]: 1, lid: 1, rivet: 2 }, flask: { more: FLASK[0], better: FLASK[1] }, weight: +(process.env.WEIGHT ?? 0) };
 }
 export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log = false } = {}) {
-  sent = 1; const w = new World(parts(T), AREAS, { ...fresh(''), ...begins(who, weapon) }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero;
+  sent = 1; const w = new World(parts(T), AREAS, { ...fresh(''), ...begins(who, weapon) }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero, folk = new Folk(PEOPLE); w.folk = folk;
   const out = { won: false, deaths: [], levels: 0, falls: 0, drinks: 0, quiet: [], grades: [0, 0, 0, 0], times: {}, lost: 0, bossTries: 0, seen: new Set(), stuck: [] };
   let since = { s: 0, deaths: 0, tries: 0, drinks: 0, hits: 0 }; out.stages = [];
   const stage = () => { const d = w.deeds; out.stages.push({ id: AREAS[sent - 1].id, s: w.now - since.s, deaths: out.deaths.length - since.deaths, tries: out.bossTries - since.tries, drinks: out.drinks - since.drinks, hits: (out.hits?.length ?? 0) - since.hits, levels: out.levels, up: Math.max(0, ...Object.values(d.up ?? {})), bowls: gear.build(d).drinks ?? h.drinks, worn: Object.values(d.worn).filter(Boolean).join(' '), bag: { ...d.bag }, weight: d.weight, stats: { ...d.stats }, left: [...AREAS[sent - 1].items, ...AREAS[sent - 1].signs].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id) }); since = { s: w.now, deaths: out.deaths.length, tries: out.bossTries, drinks: out.drinks, hits: out.hits?.length ?? 0 }; };
@@ -142,6 +143,13 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
     for (;;) { const d = gear.improve?.(w.deeds, w.deeds.worn.right); if (!d) break; w.deeds = d; w.changed(); say('improves', w.deeds.worn.right); }
     build = gear.build(w.deeds);
   };
+  // What the one with the bowls would take and give something for; and what he has for the flask, which goes over when he sits down at a lamp and she is there.
+  const BOWLS = { fish: 'bowls-fish', leek: 'bowls-leek', tomato: 'bowls-tomato', jam: 'bowls-jam' }, bowls = () => { if (Object.entries(BOWLS).some(([k, m]) => w.deeds.bag[k] && !w.deeds.done.includes(m))) for (const q of all('people')) if (q.who === 'bowls') given.delete(q.id); };
+  const chance = rnd(seed + 5), hands = (sits) => {
+    const d = () => w.deeds, f = out.flask ??= { sat: 0, met: 0, gave: [], first: null };
+    if (sits) { f.sat++; if (her.present(d())) { f.met++; for (const of of ['more', 'better']) for (let n; (n = gear.better(d(), of)); ) { w.deeds = n; f.gave.push(w.now); say('gives her', of, JSON.stringify(n.flask)); } w.changed(); h.drinks = gear.build(d()).drinks; build = gear.build(d()); } }
+    her.roll(d(), chance); her.turned(d());
+  };
   const goals = () => {
     if (w.deeds.drop && !(out.laid && [...all('items'), ...all('people'), ...all('links').filter((q) => q.first)].some((q) => Math.abs((q.at ?? q.low)[1] - h.y) < 1 && far(q.at ?? q.low, pos(h)) < 45 && far(q.at ?? q.low, w.deeds.drop.at) > 8 && !w.did(q.id) && !given.has(q.id) && !out.seen.has(q.id)))) return [{ id: 'weight', at: w.deeds.drop.at }];
     const lamps = all('rests').filter((q) => w.deeds.lit.includes(q.id));
@@ -154,7 +162,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
   dress();
   while (w.now < minutes * 60) {
     step++;
-    if (h.stance === 'dead') { w.step(still()); if (w.dead > 2) { out.deaths.push({ s: w.now, by, many: out.many ?? 0, sight, at: pos(h).map(Math.round), left: h.drinks, area: AREAS[sent - 1].id }); w.wake(); eyes.again(); sight = null; out.laid = null;
+    if (h.stance === 'dead') { w.step(still()); if (w.dead > 2) { out.deaths.push({ s: w.now, by, many: out.many ?? 0, sight, at: pos(h).map(Math.round), left: h.drinks, area: AREAS[sent - 1].id }); w.wake(); hands(false); eyes.again(); sight = null; out.laid = null;
       // Twice down the same hole after the same thing: he leaves it there.
       if (hole && (by === 'from above' || by === 'fall')) { (out.holes ??= {})[hole] = (out.holes[hole] ?? 0) + 1; if (out.holes[hole] >= 2) { out.seen.add(hole); say('gives up', hole); } } hole = ''; build = gear.build(w.deeds); plan = null; home = false; by = ''; dress(); } }
     else {
@@ -228,11 +236,11 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       if (n.t === 'hit' && n.who === h) { sight = eyes.of(n.by); if (n.by) (out.hits ??= []).push({ by: `${n.by.sort}.${n.by.move || '?'}`, sight }); }
       if (n.t === 'hit' && n.who === h) by = n.by ? `${n.by.sort}.${n.by.move || '?'}` : 'from above';
       if (n.t === 'drank' || n.t === 'drink') out.drinks++;
-      if (n.t === 'found') { say('found', n.item); out.times[n.item] ??= w.now; dress(); plan = null; }
+      if (n.t === 'found') { say('found', n.item); bowls(); out.times[n.item] ??= w.now; dress(); plan = null; }
       if (n.t === 'read') { given.add(n.id); say('reads', n.id); plan = null; }
-      if (n.t === 'talk') { given.add(w.near?.id); given.add(all('people').find((q) => q.who === n.who && far(q.at, pos(h)) < 6)?.id); say('talks', n.who); w.free(); plan = null; }
-      if (n.t === 'lit') { say('lamp', n.rest); out.times[n.rest] = w.now; plan = null; home = true; }
-      if (n.t === 'rested') { raise(); say('rests, levels', out.levels); w.free(); plan = null; home = false; }
+      if (n.t === 'talk') { given.add(w.near?.id); given.add(all('people').find((q) => q.who === n.who && far(q.at, pos(h)) < 6)?.id); say('talks', n.who); w.free(); if (n.who !== 'guide') { folk.speak(n.who, w.deeds); w.changed(); } if (n.who === 'bowls') { bowls(); dress(); } plan = null; }
+      if (n.t === 'lit') { say('lamp', n.rest); if (w.handFlask()) { build = gear.build(w.deeds); say('she gives him the flask'); } out.times[n.rest] = w.now; plan = null; home = true; }
+      if (n.t === 'rested') { hands(true); raise(); say('rests, levels', out.levels); w.free(); plan = null; home = false; }
       if (n.t === 'opened') { say('opens', n.id); plan = null; } if (n.t === 'other-side' || n.t === 'locked' || n.t === 'too-light') { say(n.t, n.id); out.seen.add(n.id); plan = null; }
       if (n.t === 'moved') { given.add(n.id); }
       if (n.t === 'carried-off') { out.stolen = (out.stolen ?? 0) + 1; say('his heap is carried off by', w.place(n.who)?.id ?? n.who.sort, 'he is', Math.round(far(pos(n.who), pos(h))), 'm away'); plan = null; } if (n.t === 'set-down') { out.back = (out.back ?? 0) + 1; say('his heap is set down'); plan = null; }
@@ -241,7 +249,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       if (n.t === 'landed' && n.who === h && n.deep > 3) { out.falls++; by = 'fall'; say('falls', n.deep.toFixed(1)); }
       if (n.t === 'dropped') { build = gear.build(w.deeds); } if (n.t === 'lost-weight') { out.lost += n.count; say('loses for good', n.count); }
       if (n.t === 'picked-up') { out.laid = null; say('takes back', n.count); build = gear.build(w.deeds); plan = null; } if (n.t === 'weight') build = gear.build(w.deeds);
-      if (n.t === 'room') { out.bossTries++; if (out.bossFrom === undefined) { out.bossFrom = w.now; out.bossLevels = out.levels; out.bossDeaths = out.deaths.length; out.bossUp = Math.max(0, ...Object.values(w.deeds.up ?? {})); } say('the mist shuts'); } if (n.t === 'won') { say('THE BOSS FALLS'); stage(); if (sent === AREAS.length) out.won = true; else { sent++; out.ready = undefined; shutOut = -1; home = true; plan = null; } }
+      if (n.t === 'room') { out.bossTries++; if (out.bossFrom === undefined) { out.bossFrom = w.now; out.bossFlask = `${w.deeds.flask?.more},${w.deeds.flask?.better}`; out.bossLevels = out.levels; out.bossDeaths = out.deaths.length; out.bossUp = Math.max(0, ...Object.values(w.deeds.up ?? {})); } say('the mist shuts'); } if (n.t === 'won') { say('THE BOSS FALLS'); stage(); if (sent === AREAS.length) out.won = true; else { sent++; out.ready = undefined; shutOut = -1; home = true; plan = null; } }
       if (n.t === 'broke') { say('a board breaks'); out.broke = (out.broke ?? 0) + 1; out.knows = true; }
     }
     if (out.won) break;
@@ -263,6 +271,7 @@ if (process.argv[1].endsWith('check-way.mjs')) {
     console.log(`  not his fault: ${dead.filter(unfair).length} of ${dead.length} deaths, ${hits.filter(unfair).length} of ${hits.length} blows. Deaths:`, count(dead.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)), ' Blows:', count(hits.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)));
     const tight = (d) => d.sight.room < 1.3 && !d.by.startsWith('fall');
     console.log(`  eye pressed against a wall (under 1.3 m from his head): ${dead.filter(tight).length} of ${dead.length} deaths, ${hits.filter(tight).length} of ${hits.length} blows. Deaths:`, count(dead.filter(tight).map((d) => d.by + ' at ' + d.at.join(' '))));
+    { const f = l.map((x) => x.flask).filter(Boolean), sum = (k) => f.reduce((n, x) => n + x[k], 0); console.log(`  flask: sat down ${sum('sat')} times, she was there ${sum('met')}; first thing given to her at min ${f.map((x) => x.gave.length ? m(x.gave[0]) : '-').join(' ')}; steps (more,better) before the first boss ${l.map((x) => x.bossFlask ?? '-').join(' ')}, at the end ${l.map((x) => `${x.deeds.flask?.more},${x.deeds.flask?.better}`).join(' ')}`); }
     if (l.some((x) => x.stolen)) console.log('  heap carried off:', l.reduce((n, x) => n + (x.stolen ?? 0), 0), 'got back:', l.reduce((n, x) => n + (x.back ?? 0), 0));
     console.log('  what he was doing when he died:', count(dead.map((d) => d.sight.busy)));
     console.log('  deaths at:', count(l.flatMap((x) => x.deaths.map((d) => d.at.map((v) => Math.round(v / 6) * 6).join(' ')))));
