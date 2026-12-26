@@ -38,7 +38,7 @@ wall(-20.6, -20.6, 20.6, -20.6, 94, 11, SHAFT); wall(-20.6, -20.6, -20.6, 20.6, 
 const SLITS = [[8, 10.4, 8], [15, 17.4, 8], [23.8, 26.2, 8], [30.8, 33.2, 8]];
 for (const [a, b, c, d] of [[-20.6, -20.6, 20.6, -20.6], [-20.6, -20.6, -20.6, 20.6], [20.6, -20.6, 20.6, 20.6], [-20.6, 20.6, 20.6, 20.6]]) wall(a, b, c, d, 105, 9.4, { ...SHAFT, gaps: SLITS });
 // Its outside, as the plain and the weighing gate see it.
-wall(-34, -34, 34, -34, 0, 24, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 24, 80, { ...SHAFT, t: 2, gaps: [[36.8, 42.2, 6.2]] }); wall(-34, 34, 34, 34, 0, 104, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 0, 104, { ...SHAFT, t: 2 });
+wall(-34, -34, 34, -34, 0, 23.97, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[36.8, 42.2, 6.23]] }); /* under the tiles of the passage, not level with them */ wall(-34, 34, 34, 34, 0, 104, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 0, 104, { ...SHAFT, t: 2 });
 wall(-34, -34, -34, 34, 26, 56.3, { ...SHAFT, t: 2, gaps: [[30, 38, 5.5]] }); wall(-34, -34, -34, 34, 82.3, 21.7, { ...SHAFT, t: 2, gaps: [[29.6, 38.4, 4.6]] }); pad(-45, -36, -33, 34, 26, 'roof', THICK);
 for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -20.6, -20.6, 20.6], [20.6, -20.6, 35, 20.6]]) pad(a, b, c, d, 104.4, 'roof');
 // The needle, and the place where it ought to end.
@@ -53,7 +53,7 @@ pad(-1.55, -0.06, -0.1, 0.06, 24.03, 'cord', { thick: 0.05 }); // her cord, from
 person('measurer', 'measurer', 1.2, 24, -1.7, 320); t.body(1.2, 24, -1.7, 320, 0.7, -0.3, 0.3, 1.2, { door: 'left-measurer' });
 
 // ───── From the city gate: a passage with a bend.
-pad(-8, -46, 0, -37, 24, 'tiles', THICK); pad(0, -43.5, 8, -37, 24, 'tiles', THICK); pad(3, -37, 8, -20, 24, 'tiles', THICK);
+pad(-8, -46, 0, -37, 24, 'tiles', THICK); pad(0, -43.5, 8, -37, 24, 'tiles', THICK); pad(3, -37, 8, -20.8, 24, 'tiles', THICK);
 wall(-8, -46, -8, -37, 24, 6); wall(-8, -37, 3, -37, 24, 6); wall(0, -46, 0, -43.5, 24, 6); wall(0, -43.5, 8, -43.5, 24, 6); wall(8, -43.5, 8, -21, 24, 6); wall(3, -37, 3, -21, 24, 6);
 pad(-8.4, -46, 0.4, -36.6, 30.4, 'roof'); pad(0.4, -43.9, 8.4, -36.6, 30.4, 'roof'); pad(2.6, -36.6, 8.4, -21, 30.4, 'roof');
 t.cliff(-7.2, -46, -7.2, -35, 16, 24); t.cliff(7.2, -43.5, 7.2, -35, 16, 24); t.cliff(0, -42.7, 7.2, -42.7, 16, 24);
@@ -65,7 +65,7 @@ t.door('eastdoor', 20.6, -2, 20.6, 2, 24, 4, [24, 24, 0]); sign('board-east', 19
 // A window lets the day in, or the way down would be a black hole in a black wall: one sees it from the lamp.
 wall(-33.4, -4.2, -28.1, -2.85, 25.7, 6.2); wall(-33.4, 4.2, -28.1, 2.85, 25.7, 6.2);
 // ───── Down to the west gate: two long flights behind the wall. The wind comes up here, and chairs have come in with it.
-pad(-28, -3, -20, 3, 24, 'stone', THICK); slope(-28, 3, -23, 27, 12, 24, 's', 'steps', THICK); pad(-36, 27, -23, 33, 12, 'stone', THICK); slope(-36, 3, -31, 27, 0.06, 12, 'n', 'steps', THICK); pad(-36, -3, -31, 3, 0.06, 'stone', THICK); pad(-46, -2.4, -36, 2.4, 0.06, 'stone', { thick: 0.6 });
+pad(-28, -3, -20.8, 3, 24, 'stone', THICK); slope(-28, 3, -23, 27, 12, 24, 's', 'steps', THICK); pad(-36, 27, -23, 33, 12, 'stone', THICK); slope(-36, 3, -31, 27, 0.06, 12, 'n', 'steps', THICK); pad(-36, -3, -31, 3, 0.06, 'stone', THICK); pad(-46, -2.4, -36, 2.4, 0.06, 'stone', { thick: 0.6 });
 wall(-28, -3, -21, -3, 24, 6); wall(-23, 3, -21, 3, 24, 6); wall(-28, -3, -28, 3, 16, 9.9); wall(-28, -3, -28, 3, 25.9, 4.1, { gaps: [[0.4, 5.6, 3.5]] }); wall(-30.8, 27.2, -28.2, 27.2, -1, 18); wall(-28.2, 3, -28.2, 27, 11, 19); wall(-22.8, 3, -22.8, 33, 11, 19); wall(-36, 33.2, -22.8, 33.2, 11, 6); wall(-36.2, 27, -36.2, 33, 11, 6);
 wall(-36.2, 2.4, -36.2, 27, -1, 18); wall(-30.8, -3, -30.8, 27, -1, 18); wall(-36.2, -3, -30.8, -3, 0, 6); wall(-36.2, -3, -36.2, -2.4, 0, 6); wall(-45, 2.6, -36.2, 2.6, 0, 4.4); wall(-45, -2.6, -36.2, -2.6, 0, 4.4);
 pad(-28.4, -3.2, -21, 3.2, 30, 'roof'); pad(-28.4, 3.2, -22.6, 27, 30, 'roof'); pad(-36.4, 27, -22.6, 33.4, 17, 'roof'); pad(-36.4, 2.6, -30.6, 27, 17, 'roof'); pad(-36.4, -3.2, -30.6, 2.6, 6, 'roof'); pad(-45, -2.8, -36.4, 2.8, 4.4, 'roof');
@@ -98,7 +98,7 @@ for (const z of [-0.6, 1.8, 4]) t.wall(2.2, z * 0.4, 1.1, z * 0.15, 46.6, 0.35, 
 // Where the railing ends: whoever pushes on lands on the ring below, and so may one who jumps after him. A step leads back to the stairs.
 flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -5, 42.02);
 // Broken props have piled up on its rim, right below the gap: whoever is pushed over flies against them and not past.
-wall(0.9, -5, 0.9, 7, 41.8, 3.6, { t: 0.4, look: 'beam' }); edge(0.9, 7, 5.2, 7, 42.02); block(4.6, -14.6, 5.4, 7, 41, 0.6, 'ledge');
+wall(0.9, -5, 0.9, 7, 41.8, 3.6, { t: 0.4, look: 'beam' }); edge(0.9, 7, 5.2, 7, 42.02); block(4.6, -14.6, 5.4, 6.96, 41, 0.6, 'ledge');
 item('dial', 'dial', 3.4, 42, 5.6); item('crumbs-2', 'crumb', 2, 42, -12.6, { count: 5 });
 foe('lean-1', 'leaner', 16, 46, 2.4, 270); foe('lean-2', 'leaner', 11.6, 46, 9.6, 90); foe('carve-2', 'recarver', 19.3, 47.5, -9, 270);
 t.data.airs = [{ air: 'props', at: [4, 46, -4], r: 8 }];

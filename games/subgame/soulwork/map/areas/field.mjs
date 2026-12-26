@@ -126,7 +126,7 @@ foe('rum-1', 'rummager', -126, -1, -14, 200, { patrol: [[-126, -1, -14], [-131, 
 foe('rum-3', 'rummager', -110, -1, -21, 20, { patrol: [[-110, -1, -21], [-109, -1, -10.6], [-117, -1, -7]] }); foe('rum-4', 'rummager', -118, -1, -24.6, 60); foe('rum-5', 'rummager', -110, -1, -13, 180); foe('rum-6', 'rummager', -131, -1, -7, 90);
 sign('look-wanted', -132.6, -1, -18.6, 45); item('pillow-1', 'pillow', -125.2, -1, -26); item('pillow-2', 'pillow', -117.4, -1, -5); item('thimble', 'thimble', -119.2, -1, -27); item('crumbs-2', 'crumb', -133, -1, -5, { count: 4 });
 // Behind the locked door: steps down, and in the corner the best thing down here.
-slope(-113, -3, -111, 0, -1, 0, 'n', 'steps', { thick: 0.4 }); pad(-113, 0, -111, 0.9, 0, 'earth', { thick: 0.9 }); item('coat-stand', 'coat-stand', -112, -1, -5.4); 
+slope(-113, -3, -111, 0, -1, 0, 'n', 'steps', { thick: 0.4 }); pad(-113, 0, -111, 0.9, -0.03, 'earth', { thick: 0.87 }); item('coat-stand', 'coat-stand', -112, -1, -5.4); 
 // The umbrella: one sees it from the boards, and has to go down for it.
 item('umbrella', 'umbrella', -119, -1, -20.6); sight([-117.4, 4.9, -16.9], [-119, -0.6, -20.6], 'the umbrella, from the boards');
 // Out of the dark again, to the place where both ways meet.

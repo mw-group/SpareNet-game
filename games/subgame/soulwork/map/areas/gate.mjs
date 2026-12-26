@@ -187,7 +187,7 @@ sign('look-stool', -1.6, 24, -96.6, 180);
 t.door('citygate', -7, -66, -1, -66, 24, 6, [-4, 24, -68], { key: 'bare-weight' });
 
 // ───── 9. Behind the gate: a passage into the foot of the pillar.
-pad(-8, -66, 0, -46, 24, 'tiles', THICK); walls(-8, -66, 0, -46, 24, 6, { t: 0.8, gaps: { s: false, n: false } }); pad(-8.4, -65.4, 0.4, -45.6, 30.4, 'roof');
+pad(-8, -66, 0, -46, 24, 'tiles', THICK); walls(-8, -66, 0, -46, 24, 6, { t: 0.8, gaps: { s: false, n: false } }); pad(-8.4, -65.4, 0.4, -46, 30.4, 'roof');
 t.rest('lamp2', -6.9, 24, -50, 90); sign('board-leaving', -7, 24, -62, 90);
 
 // ───── Great dark things that lean in from one side of the picture. Bodies a little smaller than the parts, so that neither a hero nor
@@ -250,7 +250,7 @@ cliff(15.2, -82, 15.2, -66.8, 16, 24); cliff(-0.8, -66.8, 15.2, -66.8, 16, 24); 
 // Below the hoist: a ceiling, and under the stairs of the gallery a wall.
 pad(-62.2, -184.2, -58.2, -173.8, -4.2, 'roof'); pad(-58.2, -184.2, -54, -180.7, -4.2, 'roof'); pad(-58.2, -177.3, -54, -173.8, -4.2, 'roof');
 wall(-2.2, -225.6, -2.2, -222.4, 2, 5.4, { t: 0.4 });
-for (let i = 1; i < 8; i++) wall(-18 + i * 2, -222.3, -16 + i * 2, -222.3, 2, i * 0.75 + 0.1, { t: 0.3 });
+for (let i = 1; i < 8; i++) wall(-18 + i * 2, -222.33, -16 + i * 2, -222.33, 2, i * 0.75 + 0.1, { t: 0.3 });
 
 // ───── What is seen from here and lies in other places (heights with the balance as it stands at first).
 sight([-17, 1.7, -108], [-300, 191, 0], 'the underside of the high city, at the corner of the rim');
