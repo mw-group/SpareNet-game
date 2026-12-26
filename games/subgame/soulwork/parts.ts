@@ -1,6 +1,7 @@
 // Puts the parts together: the ground of 06, the fight of 01, the foes of 02, the gear of 05, handed to the world.
 // The game and the checks both use it, so that a check plays the very same rules.
 
+import { Above } from './fight/above';
 import * as fight from './fight/index';
 import { Pack } from './foes/pack';
 import type { Sort } from './foes/types';
@@ -17,6 +18,7 @@ export function parts(t: Tables): Parts {
   // The foes draw from the same row of numbers as the world.
   let field: Field | null = null;
   const pack = new Pack(t.foes, () => field?.rnd() ?? 0.5);
+  const above = new Above();
   const grade = { light: 0, even: 1, heavy: 2, pressed: 3 } as const;
   return {
     ground: (areas) => new Land(areas),
@@ -27,9 +29,11 @@ export function parts(t: Tables): Parts {
     worth: (sort) => t.foes[sort].weight,
     think: (f, dt) => { field = f; return pack.step(dt, f.hero, f.foes, f); },
     forget: (ids) => (ids ? pack.forget(ids) : pack.reset()),
-    awake: (b) => pack.awake(b.id), rouse: (b) => pack.wake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => (t.foes[b.sort].sheds ?? []).filter((q) => b.hp <= b.hpMax * q).length,
+    awake: (b) => pack.awake(b.id), rouse: (b) => pack.wake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => pack.shed(b.id),
     heroStep: fight.heroStep, foeStep: fight.foeStep, heroFalls: fight.heroFalls, land: fight.land, fallen: fight.fallen,
-    fly: (f, dt) => { for (const d of fight.fly(f, dt)) { if (fight.soft(d.what)) continue; pack.hear(d.at, d.who); f.tell({ t: 'lead-fell', at: d.at }); } }, flying: () => (field ? fight.flying(field.hero) : []),
+    fly: (f, dt) => { for (const d of fight.fly(f, dt)) { if (fight.soft(d.what)) continue; pack.hear(d.at, d.who); f.tell({ t: 'lead-fell', at: d.at }); } }, flying: () => (field ? fight.flying(field.hero) : []), pads: () => (field ? fight.pads(field.hero) : []),
+    above: (f, falls, dt) => above.step(f, falls, dt).map((at) => { pack.hear(at, null); return { at, r: falls.find((q) => q.at[0] === at.x && q.at[2] === at.z)!.r }; }),
+    soon: (now) => above.soon(now), clear: () => above.forget(),
     leave: gear.leave, loud: gear.loudness,
     grade: (d, more) => grade[gear.tierAt((gear.wornWeight(d) + d.weight + more) / gear.bears(d)).id],
   };

@@ -130,6 +130,9 @@ export class Ear {
       case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) this.liftAt = n.id; break;
       case 'found': this.after(this.now.has('gate-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'read': this.play('paper', null, 0.8); break;
+      case 'crashed': this.play('laden-topple', n.at, 1, 0.8); break;
+      case 'carried-off': this.play('weight-back', n.who, 0.7, 0.8); break;
+      case 'set-down': this.play('weight-left', n.who); break;
       case 'broke': this.play('laden-topple', null, 0.9, 1.5); break;
       // Borrowed until these have their own.
       case 'beat': this.play('scale-small', null, 0.6 + 0.1 * Math.min(4, n.row), 0.9 + 0.12 * n.row); break;

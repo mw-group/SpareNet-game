@@ -26,6 +26,7 @@ export const WORDS: Record<string, Line> = {
   // What is told
   lit: ['The lamp burns', '灯がともった', '秤灯亮了'], locked: ['Locked.', '鍵がかかっている。', '锁着。'], 'other-side': ['It does not open from this side.', 'こちら側からは開かない。', '从这一边打不开。'], 'too-light': ['Nothing moves. You are too light.', '動かない。軽すぎるようだ。', '没有动静。你太轻了。'],
   key: ['Needs: #', '必要なもの：#', '需要：#'],
+  'carried-off': ['Your weight is being carried off', '重みを背負って行かれた', '你的重量被背走了'],
   died: ['Back to nought', '零に戻る', '归零'], won: ['The scale moves', '秤が動く', '大秤动了'], lost: ['# lost for good', '重み # は消えた', '# 斤重量消失了'], regained: ['Weight regained', '重みを取り戻した', '重量捡回来了'], laid: ['# set down', '重み # を下ろした', '放下了 # 斤'], got: ['Taken: #', '# を手に入れた', '得到：#'],
   // Learning
   'try-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],

@@ -48,6 +48,18 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   const w = begin(), h = w.hero; w.all = []; const s = areas[0].floors.find((f) => f.look === 'planks' && f.bears !== undefined);
   if (s) { const x = (s.p[0][0] + s.p[1][0]) / 2, z = (s.p[0][1] + s.p[2][1]) / 2; w.deeds.weight = 400; w.changed(); teleport(w, [x, s.p[0][2], z]); news.length = 0; run(w, 6); ok(had('broke'), 'the board breaks under him'); ok(w.dead > 0, 'and he dies below'); w.wake(); ok(!w.gone.size, 'the board is there again'); }
 }
+{ // What comes down from above strikes whoever stands there; the first soon after he came
+  const land = { ...areas[0], falls: [{ id: 'x', at: [0, 0, -136], r: 1.6, first: true }] }, w = new World(all(), [land], { ...fresh(''), ...gear.freshGear() }), h = w.hero; w.all = []; w.walk.put(h, 0.4, 0, -136, 0); w.foes = []; news.length = 0;
+  run(w, 1); ok(w.falls.length === 1 && w.falls[0].at > w.now, 'the shadow is there first'); run(w, 3); ok(had('crashed') && h.hp < h.hpMax, 'it lands on him'); ok(!w.falls.length, 'and is over');
+}
+{ // The heap is carried off, laid down where the bearer dies, and lies in its old place after a rest
+  if (tables[2].rummager) {
+    const w = begin(), h = w.hero; w.all = []; teleport(w, [0, 0, -136]); w.deeds.weight = 40; w.layDown(1); ok(!!w.heap, 'a heap lies there'); const at = [...w.deeds.drop.at]; w.walk.put(h, 0, 0, -126, 180);
+    const off = () => { const f = w.call('rummager', { x: 3, y: 0, z: -137 }, 180); w.all = [f]; w.foes = [f]; run(w, 0.1); w.parts.rouse(f); news.length = 0; run(w, 12, () => { h.hp = h.hpMax; return {}; }); return f; };
+    const f = off(); ok(w.bearer === f && !w.heap && had('carried-off'), 'it takes the heap'); f.x += 2; f.hp = 0; f.stance = 'dead'; w.tell({ t: 'died', who: f, by: h }); ok(!w.bearer && Math.hypot(w.deeds.drop.at[0] - f.x, w.deeds.drop.at[2] - f.z) < 0.1 && w.deeds.drop.weight === 40, 'the heap lies where it fell');
+    w.deeds.drop.at = at; off(); ok(!!w.bearer, 'and again'); w.wake(); ok(!w.bearer && w.deeds.drop.at[0] === at[0] && w.deeds.drop.weight === 40, 'after a rest it lies in its old place');
+  }
+}
 { // The boss: the mist shuts, he loses, it stands again; it is beaten, the way is free
   const r = areas[0].rooms[0], w = begin(), h = w.hero, b = w.all.find((f) => w.place(f)?.room === r.id); w.all = [b]; ok(!!b, 'there is a boss');
   const mx = r.p.reduce((n, c) => n + c[0], 0) / r.p.length, mz = r.p.reduce((n, c) => n + c[1], 0) / r.p.length; w.walk.put(h, mx, b.y, mz, 0); run(w, 0.5); ok(w.room?.id === r.id, 'the mist is shut');

@@ -186,6 +186,10 @@ export type News =
   | { t: 'notice' | 'lost'; who: Body }
   | { t: 'thrown'; who: Body; what: string }
   | { t: 'lead-fell'; at: Spot }
+  /** Something came down from above, `r` half as wide as it is. */
+  | { t: 'crashed'; at: Spot; r: number }
+  /** Somebody took the hero's heap on their back; it lies on the ground again. */
+  | { t: 'carried-off' | 'set-down'; who: Body }
   | { t: 'fell' | 'landed'; who: Body; deep: number }
   /** Weight taken from the dead; left where the hero fell; taken up again; lost for good; laid down by hand. */
   | { t: 'weight' | 'dropped' | 'picked-up' | 'lost-weight' | 'laid-down'; count: number }

@@ -106,6 +106,9 @@ export class Scene {
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
     s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    // Edges darker than the middle would look like a hole: it is one even wash.
+    s.model('shade', [{ kind: 'cylinder', radius: 1, height: 0.02, color: '#1b1a187a', bright: true }], 'clear'); s.model('pillow', [{ kind: 'box', size: [0.72, 0.2, 0.46], at: [0, 0.11, 0], color: '#cfcabf', bevel: 0.09 }]);
+    s.model('junk', [{ kind: 'box', size: [1.1, 1.5, 0.6], color: '#4a443d', bevel: 0.04 }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [-0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [0.45, -0.9, 0.2], color: '#37322d' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [-0.45, -0.9, 0.2], color: '#37322d' }]);
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
@@ -296,6 +299,18 @@ export class Scene {
   /** What was thrown flies as a small dark lump. */
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
+  /** What comes down from above: its shadow grows for three seconds, in the last one the thing itself is seen falling. Pillows lie where they were thrown. */
+  private falling: { dark: Thing; it: Thing }[] = []; private soft: Thing[] = [];
+  private rain(): void {
+    const w = this.world, l = w.falls, on = (t: Thing, v: boolean): void => { if (t.visible !== v) t.visible = v; };
+    for (let i = 0; i < Math.max(l.length, this.falling.length); i++) {
+      const q = l[i], t = this.falling[i] ??= { dark: this.stage.add('shade'), it: this.stage.add('junk') }, left = q ? q.at - w.now : 9, at = q && w.areas.flatMap((a) => a.falls ?? []).find((f) => f.at[0] === q.x && f.at[2] === q.z)?.at; on(t.dark, !!at); on(t.it, !!at && left < 1); if (!q || !at) continue;
+      t.dark.x = q.x; t.dark.y = at[1] + 0.05; t.dark.z = q.z; t.dark.scale(q.r * (0.25 + 0.75 * Math.max(0, 1 - left / 3)));
+      // As fast as anything falls after so long a way.
+      t.it.x = q.x; t.it.z = q.z; t.it.y = at[1] + left * 34 + 0.4; t.it.scale(q.r * 0.8); t.it.rx = left * 160; t.it.rz = 20 + left * 90;
+    }
+    const p = w.parts.pads(); for (let i = 0; i < Math.max(p.length, this.soft.length); i++) { const it = this.soft[i] ??= this.stage.add('pillow'), q = p[i]; on(it, !!q); if (q) { it.x = q.x; it.y = q.y; it.z = q.z; } }
+  }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
   /** The hero does this once, if he is left the time. */
@@ -319,7 +334,7 @@ export class Scene {
     const w = this.world, s = this.stage; this.time += dt;
     s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye);
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
-    this.toss();
+    this.toss(); this.rain();
     // Far off the pool of light draws in and is gone, so that it costs nothing.
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
     for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z), far = d > PLAIN + (q.far.visible ? -2 : 2); on(q.near, !far); on(q.far, far); }
@@ -335,7 +350,8 @@ export class Scene {
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i]; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - l.it.y - 4), 1); } });
-    const h = w.deeds.drop; on(this.heap, !!h); if (h) { this.heap.x = h.at[0]; this.heap.y = h.at[1]; this.heap.z = h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
+    // Carried off, it rides on somebody's back, and its light is seen from afar.
+    const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
     this.hero.hold(show.right ?? '', show.left ?? ''); on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }

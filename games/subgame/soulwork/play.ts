@@ -210,6 +210,9 @@ export class Play {
       case 'guard-broken': break;
       case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (!w.deeds.bag.crumb) this.ctx.input.controls(this.buttons()); break;
       case 'lead-fell': s.burst('chip', n.at, 5, 1.8, 0.4); break;
+      case 'crashed': s.burst('chip', n.at, 11, 5, 0.9, 2.2); s.burst('dust', n.at, 5, 3, 0.9, 2.4); break;
+      case 'carried-off': u.tell(say('carried-off'), 3); break;
+      case 'set-down': s.burst('lead', chest(n.who), 7, 1.6, 0.6, 0.8); break;
       case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.4, 0.6, drives(h, n.by), 150); s.nudge(n.by, drives(h, n.by), f.turned * gives(n.by), 7); u.learned('try-guard'); break;
       case 'riposte': case 'backstab': s.flash(n.at, 2); s.burst('chip', n.at, f.end.chips, f.speed, 0.6, f.size, drives(h, n.who), f.fan); if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.6, 0.6); if (n.who.stance !== 'dead') s.nudge(n.who, drives(h, n.who), f.end.lean * gives(n.who), f.back); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
