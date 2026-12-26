@@ -50,7 +50,7 @@ low(262, 48, 292, 48, -81); low(292, 48, 292, 54, -81); low(292, 58, 292, 60, -8
 // ───── 4. For the light: from roof to roof, boards between, the whole pan in sight.
 pad(292, 54, 302, 58, -81, 'planks', { thick: 0.3 }); slope(302, 54, 308, 58, -81, -79, 'e', 'planks', { thick: 0.3 }); pad(308, 53, 322, 59, -79, 'planks', { thick: 0.3 }); slope(322, 54, 328, 58, -81, -79, 'w', 'planks', { thick: 0.3 }); pad(328, 54, 334, 58, -81, 'planks', { thick: 0.3 }); slope(334, 54, 350, 58, -90, -81, 'w', 'steps', THICK);
 rail(292, 54, 302, 54, -81, -81); rail(308, 53, 322, 53, -79, -79); rail(308, 59, 322, 59, -79, -79); rail(334, 54, 350, 54, -81, -90); rail(334, 58, 350, 58, -81, -90);
-for (let i = 0; i < 7; i++) block(334 + i * 2, 54.04, 336 + i * 2, 57.96, -90, 7.86 - i * 1.125, 'ledge');
+for (let i = 0; i < 14; i++) block(334 + i, 54.04, 335 + i, 57.96, -90, 7.95 - i * 0.5625, 'ledge');
 foe('turn-1', 'turntaker', 316, -79, 56, 270); item('carry-strap', 'carry-strap', 320.6, -79, 53.8);
 // For the heavy: the fourth street. Doors on both sides, the fifth street for a sky.
 // The lead lies across the whole street, twice; in the second there is a stone one can stand on.
