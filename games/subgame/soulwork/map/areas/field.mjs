@@ -11,7 +11,7 @@
 //   x -198 .. -24, z -114 .. -110 the path, straight east, at last down to y -10 and to the low door of the pit
 import { area } from '../build.mjs';
 
-const t = area('field', ['gate']);
+const t = area('field', ['gate', 'pillar']);
 const { pad, slope, wall, walls, low, block, foe, item, person, prop, sight, sign } = t;
 const THICK = { thick: 1 }, HEAP = { look: 'heap', t: 2 }, EARTH = { look: 'earth', t: 0.8 }, falls = t.data.falls = [];
 /** Rows of tipped chairs: they stop the feet and not the eye. */
@@ -22,12 +22,12 @@ const heap = (x0, z0, x1, z1, y0, y1) => block(x0, z0, x1, z1, y0, y1 - y0, 'hea
 const drop = (n, x, z, r, more = {}) => falls.push({ id: 'field-' + n, at: [x, 0, z], r, ...more });
 
 // ───── The plain. Larger than one can walk: beyond the rows of chairs there are more chairs.
-pad(-230, 0, -45, 75, 0, 'earth', THICK); pad(-230, -28, -136, 0, 0, 'earth', THICK); pad(-104, -28, -45, 0, 0, 'earth', THICK); pad(-230, -110, -45, -28, 0, 'earth', THICK);
+pad(-230, 0, -45, 75, 0, 'earth', THICK); pad(-230, -28, -146, 0, 0, 'earth', THICK); pad(-146, -28, -136, -20, 0, 'earth', THICK); pad(-146, -15, -136, 0, 0, 'earth', THICK); pad(-104, -28, -45, 0, 0, 'earth', THICK); pad(-230, -110, -45, -28, 0, 'earth', THICK);
 pad(-230, -114, -70, -110, 0, 'earth', THICK); pad(-230, -160, -34, -114, 0, 'earth', THICK); pad(-45, -110, -34, -28, 0, 'earth', THICK);
 
 // ───── 1. Under the west gate. A roof, a lamp, and nobody on any of the chairs.
-wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2 }); pad(-57, -6, -46, 6, 0.06, 'stone', { thick: 0.3 }); pad(-57.4, -6.4, -45.6, 6.4, 5.4, 'roof');
-for (const z of [-5.4, 5.4]) block(-56.9, z - 0.5, -55.9, z + 0.5, 0, 5.4, 'pillar'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6 });
+wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); pad(-57, -6, -46, 6, 0.06, 'stone', { thick: 0.3 }); pad(-57.4, -6.4, -45.6, 6.4, 5.4, 'roof');
+for (const z of [-5.4, 5.4]) block(-56.9, z - 0.5, -55.9, z + 0.5, 0, 5.4, 'pillar'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6, gaps: [[4, 8, 4.4]] });
 t.rest('porch', -50, 0.06, 3, 270);
 // The plain of the chairs. Each looks the same way, to the edge of the high pan, and is tipped back as one tips a chair to look up.
 for (const [x, z] of [[-62, 9], [-65, 13], [-69, 8], [-63, 19], [-72, 16], [-76, 21], [-67, 24], [-79, 12], [-74, 3], [-61, -9], [-66, -14], [-71, -19], [-62, -22], [-77, -26], [-69, -28], [-58, -28], [-80, 1], [-55, 17], [-53, 25], [-55, -16]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, 268); }
@@ -85,8 +85,8 @@ heap(-146, -36, -126, -20, -1, 5.8); heap(-126, -36, -107, -28, -1, 3.8); heap(-
 heap(-146, -15, -134, -12, -1, 4.6); heap(-146, -6, -134, -4, -1, 5.2); heap(-146, -20, -136, -15, 2.4, 6.4);
 // The foot of the heap, where the ways part: up over it, or in under it.
 person('measurer', 'measurer-field', -150, 0, -3, 300); t.body(-150, 0, -3, 300, 0.7, -0.3, 0.3, 1.7);
-slope(-146, -12, -140, -6, 0, 3, 'e', 'steps', { thick: 0.8 }); pad(-140, -12, -134, -6, 3, 'crate', { thick: 0.6 }); wall(-134.2, -12, -134.2, -6, -1, 3.4, { look: 'heap', t: 0.6 });
-slope(-146, -20, -136, -15, 0, -1, 'w', 'earth', THICK);
+slope(-146, -12, -140, -6, 0, 3, 'e', 'steps', { thick: 0.8 }); pad(-140, -12, -134, -6, 3, 'junk', { thick: 0.6 }); wall(-134.2, -12, -134.2, -6, -1, 3.4, { look: 'heap', t: 0.6 });
+slope(-146, -20, -136, -15, -1, 0, 'w', 'earth', THICK);
 wall(-160, -35, -146, -35, 0, 5, HEAP);
 // Round the corner, away from the way: three of them have found a new place to look.
 foe('rum-10', 'rummager', -156, 0, -28, 90); foe('rum-11', 'rummager', -153, 0, -30.4, 0); foe('rum-12', 'rummager', -157.6, 0, -31, 45); item('rivet-2', 'rivet', -158.4, 0, -32.8); item('crumbs-4', 'crumb', -148.4, 0, -32.6, { count: 5 });
@@ -95,17 +95,17 @@ sign('board-planks', -139.2, 3, -6.8, 135);
 // Below: the floor of the rummagers.
 pad(-136, -28, -104, 0, -1, 'earth', THICK);
 // Above: boards laid from one heap to the next. The first three hold whoever is not laden; the fourth gives.
-const board = (x0, z0, x1, z1, bears) => pad(x0, z0, x1, z1, 3, 'planks', { thick: 0.2, bears }), stand = (x0, z0, x1, z1) => { pad(x0, z0, x1, z1, 3, 'crate', { thick: 0.6 }); heap(x0 + 0.5, z0 + 0.5, x1 - 0.5, z1 - 0.5, -1, 2.5); };
+const board = (x0, z0, x1, z1, bears) => pad(x0, z0, x1, z1, 3, 'planks', { thick: 0.2, bears }), stand = (x0, z0, x1, z1) => { pad(x0, z0, x1, z1, 3, 'junk', { thick: 0.6 }); heap(x0 + 0.5, z0 + 0.5, x1 - 0.5, z1 - 0.5, -1, 2.5); };
 board(-134, -10, -130, -8.6, 1); stand(-130, -11, -127.4, -7.4); board(-127.4, -10, -123.4, -8.6, 1); stand(-123.4, -11, -120, -7.4);
 board(-122.4, -15, -121, -11, 1); stand(-123.4, -18.6, -120, -15); board(-120, -17.6, -115.2, -16.2, 0); stand(-115.2, -19, -112.4, -14.6); board(-112.4, -17.6, -107.6, -16.2, 0);
 // To the side: an umbrella in a hollow of the north bank, and a shelf to the south.
-board(-122.4, -7.4, -121, -4, 0); pad(-125, -4, -120, 0.4, 3, 'crate', { thick: 0.6 }); item('umbrella', 'umbrella', -124, 3, -0.6);
+board(-122.4, -7.4, -121, -4, 0); pad(-125, -4, -120, 0.4, 3, 'junk', { thick: 0.6 }); item('umbrella', 'umbrella', -124, 3, -0.6);
 board(-114.5, -23.2, -113.1, -19, 0); stand(-116, -26, -111.4, -23.2); item('crumbs-1', 'crumb', -112.2, 3, -25.2, { count: 6 });
 // The far side of the boards, and from there the top.
-pad(-107.6, -20, -104, -12, 3, 'crate', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });
-slope(-108, -12, -104, -4, 3, 7, 'n', 'steps', { thick: 1.2 }); for (let i = 0; i < 4; i++) heap(-108.4, -12 + i * 2, -104, -10 + i * 2, -1, 2.95 + i); pad(-109, -4, -99, 1.4, 7, 'crate', { thick: 0.6 });
+pad(-107.6, -20, -104, -12, 3, 'junk', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });
+slope(-108, -12, -104, -4, 3, 7, 'n', 'steps', { thick: 1.2 }); for (let i = 0; i < 4; i++) heap(-108.4, -12 + i * 2, -104, -10 + i * 2, -1, 2.95 + i); pad(-109, -4, -99, 1.4, 7, 'junk', { thick: 0.6 });
 low(-109, 1.4, -99, 1.4, 7, { look: 'chairs' }); wall(-109, -4, -109, 1.4, 7, 2.6, { look: 'heap', t: 0.8 }); low(-99, -4, -99, 1.4, 7, { look: 'chairs' }); low(-104, -4, -99, -4, 7, { look: 'chairs' }); low(-108, -12, -108, -4, 3, { look: 'heap' });
-pad(-101.4, -1.6, -99.6, 0.6, 7.45, 'crate', { thick: 0.6 }); item('star', 'beam-star', -100.4, 7.45, -0.4);
+pad(-101.4, -1.6, -99.6, 0.6, 7.45, 'junk', { thick: 0.6 }); item('star', 'beam-star', -100.4, 7.45, -0.4);
 person('ahead', 'ahead-field', -107.4, 7, 0, 140); t.body(-107.4, 7, 0, 140, 0.8, -0.23, 1, 1, { door: 'left-ahead-field' }); item('notches', 'notch-board', -105.6, 7, 0.6);
 // Who looks up hears the boards. The others do not look up.
 foe('catch-1', 'catcher', -118, -1, -11, 270);
@@ -118,9 +118,9 @@ slope(-113, -3, -111, 0, -1, 0, 'n', 'steps', { thick: 0.4 }); pad(-113, 0, -111
 slope(-106, -28, -96, -24, -1, 4, 'e', 'steps', { thick: 0.8 }); heap(-104, -24, -96, -22, -1, 5.4);
 
 // ───── 5. The gable. The only wall of a house on the whole plain, with a window in it, and nothing behind.
-slope(-104, -20, -102, -12, 3, 4, 'e', 'steps', { thick: 0.8 }); pad(-102, -22, -96, -12, 4, 'crate', THICK); pad(-96, -28, -90, -12, 4, 'crate', THICK);
-wall(-89.4, -36, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -28, -89.4, -21.2, 3.6, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -4, 3.6, 4, { look: 'heap', t: 1.2 });
-t.door('gable', -89.4, -21.2, -89.4, -12.8, 3.6, 9.4, [-91, 4, -17]);
+slope(-104, -20, -102, -12, 3, 4, 'e', 'steps', { thick: 0.8 }); pad(-102, -22, -96, -12, 4, 'junk', THICK); pad(-96, -28, -90, -12, 4, 'junk', THICK);
+wall(-89.4, -36, -89.4, -21.2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -21.2, -89.4, -12.8, -1, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -28, -89.4, -21.2, 3.6, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -4, 3.6, 4, { look: 'heap', t: 1.2 });
+t.door('gable', -89.4, -21.2, -89.4, -12.8, 3.6, 9.4, [-91, 4, -17]); t.data.walls.at(-1).y0 = 3;
 slope(-90, -21, -81, -13, 0, 4, 'w', 'plaster', { thick: 0.4, door: 'field-gable' });
 foe('shut-3', 'shutin', -91.6, 4, -25.6, 300); item('crumbs-3', 'crumb', -100.8, 4, -20.8, { count: 5 });
 // Down on the other side.
@@ -130,7 +130,7 @@ slope(-96, -36, -91, -28, 0, 4, 'n', 'steps', { thick: 0.8 }); wall(-96.4, -36.4
 wall(-164, -36.6, -96.4, -36.6, 0, 3.4, { look: 'heap', t: 1.6 }); wall(-90, -86, -90, -36, 0, 4.4, HEAP); wall(-166, -85, -90, -85, 0, 4, { look: 'earth', t: 1.6 });
 wall(-165, -86, -165, -66, 0, 4, HEAP); wall(-165, -58, -165, -36, 0, 4, HEAP);
 for (const [x, z] of [[-108, -58], [-127, -70], [-145, -52]]) { block(x - 2.6, z - 2, x + 2.6, z + 2, 0, 0.9, 'bed'); }
-drop('fall-1', -108, -58, 2.4); drop('fall-2', -127, -70, 2.4); drop('fall-3', -145, -52, 2.4); drop('fall-4', -117, -46, 2); drop('fall-5', -136, -61, 2); drop('fall-6', -154, -70, 2.2);
+drop('fall-1', -108, -58, 2.4); drop('mattress-2', -127, -70, 2.4); drop('clock-3', -145, -52, 2.4); drop('fall-4', -117, -46, 2); drop('mattress-5', -136, -61, 2); drop('fall-6', -154, -70, 2.2);
 foe('catch-2', 'catcher', -113, 0, -62, 30); foe('catch-3', 'catcher', -131, 0, -65, 200); foe('catch-4', 'catcher', -141, 0, -56, 120);
 foe('catch-5', 'catcher', -156, 0, -58, 80); foe('shut-5', 'shutin', -162.8, 0, -76, 90); block(-163.1, -79, -162.5, -77.9, 0, 2.1, 'wardrobe'); block(-163.1, -74.6, -162.5, -73.5, 0, 2.1, 'wardrobe');
 foe('rum-7', 'rummager', -104, 0, -78, 90, { patrol: [[-104, 0, -78], [-120, 0, -79], [-112, 0, -72]] }); foe('rum-8', 'rummager', -106.5, 0, -80, 60); foe('rum-9', 'rummager', -101.6, 0, -76.6, 200);
@@ -156,7 +156,7 @@ sign('look-path', -174, 0, -111, 270);
 wall(-176, -109.6, -70, -109.6, 0, 1.2, EARTH); wall(-198, -114.4, -70, -114.4, 0, 1.2, EARTH);
 slope(-70, -114, -34, -110, -9, 0, 'w', 'earth', THICK); slope(-34, -114, -30, -110, -10, -9, 'w', 'earth', THICK); pad(-30, -114, -24, -110, -10, 'earth', THICK);
 wall(-70, -109.6, -24, -109.6, -11, 12.2, EARTH); wall(-70, -114.4, -24, -114.4, -11, 12.2, EARTH);
-t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -6 }];
+t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -6 }, { to: 'pillar', a: [-46, -2], b: [-46, 2], y0: 0, y1: 4.4 }];
 
 // ───── What one is to see.
 sight([-52, 1.8, 0], [-89.4, 9, -17], 'the gable on the heap, from the lamp');

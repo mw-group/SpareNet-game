@@ -8,11 +8,13 @@ import { writeFileSync } from 'node:fs';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
 const { Land } = await import('./ground.ts');
 // AREAS=file looks at another file than the one of the game (map/make-areas.mjs with OUT).
+/** Doors that are opened only from an area that is not made. */
+const SHUT = ['pillar-eastdoor'];
 const { default: AREAS } = await import(process.env.AREAS ?? '../content/areas.ts');
 const { default: ITEMS } = await import('../content/items.ts').catch(() => ({ default: null }));
 const { default: PLACES } = await import('../content/places.ts').catch(() => ({ default: null }));
 
-const R = 0.35, G = 0.5, SAFE = 4, BOSS_KEY = 'bare-weight', BOSSES = ['swallower', 'household'];
+const R = 0.35, G = 0.5, SAFE = 4;
 let bad = 0;
 const fault = (s) => { bad++; console.log('BAD ', s); };
 const all = (key) => AREAS.flatMap((a) => a[key] ?? []);
@@ -65,14 +67,14 @@ const at = (f, [x, y, z], far = 1.2) => {
 const links = all('links'), doors = all('doors'), opened = new Set(), going = new Set(), log = [];
 /** The ways that are not walked. `laden`: whether one weighs enough for the hoists that ask for it. */
 const ways = (laden) => links.filter((l) => going.has(l.id)).flatMap((l) => [[l.low, l.high], ...(l.needs && !laden ? [] : [[l.high, l.low]])]);
+/** Where the thing that opens a door is had: it lies there, or who holds it stands there. */
+const keys = (item) => [...all('items').filter((i) => i.item === item).map((i) => i.at), ...all('rooms').filter((r) => r.gives === item).flatMap((r) => all('foes').filter((q) => q.kind === r.boss).map((q) => q.at))];
 let f = flood(starts, ways(true));
 const first = f;
 for (let round = 0; round < 40; round++) {
   let more = false;
-  const boss = all('foes').find((q) => q.kind === 'swallower'), beaten = at(f, boss.at, 2) !== null;
   for (const d of doors) {
-    if (opened.has(d.id) || (d.key === BOSS_KEY && !beaten)) continue;
-    if (d.key && d.key !== BOSS_KEY && !all('items').some((i) => i.item === d.key && at(f, i.at) !== null)) continue;
+    if (opened.has(d.id) || (d.key && !keys(d.key).some((p) => at(f, p, 2) !== null))) continue;
     if (d.side ? at(f, d.side) !== null : at(f, d.at, 2) !== null) { opened.add(d.id); land.open(d.id); log.push('door ' + d.id); more = true; }
   }
   for (const l of links) {
@@ -96,7 +98,7 @@ for (const [what, far] of [['rests', 1.8], ['foes', 1], ['items', 1.2], ['people
 }
 for (const p of all('foes').flatMap((o) => (o.patrol ?? []).map((q) => [o.id, q]))) need('round of ' + p[0], p[1]);
 for (const l of links) if (!going.has(l.id)) fault('never set going: ' + l.id); else for (const p of [l.low, l.high]) need(l.id, p);
-for (const d of doors) if (!opened.has(d.id) && (d.id !== 'gate-pitdoor' || AREAS.length > 1)) fault('never opened: ' + d.id);
+for (const d of doors) if (!opened.has(d.id) && (d.id !== 'gate-pitdoor' || AREAS.length > 1) && !SHUT.includes(d.id)) fault('never opened: ' + d.id);
 const ids = AREAS.flatMap((a) => ['rests', 'foes', 'items', 'people', 'doors', 'links', 'rooms'].flatMap((k) => a[k].map((o) => o.id)));
 for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) fault('used twice: ' + id);
 if (ITEMS) for (const i of all('items')) if (!(i.item in ITEMS)) fault('no text for the thing ' + i.item);
@@ -133,6 +135,9 @@ for (const l of links.filter((q) => q.kind === 'ladder')) {
   if (gap > 1.2) fault(`${l.id} ends ${gap.toFixed(1)} m before the edge`);
 }
 
+/** Whether a slab is let into the wall of a shaft along one of its sides: it hangs there, and one may see it from below. */
+const hung = (q) => q.p.some(([ax, az, ay], e) => { const [bx, bz, by] = q.p[(e + 1) % q.p.length]; return [0.2, 0.5, 0.8].every((u) => all('walls').some((w) => { if (w.look !== 'shaft') return false; const x = ax + (bx - ax) * u, z = az + (bz - az) * u, y = ay + (by - ay) * u - 0.4, dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz), a = ((x - w.a[0]) * dx + (z - w.a[1]) * dz) / l, c = ((z - w.a[1]) * dx - (x - w.a[0]) * dz) / l; return w.y0 < y && w.y1 > y && a > 0 && a < l && Math.abs(c) < w.t / 2 + 0.1; })); });
+
 // Ground of stone or rock is no board: wherever one can see its side, there is a wall from its lower edge down to the next ground.
 {
   const HEAVY = ['stone', 'rock', 'steps', 'tiles', 'mud', 'earth'], DEEP = 14, eyes = [], took = new Set(), open = new Map();
@@ -140,7 +145,7 @@ for (const l of links.filter((q) => q.kind === 'ladder')) {
   // SPOTS=file keeps the eyes for whoever wants to look through them.
   if (process.env.SPOTS) writeFileSync(process.env.SPOTS, JSON.stringify(eyes));
   for (const q of all('floors')) {
-    if (!HEAVY.includes(q.look) || q.bears !== undefined || q.door) continue;
+    if (!HEAVY.includes(q.look) || q.bears !== undefined || q.door || hung(q)) continue;
     const thick = q.thick ?? 0.4, mx = q.p.reduce((n, p) => n + p[0], 0) / q.p.length, mz = q.p.reduce((n, p) => n + p[1], 0) / q.p.length;
     q.p.forEach(([ax, az, ay], e) => {
       const [bx, bz, by] = q.p[(e + 1) % q.p.length], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.floor(l / 1.5)); let nx = (bz - az) / l, nz = (ax - bx) / l; if (nx * (mx - ax) + nz * (mz - az) > 0) { nx = -nx; nz = -nz; }
@@ -158,6 +163,19 @@ for (const l of links.filter((q) => q.kind === 'ladder')) {
     });
   }
   for (const [k, [lo, hi, n, e]] of open) fault(`hollow under ${k}: seen from ${lo.toFixed(1)} to ${hi.toFixed(1)}, ${(n * 1.5).toFixed(0)} m of it, by an eye at ${e.x} ${e.y.toFixed(1)} ${e.z}`);
+}
+
+// Every slope is walked from below to above and back, from a step before it to a step behind it.
+for (const q of all('floors')) {
+  const n = q.p.length, high = (e) => (q.p[e][2] + q.p[(e + 1) % n][2]) / 2, es = q.p.map((_, e) => e).sort((a, b) => high(a) - high(b)), lo = es[0], hi = es[n - 1];
+  const mx = q.p.reduce((s, p) => s + p[0], 0) / n, mz = q.p.reduce((s, p) => s + p[1], 0) / n;
+  // A floor that merely leans is no slope: it may end at a wall.
+  if (n !== 4 || high(hi) - high(lo) < 0.8 || (high(hi) - high(lo)) / Math.hypot(...[0, 1].map((k) => q.p[hi][k] + q.p[(hi + 1) % 4][k] - q.p[lo][k] - q.p[(lo + 1) % 4][k])) * 2 < 0.09 || q.look === 'roof') continue;
+  /** A point at u along an edge, 0.7 m out of the slab. */
+  const spot = (e, u) => { const a = q.p[e], b = q.p[(e + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let nx = (b[1] - a[1]) / l, nz = (a[0] - b[0]) / l; if (nx * (mx - a[0]) + nz * (mz - a[1]) > 0) { nx = -nx; nz = -nz; } return [a[0] + (b[0] - a[0]) * u + nx * 0.7, a[1] + (b[1] - a[1]) * u + nz * 0.7, a[2] + (b[2] - a[2]) * u]; };
+  const walk = (from, to) => { let x = from[0], z = from[1], y = land.floorAt(x, z, from[2] + 0.1); if (y === null || Math.abs(y - from[2]) > 0.45 || land.blocked(x, z, y, R)) return false; const l = Math.hypot(to[0] - x, to[1] - z), dx = (to[0] - x) / l * 0.1, dz = (to[1] - z) / l * 0.1; for (let d = 0; d < l; d += 0.1) { ({ x, z } = land.move(x, z, y, dx, dz, R, 0.6)); y = land.floorAt(x, z, y) ?? y; } return Math.hypot(x - to[0], z - to[1]) < 0.4 && Math.abs(y - to[2]) < 0.45; };
+  const us = [0.15, 0.3, 0.5, 0.7, 0.85];
+  for (const [a, b, way] of [[lo, hi, 'up'], [hi, lo, 'down']]) if (!us.some((u) => walk(spot(a, u), spot(b, 1 - u)))) fault(`a slope one cannot walk ${way}: ${q.look} ${q.p.map((p) => p.join('/')).join(' ')}`);
 }
 
 // Slopes: nothing steeper than 40 degrees, every corner in one plane.

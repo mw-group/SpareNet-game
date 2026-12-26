@@ -10,7 +10,7 @@
 import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
 
-const t = area('gate', ['field']);
+const t = area('gate', ['field', 'pillar']);
 const { pad, slope, wall, walls, low, rail, cliff, block, foe, item, person, prop, sight, sign } = t;
 /** A part has a body only once it can be seen: until its file is there the place stays as it was. ALL=1 tries them all. */
 const made = (part) => !!process.env.ALL || existsSync(new URL(`../../assets/parts/${part}.glb`, import.meta.url));
@@ -38,7 +38,7 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   t.ladder('footholes', [cx, 0, -99], [cx, 24, -96.7], 0, { first: 'high', look: 'holes' });
   // The low door in the west wall: opens only from the field of fallen things.
   pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'earth', gaps: { e: false, w: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
-  t.data.seams = [{ to: 'field', a: [-24, -113.5], b: [-24, -110.5], y0: y, y1: y + 3.4 }];
+  t.data.seams = [{ to: 'field', a: [-24, -113.5], b: [-24, -110.5], y0: y, y1: y + 3.4 }, { to: 'pillar', a: [-8, -46], b: [0, -46], y0: 24, y1: 30 }];
   t.door('pitdoor', -14.5, -113, -14.5, -111, y, 3, [-17, y, -112]);
   foe('pit-1', 'tethered', 0, y, -117, 160, { pose: 'kneel' });
   t.start(cx, y, cz, 0);
@@ -187,7 +187,7 @@ sign('look-stool', -1.6, 24, -96.6, 180);
 t.door('citygate', -7, -66, -1, -66, 24, 6, [-4, 24, -68], { key: 'bare-weight' });
 
 // ───── 9. Behind the gate: a passage into the foot of the pillar.
-pad(-8, -66, 0, -46, 24, 'tiles', THICK); walls(-8, -66, 0, -46, 24, 6, { t: 0.8, gaps: { s: false } }); pad(-8.4, -65.4, 0.4, -45.6, 30.4, 'roof');
+pad(-8, -66, 0, -46, 24, 'tiles', THICK); walls(-8, -66, 0, -46, 24, 6, { t: 0.8, gaps: { s: false, n: false } }); pad(-8.4, -65.4, 0.4, -45.6, 30.4, 'roof');
 t.rest('lamp2', -4, 24, -50, 180); sign('board-leaving', -7, 24, -62, 90);
 
 // ───── Great dark things that lean in from one side of the picture. Bodies a little smaller than the parts, so that neither a hero nor
@@ -235,7 +235,7 @@ pad(-64, -183, -22, -160, 1.3, 'rock', { thick: 0.45 }); pad(-64, -203, -24.8, -
 pad(-24, -160, -20, -97.6, -0.6, 'rock', THICK); pad(-34, -160, -24, -115, -0.6, 'rock', THICK); pad(-34, -109, -24, -97.6, -0.6, 'rock', THICK);
 // The face of rock over the low door, and the mountain as one sees it from the plain in the west.
 cliff(-24.2, -120, -24.2, -113.6, -11, 0.8); cliff(-24.2, -110.4, -24.2, -104, -11, 0.8); cliff(-24.2, -113.6, -24.2, -110.4, -6.6, 0.8);
-pad(-34, -97.6, -24.6, -24, -0.1, 'rock', THICK); pad(-24.6, -97.6, -20, -95, -0.1, 'rock', THICK); cliff(-24.6, -98, -24.6, -65.4, -1, 24); cliff(-29.2, -65.4, -29.2, -24, -1, 20.6);
+pad(-34, -97.6, -24.6, -35, -0.1, 'rock', THICK); pad(-24.6, -97.6, -20, -95, -0.1, 'rock', THICK); cliff(-24.6, -98, -24.6, -65.4, -1, 24); cliff(-29.2, -65.4, -29.2, -35, -1, 20.6);
 item('returned', 'slip-returned', -21.6, -10, -110.9); block(-22.6, -110.9, -22, -110.6, -10, 0.6, 'crate'); sign('look-bolt', -16.4, -10, -111, 0);
 item('leek-1', 'leek', 35.8, 9, -156.4); item('leek-2', 'leek', 35.6, 9, -136.2); sign('look-cloth', -14.4, 0, -147, 270); cliff(-64, -160.8, -20, -160.8, -14, 1.3);
 pad(-24.8, -190, -22, -186, 1.3, 'rock', { thick: 0.45 }); wall(-46.8, -206, -46.8, -203, -0.2, 1.4, { t: 0.4 });
@@ -245,7 +245,7 @@ for (const [x0, z0, x1, z1] of [[16.4, -122.5, 22, -119.4], [22, -136, 26, -119.
 // Behind the corner of the pit the rim goes on to the rock.
 t.floor([[0.35, -101.5, 0], [6, -107.15, 0], [6, -101.5, 0]], 'rock', THICK); wall(6, -107.2, 6, -101.5, 0, 23.6, ROCK);
 // North of the gate the mountain goes on.
-pad(17, -82, 36, -24, 20.6, 'rock', THICK); pad(-30, -65.4, 17, -24, 20.6, 'rock', THICK); cliff(35.2, -82, 35.2, -24, -60, 20.6);
+pad(17, -82, 36, -35, 20.6, 'rock', THICK); pad(-30, -65.4, 17, -35, 20.6, 'rock', THICK); cliff(35.2, -82, 35.2, -35, -60, 20.6);
 cliff(15.2, -82, 15.2, -66.8, 16, 24); cliff(-0.8, -66.8, 15.2, -66.8, 16, 24); cliff(-0.8, -66, -0.8, -46.8, 16, 24); cliff(-8, -46.8, -0.8, -46.8, 16, 24); cliff(16.4, -82.8, 35.2, -82.8, 16, 24);
 // Below the hoist: a ceiling, and under the stairs of the gallery a wall.
 pad(-62.2, -184.2, -58.2, -173.8, -4.2, 'roof'); pad(-58.2, -184.2, -54, -180.7, -4.2, 'roof'); pad(-58.2, -177.3, -54, -173.8, -4.2, 'roof');

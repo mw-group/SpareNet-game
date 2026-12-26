@@ -4,9 +4,15 @@
 import { writeFileSync } from 'node:fs';
 import gate from './areas/gate.mjs';
 import field from './areas/field.mjs';
+import pillar from './areas/pillar.mjs';
 
 const { ONLY, OUT } = process.env;
-export const AREAS = [gate, field].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
+export const AREAS = [gate, field, pillar].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
+// An opening towards an area that is left out is a wall.
+for (const a of AREAS) {
+  for (const s of a.seams ?? []) if (!AREAS.some((b) => b.id === s.to)) a.walls.push({ a: s.a, b: s.b, y0: s.y0, y1: s.y1, t: 0.6, look: 'wall' });
+  a.seams = a.seams?.filter((s) => AREAS.some((b) => b.id === s.to)); a.next = a.next.filter((id) => AREAS.some((b) => b.id === id));
+}
 
 const lines = AREAS.map((a) => {
   const rows = Object.entries(a).map(([key, v]) => (Array.isArray(v) && v.length && typeof v[0] === 'object' ? `    ${key}: [\n${v.map((o) => '      ' + JSON.stringify(o)).join(',\n')},\n    ],` : `    ${key}: ${JSON.stringify(v)},`));
