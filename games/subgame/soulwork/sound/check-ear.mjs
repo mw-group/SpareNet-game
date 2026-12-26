@@ -56,6 +56,14 @@ for (const [name, ...of] of [['one-tethered', ['tethered'], 'usual', 5, 'sword',
 for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s * 31, 'sword', 'roll')) break;
 for (const [name, kinds, style] of [['shutin', ['shutin'], 'roll'], ['catcher', ['catcher'], 'roll'], ['rummagers', ['rummager', 'rummager', 'rummager'], 'roll'], ['leaner', ['leaner'], 'roll'], ['recarver', ['recarver'], 'roll'], ['caller', ['caller', 'tethered'], 'roll']]) for (const seed of [5, 77]) fight(`${name}-${seed}`, kinds, 'skilled', seed, 'sword', style);
 for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if (fight(`${kind}-${s}`, [kind], 'skilled', s * 31, 'sword', 'roll')) break;
+// Every move of every foe once, begun by order: each of its sounds comes at its time, also those that hardly ever happen in a fight
+for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys(sort.moves)) {
+  const field = new Yard(G.build(P.deeds('sword', {})), SORTS, [], 7, 12), q = listener([kind]), f = field.call(kind, { x: 0, y: 0, z: 9 }, 180), ear = new Ear(q.ctx, Object.assign(field, { areas: [], deeds: P.deeds('sword', {}), boss: null, lifts: new Map() })), go = (o = {}) => new Map([[f.id, { vx: 0, vz: 0, face: 180, turn: 0, ...o }]]);
+  field.hero.x = -11; field.hero.z = 0; f.stance = 'idle'; let begun = -1; const times = [];
+  for (let i = 0; i < 7 * 60; i++) { field.step(still(), go(i === 30 ? { begin: move, pace: 1 } : {})); q.at(field.now); for (const n of field.take()) { ear.tell(n); if (n.t === 'windup' && n.who === f && n.move === move) begun = field.now; } if (f.stop > 0) f.stop = 0; ear.update(DT, false); if (f.stance !== 'act' && begun > 0) break; }
+  ok(begun > 0, `${kind} ${move} never began`); const plain = (n) => n.replace(/\d+$/, ''), left = q.log.filter((l) => l.n);
+  for (const [n, before, , rate = 1] of saysOf(kind, move) ?? []) { const at = begun + (before === 9 ? 0 : Math.max(0, sort.moves[move].hit - before / rate)), i = left.findIndex((l) => (l.n === n || plain(l.n) === n) && Math.abs(l.t - at) < 0.05); ok(i >= 0, `${kind} ${move}: ${n} is not heard at ${(at - begun).toFixed(2)}`); if (i >= 0) { all.add(left[i].n); left.splice(i, 1); } }
+}
 { // Nobody has noticed anything yet: each is heard by what it does all day, and the Household counts itself
   for (const kind of ['shutin', 'catcher', 'rummager', 'leaner', 'recarver', 'caller', 'household']) {
     const field = new Yard(G.build(P.deeds('sword', {})), SORTS, [], 7, 12), q = listener([kind]), f = field.call(kind, { x: 0, y: 0, z: 9 }, 180), ear = new Ear(q.ctx, Object.assign(field, { areas: [], deeds: P.deeds('sword', {}), boss: null, lifts: new Map() })); f.stance = 'idle';
@@ -84,7 +92,7 @@ for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if
   const flat = (x, z, X, Z, y, look, more = {}) => ({ p: [[x, z, y], [x, Z, y], [X, Z, y], [X, z, y]], look, thick: 0.3, ...more });
   const land = { id: 'field', next: [], start: [0, 0, 0, 0], floors: [flat(-90, -90, 90, 90, 0, 'earth'), flat(40, -10, 60, 10, 4, 'junk')], walls: [], rests: [{ id: 'f-rest', at: [-60, 0, -60] }], foes: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], lamps: [],
     falls: [{ id: 'f-one', at: [6, 0, 30], r: 1.4 }, { id: 'f-mattress', at: [-14, 0, 30], r: 1.4 }], airs: [{ air: 'home', at: [0, 0, -30], r: 4 }, { air: 'doors', at: [0, 0, 0], r: 25 }, { air: 'air-below-pan', at: [-60, 0, 40], r: 12 }] };
-  const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(), ear = new Ear(q.ctx, w), had = (n) => q.log.filter((x) => x.n?.replace(/\d$/, '') === n); let t = 0;
+  const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(['shutin']), ear = new Ear(q.ctx, w), had = (n) => q.log.filter((x) => x.n?.replace(/\d$/, '') === n); let t = 0;
   const run = (seconds) => { for (let i = 0; i < seconds * 60; i++) { h.hp = h.hpMax; w.step(still()); t += DT; q.at(t); for (const n of w.take()) ear.tell(n); ear.update(DT, false); if (h.way === 'still') w.free(); } }, put = (x, z, y = 0) => { w.walk.put(h, x, y, z, 0); };
   put(0, 0); run(80); ok(ear.air === 'air-field', 'the open land: ' + ear.air); ok(had('gust').length >= 2 && had('gust').length <= 5, 'gusts in 80 s: ' + had('gust').length); ok(had('gust-doors').length > 0, 'the doors knock');
   const g = had('gust').map((x) => x.t); ok(g.every((x, i) => !i || x - g[i - 1] > 14), 'it is still between two gusts');
@@ -92,6 +100,11 @@ for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if
   ok(down.length >= 4 && had('drop-mattress').length > 0, 'things land: ' + down.length); for (const d of down) { ok(loose.some((x) => Math.abs(d.t - x.t - 3) < 0.05), `comes loose 3 s before ${d.n} at ${d.t.toFixed(2)}`); ok(fall.some((x) => Math.abs(d.t - x.t - 1.2) < 0.05), `falls 1.2 s before ${d.n} at ${d.t.toFixed(2)}`); }
   put(0, -30); run(2); ok(had('home-in').length === 1, 'indoors without walls'); put(0, -20); run(2); ok(had('home-out').length === 1, 'and out again');
   put(50, 0, 4); run(4); ok(ear.air === 'air-heap-top', 'on the heap: ' + ear.air); put(50, 0, 0); run(4); ok(ear.air === 'air-heap-in', 'in the heap: ' + ear.air); put(-60, 40); run(4); ok(ear.air === 'air-below-pan', 'beneath the city: ' + ear.air);
+  land.signs.push({ id: 'look-clocks', at: [0, 0, 60] }, { id: 'look-rope', at: [0, 0, 60] }); put(0, 55); run(8); ok(q.loops.some((l) => l.n === 'clocks' && l.to === null), 'the clocks tick'); ok(had('anchor-rope').length === 1, 'the rope strains'); put(0, 0); run(2); ok(q.loops.every((l) => l.n !== 'clocks' || l.to !== null), 'and are left behind'); land.signs.length = 0;
+  put(0, -30); run(30); for (const n of ['home-cup', 'home-chair', 'home-page']) ok(had(n).length === 1, `${n} once in each home: ${had(n).length}`); run(20); ok(had('home-cup').length === 1, 'and not again');
+  put(-100, -89); h.z = -112; run(2); ok(ear.hush, 'the quiet path');
+  put(0, 0); w.deeds.worn.ring1 = 'doorbell'; const { foeBody } = await import('../fight/index.ts'); const hid = foeBody('shutin', SORTS.shutin); hid.id = 991; hid.x = 5; w.foes = [hid]; for (let i = 0; i < 60; i++) ear.update(DT, false); ok(had('doorbell').length === 1, 'the bell rings once for one that hides: ' + had('doorbell').length); w.foes = [];
+  w.deeds.worn.left = 'umbrella'; h.way = 'fall'; h.guard = true; ear.update(DT, false); ok(had('umbrella-opens').length === 1 && q.loops.some((l) => l.n === 'umbrella-falls' && l.to === null), 'the umbrella'); h.way = 'ground'; ear.update(DT, false); ok(q.loops.every((l) => l.n !== 'umbrella-falls' || l.to !== null), 'he stands again');
   console.log(`  waste land: ${had('gust').length} gusts, ${down.length} things from above in ${t.toFixed(0)} s, ${(q.log.length / t).toFixed(2)} sounds a second`); keep('field', q, t);
 }
 { // The pillar, made up: a stair and a wide floor over the hollow; the two tones part with height; the Household counts before anybody comes in
@@ -101,6 +114,8 @@ for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if
   const run = (seconds) => { for (let i = 0; i < seconds * 60; i++) { h.hp = h.hpMax; w.step(still()); t += DT; q.at(t); for (const n of w.take()) ear.tell(n); ear.update(DT, false); if (h.way === 'still') w.free(); } }, had = (n) => q.log.filter((x) => x.n?.replace(/\d$/, '') === n);
   w.walk.put(h, 5, 24, 5, 0); run(5); ok(rate() === 1, 'at the foot the two tones are one: ' + rate()); w.walk.put(h, 50, 55, 0, 0); run(40); const mid = rate(); ok(mid > 1.003 && mid < 1.008, 'half way they rub: ' + mid); ok(ear.air === 'air-stairs', 'under a storey: ' + ear.air); ok(had('props-creak').length >= 2, 'the props creak');
   w.walk.put(h, -50, 96, 0, 0); run(60); ok(rate() > 1.009, 'on top most of all: ' + rate()); ok(ear.air === 'air-shaft', 'over the hollow: ' + ear.air); ok(had('above').length >= 1, 'somebody lives above'); ear.tell({ t: 'opened', id: 'plumb' }); run(1); ok(had('plumb-falls').length === 1, 'the plumb falls');
+  { const { foeBody } = await import('../fight/index.ts'), f = foeBody('leaner', SORTS.leaner); Object.assign(f, { id: 992, x: h.x, y: h.y, z: h.z, loose: true }); await q.ctx.load(voices('leaner')); ear.tell({ t: 'fell', who: f, deep: 0 }); ear.update(DT, false); ok(had('lean-over').length === 1, 'runs over the edge'); all.add('lean-over'); }
+  const sign = { id: 'look-wedges', at: [5, 24, 5] }; land.signs.push(sign); w.walk.put(h, 5, 24, 5, 0); run(2); ok(had('bowl-wood').length === 1, 'the bowl turns once'); land.signs.pop();
   keep('pillar', q, t);
 }
 console.log(`${checks} checks, ${faults} faults`); process.exit(faults ? 1 : 0);

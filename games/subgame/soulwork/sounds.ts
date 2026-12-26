@@ -1,5 +1,5 @@
 // Written by sound/install.mjs: run it again instead of changing this file.
-// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json.
+// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json.
 import type { Ctx } from '../../../engine/api/core';
 
 export const SOUNDS: Record<string, string> = {
@@ -141,6 +141,23 @@ export const SOUNDS: Record<string, string> = {
   'air-shaft': 'sfx/air-shaft.wav',
   'air-stairs': 'sfx/air-stairs.wav',
   'lean-rush': 'sfx/lean-rush.wav',
+  clocks: 'sfx/clocks.wav',
+  'umbrella-opens': 'sfx/umbrella-opens.wav',
+  'umbrella-falls': 'sfx/umbrella-falls.wav',
+  'rule-swing1': 'sfx/rule-swing1.wav',
+  'rule-swing2': 'sfx/rule-swing2.wav',
+  'rule-swing3': 'sfx/rule-swing3.wav',
+  'hit-rule1': 'sfx/hit-rule1.wav',
+  'hit-rule2': 'sfx/hit-rule2.wav',
+  'hit-rule3': 'sfx/hit-rule3.wav',
+  'hit-rule4': 'sfx/hit-rule4.wav',
+  'plumb-swing1': 'sfx/plumb-swing1.wav',
+  'plumb-swing2': 'sfx/plumb-swing2.wav',
+  'plumb-swing3': 'sfx/plumb-swing3.wav',
+  'hit-plumb1': 'sfx/hit-plumb1.wav',
+  'hit-plumb2': 'sfx/hit-plumb2.wav',
+  'hit-plumb3': 'sfx/hit-plumb3.wav',
+  'hit-plumb4': 'sfx/hit-plumb4.wav',
   'block-heavy1': 'sfx/block-heavy1.mp3',
   'block-heavy2': 'sfx/block-heavy2.mp3',
   'guard-break': 'sfx/guard-break.mp3',
@@ -370,6 +387,17 @@ export const SOUNDS: Record<string, string> = {
   'ruler-counts2': 'sfx/ruler-counts2.mp3',
   'ruler-straight': 'sfx/ruler-straight.mp3',
   'ruler-dies': 'sfx/ruler-dies.mp3',
+  'anchor-rope1': 'sfx/anchor-rope1.mp3',
+  'anchor-rope2': 'sfx/anchor-rope2.mp3',
+  'home-cup': 'sfx/home-cup.mp3',
+  'home-chair': 'sfx/home-chair.mp3',
+  'home-page': 'sfx/home-page.mp3',
+  'drop-far1': 'sfx/drop-far1.mp3',
+  'drop-far2': 'sfx/drop-far2.mp3',
+  'drop-far3': 'sfx/drop-far3.mp3',
+  'hooks-catch': 'sfx/hooks-catch.mp3',
+  doorbell: 'sfx/doorbell.mp3',
+  'bowl-wood': 'sfx/bowl-wood.mp3',
 };
 export const MUSIC: Record<string, string> = {
   title: 'sfx/title.mp3',
@@ -384,7 +412,7 @@ export const MUSIC: Record<string, string> = {
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */
-const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'stamp-windup': 2, 'shove-windup': 2, 'rake-windup': 3, 'gust': 3, 'gust-doors': 2, 'step-junk': 4, 'beat': 3, 'shut-near': 2, 'shut-walks': 3, 'catch-near': 2, 'rummage': 4, 'rummage-runs': 3, 'rummage-lands': 4, 'count-': 6, 'tread-': 6, 'house-walks': 3, 'house-stamps': 2, 'ring-swings': 2, 'above': 4, 'below': 2, 'props-creak': 3, 'lean-near': 2, 'carve-near': 2, 'carve-strikes': 2, 'call-near': 2, 'call-': 4, 'ruler-steps': 2, 'ruler-falls': 2, 'ruler-sweeps': 2, 'ruler-counts': 2 };
+const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'stamp-windup': 2, 'shove-windup': 2, 'rake-windup': 3, 'gust': 3, 'gust-doors': 2, 'step-junk': 4, 'beat': 3, 'shut-near': 2, 'shut-walks': 3, 'catch-near': 2, 'rummage': 4, 'rummage-runs': 3, 'rummage-lands': 4, 'count-': 6, 'tread-': 6, 'house-walks': 3, 'house-stamps': 2, 'ring-swings': 2, 'above': 4, 'below': 2, 'props-creak': 3, 'lean-near': 2, 'carve-near': 2, 'carve-strikes': 2, 'call-near': 2, 'call-': 4, 'ruler-steps': 2, 'ruler-falls': 2, 'ruler-sweeps': 2, 'ruler-counts': 2, 'anchor-rope': 2, 'drop-far': 3, 'rule-swing': 3, 'hit-rule': 4, 'plumb-swing': 3, 'hit-plumb': 4 };
 const last: Record<string, number> = {};
 let calls = 0;
 /** Plays an effect; of one with variants never the same twice in a row. */

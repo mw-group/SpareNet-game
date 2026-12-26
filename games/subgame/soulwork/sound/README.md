@@ -1,12 +1,12 @@
 # 声音
 
-声音由 Codex 照五份需求做，都在 `../../art-tool/sound/briefs/`：`soulwork.json`（战斗和走路），`soulwork-world.json`（环境、怪物、大秤、音乐），`soulwork-field.json`（坠物原的空气、掉东西、新武器），`soulwork-kin.json`（坠物原三种怪和一家子），`soulwork-pillar.json`（秤柱的空气、长音、三种怪和扶正的）。
+声音由 Codex 照六份需求做，都在 `../../art-tool/sound/briefs/`：`soulwork.json`（战斗和走路），`soulwork-world.json`（环境、怪物、大秤、音乐），`soulwork-field.json`（坠物原的空气、掉东西、新武器），`soulwork-kin.json`（坠物原三种怪和一家子），`soulwork-pillar.json`（秤柱的空气、长音、三种怪和扶正的），`soulwork-small.json`（两片的小声音，长尺和铅坠打中）。
 
 | 文件 | 做什么 |
 |---|---|
 | `ear.ts` | 听一步里发生的事，看身体，放声音。主程序只调 `tell` 和 `update`，不用自己挑名字 |
-| `install.mjs` | 把五批声音放进 `assets/sfx`，写 `sounds.ts` |
-| `fight.py` `world.py` `field.py` `kin.py` `pillar.py` | 算出声音的程序，再跑一遍结果一样 |
+| `install.mjs` | 把六批声音放进 `assets/sfx`，写 `sounds.ts` |
+| `fight.py` `world.py` `field.py` `kin.py` `pillar.py` `small.py` | 算出声音的程序，再跑一遍结果一样 |
 | `check-ear.mjs` | 用真的规则打几场、走一段，查名字都在、出手的声音对得上、不挤成一团 |
 | `mix.py` | 把上面那几场混成能听的文件 |
 | `FIELD-PILLAR.md` | 坠物原和秤柱中段的声音单子；标 ○ 的还没做 |
@@ -35,6 +35,8 @@ ear.stop();                         // 离开场景
 - 怪物还没发现人时，各有一种日常的声音，写在 `NEAR`；发现了就停。翻东西的只要站着翻就一直响。
 - 一家子在开打以前自己敲桌子数人：0.5 秒第一下，隔 0.6 秒，六下，第七下是空椅子挪了一点，6 秒一轮（`KNOCK`）。
 - 秤柱（片的 `id` 是 `pillar`）有两声长音，针的永远准，楼的按人站的高度走高一点点：24 米合在一起，84 米以上错得最开（`CROOKED`）。头上有楼板是 `air-stairs`，没有是 `air-shaft`。断木撑旁边写 `airs` 的 `props`。铅坠第一次放下（`opened`，`plumb`）响一次 `plumb-falls`。
+- 小声音认的是告示的编号，挪了位置也跟着走，改名要告诉 08：`look-rope` 绳桩，`look-clocks` 九座钟，`look-wedges` 看针人的碗。没有墙的家里站 6、15、24 秒，隔壁各响一声，每间一次。通往矮门的小路（z -112 那一条，`PATH`）上脚步和风都轻下来。
+- 身上带着门铃（`doorbell`），9 米内有躲着没动的怪物就轻轻响一次，一只一次。撑伞下落时响 `umbrella-opens`，一直到落地循环 `umbrella-falls`。
 - 平时没有音乐。
 
 ## 名字
@@ -81,5 +83,8 @@ ear.stop();                         // 离开场景
 | `needle` `tower` `air-shaft` `air-stairs` | 针的长音，楼的长音，柱心，楼梯和廊子 |
 | `above` `below` `props-creak` `plumb-falls` | 上面有人过日子，很深处有东西翻身，断木撑，铅坠落到底 |
 | `lean-…` `carve-…` `call-…` `ruler-…` | 顶着的，改零的，报数的（`call-1` 是它自己，2 到 4 一层比一层远），扶正的 |
+| `anchor-rope` `clocks` `home-cup` `home-chair` `home-page` `drop-far` | 绳桩，九座钟，隔壁的三声，远处掉下东西 |
+| `doorbell` `umbrella-opens` `umbrella-falls` `hooks-catch` `bowl-wood` | 门铃，撑伞，挂在伞下，衣帽架卡住对方，碗自己转半圈 |
+| `rule-swing` `hit-rule` `plumb-swing` `hit-plumb` | 长尺和铅坠出手、打中 |
 | 音乐 `house1` `house2` `ruler1` `ruler2` | 一家子两段，扶正的两段 |
 | 音乐 `title` `lamp` `boss1` `boss2` `boss3` | 标题，坐在灯旁，大怪三段 |

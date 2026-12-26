@@ -1,0 +1,124 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for the second region, the Dropfields: the waste land right beneath the hanging city. Up there nothing may be heavy, so everything that has grown heavy is pushed over the edge, and things grow heavy because somebody cannot let go of them. First the chairs fell, then the people who sat in them. Those people do not die. They have set up what fell as it was at home: bedrooms without walls, doors without houses, a mat in front of each. They wait. The third region is the Pillar, a hollow tower whose storeys are all a little crooked. This order holds the small things that were still missing. Everything else of the game exists already.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "Household things and human hands, near and dry. The open waste land has no reverberation at all. Small sounds that let the player think of people: orderly, soothing, and just because of that uncanny. Never a horror-film trick, never comic, no fantasy sparkle.",
+ "music": [],
+ "note": "No music in this order. The looping ones run for minutes: nothing in them may stand out except the ticks of the clocks; almost mono.",
+ "effects": [
+  {
+   "name": "anchor-rope",
+   "seconds": 4.0,
+   "often": "every minute or so near it",
+   "what": "THE WASTE LAND beneath the high pan. A rope as thick as a room is tied to the ground here and holds a whole city, somewhere above the clouds. It hardly moves; the little that does move comes up through one's soles: one slow, enormous strain, fibre on fibre, then stillness. Not a creak of a ship: far too big for that.",
+   "zh": "绳桩",
+   "count": 2
+  },
+  {
+   "name": "home-cup",
+   "seconds": 1.4,
+   "often": "once in each of six places",
+   "what": "A home without walls: somebody drew it on the ground and lives in it. The player stands inside for a while and hears the neighbours through a wall that is not there: somebody puts down a cup, gently, so as not to wake anyone. Very soothing, and that is why one shivers.",
+   "zh": "隔壁放下杯子"
+  },
+  {
+   "name": "home-chair",
+   "seconds": 1.4,
+   "often": "once in each of six places",
+   "what": "The same neighbours: a chair is drawn up to a table, a wooden foot over a wooden floor, someone sits down.",
+   "zh": "隔壁挪椅子"
+  },
+  {
+   "name": "home-page",
+   "seconds": 1.4,
+   "often": "once in each of six places",
+   "what": "The same neighbours: a page of a thick book is turned, smoothed with a palm.",
+   "zh": "隔壁翻过一页"
+  },
+  {
+   "name": "clocks",
+   "seconds": 12.0,
+   "often": "loops for minutes",
+   "what": "Nine clocks of different size stand side by side in the open and all go, no two alike, no two together, each at its own steady pace. Not busy and not merry: nine people waiting, each alone. Soft. Every clock must fit a whole number of ticks into the loop.",
+   "zh": "九座钟",
+   "loop": true
+  },
+  {
+   "name": "drop-far",
+   "seconds": 2.6,
+   "often": "every minute or so",
+   "what": "Far away on the plain something big that had been dropped from a city in the sky lands: a wardrobe, a bed. First seen, then heard: only the dull, short end of it arrives, and a little splintering after it. Dry, open air, no reverberation.",
+   "zh": "远处掉下东西",
+   "count": 3
+  },
+  {
+   "name": "hooks-catch",
+   "seconds": 0.8,
+   "often": "now and then in a fight",
+   "what": "The player's weapon is an iron coat stand. He thrusts its hooks between the other's arm and blade: they bite, he twists, and the blow goes past him. Iron on iron, a jerk, a turn, a release. Loudest within the first 0.03 s.",
+   "zh": "衣帽架卡住"
+  },
+  {
+   "name": "umbrella-opens",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Falling from a height the player opens a big old umbrella: one clap of cloth, ribs snapping into place, and he is safe. Loudest within the first 0.08 s.",
+   "zh": "撑开伞"
+  },
+  {
+   "name": "umbrella-falls",
+   "seconds": 3.0,
+   "often": "loops for some seconds",
+   "what": "He hangs beneath the open umbrella and sinks slowly: air under tight cloth, the ribs tremble a little, his coat flutters.",
+   "zh": "挂在伞下",
+   "loop": true
+  },
+  {
+   "name": "doorbell",
+   "seconds": 1.8,
+   "often": "rarely",
+   "what": "The button of a front door bell, without a wire, carried in a pocket. It rings once, softly and very politely, when somebody is hiding close by. A small old electric or spring bell, one 'ding-dong' or a single 'ding', from inside a coat. At first charming; once one knows what it means, the most frightening sound of the region.",
+   "zh": "门铃"
+  },
+  {
+   "name": "bowl-wood",
+   "seconds": 1.6,
+   "often": "once or twice",
+   "what": "THE PILLAR, a room in which everything is crooked and its keeper has put a chip of wood under everything. As one walks past the table, a bowl on such a chip turns half round by itself and comes to rest again.",
+   "zh": "碗转了半圈"
+  },
+  {
+   "name": "rule-swing",
+   "seconds": 0.45,
+   "often": "very often",
+   "what": "WEAPONS of the player. A flat hardwood ruler as long as a door is high, thrust or brought down, never swung: narrow, long, low whoosh of a flat edge. Loudest exactly at 0.12 s.",
+   "zh": "长尺刺出去",
+   "count": 3
+  },
+  {
+   "name": "hit-rule",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "That ruler hits a body in thick old clothes: one dull flat smack of long hardwood, short tail. Weighty: the heavy end of the ordinary sword hit. Loudest within the first 0.01 s.",
+   "zh": "长尺打中",
+   "count": 4
+  },
+  {
+   "name": "plumb-swing",
+   "seconds": 0.5,
+   "often": "very often",
+   "what": "A small, very heavy bob of lead on a line is thrown out: the cord runs through the fingers, thin and quick, and at its end a small dark weight. Loudest exactly at 0.18 s.",
+   "zh": "铅坠甩出去",
+   "count": 3
+  },
+  {
+   "name": "hit-plumb",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "That bob hits a body: small, extremely heavy, almost no resonance, like lead dropped on a thick plank, with a tiny snap of the cord going taut. Loudest within the first 0.01 s.",
+   "zh": "铅坠打中",
+   "count": 4
+  }
+ ]
+}
