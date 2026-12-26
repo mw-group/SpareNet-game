@@ -1,6 +1,6 @@
-// What the things of the first two areas are called, what they do, and what one sees on them. Every text is [English, Japanese, Chinese], each written by itself.
+// What the things of the first three areas are called, what they do, and what one sees on them. Every text is [English, Japanese, Chinese], each written by itself.
 // `use` is plain: how it wants to be played, and roughly how heavy it is. `text` never explains: it shows something and leaves the rest to the player.
-// Numbers stand in gear.ts under the same ids. What must not be said aloud in the first area: docs/TRACES.md, for the second one docs/FIELD.md. Proof: check-words.mjs.
+// Numbers stand in gear.ts under the same ids. What must not be said aloud in the first area: docs/TRACES.md, for the others docs/FIELD.md and docs/PILLAR.md. Proof: check-words.mjs.
 type Words = [en: string, ja: string, zh: string];
 interface Item { name: Words; use?: Words; text: Words }
 
@@ -496,6 +496,85 @@ const items: Record<string, Item> = {
       '"Your lamp arrived. Not even cracked. It is quite all right down here."\n"Do not think of me too much. They check in the mornings."',
       '「ランプが届きました。ひびもありません。こちらは、ちっとも悪くないです」\n「あまり思い出さないこと。朝には、見回りが来ます」',
       '“你的灯到了，一点都没有裂。下面挺好的。”\n“不要太想我。他们早上会来查。”',
+    ] },
+
+  // ═════════ The third area, the Pillar: docs/PILLAR.md ═════════
+  rule: {
+    name: ['Long Rule', '長尺', '长尺'],
+    use: ['Heavy. It only goes straight: a very long thrust, a very long downward blow. At home on narrow stairs.', '重い。まっすぐにしか使えない。突きも振り下ろしも、とても長い。狭い階段で強い。', '很重，只走直线。刺得远，竖劈也远，不会横扫。窄楼梯上最好用。'],
+    text: [
+      'Marked along both edges.\nThe two sides do not agree.',
+      '両側の縁に、目盛りが刻んである。\n右と左が、合っていない。',
+      '两边都刻着刻度。\n两边对不上。',
+    ] },
+  plumb: {
+    name: ['Plumb Bob', '下げ振り', '铅坠'],
+    use: ['Light. Thrown on its line, it goes round shields. The less you carry, the farther it flies.', '軽い。糸の先で振り飛ばすと、盾を回りこむ。身が軽いほど、遠くまで届く。', '很轻。甩出去，绳子能绕过盾牌。身上越轻，甩得越远。'],
+    text: [
+      'A cone of lead on a line. It was kept in a locked drawer.\nThe label says: "Leads to arguments."',
+      '糸のついた円錐の鉛。鍵のかかる引き出しにしまってあった。\n札には「争いのもと」とある。',
+      '锥形的铅坠，拴着一根线，从前锁在抽屉里。\n标签上写着：“引起争论。”',
+    ] },
+  dial: {
+    name: ['Dial Plate', '目盛り盤', '刻度盘'],
+    use: ['Gives you a little longer to turn a blow aside. Held up and nothing more, it stops little.', '弾ける間が、少しだけ長い。ただ構えているだけでは、あまり防げない。', '弹开的时机宽一点。光是举着，挡不住几下。'],
+    text: [
+      'Brass. The nought has been filed off and cut again so often that the plate is thin there.',
+      '真鍮の盤。零を削っては彫り直し、そこだけが薄くなっている。',
+      '铜的。“零”磨掉了又刻，刻了又磨，那一块已经很薄。',
+    ] },
+  'robe-head': {
+    name: ["Reader's Cowl", '針見の頭巾', '看针人的兜帽'],
+    use: ['Light.', '軽い。', '很轻。'],
+    text: [
+      'Sewn a little crooked.\nWith it on, everything looks straight.',
+      '少し曲げて縫ってある。\nかぶると、何もかもまっすぐに見える。',
+      '缝得有一点歪。\n戴上以后，看什么都是正的。',
+    ] },
+  'robe-body': {
+    name: ["Reader's Robe", '針見の衣', '看针人的长袍'],
+    use: ['Light. You lay weight down, and take it up, in half the time.', '軽い。重さを下ろすのも拾うのも、半分の間ですむ。', '很轻。放下重量和捡起重量，都快一倍。'],
+    text: [
+      'One side of the hem is two fingers longer than the other.\nOn the upper floors it hangs even.',
+      '裾の片側が、指二本ぶん長い。\n上の階で着ると、ちょうどそろう。',
+      '下摆一边比另一边长两指。\n在楼上穿，刚好是齐的。',
+    ] },
+  'robe-arms': {
+    name: ["Reader's Cuffs", '針見の袖', '看针人的袖口'],
+    use: ['Light.', '軽い。', '很轻。'],
+    text: [
+      'The right one is black with ink.\nThere were only ever two words to write.',
+      '右の袖だけ、墨で真っ黒だ。\n書く言葉は、いつもひとつだったのに。',
+      '右边那只蹭满了墨。\n每天要写的，不过两个字。',
+    ] },
+  'robe-legs': {
+    name: ["Reader's Shoes", '針見の靴', '看针人的鞋'],
+    use: ['Light.', '軽い。', '很轻。'],
+    text: [
+      'One heel has been built up with cork, a layer at a time.',
+      '片方の踵に、コルクが貼ってある。一枚ずつ、足していったものだ。',
+      '有一只鞋跟垫了软木，是一层一层加上去的。',
+    ] },
+  'needle-reports': {
+    name: ['Three Reports', '三枚の報告', '三张报告'],
+    text: [
+      '"This morning the needle stands a hair to one side." "Look again." The second sheet is the same.\nThe third: "This morning the needle stands true." "Good."',
+      '「今朝、針が髪一本ぶん傾いております」「見なおせ」二枚めも、同じ。\n三枚め。「今朝、針は正しく零」「よし」',
+      '“今早，指针偏了一根头发。”批：“再看。”第二张也一样。\n第三张：“今早，指针正中。”批：“好。”',
+    ] },
+  'prop-orders': {
+    name: ['Orders for the Night Shift', '夜番への申し送り', '给夜班的话'],
+    text: [
+      '"Use the shoulder. Hands get tired."\n"If it moves, tell no one. If it does not move, push."',
+      '「肩を使うこと。手は疲れる」\n「動いたら、黙っていること。動かなければ、押すこと」',
+      '“用肩膀，别用手。手会累。”\n“动了，不要说。没动，就接着顶。”',
+    ] },
+  'mason-bills': {
+    name: ["A Mason's Bills", '石工の請求書', '石匠的账单'],
+    text: [
+      '"For cutting one nought." There are forty of them on the pin.\nFrom the second on, each has a line more: "And for removing one."',
+      '「零、ひとつ彫り」が四十枚、綴じてある。\n二枚めからは、もう一行ある。「零、ひとつ削り」',
+      '“刻零一个。”这样的账单钉了四十张。\n从第二张起，每张都多一行：“去零一个。”',
     ] },
 };
 export default items;

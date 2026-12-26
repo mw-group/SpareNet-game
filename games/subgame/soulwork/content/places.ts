@@ -105,5 +105,33 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-seat': { text: ['The table is laid. One chair has been pulled out a little.', '食卓の支度ができている。椅子がひとつ、少しだけ引いてある。', '桌子摆好了。有一把椅子，往外拉开了一点。'] },
   'look-path': { text: ['A path, one person wide. It goes round things, and is straight everywhere else.', '人ひとりぶんの細道。物をよけるほかは、まっすぐ続く。', '一条小路，只有一个人宽。遇到东西就绕，别的地方都是直的。'] },
   'look-bolt': { text: ['The bolt is on this side. It has been wrapped in cloth.', '閂は、こちら側にある。布が巻いてある。', '插销在这一边，上面裹着布。'] },
+
+  // ═════════ The third area, the Pillar: docs/PILLAR.md ═════════
+  'rest-foot': { name: ['The Foot of the Pillar', '柱の根もと', '柱脚'] },
+
+  'foe-leaner': { name: ['The Leaner', '肩支え', '顶着的'] },
+  'foe-recarver': { name: ['The Recarver', '零刻み', '改零的'] },
+  'foe-caller': { name: ['The Caller', '読みあげ', '报数的'] },
+  'foe-straightener': { name: ['The Straightener', '歪み直し', '扶正的'] },
+
+  'board-needle': { text: ['The needle is not a subject for conversation.', '針は、話題にふさわしくない', '指针不宜谈论。'] },
+  'board-stairs': { text: ['These stairs are level. If you find otherwise, sit down for a while.', 'この階段は水平である。そう思えぬ者は、しばらく休むこと', '楼梯是平的。觉得不平的人，请先坐一会儿。'] },
+  'board-call': { text: ['One call to each floor. The call is "As before."', '各階、ひと声ずつ。言葉は「変わりなし」', '每层报一声。报“照旧”。'] },
+  'board-west': { text: ['There is nothing outside the west gate. Kindly do not look.', '西門の外には、何もない。見に行かぬこと', '西门外面什么也没有。请不要去看。'] },
+  'board-east': { text: ['Lead goes east. People go up.', '鉛は東へ。人は上へ', '铅往东。人往上。'] },
+
+  'look-hollow': { text: ['A small round hollow in the stone, polished by long use. There is nothing in it.', '石の床に、小さな丸いくぼみ。長く使われて光っている。何も、はまっていない。', '石地上一个小圆窝，用得发亮。里面什么也没有。'] },
+  'look-needle': { text: ['The tip of the needle. It has never touched the floor.', '針の先。床に触れた跡はない。', '针尖。它从来没有碰到过地面。'] },
+  'look-noughts': { text: ['A nought, struck out. Beside it a nought, struck out.', '零。消してある。となりに、零。消してある。', '一个零，划掉了。旁边一个零，也划掉了。'] },
+  'look-newest': { text: ['A nought. The stone dust under it has not been swept up yet.', '零。下に落ちた石の粉は、まだ掃かれていない。', '一个零。底下的石粉还没有扫。'] },
+  'look-props': { text: ['Wooden props, dozens of them, set against the needle. Every one has snapped.', '針に当てた木の突っかい棒が、何十本も。一本残らず、折れている。', '几十根木撑，顶在针上。没有一根不是断的。'] },
+  'look-feet': { text: ['Two rows of hollows in the floor, deepest at the toes.', '床に、足の形のくぼみが二列。つま先のほうが、深い。', '地上两排脚印形的坑，脚尖那一头最深。'] },
+  'look-rail': { text: [
+    'A note under a stone. "The railing ends here. For whoever comes next, and for myself."',
+    '石の下に、書き置き。「手すりは、ここまで。次に来る方へ。それから、自分へ」',
+    '石头下压着一张纸：“栏杆到这里就没有了。写给下一位，也写给我自己。”',
+  ] },
+  'look-corner': { text: ['Buttons, a pencil, three marbles. They have all ended up in the same corner.', '釦、鉛筆、ビー玉が三つ。みな、同じ隅に寄っている。', '扣子、铅笔、三颗玻璃珠，都在同一个墙角里。'] },
+  'look-wedges': { text: ['A chip of wood under the bowl. Bricks under two legs of the bed.\nNothing has been done about the lamp.', '椀の下に、木の切れ端。寝台の脚の二本には、煉瓦。\n吊るした灯だけは、そのままだ。', '碗底垫着木片，床有两只脚垫着砖。\n只有吊着的灯，没有人管。'] },
 };
 export default places;
