@@ -102,6 +102,13 @@ for name, rings in (('knag-a', [(0, -0.8, (-0.36, 0.02), (0.3, 0.05), 0.75), (0.
     for lo, hi, l0, l1 in zip(P, P[1:], (0.72, 0.92, 1), (0.92, 1, 0.9)):
         for k, look in enumerate(((-0.6, 0, 1), (0, 0, 1), (0.6, 0, 1))): m.poly([lo[k], lo[k + 1], hi[k + 1]], look, [l0, l0, l1], n=(look[0] * 0.3, 0, 1)); m.poly([lo[k], hi[k + 1], hi[k]], look, [l0, l1, l1], n=(look[0] * 0.3, 0, 1))
     m.save(name)
+# A flat stone that stands out of a wall: X and Y -0.5..0.5, Z 0..1; `slab` has ends.
+for name in ('bar', 'slab'):
+    m = Mesh(); m.poly([(-0.5, -0.5, 1), (0.5, -0.5, 1), (0.5, 0.5, 1), (-0.5, 0.5, 1)], FRONT, 1, n=FRONT)
+    for y, l in ((-0.5, 0.24), (0.5, 0.9)): m.poly([(-0.5, y, 0), (0.5, y, 0), (0.5, y, 1), (-0.5, y, 1)], (0, y, 0), l, n=FRONT)
+    if name == 'slab':
+        for x in (-0.5, 0.5): m.poly([(x, -0.5, 0), (x, 0.5, 0), (x, 0.5, 1), (x, -0.5, 1)], (x, 0, 0), 0.6, n=FRONT)
+    m.save(name)
 # The broken upper edge of rock: a half of it for each side, up to the middle of the wall (Z -1).
 for name, xs, hs in (('brow-a', [-0.5, -0.24, 0.03, 0.27, 0.5], [0.3, 0.82, 0.42, 1, 0.3]), ('brow-b', [-0.5, -0.31, -0.02, 0.33, 0.5], [0.3, 0.55, 1, 0.38, 0.3])):
     m = Mesh(); mid = [0.42, 0.7, 0.6, 0.72, 0.42]

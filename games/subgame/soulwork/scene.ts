@@ -310,7 +310,7 @@ export class Scene {
     for (const q of [...(low?.faces ?? []), ...(rock ? holes.map((h): Dressed['faces'][0] => ({ ...h, pic: rock, side: 'near' })) : [])]) {
       if (q.side === 'far') { afar(q.pic, q.part); continue; }
       if (q.look) { put(q.x, q.z, q.part, q.look, true, 'near'); continue; }
-      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = q.sheet ? FOOTCELL : (near ? CELL * 2 : CELL * 4) * (WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${q.sheet ? 'smallsheet' : own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
+      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = q.sheet ? FOOTCELL : (near ? CELL * 2 : CELL * 4) * (a.id === 'low' ? 8 : WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${q.sheet ? 'smallsheet' : own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z) && !(q.part.kind === 'glb' && turnedAway(a.id, q.part.name, q.part.at![0], q.part.at![2], q.part.turn?.[1] ?? 0))) afar(q.pic, q.part);
     }
     if (low) {

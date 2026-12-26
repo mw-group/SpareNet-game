@@ -308,7 +308,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn, { w, ix: i ? -ux : ux, iz: i ? -uz : uz, long: l0 });
     if (s.bare) out.body.set(w, { ...w, y0: w.y1 - 0.25, y1: w.y1 + 0.02, t: w.t - 0.02 }); else out.gone.add(w);
   }
-  if (made(kit.pillar)) for (const w of a.walls) {
+  if (made(kit.pillar) && !wallpics(a)?.looks.pillar) for (const w of a.walls) {
     const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (w.look !== 'pillar' || Math.abs(long - w.t) > 0.3) continue; const m = Math.max(1, Math.round((w.y1 - w.y0) / 4)), k = (w.y1 - w.y0) / m;
     for (let q = 0; q < m; q++) put(kit.pillar, (w.a[0] + w.b[0]) / 2, w.y0 + q * k, (w.a[1] + w.b[1]) / 2, 0, [w.t / 0.9, k / 4, w.t / 0.9]); out.gone.add(w);
     // Where nothing lies on it, it has broken off: the break is rock, and a lump of the core still stands on a low one.
@@ -500,7 +500,7 @@ export function endsOf(walls: Wall[], rock: (w: Wall) => boolean = () => false):
           for (const j of [0, 1]) {
             // This side, and the side of the other wall that it meets: outside with outside, inside with inside.
             const mx = j ? uz : -uz, mz = j ? -ux : ux, outer = mx * dx + mz * dz < 0; let qx = -dz, qz = dx; if ((qx * -ox + qz * -oz < 0) !== outer) { qx = -qx; qz = -qz; }
-            const tx = gx + qx * q.t / 2 - mx * h, tz = gz + qz * q.t / 2 - mz * h, k = (tx * dz - tz * dx) / (ox * dz - oz * dx); if (k > 0.004 && k < 1.8) { far[j] = Math.max(far[j], outer ? k : k + 0.02); if (outer && Math.abs(cross) > 0.35 && long > 2.6 && l > 2.6 && Math.abs(q.y1 - w.y1) < 0.2 && Math.abs(q.y0 - w.y0) < 0.3 && rock(q) && rock(w)) r.bend[i][j] = [dx, dz]; }
+            const tx = gx + qx * q.t / 2 - mx * h, tz = gz + qz * q.t / 2 - mz * h, k = (tx * dz - tz * dx) / (ox * dz - oz * dx); if (k > 0.004 && k < 1.8 && (tx - ox * k) * dx + (tz - oz * k) * dz < 1.2) { far[j] = Math.max(far[j], outer ? k : k + 0.02); if (outer && Math.abs(cross) > 0.35 && long > 2.6 && l > 2.6 && Math.abs(q.y1 - w.y1) < 0.2 && Math.abs(q.y0 - w.y0) < 0.3 && rock(q) && rock(w)) r.bend[i][j] = [dx, dz]; }
           }
           if (part) whole = true; else r.shut[i] = true;
         }
@@ -546,7 +546,14 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     // At a corner each side goes on until it meets the side of the other wall, else a notch stays open there.
     // Where it stands on another one, a hand's breadth higher than that one ends, it goes down to it: the sky must not shine through between them.
     const sunk = Math.max(0, ...flat.filter((q) => q !== w && w.y0 - q.y1 > 0.005 && w.y0 - q.y1 < 0.9 && Math.abs((q.b[0] - q.a[0]) * uz - (q.b[1] - q.a[1]) * ux) < 0.05 * Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) && [0.25, 0.75].some((k) => apart(q, w.a[0] + dx * k, w.a[1] + dz * k) < (q.t + w.t) / 2 - 0.02)).map((q) => w.y0 - q.y1 + 0.03));
-    const own = ends.get(w)!, trim = [0, 1].map((i) => own.bend[i].map((q) => (q ? BEND : 0))), reach = [0, 1].map((j) => bare + own.a[j] + own.b[j] - trim[0][j] - trim[1][j]), long = Math.max(...reach), all = w.y1 - w.y0, turn = Math.atan2(-dz, dx) * DEG;
+    const own = ends.get(w)!, tall = w.y1 - w.y0;
+    // Another wall of its height meets it here. Where that one does not cover its end, it ends there, in a face of its own.
+    for (const i of [0, 1]) if (own.shut[i]) {
+      const e = i ? own.b : own.a, d = i ? 1 : -1, g = Math.min(...e) + 0.02, p = i ? w.b : w.a, n = Math.max(2, Math.ceil(tall)); let open = 0;
+      for (let r = 0; r <= n; r++) if ([-0.3, 0, 0.3].some((v) => !filled(w, p[0] + ux * d * g - uz * w.t * v, w.y0 + 0.02 + (tall - 0.04) * r / n, p[1] + uz * d * g + ux * w.t * v))) open++;
+      if (open > 1) { own.shut[i] = false; own.bend[i] = [null, null]; e[0] = e[1] = g - 0.02; own.whole[i] = e[0] > 0; }
+    }
+    const trim = [0, 1].map((i) => own.bend[i].map((q) => (q ? BEND : 0))), reach = [0, 1].map((j) => bare + own.a[j] + own.b[j] - trim[0][j] - trim[1][j]), long = Math.max(...reach), all = w.y1 - w.y0, turn = Math.atan2(-dz, dx) * DEG;
     const face = (cx: number, cz: number, ox: number, oz: number, size: number, yaw: number, main: boolean, cleft = -1): void => {
       const pic = hewn && w.look === 'cliff' && a.floors.some((f) => f.look === 'roof' && over(f, cx + ox * 0.6, cz + oz * 0.6) && ground(f, cx + ox * 0.6, cz + oz * 0.6) > w.y0 + 1.5 && ground(f, cx + ox * 0.6, cz + oz * 0.6) < w.y1 + 2) ? hewn : rock;
       // The floors that touch this side, and what lies over it.
@@ -556,7 +563,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
         for (const f of a.floors) if (f.look !== 'unseen' && f.look !== 'rail' && over(f, x, z)) { const y = ground(f, x, z); if (y > w.y0 - 0.4 && y < w.y1 - 0.4) { const r = Math.round(y * 2) / 2; feet.add(r); real.set(r, Math.max(real.get(r) ?? y, y)); } else if (y >= w.y1 - 0.4 && y < w.y1 + 1.5) roof = true; }
       }
       // Heights with their light: 0 dark, 1 light.
-      const rows: [number, number][] = [[w.y0 - sunk, [...feet].some((y) => Math.abs(y - w.y0) < 0.6) ? 0 : 1], [w.y1, roof ? 0 : 1]], add = (y: number, l: number): void => { if (y > w.y0 + 0.3 && y < w.y1 - 0.3 && !rows.some((r) => Math.abs(r[0] - y) < 0.3)) rows.push([y, l]); };
+      const rows: [number, number][] = [[w.y0 - sunk, [...feet].some((y) => Math.abs(y - w.y0) < 0.6) ? 0 : 1], [w.y1 + (gloom ? 0.004 : 0), roof ? 0 : 1]], add = (y: number, l: number): void => { if (y > w.y0 + 0.3 && y < w.y1 - 0.3 && !rows.some((r) => Math.abs(r[0] - y) < 0.3)) rows.push([y, l]); };
       const some = [...feet].sort((p, q) => p - q).slice(0, feet.size > 3 ? 1 : 3);  // beside stairs only the lowest foot counts
       for (const y of some) add(y, 0); for (const y of some) { add(y + 1.7, 1); if (y > w.y0 + 2.5) add(y - 1.4, 1); } if (roof) add(w.y1 - 1.4, 1); if (rows[0][1] === 0 && all > 2.2) add(w.y0 + 1.7, 1);
       const cols: [number, number][] = [[-size / 2, 1], [size / 2, 1]], put = (u: number, l: number): void => { if (Math.abs(u) < size / 2 - 0.2 && !cols.some((r) => Math.abs(r[0] - u) < 0.2)) cols.push([u, l]); };
@@ -611,7 +618,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     for (const i of [0, 1]) for (const j of [0, 1]) { const to = own.bend[i][j]; if (!to) continue; const p = i ? w.b : w.a, d = i ? 1 : -1, k = j ? -1 : 1, e = (i ? own.b : own.a)[j], x = p[0] + nx * h * k + ux * d * e, z = p[1] + nz * h * k + uz * d * e, bx = to[0] - ux * d, bz = to[1] - uz * d, l = Math.hypot(bx, bz), c = -(bx * ux + bz * uz) * d / l, m = BEND * (1 / c - Math.sqrt(1 / (c * c) - 1)), px = x - ux * d * BEND, pz = z - uz * d * BEND, qx = x + bx / l * m, qz = z + bz / l * m, size = Math.hypot(qx - px, qz - pz); let ox = -(qz - pz) / size, oz = (qx - px) / size; if (ox * nx * k + oz * nz * k < 0) { ox = -ox; oz = -oz; } face((px + qx) / 2, (pz + qz) / 2, ox, oz, size, Math.atan2(ox, oz) * DEG, false, (qx - px) * -oz + (qz - pz) * ox > 0 ? 1 : 0); }
     // Its end is closed wherever one could see into it: what the walls beside it do not fill, over its whole height and width.
     for (const i of [0, 1]) {
-      const p = i ? w.b : w.a, d = i ? 1 : -1, e = own.whole[i] ? (i ? own.b : own.a)[0] - 0.006 : 0, x = p[0] + ux * d * e, z = p[1] + uz * d * e, n = Math.max(2, Math.ceil(all)); let open = false; if (own.shut[i]) continue;
+      const p = i ? w.b : w.a, d = i ? 1 : -1, e = own.whole[i] ? (i ? own.b : own.a)[0] - 0.001 : 0, x = p[0] + ux * d * e, z = p[1] + uz * d * e, n = Math.max(2, Math.ceil(all)); let open = false; if (own.shut[i]) continue;
       for (let r = 0; r <= n && !open; r++) for (const v of [-0.98, 0, 0.98]) if (!filled(w, x + ux * d * 0.02 + nx * h * v, w.y0 + 0.02 + (all - 0.04) * r / n, z + uz * d * 0.02 + nz * h * v)) open = true;
       if (open) face(x, z, ux * d, uz * d, w.t, turn + d * 90, false);
     }
@@ -634,5 +641,5 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     }
     out.gone.add(w);
   }
-  out.faces.push(...joints(a, sides, { over, ground, apart, groundOf, under, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } }));
+  out.faces.push(...joints(a, sides, { over, ground, apart, groundOf, under, deep, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } }));
 }

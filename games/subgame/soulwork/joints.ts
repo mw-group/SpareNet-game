@@ -12,7 +12,7 @@ import type { Area, Floor, Wall } from './types';
 /** One side of a wall as it was drawn. */
 export interface Side { w: Wall; main: boolean; /** Its two ends, seen from above. */ ends: [[number, number], [number, number]]; n: [number, number]; yaw: number; y0: number; y1: number; pic: string; wild: boolean }
 export interface Piece { x: number; z: number; pic: string; part: Part; side: 'near'; /** Drawn together with the floors of this look. */ look?: string; /** The picture is used as a sheet: the piece has its own place on it. */ sheet?: boolean }
-export interface Tools { over(f: Floor, x: number, z: number): boolean; ground(f: Floor, x: number, z: number): number; apart(w: Wall, x: number, z: number): number; /** The colour that gives a face looking this way its light. */ lit(nx: number, nz: number, k: number): string; groundOf(area: string, look: string): string; under(x: number, y: number, z: number): boolean }
+export interface Tools { over(f: Floor, x: number, z: number): boolean; ground(f: Floor, x: number, z: number): number; apart(w: Wall, x: number, z: number): number; /** The colour that gives a face looking this way its light. */ lit(nx: number, nz: number, k: number): string; groundOf(area: string, look: string): string; /** How light a wall is at this height. */ deep(y: number): number; under(x: number, y: number, z: number): boolean }
 
 /** Courses of masonry.jpg: from which height to which, in the four metres that repeat; where the upright joints are; how long the long and the short stone are. */
 const COURSES: { y: [number, number]; cut: number[]; l: number; s: number }[] = [
@@ -152,6 +152,28 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
     });
   }
 
+
+  // ───── High walls of the city of lead ─────
+  // Street was built upon street. In a high wall lies a course of flat stones where a floor once was; between two of them are windows somebody has walled up, and here and there the line of a roof that leaned on it.
+  if (a.id === 'low') for (const s of sides) {
+    const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, yaw = turned(s.n); if (!s.main || long < 3) continue;
+    const at = (u: number, v: number): [number, number] => [ax + ux * u + nx * v, az + uz * u + nz * v], free = (u: number, y: number, r: number): boolean => { const [x, z] = at(u, 0.3); return !inWall(x, y, z) && !a.props.some((q) => Math.abs(q.at[1] + 1.2 - y) < 2.2 && Math.hypot(q.at[0] - x, q.at[2] - z) < r + 0.7); };
+    const feet = [0.2, 0.5, 0.8].flatMap((k) => { const [x, z] = at(long * k, 0.8); return a.floors.filter((f) => !f.door && f.look !== 'unseen' && f.look !== 'roof' && f.bears === undefined && t.over(f, x, z)).map((f) => t.ground(f, x, z)); }).filter((y) => y < s.y1 - 3.4 && y > s.y0 - 2); if (!feet.length) continue;
+    const foot = Math.max(...feet), old = s.w.look === 'cliff', bar = (name: 'bar' | 'slab', u: number, y: number, size: [number, number, number], k: number, lean = 0): void => { const [x, z] = at(u, -0.01); out.push({ x, z, pic: s.pic, side: 'near', part: { kind: 'glb', name: 'p-' + name, at: [x, y, z], turn: [0, yaw, lean], scale: size, color: t.lit(nx, nz, k * t.deep(y)) } }); };
+    for (let level = 0; level < (old ? 1 : 2); level++) {
+      const y = foot + 3.7 + level * 4.4; if (y > s.y1 - 0.5) break;
+      // The course: stones of three to five metres, one now and then a little lower, one missing. Beside a missing one they have ends.
+      const n = Math.max(1, Math.round(long / (old ? 9 : 4.4))), w = long / n, there = Array.from({ length: n }, (_, i) => dice(ax + (i + 0.5) * w, az, level) > 0.1 && free((i + 0.5) * w, y, 0)); for (let i = 0; i < n; i++) { const u = (i + 0.5) * w; if (there[i]) bar(there[i - 1] && there[i + 1] ? 'bar' : 'slab', u, y + 0.05 * (dice(u, ax, level) - 0.5), [w - 0.02 - 0.05 * dice(az, u, level), 0.3, 0.17 + 0.05 * dice(u, az, 1)], 1); }
+      if (y + 3 > s.y1 || old) continue;
+      const m = Math.floor(long / 4.6); for (let i = 0; i < m; i++) {
+        const u = (i + 0.5) * long / m + (dice(ax, az + i, level) - 0.5) * 1.4, d = dice(az, ax + i * 3, level); if (d > 0.72 || !free(u, y + 1.6, 1)) continue;
+        if (d > 0.52) { for (const v of [1, -1]) bar('slab', u + v * 0.98, y + 2.2, [2.2, 0.13, 0.12], 0.62, -v * 27); continue; }
+        const wide = 0.85 + 0.35 * dice(u, az, 5), high = 1.25 + 0.4 * dice(u, ax, 6), y0 = y + 0.75, [x, z] = at(u, 0.014);
+        out.push({ x, z, pic: sheet, side: 'near', part: { kind: 'glb', name: 'p-face-0011', at: [x, y0, z], turn: [0, yaw, 0], scale: [wide, high, 1], color: t.lit(nx, nz, 0.5 * t.deep(y)) } });
+        bar('slab', u, y0 - 0.08, [wide + 0.5, 0.17, 0.2], 1); bar('slab', u, y0 + high + 0.13, [wide + 0.6, 0.27, 0.12], 0.96); for (const v of [1, -1]) bar('bar', u + v * (wide / 2 + 0.1), y0 + high / 2, [high, 0.2, 0.09], 0.9, 90);
+      }
+    }
+  }
 
   // ───── Where a cliff ends ─────
   // Its end is a flat face with two straight edges, and where two cliffs meet there is a narrow one across the corner: rock sticks out there, one piece on the other, each as high as chance will have it.
