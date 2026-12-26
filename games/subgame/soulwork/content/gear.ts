@@ -69,6 +69,11 @@ const tables: GearTables = {
       sort: 'great', weight: 12, damage: 33, poise: 18, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2,
       blows: { light1: [1, 1, 1], light2: [1.15, 1.4, 1.1], heavy: [1.7, 2.4, 1.4], 'run-hit': [1.35, 1.5, 1.2], 'roll-hit': [0.85, 0.8, 0.9], 'fall-hit': [2.6, 3.6, 1] },
     },
+    // The lighter of the two great swords, and a little shorter.
+    'minute-hand': {
+      sort: 'great', weight: 12, damage: 42, poise: 24, stamina: 28, arm: 0.8, hand: 0.2, kill: 2.6, backstab: 2, both: true,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.12, 1.15, 1.08], heavy: [1.6, 2.1, 1.35], 'run-hit': [1.15, 1.3, 1.12], 'roll-hit': [0.9, 0.85, 0.94], 'fall-hit': [2.4, 3.2, 1] },
+    },
     // On its line it goes round a shield, the further the lighter its bearer.
     plumb: {
       sort: 'hammer', weight: 4, damage: 16, poise: 9, stamina: 15, arm: 0.2, hand: 0.8, kill: 5.6, backstab: 5,
