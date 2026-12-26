@@ -1,0 +1,336 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for the second region, the Dropfields: the waste land right beneath the hanging city. Up there nothing may be heavy, so everything that has grown heavy is pushed over the edge, and things grow heavy because somebody cannot let go of them. First the chairs fell, then the people who sat in them. Those people do not die. They have set up what fell as it was at home: bedrooms without walls, doors without houses, a mat in front of each. They wait. This order holds the three kinds of creatures of this land and its great one. All were ordinary people. The wind, the falling things, weapons, steps and hits, and all creatures of the first region exist already.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "Good old furniture and the hands that used it: wardrobe doors, drawers, table legs, knuckles on a table top. EMPTY land around it: near, dry, no reverberation. The fear lies in how homely everything is. Creatures never speak a word and never roar; where a voice is needed at all it is breath only. Never gory: no wet, tearing or bone sounds. Never a horror-film trick, never comic, no fantasy sparkle.",
+ "music": [
+  {
+   "name": "house1",
+   "seconds": 48,
+   "what": "First half of the great fight, out in the open: many who fell and for whom nobody ever came have become one house, walls of wardrobes, walking on dozens of table legs and bed legs. A family is moving house; the way is long and they keep in step, stubbornly, almost funny at first. The longer one listens the surer one is that they will never stop. Pity and dread; urgent enough for a hard fight.",
+   "zh": "一家子 一"
+  },
+  {
+   "name": "house2",
+   "seconds": 48,
+   "what": "Second half: the house has come apart, six people stand round a table, hand in hand, grown together, and whirl. The same tune, now turning in a circle, tighter with each round. Every round has one beat where nothing is: the empty place at the table. One begins to wait for that hole and to fear it.",
+   "zh": "一家子 二"
+  }
+ ],
+ "note": "house1 and house2 have exactly the same tempo, the same number of bars and the same harmony bar by bar; the game fades from one to the other at any point. They are siblings of the slow, sparse, heavy fight music of the first great scale fight (60 bpm, low, dragging), but with a tune of their own.",
+ "effects": [
+  {
+   "name": "shut-near",
+   "seconds": 0.9,
+   "often": "every few seconds near one",
+   "what": "THE SHUT-IN: a person who would not leave his wardrobe and has grown together with it. It stands quite still among real wardrobes. From within, someone pushes the clothes aside a little to make room. An attentive listener finds out which one it is.",
+   "zh": "关着门的 还没动",
+   "count": 2
+  },
+  {
+   "name": "shut-walks",
+   "seconds": 0.5,
+   "often": "every step of it",
+   "what": "The whole wardrobe walks: one corner, then the other on the ground, and what hangs inside sways along.",
+   "zh": "柜子走路",
+   "count": 3
+  },
+  {
+   "name": "shut-opens",
+   "seconds": 1.1,
+   "often": "often in a fight",
+   "what": "It will strike: both doors swing open, slowly, deep darkness inside, a waiting breath, then arms come out. Two messages at once: danger, and: now it is open, now it can be hurt. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "开门要抓人"
+  },
+  {
+   "name": "shut-slams",
+   "seconds": 0.7,
+   "often": "often in a fight",
+   "what": "It draws only ONE door back quickly and slaps with it, flat. Loudest exactly at 0.55 s, when the door hits.",
+   "zh": "一扇门拍过来"
+  },
+  {
+   "name": "shut-leans",
+   "seconds": 1.25,
+   "often": "often in a fight",
+   "what": "The whole wardrobe leans back, all that is in it slides to the back wall, it stands on its rear edge and holds still for a moment. Then it lets itself fall forward. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "往后仰"
+  },
+  {
+   "name": "shut-falls",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "The wardrobe falls flat on its face onto earth: heavy boards, its own doors shut beneath it, somebody inside knocking about. Loudest within the first 0.03 s. Relief: now it lies there and may be struck.",
+   "zh": "整个扑倒"
+  },
+  {
+   "name": "shut-whirls",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "Somebody stands behind it: the doors spring ajar, and both fly round once in a circle. The rushing boards are loudest exactly at 0.7 s.",
+   "zh": "甩门"
+  },
+  {
+   "name": "shut-closes",
+   "seconds": 0.5,
+   "often": "often in a fight",
+   "what": "It has struck and pulls both doors shut again in a hurry, and holds them from inside. The chance is over.",
+   "zh": "把门关上"
+  },
+  {
+   "name": "shut-dies",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "It is over: the doors open by themselves, slowly, and nobody is in there. A few empty hangers go on swinging and come to rest.",
+   "zh": "关着门的 倒下"
+  },
+  {
+   "name": "catch-near",
+   "seconds": 1.0,
+   "often": "every few seconds near one",
+   "what": "THE CATCHER has stood beneath the city for centuries, face turned up, arms so long that the hands lie on the ground, waiting to catch those of his own. He is blind. The palms move a little through dry grass, open, patient.",
+   "zh": "接人的 等着",
+   "count": 2
+  },
+  {
+   "name": "catch-listens",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "He has heard something: both long hands stop at once, then draw in slowly, and he holds his breath to listen. The player holds his breath as well.",
+   "zh": "听见了"
+  },
+  {
+   "name": "catch-opens",
+   "seconds": 1.0,
+   "often": "often in a fight",
+   "what": "He spreads both arms wide with a joyful, hurried intake of breath and stands quite still for an instant; then he hurls himself forward to catch whoever is there. Not angry: glad, and in terrible haste. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "张开手扑过来"
+  },
+  {
+   "name": "catch-holds",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "He has got him and presses him to his chest: cloth, straps and boards of armour squeezed much too tight. What hurts is that he is truly happy.",
+   "zh": "抱住了"
+  },
+  {
+   "name": "catch-misses",
+   "seconds": 1.6,
+   "often": "often in a fight",
+   "what": "Two huge hands close and there is nothing in them. A soft empty clap of palms, then a long nothing: he stands and looks at his hands. The player knows: now.",
+   "zh": "抱空了"
+  },
+  {
+   "name": "catch-sweep",
+   "seconds": 0.8,
+   "often": "often in a fight",
+   "what": "One arm is wound far behind the body, sleeve and joints taut, then it sweeps round low over the ground. The rush of the arm is loudest exactly at 0.72 s.",
+   "zh": "一胳膊扫过来"
+  },
+  {
+   "name": "catch-dies",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "He sinks down; his arms go last, slowly, and the two hands lie down on the ground, palms up, still open.",
+   "zh": "接人的 倒下"
+  },
+  {
+   "name": "rummage",
+   "seconds": 0.9,
+   "often": "every few seconds near one",
+   "what": "THE RUMMAGERS, small, in threes, dig through heaps of belongings for one thing and have forgotten which. Hurried, untidy hands in a drawer; something is taken up, shaken, thrown away. Heard from afar, a landmark; when it stops, they have seen you.",
+   "zh": "翻东西",
+   "count": 4
+  },
+  {
+   "name": "rummage-runs",
+   "seconds": 0.4,
+   "often": "every step of it",
+   "what": "It scampers off with its big bundle on its back: small quick feet and rattling odds and ends.",
+   "zh": "背着包跑",
+   "count": 3
+  },
+  {
+   "name": "rummage-throws",
+   "seconds": 0.85,
+   "often": "often in a fight",
+   "what": "It bends, snatches something up, is disappointed at once, and flings it backwards over its shoulder without looking. One hears it leave the hands at 0.45 s and come flying; it lands exactly at the end.",
+   "zh": "往后扔"
+  },
+  {
+   "name": "rummage-lands",
+   "seconds": 0.5,
+   "often": "often in a fight",
+   "what": "A thrown small thing lands on hard earth: a shoe, a box of buttons, a tin cup, a hairbrush. Each had an owner. Loudest within the first 0.02 s.",
+   "zh": "扔的东西落地",
+   "count": 4
+  },
+  {
+   "name": "rummage-swing",
+   "seconds": 0.7,
+   "often": "often in a fight",
+   "what": "It twists and swings its whole bundle round itself at whoever is close: straps creak, everything in the bundle flies outwards. Loudest exactly at 0.62 s.",
+   "zh": "抡包"
+  },
+  {
+   "name": "rummage-spills",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "The bundle bursts: spoons, buttons, small boxes roll over the ground. It stands stunned, then sits down and starts to sort them again, one, two. Funny for a moment, then sad.",
+   "zh": "包散了"
+  },
+  {
+   "name": "rummage-dies",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "Its hands stop. The last little thing drops from them, turns twice on its rim and lies still.",
+   "zh": "翻东西的 倒下"
+  },
+  {
+   "name": "count-",
+   "seconds": 0.4,
+   "often": "one after another, for a minute before the great fight",
+   "what": "THE HOUSEHOLD sits indoors round its table, heard from outside through a wooden wall, and counts itself: each of the six gives the table ONE knock at his own place. Six files, six persons one can tell apart at once: 1 the father, a slow knuckle; 2 a flat palm; 3 the bottom of a cup; 4 a ring on a finger; 5 an old, weak, double-jointed knock; 6 a very small hand. Homely, orderly, fond. (The seventh place is empty and has no file.)",
+   "zh": "敲桌子数人",
+   "count": 6
+  },
+  {
+   "name": "count-missing",
+   "seconds": 0.5,
+   "often": "after every sixth knock",
+   "what": "The empty place: an empty chair shifts by a finger's breadth on a wooden floor. Almost nothing.",
+   "zh": "空位"
+  },
+  {
+   "name": "tread-",
+   "seconds": 0.35,
+   "often": "in the second half of the fight",
+   "what": "The same six, now standing, hand in hand, stamp ONE foot each on wooden boards, in the same order and recognisably the same persons (6 is still very small). No longer fond: a demand. Loudest within the first 0.02 s.",
+   "zh": "挨个跺地板",
+   "count": 6
+  },
+  {
+   "name": "house-walks",
+   "seconds": 0.7,
+   "often": "every step of it",
+   "what": "A house walks: dozens of table and bed legs of different length, not quite together, and behind them the walls, with crockery in the cupboards. Big, heavy, crowded.",
+   "zh": "房子走路",
+   "count": 3
+  },
+  {
+   "name": "house-leans",
+   "seconds": 1.25,
+   "often": "often in a fight",
+   "what": "The whole house leans back until it nearly tips over, everything in it slides to one wall, it creaks to its limit; then it lets go and runs. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "房子往后仰"
+  },
+  {
+   "name": "house-rushes",
+   "seconds": 0.7,
+   "often": "often in a fight",
+   "what": "It runs at the player, falling forward more than running: all legs at once, loudest at 0.3 s.",
+   "zh": "房子冲过来"
+  },
+  {
+   "name": "house-lifts",
+   "seconds": 0.85,
+   "often": "often in a fight",
+   "what": "It gathers all the legs of one side and lifts them: the bundle of wood loosens, rattles, hangs in the air. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "抬起一边的腿"
+  },
+  {
+   "name": "house-stamps",
+   "seconds": 1.1,
+   "often": "often in a fight",
+   "what": "All those legs come down together as one. Loudest within the first 0.03 s; boards jump.",
+   "zh": "一起跺下来",
+   "count": 2
+  },
+  {
+   "name": "house-door",
+   "seconds": 1.3,
+   "often": "often in a fight",
+   "what": "The front door, a good old front door, is opened wide from inside, heartily, as for a guest who is late for dinner. Many arms reach out. It cannot be blocked, only avoided. The friendliness is the frightening part. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "大门打开"
+  },
+  {
+   "name": "house-rises",
+   "seconds": 1.5,
+   "often": "often in a fight",
+   "what": "The house rises on all its legs as high as it can, higher than one thought possible, wood stretched, and hangs there for a moment. Then it will simply sit down. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "站高"
+  },
+  {
+   "name": "house-sits",
+   "seconds": 2.0,
+   "often": "often in a fight",
+   "what": "It sits down: the full weight of a house and all that is in it on the ground. The greatest impact of this order. Loudest within the first 0.03 s, then crockery and dust.",
+   "zh": "坐下来"
+  },
+  {
+   "name": "house-leg",
+   "seconds": 1.6,
+   "often": "three times in the fight",
+   "what": "One of its legs breaks: a thick old beam snaps, the house sinks to one side, everything inside slides over and the door swings open towards the player. Triumph.",
+   "zh": "断一条腿"
+  },
+  {
+   "name": "house-builds",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "Something fell from the sky and the house has caught it with many hands and fits it into its own wall: caught, turned, pushed home, patted twice. As content as tidying a room.",
+   "zh": "接住砌上去"
+  },
+  {
+   "name": "house-opens",
+   "seconds": 3.3,
+   "often": "once in the fight",
+   "what": "The house comes apart by itself: roof, walls, cupboards are laid aside one by one to all sides, not in ruins but as if someone cleared a space; at 2.6 s the last wall falls outwards, and it is suddenly open and quiet. There they stand round the table.",
+   "zh": "房子散开"
+  },
+  {
+   "name": "ring-winds",
+   "seconds": 0.95,
+   "often": "often in a fight",
+   "what": "Six people hand in hand draw close together, all at once, coats and shoes, breath held; then they will whirl outwards. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "往里收"
+  },
+  {
+   "name": "ring-swings",
+   "seconds": 0.8,
+   "often": "often in a fight",
+   "what": "The ring whirls by: many feet round a table on boards and grass, coats in the wind. A wide rush, loudest at 0.2 s.",
+   "zh": "转着甩过来",
+   "count": 2
+  },
+  {
+   "name": "ring-closes",
+   "seconds": 1.15,
+   "often": "often in a fight",
+   "what": "All straighten up and lean far back at the same moment, then run in from every side to press the player between them. Steps from everywhere, nearer and nearer. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "围上来"
+  },
+  {
+   "name": "ring-lets-go",
+   "seconds": 0.8,
+   "often": "often in a fight",
+   "what": "On one side a hand opens; the whole chain is flung out with one person at its end. Short, taut, then released. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "松手甩出一个"
+  },
+  {
+   "name": "ring-breaks",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "Two hands that had grown together come apart: dry, like an old rope that gives way strand by strand, then the whole ring stumbles and stops; feet search, hands feel for the next one. No flesh in it.",
+   "zh": "手断开"
+  },
+  {
+   "name": "house-ends",
+   "seconds": 9.0,
+   "often": "once",
+   "what": "The Household is beaten. Nothing collapses: one after another they let go and sit down, coats, chairs drawn up. Quiet. Then, from 4 s, they knock once more round the table, the six knocks of the files count-1 to count-6 in their order, 0.6 s apart, softer each time. At the seventh place it stops. Nothing more comes, and the rest is silent.",
+   "zh": "一家子 最后一次"
+  }
+ ]
+}

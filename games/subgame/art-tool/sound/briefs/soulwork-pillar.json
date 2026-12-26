@@ -1,0 +1,314 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for the third region, the Pillar: the hollow column that carries the beam of the great scale, as high as a mountain, people living inside its walls. In the middle hangs the needle of the scale, hundreds of metres long. One day it was off by a hair. The man who saw it was told to look again, until he wrote: exactly in the middle. Nobody could move the needle, so they scratched out the nought and carved a new one, and built every new storey to fit it. The needle hangs straight; the building is crooked, more with every storey, and everybody in it believes the opposite. The player climbs from the lamp at the foot, the only spot in the tower that is not crooked, to the top. Weapons, steps, hits, doors and the creatures of the other regions exist already.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "Stone, long plumb lines, chisels, old timber under load. A tall well of a building: here every sound HAS an answer; it comes back slowly out of the hollow middle (the opposite of the region before, which was dry and empty). Upwards it is light, thin, lived in; downwards dark and slow. Decency and order gone wrong: people who have worked for centuries at making a lie true. Never a horror-film trick, never gory, no fantasy sparkle.",
+ "music": [
+  {
+   "name": "ruler1",
+   "seconds": 48,
+   "what": "First half of the great fight: the Straightener, the first man who saw that the needle was off, wrote that it was not, and has bent everything since to make it so. Very tall, very thin, his spine a surveyor's ruler. Upright, decent, measured music, not one step out of place, almost a state ceremony; but the whole piece stands a hair beside the long tone A (110 Hz) that sounds all through the tower, so that something is wrong and one cannot say what. Uneasy, never ugly. Urgent enough for a hard fight.",
+   "zh": "扶正的 一"
+  },
+  {
+   "name": "ruler2",
+   "seconds": 48,
+   "what": "Second half: he has seen the plumb line and stood up straight for the first time. The same piece, now in perfect tune with that tone, clear and terrible: now he is right, and it is the ground under the player that is crooked.",
+   "zh": "扶正的 二"
+  }
+ ],
+ "note": "ruler1 and ruler2 have exactly the same tempo, the same number of bars and the same harmony bar by bar; the game fades from one to the other at any point. In the scene the loops needle and tower go on sounding softly beneath them: ruler2 is tuned to exactly 110 Hz and its octaves and fifths, ruler1 about 1 percent higher. They are siblings of a slow, sparse, heavy fight music of 60 bpm, with a tune of their own. The looping effects run for many minutes: nothing in them may stand out; almost mono, a whole number of periods.",
+ "effects": [
+  {
+   "name": "needle",
+   "seconds": 10.0,
+   "often": "loops for minutes",
+   "what": "The needle of the great scale, hundreds of metres long, hanging perfectly still. One very soft, very steady long tone on exactly 110 Hz with a few of its natural overtones (the listener on a phone must hear it through those between 300 and 900 Hz). It is right; it has always been right. So soft that a newcomer takes it for wind.",
+   "zh": "大针的长音",
+   "loop": true
+  },
+  {
+   "name": "tower",
+   "seconds": 10.0,
+   "often": "loops for minutes",
+   "what": "The building, full of people and full of strain, holding on. The same tone on exactly 110 Hz, of a duller and woodier kind, so that with the needle it melts into a single sound. The game itself plays it a trace faster on every storey, so the two begin to rub against each other, slowly at first. Perfectly steady: no beating, no vibrato, no movement of its own.",
+   "zh": "楼的长音",
+   "loop": true
+  },
+  {
+   "name": "air-shaft",
+   "seconds": 10.0,
+   "often": "loops for minutes",
+   "what": "At the edge of the hollow middle: a bottomless well, air rising from below very slowly, as if it breathed out.",
+   "zh": "柱心的空气",
+   "loop": true
+  },
+  {
+   "name": "air-stairs",
+   "seconds": 10.0,
+   "often": "loops for minutes",
+   "what": "In the galleries and stairs along the wall: near, dry, indoors, timber propping stone, the draught of a window a storey away. Quiet.",
+   "zh": "楼梯和廊子",
+   "loop": true
+  },
+  {
+   "name": "above",
+   "seconds": 3.0,
+   "often": "every minute or so",
+   "what": "From several storeys above, through stone, an ordinary day: 1 washing on a line in the wind and one peg, 2 a window is closed, 3 a full bucket is set down, 4 many feet come to stand still all at the same moment. Small, far, lived in; no voices.",
+   "zh": "上面有人过日子",
+   "count": 4
+  },
+  {
+   "name": "below",
+   "seconds": 4.0,
+   "often": "every few minutes",
+   "what": "From very far below something very large turns over once and lies still. Not a creature; perhaps the scale. More felt than heard, with enough above 300 Hz to be noticed on a phone.",
+   "zh": "下面有东西翻身",
+   "count": 2
+  },
+  {
+   "name": "props-creak",
+   "seconds": 1.6,
+   "often": "now and then in one place",
+   "what": "Dozens of timber props once held against the needle to push it straight. They are broken and still push. They do not know it.",
+   "zh": "断了的木撑",
+   "count": 3
+  },
+  {
+   "name": "plumb-falls",
+   "seconds": 5.0,
+   "often": "once",
+   "what": "At the top the player lets a plumb line go. The cord runs out straight, down through the whole tower, floor after floor passes, each farther away; exactly at 4 s, very small and very precise, the plumb drops into a polished hollow in the stone beside the lamp. The most satisfying sound of the region, because it is true.",
+   "zh": "放下铅坠"
+  },
+  {
+   "name": "lean-near",
+   "seconds": 1.2,
+   "often": "every few seconds near one",
+   "what": "THE LEANER has pushed with his shoulder against the needle for centuries. Now he leans against a wall and still pushes: a worn shoulder and coarse cloth grinding slowly on stone.",
+   "zh": "顶着的 靠着墙",
+   "count": 2
+  },
+  {
+   "name": "lean-sets",
+   "seconds": 1.05,
+   "often": "often in a fight",
+   "what": "He lowers his shoulder, plants one foot far behind and digs his toes into the stone; his whole weight comes behind it. Pressure that grows. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "沉肩蹬地"
+  },
+  {
+   "name": "lean-rush",
+   "seconds": 1.2,
+   "often": "loops for two seconds",
+   "what": "He runs, bent, shoulder first, and cannot stop: heavy quick feet, about five a second, and hard breath with them. It loops while he runs.",
+   "zh": "停不下来",
+   "loop": true
+  },
+  {
+   "name": "lean-wall",
+   "seconds": 1.4,
+   "often": "often in a fight",
+   "what": "Shoulder first into a stone wall, loudest within the first 0.03 s; then all the air goes out of him and he slides down the wall. The player's chance.",
+   "zh": "撞墙软下去"
+  },
+  {
+   "name": "lean-shove",
+   "seconds": 0.9,
+   "often": "often in a fight",
+   "what": "Close by: he draws his shoulder back half turned away and rams it forward. Cloth and a short grunt of breath; loudest exactly at 0.7 s.",
+   "zh": "贴身一顶"
+  },
+  {
+   "name": "lean-turns",
+   "seconds": 0.75,
+   "often": "often in a fight",
+   "what": "Someone is behind him: his head comes round first, stiffly, bit by bit, then his arm swings round after it. Loudest exactly at 0.62 s.",
+   "zh": "转身一胳膊"
+  },
+  {
+   "name": "lean-over",
+   "seconds": 2.2,
+   "often": "rarely",
+   "what": "He runs over the edge into the hollow middle. His steps are suddenly gone, he is still pushing. One waits for the impact. It does not come.",
+   "zh": "冲下去"
+  },
+  {
+   "name": "lean-dies",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "What he leaned on is gone, and he falls straight for the first time.",
+   "zh": "顶着的 倒下"
+  },
+  {
+   "name": "carve-near",
+   "seconds": 2.0,
+   "often": "every few seconds near one",
+   "what": "THE RECARVER hangs by a rope on the wall and carves the nought anew, very carefully: three taps of a small hammer on a chisel, he blows the dust away, sits back. Heard from far below, a landmark.",
+   "zh": "改零的 刻着",
+   "count": 2
+  },
+  {
+   "name": "carve-line",
+   "seconds": 0.85,
+   "often": "often in a fight",
+   "what": "He draws a line: a long chisel is dragged over stone, fast and dead straight, from near the wall to right in front of the player's feet. Where the line is, the blow will fall. It ends sharply.",
+   "zh": "画一道线"
+  },
+  {
+   "name": "carve-lifts",
+   "seconds": 0.55,
+   "often": "often in a fight",
+   "what": "The hammer goes up, breath held, one eye closed. Very little, very tense. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "举锤"
+  },
+  {
+   "name": "carve-strikes",
+   "seconds": 0.9,
+   "often": "often in a fight",
+   "what": "The chisel strikes stone along the whole line at once: one precise, bright, hard blow, chips fly. Loudest within the first 0.02 s. He thinks: now it is right.",
+   "zh": "凿下来",
+   "count": 2
+  },
+  {
+   "name": "carve-rope",
+   "seconds": 1.5,
+   "often": "now and then",
+   "what": "His rope snaps; he and his tools come down on the stone floor at 0.35 s, and the hammer slides away. The player's chance.",
+   "zh": "绳子断了"
+  },
+  {
+   "name": "carve-dies",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "The chisel falls from his hand, point down, stands for a moment and tips over.",
+   "zh": "改零的 倒下"
+  },
+  {
+   "name": "call-near",
+   "seconds": 1.6,
+   "often": "every few seconds near one",
+   "what": "THE CALLER sits on the stairs, neck stretched upwards, his mouth grown into a horn. He is listening to what comes from above: a thin draught in a throat of brass.",
+   "zh": "报数的 坐着",
+   "count": 2
+  },
+  {
+   "name": "call-breath",
+   "seconds": 1.6,
+   "often": "often in a fight",
+   "what": "He draws in a very long, thin breath, higher and higher, shoulders rising. Whoever hears it runs to reach him in time. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "吸一口长气"
+  },
+  {
+   "name": "call-",
+   "seconds": 1.8,
+   "often": "often in a fight",
+   "what": "The call: As before! It is passed on upwards. One long note out of a horn that was a throat, two parts, the second a little lower, without any word one could make out and without any feeling. File 1 is he himself: loud, official, carrying far. Files 2, 3 and 4 are others who take it up: one storey higher, two storeys, very far up; each a different throat, each farther, softer, darker and with more of the hollow middle around it. None of them has ever asked whether it is true.",
+   "zh": "照旧，一层一层传上去",
+   "count": 4
+  },
+  {
+   "name": "call-cut",
+   "seconds": 0.6,
+   "often": "often in a fight",
+   "what": "Struck while he draws breath: the air leaks out and the call never comes. A small, spiteful satisfaction.",
+   "zh": "没喊出来"
+  },
+  {
+   "name": "call-dies",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "All his breath leaves the horn slowly and downwards, and his head sinks for the first time.",
+   "zh": "报数的 倒下"
+  },
+  {
+   "name": "ruler-steps",
+   "seconds": 0.8,
+   "often": "every step of it",
+   "what": "THE STRAIGHTENER walks: very tall, very thin, a spine of iron and wood. Every step has the same weight and the same length, and the foot of the ruler touches the stone with it.",
+   "zh": "扶正的 走路",
+   "count": 2
+  },
+  {
+   "name": "ruler-line",
+   "seconds": 1.0,
+   "often": "often in a fight",
+   "what": "He draws a line right across the round floor: the end of a ruler as long as the room is dragged over stone, slow, dead straight, conscientious. Far bigger than the line of the recarver.",
+   "zh": "拖出一道长线"
+  },
+  {
+   "name": "ruler-hangs",
+   "seconds": 0.6,
+   "often": "often in a fight",
+   "what": "The line is drawn. The ruler stands up at its full height and leans over; everything is still, and one hears it bend. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "尺子立着"
+  },
+  {
+   "name": "ruler-falls",
+   "seconds": 1.4,
+   "often": "often in a fight",
+   "what": "The whole ruler falls flat along the line: everywhere on it at the same instant, iron and wood on stone, clean, exact, without a rattle. Loudest within the first 0.03 s.",
+   "zh": "整把尺砸下来",
+   "count": 2
+  },
+  {
+   "name": "ruler-levels",
+   "seconds": 1.0,
+   "often": "often in a fight",
+   "what": "He raises the ruler level to one side and checks it, even now, for being level. A short stop. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "举平"
+  },
+  {
+   "name": "ruler-sweeps",
+   "seconds": 0.8,
+   "often": "often in a fight",
+   "what": "The long ruler sweeps round at the height of a man's chest: long thin edge through air, loudest at 0.15 s; it stops dead half way.",
+   "zh": "横扫",
+   "count": 2
+  },
+  {
+   "name": "ruler-points",
+   "seconds": 0.75,
+   "often": "often in a fight",
+   "what": "He draws the ruler back through his hands, its point at the player, sliding over dry palms, clicking past its notches faster and faster. It can be turned aside. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "尺尖对着你"
+  },
+  {
+   "name": "ruler-braces",
+   "seconds": 0.9,
+   "often": "often in a fight",
+   "what": "Someone stands close at his feet: his whole stiff body bends the other way first, like a plank, to its limit. The blow comes exactly at the end of the file: the sound rises up to it and is cut off there, because the blow is a file of its own.",
+   "zh": "往反方向挺"
+  },
+  {
+   "name": "ruler-presses",
+   "seconds": 1.0,
+   "often": "often in a fight",
+   "what": "And lets go: the whole length of him comes down with his shoulder on the stone. Loudest within the first 0.03 s.",
+   "zh": "整个人压下来"
+  },
+  {
+   "name": "ruler-counts",
+   "seconds": 1.2,
+   "often": "a few times in the fight",
+   "what": "The player's weight has changed, and he cannot bear a number that changes: he stops in the middle of everything and says numbers over to himself, dry and low, quick little clicks of a tongue, like beads on a counting frame. No word, no real voice.",
+   "zh": "停下来数",
+   "count": 2
+  },
+  {
+   "name": "ruler-straight",
+   "seconds": 3.0,
+   "often": "once in the fight",
+   "what": "He sees the plumb line and stands up straight, really straight, for the first time in centuries: from the bottom upwards, joint by joint, seven of them, closer and closer together; at 2.6 s the last one is in its place and he rings, softly, on the note A. Pain and relief.",
+   "zh": "第一次站直"
+  },
+  {
+   "name": "ruler-dies",
+   "seconds": 6.0,
+   "often": "once",
+   "what": "The Straightener is beaten: he lets go of the ruler and is gone like dust running off a shelf. The ruler remains standing by itself, upright; it hums on the note A (110 Hz and its overtones), exactly in tune with the needle, and slowly falls silent.",
+   "zh": "扶正的 最后"
+  }
+ ]
+}
