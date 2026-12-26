@@ -1,0 +1,64 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "Parts for THE ROOFS of the old houses of a dark, melancholy action adventure seen from behind the hero: the houses round the weighing gate, in the fields below it and on the great pillar. Until now every roof is one big flat board. It shall be an old roof of stone slates that has carried weather for centuries: a slope,\na ridge that has sunk a little, an eave that throws its shadow on the wall, and inside, when one looks up, a beam.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/masonry.jpg is the wall that stands under these roofs, refs/sheet.jpg an accepted set of the same houses. Open the pictures first and compare every render of yours with them side by side.\nIn words: ink a warm black (about #1d1b19), warm greys, never blue. The slates average 85 to 110, A LITTLE DARKER THAN THE WALL BELOW, calm; pale only on worn lower edges, and not on every one. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction: clear planes, not little facets.\nTHE SLATES are split field stone, thick (3 to 6 cm), broad (0.5 to 1.0 m), uneven: no two of the same width, lower edges at uneven heights, one a little slanting; REAL STEPS that throw a real edge, not painted ones. NOT neat tiles, no scales of a fish, no thatch, no shingles of wood. NO CHIMNEYS anywhere, no moss, no writing.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/gate.jpg. Paint nothing, make no new picture, use no image tool. One slate = one quiet piece cut out of the INSIDE of ONE stone: of the stones in the big dark wall painting (top, middle), of the broad dark rock strips at the left and only now and then of a pale stone or of the four squared stones in the middle, each slate from another place and turned differently, so that no painted joint ever runs across a slate;\nlower edges take the pale worn rim of a stone or its dark one; the strip just under a step takes a dark place. Timber from\nthe beams, rope from the grey rope, dark gaps from the black. Never across the border of two paintings, never stretched more than 1.5 times. Embed exactly these bytes of the JPEG in every .glb and prove it with a checksum.\nThe game darkens the eave's under side and the whole roof by itself: no vertex colours. Yet choose dark places of the picture for every under side.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes, and start it as seldom as possible.",
+ "size": "The player, 1.8 m tall with real human proportions, sees the eaves from below at 2 to 6 metres, walks past them, looks at whole roofs from higher ground at 5 to 60 metres, and in some places walks beside or on them. Everything must stay calm when the camera moves: nothing thinner than 3 cm that is not named.",
+ "keep": "- THE NUMBERS OF TRIANGLES ARE HARD LIMITS, near and far: hundreds of these pieces lie in one picture. No bevels, no faces that nobody can see: the under side of slates that lie on others is left out.\n- Origin and directions: written in Blender's axes, X to the right, Z as said for each part; 'x -2..2' means the part reaches exactly from -2 to 2.\n- THEY FIT TOGETHER: sw-roof-slates-a, -b and -gone lie side by side in any order (borders at x -2 and x 2) and course over course (every 1.0 m in Y). At x -2 and x 2 all three have the SAME outline: a straight cut at right angles, the same step heights at the same Y, no slate sticking out over it, no end face. Laid at y + 1.0 the lower edge of the upper piece covers the upper border of the lower one by 8 to 15 cm and lies 3 cm above it: no gap, nothing flickers.\n  sw-roof-eave carries the lowest course on it: its own upper surface ends where the slates begin.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency, no holes one can look through.\n- sheet.png shows besides the single parts, 1600 wide, WHOLE HOUSES put together from the finished files, with the plain dark figure of a man 1.8 m high before them: a house 8 x 6 m with walls 3.2 m high of refs/masonry.jpg, both slopes at 32 degrees, two rows of slates up each slope and a third cut by the ridge, mixed from a, b and one -gone, eave and verge on all sides, the ridge sunk by 12 cm in the middle, one sw-roof-weight; seen from the ground slanting, from above at 25 m,\n  from right below the eave looking up, and once the room inside with sw-roof-beam across. Beside it the same house with a flat board on top, as it is now. It must be obvious at once that this is an old heavy roof, and no repeating stripe may catch the eye.",
+ "models": [
+  {
+   "name": "sw-roof-slates-a",
+   "triangles": 64,
+   "what": "IN THE PLANE OF THE SLOPE: X along the eave, Y UP THE SLOPE, Z out of the roof; the game tilts it to a pitch between 20 and 40 degrees. x -2..2, y 0..1.12, z 0..0.14. Two courses of uneven slates, five in the lower, four in the upper one, each course a real step of 4 to 6 cm, lower edges ragged by up to 7 cm, each slate tilted a little by its own; one is cracked in two and has slipped down by 6 cm. Open below and at the upper border.",
+   "far": "one simple closed form of at most 6 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  },
+  {
+   "name": "sw-roof-slates-b",
+   "triangles": 64,
+   "what": "IN THE PLANE OF THE SLOPE: X along the eave, Y UP THE SLOPE, Z out of the roof; the game tilts it to a pitch between 20 and 40 degrees. Exactly the same frame and the same rules as sw-roof-slates-a, but another arrangement: four in the lower course, five in the upper one, one very broad, one narrow; none slipped, one with a broken corner. Side by side with a nobody may see where one ends.",
+   "far": "one simple closed form of at most 6 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  },
+  {
+   "name": "sw-roof-slates-gone",
+   "triangles": 84,
+   "what": "IN THE PLANE OF THE SLOPE: X along the eave, Y UP THE SLOPE, Z out of the roof; the game tilts it to a pitch between 20 and 40 degrees. The same frame. Three slates are missing in one irregular place 1.5 m wide in the middle: there lie two rough battens along X, one of them broken and bent in, and 9 cm below them old dark boards. ALL CLOSED: one never looks into the house. One loose slate lies slanting over the edge of the hole.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  },
+  {
+   "name": "sw-roof-ridge",
+   "triangles": 56,
+   "what": "The ridge, lying straight along X over the place where two slopes meet: x -2..2, y -0.42..0.42, the crown at z 0.16. Five long heavy cap stones, laid like hats over the edge, each overlapping the next by a hand, bent down on both sides so that they lie on slopes of 32 degrees and still cover without a gap at 24 and at 40; one has turned askew. Borders at x -2 and x 2 fit one another: the game bends the row down by setting every piece at a slight angle, so let the end reach 6 cm into the next one. Open below.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  },
+  {
+   "name": "sw-roof-eave",
+   "triangles": 88,
+   "what": "IN THE PLANE OF THE SLOPE: X along the eave, Y UP THE SLOPE, Z out of the roof; the game tilts it to a pitch between 20 and 40 degrees. The edge that stands out over the wall: the wall's outer face stands at y 0, so x -2..2, y -0.45..0.35, z -0.26..0.06. Below: four thick BEAM HEADS, squared 0.16 x 0.18, not evenly spaced, one shorter, ends cut and weathered, coming out from the wall along Y; on them a rough board along X; on it the lowest course of slates, hanging 8 cm over the board at a ragged line. Its under side is what one sees most, from below: closed, very dark towards the wall. Its slates end at y 0.35 under the next course. Borders at x -2 and x 2 fit themselves; no beam head at the border.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  },
+  {
+   "name": "sw-roof-verge",
+   "triangles": 40,
+   "what": "IN THE PLANE OF THE SLOPE: X along the eave, Y UP THE SLOPE, Z out of the roof; the game tilts it to a pitch between 20 and 40 degrees. The slanting side edge of a roof over a gable wall, for joining up the slope: x -0.12..0.34, y 0..1.06, z -0.2..0.17; the gable wall's outer face stands at x 0, outside is +x. A thick barge timber along Y below, over it the uneven side ends of two courses of slates, which cover the open side border of the slates' pieces. Closed to the outside and below; repeats every 1.0 m. The game mirrors it for the other side.",
+   "far": "one simple closed form of at most 6 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  },
+  {
+   "name": "sw-roof-weight",
+   "triangles": 120,
+   "what": "IN THE PLANE OF THE SLOPE: X along the eave, Y UP THE SLOPE, Z out of the roof; the game tilts it to a pitch between 20 and 40 degrees. What people laid on it so that the wind should not take the roof: x -0.8..0.8, y -0.7..0.7, z 0..0.3: a coarse NET of thick grey rope (3 to 4 cm, four cords crossing four, lying flat on the slates, simple three-sided cords) and in it five flat field stones tied on, of different sizes. It lies in a slack bow, not taut, not square. Stones closed but for the under side.",
+   "far": "one simple closed form of at most 14 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  },
+  {
+   "name": "sw-roof-beam",
+   "triangles": 44,
+   "what": "A tie beam inside a room, seen from below: Z is UP here, x -2.6..2.6, y -0.15..0.15, z -0.32..0: one old squared timber, bent down 4 cm in the middle, edges uneven, two long cracks, at both ends a short slanting brace below it, x 1.9..2.6 and -2.6..-1.9, reaching down to z -0.75, that meets the wall. Ends open: they stand in the walls. Dark, no pale strokes.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open where the near one is open."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/gate.jpg",
+  "soulwork/assets/sheets/masonry.jpg",
+  "art-tool/models/sw-gate-1/sheet.jpg"
+ ]
+}
