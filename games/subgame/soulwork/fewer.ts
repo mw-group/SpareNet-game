@@ -50,6 +50,8 @@ export function broad(parts: readonly Part[], dim: (p: Part) => boolean = () => 
     // Of what lies deep in the mist, small things are left out, and a wall is of one light from foot to top.
     const deep = dim(p0); if (deep && small(p0)) continue;
     const name = p0.kind === 'glb' ? EVENED[p0.name] ?? p0.name : '', p = p0.kind === 'glb' && name !== p0.name || deep && name.startsWith('p-face-') ? { ...p0, name: deep ? 'p-face-1111' : name } as Part : p0;
+    // The lowest and the topmost ring of a dome are a metre high.
+    if (deep && p.kind === 'cylinder' && p.height < 1.5) continue;
     if (p.kind === 'cylinder' && (p.sides ?? 12) > 8 && p.radius < 12) out.push({ ...p, sides: deep ? 6 : 8 });
     else if (p.kind === 'glb' && p.at && EVEN[p.name] !== undefined && !(p.turn?.[0] || p.turn?.[2])) faces.push(p); else out.push(p);
   }
@@ -73,5 +75,6 @@ export function broad(parts: readonly Part[], dim: (p: Part) => boolean = () => 
     }
     faces = next;
   }
-  return [...out, ...faces];
+  // Whatever is left of a wall that is no higher than a kerb or no larger than a gate is a dot or two from there.
+  return [...out, ...faces.filter((p) => { const [w, h] = sizes(p); return !(dim(p) && (h < 0.55 || w * h < 12)); })];
 }
