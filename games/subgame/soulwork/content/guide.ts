@@ -1,0 +1,218 @@
+// What the lamplighter says (docs/GUIDE.md, words by 04 and 09). Every text is [English, Japanese, Chinese]. guide.ts chooses, play.ts shows.
+// Nobody says who she is, and she does not either.
+//
+// `talks`: from the top, the first one that fits and was not had; its id is then put into `deeds.done`. All conditions that are written must hold:
+//   after   a mark in `deeds.done`: a boss, a door, a thing, a talk        at     at this rest point        area   in this area
+//   by      what killed him last: a foe's kind, or 'fall'                  deaths he has died so often      lamps  so many lamps burn
+//   carries he has weight on him   pressed  over the limit   empty  none at all   road  he has laid down more at once than a point costs
+type Words = [en: string, ja: string, zh: string];
+interface Talk { id: string; after?: string; at?: string; area?: string; by?: string; deaths?: number; lamps?: number; carries?: true; pressed?: true; empty?: true; road?: true; lines: Words[] }
+
+/** In passing, the first time he comes near the first lamp, and when it burns. */
+const meet: Words[] = [
+    ['Your feet reach the ground.', 'あなた、足が地につくのね。', '你的脚，踩得到地。'],
+    ['Light the lamp, so that I can see you when you come floating.', '灯をつけて。あなたが浮いてきたら、見えるように。', '把灯点上。你飘起来，我才看得见。'],
+  ];
+const lit: Words[] = [
+    ['The ones ahead have stones tied to their feet.', 'この先の者は、足に石をつないでいる。', '前面那几个，脚上拴着石头。'],
+    ['They are slowest when the stone comes down. Wait for that.', '石が落ちたとき、いちばん遅い。それまで待って。', '石头落地的那一下最慢。等到那时候。'],
+  ];
+/** In passing, when he wakes at her lamp, from so many deaths on. */
+const woke: [deaths: number, line: Words][] = [
+  [1, ['Got you. A little higher and I could not have reached.', 'つかまえた。もう少し高かったら、届かなかった。', '抓住了。再高一点，我就够不着了。']],
+  [3, ['The wind did not take you. That was luck.', '風に連れていかれなかったのね。運がいい。', '没让风带走。算你走运。']],
+  [7, ['I know you by the way you float now.', '浮いて帰ってくる姿、もう覚えた。', '你飘回来的样子，我认得了。']],
+  [15, ['Sit a while. The lamp is in no hurry.', '少し座っていって。灯は、急かさないから。', '在这儿坐一会儿。灯不催人。']],
+  [30, ['I used to count. Now I only catch.', '数えていたの。もうやめた。受けとめるだけ。', '我数过。后来不数了，只管接。']],
+];
+const talks: Talk[] = [
+  // He has thrown down one of the great ones. The weight may be gone from him by now, so she speaks of what she heard as he came.
+  { id: 'guide-swallower', after: 'gate-swallower', lines: [
+    ['The great scale moved. The cord gave me a tug.', '大秤が動いた。紐が、わたしを引いた。', '大秤动了。绳子把我拽了一下。'],
+    ['Of all you came carrying, one part was still warm.', 'あなたが抱えてきたなかに、まだ温かいのが、ひとつあった。', '你带过来的里面，有一份是温的。'],
+    ['The others are all cold. Only that one.', 'ほかは、みんな冷たい。それだけ。', '别的都凉。就那一份。'],
+    ['Your hands smell of lead. Wash them before you eat.', '手が鉛くさい。洗ってから、食べに行きなさい。', '你手上全是铅味。先洗手，再去吃饭。'],
+  ] },
+  { id: 'guide-household', after: 'field-household', lines: [
+    ['At night there used to be the sound of chairs over there.', '前は、夜になると椅子の音がしたの。', '从前夜里，那边总有椅子响。'],
+    ['Not last night. I listened until it was light.', 'ゆうべは、しなかった。明るくなるまで、耳をすませていたのに。', '昨晚没有。我听到天亮。'],
+    ['What you brought from there is several people. They will not come apart.', 'そこから持ってきたのは、ひとりぶんじゃない。何人もいて、離れないの。', '你从那边带来的一份，里面有好几个人。分不开。'],
+    ['Leave them so. They like it crowded.', 'そのままにしてあげて。狭いのが、いいみたい。', '别去分。他们喜欢挤着。'],
+  ] },
+  { id: 'guide-straightener', after: 'pillar-straightener', lines: [
+    ['Nobody draws the line any more.', 'もう、線を引く人はいない。', '没有人再画线了。'],
+    ['You came down those stairs leaning. Did you know?', '階段を、傾いて下りてきたのよ。気がついていた？', '你刚才是斜着走下来的。自己没觉得吧。'],
+    ['The part you brought from up there will not lie flat.', '上から持ってきたぶんが、どうしても平らにならないの。', '上面带下来的那一份，怎么也放不平。'],
+    ['One can stand crooked. You do.', '傾いたままでも、立てるのね。あなたを見ていて、そう思う。', '歪着也能站。我看你就是。'],
+  ] },
+  // How he died last.
+  { id: 'guide-by-fall', by: 'fall', lines: [
+    ['You fell. I heard the wind change its tune.', '落ちたのね。風の音が、変わったもの。', '你是掉下去的。我听见风换了个声音。'],
+    ['I like to look down from the edge too. But I have a cord, and you have none.', '端から下をのぞくのは、わたしも好き。でも、わたしには紐がある。あなたにはない。', '我也爱站在边上往下看。可我有绳子，你没有。'],
+    ['Next time you come to an edge, stop one step before it.', '次に端まで来たら、一歩手前で止まって。', '下次走到边上，早一步停下来。'],
+  ] },
+  { id: 'guide-by-tethered', by: 'tethered', lines: [
+    ['The tethered. They swing the stone, and the stone takes them along.', '石をつないだ者ね。石を振ると、体のほうがついていくの。', '是拴脚的吧。他们抡的是石头，跟着走的是人。'],
+    ['Wait for it to drop. It lies there a good while before they can lift it.', '落ちるのを待って。持ち上げるまで、ずいぶんかかる。', '等石头落地。要好一会儿，他们才提得起来。'],
+    ['Then once, or twice. Not a third time.', 'そのあいだに一度か、二度。三度目は、欲ばり。', '趁那时候砍一下，两下。第三下就贪了。'],
+  ] },
+  { id: 'guide-by-bearer', by: 'leadback', lines: [
+    ['There is lead all over that back. You could strike it until evening.', 'あの背中は、ぜんぶ鉛。夕方まで斬っても、だめ。', '背铅的，后背全是铅。砍到天黑也没有用。'],
+    ['Let him swing at nothing. The lead pulls him over.', '空振りさせて。鉛が、勝手に引き倒すから。', '让他抡个空。铅自己会把他拽倒。'],
+    ['What one carries shows when one falls.', '何を背負っているかは、転んだときにわかる。', '背着什么，摔倒的时候才看得出来。'],
+  ] },
+  { id: 'guide-by-hookhand', by: 'hookarm', lines: [
+    ['Got hooked? The hook flies straight.', '引っかけられた？　鉤は、まっすぐ飛んでくる。', '让钩子钩着了？钩子是直着飞过来的。'],
+    ['One step to the side, and it goes past.', '横に一歩で、通りすぎる。', '往旁边走一步，它就过去了。'],
+    ['Knock it back, if you dare. Then he is the one who gets dragged.', 'こわくなければ、弾き返して。引きずられるのは、向こうになる。', '不怕的话，把钩子挡回去。那就是他被拖过来。'],
+  ] },
+  { id: 'guide-by-catcher', by: 'catcher', lines: [
+    ['The catcher cannot see you. He only listens.', '抱きとめる人は、あなたが見えないの。聞いているだけ。', '接人的看不见你。他只会听。'],
+    ['Whatever comes from above, he takes for the one he waits for.', '上から来るものは、なんでも、待っていた人だと思うの。', '从上面来的，他都当是等的那个人。'],
+    ['Throw him something. He will catch that too.', '何か投げてみて。それも、抱きとめるから。', '扔一样东西过去，他也接。'],
+  ] },
+  { id: 'guide-by-shutin', by: 'shutin', lines: [
+    ['So many wardrobes, and one that is not quite shut.', 'あんなに戸棚があって、ひとつだけ、閉まりきっていない。', '那么多柜子，就一只没有关严。'],
+    ['Do not strike the doors. Wait until they open.', '戸を斬ってもだめ。開くまで待って。', '别砍柜门。等它自己开。'],
+    ['Or push it from behind. It takes long to get up again.', 'それか、後ろから押して。起きるのに、長くかかる。', '要不就从背后推一把。它爬起来要很久。'],
+  ] },
+  { id: 'guide-by-rummager', by: 'rummager', lines: [
+    ['That one never meant to hit you. It throws things behind it, and there you stood.', 'あなたを狙ったんじゃないの。後ろへ放った先に、あなたがいた。', '翻东西的不是要打你。它往后扔，你正好站在后面。'],
+    ['Strike the bundle on its back.', '背中の包みを、狙って。', '打它背上那包。'],
+    ['When that bursts it sits down and sorts everything anew. It has no time for you then.', '包みが破けると、座りこんで、はじめから選り分ける。あなたどころじゃなくなる。', '包一散，它就坐下来从头拣，顾不上你了。'],
+  ] },
+  { id: 'guide-by-leaner', by: 'leaner', lines: [
+    ['The one who pushes cannot stop.', '肩で押してくる人は、自分では止まれないの。', '顶着的，自己停不下来。'],
+    ['Step aside and let him have the wall.', 'よけて、壁に譲ってあげて。', '你让开，让他去顶墙。'],
+    ['Carry much, and he will find you hard to move. So will the stairs.', '重くしていれば、押されにくい。そのかわり、階段がつらい。', '身上沉一点，他就推不动你。可是上楼梯也累。'],
+  ] },
+  { id: 'guide-by-recarver', by: 'recarver', lines: [
+    ['He draws first. Then he strikes.', 'あの人は、先に線を引く。それから打つの。', '他先画线，再下凿子。'],
+    ['Do not look at him. Look at the line.', '人を見ないで。線を見て。', '别看他，看线。'],
+    ['He hangs on a rope as I do. A bit of lead, well thrown, and he is down.', 'わたしと同じで、綱で下がっている。鉛くずをうまく当てれば、落ちる。', '他和我一样，吊在绳子上。扔一块碎铅，打中了他就掉下来。'],
+  ] },
+  // What she sees of the weight on him.
+  { id: 'guide-pressed', pressed: true, lines: [
+    ['You are bending the lamp cord.', '灯の綱が、しなっている。', '灯绳都让你压弯了。'],
+    ['You take one step, and the floor answers twice.', 'あなたが一歩あるくと、床が二度鳴るの。', '你走一步，地上响两声。'],
+    ['Take it in, or set it down. But do not walk out like this.', '身に沈めるか、置くかして。そのまま行かないで。', '沉进身体，或者放下来。别这样走出去。'],
+  ] },
+  { id: 'guide-lay', carries: true, lines: [
+    ['I can hear you walk now. Too heavy, and you will not roll far.', '足音がするようになったね。重いと、遠くへは転がれない。', '你走路有声音了。太沉，就滚不远。'],
+    ['You may set it down. It does not run away.', '地面に置いてもいい。逃げたりしないから。', '放在地上也行。它不会自己跑掉。'],
+    ['One place only. Set down more, and the first is gone.', 'ただ、一か所だけ。次に置けば、前のは消える。', '只记得住一处。再放，先前那处就没了。'],
+  ] },
+  { id: 'guide-road', road: true, lines: [
+    ['You left all that on the road. The road does not complain.', 'あんなに、道に置いてきたのね。道は、重いとは言わない。', '你把那么多放在路上了。路不嫌沉。'],
+    ['Some will come to look at it, and look so hard that they do not hear you pass.', 'のぞきに来る者がいる。見とれて、後ろを通っても気がつかない。', '有几个会过去看。看得出神，你从背后走过，他们都不知道。'],
+    ['Only remember where. One heap looks much like another.', '場所だけは、覚えておいて。置いてしまえば、どれも似ているから。', '就是要记得在哪。放下来以后，看着都差不多。'],
+  ] },
+  // The lamps.
+  { id: 'guide-hall', at: 'gate-lamp2', lines: [
+    ['Receipts everywhere, ankle deep.', '預かり証ばかり。くるぶしまである。', '到处是收条，积到脚踝那么深。'],
+    ['I wanted to pick one up. When I bend down, my feet go up.', '一枚、拾おうとしたの。かがむと、足が上がってしまう。', '我想捡一张。一弯腰，脚就上去了。'],
+    ['So I have only read the ones that lie face up.', 'だから、表を向いているのしか、読んでいない。', '所以只看过正面朝上的那几张。'],
+    ['They all say thank you.', 'どれも、「ありがとうございました」で終わっている。', '每张最后都写着“多谢光临”。'],
+  ] },
+  { id: 'guide-porch', at: 'field-porch', lines: [
+    ['The wind is strong here. Chairs fly. I have tied the cord twice.', 'ここは風が強い。椅子も飛ぶの。紐は二重に結んである。', '这里风大，椅子都会飞。我把绳子打了两个结。'],
+    ['When it gets dark around you, walk on. Something is coming down.', 'まわりが暗くなったら、歩いて。何か落ちてくるから。', '身边忽然暗了，就快走开。有东西要落下来。'],
+    ['Yesterday it was a chair. The seat was still warm.', 'きのうは、椅子だった。座るところが、まだ温かかった。', '昨天落下来一把椅子。坐垫还是温的。'],
+  ] },
+  { id: 'guide-table', at: 'field-table', lines: [
+    ['The table is laid. One chair is drawn back a little.', '支度のできた食卓。椅子がひとつ、少し引いてある。', '桌子摆好了。有一把椅子，往外拉开了一点。'],
+    ['Nobody sits down. The wind goes round it too.', '誰も座らない。風も、よけて通るの。', '没有人坐。风来了，也绕开走。'],
+    ['If you are tired, sit by the lamp. That one is taken, I think.', '疲れたなら、灯のそばに座って。あの席は、たぶん、ふさがっている。', '你要是累了，坐在灯旁边。那一把，大概是有人的。'],
+  ] },
+  { id: 'guide-foot', at: 'pillar-foot', lines: [
+    ['Look down and you feel you weigh something. I look down often.', '下を見ると、重くなった気がする。わたしは、よく下を見る。', '往下看，会觉得自己有分量。我常往下看。'],
+    ['They call "as before" up there, floor after floor.', '上では、「変わりなし」と呼んでいる。一階ずつ、上へ。', '上面有人喊“照旧”。一层一层，喊上去。'],
+    ['I have never heard them call anything else.', 'ほかの言葉は、聞いたことがない。', '我没有听他们喊过别的。'],
+    ['Go up behind them, softly, and they will not call at all.', '後ろから、そっと上がれば、呼ばれもしない。', '轻轻地从背后上去，他们连这一句也不喊。'],
+  ] },
+  // Her feet: they come down with every lamp that burns.
+  { id: 'guide-sand', lamps: 5, lines: [
+    ['I stepped on a grain of sand. It hurt. How good.', '砂を一粒、踏んだ。痛い。うれしい。', '踩到一粒沙子。疼。真好。'],
+    ['I have not taken my foot off it yet.', 'まだ、足をどけていないの。', '我到现在还没舍得挪开。'],
+    ['You step on them all day. You must be used to it.', 'あなたは一日じゅう踏んでいるのね。もう、慣れてしまった？', '你天天踩着，大概早就不觉得了。'],
+  ] },
+  { id: 'guide-slack', lamps: 3, lines: [
+    ['The cord went slack just now. I did not float.', 'さっき、紐がゆるんだ。でも、浮かなかった。', '刚才绳子松了一下。我没飘。'],
+    ['I tried it once more. I still did not float.', 'もう一度、試してみた。やっぱり、浮かなかった。', '我又试了一次。还是没飘。'],
+    ['Do not laugh. Try it yourself, some day.', '笑わないで。あなたも、いつか試してみて。', '别笑。哪天你也试试。'],
+  ] },
+  { id: 'guide-who', lamps: 2, lines: [
+    ['You want to ask who I am.', '誰なのか、聞きたいのね。', '你想问我是谁。'],
+    ['The lamp is lit and you can see me. That will do.', '灯がついていて、わたしが見える。それでいいでしょう。', '灯亮着，你看得见我，就行了。'],
+    ['I have not asked you either.', 'わたしも、あなたに聞いていない。', '我也没有问过你。'],
+  ] },
+  { id: 'guide-often', deaths: 6, lines: [
+    ['You always come back feet first.', 'あなたは、いつも足から帰ってくる。', '你每次飘回来，都是脚先到。'],
+    ['Some come head first. They are dizzy when they stand up.', '頭から来る人もいるの。立つとき、目が回る。', '有的人是头先到。站起来会晕。'],
+    ['You are easy to catch.', 'あなたは、受けとめやすい。', '你算好接的。'],
+  ] },
+  { id: 'guide-light', empty: true, lines: [
+    ['As light as I am today. Keep out of the wind.', '今日は、わたしと同じくらい軽い。風の通り道に立たないで。', '今天和我一样轻。别站在风口。'],
+    ['Thin boards will hold you like this. Go and look, before you pick up more.', 'いまなら、薄い板でも渡れる。拾う前に、見ておいで。', '这样走薄木板，不会塌。趁还没有捡东西，去看看。'],
+    ['But do not get too fond of it. One forgets how to tread.', 'でも、好きになりすぎないで。踏み方を、忘れるから。', '可别太喜欢了。轻惯了，会忘记怎么往下踩。'],
+  ] },
+  // What she hears in the weight he carries, and between them this and that.
+  { id: 'guide-soup', carries: true, lines: [
+    ['Keep still. Something on you is making a sound.', '動かないで。あなたの中で、何か鳴っている。', '别动。你身上有一点在响。'],
+    ['Somebody is worried about the soup on the stove.', '誰かが、鍋の汁を気にしている。', '有人惦记着锅里的汤。'],
+    ['The fire must have gone out long ago. And still.', '火は、とっくに消えたはず。それでも、まだ。', '火大概早就灭了。还在惦记。'],
+  ] },
+  { id: 'guide-hair', lines: [
+    ['My hair keeps going up. I press it down, and up it goes.', '髪が、すぐ上へ行くの。押さえても、また上がる。', '头发老往上跑。按下去，又上来。'],
+    ['I have given it up.', 'もう、あきらめた。', '后来我就不管它了。'],
+    ['Look which way it drifts, and you know where the wind comes from.', 'どちらへ流れるか見れば、風の向きがわかる。便利でしょう。', '你看它往哪边飘，就知道风从哪边来。也算有用。'],
+  ] },
+  { id: 'guide-dog', carries: true, lines: [
+    ['One of those you carry keeps going round your feet.', 'あなたの持っているひとつが、足もとをぐるぐる回っている。', '你身上有一份，老绕着你的脚转。'],
+    ['Somebody could not part with a dog.', '犬と、別れたくなかった人の。', '是有人舍不得一条狗。'],
+    ['Walk a little slower. It likes that.', '少し、ゆっくり歩いて。よろこぶから。', '你走慢一点。它喜欢。'],
+  ] },
+  { id: 'guide-debt', carries: true, lines: [
+    ['There is a debt in there that was never paid. A very small one.', '返していないお金が、ひとつある。ほんの少し。', '里面有一笔没还的钱。很小的一笔。'],
+    ['So small that both forgot how much.', 'あんまり少なくて、ふたりとも、いくらだったか忘れた。', '小到两个人都忘了是多少。'],
+    ['The sum is gone. The weight has stayed.', '額は消えて、重さだけ残ったの。', '数目没有了，重量还在。'],
+  ] },
+  { id: 'guide-sleep', lines: [
+    ['I do not sleep much. When I shut my eyes I cannot tell which way is down.', 'あまり眠らないの。目を閉じると、どちらが下か、わからなくなる。', '我睡得少。一闭眼，就分不清哪边是下面。'],
+    ['You sleep downwards. I have watched it. So steady.', 'あなたは、下へ向かって眠るのね。見ていた。とても、落ち着いている。', '你是往下睡的。我看过。真稳。'],
+    ['Lie down, if you like. I will wake you if the wind turns.', '横になってもいいのよ。風が変わったら、起こすから。', '想躺就躺一会儿。风向变了，我叫你。'],
+  ] },
+  { id: 'guide-knock', carries: true, lines: [
+    ['Hush. Somebody on you is listening for a knock.', 'しっ。あなたの中に、戸を叩く音を待っている人がいる。', '嘘。你身上有人在等敲门。'],
+    ['I knocked on the lamp post just now.', 'いま、灯の柱を叩いてみたの。', '我刚才敲了敲灯柱。'],
+    ['It grew a little lighter. Or I only thought so.', '少し、軽くなった。気のせいかもしれない。', '它轻了一点。也许是我听错了。'],
+  ] },
+  { id: 'guide-unsaid', carries: true, lines: [
+    ['There is one here with something never said, all their life.', '言えなかった一言がある。一生ぶん。', '有个人，有句话一辈子没说出口。'],
+    ['It sits on your left shoulder. That one hangs lower.', '左の肩に乗っている。そちらが、少し下がっているもの。', '就压在你左边肩上。你左肩低一点。'],
+    ['What it was, I cannot hear. It was never said.', '何の言葉かは、聞こえない。言わなかったから。', '是什么话，我听不出来。没有说出口的，听不见。'],
+  ] },
+  { id: 'guide-home', carries: true, lines: [
+    ['One of them is the way home. Every turn of it.', 'ひとつは、帰り道。曲がり角を、ぜんぶ覚えている。', '有一份是回家的路。每个拐弯都记着。'],
+    ['At the third turn there is a branch. One has to duck.', '三つ目の角に、枝が出ている。頭を下げないと。', '第三个拐弯有根树枝，要低头。'],
+    ['You ducked just now, coming here. There is no tree.', 'さっき、頭を下げて来たでしょう。ここに、木はないのに。', '你刚才走过来，低了一下头。这里没有树。'],
+  ] },
+  { id: 'guide-sorry', carries: true, lines: [
+    ['There is a sorry on you. It came too late.', 'あなたの中に、ごめんなさい、がひとつ。間に合わなかったの。', '你身上有一声对不起。说晚了。'],
+    ['Beside it lies one that was waiting to hear it.', 'その隣に、それを待っていたのがいる。', '旁边还有一份，是在等这一声的。'],
+    ['So close together, and neither knows.', 'あんなに近くにいて、どちらも知らない。', '挨得这么近，谁都不知道。'],
+  ] },
+  { id: 'guide-glad', carries: true, lines: [
+    ['No sorrow in this one. Only tired.', 'これには、悲しみは入っていない。疲れただけ。', '这一份里没有伤心，只是累。'],
+    ['The one beside it is gladness.', '隣のは、うれしかったこと。', '挨着它的那一份，是高兴。'],
+    ['That weighs something too. Did nobody tell you?', 'それにも重さがあるの。誰も教えてくれなかった？', '高兴也有重量的。没有人告诉过你吗？'],
+  ] },
+];
+/** When all is said: one of these each time. */
+const idle: Words[] = [
+    ['This lamp needs no oil.', 'この灯に、油はいらないの。', '这灯不用添油。'],
+    ['The wind is dropping.', '風が、やんできた。', '风小了。'],
+    ['Go on. I will mind the lamp.', '行きなさい。灯は見ているから。', '去吧。灯我看着。'],
+  ];
+
+export default { meet, lit, woke, talks, idle };
