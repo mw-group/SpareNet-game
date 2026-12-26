@@ -1,0 +1,23 @@
+{
+  "game": "soulwork",
+  "what": "A WARDROBE, A STILL THING, made from the case of refs/sw-shutin.glb: the same box, moulding, plinth and doors, standing on the floor as in the first frame of its motion 'wait', but BOTH DOORS TIGHTLY SHUT, no gap, nobody in it. It stands in a crowd round the shut-in; the player may find the living one only by its open gap, so everything else must be the same.\nNo concept picture, no new painting, no new modelling: take the mesh 'case' apart, close the doors, throw away the inside, the inner handles and the backs of the doors, keep the four holes and the flowers. The back stays closed.",
+  "size": "One of it, 1.5 to 12 metres away; first as furniture, then from the front, once from behind. Closed: a wardrobe. Open: strike there.\nWHERE IT STANDS. The Dropfields: a wide empty plain under a pale sky, dry brush, much bare paper, wind from the left. Everything the city above became too fond of was pushed over its edge and fell here: chairs, doors, clocks, and then the people who had sat in the chairs. Nobody\ndies of the fall. Nothing here is rubbish: every piece was somebody's favourite, so furniture is well made, much used, and painted with love, never as junk. The ground is PALE, so the figure needs its large dark and middle patches there, and the pale rim for the black heap of furniture behind it.\nEveryone here is a grown-up; there are no children in this game. Sad and strange, never disgusting: where people and things have grown together it is dry and quiet like a tree grown round a fence, no wound, no flesh laid bare.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 300,
+  "keep": "- One mesh 'wardrobe', NO skeleton, no motions, origin in the middle under it, floor at y = 0, front to the same side as sw-shutin.glb, transforms applied, at most 300 triangles.\n- THE TEXTURE IS THE SAME IMAGE as in refs/sw-shutin.glb, byte for byte, with the same image and material name, so that the game needs it only once.\n- Outer size equal to the case in 'wait' within 3 mm; prove it by laying both over each other.",
+  "sheet": ", and below it: five of them in a row with the shut-in in the first frame of wait as the third, from the front at 8 metres",
+  "refs": [
+    "art-tool/models/sw-shutin/out/sw-shutin.glb",
+    "art-tool/models/sw-shutin/bake.py",
+    "art-tool/models/sw-shutin/contact.py",
+    "art-tool/models/sw-shutin/control.py",
+    "art-tool/models/sw-shutin/geometry.py",
+    "art-tool/models/sw-shutin/ink.py",
+    "art-tool/models/sw-shutin/layout.py",
+    "art-tool/models/sw-shutin/make.py",
+    "art-tool/models/sw-shutin/sheet.py",
+    "art-tool/models/sw-shutin/verify.py",
+    "art-tool/models/sw-shutin/view.py"
+  ]
+}

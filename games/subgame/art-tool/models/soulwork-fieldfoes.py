@@ -9,7 +9,7 @@ STAB = "a man who stands 1.1 m in front thrusts a sword into {0} from the front 
 def foe(name, who, src, first, moves, size, weight, triangles=14000, more=[]):
   if src[3:] not in sys.argv[1:]: return
   base(name, who, src, first, moves, size, weight)
-  p = os.path.join(here, name + '.json'); d = json.load(open(p)); at = f'art-tool/build/codex-model/{src}/'
+  p = os.path.join(here, name + '.json'); d = json.load(open(p)); at = f'art-tool/models/{src}/'  # the accepted copy; the folder in build/ may be under repair
   d['refs'] = [at + f'out/{src}.glb'] + sorted(at + os.path.basename(f) for f in glob.glob(os.path.join(games, at, '*.py'))) + more
   d['what'] = d['what'].replace('refs/rig.py, refs/moves.py, refs/publish.py,\nrefs/verify.py', 'refs/*.py'); d['triangles'] = triangles
   json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
@@ -83,4 +83,4 @@ foe('sw-moves-kin', 'the family, the Household in its second shape: ONE person o
   7 fling-lead, 1.90 s, HIT 0.80-1.02, fling-link and fling-hold: for the blow in which one side lets go and the outermost person is whipped across the front: lead is that person, 0.55 to 0.75 drawn back low to its right, then flying forward, body level, held by one hand only, free arm ahead; link, the next one, is stretched as a rope between; hold, the third, stands with both feet braced. Describe in notes.md where the game has to put them at 0, 0.55, 0.80, 0.91, 1.02, 1.5 and 1.9 s (their places in metres before the middle of the ring).
   8 n-open, 2.20 s, loose end: all have fallen on their knees, hand in hand, heads down, breathing. n-killed, 1.60 s, from there: one is thrust through from the front at 0.60 until 1.05; all feel it. n-rise, 1.20 s: up into n-idle.
   9 3-die, 4.0 s: the last three: they let go of each other at last, one hand after the other, astonished; each looks at its own two hands; sits down on the floor beside a chair, and lays the head on its arms as people fall asleep at a table. The knots stay with them.""",
-  'Six to three at once, 1.5 to 8 metres away, mostly from the front, always from outside the ring.', "They are never one alone: a pull that begins in one hand goes through all of them. Heavy at the hands, light at the feet, like a round dance that has got out of control. Loving, stubborn, tired.", 1500, ['art-tool/build/codex-model/sw-kin/out/sw-table.glb'])
+  'Six to three at once, 1.5 to 8 metres away, mostly from the front, always from outside the ring.', "They are never one alone: a pull that begins in one hand goes through all of them. Heavy at the hands, light at the feet, like a round dance that has got out of control. Loving, stubborn, tired.", 1500, ['art-tool/models/sw-kin/out/sw-table.glb'])

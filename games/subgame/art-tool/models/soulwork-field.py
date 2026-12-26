@@ -115,3 +115,13 @@ along the eight ribs and two neat darns, the tip pale metal, worn short from wal
 'shards': the few pointed remains in the frame, shown instead of 'glass' once it has broken."""},
   {'name': 'sw-pillow', 'triangles': 160, 'what': """A feather pillow, to be thrown. 0.55 x 0.38 x 0.16 m, ORIGIN IN ITS MIDDLE, lying flat. Soft, pressed in the middle by a head, pale, washed thin, the embroidered flowers only to be guessed as raised strokes in one corner, one little feather coming out of a seam."""}]
 json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
+
+# A wardrobe that is nothing but a wardrobe, for the crowd in which the shut-in hides. It shares the texture of sw-shutin.glb.
+shut = 'art-tool/models/sw-shutin/'
+json.dump({**json.load(open(os.path.join(here, 'sw-shutin.json'))), 'triangles': 300, 'what': """A WARDROBE, A STILL THING, made from the case of refs/sw-shutin.glb: the same box, moulding, plinth and doors, standing on the floor as in the first frame of its motion 'wait', but BOTH DOORS TIGHTLY SHUT, no gap, nobody in it. It stands in a crowd round the shut-in; the player may find the living one only by its open gap, so everything else must be the same.
+No concept picture, no new painting, no new modelling: take the mesh 'case' apart, close the doors, throw away the inside, the inner handles and the backs of the doors, keep the four holes and the flowers. The back stays closed.""",
+  'keep': """- One mesh 'wardrobe', NO skeleton, no motions, origin in the middle under it, floor at y = 0, front to the same side as sw-shutin.glb, transforms applied, at most 300 triangles.
+- THE TEXTURE IS THE SAME IMAGE as in refs/sw-shutin.glb, byte for byte, with the same image and material name, so that the game needs it only once.
+- Outer size equal to the case in 'wait' within 3 mm; prove it by laying both over each other.""",
+  'sheet': ', and below it: five of them in a row with the shut-in in the first frame of wait as the third, from the front at 8 metres', 'refs': [shut + 'out/sw-shutin.glb'] + (sorted(shut + f for f in os.listdir(os.path.join(here, 'sw-shutin')) if f.endswith('.py')) if os.path.isdir(os.path.join(here, 'sw-shutin')) else [])},
+  open(os.path.join(here, 'sw-wardrobe.json'), 'w'), ensure_ascii=False, indent=2)
