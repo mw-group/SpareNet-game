@@ -98,6 +98,8 @@ export interface Move extends Edge {
   throws?: { speed: number; far: number };
   /** Whom it strikes past his guard loses so much of the weight he carries, all of it with 99999 (content cannot hold Infinity): at every so-many-th blow that lands, at most so many times. It is his again once the other one is dead, has forgotten him, or he rests. */
   takes?: { weight: number; every?: number; most?: number };
+  /** The weapon stays in the ground before him at `hit`: so far ahead, `r` half as thick (Build.stands). */
+  plants?: { ahead: number; r: number };
   /** Cuts off the lead that has set on his legs, through a guard as well. */
   trims?: boolean;
 }
@@ -106,6 +108,9 @@ export interface Pool { id: number; x: number; y: number; z: number; face: numbe
 
 /** A block of lead that comes down and stays. `left` of `secs` until it is there; `down`: it lies there and is in the way. `by`: whose it is. */
 export interface Lump { id: number; x: number; y: number; z: number; r: number; secs: number; left: number; down: boolean; damage: number; push: number; by: Body }
+
+/** A post he has left standing: nobody walks through it and no blow goes round it. After `left` seconds, or so many blows, it lies there until he takes it up. */
+export interface Post { x: number; y: number; z: number; r: number; left: number; blows: number; down: boolean }
 
 export interface Shield {
   /** Share of the damage it keeps away, share of the stamina loss it keeps away. */
@@ -117,6 +122,8 @@ export interface Shield {
   print?: { keeps: number; steady: number };
   /** Held up it also keeps off small things that come down from above. */
   over?: boolean;
+  /** Held up he lies flat under it: it keeps off what comes from any side and from above, but he cannot move, and it takes a moment to get down and up again. */
+  lies?: true;
   /** Held up while falling it carries whoever is light. */
   floats?: boolean;
   /** The first blow it stops breaks it: the splinters do this to the one who struck, and until the next rest it is only `then`. */
@@ -159,6 +166,12 @@ export interface Build {
   thrown?: { price: number; most: number; slow: number; boss: number };
   /** What his weapon pours out: how wide, for how many seconds. */
   pool?: { wide: number; stays: number };
+  /** Every blow of his that lands takes so much of what the foe would have left, never more than that. */
+  skims?: number;
+  /** Seconds and blows a weapon that he plants stays upright. `bare`: he has nothing in the left hand either, so without it he cannot guard. */
+  stands?: { stays: number; blows: number; bare?: boolean };
+  /** No blow drives him over an edge; pressed down he still rolls, though not far. */
+  pegged?: boolean; strapped?: boolean;
   /** Cold lead does not take to him. */
   oiled?: boolean;
   /** What a blow of a weapon with a beat still does when asked for too early, against 1. */
@@ -168,6 +181,8 @@ export interface Build {
 /** What the fight needs to know of a kind of foe. foes/types.ts adds what the head needs. */
 export interface Sort {
   hp: number; radius: number; tall?: number; poise: number;
+  /** What it leaves when it is struck down. */
+  weight?: number;
   /** 0 every blow interrupts it, 1 only real ones, 2 only crushing ones, 3 none. */
   firm: number;
   /** Against 1: how easily it is driven back. 0 stands like a house. */
@@ -263,7 +278,7 @@ export interface Mind {
   /** The hero: cold lead that lies about, and seconds until what has set on his legs cracks. */
   pools: Pool[]; coat: number;
   /** The hero: blocks of lead that lie about. */
-  lumps: Lump[];
+  lumps: Lump[]; post: Post | null;
   /** The ladle is empty; which blow his shield has the print of; what he has thrown and not fetched yet, and where it lies. A foe: how many are in it. */
   poured: boolean; print: string;
   /** A foe: what counts instead of its sort's shell; how many blows that take have landed, how often they took. */

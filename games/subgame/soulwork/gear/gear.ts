@@ -162,7 +162,7 @@ export function build(d: Deeds, hot = false): Worn {
     ghost: load === 'light' && traits.has('empty-pan') && d.weight === 0 ? T.traits['empty-pan'] : 0,
     firm: traits.has('rooted') ? T.traits.rooted : 0,
     falls: traits.has('soft-fall') ? T.traits['soft-fall'] : 1, pads: traits.has('padded') ? T.traits.padded : 1,
-    sting: traits.has('thimble') ? T.traits.thimble : 1, hands: traits.has('quick-hands') ? T.traits['quick-hands'] : 1, yields: traits.has('quick-hands'), ...(w?.early ? { early: w.early } : {}), ...(w?.thrown ? { thrown: w.thrown } : {}), ...(w?.pool ? { pool: w.pool } : {}),
+    sting: traits.has('thimble') ? T.traits.thimble : 1, hands: traits.has('quick-hands') ? T.traits['quick-hands'] : 1, yields: traits.has('quick-hands'), ...(w?.early ? { early: w.early } : {}), ...(w?.thrown ? { thrown: w.thrown } : {}), ...(w?.pool ? { pool: w.pool } : {}), ...(w?.takes ? { skims: w.takes } : {}), ...(w?.stands ? { stands: { ...w.stands, bare: !worn.left } } : {}),
     ...(traits.has('oiled') ? { oiled: true } : {}), ...(traits.has('clothes-peg') ? { pegged: true } : {}), ...(traits.has('carry-strap') ? { strapped: true } : {}),
   };
 }

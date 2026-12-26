@@ -149,6 +149,12 @@ export interface Body {
   mired?: 0 | 1 | 2;
   /** Under the ground: no blow finds it and it is in nobody's way. The weight it has taken off the hero and carries. */
   hidden?: boolean; holds?: number;
+  /** What he has already taken of the weight it would leave. */
+  eased?: number;
+  /** Written by the fight, read by the walk: a blow does not send him over an edge just now. */
+  clings?: boolean;
+  /** He lies flat under his shield. */
+  lying?: boolean;
   /** So many times as large as it is written: its blows reach so much further and do so much more. Without it 1. */
   grown?: number;
   /** Balance left before it staggers. */
@@ -260,6 +266,10 @@ export type News =
   /** It has taken so much weight off him; he has it back. */
   | { t: 'robbed'; who: Body; count: number; at: Spot }
   | { t: 'repaid'; who: Body; count: number }
+  /** He has taken so much of what it would have left. */
+  | { t: 'skimmed'; who: Body; count: number; at: Spot }
+  /** His post stands in the ground; it was struck; it lies there; he has it in his hands again. */
+  | { t: 'planted' | 'post-hit' | 'toppled' | 'pulled'; at: Spot }
   /** The ladle is full again. */
   | { t: 'filled'; who: Body }
   /** A weapon was thrown; it holds in somebody, who has so many in him now; it sprang off or fell down; he has fetched so many. */
@@ -293,6 +303,8 @@ export interface Field {
   loud?: number;
   /** Where the weight lies that the hero dropped or laid down; null while somebody carries it. */
   heap?: Spot | null;
+  /** At what `now` he last rose from a rest or woke. Without it: not since the game was opened. */
+  rested?: number;
   /** What is about to come down from above: where, how wide, and at what `now`. Known about three seconds before. */
   falls?: readonly { x: number; z: number; r: number; at: number }[];
   /** Strips of cold lead that lie about. */

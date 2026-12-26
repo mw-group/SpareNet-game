@@ -61,10 +61,10 @@ export class Walk {
       // Never further at once than a wall is thick.
       const n = Math.ceil(Math.hypot(dx, dz) / 0.15);
       for (let i = 0; i < n; i++) {
-        const to = g.move(b.x, b.z, b.y, dx / n, dz / n, b.r, hero || b.loose ? undefined : EDGE);
+        const to = g.move(b.x, b.z, b.y, dx / n, dz / n, b.r, (hero && !b.clings) || b.loose ? undefined : EDGE);
         const y = g.floorAt(to.x, to.z, b.y);
         if (y === null || y < b.y - EDGE) {
-          if (!hero && !b.loose) return;
+          if ((!hero || b.clings) && !b.loose) return;
           this.brink = { x: b.x, y: b.y, z: b.z }; b.x = to.x; b.z = to.z; b.from = b.y; b.vy = 0; this.go(b, 'fall');
           // Over the edge with a little less speed, so that one falls beside it and not far out.
           // Nothing slows him down out there: whoever is thrown over goes about as fast as one can run, a light one a little faster.
