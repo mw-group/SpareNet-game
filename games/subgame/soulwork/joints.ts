@@ -60,7 +60,7 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
   /** The pillar has its triangles used up by what hangs in it. */
   const few = a.id === 'pillar';
   // In the white city and in the chain the low walls stand on bare floors too: they get the same dark ground on both sides.
-  const kerbs: Side[] = a.id !== 'high' && a.id !== 'chain' ? [] : a.walls.filter((w) => w.look === 'low' && !w.door).flatMap((w) => {
+  const kerbs: Side[] = !['high', 'chain', 'beam'].includes(a.id) ? [] : a.walls.filter((w) => w.look === 'low' && !w.door).flatMap((w) => {
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz), h = Math.max(LOW, w.t) / 2; if (l < 1) return [];
     return [1, -1].map((k): Side => { const n: [number, number] = [-dz / l * k, dx / l * k], at = (p: [number, number]): [number, number] => [p[0] + n[0] * h, p[1] + n[1] * h]; return { w, main: true, ends: [at(w.a), at(w.b)], n, yaw: Math.atan2(n[0], n[1]) * DEG, y0: w.y0, y1: w.y1, pic: '', wild: false }; });
   });
@@ -85,6 +85,26 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
       const u = c + q + 0.5 * dice(c, ax, az), x = ax + ux * u, z = az + uz * u, f = floorAt(x + nx * 0.3, z + nz * 0.3, s.y0 - 0.6, s.y1); if (u < 0.6 || u > long - 0.6 || !f || f.y < s.y0 - 0.4 || WOOD.has(f.look)) continue;
       if (fall('fall-c', x, f, z, s.yaw, 0.95 + 0.4 * dice(x, z, 7), [x + nx * 0.42, z + nz * 0.42])) break;
     } }
+  }
+
+  // ───── The foot of a bank on open ground ─────
+  // There no slab lies level: the shade is laid on the slope it has just there, along the ground and towards the bank.
+  if (a.id === 'mud') for (const w of a.walls) { yield;
+    if (w.look !== 'earth' || w.door) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), ux = dx / long, uz = dz / long, n = Math.max(1, Math.round(long / 3.6)), part = long / n;
+    const top = (x: number, z: number): { y: number; look: string } | null => { let best: { y: number; look: string } | null = null; for (const { f, x0, x1, z0, z1 } of grounds) if (!f.when && (f.look === 'grass' || f.look === 'mud') && x > x0 && x < x1 && z > z0 && z < z1 && t.over(f, x, z)) { const y = t.ground(f, x, z); if (y > w.y0 && y < w.y1 && (!best || y > best.y)) best = { y, look: f.look }; } return best; };
+    for (const k of [1, -1]) {
+      const nx = -uz * k, nz = ux * k, h = w.t / 2 - 0.05;
+      /** One piece, `part` long round `u`; false where no plane fits the ground well enough. */
+      const lay = (u: number, part: number, wide: number): boolean => {
+        const at = (q: number, v: number): [number, number] => [w.a[0] + ux * (u + q) + nx * (h + v), w.a[1] + uz * (u + q) + nz * (h + v)], c = top(...at(0, 0.1)); if (!c) return false;
+        const spots = [-0.5, -0.25, 0, 0.25, 0.5].flatMap((q) => [0.1, wide / 2, wide].map((v) => { const p = at(q * part, v), y = top(...p)?.y ?? NaN; return { q: q * part, v, y: inWall(p[0], y + 0.4, p[1]) ? NaN : y }; }));
+        // The plane that fits best, lifted until the ground nowhere comes through.
+        const mean = (f: (p: { q: number; v: number; y: number }) => number): number => spots.reduce((m, p) => m + f(p), 0) / spots.length, v0 = mean((p) => p.v), y0 = mean((p) => p.y), gu = mean((p) => p.q * (p.y - y0)) / mean((p) => p.q ** 2), gv = mean((p) => (p.v - v0) * (p.y - y0)) / mean((p) => (p.v - v0) ** 2), up = Math.max(...spots.map((p) => p.y - y0 - gu * p.q - gv * (p.v - v0)));
+        if (!(up < 0.09)) return false; const [x, z] = at(0, 0), gx = gu * (nz * ux - nx * uz);
+        out.push({ x, z, pic: t.groundOf(a.id, c.look), look: c.look, side: 'near', part: { kind: 'glb', name: 'p-shade-' + (dice(x, z) < 0.5 ? 'd' : 'e'), at: [x, y0 - gv * v0 + up + 0.015, z], turn: [-Math.asin(gv / Math.hypot(1, gx, gv)) * DEG, Math.atan2(nx, nz) * DEG, Math.atan(gx) * DEG], scale: [part + 0.004, 1, wide] } }); return true;
+      };
+      for (let i = 0; i < n; i++) if (!lay((i + 0.5) * part, part, 1.5)) for (let q = 0; q < 3; q++) lay((i + (q + 0.5) / 3) * part, part / 3, 0.9);
+    }
   }
 
   const square = sides.filter((s) => s.pic === 'masonry' && Math.abs(s.n[0] * s.n[1]) < 1e-3);
