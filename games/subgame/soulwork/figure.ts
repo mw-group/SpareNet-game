@@ -25,7 +25,7 @@ const EVEN: Record<string, readonly (readonly [number, number])[]> = {
 };
 const evened = (clip: string, t: number): number => { const q = EVEN[clip]; if (!q) return t; const i = q.findIndex((e) => t < e[0]); if (i < 1) return t; const [a, c] = q[i - 1], [b, d] = q[i]; return c + (t - a) / (b - a) * (d - c); };
 /** Metres a second at which the feet of a clip do not slide. */
-const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2 };
+const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2, jogL: 4.7, jogR: 4.7, 'jog-back': 4.7 };
 /** How long the clips are that are seen through once while nothing else is done; `land` is left a little early. */
 const ONCE: Record<string, number> = { land: 0.65, take: 0.9, push: 1.8, wake: 2.6, notice: 0.9, shed: 1.1, 'form-low': 0.9, 'form-tall': 0.9, 'form-long': 0.9 };
 /** Seconds it takes to sit down, seconds and metres of one round of climbing. */
@@ -34,7 +34,7 @@ const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
 const ELSE: Record<string, string> = {
   light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', take: 'ready', push: 'ready', wake: 'ready', dragged: 'caught', 'sit-down': 'rest', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
   'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', glide: 'guard', land: 'ready', rest: 'ready', climb: 'fall',
-  idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', guard: 'ready', 'guard-walk': 'walk',
+  idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', jogL: 'strafeL', jogR: 'strafeR', 'jog-back': 'back', guard: 'ready', 'guard-walk': 'walk',
 };
 /** Hands that hold something the file has itself: the item and the name of its mesh. */
 const OWN: Record<string, string> = { sword: 'sword' };
@@ -49,7 +49,7 @@ export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-cloc
 /** Whose clips a weapon has where it has none of its own: those of its kind (docs/ARMS.md). A sword's are without a name before them. */
 const KIN: Record<string, string> = { rule: 'great', 'minute-hand': 'great', hook: 'axe', pendulum: 'maul', plumb: 'maul', 'smoothing-iron': 'maul', 'hand-scale': 'maul', 'push-board': 'maul', 'rope-spool': 'maul', 'coat-stand': 'pole', 'prop-post': 'pole', ladle: 'pole' };
 /** What is small and hangs in one hand is carried like the sword, however it strikes. */
-const SMALL = Object.fromEntries(['idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'guard', 'guard-walk', 'toss'].map((n) => [n, n]));
+const SMALL = Object.fromEntries(['idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'jogL', 'jogR', 'jog-back', 'guard', 'guard-walk', 'toss'].map((n) => [n, n]));
 /** Blows that go another way than those of their kind, and the clip that goes theirs. */
 const LENT: Record<string, Record<string, string>> = {
   plumb: SMALL,
@@ -69,9 +69,11 @@ const CHEST: Record<string, string> = { miscast: 'core', turntaker: 'a-chest' };
 /** A foe's file has one walk, straight on. Going aside it turns its body so many degrees at most into the way it goes, a broad one less, and backwards the clip runs backwards. */
 const ASIDE = 50, BROAD = 20;
 /** Where in a round of steps the left foot is furthest ahead, as a share of the clip: from walking to running the feet go on from where they are. */
-const AHEAD: Record<string, number> = { walk: 0.02, 'guard-walk': 0.99, jog: 0.9, run: 0.86, back: 0.52 };
+const AHEAD: Record<string, number> = { walk: 0.02, 'guard-walk': 0.99, jog: 0.9, run: 0.86, back: 0.52, jogL: 0.9, jogR: 0.9, 'jog-back': 0.9 };
 /** Steps to the side and back are made for walking; he goes so at twice their pace as well, and quicker steps look better than sliding ones. */
-const QUICK = ['strafeL', 'strafeR', 'back'];
+const QUICK = ['strafeL', 'strafeR', 'back', 'jogL', 'jogR', 'jog-back'];
+/** Faster than this he jogs to the side and back. */
+const JOGS = 3.4;
 /** Turning on the spot faster than this (degrees a second) it takes steps, and for so long after. */
 const PIVOT = 40, STEPS = 0.3;
 /** The hero has steps to the side and back; between them he turns so far, and less behind his shield. */
@@ -237,11 +239,13 @@ export class Figure {
     if (b.stance === 'hurt') return { name: ELSE[b.move] ? b.move : 'hurt', at: b.t };
     if (v < 0.3) return { name: b.guard ? 'guard' : this.calm > 5 && b.sort === 'hero' ? 'idle' : 'ready', speed: 1 };
     const a = way(b.face, Math.atan2(b.vx, b.vz) * DEG), side = Math.abs(a);
-    const name = side > 130 ? 'back' : side > 50 ? (a > 0 ? 'strafeR' : 'strafeL') : b.guard ? 'guard-walk' : v < 2.8 ? 'walk' : v < 5.6 ? 'jog' : 'run';
+    const jogs = !b.guard && v > JOGS && this.man.clips.includes('jogL'), name = side > 130 ? (jogs ? 'jog-back' : 'back') : side > 50 ? (jogs ? 'jog' : 'strafe') + (a > 0 ? 'R' : 'L') : b.guard ? 'guard-walk' : v < 2.8 ? 'walk' : v < 5.6 ? 'jog' : 'run';
     return { name, speed: v / this.size / (PACE[this.clip(name)] ?? PACE[name] ?? 4.4) };
   }
   /** How far the body is turned off its face into the way it goes, and whether it goes backwards. */
   private aside = 0; private backs = false;
+  /** It steps to its right (1) or left (-1) with a clip made for that, `<walk>-right` and `-left`; 0 without one. */
+  private flank = 0;
   /** Its feet go with the way it goes, as far as one clip lets them. Gives how much of its speed is along its feet, below 0 for backwards. */
   private gait(b: Body, v: number, dt: number): number {
     const q = this.shape.foe; if (q?.rises) return 1; let to = 0, along = 1;
@@ -250,9 +254,10 @@ export class Figure {
       this.aside += (to - this.aside) * (1 - Math.exp(-(b.stance === 'idle' ? 10 : 20) * dt)); return 1;
     }
     if (v > 0.3 && b.stance === 'idle') {
-      const a = way(b.face, Math.atan2(b.vx, b.vz) * DEG); this.backs = Math.abs(a) > (this.backs ? 75 : 105); const off = this.backs ? way(180, a) : a;
+      const a = way(b.face, Math.atan2(b.vx, b.vz) * DEG), side = Math.abs(a), w = this.treads(b, ''); this.flank = w && q.pace[w + '-left'] && this.man.clips.includes(w + '-left') && side > (this.flank ? 45 : 60) && side < (this.flank ? 140 : 125) ? Math.sign(a) : 0;
+      this.backs = !this.flank && side > (this.backs ? 75 : 105); const off = this.flank ? way(90 * this.flank, a) : this.backs ? way(180, a) : a;
       const most = b.r > 0.7 ? BROAD : ASIDE; to = Math.max(-most, Math.min(most, off)); along = Math.max(0.4, Math.cos((off - to) / DEG)) * (this.backs ? -1 : 1);
-    } else this.backs = false;
+    } else { this.backs = false; this.flank = 0; }
     // Before a blow it is straight again long before the edge comes.
     this.aside += (to - this.aside) * (1 - Math.exp(-(b.stance === 'idle' ? 4 : 16) * dt)); return along;
   }
@@ -272,7 +277,8 @@ export class Figure {
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
     if (v <= 0.3 && !m.awake && m.pose && this.man.clips.includes(m.pose)) { const long = q.turns?.[m.pose]; return long && m.now !== undefined ? { name: m.pose, at: (m.now + (b.id % 2) * long / 2) % long } : { name: m.pose, speed: 1 }; }
     if (v <= 0.3) return { name: s?.idle ?? q.stands ?? (m.awake ? own('idle') : [m.pose, q.ear, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
-    const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) * (walk.endsWith('fly') ? 1 : along) };
+    const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'), aside = walk + (this.flank > 0 ? '-right' : '-left'); if (this.flank && q.pace[aside]) return { name: aside, speed: v / q.pace[aside] * along };
+    return { name: walk, speed: v / (q.pace[walk] ?? 1.6) * (walk.endsWith('fly') ? 1 : along) };
   }
   /** How fast it turns on the spot, how long it still takes steps for it, and whether the last clip ran by itself. */
   private swayed = 0; private calms = 0; private turns = 0; private pivot = 0; private ran = false; private longs = new Map<string, number>();
