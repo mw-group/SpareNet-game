@@ -75,8 +75,8 @@ interface Mind {
   apart: boolean; tidied: number;
   /** Seconds since it fell; blows since the page was dry. */
   lain: number; wrote: number;
-  /** The one who is he himself: how heavy it goes, since when he goes otherwise; what he has done how often, and from when on it does so too; the blow it saw him begin; how often it has lifted its hands; it has gone back; how often running it has been struck out of what it did, when last, and whether it is just now. */
-  self: { load: number; other: number; used: Record<Kin, number>; from: Record<Kin, number>; saw: string; asked: number; over: boolean; sore: number; soreAt: number; hurt: boolean } | null;
+  /** The one who is he himself: how heavy it goes, since when he goes otherwise; what he has done how often, and from when on it does so too; the blow it saw him begin; how often it has lifted its hands; it has gone back; how often running it has been struck out of what it did, when last, and whether it is just now; whether it goes back before the blow he is swinging (1) or not (2). */
+  self: { load: number; other: number; used: Record<Kin, number>; from: Record<Kin, number>; saw: string; asked: number; over: boolean; sore: number; soreAt: number; hurt: boolean; shy: number } | null;
   /** Where it saw him last, before the rust; what is left of its bag. */
   seen: { x: number; z: number } | null; bag: number;
   /** So much heavier than it came, what it held a step ago, heaps it has fetched, floors that are gone; the one blow it turned aside; this move has let go of its lump. */
@@ -477,7 +477,7 @@ export class Pack {
   /** What he weighs, and what he does: it looks on. */
   private mirrors(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, him: HeroBody, o: Order, field?: Field): void {
     const none = (n: number): Record<Kin, number> => ({ far: n, near: n, light: n, heavy: n, parry: n });
-    const w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false }, load = laden(him);
+    const w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false, shy: 0 }, load = laden(him);
     if (load === w.load) w.other = 0; else if ((w.other += dt) > 2) { w.load = load; w.other = 0; }
     const parried = f.landed === 'parried', now = him.busy === 'swing' ? him.move : parried ? 'parried' : '';
     if (now && now !== w.saw && m.awake) {
@@ -496,7 +496,7 @@ export class Pack {
   private borrow(o: Order, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, id: string, seconds: number, field?: Field): void {
     const g = q.grades[(m.self as NonNullable<Mind['self']>).load], his = field?.blows?.[id], b = his && his.reach > 0 ? his : null, strong = id === 'heavy', quick = field?.blows?.light1?.hit ?? 0.28;
     // What he swings slowly hurts more when it comes back.
-    const damage = Math.round((strong ? q.harm.heavy : q.harm.light) * g.damage * Math.min(1.4, Math.max(1, (quick / 0.3) ** 0.5)));
+    const damage = Math.round((strong ? q.harm.heavy : q.harm.light) * g.damage * Math.min(1.7, Math.max(1, (quick / 0.3) ** 0.85)));
     if (b) s.moves[id] = { id, hit: b.hit, miss: b.miss, free: b.free, next: b.next, reach: b.reach, shape: b.shape, path: b.path, arc: b.arc, wide: b.wide, inner: b.inner, at: b.at, band: b.band, step: b.step, steps: b.steps, from: b.from, to: b.to, more: b.more, then: b.then, armour: id === q.kinds.parry[0] ? b.armour : [b.hit * 0.5, b.miss, 2], stop: b.stop, shove: b.shove,
       damage, push: damage, guard: Math.round(damage * 0.6), force: strong ? 3 : 2, parry: !strong, turn: 300, lock: Math.max(0.05, b.hit - 0.12), soft: b.miss, taken: g.taken * 1.1 };
     this.begin(o, f, m, s, id, id === q.kinds.parry[0] ? 1 : Math.min(g.pace, s.moves[id].hit / seconds));
@@ -521,6 +521,12 @@ export class Pack {
     if (w.sore >= 2) { if (this.now - w.soreAt < 1.5 && gap < 2.8) { o.face = bearing(f, him); o.turn = 720; this.begin(o, f, m, s, q.kinds.parry[0], 1); m.wait = 0; return true; } w.sore = 0; }
     if (w.asked < q.asks.length && share <= q.asks[w.asked][0]) { while (w.asked < q.asks.length && share <= q.asks[w.asked][0]) w.asked++; this.begin(o, f, m, s, q.ask, 1); m.wait = 1; return true; }
     o.face = bearing(f, him); o.turn = s.turn; m.wait -= dt * (him.busy === 'drink' ? 3 : 1); for (const [k, v] of m.cool) m.cool.set(k, v - dt);
+    // A slow blow is seen coming, by it as by him: more often than not it goes back out of reach, and is there again before he has the thing up.
+    const his = him.busy === 'swing' ? field?.blows?.[him.move] : undefined; if (!his) w.shy = 0; else if (!w.shy) w.shy = his.hit >= 0.36 && gap < his.reach + 0.4 && this.rnd() < 0.6 ? 1 : 2;
+    if (his && w.shy === 1) {
+      if (him.t < his.miss) { walk(o, o.face + 180, Math.max(3.4, g.speed)); return true; }
+      w.shy = 2; if (gap < 3.4) { this.borrow(o, f, m, s, q, gap > 1.6 ? q.kinds.far[0] : 'light1', 0.5, field); return true; }
+    }
     if (m.wait <= 0 && him.stance !== 'down' && Math.abs(him.y - f.y) < 1.5 && Math.abs(angle(o.face - f.face)) < 30) {
       const all = Object.values(w.used).reduce((a, b) => a + b, 0) || 1, may = (k: Kin): number => (this.now >= w.from[k] ? 1 : 0) * (1 + 3 * w.used[k] / all), long = (id: string): number => { const b = field?.blows?.[id]?.reach ? field.blows[id] : s.moves[id]; return b.reach + Math.max(0, b.step ?? 0) * 0.8 - 0.3; };
       const list: [string, number, number][] = [
