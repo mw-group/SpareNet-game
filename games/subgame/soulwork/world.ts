@@ -332,7 +332,7 @@ export class World implements Field {
       for (const q of a.doors) if (!this.did(q.id)) see('door', q.id, q.at, q.wide / 2 + 1.3);
       if (calm) for (const p of a.people) if (this.there(p) && !this.folk?.silent(p.who, d)) see('talk', p.id, p.at, 2.2, p.who);
       for (const q of a.signs ?? []) see('read', q.id, q.at, 1.8);
-      for (const l of a.links) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
+      for (const l of a.links) if (!l.door || this.did(l.door)) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
     }
   }
   /** Whether this person stands at this place now. */

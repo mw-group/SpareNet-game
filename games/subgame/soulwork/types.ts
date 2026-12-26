@@ -46,7 +46,9 @@ export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, numbe
   /** The area at its other end: it goes only once that is there. */
   to?: string;
   /** A ladder that is none: `holes` cut into the rock, close together below, farther and farther apart above. */
-  look?: 'holes' }
+  look?: 'holes';
+  /** It comes out behind this door: while the door is shut, nobody gets on at either end. */
+  door?: string }
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
 export interface Room { id: string; boss: string; /** Item the hero holds once the boss is down. */ gives?: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
 export interface Area {
