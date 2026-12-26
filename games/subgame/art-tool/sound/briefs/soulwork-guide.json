@@ -1,0 +1,94 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for one person: the lamplighter. She was the very first whose weight was taken, all of it, and so she cannot stand on the ground: her bare toes hang an inch above the stones, and only a thin twisted hemp cord round her waist, tied to the post of an iron lamp, keeps the wind from taking her. She wears a long white dress of thin old linen with very wide sleeves and two long ribbons; hair, sleeves and ribbons float slowly upwards all the time. In both hands she holds a small warm oil lamp of dark iron and glass. She waits at every lamp, and lamps are the only places in the game where nothing can harm the player.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "The stillest and most beautiful moment of the game. Everything about her is light: sounds without any low weight, slow, close, tender, a little sad. One hears cloth, cord, a small flame, never a voice, never a breath, never music, no chime, no shimmer, no magic, no wind instrument, no reverberation.",
+ "music": [],
+ "note": "No music in this order and absolutely no human voice, no humming, no sigh. The player hears a quiet wind of about -45 LUFS and often a very soft piece of music at the same time, and must still hear these on a phone speaker (weight between 500 Hz and 5 kHz), yet they must never push forward. The loops run for minutes: nothing in them may stand out, almost mono, no seam.",
+ "effects": [
+  {
+   "name": "guide-cloth",
+   "seconds": 18.0,
+   "often": "loops for minutes",
+   "what": "She floats and waits. Thin old linen moves in air as if under water: one sleeve fills slowly, a ribbon turns over, a hem opens and closes, each lasting two or three seconds, never two alike, with stillness between them. Soft folds, not flapping, not a flag, not steady noise. About -36 LUFS, single movements 6 to 10 dB above the quiet between them.",
+   "zh": "衣带飘着",
+   "loop": true
+  },
+  {
+   "name": "guide-flame",
+   "seconds": 9.0,
+   "often": "loops for minutes",
+   "what": "Her small oil lamp: a tiny steady flame behind glass, warm, now and then the wick settles with the smallest tick, once or twice in the loop. Smaller and nearer than any fire, no crackling of wood. About -40 LUFS.",
+   "zh": "她手里的灯",
+   "loop": true
+  },
+  {
+   "name": "guide-cord",
+   "seconds": 1.2,
+   "often": "once or twice a minute near her",
+   "what": "The cord goes taut: a breath of wind lifts her and the thin twisted hemp stops her. Fibres draw together, a small dry stretch that rises and holds, then eases. As light as she is: a thread holding a feather, not a ship's rope. About -30 LUFS.",
+   "zh": "绳子绷一下",
+   "count": 3
+  },
+  {
+   "name": "guide-slack",
+   "seconds": 1.4,
+   "often": "once in the game",
+   "what": "For the first time the cord goes slack: the tension that one has always heard is let go, the hemp sinks in a soft loose curve and touches her dress. She did not float away. Something good has happened, and nobody says so. About -29 LUFS.",
+   "zh": "绳子松下来"
+  },
+  {
+   "name": "guide-turns",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "She turns her head and shoulders to the player: hair and one sleeve follow a moment later, one single slow soft sweep. Begins at once, loudest at about 0.35 s. About -31 LUFS.",
+   "zh": "她看过来",
+   "count": 2
+  },
+  {
+   "name": "guide-takes",
+   "seconds": 1.4,
+   "often": "every ten minutes",
+   "what": "She stretches out a hand and takes the weight the player gives her. First the wide sleeve slides back (0 to 0.5 s); at exactly 0.6 s it comes to rest in her open palm: small, dull, dense, the only thing about her that weighs anything, like a warm pebble laid in a hand; then her sleeve settles under it. Loudest at 0.6 s. About -27 LUFS.",
+   "zh": "伸手接重量"
+  },
+  {
+   "name": "guide-cannot",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "It is not enough: her hand rests on the seal and cannot press it down. A fingertip and a sleeve on paper, the faintest push, and then nothing. No refusal, no error sound; gentle. About -31 LUFS.",
+   "zh": "按不下去"
+  },
+  {
+   "name": "guide-lifts",
+   "seconds": 1.1,
+   "often": "after every death",
+   "what": "The player has died and comes floating back in the dark; she lifts her lamp a little higher so that he finds the way. The iron handle turns softly in its two eyes, the flame leans and stands up again, a sleeve slips down her arm. Comforting. About -29 LUFS.",
+   "zh": "把灯举高",
+   "count": 2
+  },
+  {
+   "name": "guide-sways",
+   "seconds": 1.8,
+   "often": "rarely",
+   "what": "A blade went through the air beside her: its wind pushes her away and the cord swings her back. A quick breath of linen, one second of drifting, the cord drawing tight at about 1.1 s, stillness. No hit, no pain. About -28 LUFS.",
+   "zh": "被风推开又荡回来"
+  },
+  {
+   "name": "guide-toe",
+   "seconds": 0.7,
+   "often": "once in the game",
+   "what": "After a very long time one bare toe touches the ground: a single grain of sand turns on stone beneath it. Tiny, very near, dry, clear. The quietest great event of the game. About -31 LUFS.",
+   "zh": "脚尖碰到地"
+  },
+  {
+   "name": "guide-step",
+   "seconds": 0.45,
+   "often": "rarely",
+   "what": "At last she stands on her whole foot. Bare soles on worn stone, a light grown-up woman, careful, heel then ball, some grains of sand: her own footsteps. Real weight for the first time, but little of it. About -29 LUFS.",
+   "zh": "她自己的脚步",
+   "count": 4
+  }
+ ]
+}
