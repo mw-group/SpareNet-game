@@ -590,6 +590,13 @@ function felts(a: Area, out: Dressed, tint: string): void {
     }
   });
 }
+/** The scale of the needle, high on the wall across from the gate: a bow cut into the stone and blackened, with its strokes. The nought, the long stroke, is where the needle ought to stand; it does not. */
+function dial(out: Dressed): void {
+  const ROUND = 25, MID = 58.6, Z = 19.95, NOUGHT = 5, cut = (deg: number, r: number, wide: number, high: number, off: number): void => {
+    const x = Math.sin(deg / DEG) * r, y = MID - Math.cos(deg / DEG) * r; out.faces.push({ x, z: Z, pic: 'oldstone', part: { kind: 'glb', name: 'p-face-1111', at: [x, y, Z - off], turn: [0, 180, deg], scale: [wide, high, 1], color: '#1b1916' } });
+  };
+  for (let i = -10; i <= 10; i++) { const five = (i - NOUGHT) % 5 === 0, [wide, high] = i === NOUGHT ? [0.62, 4.6] : five ? [0.36, 2.3] : [0.24, 1.3]; if (i < 10) cut(i * 3 + 1.5, ROUND, ROUND * 3 / DEG + 0.02, 0.26, 0); cut(i * 3, ROUND - 0.1, wide, high, 0.012); }
+}
 /** The joints between the courses of oldstone.jpg, metres above a multiple of its five. */
 const COURSES = [0.2, 0.86, 1.17, 2.07, 2.7, 3.09, 3.63, 3.98, 4.79];
 /** Where masonry goes over into rock in one plane, whole stones of it reach over the rock, in some courses far and in some hardly: as if it had been built up against it. */
@@ -614,6 +621,7 @@ function teeth(out: Dressed): void {
 function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(a, f, kit.tints?.lead ? '' : '-w', out);
   if (a.id === 'street') ceilings(a, out);
+  if (a.id === 'pillar') dial(out);
   if (kit.tints?.felt) felts(a, out, kit.tints.felt);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const sides: Side[] = [];
