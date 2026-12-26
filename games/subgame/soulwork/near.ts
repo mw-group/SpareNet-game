@@ -1,0 +1,64 @@
+// Whose files are there. A body from a file keeps a large picture on the graphics card, so only those are fetched that the hero can come upon soon or
+// that can be seen from here; the others are let go after a while. Weapons are there only while they are in his hands.
+
+import type { Ctx } from '../../../engine/api/core';
+import type { Stage3D } from '../../../engine/api/stage3d';
+import { ALWAYS, FIGURES, MODELS, PEOPLE } from './models';
+import { FAMILY } from './family';
+import { AWAKE, STOREY } from './world';
+import type { Area, Spot } from './types';
+
+/** Foes move and are drawn within AWAKE metres and a STOREY (world.ts), those of an area of which one sees only the rock within 26 and more as soon as its way in is near, people within 60. A run of two seconds before that their files are sent for. */
+const AHEAD = 13, AWAY = 34, FOLK = 60;
+/** Seconds between two looks round, and how long a file that is not needed stays. */
+const EVERY = 0.2, STAYS = 6;
+
+/** The files of a foe. */
+export const filesOf = (kind: string): string[] => (kind === 'household' ? FAMILY.filter((n) => MODELS[n]) : FIGURES[kind] ? [FIGURES[kind].model] : []);
+export const folkOf = (who: string): string[] => (PEOPLE[who] ? [PEOPLE[who].model] : []);
+export const heldOf = (names: (string | undefined)[]): string[] => names.map((n) => 'held-' + n).filter((n) => MODELS[n]);
+/** Somebody who may be needed: `far` for a foe of whose area one sees only the rock, `folk` for people, who are seen from any height. */
+export interface Who { files: string[]; at: Spot; far?: boolean; folk?: boolean }
+export const wanted = (q: Who, h: Spot): boolean => Math.hypot(q.at.x - h.x, q.at.z - h.z) < (q.folk ? FOLK : q.far ? AWAY : AWAKE) + AHEAD && (!!q.folk || Math.abs(q.at.y - h.y) < STOREY + 3);
+/** What has to be there before the first picture of a play at this place. */
+export function first(areas: Area[], hero: Spot, worn: Record<string, string | null | undefined>): string[] {
+  const at = (a: readonly number[]): Spot => ({ x: a[0], y: a[1], z: a[2] });
+  const all = areas.flatMap((a): Who[] => [...a.foes.map((f) => ({ files: filesOf(f.kind), at: at(f.at) })), ...a.people.map((p) => ({ files: folkOf(p.who), at: at(p.at), folk: true }))]);
+  return [...new Set([...all.filter((q) => wanted(q, hero)).flatMap((q) => q.files), ...heldOf([worn.right ?? undefined, worn.left ?? undefined])])];
+}
+
+export class Near {
+  private have = new Set<string>(); private last = new Map<string, number>(); private busy = false; private wait = 0; private time = 0; private again = new Map<string, number>(); private calm = false; private over = false;
+  private ctx: Ctx; private stage: Stage3D; private lets: (file: string) => void;
+  constructor(ctx: Ctx, stage: Stage3D, lets: (file: string) => void) { this.ctx = ctx; this.stage = stage; this.lets = lets; }
+
+  has(files: string[]): boolean { return files.every((n) => ALWAYS.includes(n) || this.have.has(n)); }
+  /** Waits until everything near him is there, or could not be had; not for ever. */
+  async settle(): Promise<void> { this.calm = false; this.wait = 0; for (let i = 0; i < 60 && !this.calm; i++) await this.ctx.time.wait(0.05); }
+  /** Notes down files that were loaded with the play. */
+  there(files: string[]): void { for (const n of files) { this.have.add(n); this.last.set(n, this.time); } }
+  /** Whether an area that goes has to leave this file alone. */
+  keeps(file: string): boolean { return this.have.has(file); }
+
+  /** The play is left: nothing more is asked for. */
+  stop(): void { this.over = true; }
+  update(dt: number, all: () => Who[], hero: Spot, held: string[]): void {
+    this.time += dt; if ((this.wait -= dt) > 0) return; this.wait = EVERY;
+    const want = new Set([...held, ...all().filter((q) => wanted(q, hero)).flatMap((q) => q.files)]); for (const n of want) this.last.set(n, this.time);
+    const next = [...want].find((n) => !ALWAYS.includes(n) && !this.have.has(n) && (this.again.get(n) ?? 0) <= this.time); this.calm = !next && !this.busy; if (this.busy) return;
+    if (next) void this.fetch(next); else { const old = [...this.have].find((n) => this.time - this.last.get(n)! > STAYS); if (old) void this.leave(old); }
+  }
+  /** Whoever is made of it is taken off the stage first; what was taken off is gone with the end of the frame, and only then may the file go. */
+  private async leave(file: string): Promise<void> {
+    this.busy = true; this.have.delete(file); this.lets(file); await this.ctx.time.wait(0.05); if (!this.over) this.ctx.release([file]); this.busy = false;
+  }
+  /** One file at a time, made ready on the stage in a frame of its own. */
+  private async fetch(file: string): Promise<void> {
+    this.busy = true;
+    try {
+      await this.ctx.load([file]); await this.ctx.time.wait(0.01); if (this.over) return;
+      // A file that did not come is only missed here. It is forgotten, and asked for again later.
+      try { this.stage.add(file, { visible: false }).remove(); this.have.add(file); this.last.set(file, this.time); this.wait = 0; } catch { this.ctx.release([file]); this.again.set(file, this.time + 4); }
+    } finally { this.busy = false; }
+  }
+}

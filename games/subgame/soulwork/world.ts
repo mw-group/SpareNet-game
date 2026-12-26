@@ -56,7 +56,7 @@ export interface Parts {
 export interface Near { what: 'rest' | 'light' | 'door' | 'ladder' | 'lift' | 'item' | 'chest' | 'talk' | 'read' | 'weight'; id: string; at: [number, number, number]; name?: string }
 
 /** Only what is this near to the hero moves. */
-const AWAKE = 42, STOREY = 14;
+export const AWAKE = 42, STOREY = 14;
 export const still = (): Wish => ({ x: 0, z: 0, run: false, light: false, heavy: false, heavyHold: false, guardPress: false, guard: false, roll: false, drink: false, use: false, target: null });
 
 export const fresh = (rest: string): Deeds => ({
