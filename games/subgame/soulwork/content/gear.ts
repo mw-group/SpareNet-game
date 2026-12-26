@@ -88,7 +88,7 @@ const tables: GearTables = {
     },
     // Every blow that lands takes one of what the foe would have left, never more than that.
     'hand-scale': {
-      weight: 3, damage: 15, poise: 8, stamina: 13, arm: 0.3, hand: 0.7, kill: 5.6, backstab: 5,
+      weight: 3, damage: 17, poise: 9, stamina: 13, arm: 0.3, hand: 0.7, kill: 4.9, backstab: 4.4,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.3, 1.5, 1.1], heavy: [1.6, 2.4, 1.7], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.6, 1.4] },
       takes: 1,
     },
@@ -96,7 +96,7 @@ const tables: GearTables = {
     'smoothing-iron': {
       weight: 9, damage: 22, poise: 12, stamina: 18, arm: 0.7, hand: 0.3, kill: 3.6, backstab: 2.9,
       blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], heavy: [1.6, 2, 1.5], 'run-hit': [1.25, 1.4, 1.2], 'roll-hit': [1, 1, 0.95], 'fall-hit': [2.8, 3.8, 1.1] },
-      hot: { stays: 150, damage: 1.5, poise: 2.15 },
+      hot: { stays: 150, damage: 1.3, poise: 1.5 },
     },
     // The strong blow leaves it standing in the ground.
     'prop-post': {

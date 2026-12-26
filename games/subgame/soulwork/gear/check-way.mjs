@@ -59,6 +59,8 @@ function guide(w) {
       if (l.needs && (w.parts.grade(w.deeds, 0) < l.needs) !== low) continue;
       const p = near(a), q = near(b); if (p && q) jumps.set(k(p), { link: l, low, at: q, cost: 6 + Math.abs(l.high[1] - l.low[1]) });
     }
+    // Whoever is heavy goes down with a platform that sinks by itself: he walks round it while there is a way round.
+    const traps = w.areas.flatMap((a) => a.links).filter((l) => l.self && l.needs !== undefined && w.parts.grade(w.deeds, 0) >= l.needs);
     const ends = new Map(); for (const g of goals) { const n = near(g.at, 4); if (n) ends.set(k(n), g); }
     const s = near(pos(from), 4, true) ?? near(pos(from), 4); if (!s) return null;
     const cost = new Map([[k(s), 0]]), back = new Map(), buckets = [[s]];
@@ -66,7 +68,7 @@ function guide(w) {
       const kn = k(n), cn = cost.get(kn); if (Math.floor(cn * 2) !== c) continue;
       if (ends.has(kn)) { const way = []; let q = kn; while (back.has(q)) { const b = back.get(q); way.unshift({ at: b.at, link: b.link, low: b.low }); q = b.from; } way.unshift({ at: s }); return { goal: ends.get(kn), way, long: cn }; }
       const go = (at, more, link, low) => { const q = k(at), v = cn + more; if (v < (cost.get(q) ?? 1e9) - 1e-6) { cost.set(q, v); back.set(q, { from: kn, at, link, low }); (buckets[Math.floor(v * 2)] ??= []).push(at); } };
-      for (const e of steps(...n)) go(e.at, e.cost + (heavy && e.bears !== undefined ? 60 : 0));
+      for (const e of steps(...n)) go(e.at, (traps.some((l) => Math.abs(e.at[2] - l.high[1]) < 1 && Math.hypot(e.at[0] * G - l.high[0], e.at[1] * G - l.high[2]) < 1.5) ? 200 : 0) + e.cost + (heavy && e.bears !== undefined ? 60 : 0));
       const j = jumps.get(kn); if (j && (!j.link.door || w.did(j.link.door))) go(j.at, j.cost, j.link, j.low);
     }
     return null;
@@ -216,6 +218,9 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       w.step(wish); eyes.step(up.length ? wish.target : null);
       if (h.way === 'fall' && wasStill === 'ground') { hole = up.length ? '' : plan?.goal.id ?? ''; say('steps off at', was.slice(0, 3).map((v) => v.toFixed(1)).join(' '), was[3], was[4], up.length ? 'fighting ' + up.map((b) => b.sort + '.' + (b.move || b.stance)) : 'walking to ' + plan?.goal.id, 'wish', wish.x.toFixed(1), wish.z.toFixed(1), wish.roll ? 'roll' : ''); }
       if (h.way === 'still' && wasStill !== 'still') plan = null;
+      // A platform that went down under him on the way to the lamp would do so every time: he goes on without the lamp.
+      if (h.way === 'lift' && wasStill === 'ground' && home && !w.deeds.drop && w.areas.some((q) => (q.doors ?? []).concat(q.links ?? []).some((l) => l.self && Math.hypot(l.high[0] - h.x, l.high[2] - h.z) < 2))) { out.sank = true; plan = null; }
+      if (home && out.sank && h.load > 1) home = false;
       if (far(pos(h), last) > 1 || up.length || h.way !== 'ground') { stood = 0; last = pos(h); } else if (++stood % (HZ * 3) === HZ) { careful = w.now + 3; aside = r() * 6.28; plan = null; } else if (stood > HZ * 12) { const g = plan?.goal; out.stuck.push(`${g?.id} at ${pos(h).map((v) => v.toFixed(1))} way ${plan?.way.length} near ${w.near?.id}`); say('stuck', out.stuck.at(-1)); if (g) out.seen.add(g.id); plan = null; home = false; stood = 0; if (out.stuck.length > 30) break; }
     }
     for (const n of w.take()) {
