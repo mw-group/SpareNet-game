@@ -83,12 +83,12 @@ export class Play {
     for (const a of raw) this.raw.set(a.id, a); this.now = now;
     this.folk = world.folk = folk; this.guide = guide;
     this.ear = new Ear(ctx, world);
-    this.ctx = ctx; this.world = world; this.t = t; this.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
+    this.ctx = ctx; this.world = world; this.t = t; this.known = world.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? ASIDE : 0);
   }
   stop(): void { this.ready = false; this.ear.stop(); this.scene.stop(); }
-  start(): void { this.ready = true; const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  start(): void { this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
   /** What people talk about later: the first weapon that is improved so far. Saves from before get it as soon as they are kept again. */
   private marks(): void { const d = this.world.deeds, most = Math.max(0, ...Object.values(d.up)); for (const n of [3, 4]) if (most >= n && !d.done.includes('up-' + n)) d.done.push('up-' + n); }
@@ -99,7 +99,7 @@ export class Play {
   /** The button that has closed a sheet is still down: on a gamepad the one for going back is the one for rolling. */
   private held = false;
   private changed = (sound = 'gear'): void => { if (sound) hear(this.ctx, sound); for (const n of this.world.take()) this.tell(n); };
-  private doings(): menu.Doings { return { resume: this.go, changed: this.changed, cries: (turn) => { const { save } = this.ctx; if (turn) save.set('cries', !save.get('cries', true)); return save.get('cries', true); }, leave: () => { this.save(); this.ctx.platform.mayLeave(false); this.ctx.goto('title'); } }; }
+  private doings(): menu.Doings { return { resume: this.go, changed: this.changed, cries: (turn) => { const { save } = this.ctx; if (turn) save.set('cries', !save.get('cries', true)); return save.get('cries', true); }, leave: () => { this.save(); this.ctx.platform.mayLeave(false); this.ctx.goto('title'); }, travel: (id) => { void this.travel(id); } }; }
   pause(): void { if (this.open || !this.ready || this.world.dead) return; this.halt(); this.save(); this.ctx.platform.mayLeave(true); menu.pause(this.s, this.world, this.t, this.doings()); }
 
   // ───────── Talking ─────────
@@ -109,14 +109,31 @@ export class Play {
     const w = this.world, lamp = this.scene.guide.lamp; if (who === 'guide' && lamp) this.face = this.facing(lamp.id);
     this.talk = (who === 'guide' ? this.guide.speak(w.deeds, { at: lamp?.id ?? '', area: w.here, load: w.hero.load }) : this.folk.speak(who, w.deeds)).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
   }
+  /** She hands him the flask: 'holds' while she says her first line, 'given' from then on. He gets it even if something breaks in. */
+  private gift: '' | 'holds' | 'given' = '';
+  private receives(rest: string): void {
+    if (!present(this.world.deeds)) { this.world.handFlask(); this.hud.big('lit', 2.8, 170); this.hud.teach('try-drink'); return; }
+    this.gift = 'holds'; this.face = this.facing(rest); this.scene.speaker = 'guide'; this.talk = this.guide.hands().map((l) => this.s.pick(l)); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
+  }
+  /** He has something for the flask: the eye stays with her, and the sheet lies below her face. */
+  private gives(): void {
+    this.talk = []; this.hud.speech(''); this.halt(); const w = this.world, most = gear.tables().flask.most;
+    menu.give(this.s, w, this.t, this.doings(), (of) => this.guide.takes(w.deeds, of, (gear.flask(w.deeds)?.[of] ?? 0) >= most).map((l) => this.s.pick(l)), () => { this.hush(); this.scene.ended('guide'); this.go(); });
+  }
+  private said = 0;
   private further = (): void => {
-    const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null, this.low()); return; }
-    const who = this.scene.speaker; this.hush(); this.scene.ended(who); this.save();
+    if (this.gift === 'holds' && this.said++) { this.gift = 'given'; this.world.handFlask(); } const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null, this.low()); return; }
+    const who = this.scene.speaker; if (who === 'guide' && !this.gift && menu.offers(this.world.deeds)) { this.gives(); return; } this.hush(); this.scene.ended(who); this.save();
   };
   /** How low on the screen whoever speaks is seen, at the height of the breast of one who sits: the paper must not lie over that. */
   private low(): number { const p = this.world.areas.flatMap((a) => a.people ?? []).find((q) => q.who === this.scene.speaker), q = p && this.scene.stage.toScreen(p.at[0], p.at[1] + 0.8, p.at[2]); return q ? q.y : 0; }
-  private hush(): void { if (!this.talk) return; this.talk = null; this.scene.speaker = ''; this.hud.speech(''); this.world.free(); this.ctx.input.controls(this.buttons()); this.wish = still(); this.rollFor = 0; }
-  private hears(): void { const { input } = this.ctx; this.wish = still(); const away = this.caught && !input.captured; this.caught = input.captured; if (away || input.pressed('menu')) { this.hush(); this.pause(); } else if (input.pressed('use') || input.pressed('light')) this.further(); else if (this.scene.speaker === 'guide' && this.sit >= 1 && Math.hypot(input.stick('move').x, input.stick('move').y) > 0.6) this.hush(); }
+  private hush(): void {
+    if (!this.talk) return; const gift = this.gift; this.gift = ''; this.said = 0; this.still();
+    // What a lamp that burns is greeted with has waited, so that it does not lie over her face.
+    if (gift) { this.world.handFlask(); this.hud.big('lit', 2.8, 170); this.hud.teach('try-drink'); this.aside(this.guide.lit(this.world.deeds)); this.save(); }
+  }
+  private still(): void { this.talk = null; this.scene.speaker = ''; this.hud.speech(''); this.world.free(); this.ctx.input.controls(this.buttons()); this.wish = still(); this.rollFor = 0; }
+  private hears(): void { const { input } = this.ctx; this.wish = still(); const away = this.caught && !input.captured; this.caught = input.captured; if (away || input.pressed('menu')) { this.hush(); this.pause(); } else if (input.pressed('use') || input.pressed('light')) this.further(); else if (this.scene.speaker === 'guide' && !this.gift && this.sit >= 1 && Math.hypot(input.stick('move').x, input.stick('move').y) > 0.6) this.hush(); }
   /** The eye goes a little to the side, so that the hero does not hide whoever speaks. */
   private side(dt: number): void { const e = this.eye, off = (((e.yaw - this.world.hero.face) % 360) + 540) % 360 - 180, to = off < 0 ? -32 : 32; if (Math.abs(off) < 32) e.yaw += (to - off) * (1 - Math.exp(-3 * dt)); }
   /** The words of a foe come up half a second before its blow falls. */
@@ -267,6 +284,15 @@ export class Play {
     for (const id of ids) { if (this.ready) this.part(id); while (this.ready && !this.world.has(id)) if (!(await this.bring(id))) await this.ctx.time.wait(2); }
     if (!this.ready) return; this.lidTo = 0; this.waking = false; then();
   }
+  /** Along the cord to another lamp that burns: the picture goes dark, the land there is fetched, and he stands beside it as after a rest. */
+  private async travel(id: string): Promise<void> {
+    const w = this.world, wait = (s: number): Promise<void> => this.ctx.time.wait(s); if (this.waking || !w.travel(id)) { this.go(); return; }
+    this.waking = true; this.lidTo = 1; this.changed(''); await wait(0.8); while (this.tending) await wait(0.05); if (!this.ready) return;
+    this.target = null; roll(w.deeds); turned(w.deeds); for (const q of new Set([...w.stale(true), ...this.shifts(false)])) this.part(q);
+    while (this.ready && !w.has(w.deeds.restArea)) if (!(await this.bring(w.deeds.restArea))) await wait(2);
+    if (!this.ready) return; w.arrive(); for (const q of w.stale(true)) this.part(q); this.eye.behind(w.hero, ASIDE); this.changed(''); this.go();
+    await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
+  }
   private async wake(): Promise<void> {
     if (this.waking) return; this.waking = true; this.lidTo = 1; await this.ctx.time.wait(0.8);
     const w = this.world, home = w.deeds.restArea || this.known[0].id; while (this.tending) await this.ctx.time.wait(0.05); if (!this.ready) return;
@@ -349,7 +375,10 @@ export class Play {
       case 'picked-up': this.took = true; u.tell(say('regained'), 2.6); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
       case 'laid-down': laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
       case 'passed': this.eye.pass(n.from, n.at, n.turn); this.target = null; break;
-      case 'lit': u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); lucky(w.deeds); this.save(); break;
+      case 'lit': lucky(w.deeds); if (!gear.flask(w.deeds)) this.receives(n.rest); else { u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); this.save(); } break;
+      case 'flask-given': s.guide.does('raise'); s.shows('take'); u.got('flask', name('flask')); break;
+      case 'flask-raised': s.guide.does('nod'); s.burst('lead', chest(h), 6, 1, 0.6, 0.6); break;
+      case 'arrived': s.guide.does('raise'); break;
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
       case 'woke': s.shows('wake'); this.aside(this.guide.woke(w.deeds)); this.save(); break;
       case 'rested': s.seat(); s.guide.does('nod'); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); }); } break;
@@ -390,7 +419,7 @@ export function playScene(): SceneDef {
       const texts = { items: await c.get<menu.Texts['items']>('items'), places: await c.get<menu.Texts['places']>('places') };
       const people = await c.get<People>('people'), folk = new Folk(people), guide = new Guide(await c.get<GuideWords>('guide'));
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
-      const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear() };
+      const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear(), flask: null };
       // The one he stands in and the one he would wake in.
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
       for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));
