@@ -14,6 +14,10 @@ const CALM: Mood = { phase: 0, awake: true, shed: 0 };
 export const MARKS: Record<string, [hit: number, miss: number, long: number]> = {
   light: [0.33, 0.45, 0.9], light1: [0.28, 0.38, 0.86], light2: [0.24, 0.34, 0.84], light3: [0.4, 0.5, 1.08], heavy: [0.6, 0.72, 1.3], 'run-hit': [0.3, 0.42, 0.98], 'roll-hit': [0.2, 0.3, 0.78],
   'fall-hit': [0.02, 0.1, 0.9], kill: [0.6, 0.6, 1.6], backstab: [0.55, 0.55, 1.5],
+  // These are lent to others of their kind, whose blows have other times.
+  'maul-light1': [0.54, 0.72, 1.45], 'maul-light2': [0.5, 0.68, 1.5], 'maul-heavy': [0.82, 0.92, 1.85], 'maul-run-hit': [0.56, 0.72, 1.5], 'maul-roll-hit': [0.44, 0.58, 1.3], 'maul-fall-hit': [0.02, 0.12, 1.3],
+  'pole-light1': [0.32, 0.44, 0.88], 'pole-light2': [0.26, 0.38, 0.92], 'pole-poke': [0.36, 0.48, 0.94], 'pole-heavy': [0.56, 0.86, 1.42], 'pole-run-hit': [0.3, 0.56, 1.1], 'pole-roll-hit': [0.24, 0.36, 0.86], 'pole-fall-hit': [0.02, 0.1, 1],
+  'axe-light1': [0.38, 0.5, 1.02], 'axe-light2': [0.36, 0.48, 1.04], 'axe-light3': [0.52, 0.62, 1.28], 'axe-heavy': [0.66, 0.76, 1.46], 'axe-run-hit': [0.36, 0.48, 1.1], 'axe-roll-hit': [0.26, 0.38, 0.9], 'axe-fall-hit': [0.02, 0.1, 1],
 };
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2 };
@@ -37,8 +41,14 @@ const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-w
 /** What is thrown out of a heap of furniture, how large; when it is taken up, let go and down, and how high the hands are then. */
 export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]]; const LAIN = 0.7, TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
 
-/** Whose clips a weapon borrows. */
-const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole', ladle: 'maul', 'prop-post': 'maul', 'hand-scale': 'hook', 'smoothing-iron': 'hook' };
+/** Whose clips a weapon has where it has none of its own: those of its kind (docs/ARMS.md). A sword's are without a name before them. */
+const KIN: Record<string, string> = { rule: 'great', 'minute-hand': 'great', hook: 'axe', pendulum: 'maul', plumb: 'maul', 'smoothing-iron': 'maul', 'hand-scale': 'maul', 'push-board': 'maul', 'rope-spool': 'maul', 'coat-stand': 'pole', 'prop-post': 'pole', ladle: 'pole' };
+/** Blows that go another way than those of their kind, and the clip that goes theirs. */
+const LENT: Record<string, Record<string, string>> = {
+  ladle: { light1: 'maul-light1', light2: 'maul-light2', light3: 'maul-heavy', heavy: 'pole-light1', 'run-hit': 'maul-light1' }, 'prop-post': { light1: 'maul-light1', light2: 'maul-light2', heavy: 'maul-heavy' },
+  'hand-scale': { light3: 'maul-light1', 'run-hit': 'maul-light1' }, 'smoothing-iron': { light1: 'axe-light1' },
+  'push-board': { light1: 'pole-light1', heavy: 'pole-poke', 'run-hit': 'pole-run-hit' }, 'rope-spool': { light1: 'axe-light1', light3: 'axe-light3', heavy: 'axe-light3', 'run-hit': 'axe-run-hit', 'roll-hit': 'axe-roll-hit' },
+};
 
 /** Sets of clothes that are parts of the hero's file, and what each place shows without them. */
 const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
@@ -50,6 +60,8 @@ const CHEST: Record<string, string> = { miscast: 'core' };
 
 /** A foe's file has one walk, straight on. Going aside it turns its body so many degrees at most into the way it goes, a broad one less, and backwards the clip runs backwards. */
 const ASIDE = 50, BROAD = 20;
+/** The hero has steps to the side and back; between them he turns so far, and less behind his shield. */
+const BETWEEN = 45, SHIELDED = 20;
 
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
@@ -181,8 +193,8 @@ export class Figure {
     let c = this.known.get(name); if (c !== undefined) return c;
     // With another weapon first its own clip: maul-light1, pole-guard. Such a clip keeps the times of its move in content/blows.ts by itself.
     c = this.held.right + '-' + name; if (this.man.clips.includes(c)) { this.known.set(name, c); return c; }
-    // How it is carried, and the executions, it may have from a weapon of its kind; a blow with times of its own never.
-    c = KIN[this.held.right] + '-' + name; if (!/^(light|heavy|(run|roll|fall)-hit)/.test(name) && this.man.clips.includes(c)) { this.known.set(name, c); return c; }
+    // Then that of its kind. A blow with times of its own is drawn out to them or pressed together, see along().
+    c = LENT[this.held.right]?.[name] ?? KIN[this.held.right] + '-' + name; if (this.man.clips.includes(c)) { this.known.set(name, c); return c; }
     c = name; for (let i = 0; i < 6 && !this.man.clips.includes(c); i++) c = ELSE[c] ?? 'ready';
     if (!this.man.clips.includes(c)) c = this.man.clips[0]; this.known.set(name, c); return c;
   }
@@ -215,7 +227,11 @@ export class Figure {
   private aside = 0; private backs = false;
   /** Its feet go with the way it goes, as far as one clip lets them. Gives how much of its speed is along its feet, below 0 for backwards. */
   private gait(b: Body, v: number, dt: number): number {
-    const q = this.shape.foe; if (!q || q.rises) return 1; let to = 0, along = 1;
+    const q = this.shape.foe; if (q?.rises) return 1; let to = 0, along = 1;
+    if (!q) {
+      if (v > 0.3 && b.stance === 'idle' && b.way === 'ground') { const a = way(b.face, Math.atan2(b.vx, b.vz) * DEG), side = Math.abs(a), most = b.guard ? SHIELDED : BETWEEN; to = Math.max(-most, Math.min(most, way(side > 130 ? 180 : side > 50 ? 90 * Math.sign(a) : 0, a))); }
+      this.aside += (to - this.aside) * (1 - Math.exp(-(b.stance === 'idle' ? 10 : 20) * dt)); return 1;
+    }
     if (v > 0.3 && b.stance === 'idle') {
       const a = way(b.face, Math.atan2(b.vx, b.vz) * DEG); this.backs = Math.abs(a) > (this.backs ? 75 : 105); const off = this.backs ? way(180, a) : a;
       const most = b.r > 0.7 ? BROAD : ASIDE; to = Math.max(-most, Math.min(most, off)); along = Math.max(0.4, Math.cos((off - to) / DEG)) * (this.backs ? -1 : 1);

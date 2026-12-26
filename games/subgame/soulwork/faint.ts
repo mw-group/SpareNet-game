@@ -7,7 +7,7 @@ import type { Thing } from '../../../engine/api/stage3d';
 const PARTS: Record<string, string[]> = {
   hero: ['part-head', 'part-body', 'part-hands', 'part-legs', 'sword', 'robe-head', 'robe-body', 'robe-arms', 'robe-legs'],
   'held-lid': ['shield'], 'held-maul': ['sw-maul'], 'held-ladle': ['ladle', 'lead'], 'held-casting-spike': ['spike'], 'held-hand-scale': ['still', 'swung'], 'held-smoothing-iron': ['iron', 'sole'], 'held-prop-post': ['prop'],
-  'held-pole': ['sw-pole'], 'held-rule': ['sw-rule'], 'held-dial': ['sw-dial'], 'held-plumb': ['held', 'line', 'bob'], 'held-pendulum': ['sw-pendulum'], 'held-coat-stand': ['sw-coatstand'], 'held-umbrella': ['closed', 'open'],
+  'held-pole': ['sw-pole'], 'held-rule': ['great'], 'held-minute-hand': ['great'], 'held-hook': ['axe'], 'held-shears': ['knife'], 'held-dial': ['sw-dial'], 'held-plumb': ['held', 'line', 'bob'], 'held-pendulum': ['sw-pendulum'], 'held-coat-stand': ['sw-coatstand'], 'held-umbrella': ['closed', 'open'],
   'held-casement': ['frame', 'glass', 'shards'], 'held-pillow': ['sw-pillow'],
 };
 /** Metres between the eye and his head at which each step begins, how far it must go back before the step ends, and nearer than what the eye is inside him. */

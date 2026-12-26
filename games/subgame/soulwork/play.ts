@@ -424,6 +424,8 @@ export function playScene(): SceneDef {
       const people = await c.get<People>('people'), folk = new Folk(people), guide = new Guide(await c.get<GuideWords>('guide'));
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
       const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear(), flask: null };
+      // What is swung with both hands now was carried with a shield in older games.
+      if (gear.tables().weapons[deeds.worn.right ?? '']?.both && deeds.worn.left) { deeds.worn = { ...deeds.worn }; delete deeds.worn.left; }
       // The one he stands in and the one he would wake in.
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
       for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));

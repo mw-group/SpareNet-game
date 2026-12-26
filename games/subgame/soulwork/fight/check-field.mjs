@@ -68,8 +68,8 @@ const duel = (build, sort, gap, at, move, steps = 100, more = {}) => { const y =
 { const y = new Yard(hero('sword', 'even', 'lid', { sting: 1.5 }), SORTS), o = y.call('post', { x: 0, y: 0, z: 1.6 }, 180), hits = []; y.hero.fight.keen = 3; for (let i = 0; i < 140; i++) { y.step({ ...still(), light: i === 2 || i === 80, target: o }, new Map()); for (const n of y.take()) if (n.t === 'hit') hits.push(n.damage); } ok('thimble', hits[0] === 30 && hits[1] === 20, hits.join()); }
 
 // ── the third piece: the Pillar ──
-// The rule strikes what is far ahead and nothing beside it.
-{ const at = (x, z, arm = 'rule') => { const y = new Yard(hero(arm), SORTS), o = y.call('man', { x, y: 0, z }, 180), far = y.call('post', { x: 0, y: 0, z: 9 }, 180); for (let i = 0; i < 60; i++) y.step({ ...still(), light: i === 2, target: far }, new Map()); return o.hp < 100; }; ok('the rule reaches', at(0, 4) && !at(0, 4, 'maul')); ok('nothing beside it', !at(1.4, 2.4)); }
+// The rule is a great sword now: it strikes what is far ahead, and what stands beside that.
+{ const at = (x, z, arm = 'rule') => { const y = new Yard(hero(arm), SORTS), o = y.call('man', { x, y: 0, z }, 180), far = y.call('post', { x: 0, y: 0, z: 9 }, 180); for (let i = 0; i < 60; i++) y.step({ ...still(), light: i === 2, target: far }, new Map()); return o.hp < 100; }; ok('the rule reaches', at(0, 4) && !at(0, 4, 'maul')); ok('and beside it', at(1.4, 2.4)); }
 // The bob goes round a front that is shut; the sword does not.
 { const a = duel(hero('plumb'), 'shut', 2.3, (i) => ({ light: i === 2 }), null, 60), b = duel(hero('sword'), 'shut', 1.7, (i) => ({ light: i === 2 }), null, 60), c = duel(hero('plumb'), 'man', 1, (i) => ({ light: i === 2 }), null, 60), d = duel(hero('plumb'), 'man', 2.3, (i) => ({ light: i === 2 }), null, 60);
   ok('round the shield', a.o.hp <= 84 && !a.n('bounced') && b.n('bounced') === 1, a.o.hp); ok('too near for it', c.o.hp > d.o.hp && d.o.hp === 84, `${c.o.hp} ${d.o.hp}`); }

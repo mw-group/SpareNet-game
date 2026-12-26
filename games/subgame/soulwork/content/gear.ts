@@ -35,8 +35,8 @@ const tables: GearTables = {
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.4, 1.67, 1.22], heavy: [1.9, 2.5, 1.55], 'run-hit': [1.3, 1.5, 1.22], 'roll-hit': [1, 1, 1], 'fall-hit': [3, 5, 1.1] },
     },
     hook: {
-      sort: 'axe', weight: 3, damage: 18, poise: 14, stamina: 12, arm: 0.3, hand: 0.7, kill: 6.5, backstab: 5.5,
-      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.3, 1.1], heavy: [1.4, 2.6, 1.8], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1.1, 1, 0.9], 'fall-hit': [2.8, 3, 1.5] },
+      sort: 'axe', weight: 7, damage: 27, poise: 17, stamina: 20, arm: 0.7, hand: 0.3, kill: 3.3, backstab: 2.7,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.35, 1.6, 1.25], heavy: [1.55, 2.3, 1.5], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [0.92, 0.9, 0.95], 'fall-hit': [2.7, 3.8, 1.1] },
     },
     pole: {
       sort: 'spear', weight: 8, damage: 16, poise: 10, stamina: 17, arm: 0.5, hand: 0.5, kill: 4.1, backstab: 3.4,
@@ -49,8 +49,8 @@ const tables: GearTables = {
       fed: { per: 10, more: 0.1, most: 0.5 },
     },
     shears: {
-      sort: 'short', weight: 4, damage: 19, poise: 7, stamina: 17, arm: 0, hand: 1, kill: 5, backstab: 5.5, both: true,
-      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.2, 1.1], heavy: [1.6, 1.6, 1.6], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.5, 3, 1.5] },
+      sort: 'short', weight: 3, damage: 18, poise: 9, stamina: 15, arm: 0.1, hand: 0.9, kill: 4.6, backstab: 4.4,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.4, 1.67, 1.22], heavy: [1.9, 2.5, 1.55], 'run-hit': [1.3, 1.5, 1.22], 'roll-hit': [1, 1, 1], 'fall-hit': [3, 5, 1.1] },
       // Only while he is light, the cut out of a roll goes right through.
       through: { tier: 'light', blow: 'roll-hit', damage: 1.8 },
     },
@@ -66,8 +66,8 @@ const tables: GearTables = {
     },
     // Only goes straight: nothing beside it, much before it.
     rule: {
-      sort: 'great', weight: 12, damage: 33, poise: 18, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2,
-      blows: { light1: [1, 1, 1], light2: [1.15, 1.4, 1.1], heavy: [1.7, 2.4, 1.4], 'run-hit': [1.35, 1.5, 1.2], 'roll-hit': [0.85, 0.8, 0.9], 'fall-hit': [2.6, 3.6, 1] },
+      sort: 'great', weight: 14, damage: 44, poise: 26, stamina: 30, arm: 0.8, hand: 0.2, kill: 2.5, backstab: 1.9, both: true,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.12, 1.15, 1.08], heavy: [1.6, 2.1, 1.35], 'run-hit': [1.15, 1.3, 1.12], 'roll-hit': [0.9, 0.85, 0.94], 'fall-hit': [2.4, 3.2, 1] },
     },
     // The lighter of the two great swords, and a little shorter.
     'minute-hand': {
