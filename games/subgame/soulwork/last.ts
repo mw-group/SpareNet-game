@@ -15,7 +15,7 @@ import { Rows } from './menu';
 import { Reel, type Stand } from './shots';
 import { Leaf, Slip, Stroke, type Bit } from './slips';
 import type { End } from './sound/shots';
-import type { People } from './talk';
+import { Folk, type People } from './talk';
 import type { Deeds } from './types';
 
 // ───────── Held for three seconds ─────────
@@ -87,10 +87,10 @@ const same = (who: string): string => who.replace(/-(field|street|foundry|beam)$
 interface Line { who: string; gift: string; gone: boolean }
 /** Everybody he has talked with, in the order he met them; the first thing each of them gave him, and whether that one is still there. */
 export function met(people: People, d: Deeds): Line[] {
-  const all = Object.entries(people.people), out: Line[] = [];
+  const all = Object.entries(people.people), folk = new Folk(people), out: Line[] = [];
   for (const id of d.done) for (const [who, p] of all) {
     const t = p.talks.find((q) => q.id === id); if (!t) continue; let l = out.find((q) => q.who === same(who));
-    if (!l) { const as = all.filter(([k]) => same(k) === same(who)); out.push((l = { who: same(who), gift: '', gone: as.every(([, q]) => [q.until ?? []].flat().some((m) => d.done.includes(m))) })); } l.gift ||= t.gives ?? '';
+    if (!l) { const as = all.filter(([k]) => same(k) === same(who)); out.push((l = { who: same(who), gift: '', gone: as.every(([k]) => folk.parted(k, d)) })); } l.gift ||= t.gives ?? '';
   }
   return out;
 }

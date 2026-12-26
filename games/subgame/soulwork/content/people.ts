@@ -27,7 +27,7 @@ interface Talk {
   lines: Words[];
   again?: Words[] | 'all';
 }
-interface Person { /** Not here before this mark is set. */ from?: string; /** Gone for good once this mark is set, or one of these. */ until?: string | string[]; /** Somewhere else from the first mark until the second. */ away?: [string, string]; talks: Talk[] }
+interface Person { /** Not here before this mark is set. */ from?: string; /** Gone for good once this mark is set, or one of these. */ until?: string | string[]; /** But not before this has been heard, however late. */ stays?: string; /** Somewhere else from the first mark until the second. */ away?: [string, string]; talks: Talk[] }
 
 const people: Record<string, Person> = {
   // ───────── The Weighing Gate ─────────
@@ -510,8 +510,8 @@ const people: Record<string, Person> = {
   // ───────── The Cold Foundry ─────────
   // One step ahead, once more for the first time. Sits at the end of the broken pier, where the grooves stop, and looks at the empty place.
   'ahead-foundry': {
-    // Whoever has walked out on the beam finds him there, or not at all.
-    until: 'beam-out', away: ['gate-swallower', 'field-household'],
+    // He goes to the beam once the way there is open and he has seen the ship. Until then he sits here, and nothing says so.
+    until: 'beam-out', stays: 'ahead-foundry-ship', away: ['gate-swallower', 'field-household'],
     talks: [
       { id: 'ahead-foundry-ship', after: ['ahead-foundry-first', 'low-bearer'],
         lines: [

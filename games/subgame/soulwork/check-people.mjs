@@ -29,6 +29,7 @@ for (const [who, p] of Object.entries(all.people)) {
   if (!stand.some((q) => q.who === who)) later(/street|foundry|grinder|claimer|pair|beam/.test(who), who, 'stands nowhere');
   if (p.from && !marks.has(p.from)) later(LATER.test(p.from), who, `no such mark: ${p.from}`);
   for (const m of p.away ?? []) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
+  if (p.stays && !p.talks.some((q) => q.id === p.stays)) fault(who, `waits for what is never said: ${p.stays}`);
   for (const m of [p.until ?? []].flat()) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
   for (const t of p.talks) {
     for (const m of [...t.unless ?? [], t.slept, t.cut?.[0]].filter(Boolean)) if (!marks.has(m)) later(LATER.test(m), t.id, `no such mark: ${m}`);
@@ -68,7 +69,7 @@ const LIES = [
   [line('grinder-chain', 0, 1, 2, 3), (d) => d.done.includes('chain-cut') || d.done.includes('chain-pulled'), 'the grinder sharpens for a chain that is no more'], [line('grinder-shop', 0), dreamt('shop-b-3'), 'the shop is shut before it rose'],
   [line('measurer-street-tower'), on('low-bearer'), 'eleven steps when it is seven'], [line('measurer-street-shop'), on('low-bearer'), 'eleven steps when it is seven'], [line('measurer-street-shop', 0), dreamt('shop-a-3'), 'the window is higher before it rose'],
   [line('measurer-street-low', 0), on('high-gatherer'), 'seven steps when it is one'], [line('measurer-street-low', 0), dreamt('measurer-street-first'), 'he said eleven a moment ago'], [line('measurer-street-high', 0), dreamt('measurer-street-first'), 'he said eleven a moment ago'],
-], wrong = new Set(); let slept = new Set(), was = 0;
+], wrong = new Set(); let lost = 0, slept = new Set(), was = 0;
 const heard = new Set(), twice = new Set(); let seed = 1; const rnd = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
 for (let walk = 0; walk < 3000; walk++) {
   const folk = new Folk(all), d = { done: [], bag: {}, people: {} }, been = new Set(['gate']), told = new Map(), got = {}; let at = 'gate'; folk.rested(d); slept = new Set(); was = 0;
@@ -90,12 +91,15 @@ for (let walk = 0; walk < 3000; walk++) {
     ];
     acts[rnd(acts.length)](); if (d.done.length < was) fault('marks', 'lost'); was = d.done.length;
   }
+  // However late it is, he who goes first is still at the foundry or already on the beam.
+  if (folk.gone('ahead-beam', d) && folk.gone('ahead-foundry', d) && (!d.done.includes('gate-swallower') || d.done.includes('field-household'))) lost++;
   // Every talk once at most, and what changes hands does so once: nothing is lost, nothing comes twice.
   if (new Set(d.done).size !== d.done.length) fault('marks', 'one is there twice');
   for (const p of Object.values(all.people)) for (const t of p.talks) { const had = d.done.includes(t.id); if (had && t.again !== 'all') t.lines.forEach((l) => { if ((told.get(l) ?? 0) > 1) fault(t.id, 'said twice'); }); if (had && t.takes) got[t.holds]--; if (had && t.gives) got[t.gives] = (got[t.gives] ?? 0) + (t.many ?? 1); }
   for (const item of new Set([...Object.keys(got), ...Object.keys(d.bag)])) if ((got[item] ?? 0) !== (d.bag[item] ?? 0) || d.bag[item] < 0) fault(item, `${d.bag[item] ?? 0} in the bag, should be ${got[item] ?? 0}`);
 }
 for (const p of Object.values(all.people)) for (const t of p.talks) { t.lines.forEach((w, i) => { if (!heard.has(w)) fault(t.id, `line ${i + 1} is never heard`); }); if (Array.isArray(t.again)) t.again.forEach((w, i) => { if (!heard.has(w)) fault(t.id, `again ${i + 1} is never heard`); }); }
+if (lost) fault('ahead', `${lost} walks in which the one who goes first can no longer be met on the beam`);
 for (const w of wrong) fault('not true any more', w);
 for (const w of [...twice].slice(0, 5)) fault('in two places', w);
 console.log(`${Object.keys(all.people).length} people, ${talks.length} talks, ${count} texts in three languages, ${faults} faults`);
