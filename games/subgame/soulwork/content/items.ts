@@ -16,7 +16,7 @@ const items: Record<string, Item> = {
     ] },
   hook: {
     name: ['Cargo Hook', '荷鉤', '货钩'],
-    use: ['One hand, short. Heavy blow: splits a guard, then the hook drags the foe closer. What floats comes down.', '片手で短い。強攻撃は盾を割り、背の鉤で相手を引き寄せる。浮いているものは引きずり下ろす。', '单手，短。重击劈开盾，再用斧背的钩把对方拽近一步，飘着的会被拽下来。'],
+    use: ['Short and slow to start: carry a shield. Heavy blow: splits shields and shut doors, then hooks the foe in, or down.', '短く、出が遅い。空いた手に盾を。強攻撃は盾も閉じた戸も割り、鉤で引き寄せる。浮くものは引き下ろす。', '短，起手慢，另一只手最好拿着盾。重击劈得开盾和关着的门板，再把对方钩过来，飘着的钩下来。'],
     text: [
       'The hook draws a crate in, the blade cuts it loose.\nWhen someone grew too light and drifted off the ledge, the dockers hooked them back. In the early days they got there in time.',
       '鉤で吊り荷をたぐり寄せ、刃で縄を切る。\n軽くなりすぎた者が崖から流されると、荷役がこれで引き戻した。はじめのうちは、間に合っていた。',
@@ -24,7 +24,7 @@ const items: Record<string, Item> = {
     ] },
   pole: {
     name: ['Steelyard', '竿秤', '秤杆'],
-    use: ['Long. Can thrust from behind a shield. Heavy blow: a full sweep, which walls will stop.', '長い。盾を構えたまま突ける。強攻撃でぐるりと薙ぐが、狭い所では壁に当たる。', '很长，举着盾也能刺。重击横扫一圈，窄的地方会磕到墙。'],
+    use: ['Long. Thrusts from behind a shield. The point bites best two steps off. Heavy blow: a full sweep, which walls will stop.', '長い。盾を構えたまま突ける。二歩離れて先端を当てると深い。強攻撃はぐるりと薙ぐが、壁に当たる。', '很长，举着盾也能刺。隔两步用尖扎最疼，贴近了只剩杆子。重击横扫一圈，会磕到墙。'],
     text: [
       'The iron beam of a scale, one end ground to a point.\nThe cord sits a finger off true. Everything weighs a little less. No one was told.',
       '秤から外した鉄の竿。片端だけ、あとから尖らせてある。\n吊り緒が指一本ずれていて、何を量っても少し軽い。誰も知らされていない。',
