@@ -3,7 +3,7 @@
 // eye: they appear exactly where they stand, and turn a little as one walks. art/far.py has taken the haze out of the pictures
 // that will lie before them there.
 
-import type { Stage3D, Thing } from '../../../engine/api/stage3d';
+import type { Part, Stage3D, Thing } from '../../../engine/api/stage3d';
 import { DEG } from './types';
 
 type V = [x: number, y: number, z: number];
@@ -18,14 +18,16 @@ const SHARE = 0.42, HILLS = 138, ROUND = 6;
 const CLEAR = 14;
 /** Degrees a second by which the clouds go round. */
 const DRIFT = 0.12;
+/** The endings: how far each end of the beam goes, the one down to the white town and the other up; from which height on the chains of the town are drawn anew, slack, and where they lie there (white.png). */
+const TILT = 56, LOOSE = 0.414, CHAINS = [-0.31, -0.02, 0.02, 0.31];
 /** The pictures it needs, in assets/far. */
 export const PICTURES = ['white', 'lead', 'beam', 'pillar', 'hills'].map((n) => 'far-' + n);
 
 export class Far {
-  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing;
+  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null;
   /** `state`: 0 to 3, how far the scale has come back to level. */
   constructor(stage: Stage3D, state: number) {
-    const s = stage, [white, lead] = PANS[state], paint = 'clear' as const; this.at = this.to = this.from = PANS[state]; this.root = s.add(null); this.root.scale(SHARE); this.hills = s.add(null);
+    const s = this.stage = stage, [white, lead] = PANS[state], paint = 'clear' as const; this.at = this.to = this.from = PANS[state]; this.root = s.add(null); this.root.scale(SHARE); this.hills = s.add(null);
     s.card('far-white', { image: 'far-white', height: TALL, width: WIDE, paint }); s.card('far-lead', { image: 'far-lead', height: TALL, width: WIDE, paint });
     this.white = s.add('far-white', { parent: this.root, x: WHITE[0], y: white, z: WHITE[2], face: 'upright' }); this.lead = s.add('far-lead', { parent: this.root, x: LEAD[0], y: lead, z: LEAD[2], face: 'upright' });
     // The beam from the top of one pan to the top of the other, and the pillar under its middle.
@@ -38,6 +40,23 @@ export class Far {
   }
   /** The scale comes to this state: at once, or slowly before the eye. */
   turn(state: number, slow: boolean): void { if (this.to === PANS[state]) return; this.from = this.at; this.to = PANS[state]; this.k = slow ? 0 : 1; if (!slow) this.hang(this.to); }
+  /** The looks of the endings: `level` the beam lies level and the low pan is gone; `cut` it leans the other way, further than it ever did, the white town has not moved, its chains are slack and only the rope below it is taut; `stood` all of it level, and somebody very small stands on the middle. null: as it was. */
+  last(kind: 'level' | 'cut' | 'stood' | null): void {
+    const e = this.ending ??= this.endings(); this.lead.visible = kind === null || kind === 'stood'; this.white.visible = kind !== 'cut'; e.cut.visible = kind === 'cut'; e.man.visible = kind === 'stood';
+    if (kind === null) { this.hang(this.to); this.k = 1; return; }
+    this.k = 1; this.hang(PANS[3]); if (kind !== 'cut') return;
+    const flat = Math.hypot(LEAD[0] - WHITE[0], LEAD[2] - WHITE[2]); this.beam.rz = Math.atan2(2 * TILT, flat) * DEG; this.beam.scale(Math.hypot(flat, 2 * TILT) / this.long, 1, 1);
+  }
+  private endings(): { cut: Thing; man: Thing } {
+    const s = this.stage, top = PANS[3][0], ring = TALL - TILT, low = TALL * LOOSE, ink = '#2b2926', parts: Part[] = [];
+    // Every chain falls past the place where it is held and comes up to it from below.
+    for (const u of CHAINS) { const x1 = u * WIDE, out = Math.sign(u) * (Math.abs(u) > 0.1 ? 9 : 4), at = (t: number): [number, number] => [x1 * t + out * 4 * t * (1 - t), ring + (low - ring) * t - 26 * 4 * t * (1 - t) * (0.6 + 0.4 * t)]; for (let i = 0; i < 10; i++) { const [a, b] = at(i / 10), [c, d] = at((i + 1) / 10); parts.push({ kind: 'box', size: [Math.hypot(c - a, d - b) + 0.3, 0.8, 0.3], at: [(a + c) / 2, (b + d) / 2, 0.4], turn: [0, 0, Math.atan2(d - b, c - a) * DEG], color: ink, bright: true }); } }
+    parts.push({ kind: 'box', size: [1.1, 240, 0.3], at: [0, -119, -0.2], color: ink, bright: true });
+    s.model('far-slack', parts); s.model('far-town', [{ kind: 'plate', points: [[0, 0], [WIDE, 0], [WIDE, low], [0, low]], depth: 0.02, color: '#ffffff', bright: true }], { paint: 'clear', image: 'far-white', tile: [WIDE, TALL], twoSided: true });
+    const cut = s.add(null, { parent: this.root, x: WHITE[0], y: top, z: WHITE[2], face: 'upright', visible: false }); s.add('far-slack', { parent: cut }); s.add('far-town', { parent: cut, x: -WIDE / 2 });
+    s.model('far-man', [{ kind: 'box', size: [0.42, 0.95, 0.3], at: [0, 0.48, 0], color: '#171512', bright: true }, { kind: 'box', size: [0.62, 0.75, 0.34], at: [0, 1.25, 0], color: '#171512', bright: true }, { kind: 'box', size: [0.3, 0.32, 0.3], at: [0, 1.8, 0], color: '#171512', bright: true }]);
+    return { cut, man: s.add('far-man', { parent: this.root, x: this.beam.x, y: PANS[3][0] + TALL + 32, z: this.beam.z, visible: false }) };
+  }
   step(dt: number): void { this.sky.ry = (this.sky.ry + DRIFT * dt) % 360; if (this.k >= 1) return; this.k = Math.min(1, this.k + dt / TURNS); const e = this.k * this.k * (3 - 2 * this.k), [a, b] = this.from, [c, d] = this.to; this.hang([a + (c - a) * e, b + (d - b) * e]); }
   /** Both pans at these heights, and the beam from the one to the other: it was made as long as it was at first, and is drawn out a little. */
   private hang(at: [number, number]): void {
