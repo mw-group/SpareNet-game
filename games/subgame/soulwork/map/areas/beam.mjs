@@ -30,7 +30,7 @@ for (let k = 0; k <= RUNS; k++) {
   if (along) slope(-IN, z - w, IN, z + w, y, y + UP, to, 'steps', SLAB); else slope(x - w, -IN, x + w, IN, y, y + UP, to, 'steps', SLAB);
   if (along) slope(-IN, z - w - 0.3, IN, z + w + 0.3, y + 4.4, y + UP + 4.4, to, 'roof', { thick: 0.3 }); else slope(x - w - 0.3, -IN, x + w + 0.3, IN, y + 4.4, y + UP + 4.4, to, 'roof', { thick: 0.3 });
   for (let i = 0; i < N; i++) for (const d of [-w - 0.25, w + 0.25]) {
-    const a = s * (-IN + 2 * IN * i / N), b = s * (-IN + 2 * IN * (i + 1) / N), h = y + UP * i / N; if (along) wall(a, z + d, b, z + d, h - 0.6, UP / N + 5, SHAFT); else wall(x + d, a, x + d, b, h - 0.6, UP / N + 5, SHAFT);
+    const a = s * (-IN + 2 * IN * i / N + (i ? 0 : 0.05)), b = s * (-IN + 2 * IN * (i + 1) / N - (i < N - 1 ? 0 : 0.05)), h = y + UP * i / N; if (along) wall(a, z + d, b, z + d, h - 0.6, UP / N + 5, SHAFT); else wall(x + d, a, x + d, b, h - 0.6, UP / N + 5, SHAFT);
   }
 }
 // From the street: over the ladder in the gatehouse and through the outer wall.
@@ -57,9 +57,9 @@ for (const [a, b, c, d] of [[-5.2, 6.4, -1.5, 13], [-5.2, 13.2, -2.2, 21.6], [1.
 sign('look-heap', PX + 1.2, Y, 14, 90); item('last-report', 'last-report', PX - 1.4, Y, 14.6); t.data.airs.push({ air: 'air-paper', at: [PX, Y, 14], r: 8.5 });
 
 // ───── 3. Behind it no other room, only the way out: up along the side of the beam to the axle house.
-pad(PX - HALF, -9, PX + HALF, 6, Y, 'planks', SLAB); walls(PX - HALF, -9, PX + HALF, 6, Y, 6, { ...SHAFT, gaps: { n: [[PX - 1, PX + 1, 2.9]], w: [[-8.2, -5.8, 4]] } }); pad(PX - HALF - 0.3, -9.3, PX + HALF + 0.3, 5.7, Y + 6.2, 'roof', { thick: 0.4 });
+pad(PX - HALF, -9, PX + HALF, 6, Y, 'planks', SLAB); walls(PX - HALF, -9, PX + HALF, 6, Y, 6, { ...SHAFT, gaps: { n: [[PX - 1, PX + 1, 2.9]], w: [[-8.23, -5.77, 4]] } }); pad(PX - HALF - 0.3, -9.3, PX + HALF + 0.3, 5.7, Y + 6.2, 'roof', { thick: 0.4 });
 pad(-36, -8.2, PX - HALF, -5.8, Y, 'planks', SLAB); slope(-62, -8.2, -36, -5.8, Y, TOP, 'w', 'ironstairs', { thick: 0.5 }); t.rail(-36, -8.4, -62, -8.4, Y, TOP, 'low'); t.rail(-36, -5.6, -62, -5.6, Y, TOP, 'low'); low(-36, -8.4, -33.6, -8.4, Y); low(-36, -5.6, -33.6, -5.6, Y);
-pad(-73, -9, -62, 5, TOP, 'iron', { thick: 7 }); walls(-73, -9, -62, 3, TOP, 5, { ...SHAFT, gaps: { e: [[-8.2, -5.8, 3.4], [-1.3, 1.3, 3.2]], w: [[-1.3, 1.3, 3.2]] } }); pad(-73.4, -9.4, -61.6, 3.4, TOP + 5.2, 'roof', { thick: 0.4 });
+pad(-73, -9, -62, 5, TOP, 'iron', { thick: 7 }); walls(-73, -9, -62, 3, TOP, 5, { ...SHAFT, gaps: { e: [[-8.23, -5.77, 3.4], [-1.3, 1.3, 3.2]], w: [[-1.3, 1.3, 3.2]] } }); pad(-73.4, -9.4, -61.6, 3.4, TOP + 5.2, 'roof', { thick: 0.4 });
 t.rest('axle', -65.6, TOP, -3.4, 60, [-67, TOP, -4, 60]); door('out', -62, -1.3, -62, 1.3, TOP, 3.2, null); low(-73, 5, -62, 5, TOP); low(-73, 3.2, -73, 5, TOP); low(-62, 3.2, -62, 5, TOP); block(-71.6, -8, -69.4, -5, TOP, 2.2, 'iron');
 
 // ───── 4. The beam. No foe, no thing, no word, no wind.
@@ -75,9 +75,9 @@ pad(-80, -2, -73, 2, TOP, 'beam', { thick: 4 }); pad(-62, -2, -60, 2, TOP, 'beam
   for (const [w, h0, h1] of [[0.13, -0.2, 1.6], [0.09, 1.6, 3.2], [0.05, 3.2, 4.3]]) { block(-w, -11.94, w, -11.86, y + h0, h1 - h0, 'needle'); t.data.walls.at(-1).when = ['!end-needle']; }
   t.prop('p-horn', 3, y + 1.9, -12.3, 270); for (const x of [2.4, 3.45]) block(x, -13.7, x + 0.15, -13.55, y - 0.2, 2.1, 'iron');
   // What holds it all together, one storey down, on the axle itself.
-  slope(-1.2, R, 1.2, 17, TOP - 3, TOP, 's', 'ironstairs', { thick: 0.3 }); pad(-1.2, 17, 1.2, 19.4, TOP - 3, 'iron', { thick: 0.4 }); pad(1.2, 12, 4.4, 19.4, TOP - 3, 'iron', { thick: 0.4 });
+  slope(-1.17, R, 1.17, 17, TOP - 3, TOP, 's', 'ironstairs', { thick: 0.3 }); pad(-1.2, 17, 1.2, 19.4, TOP - 3, 'iron', { thick: 0.4 }); pad(1.2, 12, 4.4, 19.4, TOP - 3, 'iron', { thick: 0.4 });
   t.rail(-1.4, R, -1.4, 17, TOP, TOP - 3); t.rail(1.4, R, 1.4, 17, TOP, TOP - 3); t.rail(-1.4, 17, -1.4, 19.6, TOP - 3, TOP - 3); t.rail(-1.4, 19.6, -0.6, 19.6, TOP - 3, TOP - 3); t.rail(0.6, 19.6, 4.6, 19.6, TOP - 3, TOP - 3); t.rail(4.6, 12, 4.6, 19.6, TOP - 3, TOP - 3);
-  block(1.6, 11.2, 4.2, 12, TOP - 3.4, 2.4, 'iron'); sign('look-release', 2.9, TOP - 3, 13, 180);
+  block(1.6, 11.2, 4.2, 11.96, TOP - 3.4, 2.4, 'iron'); sign('look-release', 2.9, TOP - 3, 13, 180);
   foe('shadow', 'shadow', 0, y, 0, 90, { room: 'beam-pan' }); sign('look-lastline', -R + 1.2, y, 3.2, 270); t.person('ahead', 'ahead-beam', 7.4, y, -4.4, 300);
   const q = P.map(([x, z]) => [x * 0.96, z * 0.96]); t.room('pan', 'shadow', q, y - 1, y + 7, [{ a: [-R, -2], b: [-R, 2], y0: y, y1: y + 4 }, { a: [R, -2], b: [R, 2], y0: y, y1: y + 4 }, { a: [-1.2, R], b: [1.2, R], y0: y, y1: y + 4 }]);
 }
@@ -95,4 +95,6 @@ sight([-60, TOP + 1.7, 0], [-9, TOP + 1.6, 0], 'who sits in the pan, from the do
 { const O = 35.2, e = 246.5, m = 249.4; for (const [a, b, c, d] of [[-O, -O, O, -O], [O, -O, O, O], [O, O, -O, O], [-O, O, -O, -O]]) t.floor([[a, b, e], [c, d, e], [0, 0, m]], 'roof', { thick: 0.5 }); const z = 20.1; wall(-0.8, 19.4, 0.8, 19.4, 247.2, 3.35, { look: 'iron', t: 0.36 }); t.ladder('roof', [0, Math.round((m - (m - e) * z / O) * 1000) / 1000, z], [0, TOP - 3, 18.7], 180); }
 t.data.seams = [{ to: 'street', a: [23.2, 34.6], b: [26, 34.6], y0: FIRST, y1: FIRST + 3.3 }];
 t.soffits();
+// What is over an opening lies a finger behind the wall on both sides of it: painted walls reach a little past their ends, and would lie in one plane there.
+for (const w of t.data.walls) if (w.look === 'shaft' && t.data.walls.some((o) => o !== w && o.look === 'shaft' && o.y0 < w.y0 - 2 && o.y1 === w.y1 && (o.a[0] === w.b[0] && o.a[1] === w.b[1] || o.b[0] === w.a[0] && o.b[1] === w.a[1]) && Math.abs((o.b[0] - o.a[0]) * (w.b[1] - w.a[1]) - (o.b[1] - o.a[1]) * (w.b[0] - w.a[0])) < 0.01)) w.t = Math.round((w.t - 0.03) * 100) / 100;
 export default t.data;
