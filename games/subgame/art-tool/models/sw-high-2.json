@@ -1,0 +1,60 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE HIGH PAN, seventh place of a dark, melancholy action adventure seen from behind the hero: a white city on the light side of the balance of the world. Its people have given away every sorrow and every debt and weigh almost nothing. First they walked on tiptoe, then they woke up on the ceiling; they moved handrails and thresholds up there and lived on. At last somebody began to tie them to rings in the floor, one by one, by the waist, because he was afraid to lose them. The floor is new, the ceiling is worn. Nobody tells the player; he sees it by the things.\nTHE LOOK IS CHOSEN: refs/highpan.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg shows ACCEPTED parts of another place of the same game: same ink black, same paper white, same width of brush strokes. refs/highpan-2.jpg shows a room of it. refs/sheet.jpg shows the ACCEPTED first set of this same place: same whites, same wood, same strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: ALMOST NOT PAINTED. The place is paper; ink only in the shade, in joints and on what a hand has worn. Plaster and stone 205 to 230 where light falls, 150 to 175 in the shade; wood and iron a light washed grey-brown, 95 to 130, no part black. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction and lays the mist over it: paint no mist, no light from one side, no gradient from near to far; clear planes, not little facets. Warm greys, ink a warm black (about #1d1b19), never blue. THE LAW OF THE ROPES: a rope always goes UP from the floor and is always tied to the waist of whoever floats. Never does anything hang down from above on a rope, never is there a loop that could go round a neck. No faces, no bodies, no writing, no cross-like marks, no gold. OF NO PARTICULAR COUNTRY: plain round vaults and smooth plaster, nothing Greek, Moorish or Japanese.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/high.jpg, painted for the first set of this place. Paint nothing, make no new picture, use no image tool. Take the materials from where they are; turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. Embed exactly these bytes of the picture in every .glb and prove it with a checksum.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2. The origin is the point 0, 0, 0 of these numbers.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size, unless it is said.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) a white street 4 m wide between plain walls 5 m high: three sw-robe-a and sw-robe-b floating at heights 3 to 4.5, level, each on a rope 4 cm thick that rises straight from the floor to the waist: it must look like sleep and like kites, NOT like people hanging; (2) a room with sw-window-shut in the back wall, sw-lamphook under the ceiling, sw-mat lying on the floor. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-robe-a",
+   "triangles": 400,
+   "what": "Somebody who sleeps in the air, or only their robe: one cannot tell. A long white robe lying LEVEL on its back, like a kite: x -0.9..0.9 (hem at x -0.9, collar at x 0.9), y -0.3..0.3, height -0.25..0.25, the origin at the waist. Softly filled as by breath, sleeves lying loosely at the sides, hem and sleeves drifting a little upwards. The collar is open and there is only shade in it: no head, no face, no hands, no feet. Round the waist a plain belt of rope with a small eye UNDERNEATH at x 0, y 0, height -0.25.",
+   "far": "one simple closed form of at most 50 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-robe-b",
+   "triangles": 400,
+   "what": "A second one of the same kind and size, x -0.9..0.9, y -0.35..0.35, height -0.3..0.3, origin at the waist: lying on its side and a little curled up, as a child sleeps, the sleeves crossed in front, the hem gathered. Collar empty, only shade. The same belt with the eye underneath at x 0, y 0, height -0.3.",
+   "far": "one simple closed form of at most 50 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-knot-taut",
+   "triangles": 120,
+   "what": "The lower end of a rope that is pulled hard: x -0.2..0.2, y -0.2..0.2, height 0..2: a thick careful knot at height 0.42..0.62 round the upper bow of an iron ring (the ring is not here: leave a hole of 5 cm), above it the rope, 4 cm thick, dead straight up to height 2, its upper end open. The knot is pulled so tight, day by day, that it shines.",
+   "far": "one simple closed form of at most 14 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-knot-slack",
+   "triangles": 120,
+   "what": "The same knot when nobody is pulling any more: x -0.5..0.5, y -0.4..0.4, height 0..0.62: the knot at the same place, height 0.42..0.62, loosened, the rope falling from it to the floor and lying there in one wide soft bend, its end frayed. No loop that closes.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-mat",
+   "triangles": 120,
+   "what": "A floating mat on which one rides: x -1.2..1.2, y -1.2..1.2, height -0.2..0, the upper side level at height 0: a frame of light wood woven over with pale straw, the straw pressed down in the middle, at each corner a short end of rope that hangs down 25 cm; clearly thin and light. Its underside is seen from below.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-window-shut",
+   "triangles": 220,
+   "what": "A large round window that has been nailed up, seen from both sides: x -1.4..1.4, y -0.15..0.15, height 0..3.3, for a wall with an opening of the same size: a round frame of pale stone, 2.4 wide inside, filled with seven old boards of different width, nailed across from the inside (front, -Y) with even, careful nails; through two narrow gaps pure pale paper. On the outside (+Y) the boards are bleached almost white, and one has the marks of ten fingers, only as ten short pale strokes.",
+   "far": "one simple closed form of at most 44 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-lamphook",
+   "triangles": 100,
+   "what": "The place on a ceiling where a lamp hung: x -0.4..0.4, y -0.4..0.4, height -0.4..0 (height 0 is the ceiling): a round plaster rose, plain, in it an empty iron hook, open to the side, and round it a pale ring where the smoke of the lamp has not reached. The lamp is gone.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/highpan.jpg",
+  "soulwork/art/concepts/highpan-2.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "soulwork/assets/sheets/high.jpg",
+  "art-tool/models/sw-high-1/sheet.jpg"
+ ]
+}

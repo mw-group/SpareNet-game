@@ -1,0 +1,70 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE BEAM, tenth and last place of a dark, melancholy action adventure seen from behind the hero: the beam of the balance of the world and the room above it. For hundreds of years people read the needle every day, wrote 'as before' on a sheet and pushed it under the door of the uppermost room, to somebody who never answered. The room is full of sheets up to the ceiling; nobody ever lived in it. Behind it lies the axle house, and then the beam: one straight line across white paper, a city at either end.\nTHE LOOK IS CHOSEN: refs/pillar.jpg is the nearest picture there is, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg shows ACCEPTED parts of another place of the same game: same ink black, same paper white, same width of brush strokes. refs/pillar.jpg shows the lower storeys of the same tower, dark and used; up here it grows emptier and newer. Open the pictures first and compare every render of yours with them side by side.\nIn words: ONE STROKE. The beam itself is one broad stroke of dense ink, iron 55 to 85, wood 70 to 100, its upper side rubbed to 130; everything round it is left white. In the paper room the opposite: hundreds of edges of old sheets, 170 to 215, warm, with thin quiet lines of shade between them. Few things, each of them final. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction and lays the mist over it: paint no mist, no light from one side, no gradient from near to far; clear planes, not little facets. Warm greys, ink a warm black (about #1d1b19), never blue. NO WRITING anywhere, no letters, no signs on the sheets either: only their edges and blank backs are seen. No figures, no gold, no ornaments.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with the picture of the place and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Four such pictures are enough: the edges of thousands of old sheets lying on each other, seen from the side, broad quiet layers, not one line per sheet; blank old paper with folds; dense black iron over old timber, forged, with a few big rivets, one part rubbed bright; smooth pale stone worn hollow.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the whole set, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. At least 100 pixels per metre on what the player stands beside. No single striking stain.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2. The origin is the point 0, 0, 0 of these numbers.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size, unless it is said.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) a passage 1.2 m wide between two rows of sw-paperwall, at its end a plain door with sw-doorpaper and sw-kneelstone before it; (2) the beam from the side: five sw-beampiece in a row before white paper, the figure walking on top of it, quite small, at its end sw-beamend; and beside it close up sw-axle between two plain blocks. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-paperwall",
+   "triangles": 160,
+   "what": "A wall of stacked sheets, for rows and for stacking: x -2..2, y -0.3..0 (the wall behind is at y 0, no back), height 0..3.2: one gently waved relief: seven or eight stacks side by side that lean on each other, one bulging forward, one sunk; here and there a corner of a sheet that sticks out, as a flat closed wedge. The stacks are PAINTED, not modelled sheet by sheet. Left and right border and the upper one open and fitting.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-doorpaper",
+   "triangles": 80,
+   "what": "A pile of sheets that sticks out from under a door because no more goes in: x -0.5..0.5, y -0.8..0, height 0..0.2, highest at the door (y 0), sliding forward in a fan of broad steps, the last sheet lying alone at y -0.8. No back at y 0.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-kneelstone",
+   "triangles": 120,
+   "what": "The slab before that door: x -0.7..0.7, y -0.5..0.5, height 0..0.2, with two smooth hollows for knees, 0.22 wide and 6 cm deep, side by side at x -0.17 and x 0.17, pale and polished, and a fainter one in front of them where a forehead has touched. The hollows are really modelled.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-axle",
+   "triangles": 500,
+   "what": "The axle on which the beam of the world turns: along X, x -2.5..2.5, y -1.5..1.5, height 0..3: one plain iron cylinder, 2.2 thick, its middle at height 1.5, sixteen sides, at x -1.6..-1 and x 1..1.6 two heavy bearings that hold it from below like two hands, wood under iron, 3 wide, standing on the floor; the ends of the axle go on into the walls and are open there. Between bearing and axle a bright line: it has moved lately.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-beampiece",
+   "triangles": 260,
+   "what": "A piece of the beam on which one walks, for a row of fifty: x -6..6, y -2..2, height -3..0, the walking surface exactly level at height 0. Old black timber, sheathed with iron: on top a smooth way of worn planks, x -6..6, y -1.7..1.7, along both sides an iron edge 0.3 wide and level with it; the flanks one large iron plate each with a row of nine big rivets above and below, slightly narrower towards the bottom (y -1.5..1.5 at height -3); the underside dark timber. Both ends open and fitting. No striking mark, it is repeated fifty times.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-beamend",
+   "triangles": 260,
+   "what": "The nail at the east end from which a whole city hangs: x -0.4..0.4, y -0.4..0.4, height 0..2.5: an iron pin 0.25 thick through an iron shoe on the beam, height 0..0.5, a wide eye at height 1.2..1.8 and through it one link of a chain, 12 cm thick, that is pulled hard down over the edge to +X, reaching to x 0.9 and height -0.6. The pin is worn on one side to half its thickness and shines there. One blow would do: that must be seen.",
+   "far": "one simple closed form of at most 52 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-panrim",
+   "triangles": 120,
+   "what": "A piece of the rim of the empty pan in the middle of the beam, for a ring of straight pieces: x -1..1, y -0.15..0.15, height 0..1.05: beaten iron, a plain wall with a rolled upper edge rubbed bright, on the inside (front, -Y) at height 0.7 a narrow band left smooth, WITHOUT any writing: the words are on the screen. Left and right border open and fitting.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-panpin",
+   "triangles": 180,
+   "what": "The pin below the pan that holds everything together, and that can be drawn: x -0.35..0.35, y -0.35..0.35, height 0..1.6: a square iron post with a round eye through it at height 1.1, in the eye a pin 0.2 thick along X, x -0.55..0.55, with a ring at its right end, rubbed bright by nobody: dull, untouched.",
+   "far": "one simple closed form of at most 36 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-pointer",
+   "triangles": 90,
+   "what": "The pointer of the balance: x -0.13..0.13, y -0.06..0.06, height 0..4.5: a slender blade of black iron, 0.26 wide at the foot, tapering evenly to 0.06 at the top, a ridge along its front; the foot closed, the origin at the foot in the middle. The engine turns it by a hair: so it is perfectly straight.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/pillar.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "soulwork/assets/sheets/planks.jpg"
+ ]
+}

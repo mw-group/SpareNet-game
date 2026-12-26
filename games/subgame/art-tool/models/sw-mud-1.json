@@ -1,0 +1,88 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE MUD BED, ninth place of a dark, melancholy action adventure seen from behind the hero: the ground right below everything, where the dead ought to have come. For everyone who is born a shallow hollow in the grass is waiting, as deer leave them when they have slept. For hundreds of years nobody came. The player expects a hell and finds the quietest and softest ground of the world. Nobody tells him; he sees it by the hollows.\nTHE LOOK IS CHOSEN: refs/field.jpg is the nearest picture there is, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg shows ACCEPTED parts of another place of the same game: same ink black, same paper white, same width of brush strokes. (There is no picture of the mud bed itself: refs/field.jpg shows the plain that lies above it; what follows says how this place differs.) Open the pictures first and compare every render of yours with them side by side.\nIn words: WET, RUN TOGETHER, SOFT, BROWN GREY: washes without outlines, edges bled into the paper, no line that one could draw with a ruler. Nowhere black: the darkest places are the colour of wet earth (about #4a423a), grass a pale grey brown, 120 to 160. The ONLY GREEN of the whole game is here, and only at the tips of fresh blades and on one sprout (about #8b9a6b), never as a surface. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction and lays the mist over it: paint no mist, no light from one side, no gradient from near to far; clear planes, not little facets. Warm greys, ink a warm black (about #1d1b19), never blue. IT IS A MEADOW, NOT A GRAVEYARD: nothing stands in rows, no pits, no stones like tombstones, no crosses, no bones, no bodies, no hands, no writing.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with the picture of the place and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Four such pictures are enough: long grass pressed down in one direction, pale and wet; wet earth and clay with soft hollows; old roots, thick and thin, barky but quiet; rough grey foundation stone, damp below, and one small place of dull lead.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the whole set, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. At least 100 pixels per metre on what the player stands beside. No single striking stain.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2. The origin is the point 0, 0, 0 of these numbers.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size, unless it is said.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) a wide flat meadow of plain grey brown: one sw-nest-large with a sw-nest-small right beside it, 20 m away one sw-mound, tufts here and there, all lying in different directions: it must look inviting to lie down; (2) the foot of a round shaft of earth 9 m wide with sw-root-thick and three sw-root-fine coming down out of the wall, behind it sw-footstone twice. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-nest-large",
+   "triangles": 300,
+   "what": "The rim of a hollow in which two could lie: a ring of bent grass round an empty middle, outer border round and uneven, x -1.3..1.3, y -1.3..1.3, height 0..0.35; free inside a round 1.7 wide where the ground of the engine is seen. The blades lie as if pressed down from the middle, all combed round in one direction, highest at y 0.9, almost flat at y -1. Outside it runs out to height 0. No bottom.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-nest-middle",
+   "triangles": 300,
+   "what": "The same for one who sleeps stretched out: x -0.75..0.75, y -1..1, free inside an oval 0.95 x 1.45, height 0..0.32, highest at the head end (y 1).",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-nest-small",
+   "triangles": 300,
+   "what": "The same for a child: x -0.7..0.7, y -0.7..0.7, free inside a round 0.8 wide, height 0..0.24, the softest of the three.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-mound",
+   "triangles": 180,
+   "what": "A hollow that has been filled because somebody lies in it at last: a low round hump of earth, grown over with short grass, x -0.8..0.8, y -1.1..1.1, height 0..0.6, broad and soft like a loaf, one side a little higher, its border running out to height 0. On top, not quite in the middle, ONE sprout with two small fresh leaves, 14 cm high. It must look like sleep under a blanket, not like a fresh grave.",
+   "far": "one simple closed form of at most 30 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-tuft-a",
+   "triangles": 50,
+   "what": "A tuft of grass: x -0.25..0.25, y -0.25..0.25, height 0..0.45: nine broad blades as thin closed wedges that spring from one place and lean apart, tips pale, two of them green at the tip.",
+   "far": "one simple closed form of at most 9 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-tuft-b",
+   "triangles": 50,
+   "what": "A second one, lower and wider: x -0.3..0.3, y -0.25..0.25, height 0..0.3, bent to one side as by water.",
+   "far": "one simple closed form of at most 9 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-root-thick",
+   "triangles": 220,
+   "what": "A thick old root that comes out of a wall of earth and goes down along it: x -0.3..0.3, y -0.5..0 (the wall is at y 0, no back needed there), height 0..3, 0.4 thick above and 0.25 below, with one bend and two short side roots; upper and lower end closed, going into the wall.",
+   "far": "one simple closed form of at most 40 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-root-fine",
+   "triangles": 120,
+   "what": "A bundle of thin roots that hang out of a ceiling of earth: x -0.4..0.4, y -0.4..0.4, height -1.5..0 (height 0 is the ceiling): seven roots of different length, 3 to 6 cm thick, slightly waved, ending in points, dampness as darker tips.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-lampfoot",
+   "triangles": 140,
+   "what": "What has grown round the foot of the only lamp here: x -0.6..0.6, y -0.6..0.6, height 0..0.4, free in the middle for a post, a round 0.3 wide: a low stone almost sunk in, moss-like grass over its edge, three taller blades. The lamp itself is another file.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-sunklead-a",
+   "triangles": 60,
+   "what": "A bar of lead that has sunk half into the mud: x -0.3..0.3, y -0.15..0.15, height -0.05..0.16, tilted along X, the mud drawn up round it as a soft rim. Dull, no shine.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-sunklead-b",
+   "triangles": 60,
+   "what": "A round weight with an eye on top, sunk to its shoulders: x -0.2..0.2, y -0.2..0.2, height -0.05..0.22, leaning; soft rim of mud.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-footstone",
+   "triangles": 200,
+   "what": "One of the great rough stones on which the tower of the world stands: x -2..2, y -1.25..1.25, height -0.4..1.5: one hewn block, corners broken off long ago, the lower third dark with damp and grown over with grass, no tool marks in patterns. Set side by side, turned and half sunk they form a ring.",
+   "far": "one simple closed form of at most 30 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "soulwork/assets/sheets/earth.jpg"
+ ]
+}

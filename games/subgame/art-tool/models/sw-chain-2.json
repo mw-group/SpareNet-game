@@ -1,0 +1,48 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE CHAIN, eighth place of a dark, melancholy action adventure seen from behind the hero: the chain by which a leaden city hangs on the balance of the world. Each link is as big as a house, and people live inside. At night iron ground on iron and nobody could sleep; so every household laid something soft into the joint under its own floor, and the neighbours below, whom nobody had ever met, slept well. First rags, then clothes, then quilts, until no home had anything soft left. Nobody tells the player; he sees it by the things.\nTHE LOOK IS CHOSEN: refs/chain.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg shows ACCEPTED parts of another place of the same game: same ink black, same paper white, same width of brush strokes. refs/chain-2.jpg shows the outside. refs/sheet.jpg shows the ACCEPTED first set of this same place: same iron, same strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: ONLY IRON. Dry brush, coarse, the paper showing through in long broken strokes; plates with a few big rivets, edges rubbed bright. The brown red of rust (about #8a5a3c) is the only colour of the place, thin and in few places; iron 75 to 115, rubbed places 160 to 190; wood and straw dry, grey brown, 100 to 130. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction and lays the mist over it: paint no mist, no light from one side, no gradient from near to far; clear planes, not little facets. Warm greys, ink a warm black (about #1d1b19), never blue. THE LARGE SURFACES ARE NOT YOURS: the curved iron of the links, walls and floors are painted already and laid by the engine: refs/iron.jpg is that iron. Your parts are a little darker or a little paler than it, never the same. Rooms are POOR, SWEPT AND CARED FOR, never dirty, no rubbish, no spider webs. No faces, no bodies, no writing.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/chainset.jpg, painted for the first set of this place. Paint nothing, make no new picture, use no image tool. Take the materials from where they are; turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. Embed exactly these bytes of the picture in every .glb and prove it with a checksum.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2. The origin is the point 0, 0, 0 of these numbers.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size, unless it is said.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) the outside of a link with a rope 5 cm thick slanting down into the paper, sw-ropechair on it; (2) a stair tower where a flight is missing: sw-brokensteps-low below, sw-brokensteps-high above, 2.5 m of air between them, beside it sw-grips with four plain blocks as large as men below it, and three sw-scrapings on the floor. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-ropechair",
+   "triangles": 300,
+   "what": "A seat in which one glides down a cable: x -0.45..0.45, y -0.35..0.35, height 0..1.6, the origin on the floor below the seat: a plain wooden kitchen chair without its front legs, held by four straps that meet in an iron fork at height 1.3; above it a grooved wheel, 0.3 wide, whose groove lies at height 1.6 and goes along Y. A second strap lies open across the seat. The wheel rubbed bright.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-brokensteps-low",
+   "triangles": 260,
+   "what": "The lower half of a flight of iron stairs that has torn: x -0.9..0.9, y -1.5..0.5, rising from height 0 at y -1.5 to height 1.2 at y 0.5, in form exactly like sw-ironsteps of the first set (nine treads on 3 m, each 0.2 higher), but behind the sixth tread the side beams are torn and bent down, the railing on the left ends in the air, on the right it is gone from y -0.5. Lower end open and fitting.",
+   "far": "one simple closed form of at most 45 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-brokensteps-high",
+   "triangles": 260,
+   "what": "The upper half of the same flight: x -0.9..0.9, y 0.7..1.5 and 1.2 m of torn beams that reach forward to y -0.4 and hang down to height 0.5; treads only from y 0.7 on, height 1.4 to 1.8. Upper end at y 1.5 open and fitting.",
+   "far": "one simple closed form of at most 45 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-grips",
+   "triangles": 140,
+   "what": "A bar by which somebody tried to hold others: x -1.5..1.5, y -0.12..0.12, height -0.4..0 (height 0 is its upper side): a round iron bar 8 cm thick, two wide flat clamps at x -1 and x 1 that hold it from above, and on its lower side four straps of leather, closed round nothing at the wrists' height, worn soft. Quiet: a tool for holding fast, not for hurting.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-scrapings",
+   "triangles": 160,
+   "what": "What somebody has scraped off a chain for years: x -0.7..0.7, y -0.5..0.5, height 0..0.3: a low heap of thin curled flakes of iron, some large ones on top, edges bright, rust beneath; its border runs out thin and uneven on the floor, no round cake.",
+   "far": "one simple closed form of at most 32 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/chain.jpg",
+  "soulwork/art/concepts/chain-2.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "soulwork/assets/sheets/chainset.jpg",
+  "art-tool/models/sw-chain-1/sheet.jpg"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE HIGH PAN, seventh place of a dark, melancholy action adventure seen from behind the hero: a white city on the light side of the balance of the world. Its people have given away every sorrow and every debt and weigh almost nothing. First they walked on tiptoe, then they woke up on the ceiling; they moved handrails and thresholds up there and lived on. At last somebody began to tie them to rings in the floor, one by one, by the waist, because he was afraid to lose them. The floor is new, the ceiling is worn. Nobody tells the player; he sees it by the things.\nTHE LOOK IS CHOSEN: refs/highpan.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg shows ACCEPTED parts of another place of the same game: same ink black, same paper white, same width of brush strokes. refs/highpan-2.jpg shows a room of it with the rings, the ropes and the door that is upside down. Open the pictures first and compare every render of yours with them side by side.\nIn words: ALMOST NOT PAINTED. The place is paper; ink only in the shade, in joints and on what a hand has worn. Plaster and stone 205 to 230 where light falls, 150 to 175 in the shade; wood and iron a light washed grey-brown, 95 to 130, no part black. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction and lays the mist over it: paint no mist, no light from one side, no gradient from near to far; clear planes, not little facets. Warm greys, ink a warm black (about #1d1b19), never blue. THE LAW OF THE ROPES: a rope always goes UP from the floor and is always tied to the waist of whoever floats. Never does anything hang down from above on a rope, never is there a loop that could go round a neck. No faces, no bodies, no writing, no cross-like marks, no gold. OF NO PARTICULAR COUNTRY: plain round vaults and smooth plaster, nothing Greek, Moorish or Japanese.\nTHE LARGE SURFACES ARE NOT YOURS: walls, domes, floors and ceilings are painted already and laid by the engine: refs/white.jpg is the plaster, refs/whitestone.jpg the paving. On them your parts have to look at home, a little darker than they are.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with the picture of the place and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Four such pictures are enough: white plaster and pale stone, worn round at the edges; old light wood, planks and squared beams, washed grey; pale rope laid in three strands, straight and wound up; plain dull iron with one place rubbed bright.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the whole set, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. At least 100 pixels per metre on what the player stands beside. Keep good places for white linen in long quiet folds and for bare boards: a SECOND SET will use the same picture later. No single striking stain.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2. The origin is the point 0, 0, 0 of these numbers.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size, unless it is said.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) an empty white room 8 x 6 m and 4 m high with sw-high-door in the back wall, three sw-ring on the floor, from each a rope 4 cm thick straight up to the ceiling, two sw-basket in the corner and sw-broom leaning; (2) the rim of the pan: a path 3 m wide, four sw-rimrail in a row, then sw-rimgap, then two more, behind them nothing but pale paper. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-winch",
+   "triangles": 700,
+   "what": "The great winch on which all ropes of the city are wound: x -1.6..1.6, y -1..1, height 0..2.4. Two strong wooden trestles, x -1.6..-1.2 and x 1.2..1.6, on feet as deep as y -1..1; between them at height 1.3 a drum along X, 1.3 thick, with 14 even turns of pale rope on it, a little deeper in the middle; at the left end outside no wheel, at the right end a crank with one long handle, its grip rubbed bright by one hand for hundreds of years. The rope ends in a neat knot on the drum. Everything exact, cared for, almost loving. No blood, no hooks, no spikes: not a machine of torture.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-basket",
+   "triangles": 220,
+   "what": "A low round basket with a lid for coiled rope: x -0.45..0.45, y -0.45..0.45, height 0..0.8: pale willow in broad flat strips, lid lying a little crooked, under its edge one end of rope 25 cm long. Closed inside: one sees only the dark gap below the lid.",
+   "far": "one simple closed form of at most 44 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-high-door",
+   "triangles": 160,
+   "what": "The frame of a door that people used who walked on the ceiling: x -1.1..1.1, y -0.15..0.15, height 0..3, open in the middle, x -0.8..0.8, height 0..2.55. Below there is NO sill: the jambs simply go into the floor. Above, instead of a lintel, lies a THRESHOLD, height 2.55..3, a broad board on stone, its UNDERSIDE worn hollow in the middle as by many feet and paler there. No door leaf. Jambs plain pale wood.",
+   "far": "one simple closed form of at most 32 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-high-leaf",
+   "triangles": 90,
+   "what": "The leaf for that frame: x 0..1.6 (hinge at x 0), y -0.04..0.04, height 0.03..2.53: four pale planks, two cross boards on the back. The handle is a plain iron latch at height 2.05, higher than a man reaches with ease, and a place rubbed bright round it; at the usual height there is nothing.",
+   "far": "one simple closed form of at most 18 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-ring",
+   "triangles": 140,
+   "what": "An iron ring in the floor to which somebody is tied: x -0.3..0.3, y -0.3..0.3, height 0..0.2, the ring itself standing up to height 0.5: a square plate with four plain nails, on it an eye, in the eye a ring 0.34 wide and 4 cm thick, UPRIGHT as if something pulled it straight up; its inside upper edge rubbed bright. No rope: the engine draws it from height 0.5 upwards.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-rimrail",
+   "triangles": 90,
+   "what": "A piece of the stone rail at the rim of the city, for rows: x -1..1, y -0.15..0.15, height 0..1.1: a plain low wall of pale stone, two blocks and a rounded coping, no balusters. Left and right border open and fitting.",
+   "far": "one simple closed form of at most 18 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-rimgap",
+   "triangles": 120,
+   "what": "The place where that rail has an opening through which people have been pushed for a long time, politely, one every few mornings. x -1..1, y -0.15..0.15, height 0..1.1: the rail ends at x -0.5 and x 0.5, both ends worn round and smooth, not broken; between them on the floor, x -0.5..0.5, y -1..0.15, height 0..0.03, one slab polished hollow and brighter than all others, its bright trace narrowing towards the edge. Left and right border open and fitting to sw-rimrail. No marks of struggle.",
+   "far": "one simple closed form of at most 22 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-broom",
+   "triangles": 90,
+   "what": "A very wide soft broom, leaning: the head x -0.55..0.55, y -0.08..0.08, height 0..0.22, pale bristles in one block, one side worn shorter; the handle 3.5 cm thick from the middle of the head to height 1.6, leaning back so that its upper end lies at y 0.35. Clean.",
+   "far": "one simple closed form of at most 18 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/highpan.jpg",
+  "soulwork/art/concepts/highpan-2.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "soulwork/assets/sheets/white.jpg",
+  "soulwork/assets/sheets/whitestone.jpg"
+ ]
+}
