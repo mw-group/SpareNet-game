@@ -16,9 +16,9 @@ const items: Record<string, Item> = {
     ] },
   hook: {
     name: ['Cargo Hook', '荷鉤', '货钩'],
-    use: ['Light and short. Heavy blow: drags the foe a step closer, and brings down what floats.', '軽くて短い。強攻撃で相手を一歩引き寄せ、浮いているものは引き落とす。', '又轻又短。重击把对方拉近一步，飘着的会被拽下来。'],
+    use: ['Light and short. Heavy blow: drags the foe a step closer, and brings down what floats.', '軽くて短い。強攻撃で相手を一歩引き寄せ、浮いているものは引きずり下ろす。', '又轻又短。重击把对方拉近一步，飘着的会被拽下来。'],
     text: [
-      'For swinging crates in off the crane.\nWhen someone grew too light and drifted off the ledge, the dockers hooked them back. In the early days they were quick enough.',
+      'For swinging crates in off the crane.\nWhen someone grew too light and drifted off the ledge, the dockers hooked them back. In the early days they got there in time.',
       '吊り荷をたぐり寄せるための手鉤。\n軽くなりすぎた者が崖から流されると、荷役がこれで引き戻した。はじめのうちは、間に合っていた。',
       '用来把吊着的货箱拉到跟前。\n有人太轻，从崖边飘出去，吊货的就用它拽回来。起初都还来得及。',
     ] },
@@ -32,7 +32,7 @@ const items: Record<string, Item> = {
     ] },
   maul: {
     name: ['Weight Maul', '分銅槌', '砣锤'],
-    use: ['Very heavy, slow to recover. The more weight you carry with you, the harder it breaks their footing.', 'とても重く、空振りの隙が大きい。重さを多く抱えているほど、相手の構えを深く崩す。', '非常重，挥空了很难收回来。你身上带的重量越多，它砸得越狠。'],
+    use: ['Very heavy, slow to recover. The more weight you carry with you, the harder it breaks their footing.', 'とても重く、空振りの隙が大きい。重みを多く抱えているほど、相手の構えを深く崩す。', '非常重，挥空了很难收回来。你身上带的重量越多，它砸得越狠。'],
     text: [
       'A scale weight lashed to a wooden handle.\nThe bearers beat other people\'s lead flat with it. Flat, there is room for one more.',
       '木の柄に分銅をくくりつけた槌。\n鉛負いたちは、これで他人の鉛を平たく叩いた。薄ければ、もう一枚背負える。',
@@ -68,7 +68,7 @@ const items: Record<string, Item> = {
   // ───────── Clothes ─────────
   'rags-body': {
     name: ['Wrapping Cloth', '巻き布', '裹布'],
-    use: ['Weighs next to nothing and stops nothing. You catch your breath sooner.', 'ほとんど重さがなく、身を守りもしない。息の戻りはじめが早い。', '几乎没有重量，也挡不住什么。停下来很快就能喘过气。'],
+    use: ['Weighs next to nothing and stops nothing. You catch your breath sooner.', 'ほとんど重さがなく、守りにもならない。息がすぐに整いはじめる。', '几乎没有重量，也挡不住什么。停下来很快就能喘过气。'],
     text: [
       'The cloth you woke up in.\nThe knot is where you cannot reach. Someone took care over it.',
       '目が覚めたとき、体に巻かれていた布。\n結び目は手の届かないところにある。ていねいに結んである。',
@@ -183,15 +183,15 @@ const items: Record<string, Item> = {
   // ───────── Charms ─────────
   'empty-pan': {
     name: ['Empty Pan', '空の皿', '空秤盘'],
-    use: ['While you carry no weight at all, blows pass you by a little longer in a roll.', '重さをひとつも抱えていないとき、転がる間に打たれにくくなる。', '身上一点重量都没带的时候，翻滚更不容易被打中。'],
+    use: ['While you carry no weight at all, a roll keeps you clear of blows a little longer.', '重みをひとつも抱えていないとき、転がって攻撃をかわせる間が少し延びる。', '身上一点重量都没带的时候，翻滚更不容易被打中。'],
     text: [
       'A brass pan the size of a palm. Two of its three cords are gone.\nHang it up empty and it sinks, by about the thickness of a hair.',
-      '手のひらほどの真鍮の皿。三本の吊り緒のうち、二本は切れている。\n何も載せずに吊るすと、髪の毛一本ぶんだけ、下がる。',
+      '手のひらほどの真鍮の皿。三本の吊り緒のうち、二本は切れている。\n何も載せずに吊るすと、髪の毛一本ぶんだけ下がる。',
       '巴掌大的铜盘，三根吊绳断了两根。\n什么也不放，把它提起来，它会往下沉一根头发那么多。',
     ] },
   'luggage-tag': {
     name: ["Someone's Claim Tag", '誰かの預かり札', '别人的寄存牌'],
-    use: ['If you fall again before reaching what you dropped, it is not lost. Works once, then the tag is gone.', '落とした重さを拾う前にまた倒れても、一度だけ失わずにすむ。使うと札は消える。', '掉在地上的重量还没捡回来又倒下时，那一堆不会丢。只管用一次，用完牌子就没了。'],
+    use: ['If you fall again before reaching what you dropped, it is not lost. Works once, then the tag is gone.', '落とした重みを拾う前にまた倒れても、一度だけ失わずにすむ。使うと札は消える。', '掉在地上的重量还没捡回来又倒下时，那一堆不会丢。只管用一次，用完牌子就没了。'],
     text: [
       'A wooden tag with a number on both sides.\nGoods are returned to the tag, not to the person.',
       '表にも裏にも同じ番号を彫った木の札。\n品は札と引き換えに返す。人は問わない。',
@@ -199,7 +199,7 @@ const items: Record<string, Item> = {
     ] },
   'lead-tongue': {
     name: ['Lead Tongue', '鉛の舌', '铅舌头'],
-    use: ['When the broth is gone you can still drink: you swallow some of the weight you carry, and it is spent.', '汁が尽きても飲む動作ができる。抱えた重さをひと塊のみこんで癒やす。のんだぶんは戻らない。', '汤喝完了还能再“喝”：吞下一份身上带的重量来疗伤。吞掉的就没有了。'],
+    use: ['When the broth is gone you can still drink: you swallow some of the weight you carry, and it is spent.', '汁が尽きても飲む動作ができる。抱えた重みをひと塊のみこんで、傷を癒やす。のんだぶんは戻らない。', '汤喝完了还能再“喝”：吞下一份身上带的重量来疗伤。吞掉的就没有了。'],
     text: [
       'A piece of lead shaped like a tongue, to be held in the mouth.\nBearers get one on their first day, so as not to say whose it is they carry.',
       '舌の形をした鉛。口に含んで使う。\n鉛負いは初日に渡される。誰のぶんを背負っているか、言わないように。',
@@ -330,7 +330,7 @@ const items: Record<string, Item> = {
       '云上面不下雨，伞布从来没有湿过。\n伞尖倒是磨短了，天天拿着散步。',
     ] },
   casement: {
-    name: ['Casement', '窓', '窗扇'],
+    name: ['Casement', '開き窓', '窗扇'],
     use: ['You can see through it. The first blow after a rest shatters the glass outward. The bare frame can only turn blows aside.', '構えたまま前が見える。休んだあと最初の一撃で硝子が外へ砕ける。枠だけになると、弾くことしかできない。', '举着也看得见前面。休息后头一次挨打，玻璃会向外碎开。剩下窗框，只能用来弹开。'],
     text: [
       'The pane is misted over, all but one round patch at the height of a forehead.',
@@ -356,7 +356,7 @@ const items: Record<string, Item> = {
       '下摆缝着一圈绳扣，是拴人用的。\n没有一个是扯断的。',
     ] },
   'gown-arms': {
-    name: ['Sleeping Cuffs', '眠り帯', '睡觉用的腕带'],
+    name: ['Sleeping Cuffs', '眠り輪', '睡觉用的腕带'],
     use: ['Next to no weight.', 'ほとんど重さがない。', '几乎没有重量。'],
     text: [
       'Soft cuffs that keep a sleeper from drifting to the ceiling.\nOne is let out to the last hole. There is room in it for two hands.',
@@ -409,10 +409,10 @@ const items: Record<string, Item> = {
   // ───────── Charms ─────────
   'beam-star': {
     name: ['Beam Star', '竿の星', '秤星'],
-    use: ['Weight you lay down draws foes over to look.', '下ろした重さに、敵が引き寄せられて見に行く。', '你放下的重量，会引敌人过去看。'],
+    use: ['Foes come over to look at any weight you lay down.', '下ろした重みを、敵が見に来る。', '你放下的重量，会引敌人过去看。'],
     text: [
       'One point of a brass star from the great beam. Whole, it was as wide as a cartwheel.',
-      '大竿から落ちた真鍮の星の、先のひとかけら。もとは車輪ほどもある。',
+      '大竿から落ちた真鍮の星の、先のひとかけら。もとは車輪ほどもあった。',
       '大梁上掉下来的铜星的一个尖。整颗有车轮那么大。',
     ] },
   doorbell: {
@@ -420,7 +420,7 @@ const items: Record<string, Item> = {
     use: ['Rings once, softly, when something hidden is close by.', '隠れているものが近くにいると、一度だけ小さく鳴る。', '附近有东西躲着的时候，会轻轻响一声。'],
     text: [
       'The button has been pressed hollow.\nThere was never a wire behind it.',
-      '釦は、押されてくぼんでいる。\n裏に、線はつながれていない。',
+      '釦は、押されてくぼんでいる。\n裏の線は、はじめからつながっていない。',
       '按钮被按得凹下去了。\n后面从来没有接过线。',
     ] },
   thimble: {
@@ -473,7 +473,7 @@ const items: Record<string, Item> = {
     name: ["A Mover's List", '運び手の控え', '搬运工的单子'],
     text: [
       '"Monday. One chair. He always sits in the same one."\n"Tuesday. One husband. He asked where the chair was."',
-      '「月曜。椅子、一脚。いつも同じのに座るため」\n「火曜。夫、一名。椅子はどこかと訊いたため」',
+      '「月曜。椅子、一脚。いつも同じ椅子に座るため」\n「火曜。夫、一名。椅子はどこかと訊いたため」',
       '“星期一。椅子一把。他总是坐同一把。”\n“星期二。丈夫一名。他问椅子去哪了。”',
     ] },
   'slip-returned': {
@@ -501,7 +501,7 @@ const items: Record<string, Item> = {
   // ═════════ The third area, the Pillar: docs/PILLAR.md ═════════
   rule: {
     name: ['Long Rule', '長尺', '长尺'],
-    use: ['Heavy. It only goes straight: a very long thrust, a very long downward blow. At home on narrow stairs.', '重い。まっすぐにしか使えない。突きも振り下ろしも、とても長い。狭い階段で強い。', '很重，只走直线。刺得远，竖劈也远，不会横扫。窄楼梯上最好用。'],
+    use: ['Heavy. It only goes straight: a very long thrust, a very long downward blow. At home on narrow stairs.', '重い。まっすぐにしか使えない。突きも振り下ろしも、とても長い。狭い階段でこそ活きる。', '很重，只走直线。刺得远，竖劈也远，不会横扫。窄楼梯上最好用。'],
     text: [
       'Marked along both edges.\nThe two sides do not agree.',
       '両側の縁に、目盛りが刻んである。\n右と左が、合っていない。',
@@ -512,7 +512,7 @@ const items: Record<string, Item> = {
     use: ['Light. Thrown on its line, it goes round shields. The less you carry, the farther it flies.', '軽い。糸の先で振り飛ばすと、盾を回りこむ。身が軽いほど、遠くまで届く。', '很轻。甩出去，绳子能绕过盾牌。身上越轻，甩得越远。'],
     text: [
       'A cone of lead on a line. It was kept in a locked drawer.\nThe label says: "Leads to arguments."',
-      '糸のついた円錐の鉛。鍵のかかる引き出しにしまってあった。\n札には「争いのもと」とある。',
+      '円錐形の鉛に、糸がついている。鍵つきの引き出しにしまってあった。\n札には「争いのもと」とある。',
       '锥形的铅坠，拴着一根线，从前锁在抽屉里。\n标签上写着：“引起争论。”',
     ] },
   dial: {
@@ -533,7 +533,7 @@ const items: Record<string, Item> = {
     ] },
   'robe-body': {
     name: ["Needle Reader's Robe", '針見の衣', '看针人的长袍'],
-    use: ['Light. Laying weight down carries you one step back, at no cost in stamina.', '軽い。重さを下ろすと、そのまま一歩さがる。体力は使わない。', '很轻。放下重量的那一下，人会顺势退一步，不花体力。'],
+    use: ['Light. Laying weight down carries you one step back, at no cost in stamina.', '軽い。重みを下ろすと、そのまま一歩さがる。体力は使わない。', '很轻。放下重量的那一下，人会顺势退一步，不花体力。'],
     text: [
       'The back is shiny, and white with the chalk of one particular wall.\nThe needle cannot be seen from there.',
       '背中が光っている。いつも同じ壁の、白い粉がついている。\nその壁ぎわからは、針が見えない。',
