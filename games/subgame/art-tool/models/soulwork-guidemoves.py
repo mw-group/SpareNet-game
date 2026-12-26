@@ -27,7 +27,7 @@ foe('sw-moves-guide', 'the woman who keeps the lamps', 'sw-guide', FIRST, """  1
 import json
 p = os.path.join(here, 'sw-moves-guide.json')
 if os.path.exists(p):
-  d = json.load(open(p)); d['keep'] = d.get('keep', '') + "\n- Do not change the mesh, the paint or the weights, except where a weight tears in one of these motions; say where. A second file sw-guide-far.glb is not needed in this run, but its bones are the same: publish the same motions in it too, if your script can do that from refs/sw-guide-far.glb without other work."
+  d = json.load(open(p)); d['keep'] = d.get('keep', '') + "\n- Do not change the mesh, the paint or the weights, except where a weight tears in one of these motions; say where. A SECOND FILE sw-guide-far.glb is needed too (she changes to it at 12 m and nobody may notice): from refs/sw-guide-far.glb, at most 1200 triangles, the same bones, the motions idle, look, talk, farewell, ground-idle, ground-look, ground-talk with the same names and lengths; its texture reduced to ONE JPEG 256 x 256 (eyes and mouth still in the right place); and its two sash ends, sleeves and hem must have the same outline as the near figure's in the same pose, now the sash ends differ visibly: mend that, compare both at 12 m laid over each other.\n- In all talking and looking motions face AND eyes point straight to the front or at most 5 degrees off, chin level or a little raised, so that the camera sees both eyes; tilts are small."
   # What is said there about blows does not hold for her.
   import re
   k = d['keep']; k = re.sub(r"- THE GAME MOVES THE FIGURE.*?(?=- THE MOTIONS:)", '- The bone root stays at zero in every motion.\n', k, flags=re.S); k = k.replace('; the moment of the greatest speed of the striking part of every blow', '')
