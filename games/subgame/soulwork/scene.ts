@@ -214,8 +214,9 @@ export class Scene {
     const free = (this.pool[model] ??= []).pop(), s: Spark = free ?? { it: this.stage.add(model), t: 0, long, x, y, z, vx: 0, vy: 0, vz: 0, size, grow: 0 };
     s.t = 0; s.long = long; s.x = x; s.y = y; s.z = z; s.size = size; s.vx = s.vy = s.vz = s.grow = 0; s.it.visible = true; (s as Spark & { model: string }).model = model; this.sparks.push(s); return s;
   }
-  burst(model: 'spark' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1): void {
-    for (let i = 0; i < count && this.sparks.length < 70; i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = Math.random() * 6.283, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
+  /** To all sides, or `to` one side in degrees, within a fan of `fan`. */
+  burst(model: 'spark' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1, to = 0, fan = 360): void {
+    for (let i = 0; i < count && this.sparks.length < 70; i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = (to + (Math.random() - 0.5) * fan) / DEG, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
   }
   /** What the big one throws up: dark water and small weights, far out while it bites, and once in a heap before its feet. */
   private spout(b: Body, dt: number): void {
@@ -227,7 +228,7 @@ export class Scene {
   }
   /** How high a jump has carried the body as it is drawn. */
   high(b: Body): number { const p = this.bodies.get(b.id); return b.lift + (p instanceof BoxFoe ? p.high : 0); }
-  nudge(b: Body, to: number, by: number): void { (b === this.world.hero ? this.hero : this.bodies.get(b.id))?.nudge(to, by); }
+  nudge(b: Body, to: number, by: number, back?: number): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.nudge(to, by, back); else p?.nudge(to, by); }
   flash(at: Spot, size: number): void { this.one('flash', at.x, at.y, at.z, 0.16, size); }
 
   // ───────── Every frame ─────────

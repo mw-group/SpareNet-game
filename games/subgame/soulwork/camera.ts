@@ -20,10 +20,12 @@ export class Eye {
   look: Look = { eye: { x: 0, y: 0, z: 0 }, at: { x: 0, y: 0, z: 1 }, fov: FOV };
   /** Metres between the eye and the hero's head: very near, the hero is not drawn. */
   room = FAR;
+  /** How much nearer it shall come, 0 to 1: for the finishing thrust. It goes there and back slowly, and never when a wall is close behind. */
+  near = 0; private drawn = 0;
   private x = 0; private y = 0; private z = 0; private far = FAR; private idle = 9; private locked = 0; private mx = 0; private my = 0; private mz = 0; private side = 0.35; private over = 0;
 
   /** At once behind the hero. */
-  behind(h: Body): void { this.yaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = 0; }
+  behind(h: Body): void { this.yaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = this.near = this.drawn = 0; }
 
   private rise = 0; private top = { x: 0, y: 0, z: 0 }; private dir: [number, number, number] = [0, 0, 1]; private wide = FOV; private slow = 0;
   /** Going round a wall: how far the eye stands to the side of its own direction and above it, and where it is bound for. `yaw` stays as it is, so that "ahead" does not turn under his hand. */
@@ -93,7 +95,8 @@ export class Eye {
     const clear = ground.ray(from, to, skin) * this.far;
     // In at once, out slowly: a pillar that passes must not pump the picture.
     this.room = clear < this.room ? Math.max(clear, soft(this.room, clear, 30, dt)) : soft(this.room, clear, 3.2, dt); if (this.room > clear) this.room = clear;
-    const q = this.room / this.far, eye = { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q, z: from.z + (to.z - from.z) * q };
+    this.drawn = soft(this.drawn, this.near * Math.max(0, Math.min(1, this.room - 2.4)), this.near ? 4 : 2, dt);
+    const q = this.room * (1 - this.drawn) / this.far, eye = { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q, z: from.z + (to.z - from.z) * q };
     // Pressed against a wall it looks over the hero's shoulder from a little higher, as far as the ceiling allows.
     const lift = Math.max(0, 1.5 - this.room) * 0.45; if (lift > 0) eye.y += lift * ground.ray(eye, { x: eye.x, y: eye.y + lift, z: eye.z }, 0.15);
     const l = this.locked;

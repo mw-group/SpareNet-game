@@ -12,6 +12,7 @@ import type { Cut } from './puppet';
 import { needs, Scene } from './scene';
 import { ALWAYS, LATER } from './models';
 import { Ear, VOICED } from './sound/ear';
+import { drives, feel, gives } from './fight/weight';
 import { hear } from './sounds';
 import { Folk, type People } from './talk';
 import { DEG, STEP, type Area, type Body, type Deeds, type News, type Spot, type Wish } from './types';
@@ -130,6 +131,7 @@ export class Play {
     }
     if ((this.later -= dt) <= 0 && !this.tending && !this.waking) void this.tend();
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
+    const f = feel(w.deeds.worn.right); this.eye.near = h.stance === 'act' && (h.move === 'kill' || h.move === 'backstab') && h.t < 0.95 ? f.end.near : 0;
     this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
     this.ear.update(dt, this.open);
     this.scene.update(this.open ? 0 : dt, this.eye.look, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
@@ -175,7 +177,7 @@ export class Play {
   // ───────── What happens ─────────
   private tell(n: News): void {
     this.ear.tell(n);
-    const w = this.world, h = w.hero, s = this.scene, u = this.hud, say = (k: string, v: string | number = ''): string => this.s.say(k, v), name = (id: string): string => menu.named(this.s, this.t, id);
+    const w = this.world, h = w.hero, s = this.scene, u = this.hud, f = feel(w.deeds.worn.right), say = (k: string, v: string | number = ''): string => this.s.say(k, v), name = (id: string): string => menu.named(this.s, this.t, id);
     const chest = (b: Body): Spot => ({ x: b.x, y: b.y + b.tall * 0.55, z: b.z }), feet = (b: Body, ahead = 0): Spot => ({ x: b.x + Math.sin(b.face / DEG) * ahead, y: b.y + 0.1, z: b.z + Math.cos(b.face / DEG) * ahead });
     switch (n.t) {
       case 'roll': s.burst('dust', feet(h), h.load >= 2 ? 5 : 3, 0.8, 0.45); u.learned('try-roll'); break;
@@ -190,7 +192,17 @@ export class Play {
       case 'hit':
         if (n.who === h) this.hush();
         if (n.by === null) break;
-        s.flash(n.at, n.heavy ? 1.5 : 1); s.burst(n.who === h ? 'spark' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4);
+        // The finishing thrust has its own picture, see 'riposte'.
+        if (n.by === h && (h.move === 'kill' || h.move === 'backstab')) break;
+        s.flash(n.at, n.heavy ? 1.5 : 1);
+        if (n.by === h) {
+          const c = cutOf(h) as (Cut & { force?: number; path?: readonly number[]; shape?: string }) | null, more = (c?.force ?? 1) >= 2 && h.move !== 'light1' && h.move !== 'light2' ? 1.35 : 1, to = drives(h, n.who, c?.shape === 'sweep' ? c.path : undefined);
+          s.burst('chip', n.at, Math.min(12, Math.round(f.chips * more)), f.speed * more, f.long, f.size, to, f.fan); if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.5, 0.5);
+          // Open or down it already moves with its whole body.
+          if (!['open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, to, f.lean * more * gives(n.who), f.back);
+          break;
+        }
+        s.burst(n.who === h ? 'spark' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4);
         if (!['hurt', 'open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, Math.atan2(n.who.x - n.by.x, n.who.z - n.by.z) * DEG, n.who.sort === 'tethered' ? 20 : 12);
         if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8) u.teach('try-guard'); }
         break;
@@ -198,8 +210,8 @@ export class Play {
       case 'guard-broken': break;
       case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (!w.deeds.bag.crumb) this.ctx.input.controls(this.buttons()); break;
       case 'lead-fell': s.burst('chip', n.at, 5, 1.8, 0.4); break;
-      case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.45); u.learned('try-guard'); break;
-      case 'riposte': case 'backstab': s.flash(n.at, 2); s.burst('chip', n.at, 12, 4, 0.6); break;
+      case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.4, 0.6, drives(h, n.by), 150); s.nudge(n.by, drives(h, n.by), f.turned * gives(n.by), 7); u.learned('try-guard'); break;
+      case 'riposte': case 'backstab': s.flash(n.at, 2); s.burst('chip', n.at, f.end.chips, f.speed, 0.6, f.size, drives(h, n.who), f.fan); if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.6, 0.6); if (n.who.stance !== 'dead') s.nudge(n.who, drives(h, n.who), f.end.lean * gives(n.who), f.back); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
       case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;

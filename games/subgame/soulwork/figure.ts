@@ -38,7 +38,7 @@ const way = (from: number, to: number): number => ((((to - from) % 360) + 540) %
 export class Figure {
   root: Thing; body: Body | null = null; readonly sort: string; readonly high = 0;
   private stage: Stage3D; private man: Thing; private shadow: Thing; private size: number; private known = new Map<string, string>(); private parts: Set<string>;
-  private face = 0; private y = 0; private lift = 0; private sink = 0; private nod = 0; private nodTo = 0; private last = ''; private lastT = 0; private calm = 9; private once = ''; private onceT = 0;
+  private face = 0; private y = 0; private lift = 0; private sink = 0; private nod = 0; private nodTo = 0; private bent = 0; private nodBack = 14; private last = ''; private lastT = 0; private calm = 9; private once = ''; private onceT = 0;
   private tool: Record<string, Thing | null> = { right: null, left: null }; private held: Record<string, string> = { right: '-', left: '-' };
 
   private shape: Shape; private phase = -1; private woke = true; private shed = 0; private sit = -1;
@@ -52,8 +52,9 @@ export class Figure {
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.once = ''; this.nod = 0; this.phase = -1; this.woke = false; this.shed = -1; }
-  nudge(to: number, by: number): void { this.nod = by; this.nodTo = to; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.once = ''; this.nod = this.bent = 0; this.phase = -1; this.woke = false; this.shed = -1; }
+  /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
+  nudge(to: number, by: number, back = 14): void { this.nod = by; this.nodTo = to; this.nodBack = back; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
   show(clip: string): void { if (this.man.clips.includes(clip)) { this.once = clip; this.onceT = 0; } }
   /** Down at a rest point: it stays so until it may walk again. */
@@ -153,7 +154,7 @@ export class Figure {
     if (timed) this.man.time = w.at as number; this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
     const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face;
-    this.nod *= Math.exp(-14 * dt); const push = (this.nodTo - this.face) / DEG; r.rx = this.nod * Math.cos(push); r.rz = -this.nod * Math.sin(push);
+    if (go) this.nod *= Math.exp(-this.nodBack * dt); this.bent += (this.nod - this.bent) * (1 - Math.exp(-45 * dt)); const push = (this.nodTo - this.face) / DEG; r.rx = this.bent * Math.cos(push); r.rz = -this.bent * Math.sin(push);
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
     // What comes down from above shows its place on the ground, larger and larger.
     const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
