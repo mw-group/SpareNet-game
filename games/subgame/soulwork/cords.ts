@@ -8,7 +8,7 @@ import type { World } from './world';
 /** At what height a blow parts it, metres a second what is above goes up, and how far. */
 const AT = 1.1, UP = 3.2, AWAY = 14;
 /** How far off they are still seen, sideways and in height, and how near to each other some make one group: whole, it is drawn at once. */
-const SEEN = 60, FLOORS = 40, GROUP = 24;
+const SEEN = 44, FLOORS = 40, GROUP = 24;
 /** Whose fall lets go of which ropes. */
 const LETS: [done: string, ropes: string][] = [['high-gatherer', 'high-other-']];
 /** Degrees and seconds of one swing of a rope that hangs, and how much of it lies on the ground. */
