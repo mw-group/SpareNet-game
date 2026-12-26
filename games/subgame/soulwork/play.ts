@@ -41,7 +41,7 @@ function between(a: Look, b: Look, k: number): Look {
   return { eye, at: { x: eye.x + m(p[0], q[0]) * 4, y: eye.y + m(p[1], q[1]) * 4, z: eye.z + m(p[2], q[2]) * 4 }, fov: m(a.fov, b.fov) };
 }
 /** What is known of an area before it is fetched. */
-interface Known { id: string; next: string[]; rests: string[] }
+export interface Known { id: string; next: string[]; rests: string[] }
 
 const cutOf = (b: Body): Cut | null => (b.stance === 'act' ? ((b.fight as { mv: Cut | null } | undefined)?.mv ?? null) : null);
 
