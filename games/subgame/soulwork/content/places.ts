@@ -54,9 +54,9 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   ] },
   'look-blanket': { text: ['A mended blanket. The patches are thick oxhide.', '繕った毛布。つぎは、厚い牛革だ。', '一条补过的毯子。补丁是厚牛皮的。'] },
   'look-steps': { text: [
-    'Footholds cut into the wall of the pit. Low down they are close together. Higher up they are farther apart.',
-    '穴の壁に刻んだ足がかり。下のほうは間が狭く、上へ行くほど広くなる。',
-    '坑壁上凿出来的脚窝。底下的挨得很近，越往上，隔得越开。',
+    'A wooden ladder. The low rungs are worn thin in the middle. The high ones are almost new.',
+    '木のはしご。下の段は、まん中がすり減っている。上の段は、ほとんど新しいままだ。',
+    '一架木梯子。底下几级，中间磨薄了。上面几级，还像新的。',
   ] },
   'look-pan': { text: [
     'The smallest pan in the hall. A cloth is folded in the bottom of it.\nThere is dust on everything here. There is none on the cloth.',
@@ -68,7 +68,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
     '門番の腰掛け。\n足もとの石が、二つ、すり減ってくぼんでいる。',
     '看门人的凳子。\n脚下的石头，磨出了两个窝。',
   ] },
-  'look-crates': { text: ['Every label is in a different hand. Every crate is the same size.', '札の字は、どれも違う。箱の大きさは、どれも同じだ。', '签条上的字各不相同。箱子全都一样大。'] },
+  'look-crates': { text: ['Every label is in a different hand. They all name the same goods.', '札の字は、どれも違う。書いてある品は、どれも同じだ。', '签条上的字各不相同。写的都是同一种货。'] },
   'look-receipts': { text: ['Receipts, ankle deep.', '預かり証が、くるぶしまで積もっている。', '收条，积到脚踝那么深。'] },
   'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは、白い。低いほうには、灯がともっている。あいだに、梁が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
 
