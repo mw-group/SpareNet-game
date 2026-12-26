@@ -230,8 +230,8 @@
 
 | 编号 | 名字 | 做什么 | 看得见的 |
 |---|---|---|---|
-| `cord` | 一截绳子 ／ Length of Cord ／ 紐ひと切れ | 次数加一 | 瓶颈上多一个结。几级就几个结 |
-| `salt` | 一块盐 ／ Lump of Salt ／ 塩のかけら | 每一口更管用 | 瓶底多一层白 |
+| `flask-more` | 一截绳子 ／ Length of Cord ／ 紐ひと切れ | 次数加一 | 瓶颈上多一个结。几级就几个结 |
+| `flask-better` | 一块盐 ／ Lump of Salt ／ 塩のかけら | 每一口更管用 | 瓶底多一层白 |
 
 盐是眼泪干了以后剩下的，这句话谁也不说，只写“干了以后剩下的。没有一杆秤称过它”。放的地方照这个想：绳子在捆过东西、拴过人的地方；盐在枕边、窗台、桌角，有人坐了很久的地方（06）。
 
@@ -257,9 +257,9 @@
 - 十级以后：Any more, and it would be bitter. ／ これ以上は、苦くなる。 ／ 再放就苦了。
 
 **摆碗的还他东西**（接在原来的话后面，各加一句；鱼尾上的彩绳本来就要解下来）
-- 鱼，还 `cord`：Keep the ribbon. It will still hold a knot. ／ 紐は、持っておいき。まだ丈夫だよ。 ／ 绳子你拿去，还结实。
-- 果酱，还 `cord`：Take the cord that was round it. A shelf has no use for one. ／ 巻いてあった紐は、持っておいき。棚に置くなら、いらないから。 ／ 罐子上的绳子你拿去。放着不动，用不着捆。
-- 崖葱，还 `salt`：Here, some salt. The broth has enough. ／ 塩をあげよう。汁のほうは、足りてるから。 ／ 盐给你一块。汤里够咸了。
-- 番茄，还 `salt`：Salt goes with a tomato. Nobody is eating this one, so you have it. ／ トマトには塩なんだけどね。これは食べないから、あんたにあげる。 ／ 番茄该配盐。这个不吃，盐你拿去。
+- 鱼，还 `flask-more`：Keep the ribbon. It will still hold a knot. ／ 紐は、持っておいき。まだ丈夫だよ。 ／ 绳子你拿去，还结实。
+- 果酱，还 `flask-more`：Take the cord that was round it. A shelf has no use for one. ／ 巻いてあった紐は、持っておいき。棚に置くなら、いらないから。 ／ 罐子上的绳子你拿去。放着不动，用不着捆。
+- 崖葱，还 `flask-better`：Here, some salt. The broth has enough. ／ 塩をあげよう。汁のほうは、足りてるから。 ／ 盐给你一块。汤里够咸了。
+- 番茄，还 `flask-better`：Salt goes with a tomato. Nobody is eating this one, so you have it. ／ トマトには塩なんだけどね。これは食べないから、あんたにあげる。 ／ 番茄该配盐。这个不吃，盐你拿去。
 
 **灯的菜单里那一项**：Go to another lamp ／ 別の灯へ ／ 去别的灯。灯的名字用 `rest-…`，按 `area-…` 分开，都已经有了。

@@ -215,7 +215,7 @@ const items: Record<string, Item> = {
       '朝までに、灯の下にたまるもの。透きとおって、少し温かい。\n瓶は軽い。中身は、軽くない。',
       '灯底下过一夜，会积下一点。清的，有些温。\n瓶子很轻。里面的不轻。',
     ] },
-  cord: {
+  'flask-more': {
     name: ['Length of Cord', '紐ひと切れ', '一截绳子'],
     use: ['For the Lamplighter, when she is there. She ties a knot in it round your flask: one more draught.', '灯ともしがいるときに渡す。瓶に結んでくれて、飲める回数がひとつ増える。', '掌灯的在的时候，交给她。她在瓶子上打一个结，就能多喝一口。'],
     text: [
@@ -223,7 +223,7 @@ const items: Record<string, Item> = {
       '結び目ひとつぶんの長さ。\n前に縛っていたものの形に、まだ曲がっている。',
       '只够打一个结。\n从前捆过什么，弯还留在上面。',
     ] },
-  salt: {
+  'flask-better': {
     name: ['Lump of Salt', '塩のかけら', '一块盐'],
     use: ['For the Lamplighter, when she is there. She puts it in your flask: every draught heals more.', '灯ともしがいるときに渡す。瓶に入れてくれて、ひと口ごとに、よく癒えるようになる。', '掌灯的在的时候，交给她。她放进瓶子里，每一口都更管用。'],
     text: [
