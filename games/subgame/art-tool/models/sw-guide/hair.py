@@ -237,50 +237,76 @@ def dress(m):
     lift=1720-max(q[2] for q in m.p)
     for p in m.p:p[2]+=lift*smooth((p[2]-1682)/36)
 
+TIP_MM=5.8
+TAPER_MM=48
+
 def wisps(m):
+    """Two temple strokes and three trailing ends. All dimensions in mm."""
     m.tag='cut'
-    for k,s in sides.items():
-        def trail(points,angle,width,col,N,side):
-            ids=[]
-            for i in range(N+1):
-                t=i/N
-                p=spline(points,t*(len(points)-1))
-                if col in (1,2) and s>0:
-                    p[0]-=(39 if col==1 else 61)*smooth((1540-p[2])/262)
-                if col==0:
-                    p[0]+=.9*s*sin(t*5.3)+1.1
-                    if N==8:p[0]+=3.6*t+2.1*sin(t*5.8)
-                a=radians(spline(angle,t*(len(angle)-1)))
-                D=spline(width,t*(len(width)-1))*v(cos(a),sin(a),0)
-                w=lock_weight(p[2],s*side)
-                if col in (1,2):w=lerpw('head',w,smooth((1570-p[2])/326))
-                row=[m.add((p+D*d)*v(s,1,1),w,(6+64*col+52*j,7+498*t)) for j,d in enumerate((-1,1))]
-                if i:m.band(prev,row)
-                ids.append([v[0] for v in row])
-                prev=row
-            fair(m,ids,frames)
-            # Keep the bundles close to the shoulders as the head bows.
-            # A second pass on the two boundaries smooths both silhouettes.
-            for j in [0,1]:fair(m,[[row[j]] for row in ids],frames)
-        frames=[pose(name) for name in ('rest','lamp','you','give','stand')]
-        trail([(18,-83,1676),(31,-84,1659),(42,-84,1634),(49,-79,1611),
-               (56,-70,1587),(62,-57,1564),(67,-43,1538),(76,-32,1512)],
-              [28,42,41,27],[5,10,14,13,10],0,15,1)
-        trail([(57,-66,1652),(75,-46,1612),(88,-6,1574),(97,31,1539),(114,59,1493),
-               (141,81,1435),(194,98,1354),(217,112,1291),(211,126,1223),(190,140,1152),
-               (193,147,1084),(218,145,1014),(255,141,959)],
-              [57,51,18,-17],[8,18,22,17,13],1,16,1)
-        trail([(78,48,1542),(113,73,1482),(179,84,1413),(226,99,1315),(243,119,1239),
-               (244,151,1160),(236,170,1080),(245,175,977),(262,179,903),
-               (252,174,852),(218,166,813)],
-              [20,2,-15],[6,16,24,30,21],2,14,1)
-        # Fine loose strands turn forward over each shoulder.
-        trail([(57,-64,1595),(62,-56,1568),(67,-48,1540),(70,-41,1511),
-               (74,-40,1483),(83,-46,1456),(99,-59,1435),(121,-75,1419)],
-              [42,19,-26,-39],[4,8,11,14],0,8,.96)
-        trail([(85,119,1413),(128,153,1346),(152,190,1268),(156,221,1180),(135,247,1106),
-               (92,264,1011),(36,296,919),(24,304,812),(62,269,724),(56,258,654),(43,230,603)],
-              [26,3,-32],[11,23,34,36,26],3,9,.8)
+    m.strand_lengths=[]
+    # Lay a shallow turn across the fall. Two connected facets give each
+    # stroke a silhouette even looking along either of its edges.
+    frames=[pose(name) for name in ('rest','lamp','you','give','stand')]
+    def stroke(lane,keys,n,side,turn):
+        # Sample in arc length, reserving extra stations for the tip.
+        curve=np.array([spline(keys,t) for t in np.linspace(0,len(keys)-1,221)])
+        distance=np.r_[0,np.cumsum(np.linalg.norm(np.diff(curve,axis=0),axis=1))]
+        tip=[TAPER_MM,27,TIP_MM,0] if lane<2 else [TAPER_MM,TIP_MM,0]
+        trunk=np.linspace(0,distance[-1]-TAPER_MM,n+1-len(tip),endpoint=False)
+        stops=np.r_[trunk,distance[-1]-np.array(tip)]
+        path=np.column_stack([np.interp(stops,distance,c) for c in curve.T])
+        # Use the same skin field as the adjoining lock, including the
+        # transition from the head into the side chains at the temples.
+        rows=[]
+        for i,p in enumerate(path):
+            w=lock_weight(p[2],side)
+            rows.append([m.add(p,w)[0] for _ in range(3 if i<n else 1)])
+        fair(m,rows,frames)
+        path=np.array([m.p[row[0]] for row in rows])
+        steps=np.diff(path,axis=0)
+        arc=np.r_[0,np.cumsum(np.linalg.norm(steps,axis=1))]
+        m.strand_lengths.append(arc[-1])
+        center=32+48*lane
+        directions=steps/np.linalg.norm(steps,axis=1)[:,None]
+        tangent=np.vstack([directions[0],directions[:-1]+directions[1:]])
+        for i,row in enumerate(rows[:-1]):
+            d=unit(tangent[i])
+            t=arc[i]/arc[-1]
+            a=radians(mix(*turn,smooth(t)))
+            across=unit(np.cross(v(sin(a),-cos(a),0),d))
+            facing=np.cross(d,across)
+            nominal=(7.45 if lane<2 else 8.50)+.37*sin(pi*t)
+            # Leave room for stretching under the hair bones in the 60 mm limit.
+            width=nominal*np.interp(arc[-1]-arc[i],[TIP_MM,TAPER_MM],[.52,1])
+            band=[]
+            for j,(u,h) in enumerate(((-.5,-.29),(0,.58),(.5,-.29))):
+                m.p[row[j]]=path[i]+width*(across*u+facing*h)
+                band.append((row[j],center+18*(j-1),12+488*t))
+            if i:m.band(prev,band)
+            prev=band
+        # Finish the stroke on its centreline with a true point.
+        m.band(prev,[(rows[-1][0],center,500)])
+
+    # The roots emerge through the turned hairline above each brow.
+    stroke(0,[(37,-78,1666),(43,-81.5,1646),(49,-79.5,1625),(55,-72,1605),
+              (59,-66,1586),(61,-60.5,1565),(63,-56,1543),(67,-50.5,1524),(74,-43.5,1505)],
+           11,.99,(44,43))
+    stroke(1,[(-37,-79,1668),(-43,-82,1647),(-49,-79.5,1627),(-55,-71.5,1607),
+              (-59,-65,1587),(-63,-58,1564),(-68,-50.5,1541),(-75,-44,1518),
+              (-84.5,-39.5,1498),(-97,-37,1480)],
+           13,-.99,(-40,-51))
+    # A windward accent, another at the quiet shoulder, and one lifting
+    # away from the very longest lock. Each starts under its parent sheet.
+    stroke(2,[(-114,74,1436),(-150,92,1394),(-188,113,1344),(-218,131,1279),
+              (-235,143,1208),(-238,148,1139),(-232,145,1062),(-236,137,990),(-255,126,932)],
+           17,-.8125,(-14,24))
+    stroke(3,[(175,159,1258),(209,178,1192),(235,194,1120),(248,202,1046),
+              (253,213,971),(257,233,902),(269,249,847),(293,261,798)],
+           12,.69,(15,-21))
+    stroke(4,[(24,233,1092),(36,261,1018),(53,283,940),(69,301,863),
+              (78,321,789),(77,346,714),(83,365,646),(98,374,594)],
+           11,.06,(9,36))
+
 
 def paint_hair(img,m):
     # Use one continuous set of brush coordinates on both halves of the atlas.
@@ -381,38 +407,43 @@ def paint_hair(img,m):
     # and its hairline retain the approved colours.
     u,t=pixels(667,6,68,98)
     img[6:104,667:735]*=(.48+.34*gauss((t-.77)/.17)*gauss((u-.41)/.47))[...,None]
-    return cuts()
+    return cuts(m.strand_lengths)
 
-def cuts():
+def cuts(lengths):
+    """One uninterrupted sweep in each lane, with ink carried into the gutter."""
     cut=np.zeros((512,256,4))
-    rng=np.random.default_rng(118)
-    for j in range(4):
-        u,t=pixels(j*64,0,64,512)
-        region=cut[:,64*j:64*(j+1)]
-        region[:,:,:3]=v(43,38,35)
-        for i in range([14,8,6,10][j]):
-            width=rng.uniform(.72,.98) if j==0 else rng.uniform(.56,1.12)
-            x=rng.uniform(-16,16)+rng.uniform(-6,6)*np.sin(t*rng.uniform(4,6)+rng.uniform(0,6))
-            x+=rng.uniform(-1.1,1.1)*np.sin(t*8+i)
-            life=rng.uniform(.52,.998)
-            if not j:
-                x=.78*x+3-9*t+7*np.sin(i+4*t)+2*np.sin(3*i+t*7)
-                life=rng.uniform(.34,.89)
-            if j:
-                x=x*(.52+.56*t)+3*np.sin(5*t+.9*i)
-                life=rng.uniform(.75,1.03)
-            amt=sat(width*(1-.49*t)+.49-np.abs(u*64-32-x))*smooth((life-t)*13)*smooth(28*t)
-            ink=v(51,45,42)+rng.uniform(-10,19)
-            if j and i%4==0:ink=v(69,61,56) if j>1 else v(61,55,50)
-            if not j:
-                ink=v(58,49,43)+rng.uniform(-9,13)
-                ink=ink+v(56,45,39)*(smooth((6-x)/19)*smooth(t/.42))[...,None]
-            if j:
-                ink=blend(v(37,34,32),ink,smooth(t/.42)*.8)
-            else:
-                ink=blend(v(39,35,33),ink,smooth(t/.21))
-            visible=amt>region[:,:,3]/255
-            region[visible,:3]=ink[visible];region[visible,3]=255*amt[visible]
+    cut[:,:,:3]=v(38,34,31)
+    for j,length in enumerate(lengths):
+        left=8+48*j
+        u,t=pixels(left,0,48,512)
+        x=(u-.5)*48
+        t=sat((512*t-12)/488)
+        # Solid to the root. No fine gaps for the 0.5 mask to break open.
+        end=(1-t)*length
+        edge=21.5*np.minimum(1,end/TIP_MM)
+        a=sat(edge+.5-abs(x))
+        # Broad, warm reflected light where the lock passes the cheek.
+        peak=gauss((x+4-4*np.sin(5*t+j))/8.4)
+        edge_light=gauss((x+15-2*np.sin(4.5*t))/3.0)
+        glow=gauss((t-.64)/.31) if j<2 else gauss((t-.45)/.30)
+        value=34+4*np.sin(6*t+j)+3*np.cos(x*.34+t*6)
+        value+=(7*peak+8*edge_light+4)*glow
+        color=value[...,None]*v(1.06,.985,.955)
+        if j<2:
+            color+=glow[...,None]*(.42+.44*peak+.38*edge_light)[...,None]*v(24,17,11)
+        # Broken highlights are changes of value only. Hold the silhouette
+        # together all the way through the crown and the soft cheek light.
+        grain=x+1.9*np.sin(5*t+.28*x+j)+1.4*np.sin(8*t+.34*x)
+        dry=np.sin(1.12*grain+2*t)+.65*np.cos(2.4*grain+t*2)
+        if j<2:
+            # Pick up the local values of the dark turn under the part.
+            root=np.interp(length*t,[0,4,9,18,29,42],[64,56,48,46,44,42])
+            color=blend(root[...,None]*v(1,.935,.908),color,smooth((length*t-17)/28))
+            color+=(gauss((x+(11 if j==0 else -11)-2*np.cos(t*6))/5.0)*glow)[...,None]*v(40,32,25)
+            color+=smooth((t-.75)/.24)[...,None]*v(17,12,9)
+        color+=(dry*(2.3+2.6*glow))[...,None]
+        cut[:,left:left+48,:3]=color
+        cut[:,left:left+48,3]=a*255
     return cut
 
 
