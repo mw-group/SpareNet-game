@@ -314,7 +314,7 @@ export class Scene {
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z) && !(q.part.kind === 'glb' && turnedAway(a.id, q.part.name, q.part.at![0], q.part.at![2], q.part.turn?.[1] ?? 0))) afar(q.pic, q.part);
     }
     if (low) {
-      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (a.id === 'field' ? 3 : 2) : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
+      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (a.id === 'field' || a.id === 'high' ? 3 : 2) : a.id === 'high' ? WIDE * 2 : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
       // What the eye does not make way for (map/ground.ts, slim) is left out while it hides him, and so it is not one with the rest.
       const thin = a.walls.filter((q) => slim(q) && q.look !== 'rail' && q.y1 - q.y0 > 1.3 && q.y1 - q.y0 < 14), alone = new Map<Part, Loose['pieces'][0]>();

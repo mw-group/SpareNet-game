@@ -26,14 +26,14 @@ const mat = (n, x, z, y0, y1) => { pad(x - 1.2, z - 1.2, x + 1.2, z + 1.2, y1, '
 // ───── 1. The winch house. One comes up in the dark among coils of rope; the door opens, and everything is white.
 pad(60, -78, 78, -56, 26, 'stone', THICK); wall(60, -78, 78, -78, 26, 6, HOUSE); wall(78, -78, 78, -56, 26, 6, HOUSE); wall(60, -56, 78, -56, 26, 6, HOUSE);
 wall(60, -78, 60, -56, 26, 6, { ...HOUSE, gaps: [[2.6, 5.4, 3], [17, 19.4, 3]] }); pad(59.4, -78.6, 78.6, -55.4, 32, 'roof');
-cliff(60, -77.4, 78, -77.4, 0, 26); cliff(77.4, -78, 77.4, -56, 0, 26); cliff(60, -56.6, 78, -56.6, 0, 26);
+cliff(60, -77.4, 78, -77.4, -1.4, 26); cliff(77.4, -78, 77.4, -56, -1.4, 26); cliff(60, -56.6, 78, -56.6, -1.4, 26);
 block(64, -67.4, 68.6, -62.6, 26, 1.6, 'counter'); for (const [x, z] of [[62.4, -76.4], [65, -76.6], [76, -58.4], [73.6, -57.8]]) block(x - 0.9, z - 0.9, x + 0.9, z + 0.9, 26, 1.3, 'crate');
 t.rest('winch', 64, 26, -72.4, 60, [62.6, 26, -71.6, 60]); door('way', 60, -75.3, 60, -72.7, 26, 2.95, [61.4, 26, -74]); sign('board-greet', 61, 26, -70.6, 90); item('house-rules', 'house-rules', 75.6, 26, -76);
 
 // ───── 2. The rim. Outside of it there is nothing. Where the railing stops, the ground is worn in lines that all lead outwards.
-pad(-52, -76, 60, -71, 26, 'stone', THICK); pad(28, -80, 38, -76, 26, 'stone', THICK); cliff(-52, -75.4, 60, -75.4, 0, 26); cliff(28, -79.4, 38, -79.4, 12, 26); cliff(28.6, -80, 28.6, -76, 12, 26); cliff(37.4, -80, 37.4, -76, 12, 26); cliff(-51.4, -76, -51.4, -54, 0, 26);
+pad(-52, -76, 60, -71, 26, 'stone', THICK); pad(28, -80, 38, -76, 26, 'stone', THICK); cliff(-52, -75.4, 60, -75.4, -1.4, 26); cliff(28, -79.4, 38, -79.4, 12, 26); cliff(28.6, -80, 28.6, -76, 12, 26); cliff(37.4, -80, 37.4, -76, 12, 26); cliff(-51.4, -76, -51.4, -54, -1.4, 26);
 const GAPS = [16, -8, -31]; low(-52, -76, 28, -76, 26, { gaps: GAPS.map((x) => [x + 51.2, x + 52.8]) }); low(38, -76, 60, -76, 26); low(28, -80, 38, -80, 26); low(28, -80, 28, -76, 26); low(38, -80, 38, -76, 26); low(-52, -76, -52, -54, 26);
-for (const x of GAPS) for (const d of [-0.5, 0, 0.45]) pad(x + d - 0.05, -75.9, x + d + 0.05, -73.7 - d, 26.015, 'lead', { thick: 0.03 });
+for (const x of GAPS) for (const d of [-0.5, 0, 0.45]) pad(x + d - 0.05, -75.9, x + d + 0.05, -73.7 - d, 26.015, 'worn', { thick: 0.03 });
 sign('look-firstday', 35.4, 26, -78.8, 180); sign('board-weekly', 11, 26, -71.9, 180); item('crumbs-1', 'crumb', 29.4, 26, -79, { count: 5 }); for (const x of [14.4, -9.8]) block(x - 0.1, -76.3, x + 0.1, -76.1, 26, 1.7, 'wood');
 // An empty cupboard on its way to the edge. Two of them see to it that nothing stays.
 block(1.4, -74.6, 2.4, -73.4, 26, 1.9, 'wardrobe'); foe('sweep-1', 'sweeper', 6, 26, -73.4, 270, { patrol: [[6, 26, -73.4], [22, 26, -73.4]] }); foe('sweep-2', 'sweeper', -24, 26, -73.4, 90, { patrol: [[-24, 26, -73.4], [-40, 26, -73.4]] });
@@ -43,7 +43,7 @@ block(-46, -71, 44, -66.4, 0, 32.6, 'house'); wall(44, -71, 60, -71, 26, 5, HOUS
 pad(-52, -71, -46, -58, 26, 'stone', THICK); wall(-52, -58, -46, -58, 26, 6, HOUSE); wall(-52, -71, -46, -71, 26, 5.4, { ...HOUSE, gaps: [[1.6, 4.4, 3]] }); pad(-52, -70.6, -46, -58, 32, 'stone', SLAB);
 wall(-52, -71, -52, -58, 27.1, 4.4, THIN); mat('mat-1', -49, -60.6, 26, 32); sign('board-floor', -47, 26, -68.6, 270);
 pad(-46, -66, -30, -58, 26, 'stone', THICK); slope(-30, -66, -22, -58, 26, 30, 'e', 'steps', THICK); pad(-22, -66, -2, -58, 30, 'stone', THICK); slope(-2, -66, 6, -58, 30, 34, 'e', 'steps', THICK);
-wall(-46, -58, -22, -58, 26, 9.8, HOUSE); wall(-22, -58, 6, -58, 30, 9.8, HOUSE); cliff(-46, -58.4, 6, -58.4, 0, 26);
+wall(-46, -58, -22, -58, 26, 9.8, HOUSE); wall(-22, -58, 6, -58, 30, 9.8, HOUSE); cliff(-46, -58.4, 6, -58.4, -1.4, 26);
 // The roofs over it: the same way, four steps higher, and nothing on either side but a line for the washing.
 pad(-46, -66, -30, -58, 32, 'stone', SLAB); slope(-30, -66, -22, -58, 32, 36, 'e', 'steps', SLAB); pad(-22, -66, -2, -58, 36, 'stone', SLAB); slope(-2, -66, 6, -58, 36, 40, 'e', 'steps', SLAB);
 low(-52, -58, -46, -58, 32); low(-52, -70.6, -52, -58, 32); low(-52, -70.6, -46, -70.6, 32); wall(-46, -70.6, -46, -66.2, 32, 1.6, { ...HOUSE, t: 0.4 });
@@ -66,7 +66,7 @@ for (const [n, x, z, h] of [[1, 25, -49, 30], [2, 16, -45, 26], [3, 33, -54, 28]
 block(24.8, -49.2, 25.2, -48.8, 34, 0.08, 'counter'); item('flask-more', 'flask-more', 25, 34, -48.2); sign('board-ring', 9, 34, -40.2, 180);
 foe('knot-1', 'knotter', 28, 34, -51, 270); foe('up-3', 'inverted', 41.6, 34, -48, 270); pad(39.4, -50.4, 43.8, -45.6, 37.8, 'planks', { thick: 0.2 }); item('push-board', 'push-board', 42, 34, -64); item('loose-end', 'loose-end', 42.6, 40, -64.6);
 // Down a rope ladder, back to the first lamp.
-pad(44, -61, 60, -53, 26, 'stone', THICK); cliff(44, -53.6, 60, -53.6, 0, 26); low(44, -53, 60, -53, 26); wall(44, -61, 60, -61, 26, 5, HOUSE); block(44, -71, 60, -61.4, 0, 31, 'house');
+pad(44, -61, 60, -53, 26, 'stone', THICK); cliff(44, -53.6, 60, -53.6, -1.4, 26); low(44, -53, 60, -53, 26); wall(44, -61, 60, -61, 26, 5, HOUSE); block(44, -71, 60, -61.4, 0, 31, 'house');
 ladder('down', [44.55, 26, -56.5], [43, 34, -56.5], 270, { first: 'high' });
 // Up to the good families.
 slope(16, -42, 28, -38, 34, 40, 'e', 'steps', THICK); pad(28, -42, 34, -38, 40, 'stone', THICK); rail(16, -42.2, 28, -42.2, 34, 40, 'low'); low(28, -42.2, 34.2, -42.2, 40); low(34.2, -42.2, 34.2, -38, 40); cliff(16, -41.4, 28, -41.4, 33, 34.2); block(20, -41.7, 34, -38, 34, 1.6, 'house'); block(24, -41.7, 34, -38, 35.6, 2, 'house'); block(28, -41.7, 34, -38, 37.6, 1.6, 'house');
@@ -130,8 +130,8 @@ t.room('middle', 'gatherer', [[-14.6, -9.8], [-9.8, -14.6], [9.8, -14.6], [14.6,
 pad(15, -3, 32, 3, 0, 'stone', THICK); wall(15.8, -3, 38, -3, 0, 5, SHAFT); wall(15.8, 3, 38, 3, 0, 5, SHAFT); wall(38, -3, 38, 3, 0, 5, SHAFT); pad(15.8, -3.4, 38.4, 3.4, 5, 'roof'); wall(32, -3, 32, 3, 0, 0.35, { look: 'beam', t: 0.3 }); cliff(31.4, -3, 31.4, 3, -3, 0, 0.8); sign('look-tautrope', 31, 0, 0, 90); t.data.signs.at(-1).when = ['high-gatherer']; block(34.9, -0.12, 35.15, 0.12, -100, 101, 'rope');
 
 // ───── The bottom of the pan, for whoever looks over a railing or up from the plain; and the white roofs between the ways.
-for (const [a, b, c, d] of [[-46, -74.8, 46, -60], [-64, -60, 64, -3.6], [-64, 3.6, 64, 60], [-46, 60, 46, 75], [-64, -3.6, 32, 3.6], [38, -3.6, 64, 3.6], [-78, -46, -64, 46], [64, -46, 78, 46]]) pad(a, b, c, d, -1.2, 'roof', { thick: 2 });
-for (const [a, b, c, d, h] of [[-64, -50, -52, -20, 30], [-70, -12, -50, 14, 36], [-60, 22, -36, 44, 41], [-30, 26, -8, 50, 44], [-20, 54, 12, 70, 34], [20, 40, 44, 58, 38], [24, -18, 40, -4.4, 34], [46, -44, 62, -24, 30], [48, -14, 70, 6, 24], [30, 22, 52, 36, 30], [58, 24, 74, 40, 24]]) block(a, b, c, d, -1, h, 'house');
+for (const [a, b, c, d] of [[-46, -74.8, 46, -60], [-64, -60, 64, -3.6], [-64, 3.6, 64, 60], [-46, 60, 46, 75], [-64, -3.6, 32, 3.6], [38, -3.6, 64, 3.6], [-78, -46, -64, 46], [64, -46, 78, 46], [59.6, -78.4, 78.4, -55.6]]) pad(a, b, c, d, -1.2, 'roof', { thick: 2 });
+for (const [a, b, c, d, h] of [[-64, -50, -52, -20, 30], [-70, -12, -50, 14, 36], [-60, 22, -36, 44, 41], [-30, 26, -8, 50, 44], [-20, 54, 12, 70, 34], [20, 40, 44, 58, 38], [24, -18, 40, -4.4, 34], [46, -44, 62, -24, 30], [48, -14, 70, 6, 24], [30, 22, 52, 36, 30], [58, 24, 74, 40, 24], [61, -55.2, 77, -46, 21]]) block(a, b, c, d, -1, h, 'house');
 
 // ───── What one is to hear (sound/README.md). One family after the other wishes a good morning through its ceiling.
 const air = (what, x, y, z, r) => t.data.airs.push({ air: what, at: [x, y, z], r });
