@@ -11,7 +11,7 @@ import type { Area, Ground, Spot } from './types';
 /** Foes move and are drawn within AWAKE metres and a STOREY (world.ts), those of an area of which one sees only the rock within 26 and more as soon as its way in is near, people within 60. A run of two seconds before that their files are sent for. */
 const AHEAD = 13, AWAY = 34, FOLK = 60;
 /** Seconds between two looks round, and how long a file that is not needed stays. */
-const EVERY = 0.2, STAYS = 6;
+const EVERY = 0.2, STAYS = 6, FEW = 2;
 
 /** The files of a foe. */
 export const filesOf = (kind: string): string[] => (kind === 'household' ? FAMILY.filter((n) => MODELS[n]) : FIGURES[kind] ? [FIGURES[kind].model, FIGURES[kind].twin].filter((n): n is string => !!n) : []);
@@ -36,13 +36,13 @@ export function first(areas: Area[], hero: Spot, worn: Record<string, string | n
 }
 
 export class Near {
-  private have = new Set<string>(); private last = new Map<string, number>(); private busy = false; private wait = 0; private time = 0; private again = new Map<string, number>(); private calm = false; private over = false;
+  private have = new Set<string>(); private last = new Map<string, number>(); private busy = false; private wait = 0; private time = 0; private again = new Map<string, number>(); private calm = false; private over = false; private look: { all: Who[]; next: number; want: Set<string> } | null = null;
   private ctx: Ctx; private stage: Stage3D; private lets: (file: string) => boolean;
   constructor(ctx: Ctx, stage: Stage3D, lets: (file: string) => boolean) { this.ctx = ctx; this.stage = stage; this.lets = lets; }
 
   has(files: string[]): boolean { return files.every((n) => ALWAYS.includes(n) || this.have.has(n)); }
   /** He has been set down elsewhere: what is not needed there goes at once. Waits until everything near him is there, or could not be had; not for ever. */
-  async settle(): Promise<void> { for (const n of this.have) this.last.set(n, this.time - STAYS - 1); this.calm = false; this.wait = 0; for (let i = 0; i < 60 && !this.calm; i++) await this.ctx.time.wait(0.05); }
+  async settle(): Promise<void> { for (const n of this.have) this.last.set(n, this.time - STAYS - 1); this.calm = false; this.wait = 0; this.look = null; for (let i = 0; i < 60 && !this.calm; i++) await this.ctx.time.wait(0.05); }
   /** Notes down files that were loaded with the play. */
   there(files: string[]): void { for (const n of files) { this.have.add(n); this.last.set(n, this.time); } }
   /** Whether an area that goes has to leave this file alone. */
@@ -51,8 +51,10 @@ export class Near {
   /** The play is left: nothing more is asked for. */
   stop(): void { this.over = true; }
   update(dt: number, all: () => Who[], hero: Spot, held: string[], ground?: Ground): void {
-    this.time += dt; if ((this.wait -= dt) > 0) return; this.wait = EVERY;
-    const want = new Set([...held, ...all().filter((q) => wanted(q, hero) && (!ground || seen(q, hero, ground))).flatMap((q) => q.files)]); for (const n of want) this.last.set(n, this.time);
+    this.time += dt; if (!this.look) { if ((this.wait -= dt) > 0) return; this.wait = EVERY; this.look = { all: all(), next: 0, want: new Set() }; }
+    // To look for one of the people takes up to thirty rays: only so many of them in one frame.
+    const o = this.look; for (let folk = 0; o.next < o.all.length && folk < FEW; o.next++) { const q = o.all[o.next]; if (!wanted(q, hero)) continue; if (q.folk && ground) folk++; if (!ground || seen(q, hero, ground)) for (const n of q.files) o.want.add(n); }
+    if (o.next < o.all.length) return; this.look = null; const { want } = o; for (const n of held) want.add(n); for (const n of want) this.last.set(n, this.time);
     const next = [...want].find((n) => !ALWAYS.includes(n) && !this.have.has(n) && (this.again.get(n) ?? 0) <= this.time); this.calm = !next && !this.busy; if (this.busy) return;
     const old = [...this.have].find((n) => this.time - this.last.get(n)! > STAYS); if (old) void this.leave(old); else if (next) void this.fetch(next);
   }

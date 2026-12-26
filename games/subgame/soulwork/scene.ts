@@ -35,7 +35,7 @@ const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: 
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
 /** A cell of painted parts, near by and in its simple form, and the wider cell that stands for it when all around it is far off. */
 interface Swap { x: number; z: number; near: Thing; far: Thing; plain: boolean; /** Farther off than `to` it is not drawn at all. */ to: number; gone?: boolean; /** From how many metres on it is the simple form. */ from: number; wide?: Wide }
-interface Wide { it: Thing; of: Swap[] }
+interface Wide { /** Every one of its cells shows its simple form, or none at all. */ plain?: boolean; gone?: boolean; it: Thing; of: Swap[] }
 const CELL = 20;
 /** What lies at the foot of the walls, in cells of its own: farther off than FOOTNEAR, from the middle of the cell, it is not drawn. */
 const FOOTCELL = 24, FOOTNEAR = 34;
@@ -547,7 +547,7 @@ export class Scene {
   private away(f: Body): boolean { const place = this.world.place(f); if (!place) return false; for (const b of this.built.values()) if (!b.fine.visible && b.area.foes.includes(place)) return true; return false; }
   private covered(f: Pick<Body, 'id' | 'r' | 'x' | 'y' | 'z' | 'lift' | 'tall'>, d: number, look: Look, dt: number): boolean {
     let c = this.cover.get(f.id); if (!c) this.cover.set(f.id, c = { wait: 0, hid: false }); if (d < 9) return c.hid = false;
-    if ((c.wait -= dt) > 0) return c.hid; c.wait = 0.1;
+    if ((c.wait -= dt) > 0) return c.hid; c.wait = 0.08 + Math.random() * 0.04;
     const side = f.r + 1, nx = (f.z - look.eye.z) / d * side, nz = -(f.x - look.eye.x) / d * side;
     return c.hid = [-1, 0, 1].every((k) => [0.4, f.tall + 0.5].every((y) => this.world.ground.ray(look.eye, { x: f.x + nx * k, y: f.y + f.lift + y, z: f.z + nz * k }) < 1));
   }
@@ -570,8 +570,10 @@ export class Scene {
     }
     // Far off the pool of light draws in and is gone, so that it costs nothing.
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
-    for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); q.plain = d > q.from + (q.plain ? -2 : 2); q.gone = d > q.to; }
-    for (const q of this.swaps) { const all = !!q.wide && q.wide.of.every((o) => o.plain); on(q.near, !q.plain); on(q.far, q.plain && !all && !q.gone); if (q.wide) on(q.wide.it, all && !q.wide.of.every((o) => o.gone)); }
+    // Hundreds of cells, every frame: counted once for each strip, not once for each of its cells.
+    const { swaps } = this, { x: ex, z: ez } = look.eye; for (let i = 0; i < swaps.length; i++) { const q = swaps[i]; if (q.wide) q.wide.plain = q.wide.gone = true; }
+    for (let i = 0; i < swaps.length; i++) { const q = swaps[i], dx = q.x - ex, dz = q.z - ez, d = Math.sqrt(dx * dx + dz * dz); q.plain = d > q.from + (q.plain ? -2 : 2); q.gone = d > q.to; if (q.wide) { if (!q.plain) q.wide.plain = false; if (!q.gone) q.wide.gone = false; } }
+    for (let i = 0; i < swaps.length; i++) { const q = swaps[i], all = !!q.wide && !!q.wide.plain; on(q.near, !q.plain); on(q.far, q.plain && !all && !q.gone); if (q.wide) on(q.wide.it, all && !q.wide.gone); }
     this.clear(look, target, real); for (const b of this.boards) this.stays(b, w.gone.has(b.floor), dt);
     for (const q of this.topples) {
       if (w.did(q.id) && q.t < 1) { q.t = Math.min(1, q.t + dt / TOPPLE); if (q.t === 1) for (const u of [-0.4, -0.15, 0.15, 0.4]) this.burst('dust', { x: q.mid[0] + q.dz * u * q.wide, y: q.mid[1] + 0.3, z: q.mid[2] + q.dx * u * q.wide }, 1, 2, 3); }
