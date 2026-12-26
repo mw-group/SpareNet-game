@@ -173,7 +173,7 @@ const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [],
   tints: { lead: '#b2b2b1', steps: '#dedcd8', low: '#abaaa7', rail: '#abaaa7', beam: '#b9b7b3' },
   glow: { pics: ['masonry', 'oldstone'], at: [290, -9000, 0], radius: 900000, power: 0.55, color: '#ffffff' } };
 /** Morning Scale Street: smooth houses that hang on ropes; doors, windows and beams are hung on them by houses.ts. What is farther off than from one side of the pillar to the other is behind it. */
-const STREET: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 118, houses: HOUSES, stand: { sheet: { name: 'p-cloth', to: 3, flat: true } }, set: [['p-bell', 39, 58.4, -12.5, 0], ['p-horn', 38.6, 57.6, -3.5, 0]],
+const STREET: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 118, houses: HOUSES, stand: { sheet: { name: 'p-cloth', to: 9, flat: true } }, set: [['p-bell', 39, 58.4, -12.5, 0], ['p-horn', 38.6, 57.6, -3.5, 0]],
   // The bell that wakes the street, and the brass horn beside it, as large as a door: its mouth looks down the street.
   blocks: [{ look: 'inside', color: '#2b2520', round: [0.16, 0.05, 0.5], at: [39, 58.3, -12.5] }, { look: 'inside', color: '#2b2520', round: [1.24, 1.24, 0.02], at: [38.61, 57.6, -3.5], turn: [0, 0, 90] },
     ...[-4.1, -2.9].map((z) => ({ look: 'beam', size: [0.16, 1.5, 0.16] as [number, number, number], at: [37.3, 56.75, z] as [number, number, number] })), { look: 'beam', size: [0.2, 0.16, 1.5], at: [37.3, 57.06, -3.5] },
