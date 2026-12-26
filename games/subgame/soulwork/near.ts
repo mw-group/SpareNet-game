@@ -29,12 +29,12 @@ export function first(areas: Area[], hero: Spot, worn: Record<string, string | n
 
 export class Near {
   private have = new Set<string>(); private last = new Map<string, number>(); private busy = false; private wait = 0; private time = 0; private again = new Map<string, number>(); private calm = false; private over = false;
-  private ctx: Ctx; private stage: Stage3D; private lets: (file: string) => void;
-  constructor(ctx: Ctx, stage: Stage3D, lets: (file: string) => void) { this.ctx = ctx; this.stage = stage; this.lets = lets; }
+  private ctx: Ctx; private stage: Stage3D; private lets: (file: string) => boolean;
+  constructor(ctx: Ctx, stage: Stage3D, lets: (file: string) => boolean) { this.ctx = ctx; this.stage = stage; this.lets = lets; }
 
   has(files: string[]): boolean { return files.every((n) => ALWAYS.includes(n) || this.have.has(n)); }
-  /** Waits until everything near him is there, or could not be had; not for ever. */
-  async settle(): Promise<void> { this.calm = false; this.wait = 0; for (let i = 0; i < 60 && !this.calm; i++) await this.ctx.time.wait(0.05); }
+  /** He has been set down elsewhere: what is not needed there goes at once. Waits until everything near him is there, or could not be had; not for ever. */
+  async settle(): Promise<void> { for (const n of this.have) this.last.set(n, this.time - STAYS - 1); this.calm = false; this.wait = 0; for (let i = 0; i < 60 && !this.calm; i++) await this.ctx.time.wait(0.05); }
   /** Notes down files that were loaded with the play. */
   there(files: string[]): void { for (const n of files) { this.have.add(n); this.last.set(n, this.time); } }
   /** Whether an area that goes has to leave this file alone. */
@@ -46,11 +46,12 @@ export class Near {
     this.time += dt; if ((this.wait -= dt) > 0) return; this.wait = EVERY;
     const want = new Set([...held, ...all().filter((q) => wanted(q, hero)).flatMap((q) => q.files)]); for (const n of want) this.last.set(n, this.time);
     const next = [...want].find((n) => !ALWAYS.includes(n) && !this.have.has(n) && (this.again.get(n) ?? 0) <= this.time); this.calm = !next && !this.busy; if (this.busy) return;
-    if (next) void this.fetch(next); else { const old = [...this.have].find((n) => this.time - this.last.get(n)! > STAYS); if (old) void this.leave(old); }
+    const old = [...this.have].find((n) => this.time - this.last.get(n)! > STAYS); if (old) void this.leave(old); else if (next) void this.fetch(next);
   }
-  /** Whoever is made of it is taken off the stage first; what was taken off is gone with the end of the frame, and only then may the file go. */
+  /** Whoever is made of it is taken off the stage first (`lets`, false if an area itself has need of the file); what was taken off is gone with the end of the frame, and only then may the file go: a wait may be over in the frame it began in, three are not. */
   private async leave(file: string): Promise<void> {
-    this.busy = true; this.have.delete(file); this.lets(file); await this.ctx.time.wait(0.05); if (!this.over) this.ctx.release([file]); this.busy = false;
+    this.busy = true; this.have.delete(file);
+    try { if (this.lets(file)) { for (let i = 0; i < 3; i++) await this.ctx.time.wait(0.01); if (!this.over) this.ctx.release([file]); } } finally { this.busy = false; this.wait = 0; }
   }
   /** One file at a time, made ready on the stage in a frame of its own. */
   private async fetch(file: string): Promise<void> {
