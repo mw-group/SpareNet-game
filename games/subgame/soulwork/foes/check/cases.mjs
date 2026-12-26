@@ -2,7 +2,7 @@
 // node foes/check/cases.mjs : prints one line for each, "no" where it does not do what docs/FOES.md says.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
-const { Ring, NO, bearing } = await import('./ring.mts'), { Pack } = await import('../pack.ts'), foes = (await import('../../content/foes.ts')).default;
+const { Ring, NO, bearing } = await import('./ring.mts'), { Pack, STEALS } = await import('../pack.ts'), foes = (await import('../../content/foes.ts')).default;
 let bad = 0;
 const say = (what, ok, more = '') => { if (!ok) bad++; console.log(`${ok ? 'yes' : 'no '}  ${what}  ${more}`); };
 const make = (place, seed = 7) => {
@@ -37,11 +37,11 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   const b = make([{ sort: 'catcher', x: 0, z: 5 }]); b.ring.hero.x = -4; b.ring.hero.z = 1; b.run(4, well, (r) => ({ ...NO, x: 1, run: true })); say('catcher: hears a runner', b.seen.some((q) => q.move === 'catch'), b.seen.map((q) => q.move).join(' '));
   const c = make([{ sort: 'catcher', x: 0, z: 5 }]); const h = c.ring.hero; h.x = 0; h.z = 3; h.y = 6; c.run(1.6, (r) => { h.way = r.now < 1.1 ? 'fall' : 'walk'; h.vy = 9; h.y = Math.max(0, 6 - 5 * r.now * r.now); }); say('catcher: catches one who falls past it', c.seen.some((q) => q.move === 'catch'), `life ${h.hp.toFixed(0)} of ${h.hpMax.toFixed(0)}, ${c.seen.map((q) => q.move).join(' ')}`);
 }
-// The rummager: takes the heap that lies about, is slower with it, and leaves it when it dies.
+// The rummager: leaves the heap alone as long as STEALS is off. With it on it takes the heap that lies about, is slower with it, and leaves it when it dies.
 {
   const { ring, run, seen } = make([{ sort: 'rummager', x: 0, z: 5 }]); ring.hero.x = 0; ring.hero.z = -1; ring.field.heap = { x: 5, y: 0, z: 8 };
   run(10, (r) => { well(r); if (seen.some((q) => q.move === 'take')) r.field.heap = null; });
-  const t = seen.find((q) => q.move === 'take'); say('rummager: takes the heap', !!t, t ? `after ${t.at.toFixed(1)} s, then ${[...new Set(seen.filter((q) => q.at > t.at).map((q) => q.move))].join(' ')}` : '');
+  const t = seen.find((q) => q.move === 'take'); say(STEALS ? 'rummager: takes the heap' : 'rummager: leaves the heap alone', !!t === STEALS, t ? `after ${t.at.toFixed(1)} s, then ${[...new Set(seen.filter((q) => q.at > t.at).map((q) => q.move))].join(' ')}` : '');
 }
 // Alone with one who waits by the wall: does a wardrobe look like a wardrobe?
 {
