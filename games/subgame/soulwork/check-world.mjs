@@ -34,12 +34,15 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   }
 }
 { // Long lifts take some twelve seconds, and one is let go first without the hero
-  for (const c of areas.slice(1)) for (const l of c.links.filter((q) => q.kind === 'lift' && q.needs === undefined)) for (const alone of [false, true]) {
+  for (const c of areas.slice(1)) for (const l of c.links.filter((q) => q.kind === 'lift' && q.needs === undefined && !q.one)) for (const alone of [false, true]) {
     const w = begin(); w.add([c]); const h = w.hero, k = c.links.indexOf(l), own = { ...l, ...(alone ? { alone: true, first: 'high' } : { first: undefined, alone: undefined }) }; c.links[k] = own; w.all = []; w.lifts.set(l.id, 1); w.deeds.bag.rule = 1; teleport(w, l.high); w.all = []; news.length = 0;
     run(w, 1 / 60, () => ({ use: true })); let s = 0;
     if (alone) { run(w, 1); ok(had('opened') && Math.abs(h.y - l.high[1]) < 0.6 && h.way === 'ground' && w.lifts.get(l.id) === 0, `lets ${l.id} go and stays`); run(w, 1 / 60, () => ({ use: true })); run(w, 16); ok(w.lifts.get(l.id) === 1 && Math.abs(h.y - l.high[1]) < 0.6, 'calls it up: ' + w.lifts.get(l.id)); run(w, 1 / 60, () => ({ use: true })); }
     while (h.way === 'lift' && s < 40) { run(w, 0.1); s += 0.1; } ok(Math.abs(h.y - l.low[1]) < 0.6 && s > 8 && s < 13.5, `rides ${l.id} down: ${h.y.toFixed(1)} after ${s.toFixed(1)} s`); c.links[k] = l;
   }
+}
+{ // One that runs a single time carries him there, and never again
+  for (const c of areas) for (const l of c.links.filter((q) => q.kind === 'lift' && q.one)) { const w = begin(), h = w.hero, from = l.first === 'high' ? l.high : l.low, to = l.first === 'high' ? l.low : l.high; w.add([c]); w.all = []; teleport(w, from); w.all = []; run(w, 1 / 60, () => ({ use: true })); ok(h.way === 'ground' && !w.did(l.id), `${l.id} waits for what lies behind`); w.add(areas.filter((q) => q.id === l.to)); w.all = []; run(w, 1); let s = 0; while (h.way === 'lift' && s < 60) { run(w, 0.1); s += 0.1; } ok(Math.abs(h.y - to[1]) < 0.8, `rides ${l.id} once: ${h.y.toFixed(1)} after ${s.toFixed(1)} s`); ok(w.did(l.id), `${l.id} is done with`); teleport(w, from); w.all = []; news.length = 0; run(w, 1 / 60, () => ({ use: true })); run(w, 2); ok(h.way === 'ground' && had('other-side'), `${l.id} does not run again`); }
 }
 { // Lifts let go once wait below after a rest, one never let go stays above
   const c = areas.find((a) => a.id === 'pillar'), low = c?.links.filter((l) => l.kind === 'lift' && l.first === 'high') ?? [];

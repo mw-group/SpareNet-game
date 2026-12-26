@@ -539,6 +539,8 @@ export class World implements Field {
     } else {
       const l = this.find((a) => a.links, n.id), low = Math.abs(h.y - l.low[1]) < Math.abs(h.y - l.high[1]);
       if (l.one && this.did(l.id)) { this.tell({ t: 'other-side', id: l.id }); return; }
+      // It is only marked as used once it can go: else it would refuse him when what lies behind has come.
+      if (l.one && this.waitsFor(l.to, n)) return;
       if (l.first && !this.did(l.id)) { if ((l.first === 'low') !== low) { this.tell({ t: 'other-side', id: l.id }); return; } this.mark(l.id); this.tell({ t: 'opened', id: l.id }); if (l.alone) { this.lifts.set(l.id, 0); return; } }
       if (l.kind === 'lift') {
         const at = this.lifts.get(l.id) ?? 0;
