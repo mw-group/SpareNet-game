@@ -1,0 +1,11 @@
+p='form.py';s=open(p).read().replace('if i in (5,6): h-=', '''if k>=5 and i<=7:
+                h=lerp(h,[111,106,101,96,91,86,81,76][i],sm((k-5)/4))
+            if i in (5,6): h-=''')
+s=s.replace('[.6,1.7][i]','[1.33,2.35][i]').replace('half*[.9,.71]','half*[.84,.71]')
+s=s.replace('h=536+6*v-4*v*v','h=534+3*v-5*v*v\n                if j in (3,9):y+=6*v')
+s=s.replace('[558,577,589][i]-[3,0,6,15][j]','[559,577,589][i]-[3,0,5,10][j]*(.5 if not i else 1)')
+open(p,'w').write(s)
+p='motion.py';s=open(p).read()
+s=s.replace('v(.164+.038*z,-.075-.103*l,-.523+.025*z)','v(.339+.014*z,.052-.058*l,-.414+.009*z)').replace('6+13*p,.30','6+9*p,1.45')
+s=s.replace('off=v(s*(.143+.018*ea) if s>0 else -.124,-back-.158*ea,-.542+.046*abs(ea)+.021*ea)','off=v(.337+.023*ea,.022-.186*ea,-.406+.025*abs(ea)) if s>0 else v(-.136,-back-.165*ea,-.537+.039*abs(ea)+.014*ea)').replace('7-6*finger,.39','7-6*finger,1.5 if s>0 else .39')
+open(p,'w').write(s)
