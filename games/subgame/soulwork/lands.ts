@@ -128,7 +128,21 @@ const bundles = (x0: number, z0: number, x1: number, z1: number, y: number, high
   }
   return l;
 };
+/** So high is a step there (Kit.treads). */
+export const TREAD = 0.25;
+/** What hangs or leans in a corner room: each has something the others have not, so that one knows after a fight where one is. */
+const OWN: Record<number, Blocks> = {
+  // An old rope on a ring, and what it held is gone. Boards that lean. Bars of iron, stacked.
+  1: [{ look: 'iron', size: [0.5, 0.5, 0.1], at: [-30.5, 127.2, 33.2], turn: [0, 0, 45] }, ...Array.from({ length: 7 }, (_, i): Blocks[number] => ({ look: 'beam', round: [0.52 - i * 0.05, 0.5 - i * 0.05, 0.09], at: [-30.5, 126.05 + i * 0.09, 32.5] }))],
+  3: [-3.6, -2.9, -2.1, -1.5, -0.6].map((z, i): Blocks[number] => ({ look: 'wood', size: [0.07, 3.5 - (i % 3) * 0.4, 0.52], at: [32.55, 155.7 - (i % 3) * 0.2, -28 + z], turn: [0, 0, -14 - (i % 2) * 3] })),
+  5: [0, 1, 2, 3].flatMap((h) => Array.from({ length: 4 - h }, (_, i): Blocks[number] => ({ look: 'iron', size: h % 2 ? [0.3, 0.2, 1.3] : [0.3, 0.2, 1.36], at: [-32.6 + i * 0.36 + h * 0.18, 182.1 + h * 0.21, 31.9], turn: [0, (i * 7 + h * 5) % 5 - 2, 0] }))),
+  // Reports hung up to dry: one line, then three, then five.
+  ...Object.fromEntries([[6, 1], [7, 3], [8, 5]].map(([k, n]) => { const [x, z] = ROOMS[k % 4], y = 112 + 14 * k, wall = k === 6 ? -1 : 1; return [k, Array.from({ length: n }, (_, c): Blocks => { const X = x + wall * (4.5 - c * 0.75), h = 3.5 + (c % 2) * 0.35; return [{ look: 'beam', size: [0.025, 0.025, 10.5], at: [X, y + h, z] }, ...Array.from({ length: 17 }, (_, i) => i).filter((i) => some(k * 9 + c * 31 + i) > 0.28).map((i): Blocks[number] => ({ look: 'cloth', color: PAGES[(i + c) % 4], size: [0.006, 0.42, 0.3], at: [X, y + h - 0.2, z - 4.4 + i * 0.55], turn: [0, 0, (some(i + c * 7) - 0.5) * 8] }))]; }).flat()]; })),
+};
 export const BEAMS: Blocks = [
+  ...Object.values(OWN).flat(),
+  // The hips of the roof under the beam.
+  ...[45, 135, 225, 315].map((q): Blocks[number] => ({ look: 'iron', size: [49.6, 0.24, 0.5], at: [Math.cos(q / 57.29578) * 25, 248, -Math.sin(q / 57.29578) * 25], turn: [0, q, -3.33] })),
   ...Array.from({ length: 10 }, (_, k): Blocks => {
     const [x, z] = ROOMS[k % 4], y = 112 + 14 * k, look = made(k), l: Blocks = [], e = k < 4 ? 0.42 : 0.3;
     // Posts in the corners and three ties under the roof, stouter below than above.
@@ -144,6 +158,8 @@ export const BEAMS: Blocks = [
     // The stairs: a hand rail on both sides, and a rafter every five metres.
     const w = (4.4 - 0.3 * k) / 2, along = k % 2 === 0, s = k % 4 < 2 ? -1 : 1, lean = Math.atan2(14, 45) * 57.29578;
     for (const q of [-1, 1]) l.push({ look: k < 3 ? 'wood' : look, size: along ? [47.12, 0.09, 0.1] : [0.1, 0.09, 47.12], at: along ? [0, y + 8, z + q * (w - 0.06)] : [x + q * (w - 0.06), y + 8, 0], turn: along ? [0, 0, s * lean] : [-s * lean, 0, 0] });
+    // And loose sheets on the steps, from the third corner on: where there are more of them, there it goes up.
+    for (let i = 0; i < [0, 0, 0, 3, 6, 10, 15, 21, 28][k]; i++) { const n = 14 / TREAD, j = Math.min(n - 1, Math.floor(some(k * 50 + i) ** 0.8 * n)), a = s * (-22.5 + 45 * (j + 0.5) / n), b = (some(k * 50 + i + 0.4) - 0.5) * (w * 2 - 0.6), h = y + (j + 0.5) * TREAD + 0.008 + (i % 3) * 0.004; l.push({ look: 'cloth', color: PAGES[i % 4], size: [0.21, 0.004, 0.3], at: along ? [a, h, z + b] : [x + b, h, a], turn: [0, some(i) * 360, 0] }); }
     for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9, a = s * (-22.5 + 45 * u), h = y + 14 * u + 4.0; l.push({ look, size: along ? [e, e, w * 2 + 0.1] : [w * 2 + 0.1, e, e], at: along ? [a, h, z] : [x, h, a] }); }
     return l;
   }).flat(),
@@ -155,6 +171,9 @@ export const BEAMS: Blocks = [
   ...([[-23.6, -32.4, 196, 1.1], [32.4, -23.8, 210, 1.7], [23.6, -32.4, 210, 1.2], [23.6, 32.2, 224, 2.2]] as const).flatMap(([x, z, y, h]) => bundles(x - 0.8, z - 0.8, x + 0.8, z + 0.8, y, h, 0.8, 0.27)),
   // The axle house: ribs of iron.
   ...[-71.5, -67.5, -63.5].flatMap((x): Blocks => [{ look: 'bright', size: [0.3, 0.3, 11.8], at: [x, ON + 4.68, -3] }, { look: 'bright', size: [0.26, 4.9, 0.3], at: [x, ON + 2.4, -8.7] }, { look: 'bright', size: [0.26, 4.9, 0.3], at: [x, ON + 2.4, 2.7] }]),
+  // The stairs outside hang on it: two stringers under them, and rods up to the beam.
+  ...[-8, -6].map((z): Blocks[number] => ({ look: 'iron', size: [30.4, 0.6, 0.2], at: [-49, 245.2, z], turn: [0, 0, -31.61] })),
+  ...[-39, -44, -49, -54].map((x): Blocks[number] => { const y = 254 - (x + 62) * 16 / 26, h = 251.4 - y, d = 3.7; return { look: 'iron', size: [0.14, Math.hypot(h, d), 0.14], at: [x, y + h / 2, -5.6 + d / 2], turn: [Math.atan2(d, h) * 57.29578, 0, 0] }; }),
   // The beam: timber in iron bands, with a strip along each edge. All of it beside and under the way: on top there is nothing.
   ...[[-300, -73], [-62, -11], [11, 300]].flatMap(([a, b]): Blocks => {
     const l: Blocks = [], n = Math.round((b - a) / 20), long = (b - a) / n;
