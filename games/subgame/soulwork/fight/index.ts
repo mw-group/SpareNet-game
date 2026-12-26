@@ -29,7 +29,7 @@ export function prepare(common: Common): void { C = common; }
 
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
-  build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
+  build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), hooked: null, up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
   dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0, tied: null, lift: null, drain: 0, slip: null, slid: false, daze: 0, wall: 0, into: null, deep: 0, since: 9,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
@@ -136,7 +136,7 @@ function stride(f: Field, b: Body, mv: Move, t: number): void {
 }
 function begin(f: Field, b: Body, id: string): boolean {
   const m = mind(b), mv = m.moves[id]; if (!mv) return false;
-  stance(b, 'act', id); m.mv = mv; m.held = 0; m.times = 1; m.touched = new Set(); m.bitten = false; m.tap = -1; b.landed = ''; b.running = false;
+  stance(b, 'act', id); m.mv = mv; m.held = 0; m.times = 1; m.touched = new Set(); m.hooked = null; m.bitten = false; m.tap = -1; b.landed = ''; b.running = false;
   f.tell({ t: 'windup', who: b, move: id });
   return true;
 }
@@ -145,7 +145,7 @@ function goOn(f: Field, b: Body, dt: number): void {
   const m = mind(b), mv = m.mv as Move, was = b.t;
   const c = mv.charge;
   if (c && m.holding && was < c.at && was + dt >= c.at && m.held < c.most) { m.held = Math.min(c.most, m.held + dt); m.times = 1 + (c.times - 1) * m.held / c.most; b.t = c.at - 1e-4; return; }
-  b.t += dt; if (m.rope && was < mv.hit && b.t >= mv.hit) severs(f, mv);
+  b.t += dt; if (m.hooked && mv.pull && b.t >= (mv.drags ?? 0)) { const o = m.hooked; m.hooked = null; if (o.stance !== 'dead' && !o.hidden && flat(b, o) < 4) push(o, b.x - o.x, b.z - o.z, flat(b, o) - mv.pull); } if (m.rope && was < mv.hit && b.t >= mv.hit) severs(f, mv);
   if (was < mv.hit && b.t >= mv.hit && (mv.reach > 0 || mv.lob || mv.pours || mv.throws || mv.plants)) { f.tell({ t: 'swing', who: b, move: mv.id }); if (mv.lob) hurl(f, b, mv); if (mv.pours) pour(f, b, mv.pours); if (mv.throws) cast(f, mv, mv.throws); if (mv.plants && b === f.hero) plant(f, mv.plants); }
 }
 
@@ -742,9 +742,9 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
   if (isHero(b)) hurt *= keen(m) * deeper(m, o);
   const off = Math.abs(angle(bearing(o, b) - o.face)), bare = o.stance === 'act' && q.mv?.bare && o.t >= q.mv.bare[0] && o.t <= q.mv.bare[1];
   if (s?.plate && !bare && (off > 180 - s.plate.back || (o.stance !== 'open' && !mv.round && off <= (s.plate.front ?? -1)))) {
-    harm(f, o, b, hurt * s.plate.taken, false, at);
+    harm(f, o, b, hurt * Math.max(s.plate.taken, mv.splits ?? 0), false, at);
     if (!mv.through && (mv.hard ?? 0) <= 2) { f.tell({ t: 'bounced', who: b, at }); b.landed = 'guarded'; push(b, b.x - o.x, b.z - o.z, 0.5); suffer(b, 'hurt', 'bounce'); b.stop = 0.06; return; }
-    wear *= 0.5;
+    if (!mv.splits) wear *= 0.5;
   } else if (mv.damage) harm(f, o, b, hurt * (1 - (q.build?.absorb ?? s?.absorb ?? 0)), mv.force === 3, at);
   if (isHero(b) && m.build?.skims) skim(f, m.build.skims, o, at);
   b.landed = 'hit'; const hold = mv.stop * (m.times > 1.2 ? 1.4 : 1); b.stop = Math.max(b.stop, hold); o.stop = Math.max(o.stop, hold);
@@ -756,7 +756,7 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
 /** What the blow does to the stand of o. */
 function shake(f: Field, b: Body, mv: Move, o: Body, behind: boolean): void {
   const q = mind(o), s = q.sort, his = isHero(b) && mv.id === 'heavy' ? mind(b).build : null, sends = s && s.mass !== 0 && !s.big ? his?.sends : undefined, away = sends ? sends.far * Math.min(1, s?.mass ?? 1) : mv.shove * (1 + (o.eased ? o.eased / Math.max(1, s?.weight ?? 1) : 0)) * (s?.mass ?? (mv.straight && mv.heft ? HEFT[o.load] : o.load === 0 ? 1.15 : o.load >= 2 ? 0.75 : 1)), at = meet(b, o);
-  const to = (): void => { if (mv.pull && !q.build?.slick) push(o, b.x - o.x, b.z - o.z, flat(b, o) - mv.pull); else drive(b, mv, o, away); if (sends) q.wall = sends.wall; };
+  const to = (): void => { if (mv.pull && mv.drags) { if (!q.build?.slick && s?.mass !== 0) mind(b).hooked = o; } else if (mv.pull && !q.build?.slick) push(o, b.x - o.x, b.z - o.z, flat(b, o) - mv.pull); else drive(b, mv, o, away); if (sends) q.wall = sends.wall; };
   if (o.stance === 'open') { to(); return; }
   if (s && o.poise <= 0) { o.poise = 0; to(); suffer(o, 'open', 'open'); f.tell({ t: 'opened-up', who: o, at }); return; }
   const arm = q.mv?.armour, inArm = o.stance === 'act' && arm && o.t >= arm[0] && o.t < arm[1] ? arm[2] : 0;

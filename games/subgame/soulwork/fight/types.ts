@@ -50,8 +50,8 @@ export interface Move extends Edge {
   /** Metres forward (or back) between these two moments; `steps` when it is more than one. */
   step?: number; from?: number; to?: number;
   steps?: readonly (readonly [from: number, to: number, metres: number])[];
-  /** Draws the other one to this distance. */
-  pull?: number;
+  /** Draws the other one to this distance: when it strikes, or from the moment `drags` on, once it has struck. */
+  pull?: number; drags?: number;
   /** Damage it takes meanwhile, against 1; and whether an execution is possible meanwhile. */
   taken?: number; open?: boolean;
   /** Between these moments it is so much firmer than usual. */
@@ -96,6 +96,8 @@ export interface Move extends Edge {
   straight?: boolean;
   /** It runs through iron: it touches only whoever stands on the same sheet, with nothing soft in between. */
   iron?: boolean;
+  /** An axe: at least this share of its damage goes through a plate, and the balance behind it suffers in full. */
+  splits?: number;
   /** It goes round what is held in front: a hard front does not stop it. */
   round?: boolean;
   /** Lets something fly at `hit` instead of touching by itself: at the chest of whom it is meant for. `speed` in metres a second, `r` half its width. */
@@ -288,6 +290,8 @@ export interface Mind {
   held: number; times: number;
   /** Whom which edge has touched. */
   touched: Set<string>;
+  /** Who hangs on its hook until it is drawn back. */
+  hooked: Body | null;
   /** Seconds the guard is up, seconds it was down before, and whether it may turn a blow aside. */
   up: number; off: number; fresh: boolean;
   want: '' | 'light' | 'heavy' | 'roll' | 'drink' | 'toss'; wantT: number; holding: boolean;

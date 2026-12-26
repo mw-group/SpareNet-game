@@ -226,6 +226,33 @@ const scraper: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 84, 0, 0, { reach: 2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 70, 0, 0, { reach: 2, stop: 0.12 }),
 };
 
+/** The great swords, held in both hands: slow, and nobody within three metres is passed by. The third is a long thrust. Times and steps are the animations' (docs/ARMS.md) and stay. */
+const great: Record<string, Move> = {
+  light1: m('light1', 0.56, 0.76, 1.5, 34, 24, 27, { shape: 'sweep', path: [110, -100], inner: 0.4, reach: 2.9, step: 0.9, from: 0.32, to: 0.66, next: 1.08, roll: 1.04, block: 1.12, force: 2, turn: 220, lock: 0.44, stop: 0.11, shove: 1, hard: 2, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.52, 0.72, 1.52, 35, 25, 27, { shape: 'sweep', path: [-110, 100], inner: 0.4, reach: 2.9, step: 0.9, from: 0.28, to: 0.62, next: 1.1, roll: 1.06, block: 1.14, force: 2, turn: 220, lock: 0.4, stop: 0.11, shove: 1, hard: 2, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.64, 0.76, 1.62, 42, 34, 30, { shape: 'thrust', wide: 0.26, inner: 0.3, reach: 3.4, step: 1.2, from: 0.36, to: 0.68, next: 1.18, roll: 1.16, block: 1.22, force: 3, turn: 180, lock: 0.52, stop: 0.14, shove: 1.1, hard: 2, then: { light: 'light1', heavy: 'heavy' } }),
+  // Held upright, an eye along it, then all of him comes down with it.
+  heavy: m('heavy', 0.92, 1.04, 1.95, 54, 46, 37, { shape: 'thrust', wide: 0.42, reach: 3, step: 0.8, from: 0.64, to: 0.94, roll: 1.5, block: 1.56, force: 3, turn: 150, lock: 0.74, armour: [0.4, 1.04, 1], charge: { at: 0.52, most: 0.8, times: 1.4 }, stop: 0.17, shove: 1.3, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.5, 0.7, 1.48, 40, 28, 31, { shape: 'sweep', path: [90, -80], inner: 0.3, reach: 2.9, step: 2.4, from: 0, to: 0.6, roll: 1.14, force: 2, turn: 80, stop: 0.12, shove: 1.3, hard: 2 }),
+  'roll-hit': m('roll-hit', 0.4, 0.58, 1.26, 30, 19, 25, { shape: 'sweep', path: [-100, 80], band: [0, 1], inner: 0.3, reach: 2.7, step: 0.6, from: 0.1, to: 0.46, next: 0.94, roll: 0.92, force: 2, turn: 200, stop: 0.09, shove: 0.8, hard: 2, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.12, 1.25, 84, 72, 27, { shape: 'burst', reach: 2, force: 3, parry: false, roll: 1, stop: 0.15, shove: 1.1 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 90, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.16 }), backstab: m('backstab', 0.55, 0.55, 1.5, 68, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.16 }),
+};
+/** The hand of the tall clock: the same, a little shorter. */
+const minute: Record<string, Move> = Object.fromEntries(Object.entries(great).map(([id, q]) => [id, /kill|stab|fall/.test(id) ? q : { ...q, reach: Math.round((q.reach - 0.2) * 100) / 100 }]));
+
+/** The axes: down upon whoever stands before one, not beside. Shields and plates keep less of it away than of anything else. The hook at the back of the first one drags him near after the strong blow. Times and steps are the animations' (docs/ARMS.md) and stay. */
+const axe: Record<string, Move> = {
+  light1: m('light1', 0.38, 0.5, 1.02, 23, 16, 19, { shape: 'thrust', wide: 0.4, reach: 1.9, step: 0.7, from: 0.18, to: 0.42, next: 0.68, roll: 0.66, block: 0.7, force: 2, turn: 340, hard: 2, stop: 0.08, shove: 0.3, splits: 0.35, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.36, 0.48, 1.04, 23, 16, 19, { shape: 'thrust', wide: 0.4, reach: 1.9, step: 0.6, from: 0.16, to: 0.4, next: 0.7, roll: 0.66, block: 0.7, force: 2, turn: 340, hard: 2, stop: 0.08, shove: 0.35, splits: 0.35, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.52, 0.62, 1.28, 31, 26, 23, { shape: 'thrust', wide: 0.4, reach: 2, step: 0.8, from: 0.28, to: 0.54, next: 0.9, roll: 0.88, block: 0.94, force: 3, turn: 260, hard: 3, stop: 0.13, shove: 0.5, splits: 0.6, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.66, 0.76, 1.46, 27, 29, 26, { shape: 'thrust', wide: 0.42, reach: 2.1, step: 1, from: 0.38, to: 0.68, next: 1.08, roll: 1.06, block: 1.1, force: 3, turn: 260, hard: 3, pull: 1.05, drags: 0.82, stop: 0.12, shove: 0, splits: 0.5, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.36, 0.48, 1.1, 29, 21, 22, { shape: 'thrust', wide: 0.4, reach: 2, step: 2.1, from: 0, to: 0.44, next: 0.78, roll: 0.78, force: 2, turn: 100, hard: 2, stop: 0.1, shove: 0.7, splits: 0.5, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.26, 0.38, 0.9, 21, 13, 17, { shape: 'sweep', path: [70, -50], band: [0, 0.9], reach: 1.8, step: 0.6, from: 0, to: 0.3, next: 0.58, roll: 0.56, force: 2, hard: 2, stop: 0.07, shove: 0.3, splits: 0.35, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 1, 62, 50, 21, { shape: 'burst', reach: 1.6, force: 3, parry: false, roll: 0.8, stop: 0.14, shove: 0.7 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 91, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }), backstab: m('backstab', 0.55, 0.55, 1.5, 74, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }),
+};
+
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
 /** Nothing in the left hand: the weapon itself is held up. It turns a blow aside, but it stops little. */
@@ -249,5 +276,5 @@ const paving: Shield = { keeps: 1, steady: 0.65, hard: 3, parry: null, turns: 0,
 /** A quilt: what is blunt sinks into it, a point does not even notice it. Held up it swallows every sound of his, on iron too. */
 const quilt: Shield = { keeps: 0.9, steady: 0.5, hard: 0, parry: null, turns: 0, soft: true, hush: true };
 
-const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
+const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper, 'minute-hand': minute, axe, great }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
 export default blows;
