@@ -46,15 +46,15 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
   const shade = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], look: string): void => { out.push({ x, z, pic: t.groundOf(a.id, look), look, side: 'near', part: { kind: 'glb', name: 'p-' + name, at: [x, y, z], turn: [0, yaw, 0], scale } }); };
 
   /** Stones and earth at the foot of a wall, unless something stands there or the floor ends there. */
-  const fall = (name: string, x: number, f: { y: number; look: string }, z: number, yaw: number, k: number, mid: [number, number]): void => {
-    const g = floorAt(...mid, f.y - 0.3, f.y + 2); if (!g || Math.abs(g.y - f.y) > 0.02 || inWall(mid[0], f.y + 0.2, mid[1]) || a.props.some((q) => Math.abs(q.at[1] - f.y) < 1 && Math.hypot(q.at[0] - mid[0], q.at[2] - mid[1]) < 1.3) || a.walls.some((q) => (q.door || q.look === 'crate' || q.look === 'rail') && q.y0 < f.y + 1 && q.y1 > f.y && t.apart(q, ...mid) < q.t / 2 + 0.7)) return;
-    stone(name, x, f.y, z, yaw, [k, k, k], '#bdbdbd');
+  const fall = (name: string, x: number, f: { y: number; look: string }, z: number, yaw: number, k: number, mid: [number, number]): boolean => {
+    const g = floorAt(...mid, f.y - 0.3, f.y + 2), free = name === 'fall-c' ? 0.9 : 1.3; if (!g || Math.abs(g.y - f.y) > 0.02 || inWall(mid[0], f.y + 0.2, mid[1]) || a.props.some((q) => Math.abs(q.at[1] - f.y) < 1 && Math.hypot(q.at[0] - mid[0], q.at[2] - mid[1]) < free) || a.walls.some((q) => (q.door || q.look === 'crate' || q.look === 'rail') && q.y0 < f.y + 1 && q.y1 > f.y && t.apart(q, ...mid) < q.t / 2 + free - 0.6)) return false;
+    stone(name, x, f.y, z, yaw, [k, k, k], '#bdbdbd'); return true;
   };
   // ───── The ground along the walls ─────
   /** The pillar has its triangles used up by what hangs in it. */
   const few = a.id === 'pillar';
   for (const s of sides) {
-    const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / 4.2)), part = long / n;
+    const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / 4.2)), part = long / n, set: number[] = [];
     for (let i = 0; i < n; i++) {
       const u = (i + 0.5) * part, x = ax + ux * u, z = az + uz * u, at = (q: number, v: number): [number, number] => [x + ux * q + nx * v, z + uz * q + nz * v], mid = at(0, 0.3), f = floorAt(...mid, s.y0 - 0.6, s.y1); if (!f || inWall(mid[0], f.y + 0.3, mid[1])) continue;
       const seed = dice(x, z, f.y), same = (q: number, v: number): boolean => { const p = at(q, v), g = floorAt(...p, s.y0 - 0.6, s.y1); return !!g && g.look === f.look && Math.abs(g.y - f.y) < 0.02; };
@@ -65,8 +65,15 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
       // Every few metres something has come down from the wall: less of it out on the plain and where one walks on wood.
       if (!sheet || long < 1.2 || hangs || dice(x, z, 1) > (few ? 0.42 : a.id === 'field' ? 0.45 : WOOD.has(f.look) ? 0.35 : 0.92)) continue;
       const small = part < 2.2 || dice(x, z, 2) < 0.3 || WOOD.has(f.look), k = 0.85 + 0.4 * dice(x, z, 3), room = part / 2 - k * (small ? 0.65 : 1), at0 = room > 0 ? (dice(x, z, 4) - 0.5) * 2 * room : 0, p = at(at0, 0); if (room < -0.3) continue;
-      fall(small ? 'fall-c' : dice(x, z, 5) < 0.5 ? 'fall-a' : 'fall-b', p[0], f, p[1], s.yaw, k, at(at0, 0.45 * k));
+      if (fall(small ? 'fall-c' : dice(x, z, 5) < 0.5 ? 'fall-a' : 'fall-b', p[0], f, p[1], s.yaw, k, at(at0, 0.45 * k))) { set.push(u + at0); continue; }
+      // Something stands there: a small heap beside it, so that no long stretch of wall stays bare.
+      const slip = part / 2 - 0.6; if (slip > 0) for (const q of dice(x, z, 6) < 0.5 ? [-1, 1, 0] : [1, -1, 0]) { const o = at(q * slip, 0); if (fall('fall-c', o[0], f, o[1], s.yaw, 0.85, at(q * slip, 0.38))) { set.push(u + q * slip); break; } }
     }
+    // Nowhere more than five metres without anything, where there is room for it; on the plain and in the pillar it may stay bare.
+    if (sheet && !few && a.id !== 'field' && long > 5) { const l = [0, ...set, long]; for (let i = 1; i < l.length; i++) if (l[i] - l[i - 1] > 5) for (let c = l[i - 1] + 2.5; c < l[i] - 1.5; c += 3.4) for (const q of [0, 0.8, -0.8]) {
+      const u = c + q + 0.5 * dice(c, ax, az), x = ax + ux * u, z = az + uz * u, f = floorAt(x + nx * 0.3, z + nz * 0.3, s.y0 - 0.6, s.y1); if (u < 0.6 || u > long - 0.6 || !f || f.y < s.y0 - 0.4 || WOOD.has(f.look)) continue;
+      if (fall('fall-c', x, f, z, s.yaw, 0.95 + 0.4 * dice(x, z, 7), [x + nx * 0.42, z + nz * 0.42])) break;
+    } }
   }
 
   const square = sides.filter((s) => s.pic === 'masonry' && Math.abs(s.n[0] * s.n[1]) < 1e-3);

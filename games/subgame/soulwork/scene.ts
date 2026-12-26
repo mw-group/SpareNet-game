@@ -9,7 +9,7 @@ import { BoxFoe } from './boxfoe';
 import { Family, FAMILY } from './family';
 import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
 import { Far } from './far';
-import { fewer } from './fewer';
+import { broad, fewer } from './fewer';
 import { roofed, roofs } from './roof';
 import { Swish } from './fight/swish';
 import { Lamplighter } from './lamplighter';
@@ -340,7 +340,8 @@ export class Scene {
       for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, fewer(g.parts), g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
     }
     const glow = kit?.glow;
-    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : parts, pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic), ...(glow?.pics.includes(pic) ? { lamps: [glow] } : {}) } : {}); s.add(name, { parent: shell }); yield; }
+    // Of the high pan one sees the houses and domes from the street, not the low walls between them.
+    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : broad(a.id === 'high' ? parts.filter((p) => p.kind !== 'glb' || p.name !== 'p-low-far') : parts), pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic), ...(glow?.pics.includes(pic) ? { lamps: [glow] } : {}) } : {}); s.add(name, { parent: shell }); yield; }
     // Cells with hardly anything in them are one draw for the whole area and not one each: what goes into them costs less than asking for it.
     const heads = new Map<string, string[]>(); for (const [k, parts] of cells) if (parts.length <= FEW && !k.includes(':small')) { const h = k.replace(/-?\d+,-?\d+$/, ''); heads.set(h, [...(heads.get(h) ?? []), k]); }
     for (const [h, ks] of heads) if (ks.length > 1) { const all = ks.flatMap((k) => cells.get(k)!), one = h + 'few', bright = lit.has(ks[0]); for (const k of ks) { cells.delete(k); lit.delete(k); } cells.set(one, all); if (bright) lit.add(one); }

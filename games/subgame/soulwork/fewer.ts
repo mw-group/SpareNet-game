@@ -35,3 +35,39 @@ export function fewer(parts: readonly Part[]): Part[] {
   }
   return out;
 }
+
+/** Faces of a painted wall that are as light at one end as at the other: name, and whether they are as light above as below. */
+const EVEN: Record<string, boolean> = { 'p-face-1111': true, 'p-face-0000': true, 'p-face-0011': false, 'p-face-1100': false };
+/** The darker corners of a wall are not seen from so far off; its dark foot is. */
+const EVENED: Record<string, string> = { 'p-face-0110': 'p-face-1111', 'p-face-1001': 'p-face-1111', 'p-face-0010': 'p-face-0011', 'p-face-0001': 'p-face-0011', 'p-face-0100': 'p-face-1100', 'p-face-1000': 'p-face-1100' };
+const grey = (p: Glb): number => parseInt((p.color ?? '#ffffff').slice(1, 3), 16);
+/** The same parts with faces of one wall that touch joined into one, first along the wall, then upward, and round things with fewer sides. The picture on them is laid by metres, so it does not move. */
+export function broad(parts: readonly Part[]): Part[] {
+  const out: Part[] = []; let faces: Glb[] = [];
+  for (const p0 of parts) {
+    const p = p0.kind === 'glb' && EVENED[p0.name] ? { ...p0, name: EVENED[p0.name] } : p0;
+    if (p.kind === 'cylinder' && (p.sides ?? 12) > 8 && p.radius < 12) out.push({ ...p, sides: 8 });
+    else if (p.kind === 'glb' && p.at && EVEN[p.name] !== undefined && !(p.turn?.[0] || p.turn?.[2])) faces.push(p); else out.push(p);
+  }
+  for (const up of [false, true]) {
+    const runs = new Map<string, Glb[]>(), next: Glb[] = [];
+    for (const p of faces) {
+      if (up && !EVEN[p.name]) { next.push(p); continue; }
+      const yaw = p.turn?.[1] ?? 0, t = yaw * Math.PI / 180, [x, y, z] = p.at!, s = sizes(p), off = x * Math.sin(t) + z * Math.cos(t), k = [p.name, yaw.toFixed(1), off.toFixed(2), ...(up ? [(x * Math.cos(t) - z * Math.sin(t)).toFixed(2), s[0].toFixed(2)] : [y.toFixed(2), s[1].toFixed(2)])].join();
+      const c = runs.get(k); if (c) c.push(p); else runs.set(k, [p]);
+    }
+    for (const run of runs.values()) {
+      const t = (run[0].turn?.[1] ?? 0) * Math.PI / 180, from = (p: Glb): number => (up ? p.at![1] : p.at![0] * Math.cos(t) - p.at![2] * Math.sin(t) - sizes(p)[0] / 2); run.sort((p, q) => from(p) - from(q)); let last: Glb | null = null;
+      for (const p of run) {
+        const s = sizes(p);
+        if (last && Math.abs(from(last) + sizes(last)[up ? 1 : 0] - from(p)) < 0.03 && Math.abs(grey(p) - grey(last)) < 24) {
+          const l = sizes(last), a = last.at!; if (up) last.scale = [l[0], l[1] + s[1], 1]; else { last.scale = [l[0] + s[0], l[1], 1]; last.at = [a[0] + Math.cos(t) * s[0] / 2, a[1], a[2] - Math.sin(t) * s[0] / 2]; } continue;
+        }
+        if (last) next.push(last); last = { ...p };
+      }
+      if (last) next.push(last);
+    }
+    faces = next;
+  }
+  return [...out, ...faces];
+}
