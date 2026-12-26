@@ -78,9 +78,12 @@ function localApi(): Plugin {
       server.middlewares.use('/api', (req, res) => { void api(req, res, '/api' + (req.url ?? '/')); });
       server.middlewares.use('/gate', (req, res) => { void api(req, res, '/gate' + (req.url ?? '/')); });
       // Rooms for playing together, kept in this program's memory (see server/relay.ts).
-      const { relay } = await import(/* @vite-ignore */ pathToFileURL(resolve(here, '..', 'server', 'relay.ts')).href);
+      const { relay, showRelay } = await import(/* @vite-ignore */ pathToFileURL(resolve(here, '..', 'server', 'relay.ts')).href);
       const rooms = relay();
       server.middlewares.use('/net', (req, res) => { void rooms(req, res, req.url ?? '/'); });
+      // Watching a player live (see server/shows.ts).
+      const live = showRelay();
+      server.middlewares.use('/live', (req, res) => { void live(req, res, req.url ?? '/'); });
     },
   };
 }

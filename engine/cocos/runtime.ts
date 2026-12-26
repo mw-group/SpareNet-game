@@ -6,6 +6,7 @@ import {
   Rect as CcRect, ResolutionPolicy, Size, screen, settings, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, view,
   type EventKeyboard, type EventTouch, EffectAsset, director, Director, isValid,
 } from 'cc';
+import { Sender } from './live';
 import type {
   ActionDef, Actor, ActorDef, Anchor, Camera, Content, Ctx, Ease, Finger, GameDef, HitShape, InputDef, Off, Rect, SceneDef, TextDef,
   UIBar, UIInput, UIItem, UIText, Vec2,
@@ -558,6 +559,8 @@ export class Runtime {
   /** Ways of painting that are not in every game (assets.effects). */
   readonly effects: Record<string, EffectAsset> = {};
   private controlsNode!: Node;
+  /** Showing this game live to those who watch (engine/cocos/live.ts). Idle until the page switches it on. */
+  live!: Sender;
 
   /**
    * The picture of the next frame as a PNG, without the on-screen controls: `rect` in screen coordinates
@@ -637,6 +640,10 @@ export class Runtime {
     this.controls = new Controls(this.controlsNode, def, def.screen);
     if (this.controls.enabled) this.device = 'touch';
     this.bars = this.child(this.root, 'bars').addComponent(Graphics);
+    // The player's own buttons and the bars that frame this screen are not part of the picture others watch.
+    this.live = new Sender(this.root, () => [this.controlsNode, this.bars.node], (watching, id) => {
+      try { if (window.parent !== window) window.parent.postMessage({ mw: 'live_state', watching, id }, '*'); } catch { /* not embedded */ }
+    });
     this.measure(true);
     this.bindInput();
     this.bindHost();
@@ -911,6 +918,8 @@ export class Runtime {
       if (e.source !== window.parent || typeof e.data !== 'object' || !e.data) return;
       const type = (e.data as { mw?: unknown }).mw;
       if (type === 'ads_off') { adsOff(!!(e.data as { on?: unknown }).on); return; }
+      // The player switched showing the game live on (the page hands over the key) or off.
+      if (type === 'live') { const key = (e.data as { key?: unknown }).key; this.live.set(typeof key === 'string' && key ? key : null); return; }
       if (type === 'controls_edit') {
         const on = !!(e.data as { on?: unknown }).on;
         if (on === this.controls.editing) return;
@@ -1191,15 +1200,15 @@ export class Runtime {
         vibrate: (strength) => { if (rt.bindings.vibrate) vibrate(strength ?? 'light'); },
       },
       audio: {
-        play: (name, opts) => rt.clip('sounds', name, (c) => rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.sound)),
+        play: (name, opts) => rt.clip('sounds', name, (c) => { rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.sound); rt.live.sound(c, opts?.volume ?? 1); }),
         music: (name, opts) => {
           rt.music.stop();
           rt.musicWanted = name;
-          if (!name) return;
+          if (!name) { rt.live.song(null, 0); return; }
           // Music is fetched when it is first asked for and begins when it is there, unless the game has asked for other music by then.
           rt.fetch('music:' + name, () => {
             if (rt.musicWanted !== name) return;
-            rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.tuneMusic(); rt.music.play(); });
+            rt.clip('music', name, (c) => { rt.music.clip = c; rt.musicVolume = opts?.volume ?? 1; rt.tuneMusic(); rt.music.play(); rt.live.song(c, rt.musicVolume); });
           });
         },
         loop: (name, opts) => {
@@ -1677,6 +1686,7 @@ export class Runtime {
     this.placeFields();
     this.placeTurnHint();
     this.controls.endFrame();
+    this.live.tick();
   }
 
   private checkHits() {
@@ -1710,7 +1720,10 @@ function toKeyCode(code: string): number {
 /** Drives the runtime once per frame. Added to the canvas by boot.ts. */
 export class RuntimeDriver extends Component {
   rt: Runtime | null = null;
+  /** Set in place of `rt` when the page was opened to watch somebody play (engine/cocos/live.ts). */
+  watcher: { update(): void } | null = null;
   update(dt: number) {
+    if (this.watcher) { try { this.watcher.update(); } catch (e) { console.error('[mw] live: frame failed', e); } return; }
     try { this.rt?.update(dt); } catch (e) { console.error('[mw] frame failed', e); this.rt?.analytics.fault(e instanceof Error ? e.message : String(e)); }
   }
 }

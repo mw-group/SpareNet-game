@@ -7,6 +7,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
 import type { ReadableStream as NodeStream } from 'node:stream/web';
 import { answer, fields, newCode, Room, roomRequest } from './rooms.ts';
+import { shows } from './shows.ts';
 
 export function relay() {
   const rooms = new Map<string, Room>();
@@ -25,7 +26,17 @@ export function relay() {
     return roomRequest(rooms.get(String(code ?? '').toUpperCase()), req, url.pathname);
   }
 
-  /** `path` is what follows /net, for example "/join". */
+  return asNode(handle);
+}
+
+/** The relay for watching a player live (server/shows.ts), at /live/ in the same way. */
+export function showRelay() {
+  const all = shows();
+  return asNode((req) => all.request(req, new URL(req.url).pathname));
+}
+
+/** A handler of web requests as one for Node's server. `path` is what follows the mount point, for example "/join". */
+function asNode(handle: (req: Request) => Promise<Response>) {
   return async (req: IncomingMessage, res: ServerResponse, path: string) => {
     let out: Response;
     try {
