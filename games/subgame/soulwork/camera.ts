@@ -55,7 +55,7 @@ export class Eye {
     if (look.x || look.y) this.idle = 0; else this.idle += dt;
     // The point it hangs on follows at once sideways and softly in height, so that steps and ledges stay calm.
     const up = h.y + HEAD * (h.way === 'still' ? 0.8 : 1);
-    this.x = soft(this.x, h.x, 14, dt); this.z = soft(this.z, h.z, 14, dt); this.y = soft(this.y, up, Math.abs(up - this.y) > 2 ? 16 : 8, dt);
+    this.x = soft(this.x, h.x, 14, dt); this.z = soft(this.z, h.z, 14, dt); this.y = soft(this.y, up, Math.max(Math.abs(up - this.y) > 2 ? 16 : 8, h.way === 'fall' ? h.vy * 1.6 : 0), dt); // Down a deep fall it stays with him.
     this.locked = soft(this.locked, foe ? 1 : 0, foe ? 5 : 3, dt);
     this.rise = soft(this.rise, foe ? 0 : Math.min(1, air), 1.6, dt);
     let far = FAR + this.rise * 1.7, mx = 0, my = 0, mz = 0;
