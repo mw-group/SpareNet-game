@@ -31,8 +31,10 @@ const SHADE: Record<string, string> = { roof: '#8a867f', crate: '#e4e0d8', low: 
 const PLAIN = 32;
 /** From here on a thing that lies about shows its simple form. */
 const SMALL = 14;
+/** How high the warm light hangs over what is taller than the rest. */
+const GLEAM: Record<string, number> = { 'find-lid': 0.66, 'find-pole': 0.5 };
 /** How a weapon lies on the ground: across the way, its middle at the spot, the heavy head a little higher. */
-const LYING: Record<string, ThingDef> = { 'held-maul': { x: -0.63, y: 0.06, rx: 85.7, ry: 90 }, 'held-pole': { x: -0.55, y: 0.05, rx: 89, ry: 90 } };
+const LYING: Record<string, ThingDef> = { 'held-maul': { x: -0.63, y: 0.06, rx: 85.7, ry: 90 } };
 /** How thick the boards of a wooden floor are. */
 const BOARD = 0.1;
 
@@ -190,7 +192,7 @@ export class Scene {
     }
     for (const i of a.items) {
       const at = { x: i.at[0], y: i.at[1], z: i.at[2] }, name = FINDS[i.item] ?? 'find', held = name.startsWith('held-'); if (i.chest) { this.items.push({ it: s.add('chest', { ...at, ry: i.yaw ?? 0 }), id: i.id }); continue; }
-      const it = s.add(null, { ...at, ry: i.yaw ?? 0 }), near = s.add(name, { parent: it, ...LYING[name] }); s.add('gleam', { parent: it, y: name === 'find-lid' ? 0.66 : 0.28, face: 'viewer' });
+      const it = s.add(null, { ...at, ry: i.yaw ?? 0 }), near = s.add(name, { parent: it, ...LYING[name] }); s.add('gleam', { parent: it, y: GLEAM[name] ?? 0.28, face: 'viewer' });
       this.items.push({ it, id: i.id, near, far: held ? undefined : s.add(name + '-far', { parent: it, visible: false }), turn: i.yaw === undefined });
     }
     for (const p of a.people) this.people.push({ clip: '', t: 0, it: s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
