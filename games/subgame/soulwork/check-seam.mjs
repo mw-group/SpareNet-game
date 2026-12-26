@@ -17,11 +17,12 @@ parts({ gear: tables[0], blows: tables[1], foes: tables[2] });
 const back = (deeds, at, what, lamp = false) => { const w = calm(open(JSON.parse(JSON.stringify(deeds)))), h = w.hero; run(w, 1.2); if (lamp && w.deeds.at === null) { ok(h.way === 'ground' && h.stance !== 'dead', what + ': does not wake'); sent++; return; } const d = Math.hypot(h.x - at[0], h.z - at[2]); ok(h.way === 'ground' && h.stance !== 'dead' && d < 2 && Math.abs(h.y - at[1]) < (lamp ? 4 : 1), `${what}: saved at ${n1(at)} in ${deeds.area}, found ${h.way} ${h.stance} at ${n1([h.x, h.y, h.z])}`); };
 
 for (const a of areas) for (const s of a.seams ?? []) {
+  if (s.one === false) { ok(areas.find((q) => q.id === s.to)?.seams?.some((q) => q.to === a.id && q.one), `${a.id} to ${s.to}: nobody comes down there`); continue; }
   const b = areas.find((q) => q.id === s.to), mid = [(s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2], len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), n = [-(s.b[1] - s.a[1]) / len, (s.b[0] - s.a[0]) / len], name = `${a.id} to ${b.id}`;
   // Which side of it is a.
-  const alone = calm(open(base({ area: a.id, restArea: a.id, at: [mid[0], s.y0, mid[1], 0] }))), under = (g, k) => g.ground.floorAt(mid[0] + n[0] * k, mid[1] + n[1] * k, s.y0 + 0.6), here = (k) => Math.abs((under(alone, k) ?? -99) - s.y0) < 1, side = here(2) && !here(-2) ? 1 : -1;
+  const alone = calm(open(base({ area: a.id, restArea: a.id, at: [mid[0], s.y0, mid[1], 0] }))), under = (g, k) => g.ground.floorAt(mid[0] + n[0] * k, mid[1] + n[1] * k, s.y0 + (s.one ? 4 : 0.6)), here = (k) => Math.abs((under(alone, k) ?? -99) - s.y0) < (s.one ? 4 : 1), side = here(2) && !here(-2) ? 1 : -1;
   ok(here(side * 2), `${name}: no floor before the seam`);
-  const go = { x: -side * n[0], z: -side * n[1] }, from = [mid[0] + side * n[0] * 3, s.y0, mid[1] + side * n[1] * 3];
+  const go = { x: -side * n[0], z: -side * n[1] }, from = [mid[0] + side * n[0] * 3, s.one ? under(alone, side * 3) ?? s.y0 : s.y0, mid[1] + side * n[1] * 3];
   const joined = (a.joins ?? []).some((j) => j.to === b.id); // Then he goes on elsewhere.
   { // Nothing there yet: nobody gets through and nobody falls.
     for (const off of [0, 0.4, -0.4]) for (const more of [{ run: true }, { roll: true }, {}]) { const w = calm(open(base({ area: a.id, restArea: a.id, at: [from[0] - n[1] * off * len, from[1], from[2] + n[0] * off * len, 0] }))); w.areas.length && ok(!w.has(b.id), name + ': alone');
