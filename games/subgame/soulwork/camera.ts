@@ -13,6 +13,8 @@ export const turn = (from: number, to: number): number => ((((to - from) % 360) 
 const FAR = 4.3, HEAD = 1.55, SKIN = 0.28, FOV = 58, LOWEST = -42, HIGHEST = 66;
 /** Metres it stands farther off as long as something large is there to fight. */
 const LARGE = 1.2;
+/** Degrees the eye looks up higher as long as he is locked on this one: its hands go up so far that a wall at his back would cut them off. */
+const LIFTED: Record<string, number> = { swallower: 11 };
 /** In to a wall: metres a second. Out again: seconds it waits (on a lift the next gallery comes soon), and how it goes. */
 const IN = 40, WAIT = 0.7, WAIT_LIFT = 1, OUT = 3, OUT_MOST = 5;
 /** Nearer than this the point it hangs on goes up a little, by RAISE at the most. */
@@ -66,7 +68,7 @@ export class Eye {
     this.yaw += turn(this.yaw, Math.atan2(dx, dz) * DEG) * (1 - Math.exp(-7.5 * Math.min(1, d / 2.2) * dt));
     // Down on both, so that he does not hide the one before him; higher up for whoever is tall, stands above him, or leaps.
     const rise = Math.atan2(foe.y - h.y, Math.max(3, d)) * DEG;
-    this.pitch = soft(this.pitch, Math.max(-14, Math.min(42, 23 - rise * 0.75 - Math.max(0, foe.tall - 1.8) * 3.4 - Math.min(3, high) * 6)), high > 0.4 ? 7 : 3.5, dt);
+    this.pitch = soft(this.pitch, Math.max(-14, Math.min(42, 23 - rise * 0.75 - Math.max(0, foe.tall - 1.8) * 3.4 - Math.min(3, high) * 6 - (LIFTED[foe.sort] ?? 0))), high > 0.4 ? 7 : 3.5, dt);
   }
   /** By touch the thumb that turns it is needed elsewhere: there it comes slowly round behind one who walks away; never when he walks towards it, nor when he only slides along a wall. */
   private follow(dt: number, h: Body): void {
