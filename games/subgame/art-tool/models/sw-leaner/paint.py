@@ -25,7 +25,7 @@ def grain(x,y):
         return (o%1)*2-1
     i=np.floor(x);j=np.floor(y)
     return lerp(lerp(val(i,j),val(i+1,j),x-i),lerp(val(i,j+1),val(i+1,j+1),x-i),y-j)
-def paint(d,A,B):
+def paint(d,A,B,*,underpainting=False):
     x,y,h,nx,ny,nz,fx,fy,bx,by,sx,sy,sd,fb,rim,head,shade,ax,ay,az=d.T
     N=np.stack([nx,ny,nz])
     nx,ny,nz=N/np.maximum(.0001,np.linalg.norm(N,axis=0))
@@ -69,6 +69,8 @@ def paint(d,A,B):
     v=lerp(v,77+19*grain(x/23,y/35)+12*texture+6*dry,sole)
     polish=sm(-122,-144,x)*sm(-235,-204,x)*sm(152,177,h)*sm(316,245,h)*sm(-37,-64,y)
     v=lerp(v,np.maximum(v,221+5*texture+5*dry),.83*polish)
+    if underpainting:
+        return v*(1-.115*sm(276,330,h)*sm(474,420,h)*sm(200,135,abs(x)))
     hair=sm(48,32,h)*head
     # Thin grazing strokes. Largely dry over the crown and the bunched trousers.
     bristle=.06*dry+.096*chop+.029*texture

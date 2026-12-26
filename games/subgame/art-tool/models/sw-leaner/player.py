@@ -70,9 +70,28 @@ class Model:
             for j in self.nodes[i].get('children',[]):recurse(j,self.M[i])
         recurse(0,np.eye(4))
         skin=np.stack([self.M[i] for i in self.joints])@self.inverse
+        return self.deform(skin)
+    def deform(self,skin):
         R=(skin[self.J]*self.W[:,:,None,None]).sum(1)
         p=(R[:,:3,:3]*self.pos[:,None,:]).sum(2)+R[:,:3,3]
         return p[:,[0,2,1]]*[1,-1,1]
+    def stress_poses(self):
+        # Pose the actual GLB skin with the four original control poses.
+        # They are for inspection only and aren't added to the clip list.
+        from motion import tests
+        self.pose()
+        # Control X points to the character's right, Y forward, Z up.
+        basis=np.array([[-1.,0,0],[0,0,1.],[0,1.,0]])
+        result={}
+        for name,pose in tests().items():
+            joints=[]
+            for key,index in zip(self.names,self.joints):
+                a=np.eye(4)
+                a[:3,:3]=basis@pose.r(key)@basis.T@self.M[index][:3,:3]
+                a[:3,3]=basis@pose.a(key)
+                joints.append(a)
+            result[name]=self.deform(np.stack(joints)@self.inverse)
+        return result
     def check(self):
         Q=self.pose()
         print('mesh',len(Q),'vertices with split UVs,',len(self.F),'triangles')
