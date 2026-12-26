@@ -64,18 +64,24 @@ export function fighter(who, style, r) {
       return { at: m.hit + (m.miss - m.hit) * (0.5 + (k - 0.5) * 0.8), long: 0.06 };
     };
     const early = (m, pace) => Math.max(0.03, Math.min(0.16, (blows.common.grades[build.load].safe - comes(danger.b, m).long / pace) / 2 + 0.02));
+    // A line on the ground does not turn: he sees whether he stands on it, and which one comes down next.
+    const from = (b, e) => { const [u, v] = e.at ?? [0, 0], s = Math.sin(b.face / DEG), c = Math.cos(b.face / DEG); return { x: b.x + s * v + c * u, z: b.z + c * v - s * u }; };
+    const off = (b, e) => angle(bearing(from(b, e), h) - b.face - e.path[0]);
+    const lined = (b, e) => { const o = from(b, e), q = off(b, e) / DEG, far = Math.hypot(h.x - o.x, h.z - o.z); return Math.cos(q) > -0.1 && far < e.reach + 0.5 && Math.abs(Math.sin(q)) * far < h.r + 0.45; };
     let danger = null;
     for (const b of up) {
-      const m = mv(b);
+      let m = mv(b);
+      if (m?.path && m.path[0] === m.path[1]) { const e = [m, ...(m.more ?? [])].find((q) => b.t < q.miss && lined(b, q)); if (!e) continue; m = { ...m, ...e, line: true, id: m.id + e.hit }; }
       if (!m || !m.damage || b.t > m.miss) continue;
       const pace = b.pace || 1, key = b.id + m.id + Math.round((field.now - b.t / pace) * 20);
       if (!plans.has(key)) plans.set(key, { read: r() < p.read, err: (r() * 2 - 1) * p.late, greed: r() < p.greed, know: r() < p.knows, side: r() < 0.5 ? 1 : -1, done: false });
-      const left = (m.hit - b.t) / pace, range = m.at && Math.abs(m.at[1]) > 2 ? Math.hypot(b.x + Math.sin(b.face / DEG) * m.at[1] - h.x, b.z + Math.cos(b.face / DEG) * m.at[1] - h.z) < m.reach + 0.6 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
+      const left = (m.hit - b.t) / pace, range = m.line ? true : m.at && Math.abs(m.at[1]) > 2 ? Math.hypot(b.x + Math.sin(b.face / DEG) * m.at[1] - h.x, b.z + Math.cos(b.face / DEG) * m.at[1] - h.z) < m.reach + 0.6 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan: plans.get(key) };
     }
     if (danger && danger.plan.read && who !== 'masher') {
       const { b, m, left, plan } = danger, pace = b.pace || 1, at = bearing(h, b) / DEG;
-      if (m.parry && plan.know && build.shield?.parry && !m.grab) {
+      if (m.line) { const q = (b.face + m.path[0] + (off(b, m) > 0 ? 90 : -90)) / DEG; if (left > 0.3) go(q); else if (left < 0.16 + plan.err && left > -0.12) { w.roll = !plan.done; go(q); if (able) plan.done = true; } }
+      else if (m.parry && plan.know && build.shield?.parry && !m.grab) {
         if (!plan.done && left < 0.12 + plan.err) { w.guardPress = w.guard = true; plan.done = true; } else if (plan.done) w.guard = true; else if (dist(b) > 1) go(at, 0.3);
       } else if (style === 'guard' && build.shield && !m.grab && !m.pierce && h.stamina > m.guard * (1 - build.shield.steady)) {
         if (left < 0.45 + plan.err) w.guard = true; else if (left > 0.7 && dist(b) > reach) go(at, 0.5);
