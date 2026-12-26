@@ -11,7 +11,7 @@ export function berth(t, dx, dy, dz, open, when) {
   const from = [t.data.floors.length, t.data.walls.length], { pad, wall } = t;
   const X = (x) => x + dx, Y = -60 + dy, Z = (z) => z + dz, H = 3.4, w = (a, b, c, d) => wall(X(a), Z(b), X(c), Z(d), Y, H, { look: 'berth', t: 0.6 });
   pad(X(14), Z(-14), X(20), Z(-11), Y, 'planks', THICK); pad(X(17), Z(-11), X(20), Z(-4), Y, 'planks', THICK); pad(X(17), Z(-4), X(30), Z(-1), Y, 'planks', THICK);
-  w(14, -14.3, 20.3, -14.3); w(14, -10.7, 16.7, -10.7); w(16.7, -10.7, 16.7, -0.7); w(20.3, -14.3, 20.3, -4.3); w(20.3, -4.3, 30, -4.3); w(16.7, -0.7, 30, -0.7);
+  w(14, -14.3, 20.3, -14.3); w(14, -10.7, 16.98, -10.7); w(16.7, -10.7, 16.7, -0.7); w(20.3, -14.3, 20.3, -4.02); w(20.3, -4.3, 30, -4.3); w(16.7, -0.7, 30, -0.7);
   if (open === 'e') w(14, -14.3, 14, -10.7); else w(30, -4.3, 30, -0.7);
   pad(X(13.8), Z(-14.6), X(20.6), Z(-0.4), Y + H, 'roof'); pad(X(20.6), Z(-4.6), X(30.2), Z(-0.4), Y + H, 'roof');
   if (when) for (const q of [...t.data.floors.slice(from[0]), ...t.data.walls.slice(from[1])]) q.when = when;
