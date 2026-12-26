@@ -12,7 +12,8 @@
 import { area } from '../build.mjs';
 import { Land } from '../ground.ts';
 
-const t = area('pillar', ['gate', 'field']);
+const t = area('pillar', ['gate', 'field', 'foundry']);
+t.data.sees = ['field'];
 const { pad, slope, wall, low, block, foe, item, person, prop, sight, sign } = t;
 const THICK = { thick: 1 }, HUNG = { thick: 0.8 }, SHAFT = { look: 'shaft', t: 1.2 }, T = (deg) => Math.tan(deg / 57.29578), T1 = T(1), T2 = T(2), T3 = T(3), T4 = T(4);
 
@@ -38,7 +39,7 @@ wall(-20.6, -20.6, 20.6, -20.6, 94, 11, SHAFT); wall(-20.6, -20.6, -20.6, 20.6, 
 const SLITS = [[8, 10.4, 8], [15, 17.4, 8], [23.8, 26.2, 8], [30.8, 33.2, 8]];
 for (const [a, b, c, d] of [[-20.6, -20.6, 20.6, -20.6], [-20.6, -20.6, -20.6, 20.6], [20.6, -20.6, 20.6, 20.6], [-20.6, 20.6, 20.6, 20.6]]) wall(a, b, c, d, 105, 9.4, { ...SHAFT, gaps: SLITS });
 // Its outside, as the plain and the weighing gate see it.
-wall(-34, -34, 34, -34, 0, 23.97, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[36.8, 42.2, 6.23]] }); /* under the tiles of the passage, not level with them */ wall(-34, 34, 34, 34, 0, 104, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 0, 104, { ...SHAFT, t: 2 });
+wall(-34, -34, 34, -34, 0, 23.97, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[36.8, 42.2, 6.23]] }); /* under the tiles of the passage, not level with them */ wall(-34, 34, 34, 34, 0, 104, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 0, 23.97, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[31.6, 36.4, 4.4]] });
 wall(-34, -34, -34, 34, 26, 56.3, { ...SHAFT, t: 2, gaps: [[30, 38, 5.5]] }); wall(-34, -34, -34, 34, 82.3, 21.7, { ...SHAFT, t: 2, gaps: [[29.6, 38.4, 4.6]] }); pad(-45, -36, -33, 34, 26, 'roof', THICK);
 for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -20.6, -20.6, 20.6], [20.6, -20.6, 35, 20.6]]) pad(a, b, c, d, 104.4, 'roof');
 // The needle, and the place where it ought to end.
@@ -60,7 +61,7 @@ t.cliff(-7.2, -46, -7.2, -35, 16, 24); t.cliff(7.2, -43.5, 7.2, -35, 16, 24); t.
 t.data.seams = [{ to: 'gate', a: [-8, -46], b: [0, -46], y0: 24, y1: 30 }, { to: 'field', a: [-46, -2], b: [-46, 2], y0: 0, y1: 4.4 }];
 
 // ───── The east door. Lead goes through it, and nobody on foot.
-t.door('eastdoor', 20.6, -2, 20.6, 2, 24, 4, [24, 24, 0]); sign('board-east', 19, 24, 3.4, 270);
+t.door('eastdoor', 20.6, -2, 20.6, 2, 24, 4, [24, 24, 0], { to: 'foundry' }); sign('board-east', 19, 24, 3.4, 270);
 
 // A window lets the day in, or the way down would be a black hole in a black wall: one sees it from the lamp.
 wall(-33.4, -4.2, -28.1, -2.85, 25.7, 6.2); wall(-33.4, 4.2, -28.1, 2.85, 25.7, 6.2);

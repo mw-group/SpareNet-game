@@ -1,13 +1,15 @@
 // Writes content/areas.ts from map/areas/*.mjs: node map/make-areas.mjs
 // ONLY=gate leaves the others out (for a copy to play that is to have no unfinished area); OUT=file writes another file instead.
+// The copy to play has only what is finished: ONLY=gate,field,pillar.
 // A content file may not import anything but types, so what the tools work out is written down as plain data.
 import { writeFileSync } from 'node:fs';
 import gate from './areas/gate.mjs';
 import field from './areas/field.mjs';
 import pillar from './areas/pillar.mjs';
+import foundry from './areas/foundry.mjs';
 
 const { ONLY, OUT } = process.env;
-export const AREAS = [gate, field, pillar].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
+export const AREAS = [gate, field, pillar, foundry].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
 // An opening towards an area that is left out is a wall.
 for (const a of AREAS) {
   for (const s of a.seams ?? []) if (!AREAS.some((b) => b.id === s.to)) a.walls.push({ a: s.a, b: s.b, y0: s.y0, y1: s.y1, t: 0.6, look: 'wall' });

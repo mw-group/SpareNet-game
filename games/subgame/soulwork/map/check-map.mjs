@@ -8,9 +8,9 @@ import { writeFileSync } from 'node:fs';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
 const { Land } = await import('./ground.ts');
 // AREAS=file looks at another file than the one of the game (map/make-areas.mjs with OUT).
-/** Doors that are opened only from an area that is not made. */
-const SHUT = ['pillar-eastdoor'];
 const { default: AREAS } = await import(process.env.AREAS ?? '../content/areas.ts');
+/** Doors that are opened only from an area that is not made. */
+const SHUT = AREAS.some((a) => a.id === 'foundry') ? [] : ['pillar-eastdoor'];
 const { default: ITEMS } = await import('../content/items.ts').catch(() => ({ default: null }));
 const { default: PLACES } = await import('../content/places.ts').catch(() => ({ default: null }));
 
@@ -20,7 +20,7 @@ const fault = (s) => { bad++; console.log('BAD ', s); };
 const all = (key) => AREAS.flatMap((a) => a[key] ?? []);
 const land = new Land(AREAS), start = AREAS.find((a) => a.start).start.slice(0, 3);
 /** An area whose way in is not built yet is entered at its first lamp. */
-const WAITING = { field: 'pillar' }, starts = [start, ...AREAS.filter((a) => WAITING[a.id] && !AREAS.some((b) => b.id === WAITING[a.id])).map((a) => [a.rests[0].at[0], a.rests[0].at[1], a.rests[0].at[2] + 1])];
+const WAITING = { field: 'pillar', foundry: 'street' }, starts = [start, ...AREAS.filter((a) => WAITING[a.id] && !AREAS.some((b) => b.id === WAITING[a.id])).map((a) => [a.rests[0].at[0], a.rests[0].at[1], a.rests[0].at[2] + 1])];
 const key = (i, j, y) => `${i},${j},${Math.round(y * 2)}`;
 
 /** Everything reachable from the given points with the doors as they stand. Keeps from where each place can be left. */
