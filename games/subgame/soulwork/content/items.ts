@@ -1,6 +1,6 @@
-// What the things of the first area are called, what they do, and what one sees on them. Every text is [English, Japanese, Chinese], each written by itself.
+// What the things of the first two areas are called, what they do, and what one sees on them. Every text is [English, Japanese, Chinese], each written by itself.
 // `use` is plain: how it wants to be played, and roughly how heavy it is. `text` never explains: it shows something and leaves the rest to the player.
-// Numbers stand in gear.ts under the same ids. What must not be said aloud in the first area: docs/TRACES.md. Proof: check-words.mjs.
+// Numbers stand in gear.ts under the same ids. What must not be said aloud in the first area: docs/TRACES.md, for the second one docs/FIELD.md. Proof: check-words.mjs.
 type Words = [en: string, ja: string, zh: string];
 interface Item { name: Words; use?: Words; text: Words }
 
@@ -299,6 +299,203 @@ const items: Record<string, Item> = {
       'Every weight at the gate is stamped. This one is not.\nIts edges have been worn round by a hand.',
       '関の分銅には、すべて刻印がある。これにはない。\n角が、手の中で丸くなっている。',
       '关口的砝码都打着戳记。这一个没有。\n棱角在手心里磨圆了。',
+    ] },
+
+  // ═════════ The second area, the Dropfields: docs/FIELD.md ═════════
+  // ───────── Arms ─────────
+  pendulum: {
+    name: ['Pendulum', '振り子', '钟摆'],
+    use: ['Heavy, and it keeps its own time. Strike on its beat and every blow lands harder. Hurry it, and it goes soft.', '重い。自分の拍子を持っている。それに合わせて振るほど重く、急ぐと軽くなる。', '很重，有自己的快慢。跟着它的拍子，一下比一下重；抢拍就轻了。'],
+    text: [
+      'From a tall clock, thrown out for running slow.\nIt only ran slow in the evenings.',
+      '背の高い時計の振り子。遅れるので捨てられた。\n遅れるのは、夕方だけだった。',
+      '一座立钟的摆。钟走得慢，被扔了。\n它只在傍晚走得慢。',
+    ] },
+  'coat-stand': {
+    name: ['Coat Stand', '外套掛け', '衣帽架'],
+    use: ['Long, of middling weight. Heavy blow: catches a weapon between its hooks and wrenches it aside.', '長く、ほどほどの重さ。強攻撃で相手の得物を鉤に絡めとり、ねじり払う。', '很长，不轻不重。重击会用钩子卡住对方的兵器，拧到一边。'],
+    text: [
+      'Five hooks. On four of them the varnish is gone.\nAbove the fifth, somebody has painted a name.',
+      '鉤は五つ。四つは塗りが剥げている。\n五つめの上には、名前が書いてある。',
+      '五个钩子，四个磨得没有漆了。\n第五个上面写着名字。',
+    ] },
+
+  // ───────── The left hand ─────────
+  umbrella: {
+    name: ['Umbrella', '雨傘', '雨伞'],
+    use: ['Very light. Open, it stops small blows from the front and from above. While you are light, it lets you down slowly.', 'とても軽い。開けば正面と頭上の軽い攻撃を防ぐ。身が軽いときは、ゆっくり降りられる。', '非常轻。撑开能挡正面和头顶的小招。身上轻的时候，可以撑着它慢慢落下。'],
+    text: [
+      'It never rains above the clouds. The cloth has never been wet.\nThe tip is worn down from walks.',
+      '雲の上に雨は降らない。布は一度も濡れていない。\n石突きは、散歩で短くなっている。',
+      '云上面不下雨，伞布从来没有湿过。\n伞尖倒是磨短了，天天拿着散步。',
+    ] },
+  casement: {
+    name: ['Casement', '窓', '窗扇'],
+    use: ['You can see through it. The first blow after a rest shatters the glass outward. The bare frame can only turn blows aside.', '構えたまま前が見える。休んだあと最初の一撃で硝子が外へ砕ける。枠だけになると、弾くことしかできない。', '举着也看得见前面。休息后头一次挨打，玻璃会向外碎开。剩下窗框，只能用来弹开。'],
+    text: [
+      'The pane is misted over, all but one round patch at the height of a forehead.',
+      '硝子は曇っている。額の高さに、丸く曇っていないところがある。',
+      '玻璃上蒙着一层雾，只有额头那么高的地方，圆圆的一块是清楚的。',
+    ] },
+
+  // ───────── Clothes: put over the edge at night ─────────
+  'gown-head': {
+    name: ['Nightcap', '寝帽子', '睡帽'],
+    use: ['Next to no weight.', 'ほとんど重さがない。', '几乎没有重量。'],
+    text: [
+      'There is a cord at the tip, for tying it to the bedpost.',
+      '先に紐がついている。寝台の柱に、結んでおくためだ。',
+      '帽尖上有一根细绳，是用来系在床柱上的。',
+    ] },
+  'gown-body': {
+    name: ['Nightgown', '寝間着', '睡袍'],
+    use: ['Next to no weight. Falling from a height hurts you far less.', 'ほとんど重さがない。高い所から落ちても、あまり傷つかない。', '几乎没有重量。从高处掉下来，伤得轻很多。'],
+    text: [
+      'Loops are sewn all round the hem, for the ropes.\nNone of them is torn.',
+      '裾に、縄を通す輪がぐるりと縫いつけてある。\n破れた輪は、ひとつもない。',
+      '下摆缝着一圈绳扣，是拴人用的。\n没有一个是扯断的。',
+    ] },
+  'gown-arms': {
+    name: ['Sleeping Cuffs', '眠り帯', '睡觉用的腕带'],
+    use: ['Next to no weight.', 'ほとんど重さがない。', '几乎没有重量。'],
+    text: [
+      'Soft cuffs that keep a sleeper from drifting to the ceiling.\nOne is let out to the last hole. There is room in it for two hands.',
+      '眠っている間に、天井へ浮かないための柔らかい輪。\n片方はいちばん外の穴で留めてある。手が、二つ入る。',
+      '软软的腕带，免得睡着了飘到天花板上。\n有一只放到了最后一个扣眼，伸得进两只手。',
+    ] },
+  'gown-legs': {
+    name: ['Slippers', '室内履き', '拖鞋'],
+    use: ['Next to no weight.', 'ほとんど重さがない。', '几乎没有重量。'],
+    text: [
+      'The soles are like new. The toes are scuffed.',
+      '底は新品のようだ。つま先だけが、擦れている。',
+      '鞋底还是新的，只有鞋尖磨毛了。',
+    ] },
+
+  // ───────── Clothes: those who carry things to the edge ─────────
+  'mover-head': {
+    name: ["Mover's Hood", '運び手の頭巾', '搬运工的头套'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
+    text: [
+      'Felt, with holes for the eyes and none for the mouth.',
+      '毛氈の頭巾。目の穴はある。口の穴はない。',
+      '毡子做的头套，留了眼睛的洞，没有留嘴的。',
+    ] },
+  'mover-body': {
+    name: ["Mover's Coat", '運び手の上着', '搬运工的棉衣'],
+    use: ['Of middling weight. Things that are thrown, or that fall on you, do little harm.', 'ほどほどの重さ。投げられた物や、落ちてきた物では、あまり傷つかない。', '不轻不重。扔过来的、掉下来的东西，伤不了你多少。'],
+    text: [
+      'Thickly padded, so that nothing gets scratched on the way to the edge.',
+      '厚い綿入れ。縁まで運ぶあいだに、傷をつけないためだ。',
+      '絮得很厚，搬到边上去的路上，不会磕坏东西。',
+    ] },
+  'mover-arms': {
+    name: ["Mover's Gloves", '運び手の手袋', '搬运工的手套'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
+    text: [
+      'White gloves, for running along the shelves.\nThey take whatever has no dust on it.',
+      '白い手袋。棚をひと撫でするのに使う。\n埃のついていない物を、持ってゆく。',
+      '白手套，用来在架子上抹一把。\n哪一件上没有灰，就搬走哪一件。',
+    ] },
+  'mover-legs': {
+    name: ["Mover's Overshoes", '運び手の履き物', '搬运工的鞋套'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
+    text: [
+      'Felt soles, a finger thick. They come before the house is awake.',
+      '底は指一本ぶんの毛氈。家の者が起きる前に、来る。',
+      '鞋底是一指厚的毡子。他们来的时候，家里人还没有醒。',
+    ] },
+
+  // ───────── Charms ─────────
+  'beam-star': {
+    name: ['Beam Star', '竿の星', '秤星'],
+    use: ['Weight you lay down draws foes over to look.', '下ろした重さに、敵が引き寄せられて見に行く。', '你放下的重量，会引敌人过去看。'],
+    text: [
+      'One point of a brass star from the great beam. Whole, it was as wide as a cartwheel.',
+      '大竿から落ちた真鍮の星の、先のひとかけら。もとは車輪ほどもある。',
+      '大梁上掉下来的铜星的一个尖。整颗有车轮那么大。',
+    ] },
+  doorbell: {
+    name: ['Doorbell', '呼び鈴', '门铃'],
+    use: ['Rings once, softly, when something hidden is close by.', '隠れているものが近くにいると、一度だけ小さく鳴る。', '附近有东西躲着的时候，会轻轻响一声。'],
+    text: [
+      'The button has been pressed hollow.\nThere was never a wire behind it.',
+      '釦は、押されてくぼんでいる。\n裏に、線はつながれていない。',
+      '按钮被按得凹下去了。\n后面从来没有接过线。',
+    ] },
+  thimble: {
+    name: ['Thimble', '指ぬき', '顶针'],
+    use: ['Turn a blow aside, and your next cut goes deeper.', '攻撃を弾いた直後の一太刀が、深く入る。', '弹开对方以后，紧跟着的那一刀更深。'],
+    text: [
+      'A strip of paper is folded inside, to make it fit a smaller finger.',
+      '内側に、折った紙が挟んである。もっと細い指に合わせるためだ。',
+      '里面垫着一条折好的纸，好让更细的手指也戴得住。',
+    ] },
+
+  // ───────── Used up ─────────
+  pillow: {
+    name: ['Feather Pillow', '羽根枕', '羽毛枕'],
+    use: ['Drop it, then drop onto it: no harm done. Some things will run to catch it.', '先に落とし、その上へ飛び降りれば傷つかない。受けとめに走ってくるものもいる。', '先扔下去，再跳在上面，不会受伤。有的东西会跑过来接它。'],
+    text: [
+      'Washed so often that the flowers on the cover are gone.\nThe fingers still find them.',
+      '洗いすぎて、覆いの花模様はもう見えない。\n指でなぞれば、まだわかる。',
+      '枕套洗了太多次，绣的花已经看不出来。\n摸得出来。',
+    ] },
+  'house-keys': {
+    name: ['Nineteen House Keys', '十九本の家の鍵', '十九把家门钥匙'],
+    use: ['One of them must fit something.', 'どれか一本は、どこかに合うはずだ。', '总有一把，开得了哪里。'],
+    text: [
+      'All on one ring, each with a different scrap of ribbon.\nThe doors are all here.',
+      'ひとつの輪に通してある。目印の端切れは、どれも違う。\n扉は、みんなここにある。',
+      '串在一个圈上，每把系的布条都不一样。\n门都在这里。',
+    ] },
+
+  // ───────── For the table ─────────
+  jam: {
+    name: ['Plum Jam', 'すもものジャム', '李子酱'],
+    use: ['Someone will know what to do with it.', '使い方を知っている人がいるはずだ。', '总有人知道怎么用。'],
+    text: [
+      '"For when you are back." The seal has not been broken.\nThe year on the label has been corrected six times.',
+      '「帰ってきたら」と札にある。封は切られていない。\n年は、六回書き直してある。',
+      '标签上写着：“等你回来再开。”封口没有动过。\n年份改了六次。',
+    ] },
+  tomato: {
+    name: ['Windowsill Tomato', '窓辺のトマト', '窗台上的番茄'],
+    use: ['Someone will know what to do with it.', '使い方を知っている人がいるはずだ。', '总有人知道怎么用。'],
+    text: [
+      'The pot broke when it landed. The plant has not noticed.',
+      '落ちて、鉢は割れた。苗のほうは、気づいていない。',
+      '花盆摔碎了。番茄没有发觉。',
+    ] },
+
+  // ───────── Kept, only to read ─────────
+  'list-monday': {
+    name: ["A Mover's List", '運び手の控え', '搬运工的单子'],
+    text: [
+      '"Monday. One chair. He always sits in the same one."\n"Tuesday. One husband. He asked where the chair was."',
+      '「月曜。椅子、一脚。いつも同じのに座るため」\n「火曜。夫、一名。椅子はどこかと訊いたため」',
+      '“星期一。椅子一把。他总是坐同一把。”\n“星期二。丈夫一名。他问椅子去哪了。”',
+    ] },
+  'slip-returned': {
+    name: ['Return Slip', '返品票', '退回单'],
+    text: [
+      '"Tried on the pan before opening. The needle moved. Sent back down."\nIt is a printed form. Only the date is written in.',
+      '「開門の前、皿に載せる。針、動く。下へ返す」\n刷り物の札だ。手で書いてあるのは、日付だけ。',
+      '“开关之前上盘试过。指针动了。退回下面。”\n单子是印好的，只有日期是手写的。',
+    ] },
+  'notch-board': {
+    name: ['Notched Board', '刻みのある板', '刻着道道的木板'],
+    text: [
+      'Four hundred and some notches, in neat rows.\nBelow them someone began again from one, with a different knife.',
+      '四百あまりの刻みが、きれいに並ぶ。\nその下でまた、一から始まっている。別の小刀だ。',
+      '四百多道刻痕，排得整整齐齐。\n下面又从一开始刻，换了一把刀。',
+    ] },
+  'letter-up': {
+    name: ['A Letter, Not Sent', '出されなかった手紙', '没有寄出的信'],
+    text: [
+      '"Your lamp arrived. Not even cracked. It is quite all right down here."\n"Do not think of me too much. They check in the mornings."',
+      '「ランプが届きました。ひびもありません。こちらは、ちっとも悪くないです」\n「あまり思い出さないこと。朝には、見回りが来ます」',
+      '“你的灯到了，一点都没有裂。下面挺好的。”\n“不要太想我。他们早上会来查。”',
     ] },
 };
 export default items;

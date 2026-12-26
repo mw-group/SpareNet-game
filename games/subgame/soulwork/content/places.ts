@@ -71,5 +71,39 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-crates': { text: ['Every label is in a different hand. Every crate is the same size.', '札の字は、どれも違う。箱の大きさは、どれも同じだ。', '签条上的字各不相同。箱子全都一样大。'] },
   'look-receipts': { text: ['Receipts, ankle deep.', '預かり証が、くるぶしまで積もっている。', '收条，积到脚踝那么深。'] },
   'look-view': { text: ['Up there, the underside of a city. Down there, its lights.', '上に、都の底。下に、都の灯。', '抬头，是一座城的底。低头，是一座城的灯。'] },
+
+  // ═════════ The second area, the Dropfields: docs/FIELD.md ═════════
+  'rest-porch': { name: ['The West Porch', '西の軒先', '西门檐下'] },
+  'rest-table': { name: ['The Laid Table', '支度のできた食卓', '摆好的桌子'] },
+
+  'foe-shutin': { name: ['The Shut-In', '戸棚ごもり', '关着门的'] },
+  'foe-catcher': { name: ['The Catcher', '抱きとめ', '接人的'] },
+  'foe-rummager': { name: ['The Rummager', 'かきまわし', '翻东西的'] },
+  'foe-household': { name: ['The Household', '一つ屋根', '一家子'] },
+
+  // ───────── Boards that fell from above: polite, unreasonable ─────────
+  'board-cup': { text: ['Residents are asked not to keep the same cup for more than a year.', '同じ湯呑みを、一年を越えてお使いにならぬよう', '同一只杯子，请不要用满一年。'] },
+  'board-missing': { text: ['If someone is missing, kindly do not ask twice.', 'お姿の見えない方について、二度はお尋ねにならぬよう', '有人不见了，请不要问第二遍。'] },
+  'board-morning': { text: ['Good morning. Please be as you were yesterday, or less.', 'おはようございます。昨日と同じか、それより軽く', '早上好。请和昨天一样，或者更轻。'] },
+  // ───────── Written by those who live here ─────────
+  'board-shadow': { text: ['When it gets dark over you, step aside.', '頭の上が暗くなったら、よけること', '头顶忽然暗了，就让一让。'] },
+  'board-planks': { text: ['Holds a person, or his things. Not both.', '人か、荷物か。どちらかなら持つ', '托得住人，也托得住行李。不能一起。'] },
+  'board-ours': { text: ['Occupied. We are only waiting for the walls.', '住んでいます。あとは壁だけです', '有人住。只差墙了。'] },
+
+  // ───────── Looked at ─────────
+  'look-chairs': { text: ['Chairs, all over the plain. Every one has been tipped back to look up.', '野いちめんの椅子。どれも、空を見上げる角度に傾けてある。', '满地的椅子。每一把都向后斜着，好抬头看。'] },
+  'look-mat': { text: ['A doormat. No door, no wall. It is worn all the same.', '玄関の敷物。扉も壁もない。それでも、擦り切れている。', '一块门垫。没有门，也没有墙。它还是磨破了。'] },
+  'look-marks': { text: ['Pencil marks climb the door frame, a little higher every year.\nThey go on past the top, onto a wall that is not here.', '戸口の柱に、背丈のしるし。年ごとに、少しずつ高い。\n上まで来て、その先の壁に続いている。壁は、ここにはない。', '门框上一道道量身高的铅笔印，一年一道。\n画到顶了，又接着画到墙上。墙不在这里。'] },
+  'look-table5': { text: ['A table with five legs. None of them was added later.', '脚の五本ある机。あとから足した脚は、ない。', '一张五条腿的桌子。没有一条是后来加的。'] },
+  'look-clocks': { text: ['Nine clocks, all ticking. No two agree, and nobody has set them right.', '時計が九つ。みな動いている。ひとつも合っていないし、合わせた跡もない。', '九座钟都在走，没有两座一样。也没有人去拨。'] },
+  'look-plot': { text: ['A plot, fenced off, with a spade standing in it.\nThe ground has never been broken.', '囲いをした一画に、鋤が立ててある。\n土は、一度も掘られていない。', '围好的一块地，插着一把铲子。\n土从来没有动过。'] },
+  'look-rope': { text: ['The rope goes all the way up to the city. The knot is down here.\nThere are fresh finger marks on it.', '縄は、上の都まで続いている。結び目は、こちらにある。\n新しい指の跡がついている。', '绳子一直通到上面的城。结打在这一头。\n上面有新的手指印。'] },
+  'look-wardrobe': { text: ['A wardrobe, empty. The handle has been taken off the front and put on the inside.', '空の衣装戸棚。取っ手が表から外され、内側に付けてある。', '一只空衣柜。把手从外面拆下来，装到里面去了。'] },
+  'look-mattress': { text: ['Mattresses, eight deep, just where the shadows fall.\nOnly the top one is clean.', '敷き布団が八枚、影の落ちる所に重ねてある。\nいちばん上の一枚だけ、汚れていない。', '床垫铺了八层，正好在影子落下来的地方。\n只有最上面那一层是干净的。'] },
+  'look-wanted': { text: ['"Lost: a small blue cup, chipped, with a bird on it."\nLower down: "Lost: a cup." Lower still: "Lost."', '「探しています。青い小さな湯呑み。縁に欠け、鳥の絵」\n下に「探しています。湯呑み」。さらに下に「探しています」', '“寻物：蓝色小杯子，缺一个口，画着一只鸟。”\n下面一行：“寻物：杯子。”再下面：“寻物。”'] },
+  'look-names': { text: ['Names on the door, each in a different hand.\nThey all have the same surname.', '戸口に名前が並ぶ。筆跡は、どれも違う。\n名字は、みな同じだ。', '门上写着一排名字，笔迹个个不同。\n姓都一样。'] },
+  'look-seat': { text: ['The table is laid. One chair has been pulled out a little.', '食卓の支度ができている。椅子がひとつ、少しだけ引いてある。', '桌子摆好了。有一把椅子，往外拉开了一点。'] },
+  'look-path': { text: ['A path, one person wide. It goes round things, and is straight everywhere else.', '人ひとりぶんの細道。物をよけるほかは、まっすぐ続く。', '一条小路，只有一个人宽。遇到东西就绕，别的地方都是直的。'] },
+  'look-bolt': { text: ['The bolt is on this side. It has been wrapped in cloth.', '閂は、こちら側にある。布が巻いてある。', '插销在这一边，上面裹着布。'] },
 };
 export default places;
