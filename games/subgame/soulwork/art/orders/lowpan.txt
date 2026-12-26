@@ -1,0 +1,13 @@
+Four pictures of the surfaces of one place: a leaden city that was built over again and again, five streets one upon another, lamps still burning in the buried ones. refs/lowpan.jpg is the picture of this place, if it is there: its
+tones, its breadth of stroke. Laid on in layers, flat, thick, low: one dry wash over another, broad level strokes. Each picture is seen exactly from the front (the floor exactly from above) and fills the whole
+picture evenly to the border: no perspective, no light from one side, no vignette, no frame. Each is repeated in every direction: what leaves the picture on the right comes in again on the left, the same above and
+below, in the same tone. No striking single stain. Warm dark greys, never pure black (the hero in front is the darkest thing). No writing, no letters, no crosses, no figures, no rubbish.
+paving.png - square, 4 x 4 metres of a street from above: large flat oblong slabs of lead and slate in courses, three or four in the width, joints thin and dark, worn paler in the middle by feet, on average 45 percent paper.
+Quiet: the slabs differ only a little.
+front.png - square, 8 x 8 metres of house front WITHOUT any door or window: old dark plaster in two or three broad level washes, one heavy level beam across the whole width a little above the middle, three upright beams that do not all
+reach from border to border. Ninety percent calm. On average 35 percent paper. Not stripes, not bark, no fine vertical fibres.
+layer.png - TWICE AS WIDE AS HIGH, 16 x 8 metres: the edge where the city is cut open, exactly one street high, seen from 30 to 90 metres. From above to below: a band of square lead bars laid like masonry, one metre high, its upper edge
+a little pale; below it a dark recess three to four metres high with short thick props under the band, between them house fronts, four ordinary narrow plank doors of which only the upper half stands out of the ground,
+at uneven distances, and three small windows with dull amber panes (#b98a4a), the only colour; below them level slabs, quiet, down to the lower border, which fits the upper one. No arches.
+layer-old.png - square, 8 x 8 metres, the oldest edge at the very bottom, no doors, no light: thick courses of lead that is no longer square: worn, unequal, sagging, and among them, pressed flat like the others and carrying
+the same load, in the same grey, three that can still be told: a window frame, a dog lying down, a kettle. One finds them at the second look; they are not shown.
