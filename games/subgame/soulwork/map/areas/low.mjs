@@ -13,7 +13,7 @@ import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 
 const t = area('low', ['foundry']);
-const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight } = t;
+const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, prop } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;
 t.data.sees = [];
 
@@ -25,7 +25,7 @@ t.walls(-14, -34, 14, -6, -60, 12, { look: 'shaft', t: 1.2, gaps: { e: [[-26, -2
 wall(14.6, -26, 22, -26, -60, 2.8, ROCK); wall(14.6, -23, 22, -23, -60, 2.8, ROCK); pad(14.6, -26.6, 22, -22.4, -57.2, 'roof');
 for (const [x, z] of [[-7, -27], [7, -27], [-7, -13], [7, -13]]) block(x - 1.2, z - 1.2, x + 1.2, z + 1.2, -60, 12, 'pillar');
 // The dead wall: it will be opened from the mud, one day.
-block(-13.4, -22, -12.8, -18, -60, 3.6, 'door'); sign('look-root', -11.6, -60, -20, 270);
+block(-13.4, -22, -12.8, -18, -60, 3.6, 'stone'); sign('look-root', -11.6, -60, -20, 270);
 foe('foot-1', 'leadback', 0, -60, -20, 90, { patrol: [[0, -60, -20], [10, -60, -20]] });
 berth(t, ...HERE, 'w');
 
@@ -65,7 +65,7 @@ cliff(262, 61.4, 350, 61.4, BED, -90);
 // ───── 5. Under the props: a roof on posts, on it a street, on that a roof. South along the east side, always a little lower.
 pad(350, 30, 364, 62, -90, 'stone', THICK); slope(350, 18, 364, 30, -94, -90, 'n', 'steps', THICK); pad(350, -2, 364, 18, -94, 'stone', THICK); slope(350, -14, 364, -2, -98, -94, 'n', 'steps', THICK); pad(350, -60, 364, -14, -98, 'stone', THICK);
 wall(364, -60, 364, 62, -98, 16, { look: HOUSE, t: 1 }); wall(350, 62, 364, 62, -90, 8, { look: HOUSE, t: 1 }); wall(350, 30, 350, 48, -98, 16, { look: HOUSE, t: 1 }); wall(350, -46, 350, 30, -98, 16, { look: HOUSE, t: 1 }); pad(349.4, -60.6, 364.6, 48, -82, 'roof', THICK);
-for (const z of [40, 24, 12, 4, -20, -30, -40, -50]) for (const x of [353.4, 360]) { const y = z > 30 ? -90 : z > 18 ? -94 : z > -2 ? -94 : -98; block(x, z, x + 0.6, z + 0.6, y, -83 - y, 'beam'); }
+for (const z of [40, 24, 12, 4, -20, -30, -40, -50]) for (const x of [353.4, 360]) { const y = z > 30 ? -90 : z > 18 ? -94 : z > -2 ? -94 : -98; block(x, z, x + 0.6, z + 0.6, y, -83 - y, 'brace'); }
 for (const [z0, z1, y] of [[-46, -18, -88.4], [2, 16, -87.4]]) pad(350.5, z0, 363.5, z1, y, 'planks', THICK);
 cliff(363.4, -60, 363.4, 62, BED, -98); cliff(350.6, -46, 350.6, 46, BED, -98); cliff(350.6, 46, 350.6, 62, BED, -90); sign('board-props', 351.4, -90, 34, 270); sign('look-layers', 354.8, -94, 8, 90);
 foe('pave-3', 'paving', 356.6, -98, -22, 0); foe('turn-2', 'turntaker', 357.4, -98, -27, 0); item('bearer-body', 'bearer-body', 362.4, -98, -58.6); item('bearer-legs', 'bearer-legs', 351.6, -98, -58.8); item('bearer-arms', 'bearer-arms', 362.6, -94, 0); item('bearer-head', 'bearer-head', 351.4, -90, 60.6); item('turns', 'turns', 362.6, -98, -36);
@@ -134,6 +134,29 @@ sight([273, -88.3, 50], [312, -88.4, 52], 'along the fourth street');
 
 // What the flask can become (docs/GUIDE.md, part eight): of either thing one in every area. An end of rope, and salt where somebody sat.
 t.item('flask-more', 'flask-more', -12.6, -60, -32.4); t.item('flask-better', 'flask-better', 290.8, -81, 59);
+
+// ───── That there are streets under the street (docs/LOWPAN.md, part two). Painted parts of sw-low-1; what is not made yet is not drawn.
+// The light comes out of the ground: at the mooring, before one has taken a step, and on every roof between here and the middle.
+for (const [x, z, yaw] of [[229.4, 2.6, 12], [234.2, -4.2, 95], [224.2, 9.4, 0]]) prop('p-pane', x, -75, z, yaw);
+for (const [x, y, z, yaw] of [[251, -87, 22, 0], [257.6, -87, 33.4, 90], [268.4, -87, 25, 90], [276, -87, 36, 0], [246, -86, 3.4, 0], [252.4, -86, -4, 90], [269, -101, -9, 90], [277, -101, 4.6, 0], [296, -95, 27, 0], [311, -95, 38, 90], [330.4, -95, 26, 0], [327.4, -90, 6, 0], [337, -90, -11, 90]]) prop('p-pane', x, y, z, yaw);
+prop('p-pane-dark', 263.4, -87, 30.4, 0); prop('p-pane-dark', 320.4, -95, 32, 90);
+// The first twenty metres of the fifth street: two half doors, three windows, not evenly.
+prop('p-halfdoor', 235.5, -75, 22, 270); prop('p-lowsign', 235.15, -75, 23.7, 270); prop('p-halfdoor', 226.5, -75, 16.6, 90); prop('p-lowwindow', 226.5, -75, 23.4, 90);
+prop('p-pane', 231.6, -75, 18, 5); prop('p-pane', 229.4, -75, 25.4, 85); prop('p-pane-dark', 233, -75, 28.2, 0);
+// The one that is wiped from below. Three metres round it there is no other.
+prop('p-pane-clean', 235, -78, 50, 0); prop('p-pane', 229.4, -78, 55.6, 90); prop('p-pane-dark', 241.8, -78, 57, 0);
+prop('p-lowwindow', 226.5, -78, 48.6, 90); prop('p-halfdoor', 238.6, -78, 59.5, 180); prop('p-lowsign', 240.4, -78, 59.15, 180);
+prop('p-halfdoor', 259.4, -81, 48.5, 0); prop('p-lowwindow', 266, -81, 59.5, 180); prop('p-halfdoor', 283.2, -81, 59.5, 180); prop('p-pane', 264.4, -81, 56.8, 90); prop('p-pane', 279.4, -81, 51, 0);
+// The fourth, older: here the doors have sunk as well, and more of the windows are dark.
+prop('p-halfdoor', 270.4, -90, 61.5, 180); prop('p-lowwindow', 283, -90, 61.5, 180); prop('p-halfdoor', 281.6, -90, 47.9, 0); prop('p-lowsign', 283.4, -90, 48.25, 0); prop('p-halfdoor', 312, -90, 61.5, 180); prop('p-lowwindow', 340, -90, 61.5, 180); prop('p-lowwindow', 335.4, -90, 47.9, 0);
+prop('p-pane', 267.4, -90, 52, 0); prop('p-pane-dark', 284.4, -90, 56.4, 90); prop('p-pane', 295.4, -90, 51.4, 0); prop('p-pane-dark', 337, -90, 59.4, 0);
+// East, under the props: a slab, a post, the edge of a roof, and again a slab and a post. Three such layers are seen beside one.
+for (const [z0, z1, y] of [[2, 16, -91], [-46, -18, -94.6], [-46, -18, -91.4]]) for (const [x0, x1] of [[350.5, 353], [361, 363.5]]) pad(x0, z0, x1, z1, y, 'roof', { thick: 0.35 });
+// Lead dust and scraps lie everywhere by the wellhead, but for one round place, as large as somebody who sits.
+for (let i = 0; i < 46; i++) {
+  const a = i * 2.39996, far = 1.25 + Math.sqrt(i / 46) * 2.6, x = 250 + Math.sin(a) * far, z = -40 + Math.cos(a) * far, wide = 0.1 + ((i * 7) % 5) * 0.045, n = 3 + (i % 3);
+  t.floor(Array.from({ length: n }, (_, k) => { const b = a + k / n * 2 * Math.PI; return [x + Math.sin(b) * wide, z + Math.cos(b) * wide * (0.6 + (i % 4) * 0.15), -97.985 + (i % 5) * 0.004]; }), 'lead', { thick: 0.04 });
+}
 
 t.soffits();
 export default t.data;
