@@ -14,7 +14,7 @@ const FAR = 4.3, HEAD = 1.55, SKIN = 0.28, FOV = 58, LOWEST = -42, HIGHEST = 66;
 /** Metres it stands farther off as long as something large is there to fight. */
 const LARGE = 1.2;
 /** In to a wall: metres a second. Out again: seconds it waits (on a lift the next gallery comes soon), and how it goes. */
-const IN = 40, WAIT = 0.25, WAIT_LIFT = 1, OUT = 3, OUT_MOST = 5;
+const IN = 40, WAIT = 0.7, WAIT_LIFT = 1, OUT = 3, OUT_MOST = 5;
 /** Nearer than this the point it hangs on goes up a little, by RAISE at the most. */
 const CLOSE = 1.5, RAISE = 0.35;
 
