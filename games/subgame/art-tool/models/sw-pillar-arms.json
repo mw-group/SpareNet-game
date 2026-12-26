@@ -1,0 +1,37 @@
+{
+  "game": "soulwork",
+  "what": "Three things to hold in a slow, melancholy sword game, for a hero of 1.80 m. They come from an office that watched a needle for centuries and falsified it: precise tools, well kept, worn by use.\n\nONE FAMILY. refs/style-sw-hero.jpg, style-sw-leadback.jpg and style-sw-swallower.jpg show the three figures of this game that are finished and loved: same brush, same values, same amount of detail,\nsame kind of faces. The new ones must stand beside them as if the same hand had made it in the same week.\nIT ALSO STANDS IN FRONT OF BLACK. The world has large patches of deep wet ink close by. So the broken paper white rim along every long edge is not decoration: on a black ground\nthe whole thing must be recognised by it alone, on a pale ground by its dark patches. Prove both in the sheet.\n\nTHE LOOK. refs/ink-a.jpg is the chosen picture of this game and binding: a dark, melancholy world painted with brush and ink on old paper, and yet a\nreal 3D world. (Where the general text below says bright and friendly, this picture counts instead.) Broad wet and dry brush strokes that follow the form,\ndeep ink black in the folds, warm greys, paper white where light falls from above left, edges that break up into dry brush. NO colour except where it is\nnamed here. No clean gradients, no cartoon outline round everything, no plastic. The strokes must be large enough to be read at 5 metres on a phone;\nfine hatching turns into noise there.\nREADABLE IN GREY: walls, floor and mist of the world are grey too, so the figure must stand out at one glance. (1) A clear silhouette of its own. (2) Along\nthe upper and outer edges (head, shoulders, back, forearms, thighs) a broken rim of paper white, 1.5 to 3 cm wide, as if light came from behind and above, painted into the texture.\n(3) The hand or weapon that strikes is much darker or much lighter than the body. (4) Large calm patches of three values: dark, middle, light;\nsquint at your render on a middle grey ground, on a dark ground and on a pale one: it must read on all three.\nReal bodies and real proportions, not chibi, no large heads or hands where it is not said. The design is original: no known creature or hero of another game or film. No blood, no gore.",
+  "size": "Seen in the hands of the hero from 4 to 6 metres, and alone and large in the menu.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 600,
+  "keep": "- Each is a file of its own, meshes named as written, a texture of its own of 512 x 512. The sentences above about the origin on the floor, one common texture and the outer size of an old file do not count here.\n- FOR THE RIGHT HAND: ORIGIN IN THE MIDDLE OF THE FIST'S GRIP, the thing points up along +Y of the glb (Blender's +Z), its broad side to +Z of the glb (Blender's -Y), exactly like refs/sw-pole.glb. FOR THE LEFT HAND (dial): origin and directions exactly like refs/sw-lid.glb, the hero's shield.\n- Dark handle, light end: what strikes or stops must be seen at any distance on black and on pale ground.",
+  "sheet": ", each beside the sword of refs/sw-sword.glb in the same scale and in the hands of refs/sw-hero.glb, on a black, a middle grey and a pale ground",
+  "refs": [
+    "soulwork/art/concepts/ink-a.jpg",
+    "art-tool/models/style-sw-hero.jpg",
+    "art-tool/models/style-sw-leadback.jpg",
+    "art-tool/models/style-sw-swallower.jpg",
+    "art-tool/build/sw-third/sw-hero.glb",
+    "art-tool/models/sw-hero/out/sw-sword.glb",
+    "art-tool/models/sw-hero/out/sw-lid.glb",
+    "art-tool/models/sw-arms/out/sw-pole.glb"
+  ],
+  "models": [
+    {
+      "name": "sw-rule",
+      "triangles": 500,
+      "what": "The LONG RULE, a measuring staff used as a very long straight weapon. No skeleton. From 0.60 m below the origin to 2.00 m above it, 9 cm wide, 2.2 cm thick, absolutely STRAIGHT, lead grey, one long edge ground nearly white; notches along BOTH edges, large and small ones, that plainly do not agree with each other; the upper end cut off slantwise to a point, the lower end shod with dark iron. Where the hand is, 0.30 m wrapped with dark cloth, round, 4 cm."
+    },
+    {
+      "name": "sw-plumb",
+      "triangles": 520,
+      "what": "The PLUMB BOB on its line, a light soft weapon that is swung and thrown. The bob: a slender cone of polished lead with a dark steel point, 0.20 m long, 0.075 m thick, a collar with a ring at its thick end, paper white edges; the line: pale twisted cord, 1.6 cm thick. Three meshes. 'held': the bob hanging 6 cm below the fist, point down, and the rest of the line in a neat coil of five turns over the fist and wrist: no bones, placed like\nthe other weapons of the right hand (so in this one mesh the bob lies towards -Y). 'line' and 'bob', used only during the blows: skinned to an armature 'sw-line' of its own: root (on the floor under the hero, never moves), then a chain line0 ... line9, each 0.30 m long at rest, one behind the other, and at its end 'bob'; the cord has five sides and each bone may be scaled along its own length between 0.1 and 1.1. At rest the chain goes straight ahead from the place of the hero's right fist."
+    },
+    {
+      "name": "sw-dial",
+      "triangles": 420,
+      "what": "The DIAL, a round plate of brass from a great scale, held as a shield. No skeleton. 0.54 m across, 2.5 cm thick, slightly domed, rim turned up, a ring of engraved strokes, a dark hole in the middle where the needle sat, its stump left; at the top, where the nought is, the metal has been filed off and cut anew so often that there is a bright thin hollow. All in greys, no yellow; the rim and the hollow almost white, the face middle, dark in the strokes. On the back a leather strap and a grip."
+    }
+  ]
+}
