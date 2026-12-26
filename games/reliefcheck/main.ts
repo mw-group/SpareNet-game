@@ -1,4 +1,5 @@
-// Sample for carved faces (ModelLook.relief, parallax occlusion mapping), in two scenes. T goes from one to the other.
+// Sample for carved faces (ModelLook.relief, parallax occlusion mapping) and for torches (light that lies on the
+// surfaces near it), in three scenes. T goes from one to the next.
 //
 // The yard: one ink-painted stone floor, the left half plain, the right half carved, both with the same colour
 // picture, so the two can be compared side by side. Steps (E) changes the longest walk per pixel 0 / 8 / 16 / 32.
@@ -8,14 +9,19 @@
 // with joints, in the light. Here the walls are carved too. E switches all of it off and on, F goes through floor
 // and walls / floor only / walls only. The outlines of walls stay straight: only the picture inside a face moves.
 //
-// In both: the view walks by itself, drag to look around, Depth (R) is how deep the joints lie 3 / 4 / 6 cm, Walk
+// The corner: a dark stone corner twice, side by side on a split screen, with a lamp on the wall and somebody
+// walking close along the walls. Left the old way, three shining balls round the lamp, which the wall cuts in half;
+// right two torches, one at the lamp and one carried by the walker. E lamp off and on, F the walker's light
+// off / faint / middle / strong. A thin wall stands near the lamp: torches have no shadows, so look behind it.
+//
+// In all: the view walks by itself, drag to look around, Depth (R) is how deep the joints lie 3 / 4 / 6 cm, Walk
 // (Space) stops and starts the walk (then WASD walks), Low (Q) puts the eye near the ground (yard) or near the right
 // wall (lane), where a flat angle shows what breaks first. The corner says frames per second and time per frame.
 // The colour pictures are copies of the stone, rock and ledge of games/subgame/soulwork; the height pictures are
 // made from them by make-height.py in this folder.
 
 import { defineGame, type Ctx } from '../../engine/api/core';
-import { stage3d, type Part, type Stage3D, type Thing } from '../../engine/api/stage3d';
+import { stage3d, type Part, type Stage3D, type Thing, type Torch } from '../../engine/api/stage3d';
 
 const STEPS = [0, 8, 16, 32];
 const DEPTHS = [3, 4, 6];
@@ -31,9 +37,9 @@ interface View { x: number; y: number; z: number; yaw: number; pitch: number }
 /** What both scenes share: the eye, the drag that turns it, the walk, the count of frames. */
 interface Eye { stage: Stage3D; auto: boolean; low: boolean; t: number; view: View; turn: { yaw: number; pitch: number }; drag: { x: number; y: number } | null; fixed: View | null; frames: number; since: number; last: number; worst: number }
 
-function eye(ctx: Ctx, stage: Stage3D, first: View, help: string): Eye {
-  ctx.ui.text({ anchor: 'bottom', dy: 14, text: help, size: 20, color: INK, align: 'center' });
-  const numbers = ctx.ui.text({ anchor: 'top-left', dx: 16, dy: -14, text: '', size: 22, color: INK, align: 'left' });
+function eye(ctx: Ctx, stage: Stage3D, first: View, help: string, color = INK): Eye {
+  ctx.ui.text({ anchor: 'bottom', dy: 14, text: help, size: 20, color, align: 'center' });
+  const numbers = ctx.ui.text({ anchor: 'top-left', dx: 16, dy: -14, text: '', size: 22, color, align: 'left' });
   const e: Eye = { stage, auto: true, low: false, t: 0, view: first, turn: { yaw: 0, pitch: 0 }, drag: null, fixed: null, frames: 0, since: now(), last: now(), worst: 0 };
   ctx.time.every(0.5, () => {
     const t = now(), fps = (e.frames * 1000) / Math.max(1, t - e.since);
@@ -44,7 +50,7 @@ function eye(ctx: Ctx, stage: Stage3D, first: View, help: string): Eye {
 }
 
 /** One frame of the eye. `path` is where the walk is after t seconds, `near` what Low makes of a view. */
-function see(ctx: Ctx, e: Eye, dt: number, path: (t: number) => View, near: (v: View) => View): void {
+function see(ctx: Ctx, e: Eye, dt: number, path: (t: number) => View, near: (v: View) => View): View {
   const t = now();
   e.frames++; e.worst = Math.max(e.worst, t - e.last); e.last = t;
   if (ctx.input.pressed('walk')) e.auto = !e.auto;
@@ -64,6 +70,7 @@ function see(ctx: Ctx, e: Eye, dt: number, path: (t: number) => View, near: (v: 
   const v = e.fixed ?? { ...from, yaw: from.yaw + e.turn.yaw, pitch: Math.max(-85, Math.min(60, from.pitch + e.turn.pitch)) };
   const a = (v.yaw * Math.PI) / 180, k = (v.pitch * Math.PI) / 180;
   e.stage.view.look({ x: v.x, y: v.y, z: v.z }, { x: v.x + Math.sin(a) * Math.cos(k), y: v.y + Math.sin(k), z: v.z + Math.cos(a) * Math.cos(k) });
+  return v;
 }
 
 // ───────── The yard ─────────
@@ -132,9 +139,49 @@ const PARTS = ['地面和墙', '只地面', '只墙'];
 
 let lane: { eye: Eye; on: boolean; part: number; depth: number; tell: () => void } | null = null;
 
+// ───────── The corner ─────────
+
+/** How far the two copies of the corner stand apart: far enough that the torches of the right one do not reach the left one. */
+const APART = 24;
+const WARM = '#f0a040';
+/** The lamp hangs a hand's breadth off the back wall. */
+const LAMP = { x: 0.5, y: 1.8, z: 2.85 };
+/** One corner round `ox`: floor, back wall, side wall, and a thin wall standing out from the back wall. */
+function room(ox: number): { floor: Part[]; walls: Part[] } {
+  return {
+    floor: [{ kind: 'box', size: [9, 0.2, 9], at: [ox, -0.1, -1], color: WHITE }],
+    walls: [
+      { kind: 'box', size: [9, 4, 1], at: [ox, 2, 3.5], color: WHITE },
+      { kind: 'box', size: [1, 4, 9], at: [ox + 3.5, 2, -1], color: WHITE },
+      { kind: 'box', size: [0.2, 3, 2.4], at: [ox - 1.4, 1.5, 1.8], color: WHITE },
+    ],
+  };
+}
+/** The walker's round, close along both walls and back through the room: where and which way after `t` seconds. */
+const ROUND: [number, number][] = [[-0.6, 2.55], [2.55, 2.55], [2.55, -2], [-0.6, -2]];
+function walker(t: number): { x: number; z: number; ry: number } {
+  const sides = ROUND.map((a, i) => { const b = ROUND[(i + 1) % ROUND.length]; return Math.hypot(b[0] - a[0], b[1] - a[1]); });
+  let d = (t * 1.1) % sides.reduce((x, y) => x + y, 0), i = 0;
+  while (d > sides[i]) { d -= sides[i]; i++; }
+  const a = ROUND[i], b = ROUND[(i + 1) % ROUND.length], u = d / sides[i];
+  return { x: a[0] + (b[0] - a[0]) * u, z: a[1] + (b[1] - a[1]) * u, ry: (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI };
+}
+/** The view of the corner sways a little. */
+const watch = (t: number): View => ({ x: -2.6 + 0.5 * Math.sin(t * 0.3), y: 2.1, z: -4.2, yaw: 28 + 6 * Math.sin(t * 0.3), pitch: -9 });
+const CORNER: View[] = [
+  { x: -2.6, y: 2.1, z: -4.2, yaw: 28, pitch: -9 },   // 0: the whole corner
+  { x: -1.0, y: 1.6, z: 2.5, yaw: 88, pitch: 2 },     // 1: along the back wall, past the lamp, very flat
+  { x: 0.5, y: 1.7, z: -0.2, yaw: 0, pitch: 0 },      // 2: the lamp from the front
+  { x: -3.6, y: 2.6, z: 0.2, yaw: 70, pitch: -22 },   // 3: behind the thin wall, where no light should be
+  { x: 0.2, y: 1.5, z: -3.2, yaw: 40, pitch: -6 },    // 4: the corner itself, for the walker rounding it
+];
+const FILL = [0, 1.5, 3, 6], LAMP_POWER = 12, FILLS = ['关', '弱', '中', '强'];
+
+let corner: { eye: Eye; lamp: boolean; fill: number; hold: number | null; tell: () => void; step: (t: number) => void } | null = null;
+
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape' },
-  assets: { effects: ['relief'], images: { stone: 'stone.jpg', height: 'stone-h.png', rock: 'rock.jpg', rockHeight: 'rock-h.png', ledge: 'ledge.jpg', ledgeHeight: 'ledge-h.png' } },
+  assets: { effects: ['relief', 'lit'], models: { figure: 'figure.glb' }, images: { stone: 'stone.jpg', height: 'stone-h.png', rock: 'rock.jpg', rockHeight: 'rock-h.png', ledge: 'ledge.jpg', ledgeHeight: 'ledge-h.png' } },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'wasd' },
     steps: { kind: 'button', label: 'E', keys: ['KeyE'] },
@@ -194,7 +241,7 @@ export default defineGame({
           things.push(stage.add(name));
         }
         const label = ctx.ui.text({ anchor: 'top', dy: -14, text: '', size: 22, color: INK, align: 'center' });
-        const e = eye(ctx, stage, stroll(0), 'E 开/关   F 地面/墙   R 深度   T 回石板地   空格 停/走（停下后 WASD 走动）   Q 贴墙看   拖动转视角');
+        const e = eye(ctx, stage, stroll(0), 'E 开/关   F 地面/墙   R 深度   T 去灯光   空格 停/走（停下后 WASD 走动）   Q 贴墙看   拖动转视角');
         const v: NonNullable<typeof lane> = lane = { eye: e, on: true, part: 0, depth: 1, tell: () => {} };
         const tell = v.tell = (): void => {
           SETS.forEach(([name], i) => { const carved = v.on && (v.part === 0 || (v.part === 1) === (i === 0)); things[i].model(carved ? `${name}-${DEPTHS[v.depth]}` : name); });
@@ -215,11 +262,72 @@ export default defineGame({
       },
       update(ctx, dt) {
         const v = lane!;
-        if (ctx.input.pressed('scene')) { ctx.goto('yard'); return; }
+        if (ctx.input.pressed('scene')) { ctx.goto('corner'); return; }
         if (ctx.input.pressed('steps')) { v.on = !v.on; v.tell(); }
         if (ctx.input.pressed('part')) { v.part = (v.part + 1) % PARTS.length; v.on = true; v.tell(); }
         if (ctx.input.pressed('depth')) { v.depth = (v.depth + 1) % DEPTHS.length; v.tell(); }
         see(ctx, v.eye, dt, stroll, (w) => ({ ...w, x: 1.2, pitch: 0 }));
+      },
+    },
+    corner: {
+      enter(ctx) {
+        // Dusk: little light of the sky, so that the lamp counts.
+        const dark = '#2b2926';
+        const stage = stage3d(ctx, { sky: { top: dark, horizon: dark, bottom: dark }, fog: { color: dark, near: 10, far: 40 }, tint: '#8d8a86', light: { dir: [0.8, -0.55, 0.3], sun: 0.3, ambient: 0.34 }, torches: true });
+        stage.split('columns');
+        stage.model('wick', [{ kind: 'sphere', radius: 0.045, at: [0, 0, 0], color: '#ffe2b0' }], 'shine');
+        [0.34, 0.6, 0.95].forEach((radius, i) => stage.model('ball' + i, [{ kind: 'sphere', radius, at: [0, 0, 0], color: WARM + ['40', '22', '14'][i] }], 'glow'));
+        const balls: Thing[] = [], wicks: Thing[] = [], people: Thing[] = [];
+        for (const ox of [-APART / 2, APART / 2]) {
+          const r = room(ox), side = ox < 0 ? 'old' : 'new';
+          stage.model('floor-' + side, r.floor, { image: 'stone', tile: TILE, relief: { height: 'height', depth: 0.04, reach: REACH, steps: 16, shade: SHADE } });
+          stage.model('walls-' + side, r.walls, { image: 'rock', tile: TILE });
+          stage.add('floor-' + side); stage.add('walls-' + side);
+          wicks.push(stage.add('wick', { x: ox + LAMP.x, y: LAMP.y, z: LAMP.z }));
+          const p = stage.add('figure', { x: ox, z: 0 });
+          p.play('walk');
+          people.push(p);
+        }
+        for (let i = 0; i < 3; i++) balls.push(stage.add('ball' + i, { x: -APART / 2 + LAMP.x, y: LAMP.y, z: LAMP.z }));
+        const lampLight: Torch = stage.torch({ at: { x: APART / 2 + LAMP.x, y: LAMP.y, z: LAMP.z }, radius: 4.5, color: WARM, power: LAMP_POWER });
+        const carried: Torch = stage.torch({ at: { x: APART / 2, y: 1.1, z: 0 }, radius: 3, color: '#fff1d8', power: 0 });
+        const label = ctx.ui.text({ anchor: 'top', dy: -44, text: '', size: 22, color: '#e9e4d8', align: 'center' });
+        const e = eye(ctx, stage, watch(0), 'E 灯 开/关   F 主角补光   T 回石板地   空格 停/走（停下后 WASD 走动）   Q 贴墙看   拖动转视角', '#e9e4d8');
+        const v: NonNullable<typeof corner> = corner = { eye: e, lamp: true, fill: 2, hold: null, tell: () => {}, step: () => {} };
+        v.tell = (): void => {
+          for (const b of balls) b.visible = v.lamp;
+          for (const w of wicks) w.visible = v.lamp;
+          lampLight.set({ power: v.lamp ? LAMP_POWER : 0 });
+          carried.set({ power: FILL[v.fill] });
+          label.set(`左：旧（发光球，主角无补光）   |   右：新（光照在表面上）   灯 ${v.lamp ? '开' : '关'}   主角补光 ${FILLS[v.fill]}`);
+          say(`corner lamp ${v.lamp ? 'on' : 'off'} fill ${v.fill}`);
+        };
+        v.step = (t: number): void => {
+          const w = walker(t);
+          people.forEach((p, i) => { p.x = (i ? APART / 2 : -APART / 2) + w.x; p.z = w.z; p.ry = w.ry; });
+          carried.move({ x: APART / 2 + w.x, y: 1.1, z: w.z });
+        };
+        page.__relief = {
+          pose: (i: number) => { e.fixed = CORNER[i] ?? null; },
+          // The walker stands where the round is after t seconds; null lets it walk again.
+          person: (t: number | null) => { v.hold = t; },
+          lamp: (on: boolean) => { v.lamp = on; v.tell(); },
+          fill: (i: number) => { v.fill = i; v.tell(); },
+          scene: (to: string) => ctx.goto(to),
+        };
+        v.tell();
+        say('corner ready');
+      },
+      update(ctx, dt) {
+        const v = corner!;
+        if (ctx.input.pressed('scene')) { ctx.goto('yard'); return; }
+        if (ctx.input.pressed('steps')) { v.lamp = !v.lamp; v.tell(); }
+        if (ctx.input.pressed('part')) { v.fill = (v.fill + 1) % FILL.length; v.tell(); }
+        const w = see(ctx, v.eye, dt, watch, (x) => ({ ...x, x: -1.0, y: 1.6, z: 2.5, yaw: 88, pitch: 2 }));
+        v.step(v.hold ?? ctx.time.now);
+        // Both halves look at their own corner from the same place.
+        const a = (w.yaw * Math.PI) / 180, k = (w.pitch * Math.PI) / 180;
+        v.eye.stage.views.forEach((view, i) => { const x = w.x + (i ? APART / 2 : -APART / 2); view.look({ x, y: w.y, z: w.z }, { x: x + Math.sin(a) * Math.cos(k), y: w.y + Math.sin(k), z: w.z + Math.cos(a) * Math.cos(k) }); });
       },
     },
   },
