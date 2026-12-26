@@ -106,10 +106,10 @@ const tables: GearTables = {
       blows: { light1: [1, 1, 1], light2: [1.05, 1.05, 1], heavy: [1.2, 1.5, 1.25], 'run-hit': [1.15, 1.3, 1.1], 'roll-hit': [0.9, 0.8, 0.95], 'fall-hit': [2.2, 2.5, 0.95] },
       stands: { stays: 20, blows: 3 },
     },
-    // Third batch, docs/NUMBERS.md 14: starting points, not fought with yet. Their moves are still to come in content/blows.ts.
+    // Third batch, docs/NUMBERS.md 14: fought with by the program, not by people.
     // Hardly hurts and sends far. Whoever is pushed against something that stands is dazed; one who sits on the ground cannot be moved.
     'push-board': {
-      weight: 14, damage: 15, poise: 22, stamina: 25, arm: 0.8, hand: 0.2, kill: 6, backstab: 4,
+      weight: 14, damage: 22, poise: 22, stamina: 25, arm: 0.8, hand: 0.2, kill: 6, backstab: 4,
       blows: { light1: [1, 1, 1], light2: [1.05, 1.05, 1], heavy: [1.3, 2.2, 1.45], 'run-hit': [1.2, 1.5, 1.2], 'roll-hit': [0.9, 0.8, 0.95], 'fall-hit': [3, 3.4, 1] },
       sends: { far: 4.5, wall: 1.6 },
     },
@@ -123,7 +123,7 @@ const tables: GearTables = {
     'rust-knife': {
       weight: 4, damage: 14, poise: 8, stamina: 12, arm: 0.4, hand: 0.6, kill: 6, backstab: 5,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.15, 1.3, 1.1], heavy: [1.5, 2.2, 1.7], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.6, 1.5] },
-      deeper: { each: 0.15, most: 4, within: 3 },
+      deeper: { each: 0.1, most: 4, within: 3 },
     },
   },
   /** Nothing in the left hand: the right one is helped. */
