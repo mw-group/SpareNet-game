@@ -737,6 +737,7 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
   const soft = o.stance === 'act' && !!q.mv && o.t >= (q.mv.soft ?? 0) && q.mv.taken !== undefined;
   let hurt = mv.damage * share * m.times * (soft ? (q.mv as Move).taken as number : s?.taken ?? 1), wear = mv.push * share * m.times;
   if (mv.tip !== undefined && d < mv.tip) { hurt *= 0.5; wear *= 0.5; }
+  if (mv.point && d >= mv.point.from) hurt *= mv.point.times;
   if (mv.counter && o.stance === 'act' && q.mv && o.t < q.mv.hit) hurt *= mv.counter;
   if (o.stance === 'open') hurt *= 1.15;
   if (isHero(b)) hurt *= keen(m) * deeper(m, o);

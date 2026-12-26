@@ -68,6 +68,8 @@ export interface Move extends Edge {
   counter?: number;
   /** Nearer than this only the shaft hits: little damage. */
   tip?: number;
+  /** From this far on it is the very point that hits: so many times the damage. */
+  point?: { from: number; times: number };
   /** Seconds both stand still when it lands, metres it drives the other one back. */
   stop: number; shove: number;
   /** `taken` and `open` count from here on; without it from the beginning. */
