@@ -1,5 +1,5 @@
 """Run node blender.mjs make.py -- all. Optional passes: atlas, near, far, inspect, plate, scene, sheet, audit.
-Use just a short name like 'scale' to rebuild a single pair. No external assets beyond paint/.
+Use a short name like 'scale' to rebuild a pair, or 'crates-near' for just the phone mesh.
 """
 import bpy,sys,os,subprocess,pathlib,json,struct,math
 from mathutils import Vector, Matrix, Euler
@@ -26,7 +26,7 @@ out=nodes.new('ShaderNodeOutputMaterial')
 links.new(tex.outputs['Color'],emit.inputs[0]);links.new(emit.outputs[0],out.inputs[0])
 names=['gallery','hoist','scale','scale-small','crates']
 near=[timber.gallery,timber.hoist,scale.great,scale.little,freight.crates]
-budgets=[[420,400,640,260,240],[44,60,70,24,30]]
+budgets=[[420,400,640,260,160],[44,60,70,24,30]]
 assets={}
 def glb(mesh,filename):
     # Write directly from Blender loops to keep all ten byte-identical copies of the compressed sheet.
@@ -133,7 +133,8 @@ def inspect(lod):
     outside('proof.py',fn)
 for j in (0,1):
     for i,n in enumerate(names):
-        if 'all' in args or ('near','far')[j] in args or n in args:build(i,bool(j),True)
+        if 'all' in args or ('near','far')[j] in args or n in args or (j==0 and n+'-near' in args):
+            build(i,bool(j),True)
 if 'inspect' in args:inspect(False)
 if 'compare' in args:inspect(True)
 if 'detail' in args:
@@ -145,3 +146,7 @@ if 'detail' in args:
 exec(compile(open('stage.py').read(),'stage.py','exec'))
 if 'all' in args or 'audit' in args:outside('audit.py')
 if 'inspect' in args and 'compare' in args:outside('distance.py')
+if 'crates-proof' in args:
+    import crates_proof
+    crates_proof.compare(scene,cam,mat,place,render,clear)
+    outside('crates_proof.py')

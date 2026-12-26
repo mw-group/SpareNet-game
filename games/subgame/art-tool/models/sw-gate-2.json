@@ -32,7 +32,7 @@
   },
   {
    "name": "sw-crates",
-   "triangles": 240,
+   "triangles": 160,
    "what": "Freight in one group, about 2.6 by 1.6 m, 1.5 m high: two crates of different size with cross bars, one small crate on top turned a little, two full sacks tied with cord leaning before them. A plain box round it is the collision.",
    "far": "one simple closed form of at most 30 triangles with the same outline (at least 90 percent overlap from every side) and the same average brightness, painted from a corner of the SAME texture; the change at 50 metres must not be noticed."
   }

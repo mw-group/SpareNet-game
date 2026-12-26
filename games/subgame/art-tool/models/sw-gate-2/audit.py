@@ -6,7 +6,7 @@ from check import intersect
 import numpy as np
 from form import cycle,Counter,V,around,cos,sin
 names=['sw-gallery','sw-hoist','sw-scale','sw-scale-small','sw-crates']
-budgets=[(420,44),(400,60),(640,70),(260,24),(240,30)]
+budgets=[(420,44),(400,60),(640,70),(260,24),(160,30)]
 def read(file,lod):
     b=Path('out/'+file+'.glb').read_bytes()
     magic,version,size,jlen,t=struct.unpack('<4sIII4s',b[:20]);assert magic==b'glTF' and version==2 and size==len(b) and t==b'JSON'

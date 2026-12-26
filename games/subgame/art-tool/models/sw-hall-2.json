@@ -1,0 +1,33 @@
+{
+ "game": "soulwork",
+ "thin": "5 cm",
+ "gap": "2 cm",
+ "what": "Three large dark things of wood, rope and lead for the weighing hall and for the walled yard of a huge monster that swallows weights, in the WEIGHING GATE, an old customs gate on a mountain pass, in a dark, melancholy action adventure seen from behind the hero.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice: a real 3D world that seems painted with brush and black ink on old paper. refs/sheet.jpg shows parts of the same place that are ACCEPTED: yours stand directly beside them.\nTHE JOB: the walls behind are empty pale grey planes. Your things are the strong ink before them: great, almost black shapes with a clear outline. Mass, not detail.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/things.jpg, 1024 x 1024, a trim sheet of accepted paintings. Paint nothing, make no new picture, use no image tool. Every face of your models takes its colour from a fitting place of this picture (dark planks, beams, thick rope, chest boards, iron plates with rivets, sackcloth, dark rough lead), turned, mirrored and shifted as needed, never across the border of two trims, about 100 to 160 pixels per metre, never stretched more than 1.4 times. Embed exactly these bytes of the JPEG in every .glb (not saved anew: patch the file after the export if the exporter encodes it again) and prove it with a checksum. The engine lights every face by its direction, so shape counts: big clear planes that turn towards and away from the light, not little facets.\nTIME: other people wait for this computer. No call of Blender may take longer than 3 minutes. No concept painting is needed: the sizes below and the two pictures say all. Be quick: build, look, improve twice, deliver.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 60 metres away through pale mist. Everything must stay calm when the camera moves: no thin lines that turn into dancing pixels.",
+ "keep": "- Origin and directions: Blender's axes, X to the right, Y into the depth, Z up; front is -Y. The plane y 0 is the FACE OF THE WALL the part leans on: nothing goes behind it by more than 5 cm, and the side at y 0 stays open (no face there).\n- What stands on the ground goes 0.3 m below 0 and is open underneath.\n- Irregular on purpose, broken corners, blocks that step in and out by 3 to 10 cm, but as large shapes: from 25 metres one must read ONE dark clear outline.\n- The collision is a plain box: nothing a man can touch (below height 2.2) sticks out more than 12 cm from the given size.\n- One material named 'set', every mesh named 'hard'. No transparency: ropes are solid with at least three sides.\n- For sw-net, which hangs, height 0 is its upper edge; for sw-stack the rule about the wall does not hold.\n- sheet.png shows besides the single parts one picture 1600 wide: a plain pale grey wall 40 m long and 10 m high with sw-weights before it, two nets of which one hangs from a gallery edge at 8 m, and sw-stack in front, light from high on the left, a dark plain figure of a man 1.8 m high, seen from 25 m; and the same from 8 m.",
+ "models": [
+  {
+   "name": "sw-net",
+   "triangles": 190,
+   "what": "An old cargo net of thick rope that hangs down a wall or from the edge of a gallery: x -2.4..2.4, height 0 (its upper edge, on a round beam 0.16 thick that is as long as the net) down to -5.4, y -0.55..0. Meshes about 0.8 m wide, ropes 8 to 10 cm thick, solid, the net sags into folds and hangs unevenly: longer on the right, torn open at the lower left; in its lower third it still holds two sacks and one crate, which pull it down and forward (y -0.55). Seen from the front and, thinly, from behind.",
+   "far": "the same outline (at least 85 percent overlap from every side) with at most 60 triangles, closed, painted from the same places; the change at 30 metres must not be noticed. No single triangles that look like thorns."
+  },
+  {
+   "name": "sw-stack",
+   "triangles": 240,
+   "what": "A heap of cargo on which a man lands and walks: EXACTLY x -1.8..1.8, y -2.2..2.2, height 0..2.6, free-standing (here no wall: all four sides are finished, the bottom is open). Big crates in two layers and of different size, one long chest, pushed close together so that no gap is wider than 0.15 m; the top is flat at height 2.6 (uneven by at most 5 cm) all over the given rectangle, closed by lids and two loose planks. The sides step in and out by up to 0.1 m, two crates are turned a little, one sack is squeezed into a corner at the foot. Same crates as in refs/sheet.jpg.",
+   "far": "the same outline (at least 85 percent overlap from every side) with at most 40 triangles, closed, painted from the same places; the change at 30 metres must not be noticed. No single triangles that look like thorns."
+  },
+  {
+   "name": "sw-weights",
+   "triangles": 420,
+   "what": "A hill of giant weights, which the monster has gathered: x -3.6..3.6, y -2.6..0, height 0..6.2. About nine old weights of lead, each a blunt block with sloping sides or a fat drum, between 1 and 2.6 m large, with a thick ring or a bar on top, thrown on each other: the largest at the foot left, one stands on edge, one lies high up and leans against the wall; a thick chain (few, big, simple links or one twisted solid band) hangs from the top one down to the ground in front; a broken plank stage is crushed underneath. Almost black, only the upper edges are worn pale. The outline is uneven: high on the left, falling to the right. From 40 metres one must see at once: weights, too many, too heavy. No writing on them.",
+   "far": "the same outline (at least 85 percent overlap from every side) with at most 90 triangles, closed, painted from the same places; the change at 30 metres must not be noticed. No single triangles that look like thorns."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/things.jpg",
+  "art-tool/models/sw-gate-2/sheet.jpg"
+ ]
+}
