@@ -1,0 +1,13 @@
+THE ORDER: brush marks for the interface of the game, laid over the running picture. Ink on PURE WHITE (#ffffff) ground, perfectly flat white, no paper texture, no shadow, no
+frame: a program turns the white into transparency. Every mark is one honest movement of a real brush, calm and sure, not a decorative splash. No spatter clouds.
+1. life.png, landscape, very wide marks. Four separate horizontal strokes one below the other with much white between them, each about 85 percent of the picture's width and all starting at
+   the same left edge: (a) one full wet stroke of deep cinnabar red, about one fourteenth as high as it is long, blunt pressed start at the left, dry streaky end at the right; (b) the same stroke in
+   very pale grey ink, almost dried out, only streaks: what is left when the red has gone; (c) a thinner stroke of middle grey ink, half as high as (a), wet at the left, dry at the right;
+   (d) a very long thin black stroke, one thirtieth as high as it is long, heavy at the left, breaking up into dry brush at the right.
+2. steelyard.png, landscape: the beam of a hand steelyard drawn in black ink, exactly horizontal, seen exactly from the side, 85 percent of the picture's width: a slender wooden rod, a little thicker at the left, with an
+   iron hook and a short cord at the far left end, a loop of cord to hold it by near the left end, and small notches along the upper edge of the rod. NO weight on it. Below it, apart, with much white around it:
+   the sliding weight alone: a small round-shouldered stone weight hanging from a loop of cord, about one sixth as high as the rod is long, drawn in the same ink with a few wet and dry tones.
+3. wash.png, landscape: one very broad, quiet wash made with a wide flat brush in a few horizontal passes, filling most of the picture, pale grey, nearly even in the middle, soft wet edge on the right,
+   dry torn edge at the top and bottom. It will be recoloured to paper white and lie under text, so no dark lines and no blots in the middle.
+4. marks.png, landscape, six small marks in two rows of three, wide white between them: a round ring drawn with one dry brush movement; a filled round blot; a short thick horizontal
+   stroke; a vertical stroke; a small hook-like tick; a round ring with thick wet ink. All black ink.

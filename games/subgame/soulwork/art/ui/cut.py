@@ -1,0 +1,78 @@
+# Cuts Codex's sheets into single transparent pictures: python3 cut.py <folder with ui-strokes, ui-paper, ui-things, ui-words> <folder for the pictures>
+import os
+import sys
+import numpy as np
+from PIL import Image, ImageFilter
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+
+
+def read(name):
+    return np.asarray(Image.open(os.path.join(SRC, name)).convert('RGB')).astype(np.float32)
+
+
+def save(a, name, pad=2):
+    a = np.clip(a, 0, 255).astype(np.uint8)
+    ys, xs = np.where(a[..., 3] > 24)
+    box = (max(0, xs.min() - pad), max(0, ys.min() - pad), xs.max() + 1 + pad, ys.max() + 1 + pad)
+    Image.fromarray(a).crop(box).save(os.path.join(OUT, name + '.png'))
+
+
+def ink(a):
+    """Takes the white out: what is left is the colour of the ink and how much of it lies there."""
+    al = 1 - a.min(2) / 255
+    al = np.where(al < 0.02, 0, al)
+    k = np.maximum(al, 1e-3)[..., None]
+    return np.dstack([(a - 255 * (1 - k)) / k, al * 255])
+
+
+def part(a, name, x0, y0, x1, y1):
+    b = np.zeros_like(a)
+    b[y0:y1, x0:x1] = a[y0:y1, x0:x1]
+    save(b, name)
+
+
+def paper(name):
+    """Takes the blue out and brings the paper nearer to the grey of the game."""
+    a = read(name)
+    top = np.maximum(a[..., 0], a[..., 1])
+    al = 1 - np.clip((a[..., 2] - top - 10) / 120, 0, 1)
+    a[..., 2] = np.minimum(a[..., 2], top * 0.96)
+    g = (a @ np.array([.3, .59, .11], np.float32))[..., None]
+    return np.dstack([(g + (a - g) * 0.55) * np.array([0.985, 0.99, 0.985], np.float32), al * 255])
+
+
+a = ink(read('ui-strokes/life.png'))
+for (y0, y1), n in zip([(120, 300), (310, 470), (520, 620), (660, 760)], ['red', 'pale', 'grey', 'black']):
+    part(a, n, 0, y0, a.shape[1], y1)
+for n in ['dead', 'lit', 'place']:
+    save(ink(read('ui-words/' + n + '.png')), 'w-' + n)
+a = ink(read('ui-strokes/marks.png'))
+for i in range(6):
+    part(a, 'm%d' % i, i % 3 * 512, i // 3 * 512, (i % 3 + 1) * 512, (i // 3 + 1) * 512)
+a = ink(read('ui-paper/seal.png'))
+h, w = a.shape[0] // 2, a.shape[1] // 2
+for i in range(4):
+    part(a, 'seal%d' % i, i % 2 * w, i // 2 * h, (i % 2 + 1) * w, (i // 2 + 1) * h)
+a = read('ui-strokes/wash.png')
+d = 255 - a.mean(2)
+d = np.clip(d / np.percentile(d, 85), 0, 1)
+save(np.dstack([np.full(d.shape, 232.), np.full(d.shape, 228.), np.full(d.shape, 218.), d * 255]), 'wash')
+a = read('ui-strokes/steelyard.png')
+a = np.dstack([a, np.clip((246 - a.min(2)) / 22, 0, 1) * 255])
+part(a, 'rod', 0, 0, a.shape[1], 600)
+part(a, 'stone', 720, 610, 1040, a.shape[0])
+a = paper('ui-paper/ledger.png')
+m = Image.fromarray(((a[..., 3] > 128) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(17)).filter(ImageFilter.MaxFilter(21))
+a[..., 3] *= np.asarray(m) / 255
+save(a, 'ledger')
+a = paper('ui-paper/slips.png')
+for i, b in enumerate([(0, 110, 1024, 310), (0, 385, 1024, 750), (0, 790, 245, 1275), (245, 790, 625, 1275), (625, 790, 1024, 1275), (0, 1340, 1024, 1450)]):
+    part(a, 'p%d' % i, *b)
+a = ink(read('ui-things/things.png'))
+h, w = a.shape[:2]
+THINGS = '''sword hook pole maul shears coat-stand lid door coat-body plate-body apron-body old-shoes empty-pan luggage-tag flask mason-bills house-keys rivet
+crumb pillow'''.split()
+for i, n in enumerate(THINGS):
+    part(a, 't-' + n, round(i % 5 * w / 5), round(i // 5 * h / 4), round((i % 5 + 1) * w / 5), round((i // 5 + 1) * h / 4))

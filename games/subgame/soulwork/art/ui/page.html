@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界面的两个方向</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:28px clamp(14px,3vw,48px) 60px;background:#15171a;color:#dcdad4;font:16px/1.65 "Hiragino Sans","PingFang SC","Noto Sans SC",sans-serif}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:21px;margin:44px 0 2px}
+h3{font-size:16px;margin:22px 0 8px;font-weight:600}
+p{margin:0;color:#a5a49e;max-width:60em}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px;margin-top:14px}
+.g.s{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:0}
+figure{margin:0}
+figcaption{font-size:14px;color:#a5a49e;margin-top:4px}
+button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+button:focus-visible{outline:3px solid #d9a441;outline-offset:3px}
+img{display:block;width:100%;height:auto}
+dialog{padding:0;border:0;max-width:none;max-height:none;width:100vw;height:100vh;background:#0c0d0f}
+dialog button{height:100%;cursor:zoom-out}
+dialog img{width:100%;height:100%;object-fit:contain}
+</style>
+<h1>《比死者更轻》界面：两个方向，请挑一个</h1>
+<p>垫底的是真的游戏画面，上面的界面是设计图，还没有写进游戏。点图放大，左右键换图，Esc 关掉。两个方向都一样的地方：重量是一根小秤杆，带得越多，砣滑得越远，过了刻度人就沉一级。红色只给血和印章，暖色只给灯。</p>
+<main id="list"></main>
+<dialog id="big" aria-label="放大的图"><button type="button"><img alt=""></button></dialog>
+<script>
+const SCENES = [['fight', '打斗中'], ['bag', '背包'], ['lamp', '灯旁升级'], ['talk', '对话']];
+const SETS = [
+  ['a', 'A　收条', '界面都是关口的东西：纸条、麻绳、红印章、墨字。背包是一本账，左边翻东西，右边看说明；穿在身上的盖一个印；升级就是在收条上按印。'],
+  ['b', 'B　落墨', '没有纸，也没有框，墨直接落在画面上，下面只刷一层淡淡的白，好让字看得清。选中的东西用一笔墨圈起来；血少了，那一笔就干掉。'],
+];
+const big = document.getElementById('big'), shown = big.querySelector('img'), all = [], list = document.getElementById('list');
+let now = 0;
+const show = (n) => { now = (n + all.length) % all.length; [shown.src, shown.alt] = all[now]; };
+const make = (tag, text, to) => { const e = document.createElement(tag); if (text) e.textContent = text; to.append(e); return e; };
+const grid = (kind) => { const e = make('div', '', list); e.className = kind; return e; };
+const picture = (file, name, phone, to) => {
+  const f = make('figure', '', to), b = make('button', '', f), i = make('img', '', b), n = all.length;
+  b.type = 'button'; i.width = phone ? 1688 : 1920; i.height = phone ? 780 : 1080; i.alt = name; i.src = 'ui/' + file + '.jpg'; all.push([i.src, name]);
+  b.onclick = () => { show(n); big.showModal(); }; make('figcaption', name, f);
+};
+for (const [d, name, text] of SETS) {
+  make('h2', name, list); make('p', text, list);
+  const g = grid('g'); for (const [s, t] of SCENES) picture(`${d}-${s}-zh-0`, t, false, g);
+  make('h3', '手机上', list); const p = grid('g s'); for (const [s, t] of SCENES) picture(`${d}-${s}-zh-1`, t, true, p);
+  make('h3', '英文和日文', list); const l = grid('g s');
+  for (const [s, t] of SCENES.slice(1, 3)) for (const [k, w] of [['en', '英文'], ['ja', '日文']]) picture(`${d}-${s}-${k}-0`, t + '，' + w, false, l);
+}
+make('h2', '大字', list); make('p', '走进一片地方、倒下、点亮秤灯的时候，用大的手写字。两个方向都用。', list);
+const w = grid('g s'); w.style.marginTop = '14px'; for (const [s, t] of [['place', '走进一片地方'], ['dead', '倒下'], ['lit', '点亮秤灯']]) picture(`b-${s}-zh-0`, t, false, w);
+big.querySelector('button').onclick = () => big.close();
+addEventListener('keydown', (e) => { if (big.open && e.key === 'ArrowRight') show(now + 1); if (big.open && e.key === 'ArrowLeft') show(now - 1); });
+</script>

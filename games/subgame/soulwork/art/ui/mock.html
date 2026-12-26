@@ -1,0 +1,89 @@
+<!doctype html><meta charset="utf-8">
+<!-- Design of the interface over a picture of the game: ?d=a|b (direction) &s=fight|bag|lamp|talk|place|dead|lit &l=zh|en|ja &p=0|1 (phone). Run by make.mjs. -->
+<style>
+@font-face{font-family:Tzh;src:url(cut/title-zh.ttf)}@font-face{font-family:Bzh;src:url(cut/body.ttf)}@font-face{font-family:T;src:url(cut/title.ttf)}@font-face{font-family:Bja;src:url(cut/body-ja.ttf)}
+*{box-sizing:border-box;margin:0}body{overflow:hidden;background:#000;color:#24211e;--b:Bzh;--t:T;font-family:var(--b)}
+body.zh{--t:Tzh}body.ja{--b:Bja}
+#s{position:absolute;inset:0;overflow:hidden}#s>*,.a{position:absolute}img{display:block}.t{font-family:var(--t)}.mul{mix-blend-mode:multiply}
+.c{text-wrap:balance;display:flex;align-items:center;justify-content:center;text-align:center}.pre{white-space:pre-line}
+</style><script src="items.js"></script><div id="s"></div><script>
+const Q=new URLSearchParams(location.search),dir=Q.get('d'),scr=Q.get('s'),L=Q.get('l')||'zh',ph=Q.get('p')==='1',li={en:0,ja:1,zh:2}[L];document.body.className=L;
+const W=ph?844:1280,H=ph?390:720,S=document.getElementById('s'),EN=L==='en',JA=L==='ja';
+const T=(...a)=>a[li];
+const el=(p,css,html='',cls='')=>{const e=document.createElement('div');e.className='a '+cls;for(const k in css)e.style[k]=typeof css[k]==='number'&&!['opacity','lineHeight'].includes(k)?css[k]+'px':css[k];e.innerHTML=html;p.append(e);return e};
+const im=(p,n,css,cls='')=>{const e=document.createElement('img');e.src='cut/'+n+'.png';e.className='a '+cls;for(const k in css)e.style[k]=typeof css[k]==='number'&&k!=='opacity'?css[k]+'px':css[k];p.append(e);return e};
+const sheet=(n)=>`url(cut/${n}.png) center/100% 100%`,drop=(y,b,c)=>`drop-shadow(0 ${y}px ${b}px #000${c})`;
+const bgs={fight:'fight1',bag:'dark',lamp:'lamp2',talk:'talk3',place:'yard',dead:'dark',lit:'lamp2'};
+el(S,{inset:0,background:`url(bg/${bgs[scr]}.jpg) center/cover`});
+// A brush stroke that has dried out from the right: its start stays as it is, its dry tail is moved to where it ends now.
+function stroke(p,n,x,y,w,h,k,ghost){const b=el(p,{left:x,top:y,width:w,height:h});if(ghost)im(b,'pale',{left:0,top:0,width:w,height:h,opacity:ghost});const c0=k*.45*w,c1=k*.75*w;
+ const l=el(b,{left:0,top:0,width:w,height:h,WebkitMaskImage:`linear-gradient(90deg,#000 ${c0}px,#0000 ${c1}px)`});im(l,n,{left:0,top:0,width:w,height:h});
+ const r=el(b,{left:0,top:0,width:w*k,height:h,overflow:'hidden',WebkitMaskImage:`linear-gradient(90deg,#0000 ${c0}px,#000 ${c0+(c1-c0)*.4}px)`});im(r,n,{right:0,top:0,width:w,height:h,maxWidth:'none'});return b}
+// The steelyard: the stone slides out along the rod with what one carries; past a mark the hero is a grade heavier. `was`: where it is before the choice.
+function yard(p,x,y,w,k,was){const b=el(p,{left:x,top:y,width:w,height:w*.264,transformOrigin:'18% 48%',transform:`rotate(${(k*4.5).toFixed(2)}deg)`});im(b,'rod',{left:0,top:0,width:w,height:w*.264});
+ for(const m of [.3,.7,1])im(b,'m3',{left:w*(.22+.72*m)-w*.005,top:w*.07,width:w*.012,height:w*.05});
+ const st=(k,op)=>im(b,'stone',{left:w*(.22+.72*k)-w*.046,top:w*.098,width:w*.092,opacity:op});if(was!=null)st(was,.32);st(k,1);return b}
+const icon=(p,n,x,y,z)=>{const b=el(p,{left:x,top:y,width:z,height:z},'','c mul');const i=document.createElement('img');i.src='cut/t-'+n+'.png';i.style.cssText='max-width:100%;max-height:100%';b.append(i);return b};
+const CAT=[T('All','すべて','全部'),T('Arms','武器','武器'),T('Shields','盾','盾'),T('Clothes','衣','衣'),T('Charms','下げ物','挂件'),T('Things','品物','杂物'),T('Papers','紙','纸')];
+const LIST=['sword','hook','pole','maul','shears','coat-stand','lid','door','coat-body','plate-body','apron-body','old-shoes','empty-pan','luggage-tag','flask','crumb','rivet','pillow','house-keys','mason-bills'];
+const COUNT={flask:4,crumb:23,rivet:7,pillow:3},WORN=['sword','lid','coat-body','old-shoes'];
+const nm=(k)=>ITEMS[k].name[li],us=(k)=>ITEMS[k].use[li],tx=(k)=>ITEMS[k].text[li];
+const GR=T('Heavy','重い','沉'),NEXT=GR+' → '+T('Pressed down','潰れそう','压住了'),KIND=T('Right hand','右手','右手')+'　'+T('Weight','重さ','重量')+' 16',HOLD=T('Hold','持つ','拿上'),E=ph?'':'E　';
+const STATS=[['Bone','骨','骨',T('Life','生命','生命'),4],['Breath','息','息',T('Stamina','体力','体力'),3],['Shoulder','肩','肩',T('What you can bear','担げる重さ','能扛多重'),5],['Arm','腕','臂',T('Heavy arms hurt more','重い武器の威力','重武器更疼'),2],['Hand','手','手',T('Light arms, openings and backs','軽い武器、隙と背後への一撃','轻武器，以及背后和破绽上的一击'),1]];
+const tally=(p,x,y,n,h,more)=>{for(let i=0;i<n+(more?1:0);i++)im(p,'m3',{left:x+i*h*.42+Math.floor(i/5)*h*.35,top:y,width:h*.26,height:h,opacity:i>=n?.3:1},'mul')};
+const MENU=[T('Take it in','身に沈める','沉进身体'),T('Reinforce arms','武器を鍛える','强化武器'),T('Equipment','装備','装备'),T('Belongings','持ち物','物品'),T('Stand up','立ち上がる','起身')];
+const under=(e,h)=>im(e,'m2',{left:-6,bottom:-4,width:'calc(100% + 12px)',height:h});
+const words=(x,y,list,gap,size)=>{const row=el(S,{left:x,top:y,display:'flex',gap,fontSize:size,whiteSpace:'nowrap'});list.forEach((c,i)=>{const e=el(row,{position:'relative',padding:'2px 0 8px',opacity:i?.55:1},c);if(!i)im(e,'m2',{left:-4,bottom:-3,width:'calc(100% + 10px)',height:ph?7:10})})};
+const BUT=[[T('Lock','注視','盯住'),2,3],[T('Heavy','強攻撃','重击'),1,3],[T('Guard','防御','防御'),2,2],[T('Strike','攻撃','攻击'),1,2,1],[T('Throw','投げる','扔'),3,1],[T('Roll','転がる','翻滚'),2,1],[T('Drink','汁','喝汤'),1,1]];
+const glow=(b,i,a)=>el(b,{inset:-i,background:`radial-gradient(#e8e4da${a} 45%,#e8e4da00 70%)`});
+function touch(){for(const [n,cx,cy,big] of BUT){const z=big?66:58,b=el(S,{left:W-22-cx*66+(66-z)/2,top:H-14-cy*66+(66-z)/2,width:z,height:z,fontSize:EN?13:15},'','c');if(dir==='a')el(b,{inset:3,borderRadius:'50%',background:'#e2ded2e0'});else glow(b,8,'d0');im(b,big?'m5':'m0',{inset:0,width:z,height:z,opacity:big?.85:.8});if(big)el(b,{inset:13,borderRadius:'50%',background:'#e2ded2'});el(b,{inset:0},n,'c')}
+ const b=el(S,{left:26,top:H-138,width:112,height:112});if(dir==='a')el(b,{inset:6,borderRadius:'50%',background:'#e2ded299'});else glow(b,6,'90');im(b,'m0',{inset:0,width:112,height:112,opacity:.7});im(b,'m1',{left:36,top:36,width:40,height:40,opacity:.75})}
+function pause(){const z=ph?40:38,b=el(S,{right:ph?14:22,top:ph?10:20,width:z,height:z});if(dir==='a')el(b,{inset:0,background:sheet('p4')});else glow(b,10,'d0');for(const x of [.24,.54])im(b,'m3',{left:z*x,top:z*.2,width:z*.22,height:z*.66})}
+function hud(k,br,load,num){const b=el(S,{left:ph?14:26,top:ph?8:18,width:400,height:210,transformOrigin:'0 0',transform:`scale(${ph?.72:1})`});
+ if(dir==='a'){const s=el(b,{left:0,top:0,width:404,height:74,transform:'rotate(-1.2deg)',filter:drop(3,4,5),background:sheet('p0')});stroke(s,'red',38,14,292,25,k,1);stroke(s,'grey',38,44,240,13,br,1);yard(b,30,64,310,load);
+  const t=el(b,{left:0,top:150,width:206,height:46,transform:'rotate(.8deg)',filter:drop(3,4,5),background:sheet('p1')});icon(t,'flask',18,7,32);el(t,{left:56,top:9,fontSize:22},'4');icon(t,'crumb',100,7,32);el(t,{left:138,top:9,fontSize:22},'23');
+  el(b,{left:222,top:150,height:46,fontSize:20,padding:'9px 14px',whiteSpace:'nowrap',background:sheet('p4')},GR+'　'+num)}
+ else{im(b,'wash',{left:-40,top:-26,width:480,height:236,opacity:.8});stroke(b,'red',0,2,350,32,k,1);stroke(b,'grey',2,38,290,15,br,1);yard(b,0,52,330,load);icon(b,'flask',4,146,34);el(b,{left:44,top:147,fontSize:23},'4');icon(b,'crumb',88,146,34);el(b,{left:128,top:147,fontSize:23},'23');el(b,{left:206,top:147,fontSize:22,whiteSpace:'nowrap'},GR+'　'+num)}}
+if(scr==='fight'){hud(.72,.55,.8,'345');pause();const boss=T('The Swallower of Weights','分銅呑み','吞砝码的'),cx=W/2-(ph&&dir==='b'?36:0),w=ph?(dir==='b'?380:400):640,y=H-(ph?52:92);
+ if(dir==='a'){const s=el(S,{left:cx-w/2-(ph?34:0),top:y,width:w,height:ph?46:74,transform:'rotate(.4deg)',filter:drop(3,5,6),background:sheet('p1')});el(s,{left:ph?18:30,top:ph?4:8,fontSize:ph?15:22},boss,'t');stroke(s,'red',ph?16:28,ph?25:40,w-(ph?32:56),ph?13:19,.64,1);im(s,'seal2',{right:ph?10:18,top:ph?-14:-26,height:ph?30:50,transform:'rotate(8deg)'},'mul')}
+ else{im(S,'wash',{left:cx-w/2-(ph?40:70),top:y-(ph?14:26),width:w+(ph?66:140),height:ph?74:120,opacity:.82});el(S,{left:cx-w/2,top:y-(ph?5:8),fontSize:ph?19:30},boss,'t');stroke(S,'red',cx-w/2,y+(ph?20:34),w,ph?17:28,.64,1)}
+ const cry=T('Too light. Go back.','軽すぎる。帰れ。','太轻。回去。'),hx=W*.44,hy=H*.2;
+ if(dir==='a')el(S,{left:hx-(EN?130:110)+(ph?36:0),top:hy-10,width:EN?(ph?186:270):(ph?150:220),height:ph?38:54,fontSize:ph?16:23,transform:'rotate(-2deg)',filter:drop(3,4,5),background:sheet('p1')},cry,'c t');
+ else{const cw=ph?200:310;im(S,'wash',{left:hx-cw/2,top:hy-(ph?30:44),width:cw,height:ph?46:72,opacity:.75});el(S,{left:hx-190,top:hy-(ph?20:30),width:380,fontSize:ph?20:32},cry,'c t')}
+ if(ph)touch();else{const les=T('Tap Space to roll, hold it to run','スペース を短く押して転がる、押し続けて走る','轻按 空格 躲开，按住就是跑');
+  if(dir==='a')el(S,{right:80,top:20,fontSize:20,padding:'12px 26px 14px',background:sheet('p1'),filter:drop(3,4,5)},les);else{const e=el(S,{right:84,top:24,fontSize:21,padding:'8px 30px'});im(e,'wash',{left:0,top:-8,width:'100%',height:'calc(100% + 16px)',opacity:.85});el(e,{position:'relative'},les)}}}
+if(scr==='bag'){const sel='maul',head=T('Belongings','持ち物','物品'),grey='#6b655c';
+ if(dir==='a'){el(S,{inset:0,background:'#1a181560'});const w=ph?700:1010,h=ph?376:666,b=el(S,{left:(W-w)/2+(ph?22:24),top:(H-h)/2,width:w,height:h,filter:drop(10,18,9)}),tw=ph?70:92,th=ph?42:50;
+  CAT.forEach((c,i)=>el(b,{left:i?-tw+26:-tw+16,top:(ph?26:58)+i*(th+(ph?4:14)),width:tw,height:th,fontSize:EN?(ph?11.5:16):JA?(ph?13:18):(ph?15:20),paddingRight:i?(ph?(EN?17:14):22):14,background:sheet('p1'),filter:i?'brightness(.82)':'none'},c,'c'));
+  im(b,'ledger',{left:0,top:0,width:w,height:h});const cw=ph?60:84,gx=ph?26:52,gy=ph?24:96,ch=ph?62:106;
+  if(!ph){el(b,{left:gx+4,top:38,fontSize:28},head,'t');el(b,{left:w/2-140,top:46,width:96,textAlign:'right',fontSize:20,color:grey},'1 / 4')}
+  LIST.forEach((k,i)=>{const cx=gx+(i%5)*cw,cy=gy+Math.floor(i/5)*ch;icon(b,k,cx+8,cy+6,cw-16);if(COUNT[k])el(b,{left:cx+cw-26,top:cy+cw-26,fontSize:ph?14:18,textAlign:'right',width:24},COUNT[k]);if(WORN.includes(k))im(b,'seal1',{left:cx+cw-(ph?22:30),top:cy-2,width:ph?20:28,transform:'rotate(9deg)'},'mul');if(k===sel)im(b,'m2',{left:cx+2,top:cy+cw-6,width:cw-6,height:ph?9:13},'mul')});
+  const rx=w/2+(ph?22:44),rw=w/2-(ph?48:104);icon(b,sel,rx+rw-(ph?92:178),ph?14:40,ph?86:170);el(b,{left:rx,top:ph?20:62,width:rw-(ph?96:180),fontSize:EN?(ph?20:30):(ph?22:34),lineHeight:1.2},nm(sel),'t');el(b,{left:rx,top:ph?72:150,fontSize:ph?14:20,color:grey},KIND);
+  el(b,{left:rx,top:ph?106:226,width:rw,fontSize:ph?(EN?13.5:15):20,lineHeight:1.45},us(sel));im(b,'black',{left:rx,top:ph?178:338,width:rw,height:3,opacity:.5});el(b,{left:rx,top:ph?188:354,width:rw,fontSize:ph?(EN?13.5:14.5):19,lineHeight:1.5,color:'#4a453e'},tx(sel),'pre');
+  if(ph)yard(b,rx,h-90,rw-110,.93,.8);else{yard(b,rx+10,h-168,rw-120,.93,.8);el(b,{left:rx+10,top:h-74,fontSize:20},NEXT)}
+  el(b,{left:rx+rw-(ph?92:88),top:h-(ph?78:112),width:ph?100:104,height:ph?52:58,background:sheet('p1'),filter:drop(2,3,5),fontSize:ph?17:EN?18:21},E+HOLD,'c')}
+ else{im(S,'wash',{left:-70,top:ph?-46:-80,width:W+(ph?120:160),height:H+(ph?92:160),opacity:.93});const x0=ph?26:70;if(!ph)el(S,{left:x0,top:34,fontSize:40},head,'t');
+  words(ph?x0:x0+(EN?250:150),ph?10:48,CAT,ph?20:28,ph?(EN?15:17):22);const cw=ph?68:112,ch=ph?70:134,z=ph?52:88;
+  LIST.forEach((k,i)=>{const X=x0-10+(i%6)*cw,Y=(ph?52:124)+Math.floor(i/6)*ch,o=ph?8:14;if(k===sel)im(S,'m0',{left:X-o,top:Y-o,width:z+2*o,height:z+2*o});icon(S,k,X,Y,z);if(COUNT[k])el(S,{left:X+z-(ph?4:2),top:Y+z-(ph?16:22),fontSize:ph?14:20},COUNT[k]);if(WORN.includes(k))im(S,'seal1',{left:X+z-(ph?14:20),top:Y-4,width:ph?20:30},'mul')});
+  const rx=ph?456:786,rw=ph?366:430;icon(S,sel,rx+rw-(ph?100:190),ph?44:92,ph?96:186);el(S,{left:rx,top:ph?62:130,width:rw-(ph?100:190),fontSize:EN?(ph?22:36):(ph?27:46),lineHeight:1.15},nm(sel),'t');el(S,{left:rx,top:ph?112:226,fontSize:ph?14:20,color:grey},KIND);
+  el(S,{left:rx,top:ph?144:296,width:rw,fontSize:ph?(EN?14:15):21,lineHeight:1.45},us(sel));el(S,{left:rx,top:ph?214:408,width:rw,fontSize:ph?(EN?13.5:14.5):20,lineHeight:1.5,color:'#5a554d'},tx(sel),'pre');
+  yard(S,rx,H-(ph?92:166),ph?230:300,.93,.8);if(!ph)el(S,{left:rx,top:H-70,fontSize:20},NEXT);under(el(S,{left:rx+rw-(ph?92:110),top:H-(ph?62:112),fontSize:ph?19:25,padding:'2px 4px 10px'},E+HOLD),ph?9:12);if(ph)pause()}}
+if(scr==='lamp'){const need=T('Needs 20, you carry 345','必要 20　所持 345','需要 20，身上有 345'),less=T('Lighter by 20','20だけ軽くなる','你会轻 20'),grey='#6b655c';
+ if(dir==='a'){const tw=ph?86:112;im(S,'p5',{left:ph?14:34,top:ph?8:16,width:ph?470:640,height:ph?16:24});
+  MENU.forEach((m,i)=>{const b=el(S,{left:(ph?24:56)+i*(tw+(ph?6:10)),top:i?(ph?0:4):(ph?6:14),width:tw,height:ph?86:122,filter:i?drop(2,3,5)+' brightness(.84)':drop(3,4,6),background:sheet('p2'),transform:`rotate(${[-1,1.4,-.8,1,-1.6][i]}deg)`});el(b,{left:6,right:6,bottom:ph?8:12,height:ph?40:56,fontSize:EN?(ph?13:18):JA?(ph?12.5:17):(ph?15:20),lineHeight:1.2},m.replace('武器を','武器を<br>'),'c')});
+  const w=ph?456:600,h=ph?284:540,b=el(S,{left:ph?22:58,top:ph?98:152,width:w,height:h,transform:'rotate(-.6deg)',filter:drop(6,10,6)}),rh=ph?39:72;el(b,{inset:0,borderStyle:'solid',borderWidth:26,borderImage:'url(cut/p4.png) 46 fill / 26px stretch'});
+  STATS.forEach((s,i)=>{const Y=(ph?16:42)+i*rh,on=i===2;if(on)im(b,'wash',{left:ph?12:18,top:Y-(ph?5:8),width:w-(ph?24:36),height:rh+(ph?2:4),filter:'brightness(.72)',opacity:.75},'mul');el(b,{left:ph?24:40,top:Y,fontSize:EN?(ph?19:28):(ph?23:36)},s[li],'t');tally(b,EN?(ph?124:194):(ph?64:100),Y+(ph?5:9),s[4],ph?20:32,on);
+   el(b,{left:ph?(EN?184:170):(EN?286:258),right:ph?16:30,top:Y+(ph?6:10),textAlign:'right',fontSize:ph?(EN?13:14.5):(EN?18:20),lineHeight:1.2,color:on?'#24211e':grey},s[3])});
+  im(b,'black',{left:ph?20:36,top:ph?216:412,width:w-(ph?40:72),height:3,opacity:.5});el(b,{left:ph?24:40,top:ph?230:444,fontSize:ph?16:23},need);el(b,{left:ph?24:40,top:ph?252:478,fontSize:ph?13:18,color:grey},less);
+  im(b,'seal0',{right:ph?22:40,bottom:ph?6:12,width:ph?64:118,transform:'rotate(-7deg)'},'mul');el(b,{right:ph?92:172,bottom:ph?24:48,fontSize:ph?16:22},E+T('Seal it','印を押す','按印'))}
+ else{im(S,'wash',{left:ph?-60:-90,top:ph?-46:-80,width:ph?640:880,height:H+(ph?92:160),opacity:.93});words(ph?26:70,ph?14:44,MENU,ph?(EN?16:24):30,ph?(EN?14:17):22);
+  STATS.forEach((s,i)=>{const Y=(ph?58:132)+i*(ph?50:92),on=i===2,z=ph?48:88;if(on)im(S,'m0',{left:ph?(EN?18:22):(EN?54:60),top:Y-(ph?6:12),width:EN?(ph?128:204):z,height:z});el(S,{left:ph?30:76,top:Y,height:ph?36:64,width:EN?(ph?104:160):(ph?32:56),fontSize:EN?(ph?21:32):(ph?28:48)},s[li],'c t');
+   tally(S,ph?(EN?160:88):(EN?270:176),Y+(ph?7:12),s[4],ph?22:40,on);el(S,{left:ph?(EN?240:206):(EN?400:352),width:ph?270:350,top:Y+(ph?8:18),fontSize:ph?14.5:21,lineHeight:1.2,color:on?'#24211e':grey},s[3])});
+  el(S,{left:ph?30:76,top:H-(ph?62:108),fontSize:ph?17:25},need);el(S,{left:ph?30:76,top:H-(ph?36:70),fontSize:ph?13.5:19,color:grey},less);under(el(S,{left:ph?410:600,top:H-(ph?60:102),fontSize:ph?19:27,padding:'2px 4px 10px'},E+T('Sink','沈める','沉进去')),ph?9:12)}
+ yard(S,W-(ph?250:390),H-(ph?82:130),ph?220:330,.72,.8)}
+if(scr==='talk'){const line=T('Hollow to needle, one pace. The plan says none.','くぼみから針まで、一歩。図面では、零歩。','从窝到针，一步。图纸上是零步。');
+ if(dir==='a'){const w=ph?560:780,h=ph?104:156,b=el(S,{left:(W-w)/2,top:H-h-(ph?12:34),width:w,height:h,transform:'rotate(-.5deg)',filter:drop(6,9,7),background:sheet('p1')});el(b,{left:'9%',right:'9%',top:0,bottom:ph?8:14,fontSize:ph?20:30,lineHeight:1.45},line,'c t');
+  el(b,{right:ph?-30:-40,top:h-(ph?34:46),width:ph?92:126,height:ph?36:46,transform:'rotate(2deg)',background:sheet('p1'),filter:drop(2,3,6),fontSize:ph?15:19},E+T('Go on','続ける','继续'),'c')}
+ else{im(S,'wash',{left:ph?40:90,top:H-(ph?126:206),width:W-(ph?80:180),height:ph?124:196,opacity:.92});el(S,{left:ph?110:200,right:ph?110:200,top:H-(ph?112:186),height:ph?92:150,fontSize:ph?23:36,lineHeight:1.4},line,'c t');im(S,'m4',{left:W-(ph?120:226),top:H-(ph?52:86),width:ph?22:34})}}
+const big={place:[560,193],dead:[460,243],lit:[620,176]}[scr];if(big){const [w,h]=big,y=scr==='dead'?(H-h)/2:110;if(scr==='dead')el(S,{inset:0,background:'#1a181540'});im(S,'wash',{left:W/2-w/2-150,top:y-50,width:w+300,height:h+100,opacity:.86});im(S,'w-'+scr,{left:W/2-w/2,top:y,width:w,height:h})}
+</script>

@@ -1,0 +1,11 @@
+THE ORDER: small pictures of the things one carries, for the list of belongings. Black ink with grey washes on PURE WHITE (#ffffff), perfectly flat white ground, no shadow on the ground, no frame, no writing. Each thing
+is drawn like a careful clerk's sketch in an account book, by the same hand as refs/ink-a.jpg: strong outline by brush, two or three washes, readable when it is only 60 pixels high. Each stands alone in the
+middle of its cell and fills about 75 percent of it, never touching a neighbour.
+things.png, landscape, exactly FIVE columns and FOUR rows, equal cells, no lines between them. Row by row, left to right:
+row 1: a plain straight sword with marks like a ruler along the blade | a short iron cargo hook with a wooden grip | a steelyard rod of iron, one end ground to a point | a heavy maul: a round scale weight lashed to a wooden handle |
+ two short single blades that were once one pair of shears, side by side
+row 2: a coat stand of dark wood used as a weapon, two hooks | a small shield made of the lid of a crate, planks with a strap | a heavy lead cabinet door with two hinges, used as a shield | a patched traveller's coat |
+ a coat sewn of lead sheets
+row 3: a leather apron with a row of loops across the chest | a pair of worn child-sized shoes with laces tied together | a small empty brass pan on three cords | a luggage tag on a string | a clay bowl of broth with a lid beside it
+row 4: a bundle of paper bills on an iron pin | an old iron key with a paper tag | three small copper studs | a small heap of lead scraps | a small pillow
+Only one thing may have colour: the string of the luggage tag, a restrained cinnabar red.
