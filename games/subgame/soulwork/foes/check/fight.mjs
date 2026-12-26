@@ -91,7 +91,7 @@ export function play(set, who, seed, watch) {
       const plate = GREY[t.sort].plate?.back && t.stance !== 'open' && !(m && m.open) && Math.abs(angle(bearing(t, h) - t.face)) > 100;
       if (who === 'masher') { if (d > 1.3) go(a); else if (h.stamina > 5) w.light = true; }
       else {
-        const window = soft(t) || (t.stance === 'idle' && r() < 0.03 && !(shut(t) && who !== 'first'));
+        const one = h.fight.moves.light1, end = Math.max(one.tip ?? 0, one.point?.from ?? 0) - t.r - h.r, window = soft(t) || (t.stance === 'idle' && r() < 0.03 && !(shut(t) && who !== 'first'));
         // Two cuts and away: whoever knows it leaves the stone alone after that.
         if (t.stance !== 'act') cuts = 0;
         const stop = t.sort === 'tethered' && m?.id === 'stonefall' && t.t > m.miss && knowsStone && (cuts >= 2 || t.t > 2);
@@ -101,7 +101,11 @@ export function play(set, who, seed, watch) {
         // Under the lead: he lets it come. On the stone that trembles: whoever is heavy stays on it.
         else if (t.hidden) { if (d > 4) go(a); }
         else if (m?.id === 'tremble' && h.load >= 2 && who !== 'first') { if (d > 0.3) go(a); }
-        else if (d > (window ? 1.3 : who === 'first' ? 1.6 : 2.0)) go(a, window ? 1 : 0.8);
+        // A long weapon only does harm with its end: whoever knows that keeps so far away.
+        else if (end > 0.5 && d < end && who !== 'first' && !(window && d > (one.tip ?? 0) - t.r - h.r)) go(a + Math.PI, 0.9);
+        else if (d > Math.max(end + (window ? 0.35 : 0.7), window ? 1.3 : who === 'first' ? 1.6 : 2.0)) go(a, window ? 1 : 0.8);
+        // From behind the raised shield, whenever the foe is within the end's reach and nothing that breaks a guard is coming.
+        else if (process.env.POKE !== '0' && !window && !plate && who !== 'first' && h.fight.moves.poke && d < h.fight.moves.poke.reach - 0.35 && h.stamina > 55) { w.guard = true; if (held) w.light = true; }
         else if (window && !plate && h.stamina > 24) { w.light = true; if (h.busy === 'free') cuts++; }
         else if (plate) go(a + 1.7);
         else if (left < 9 && left > 0.2 && danger?.plan.greed && h.stamina > 24 && !shut(t)) w.light = true;

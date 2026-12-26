@@ -45,10 +45,11 @@ const NAME = { open: 'in the open', wall: 'at a wall', corner: 'in a corner', ro
 const bosses = args.length ? args : ['swallower', 'household', 'straightener'];
 for (const sort of bosses) {
   const A = ALL.filter((a) => (a.rooms ?? []).some((r) => r.boss === sort)), room = A[0].rooms.find((r) => r.boss === sort), G = await import('../../gear/gear.ts'), base = { ...fresh(''), ...deeds('sword', { up: 3, stats: {} }), weight: 10 };
+  const home = A.flatMap((a) => a.foes).find((f) => (f.kind ?? f.sort) === sort)?.at[1] ?? room.y0;
   const g = new World(parts(T), A, structuredClone(base), 1).ground, build = G.build(base), spots = { open: [], wall: [], corner: [], roof: [] }, X = room.p.map((p) => p[0]), Z = room.p.map((p) => p[1]);
   // Only a wall that stands higher than the eye counts: over a lower one it looks out freely.
   for (let x = Math.min(...X) + 0.6; x < Math.max(...X); x += 0.5) for (let z = Math.min(...Z) + 0.6; z < Math.max(...Z); z += 0.5) {
-    if (!within(room.p, x, z)) continue; const y = g.floorAt(x, z, room.y0 + 1.6); if (y === null || y < room.y0 - 0.5 || g.blocked(x, z, y, 0.4)) continue;
+    if (!within(room.p, x, z)) continue; const y = g.floorAt(x, z, home + 1.2); if (y === null || Math.abs(y - home) > 1.2 || g.blocked(x, z, y, 0.4)) continue;
     const near = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const l = (e) => 6 * g.ray({ x, y: y + e, z }, { x: x + Math.sin(a * RAD) * 6, y: y + e, z: z + Math.cos(a * RAD) * 6 }, 0, true); return Math.max(l(1.2), l(2.6)); }), up = 6 * g.ray({ x, y: y + 1, z }, { x, y: y + 7, z }, 0, true) + 1, shut = [0, 2, 4, 6].filter((i) => near[i] < 1.3), wide = near.filter((l) => l > 5).length;
     if (wide >= 2 && up < 4.6) spots.roof.push([x, y, z, up]);
     else if (shut.length >= 2 && shut.some((i) => shut.includes((i + 2) % 8)) && wide >= 2) spots.corner.push([x, y, z]); else if (shut.length === 1 && wide >= 3) spots.wall.push([x, y, z]); else if (wide === 8) spots.open.push([x, y, z]);
@@ -57,7 +58,7 @@ for (const sort of bosses) {
     if (!list.length) { console.log(`${sort}, ${NAME[where]}: there is no such place in its room`); continue; }
     const r = rnd(77), blows = {}; let fights = 0;
     for (let n = 0; n < FIGHTS; n++) {
-      const [x, y, z] = list[Math.floor(r() * list.length)], w = new World(parts(T), A, structuredClone(base), 100 + n), b = w.all.find((f) => f.sort === sort), h = w.hero, eye = new Eye(), mind = fighter('skilled', 'roll', rnd(500 + n)); if (!b) { console.log('no', sort); break; }
+      const [x, y, z] = list[Math.floor(r() * list.length)], w = new World(parts(T), A, structuredClone(base), 100 + n), b = w.all.find((f) => (f.kind ?? f.sort) === sort), h = w.hero, eye = new Eye(), mind = fighter('skilled', 'roll', rnd(500 + n)); if (!b) { console.log('no', sort); break; }
       w.walk.put(h, x, y, z, Math.atan2(b.x - x, b.z - z) / RAD); w.boss = b; w.room = room; eye.behind(h); w.parts.rouse(b); const full = b.hpMax; fights++; let id = '', log = null;
       for (let k = 0; k < SECS * 60; k++) {
         h.hp = h.hpMax; h.drinks = 0; if (b.stance !== 'dead') b.hp = Math.max(full * 0.06, full * (1 - k / (SECS * 60))); if (b.stance === 'dead') break;

@@ -76,7 +76,7 @@ interface Mind {
   /** Seconds since it fell; blows since the page was dry. */
   lain: number; wrote: number;
   /** The one who is he himself: how heavy it goes, since when he goes otherwise; what he has done how often, and from when on it does so too; the blow it saw him begin; how often it has lifted its hands; it has gone back; how often running it has been struck out of what it did, when last, and whether it is just now; whether it goes back before the blow he is swinging (1) or not (2). */
-  self: { load: number; other: number; used: Record<Kin, number>; from: Record<Kin, number>; saw: string; asked: number; over: boolean; sore: number; soreAt: number; hurt: boolean; shy: number } | null;
+  self: { load: number; other: number; used: Record<Kin, number>; from: Record<Kin, number>; saw: string; asked: number; over: boolean; sore: number; soreAt: number; hurt: boolean; shy: number; row: number; rowAt: number } | null;
   /** Where it saw him last, before the rust; what is left of its bag. */
   seen: { x: number; z: number } | null; bag: number;
   /** So much heavier than it came, what it held a step ago, heaps it has fetched, floors that are gone; the one blow it turned aside; this move has let go of its lump. */
@@ -87,6 +87,8 @@ interface Mind {
 /** How far a falling piece of lead is heard, and how long one stands over it. */
 const DROP = 8, LOOK = 3;
 /** Metres within which a blind one hears somebody land, and seconds of silence after which it has lost him. */
+/** From this many seconds before it lands a blow counts as a slow one (only for the one that fights like him). */
+const SLOW = 0.36;
 const THUD = 12, SILENCE = 5;
 /** Whether those that carry things off may take the weight he left. */
 export const STEALS = false;
@@ -477,13 +479,15 @@ export class Pack {
   /** What he weighs, and what he does: it looks on. */
   private mirrors(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, him: HeroBody, o: Order, field?: Field): void {
     const none = (n: number): Record<Kin, number> => ({ far: n, near: n, light: n, heavy: n, parry: n });
-    const w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false, shy: 0 }, load = laden(him);
+    const w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false, shy: 0, row: 0, rowAt: -9 }, load = laden(him);
     if (load === w.load) w.other = 0; else if ((w.other += dt) > 2) { w.load = load; w.other = 0; }
     const parried = f.landed === 'parried', now = him.busy === 'swing' ? him.move : parried ? 'parried' : '';
     if (now && now !== w.saw && m.awake) {
       const gap = Math.hypot(him.x - f.x, him.z - f.z) - f.r - 0.35, k: Kin = now === 'parried' ? 'parry' : him.move === 'run-hit' || gap > 2.8 ? 'far' : him.move.startsWith('heavy') ? 'heavy' : gap < 0.6 || him.move === 'roll-hit' ? 'near' : 'light';
       if (++w.used[k] === 2) w.from[k] = this.now + 4;
     }
+    // One slow blow after another, with no pause between: from the third on it will not stand there for it.
+    if (him.busy === 'swing') { if (him.move !== w.saw) { w.row++; if (w.row >= 3 && (field?.blows?.light1?.hit ?? 0) >= SLOW) w.shy = 1; } w.rowAt = this.now; } else if (this.now - w.rowAt > 0.45) w.row = 0;
     w.saw = now; const g = q.grades[w.load], wards = f.stance === 'act' && f.move === q.kinds.parry[0] && f.t > 0.25 && f.t < 0.95 && (w.sore >= 2 || !(him.busy === 'swing' && him.move.startsWith('heavy')));
     // Struck out of what it did twice running, it will not have it a third time: its hands go up at once, and nothing gets past them.
     if (f.stance === 'hurt') { if (!w.hurt) { w.sore = this.now - w.soreAt < 3 ? w.sore + 1 : 1; w.soreAt = this.now; } w.hurt = true; } else w.hurt = false;
@@ -514,6 +518,8 @@ export class Pack {
     if (f.stance === 'act') {
       const mv = s.moves[f.move];
       if (f.move === q.kinds.parry[0]) { if (f.t > 1.2) w.sore = 0; if (f.t >= mv.hit && him.move === 'bounce' && gap < 2.2) this.borrow(o, f, m, s, q, 'light1', 0.42, field); return true; }
+      // It may be struck while it asks, but not hammered upon: the third slow blow running meets its raised hands.
+      if (f.move === q.ask && w.shy === 1 && w.row >= 3 && gap < 2.8 && him.busy === 'swing' && him.t < 0.12) { o.face = bearing(f, him); o.turn = 720; this.begin(o, f, m, s, q.kinds.parry[0], 1); return true; }
       if (m.linked !== f.move && mv.reach > 0 && f.t >= Math.max(mv.miss, mv.next ?? 0)) { m.linked = f.move; const next = mv.then?.light; if (next && s.moves[next] && gap < s.moves[next].reach && this.rnd() < (f.move === 'light1' ? 0.6 : 0.35) + 0.1 * Math.min(3, w.used.light / 6)) this.borrow(o, f, m, s, q, next, 0.46, field); }
       return true;
     }
@@ -522,7 +528,7 @@ export class Pack {
     if (w.asked < q.asks.length && share <= q.asks[w.asked][0]) { while (w.asked < q.asks.length && share <= q.asks[w.asked][0]) w.asked++; this.begin(o, f, m, s, q.ask, 1); m.wait = 1; return true; }
     o.face = bearing(f, him); o.turn = s.turn; m.wait -= dt * (him.busy === 'drink' ? 3 : 1); for (const [k, v] of m.cool) m.cool.set(k, v - dt);
     // A slow blow is seen coming, by it as by him: more often than not it goes back out of reach, and is there again before he has the thing up.
-    const his = him.busy === 'swing' ? field?.blows?.[him.move] : undefined; if (!his) w.shy = 0; else if (!w.shy) w.shy = his.hit >= 0.36 && gap < his.reach + 0.4 && this.rnd() < 0.6 ? 1 : 2;
+    const his = him.busy === 'swing' ? field?.blows?.[him.move] : undefined; if (!his) w.shy = 0; else if (!w.shy) w.shy = his.hit >= SLOW && gap < his.reach + 0.4 && this.rnd() < 0.6 ? 1 : 2;
     if (his && w.shy === 1) {
       if (him.t < his.miss) { walk(o, o.face + 180, Math.max(3.4, g.speed)); return true; }
       w.shy = 2; if (gap < 3.4) { this.borrow(o, f, m, s, q, gap > 1.6 ? q.kinds.far[0] : 'light1', 0.5, field); return true; }
