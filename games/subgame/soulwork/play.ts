@@ -11,7 +11,7 @@ import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
 import { needs, Scene } from './scene';
 import { ALWAYS, LATER } from './models';
-import { Ear } from './sound/ear';
+import { Ear, VOICED } from './sound/ear';
 import { hear } from './sounds';
 import { Folk, type People } from './talk';
 import { DEG, STEP, type Area, type Body, type Deeds, type News, type Spot, type Wish } from './types';
@@ -254,7 +254,7 @@ export function playScene(): SceneDef {
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), areas: Area[] = [];
       for (const i of need) areas.push(await c.get<Area>('areas', i));
       // What an earlier play has left behind goes first.
-      const files = [...ALWAYS, ...areas.flatMap(needs)]; ctx.release(LATER.filter((n) => !files.includes(n))); await ctx.load(files);
+      const files = [...ALWAYS, ...areas.flatMap(needs)]; ctx.release([...LATER, ...VOICED].filter((n) => !files.includes(n))); await ctx.load(files);
       play = new Play(ctx, new World(all, areas, deeds), texts, known, folk); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },

@@ -10,8 +10,9 @@ import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
 import { dress, LIGHT, type Dressed } from './dress';
-import { ALWAYS, FIGURES, GROUND, KITS, MODELS, sheetOf, TILE, PEOPLE } from './models';
+import { ALWAYS, FIGURES, FINDS, GROUND, KITS, MODELS, sheetOf, TILE, PEOPLE } from './models';
 import { Puppet, type Cut } from './puppet';
+import { voices } from './sound/ear';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
 import { DEG } from './types';
 import type { World } from './world';
@@ -28,6 +29,10 @@ const WIDE = 32;
 const SHADE: Record<string, string> = { roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', counter: '#b5afa4', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms. */
 const PLAIN = 32;
+/** From here on a thing that lies about shows its simple form. */
+const SMALL = 14;
+/** How a weapon lies on the ground: across the way, its middle at the spot, the heavy head a little higher. */
+const LYING: Record<string, ThingDef> = { 'held-maul': { x: -0.63, y: 0.06, rx: 85.7, ry: 90 }, 'held-pole': { x: -0.55, y: 0.05, rx: 89, ry: 90 } };
 /** How thick the boards of a wooden floor are. */
 const BOARD = 0.1;
 
@@ -62,7 +67,7 @@ function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) r
 export function needs(a: Area): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); }
-  for (const f of a.foes) if (FIGURES[f.kind]) out.add(FIGURES[f.kind].model);
+  for (const f of a.foes) { if (FIGURES[f.kind]) out.add(FIGURES[f.kind].model); for (const n of voices(f.kind)) out.add(n); }
   for (const p of a.people) if (PEOPLE[p.who]) out.add(PEOPLE[p.who].model);
   return [...out].filter((n) => !ALWAYS.includes(n));
 }
@@ -70,11 +75,12 @@ export function needs(a: Area): string[] {
 interface Built { needs: string[]; things: Set<Thing>; models: string[] }
 
 interface Shown { it: Thing; id: string }
+interface Item extends Shown { near?: Thing; far?: Thing; /** Has still to be turned to the open side. */ turn?: boolean }
 interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; grow: number }
 
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
-  private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Shown[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
+  private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   private bodies = new Map<number, Puppet | BoxFoe | Figure>(); private spare: (Puppet | BoxFoe | Figure)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   private time = 0; private swish: Swish; private far: Far; private cut: (b: Body) => Cut | null;
 
@@ -86,7 +92,9 @@ export class Scene {
     s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#f0a04040', bright: true }, { kind: 'sphere', radius: 0.6, detail: 12, color: '#f0a04022', bright: true }, { kind: 'sphere', radius: 0.95, detail: 12, color: '#f0a04014', bright: true }], 'clear');
     s.model('mist', [{ kind: 'box', size: [1, 1, 0.25], at: [0, 0.5, 0], color: '#f4f1eacc', bright: true }], 'clear');
     if (!this.painted('heap', 'burden')) s.model('heap', [{ kind: 'box', size: [0.34, 0.2, 0.28], at: [0, 0.1, 0], color: '#3f3c39', bevel: 0.05 }, { kind: 'box', size: [0.24, 0.18, 0.22], at: [0.05, 0.29, 0.02], turn: [0, 30, 0], color: '#55514c', bevel: 0.05 }, { kind: 'sphere', radius: 0.1, at: [0.02, 0.5, 0], color: WARM, bright: true }], 'shine');
-    s.model('item', [{ kind: 'box', size: [0.2, 0.2, 0.2], at: [0, 0.3, 0], turn: [35, 45, 0], color: '#f0a040', bright: true }], 'shine');
+    for (const n of new Set(['find', ...Object.values(FINDS)])) if (n.startsWith('find')) for (const q of [n, n + '-far']) s.model(q, [{ kind: 'glb', name: 'p-' + q }], { image: 'parts', fit: 'file' });
+    // A little warm light over everything that may be taken: it is seen from afar where the thing itself is only a stroke.
+    s.card('gleam', { image: 'lit', height: 0.9, width: 0.9, origin: 'middle', paint: 'clear', color: '#ffffff90' });
     if (!this.painted('chest')) s.model('chest', [{ kind: 'box', size: [0.95, 0.5, 0.6], at: [0, 0.25, 0], color: '#6b6257', bevel: 0.05 }, { kind: 'box', size: [1, 0.08, 0.64], at: [0, 0.52, 0], color: '#4f4a46' }]);
     if (!this.painted('sign')) s.model('sign', [{ kind: 'box', size: [0.08, 1.1, 0.08], at: [0, 0.55, -0.03], color: '#5a4c3c' }, { kind: 'box', size: [0.7, 0.45, 0.05], at: [0, 1.05, 0.04], color: '#a8987c' }]);
     s.model('person', [{ kind: 'cylinder', radius: 0.32, top: 0.2, height: 1.35, at: [0, 0.68, 0], color: '#7e7468' }, { kind: 'sphere', radius: 0.15, at: [0, 1.56, 0], color: '#c9ab90' }]);
@@ -128,7 +136,7 @@ export class Scene {
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
     const stage = this.stage, own: Built = { needs: needs(a), things: new Set(), models: [] }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
-    const s = { add: (name: string, def?: ThingDef): Thing => { const t = stage.add(name, def); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
+    const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, def); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
     const put = (x: number, z: number, p: Part, look = ''): void => {
       // Painted blocks lie in wider cells, one for each picture; dark ones keep a little of their own shade.
@@ -180,13 +188,23 @@ export class Scene {
       if (kit && MODELS['p-gateleaf'] && wide > 4 && high > 4) s.model(name, [half(q.a, turn + 180, 'p-gateleaf'), half(q.b, turn + 180, 'p-gateleaf-b')], { image: 'parts', fit: 'file' });
       else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file' }); else s.model(name, [upright(q)]); this.doors.push({ it: s.add(name), id: q.door });
     }
-    for (const i of a.items) this.items.push({ it: s.add(i.chest ? 'chest' : 'item', { x: i.at[0], y: i.at[1], z: i.at[2], ry: i.yaw ?? 0 }), id: i.id });
+    for (const i of a.items) {
+      const at = { x: i.at[0], y: i.at[1], z: i.at[2] }, name = FINDS[i.item] ?? 'find', held = name.startsWith('held-'); if (i.chest) { this.items.push({ it: s.add('chest', { ...at, ry: i.yaw ?? 0 }), id: i.id }); continue; }
+      const it = s.add(null, { ...at, ry: i.yaw ?? 0 }), near = s.add(name, { parent: it, ...LYING[name] }); s.add('gleam', { parent: it, y: name === 'find-lid' ? 0.66 : 0.28, face: 'viewer' });
+      this.items.push({ it, id: i.id, near, far: held ? undefined : s.add(name + '-far', { parent: it, visible: false }), turn: i.yaw === undefined });
+    }
     for (const p of a.people) this.people.push({ clip: '', t: 0, it: s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
     for (const l of a.links) if (l.kind === 'lift') { const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 })); }
     for (const r of a.rooms) for (const m of r.mist) {
       const dx = m.b[0] - m.a[0], dz = m.b[1] - m.a[1], it = s.add('mist', { x: (m.a[0] + m.b[0]) / 2, y: m.y0, z: (m.a[1] + m.b[1]) / 2, ry: Math.atan2(-dz, dx) * DEG, visible: false }); it.scale(Math.hypot(dx, dz), m.y1 - m.y0, 1); this.mists.push({ it, id: r.id });
     }
+  }
+
+  /** The way that is most open around a spot: what lies there shows its face to whoever comes. */
+  private open(at: Spot): number {
+    let x = 0, z = 0; for (let k = 0; k < 12; k++) { const dx = Math.sin(k * Math.PI / 6), dz = Math.cos(k * Math.PI / 6), far = this.world.ground.ray({ x: at.x, y: at.y + 0.5, z: at.z }, { x: at.x + dx * 6, y: at.y + 0.5, z: at.z + dz * 6 }); x += dx * far; z += dz * far; }
+    return Math.hypot(x, z) < 0.2 ? 0 : Math.atan2(x, z) * DEG;
   }
 
   // ───────── Sparks and dust ─────────
@@ -294,7 +312,11 @@ export class Scene {
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
     // What the eye itself runs into is left out.
-    for (const i of this.items) on(i.it, !w.did(i.id) && Math.hypot(i.it.x - look.eye.x, i.it.y + 0.3 - look.eye.y, i.it.z - look.eye.z) > 0.8);
+    for (const i of this.items) {
+      const d = Math.hypot(i.it.x - look.eye.x, i.it.y + 0.3 - look.eye.y, i.it.z - look.eye.z); on(i.it, !w.did(i.id) && d > 0.8 && d < 70); if (!i.near || !i.it.visible) continue;
+      if (i.far) { const far = d > SMALL + (i.far.visible ? -1 : 1); on(i.near, !far); on(i.far, far); }
+      if (i.turn && d < 40) { i.turn = false; i.it.ry = this.open(i.it); }
+    }
     this.folk(dt, look); this.seenOnce = !w.dead;
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);

@@ -81,4 +81,9 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   let most = 0; const count = () => w.places.size + w.all.length + w.ground.uprights.length + w.areas.length; go(spots.b); go(spots.a); const first = count(); for (let i = 0; i < 30; i++) for (const k of ['b', 'c', 'd', 'c', 'b', 'a']) { go(spots[k], 9); most = Math.max(most, w.areas.length); }
   ok(count() === first, `thirty times there and back: ${first} things before, ${count()} after`); ok(most <= 3, 'never more than three areas at rest: ' + most);
 }
+{ // Sounds: whatever a kind of foe is heard with is there where it stands
+  const { SAYS, VOICES, VOICED, voices } = await import('./sound/ear.ts'), { SOUNDS } = await import('./sounds.ts'), sorts = await get('foes'), files = (n) => Object.keys(SOUNDS).filter((k) => k.replace(/\d+$/, '') === n || k === n), miss = [];
+  for (const [kind, s] of Object.entries(sorts)) { const own = voices(kind); for (const m of Object.keys(s.moves)) for (const [n] of SAYS[m] ?? []) if (!files(n).length || files(n).some((f) => VOICED.includes(f) && !own.includes(f))) miss.push(`${kind} ${m} ${n}`); for (const n of VOICES[kind] ?? []) if (!files(n).length) miss.push(n); }
+  ok(!miss.length, 'sounds of foes missing: ' + miss.join(', '));
+}
 console.log(`${checks} checks, ${faults} faults`); process.exit(faults ? 1 : 0);

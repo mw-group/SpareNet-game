@@ -12,6 +12,7 @@ import { Screen } from './kit';
 import { title, type Texts } from './menu';
 import { IMAGES, LATER, MODELS } from './models';
 import { BUTTONS, playScene } from './play';
+import { LATER_HEARD } from './sound/ear';
 import { MUSIC, SOUNDS } from './sounds';
 import type { Deeds } from './types';
 
@@ -19,7 +20,7 @@ let page: Screen | null = null;
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape' },
-  assets: { models: MODELS, images: IMAGES, later: LATER, sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
+  assets: { models: MODELS, images: IMAGES, later: [...LATER, ...LATER_HEARD], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },

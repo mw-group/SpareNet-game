@@ -62,7 +62,7 @@ export class Figure {
 
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {
-      if (this.held[side] === name) continue; this.held[side] = name; this.tool[side]?.remove(); this.tool[side] = null; if (side === 'left') this.plate = null;
+      if (this.held[side] === name) continue; this.held[side] = name; if (side === 'right') this.known.clear(); this.tool[side]?.remove(); this.tool[side] = null; if (side === 'left') this.plate = null;
       const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.man.show(mesh, own);
       const blocks = TOOLS[name]; if (own || !blocks?.length) continue;
       // Blocks point along z; in the hand the blade runs along the bone's y.
@@ -80,6 +80,8 @@ export class Figure {
 
   private clip(name: string): string {
     let c = this.known.get(name); if (c !== undefined) return c;
+    // With another weapon first its own clip: maul-light1, pole-guard. Such a clip keeps the times of its move in content/blows.ts by itself.
+    c = this.held.right + '-' + name; if (this.man.clips.includes(c)) { this.known.set(name, c); return c; }
     c = name; for (let i = 0; i < 6 && !this.man.clips.includes(c); i++) c = ELSE[c] ?? 'ready';
     if (!this.man.clips.includes(c)) c = this.man.clips[0]; this.known.set(name, c); return c;
   }
@@ -122,7 +124,7 @@ export class Figure {
   private lies(b: Body): boolean { return b.stance === 'dead' || b.stance === 'open' || (b.stance === 'down' && b.move !== 'rise') || (b.stance === 'act' && ((b.move === 'drop' && b.t > 1.55) || (b.move === 'retch' && b.t < 2.6))); }
   /** The moment of the clip that belongs to second t of the rules: hit to hit, miss to miss, the rest drawn out if the move is longer. */
   private along(move: string, t: number, cut: Cut | null): number {
-    if (move === 'toss' && this.clip(move) !== move) return t < 0.3 ? t / 0.3 * 0.4 : t + 0.1;
+    if (move === 'toss' && !this.clip(move).endsWith(move)) return t < 0.3 ? t / 0.3 * 0.4 : t + 0.1;
     const m = MARKS[this.clip(move)]; if (!cut || !m || !(cut.reach > 0)) return t;
     if (t < cut.hit) return t / cut.hit * m[0];
     if (t < cut.miss) return m[0] + (t - cut.hit) / Math.max(0.01, cut.miss - cut.hit) * (m[1] - m[0]);
@@ -147,7 +149,7 @@ export class Figure {
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
-    if (this.plate) { const to = BEARING[clip] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
+    if (this.plate) { const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
     const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face;
