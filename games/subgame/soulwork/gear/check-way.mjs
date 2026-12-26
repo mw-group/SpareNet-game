@@ -13,7 +13,7 @@ const { Eye } = await import('../camera.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 // HIGH=1: he would rather not go down into the dark under the heap.
 // AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
-// START=88,8,52,90 puts him there for as long as no lamp is lit: for an area whose neighbour is not built yet. An area without a boss ends when nothing is left to see.
+// START=88,8,52,90 puts him there for as long as no lamp is lit: for an area whose neighbour is not built yet. An area without a boss ends when nothing is left to see; NOBOSS=1 does so in any.
 // AREA=gate,field,pillar plays them one after another in this order, in one save: nothing is given to him on the way.
 const ROUTE = (process.env.AREA ?? 'gate').split(','), AREA = ROUTE[0], known = await get('areas'), AREAS = ROUTE.map((id, i) => { const a = known.find((q) => q.id === id); return a && !i && process.env.START ? { ...a, start: process.env.START.split(',').map(Number) } : a; }).filter(Boolean), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
@@ -114,7 +114,7 @@ function begins(who, weapon) {
   const g = gear.freshGear(); if (AREA === 'gate') return g;
   const n = +(process.env.LEVELS ?? (who === 'first' ? 10 : 5)), l = LIKES[weapon], stats = { ...g.stats }; for (let i = 0; i < n; i++) stats[l[i % l.length]]++;
   const wear = (process.env.WEAR ?? 'coat') + '-', cloth = Object.fromEntries(Object.keys(T.gear.clothes).filter((k) => k.startsWith(wear)).map((k) => [k, 1]));
-  return { ...g, stats, up: { [weapon]: +(process.env.UP ?? 1) }, bag: { ...g.bag, ...cloth, [weapon]: 1, lid: 1, rivet: 2 }, done: ['bowls-fish'] };
+  return { ...g, stats, up: { [weapon]: +(process.env.UP ?? 1) }, bag: { ...g.bag, ...cloth, [weapon]: 1, lid: 1, rivet: 2 }, done: ['bowls-fish'], weight: +(process.env.WEIGHT ?? 0) };
 }
 export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log = false } = {}) {
   sent = 1; const w = new World(parts(T), AREAS, { ...fresh(''), ...begins(who, weapon) }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero;
@@ -124,7 +124,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
   const lead = [], clock = () => `${Math.floor(w.now / 60)}:${String(Math.floor(w.now % 60)).padStart(2, '0')}`;
   const say = (...s) => { if (log) console.log(clock().padStart(6), `hp ${Math.round(h.hp)}/${h.hpMax} drinks ${h.drinks} weight ${w.deeds.weight} grade ${h.load}`.padEnd(48), ...s); };
   const eyes = witness(w); let sight = null;
-  const given = new Set(); let plan = null, planT = 0, lastFight = 0, build = gear.build(w.deeds), stood = 0, last = pos(h), home = false, step = 0, by = '', careful = 0, aside = 0, shutOut = -1, hole = '';
+  const given = new Set(); let plan = null, planT = 0, lastFight = 0, build = gear.build(w.deeds), stood = 0, last = pos(h), home = false, step = 0, by = '', careful = 0, aside = 0, shutOut = -1, hole = '', held = [0, 0], pressed = 0, round = 0, turned = 1.6;
   const dress = () => {
     let d = w.deeds; const bag = d.bag;
     const want = bag[weapon] ? weapon : ['sword', 'hook', 'pole', 'maul', 'shears'].find((k) => bag[k]);
@@ -168,6 +168,9 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
         // He sees the edge: whatever he does, he does it towards the floor.
         const n = Math.hypot(wish.x, wish.z), reach = wish.roll ? 4.2 : 1, holds = (a) => { for (let q = 0.5; q <= reach; q += 0.5) { const f = w.ground.floorAt(h.x + Math.sin(a) * q, h.z + Math.cos(a) * q, h.y + 0.3); if (f === null || h.y - f > 1.2) return false; } return true; };
         if (n > 0.1) { const a = Math.atan2(wish.x, wish.z), turn = [0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6, Math.PI].find((q) => holds(a + q)); if (turn === undefined) { wish.roll = false; wish.x = wish.z = 0; } else { wish.x = Math.sin(a + turn) * n; wish.z = Math.cos(a + turn) * n; } }
+        // Something stands between him and the foe: he walks round it.
+        const pushes = !wish.roll && Math.hypot(wish.x, wish.z) > 0.5 && h.stance === 'idle'; if (pushes && Math.hypot(h.x - held[0], h.z - held[1]) < 0.02) pressed++; else if (w.now > round) pressed = 0; held = [h.x, h.z];
+        if (pressed > 40) { round = w.now + 1.2; turned = -turned; pressed = 0; } if (w.now < round && pushes) { const a = Math.atan2(wish.x, wish.z) + turned; wish.x = Math.sin(a); wish.z = Math.cos(a); }
         plan = null;
       } else {
         wish = still();
@@ -183,7 +186,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
               if (!plan && home) { home = false; shutOut = w.deeds.done.length; if (out.noHome?.at(-1) !== shutOut) { (out.noHome ??= []).push(shutOut); say('NO WAY BACK to a lamp from here'); } }
               else if (!plan && w.deeds.drop) { say('cannot reach the heap'); out.stuck.push('heap ' + w.deeds.drop.at.map(Math.round)); w.deeds.drop = null; }
               else if (!plan) {
-                const boss = all('foes').find((q) => q.room && !w.did(q.id)); if (!boss) { const left = [...all('items'), ...all('signs')].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id); out.ready ??= { left }; stage(); if (sent === AREAS.length) { out.won = true; break; } sent++; out.ready = undefined; shutOut = -1; continue; }
+                const boss = process.env.NOBOSS ? undefined : all('foes').find((q) => q.room && !w.did(q.id)); if (!boss) { const left = [...all('items'), ...all('signs')].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id); out.ready ??= { left }; stage(); if (sent === AREAS.length) { out.won = true; break; } sent++; out.ready = undefined; shutOut = -1; continue; }
                 // Nothing left to see: once more to the lamp, then the boss.
                 if (!out.ready) { out.ready = { s: w.now, levels: out.levels, up: w.deeds.up ?? {}, worn: { ...w.deeds.worn }, deaths: out.deaths.length, left: [...all('items'), ...all('signs')].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id) }; home = true; continue; }
                 plan = way(h, [{ id: boss.id, at: boss.at }]); if (!plan) { out.stuck.push('boss from ' + pos(h).map(Math.round)); break; }
