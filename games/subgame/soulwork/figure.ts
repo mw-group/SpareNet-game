@@ -57,6 +57,10 @@ export class Figure {
   holds = false;
   /** Nothing gives it away yet. */
   get still(): boolean { return !!this.shape.foe?.hides && !this.woke && !!this.body && this.body.stance === 'idle'; }
+  /** How high it is drawn above the ground it belongs to. */
+  get above(): number { return this.shape.foe?.rises ? this.body?.lift ?? 0 : this.lift; }
+  /** It died on its rope, and stays there. */
+  private get hung(): boolean { return !!this.shape.foe?.hangs && this.phase <= 0; }
   /** It lies on the ground. */
   get flat(): boolean { const b = this.body, f = this.shape.foe?.flat, t = b ? f?.[b.stance === 'open' ? 'open' : b.move] : undefined; return !!b && b.stance !== 'idle' && t !== undefined && b.t >= t; }
 
@@ -170,7 +174,7 @@ export class Figure {
     const q = this.shape.foe!, list = q.phases; let n = Math.min(m.phase, (list?.length ?? 1) - 1); const a = list?.[n]?.after;
     if (a && b.stance === 'act' && b.move === a[0] && b.t < a[1]) n--;
     if (list && n !== this.phase) { this.phase = n; list.forEach((p, i) => this.man.show(p.show, i === n)); }
-    const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c; return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
+    const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c + (s?.suffix ?? ''); return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
     // One that lay already when it died does not stand up first to fall: what flies away is lifted off the ground slowly, the rest goes on from the end of its fall.
     if (b.stance === 'dead') return { name: own('die'), at: b.t + (this.lain && !q.rises ? 1 : 0) }; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
     const h = this.holds && b.stance === 'act' ? q.held?.[b.move] : undefined; if (h && b.t >= h[0] && b.t < h[1]) return { name: own(b.move + '-hold'), at: b.t - h[0] };
@@ -197,7 +201,7 @@ export class Figure {
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
-      this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) ? 0 : b.lift) - this.lift) * (1 - Math.exp(-5 * dt));
+      this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
     if (this.junk.length) this.tossing(b); const rent = this.shape.foe?.swaps, on = !!rent && b.stance === 'act' && b.move === rent.move && b.t < rent.until; if (rent && on !== this.tear) this.torn(on);
@@ -212,7 +216,7 @@ export class Figure {
     this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
     if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.swing(timed ? clip : '', w.at ?? 0, anew); this.last = w.name; this.lastT = w.at ?? 0;
-    if (b.stance === 'dead' && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
+    if (b.stance === 'dead' && !this.hung && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
     const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face;
     if (go) this.nod *= Math.exp(-this.nodBack * dt); this.bent += (this.nod - this.bent) * (1 - Math.exp(-45 * dt)); const push = (this.nodTo - this.face) / DEG; r.rx = this.bent * Math.cos(push); r.rz = -this.bent * Math.sin(push);
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;

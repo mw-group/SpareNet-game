@@ -102,9 +102,11 @@ export function needs(a: Area): string[] {
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-lowdoor'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) part('p-holes'); }
   for (const n of landOf(a.id)) out.add(n);
   for (const f of a.foes) { for (const n of filesOf(f.kind)) out.add(n); for (const n of voices(f.kind)) out.add(n); }
-  for (const p of a.people) if (PEOPLE[p.who]) out.add(PEOPLE[p.who].model);
+  for (const p of a.people) { const q = PEOPLE[p.who]; if (q) out.add(q.model); if (q?.lays) out.add(q.lays[0]); }
   return [...out].filter((n) => !ALWAYS.includes(n));
 }
+/** Sheets of things that are closed all round. The others hold walls, stairs, rock and heaps, thin sheets that one may come to stand behind. */
+const CLOSED = new Set(['things', 'highpan']);
 /** Whether the opening may be in view: it lies ahead, or close by. */
 function through(l: Look, g: { at: [number, number, number]; y0: number; y1: number }): boolean {
   const x = g.at[0] - l.eye.x, y = g.at[1] - l.eye.y, z = g.at[2] - l.eye.z, d = Math.hypot(x, y, z), u = l.at.x - l.eye.x, v = l.at.y - l.eye.y, w = l.at.z - l.eye.z;
@@ -191,8 +193,9 @@ export class Scene {
 
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
-    for (const n of new Set([...a.foes.flatMap((f) => filesOf(f.kind)), ...a.people.map((p) => PEOPLE[p.who]?.model)])) if (n && !ALWAYS.includes(n)) { this.stage.add(n, { visible: false }).remove(); yield; }
     const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
+    // After it is noted down: if a file is missing, everything is let go again with the area, and can be fetched anew.
+    for (const n of new Set([...a.foes.flatMap((f) => filesOf(f.kind)), ...a.people.map((p) => PEOPLE[p.who]?.model)])) if (n && !ALWAYS.includes(n)) { this.stage.add(n, { visible: false }).remove(); yield; }
     const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
     // Only what a lamp reaches is cut into small pieces for its light.
@@ -236,19 +239,19 @@ export class Scene {
       }
       // Only what somebody has written up stands on a board. What is merely looked at has none: it would point at the answer.
       if (MODELS['p-sign']) for (const q of a.signs ?? []) { const name = (a.id === 'gate' && q.id !== 'look-bolt') || q.id.startsWith('board-') || BOARDS.includes(q.id) ? 'p-sign' : PAPERS.includes(q.id) ? 'p-find-paper' : ''; if (name) lay(q.at[0], q.at[2], { kind: 'glb', name, at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] }); }
-      const wide = new Map<string, { parts: Part[]; look: { image: string; fit: 'file' }; of: Swap[] }>();
+      const wide = new Map<string, { parts: Part[]; look: { image: string; fit: 'file'; twoSided: boolean }; of: Swap[] }>();
       for (const [k, parts] of drawn) {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
         if (k.startsWith('parts:')) { s.model(`k-${a.id}-${k}`, parts, { image: 'parts', fit: 'file' }); s.add(`k-${a.id}-${k}`); yield; continue; }
-        const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const };
+        const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic) };
         s.model(name, parts, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }), plain: false, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : 1) }; this.swaps.push(swap);
         const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) * sizeOf(pic) / WIDE / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
       // Four cells that are all far off are drawn at once.
       for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, fewer(g.parts), g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
     }
-    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : parts, pic === 'walls' ? { image: pic, fit: 'file' } : pic ? { image: pic, tile: tileOf(pic) } : {}); s.add(name, { parent: shell }); yield; }
+    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : parts, pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic) } : {}); s.add(name, { parent: shell }); yield; }
     for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { ...(lit.has(k) ? { cut: 3, lamps } : {}), ...(pic ? { image: pic, tile: tileOf(pic) } : {}) }); s.add(name); yield; }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
@@ -270,7 +273,10 @@ export class Scene {
       this.items.push({ it, id: i.id, near, far: held ? undefined : s.add(name + '-far', { parent: it, visible: false }), turn: i.yaw === undefined });
     }
     for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, bright: true, color: '#c8c5c0' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: (q.yaw ?? 0) + 60 }), at: [...q.at] as V }; }
-    for (const p of a.people) this.people.push({ clip: '', t: 0, it: s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
+    for (const p of a.people) {
+      const it = s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p });
+      if (lays) for (let i = 0; i < lays[1]; i++) s.add(lays[0], { parent: it, y: 0.02, z: lays[2] + 2 * i });
+    }
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
     for (const l of a.links) if (l.kind === 'lift') { const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 })); }
     for (const r of a.rooms) for (const m of r.mist) {
@@ -305,7 +311,7 @@ export class Scene {
     }
   }
   /** How high a jump has carried the body as it is drawn. */
-  high(b: Body): number { const p = this.bodies.get(b.id); return b.lift + (p instanceof BoxFoe ? p.high : 0); }
+  high(b: Body): number { const p = this.bodies.get(b.id); return p instanceof Figure ? p.above : b.lift + (p instanceof BoxFoe ? p.high : 0); }
   nudge(b: Body, to: number, by: number, back?: number): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.nudge(to, by, back); else p?.nudge(to, by); }
   flash(at: Spot, size: number): void { this.one('flash', at.x, at.y, at.z, 0.16, size); }
 
@@ -408,6 +414,14 @@ export class Scene {
     const u = ((f.x - e.x) * dx + (f.z - e.z) * dz) / long, off = Math.abs((f.x - e.x) * dz - (f.z - e.z) * dx) / long, more = shown ? 0 : 0.2; if (u < 0 || u > Math.min(long - f.r - 0.5, 2.6) + more || off > f.r * 0.7 + more) return false;
     const y = e.y + (h.y + 1 - e.y) * u / long; return y > f.y + f.lift - 0.2 && y < f.y + f.lift + f.tall + 0.2;
   }
+  /** Whether something upright at x, z, from y0 to y1 and `r` wide, is between the eye and him or whom he has his eyes on. */
+  private before(look: Look, target: Body | null, x: number, z: number, y0: number, y1: number, r: number, far = Infinity): boolean {
+    const e = look.eye, h = this.world.hero; if (Math.hypot(x - e.x, z - e.z) > far) return false;
+    return [h, target].some((b) => {
+      if (!b) return false; const dx = b.x - e.x, dz = b.z - e.z, long = Math.hypot(dx, dz) || 1, u = ((x - e.x) * dx + (z - e.z) * dz) / long; if (u < 0 || u > long - b.r - 0.3 || Math.abs((x - e.x) * dz - (z - e.z) * dx) / long > r + b.r * 0.6) return false;
+      const k = u / long; return y1 > e.y + (b.y - e.y) * k && y0 < e.y + (b.y + b.tall - e.y) * k;
+    });
+  }
   /** Whether it belongs to an area of which only the rock is shown. */
   private away(f: Body): boolean { const place = this.world.place(f); if (!place) return false; for (const b of this.built.values()) if (!b.fine.visible && b.area.foes.includes(place)) return true; return false; }
   private covered(f: Pick<Body, 'id' | 'r' | 'x' | 'y' | 'z' | 'lift' | 'tall'>, d: number, look: Look, dt: number): boolean {
@@ -446,7 +460,7 @@ export class Scene {
     this.folk(dt, look); this.seenOnce = !w.dead;
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
-    this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; on(l.it, l.id !== this.leadOf); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i]; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - l.it.y - 4), 1); } });
+    this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; on(l.it, l.id !== this.leadOf); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });
     if (this.leadOf || this.lead) {
       const l = w.areas.flatMap((a) => a.links).find((q) => q.id === this.leadOf);
       if (!this.lead) { s.model('plummet', [{ kind: 'cylinder', radius: 0.02, top: 0.3, height: 0.7, at: [0, 0.35, 0], color: '#33312f' }, { kind: 'cylinder', radius: 0.3, top: 0.12, height: 0.24, at: [0, 0.82, 0], color: '#474441' }]); this.lead = { it: s.add('plummet'), rope: s.add('rope') }; }

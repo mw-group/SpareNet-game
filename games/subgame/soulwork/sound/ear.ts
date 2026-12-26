@@ -306,7 +306,7 @@ export class Ear {
     const hangs = h.way === 'fall' && h.guard && w.deeds.worn.left === 'umbrella'; if (hangs && !this.cloth) { this.play('umbrella-opens', null, 0.4); this.cloth = this.ctx.audio.loop('umbrella-falls', { volume: 0.7 }); } else if (!hangs && this.cloth) { this.cloth.stop(0.12); this.cloth = null; }
     const ticks = this.got.has('field') ? Math.max(0, 1 - sign('look-clocks') / CLOCKS) ** 1.2 * 0.8 : 0;
     if (ticks > 0.02) { if (!this.clock) { this.idle.set('clocks', 0); this.clock = this.ctx.audio.loop('clocks', { volume: 0 }); } this.clock.volume = ticks; } else if (this.clock) { this.clock.stop(0.3); this.clock = null; }
-    const [sx, sy, sz] = STREET.at, far = w.here === 'pillar' && w.did(STREET.after) && !GREAT.has(this.song) && Math.abs(h.y - sy) < 4 ? Math.hypot(h.x - sx, h.z - sz) : Infinity, lives = Math.max(0, Math.min(1, (STREET.near - far) / (STREET.near - STREET.full))) ** 1.5 * 0.9;
+    const [sx, sy, sz] = STREET.at, far = w.here === 'pillar' && w.deeds.done.includes(STREET.after) && !GREAT.has(this.song) && Math.abs(h.y - sy) < 4 ? Math.hypot(h.x - sx, h.z - sz) : Infinity, lives = Math.max(0, Math.min(1, (STREET.near - far) / (STREET.near - STREET.full))) ** 1.5 * 0.9;
     if (lives > 0 && !this.street) { this.idle.set('street-behind', 0); this.street = this.ctx.audio.loop('street-behind', { volume: 0 }); this.streetV = 0; }
     if (this.street) { this.streetV += (lives - this.streetV) * Math.min(1, dt * 1.5); this.street.volume = this.streetV; if (!lives && this.streetV < 0.01) { this.street.stop(0.3); this.street = null; } }
     if (Object.values(w.deeds.worn).includes('doorbell')) for (const f of w.foes) {

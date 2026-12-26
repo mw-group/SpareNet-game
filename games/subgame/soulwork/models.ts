@@ -6,7 +6,7 @@ import { PICTURES } from './far';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
-  hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', 'held-rule': 'models/rule.glb', 'held-dial': 'models/dial.glb', 'held-plumb': 'models/plumb.glb', 'held-pendulum': 'models/pendulum.glb', 'held-coat-stand': 'models/coatstand.glb', 'held-umbrella': 'models/umbrella.glb', 'held-casement': 'models/casement.glb', 'held-pillow': 'models/pillow.glb', boaster: 'models/boaster.glb', ahead2: 'models/ahead2.glb', measurer: 'models/measurer.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb', shutin: 'models/shutin.glb', leaner: 'models/leaner.glb', catcher: 'models/catcher.glb', rummager: 'models/rummager.glb', household: 'models/household.glb', kin: 'models/kin.glb', 'kin-table': 'models/kin-table.glb',
+  hero: 'models/hero.glb', recarver: 'models/recarver.glb', tape: 'models/tape.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', 'held-rule': 'models/rule.glb', 'held-dial': 'models/dial.glb', 'held-plumb': 'models/plumb.glb', 'held-pendulum': 'models/pendulum.glb', 'held-coat-stand': 'models/coatstand.glb', 'held-umbrella': 'models/umbrella.glb', 'held-casement': 'models/casement.glb', 'held-pillow': 'models/pillow.glb', boaster: 'models/boaster.glb', ahead2: 'models/ahead2.glb', measurer: 'models/measurer.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb', shutin: 'models/shutin.glb', leaner: 'models/leaner.glb', catcher: 'models/catcher.glb', rummager: 'models/rummager.glb', household: 'models/household.glb', kin: 'models/kin.glb', 'kin-table': 'models/kin-table.glb',
   ...Object.fromEntries('find find-far find-pole find-pole-far find-sword find-sword-far find-lid find-lid-far find-scrap find-scrap-far find-paper find-paper-far find-stud find-stud-far buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder holes holes-far rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far heap heap-far heap-top heap-top-far chairs chairs-far chair chair-far leaf leaf-far gable gable-far mattress mattress-far table table-far mat mat-far mirror mirror-far deck deck-far rope rope-far knot knot-far plot plot-far crate-open crate-open-far marks marks-far line line-far wardrobe wardrobe-far wardrobe-shut wardrobe-shut-far heap-b heap-b-far crest-a crest-a-far crest-b crest-b-far bracing bracing-far parapet parapet-far bed bed-far clock clock-far shaft shaft-far shaft-b shaft-b-far slit slit-far needle needle-far needle-tip needle-tip-far hollow hollow-far prop prop-far splinters splinters-far lamp-hang lamp-hang-far frame frame-far cord cord-far nought nought-far nought-new nought-new-far table-level table-level-far highpan highpan-far corner corner-far pillar pillar-far door door-far lowdoor lowdoor-far leaf-names leaf-names-far wardrobe-open wardrobe-open-far doormat path path-b feet slivers bricks keepsakes powder'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
@@ -27,6 +27,8 @@ export interface Shape {
     die?: number;
     /** It hangs in the air by its clips: nothing lifts it besides, and dead it is not drawn into the ground: `rises` is the mesh that goes up and is gone at the end, the rest shrinks away. */
     rises?: string;
+    /** In its first phase it hangs on a rope, also when it dies there. */
+    hangs?: boolean;
     /** How long it looks up when it notices somebody, if not 0.9 seconds. */
     notice?: number;
     /** What it does until it wakes. */
@@ -45,8 +47,8 @@ export interface Shape {
     unseen?: string[]; swaps?: { move: string; until: number; shows: string; hides: string };
     /** Things it throws behind itself: how many metres in which move. */
     tosses?: Record<string, number>;
-    /** From phase to phase another body: which mesh, how its clips begin, what it walks with. `after`: it is seen from that second of that move on. */
-    phases?: { show: string; prefix: string; walk: string; idle?: string; after?: [move: string, t: number] }[];
+    /** From phase to phase another body: which mesh, how its clips begin or end, what it walks with. `after`: it is seen from that second of that move on. */
+    phases?: { show: string; prefix: string; suffix?: string; walk: string; idle?: string; after?: [move: string, t: number] }[];
   };
 }
 export const FIGURES: Record<string, Shape> = {
@@ -57,12 +59,14 @@ export const FIGURES: Record<string, Shape> = {
   catcher: { model: 'catcher', parts: [], foe: { pace: { walk: 2 }, die: 3, ear: 'listen' } },
   rummager: { model: 'rummager', parts: [], foe: { pace: { walk: 1.7, run: 5 }, die: 3, notice: 0.6, stands: 'rummage', runs: ['run', 3], as: { throw3: 'throw', throw5: 'throw', throw7: 'throw' }, never: ['swing2'], unseen: ['lead'], swaps: { move: 'scatter', until: 2.6, shows: 'rags', hides: 'bundle' }, tosses: { throw3: 3, throw5: 5, throw7: 7 } } },
   shutin: { model: 'shutin', parts: [], foe: { pace: { walk: 1.2 }, die: 3, hides: true, flat: { tip: 1.4, fall: 0.7, open: 0, killed: 0 }, held: { gulp: [1.32, 2.3] } } },
+  // It hangs on its rope 1.5 metres up, and once the rope is broken goes on below, with the end of it round its body.
+  recarver: { model: 'recarver', parts: ['rope', 'end'], foe: { pace: { walk2: 1.6 }, die: 3, notice: 0.8, hangs: true, phases: [{ show: 'rope', prefix: '', walk: 'idle' }, { show: 'end', prefix: '', suffix: '2', walk: 'walk2', idle: 'idle2' }] } },
   leaner: { model: 'leaner', parts: [], foe: { pace: { walk: 1.3 }, die: 2.6, notice: 0.8 } },
   swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.7, 'light-fly': 4.2 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };
 
 /** People from files. Besides stay, talk and flinch: `takes`, once when something is given; `now`, every so many seconds while nobody speaks with them; `ends`, once when a talk is over. */
-export const PEOPLE: Record<string, { model: string; takes?: string; now?: [clip: string, every: number]; ends?: string }> = { bowls: { model: 'bowls', takes: 'give' }, scribe: { model: 'scribe', now: ['read', 14] }, ahead: { model: 'ahead' }, 'ahead-field': { model: 'ahead2', now: ['count', 16] }, boaster: { model: 'boaster', now: ['point', 12] }, 'measurer-field': { model: 'measurer' }, measurer: { model: 'measurer' }, keeper: { model: 'keeper', ends: 'bow' } };
+export const PEOPLE: Record<string, { model: string; takes?: string; now?: [clip: string, every: number]; ends?: string; /** Lies on the ground before him: a thing two metres long, so many of them in a row from there on. */ lays?: [name: string, count: number, from: number] }> = { bowls: { model: 'bowls', takes: 'give' }, scribe: { model: 'scribe', now: ['read', 14] }, ahead: { model: 'ahead' }, 'ahead-field': { model: 'ahead2', now: ['count', 16] }, boaster: { model: 'boaster', now: ['point', 12] }, 'measurer-field': { model: 'measurer', now: ['pull', 18], lays: ['tape', 3, 0.9] }, measurer: { model: 'measurer', now: ['pull', 18], lays: ['tape', 2, 0.9] }, keeper: { model: 'keeper', ends: 'bow' } };
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. An area without them stays blocks. */
 const GATE: Kit = {

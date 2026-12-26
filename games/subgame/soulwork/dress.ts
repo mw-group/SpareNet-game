@@ -154,7 +154,7 @@ export function dress(a: Area, kit: Kit): Dressed {
       // The stone that carries them would look out between the steps.
       out.lower.set(f, 0.3);
       // A strip of stone on both sides shuts what is open between it and the steps.
-      for (const e of long ? [b.z0, b.z1] : [b.x0, b.x1]) { const q = (u: number, d: number): [number, number, number] => { const [x, z] = long ? [u, e + d] : [e + d, u]; return [x, z, level(f, Math.max(b.x0, Math.min(b.x1, x)), Math.max(b.z0, Math.min(b.z1, z))) - 0.14]; }, [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1]; out.more.push({ ...f, p: [q(u0, -0.05), q(u1, -0.05), q(u1, 0.05), q(u0, 0.05)], thick: 0.36 }); }
+      for (const e of long ? [b.z0, b.z1] : [b.x0, b.x1]) { const q = (u: number, d: number): [number, number, number] => { const [x, z] = long ? [u, e + d] : [e + d, u]; return [x, z, level(f, Math.max(b.x0, Math.min(b.x1, x)), Math.max(b.z0, Math.min(b.z1, z))) - 0.04]; }, [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1]; out.more.push({ ...f, look: kit.tones ? 'under' : 'rock', p: [q(u0, -0.05), q(u1, -0.05), q(u1, 0.05), q(u0, 0.05)], thick: 0.46 }); }
       const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; for (const q of a.floors) if (q !== f && q.look === 'ledge' && over(q, x, z) && Math.abs(ground(q, x, z) - level(f, x, z)) < 0.12) out.lower.set(q, 0.34);
     }
   }
