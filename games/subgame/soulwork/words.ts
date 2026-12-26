@@ -27,6 +27,8 @@ export const WORDS: Record<string, Line> = {
   rivets: ['# studs and @ weight', '鋲 #　重み @', '铜钉 # 个，重量 @'], full: ['As good as it gets.', 'これ以上は鍛えられない。', '已经不能再强化了。'],
   bone: ['Bone', '骨', '骨'], breath: ['Breath', '息', '息'], shoulder: ['Shoulder', '肩', '肩'], arm: ['Arm', '腕', '臂'], hand: ['Hand', '手', '手'],
   boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy arms hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light arms, openings and backs', '軽い武器、隙と背後への一撃', '轻武器，以及背后和破绽上的一击'],
+  // The five kinds of weapons
+  'sort-short': ['Short sword', '短剣', '短剑'], 'sort-great': ['Greatsword', '大剣', '大剑'], 'sort-axe': ['Axe', '斧', '斧子'], 'sort-hammer': ['Hammer', '槌', '锤子'], 'sort-spear': ['Spear', '槍', '长枪'],
   // Slots
   right: ['Right hand', '右手', '右手'], left: ['Left hand', '左手', '左手'], head: ['Head', '頭', '头'], body: ['Body', '胴', '身'], arms: ['Arms', '腕', '手臂'], legs: ['Legs', '脚', '腿'], ring1: ['Charm', '下げ物', '挂件'], ring2: ['Charm', '下げ物', '挂件'], none: ['Nothing', 'なし', '空着'],
   burden: ['Burden', '重さ', '负担'], b0: ['Light', '軽い', '轻'], b1: ['Steady', '安定', '稳'], b2: ['Heavy', '重い', '沉'], b3: ['Pressed down', '潰れそう', '压住了'],

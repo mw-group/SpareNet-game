@@ -31,97 +31,97 @@ const tables: GearTables = {
   // `blows`: [damage, balance taken, stamina] as shares of the first three numbers.
   weapons: {
     sword: {
-      weight: 6, damage: 20, poise: 12, stamina: 18, arm: 0.5, hand: 0.5, kill: 3.75, backstab: 3.1,
+      sort: 'short', weight: 6, damage: 20, poise: 12, stamina: 18, arm: 0.5, hand: 0.5, kill: 3.75, backstab: 3.1,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.4, 1.67, 1.22], heavy: [1.9, 2.5, 1.55], 'run-hit': [1.3, 1.5, 1.22], 'roll-hit': [1, 1, 1], 'fall-hit': [3, 5, 1.1] },
     },
     hook: {
-      weight: 3, damage: 18, poise: 14, stamina: 12, arm: 0.3, hand: 0.7, kill: 6.5, backstab: 5.5,
+      sort: 'axe', weight: 3, damage: 18, poise: 14, stamina: 12, arm: 0.3, hand: 0.7, kill: 6.5, backstab: 5.5,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.3, 1.1], heavy: [1.4, 2.6, 1.8], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1.1, 1, 0.9], 'fall-hit': [2.8, 3, 1.5] },
     },
     pole: {
-      weight: 8, damage: 17, poise: 10, stamina: 17, arm: 0.5, hand: 0.5, kill: 4.1, backstab: 3.4,
+      sort: 'spear', weight: 8, damage: 17, poise: 10, stamina: 17, arm: 0.5, hand: 0.5, kill: 4.1, backstab: 3.4,
       blows: { light1: [1, 1, 1], light2: [1.06, 1.1, 1], poke: [0.8, 0.8, 1.2], heavy: [1.53, 2.6, 1.88], 'run-hit': [1.65, 2, 1.53], 'roll-hit': [0.94, 1, 1], 'fall-hit': [3.76, 6, 1.18] },
     },
     maul: {
-      weight: 16, damage: 40, poise: 28, stamina: 32, arm: 0.9, hand: 0.1, kill: 2.4, backstab: 1.8,
+      sort: 'hammer', weight: 16, damage: 40, poise: 28, stamina: 32, arm: 0.9, hand: 0.1, kill: 2.4, backstab: 1.8,
       blows: { light1: [1, 1, 1], light2: [1.05, 1.06, 1], heavy: [1.45, 1.76, 1.25], 'run-hit': [1.15, 1.3, 1.12], 'roll-hit': [0.9, 0.82, 0.94], 'fall-hit': [2.25, 2.65, 0.94] },
       // Every ten of carried weight make it press harder on the other's balance.
       fed: { per: 10, more: 0.1, most: 0.5 },
     },
     shears: {
-      weight: 4, damage: 19, poise: 7, stamina: 17, arm: 0, hand: 1, kill: 5, backstab: 5.5, both: true,
+      sort: 'short', weight: 4, damage: 19, poise: 7, stamina: 17, arm: 0, hand: 1, kill: 5, backstab: 5.5, both: true,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.2, 1.1], heavy: [1.6, 1.6, 1.6], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.5, 3, 1.5] },
       // Only while he is light, the cut out of a roll goes right through.
       through: { tier: 'light', blow: 'roll-hit', damage: 1.8 },
     },
     // Keeps its own time: each of the three is harder than the one before, but only for one who waits for it.
     pendulum: {
-      weight: 14, damage: 35, poise: 22, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2, early: 0.65,
+      sort: 'hammer', weight: 14, damage: 35, poise: 22, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2, early: 0.65,
       blows: { light1: [1, 1, 1], light2: [1.2, 1.2, 1], light3: [1.5, 1.5, 1.1], heavy: [1.7, 2, 1.35], 'run-hit': [1.2, 1.3, 1.1], 'roll-hit': [0.9, 0.9, 0.95], 'fall-hit': [2.6, 3.2, 1] },
     },
     // Its strong blow hurts little: it catches the other one's arm and turns it aside.
     'coat-stand': {
-      weight: 9, damage: 21, poise: 13, stamina: 17, arm: 0.4, hand: 0.6, kill: 4.6, backstab: 3.6,
+      sort: 'spear', weight: 9, damage: 21, poise: 13, stamina: 17, arm: 0.4, hand: 0.6, kill: 4.6, backstab: 3.6,
       blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], light3: [1.3, 1.5, 1.2], heavy: [1.1, 2.8, 1.6], 'run-hit': [1.4, 1.6, 1.3], 'roll-hit': [0.95, 1, 0.95], 'fall-hit': [3.3, 5, 1.1] },
     },
     // Only goes straight: nothing beside it, much before it.
     rule: {
-      weight: 12, damage: 33, poise: 18, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2,
+      sort: 'great', weight: 12, damage: 33, poise: 18, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2,
       blows: { light1: [1, 1, 1], light2: [1.15, 1.4, 1.1], heavy: [1.7, 2.4, 1.4], 'run-hit': [1.35, 1.5, 1.2], 'roll-hit': [0.85, 0.8, 0.9], 'fall-hit': [2.6, 3.6, 1] },
     },
     // On its line it goes round a shield, the further the lighter its bearer.
     plumb: {
-      weight: 4, damage: 16, poise: 9, stamina: 15, arm: 0.2, hand: 0.8, kill: 5.6, backstab: 5,
+      sort: 'hammer', weight: 4, damage: 16, poise: 9, stamina: 15, arm: 0.2, hand: 0.8, kill: 5.6, backstab: 5,
       blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], light3: [1.35, 1.6, 1.2], heavy: [1.7, 2.4, 1.8], 'run-hit': [1.25, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.4, 1.4] },
       far: { light: 1.35, even: 1, heavy: 0.8, pressed: 0.7 },
     },
     // Second batch, docs/NUMBERS.md 12: nothing of it has been fought with yet. Their moves are still to come in content/blows.ts.
     // The strong blow pours out what is in it; one ladleful.
     ladle: {
-      weight: 10, damage: 23, poise: 14, stamina: 19, arm: 0.5, hand: 0.5, kill: 3.4, backstab: 2.7,
+      sort: 'spear', weight: 10, damage: 23, poise: 14, stamina: 19, arm: 0.5, hand: 0.5, kill: 3.4, backstab: 2.7,
       blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], light3: [1.35, 1.6, 1.2], heavy: [0.5, 1, 1.4], 'run-hit': [1.3, 1.5, 1.2], 'roll-hit': [0.95, 1, 0.95], 'fall-hit': [3, 4.6, 1.1] },
       pool: { wide: 2, stays: 8, slow: 0.35 },
     },
     // Thrown, each for one of the weight he carries. Five stick in a foe, a sixth springs off and does nothing.
     'casting-spike': {
-      weight: 0, damage: 19, poise: 11, stamina: 13, arm: 0.2, hand: 0.8, kill: 4.5, backstab: 4,
+      sort: 'short', weight: 0, damage: 19, poise: 11, stamina: 13, arm: 0.2, hand: 0.8, kill: 4.5, backstab: 4,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], heavy: [0.55, 0.55, 1.2], 'run-hit': [1.2, 1.3, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.8, 3, 1.4] },
       thrown: { price: 1, most: 5, slow: 0.04, boss: 0.02 },
     },
     // Every blow that lands takes one of what the foe would have left, never more than that.
     'hand-scale': {
-      weight: 3, damage: 17, poise: 9, stamina: 13, arm: 0.3, hand: 0.7, kill: 4.9, backstab: 4.4,
+      sort: 'hammer', weight: 3, damage: 17, poise: 9, stamina: 13, arm: 0.3, hand: 0.7, kill: 4.9, backstab: 4.4,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.3, 1.5, 1.1], heavy: [1.6, 2.4, 1.7], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.6, 1.4] },
       takes: 1,
     },
     // Cold as written; hot for a while after a rest.
     'smoothing-iron': {
-      weight: 9, damage: 22, poise: 12, stamina: 18, arm: 0.7, hand: 0.3, kill: 3.6, backstab: 2.9,
+      sort: 'hammer', weight: 9, damage: 22, poise: 12, stamina: 18, arm: 0.7, hand: 0.3, kill: 3.6, backstab: 2.9,
       blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], heavy: [1.6, 2, 1.5], 'run-hit': [1.25, 1.4, 1.2], 'roll-hit': [1, 1, 0.95], 'fall-hit': [2.8, 3.8, 1.1] },
       hot: { stays: 150, damage: 1.3, poise: 1.5 },
     },
     // The strong blow leaves it standing in the ground.
     'prop-post': {
-      weight: 18, damage: 42, poise: 30, stamina: 33, arm: 0.9, hand: 0.1, kill: 2.3, backstab: 1.7,
+      sort: 'spear', weight: 18, damage: 42, poise: 30, stamina: 33, arm: 0.9, hand: 0.1, kill: 2.3, backstab: 1.7,
       blows: { light1: [1, 1, 1], light2: [1.05, 1.05, 1], heavy: [1.2, 1.5, 1.25], 'run-hit': [1.15, 1.3, 1.1], 'roll-hit': [0.9, 0.8, 0.95], 'fall-hit': [2.2, 2.5, 0.95] },
       stands: { stays: 20, blows: 3 },
     },
     // Third batch, docs/NUMBERS.md 14: fought with by the program, not by people.
     // Hardly hurts and sends far. Whoever is pushed against something that stands is dazed; one who sits on the ground cannot be moved.
     'push-board': {
-      weight: 14, damage: 22, poise: 22, stamina: 25, arm: 0.8, hand: 0.2, kill: 6, backstab: 4,
+      sort: 'hammer', weight: 14, damage: 22, poise: 22, stamina: 25, arm: 0.8, hand: 0.2, kill: 6, backstab: 4,
       blows: { light1: [1, 1, 1], light2: [1.05, 1.05, 1], heavy: [1.3, 2.2, 1.45], 'run-hit': [1.2, 1.5, 1.2], 'roll-hit': [0.9, 0.8, 0.95], 'fall-hit': [3, 3.4, 1] },
       sends: { far: 4.5, wall: 1.6 },
     },
     // The strong blow throws a loop: for a while the foe gets no farther than the rope is long. A boss only goes slower.
     'rope-spool': {
-      weight: 4, damage: 18, poise: 10, stamina: 14, arm: 0.3, hand: 0.7, kill: 4.8, backstab: 4.3,
+      sort: 'hammer', weight: 4, damage: 18, poise: 10, stamina: 14, arm: 0.3, hand: 0.7, kill: 4.8, backstab: 4.3,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.3, 1.5, 1.15], heavy: [0.3, 0.5, 1.4], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.9, 3.4, 1.4] },
       binds: { long: 4, stays: 6, boss: 0.15 },
     },
     // Blow after blow into the same foe goes deeper, up to the fifth; another one, or three seconds, and it begins again.
     'rust-knife': {
-      weight: 4, damage: 14, poise: 8, stamina: 12, arm: 0.4, hand: 0.6, kill: 6, backstab: 5,
+      sort: 'short', weight: 4, damage: 14, poise: 8, stamina: 12, arm: 0.4, hand: 0.6, kill: 6, backstab: 5,
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.15, 1.3, 1.1], heavy: [1.5, 2.2, 1.7], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.6, 1.5] },
       deeper: { each: 0.1, most: 4, within: 3 },
     },

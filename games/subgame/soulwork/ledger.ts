@@ -3,7 +3,7 @@
 
 import * as gear from './gear/gear';
 import { FAINT, INK, L, type Screen } from './kit';
-import { gradeOf, named, type Doings, type Texts } from './menu';
+import { gradeOf, named, sorted, type Doings, type Texts } from './menu';
 import { large, Leaf, Yard, type Bit, type Slip } from './slips';
 import type { Deeds } from './types';
 import type { World } from './world';
@@ -36,7 +36,7 @@ export class Ledger extends Leaf {
     if (kind !== this.kind) { if (kind === 'worn') this.slot = null; this.page = 0; this.kind = kind; this.labels(); this.s.hear('ui-page'); }
     const d = this.w.deeds, fits = (id: string): boolean => { const q = gear.slotOf(id); return !this.slot || q === this.slot || (q === 'ring1' && this.slot === 'ring2'); };
     if (kind === 'worn') this.list = SLOTS.map((k) => ({ id: d.worn[k] ?? '', slot: k }));
-    else { const order = (id: string): number => KINDS.indexOf(kindOf(id) as (typeof KINDS)[number]) * 10 + SLOTS.indexOf(gear.slotOf(id) ?? 'ring2'); this.list = held(d).filter((id) => (kind === 'cat-all' || (kind === 'smith' ? !!gear.tables().weapons[id] : kindOf(id) === kind)) && fits(id)).sort((a, b) => order(a) - order(b)).map((id) => ({ id })); }
+    else { const order = (id: string): number => KINDS.indexOf(kindOf(id) as (typeof KINDS)[number]) * 10 + SLOTS.indexOf(gear.slotOf(id) ?? 'ring2'), rank = (id: string): number => gear.SORTS.indexOf(gear.tables().weapons[id]?.sort ?? 'spear'); this.list = held(d).filter((id) => (kind === 'cat-all' || (kind === 'smith' ? !!gear.tables().weapons[id] : kindOf(id) === kind)) && fits(id)).sort((a, b) => order(a) - order(b) || rank(a) - rank(b)).map((id) => ({ id })); }
     const per = this.cols * this.rows; if (at >= 0) this.page = Math.min(this.page, Math.max(0, Math.ceil(this.list.length / per) - 1)); this.draw(); const n = this.places.findIndex((p) => p.loose), to = Math.min(n + at, this.places.length - 1);
     if (n >= 0) this.mark(to, true); else { this.mark(Math.max(0, KINDS.indexOf(this.kind as 'worn')), true); this.about(null); }
   }
@@ -81,7 +81,7 @@ export class Ledger extends Leaf {
     const i = this.t.items[id], z = touch ? 150 : 166, own = gear.slotOf(id), cut = (d as gear.Cuts).cuts?.[id];
     this.sharp(id, s.has('ui-things') ? p.thing(id, x + w - z + 6, 36, z) : null, z);
     p.fit(x, touch ? 46 : 58, w - z - 4, 84, named(s, this.t, id), touch ? 34 : 32, INK, { head: true });
-    p.fit(x, touch ? 136 : 146, w - z - 4, 58, [own ? s.say(own) : '', d.up[id] ? `+${d.up[id]}` : '', own ? s.say('weighs', gear.weightOf(id, d)) : '', cut ? s.say(cut === 'lead' ? 'isLead' : 'isHollow') : ''].filter(Boolean).join('　'), touch ? 25 : 19, FAINT);
+    p.fit(x, touch ? 136 : 146, w - z - 4, 58, [sorted(s, id) || (own ? s.say(own) : ''), d.up[id] ? `+${d.up[id]}` : '', own ? s.say('weighs', gear.weightOf(id, d)) : '', cut ? s.say(cut === 'lead' ? 'isLead' : 'isHollow') : ''].filter(Boolean).join('　'), touch ? 25 : 19, FAINT);
     if (this.kind === 'smith') { this.price(id, x, w); return; }
     const use = i?.use ? p.fit(x, touch ? 202 : 218, w, touch ? 126 : 108, s.pick(i.use), touch ? 27 : 20) : null, y = use ? Math.max(use.y + use.h / 2 + 14, touch ? 290 : 312) : touch ? 214 : 226;
     p.pic('line', x, y, w, 4, 0.5); if (i) p.fit(x, y + 14, w, (own ? (touch ? 482 : 484) : 600) - y - 16, s.pick(i.text), touch ? 25 : 19, DARK, {});

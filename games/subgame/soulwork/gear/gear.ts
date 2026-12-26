@@ -6,7 +6,11 @@ import type { Build, Common, Load, Move, Shield } from '../fight/types';
 
 export type Slot = 'right' | 'left' | 'head' | 'body' | 'arms' | 'legs' | 'ring1' | 'ring2';
 export interface Tier { id: Load; upTo: number }
+/** The five kinds of weapons, in the order of the ledger: how one stands and strikes with it. */
+export const SORTS = ['short', 'great', 'axe', 'hammer', 'spear'] as const;
+export type SortOfArms = (typeof SORTS)[number];
 export interface Weapon {
+  sort?: SortOfArms;
   weight: number; damage: number; poise: number; stamina: number;
   arm: number; hand: number;
   /** The blow into an opening and the one from behind, as shares of the damage. */

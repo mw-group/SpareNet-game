@@ -12,6 +12,8 @@ type Words = [string, string, string];
 /** content/items.ts and content/places.ts. */
 export interface Texts { items: Record<string, { name: Words; use?: Words; text: Words }>; places: Record<string, { name?: Words; text?: Words }> }
 export const named = (s: Screen, t: Texts, item: string): string => (t.items[item] ? s.pick(t.items[item].name) : item);
+/** What kind of weapon it is, in a word; '' for everything else. */
+export const sorted = (s: Screen, item: string): string => { const q = gear.tables().weapons[item]?.sort; return q ? s.say('sort-' + q) : ''; };
 export const placed = (s: Screen, t: Texts, id: string): string => { const p = t.places[id]; return p?.name ? s.pick(p.name) : ''; };
 const GRADES = ['light', 'even', 'heavy', 'pressed'];
 export const gradeOf = (d: Deeds): number => GRADES.indexOf(gear.tier(d).id);

@@ -1,7 +1,7 @@
 // What lies over the picture while one plays: one small slip with life, breath, the steelyard, broth and weight; the name and life of a boss;
 // what the hand can do, places entered, dying. Quiet, at the edges, nothing that blinks. All that is painted here is one draw, each piece of text one more.
 
-import { flask as flaskOf } from './gear/gear';
+import { flask as flaskOf, tables } from './gear/gear';
 import { FAINT, INK, L, type Screen } from './kit';
 import { large, Slip, Stroke, Yard, type Bit } from './slips';
 import type { Body } from './types';
@@ -16,6 +16,7 @@ class Life {
 /** A slip that comes when it has something to say and goes when it has not. */
 class Note { slip: Slip | null = null; said = ''; private make: (text: string) => Slip; constructor(make: (text: string) => Slip) { this.make = make; } set(text: string): void { if (text === this.said) return; this.said = text; this.slip?.go(); this.slip = text ? this.make(text).come() : null; } }
 
+const gearSort = (id: string): string => tables().weapons[id]?.sort ?? '';
 /** The places whose names are written by hand. */
 const HAND: Record<string, string> = { gate: 'place', field: 'field', pillar: 'pillar' };
 
@@ -48,7 +49,7 @@ export class Hud {
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
   private found(id: string, text: string, file: string): void {
-    const s = this.s, z = s.touch ? 74 : 60, size = s.touch ? 30 : 24, q = new Slip(s, 0, this.low + 6, 200, z + 14, -0.8, L.hud, [0, -30, 2]), b = q.word(0, 0, text, size, INK, { at: 1 }), w = b.w + z + 80; q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h); q.big(id, 22, 5, z); q.gone = () => s.give(file); q.mid(z + 34, 0, w - z - 58, q.h - 4, text, size);
+    const s = this.s, z = s.touch ? 74 : 60, size = s.touch ? 30 : 24, q = new Slip(s, 0, this.low + 6, 200, z + 14, -0.8, L.hud, [0, -30, 2]), b = q.word(0, 0, text, size, INK, { at: 1 }), sort = gearSort(id), of = sort ? s.say('sort-' + sort) : '', c = of ? q.word(0, 0, of, size - 5, FAINT, { at: 1 }) : null, more = c ? c.w + 26 : 0, w = b.w + z + 80 + more; q.drop(b); if (c) q.drop(c); q.w = w; q.pic('slip', 0, 0, w, q.h); q.big(id, 22, 5, z); q.gone = () => s.give(file); q.mid(z + 34, 0, w - z - 58 - more, q.h - 4, text, size); if (c) q.mid(w - more - 30, 0, more, q.h - 3, of, size - 5, FAINT);
     this.told.set(''); this.told.slip = q.come(); this.told.said = text + id; this.saidT = 3.2; s.hear('ui-slip');
   }
   /** Lead scrap or a pillow went out of the bag. */
