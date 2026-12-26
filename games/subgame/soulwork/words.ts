@@ -31,6 +31,9 @@ export const WORDS: Record<string, Line> = {
   key: ['Needs: #', '必要なもの：#', '需要：#'],
   'carried-off': ['Your weight is being carried off', '重みを背負って行かれた', '你的重量被背走了'],
   died: ['Back to nought', '零に戻る', '归零'], won: ['The scale moves', '秤が動く', '大秤动了'], lost: ['# lost for good', '重み # は消えた', '# 斤重量消失了'], regained: ['Weight regained', '重みを取り戻した', '重量捡回来了'], laid: ['# set down', '重み # を下ろした', '放下了 # 斤'], got: ['Taken: #', '# を手に入れた', '得到：#'],
+  // When all the great ones of these three areas are down. The three small lines stand each by itself: a line may be left out.
+  end: ['The road ahead has not been laid yet.', 'この先の道は、まだ敷かれていない。', '前面的路，还没有铺好。'],
+  endTime: ['Time on the road: # h @ min', '旅した時間　#時間@分', '走了 # 小时 @ 分'], endFalls: ['Times fallen: #', '倒れた回数　#', '倒下 # 次'], endWeight: ['Weight you carry now: #', 'いま抱えている重み　#', '现在身上 # 斤'], endOn: ['Press to go on', '押して続ける', '按一下继续'],
   // Learning
   'try-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   'try-toss': ['# to throw lead: they go and look where it falls', '# で鉛くずを投げる。落ちた所へ敵が見に行く', '# 扔碎铅，敌人会走去看'],
