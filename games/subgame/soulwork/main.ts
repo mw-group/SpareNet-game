@@ -26,7 +26,7 @@ export default defineGame({
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
-    use: { kind: 'button', label: 'Use', keys: ['KeyE', 'Enter'] },
+    use: { kind: 'button', label: 'Use', keys: ['KeyE', 'Enter', 'NumpadEnter'] },
     drink: { kind: 'button', label: 'Drink', keys: ['KeyR'] },
     roll: { kind: 'button', label: 'Roll', keys: ['Space'] },
     lay: { kind: 'button', label: 'Lay', keys: ['KeyG'] },
