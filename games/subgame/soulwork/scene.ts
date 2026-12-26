@@ -80,10 +80,12 @@ interface Shown { it: Thing; id: string }
 interface Item extends Shown { near?: Thing; far?: Thing; /** Has still to be turned to the open side. */ turn?: boolean }
 interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; grow: number }
 
+/** The most of each kind in the air at once. */
+const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, drop: 20, flash: 2 };
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
-  private bodies = new Map<number, Puppet | BoxFoe | Figure>(); private spare: (Puppet | BoxFoe | Figure)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
+  private bodies = new Map<number, Puppet | BoxFoe | Figure>(); private spare: (Puppet | BoxFoe | Figure)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   private time = 0; private swish: Swish; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
@@ -103,7 +105,7 @@ export class Scene {
     if (!this.painted('plate', 'basket')) s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
-    s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [{ kind: 'sphere', radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8], color: '#5f5a52' }]); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
@@ -210,19 +212,22 @@ export class Scene {
   }
 
   // ───────── Sparks and dust ─────────
+  /** Every one costs a draw: when a kind is at its most, the oldest of it flies again. */
   private one(model: string, x: number, y: number, z: number, long: number, size: number): Spark {
+    const same = this.sparks.filter((q) => (q as Spark & { model: string }).model === model); if (same.length >= (MOST[model] ?? 8)) { this.sparks.splice(this.sparks.indexOf(same[0]), 1); (this.pool[model] ??= []).push(same[0]); }
     const free = (this.pool[model] ??= []).pop(), s: Spark = free ?? { it: this.stage.add(model), t: 0, long, x, y, z, vx: 0, vy: 0, vz: 0, size, grow: 0 };
     s.t = 0; s.long = long; s.x = x; s.y = y; s.z = z; s.size = size; s.vx = s.vy = s.vz = s.grow = 0; s.it.visible = true; (s as Spark & { model: string }).model = model; this.sparks.push(s); return s;
   }
   /** To all sides, or `to` one side in degrees, within a fan of `fan`. */
   burst(model: 'spark' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1, to = 0, fan = 360): void {
-    for (let i = 0; i < count && this.sparks.length < 70; i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = (to + (Math.random() - 0.5) * fan) / DEG, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
+    for (let i = 0; i < Math.min(count, MOST[model]); i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = (to + (Math.random() - 0.5) * fan) / DEG, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
   }
   /** What the big one throws up: dark water and small weights, far out while it bites, and once in a heap before its feet. */
   private spout(b: Body, dt: number): void {
     const c = b.stance === 'act' ? this.cut(b) : null, spew = !!c && b.move === 'spew' && b.t > c.hit - 0.1 && b.t < c.miss, all = b.move === 'retch' && b.stance === 'act' && b.t > 1.9 && b.t < 2.9; if (dt <= 0 || (!spew && !all)) return;
-    for (let i = 0; i < 2 && this.sparks.length < 60; i++) {
-      const a = (b.face + (Math.random() - 0.5) * (spew ? 44 : 60)) / DEG, v = spew ? 6 + Math.random() * 9 : 1.2 + Math.random() * 2.4, m = i ? 'drop' : Math.random() < 0.3 ? 'chip' : 'drop', out = b.r * 0.75;
+    this.spill = Math.min(3, this.spill + dt * 34);
+    for (; this.spill >= 1; this.spill--) {
+      const a = (b.face + (Math.random() - 0.5) * (spew ? 44 : 60)) / DEG, v = spew ? 6 + Math.random() * 9 : 1.2 + Math.random() * 2.4, m = Math.random() < 0.15 ? 'chip' : 'drop', out = b.r * 0.75;
       const s = this.one(m, b.x + Math.sin(b.face / DEG) * out, b.y + b.tall * (spew ? 0.62 : 0.4), b.z + Math.cos(b.face / DEG) * out, 0.62, 0.7 + Math.random()); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = spew ? -1.5 + Math.random() * 1.5 : 0.5;
     }
   }
