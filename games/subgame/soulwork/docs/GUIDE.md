@@ -221,3 +221,45 @@
 - 不能靠它进还没开的地方，不能跳过大怪。
 
 **分工**：04 名字、说明、她给瓶子和收道具时的话（和 09 一起，三种语言）。05 数值、每片放几个。06 位置。01 规则和存档。10 接她、灯、加载。09 菜单和交东西的画面。08 收下、装满、过去的声音。07 等脸改好以后，用 Codex 做瓶子和两样道具，她递东西先用现有的动作。
+
+## 九，瓶子的名字、两样道具、她说的话（04，12-26；对白由 09 放进 `content/guide.ts` 和 `content/people.ts`）
+
+**瓶子**（编号照旧 `flask`）：露瓶 ／ Dew Flask ／ 露の瓶。里面是灯底下过一夜积下来的，清的，有些温。只写一句：“瓶子很轻。里面的不轻。”灯里烧的是什么，这里也不说，让人自己想。**不要画成火，不要发光**：和别的游戏里灯火装瓶的那一样太像。样子：细脖子的小玻璃瓶，水是清的，瓶颈上留得出打十个结的地方。
+
+**两样道具，都从她手上经过，看得见：**
+
+| 编号 | 名字 | 做什么 | 看得见的 |
+|---|---|---|---|
+| `cord` | 一截绳子 ／ Length of Cord ／ 紐ひと切れ | 次数加一 | 瓶颈上多一个结。几级就几个结 |
+| `salt` | 一块盐 ／ Lump of Salt ／ 塩のかけら | 每一口更管用 | 瓶底多一层白 |
+
+盐是眼泪干了以后剩下的，这句话谁也不说，只写“干了以后剩下的。没有一杆秤称过它”。放的地方照这个想：绳子在捆过东西、拴过人的地方；盐在枕边、窗台、桌角，有人坐了很久的地方（06）。
+
+**她给瓶子**（点亮第一盏灯，排在讲石头的那两句前面，每个新存档一次）
+- Here. Stand it under the lamp, and it fills by itself. ／ はい、これ。灯の下に置けば、ひとりでに満ちるの。 ／ 给你。放在灯底下，自己会满。
+- Drink when it hurts. Until then, keep it. ／ 痛くなったら、飲んで。それまでは、とっておいて。 ／ 疼了再喝。不疼，先留着。
+
+**第一次收下道具**（不管哪一样，只说一次，说完接下面那一样的头一句）
+- I am not always here. And still you carried it. ／ いつもいるとは限らないのに。持っていてくれたの。 ／ 我不一定在的。你还一直带着。
+
+**绳子**：头一次说第一句，以后后面三句轮着来
+- Hold the flask. One knot, one mouthful more. ／ 瓶を持っていて。結び目ひとつで、ひと口ふえる。 ／ 瓶子拿着。打一个结，多一口。
+- Lend me a finger. Press here. ／ 指、貸して。ここを押さえて。 ／ 手指借我。按住这里。
+- I tie them tight. ／ きつく結んでおくね。 ／ 我打得很紧。
+- Somebody tied this before. It knows the way. ／ 前にも結んだことのある紐。くせがついている。 ／ 这绳子从前打过结，自己会往那边弯。
+- 十级以后：There is no room for another knot. ／ もう、結ぶところがない。 ／ 没有地方再打结了。
+
+**盐**：同上
+- A little salt. It will stay with you longer. ／ 塩を少し。そのほうが、体に残るの。 ／ 放一点盐。喝下去，留得住。
+- Do not lick it. ／ なめないで。 ／ 别舔。
+- It melts slowly. Wait. ／ ゆっくり溶けるの。待って。 ／ 化得慢，等一等。
+- This one is old. Hardly any taste left. ／ これは古い塩。もう、あまり味がしない。 ／ 这块很旧了，不怎么咸。
+- 十级以后：Any more, and it would be bitter. ／ これ以上は、苦くなる。 ／ 再放就苦了。
+
+**摆碗的还他东西**（接在原来的话后面，各加一句；鱼尾上的彩绳本来就要解下来）
+- 鱼，还 `cord`：Keep the ribbon. It will still hold a knot. ／ 紐は、持っておいき。まだ丈夫だよ。 ／ 绳子你拿去，还结实。
+- 果酱，还 `cord`：Take the cord that was round it. A shelf has no use for one. ／ 巻いてあった紐は、持っておいき。棚に置くなら、いらないから。 ／ 罐子上的绳子你拿去。放着不动，用不着捆。
+- 崖葱，还 `salt`：Here, some salt. The broth has enough. ／ 塩をあげよう。汁のほうは、足りてるから。 ／ 盐给你一块。汤里够咸了。
+- 番茄，还 `salt`：Salt goes with a tomato. Nobody is eating this one, so you have it. ／ トマトには塩なんだけどね。これは食べないから、あんたにあげる。 ／ 番茄该配盐。这个不吃，盐你拿去。
+
+**灯的菜单里那一项**：Go to another lamp ／ 別の灯へ ／ 去别的灯。灯的名字用 `rest-…`，按 `area-…` 分开，都已经有了。

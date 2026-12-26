@@ -84,7 +84,7 @@ const items: Record<string, Item> = {
     ] },
   'coat-body': {
     name: ["Traveller's Coat", '旅の外套', '旅人的外套'],
-    use: ['Light. A small blow will not make you spill your drink.', '軽い。飲んでいる最中に軽く打たれても、こぼさない。', '比较轻。喝汤时挨一下小的，不会洒。'],
+    use: ['Light. A small blow will not make you spill your drink.', '軽い。飲んでいる最中に軽く打たれても、こぼさない。', '比较轻。喝的时候挨一下小的，不会洒。'],
     text: [
       'All the pockets have been turned out, all but the innermost.\nThat one was sewn shut afterwards, badly. There is a button inside.',
       'ポケットはどれも裏返されている。いちばん内側のひとつを除いて。\nそこだけ、あとから縫い閉じてある。下手な針目だ。中に、釦がひとつ。',
@@ -199,7 +199,7 @@ const items: Record<string, Item> = {
     ] },
   'lead-tongue': {
     name: ['Lead Tongue', '鉛の舌', '铅舌头'],
-    use: ['When the broth is gone you can still drink: you swallow some of the weight you carry, and it is spent.', '汁が尽きても飲む動作ができる。抱えた重みをひと塊のみこんで、傷を癒やす。のんだぶんは戻らない。', '汤喝完了还能再“喝”：吞下一份身上带的重量来疗伤。吞掉的就没有了。'],
+    use: ['When the flask is empty you can still drink: you swallow some of the weight you carry, and it is spent.', '瓶が空でも、飲むことができる。抱えた重みをひと塊のみこんで、傷を癒やす。のんだぶんは戻らない。', '瓶子空了还能再“喝”：吞下一份身上带的重量来疗伤。吞掉的就没有了。'],
     text: [
       'A piece of lead shaped like a tongue, to be held in the mouth.\nBearers get one on their first day, so as not to say whose it is they carry.',
       '舌の形をした鉛。口に含んで使う。\n鉛負いは初日に渡される。誰のぶんを背負っているか、言わないように。',
@@ -208,12 +208,28 @@ const items: Record<string, Item> = {
 
   // ───────── Used up, or put into something ─────────
   flask: {
-    name: ['Broth Flask', '汁の水筒', '汤壶'],
+    name: ['Dew Flask', '露の瓶', '露瓶'],
     use: ['Drink to heal. Filled again at every scale lamp.', '飲むと傷が癒える。秤灯で休むと、また満たされる。', '喝了疗伤。在秤灯旁休息，会重新装满。'],
     text: [
-      'Hot broth. It was filled to the top before anyone asked where you came from.',
-      '熱い汁。どこから来たのかと訊くより先に、なみなみと注いでくれた。',
-      '热汤。还没有人问你从哪里来，就先给你盛满了。',
+      'What gathers under a lamp by morning. Clear, and a little warm.\nThe flask is light. What is in it is not.',
+      '朝までに、灯の下にたまるもの。透きとおって、少し温かい。\n瓶は軽い。中身は、軽くない。',
+      '灯底下过一夜，会积下一点。清的，有些温。\n瓶子很轻。里面的不轻。',
+    ] },
+  cord: {
+    name: ['Length of Cord', '紐ひと切れ', '一截绳子'],
+    use: ['For the Lamplighter, when she is there. She ties a knot in it round your flask: one more draught.', '灯ともしがいるときに渡す。瓶に結んでくれて、飲める回数がひとつ増える。', '掌灯的在的时候，交给她。她在瓶子上打一个结，就能多喝一口。'],
+    text: [
+      'Long enough for one knot.\nIt still keeps the bend of whatever it was tied round.',
+      '結び目ひとつぶんの長さ。\n前に縛っていたものの形に、まだ曲がっている。',
+      '只够打一个结。\n从前捆过什么，弯还留在上面。',
+    ] },
+  salt: {
+    name: ['Lump of Salt', '塩のかけら', '一块盐'],
+    use: ['For the Lamplighter, when she is there. She puts it in your flask: every draught heals more.', '灯ともしがいるときに渡す。瓶に入れてくれて、ひと口ごとに、よく癒えるようになる。', '掌灯的在的时候，交给她。她放进瓶子里，每一口都更管用。'],
+    text: [
+      'What is left when it has dried.\nThe scale has never counted it.',
+      '乾いたあとに、残ったもの。\n秤にかけられたことは、一度もない。',
+      '干了以后剩下的。\n没有一杆秤称过它。',
     ] },
   crumb: {
     name: ['Lead Scrap', '鉛くず', '碎铅'],
