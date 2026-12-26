@@ -1,11 +1,16 @@
-Three pictures of the surfaces of one place: a poor, clean street that hangs on ropes on the outside of an enormous tower, lived in, in the mist of early morning. refs/street.jpg is the picture of this place: open it too, take its
-tones and its breadth of stroke. WET and SOFT: wet washes that run into each other, edges softly bled. Each picture is seen exactly from the front (paving and roof exactly from above) and fills the whole square evenly to the
-border: no perspective, no light from one side, no vignette, no frame. Each is repeated in every direction: what leaves the picture on the right comes in again on the left, the same above and below, in the same tone.
-No striking single stain, nothing that one would find again ten times side by side. Cool grey white paper, warm black ink, never blue. No writing, no letters, no crosses, no figures.
-plaster.png - square, 8 x 8 metres of the plaster of house fronts, and NOTHING on it: no beam, no window, no door (they are hung on it as things of their own). Ninety percent one calm pale damp wash, a few very broad soft clouds of
-slightly darker wet ink, two or three metres wide, that only differ a little; at three or four places a run of damp, one to two metres long, bled at its edges. On average 62 percent paper: clearly lighter than the dark beams that
-will stand on it, clearly darker than a lit window. Not bark, not fur, not cloth, not marble, no fine vertical fibres, no cracks.
-slabs.png - square, 4 x 4 metres of the street from above: large flat worn stones as in refs/street.jpg, uneven oblongs, about twelve in the picture, none smaller than half a metre, joints soft and dark, a little paler in the middle of
-each stone where feet go. Quiet: the stones differ only a little, none is one that one would know again. On average 55 percent paper.
-roof.png - square, 4 x 4 metres of a roof from above: plain flat grey stone slabs, thin, broader than high, in six straight overlapping rows, the lower edge of every row uneven and with a soft dark line under it. NOT curved tiles, no
-ribs, no ridge: nothing that looks like a roof in Japan or China. Darker than the street: on average 40 percent paper.
+Three pictures of the surfaces of one place: a poor, clean street that hangs on ropes on the outside of an enormous tower, lived in, in the mist of early morning. refs/street.jpg is the picture of this place: take its tones from it.
+refs/stone.jpg and refs/masonry.jpg are a floor and a wall of the same world, ACCEPTED by the owner's director: open them first and lay every picture beside them: same ink, same depth between light and dark, same breadth of brush,
+the same kind of chipped, dry-brushed edge. An earlier wall failed because it was flat and empty: the MATERIAL must be felt at once from three metres and from fifteen.
+Each picture: SQUARE, as large as the tool gives, seen exactly from the front (slabs and slates exactly from above), filling the picture evenly to the border: no perspective, no vignette, no frame, no light from one side lying over
+the whole. Each is repeated in every direction: what leaves the picture on the right comes in again on the left, the same above and below, in the same tone, no seam, no line. No single striking stain, crack or stone that would betray
+the repetition. Cool grey white paper, warm black ink, never blue. No writing, no letters, no crosses, no faces, no figures, no plants. A program makes a height out of the lightness afterwards: joints and hollows are DARK, faces middle
+to light, chipped edges a little lighter.
+plaster.png - FOUR METRES of the lime plaster of old house fronts, and nothing on it: no beam, no window, no door (they are hung on it as things of their own). Laid on by hand in broad uneven sweeps of the trowel that one can feel, each
+sweep half a metre to a metre long, with a soft low ridge where two meet; many old coats, the upper one flaked off in six or seven unequal places, hand-sized to half a metre, with a chipped lighter rim and the rougher, darker coat a
+finger deeper inside; at one or two of them a corner of rough stone or a few split laths show; hair-fine cracks from there; broad damp washes with softly bled edges. Four or five greys. On average 60 percent paper: clearly lighter
+than the dark beams that stand on it, clearly darker than a lit window. The big order is read first, the grain second. Not bark, not fur, not cloth, not marble, no fine upright fibres.
+slabs.png - FOUR METRES of the street from above: large flat worn stones as in refs/street.jpg, uneven oblongs of very unequal size, ten to fourteen in the picture, none smaller than half a metre; joints two to five cm, dark; every stone
+has its own tone, chipped corners, two or three broad washes, shallow hollows worn by feet. On average 56 percent paper.
+slates.png - FOUR METRES of a roof from above: plain flat grey stone slabs, thin, broader than high, of unequal width, in six overlapping rows, the lower edge of every row uneven, chipped, with a dark line under it; some slabs slipped by a
+hand or broken at a corner. NOT curved tiles, no ribs, no ridge: nothing that looks like a roof in Japan or China. Darker than the street: on average 42 percent paper.
+sheet.jpg - each of the three laid 2 x 2, side by side, with refs/stone.jpg 2 x 2 at the end.
