@@ -51,6 +51,8 @@ export interface Choice {
   seen?: number;
   /** Only with nothing between it and him: what is thrown does not go through walls. */
   open?: boolean;
+  /** Not while he still reels from the blow before. */
+  waits?: boolean;
 }
 
 export interface Phase {

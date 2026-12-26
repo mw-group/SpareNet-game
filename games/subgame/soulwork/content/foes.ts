@@ -130,7 +130,7 @@ const swallower: Sort = {
 
 /** 关着门的. A wardrobe among wardrobes; only its door stands a hand open. Its answer: it must open to strike, and that is the moment to strike in. */
 const shutin: Sort = {
-  id: 'shutin', hp: 95, radius: 0.6, poise: 70, tall: 2.1, firm: 2, mass: 0.3, wary: true, taken: 0.7, weight: 5, sight: 3.4, view: 180, hears: 1.6, turn: 130,
+  id: 'shutin', hp: 80, radius: 0.6, poise: 70, tall: 2.1, firm: 2, mass: 0.3, wary: true, taken: 0.7, weight: 5, sight: 3.4, view: 180, hears: 1.6, turn: 130,
   plate: { back: 0, front: 130, taken: 0.08 },
   phases: [phase(1, 1.2, [0.3, 1.1], [0.8, 1.6])],
   moves: table([
@@ -147,7 +147,7 @@ const shutin: Sort = {
   fells: { do: 'fall', cool: 12 },
   choices: [
     { do: 'gulp', gap: [0, 2.2], weight: 3, cool: 3, thirst: 2 },
-    { do: 'slam', gap: [0, 1.5], side: [0, 60], weight: 2.4, cool: 1.8 },
+    { do: 'slam', gap: [0, 1.5], side: [0, 60], weight: 2.4, cool: 1.8, waits: true },
     { do: 'tip', gap: [0.8, 3], weight: 2, cool: 4 },
     { do: 'whirl', gap: [0, 1.4], side: [75, 180], weight: 5, cool: 2.6 },
   ],
