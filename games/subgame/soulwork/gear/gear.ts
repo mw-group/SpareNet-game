@@ -15,6 +15,24 @@ export interface Weapon {
   both?: boolean;
   fed?: { per: number; more: number; most: number };
   through?: { tier: Load; blow: string; damage: number };
+  early?: number;
+  /** How far its blows reach by the grade of load, against 1. */
+  far?: Record<Load, number>;
+}
+/** From the third step on a weapon can be filled with lead or hollowed out: that changes how it is used, not how strong it is. */
+export type Cut = 'lead' | 'hollow';
+/** `up` with the way each weapon was cut. Old saves have none. */
+export type Cuts = Deeds & { cuts?: Record<string, Cut> };
+/** What the gear does besides the numbers of the fight. */
+export interface Worn extends Build {
+  /** Share of the harm that is left of a fall, and of what is thrown or drops from above. */
+  falls: number; pads: number;
+  /** How much deeper the first blow goes right after turning one aside. */
+  sting: number;
+  /** Share of the time it takes him to lay weight down or take it up. */
+  hands: number;
+  /** A weapon that keeps its own time: struck too early, a blow does only this share. */
+  early?: number;
 }
 export interface Cloth { slot: Slot; weight: number; less: number; trait?: string }
 export interface GearTables {
@@ -24,7 +42,7 @@ export interface GearTables {
   tiers: Tier[];
   stats: Record<string, { of: 'hp' | 'stamina' | 'bear' | 'arm' | 'hand'; each: [number, number]; bend: number }>;
   level: { first: number; more: number };
-  improve: { max: number; damage: number; stuff: number[]; weight: number[]; undo: number; item: string };
+  improve: { max: number; damage: number; stuff: number[]; weight: number[]; undo: number; item: string; cutAt: number; cuts: Record<Cut, { weight: number; poise: number; pace: number }> };
   weapons: Record<string, Weapon>;
   bothHands: { poise: number };
   shields: Record<string, { weight: number }>;
@@ -58,11 +76,25 @@ export function gain(stat: string, n: number): number {
 const sum = (d: Deeds, of: string): number => Object.keys(T.stats).reduce((all, k) => all + (T.stats[k].of === of ? gain(k, d.stats[k] ?? 0) : 0), 0);
 const gift = (d: Deeds, of: 'drinks' | 'heal'): number => (d.done ?? []).reduce((n, mark) => n + (T.gifts[mark]?.[of] ?? 0), 0);
 
-export function weightOf(item: string): number {
-  return (T.weapons[item] ?? T.shields[item] ?? T.clothes[item] ?? T.charms[item])?.weight ?? 0;
+const cutOf = (d: Cuts | undefined, item: string): { weight: number; poise: number; pace: number } | null => { const c = d?.cuts?.[item]; return c ? T.improve.cuts[c] : null; };
+/** With the deeds it is the weight of his own piece, lead-filled or hollow. */
+export function weightOf(item: string, d?: Deeds): number {
+  return Math.ceil(((T.weapons[item] ?? T.shields[item] ?? T.clothes[item] ?? T.charms[item])?.weight ?? 0) * (cutOf(d, item)?.weight ?? 1));
+}
+export const wears = (d: Deeds, item: string): boolean => Object.values(d.worn).includes(item);
+/** The same blow with every moment of it sooner or later. */
+function paced(m: Move, pace: number): Move {
+  if (pace === 1) return m;
+  const t = (v: number): number => v / pace, o = { ...m, hit: t(m.hit), miss: t(m.miss), free: t(m.free), lock: t(m.lock), turn: m.turn * pace };
+  for (const k of ['next', 'roll', 'block', 'from', 'to', 'cover', 'soft'] as const) if (m[k] !== undefined) o[k] = t(m[k]);
+  if (m.steps) o.steps = m.steps.map(([a, b, far]) => [t(a), t(b), far] as const);
+  if (m.more) o.more = m.more.map((e) => ({ ...e, hit: t(e.hit), miss: t(e.miss) }));
+  if (m.armour) o.armour = [t(m.armour[0]), t(m.armour[1]), m.armour[2]];
+  if (m.charge) o.charge = { ...m.charge, at: t(m.charge.at) };
+  return o;
 }
 /** Only what is worn presses; what lies in the bag does not, or trying things out would be a punishment. */
-export const wornWeight = (d: Deeds): number => Object.values(d.worn).reduce((all, id) => all + weightOf(id), 0);
+export const wornWeight = (d: Deeds): number => Object.values(d.worn).reduce((all, id) => all + weightOf(id, d), 0);
 export const bears = (d: Deeds): number => T.hero.bear + sum(d, 'bear');
 export const burden = (d: Deeds): number => (wornWeight(d) + d.weight) / bears(d);
 export const tierAt = (share: number): Tier => T.tiers.find((t) => share <= t.upTo) ?? T.tiers[T.tiers.length - 1];
@@ -72,7 +104,7 @@ export const tier = (d: Deeds): Tier => tierAt(burden(d));
  * The hero for the fight. The numbers in `moves` are final: level, improvement, burden and carried weight are all in them,
  * and the burden is also in `back`. The fight takes only roll, running and firmness from the grade.
  */
-export function build(d: Deeds): Build {
+export function build(d: Deeds): Worn {
   const h = T.hero, worn = d.worn, load = tier(d).id, grade = B.common.grades[load];
   const id = worn.right ?? '', w = T.weapons[id] as Weapon | undefined;
   const traits = new Set<string>();
@@ -84,13 +116,16 @@ export function build(d: Deeds): Build {
   }
   const moves: Record<string, Move> = {};
   if (w) {
+    const cut = cutOf(d, id);
     const power = w.damage * (1 + w.arm * sum(d, 'arm') + w.hand * sum(d, 'hand')) * (1 + T.improve.damage * (d.up[id] ?? 0));
     const fed = w.fed ? 1 + Math.min(w.fed.most, Math.floor(d.weight / w.fed.per) * w.fed.more) : 1;
-    const push = w.poise * grade.push * fed * (!w.both && !worn.left ? T.bothHands.poise : 1);
+    const push = w.poise * (cut?.poise ?? 1) * grade.push * fed * (!w.both && !worn.left ? T.bothHands.poise : 1);
     // Openings are the business of the hand, whatever the weapon.
     const deft = power * (1 + 0.5 * sum(d, 'hand'));
-    for (const [name, m] of Object.entries(B.arms[id] ?? {})) {
+    for (const [name, plain] of Object.entries(B.arms[id] ?? {})) {
       const s = w.blows[name];
+      // An execution is a moment of two: it keeps its time.
+      const thrown = w.far && name !== 'fall-hit' ? { ...plain, reach: plain.reach * w.far[load] } : plain, m = name === 'kill' || name === 'backstab' ? plain : paced(thrown, cut?.pace ?? 1);
       if (name === 'kill' || name === 'backstab') moves[name] = { ...m, damage: Math.round(deft * w[name]) };
       else if (s) {
         const through = w.through?.blow === name && w.through.tier === load ? w.through.damage : 1;
@@ -108,6 +143,8 @@ export function build(d: Deeds): Build {
     sip: traits.has('sure-drink'), slick: traits.has('no-hook'),
     ghost: load === 'light' && traits.has('empty-pan') && d.weight === 0 ? T.traits['empty-pan'] : 0,
     firm: traits.has('rooted') ? T.traits.rooted : 0,
+    falls: traits.has('soft-fall') ? T.traits['soft-fall'] : 1, pads: traits.has('padded') ? T.traits.padded : 1,
+    sting: traits.has('thimble') ? T.traits.thimble : 1, hands: traits.has('quick-hands') ? T.traits['quick-hands'] : 1, ...(w?.early ? { early: w.early } : {}),
   };
 }
 
@@ -130,18 +167,23 @@ export function improvePrice(d: Deeds, item: string): { stuff: number; weight: n
   const n = d.up[item] ?? 0;
   return T.weapons[item] && n < T.improve.max ? { stuff: T.improve.stuff[n], weight: T.improve.weight[n] } : null;
 }
-export function improve(d: Deeds, item: string): Deeds | null {
+/** Whether this step is one at which the weapon may be cut one way or the other: once, from the third on. */
+export const mayCut = (d: Cuts, item: string): boolean => !!T.weapons[item] && !d.cuts?.[item] && (d.up[item] ?? 0) + 1 >= T.improve.cutAt && improvePrice(d, item) !== null;
+export function improve(d: Cuts, item: string, cut?: Cut): Cuts | null {
+  if (cut && !mayCut(d, item)) return null;
   const p = improvePrice(d, item), have = d.bag[T.improve.item] ?? 0;
   if (!p || have < p.stuff || d.weight < p.weight) return null;
-  return { ...d, weight: d.weight - p.weight, up: { ...d.up, [item]: (d.up[item] ?? 0) + 1 }, bag: { ...d.bag, [T.improve.item]: have - p.stuff } };
+  return { ...d, ...(cut ? { cuts: { ...d.cuts, [item]: cut } } : {}), weight: d.weight - p.weight, up: { ...d.up, [item]: (d.up[item] ?? 0) + 1 }, bag: { ...d.bag, [T.improve.item]: have - p.stuff } };
 }
 /** Take it all apart again: every rivet comes back. */
-export function undo(d: Deeds, item: string): Deeds | null {
+export function undo(d: Cuts, item: string): Cuts | null {
   const n = d.up[item] ?? 0;
   if (n === 0 || d.weight < T.improve.undo) return null;
   const back = T.improve.stuff.slice(0, n).reduce((a, b) => a + b, 0), up = { ...d.up };
   delete up[item];
-  return { ...d, weight: d.weight - T.improve.undo, up, bag: { ...d.bag, [T.improve.item]: (d.bag[T.improve.item] ?? 0) + back } };
+  const cuts = { ...d.cuts };
+  delete cuts[item];
+  return { ...d, ...(d.cuts ? { cuts } : {}), weight: d.weight - T.improve.undo, up, bag: { ...d.bag, [T.improve.item]: (d.bag[T.improve.item] ?? 0) + back } };
 }
 
 export function buy(d: Deeds, item: string): Deeds | null {

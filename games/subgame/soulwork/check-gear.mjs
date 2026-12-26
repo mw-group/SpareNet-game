@@ -40,6 +40,13 @@ d = dress(deeds({ weight: 200, bag: { 'rags-body': 1, sword: 1, rivet: 4 } }), '
 const up = G.improve(G.improve(d, 'sword'), 'sword');
 want(up.bag.rivet === 1 && G.undo(up, 'sword').bag.rivet === 4, 'taking a weapon apart gives every rivet back');
 want(G.improve({ ...d, weight: 0 }, 'sword') === null, 'no strengthening without weight');
+// Lead-filled or hollow, from the third step on.
+const rich = dress(deeds({ weight: 500, bag: { 'rags-body': 1, sword: 1, rivet: 20 }, up: { sword: 2 } }), 'sword'), lead = G.improve(rich, 'sword', 'lead'), hollow = G.improve(rich, 'sword', 'hollow'), plain = G.improve(rich, 'sword');
+const [bl, bh, bp] = [lead, hollow, plain].map((x) => G.build({ ...x, weight: 0 }).moves.light1);
+want(G.improve({ ...rich, up: {} }, 'sword', 'lead') === null && G.improve(lead, 'sword', 'hollow') === null, 'a weapon is cut once, and not before the third step');
+want(G.wornWeight(lead) === 10 && G.wornWeight(hollow) === 4 && G.wornWeight(plain) === 7, 'lead makes it heavier, hollowing lighter');
+want(bl.push > bp.push && bh.push < bp.push && bl.hit > bp.hit && bh.next < bp.next && bl.damage === bp.damage && bh.damage === bp.damage, 'it changes push and time, never damage');
+want(!G.undo(lead, 'sword').cuts.sword && G.undo(lead, 'sword').bag.rivet === 23, 'taken apart it is what it was');
 // The one heap.
 const once = G.leave(deeds({ weight: 30 }), 30, [0, 0, 0]).deeds;
 const twice = G.leave({ ...once, weight: 10 }, 10, [5, 0, 0]);
@@ -47,6 +54,8 @@ want(twice.lost === 30 && twice.deeds.drop.weight === 10, 'a second heap takes t
 const tagged = G.leave({ ...dress(once, 'luggage-tag'), weight: 10 }, 10, [5, 0, 0]);
 want(tagged.lost === 0 && tagged.deeds.drop.weight === 40 && !tagged.deeds.worn.ring1, 'the luggage tag joins both heaps once, then it is gone');
 want(G.build(deeds()).drinks === 4 && G.build(deeds({ done: ['bowls-fish', 'bowls-leek'] })).drinks === 5 && G.build(deeds({ done: ['bowls-leek'] })).heal === 50, 'the fish is one more sip, the leek makes every sip better');
+want(G.build(deeds({ done: ['bowls-fish', 'bowls-leek', 'bowls-tomato', 'bowls-jam'] })).drinks === 6 && G.build(deeds({ done: ['bowls-tomato'] })).heal === 50, 'jam and tomato of the second area do the same once more');
+for (const [id, c] of Object.entries(T.clothes)) if (c.trait && T.traits[c.trait] === undefined && !['sure-drink', 'no-hook'].includes(c.trait)) want(false, `${id}: no number for ${c.trait}`);
 want(G.leave(deeds(), 0, [0, 0, 0]).lost === 0, 'dying with nothing leaves the old heap alone');
 console.log(bad ? `BAD  ${bad}` : 'ok   all');
 process.exit(bad ? 1 : 0);

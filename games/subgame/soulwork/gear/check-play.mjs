@@ -31,9 +31,9 @@ export const WHO = {
   usual: { read: 0.75, late: 0.07, greed: 0.15, knows: 0.7 }, skilled: { read: 0.9, late: 0.04, greed: 0.04, knows: 1 },
 };
 
-export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', stats = {}, up = 0 } = {}) {
+export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', stats = {}, up = 0, cut = '' } = {}) {
   const g = G.freshGear();
-  let d = { weight, drop: null, ...g, stats: { ...g.stats, ...stats }, up: up ? { [weapon]: up } : {} };
+  let d = { weight, drop: null, ...g, stats: { ...g.stats, ...stats }, up: up ? { [weapon]: up } : {}, ...(cut ? { cuts: { [weapon]: cut } } : {}) };
   d = G.wear(d, 'right', weapon);
   if (shield && !gear.weapons[weapon].both) d = G.wear(d, 'left', shield);
   for (const [id, c] of Object.entries(gear.clothes)) if (id.startsWith(clothes + '-')) d = G.wear(d, c.slot, id);
@@ -137,7 +137,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
 }
 
 if (process.argv[1].endsWith('check-play.mjs')) {
-  const stats = JSON.parse(process.env.STATS ?? '{}'), more = { stats, up: +(process.env.UP ?? 0), clothes: process.env.WEAR ?? 'rags', shield: process.env.SHIELD ?? 'lid' }, picks = process.env.PICKS !== '0', runs = +(process.argv[2] ?? 40), foes = process.argv[3], arm = process.argv[4], carried = process.argv[5];
+  const stats = JSON.parse(process.env.STATS ?? '{}'), more = { stats, up: +(process.env.UP ?? 0), cut: process.env.CUT ?? '', clothes: process.env.WEAR ?? 'rags', shield: process.env.SHIELD ?? 'lid' }, picks = process.env.PICKS !== '0', runs = +(process.argv[2] ?? 40), foes = process.argv[3], arm = process.argv[4], carried = process.argv[5];
   const sets = foes ? [foes.split('+')] : [['tethered'], ['leadback'], ['hookarm'], ['tethered', 'tethered'], ['leadback', 'hookarm'], ['swallower']];
   const arms = arm ? [arm] : Object.keys(blows.arms), loads = carried !== undefined ? [+carried] : [0, 25, 50];
   for (const set of sets) for (const a of arms) for (const weight of loads) for (const style of (process.env.STYLE ?? 'roll,guard').split(',')) {
