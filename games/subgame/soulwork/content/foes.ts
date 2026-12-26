@@ -344,5 +344,28 @@ const straightener: Sort = {
   links: [{ after: 'stand', at: 3.05, when: 'any', do: 'level2', chance: 1 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener };
+// ───────── The fifth area: the cold foundry ─────────
+
+/** 对锤的. Two who strike the same piece of lead, never both at once and never out of time. Now he is the lead between them. Its answer: roll away from the
+ *  other one, never towards it; or turn one hammer aside, and the other one comes down on its back. */
+const hammer = (id: string, hit: number, free: number, more: Partial<Move> = {}): Move =>
+  move(id, hit, hit + 0.12, free, 2.3, 28, 24, { parry: true, wild: true, step: 0.8, from: hit - 0.26, to: hit, turn: 210, lock: hit - 0.24, soft: hit + 0.15, taken: 1.15, ...more });
+const striker: Sort = {
+  id: 'striker', hp: 80, radius: 0.45, poise: 60, tall: 1.8, firm: 1, mass: 0.6, taken: 0.6, weight: 4, sight: 11, view: 80, hears: 3.5, turn: 260, wary: true,
+  pair: { first: 'first', second: 'second', ring: 'ring', amiss: 'amiss', alone: 'alone', keep: [1.1, 1.9], apart: 92 },
+  // The two phases are the first and the second of them.
+  phases: [phase(1, 2.3, [1.1, 1.9], [0.7, 1.4]), phase(-1, 2.3, [1.1, 1.9], [0.7, 1.4])],
+  moves: table([
+    // 0.80, 1.45, 2.10, 2.75 s: one, the other, one, the other.
+    hammer('first', 0.8, 2.6), hammer('second', 1.45, 3.1), hammer('again', 0.9, 2.55),
+    move('ring', 1.3, 1.42, 3.1, 2.7, 180, 21, { shape: 'burst', turn: 0, lock: 0, soft: 1.45, taken: 1.25 }),
+    move('amiss', 0.2, 0.2, 2.1, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.35 }),
+    hammer('alone', 0.8, 1.3, { step: 0 }),
+  ]),
+  // Only for the last one, once it is touched.
+  choices: [{ do: 'first', gap: [0, 2.4], weight: 1, cool: 0.6, phase: 0 }, { do: 'first', gap: [0, 2.4], weight: 1, cool: 0.6, phase: 1 }],
+  links: [{ after: 'first', at: 1.2, when: 'any', do: 'again', chance: 1 }, { after: 'second', at: 1.85, when: 'any', do: 'again', chance: 1 }],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker };
 export default foes;

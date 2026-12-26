@@ -473,7 +473,42 @@ const straightener: Figure = {
   },
 };
 
-export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener };
+// ───────── The cold foundry ─────────
+
+const hs = (t: number, p: Record<string, Put> = {}): Key => k(t, { body: r(12), head: r(16), armR: r(-52), armL: r(-46, 0, -14), ...p });
+const lifted: Record<string, Put> = { body: r(-14, 14), head: r(16, -14), armR: r(-188, 0, 6), armL: r(-176, 0, -22), legL: r(-24), legR: r(22) };
+const struck: Record<string, Put> = { body: r(42, -4), head: r(-10), armR: r(-88), armL: r(-84, 0, -16), legL: r(-34), legR: r(30) };
+/** Up, a moment quite still, down; the hammer stays where it fell. */
+const blow = (hit: number, free: number, from: Record<string, Put> = {}): Key[] => [hs(0, from), hs(hit * 0.55, lifted), hs(hit - 0.13, { ...lifted, body: r(-18, 16) }), hs(hit, struck), hs(hit + 0.3, struck), hs(Math.max(hit + 0.4, free - 0.5), struck), hs(free)];
+const striker: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 0.86, 0], size: [0.56, 0.68, 0.34], mid: [0, 0.32, 0], look: 'cloth' },
+    // An apron as stiff as a board.
+    { id: 'apron', on: 'body', at: [0, -0.08, 0.2], size: [0.46, 0.96, 0.06], look: 'stone' },
+    { id: 'head', on: 'body', at: [0, 0.68, 0.04], size: [0.24, 0.26, 0.26], mid: [0, 0.1, 0.02], look: 'skin' },
+    { id: 'armR', on: 'body', at: [0.35, 0.56, 0], size: [0.17, 0.64, 0.17], mid: [0, -0.3, 0], look: 'skin' }, { id: 'armL', on: 'body', at: [-0.35, 0.56, 0], size: [0.15, 0.64, 0.15], mid: [0, -0.3, 0], look: 'skin' },
+    { id: 'haft', on: 'armR', at: [0, -0.6, 0], size: [0.07, 1.4, 0.07], mid: [0, -0.5, 0], look: 'iron' }, { id: 'maul', on: 'haft', at: [0, -1.24, 0], size: [0.34, 0.3, 0.6], look: 'lead' },
+    { id: 'legL', on: 'all', at: [-0.17, 0.86, 0], size: [0.2, 0.84, 0.22], mid: [0, -0.43, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.17, 0.86, 0], size: [0.2, 0.84, 0.22], mid: [0, -0.43, 0], look: 'cloth' },
+  ],
+  stand: ['stands', 'stands'], walk: ['trudge', 'trudge'], loops: { stands: 2.6, trudge: 1.2, work: 2.6 },
+  poses: {
+    stands: [hs(0), hs(1.3, { body: r(15), head: r(18), armR: r(-55) }), hs(2.6)],
+    trudge: [hs(0, { armR: r(-40), haft: r(-116), legL: r(24), legR: r(-24) }), hs(0.6, { armR: r(-34), haft: r(-116), legL: r(-24), legR: r(24) }), hs(1.2, { armR: r(-40), haft: r(-116), legL: r(24), legR: r(-24) })],
+    // While nobody comes: every 2.6 seconds, with room for the other one's blow.
+    work: [hs(0), hs(0.7, lifted), hs(1.0, struck), hs(1.4, struck), hs(2.6)],
+    first: blow(0.8, 2.6), second: blow(1.45, 3.1), again: blow(0.9, 2.55, struck), alone: blow(0.8, 1.3),
+    // Both hands, arms wide, once round over the head, straight down before the feet.
+    ring: [hs(0), hs(0.6, { body: r(-20), head: r(-10), armR: r(-170, 0, 34), armL: r(-170, 0, -34), haft: r(-20) }), hs(1.14, { all: m(0, 0.06, 0), body: r(-24), head: r(-14), armR: r(-176, 0, 38), armL: r(-176, 0, -38), haft: r(-24) }), hs(1.3, { all: m(0, -0.24, 0), body: r(50), head: r(-20), armR: r(-109), armL: r(-104), legL: r(-62), legR: r(46) }), hs(2.5, { all: m(0, -0.24, 0), body: r(48), head: r(-16), armR: r(-107), armL: r(-104), legL: r(-62), legR: r(46) }), hs(3.1)],
+    // It has lost the count: the empty hands go on for a little.
+    amiss: [hs(0, { body: r(-20, 20), armR: r(-60, 0, 40), armL: r(-60, 0, -40) }), hs(0.5, { all: m(0, -0.3, 0), body: r(26), head: r(24), armR: r(-80, 0, 8), armL: r(-20, 0, -14), legL: r(-72), legR: r(48) }), hs(1.7, { all: m(0, -0.3, 0), body: r(28), head: r(28), armR: r(-84, 0, 8), armL: r(-26, 0, -14), legL: r(-72), legR: r(48) }), hs(2.1)],
+    hurt: [hs(0, { body: r(-18, 14), armR: r(-30, 0, 24) }), hs(0.6)],
+    open: [hs(0, { body: r(-28), armR: r(-50, 0, 50), armL: r(-50, 0, -50) }), hs(0.5, { all: m(0, -0.38, 0), body: r(36), head: r(26), armR: r(-97), legL: r(-80), legR: r(52) }), hs(1.8, { all: m(0, -0.38, 0), body: r(34), head: r(26), armR: r(-95), legL: r(-80), legR: r(52) }), hs(2.2)],
+    dead: [hs(0), hs(0.6, { all: m(0, -0.4, 0), body: r(30), legL: r(-86), legR: r(-20) }), hs(1.2, { all: m(0, 0.2, 0.2, [82, 0, 0]), body: r(4), armR: r(-150), armL: r(-120, 0, -30) }), hs(3, { all: m(0, 0.18, 0.2, [86, 0, 0]), body: r(2), armR: r(-156), armL: r(-126, 0, -30) })],
+  },
+};
+
+export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker };
 
 const NONE: Required<Put> = { r: [0, 0, 0], m: [0, 0, 0], s: [1, 1, 1] };
 /** How every part is put at this moment of a pose. Between two keys it eases in and out; loops go round. */

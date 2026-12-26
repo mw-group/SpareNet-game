@@ -62,6 +62,8 @@ interface Mind {
   looks?: boolean; looked: number; said?: boolean;
   /** Seconds it has run against something, and where it was a step ago. */
   stuck: number; was: { x: number; z: number };
+  /** One of two: the number of the other, 0 for none; what it is to begin with it; out of the beat; where the other fell, and its own life then. */
+  mate: number; cue: string; jam: boolean; lost: { x: number; z: number; hp: number } | null;
 }
 /** How far a falling piece of lead is heard, and how long one stands over it. */
 const DROP = 8, LOOK = 3;
@@ -80,7 +82,7 @@ export class Pack {
   constructor(sorts: Record<string, Sort>, rnd: () => number) { this.sorts = sorts; this.rnd = rnd; }
 
   /** Everybody forgets everything: the hero rested or died. */
-  reset(): void { this.minds.clear(); this.fell = []; this.called.clear(); this.weighed = -1; this.now = 0; }
+  reset(): void { this.minds.clear(); this.fell = []; this.called.clear(); this.grave.clear(); this.weighed = -1; this.now = 0; }
   /** These are no longer in the world. */
   forget(ids: number[]): void { for (const id of ids) this.minds.delete(id); }
   awake(id: number): boolean { return this.minds.get(id)?.awake ?? false; }
@@ -98,6 +100,7 @@ export class Pack {
     const orders = new Map<number, Order>();
     for (const f of foes) if (!this.minds.has(f.id)) this.minds.set(f.id, this.mind(f));
     const alive = foes.filter((f) => f.stance !== 'dead');
+    for (const f of alive) if (this.sorts[f.sort].pair) this.pairs(f, alive, field);
     this.senses(dt, hero, alive, field);
     const up = alive.filter((f) => (this.minds.get(f.id) as Mind).awake);
     if (looks) for (const f of up) (this.minds.get(f.id) as Mind).looks = true;
@@ -107,11 +110,13 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z } };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
   private called = new Map<number, { until: number; x: number; z: number }>();
+  /** Where one of two stood last. */
+  private grave = new Map<number, { x: number; z: number }>();
   /** The weight he carried when somebody looked at the needle last. */
   private weighed = -1;
 
@@ -185,6 +190,8 @@ export class Pack {
     if (f.stop > 0) return o;
     if (f.stance !== 'act') m.linked = '';
     if (ear && f.stance === 'act') o.aim = bearing(f, hero);
+    if (s.pair && m.jam && this.jammed(f, m, s, s.pair, up, o)) return o;
+    if (m.lost && f.stance === 'act' && f.hp >= m.lost.hp) o.aim = bearing(f, m.lost);
     if (f.stance === 'act') { this.follow(f, m, s, p.pace, share, hero, o, up); return o; }
     if (f.stance !== 'idle') { m.wait = Math.max(m.wait, 0.25); return o; }
     if (m.tips) { m.tips = false; m.tipped = this.now; this.begin(o, f, m, s, (s.fells as NonNullable<Sort['fells']>).do, 1); return o; }
@@ -222,6 +229,7 @@ export class Pack {
     }
     if (m.mend && m.phase > 0) { m.mend = false; this.begin(o, f, m, s, s.mends as string, 1); return o; }
     if (m.looks) { m.looks = false; const c = s.counts?.[m.looked]; if (c) { m.looked++; this.begin(o, f, m, s, c, 1); return o; } }
+    if (s.pair && this.beats(dt, f, m, s, s.pair, hero, up, o)) return o;
     if (s.gathers && m.phase === 0 && this.gathers(f, m, s, s.gathers, o, field)) return o;
     if (s.steals && STEALS && this.steals(f, m, s, hero, o, field)) return o;
     m.wait -= dt * (hero.busy === 'drink' ? 3 : 1);
@@ -243,6 +251,63 @@ export class Pack {
     if (m.said) return;
     m.said = true; const keys = field?.place(f)?.calls;
     for (const b of alive) if (b !== f && (keys ? keys.includes(b.key) : b.y - f.y > 2 && b.y - f.y < 9 && Math.hypot(b.x - f.x, b.z - f.z) < 16)) this.called.set(b.id, { until: this.now + 40, x: f.x, z: f.z });
+  }
+  /** Finds the other one, once; whoever notices tells it. A blow turned aside throws both out of the beat. */
+  private pairs(f: Body, alive: Body[], field?: Field): void {
+    const m = this.minds.get(f.id) as Mind;
+    if (!m.mate && !m.lost) {
+      let near: Body | null = null, least = 7;
+      for (const b of alive) { const d = Math.hypot(b.x - f.x, b.z - f.z); if (b !== f && b.sort === f.sort && !(this.minds.get(b.id) as Mind).mate && !(this.minds.get(b.id) as Mind).lost && d < least) { near = b; least = d; } }
+      if (near) { const o = this.minds.get(near.id) as Mind; m.mate = near.id; o.mate = f.id; m.phase = f.id < near.id ? 0 : 1; o.phase = 1 - m.phase; }
+    }
+    const b = alive.find((q) => q.id === m.mate), o = b && (this.minds.get(b.id) as Mind);
+    if (o && m.awake && !o.awake) { o.awake = true; field?.tell({ t: 'notice', who: b }); }
+    if (o && f.landed === 'parried' && (f.stance === 'hurt' || f.stance === 'open') && !m.jam) { m.jam = true; o.jam = true; }
+  }
+  /** Out of the beat: the hammer that is on its way comes down on the other one, then both stand there. */
+  private jammed(f: Body, m: Mind, s: Sort, p: NonNullable<Sort['pair']>, up: Body[], o: Order): boolean {
+    m.cue = '';
+    if (f.stance === 'open') { m.jam = false; return false; }
+    if (f.stance === 'act') {
+      if (f.move === p.amiss) { m.jam = false; return false; }
+      const mv = s.moves[f.move], b = up.find((q) => q.id === m.mate);
+      if (f.t < mv.hit) { if (b) o.aim = bearing(f, b); return true; }
+      if (f.t < mv.miss + 0.05) return true;
+    } else if (f.stance !== 'idle') return false;
+    m.jam = false; this.begin(o, f, m, s, p.amiss, 1); return true;
+  }
+  /** The two of them: to either side of him, and then in time. False: it is alone by now and fights like others. */
+  private beats(dt: number, f: Body, m: Mind, s: Sort, p: NonNullable<Sort['pair']>, hero: HeroBody, up: Body[], o: Order): boolean {
+    const b = up.find((q) => q.id === m.mate), v = s.phases[m.phase].speed;
+    if (!b) {
+      if (!m.lost) { const at = Math.hypot(hero.x - f.x, hero.z - f.z); m.lost = { x: f.x + (hero.x - f.x) / (at || 1) * 2, z: f.z + (hero.z - f.z) / (at || 1) * 2, hp: f.hp }; if (this.grave.has(m.mate)) Object.assign(m.lost, this.grave.get(m.mate)); m.wait = 0.9; }
+      if (f.hp < m.lost.hp) return false;
+      // It goes on where the other one stood, and leaves out the other one's blow.
+      const d = Math.hypot(m.lost.x - f.x, m.lost.z - f.z); o.face = bearing(f, m.lost); o.turn = s.turn; m.wait -= dt;
+      if (d > 2.1) walk(o, o.face, v * 0.7); else if (d < 1.4 && m.wait > 0) walk(o, o.face + 180, v * 0.5); else if (m.wait <= 0) { this.begin(o, f, m, s, p.alone, 1); m.wait = 0; }
+      return true;
+    }
+    this.grave.set(f.id, { x: f.x, z: f.z });
+    if (m.cue) { const c = m.cue; m.cue = ''; this.begin(o, f, m, s, c, 1); return true; }
+    const q = this.minds.get(b.id) as Mind, gap = (e: Body): number => Math.hypot(hero.x - e.x, hero.z - e.z) - e.r - 0.35, mine = bearing(hero, f), apart = angle(mine - bearing(hero, b)), way = apart === 0 ? (m.phase ? 1 : -1) : Math.sign(apart);
+    if (m.phase === 0) {
+      m.wait -= dt * (hero.busy === 'drink' ? 2 : 1);
+      const both = [f, b], ready = b.stance === 'idle' && !q.cue && !q.jam && q.awake && b.stop <= 0 && hero.stance !== 'down' && Math.abs(hero.y - f.y) < 1.5 && both.every((e) => gap(e) < 2.6);
+      const seen = both.every((e) => Math.abs(angle(bearing(hero, e) - hero.face)) < 105), wide = Math.abs(apart) > 50 && Math.abs(apart) < 135;
+      const free = up.every((e) => e === f || e === b || this.now > (this.minds.get(e.id) as Mind).lastBite + 0.3);
+      if (m.wait <= 0 && ready && free && ((seen && wide) || m.wait < -3)) {
+        const ring = m.last !== p.ring && both.every((e) => gap(e) < 1.9) && this.rnd() < 0.34;
+        this.begin(o, f, m, s, ring ? p.ring : p.first, 1); q.cue = ring ? p.ring : p.second; return true;
+      }
+    }
+    // Round him until they stand that far apart, both where he can see them.
+    const d = gap(f), to = mine + 180; let x = 0, z = 0;
+    const add = (a: number, k: number): void => { x += Math.sin(a / DEG) * k; z += Math.cos(a / DEG) * k; };
+    if (d > p.keep[1]) add(to, 1); else if (d < p.keep[0]) add(to + 180, 0.7);
+    const off = p.apart - Math.abs(apart), back = angle(mine - hero.face);
+    if (d < 4) { if (Math.abs(back) > 100) add(mine - 90 * Math.sign(back), 0.8); else if (Math.abs(off) > 8) add(mine + 90 * way * Math.sign(off), Math.min(1, Math.abs(off) / 40)); }
+    const n = Math.hypot(x, z); if (n > 0.05) { o.vx = x / n * v * Math.min(1, n); o.vz = z / n * v * Math.min(1, n); }
+    return true;
   }
   /** Something comes down: it leaves everything and runs there, its back to whoever stands behind it. */
   private gathers(f: Body, m: Mind, s: Sort, g: NonNullable<Sort['gathers']>, o: Order, field?: Field): boolean {
@@ -321,7 +386,7 @@ export class Pack {
   private clear(f: Body, up: Body[], move: Move, pace = 1): boolean {
     const first = move.hit / pace, last = lastHit(move) / pace;
     return up.every((b) => {
-      if (b === f) return true;
+      if (b === f || b.id === (this.minds.get(f.id) as Mind).mate) return true;
       const other = this.minds.get(b.id) as Mind;
       return this.now > other.lastBite + 0.3 || -(other.lastBite - this.now - first) >= APART || other.bites - this.now - last >= APART;
     });

@@ -73,4 +73,14 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   say('straightener: looks three times', seen.filter((q) => /^look/.test(q.move)).map((q) => q.move).join(' ') === 'look1 look2 look3', seen.filter((q) => /^look/.test(q.move)).map((q) => `${q.move} at ${q.at.toFixed(1)}`).join(', '));
   ring.foes[0].hp = 700; ring.hero.z = ring.foes[0].z - 3; ring.hero.x = ring.foes[0].x; run(12, well); const n = seen.findIndex((q) => q.move === 'stand'); say('straightener: stands up, then the other side', n >= 0 && seen[n + 1]?.move === 'level2', seen.slice(n, n + 3).map((q) => q.move).join(' '));
 }
+// The two strikers: 0.65 s between their blows, whatever happens; one turned aside puts both out; the last one keeps to the empty place until it is touched.
+{
+  const two = () => make([{ sort: 'striker', x: -1.5, z: 4 }, { sort: 'striker', x: 1.5, z: 4 }]);
+  const a = two(); a.ring.hero.x = 0; a.ring.hero.z = 1.5; a.run(20, well); const bites = a.ring.news.filter((n) => n.t === 'swing' && n.who.sort === 'striker' && n.move !== 'ring').map((n) => ({ id: n.who.id, at: n.at2 }));
+  const gaps = bites.slice(1).map((b, i) => (b.id !== bites[i].id ? +(b.at - bites[i].at).toFixed(2) : 0)).filter((q) => q > 0 && q < 1.2); say('strikers: one, the other, one, the other', gaps.length > 5 && gaps.every((q) => q > 0.6 && q < 0.78), gaps.join(' '));
+  const b = two(); b.ring.hero.x = 0; b.ring.hero.z = 1.5; let done = false; b.run(9, well, (r) => { const f = r.foes[0], go = !done && f.move === 'first' && f.t > 0.68; if (go) { done = true; r.hero.face = bearing(r.hero, f); } return { ...NO, target: f, guardPress: go, guard: done && f.move === 'first' }; });
+  const out = b.ring.news.some((n) => n.t === 'parried'), both = new Set(b.seen.filter((q) => q.move === 'amiss').map((q) => q.id)); say('strikers: one turned aside, both are out of the beat', out && both.size + (b.ring.news.some((n) => n.t === 'opened-up') ? 1 : 0) >= 2, `struck by the other: ${b.ring.news.some((n) => n.t === 'hit' && n.who.sort === 'striker' && n.by?.sort === 'striker')}`);
+  const c = two(); c.ring.hero.x = 0; c.ring.hero.z = 1.5; c.run(1, well); c.ring.foes[1].hp = 0; c.ring.foes[1].stance = 'dead'; const spot = { ...c.ring.foes[1] }; c.ring.hero.z = -5; c.run(8, well);
+  const f = c.ring.foes[0], n = c.ring.news.filter((q) => q.t === 'windup' && q.move === 'alone').length, far = Math.hypot(f.x - spot.x, f.z - spot.z); f.hp -= 5; c.run(6, well); say('strikers: the last one strikes at the empty place, and turns when it is touched', n >= 4 && far < 2.4 && c.seen.at(-1).move !== 'alone', `${n} times, ${far.toFixed(1)} m from it, then ${c.seen.slice(-3).map((q) => q.move).join(' ')}`);
+}
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

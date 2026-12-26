@@ -113,6 +113,10 @@ export interface Sort extends Kind {
   hangs?: boolean;
   /** Cannot bear that a number changes: when the weight he carries does so by a quarter it stops and looks, each time shorter, and after the last no more. */
   counts?: string[];
+  /** Always two, one blow after the other round him as if he were the lead between them. The first does `first`, the second `second` in the
+   *  same moment, both go on by their links; `ring` they do together. One turned aside gets the other's hammer on its back, and both do `amiss`.
+   *  The phase says which of the two it is. The last one does `alone` at the place where the other stood, until it is touched. */
+  pair?: { first: string; second: string; ring: string; amiss: string; alone: string; keep: [number, number]; apart: number };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

@@ -16,6 +16,7 @@ const SETS = {
   shutin: ['shutin'], catcher: ['catcher'], rummager: ['rummager'], 'rummagers': ['rummager', 'rummager', 'rummager'], 'catch+rum': ['catcher', 'rummager', 'rummager'], 'shut+catch': ['shutin', 'catcher'],
   household: ['household'],
   leaner: ['leaner'], recarver: ['recarver'], 'lean+carve': ['leaner', 'recarver'], pillar: ['leaner', 'recarver', 'caller'], straightener: ['straightener'],
+  strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
 export function play(set, who, seed, watch) {
