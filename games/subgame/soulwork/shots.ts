@@ -138,7 +138,7 @@ export const REEL: Record<End, (Shot | null)[]> = {
     null,
     { ...CORNER, sides: [{ long: 6, extra: pan(false) }] },
     { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', eye: [14.8, 1.6, -138.6], yaw: 320, pitch: -13, fov: 45, sides: [
-    { long: 11, hero: [-0.85, 0.62, 80], bowls: [...SEVEN.slice(0, 6), { at: [0.5, 0.17], steams: true }], sit: () => [HER], says: 'stood', cools: SAID + STAYS },
+    { long: 11, hero: [-0.85, 0.62, 80], bowls: [...SEVEN.slice(0, 6), { at: [-0.3, 0.16], steams: true }], sit: () => [HER], says: 'stood', cools: SAID + STAYS },
   ] }],
 };
 
