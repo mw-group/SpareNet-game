@@ -8,6 +8,7 @@
 import { registerHooks } from 'node:module'; import { existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 registerHooks({ resolve(spec, ctx, next) { if (!spec.startsWith('.') || /\.(ts|mjs|json|mts)$/.test(spec)) return next(spec, ctx); const at = fileURLToPath(new URL(spec, ctx.parentURL)); return next(existsSync(at + '.ts') ? spec + '.ts' : spec + '/index.ts', ctx); } });
 const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : Number(args.splice(i, 2)[1]); }, FIGHTS = flag('fights', 10), SECS = flag('secs', 90), WORST = flag('worst', 4), UP = flag('up', 0);
+const MAIN = /walled\.mjs$/.test(process.argv[1]);
 const { parts } = await import('../../parts.ts'), { World, fresh, within } = await import('../../world.ts'), { Eye } = await import('../../camera.ts'), { BOXES, putAt } = await import('../boxes.ts');
 const { deeds, fighter } = await import('../../gear/check-play.mjs'), get = async (n) => (await import(`../../content/${n}.ts`)).default, T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') }, ALL = await get('areas');
 const RAD = Math.PI / 180, DT = 1 / 60, rnd = (s) => () => (s = (s * 48271) % 2147483647) / 2147483647;
@@ -23,7 +24,7 @@ function form(sort, phase) {
   SKINS.set(k, q); return q;
 }
 /** All points of it at a moment, and which of them say what comes: those drawn at least half as far from how it stands as the one drawn farthest. */
-const TELL = new Map(), POSE = new Map(); function pose(sort, phase, mv, t) {
+const TELL = new Map(), POSE = new Map(); export function pose(sort, phase, mv, t) {
   const f = form(sort, phase), solid = f?.has(mv.id), box = BOXES[sort], at = (id, u) => (solid ? f.at(id, u) : Object.values(ends(box, id ?? box.stand[0], u))), k = [sort, phase, mv.id].join(), u = Math.round(t * 15) / 15, all = POSE.get(k + u) ?? at(mv.id, u); POSE.set(k + u, all);
   if (!TELL.has(k)) { const a = at(null, 0), far = at(mv.id, mv.hit - 0.05).map((q, i) => Math.hypot(...q.map((v, n) => v - (a[i]?.[n] ?? v)))), most = far.reduce((x, y) => Math.max(x, y), 0); TELL.set(k, far.map((d) => d >= most / 2)); }
   return [all, TELL.get(k), solid];
@@ -32,7 +33,7 @@ const TELL = new Map(), POSE = new Map(); function pose(sort, phase, mv, t) {
 /** Whether 1.8 m of a line it draws on the ground can be seen (lines.ts lays them where the block figure has them). */
 function lined(sort, id, t, sees) { const f = BOXES[sort], l = f.parts.filter((p) => p.id.startsWith('line')); if (!l.length) return false; const put = putAt(f, id, t); return l.some((p) => { const { r, s } = put[p.id], long = p.size[2] * s[2], q = r[1] * RAD; if (long < 1.8 || p.size[0] * s[0] < 0.02) return false; let n = 0; for (let d = 0.15; d < long; d += 0.3) if (sees([p.at[0] + Math.sin(q) * d, 0.05, Math.cos(q) * d])) n++; return n >= 6; }); }
 /** 0 seen, 1 outside the picture, 2 behind land, 3 behind the hero. */
-function shows(eye, h, g, p) {
+export function shows(eye, h, g, p) {
   const { eye: q, at: t, fov } = eye.look, f = [t.x - q.x, t.y - q.y, t.z - q.z], n = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= n;
   const s = Math.hypot(f[0], f[2]) || 1, side = [f[2] / s, 0, -f[0] / s], up = [f[1] * side[2], f[2] * side[0] - f[0] * side[2], -f[1] * side[0]], wide = Math.tan(fov / 2 * RAD), d = [p[0] - q.x, p[1] - q.y, p[2] - q.z], dot = (v) => d[0] * v[0] + d[1] * v[1] + d[2] * v[2], z = dot(f);
   if (z < 0.1 || Math.abs(dot(side)) > z * wide * 16 / 9 || Math.abs(dot(up)) > z * wide) return 1;
@@ -42,7 +43,7 @@ function shows(eye, h, g, p) {
   return 0;
 }
 const NAME = { open: 'in the open', wall: 'at a wall', corner: 'in a corner', roof: 'under a low roof' };
-const bosses = args.length ? args : ['swallower', 'household', 'straightener'];
+const bosses = !MAIN ? [] : args.length ? args : ['swallower', 'household', 'straightener'];
 for (const sort of bosses) {
   const A = ALL.filter((a) => (a.rooms ?? []).some((r) => r.boss === sort)), room = A[0].rooms.find((r) => r.boss === sort), G = await import('../../gear/gear.ts'), base = { ...fresh(''), ...deeds('sword', { up: 3, stats: {} }), weight: 10 };
   const home = A.flatMap((a) => a.foes).find((f) => (f.kind ?? f.sort) === sort)?.at[1] ?? room.y0;
