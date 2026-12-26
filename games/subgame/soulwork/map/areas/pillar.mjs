@@ -87,7 +87,8 @@ for (const z of [-0.6, 1.8, 4]) t.wall(1.6, z * 0.4, 0.5, z * 0.15, 46.6, 0.35, 
 // Where the railing ends: whoever pushes on lands on the ring below, and so may one who jumps after him. A step leads back to the stairs.
 flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -4, 42.02); edge(0.9, 2.6, 0.9, 7, 42.02); edge(0.9, 7, 5.2, 7, 42.02); block(4.6, -14.6, 5.4, 7, 41, 0.6, 'ledge');
 item('dial', 'dial', 3.4, 42, 5.6); item('crumbs-2', 'crumb', 2, 42, -12.6, { count: 5 });
-foe('lean-1', 'leaner', 16, 46, 2.4, 270); foe('lean-2', 'leaner', 9, 46, 11, 180); foe('carve-2', 'recarver', 19.3, 47.5, -9, 270);
+foe('lean-1', 'leaner', 16, 46, 2.4, 270); foe('lean-2', 'leaner', 11.6, 46, 9.6, 90); foe('carve-2', 'recarver', 19.3, 47.5, -9, 270);
+t.data.airs = [{ air: 'props', at: [4, 46, -4], r: 8 }];
 sign('look-props', 6.4, 46, -8.6, 270); sign('look-feet', 9.4, 46, -3, 270); sign('look-rail', 5.8, 46, 5.8, 270); item('orders', 'prop-orders', 18.6, 46, 12.6);
 alongX(15, -1, 15, 20, 46, T2, 54, T2); edge(15, 15, -1, 15, 46.5, 54);
 flat(-20, 15, -1, 20, 54, T2); edge(-1, 15, -15, 15, 53.97, 53.48); flat(-20, 10, -15, 15, 54, T2); alongZ(10, -6, -20, -15, 54, 62, T2); flat(-20, -15, -15, -6, 62, T2); edge(-15, 15, -15, 10, 53.48); edge(-15, 10, -15, -6, 53.48, 61.48); edge(-15, -6, -15, -15, 61.48);

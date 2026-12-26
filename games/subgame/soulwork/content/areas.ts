@@ -1323,7 +1323,7 @@ const areas: Area[] = [
       {"id":"pillar-carve-1","kind":"recarver","at":[-9,39.843,-19.3],"yaw":0},
       {"id":"pillar-lead-2","kind":"leadback","at":[-17.5,39.695,-6],"yaw":180},
       {"id":"pillar-lean-1","kind":"leaner","at":[16,46.559,2.4],"yaw":270},
-      {"id":"pillar-lean-2","kind":"leaner","at":[9,46.314,11],"yaw":180},
+      {"id":"pillar-lean-2","kind":"leaner","at":[11.6,46.405,9.6],"yaw":90},
       {"id":"pillar-carve-2","kind":"recarver","at":[19.3,46.674,-9],"yaw":270},
       {"id":"pillar-lean-3","kind":"leaner","at":[-12,53.581,17.5],"yaw":90},
       {"id":"pillar-carve-3","kind":"recarver","at":[-19.3,53.326,12.4],"yaw":90},
@@ -1538,6 +1538,9 @@ const areas: Area[] = [
     seams: [
       {"to":"gate","a":[-8,-46],"b":[0,-46],"y0":24,"y1":30},
       {"to":"field","a":[-46,-2],"b":[-46,2],"y0":0,"y1":4.4},
+    ],
+    airs: [
+      {"air":"props","at":[4,46,-4],"r":8},
     ],
   },
 ];
