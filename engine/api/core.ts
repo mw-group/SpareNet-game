@@ -506,8 +506,17 @@ export interface Content {
   won(set: string, i: number): boolean;
   /** The best score the platform holds for entry `i`, 0 when there is none. */
   best(set: string, i: number): number;
-  /** Entry `i` of a list (`await ctx.content.get<Level>('levels', 3)`), or a whole piece (`get<Prices>('prices')`). */
-  get<T = unknown>(set: string, i?: number): Promise<T>;
+  /**
+   * Entry `i` of a list (`await ctx.content.get<Level>('levels', 3)`), or a whole piece (`get<Prices>('prices')`).
+   * While the answer takes longer than a moment the platform's waiting screen covers the game and the game stands still;
+   * without a connection that screen offers to try again. The promise never fails for want of an answer.
+   *
+   * `{ quiet: true }` is for fetching ahead in the middle of play (the next part of a map while the player fights):
+   * nothing is shown and the game goes on. The question is put once; without an answer within ten seconds, or without a
+   * connection, the promise FAILS, and the game tries again a few seconds later by itself. What has arrived once is kept,
+   * so a later plain `get` of the same entry answers at once. Use the plain form wherever the player must wait anyway.
+   */
+  get<T = unknown>(set: string, i?: number, opts?: { quiet?: boolean }): Promise<T>;
   /** Hand in how entry `i` ended. After it, reached(), done() and best() tell the new state. */
   result(set: string, i: number, outcome: Outcome): Promise<Verdict>;
 }

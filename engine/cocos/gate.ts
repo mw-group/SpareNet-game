@@ -10,6 +10,8 @@
 // entries at a time, and what a level ended with is handed in here: the platform decides what opens next.
 // While an answer is on its way for longer than a moment, a plain waiting screen of the platform covers the game;
 // when it cannot be had, the same screen says so and offers to try again. The game never sees a failure.
+// A game that fetches ahead in the middle of play may ask quietly instead: then nothing covers it, its clock runs
+// on, and an answer that cannot be had comes back as an error for the game to try again later.
 // A build that carries its content with it (content.json beside the game: exported projects, examples) asks
 // nobody: everything is open and results are kept on the device.
 //
@@ -129,6 +131,8 @@ export class Gate {
   private progress: Progress = { r: {}, b: {} };
   /** Parts of content that have arrived, by set and number; a part on its way is here as its promise. */
   private parts = new Map<string, Promise<unknown>>();
+  /** Parts that are on their way for a quiet question only: they may fail, so a plain question does not wait on them. */
+  private hushed = new Set<string>();
   /** Content that came with the build itself (content.json): everything is open, nothing is asked. */
   private own: Record<string, SetInfo & { parts: unknown[] }> | null = null;
   private cover = new Cover();
@@ -208,18 +212,26 @@ export class Gate {
   done(set: string): number { return Math.min(this.progress.r[set] ?? 0, this.count(set)); }
   best(set: string, i: number): number { return this.progress.b[set]?.[String(i)] ?? 0; }
 
-  /** One entry of a list, or a whole piece. Settles when it is there; while that takes, the waiting screen shows. */
-  async get(set: string, i = 0): Promise<unknown> {
+  /**
+   * One entry of a list, or a whole piece. Settles when it is there; while that takes, the waiting screen shows.
+   * Asked quietly, nothing is shown and the game is not stopped: the question is put once, and without an answer
+   * the promise fails. A part that has arrived is kept either way.
+   */
+  async get(set: string, i = 0, quiet = false): Promise<unknown> {
     await this.ready;
     const info = this.sets[set];
     if (!info) throw new Error(`[mw] content "${set}" does not exist (is there a content/${set}.ts, and was the game built again?)`);
     if (!Number.isInteger(i) || i < 0 || i >= info.count) throw new Error(`[mw] content "${set}" has no entry ${i} (it has ${info.count})`);
     const part = info.kind === 'one' ? 0 : Math.floor(i / info.batch), id = set + '/' + part;
     let coming = this.parts.get(id);
-    if (!coming) {
-      coming = this.own ? Promise.resolve(this.own[set].parts[part]) : this.ask('/content', { set, part }).then((b) => b.items);
-      this.parts.set(id, coming);
-      coming.catch(() => this.parts.delete(id));
+    // A plain question never fails, so it does not lean on a quiet one that may: it asks for itself.
+    if (!coming || (!quiet && this.hushed.has(id))) {
+      const mine = this.own ? Promise.resolve(this.own[set].parts[part]) : this.ask('/content', { set, part }, quiet).then((b) => b.items);
+      coming = mine;
+      this.parts.set(id, mine);
+      if (quiet) this.hushed.add(id); else this.hushed.delete(id);
+      const settled = (ok: boolean): void => { if (this.parts.get(id) !== mine) return; this.hushed.delete(id); if (!ok) this.parts.delete(id); };
+      mine.then(() => settled(true), () => settled(false));
     }
     const items = await coming;
     return info.kind === 'one' ? items : (items as unknown[])[i - part * info.batch];
@@ -263,8 +275,9 @@ export class Gate {
    * One question that must be answered before the game can go on. It is asked until it is: the waiting screen
    * shows when it takes long, and offers to try again when it cannot be had. Only a mistake of the game itself
    * (asking for what does not exist, or is not open yet) comes back as an error.
+   * A quiet question is put once: nothing is shown, the game is not held, and no answer is an error too.
    */
-  private async ask(path: string, body: Record<string, unknown>): Promise<Record<string, unknown>> {
+  private async ask(path: string, body: Record<string, unknown>, quiet = false): Promise<Record<string, unknown>> {
     if (!this.url) throw new Error('[mw] this game keeps content on the platform, but the place it is served from names no gate');
     let shown = false;
     const up = (line: string, again?: () => void) => {
@@ -272,7 +285,7 @@ export class Gate {
       this.cover.show(line, again);
     };
     const tap = (line: string) => new Promise<void>((go) => up(line, go)).then(() => up(word('wait')));
-    const late = setTimeout(() => { if (!shown) up(word('wait')); }, WAIT_SHOWN_AFTER);
+    const late = quiet ? undefined : setTimeout(() => { if (!shown) up(word('wait')); }, WAIT_SHOWN_AFTER);
     try {
       for (let reopened = false; ;) {
         if (!this.token) await this.open();
@@ -284,6 +297,7 @@ export class Gate {
         if (r && r.status === 401 && !reopened) { reopened = true; this.token = ''; continue; }
         if (r && (r.status === 400 || r.status === 404 || (r.status === 403 && r.body.error === 'locked'))) throw new Error(`[mw] the platform refused ${path} ${JSON.stringify(body)}: ${String(r.body.error)}`);
         if (r && r.status === 401) this.token = '';
+        if (quiet) throw new Error(`[mw] no answer from the platform for ${path} ${JSON.stringify(body)} (asked quietly: try again later)`);
         await tap(word(r && r.status === 403 ? 'closed' : 'fail'));
         reopened = false;
       }

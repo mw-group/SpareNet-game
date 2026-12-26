@@ -1153,7 +1153,7 @@ export class Runtime {
       open: (set, i) => i >= 0 && i <= rt.gate.reached(set) && i < rt.gate.count(set),
       won: (set, i) => rt.gate.won(set, i),
       best: (set, i) => rt.gate.best(set, i),
-      get: <T,>(set: string, i?: number) => rt.gate.get(set, i) as Promise<T>,
+      get: <T,>(set: string, i?: number, opts?: { quiet?: boolean }) => rt.gate.get(set, i, !!opts?.quiet) as Promise<T>,
       result: (set, i, outcome) => rt.gate.result(set, i, outcome),
     };
     const camera: Camera = {

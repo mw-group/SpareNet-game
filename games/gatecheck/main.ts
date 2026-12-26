@@ -15,6 +15,14 @@ const say = (what: string, data: unknown): void => (globalThis as { console?: { 
 async function content(ctx: Ctx): Promise<void> {
   const c = ctx.content;
   if (!c.count('levels')) { say('content', 'none'); return; }
+  // Asked quietly first: nothing may cover the game and its clock runs on; without an answer the game tries again itself.
+  let ticks = 0;
+  ctx.time.every(0.1, () => { ticks++; });
+  const quiet = (): Promise<unknown> => c.get('prices', 0, { quiet: true });
+  await quiet().then(
+    (p) => say('quiet', { got: !!p, ticks }),
+    async (e: Error) => { say('quiet failed', { ticks, said: e.message.slice(0, 40) }); await ctx.time.wait(1); say('quiet again', { got: !!(await quiet()), ticks }); },
+  );
   const at = c.reached('levels');
   say('content', { count: c.count('levels'), info: c.info('levels', 2), reached: at, done: c.done('levels'), best: c.best('levels', 0) });
   const level = await c.get<Level>('levels', at);
