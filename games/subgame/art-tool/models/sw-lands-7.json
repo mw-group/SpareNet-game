@@ -1,0 +1,34 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "size": "Seen from 20 to 120 metres over an open pale plain. Everything must stay calm when the camera moves.",
+ "what": "Simple FAR forms for things of the DROPFIELDS, an open pale plain in a dark, melancholy action adventure seen from behind the hero. The near forms exist and are accepted (refs/*.glb); at 45 metres the game changes to the far form, and up to 120 metres away it stays.\nTHE LOOK IS CHOSEN: refs/field.jpg is the picture of the place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper.\nWHY: the place has reached its limit of triangles; three far forms are too heavy. They are only seen from more than 20 metres through pale mist: the outline against the sky is all that counts.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/drop.jpg. Paint nothing, make no new picture, use no image tool. Embed exactly the bytes of that JPEG in each .glb and prove it with a checksum.\nNO BLENDER IS NEEDED: write the .glb files directly with Python and NumPy (glTF counts v from the TOP of the picture) and draw sheet.png with a small software renderer from the written files. TIME: be quick, one sheet, improve once or twice, deliver.",
+ "keep": "- Origin, directions and OUTER SIZE of each part exactly those of its near form in refs/ (within 3 cm).\n- Average brightness as the near form, within 6 percent. All sides are looked at.\n- Thin parts (legs, posts, backs) may be flat sheets, but then with TWO faces 3 cm apart or as three-sided bars, so that nothing vanishes from any side; no face lies in one plane with another; closed all round where that is cheaper than not; faces that nobody can see are left out.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png: each part beside its near form from the front, 45 degrees and the side; then a black silhouette pair as from 25 metres and from 50 metres.",
+ "models": [
+  {
+   "name": "sw-chairs-far",
+   "triangles": 32,
+   "what": "Far form of refs/sw-chairs.glb: a row of chairs. Same number of chairs, tipped at the same angle: of each only the back, the seat and the legs as the simplest shapes; daylight between the chairs and under the seats stays."
+  },
+  {
+   "name": "sw-crest-a-far",
+   "triangles": 38,
+   "what": "Far form of refs/sw-crest-a.glb: the chair upside down with legs in the air, the leaning bed head with two posts, the table leg and corner. Three groups with sky between them."
+  },
+  {
+   "name": "sw-crest-b-far",
+   "triangles": 38,
+   "what": "Far form of refs/sw-crest-b.glb: the leaning wardrobe, the chair back, the clock, the single leg. Sky between them."
+  }
+ ],
+ "refs": [
+  "soulwork/assets/sheets/drop.jpg",
+  "soulwork/art/concepts/field.jpg",
+  "art-tool/models/sw-field-1/out/sw-chairs.glb",
+  "art-tool/models/sw-lands-4/out/sw-crest-a.glb",
+  "art-tool/models/sw-lands-4/out/sw-crest-b.glb",
+  "art-tool/models/sw-lands-4/out/sw-crest-a-far.glb",
+  "art-tool/models/sw-lands-4/out/sw-crest-b-far.glb"
+ ]
+}
