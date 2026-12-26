@@ -697,7 +697,7 @@ const linked: Sort = {
   phases: [phase(1, 0, [0, 30], [1.0, 1.9])],
   moves: table([
     // Both hands open, and sink, and wait a little. Can you reach?
-    move('reach', 1.1, 1.35, 2.9, 1.5, 45, 4, { grab: true, hold: 0.7, hoists: true, turn: 70, lock: 0.85, soft: 1.4, taken: 1.15 }),
+    move('reach', 1.1, 1.35, 2.9, 1.5, 45, 0, { force: 2, grab: true, hold: 0.7, hoists: true, turn: 70, lock: 0.85, soft: 1.4, taken: 1.15 }),
     move('clap', 0.85, 1.0, 2.1, 1.8, 55, 28, { parry: true, turn: 90, lock: 0.6, soft: 1.05, taken: 1.1 }),
     // What holds lets go: struck through, or too heavy.
     move('torn', 0.7, 0.7, 1.4, 0, 0, 0, { turn: 0, lock: 0 }),
