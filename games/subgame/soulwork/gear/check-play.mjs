@@ -50,7 +50,7 @@ export function fighter(who, style, r) {
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
     // Behind closed doors nothing touches it: only while they stand open.
     const shut = (b) => { const s = SORTS[b.sort], m = mv(b); return !!s.plate?.front && !['open', 'down', 'hurt'].includes(b.stance) && Math.abs(angle(bearing(b, h) - b.face)) < s.plate.front && !(m?.bare && b.t >= m.bare[0] && b.t < m.bare[1]); };
-    const soft = (b) => { const m = mv(b); return !shut(b) && (b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > 0.55 && b.t > m.miss)); };
+    const soft = (b) => { const m = mv(b); return !shut(b) && (b.stance === 'open' || b.stance === 'hurt' || (m && (m.free - b.t) / Math.min(1, b.pace || 1) > 0.55 && b.t > m.miss)); };
     up.sort((a, b) => dist(a) - (soft(a) ? 2.5 : 0) - dist(b) + (soft(b) ? 2.5 : 0));
     const t = up[0], w = { ...still(), target: t };
     // Whoever does nothing to him for a while, he begins with.
@@ -153,7 +153,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
   while (field.now < seconds) {
     const up = field.foes.filter((b) => b.stance !== 'dead');
     if (h.stance === 'dead' || h.hp <= 0) return end(false);
-    if (!up.length) return end(true);
+    if (!up.length || up.every((b) => SORTS[b.sort].last && b.hp <= 1)) return end(true);
     const orders = pack.step(DT, h, field.foes, field);
     if (field.foes.some((b) => orders.get(b.id)?.ends)) return end(true);
     const w = mind({ field, h, up, build, lumps: picks ? lumps : [], cords });
