@@ -4,6 +4,7 @@
 
 import type { Part } from '../../../engine/api/stage3d';
 import { CHIPS, MODELS, WALLPICS } from './models';
+import { houses, type Houses } from './houses';
 import { DEG, type Area, type Floor, type Wall } from './types';
 
 export interface Kit {
@@ -43,6 +44,8 @@ export interface Kit {
   blocks?: { look: string; size: [number, number, number]; at: [number, number, number]; turn?: [number, number, number] }[];
   /** A cord on the ground (floors of that look), in pieces of 4 m. */
   cord?: { look: string; name: string };
+  /** The parts that are hung on what the map calls `house` (houses.ts). */
+  houses?: Houses;
   /** Parts that carry their light in their paint, and that light: no roof darkens them, and the sun does not reach them. */
   own?: { names: string[]; light: string };
   /** One part for several blocks: these looks, walls and floors, within `r` of x, z are left out. With `y` only what stands so high, a metre up or down. */
@@ -311,6 +314,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   }
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1], undefined, p.lean ?? 0); }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !p.turn[2] && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }
+  if (kit.houses && made(kit.houses.post)) { const q = houses(a, kit.houses, (name, x, y, z, turn, scale) => { if (made(name)) put(name, x, y, z, turn, scale); }); for (const w of q.gone) out.gone.add(w); out.more.push(...q.more); }
   unglued(out.parts);
   lays(a, out); chipped(a, out);
   if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q; if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
