@@ -134,6 +134,8 @@ export interface Body {
   /** Falling speed (downwards), and the height it fell from. Written by the walk. */
   vy: number; from: number;
   hp: number; hpMax: number;
+  /** Cold lead: 2 it stands in it, 1 it has set on the legs of the hero, 0 or nothing none. He is one grade heavier for it; a foe is slower. */
+  mired?: 0 | 1 | 2;
   /** Balance left before it staggers. */
   poise: number; poiseMax: number;
   /** How laden it is, by the four marks of the beam (docs/NUMBERS.md): 0 light, 1 steady, 2 heavy, 3 pressed down (over the limit). Rolls, falls, lifts and bridges go by it. */
@@ -225,6 +227,9 @@ export type News =
   | { t: 'beat'; who: Body; row: number }
   | { t: 'shattered'; who: Body; at: Spot }
   | { t: 'burst'; at: Spot }
+  /** Cold lead was poured over the ground; somebody stepped into some; what had set on his legs came off. */
+  | { t: 'poured'; who: Body; at: Spot }
+  | { t: 'mired' | 'cracked'; who: Body }
   /** Lumps of lead fall out of it. */
   | { t: 'shed'; who: Body; count: number }
   | { t: 'room' | 'won'; room: string; boss: Body }
@@ -251,6 +256,8 @@ export interface Field {
   heap?: Spot | null;
   /** What is about to come down from above: where, how wide, and at what `now`. Known about three seconds before. */
   falls?: readonly { x: number; z: number; r: number; at: number }[];
+  /** Strips of cold lead that lie about. */
+  pools?: readonly import('./fight/types').Pool[];
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
   /** The boss's room whose mist is shut. */

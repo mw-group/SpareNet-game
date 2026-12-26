@@ -50,6 +50,8 @@ export interface Parts {
   flying(): readonly { id: number; x: number; y: number; z: number }[];
   /** Pillows that lie about. */
   pads(): readonly { x: number; y: number; z: number }[];
+  /** Strips of cold lead that lie about. */
+  pools(hero: HeroBody): NonNullable<Field['pools']>;
   /** Moves on what falls from above and says what has landed; `soon`: what is on its way; `clear`: all of it begins anew. */
   above(field: Field, falls: NonNullable<Area['falls']>, dt: number): { at: Spot; r: number }[];
   soon(now: number): NonNullable<Field['falls']>; clear(): void;
@@ -133,6 +135,7 @@ export class World implements Field {
     const b = this.parts.foe(sort); b.id = this.ids++; b.sort = sort; b.x = at.x; b.z = at.z; b.y = this.ground.floorAt(at.x, at.z, at.y + 0.3) ?? at.y; b.face = face; b.from = b.y;
     this.all.push(b); return b;
   }
+  get pools(): NonNullable<Field['pools']> { return this.parts.pools(this.hero); }
   get loud(): number { return this.parts.loud(this.deeds); }
   place(foe: Body): FoePlace | null { return this.places.get(foe.id) ?? null; }
 

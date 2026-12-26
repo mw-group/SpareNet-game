@@ -92,7 +92,13 @@ export interface Move extends Edge {
   round?: boolean;
   /** Lets something fly at `hit` instead of touching by itself: at the chest of whom it is meant for. `speed` in metres a second, `r` half its width. */
   lob?: { what: string; speed: number; r: number };
+  /** At `hit` a strip of cold lead stays before whoever strikes: metres, and seconds until it is gone. */
+  pours?: { long: number; wide: number; secs: number };
+  /** Cuts off the lead that has set on his legs, through a guard as well. */
+  trims?: boolean;
 }
+/** Cold lead on the ground: a strip that begins at x, z and runs `long` metres towards `face`. `own`: he poured it himself. `left` of `secs` until it is gone. */
+export interface Pool { id: number; x: number; y: number; z: number; face: number; long: number; wide: number; secs: number; left: number; own: boolean }
 
 export interface Shield {
   /** Share of the damage it keeps away, share of the stamina loss it keeps away. */
@@ -140,6 +146,8 @@ export interface Build {
   sting?: number;
   /** Setting weight down carries him one step back, for no breath at all. */
   yields?: boolean;
+  /** Cold lead does not take to him. */
+  oiled?: boolean;
   /** What a blow of a weapon with a beat still does when asked for too early, against 1. */
   early?: number;
 }
@@ -235,6 +243,8 @@ export interface Mind {
   tap: number; swing: number;
   /** Seconds the next blow is still keener; the glass in his shield is broken; what lies about and breaks a fall. */
   keen: number; cracked: boolean; pads: { x: number; y: number; z: number }[];
+  /** The hero: cold lead that lies about, and seconds until what has set on his legs cracks. */
+  pools: Pool[]; coat: number;
   /** How often it was interrupted in a row. */
   row: number;
 }
