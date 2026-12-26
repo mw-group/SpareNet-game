@@ -266,6 +266,11 @@ sight([-4, -8.3, -117], [-4, 25.2, -98.4], 'from the pit up to the edge where he
 // Between the narrow ledge and the sunken stairs the rock is closed.
 pad(33.9, -178, 35.35, -168, 15.5, 'rock', { thick: 0.6 }); pad(34.6, -168, 35.35, -164, 15.5, 'rock', { thick: 0.6 });
 cliff(34.7, -168, 34.7, -164.6, -20, 15.3);
+// Along the rim of the pit the painted earth stands a hand before the slab: a strip of rock shuts what is between them.
+{
+  const k = 10.5 * Math.tan(Math.PI / 8), ring = [[k, 10.5], [-k, 10.5], [-10.5, k], [-10.5, -k], [-k, -10.5], [k, -10.5]], at = ([x, z], f) => [-4 + x * f, -112 + z * f, -0.1];
+  for (let i = 0; i < 5; i++) t.floor([at(ring[i], 0.998), at(ring[i + 1], 0.998), at(ring[i + 1], 0.95), at(ring[i], 0.95)], 'rock', { thick: 0.3 });
+}
 // Under the rock over the low door.
 pad(-24.75, -113.7, -24.02, -110.3, -6.55, 'roof', { thick: 0.2 });
 t.soffits();
