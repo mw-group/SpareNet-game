@@ -796,7 +796,7 @@ const shadow: Sort = {
   edge: { ahead: 60, side: 60, near: 4 },
   mirrors: {
     // As light, as even, as heavy, as pressed down as he goes.
-    grades: [{ speed: 4.2, pace: 0.66, damage: 0.85, taken: 1.15 }, { speed: 3.7, pace: 0.6, damage: 1, taken: 1 }, { speed: 2.9, pace: 0.54, damage: 1.1, taken: 0.88 }, { speed: 1.7, pace: 0.46, damage: 1.25, taken: 0.78 }],
+    grades: [{ speed: 4.2, pace: 0.66, damage: 0.95, taken: 1.05 }, { speed: 3.7, pace: 0.6, damage: 1, taken: 1 }, { speed: 2.9, pace: 0.54, damage: 1.1, taken: 0.88 }, { speed: 1.7, pace: 0.46, damage: 1.25, taken: 0.78 }],
     harm: { light: 52, heavy: 78 },
     kinds: { far: ['run-hit'], near: ['roll-hit'], light: ['light1'], heavy: ['heavy'], parry: ['ward'] },
     asks: [[0.85, 3], [0.68, 3.6], [0.5, 4.2], [0.32, 5], [0.16, 6]], ask: 'asks', down: 'goes-down', waits: 'waits',

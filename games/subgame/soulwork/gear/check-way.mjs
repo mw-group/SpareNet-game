@@ -11,11 +11,13 @@ const { fighter, rnd } = await import('./check-play.mjs');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
 const { Eye } = await import('../camera.ts'), { asOf } = await import('../borders.ts'), her = await import('../guide.ts'), { Folk } = await import('../talk.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
+// DONE=beam-shadow,beam-out: these lie behind him already. HITS=1 tells every blow that lands on him.
+const DONE = (process.env.DONE ?? '').split(',').filter(Boolean);
 // HIGH=1: he would rather not go down into the dark under the heap.
 // AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
 // START=88,8,52,90 puts him there for as long as no lamp is lit: for an area whose neighbour is not built yet. An area without a boss ends when nothing is left to see; NOBOSS=1 does so in any.
 // AREA=gate,field,pillar plays them one after another in this order, in one save: nothing is given to him on the way.
-const ROUTE = (process.env.AREA ?? 'gate').split(','), AREA = ROUTE[0], known = (await get('areas')).map((a) => asOf(a, { step: +(process.env.STEP ?? 1), done: [] })), AREAS = ROUTE.map((id, i) => { const a = known.find((q) => q.id === id); return a && !i && process.env.START ? { ...a, start: process.env.START.split(',').map(Number) } : a; }).filter(Boolean), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
+const ROUTE = (process.env.AREA ?? 'gate').split(','), AREA = ROUTE[0], known = (await get('areas')).map((a) => asOf(a, { step: +(process.env.STEP ?? 1), done: DONE })), AREAS = ROUTE.map((id, i) => { const a = known.find((q) => q.id === id); return a && !i && process.env.START ? { ...a, start: process.env.START.split(',').map(Number) } : a; }).filter(Boolean), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
 const G = 0.5, R = 0.35, HZ = 60, every = (k) => AREAS.flatMap((a) => a[k] ?? []);
 /** How many of the areas he has been sent to by now; what lies in the later ones he passes by, but for lamps and doors. */
@@ -126,7 +128,7 @@ function begins(who, weapon) {
   return { ...g, stats, up: { [weapon]: +(process.env.UP ?? 1) }, bag: { ...g.bag, ...cloth, [weapon]: 1, lid: 1, rivet: 2 }, flask: { more: FLASK[0], better: FLASK[1] }, weight: +(process.env.WEIGHT ?? 0) };
 }
 export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log = false } = {}) {
-  sent = 1; const w = new World(parts(T), AREAS, { ...fresh(''), ...begins(who, weapon) }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero, folk = new Folk(PEOPLE); w.folk = folk;
+  sent = 1; const w = new World(parts(T), AREAS, { ...fresh(''), ...begins(who, weapon), done: [...DONE] }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero, folk = new Folk(PEOPLE); w.folk = folk;
   const out = { won: false, deaths: [], levels: 0, falls: 0, drinks: 0, quiet: [], grades: [0, 0, 0, 0], times: {}, lost: 0, bossTries: 0, seen: new Set(), stuck: [] };
   let since = { s: 0, deaths: 0, tries: 0, drinks: 0, hits: 0 }; out.stages = [];
   const stage = () => { const d = w.deeds; out.stages.push({ id: AREAS[sent - 1].id, s: w.now - since.s, deaths: out.deaths.length - since.deaths, tries: out.bossTries - since.tries, drinks: out.drinks - since.drinks, hits: (out.hits?.length ?? 0) - since.hits, levels: out.levels, up: Math.max(0, ...Object.values(d.up ?? {})), bowls: gear.build(d).drinks ?? h.drinks, worn: Object.values(d.worn).filter(Boolean).join(' '), bag: { ...d.bag }, weight: d.weight, stats: { ...d.stats }, left: [...AREAS[sent - 1].items, ...AREAS[sent - 1].signs].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id) }); since = { s: w.now, deaths: out.deaths.length, tries: out.bossTries, drinks: out.drinks, hits: out.hits?.length ?? 0 }; };
@@ -161,7 +163,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
     if (home && lamps.length) return lamps.map((q) => ({ id: q.id, at: q.at, rest: true }));
     // A lamp in sight draws him before anything else.
     const light = all('rests').filter((q) => !w.deeds.lit.includes(q.id) && far(q.at, pos(h)) < 30 && Math.abs(q.at[1] - h.y) < 3); if (light.length && !out.dark) return light.map((q) => ({ id: q.id, at: q.at }));
-    const l = [...all('rests').filter((q) => !w.deeds.lit.includes(q.id)), ...all('items').filter((q) => !w.did(q.id)), ...all('doors').filter((q) => !w.did(q.id) && (!q.key || w.deeds.bag[q.key])).flatMap((q) => (q.side ? [{ ...q, at: q.side }] : [1.2, -1.2].map((d) => ({ ...q, at: [q.at[0] + Math.sin(q.yaw * Math.PI / 180) * d, q.at[1], q.at[2] + Math.cos(q.yaw * Math.PI / 180) * d] })))), ...all('signs'), ...all('people').filter((q) => !q.stage), ...all('links').filter((q) => q.first && (!q.door || w.did(q.door)) && !w.did(q.id) && !out.seen.has(q.id)).map((q) => ({ id: q.id, at: q.first === 'low' ? q.low : q.high, link: q }))].filter((q) => !given.has(q.id) && !out.seen.has(q.id));
+    const l = [...all('rests').filter((q) => !w.deeds.lit.includes(q.id)), ...all('items').filter((q) => !w.did(q.id)), ...all('doors').filter((q) => !w.did(q.id) && (!q.key || w.deeds.bag[q.key])).flatMap((q) => (q.side ? [{ ...q, at: q.side }] : [0.7, -0.7].map((d) => ({ ...q, door: q.at, at: [q.at[0] + Math.sin(q.yaw * Math.PI / 180) * d, q.at[1], q.at[2] + Math.cos(q.yaw * Math.PI / 180) * d] })))), ...all('signs'), ...all('people').filter((q) => !q.stage), ...all('links').filter((q) => q.first && (!q.door || w.did(q.door)) && !w.did(q.id) && !out.seen.has(q.id)).map((q) => ({ id: q.id, at: q.first === 'low' ? q.low : q.high, link: q }))].filter((q) => !given.has(q.id) && !out.seen.has(q.id));
     return l;
   };
   dress();
@@ -172,7 +174,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       if (hole && (by === 'from above' || by === 'fall')) { (out.holes ??= {})[hole] = (out.holes[hole] ?? 0) + 1; if (out.holes[hole] >= 2) { out.seen.add(hole); say('gives up', hole); } } hole = ''; build = gear.build(w.deeds); plan = null; home = false; by = ''; dress(); } }
     else {
       out.grades[h.load] += 1 / HZ;
-      const up = w.foes.filter((b) => b.stance !== 'dead' && b.way !== 'fall' && Math.abs(b.y - h.y) < 1.8 && Math.hypot(b.x - h.x, b.z - h.z) < (w.room ? 30 : 9) && (w.parts.awake(b) || Math.hypot(b.x - h.x, b.z - h.z) < 4.5) && !(T.foes[b.sort].under && b.stance === 'idle') && w.ground.ray({ x: h.x, y: h.y + 1.2, z: h.z }, { x: b.x, y: b.y + 1.2, z: b.z }) >= 0.99);
+      const rests = w.foes.find((b) => w.parts.lain?.(b)), up = w.foes.filter((b) => b.stance !== 'dead' && b !== rests && b.way !== 'fall' && Math.abs(b.y - h.y) < 1.8 && Math.hypot(b.x - h.x, b.z - h.z) < (w.room ? 30 : 9) && (w.parts.awake(b) || Math.hypot(b.x - h.x, b.z - h.z) < 4.5) && !(T.foes[b.sort].under && b.stance === 'idle') && w.ground.ray({ x: h.x, y: h.y + 1.2, z: h.z }, { x: b.x, y: b.y + 1.2, z: b.z }) >= 0.99);
       let wish;
       if (up.length && h.way === 'ground') {
         if (w.now - lastFight > 60) out.quiet.push([Math.round(lastFight), Math.round(w.now - lastFight), AREAS[sent - 1].id, ...pos(h).map(Math.round)]); lastFight = w.now; out.many = up.length; out.fights = out.fights ?? {}; out.fights[up.length] = (out.fights[up.length] ?? 0) + 1 / HZ; wish = mind({ field: w, h, up, build, lumps: lead.filter((l) => !w.did(l.id)) });
@@ -192,6 +194,8 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
         wish = still();
         if (h.way === 'climb') { const l = w.walk.ride?.link; if (l) { const k = w.walk.ride.up ? 1 : -1; wish.x = Math.sin(l.yaw * Math.PI / 180) * k; wish.z = Math.cos(l.yaw * Math.PI / 180) * k; } }
         else if (h.way === 'still') w.free();
+        // The last one has sat down and waits to be lifted.
+        else if (rests && h.stance === 'idle') { const d = Math.hypot(rests.x - h.x, rests.z - h.z) || 1; if (w.near?.what === 'raise') { if (step % 20 === 0) wish.use = true; } else { wish.x = (rests.x - h.x) / d * 0.5; wish.z = (rests.z - h.z) / d * 0.5; } }
         else if (h.way === 'ground' && h.stance === 'idle') {
           if (h.hp < h.hpMax * 0.5 && h.drinks > 0 && !w.room) wish.drink = true;
           else {
@@ -221,7 +225,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
               else if (n) { const d = Math.hypot(n.at[0] * G - h.x, n.at[1] * G - h.z) || 1; wish.x = (n.at[0] * G - h.x) / d; wish.z = (n.at[1] * G - h.z) / d; wish.run = home || !!w.deeds.drop; }
               else {
                 const g = plan.goal, d = Math.hypot(g.at[0] - h.x, g.at[2] - h.z) || 1;
-                if (w.near?.id === g.id || (d <= 0.6 && w.near && ['item', 'chest'].includes(w.near.what))) { if (step % 20 === 0) { wish.use = true; if (g.rest) { home = false; } } } else if (d > 0.5) { wish.x = (g.at[0] - h.x) / d * 0.5; wish.z = (g.at[2] - h.z) / d * 0.5; }
+                if (w.near?.id === g.id || (d <= 0.6 && w.near && ['item', 'chest'].includes(w.near.what))) { if (step % 20 === 0) { wish.use = true; if (g.rest) { home = false; } } } else if (d <= 0.5 && g.door) { const e = Math.hypot(g.door[0] - h.x, g.door[2] - h.z) || 1; wish.x = (g.door[0] - h.x) / e * 0.5; wish.z = (g.door[2] - h.z) / e * 0.5; } else if (d > 0.5) { wish.x = (g.at[0] - h.x) / d * 0.5; wish.z = (g.at[2] - h.z) / d * 0.5; }
               }
             }
           }
@@ -255,6 +259,8 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       if (n.t === 'dropped') { build = gear.build(w.deeds); } if (n.t === 'lost-weight') { out.lost += n.count; say('loses for good', n.count); }
       if (n.t === 'picked-up') { out.laid = null; say('takes back', n.count); build = gear.build(w.deeds); plan = null; } if (n.t === 'weight') build = gear.build(w.deeds);
       if (n.t === 'room') { out.bossTries++; if (out.bossFrom === undefined) { out.bossFrom = w.now; out.bossFlask = `${w.deeds.flask?.more},${w.deeds.flask?.better}`; out.bossLevels = out.levels; out.bossDeaths = out.deaths.length; out.bossUp = Math.max(0, ...Object.values(w.deeds.up ?? {})); } say('the mist shuts'); } if (n.t === 'won') { say('THE BOSS FALLS'); stage(); if (sent === AREAS.length) out.won = true; else { sent++; out.ready = undefined; shutOut = -1; home = true; plan = null; } }
+      if (n.t === 'sat') say('it has sat down'); if (n.t === 'lifted') { w.released(n.who); w.free(); say('lifts it down'); }
+      if (n.t === 'hit' && n.who === h && process.env.HITS) say('hit by', n.by?.sort, n.by?.move, 'free', sight?.free.toFixed(2));
       if (n.t === 'broke') { say('a board breaks'); out.broke = (out.broke ?? 0) + 1; out.knows = true; }
     }
     if (out.won) break;
