@@ -141,4 +141,27 @@ m.save('cloth', True)
 # The bell, from its rim up, and the horn: it lies, its mouth towards +X.
 m = Mesh(); round_(m, [(0.98, 0, 0.75), (0.86, 0.3, 0.95), (0.62, 1.1, 0.85), (0.42, 1.7, 0.7), (0.14, 1.94, 1), (0.1, 2.66, 0.6)], BRONZE); m.save('bell', True)
 m = Mesh(); round_(m, [(1.42, 0, 1), (0.98, 0.32, 0.6), (0.52, 0.94, 0.8), (0.26, 1.84, 0.7), (0.2, 2.54, 0.5)], BRONZE); m.p = [np.array([p[1], p[0], p[2]]) for p in m.p]; m.n = [np.array([n[1], n[0], n[2]]) for n in m.n]; m.i = [m.i[k + j] for k in range(0, len(m.i), 3) for j in (0, 2, 1)]; m.save('horn', True)
+# ───── Lead that ran to the foot of a wall and stopped: 4 m along X, the wall at Z 0. EVEN is the light at which it is as grey as the pool; where the pool is white (names in -w) that is 1 ─────
+EVEN = 0.6
+def white(m, name): m.c = [[{0.2: 0.3, 0.72: 0.66}.get(c[0], min(1, 1 - (EVEN - c[0]) * 2.4))] * 3 + [1] for c in m.c]; m.save(name + '-w')
+def shore(name, gaps, highs, wides):
+    """`gaps`: how far from the wall it stopped; `highs`: how thick its edge is; `wides`: where it is level again. Both ends are alike in all of them."""
+    m = Mesh(); xs = np.linspace(-2, 2, len(gaps) + 2); g, h, w = [0.16, *gaps, 0.16], [0.045, *highs, 0.045], [1.3, *wides, 1.3]
+    grid(m, xs, [[(0, 0, 0.2), (b * 0.9, a + 0.04 + b * 0.5, 0.72), (b, a + 0.2 + b, 0.93), (-0.012, c, EVEN)] for a, b, c in zip(g, h, w)], UP, UP); m.save(name); white(m, name)
+shore('shore-a', (0.06, 0.02, 0.2, 0.34, 0.1), (0.07, 0.09, 0.05, 0.03, 0.06), (1.05, 1.5, 1.9, 1.35, 0.9))
+shore('shore-b', (0.3, 0.42, 0.24, 0.03, 0.05), (0.03, 0.035, 0.05, 0.085, 0.07), (1.7, 1.45, 0.95, 1.1, 1.6))
+shore('shore-c', (0.05, 0.22, 0.1, 0.3, 0.02), (0.06, 0.04, 0.075, 0.035, 0.08), (1.6, 1.1, 1.4, 2.0, 1.55))
+# The same for a pool seen from high above.
+m = Mesh(); grid(m, [-2, -1.1, 0.2, 1, 2], [[(0, 0, 0.22), (b, a, 0.85), (-0.012, c, EVEN)] for a, b, c in ((0.2, 0.05, 1.3), (0.08, 0.08, 1.8), (0.4, 0.04, 1.1), (0.12, 0.07, 1.6), (0.2, 0.05, 1.3))], UP, UP); m.save('shore-big')
+# Where it ran over a kerb it hangs down in front of it.
+m = Mesh(); grid(m, [-2, -1.2, -0.3, 0.8, 2], [[(0.262, 0, EVEN), (0.2, a, 0.9), (0.05, a + 0.08 + b * 0.3, 0.5), (-0.012, b, EVEN)] for a, b in ((0.1, 0.5), (0.2, 0.85), (0.07, 0.4), (0.24, 1), (0.1, 0.5))], UP, UP); m.save('shore-k')
+# Shallow folds in its skin, bent the way it ran (towards +Z): each a line of points, how wide it is there.
+def folds(name, *lines):
+    m = Mesh()
+    for line in lines:
+        P = np.array(line, float); P = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]]); mid = (-P[:-3] + 9 * P[1:-2] + 9 * P[2:-1] - P[3:]) / 16; line = [q for k in range(len(P) - 2) for q in ([P[k + 1], mid[k]] if k < len(mid) else [P[k + 1]])]
+        rows = [[(-0.012, z - w * 0.6, EVEN), (0.022 * min(1, w * 3), z, EVEN + 0.3 * min(1, w * 3)), (0.006, z + w * 0.24, EVEN - 0.15 * min(1, w * 3)), (-0.012, z + w * 0.8, EVEN)] for x, z, w in line]; grid(m, [p[0] for p in line], rows, UP, UP)
+    m.save(name); white(m, name)
+folds('fold-a', [(-2.7, -1, 0.02), (-1.4, -0.1, 0.36), (0.3, 0.3, 0.46), (1.7, -0.15, 0.4), (2.7, -1.1, 0.02)])
+folds('fold-b', [(-2.4, -0.5, 0.02), (-1.1, 0.15, 0.42), (0.6, 0.2, 0.3), (2.2, -0.8, 0.02)], [(-0.2, 1.05, 0.02), (1.2, 1.05, 0.38), (2.6, 0.1, 0.02)])
 (Path(sys.argv[1]) if len(sys.argv) > 1 else Path('/dev/stdout')).write_text(json.dumps({'names': NAMES, 'courses': TABLE}) + '\n')

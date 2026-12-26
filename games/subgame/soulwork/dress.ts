@@ -477,12 +477,25 @@ function lays(a: Area, out: Dressed): void {
   const pics = wallpics(a)?.parts; if (!pics) return;
   out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } if (wallpics(a).gloom) q.color = dimmed(q.color ?? '#ffffff', 0.56); out.faces.push({ ...o, pic, part: asFace(o.part) }); } return !pic; });
 }
-/** Lead that has gone cold is darker along its shore: a strip on each side of a level pool, dark outside. */
-function cooled(f: Area['floors'][number], out: Dressed): void {
-  const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), y = f.p[0][2]; if (f.p.length !== 4 || f.p.some((q) => q[2] !== y)) return;
-  // The walls round the big pool stand half a metre in it.
-  const big = Math.max(...xs) - Math.min(...xs) > 20 ? 0.5 : 0, x0 = Math.min(...xs) + big, x1 = Math.max(...xs) - big, z0 = Math.min(...zs) + big, z1 = Math.max(...zs) - big, wide = Math.min(1.8, (x1 - x0) / 3, (z1 - z0) / 3), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
-  for (const [x, z, yaw, long] of [[mx, z1, 0, x1 - x0], [mx, z0, 180, x1 - x0], [x1, mz, 90, z1 - z0], [x0, mz, 270, z1 - z0]]) out.faces.push({ x, z, pic: 'whitelead', part: { kind: 'glb', name: 'p-face-0011', at: [x, y + (yaw % 180 ? 0.02 : 0.03), z], turn: [-90, yaw, 0], scale: [long, wide, 1], color: '#efefef' } });
+/** Lead that has gone cold: at the foot of the walls it stopped in a bent, uneven edge, and its skin has a few shallow folds. Where it ran on into more lead there is no edge, and over a kerb it hangs down. `tone`: '-w' for the parts of a white pool. */
+function cooled(a: Area, f: Floor, tone: string, out: Dressed): void {
+  const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), y = f.p[0][2], x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), wx = x1 - x0, wz = z1 - z0;
+  if (f.p.length !== 4 || (f.thick ?? 0.4) < 0.5 || f.p.some((q) => q[2] !== y) || Math.min(wx, wz) < 2) return;
+  // The big pool is seen from high above: the same, six times as large. The walls round it stand half a metre in it.
+  const big = Math.max(wx, wz) > 50, size = big ? 6 : Math.min(wx, wz) > 20 ? 2 : 1, back = big ? 0.5 : 0, lay = (name: string, x: number, z: number, yaw: number, high: number, long: number, wide = size): void => { out.faces.push({ x, z, pic: 'whitelead', side: 'near', part: { kind: 'glb', name, at: [x, y + high, z], turn: [0, yaw, 0], scale: [long, size, wide], color: tone ? '#ffffff' : '#cecece' } }); };
+  const runs = (x: number, z: number): Floor | undefined => a.floors.find((g) => g !== f && g.look === 'lead' && Math.abs(g.p[0][2] - y) < 0.3 && over(g, x, z));
+  const dice = (px: number, pz: number, k: number, m: number): number => { const v = Math.sin(px * 12.9898 + pz * 78.233 + k * 37.719 + m * 4.7) * 43758.5453; return v - Math.floor(v); };
+  // Along each side; `n` looks away from the wall.
+  for (const [ax, az, ux, uz, long, nx, nz, yaw] of [[x0, z0, 1, 0, wx, 0, 1, 0], [x0, z1, 1, 0, wx, 0, -1, 180], [x0, z0, 0, 1, wz, 1, 0, 90], [x1, z0, 0, 1, wz, -1, 0, 270]]) {
+    const n = Math.max(1, Math.round(long / size / 4)), part = long / n;
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) * part, x = ax + ux * u, z = az + uz * u; const near = [-0.3, 0, 0.3].map((k) => runs(x + ux * k * part - nx * 0.06, z + uz * k * part - nz * 0.06)).filter((g) => !!g); if (near.length) { if (near.length > 1 && near.every((g) => g.p[0][2] > y + 0.2)) lay('p-shore-k', x, z, yaw, 0, part / 4, 1); continue; } lay('p-shore-' + (big ? 'big' : 'abc'[Math.floor(dice(x, z, 1, 1) * 3)] + tone), x + nx * back, z + nz * back, yaw, ux ? 0.014 : 0.018, part / 4, Math.min(size, Math.min(wx, wz) / 4.2)); }
+  }
+  // The folds lie across the way it ran, which is the longer one.
+  if (big) return; const nu = Math.floor(Math.max(wx, wz) / size / 5.5), nv = Math.max(1, Math.floor(Math.min(wx, wz) / size / 7)), way = wx > wz ? 90 : 0, k = Math.min(size, Math.min(wx, wz) / 8);
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    const d = (q: number): number => dice(x0 + i, z0 + j, q, 5), u = (i + 0.3 + 0.4 * d(1)) / nu, v = (j + 0.4 + 0.2 * d(2)) / nv, x = x0 + wx * (way ? u : v), z = z0 + wz * (way ? v : u); 
+    lay((d(3) < 0.5 ? 'p-fold-a' : 'p-fold-b') + tone, x, z, way + (d(5) - 0.5) * 40, 0.012, k, k);
+  }
 }
 /** How far the two sides of a wall go on beyond each of its ends, to meet the sides of the walls it runs into there. `whole`: it is higher or lower than they are, and so it ends in a face of its own. */
 interface Ends { a: [number, number]; b: [number, number]; whole: [boolean, boolean]; /** Another wall of the same height closes it. */ shut: [boolean, boolean]; /** Two rocks meet here on this side with an outer corner: the way the other one goes on. */ bend: ([number, number] | null)[][] }
@@ -538,7 +551,7 @@ function within(w: Wall, x: number, z: number): boolean {
 const FOOT = 0.5, TOP = 0.559, SHADOW = 0.375;
 /** A wall as flat faces: dark at its foot, in its corners and under what covers it, lighter in between. */
 function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
-  if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(f, out);
+  if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(a, f, kit.tints?.lead ? '' : '-w', out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const sides: Side[] = [];
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
