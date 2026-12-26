@@ -112,7 +112,7 @@ ear.stop();                         // 离开场景
 
 环越往上，风的音越高一点（一环 23.7 米，从区域的 `start` 算起）。
 
-**文件有了，规则还没有，出来的时候叫 08**：`wall-knock` 敲墙，`wall-answer` 回敲，都是一下一个文件，第二环比玩家多一下，第四环一样多，第六环没有；`crumb-rings` 扔铅渣；`tube-hears` 听筒；`cable-slide` 滑吊索；`robe-rises` 剪断别人的绳子；`load-swept` 重量被扫走；`two-parted` 链子砍断，`two-freed` 链子滑脱。曲子 `gap` 很安静，断口那里照设定只有风和链子，不放；想放在滑回早秤街那一段。
+**文件有了，规则还没有，出来的时候叫 08**：`wall-knock` 敲墙，`wall-answer` 回敲，都是一下一个文件，第二环比玩家多一下，第四环一样多，第六环没有；`crumb-rings` 扔铅渣；`tube-hears` 听筒；`cable-slide` 滑吊索；`robe-rises` 剪断别人的绳子；`load-swept` 重量被扫走。第七环的小链子接好了（12-27）：砍进去铁响一声，刀太轻只碰一下，站上去铁边吱一声，断了 `two-parted`，滑脱 `two-freed`，之后 `two-chain` 不再响。曲子 `gap` 很安静，断口那里照设定只有风和链子，不放；想放在滑回早秤街那一段。
 
 **怪**：高盘的三种和收绳的，每一招的预备声都按 02 的时间做好接好了，最响处就是打到的那一刻；改了 `hit` 要跑 `check-ear.mjs`。吊链的三种只有脚步、在附近、倒下，招式还没有；已经有的零件：`listen-lifts` `listen-strikes` `rust-runs`（最响处正好在 0.8 秒的最后）`rust-leaps`，`linked-holds`，`scrape-cuts` `powder-flies` `sack-bursts`。绳子的消息都有声音，绷直是一声低音，拖人的时候绞盘一直转（`gather-hauls`）。
 收绳的曲子 `gather1`、`gather2` 小节一样，按他的 `phase` 换；倒下 2 秒后绳子松，8 秒后 `gather-end` 响一遍，剩一个低音。

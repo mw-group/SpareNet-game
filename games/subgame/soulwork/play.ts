@@ -403,9 +403,11 @@ export class Play {
       case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.4, 0.6, drives(h, n.by), 150); s.nudge(n.by, drives(h, n.by), f.turned * gives(n.by), 7); u.learned('try-guard'); break;
       case 'riposte': case 'backstab': { const q = chips(h, n.who, n.at, drives(h, n.who)); s.flash(q.at, 2); s.burst('chip', q.at, f.end.chips, f.speed, 0.6, f.size, q.to, f.fan * q.fan); } if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.6, 0.6); if (n.who.stance !== 'dead') s.nudge(n.who, drives(h, n.who), f.end.lean * gives(n.who), f.back); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
-      case 'scraped': s.burst('spark', n.at, 4, 2.6, 0.3); break;
+      // A wall answers in ink and dust, not in light: whoever strikes along a wall would see it glitter at every blow.
+      case 'scraped': s.burst('chip', n.at, 5, 2.4, 0.4, 1.1); s.burst('dust', n.at, 2, 0.5, 0.5, 1); break;
       case 'no-weapon': u.tell(say('no-weapon'), 2.2); break;
-      case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
+      case 'clang': if (n.at) { s.burst('chip', n.at, 7, 3, 0.45, 1.3); s.burst('dust', n.at, 3, 0.6, 0.6, 1.2); } break;
+      case 'bounced': if (n.at) s.burst('spark', n.at, 4, 3, 0.3); break;
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
       case 'died':
         if (n.who === h) { u.big('dead', 3.6, 20, 0.3); this.target = null; fell(w.deeds, n.by?.sort ?? 'fall'); } else if (n.who.sort !== 'shadow') { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }

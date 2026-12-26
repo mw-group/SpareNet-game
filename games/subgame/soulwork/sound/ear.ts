@@ -433,6 +433,11 @@ export class Ear {
       case 'toppled': this.play('post-falls', n.at, 0.9); break;
       case 'pulled': this.play('post-out', null, 0.8); break;
       // The point on the wall: what the wall is made of, lightly.
+      // The small chain between the two at the seventh link: a blow that bites rings out, one too light only knocks.
+      case 'chain-held': this.play('on-iron', n.at, n.bit ? 1 : 0.4, n.bit ? 0.9 : 1.15); break;
+      case 'chain-tips': this.play('chain-bears', null, 0.8, 1.2); break;
+      case 'chain-cut': this.play('two-parted', null, 0.9); break;
+      case 'chain-freed': this.play('two-freed', null, 0.9); break;
       case 'scraped': this.play('on-' + this.wall(n.at), n.at, h.move === 'heavy' ? 0.6 : 0.45, this.bite.ring * 1.1); break;
       case 'no-weapon': this.play('empty', null, 0.6); break;
       case 'clang': { const at = n.at ?? n.who, on = this.wall(at); if (n.who === h) this.bites(on, at, h.move === 'heavy'); else this.play('on-' + on, at, 0.8); break; }
@@ -446,8 +451,9 @@ export class Ear {
       case 'lost': this.aware.delete(n.who.id); break;
       case 'notice': this.aware.add(n.who.id); if (n.who.sort === 'catcher') this.play('catch-listens', n.who); else if (!SILENT.has(n.who.sort)) this.play('notice', n.who, 0.8, n.who.sort === 'tethered' ? 1.15 : n.who.sort === 'leadback' ? 0.8 : 1); break;
       case 'died':
+        // The shadow is lifted down, and the pan is heard then; it does not fall.
         this.due = this.due.filter((d) => d.b !== n.who);
-        if (n.who === h) { this.due = []; this.play('death'); this.music('', 1.5); } else { const name = DIES[n.who.sort] ?? 'foe-down'; if (h.move === 'kill' || h.move === 'backstab') this.after(0.6 / this.bite.end, name, this.loud(n.who)); else this.play(name, n.who); if (n.who.sort === 'gatherer') this.after(2, 'ropes-slacken'); }
+        if (n.who === h) { this.due = []; this.play('death'); this.music('', 1.5); } else { if (n.who.sort === 'shadow') break; const name = DIES[n.who.sort] ?? 'foe-down'; if (h.move === 'kill' || h.move === 'backstab') this.after(0.6 / this.bite.end, name, this.loud(n.who)); else this.play(name, n.who); if (n.who.sort === 'gatherer') this.after(2, 'ropes-slacken'); }
         break;
       case 'fell': if (n.who.sort === 'leaner' && n.who.loose) this.play('lean-over', n.who); break;
       case 'landed': if (n.deep < 30) this.play({ link: 'land-link', felt: 'land-felt', straw: 'land-felt', grass: 'land-grass' }[this.floor(n.who)] ?? 'land', n.who === h ? null : n.who, Math.min(1, 0.4 + n.deep * 0.12)); break;
@@ -640,7 +646,7 @@ export class Ear {
     const w = this.w, h = w.hero, id = w.here === 'high' || w.here === 'chain' ? w.here : '', of = id && this.got.has(id) ? w.areas.find((a) => a.id === id) : undefined, far = (at: readonly number[]): number => Math.hypot(at[0] - h.x, (at[1] - h.y) * 1.5, at[2] - h.z);
     this.below(dt); if (!of && !this.hold.size) return;
     for (const [sign, [name, near, after]] of Object.entries(HELD)) {
-      const at = of?.signs?.find((q) => q.id === sign)?.at, there = at && (!after || w.deeds.done.some((d) => d.endsWith(after))), v = there ? Math.max(0, 1 - far(at) / near) ** 1.2 * 0.9 : 0, l = this.hold.get(sign);
+      const at = of?.signs?.find((q) => q.id === sign)?.at, there = at && (!after || w.deeds.done.some((d) => d.endsWith(after))) && !(name === 'two-chain' && w.deeds.done.some((d) => d === 'chain-cut' || d === 'chain-pulled')), v = there ? Math.max(0, 1 - far(at) / near) ** 1.2 * 0.9 : 0, l = this.hold.get(sign);
       if (v > 0.02) { if (l) l.volume += (v - l.volume) * Math.min(1, dt * 3); else { this.idle.set(name, 0); this.hold.set(sign, this.ctx.audio.loop(name, { volume: 0 })); } } else if (l) { l.stop(0.4); this.hold.delete(sign); }
     }
     if (!of || GREAT.has(this.song)) return;
@@ -722,15 +728,17 @@ export class Ear {
   }
   /** The great scale moves by one step when he sits down or wakes for the first time after one of the two has fallen (docs/SCALE.md). */
   private moves(after: number): void { const now = stage(this.w.deeds); if (now > this.scale) void this.ctx.load(SCALE); if (now > this.scale) this.after(after, now === 2 ? 'scale-greater' : 'scale-moves', 0.9); this.scale = now; }
+  /** The shadow holds still. A moment longer than it does, so that no single stroke of the drum falls between two of its stillnesses. */
+  private stills = 0;
   /** The music of the great fight gets lighter as he does; in between he mumbles. */
   private fight(dt: number): void {
     // When he has straightened his back, his tune is heard whole, once.
     if (this.endT > 0) { this.endT -= dt; if (this.song === '' && this.endT <= 0) { this.music(this.end[0], 0.05, 0.6); this.endT = -this.end[2]; } } else if (this.endT < 0 && (this.endT = Math.min(0, this.endT + dt)) === 0 && this.song === this.end[0]) this.music('', 0.1);
     // As long as he draws somebody in, his drum turns.
     const line = this.w.rope, draws = !!line?.hauls && line.taut && this.w.hero.stance !== 'dead';
-    if (draws && !this.reel) { this.idle.set('gather-hauls', 0); this.reel = this.ctx.audio.loop('gather-hauls', { volume: 0.8 }); } else if (!draws && this.reel) { this.reel.stop(0.12); this.reel = null; }
+    if (draws && !this.reel) { this.reel = this.ctx.audio.loop('gather-hauls', { volume: 0.8 }); } else if (!draws && this.reel) { this.reel.stop(0.12); this.reel = null; }
     // The drums are his wish to strike. While it holds up its hands, and once it sits, there are none.
-    const s = this.w.boss; if (this.drums && s?.sort === 'shadow') { const calm = s.stance === 'act' && ['asks', 'goes-down', 'waits'].includes(s.move); this.music(calm || this.w.hero.stance === 'dead' ? '' : SONGS.shadow[s.hp / s.hpMax < 0.5 ? 1 : 0], calm ? 1 : 0.3, BATTLE); return; }
+    const s = this.w.boss; if (this.drums && s?.sort === 'shadow') { if (s.stance === 'act' && ['asks', 'goes-down', 'waits'].includes(s.move)) this.stills = 0.3; else this.stills -= dt; const calm = this.stills > 0; this.music(calm || this.w.hero.stance === 'dead' ? '' : SONGS.shadow[s.hp / s.hpMax < 0.5 ? 1 : 0], calm ? 1 : 0.3, BATTLE); return; }
     const b = this.w.boss; if (!b || b.stance === 'dead' || !GREAT.has(this.song)) return; const own = SONGS[b.sort];
     if (own && ENDS[b.sort]) { this.music(own[this.phase(b)] ?? own[own.length - 1], 2.5, BATTLE); if ((this.voiceT -= dt) <= 0) { this.voiceT = 8 + Math.random() * 7; if (b.stance === 'idle') this.play(b.sort === 'gatherer' ? 'gather-near' : 'bear-shifts', b, 0.8, 1, 60); } return; }
     if (own && b.sort !== 'swallower') { this.music(own[this.second ? 1 : 0], 2.5, BATTLE); return; }
