@@ -113,7 +113,7 @@ def export(m):
         n=yup(f.normal)
         for loop in f.loop_indices:
             index=me.loops[loop].vertex_index
-            uv=tuple(me.uv_layers.active.data[loop].uv)
+            u,v0=me.uv_layers.active.data[loop].uv;uv=(u,1-v0)  # glTF counts v from the top
             key=(index,uv,n)
             if key not in lookup:
                 lookup[key]=len(points)
