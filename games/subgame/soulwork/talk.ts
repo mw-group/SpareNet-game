@@ -7,7 +7,7 @@ type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; /** Handed to the hero after it. */ gives?: string; /** How many of it, one if left out. */ many?: number; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
 interface Person { until?: string; /** Not here from the first of these marks to the second. */ away?: [string, string]; talks: Talk[] }
 /** content/people.ts. */
-export interface People { people: Record<string, Person>; cries: Record<string, { before: string; text: Words }> }
+export interface People { people: Record<string, Person>; cries: Record<string, { before: string | string[]; text: Words }> }
 
 export class Folk {
   private all: People; /** How many of the lines for afterwards were said since the hero last rested. */ private said = new Map<string, number>();
@@ -38,7 +38,7 @@ export class Folk {
   rested(): void { this.said.clear(); }
   /** What a foe says before this blow, once somebody has taught the hero to hear it. */
   cry(sort: string, move: string, d: Deeds): Words | null {
-    const c = this.all.cries[sort]; if (!c || c.before !== move) return null;
+    const c = this.all.cries[sort]; if (!c || ![c.before].flat().includes(move)) return null;
     return Object.values(this.all.people).some((p) => p.talks.some((t) => t.teaches?.includes(sort) && d.done.includes(t.id))) ? c.text : null;
   }
 }

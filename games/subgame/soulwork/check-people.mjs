@@ -41,7 +41,7 @@ for (const [who, p] of Object.entries(all.people)) {
 }
 for (const [f, c] of Object.entries(all.cries)) {
   words(`cry ${f}`, c.text, CRY);
-  if (!foes[f] || !c.before) later(!c.before, f, foes[f] ? 'which blow?' : 'no such foe'); else if (!JSON.stringify(foes[f]).includes(`"${c.before}"`)) fault(f, `no such blow: ${c.before}`);
+  if (!foes[f] || !c.before) later(!c.before, f, foes[f] ? 'which blow?' : 'no such foe'); else for (const b of [c.before].flat()) if (!JSON.stringify(foes[f]).includes(`"${b}"`)) fault(f, `no such blow: ${b}`);
 }
 
 // ───── Walks through the three areas in every order, by the rules of talk.ts: every line must be heard in some walk, and nobody may be in two areas one can walk between.

@@ -223,11 +223,11 @@ export const more: Record<string, Talk[]> = {
   ],
 };
 
-/** What the foes of the street and the foundry say (docs/STREET.md, FOUNDRY.md, LOWPAN.md, FOES2.md). `before`: 02 fills in the blow. */
-export const cries: Record<string, { before: string; text: Words }> = {
-  weigher: { before: '', text: ['Heavier.', '昨日より、重い。', '比昨天重。'] },
-  underfloor: { before: '', text: ["It's mine.", 'わたしのだ。', '是我的。'] },
-  hungout: { before: '', text: ['Peg me tighter.', 'きつく留めて。', '夹紧一点。'] },
+/** What the foes of the street and the foundry say (docs/STREET.md, FOUNDRY.md, LOWPAN.md, FOES2.md). `before`: the blow it is said with (docs/FOES.md). */
+export const cries: Record<string, { before: string | string[]; text: Words }> = {
+  weigher: { before: 'dip', text: ['Heavier.', '昨日より、重い。', '比昨天重。'] },
+  underfloor: { before: 'clutch', text: ["It's mine.", 'わたしのだ。', '是我的。'] },
+  hungout: { before: 'drop', text: ['Peg me tighter.', 'きつく留めて。', '夹紧一点。'] },
   ladler: { before: 'fill', text: ['Once more.', 'もういちど。', '再来一遍。'] },
   miscast: { before: 'lash', text: ['Not forgotten.', 'まだ、覚えてる。', '还记得。'] },
   trimmer: { before: 'clip', text: ['Too much.', 'はみだしてる。', '多了。'] },
@@ -235,7 +235,7 @@ export const cries: Record<string, { before: string; text: Words }> = {
   paving: { before: 'tremble', text: ['Step here.', 'こっちを踏んで。', '踩这边。'] },
   turntaker: { before: 'kneel', text: ['My turn now.', 'こんどは、わたし。', '换我了。'] },
   sunk: { before: 'reach', text: ['Pull me up.', '引きあげて。', '拉我一把。'] },
-  allbearer: { before: 'offer', text: ['Give it to me.', 'こちらへ。', '给我吧。'] },
+  allbearer: { before: ['offer', 'empty'], text: ['Give it to me.', 'こちらへ。', '给我吧。'] },
 };
 
 /** The lamplighter on the street and in the foundry, for content/guide.ts; `by` goes to the others of that kind. */
@@ -253,7 +253,7 @@ export const guide = [
   { id: 'guide-by-hungout', by: 'hungout', lines: [
     ['They cannot leave the line they hang on.', '吊られている綱からは、離れられないの。', '晾着的，离不开那根绳子。'],
     ['Stand between two lines, and they cannot reach.', '綱と綱のあいだに立てば、届かない。', '站在两根绳子中间，它够不着。'],
-    ['A heavy blow cuts the line. Then they come down slowly. Let them.', '重い一撃なら、綱が切れる。ゆっくり下りてくる。待ってあげて。', '重重砍一下，绳子就断。它下来得很慢，等一等。'],
+    ['One heavy blow cuts the line. What comes down after that is only a cloth.', '重い一撃で、綱が切れる。そのあと下りてくるのは、ただの布。', '重重砍一下，绳子就断。飘下来的，只是一块布了。'],
   ] },
   { id: 'guide-street', area: 'street', lines: [
     ['On this street they stop talking when one comes near.', 'この通りでは、近づくと、みんな黙るの。', '这条街上，人一走近，就都不说话了。'],
