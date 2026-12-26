@@ -1,0 +1,15 @@
+Three pictures of walls. The walls of the game are rough and empty now: this is the repair, and the most looked-at surface of the whole game. refs/stone.jpg is the FLOOR of the same world, which the owner likes: the walls must be
+its sisters: same ink, same depth between light and dark, same breadth of brush, the same kind of chipped, dry-brushed edge. Open it first and lay every picture beside it.
+Each picture: SQUARE, as large as the tool gives, THREE METRES of wall in width and height, seen exactly from the front and filling the picture evenly to the border: no perspective, no vignette, no frame, no light from one side
+lying over the whole picture. Each is repeated in every direction: what leaves the picture on the right comes in again on the left, the same above and below, in the same tone, no seam, no line. No single
+striking stain, crack or stone that would betray the repetition. No plants, no writing, no crosses, no faces. A program makes a height out of the lightness afterwards: joints and hollows are DARK, the faces of the
+stones middle to light, chipped edges a little lighter; no black stain in the middle of a stone, no white stone lying deep.
+HOW MUCH: the material must be felt at once from three metres and from fifteen: every stone has its own tone (three or four different greys), within each face two or three broad washes, some dry-brush grain, a few small chips and
+pits. But no uniform scribble: the big order of stones is read first, the grain second. On average 60 percent paper, joints 15 to 25, brightest edges 85: a hero in black clothes stands in front and must be seen.
+masonry.png - THE WALL OF A FORTRESS-LIKE WEIGHING HALL: hewn blocks laid in level courses by hand, course heights unequal (25 to 55 cm), block lengths very unequal (30 to 110 cm), six to eight courses in the picture, joints one to three cm, dark,
+now and then opened; broken corners, two or three blocks set back a little, one split block, faint pale streaks where water ran down from a joint.
+crag.png - NATURAL CLIFF, never built: big planes split along slanting and upright breaks, two or three large masses (one to two metres), smaller wedges between them, deep dark clefts of unequal width, layers that slope slightly, pale worn
+ridges. No level joints, no bricks, no round boulders, no mountains or landscape: it is a wall one stands in front of.
+oldstone.png - THE INSIDE OF AN IMMENSE ANCIENT SHAFT: very large smooth-worn ashlars (90 to 150 cm long, 60 to 90 high), laid level, four courses at most in the picture, joints as thin as a finger and dark, some edges rounded and chipped by centuries, long
+faint water marks running downwards across several stones, shallow tool marks slanting, a few holes for old wooden pegs. Calmer than masonry.png, a little darker (on average 52 percent paper).
+sheet.jpg - each of the three laid 2 x 2, side by side, with refs/stone.jpg 2 x 2 at the end.

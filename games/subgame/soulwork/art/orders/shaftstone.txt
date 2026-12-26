@@ -1,0 +1,10 @@
+One picture of a wall. refs/masonry.png is a wall of the same world, ACCEPTED by the owner's director: open it first; this is its much older, darker brother from the inside of an immense ancient shaft. Same hand, same ink, same
+breadth of brush, same kind of chipped dry-brushed edge. An earlier try failed because all blocks had the same size and lay as exactly as in a modern brick wall, with a small round hole in every second block: do nothing like that.
+The picture: SQUARE, as large as the tool gives, FIVE METRES of wall in width and height, seen exactly from the front and filling the picture evenly to the border: no perspective, no vignette, no frame, no light from one side lying over
+the whole picture. It is repeated in every direction: what leaves the picture on the right comes in again on the left, the same above and below, in the same tone, no seam, no line. No single striking stone, stain or crack that would betray the
+repetition. No plants, no writing, no crosses, no faces, no holes, no black dots. A program makes a height out of the lightness afterwards: joints and hollows are DARK, faces of stones middle, chipped edges a little lighter.
+shaftstone.png - OLD HEWN STONE, set by hand a thousand years ago and settled since: heavy blocks of VERY UNEQUAL size, the largest 170 cm long and 90 high, the smallest wedges 20 cm; courses that rise and sink a little, of very unequal
+height (30 to 90 cm), here and there one tall block reaching through two courses with small stones packed beside it; joints one to four cm, dark, some opened wide where a corner has broken off; many corners rounded or chipped, three or four blocks
+sunk back a hand's breadth and darker, some split across; faces hollowed and pitted by water, broad WATER MARKS running down over several stones, darker and paler, of unequal length and width, fading out softly. Every stone has its own tone
+(four or five greys). The big order of stones is read first, the grain second. Darker than masonry.png: on average 48 percent paper, joints 12 to 20, brightest chipped edges 75.
+sheet.jpg - the picture laid 2 x 2, beside refs/masonry.png laid 2 x 2.
