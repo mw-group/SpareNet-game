@@ -67,7 +67,7 @@ export class Play {
   }
   private further = (): void => {
     const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null); return; }
-    this.hush(); this.save();
+    const who = this.scene.speaker; this.hush(); this.scene.ended(who); this.save();
   };
   private hush(): void { if (!this.talk) return; this.talk = null; this.scene.speaker = ''; this.hud.speech(''); this.world.free(); this.ctx.input.controls(this.buttons()); this.wish = still(); this.rollFor = 0; }
   private hears(): void { const { input } = this.ctx; this.wish = still(); const away = this.caught && !input.captured; this.caught = input.captured; if (away || input.pressed('menu')) { this.hush(); this.pause(); } else if (input.pressed('use') || input.pressed('light')) this.further(); }

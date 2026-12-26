@@ -12,7 +12,7 @@ export interface Spot { x: number; y: number; z: number }
 export interface Floor { p: [number, number, number][]; look: string; thick?: number;
   /** A bridge or board: gives way under a hero more laden than this (0 to 3). */
   bears?: number }
-/** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open. */
+/** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open; 'left-<who>' opens when that person has gone for good. */
 export interface Wall { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
 interface Placed { id: string; at: [number, number, number]; yaw?: number }
 export type Rest = Placed;

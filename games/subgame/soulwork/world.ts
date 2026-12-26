@@ -128,7 +128,7 @@ export class World implements Field {
     for (const a of more) { this.raise(a); for (const l of a.links) if (l.kind === 'lift' && !this.lifts.has(l.id)) this.lifts.set(l.id, l.first === 'high' || l.needs !== undefined ? 1 : 0); }
   }
   private lay(): void {
-    this.ground = this.parts.ground(this.areas); for (const id of this.deeds.done) this.ground.open(id);
+    this.ground = this.parts.ground(this.areas); for (const id of this.deeds.done) this.ground.open(id); this.left.clear();
     if (this.room) this.ground.mist(this.room.id, true); for (const f of this.gone) this.ground.fall?.(f);
   }
   /** This one is far away and goes, with everything in it. What was done there is in the deeds; who was struck down and what broke since the last rest is remembered. */
@@ -141,6 +141,9 @@ export class World implements Field {
     for (const l of a.links) { const to = this.called.get(l.id); if (to !== undefined) { this.lifts.set(l.id, to); this.called.delete(l.id); } }
     this.near = null; this.held = null; this.lay();
   }
+  /** Whoever has gone for good is in nobody's way any more. */
+  private left = new Set<string>();
+  private leaves(): void { for (const a of this.areas) for (const p of a.people) if (!this.left.has(p.who) && this.folk?.gone(p.who, this.deeds)) { this.left.add(p.who); this.ground.open('left-' + p.who); } }
   has(id: string): boolean { return this.areas.some((a) => a.id === id); }
   /** Ids of areas that should be fetched now; for a dead hero first the one he will wake in. */
   wanted(): string[] { const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; return [...(this.dead && r ? [r] : []), ...(a?.next ?? [])].filter((id) => !this.has(id)); }
@@ -172,7 +175,7 @@ export class World implements Field {
 
   /** Which area and which boss's room the hero stands in, and which foes are near. */
   private look(): void {
-    const h = this.hero;
+    const h = this.hero; this.leaves();
     this.foes = this.all.filter((f) => flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY);
     let best = '', gap = 6;
     for (const a of this.areas) for (const f of a.floors) {

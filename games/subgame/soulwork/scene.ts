@@ -52,6 +52,8 @@ export function upright(w: Wall, color = hue(WALLS, w.look, '#7d7972')): Part {
   return { kind: 'box', size: [Math.hypot(dx, dz), w.y1 - w.y0, w.t], at: [(w.a[0] + w.b[0]) / 2, (w.y0 + w.y1) / 2, (w.a[1] + w.b[1]) / 2], turn: [0, Math.atan2(-dz, dx) * DEG, 0], color };
 }
 
+/** How long what people do once takes, in seconds. */
+const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1.8 };
 const kitOf = (a: Area): string => a.kit ?? a.id;
 /** The painted parts of an area, laid out once. */
 const LAID = new WeakMap<Area, Dressed>();
@@ -117,7 +119,7 @@ export class Scene {
     this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near));
     // Bodies of foes that no area here has any more.
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
-    for (const i of this.cover.keys()) if (!w.all.some((f) => f.id === i)) this.cover.delete(i);
+    for (const i of this.cover.keys()) if (i < 0 || !w.all.some((f) => f.id === i)) this.cover.delete(i);
     this.spare = this.spare.filter((p) => { if (kinds.has(p.sort)) return true; if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); return false; });
     for (const t of b.things) t.remove(); for (const m of b.models) this.stage.drop(m);
     const used = new Set([...this.built.values()].flatMap((q) => q.needs)), free = b.needs.filter((n) => !used.has(n)); if (free.length) this.ctx.release(free);
@@ -170,7 +172,7 @@ export class Scene {
       if (!own.models.includes('scale-lamp-' + a.id)) s.model('scale-lamp-' + a.id, [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: sheetOf(kitOf(a), 'p-lamp'), fit: 'file' }); stage.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'clear' });
       const post = s.add('scale-lamp-' + a.id, { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); this.pools.push({ it: s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }), x: r.at[0], z: r.at[2] }); this.lamps.push({ it, id: r.id });
     } else for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
-    for (const q of a.walls) if (q.door) {
+    for (const q of a.walls) if (q.door && q.look !== 'unseen') {
       const name = `d-${a.id}-${own.models.length}`; const wide = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), high = q.y1 - q.y0, turn = Math.atan2(q.a[1] - q.b[1], q.b[0] - q.a[0]) * DEG;
       // Two leaves, one hung at each side.
       const leaf = (at: [number, number], ry: number): Part => ({ kind: 'glb', name: 'p-door', at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 2, high / 3, 1], bright: true });
@@ -231,21 +233,34 @@ export class Scene {
   }
   /** The rope of each lift, from its ring up to where the wheel is. */
   private ropes: Thing[] = [];
-  private people: { it: Thing; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number }[] = [];
+  private people: { it: Thing; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number }[] = [];
   /** Who is speaking with the hero now, '' if nobody. */
   speaker = '';
+  /** The talk is over, to its last word. */
+  ended(who: string): void { const p = this.people.find((q) => q.place.who === who && q.it.visible), c = PEOPLE[who]?.ends; if (p && c) { p.clip = c; p.t = 0; } }
   /** Somebody was given something. */
   took(who: string): void { const p = this.people.find((q) => q.place.who === who), c = PEOPLE[who]?.takes; if (p && c) { p.clip = c; p.t = 0; } }
+  /** Whoever has left for good is not wiped away before the hero's eyes. */
+  private inView(it: Thing, look: Look): boolean { const x = it.x - look.eye.x, z = it.z - look.eye.z, d = Math.hypot(x, z), a = look.at.x - look.eye.x, b = look.at.z - look.eye.z; return d < 50 && x * a + z * b > 0.5 * d * Math.hypot(a, b); }
+  /** Far off, behind the eye or wholly behind walls nobody is drawn. */
+  private shown(p: { it: Thing; place: PersonPlace }, look: Look, dt: number): boolean {
+    const { x, y, z } = p.it, dx = x - look.eye.x, dz = z - look.eye.z, d = Math.hypot(dx, dz); if (d > 60 || (d > 5 && dx * (look.at.x - look.eye.x) + dz * (look.at.z - look.eye.z) < 0)) return false;
+    return !this.covered({ id: -1 - this.people.findIndex((q) => q.place === p.place), r: 0.5, x, y, z, lift: 0, tall: 1.7 }, d, look, dt);
+  }
   /** They sit and stand and breathe, turn to talk, and shrink back when a blade passes close by. */
   private folk(dt: number, look: Look): void {
     const h = this.world.hero, blade = h.busy === 'swing';
     for (const p of this.people) {
-      const it = p.it, there = this.world.there(p.place) && (!PEOPLE[p.place.who] || Math.hypot(it.x - look.eye.x, it.z - look.eye.z) < 60); if (it.visible !== there) it.visible = there; if (!there || !it.clips.length) continue;
+      const it = p.it, of = PEOPLE[p.place.who], there = (this.world.there(p.place) && (!of || this.shown(p, look, dt))) || (it.visible && this.seenOnce && this.inView(it, look)); if (it.visible !== there) it.visible = there; if (!there || !it.clips.length) continue;
       if (!p.clip && blade && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }
-      if (p.clip && (p.t += dt) > (p.clip === 'flinch' ? 1.2 : 2.4)) p.clip = '';
+      if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
+      if (of?.now && !p.clip) { p.idle = this.speaker === p.place.who ? 0 : (p.idle ?? 0) + dt; if (p.idle > of.now[1]) { p.idle = 0; p.clip = of.now[0]; p.t = 0; } }
+      if (p.clip && (p.t += dt) > (ONCE[p.clip] ?? 2.4)) p.clip = '';
       const clip = p.clip || (this.speaker === p.place.who ? 'talk' : 'stay'), name = it.clips.includes(clip) ? clip : 'stay'; it.play(name, { loop: !p.clip, fade: 0.25 });
     }
   }
+  /** Not in the first moment of a play or after waking: nobody has seen them there yet. */
+  private seenOnce = false;
   /** What was thrown flies as a small dark lump. */
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
@@ -262,7 +277,7 @@ export class Scene {
   }
   /** Farther off, whoever stands wholly behind walls is neither posed nor drawn. A rim around him is asked for, so that he is there before he comes into view. */
   private cover = new Map<number, { wait: number; hid: boolean }>();
-  private covered(f: Body, d: number, look: Look, dt: number): boolean {
+  private covered(f: Pick<Body, 'id' | 'r' | 'x' | 'y' | 'z' | 'lift' | 'tall'>, d: number, look: Look, dt: number): boolean {
     let c = this.cover.get(f.id); if (!c) this.cover.set(f.id, c = { wait: 0, hid: false }); if (d < 9) return c.hid = false;
     if ((c.wait -= dt) > 0) return c.hid; c.wait = 0.1;
     const side = f.r + 1, nx = (f.z - look.eye.z) / d * side, nz = -(f.x - look.eye.x) / d * side;
@@ -279,7 +294,7 @@ export class Scene {
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
     for (const i of this.items) { on(i.it, !w.did(i.id)); }
-    this.folk(dt, look);
+    this.folk(dt, look); this.seenOnce = !w.dead;
     for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i]; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - l.it.y - 4), 1); } });
