@@ -28,8 +28,8 @@ export class Eye {
   near = 0; private drawn = 0;
   private x = 0; private y = 0; private z = 0; private far = FAR; private idle = 9; private locked = 0; private mx = 0; private my = 0; private mz = 0; private side = 0.35; private over = 0;
 
-  /** At once behind the hero. */
-  behind(h: Body): void { this.yaw = this.wasYaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.sideways = this.seek = this.climb = this.climbV = this.roomV = this.lean = this.aside = this.hold = this.turning = this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = this.near = this.drawn = this.pressed = 0; this.kept = 1; }
+  /** At once behind the hero; `aside`: so many degrees round, where something stands at his back (the lamp he comes to himself at). */
+  behind(h: Body, aside = 0): void { this.yaw = this.wasYaw = h.face + aside; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.sideways = this.seek = this.climb = this.climbV = this.roomV = this.lean = this.aside = this.hold = this.turning = this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = this.near = this.drawn = this.pressed = 0; this.kept = 1; }
 
   /** He has been moved from one place to another that looks just the same, `turn` degrees round. All it remembers goes along in the same frame, so that nothing is seen of it. */
   pass(from: Spot, to: Spot, turn: number): void {

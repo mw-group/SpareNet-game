@@ -634,7 +634,7 @@ const weigher: Figure = {
     dip: [wg(0), wg(0.5, { ...FRONT, body: r(8), beam: r(16) }), wg(0.76, { ...FRONT, body: r(6), beam: r(20) }), wg(0.9, FELL), wg(1.6, FELL), wg(2.1)],
     tail: [wg(0), wg(0.5, { body: r(50), beam: r(-30), head: r(-20) }), wg(0.76, { body: r(40), beam: r(-60), head: r(-10) }), wg(0.9, { all: m(0, -0.1, -0.1), body: r(4), beam: r(-66), head: r(0), legL: r(-20), legR: r(20) }), wg(1.6, { all: m(0, -0.1, -0.1), body: r(4), beam: r(-66), head: r(0), legL: r(-20), legR: r(20) }), wg(2.1)],
     round: [wg(0), wg(0.4, { all: r(0, 40), body: r(24), beam: r(-24) }), wg(0.76, { all: r(0, 56), body: r(20), beam: r(-20) }), wg(1.05, { all: r(0, -170), body: r(24), beam: r(-20), legL: r(-24), legR: r(24) }), wg(1.5, { all: r(0, -330), body: r(28), beam: r(-26) }), wg(2.3, { all: r(0, -360) })],
-    kick: [wg(0), wg(0.45, { body: r(6), legR: r(34), beam: r(-6) }), wg(0.6, { body: r(-6), legR: r(-78), beam: r(6) }), wg(0.85, { body: r(-4), legR: r(-70), beam: r(4) }), wg(1.4)],
+    kick: [wg(0), wg(0.45, { body: r(-16), head: r(14), legR: r(34), beam: r(34) }), wg(0.54, { body: r(-14), head: r(12), legR: r(20), beam: r(30) }), wg(0.6, { body: r(-6), legR: r(-78), beam: r(6) }), wg(0.85, { body: r(-4), legR: r(-70), beam: r(4) }), wg(1.4)],
     hurt: [wg(0, { body: r(16, 14), beam: r(-16, 0, 8) }), wg(0.6)],
     open: [wg(0, { body: r(6) }), wg(0.5, { all: m(0, -0.5, 0), body: r(60), beam: r(-60, 0, 14), legL: r(-86), legR: r(50), armL: r(-60), armR: r(-60) }), wg(1.9, { all: m(0, -0.5, 0), body: r(58), beam: r(-58, 0, 14), legL: r(-86), legR: r(50), armL: r(-60), armR: r(-60) }), wg(2.2)],
     dead: [wg(0), wg(0.8, { all: m(0, -0.6, 0), body: r(50), beam: r(-50), legL: r(-90), legR: r(20) }), wg(1.6, { all: m(0, -0.98, 0.1), body: r(84), beam: r(-84, 24, 0), head: r(10), armL: r(-170), armR: r(-170), legL: r(84), legR: r(80) }), wg(3, { all: m(0, -1.0, 0.1), body: r(86), beam: r(-86, 24, 0), head: r(10), armL: r(-172), armR: r(-172), legL: r(86), legR: r(82) })],
@@ -646,7 +646,7 @@ const uf = (t: number, p: Record<string, Put> = {}): Key => k(t, { all: m(0, -1.
 const HANDS: Record<string, Put> = { all: m(0, -0.94, 0), armL: r(-176, 0, -16), armR: r(-178, 0, 10), board: m(0, 0.24, -0.3, [-46, 0, 0]) };
 const underfloor: Figure = {
   parts: [
-    { id: 'board', at: [0, 0.02, 0], size: [0.34, 0.06, 1.3], look: 'cloth' }, { id: 'all', at: [0, 0, 0], look: 'skin' },
+    { id: 'board', at: [0, 0.02, 0], size: [0.34, 0.06, 1.3], look: 'cloth' }, { id: 'left', at: [-0.44, 0.02, 0.1], size: [0.44, 0.06, 1.2], look: 'cloth' }, { id: 'right', at: [0.46, 0.02, -0.06], size: [0.46, 0.06, 1.2], look: 'cloth' }, { id: 'all', at: [0, 0, 0], look: 'skin' },
     { id: 'body', on: 'all', at: [0, 0.1, 0], size: [0.5, 0.84, 0.1], mid: [0, 0.4, 0], look: 'cloth' }, { id: 'head', on: 'body', at: [0, 0.86, 0], size: [0.24, 0.24, 0.12], mid: [0, 0.1, 0], look: 'face' },
     { id: 'armL', on: 'body', at: [-0.24, 0.7, 0], size: [0.09, 1.0, 0.09], mid: [0, -0.48, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.24, 0.7, 0], size: [0.09, 1.0, 0.09], mid: [0, -0.48, 0], look: 'skin' },
     { id: 'palmL', on: 'armL', at: [0, -1.04, 0], size: [0.18, 0.2, 0.06], look: 'skin' }, { id: 'palmR', on: 'armR', at: [0, -1.04, 0], size: [0.18, 0.2, 0.06], look: 'skin' },
@@ -654,7 +654,8 @@ const underfloor: Figure = {
   stand: ['listens'], walk: ['drags'], loops: { listens: 4, drags: 1.2 },
   poses: {
     listens: [uf(0), uf(2, { board: m(0, 0.015, 0) }), uf(4)], drags: [uf(0), uf(0.6, { board: m(0, 0.03, 0, [2, 0, 0]) }), uf(1.2)],
-    clutch: [uf(0), uf(0.3, { board: m(0, 0.06, 0, [-6, 0, 0]) }), uf(0.6, { board: m(0, 0.12, -0.1, [-16, 0, 0]), all: m(0, -1.24, 0), armL: r(-178, 0, -8), armR: r(-178, 0, 8) }), uf(0.75, HANDS), uf(1.1, { ...HANDS, armL: r(-150, 0, -30), armR: r(-120, 0, 30) }), uf(2.3, { ...HANDS, armL: r(-140, 0, -34), armR: r(-116, 0, 34) }), uf(2.7)],
+    // Whoever stands on it hides the middle one from the eye, so the boards on both sides of him come up as well.
+    clutch: [uf(0), uf(0.3, { board: m(0, 0.06, 0, [-6, 0, 0]), left: m(0, 0.07, 0, [-7, 0, 5]), right: m(0, 0.05, 0, [-5, 0, -5]) }), uf(0.6, { board: m(0, 0.12, -0.1, [-16, 0, 0]), left: m(0, 0.16, -0.1, [-18, 0, 12]), right: m(0, 0.14, -0.1, [-15, 0, -13]), all: m(0, -1.24, 0), armL: r(-178, 0, -8), armR: r(-178, 0, 8) }), uf(0.75, HANDS), uf(1.1, { ...HANDS, armL: r(-150, 0, -30), armR: r(-120, 0, 30) }), uf(2.3, { ...HANDS, armL: r(-140, 0, -34), armR: r(-116, 0, 34) }), uf(2.7)],
     hurt: [uf(0, { ...HANDS, armL: r(-176, 0, -40), armR: r(-176, 0, 40) }), uf(0.6)],
     // Long and flat it is pulled out over the boards.
     open: [uf(0, HANDS), k(0.5, { board: m(0, 0.24, -0.5, [-60, 0, 0]), all: m(0, 0.02, -0.3, [87, 0, 0]), armL: r(-170, 0, -20), armR: r(-170, 0, 20) }), k(1.8, { board: m(0, 0.24, -0.5, [-60, 0, 0]), all: m(0, 0.02, -0.3, [87, 0, 0]), armL: r(-166, 0, -24), armR: r(-166, 0, 24) }), uf(2.2)],
@@ -768,8 +769,8 @@ const sunk: Figure = {
   poses: {
     still: [sk(0, { wave: { s: [0.6, 0.5, 0.6] }, wake: no }), sk(1.5, { wave: { s: [0.8, 0.5, 0.8] }, wake: no }), sk(3, { wave: { s: [0.6, 0.5, 0.6] }, wake: no })],
     ripples: [sk(0), sk(0.45, { wave: { s: [1.2, 1.3, 1] }, wake: { s: [1.4, 1, 1.2] } }), sk(0.9)],
-    // The wave stops at his feet; the finger tips stand in it before they close.
-    reach: [sk(0), sk(0.3, { wave: { s: [1.4, 1.4, 1.4] }, wake: no, all: m(0, -1.6, 0), armL: r(-180, 0, -10), armR: r(-180, 0, 10) }), sk(0.55, { wave: { s: [1.4, 1.4, 1.4] }, wake: no, all: m(0, -1.5, 0), armL: r(-180, 0, -14), armR: r(-180, 0, 14) }), sk(0.64, { wake: no, all: m(0, -1.0, 0), armL: r(-176, 0, 12), armR: r(-176, 0, -12) }), sk(2.05, { wake: no, all: m(0, -1.02, 0), armL: r(-150, 0, -20), armR: r(-150, 0, 20) }), sk(2.4)],
+    // The wave stops at his feet and is wider than he is (he stands between it and the eye); the finger tips stand in it before they close.
+    reach: [sk(0), sk(0.3, { wave: { s: [2.2, 1.6, 2.4] }, wake: no, all: m(0, -1.4, 0), armL: r(-180, 0, -34), armR: r(-180, 0, 34) }), sk(0.55, { wave: { s: [2.3, 1.8, 2.6] }, wake: no, all: m(0, -1.2, 0), armL: r(-180, 0, -40), armR: r(-180, 0, 40) }), sk(0.64, { wake: no, all: m(0, -1.0, 0), armL: r(-176, 0, 12), armR: r(-176, 0, -12) }), sk(2.05, { wake: no, all: m(0, -1.02, 0), armL: r(-150, 0, -20), armR: r(-150, 0, 20) }), sk(2.4)],
     pull: [sk(0, { wake: no, all: m(0, -1.0, 0), armL: r(-176, 0, 12), armR: r(-176, 0, -12) }), sk(0.3, { wake: no, all: m(0, -0.86, 0), armL: r(-172, 0, 12), armR: r(-172, 0, -12) }), sk(0.5, { wake: no, all: m(0, -1.4, 0), armL: r(-176, 0, 10), armR: r(-176, 0, -10), wave: { s: [1.6, 1.4, 1.6] } }), sk(1.3, { wake: no, all: m(0, -1.2, 0), armL: r(-170, 0, -10), armR: r(-170, 0, 10) }), sk(1.8)],
     // He is too heavy: all of it comes out and lies there.
     hauled: [sk(0, { wake: no, all: m(0, -1.0, 0), armL: r(-176, 0, 12), armR: r(-176, 0, -12) }), k(0.35, { wake: no, all: m(0, 0.1, -0.5, [50, 0, 0]), armL: r(-170), armR: r(-170) }), k(0.7, { wake: no, wave: no, all: m(0, 0.06, -0.5, [86, 0, 0]), head: r(-30), armL: r(-170, 0, -20), armR: r(-170, 0, 20) }), k(2.8, { wake: no, wave: no, all: m(0, 0.06, -0.5, [86, 0, 0]), head: r(-10), armL: r(-160, 0, -40), armR: r(-160, 0, 40) }), sk(3.4)],
