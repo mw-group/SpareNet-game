@@ -47,7 +47,7 @@ function fight(name, kinds, who, seed, weapon, style) {
   }
   for (const l of q.log) if (l.n) all.add(l.n); for (const l of q.loops) all.add(l.n);
   // The air of every blow of the hero is heard before it lands, the loudest of it about when it lands.
-  const air = q.log.filter((l) => /^swing/.test(l.n ?? '')); for (const t of lands) ok(air.some((l) => t - l.t > -0.02 && t - l.t < 0.2), `blow at ${t.toFixed(2)} without air in ${name}`);
+  const air = q.log.filter((l) => /^swing|-air/.test(l.n ?? '')); for (const t of lands) ok(air.some((l) => t - l.t > -0.02 && t - l.t < (l.n.startsWith('maul-air') ? 0.62 : 0.2)), `blow at ${t.toFixed(2)} without air in ${name}`);
   let most = 0; const s = q.log.filter((l) => l.n); for (const a of s) most = Math.max(most, s.filter((b) => b.t >= a.t && b.t < a.t + 0.25).length); ok(most <= 7, `${name}: ${most} sounds within a quarter of a second`);
   console.log(`${name}: ${end.toFixed(0)} s, ${h.stance === 'dead' ? 'lost' : 'won'}, ${s.length} sounds (${(s.length / field.now).toFixed(1)} a second, at most ${most} in 0.25 s), music ${q.log.filter((l) => 'music' in l).map((l) => l.music ?? 'none').join(' ')}`);
   keep(name, q, field.now); return h.stance !== 'dead';
@@ -121,8 +121,8 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
 { // What his own weapons say: every message has a sound that is there in every area, and a foe that pours is not heard twice
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w), at = { x: h.x, y: h.y, z: h.z }, foe = {}; let t = 0;
   const says = (n) => { const from = q.log.length; q.at(t += 1); ear.tell(n); ear.update(DT, false); return q.log.slice(from).filter((x) => x.n).map((x) => x.n.replace(/\d$/, '')); };
-  const NEEDS = { filled: 'ladle', stuck: 'casting-spike', glanced: 'casting-spike', fetched: 'casting-spike', printed: 'half-mold', skimmed: 'hand-scale', planted: 'prop-post', 'post-hit': 'prop-post', toppled: 'prop-post', pulled: 'prop-post' };
-  for (const [kind, want, more] of [['poured', 'ladle-pours'], ['filled', 'ladle-fills'], ['cast', 'swing-heavy'], ['stuck', 'spike-holds', { count: 3 }], ['glanced', 'spike-springs'], ['fetched', 'spikes-back', { count: 2 }], ['printed', 'mold-prints'], ['skimmed', 'pan-takes', { count: 1 }], ['planted', 'post-stands'], ['post-hit', 'post-struck'], ['toppled', 'post-falls'], ['pulled', 'post-out']]) {
+  const NEEDS = { filled: 'ladle', cast: 'casting-spike', stuck: 'casting-spike', glanced: 'casting-spike', fetched: 'casting-spike', printed: 'half-mold', skimmed: 'hand-scale', planted: 'prop-post', 'post-hit': 'prop-post', toppled: 'prop-post', pulled: 'prop-post' };
+  for (const [kind, want, more] of [['poured', 'ladle-pours'], ['filled', 'ladle-fills'], ['cast', 'spike-thrown'], ['stuck', 'spike-holds', { count: 3 }], ['glanced', 'spike-springs'], ['fetched', 'spikes-back', { count: 2 }], ['printed', 'mold-prints'], ['skimmed', 'pan-takes', { count: 1 }], ['planted', 'post-stands'], ['post-hit', 'post-struck'], ['toppled', 'post-falls'], ['pulled', 'post-out']]) {
     if (NEEDS[kind]) w.deeds.worn.right = NEEDS[kind]; ear.update(DT, false); const got = says({ t: kind, who: h, at, ...more }); ok(got.includes(want), `${kind}: ${got}`);
   }
   for (const [n, want] of [[{ t: 'flask-given' }, 'flask-passes'], [{ t: 'flask-raised', what: 'more', level: 3 }, 'flask-holds-more'], [{ t: 'flask-raised', what: 'better', level: 3 }, 'flask-does-more'], [{ t: 'travelled', from: 'a', to: 'b' }, 'way-goes'], [{ t: 'arrived', rest: 'b' }, 'way-comes']]) { const got = says(n); ok(got.length === 1 && got[0] === want, `${n.t}: ${got}`); }

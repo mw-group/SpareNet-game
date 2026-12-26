@@ -14,7 +14,7 @@ import { sill } from '../street';
 export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; /** Where the lamplighter floats, if she is there. */ guest?: readonly number[] | null; /** The movement she makes just now (lamplighter.ts); without it her sounds come by their own clock. */ guestDoes?: string; parts?: { phase(b: Body): number }; lifts: Map<string, number>; /** The rope he is caught in. */ rope?: { taut: boolean; hauls: unknown } | null; /** The area the hero is in. */ here?: string }
 /** A place inside an area that sounds of its own: an air, 'doors' (they knock when a gust passes) or 'home' (a room without walls). */
 export interface Air { air: string; at: [number, number, number]; r: number }
-interface Mv { hit: number; reach: number; force?: number; free?: number }
+interface Mv { hit: number; reach: number; force?: number; shape?: string; free?: number }
 interface Due { b: Body; move: string; at: number; name: string; volume: number; rate: number; hit: number }
 
 const mvOf = (b: Body): Mv | null => (b.fight as { mv?: Mv | null } | undefined)?.mv ?? null;
@@ -128,11 +128,11 @@ export const saysOf = (kind: string, move: string, phase = 0): (typeof SAYS)[str
 /** How the hero's weapon is heard when it bites: a plain blow, a strong one, then the pitch of a turned blow and of the finishing thrust. */
 const BITES: Record<string, { plain: [name: string, volume: number, rate: number]; strong: [name: string, volume: number, rate: number]; ring: number; end: number }> = {
   sword: { plain: ['hit', 1, 1], strong: ['hit-heavy', 0.9, 1.08], ring: 1, end: 1 },
-  maul: { plain: ['hit-heavy', 0.8, 0.95], strong: ['hit-heavy', 1, 0.86], ring: 0.92, end: 0.92 },
-  pole: { plain: ['hit', 0.85, 1.1], strong: ['hit', 1, 1.02], ring: 1.05, end: 1.05 },
+  maul: { plain: ['maul-bite', 0.85, 1], strong: ['maul-bite', 1, 0.9], ring: 0.92, end: 0.92 },
+  pole: { plain: ['pole-bite', 0.9, 1.03], strong: ['pole-bite', 1, 0.95], ring: 1.05, end: 1.05 },
   // The disc is heavy but rings a little, the iron stand is thin, the ruler long and dull, the lead small and dead.
   pendulum: { plain: ['hit-heavy', 0.7, 1.04], strong: ['hit-heavy', 0.95, 0.94], ring: 0.95, end: 0.96 },
-  'coat-stand': { plain: ['hit', 0.9, 1.04], strong: ['hit', 1, 0.96], ring: 1.08, end: 1.03 },
+  'coat-stand': { plain: ['pole-bite', 0.9, 1.1], strong: ['pole-bite', 1, 1.02], ring: 1.08, end: 1.03 },
   // The hand of a clock, as long as he is tall.
   'minute-hand': { plain: ['hit-great', 0.8, 1.1], strong: ['hit-great', 0.95, 1], ring: 0.92, end: 0.94 },
   // The other great sword, broader; the axe; the one short knife.
@@ -163,11 +163,12 @@ const MADE: Record<string, string> = { leadback: 'lead', striker: 'lead', shutin
 const WALLS: Record<string, string> = { door: 'wood', chair: 'wood', chairs: 'wood', crate: 'wood', counter: 'wood', wardrobe: 'wood', leaf: 'wood', bed: 'wood', table: 'wood', clock: 'wood', heap: 'wood', wood: 'wood', beam: 'wood', shelf: 'wood', window: 'wood', lead: 'lead', rail: 'iron', iron: 'iron', needle: 'iron', bell: 'iron', horn: 'iron', rope: 'soft', sheet: 'soft', earth: 'soft', 'earth-back': 'soft' };
 /** How much of the weapon's own bite is left beside that answer: the great ones would cover it, and then all things would sound the same. */
 const OWNED: Record<string, number> = { 'hit-great': 0.3, 'hit-axe': 0.5 }, BESIDE = 0.8;
-/** The air of a weapon that is not swung like the others: name, how long before the blow it is loudest. */
-const AIRY: Record<string, [name: string, before: number]> = { rule: ['great-swing', 0.26], hook: ['axe-swing', 0.13], 'minute-hand': ['great-swing', 0.24], plumb: ['plumb-swing', 0.18] };
+/** The air of a weapon that is not swung like the others: name, how long before the blow it begins, and the only shape of blow it is for, if it is not for all. */
+const AIRY: Record<string, [name: string, before: number, only?: string]> = { pole: ['pole-air', 0.1, 'thrust'], 'coat-stand': ['pole-air', 0.1, 'thrust'], ladle: ['pole-air', 0.1, 'thrust'], maul: ['maul-air', 0.5], pendulum: ['maul-air', 0.5], 'push-board': ['maul-air', 0.5], 'prop-post': ['maul-air', 0.5],
+  'hand-scale': ['small-hammer-air', 0.14], 'smoothing-iron': ['small-hammer-air', 0.14], 'rope-spool': ['small-hammer-air', 0.14], rule: ['great-swing', 0.26], hook: ['axe-swing', 0.13], 'minute-hand': ['great-swing', 0.24], plumb: ['plumb-swing', 0.18] };
 /** One blow after the other never sounds the same: how each lies against the first in pitch, in the air and in the bite, and how loud. The strong one is by far the lowest, and there is always a dull weight under it. */
 const STROKES: Record<string, [air: number, bite: number, loud: number]> = { light1: [1, 1, 0.88], light2: [1.13, 1.1, 0.88], light3: [0.91, 0.92, 0.94], 'run-hit': [0.94, 0.95, 1], 'roll-hit': [1.18, 1.12, 0.85], 'fall-hit': [0.85, 0.88, 1], poke: [1.08, 1.06, 0.85], heavy: [0.76, 0.86, 1] }, EVEN: [number, number, number] = [1, 1, 1];
-const UNDERNEATH: [name: string, volume: number, rate: number] = ['hit-heavy', 0.6, 0.72], DULL = new Set(['hit-heavy', 'hit-great', 'hit-post']);
+const UNDERNEATH: [name: string, volume: number, rate: number] = ['hit-heavy', 0.6, 0.72], DULL = new Set(['hit-heavy', 'hit-great', 'hit-post', 'maul-bite']);
 /** Kills and finishing thrusts have a sound of their own. */
 const MUTE = new Set(['kill', 'backstab']);
 const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies',
@@ -233,8 +234,8 @@ const every = (of: string[]): string[] => Object.keys(SOUNDS).filter((n) => of.i
 /** For check-ear.mjs: what an area fetches. */
 export const placed = local;
 /** What only one thing he wears is heard with: fetched when he puts it on, and kept from then on. */
-const GREATS = ['great-swing', 'hit-great', 'great-falls'], ITEMS: Record<string, string[]> = { rule: GREATS, 'minute-hand': GREATS, hook: ['axe-swing', 'hit-axe', 'axe-pulls'], plumb: ['plumb-swing', 'hit-plumb'], ladle: ['hit-ladle'], 'casting-spike': ['hit-spike', 'spike-holds', 'spike-springs', 'spikes-back'], 'hand-scale': ['hit-pan', 'pan-takes'], 'smoothing-iron': ['hit-flat'], 'prop-post': ['hit-post', 'post-stands', 'post-struck', 'post-falls', 'post-out'], 'push-board': ['hit-board'], 'rope-spool': ['hit-spool'], 'rust-knife': ['hit-rust'],
-  pendulum: ['beat'], 'coat-stand': ['hooks-catch'], umbrella: ['umbrella-opens', 'umbrella-falls'], casement: ['shattered'], 'half-mold': ['mold-prints'], quilt: ['quilt-takes'], doorbell: ['doorbell'] };
+const GREATS = ['great-swing', 'hit-great', 'great-falls'], ITEMS: Record<string, string[]> = { rule: GREATS, 'minute-hand': GREATS, hook: ['axe-swing', 'hit-axe', 'axe-pulls'], plumb: ['plumb-swing', 'hit-plumb'], ladle: ['pole-air', 'hit-ladle'], maul: ['maul-air', 'maul-bite'], pole: ['pole-air', 'pole-bite'], 'casting-spike': ['spike-thrown', 'hit-spike', 'spike-holds', 'spike-springs', 'spikes-back'], 'hand-scale': ['small-hammer-air', 'hit-pan', 'pan-takes'], 'smoothing-iron': ['small-hammer-air', 'hit-flat'], 'prop-post': ['maul-air', 'hit-post', 'post-stands', 'post-struck', 'post-falls', 'post-out'], 'push-board': ['maul-air', 'hit-board'], 'rope-spool': ['small-hammer-air', 'hit-spool'], 'rust-knife': ['hit-rust'],
+  pendulum: ['maul-air', 'beat'], 'coat-stand': ['pole-air', 'pole-bite', 'hooks-catch'], umbrella: ['umbrella-opens', 'umbrella-falls'], casement: ['shattered'], 'half-mold': ['mold-prints'], quilt: ['quilt-takes'], doorbell: ['doorbell'] };
 /** The great scale moves twice in a whole game: fetched when a great fight begins. */
 const SCALE = ['scale-moves', 'scale-greater'];
 /** What is not fetched at the start of the game. */
@@ -421,7 +422,7 @@ export class Ear {
       // What his own weapons do. A foe that pours is heard by its move.
       case 'poured': if (n.who === h) this.play('ladle-pours', n.at, 0.8); break;
       case 'filled': this.play('ladle-fills', null, 0.55); break;
-      case 'cast': this.play('swing-heavy', null, 0.8, 0.95); break;
+      case 'cast': this.play('spike-thrown', null, 0.9); break;
       // Each one more sits a little higher: at the fifth it is full.
       case 'stuck': this.play('spike-holds', n.at, 0.8, 0.94 + 0.06 * n.count); break;
       case 'glanced': this.play('spike-springs', n.at, 0.8); break;
@@ -508,7 +509,7 @@ export class Ear {
     if (b === this.w.hero) this.counted(move, mv.free ?? 1);
     if (move === 'collapse' || move === 'stand') this.second = true;
     const says = b === this.w.hero ? undefined : saysOf(b.sort, move, this.phase(b)); if (says) for (const s of says) put(...s);
-    else if (b === this.w.hero && mv.reach > 0 && AIRY[this.w.deeds.worn.right ?? '']) { const [name, before] = AIRY[this.w.deeds.worn.right as string], strong = (mv.force ?? 1) >= 3, [bends, , loud] = this.stroke; put(name, before, (move === 'heavy' ? 1 : strong ? 0.9 : 0.8) * loud, move === 'heavy' ? bends : bends * (strong ? 0.94 : 1));
+    else if (b === this.w.hero && mv.reach > 0 && AIRY[this.w.deeds.worn.right ?? ''] && [undefined, mv.shape].includes(AIRY[this.w.deeds.worn.right as string][2])) { const [name, before] = AIRY[this.w.deeds.worn.right as string], strong = (mv.force ?? 1) >= 3, [bends, , loud] = this.stroke; put(name, before, (move === 'heavy' ? 1 : strong ? 0.9 : 0.8) * loud, move === 'heavy' ? bends : bends * (strong ? 0.94 : 1));
       // The great sword does not stop in what it strikes: its strong blow ends on the ground.
       if (name === 'great-swing' && move === 'heavy') this.due.push({ b, move, at: mv.hit + 0.08, name: 'great-falls', volume: 0.9, rate: 1, hit: mv.hit }); }
     else if (mv.reach > 0) { const own = b === this.w.hero, [bends, , loud] = own ? this.stroke : EVEN; (mv.force ?? 1) >= 2 || own && move === 'heavy' ? put('swing-heavy', 0.15, own && move !== 'heavy' ? loud * 0.75 : loud, bends) : put('swing', 0.07, 0.9 * loud, bends); }
