@@ -64,7 +64,7 @@ const talks: Talk[] = [
   { id: 'guide-by-hookhand', by: 'hookarm', lines: [
     ['Got hooked? The hook flies straight.', '引っかけられた？　鉤は、まっすぐ飛んでくる。', '让钩子钩着了？钩子是直着飞过来的。'],
     ['One step to the side, and it goes past.', '横に一歩で、通りすぎる。', '往旁边走一步，它就过去了。'],
-    ['Knock it back, if you dare. Then he is the one who gets dragged.', 'こわくなければ、弾き返して。引きずられるのは、向こうになる。', '不怕的话，把钩子挡回去。那就是他被拖过来。'],
+    ['Knock it back, if you dare. Then he is the one who gets dragged.', 'こわくなければ、弾き返して。引きずられるのは、向こうになる。', '不怕的话，把钩子弹回去。那就是他被拖过来。'],
   ] },
   { id: 'guide-by-catcher', by: 'catcher', lines: [
     ['The catcher cannot see you. He only listens.', '抱きとめる人は、あなたが見えないの。聞いているだけ。', '接人的看不见你。他只会听。'],
@@ -74,7 +74,7 @@ const talks: Talk[] = [
   { id: 'guide-by-shutin', by: 'shutin', lines: [
     ['So many wardrobes, and one that is not quite shut.', 'あんなに戸棚があって、ひとつだけ、閉まりきっていない。', '那么多柜子，就一只没有关严。'],
     ['Do not strike the doors. Wait until they open.', '戸を斬ってもだめ。開くまで待って。', '别砍柜门。等它自己开。'],
-    ['Or push it from behind. It takes long to get up again.', 'それか、後ろから押して。起きるのに、長くかかる。', '要不就从背后推一把。它爬起来要很久。'],
+    ['Or strike it from behind. It falls on its face, and takes long to get up.', 'それか、後ろから斬って。前へ倒れて、起きるのに長くかかる。', '要不就绕到背后砍一刀。它往前扑倒，爬起来要很久。'],
   ] },
   { id: 'guide-by-rummager', by: 'rummager', lines: [
     ['That one never meant to hit you. It throws things behind it, and there you stood.', 'あなたを狙ったんじゃないの。後ろへ放った先に、あなたがいた。', '翻东西的不是要打你。它往后扔，你正好站在后面。'],
@@ -83,7 +83,7 @@ const talks: Talk[] = [
   ] },
   { id: 'guide-by-leaner', by: 'leaner', lines: [
     ['The one who pushes cannot stop.', '肩で押してくる人は、自分では止まれないの。', '顶着的，自己停不下来。'],
-    ['Step aside and let him have the wall.', 'よけて、壁に譲ってあげて。', '你让开，让他去顶墙。'],
+    ['Wait until he comes. Then step aside, and let him have the wall.', '走りだすのを待って、よけて。あとは、壁に譲ってあげて。', '等他冲起来，你再让开，让他去顶墙。'],
     ['Carry much, and he will find you hard to move. So will the stairs.', '重くしていれば、押されにくい。そのかわり、階段がつらい。', '身上沉一点，他就推不动你。可是上楼梯也累。'],
   ] },
   { id: 'guide-by-recarver', by: 'recarver', lines: [
