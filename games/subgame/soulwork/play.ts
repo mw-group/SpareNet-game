@@ -85,7 +85,7 @@ export class Play {
     this.ear = new Ear(ctx, world);
     this.ctx = ctx; this.world = world; this.t = t; this.known = world.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
-    this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? ASIDE : 0);
+    this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? this.beside() : 0);
   }
   stop(): void { this.ready = false; this.ear.stop(); this.scene.stop(); }
   start(): void { this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
@@ -284,13 +284,19 @@ export class Play {
     for (const id of ids) { if (this.ready) this.part(id); while (this.ready && !this.world.has(id)) if (!(await this.bring(id))) await this.ctx.time.wait(2); }
     if (!this.ready) return; this.lidTo = 0; this.waking = false; then();
   }
+  /** To which side of the lamp the eye begins: where the lamplighter is not between it and him. */
+  private beside(): number {
+    const w = this.world, h = w.hero, r = w.areas.flatMap((a) => a.rests).find((q) => q.id === w.deeds.rest); if (!r || !present(w.deeds)) return ASIDE;
+    const [x, , z] = stand(r), clear = (turn: number): number => { const a = (h.face + turn) / DEG, k = Math.max(0, Math.min(5, (h.x - x) * Math.sin(a) + (h.z - z) * Math.cos(a))); return Math.hypot(h.x - Math.sin(a) * k - x, h.z - Math.cos(a) * k - z); };
+    return clear(-ASIDE) > clear(ASIDE) ? -ASIDE : ASIDE;
+  }
   /** Along the cord to another lamp that burns: the picture goes dark, the land there is fetched, and he stands beside it as after a rest. */
   private async travel(id: string): Promise<void> {
     const w = this.world, wait = (s: number): Promise<void> => this.ctx.time.wait(s); if (this.waking || !w.travel(id)) { this.go(); return; }
     this.waking = true; this.lidTo = 1; this.changed(''); await wait(0.8); while (this.tending) await wait(0.05); if (!this.ready) return;
     this.target = null; roll(w.deeds); turned(w.deeds); for (const q of new Set([...w.stale(true), ...this.shifts(false)])) this.part(q);
     while (this.ready && !w.has(w.deeds.restArea)) if (!(await this.bring(w.deeds.restArea))) await wait(2);
-    if (!this.ready) return; w.arrive(); for (const q of w.stale(true)) this.part(q); this.eye.behind(w.hero, ASIDE); this.changed(''); this.go();
+    if (!this.ready) return; w.arrive(); for (const q of w.stale(true)) this.part(q); this.eye.behind(w.hero, this.beside()); this.changed(''); this.go();
     await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
   }
   private async wake(): Promise<void> {
@@ -299,7 +305,7 @@ export class Play {
     for (const id of this.shifts(false)) this.part(id);
     while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
     if (!this.ready) return;
-    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero, ASIDE); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false; this.scene.guide.does('raise');
+    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero, this.beside()); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false; this.scene.guide.does('raise');
   }
 
   // ───────── First steps ─────────
