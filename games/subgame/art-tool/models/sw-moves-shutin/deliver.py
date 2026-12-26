@@ -12,6 +12,9 @@ def times(name):
     if name in HITS:
         a,b=HITS[name]
         ts.update(np.arange(int(a)-4,int(b)+3,.25))
+    if name=='gulp':
+        ts.update([flash, 36.18, 36.225, 36.275,*np.arange(34.625,39.6,.25),*np.arange(69.25,74,.5)])
+    if name=='gulp-hold':ts.update(np.arange(21.25,33,.5))
     if name=='tip':
         ts.update(np.arange(30.25,34,.5))
         ts.update(np.arange(44.25,51,.5))
@@ -56,6 +59,8 @@ def bake():
         for n in names:
             parent=bones[n][0]
             moves=n in ('root','hips','case','legL','legR','spine')
+            socket=name in ('gulp','gulp-hold') and n in ('armL','armR')
+            moves=moves or socket
             resize=n in ('legL','legR')
             loc=[];rotations=[];scales=[]
             node=ref['nodes'][ids[n]]
@@ -68,6 +73,8 @@ def bake():
                 q=Matrix(B/s).to_quaternion()
                 val=np.array([q.x,q.y,q.z,q.w])
                 xyz=invA@(p-o)
+                if socket and name=='gulp' and (ts[i]<=flash or ts[i]>=74):
+                    xyz=node['translation']
                 scale=np.full(3,s)
                 if i in joins or n=='root':
                     src=joins.get(i,{}).get(ids[n],{})

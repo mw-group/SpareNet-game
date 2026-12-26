@@ -4,6 +4,7 @@ from plant import drift
 from speeds import marker
 from inspect_pose import collisions,trunk_rays
 import collections
+import gripcheck
 def shells(m):
     # Weld the UV and hard-normal splits only for connected component counting.
     links=collections.defaultdict(set)
@@ -29,7 +30,7 @@ def check(movie):
     report=['# The Shut-in · motion check','',
     f'{tri:,} triangles · one {W} × {H} JPEG · {sum(parts)} connected shells ({parts[0]} body, {parts[1]} cabinet and fittings).',
     '',f'All {len(names)} joints keyed in every clip. The mesh, weights, UVs, texture and inverse bind bytes match the source. Nodes, material and rest transforms are unchanged. Only the twelve new actions are in the GLB.',
-    '', '## Playback at 30 fps','',
+    '', *gripcheck.report(movie), '## Playback at 30 fps','',
     'The tests read the finished GLB with linear translation and scale and shortest-arc quaternion interpolation. Floor and bend checks sample quarter frames. Slip is the maximum displacement from planting of any supporting sole vertex, or the supporting toe or heel on a pivot. It includes the game’s two forward moves. Negative floor values are below ground.',
     '', '| Clip | Frames | Slip (mm) | Lowest (mm) | Elbow flexion | Knee flexion |',
     '|---|---:|---:|---:|---:|---:|']
@@ -103,7 +104,7 @@ def check(movie):
             tangent.extend([diff(movie(n,0),movie(n,.04)),diff(movie(n,L),movie(n,L-.04))])
     print('joins',mm(max(seams)),'loop boundary',mm(max(tangent))*750)
     assert max(seams)<.00001 and max(tangent)<.00001
-    grasp=[marker('gulp',k,movie('gulp',37),37)+Y*.60 for k in S]
+    assert not (wrong or rays or hard)
     slap=marker('slam','R',movie('slam',20.125),20.125)
     reach=-min(marker('tip','L',movie('tip',t),t)[1]+game('tip',t) for t in np.arange(37,45,.125))
     report+=['',f'Root translation stayed at zero. Maximum mesh error at graph joins was {mm(max(seams)):.4f} mm. Both ends of each idle-to-idle action have flat tangents ({mm(max(tangent))*750:.3f} mm/s at the seam). No cyclic locomotion was added.',
@@ -111,9 +112,9 @@ def check(movie):
     '','## Strike timing','',
     'Peak speed uses an eighth-frame interval in world space with game travel applied. The full-frame peaks also fall inside the specified windows.',
     '','| Clip | Tracked point | Hit (s) | Peak (s) | m/s |','|---|---|---:|---:|---:|',*speedrows,'',
-    f'At closure the fingertips average {-np.mean(grasp,0)[1]:.2f} m forward and {np.mean(grasp,0)[2]:.2f} m high. The slap reaches {-slap[1]:.2f} m. The tipping crown reaches {reach:.2f} m. These distances are relative to the moving root.',
+    f'The slap reaches {-slap[1]:.2f} m. The tipping crown reaches {reach:.2f} m. These distances are relative to the moving root.',
     '', '## Art review','',
-    'I reviewed three rounds of front, profile and overhead strips plus black warning silhouettes. The high camera looks over the position of a 1.8 m player at 2.5 m. Revisions focused on the reach, planted pivots, the two palm pushes and the seated collapse.',
-    '', 'The tightest bends still crease at the shoulders, elbows and ankles. Brief clipping remains at the door lip and between clothing and wood. The slipper tuck uses the original leg scaling control.',
+    'I reviewed three rounds of front, profile and overhead strips plus black warning silhouettes. The high camera looks over the position of a 1.8 m player at 2.5 m. The new passes corrected the sleeve path past the jamb, staggered the palms and adjusted the elbow paths around the player.',
+    '', 'The cuff and stockings still crease at tight bends. The door lip brushes the fingers during closure and the coats occasionally clip the lining.',
     '', 'Rebuild with `node blender.mjs make.py`. The local curve helper fills in the missing import in the reference controller. I took the wait and idle boundary keys from the source file.']
     with open('out/notes.md','w') as stream:stream.write('\n'.join(report)+'\n')

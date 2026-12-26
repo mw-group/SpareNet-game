@@ -179,7 +179,7 @@ hug=(31,24,-24,-19,-4,-4)
 tired=(13,21,6,11,9,-6)
 foldhand=(.157,-1.524,1.366,.53,.04,-.22,-.91,-.56,.14)
 hang=(.394,-.852,.64,.55,.02,-.54,-.17,-.43,-1)
-def gulp(t):
+def windup(t,snap=False):
     g=a(t,(0,gap),(2,12),(6,103),(9,162),(10.5,166),(31.5,169),(36,172),(41,160),(49,166),(61,161),(69,161),(71,141),(75,26),(76.6,3),(78,gap))
     r=a(t,(0,0),(2.6,6),(6.8,117),(10.5,163),(31.5,166),(36,171),(39.6,158),(49,163),(61,157),(69,157),(71,138),(74.8,7),(76,0),(78,0))
     d=c(t,(0,*idle),(3,.018,-.026,.42,5,1,0),(10.5,.019,.047,.512,-3,1.4,1),(27,.023,.053,.51,-4,1.6,2),(31.5,.017,.013,.491,-4,2,2.8),(33.3,.004,-.052,.474,2,1,2),(35.9,0,-.268,.456,14.3,.3,0),(37,.002,-.299,.451,14.7,.4,0),(39.6,*caught),(45,-.03,-.112,.433,8,-4,-4),(51,-.047,-.063,.474,4,-5,-6),(58,.012,-.111,.373,13,2,2),(63,.002,-.091,.41,10,-1,0),(69,*drained),(73,-.036,.019,.478,-.3,-3,-4),(76,-.024,-.025,.457,4,-2,-2),(78,*idle))
@@ -192,7 +192,17 @@ def gulp(t):
         row=c(u,(31.5,*start),(33.32,*(hover if s>0 else low)),(34.65,.65,-.93,1.386 if s>0 else 1.124,.59,.05,-.32,.55,-1,.1),(35.25,.918,-1.209,1.441,.65,.05,-.32,.21,-1,.1),(35.9,.574,-1.473,1.468,.63,.12,-.27,-.25,-1,.07),(36.88,.177,-1.571,1.485,.55,.12,-.21,-.84,-.55,.12),(39.6,*foldhand),(45,.181,-1.322,1.241,.59,.05,-.36,-1,-.2,.18),(51,.196,-1.065,1.098,.71,-.03,-.38,-.96,-.04,.2),(54,.306,-1.141,1.02,.75,.05,-.49,-.72,-.48,.07),(58,.613,-1.156,.799,.44,.14,-.71,.16,-.39,-.94),(62,.501,-.975,.56,.47,.11,-.69,.11,-.26,-1),(69,*hang),(72,.307,-.588,1.001,.49,.04,-.54,-.28,-.81,-.54),(74,*(hover if s>0 else low)),(76.4,*start))
         row=row.copy()
         row[2]+=s*a(t,(32,0),(34,.057),(36.6,.072),(39.6,.07),(45,.094),(51,.092),(55,.027),(61,.052),(69,.05),(73,.018),(75,0))
+        if snap:
+            row[1]+=a(t,(36,0),(36.5,.046),(36.68,.066),(36.84,.054),(36.92,.04),(36.966,.025),(37,.0))
         reach(f,k,row)
+        if snap and k=='R':
+            # Carry the cuff across the singularity of the shortest swing.
+            # Hold the inner elbow in one plane as the hand wheels in.
+            p,A=f.d['foreR']
+            B=rest['foreR'][1]
+            free=ease(t,35.31,35.95)*(1-ease(t,36.45,37))
+            T=axes(A@B[:,0],v(.68,0,.75))@B.T
+            f.d['foreR']=p,interpolate(A,T,free)
         if s>0:
             # left slipper is the old support, right takes the new weight
             b=ease(t,31.5,36.5)
@@ -206,22 +216,151 @@ def gulp(t):
             tip=a(t,(26.5,0),(28.3,14),(30,-9),(31.5,0))
         f.leg(k,foot(k)+v(0,y,h),rx(tip)@shoe(k))
     return f
-def hold(t):
-    # Two asymmetrical cradling arcs. Bias the head towards the held weight.
-    sway=a(t,(0,0),(4.6,-1),(10,.84),(15.8,-.88),(21,.59),(26,-.2),(33,0))
-    nod=a(t,(0,0),(6.2,-1),(11.5,.83),(17,-.86),(22.5,.56),(28,-.2),(33,0))
-    d=c(t,(0,*caught),(8,0,-.112,.442,9,0,0),(14,0,-.125,.431,10,0,0),(21,0,-.089,.466,6,0,0),(28,-.02,-.112,.389,12,-1,-1),(33,*drained)).copy()
-    d+=sway*v(.038,0,0,0,3.9,4.2)
-    g=a(t,(0,160),(9,165),(20,159),(28,163),(33,161))
-    f=box(d,g,g-a(t,(0,2),(12,7),(25,3),(33,4)),hip=rx(.46*d[3]))
-    look=c(t,(0,*hug),(6,26,27,-17,-9,2,3),(12,24,27,-14,-9,3,2),(21,22,25,-12,-6,4,1),(27,21,28,5,12,6,-4),(33,*tired)).copy()
-    look[4:]+=v(-8,7)*nod
-    soft(f,look,(2-t/33,.6-.7*nod),sway*3.7)
+# The flash, both branches of the catch and the last exhausted droop all
+# share targets. Coordinates for the grip are relative to the stationary
+# game root, so the heavy box can rock independently of the arms.
+flash=36.3
+catch=39.6
+def chest_pose(f,centre,bow,pitch,lean,nod,roll,yaw,cloth):
+    # Crouch into the gown. Compensate for case pitch at the waist.
+    o,A=f.d['case']
+    f.put('clothes',rx(cloth*.32)@ry(.25*lean))
+    f.put('spine',A.T@ry(lean*.58)@rx(bow))
+    p,B=f.d['spine']
+    R=ry(lean)@rx(pitch)
+    f.put('chest',B.T@R)
+    shift=centre-f.x('chest',P+v(0,.018,1.505))
+    f.d['spine']=p+shift,B
+    f.put('chest',B.T@R)
+    f.put('neck',rx(-24+.98*(nod-8))@ry(roll*.32))
+    f.put('head',f.d['neck'][1].T@ry(roll+lean)@rx(nod)@rz(yaw))
+def cradle_arm(f,k,goal,pole,direction,thumb,slide):
+    # The existing rig has no separate clavicle. Protract the socket
+    # under the sleeve, leaving both rigid IK links at their bind lengths.
+    o,A=f.d['case']
+    f.reach(k,A.T@(goal-o-slide),A.T@pole,A.T@direction,A.T@thumb)
+    for n in ('arm','fore','hand'):
+        p,R=f.d[n+k]
+        f.d[n+k]=p+slide,R
+def embrace(t,rock):
+    # Two progressively smaller arcs. Body leads, cheek and palms follow.
+    def swing_at(lag):
+        return a(t-lag,(0,0),(4.2,-1),(9.6,.88),(15.1,-.8),(20.3,.64),(25,-.12),(29,0)) if rock else 0.
+    sway=swing_at(0);cheek=swing_at(1.75);hands=swing_at(1.1)
+    if rock:
+        # Shorter release after the player has been held.
+        u=a(t,(21,0),(23.8,5),(27.5,11),(30,15.5),(33,21))
+        dip=a(t,(0,0),(4,.9),(9,-.65),(15,.74),(20,-.39),(25,.2),(30,0))
+        press=a(t,(0,0),(4,1),(9,.47),(14,1),(20,.52),(23,0))
+    else:
+        u=max(t-8.4,0)
+        dip=a(t,(0,0),(2.5,1),(6.5,-.57),(10,0))
+        press=a(t,(0,0),(3.6,1),(7,.25),(10,0))
+    keep=1-ease(u,0,10)
+    d=c(u,(0,.005,-.092,.382,4.8,.7,0),(5,-.003,-.081,.379,4.1,-.4,-1),
+        (11,-.033,-.054,.39,3.9,-1.9,-.8),(17,-.041,-.048,.39,4.5,-2,-1),
+        (21,-.031,-.054,.395,3.1,-1.4,-.8)).copy()
+    d+=sway*v(.023,0,0,0,3.0,1.7)+dip*v(0,.006,-.015,-.85,0,0)
+    l,r=c(u,(0,165,164),(8,168,164),(16,160,156),(21,161,157))
+    f=box(d,l+1.6*sway-1.5*dip,r-2.6*sway-1.6*dip,hip=rx(.46*d[3]))
+    x,z,h,bow,pitch,lean,nod,roll,yaw=c(u,
+        (0,0,.314,1.505,14,.8,-3.5,7,-11,-18),
+        (5,0,.298,1.509,14,.2,-3.2,9,-13,-16),
+        (11,-.058,.26,1.656,10,3,-4,14,-9,-12),
+        (17,-.079,.214,1.633,6,5,-2,23,4,-4),
+        (21,-.062,.226,1.654,7,3,1,20,7,-3))
+    chest_pose(f,v(x+.034*sway,-z+.003*dip,h-.016*dip),bow,pitch,
+               lean+2.7*sway,nod+1.5*cheek,roll-12*press+6*cheek,
+               yaw-15*press-5*cheek,1+1.35*dip-.9*cheek)
     for k,s in S.items():
-        b=c(t,(0,*foldhand),(8,.168,-1.184,1.18,.69,.04,-.36,-1,-.23,.07),(19,.151,-1.065,1.151,.73,.05,-.42,-1,-.17,.16),(22,.193,-1.169,1.23,.67,.03,-.4,-1,-.19,.2),(26,.66,-1.173,.92,.64,.13,-.54,.23,-.65,-.68),(29,.525,-.929,.617,.48,.05,-.6,.12,-.35,-1),(33,*hang)).copy()
-        b[0]+=s*.115*nod;b[2]+=s*(a(t,(0,.07),(23,.092),(33,.05))-.013*nod)
-        reach(f,k,b)
+        # Unclasp along the back, trace the outside of each shoulder, let
+        # the wrists go limp last. The lower hand trails on the release.
+        w=u-.77*(s<0)*ease(u,0,3)*(1-ease(u,14,21))
+        xx,zz,yy,spread,drop,dx,dz,dy=c(w,
+            (0,.1735,1.222,1.306,1,-.075,-1,.115,.016),
+            (2,.205,1.222,1.294,1,-.21,-1,.28,-.09),
+            (5,.335,1.16,1.238,.58,-.81,-.66,.68,-.35),
+            (8,.436,1.012,1.096,.106,-.93,-.12,.69,-.73),
+            (12,.431,.812,.963,.12,-.87,.05,.54,-1),
+            (17,.346,.629,.816,.13,-.85,-.1,.27,-1),
+            (19.4,.303,.566,.794,.18,-.78,-.24,.15,-1),
+            (21,.307,.58,.803,.18,-.75,-.24,.17,-1))
+        grip=1-ease(w,0,3)
+        xx+=(-s*.005-s*.006*hands-.005)*keep
+        yy+=s*a(w,(0,.037),(5,.066),(12,.049),(18,.028),(21,.034))
+        yy+=(.008*s*hands-.014*dip-.001-.015*s)*keep
+        dz+=(-.155 if s>0 else .11)*grip
+        dy+=(-.083 if s>0 else .018)*grip
+        zz+=(.004-.005*press+s*.003*hands)*keep
+        # Peel the lower hand away before the higher fingers open.
+        peel=a(u,(0,0),(.8,.018),(1.75,.038),(3.5,0))
+        zz+=peel*(.75 if s<0 else -.47)
+        if s<0:xx+=.37*peel
+        goal=v(s*xx-.048*ease(w,5,16),-zz,yy)
+        slide=keep*v(.032*s,-.058,-.052)
+        thumb=v(0,-(.125 if s>0 else .19)-1.5*ease(w,2,13),1)
+        cradle_arm(f,k,goal,v(s*spread,0,drop),v(dx*s,-dz,dy),thumb,slide)
     return legs(f)
+def bridge(f,g,body,look,arm,hand):
+    # FK on the way back through the doorway. Interpolate directions,
+    # not joint positions, so elbows and wrists cannot detach in flight.
+    b=Pose()
+    for n in ('hips','case','doorL','doorR','clothes','spine','chest','neck','head'):
+        p,A=f.d[n];q,B=g.d[n]
+        u=look if n in ('head','neck','clothes') else body
+        par=bones[n][0]
+        R=interpolate(A,B,u)
+        if n in ('case','hips','spine'):
+            b.d[n]=mix(p,q,u),R
+        else:b.d[n]=b.x(par,rest[n][0]),R
+    for k,s in S.items():
+        # Transport the pole in world space, recovering the socket motion
+        # separately so the forearms lead the soft hands by a fraction.
+        def controls(h):
+            a,e,w=[h.d[j+k][0] for j in ('arm','fore','hand')]
+            axis=unit(w-a)
+            pole=unit(e-a-axis*((e-a)@axis))
+            return a-h.x('chest',armrest(k)[0]),pole,w
+        da,pa,wa=controls(f);db,pb,wb=controls(g)
+        slide=mix(da,db,arm)
+        R=interpolate(f.d['hand'+k][1],g.d['hand'+k][1],hand)@rest['hand'+k][1]
+        pole=mix(pa,pb,arm)
+        target=mix(wa,wb,arm)
+        if wb[1]<-1.0 and k=='R':
+            target-=.04*sin(pi*arm)**2*Y
+        if k=='L' and wb[1]>-.4:
+            pole+=v(-.14,-.03,-.16)*sin(pi*arm)
+            target-=Y*(.12*sin(pi*arm)**2+.095*ease(arm,.48,.78)*(1-ease(arm,.959,1)))
+        cradle_arm(b,k,target,pole,R[:,0],R[:,1],slide)
+        # Axial roll corrections of the original wind-up.
+        for j in ('arm'+k,'fore'+k):
+            p,A=b.d[j]
+            T=f.d[j][1] if arm<.5 else g.d[j][1]
+            axis=rest[j][1][:,0]
+            A0=swing(T@axis,A@axis)@T
+            b.d[j]=p,interpolate(A0,A,ease(min(arm,1-arm),0,.42))
+    return legs(b)
+def gulp(t):
+    if t<=34.5 or t>=74:return windup(t)
+    if t<=flash:
+        r=(t-34.5)/(flash-34.5)
+        f=windup(t+.7*r*r,True)
+    elif t<catch:
+        body=a(t,(flash,0),(37,.168),(38.35,.765),(catch,1))
+        look=a(t,(flash,0),(37,.12),(38.55,.754),(catch,1))
+        arm=a(t,(flash,0),(37,.15),(38.4,.746),(catch,1))
+        f=bridge(windup(37),embrace(0,False),body,look,arm,ease(t,36.42,catch))
+    elif t<=69:return embrace(t-catch,False)
+    else:
+        f=bridge(embrace(33,True),windup(74),ease(t,69,74),ease(t,69.5,74),
+                 ease(t,69.12,74),ease(t,69.7,74))
+    if t<36.5:
+        # Finish the original trailing step on the original clock.
+        f.leg('L',foot('L')+v(0,.60*(1-ease(t,31.5,36.5)),a(t,(31.5,0),(33.6,.111),(36.5,0))),
+              rx(a(t,(31.5,0),(33.6,16),(35,4),(36.5,0)))@shoe('L'))
+    return f
+def hold(t):
+    return embrace(t,True)
 def tip(t):
     pitch=a(t,(0,idle[3]),(5,7),(11,-6),(18,-24.7),(30,-25.4),(31.8,-23.3),(35,-7),(37,13),(38,29),(39,51),(40,79),(40.5,90),(41.9,86.8),(44,90),(46,89),(49,90),(54,88),(59,71),(60,70),(64,89),(66,87),(68,89),(72,77),(73,76),(76,90),(78,88),(80,86),(83,61),(87,8),(89,-6),(91,1),(93,idle[3]))
     roll,yaw=c(t,(0,*idle[4:]),(7,2,1),(17,-.4,0),(32,0,0),(40.5,0,0),(46,.9,0),(51,0,0),(57,-2,-1),(64,0,0),(72,2.2,1),(76,0,0),(80,-1,0),(85,-5,-3),(89,3,2),(93,*idle[4:]))
