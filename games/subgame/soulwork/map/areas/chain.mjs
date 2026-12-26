@@ -114,12 +114,14 @@ const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(
   // The fourth is worn as thin as a wrist where one stands before it, and bright.
   for (const [w, h0, h1, look] of [[0.2, 0, 0.9, 'iron'], [0.12, 0.9, 1.15, 'iron'], [0.04, 1.15, 1.95, 'bright'], [0.12, 1.95, 2.2, 'iron'], [0.2, 2.2, 9, 'iron']]) block(272 - w, 6.45 - w * 0.75, 272 + w, 6.45 + w * 0.75, y + h0, h1 - h0, look);
   pad(266.6, -3, 281.2, 7, y + 9.4, 'roof', { thick: 0.4 }); wall(281.3, -2.6, 281.3, 2.6, y, 9, IRON); wall(281.2, 6.2, 281.2, 6.6, y, 9, IRON);
-  // The little chain between the two, straight down through the middle of the hole, until it is cut or slips. He reaches it through the gap; and south of the
+  // The little chain between the two, straight down through the hole on the side of the gap (C), where a short blade reaches it, until it is cut or slips. He reaches it through the gap; and south of the
   // hole the iron is trodden bright and thin: who stands there heavy bends it, and the chain slides off its edge.
-  { const n = t.data.walls.length; block(X - 0.04, Z - 0.04, X + 0.04, Z + 0.04, y - 6, 11, 'iron'); for (const w of t.data.walls.slice(n)) w.when = ['!chain-cut', '!chain-pulled']; }
+  const C = 274.9; { const n = t.data.walls.length; block(C - 0.04, Z - 0.04, C + 0.04, Z + 0.04, y - 6, 11, 'iron'); for (const w of t.data.walls.slice(n)) w.when = ['!chain-cut', '!chain-pulled']; }
   t.floor([[X - 0.7, Z + 2.25, y + 0.015], [X + 0.62, Z + 2.2, y + 0.015], [X + 0.74, Z + 3.1, y + 0.015], [X - 0.1, Z + 3.4, y + 0.015], [X - 0.76, Z + 3, y + 0.015]], 'bright', { thick: 0.03 });
-  t.data.ropes = [{ id: 'chain-cut', at: [X, y, Z], high: 3.5, iron: { ground: 'grinder-chain', blows: 3, slips: 'chain-pulled', at: [X, y, Z + 2.8], r: 1, needs: 3, secs: 4 } }];
-  t.person('pair', 'pair', 276.4, y, 1.2, 270); sign('look-thin', 272, y, 5.6, 90); sight([280.4, top + 1.7, 4.4], [X, y + 3.5, Z], 'the one who floats, from the steps'); sight([276.1, y + 1.7, 2.2], [X - 0.4, y - 3, 2.6], 'the one below, from the edge');
+  // A lip of iron across the gap: the step that goes with a blow would carry him into the hole.
+  wall(275.75, 1.2, 275.75, 2.8, y, 0.3, { t: 0.2, look: 'low' });
+  t.data.ropes = [{ id: 'chain-cut', at: [C, y, Z], high: 3.5, iron: { ground: 'grinder-chain', blows: 3, slips: 'chain-pulled', at: [X, y, Z + 2.8], r: 1, needs: 3, secs: 4 } }];
+  t.person('pair', 'pair', 276.4, y, 1.2, 270); sign('look-thin', 272, y, 5.6, 90); sight([280.4, top + 1.7, 4.4], [C, y + 3.5, Z], 'the one who floats, from the steps'); sight([276.1, y + 1.7, 2.2], [C - 0.4, y - 3, 2.6], 'the one below, from the edge');
   // The room of the inspectors, the hatch to the beam, and a chair that slides.
   pad(258, -2.5, 267, 6.5, y, 'wood', IR); wall(267, -2.5, 267, 6.5, y, 4, { ...IRON, gaps: [[0.4, 3, 3.2]] }); wall(258, 6.5, 267, 6.5, y, 4, IRON); wall(258, -2.5, 267, -2.5, y, 4, IRON); wall(258, -2.5, 258, 6.5, y, 4, { ...IRON, gaps: [[2.8, 6.2, 3.4]] }); low(258, 0.3, 258, 3.7, y); pad(257.6, -2.9, 266.7, 6.9, y + 4.3, 'roof', { thick: 0.3 });
   block(265, 5, 266.4, 6.2, y, 0.8, 'table'); item('check-book', 'check-book', 264.2, y, 5.4); sign('look-hatch', 264.6, y, -1.4, 180); block(263.8, -2.2, 265.6, -1.9, y, 3.4, 'iron');
