@@ -21,11 +21,13 @@ const far = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]) + Math.abs(a[1] - b[1
 /** The shortest walk over a grid half a metre wide, ladders and lifts included. */
 function guide(w) {
   let grid = new Map(), marks = '';
-  const near = ([x, y, z], wide = 3) => {
+  /** Walks there straight from where he stands, in steps, without catching on anything. */
+  const reaches = (x, z, y, X, Z) => { const n = Math.ceil(Math.hypot(X - x, Z - z) / 0.1); for (let k = 0; k < n; k++) { const m = w.ground.move(x, z, y, (X - x) / (n - k), (Z - z) / (n - k), R), g = w.ground.floorAt(m.x, m.z, y); if (g === null) return false; x = m.x; z = m.z; y = g; } return Math.hypot(X - x, Z - z) < 0.1; };
+  const near = ([x, y, z], wide = 3, walks = false) => {
     let best = null, d = 9;
     for (let u = -wide; u <= wide; u++) for (let v = -wide; v <= wide; v++) {
       const i = Math.round(x / G) + u, j = Math.round(z / G) + v, g = w.ground.floorAt(i * G, j * G, y + 0.3), q = Math.hypot(i * G - x, j * G - z);
-      if (g !== null && Math.abs(g - y) < 1 && q < d && !w.ground.blocked(i * G, j * G, g, R)) { d = q; best = [i, j, g]; }
+      if (g !== null && Math.abs(g - y) < 1 && q < d && !w.ground.blocked(i * G, j * G, g, R) && (!walks || reaches(x, z, y, i * G, j * G))) { d = q; best = [i, j, g]; }
     }
     return best;
   };
@@ -36,6 +38,8 @@ function guide(w) {
       const x = (i + u) * G, z = (j + v) * G, to = w.ground.move(i * G, j * G, y, u * G, v * G, R), g = w.ground.floorAt(x, z, y);
       if (g === null || y - g > 1) { edge++; if (g === null || y - g > 3.4) continue; }
       if (Math.hypot(to.x - x, to.z - z) > 0.02 || w.ground.blocked(x, z, g, R)) continue;
+      // The side of a slope: a long step gets over it, his feet do not.
+      if (g - y > 0.15 && !reaches(i * G, j * G, y, x, z)) continue;
       l.push({ bears: w.ground.under(x, z, g + 0.1)?.floor.bears, at: [i + u, j + v, g], cost: Math.hypot(u, v) * G + (y - g > 1 ? 6 : 0) });
     }
     for (const s of l) s.cost += edge * 0.4;
@@ -51,11 +55,11 @@ function guide(w) {
       const p = near(a), q = near(b); if (p && q) jumps.set(k(p), { link: l, low, at: q, cost: 6 + Math.abs(l.high[1] - l.low[1]) });
     }
     const ends = new Map(); for (const g of goals) { const n = near(g.at, 4); if (n) ends.set(k(n), g); }
-    const s = near(pos(from), 4); if (!s) return null;
+    const s = near(pos(from), 4, true) ?? near(pos(from), 4); if (!s) return null;
     const cost = new Map([[k(s), 0]]), back = new Map(), buckets = [[s]];
     for (let c = 0; c < buckets.length; c++) for (const n of buckets[c] ?? []) {
       const kn = k(n), cn = cost.get(kn); if (Math.floor(cn * 2) !== c) continue;
-      if (ends.has(kn)) { const way = []; let q = kn; while (back.has(q)) { const b = back.get(q); way.unshift({ at: b.at, link: b.link, low: b.low }); q = b.from; } return { goal: ends.get(kn), way, long: cn }; }
+      if (ends.has(kn)) { const way = []; let q = kn; while (back.has(q)) { const b = back.get(q); way.unshift({ at: b.at, link: b.link, low: b.low }); q = b.from; } way.unshift({ at: s }); return { goal: ends.get(kn), way, long: cn }; }
       const go = (at, more, link, low) => { const q = k(at), v = cn + more; if (v < (cost.get(q) ?? 1e9) - 1e-6) { cost.set(q, v); back.set(q, { from: kn, at, link, low }); (buckets[Math.floor(v * 2)] ??= []).push(at); } };
       for (const e of steps(...n)) go(e.at, e.cost + (heavy && e.bears !== undefined ? 60 : 0));
       const j = jumps.get(kn); if (j) go(j.at, j.cost, j.link, j.low);
@@ -111,7 +115,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
   const lead = [], clock = () => `${Math.floor(w.now / 60)}:${String(Math.floor(w.now % 60)).padStart(2, '0')}`;
   const say = (...s) => { if (log) console.log(clock().padStart(6), `hp ${Math.round(h.hp)}/${h.hpMax} drinks ${h.drinks} weight ${w.deeds.weight} grade ${h.load}`.padEnd(48), ...s); };
   const eyes = witness(w); let sight = null;
-  const given = new Set(); let plan = null, planT = 0, lastFight = 0, build = gear.build(w.deeds), stood = 0, last = pos(h), home = false, step = 0, by = '';
+  const given = new Set(); let plan = null, planT = 0, lastFight = 0, build = gear.build(w.deeds), stood = 0, last = pos(h), home = false, step = 0, by = '', careful = 0, aside = 0, shutOut = -1;
   const dress = () => {
     let d = w.deeds; const bag = d.bag;
     const want = bag[weapon] ? weapon : ['sword', 'hook', 'pole', 'maul', 'shears'].find((k) => bag[k]);
@@ -156,11 +160,11 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
         else if (h.way === 'ground' && h.stance === 'idle') {
           if (h.hp < h.hpMax * 0.5 && h.drinks > 0 && !w.room) wish.drink = true;
           else {
-            if (!home && !w.deeds.drop && w.deeds.lit.length && ((h.drinks === 0 && h.hp < h.hpMax * 0.7) || w.deeds.weight >= gear.levelPrice(w.deeds) * (who === 'first' ? 1 : 1.5))) { home = true; plan = null; }
+            if (!home && shutOut !== w.deeds.done.length && !w.deeds.drop && w.deeds.lit.length && ((h.drinks === 0 && h.hp < h.hpMax * 0.7) || w.deeds.weight >= gear.levelPrice(w.deeds) * (who === 'first' ? 1 : 1.5))) { home = true; plan = null; }
             if (!plan || --planT < 0) {
               let l = goals(); plan = l.length ? way(h, l) : null; planT = 600;
               if (!plan && !home && !w.deeds.drop) { out.dark = true; l = goals(); out.dark = false; plan = l.length ? way(h, l) : null; }
-              if (!plan && home) home = false;
+              if (!plan && home) { home = false; shutOut = w.deeds.done.length; if (out.noHome?.at(-1) !== shutOut) { (out.noHome ??= []).push(shutOut); say('NO WAY BACK to a lamp from here'); } }
               else if (!plan && w.deeds.drop) { say('cannot reach the heap'); out.stuck.push('heap ' + w.deeds.drop.at.map(Math.round)); w.deeds.drop = null; }
               else if (!plan) {
                 const boss = all('foes').find((q) => q.room && !w.did(q.id)); if (!boss) break;
@@ -172,9 +176,11 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
             const thin = plan?.way.slice(0, 5).some((n) => !n.link && (w.ground.under(n.at[0] * G, n.at[1] * G, n.at[2] + 0.2)?.floor.bears ?? 9) < h.load);
             if (thin && out.knows && w.deeds.weight && !out.laid) { w.layDown(1); build = gear.build(w.deeds); out.laid = [...w.deeds.drop.at]; say('lays it all down before the boards', 'grade now', h.load); }
             if (plan) {
-              while (plan.way.length && !plan.way[0].link && Math.hypot(plan.way[0].at[0] * G - h.x, plan.way[0].at[1] * G - h.z) < 0.35) plan.way.shift();
+              while (plan.way.length && !plan.way[0].link && Math.hypot(plan.way[0].at[0] * G - h.x, plan.way[0].at[1] * G - h.z) < (w.now < careful ? 0.12 : 0.35)) plan.way.shift();
               const n = plan.way[0];
               if (n?.link) { const e = n.low ? n.link.low : n.link.high; if (w.near?.id === n.link.id) { if (step % 20 === 0) wish.use = true; if (h.way !== 'ground') plan = null; } else { const d = Math.max(0.3, Math.hypot(e[0] - h.x, e[2] - h.z)); wish.x = (e[0] - h.x) / d * 0.5; wish.z = (e[2] - h.z) / d * 0.5; } }
+              // Caught on an edge: a few steps some other way, then once more.
+              else if (n && careful - w.now > 2) { const a = [0, 1, -1, 2, -2, 3].map((q) => aside + q).find((q) => (w.ground.floorAt(h.x + Math.sin(q) * 1.2, h.z + Math.cos(q) * 1.2, h.y + 0.3) ?? -99) > h.y - 1); if (a !== undefined) { wish.x = Math.sin(a) * 0.5; wish.z = Math.cos(a) * 0.5; } }
               else if (n) { const d = Math.hypot(n.at[0] * G - h.x, n.at[1] * G - h.z) || 1; wish.x = (n.at[0] * G - h.x) / d; wish.z = (n.at[1] * G - h.z) / d; wish.run = home || !!w.deeds.drop; }
               else {
                 const g = plan.goal, d = Math.hypot(g.at[0] - h.x, g.at[2] - h.z) || 1;
@@ -189,7 +195,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       w.step(wish); eyes.step(up.length ? wish.target : null);
       if (h.way === 'fall' && wasStill === 'ground') { say('steps off at', was.slice(0, 3).map((v) => v.toFixed(1)).join(' '), was[3], was[4], up.length ? 'fighting ' + up.map((b) => b.sort + '.' + (b.move || b.stance)) : 'walking to ' + plan?.goal.id, 'wish', wish.x.toFixed(1), wish.z.toFixed(1), wish.roll ? 'roll' : ''); }
       if (h.way === 'still' && wasStill !== 'still') plan = null;
-      if (far(pos(h), last) > 1 || up.length || h.way !== 'ground') { stood = 0; last = pos(h); } else if (++stood > HZ * 12) { const g = plan?.goal; out.stuck.push(`${g?.id} at ${pos(h).map((v) => v.toFixed(1))} way ${plan?.way.length} near ${w.near?.id}`); say('stuck', out.stuck.at(-1)); if (g) out.seen.add(g.id); plan = null; home = false; stood = 0; if (out.stuck.length > 30) break; }
+      if (far(pos(h), last) > 1 || up.length || h.way !== 'ground') { stood = 0; last = pos(h); } else if (++stood % (HZ * 3) === HZ) { careful = w.now + 3; aside = r() * 6.28; plan = null; } else if (stood > HZ * 12) { const g = plan?.goal; out.stuck.push(`${g?.id} at ${pos(h).map((v) => v.toFixed(1))} way ${plan?.way.length} near ${w.near?.id}`); say('stuck', out.stuck.at(-1)); if (g) out.seen.add(g.id); plan = null; home = false; stood = 0; if (out.stuck.length > 30) break; }
     }
     for (const n of w.take()) {
       if (n.t === 'hit' && n.who === h) { sight = eyes.of(n.by); if (n.by) (out.hits ??= []).push({ by: `${n.by.sort}.${n.by.move || '?'}`, sight }); }
