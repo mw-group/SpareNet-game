@@ -558,10 +558,10 @@ const allbearer: Sort = {
   ],
   moves: table([
     // One shoulder goes down, and then all of him.
-    move('shoulder', 1.1, 1.42, 2.9, 1.25, 0, 62, { shape: 'burst', at: [0, 0.8], step: 6, from: 1.0, to: 1.45, turn: 110, lock: 0.9, shove: 1.6, soft: 1.52, taken: 1.4 }),
+    move('shoulder', 1.1, 1.42, 2.9, 1.25, 0, 62, { shape: 'burst', at: [0, 0.8], step: 6, from: 1.0, to: 1.45, turn: 110, lock: 0.9, shove: 1.6, soft: 1.52, taken: 1.5 }),
     move('stub', 0.1, 0.1, 2.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0.1, taken: 1.35 }),
     // He turns away, and what he has on his back comes round. Whoever stands at his legs is under it.
-    move('sway', 1.2, 1.45, 2.8, 3.4, 0, 62, { shape: 'sweep', path: [100, -100], inner: 2.1, turn: 80, lock: 0.8, shove: 1.8, soft: 1.5, taken: 1.35 }),
+    move('sway', 1.2, 1.45, 2.8, 4.4, 0, 62, { shape: 'sweep', path: [100, -100], inner: 2.1, turn: 80, lock: 0.8, shove: 1.8, soft: 1.5, taken: 1.7 }),
     move('shed', 0.7, 0.7, 1.7, 0, 0, 0, { turn: 60, lock: 0.7 }),
     move('knee', 1.3, 1.42, 3.9, 3.4, 180, 65, { shape: 'burst', turn: 0, lock: 0, shove: 1.8, soft: 1.45, taken: 1.35 }),
     move('press', 1.1, 1.22, 2.5, 1.3, 0, 64, { shape: 'burst', at: [0.2, 2.5], turn: 90, lock: 0.92, step: 0.5, from: 0.8, to: 1.1, soft: 1.25, taken: 1.1 }),
