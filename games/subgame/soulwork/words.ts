@@ -65,6 +65,6 @@ export const WORDS: Record<string, Line> = {
   't-toss': ['Throw', '投げる', '扔'], 't-light': ['Strike', '攻撃', '攻击'], 't-heavy': ['Heavy', '強攻撃', '重击'], 't-guard': ['Guard', '防御', '防御'], 't-roll': ['Roll', '転がる', '翻滚'], 't-lock': ['Lock', '注視', '盯住'], 't-drink': ['Drink', '飲む', '喝'], 't-use': ['Use', '調べる', '使用'],
   // The list of controls
   'h-toss': ['Throw lead scrap', '鉛くずを投げる', '扔碎铅'], 'h-move': ['Walk', '歩く', '走动'], 'h-look': ['Look', '見まわす', '看四周'], 'h-light': ['Strike', '攻撃', '攻击'], 'h-heavy': ['Strike hard', '強攻撃', '重击'], 'h-guard': ['Guard while held', '押している間、防御', '按住是防御'],
-  'h-parry': ['Turning a blow aside: do not hold the guard up. Guard (#) only as the blow is about to land. When the foe loses footing, strike at once: nothing wounds deeper.', '弾く：構えたまま待たず、攻撃が当たる寸前に#を押す。相手が体勢を崩したら、すぐに攻撃する。いちばん深く入る。', '弹开：不要一直举着。攻击快要落到身上时，再按#。敌人站不稳时马上攻击，伤得最重。'],
+  'h-parry': ['Turning a blow aside: do not hold the guard up. Press # only as the blow is about to land. When the foe loses footing, strike at once: nothing wounds deeper.', '弾く：構えたまま待たず、攻撃が当たる寸前に#を押す。相手が体勢を崩したら、すぐに攻撃する。いちばん深く入る。', '弹开：不要一直举着。攻击快要落到身上时，再按#。敌人站不稳时马上攻击，伤得最重。'],
   'h-roll': ['Roll; hold: run', '転がる。長押しで走る', '翻滚，按住是跑'], 'h-lock': ['Fix your eyes on a foe', '狙いを定める', '盯住敌人'], 'h-drink': ['Drink from the flask', '瓶の露を飲む', '喝瓶子里的'], 'h-use': ['Open, take, speak', '開ける・拾う・話す', '打开、拾取、交谈'], 'h-lay': ['Set weight down', '重みを下ろす', '放下重量'], 'h-menu': ['Pause', '一時停止', '暂停'],
 };
