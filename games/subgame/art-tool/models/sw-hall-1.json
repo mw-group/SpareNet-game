@@ -1,0 +1,33 @@
+{
+ "game": "soulwork",
+ "thin": "5 cm",
+ "gap": "2 cm",
+ "what": "Two large pieces of ruined masonry that break up long flat walls (12 m high, pale grey, quiet) in the weighing hall and in a walled yard of the WEIGHING GATE, an old customs gate on a mountain pass, in a dark, melancholy action adventure seen from behind the hero.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice: a real 3D world that seems painted with brush and black ink on old paper. refs/sheet.jpg shows parts of the same place that are ACCEPTED: yours stand directly beside them.\nTHE JOB: from 15 to 40 metres these walls are one empty grey plane. Your pieces give them great dark shapes with a clear outline, like the first strokes a painter sets on the paper. Mass, not detail.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/gate.jpg, 1024 x 1024, a trim sheet of accepted paintings. Paint nothing, make no new picture, use no image tool. Every face of your models takes its colour from a fitting place of this picture (block masonry, dark rough stone, long stone edges, black washes that run down), turned, mirrored and shifted as needed, never across the border of two trims, about 100 to 160 pixels per metre, never stretched more than 1.4 times. Embed exactly these bytes of the JPEG in every .glb (not saved anew: patch the file after the export if the exporter encodes it again) and prove it with a checksum. The engine lights every face by its direction, so shape counts: big clear planes that turn towards and away from the light, not little facets.\nTIME: other people wait for this computer. No call of Blender may take longer than 3 minutes. No concept painting is needed: the sizes below and the two pictures say all. Be quick: build, look, improve twice, deliver.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 60 metres away through pale mist. Everything must stay calm when the camera moves: no thin lines that turn into dancing pixels.",
+ "keep": "- Origin and directions: Blender's axes, X to the right, Y into the depth, Z up; front is -Y. The plane y 0 is the FACE OF THE WALL the part leans on: nothing goes behind it by more than 5 cm, and the side at y 0 stays open (no face there).\n- What stands on the ground goes 0.3 m below 0 and is open underneath.\n- Irregular on purpose, broken corners, blocks that step in and out by 3 to 10 cm, but as large shapes: from 25 metres one must read ONE dark clear outline.\n- The collision is a plain box: nothing a man can touch (below height 2.2) sticks out more than 12 cm from the given size.\n- One material named 'set', every mesh named 'hard'. No transparency: ropes are solid with at least three sides.\n- sheet.png shows besides the single parts one picture 1600 wide: a plain pale grey wall 40 m long and 12 m high, with three buttresses and one breach set unevenly, light from high on the left, a dark plain figure of a man 1.8 m high before it, seen from 25 m; and the same from 8 m.",
+ "models": [
+  {
+   "name": "sw-buttress",
+   "triangles": 150,
+   "what": "A heavy buttress that GROWS OUT OF THE WALL and carries it: at the foot x -1.3..1.3 and y -1.7..0, height 0..7.6. Only its front steps back towards the wall, in two long slopes (about 45 to 60 degrees) at about 2.6 and 5.2 m; its sides run almost straight up, from x +-1.3 at the foot to x +-1.0 at the top, so that nothing overhangs on the sides and no stage wears a hat. The last slope runs into the wall at the top. Block masonry whose joints go on round the corners; one great block is broken out at the right corner at about 3 m. Black washes run down from the slopes and cover most of the front; the slopes and the broken corner alone are pale.",
+   "far": "the same outline (at least 85 percent overlap from every side) with at most 34 triangles, closed, painted from the same places; the change at 30 metres must not be noticed. No single triangles that look like thorns."
+  },
+  {
+   "name": "sw-buttress-high",
+   "triangles": 190,
+   "what": "The same buttress for the high walls: x -1.5..1.5 and y -2.0..0 at the foot, height 0..11.8, three slopes on the front at about 3.4, 6.8 and 9.6 m, the sides from x +-1.5 at the foot to x +-1.05 at the top; the broken block sits on the other (left) corner at about 5 m, a crack runs from it down to the ground. The upper third stands before a dark roof.",
+   "far": "the same outline (at least 85 percent overlap from every side) with at most 34 triangles, closed, painted from the same places; the change at 30 metres must not be noticed. No single triangles that look like thorns."
+  },
+  {
+   "name": "sw-breach",
+   "triangles": 280,
+   "what": "A hole broken into a wall, that nobody can pass: x -2.8..2.8, height 0..5.6. A ragged rim of torn blocks stands 0.1 to 0.35 m before the wall (y -0.35..0), 0.5 to 0.9 m wide, higher on the left than on the right, not round and not an arch; inside it a black flat ground at y -0.04, on which two leaning broken beams of stone and a few blocks are half seen. At its foot a flat heap of fallen blocks, x -2.6..2.2, y -1.4..0, at most 0.9 high, eight to twelve LARGE blocks (0.4 to 0.9 m), fused where they touch. It must be read from 40 metres as a black hole with a pale torn rim.",
+   "far": "the same outline (at least 85 percent overlap from every side) with at most 56 triangles, closed, painted from the same places; the change at 30 metres must not be noticed. No single triangles that look like thorns."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/gate.jpg",
+  "art-tool/models/sw-gate-1/sheet.jpg"
+ ]
+}
