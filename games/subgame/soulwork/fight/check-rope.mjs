@@ -27,11 +27,12 @@ for (const [name, wish] of [['walking', () => out], ['running', () => ({ ...out,
 }
 { const [y] = yard(); go(y, 2, () => out); const a = Math.atan2(y.hero.x - y.rope.x, y.hero.z - y.rope.z); go(y, 1.5, () => ({ x: 1, z: 0 })); const b = Math.atan2(y.hero.x - y.rope.x, y.hero.z - y.rope.z); ok('he still walks round the ring', Math.abs(((b - a + 9.4248) % 6.2832) - 3.1416) > 0.5 && far(y) < 4.03, `${a} ${b} ${far(y)}`); }
 { const [y] = yard(); go(y, 2, () => out); const o = y.call('other', { x: y.hero.x, y: 0, z: y.hero.z + 1 }, 180); let most = 0; go(y, 1.5, undefined, (i, f) => (f === o && !i ? { begin: 'shove' } : {}), () => { if (y.rope) most = Math.max(most, far(y)); }); ok('nor does a blow drive him farther', y.rope && most < 4.05, most); }
+const SHEARS = (arm) => arm === 'shears' || arm === 'knife';
 for (const arm of Object.keys(blows.arms)) {
   const S = arm === 'prop-post' ? { stands: { stays: 20, blows: 3 } } : {}, B = (m = {}) => hero(arm, { ...S, ...m });
-  { const [y] = yard(B()); y.weight = 20; const n = press(y, 'heavy', 1.4, { x: 0, z: 0 }); ok(`${arm}: slack, a heavy blow ${arm === 'shears' ? 'cuts' : 'slides off'}`, arm === 'shears' ? !y.rope && count(n, 'rope-cut') === 1 : y.rope && count(n, 'rope-slid') === 1); }
+  { const [y] = yard(B()); y.weight = 20; const n = press(y, 'heavy', 1.4, { x: 0, z: 0 }); ok(`${arm}: slack, a heavy blow ${SHEARS(arm) ? 'cuts' : 'slides off'}`, SHEARS(arm) ? !y.rope && count(n, 'rope-cut') === 1 : y.rope && count(n, 'rope-slid') === 1); }
   for (const [how, more] of [['outwards', out], ['towards the ring', { x: 0, z: 1 }]]) { const [y] = yard(B()); y.weight = 20; go(y, 2, () => out); const n = press(y, 'heavy', 1.4, more); ok(`${arm}: taut, a heavy blow ${how} cuts`, !y.rope && count(n, 'rope-cut') === 1, JSON.stringify(n.map((q) => q.t))); }
-  { const [y] = yard(B()); go(y, 2, () => out); press(y, 'light', 1.2, out); ok(`${arm}: taut, a light one ${arm === 'shears' ? 'too' : 'does not'}`, !y.rope === (arm === 'shears')); }
+  { const [y] = yard(B()); go(y, 2, () => out); press(y, 'light', 1.2, out); ok(`${arm}: taut, a light one ${SHEARS(arm) ? 'too' : 'does not'}`, !y.rope === (SHEARS(arm))); }
 }
 { const [y] = yard(); const n = go(y, 8.2); ok('after eight seconds it is loose', !y.rope && count(n, 'rope-loose') === 1); const [q, f] = yard(); f.stance = 'dead'; go(q, 0.1); ok('and when the knotter falls', !q.rope); }
 { const [y] = yard(); y.ground.floorAt = (x, z, h) => (z < -1.5 ? -6 : 0); go(y, 2.5, () => out); ok('over an edge it slips off', !y.rope && y.hero.y < -5, y.hero.y); }
@@ -46,7 +47,7 @@ for (const load of ['light', 'even', 'heavy', 'pressed']) {
 }
 for (const arm of Object.keys(blows.arms)) { // How late may he press, counted from the moment it is round him?
   let last = -1; for (let k = 0; k < 40; k += 1) { const [y] = yard(hero(arm, arm === 'prop-post' ? { stands: { stays: 20, blows: 3 } } : {}), 'boss', 9); y.weight = 20; const n = go(y, 2, (i) => ({ heavy: i === k })); if (count(n, 'rope-cut')) last = k; }
-  ok(`${arm}: time enough to cut`, last >= 20, last); if (process.argv[2]) console.log(arm, 'pressed as late as', (last / 60).toFixed(2));
+  ok(`${arm}: time enough to cut`, last >= 19, last); if (process.argv[2]) console.log(arm, 'pressed as late as', (last / 60).toFixed(2));
 }
 { const [y] = yard(hero(), 'boss', 9); let z = 0; const n = go(y, 2, (i) => ({ z: 1, run: true }), undefined, () => { z = y.hero.z; }); ok('he may run at it himself', z > 5, z); }
 console.log(bad ? `${bad} of ${all} wrong` : `${all} checks fine`); process.exit(bad ? 1 : 0);

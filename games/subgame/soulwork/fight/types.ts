@@ -118,6 +118,8 @@ export interface Move extends Edge {
   ropes?: { long: number; stays: number; hauls?: { after: number; speed: number } };
   /** Goes through a rope whether that is taut or not, and with any blow. */
   cuts?: boolean;
+  /** Its `steps` take him past whoever is before him, on that one's right, `beyond` metres farther than it stands; what is too large he does not pass. Then he turns round to it between `from` and `to`. */
+  passes?: { beyond: number; from: number; to: number };
 }
 /** Cold lead on the ground: a strip that begins at x, z and runs `long` metres towards `face`. `own`: he poured it himself. `left` of `secs` until it is gone. */
 export interface Pool { id: number; x: number; y: number; z: number; face: number; long: number; wide: number; secs: number; left: number; own: boolean; what?: 'ink'; /** The id of whoever poured it. */ by: number }
@@ -294,6 +296,8 @@ export interface Mind {
   touched: Set<string>;
   /** Who hangs on its hook until it is drawn back. */
   hooked: Body | null;
+  /** Whom this blow takes him past, how much of the blow's metres that takes, which way aslant for `leg` metres, and then on towards `to` (Move.passes). */
+  past: { foe: Body; x: number; z: number; k: number; leg: number; to: number } | null;
   /** Seconds the guard is up, seconds it was down before, and whether it may turn a blow aside. */
   up: number; off: number; fresh: boolean;
   want: '' | 'light' | 'heavy' | 'roll' | 'drink' | 'toss'; wantT: number; holding: boolean;

@@ -29,7 +29,7 @@ export function prepare(common: Common): void { C = common; }
 
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
-  build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), hooked: null, up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
+  build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), hooked: null, past: null, up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
   dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0, tied: null, lift: null, drain: 0, slip: null, slid: false, daze: 0, wall: 0, into: null, deep: 0, since: 9,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
@@ -80,10 +80,10 @@ function guardOf(m: Mind): Shield | null { if (m.post && m.build?.stands?.bare) 
 /** The blow after a deflect. */
 function keen(m: Mind): number { const k = m.keen > 0 ? m.build?.sting ?? 1 : 1; m.keen = 0; return k; }
 function act(b: Body): Act | null { return (C.acts as Record<string, Act>)[b.move] ?? null; }
-function free(b: Body): void { const m = mind(b); stance(b, 'idle'); m.mv = null; m.pair = null; b.landed = ''; if (isHero(b)) b.busy = b.guard ? 'guard' : 'free'; }
+function free(b: Body): void { const m = mind(b); stance(b, 'idle'); m.mv = null; m.pair = null; m.past = null; b.landed = ''; if (isHero(b)) b.busy = b.guard ? 'guard' : 'free'; }
 /** Something is done to it: whatever it was about to do is over. */
 function suffer(b: Body, s: Body['stance'], move: string): void {
-  const m = mind(b); m.mv = null; m.pair = null; m.want = ''; m.gx = m.gz = 0; b.running = false; b.guard = false; stance(b, s, move);
+  const m = mind(b); m.mv = null; m.pair = null; m.past = null; m.want = ''; m.gx = m.gz = 0; b.running = false; b.guard = false; stance(b, s, move);
   if (isHero(b)) b.busy = s === 'down' ? 'down' : 'hurt';
 }
 function push(b: Body, x: number, z: number, metres: number, straight = false): void { const m = mind(b), d = Math.hypot(x, z) || 1; if (metres > 0.02) { m.sx = x / d; m.sz = z / d; m.left = metres; m.straight = straight; } }
@@ -105,6 +105,7 @@ function apart(f: Field, b: Body, dt: number): void {
   const m = mind(b); if (m.pair || b.hidden) return;
   for (const o of b === f.hero ? f.foes : [f.hero, ...f.foes]) {
     if (o === b || o.hidden || o.stance === 'dead' || Math.abs(o.y - b.y) > 1.5) continue;
+    if (mind(b === f.hero ? b : o).past?.foe === (b === f.hero ? o : b) && (b === f.hero || o === f.hero)) continue;
     const d = flat(o, b), over = b.r + o.r - d; if (over <= -0.4) continue;
     const mass = (q: Body): number => (isHero(q) ? 1 : q.r * q.r * 6 / Math.max(0.01, mind(q).sort?.mass ?? 1)), share = mass(o) / (mass(o) + mass(b)), v = over > 0.01 ? Math.min((over - 0.01) * share / dt * 0.3, 4) : 0;
     const x = d > 0.01 ? (b.x - o.x) / d : Math.sin(b.id), z = d > 0.01 ? (b.z - o.z) / d : Math.cos(b.id);
@@ -125,18 +126,40 @@ function beside(f: Field, b: Body, dt: number): void {
 function face(b: Body, to: number, speed: number, dt: number): void { const d = angle(to - b.face), s = speed * dt; b.face = angle(b.face + (Math.abs(d) <= s ? d : Math.sign(d) * s)); }
 const ahead = (b: Body, v: number): void => { b.vx += Math.sin(b.face / DEG) * v; b.vz += Math.cos(b.face / DEG) * v; };
 
+const small = (o: Body): boolean => { const s = coat(o); return !s?.big && s?.mass !== 0; };
+/** The way past whoever stands before him, metres a second along x and z; null when nobody does, or nobody one can get past. */
+function by(f: Field, h: HeroBody, mv: Move, v: number, dt: number): [number, number] | null {
+  const m = mind(h);
+  if (!m.past) {
+    const far = (mv.steps ?? []).reduce((n, q) => n + q[2], 0); let near = far;
+    for (const o of f.foes) { const d = gap(h, o); if (o.stance !== 'dead' && !o.hidden && small(o) && d < near && Math.abs(o.y - h.y) < 1 && Math.abs(angle(bearing(h, o) - h.face)) < 50) { near = d; m.past = { foe: o, x: 0, z: 0, k: 1, leg: 0, to: 0 }; } }
+    if (!m.past) return null;
+    // Aslant until he is beside it, then on beside it, so many metres farther than it stands; from close by the way is shorter.
+    const o = m.past.foe, d = Math.max(0.01, flat(h, o)), wide = h.r + o.r + 0.05, to = bearing(h, o), off = Math.min(48, Math.asin(Math.min(1, wide / d)) * DEG), a = (to - off) / DEG, leg = wide / Math.sin(off / DEG);
+    Object.assign(m.past, { x: Math.sin(a), z: Math.cos(a), k: Math.min(1, (leg + Math.max(0, d + (mv.passes as { beyond: number }).beyond - leg * Math.cos(off / DEG))) / far), leg, to: to / DEG });
+  }
+  const p = m.past, s = v * p.k; if (p.leg <= 0) return [Math.sin(p.to) * s, Math.cos(p.to) * s];
+  p.leg -= s * dt; return [p.x * s, p.z * s];
+}
+/** Past it, he turns round to it. */
+function round(h: HeroBody, mv: Move, dt: number): void {
+  const p = mv.passes, o = mind(h).past?.foe; if (!p || !o || h.t < p.from || h.t - dt >= p.to) return;
+  const d = angle(bearing(h, o) - h.face); face(h, h.face + d, Math.abs(d) / Math.max(dt, p.to - h.t + dt), dt);
+}
+
 /** Metres a second a blow goes forward at t. It does not run through whom it is aimed at. */
-function stride(f: Field, b: Body, mv: Move, t: number): void {
+function stride(f: Field, b: Body, mv: Move, t: number, dt: number): void {
   let v = 0;
   const of = (from: number, to: number, metres: number): void => { if (t >= from && t < to) v += metres / (to - from); };
   if (mv.step) of(mv.from ?? 0, mv.to ?? mv.hit, mv.step);
   for (const s of mv.steps ?? []) of(...s);
+  if (mv.passes && v > 0 && b === f.hero) { const w = by(f, f.hero, mv, v, dt); if (w) { b.vx += w[0]; b.vz += w[1]; return; } }
   if (v > 0) for (const o of b === f.hero ? f.foes : [f.hero]) if (o.stance !== 'dead' && gap(b, o) < 0.12 && Math.abs(angle(bearing(b, o) - b.face)) < 60) return;
   if (v) ahead(b, v);
 }
 function begin(f: Field, b: Body, id: string): boolean {
   const m = mind(b), mv = m.moves[id]; if (!mv) return false;
-  stance(b, 'act', id); m.mv = mv; m.held = 0; m.times = 1; m.touched = new Set(); m.hooked = null; m.bitten = false; m.tap = -1; b.landed = ''; b.running = false;
+  stance(b, 'act', id); m.mv = mv; m.held = 0; m.times = 1; m.touched = new Set(); m.hooked = null; m.past = null; m.bitten = false; m.tap = -1; b.landed = ''; b.running = false;
   f.tell({ t: 'windup', who: b, move: id });
   return true;
 }
@@ -309,11 +332,12 @@ function busy(f: Field, w: Wish, dt: number): void {
   if (h.stance === 'act' && mv) {
     if (h.t < mv.lock) { const n = Math.hypot(w.x, w.z); if (n > 0.3) { m.dx = w.x / n; m.dz = w.z / n; } face(h, aim(f, h), mv.turn, dt); }
     goOn(f, h, dt); if (m.held && h.t < mv.hit && h.t <= (mv.charge?.at ?? 0)) return;
-    stride(f, h, mv, was);
+    stride(f, h, mv, was, dt); round(h, mv, dt);
     const t = h.t, want = m.want;
-    if (want === 'roll' && t >= (mv.roll ?? mv.free)) { m.want = ''; roll(f, w); return; }
+    if (want === 'roll' && t >= (mv.roll ?? mv.free)) { m.want = ''; m.past = null; roll(f, w); return; }
     if ((want === 'light' || want === 'heavy') && t >= (mv.next ?? mv.free)) {
-      const o = victim(f, h); m.want = '';
+      // Whom he has just gone past he does not get from behind for nothing.
+      const o = m.past ? null : victim(f, h); m.want = '';
       if (o) { finish(f, o.foe, o.how); return; }
       // With the beat the row goes on; without it begins anew, and whoever pulled at it too early gets little.
       const c = want === 'light' ? mv.beat : undefined, due = mv.next ?? mv.free, on = !!c && m.tap >= 0 && Math.abs(m.tap - due) <= c.wide, rash = !!c && !on && m.tap < due, row = on ? m.swing % 3 + 1 : 0;
@@ -503,7 +527,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   } else if (b.stance === 'act' && mv && m.pair) { b.t += dt; carries(f, b, mv, dt);
   } else if (b.stance === 'act' && mv) {
     if (b.t < mv.lock) face(b, o.aim ?? bearing(b, f.hero), mv.turn * b.pace, dt);
-    goOn(f, b, step); stride(f, b, mv, was); if (b.pace !== 1) { b.vx *= b.pace; b.vz *= b.pace; }
+    goOn(f, b, step); stride(f, b, mv, was, step); if (b.pace !== 1) { b.vx *= b.pace; b.vz *= b.pace; }
     if (o.begin && b.t >= mv.hit) { begin(f, b, o.begin); return; }
     if (b.t >= mv.free) free(b);
   } else {

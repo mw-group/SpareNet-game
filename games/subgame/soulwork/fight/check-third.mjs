@@ -44,5 +44,13 @@ const held = (id, shield) => { const [y] = yard(hero('sword', {}, shield), 'man'
 { const back = (more, wish = () => ({})) => { const [y] = yard(hero('sword', { back: 20, ...more })); y.hero.stamina = 10; go(y, 2, wish); return y.hero.stamina - 10; }, a = back({}), b = back({ still: 1.6 }), c = back({}, () => ({ z: 0.5 })), d = back({ still: 1.6 }, () => ({ z: 0.5 })); ok('at rest breath comes back faster', Math.abs(b / a - 1.6) < 0.05, [a, b]); ok('walking it does not', Math.abs(c - d) < 0.01, [c, d]); }
 { const free = (more) => { const [y] = yard(hero('sword', more), 'man', 1.6); let t = 0; go(y, 5, (i) => (y.hero.stance === 'hurt' && y.hero.move === 'caught' ? (t++, {}) : {}), begin('grab')); return t / 60; }, a = free({}), b = free({ wrings: 0.5 }); ok('out of the arms in half the time', a > 1.5 && b < a * 0.75, [a, b]); }
 
+// ───────── Past the other one ─────────
+for (const z of [0.8, 1.2, 1.6, 2.2]) { const [y, f] = yard(hero('shears'), 'man', z), h = y.hero; press(y, 'heavy', 1.3); ok(`from ${z}: it is struck`, f.hp < 3000, f.hp); ok(`from ${z}: he stands farther on than it, on its right`, h.z > f.z + 0.1 && h.x < -0.5, [h.x, h.z]);
+  ok(`from ${z}: and looks at it`, Math.abs(h.face - Math.atan2(f.x - h.x, f.z - h.z) * 180 / Math.PI) < 3, h.face); ok(`from ${z}: it has not moved`, Math.abs(f.x) < 0.05 && Math.abs(f.z - z) < 0.05, [f.x, f.z]); }
+{ const [y, f] = yard(hero('shears'), 'man', 1.6), n = go(y, 2.6, (i) => ({ heavy: i === 0, light: i === 50 })); ok('no stab in the back for nothing', y.hero.move !== 'backstab' && !n.some((q) => q.move === 'backstab') && f.hp > 2900, f.hp); }
+{ const [y] = yard(hero('shears'), 'big', 2.4); press(y, 'heavy', 1.3); ok('a large one is not passed', y.hero.z < 1.2 && Math.abs(y.hero.x) < 0.05, [y.hero.x, y.hero.z]); }
+{ const [y] = yard(hero('shears')); press(y, 'heavy', 1.3); ok('with nobody there straight on', Math.abs(y.hero.z - 2.6) < 0.1 && y.hero.x === 0, y.hero.z); }
+{ const [y, f] = yard(hero('kindling-axe'), 'man', 1.6); press(y, 'heavy', 0.7); const a = f.hp; go(y, 0.4); ok('the palm drives it on', a < 3000 && f.hp < a, [a, f.hp]); }
+
 for (const id of ['push-board', 'rope-spool', 'rust-knife']) for (const [n, m] of Object.entries(blows.arms[id])) ok(`${id} ${n} in order`, m.hit < m.miss + 1e-9 && m.miss <= m.free && (!m.next || (m.next > m.miss && m.next < m.free)) && (!m.roll || m.roll > m.miss) && (!m.then || Object.values(m.then).every((k) => blows.arms[id][k])));
 console.log(bad ? `${bad} of ${all} wrong` : `${all} checks fine`); process.exit(bad ? 1 : 0);

@@ -216,8 +216,16 @@ const axe: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 91, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }), backstab: m('backstab', 0.55, 0.55, 1.5, 74, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }),
 };
 
-/** The rope shears, made into one short blade: the straight sword's blows, and still every one of them goes through a rope. */
-const knife: Record<string, Move> = Object.fromEntries(Object.entries(sword).map(([id, q]) => [id, { ...q, cuts: true }]));
+/** The rope shears, made into one short blade: the straight sword's blows, and still every one of them goes through a rope. Its strong blow takes him past the other one, and he comes to stand at its back. */
+const knife: Record<string, Move> = { ...Object.fromEntries(Object.entries(sword).map(([id, q]) => [id, { ...q, cuts: true }])),
+  heavy: m('heavy', 0.46, 0.58, 1.2, 34, 22, 26, { shape: 'sweep', path: [-60, 150], reach: 1.5, steps: [[0.24, 0.6, 2.6]], passes: { beyond: 1.1, from: 0.62, to: 0.86 }, next: 0.84, roll: 0.88, block: 0.92, lock: 0.24, force: 2, through: true, counter: 1.35, stop: 0.05, shove: 0, cuts: true, then: { light: 'light2' } }),
+};
+/** The lead cutter: a great sword held level, a metre and a half wide, pressed down from above. */
+const cutter: Record<string, Move> = { ...great, heavy: { ...great.heavy, wide: 0.7, reach: 1.6, step: 0.6, from: 0.62, to: 0.92 } };
+/** The kindling axe: it goes in and stays, then the palm drives it on. */
+const kindling: Record<string, Move> = { ...axe,
+  heavy: m('heavy', 0.5, 0.6, 1.24, 22, 22, 25, { shape: 'thrust', wide: 0.4, reach: 1.8, step: 0.8, from: 0.26, to: 0.52, next: 0.96, roll: 0.94, block: 0.98, force: 3, turn: 260, hard: 3, stop: 0.1, shove: 0, splits: 0.5, through: true, more: [{ shape: 'thrust', wide: 0.4, reach: 2, hit: 0.78, miss: 0.84, share: 0.6 }], then: { light: 'light1' } }),
+};
 
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
@@ -242,5 +250,5 @@ const paving: Shield = { keeps: 1, steady: 0.65, hard: 3, parry: null, turns: 0,
 /** A quilt: what is blunt sinks into it, a point does not even notice it. Held up it swallows every sound of his, on iron too. */
 const quilt: Shield = { keeps: 0.9, steady: 0.5, hard: 0, parry: null, turns: 0, soft: true, hush: true };
 
-const blows = { common, arms: { sword, maul, pole, hook: axe, shears: knife, pendulum, 'coat-stand': stand, rule: great, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper, 'minute-hand': minute, axe, great, knife }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
+const blows = { common, arms: { sword, maul, pole, hook: axe, shears: knife, pendulum, 'coat-stand': stand, rule: great, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper, 'minute-hand': minute, 'lead-cutter': cutter, 'kindling-axe': kindling, axe, great, knife }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
 export default blows;
