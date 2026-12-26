@@ -525,7 +525,7 @@ const items: Record<string, Item> = {
   // ═════════ The third area, the Pillar: docs/PILLAR.md ═════════
   rule: {
     name: ['Long Rule', '長尺', '长尺'],
-    use: ['Both hands, heavy. Wide sweeps, then a long thrust. Heavy blow: raised straight, then all the way down. Hold to charge.', '両手で持つ。重い。横に広く薙ぎ、三手目は長い突き。強攻撃はまっすぐ振り下ろす。長押しで溜める。', '双手，很重。横着扫得宽，第三下刺得很远。重击举直了劈到地上，按住可以蓄力。'],
+    use: ['Both hands, heavy. Wide sweeps, then a long thrust. Heavy blow: straight down. Hold to charge.', '両手で持つ。重い。横に広く薙ぎ、三手目は長い突き。強攻撃はまっすぐ振り下ろす。長押しで溜める。', '双手，很重。横着扫得宽，第三下刺得很远。重击举直了劈到地上，按住可以蓄力。'],
     text: [
       'An iron rule as tall as a man, marked along both edges.\nThe two sides do not agree.',
       '人の背丈ほどある鉄の物差し。両側の縁に、目盛りが刻んである。\n右と左が、合っていない。',
