@@ -233,8 +233,32 @@ const kinds = {}; for (const q of all('foes')) kinds[q.kind] = (kinds[q.kind] ??
 console.log('foes', JSON.stringify(kinds), ' weight lying about', all('items').filter((i) => i.item === 'crumb').reduce((n, i) => n + (i.count ?? 1), 0));
 
 if (process.argv[2] === 'draw') draw();
+if (process.argv[2] === 'ends') ends();
 console.log(bad ? `BAD  ${bad} faults` : 'ok   everything can be reached, nobody is shut in');
 process.exit(bad ? 1 : 0);
+
+/** Every end of a way (node map/check-map.mjs ends): where one can only turn back, and what is to be had, read or seen there. */
+function ends() {
+  const SHOWN = new Set(['chair', 'chairs', 'wardrobe', 'clock', 'mirror', 'leaf', 'counter', 'shelf', 'lead', 'crate', 'pigs', 'sheet', 'wood']);
+  const cells = f.seen, next = new Map([...cells.keys()].map((k) => [k, new Set()]));
+  for (const [k, c] of cells) for (const b of c.back) { const q = cells.get(b); if (q && Math.hypot(q.i - c.i, q.j - c.j) < 1.6 && Math.abs(q.y - c.y) < 0.8) { next.get(k).add(b); next.get(b).add(k); } }
+  const ball = (k, r) => { const far = new Map([[k, 0]]), l = [k]; for (let n = 0; n < l.length; n++) { const c = cells.get(l[n]), d = far.get(l[n]); if (d >= r) continue; for (const q of next.get(l[n])) if (!far.has(q)) { const e = cells.get(q); far.set(q, d + Math.hypot(e.i - c.i, e.j - c.j) * G); l.push(q); } } return far; };
+  const out = links.flatMap((l) => [l.low, l.high]).concat(all('seams').map((s) => s.at ?? [(s.a[0] + s.b[0]) / 2, s.y0 ?? s.y ?? 0, (s.a[1] + s.b[1]) / 2]), all('joins').map(middle), doors.map((d) => d.at), all('rests').map((r) => r.at)).filter(Boolean);
+  const list = [];
+  for (const [k, c] of cells) {
+    if ([...next.get(k)].some((q) => cells.get(q).far > c.far)) continue;
+    const at = [c.i * G, c.y, c.j * G], b = ball(k, 9); if ([...b.keys()].some((q) => cells.get(q).far > c.far || (cells.get(q).far === c.far && q < k))) continue;
+    const ring = [...b].filter(([, d]) => d >= 8).map(([q]) => q), left = new Set(ring); let parts = 0, wide = 0;
+    while (left.size) { const l = [left.values().next().value]; left.delete(l[0]); for (let n = 0; n < l.length; n++) for (const q of next.get(l[n])) if (left.delete(q)) l.push(q); if (l.length > 2) { parts++; wide = Math.max(wide, l.length); } }
+    if (parts > 1) continue;
+    const by = (o, r = 6) => Math.hypot(o[0] - at[0], o[2] - at[2]) < r && Math.abs(o[1] - at[1]) < 2.5 && [...ball(k, r + 3).keys()].some((q) => { const e = cells.get(q); return Math.hypot(e.i * G - o[0], e.j * G - o[2]) < 1.3 && Math.abs(e.y - o[1]) < 1.6; });
+    if (out.some((o) => by(o, 7))) continue;
+    const area = AREAS.find((a) => a.floors.some((q) => { const h = land.floorAt(at[0], at[2], at[1] + 0.2); if (h === null) return false; const xs = q.p.map((n) => n[0]), zs = q.p.map((n) => n[1]), ys = q.p.map((n) => n[2]); return at[0] >= Math.min(...xs) && at[0] <= Math.max(...xs) && at[2] >= Math.min(...zs) && at[2] <= Math.max(...zs) && at[1] >= Math.min(...ys) - 0.3 && at[1] <= Math.max(...ys) + 0.3; }))?.id;
+    const has = ['items', 'signs', 'people', 'foes'].flatMap((n) => all(n).filter((o) => by(o.at)).map((o) => (n === 'foes' ? 'foe ' : '') + o.id)), props = [...all('props').map((o) => [o.at, o.model]), ...all('walls').filter((w) => SHOWN.has(w.look)).map((w) => [[(w.a[0] + w.b[0]) / 2, w.y0, (w.a[1] + w.b[1]) / 2], w.look])].filter(([o]) => Math.hypot(o[0] - at[0], o[2] - at[2]) < 5.5 && Math.abs(o[1] - at[1]) < 1.5 && land.ray({ x: at[0], y: at[1] + 1.6, z: at[2] }, { x: o[0], y: o[1] + 1.6, z: o[2] }) > 0.85).map(([, n]) => n);
+    list.push({ area, at, size: b.size, wide, has, props });
+  }
+  for (const e of list.sort((a, b) => String(a.area).localeCompare(b.area) || a.has.length - b.has.length)) console.log(`END ${e.area} ${e.at.map((n) => n.toFixed(1)).join(',')} cells ${e.size} mouth ${e.wide} | ${e.has.join(' ') || 'NOTHING'} | ${[...new Set(e.props)].join(' ')}`);
+}
 
 function draw() {
   const k = 6.4, x0 = -68, z1 = -40, w = Math.round(118 * k), h = Math.round(192 * k), X = (x) => ((x - x0) * k).toFixed(1), Y = (z) => ((z1 - z) * k).toFixed(1);

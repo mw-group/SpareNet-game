@@ -15,7 +15,7 @@
   {
    "name": "sw-robe-b",
    "triangles": 400,
-   "what": "A second one of the same kind and size, x -0.9..0.9, y -0.35..0.35, height -0.3..0.3, origin at the waist: lying on its side and a little curled up, as a child sleeps, the sleeves crossed in front, the hem gathered. Collar empty, only shade. The same belt with the eye underneath at x 0, y 0, height -0.3.",
+   "what": "A second one of the same kind and size, x -0.9..0.9, y -0.35..0.35, height -0.3..0.3, origin at the waist: lying on its side and a little curled up, as one sleeps, the sleeves crossed in front, the hem gathered. Collar empty, only shade. The same belt with the eye underneath at x 0, y 0, height -0.3.",
    "far": "one simple closed form of at most 50 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
   },
   {

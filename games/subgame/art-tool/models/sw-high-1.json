@@ -22,7 +22,7 @@
    "name": "sw-high-door",
    "triangles": 160,
    "what": "The frame of a door that people used who walked on the ceiling: x -1.1..1.1, y -0.15..0.15, height 0..3, open in the middle, x -0.8..0.8, height 0..2.55. Below there is NO sill: the jambs simply go into the floor. Above, instead of a lintel, lies a THRESHOLD, height 2.55..3, a broad board on stone, its UNDERSIDE worn hollow in the middle as by many feet and paler there. No door leaf. Jambs plain pale wood.",
-   "far": "one simple closed form of at most 32 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+   "far": "one simple form of at most 36 triangles, open wherever one sees through the near part, with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
   },
   {
    "name": "sw-high-leaf",

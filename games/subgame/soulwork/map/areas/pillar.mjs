@@ -216,4 +216,6 @@ frame(15, 20, -13.4, 46, T2); frame(-20, -15, 14.2, 54, T2); frame(15, 20, -13.4
 
 // And one where the first long stairs end. (Down here, because floors are only ever added at the end.)
 frame(-20, -15, -9, 40, T1);
+// In the far corner of the foot somebody has levelled a chair with bricks, to sit straight for once.
+block(-11, 18.2, -10.2, 19, 24, 1.1, 'unseen'); prop('p-chair', -10.6, 24.13, 18.6, 200); for (const x of [-10.85, -10.35]) prop('p-bricks', x, 24, 18.85, 90); item('crumbs-9', 'crumb', -12.4, 24, 18.6, { count: 3 });
 export default t.data;

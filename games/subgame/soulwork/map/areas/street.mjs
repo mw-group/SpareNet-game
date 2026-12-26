@@ -186,6 +186,10 @@ t.person('measurer', 'measurer-street', -22, 96, 47.4, 120); t.body(-22, 96, 47.
   own('chair', -44.6, 92, 19.1, 290, 0.42, 0.42, 1); own('clock', -44.05, 92, 12.75, 270, 0.32, 0.32, 2);
   own('leaf', -44.04, 92, 5.2, 90, 0.12, 0.55, 2.2); own('leaf', -44.3, 92, 5.0, 94, 0.12, 0.55, 2.2);
   own('chair', -35.5, 74, -44.7, 170, 0.42, 0.42, 1); own('chair', -32.9, 74, -44.7, 196, 0.42, 0.42, 1); own('wardrobe', -28.75, 74, -44.42, 180, 0.56, 0.32, 2.1); own('mirror', -22.65, 74, -44.5, 184, 0.36, 0.26, 1.7);
+  // Behind the shop: the clock that was put out first. Under the floors: a chair nobody above knows of. In the room beside the great scale: the little ones from the doors that were painted anew, hung in a row, with room for more.
+  own('clock', -20.45, 96, 36.1, 90, 0.32, 0.32, 2); t.item('crumbs-7', 'crumb', -21.5, 96, 36.3, { count: 2 });
+  own('chair', -36.3, 88, -20.9, 320, 0.42, 0.42, 1); t.item('crumbs-8', 'crumb', -37.6, 88, -21.2, { count: 3 });
+  for (const z of [45.4, 46.3, 47.2, 48.1, 49, 51.7]) own('housescale', 26.42, 45.8, z, 90); t.item('crumbs-9', 'crumb', 27.2, 44, 50, { count: 4 });
   own('clock', -11.5, 68, -44.45, 180, 0.32, 0.32, 2); own('chair', 43.7, 62, -54.4, 80, 0.42, 0.42, 1); own('mat', 39.5, 62, -49.7, 0); own('clock', 41.4, 56, -23.5, 0, 0.32, 0.32, 2);
 }
 

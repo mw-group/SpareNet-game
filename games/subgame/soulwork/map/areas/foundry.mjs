@@ -171,5 +171,16 @@ for (const [x, y, z, l] of [[111.3, -36, 29.7, 0.62], [115.2, -36, 29.3, 0.4], [
 for (const [i, [x, z, yaw]] of [[164, 36, 90], [160, 36, 90], [156, 36, 55.4], [152.7, 33.73, 55.4], [149.4, 31.46, 55.4]].entries()) t.prop('p-groove', x, -40 + 0.003 * (i % 2), z, yaw);
 // The sill of the door over the lamp's ladder: the wall below ends there.
 pad(105, 35.45, 107, 36, -16, 'ledge', { thick: 0.5 });
+
+// ───── At the end of every way there is something. They used to sit down before the shelves: a chair in the corner, turned to what stands on them.
+const seat = (x, y, z, yaw) => put('chair', x, y, z, yaw, 0.38, 0.38, 1);
+seat(79.2, 8, 45.2, 25); seat(81.4, -16, 43.6, 60);
+put('block', 95.2, 8, 37.4, 12, 0.6, 0.6, 0.9); item('crumbs-7', 'crumb', 96.6, 8, 37.4, { count: 3 });
+// On the balcony over the well: carried to the edge, and then not thrown in.
+squares(95.4, -8, 63.2, FEW); put('ladle', 124.2, -8, 64, 70, 1.2, 1.2, 2);
+// Out on the boards: set down where the wind is least, and never fetched. And a chair from which one sees nothing but the way out.
+pigs(105, -24, 21.1, 7); seat(141.2, -24, 13.2, 135);
+// What has gone over the edge of the balcony lies in the pool, square, as ordered.
+squares(102.2, -50, 38, HEAP); squares(102.4, -50, 66, HEAP); item('crumbs-8', 'crumb', 102, -50, 39.8, { count: 4 });
 t.soffits();
 export default t.data;

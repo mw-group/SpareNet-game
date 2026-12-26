@@ -235,7 +235,7 @@ wall(-26.6, -109.9, -24.1, -110.6, -10, 3.4, { t: 0.3, look: 'unseen' }); wall(-
 // The rock under the weighing gate, from this side: it has split off in pillars of all heights, and the foot of it stands out into the plain.
 for (const [x0, z0, x1, z1, high] of [[-30.5, -99.4, -24.9, -91, 15], [-28.2, -91.3, -24.8, -82, 19.6], [-31.6, -82.4, -24.9, -74, 11.5], [-28.8, -74.3, -24.8, -65, 17.2], [-33.4, -66, -29.5, -56, 13.2], [-31.7, -56.4, -29.4, -44, 17.6], [-34.2, -44.5, -29.5, -34.6, 9.8],
   // On either side of the low door at the end of the ditch.
-  [-31.4, -107.8, -24.9, -99.1, 6.2], [-30.8, -124.6, -24.9, -116.2, 12.6], [-28.4, -121.4, -24.8, -117.4, 15.3], [-29.6, -133, -24.9, -124.2, 8.2], [-28, -139.4, -24.9, -132.6, 5.1]]) block(x0, z0, x1, z1, -0.6, high + 0.6, 'earth');
+  [-31.4, -107.8, -24.9, -99.1, 6.2], [-30.8, -124.6, -24.9, -116.2, 12.6], [-28.4, -121.4, -24.8, -117.4, 15.3], [-29.6, -133, -24.9, -124.2, 8.2]]) block(x0, z0, x1, z1, -0.6, high + 0.6, 'earth');
 t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -6 }, { to: 'pillar', a: [-46, -2], b: [-46, 2], y0: 0, y1: 4.4 }];
 
 // ───── What one is to see.
@@ -254,6 +254,11 @@ t.data.airs = [...[-121, -130, -139].flatMap((x) => [[x, 36], [x, 15]]).map(([x,
 
 // What is left of the porch roof, under the wardrobe. Floors are only ever added behind the others.
 pad(-60.6, -5.8, -57.3, -2.7, 0.08, 'planks', { thick: 0.08 });
+
+// ───── At the ends of the plain, where one would turn back with nothing. Someone has set his door against the foot of the pillar, and a chair before it: from here it looks like home.
+prop('p-leaf', -46.25, 0, 28, 90); wall(-46.25, 27.45, -46.25, 28.55, 0, 2.3, { t: 0.16, look: 'unseen' }); prop('p-mat', -47.1, 0, 28, 90); item('crumbs-7', 'crumb', -48, 0, 29.4, { count: 2 });
+for (const [what, x, z, yaw, w, d, h] of [['mirror', -46.6, -32.4, 270, 0.2, 0.4, 1.8], ['clock', -120.4, -44, 200, 0.35, 0.35, 2], ['wardrobe', -89.4, -10.2, 100, 0.32, 0.58, 2.1]]) { prop('p-' + what, x, 0, z, yaw); block(x - w, z - d, x + w, z + d, 0, h, 'unseen'); }
+item('crumbs-8', 'crumb', -118.6, 0, -43.6, { count: 3 }); item('crumbs-9', 'crumb', -177, 0, -85, { count: 3 });
 
 t.soffits(); banks();
 

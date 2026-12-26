@@ -242,6 +242,8 @@ block(294.1, -20.5, 295.5, -19.8, -106, 4.2, HOUSE); block(304.5, -20.5, 305.9, 
   t.data.joins.push({ id: 'low-porch', to: 'chain', at: 'chain-porch', ...line(308, -12, 12.5), when });
 }
 
+// ───── At the end of every way there is something. Beside the first lamp: what one of them would not take aboard. Under the ladder: he waited till it was let down.
+load(220.2, -75, -12.9); item('crumbs-4', 'crumb', 222.2, -75, -13, { count: 2 }); seat(223.4, -98, -15.8, 60); pigs(224.8, -98, -15.6, 5);
 if (MUD) { pad(-14.6, -21.5, -14, -18.5, -60, 'stone', { thick: 1 }); berth(t, -44.6, 0, -17.5, 'e'); t.data.joins.push({ id: 'low-rootporch', to: 'mud', at: 'mud-rootporch', ...line(-44.6, 0, -17.5) }); }
 t.soffits();
 export default t.data;
