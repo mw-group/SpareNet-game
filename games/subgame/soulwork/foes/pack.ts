@@ -68,7 +68,7 @@ const DROP = 8, LOOK = 3;
 /** Metres within which a blind one hears somebody land, and seconds of silence after which it has lost him. */
 const THUD = 12, SILENCE = 5;
 /** Whether those that carry things off may take the weight he left. */
-export const STEALS = true;
+export const STEALS = false;
 
 export class Pack {
   now = 0;
