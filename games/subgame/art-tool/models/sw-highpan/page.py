@@ -1,73 +1,72 @@
-"""Unlit contact sheet. All views come from imported GLB geometry and paint."""
-from math import radians,tan
+"""Make the whole unlit plate from the two finished GLBs in one pass."""
 import numpy as np
-import blf,imbuf
+from PIL import Image,ImageFont,ImageDraw
+from panfile import ROOT, OUT, NAMES
+from render import Renderer,INSIDE,OUTSIDE
 
-def compose(root,setup,shoot,save_pixels,load,clean):
-    scene=setup(0)
-    scene.cycles.samples=12
-    shoot(scene,'hero',1600,896,-94,22,326,z=43)
-    shoot(scene,'elevation',1600,496,-87,1.2,326,z=43)
-    shoot(scene,'outside',1600,800,-104,35,dist=190,height=-152,fov=78,yaw=-16)
-    shoot(scene,'inside',1600,728,-90,25,dist=90,height=26-240*tan(radians(25)),fov=66)
-    scene=setup(1)
-    scene.cycles.samples=12
-    shoot(scene,'far-side',800,428,-87,1.2,352,z=43)
-    shoot(scene,'far-return',800,466,65,27,352,z=42)
-    clean()
-    H=3600
-    W=1600
-    rng=np.random.default_rng(216)
-    # Quiet paper ground with a very light tooth.
-    def paper(h,w):
-        col=np.empty((h,w,3),'f');col[:]=(249,245,238)
-        grain=rng.normal(0,.85,(h,w)).astype('f')
-        for n,amp in [(8,.7),(77,.45)]:
-            a=rng.normal(0,amp,(h//n+2,w//n+2))
-            y,x=np.indices((h,w),dtype='f')/n
-            i=x.astype('i');j=y.astype('i')
-            b=x-i;c=y-j
-            grain+=((1-b)*a[j,i]+b*a[j,i+1])*(1-c)+((1-b)*a[j+1,i]+b*a[j+1,i+1])*c
-        col+=grain[:,:,None]
-        return col
-    sheet=paper(H,W)
-    def place(file,x,y,haze=0.):
-        im=load('tmp/'+file+'.png',True)
-        v=sheet[y:y+im.shape[0],x:x+im.shape[1]]
-        a=(1-haze)*im[:,:,3:4]/255.
-        v+=a*(im[:,:,:3]-v)
-    def line(y,beg=64,end=1536):
-        sheet[y:y+1,beg:end]=[162,148,130]
-    def label(text,x,y,size,color=(62,53,45),align=False):
-        blf.size(0,size)
-        w,h=blf.dimensions(0,text)
-        h=int(size*1.65)
-        w=int(w+14)
-        if align:x-=w
-        buf=imbuf.new((w,h))
-        with blf.bind_imbuf(0,buf):
-            blf.color(0,1,1,1,1)
-            blf.position(0,3,int(size*.46),0)
-            blf.draw_buffer(0,text)
-        imbuf.write(buf,filepath=str(root/'tmp/type.png'))
-        alpha=load('tmp/type.png',True)[:,:,3:4]/255.
-        y-=int(size*1.19)
-        panel=sheet[y:y+h,x:x+w]
-        panel+=alpha*(color-panel)
-    place('hero',0,90)
-    place('elevation',0,1000)
-    place('far-side',0,1598)
-    place('far-return',800,1592)
-    place('outside',0,2072,.6)
-    place('inside',0,2872,.6)
-    label('sw-highpan',61,59,35)
-    label('420 triangles',1543,57,20,align=True)
-    line(81)
-    label('sw-highpan-far',61,1566,32)
-    label('118 triangles',1543,1563,20,align=True)
-    line(1586)
-    line(2072,0,1600)
-    label('40 m outside the rim    /    35°',61,2812,24)
-    label('60 m inside the rim    /    25°',61,3540,24)
-    line(2872,0,1600)
-    save_pixels(root/'out/sheet.png',np.clip(sheet+.5,0,255).astype('uint8'))
+W,H = 1600,3940
+INK = (50,43,40)
+MUTED = (102,86,74)
+
+
+def paper(height):
+    # A quiet, warm paper ground. Haze is a straight 60% paper blend
+    # in display space, identical in both perspective views.
+    rng=np.random.default_rng(178)
+    tooth=rng.standard_normal((height,W),dtype='f')*.92
+    for step,weight in ((3,.58),(10,.58),(60,.62),(187,.55)):
+        coarse=rng.standard_normal((1+height//step,1+W//step),dtype='f')
+        tooth+=np.asarray(Image.fromarray(coarse).resize((W,height),Image.Resampling.BICUBIC))*weight
+    return Image.fromarray(np.uint8(np.clip(tooth[:,:,None]+np.array([247.5,241,236.5],'f'),0,255)))
+
+
+def compose():
+    near,far=[Renderer(n) for n in NAMES]
+    sheet=paper(H)
+    draft=ImageDraw.Draw(sheet)
+    def place(im,x,y,haze=False):
+        alpha=im.getchannel('A')
+        if haze:
+            alpha=alpha.point(lambda a:round(a*.4))
+        sheet.paste(im,(x,y),alpha)
+    def label(x,y,text,size,align='ls',color=INK):
+        draft.text((x,y),text,font=ImageFont.load_default(size=size),fill=color,anchor=align)
+    def line(y,lo=64,hi=1536):
+        draft.line((lo,y,hi,y),fill=(165,146,131),width=1)
+
+    # The comparison inset is cut from the finished mist view itself.
+    # Same camera, texture sampling, grain and contrast.
+    place(near.draw(W,810,-81,35,aa=3,**OUTSIDE),0,0,True)
+    detail=sheet.crop((240,157,1350,567))
+    label(64,728,'The High Pan',77)
+    label(1536,686,'40 m outside the rim',32,'rs')
+    label(1536,728,'178 m below the rim     ·     35° up     ·     60% haze',23,'rs',MUTED)
+    line(783)
+    label(64,843,'field-pan.jpg',28)
+    label(784,843,'Reference',22,'rs',MUTED)
+    label(816,843,'sw-highpan',28)
+    label(1536,843,'Ground view detail     ·     60% haze',22,'rs',MUTED)
+    ref=Image.open(ROOT/'refs'/'field-pan.jpg').convert('RGB')
+    for x,tile in [(64,ref),(816,detail)]:
+        sheet.paste(tile.resize((720,266),Image.Resampling.LANCZOS),(x,869))
+
+    line(1190)
+    label(64,1266,'sw-highpan',38)
+    label(1536,1263,'Below the city     /     Unlit',24,'rs',MUTED)
+    place(near.draw(W,890,-88,24,span=326,focus=39,aa=3),0,1274)
+    for x,model,name in [(0,near,'sw-highpan'),(800,far,'sw-highpan-far')]:
+        line(2192,x+64,x+736)
+        label(x+64,2262,name,34)
+        label(x+736,2260,f'{len(model.tris)} triangles',23,'rs',MUTED)
+        place(model.draw(800,290,-88,2.5,span=348,focus=44,aa=3),x,2293)
+        place(model.draw(800,672,-88,65,span=348,focus=21,aa=3),x,2572)
+
+    line(3275,0,W)
+    place(near.draw(W,664,90,25,aa=3,**INSIDE),0,3276,True)
+    label(64,3870,'60 m inside the rim',32)
+    label(1536,3870,'25° up     ·     60% haze',23,'rs',MUTED)
+    sheet.save(OUT/'sheet.png')
+
+
+if __name__=='__main__':
+    compose()

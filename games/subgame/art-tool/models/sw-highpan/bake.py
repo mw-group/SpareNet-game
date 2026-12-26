@@ -1,8 +1,9 @@
-"""Bake the two ink paintings into the shared atlas. Coordinates are upper-left pixels."""
+"""Bake the ink paintings into the shared atlas. Coordinates are upper-left pixels."""
 import numpy as np
 
-# Sector is a planar projection. One repeat is 45 degrees, not a flattened trapezoid.
-X,Y,U,V=512.,1011.,8.9,6.24
+# Elliptical footprint of one XY projection, centred between the existing trims.
+# Both projections (near, far) use the same origin and texels per metre.
+X,Y,U,V=516.,382.,2.25,1.86
 lip=(12,12,1012,74)
 house=(12,785,318,910)
 shade=(12,928,318,1012)
@@ -30,140 +31,151 @@ def sat(a):return np.clip(a,0,1)
 def smooth(x):
     x=sat(x)
     return x*x*(3-2*x)
-def gauss(x): return np.exp(-x*x)
-def fade(a,b,t):return a+(b-a)*sat(t)
-def fold(a):return 1-np.abs(a%2-1)
-def key(u,*pairs):
-    return np.interp(u,*zip(*pairs))
 
-def bake(body,trim):
-    brush=body[:,:,:3] @ np.array([.24,.67,.09],np.float32)
-    parts=trim[:,:,:3] @ np.array([.24,.67,.09],np.float32)
-    def paint(s,t):return sample(brush,fold(s)*(brush.shape[1]-1),fold(t)*(brush.shape[0]-1))
-    def cut(x,y):return sample(parts,x,y)
-    def blade(x,y):return cut(5+870*fold(x),493+108*sat(y))
-    def old(x,y):return cut(913+847*fold(x),495+105*sat(y))
-    j,i=np.mgrid[.5:1024,.5:1024].astype('f')
-    dx=(i-X)/U
-    dy=(Y-j)/V
-    r=np.hypot(dx,dy)
-    a=np.arctan2(dx,dy)/(.25*np.pi)+.5
-    t=1-(r-13)/134
-    f=fold(a)
-    # Uneven wash from different-width pulls of the same loaded brush.
-    grit=paint(f*3.3+.05,t*2.4+.55)
-    grit2=paint(t*2+.24,f*3+.11)
-    d=(grit-76)*.000085+(grit2-78)*.00008
-    scuff=paint(.87-f*1.54+.026*t-.007*np.sin(23*t),.88-t*.87)
-    wash=paint(.63*f+.06+.05*t,t*.71+.12)
-    # Soft horizontal drags across the vertical bristles. Hold back the
-    # brightest wash at both mirror lines.
-    # Keep the large sweeps legible after the paper wash.
-    k2=paint(.054+.932*f+.085*(t-.42)+.007*np.sin(t*21)+d*.4,
-             .5+(t-.47)*1.28+(grit2-88)*.00027)
-    bristle=paint(f*1.36+.058*t+.012*np.sin(t*14)+d,t+.01)
-    drag=paint(1.32*f-.17+.44*t,1.54*t+.12)
-    b=.56*k2+.165*bristle+.1*scuff+.085*drag+.09*wash
-    feather=smooth(np.minimum(f,1-f)/.145)
-    b=fade(.46*b+.27*paint(.51+.43*f,t*.96+.02)+.27*wash,b,feather)
-    lum=27+(b-25)*.97+.088*(grit-70)+.082*(grit2-60)
-    # Glancing light dies suddenly beneath the rolled rim. The centre picks up
-    # reflected skylight, except where the boss occludes it.
-    lum+=key(r,(0,-9),(14,-10),(19,2),(39,12),(58,9),(83,-6),(104,3),(125,-4),(146,-19))
-    lum=fade(lum,29+(grit-54)*.05, .75*smooth((r-134)/11))
-    lum=fade(lum,27+(grit-50)*.05,.88*smooth((19-r)/4.5))
-    # Chased grooves, bright on the inner return. Warp and break the leaf
-    # using scanned strokes so the two edges don't have a constant width.
-    for rad,width,amount in [(43,1.25,.95),(46,1.0,.31),(79,1.38,.96),(134,1.45,.3)]:
-        q=(r-rad+(.09*np.sin(f*34+rad)+.002*(grit-77)+.001*(grit2-88)))/width
-        weight=sat((grit2*.009+grit*.007)-.15)*sat(1.40-.006*k2)
-        lum=fade(lum,28,amount*sat(1.65-2.15*abs(q))*weight)
-        lum=fade(lum,142+grit*.44,amount*sat(1.65-3.5*abs(q+.56))*weight)
-        lum+=amount*gauss((q-1.0)/.34)*weight*18
-    # Preserve a dark rolled-under edge even with minification.
-    lum=fade(lum,28+.03*grit,smooth((r-141)/3))
-    # The worn return of the lip is visible even where the lip wall is
-    # foreshortened to nothing. Follow the lower polygonal boundary.
-    chord=r*np.cos(((a*.25*np.pi)%(np.pi/16))-np.pi/32)
-    under=146*np.cos(np.pi/32)-chord
-    bruise=cut(3+f*1767,299+166*sat(.86-.37*under))
-    lum=fade(lum,32+.64*bruise,smooth((2.58-under+.002*grit)/.55)*smooth((under-.17)/.5))
-    lum=fade(47,lum,smooth((r-4)/6))
-    # Only the distant version uses the tip of this sector.
-    lum=fade(lum,33+.18*grit+12*gauss((r-9)/3)+52*gauss((r-11.5)/1.15),smooth((13-r)/1.75))
-    art=np.clip(lum,27.5,211)
-    def put(rect,fn,margin=9):
-        x,y,X,Y=rect
-        s=np.s_[max(0,y-margin):Y+margin,max(0,x-margin):X+margin]
-        u=sat((i[s]-x)/(X-x));v=sat((j[s]-y)/(Y-y))
-        art[s]=fn(u,v)
-    def lip_paint(u,v):
-        roll=key(v,(0,0),(.08,.055),(.22,.20),(.8,.855),(1,1))
-        p=cut(2+1767*u,299+167*roll)
-        # Add a broken reflector on the low edge of the roll.
-        p=fade(p,cut(35+1684*u,302+19*u),gauss((v-.834)/.049)*sat((p-55)/101))
-        return p*1.055+3
-    put(lip,lip_paint)
-    def facade(u,v,num):
-        x0,x1,y0,y1=[(32,542,43,270),(609,1239,36,270),(1310,1743,46,270)][num]
-        # Keep the dark coping line and brighten the plaster.
-        p=cut(x0+(x1-x0)*u,y0+(y1-y0)*v)
-        p=fade(p,36,sat(1-v*36))
-        p=fade(p,44,sat(1-np.minimum(u,1-u)*55))
-        p=fade(p,49,smooth((v-.87)/.17)*.46)
-        return p*(.71 if num==2 else 1.017)
-    put(house,lambda u,v:facade(u,v,0))
-    put(longhouse,lambda u,v:facade(u,v,1))
-    put(shade,lambda u,v:facade(u,v,2))
-    put(rail,lambda u,v:cut(9+1115*u,626+211*v)*1.12)
-    put(step,lambda u,v:cut(1457+(u-.5)*(495+100*v),627+240*v))
-    put(wood,lambda u,v:old(v,u))
-    put(bar,lambda u,v:blade(v,u)*(.76+.12*paint(u,v)/140))
-    put(metal,lambda u,v:blade(.95-.9*v,.12+.84*u)*.61)
-    def clasp(u,v):
-        x=2*u-1;y=2*v-1
-        # Wrapped brush print of a short shank of forged iron.
-        z=np.hypot(x/.727,np.maximum(0,np.abs(y)-.31)/.537)
-        theta=np.arctan2(y,x)/(np.pi*2)
-        steel=blade(theta*1.8+.2,(z-.58)/.91)
-        steel=steel*(.8+.26*x-.24*y)
-        steel=fade(steel,83+.32*paint(u,v),smooth((.68-z)/.20))
-        steel=fade(steel,29,smooth((z-1.16)/.29))
-        steel=fade(steel,blade(v*.45,.5+x*1.44)*.71,
-            smooth((.44-abs(x))/.125)*smooth((abs(y)-.23)/.17)*smooth((1.17-y)/.29))
-        return steel*1.11
-    def shank_paint(u,v):
-        # The side of a link, bitten into by its neighbour.
-        p=blade(v,.93*u+.025)
-        q=paint(u,v)
-        p=fade(p,36+.11*q,smooth((v-.64+.09*u)/.32))
-        p=fade(p,31+.07*q,gauss((v-.07-.18*(u-.5)**2)/.052))
-        p+=gauss((v-.152-.18*(u-.5)**2)/.042)*(.33*q+12)
-        return .77*p+.09*q
-    put(shank,shank_paint)
-    put(link,clasp)
-    put(pair,lambda u,v:clasp(u,fold(v*2)))
-    def boss(u,v):
-        rad=np.hypot(u-.5,v-.5)*2
-        p=paint(u,v)
-        scuff=paint(v*1.6,u*1.6)
-        p=30+.23*p+.13*scuff
-        p=fade(p,28,.87*smooth((.58-rad)/.19))
-        p=fade(p,29,gauss((rad-.78)/.035))
-        p=fade(p,88+.71*scuff,gauss((rad-.829)/.024))
-        return fade(p,27,.80*smooth((rad-.875)/.07))
-    put(cap,boss)
-    def lathe(u,v):
-        p=old(v,u)
-        p=fade(p,blade(.82,u),sat(gauss((v-.15)*17)+gauss((v-.84)*16)))
-        return p*key(v,(0,.5),(.13,1.27),(.2,.54),(.24,1.1),(.7,.92),(.76,.36),(.84,1.3),(1,.44))
-    put(turn,lathe)
-    # Slightly warm neutral ink, no cold channels. Values in display sRGB.
-    g=np.clip(art,27,243)
-    delta=np.interp(g,[27,57,136,218,247],[1.9,3.8,6.5,7.0,4])
-    return np.clip(np.stack((g+delta,g,g-delta*1.12),-1),0,255).astype('uint8')
 
-if __name__=='__main__':
+# Each entry describes one pull of a flat brush in the already mapped plane.
+# Across the brush, start along it, end, loaded width (all metres), bundles.
+# Positive width is silver, negative is the dark ink.
+ANGLE = 55.
+STROKES = [
+    (-110, -69,  70, -12, 4),
+    ( -97, -35,  61,   6, 3),
+    ( -87, -95,  47,  11, 5),
+    ( -74, -82,  95, -12, 4),
+
+    ( -60,-103,  62,  11, 4),
+    ( -46,-126,  51,  12, 5),
+    ( -33,-111,  67,  11, 4),
+    ( -22, -66,  76,   7, 4),
+    (  -7, -78, 102, -12, 6),
+
+    (  10,-131, -33,   9, 4),
+    (  26, -42, 127, -11, 5),
+    (  13,  30, 127,   7, 4),
+    (  42, -78, 102, -12, 4),
+
+    (  55,-121,  58,  12, 5),
+    (  66, -87,  92,  11, 5),
+    (  80, -65,  88,   8, 4),
+    (  91, -94,  74, -12, 4),
+    ( 108, -72,  66,  12, 5),
+    ( 120, -34,  47,   8, 3),
+    (  22,-130, -53,   9, 3),
+]
+
+
+def coordinates(x,y):
+    a=np.deg2rad(ANGLE)
+    c,s=np.cos(a),np.sin(a)
+    return c*x-s*y,s*x+c*y
+
+
+def brush_grain(along,across):
+    """Straighten the source's inclined bristles before filtering.
+
+    Work in the brush frame. Keep the long fibres of the iron painting
+    without letting the source picture define any contours on the pan.
+    """
+    from pathlib import Path
     from PIL import Image
-    def read(s):return np.array(Image.open('art/'+s+'.jpg'),np.float32)
-    Image.fromarray(bake(read('body'),read('trim'))).save('tmp/atlas.jpg',quality=96,subsampling=0)
+    pic=Image.open(Path(__file__).resolve().parent/'art'/'body.jpg')
+    src=np.asarray(pic.convert('L'),np.float32)
+    y,x=np.mgrid[-600:600,-480:480].astype('f')
+    fibres=sample(src,543+x-.097*y,724+y)
+
+    def running(a,axis,half):
+        widths=[(0,0),(0,0)]
+        widths[axis]=(half+1,half)
+        c=np.cumsum(np.pad(a,widths,mode='edge'),axis=axis)
+        n=2*half+1
+        return ((c[n:]-c[:-n]) if axis==0 else (c[:,n:]-c[:,:-n]))/n
+
+    def field(a,scale,sign):
+        return sample(a,480+across*scale*sign,600-along*3.2*sign)
+
+    # Remove the overall change of light across the original painting.
+    # Smear the remainder lengthwise to avoid spots in the wash.
+    wide=running(fibres,0,23)
+    grain=running(fibres,0,3)
+    grit=grain-running(grain,1,8)
+    span=wide-running(wide,1,46)
+    veil=field(span,2.68,1)-.48*field(span,1.91,-1)
+    lines=field(grit,2.68,1)+.62*field(grit,2.4,-1)
+    bristle=fibres-running(fibres,1,5)
+    dry=field(bristle,2.85,-1)
+    return np.tanh(veil/25),np.tanh(lines/11),np.tanh(dry/18)
+
+
+def pull(index,along,across,fibre,tooth):
+    """Continuous loaded contact, breaking up lengthwise into 3–6 dry ends."""
+    v,start,end,width,count=STROKES[index]
+    w=abs(width)
+    rng=np.random.default_rng(217+index)
+    t=(along-start)/(end-start)
+    n=(across-v)/w
+    # The chisel edge lands at a different rake on each stroke.
+    rake=rng.uniform(.055,.225)*rng.choice([-1,1])
+    edge=np.linspace(-.5,.5,count+1)
+    edge[1:-1]+=rng.uniform(-.27,.27,count-1)/count
+    axis=.5*(edge[:-1]+edge[1:])
+    entry=rng.uniform(0,.105,count)+rake*axis
+    entry-=entry.min()
+    split=rng.uniform(.33,.64,count)+.096*np.cos(index*1.83)
+    stops=rng.uniform(.72,1.,count)-.11*abs(axis)
+    stops[rng.integers(count)]=1.
+    opacity=np.zeros_like(t)
+    for k,mid in enumerate(axis):
+        span=edge[k+1]-edge[k]
+        # Splay at the root, run dry unevenly along each bundle. Gaps open
+        # between neighbouring filaments without interrupting their lengths.
+        narrow=rng.uniform(.40,.69)
+        lift=smooth((t-split[k])/.24)
+        tail=smooth((t-(stops[k]-.16))/.16)
+        width=span*(1.21-(1.21-narrow)*lift)*(1-.76*tail)
+        # A bristle follows the straight stroke with a little side play.
+        sway=np.interp(t,np.linspace(0,1,8),rng.uniform(-.155,.155,8))
+        side=abs(n-mid+(lift*sway*span)+(.23*fibre+.07*tooth)/w)
+        tufts=np.linspace(-.5,.5,6)*span+mid
+        bite=np.interp(n,tufts,rng.uniform(0,.074,len(tufts)))
+        touch=entry[k]+bite+rake*(n-mid)
+        toe=smooth((t-touch)/rng.uniform(.022,.078))
+        last=stops[k]-side*.12/span
+        length=smooth((last-t)/rng.uniform(.018,.073))
+        contact=smooth((width*.5-side)*w/.40+.5)
+        # The valley between two bundles catches less pigment. Long
+        # grooves are present even in the loaded half of the stroke.
+        groove=smooth((side/span-.28)*6)*smooth((t-.16)/.23)
+        contact*=1.-groove*rng.uniform(.06,.34)*(1-lift)
+        a=toe*length*contact*(1-.18*lift)*rng.uniform(.98,1.09)
+        opacity=np.maximum(opacity,a)
+    outer=smooth((.5-abs(n))*w/.96+.22+fibre*.53+tooth*.16)
+    return np.minimum(opacity,1)*outer
+
+
+def layers(x,y):
+    radius=np.hypot(x,y)
+    along,across=coordinates(x,y)
+    broad,fibre,tooth=brush_grain(along,across)
+    band=smooth((radius-93)/30)
+    wash=75.6-30*band+(11*broad+11*fibre+9*tooth)*(1-.42*band)
+    values=wash.copy()
+    mask=np.zeros_like(wash)
+    for i,(v,start,end,b,_) in enumerate(STROKES):
+        m=(abs(across-v)<abs(b)*.5+.5)&(along>=start)&(along<=end)
+        a=pull(i,along[m],across[m],fibre[m],tooth[m])
+        mask[m]=np.maximum(mask[m],a)
+        if b>0:
+            pigment=174+12*broad[m]+19*fibre[m]+15*tooth[m]+6*np.sin(1.8*i)
+        else:
+            pigment=29+3*broad[m]+4*fibre[m]+3*tooth[m]+1.8*np.cos(1.3*i)
+        values[m]+=(pigment-values[m])*a
+    return values,mask,wash
+
+
+def paint():
+    # Pixel centres in the original glTF projection. The JPEG splice
+    # selects only tiles on the bowl and its bleed.
+    y,x=np.mgrid[.5:1024,.5:1024].astype('f')
+    g,_,_=layers((x-X)/U,(y-Y)/V)
+    d=np.interp(g,[27,57,136,218],[1.9,3.8,6.5,7.0])
+    return np.stack((g+d,g,g-d*1.12),-1).round().astype('uint8')

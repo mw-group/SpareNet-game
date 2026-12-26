@@ -32,27 +32,23 @@ class Model:
         return [self.vertex((r*cos(tau*i/n),r*sin(tau*i/n),z)) for i in range(n)]
     def dish(self,far):
         self.part='pan'
-        # The profile dives under the roll by 4 m. Rings all have spokes
-        # on the sector boundaries; alternate sectors reflect exactly.
+        # The profile dives under the roll by 4 m. Both levels share
+        # one projection of the whole bowl in metre coordinates.
         N=24 if far else 48
         top=self.wheel(150,26,N)
         edge=self.wheel(146,20,24 if far else 32)
         middle=self.wheel(79,8.4 if far else 11.85,8)
         hub=self.wheel(14,8.3,8) if not far else [self.vertex((0,0,0))]
-        def project(id,k):
-            x,y,z=self.xyz[id]
-            theta=(k+.5)*tau/8
-            dx=(y*cos(theta)-x*sin(theta))*(-1 if k%2 else 1)
-            dy=x*cos(theta)+y*sin(theta)
-            return A.X+A.U*dx, A.Y-A.V*dy
+        def project(id):
+            x,y,_=self.xyz[id]
+            return A.X+A.U*x, A.Y+A.V*y
         def connect(inner,outer):
             n,m=len(inner),len(outer)
             for i in range(m):
                 a=round(i*n/m);b=round((i+1)*n/m)
-                k=i*8//m
                 indices=[inner[a%n],outer[i],outer[(i+1)%m]]
                 if a!=b and n>1:indices.append(inner[b%n])
-                self.face(indices,[project(v,k) for v in indices],(0,0,-1))
+                self.face(indices,[project(v) for v in indices],(0,0,-1))
         connect(middle,edge)
         connect(hub,middle)
         self.part='lip'

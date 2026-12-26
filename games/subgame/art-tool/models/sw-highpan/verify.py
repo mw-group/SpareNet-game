@@ -110,8 +110,17 @@ def check(path,far):
     assert np.allclose(target,pts,atol=.0001)
     assert np.allclose(st.reshape(-1,2),model.st,atol=.001)
     return jpg
-if __name__=='__main__':
-    jpg=check(pathlib.Path('out/sw-highpan.glb'),False)
-    assert check(pathlib.Path('out/sw-highpan-far.glb'),True)==jpg
-    assert Image.open('out/sheet.png').size[0]==1600
+def check_all():
+    from panfile import prove,OUT,NAMES
+    from page import W,H
+    jpg=check(OUT/NAMES[0],False)
+    assert check(OUT/NAMES[1],True)==jpg
+    with Image.open(OUT/'sheet.png') as page:
+        assert page.size==(W,H) and W==1600 and page.mode=='RGB'
+        page.verify()
     print(len(jpg),'bytes, identical embedded JPEGs')
+    return prove()
+
+
+if __name__=='__main__':
+    check_all()
