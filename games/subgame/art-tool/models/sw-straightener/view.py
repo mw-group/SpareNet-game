@@ -1,6 +1,6 @@
 """CPU rasterizer for flat unlit proofs, with a multisample z buffer."""
 from tailor import *
-def raster(points,faces,uv,tex,wh,ss=2):
+def raster(points,faces,uv,tex,wh,ss=2,perspective=False):
  w,h=wh;w*=ss;h*=ss
  p=points[faces]*ss
  low=np.maximum(np.ceil(p[:,:,:2].min(1)-.5).astype(int),[0,0]);high=np.minimum(np.floor(p[:,:,:2].max(1)-.5).astype(int)+1,[w,h])
@@ -22,7 +22,11 @@ def raster(points,faces,uv,tex,wh,ss=2):
   index=(x+y*w)[ok];Z=(a[:,2]+b[:,2]*t+c[:,2]*v)[ok]
   np.maximum.at(z,index,Z)
   keep=(Z>=z[index]);kt=r[ok][keep];u=uv[kt]
-  uu[index[keep]]=u[:,0]+(u[:,1]-u[:,0])*t[ok][keep,None]+(u[:,2]-u[:,0])*v[ok][keep,None]
+  b1,b2=t[ok][keep,None],v[ok][keep,None]
+  if perspective:
+   b1*=p[kt,1,2,None]/Z[keep,None]
+   b2*=p[kt,2,2,None]/Z[keep,None]
+  uu[index[keep]]=u[:,0]+(u[:,1]-u[:,0])*b1+(u[:,2]-u[:,0])*b2
  im=np.zeros((w*h,4),np.float32)
  sel=z>-1e8;u=uu[sel]-.5
  i,j=u.astype(int).T;f,g=(u-u.astype(int)).T

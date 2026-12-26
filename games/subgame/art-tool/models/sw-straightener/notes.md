@@ -1,9 +1,9 @@
 # The Straightener
 
-5,628 triangles in total. `body` uses 5,568 and `ruler` uses 60.
+5,628 triangles. The body uses 5,568 and the ruler uses 60. Four closed shells form the figure, the stone measuring staff, the cord with its weight and the Long Rule.
 
-One unlit 1024 × 1024 JPEG atlas, embedded as Base Color. The four closed shells are the continuous figure, the notched stone staff, the cord with its weight, and the Long Rule.
+One embedded 1024 × 1024 unlit Base Color JPEG, 296,513 bytes. All non-image data matches the accepted export byte for byte, apart from the file lengths and offsets needed to hold the smaller JPEG.
 
-Four 30 fps loops on 36 bones. The standing rest pose is upright. The sheet also shows seven deformation tests.
+The distance proofs use a 1.8 m eye height and the same lens for both rows. The outline is 1.8 m tall.
 
-I would still refine the coat lining in the kneel. It folds into a stiff wedge behind the knee. The closed eye and the smallest scale marks also lose definition at distance.
+At 16 m the small dial marks merge and the closed eyelid is hard to see. The coat lining still forms a stiff wedge in the kneel.
