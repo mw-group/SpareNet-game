@@ -460,6 +460,7 @@ export class Scene {
   private folk(dt: number, look: Look): void {
     const h = this.world.hero, blade = h.busy === 'swing';
     for (const p of this.people) {
+      const w = this.world, who = p.place.who; if (w.folk?.gone(who, w.deeds)) { if (this.seenOnce && !p.it.visible) w.unseen.add(who); } else if (w.unseen.has(who) && (!this.seenOnce || !this.inView(p.it, look))) w.unseen.delete(who);
       const it = p.it, of = PEOPLE[p.place.who], there = (this.world.there(p.place) && (!of || this.shown(p, look, dt))) || (it.visible && this.seenOnce && this.inView(it, look)); if (it.visible !== there) it.visible = there;
       if (of && !p.man && this.near.has([of.model])) p.man = this.stage.add(of.model, { parent: it }); const man = p.man; if (!there || !man?.clips.length) continue;
       if (!p.clip && blade && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }

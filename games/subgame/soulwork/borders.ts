@@ -4,8 +4,8 @@
 import type { Area, Deeds } from './types';
 
 /** The great ones that move the scale, in this order, by their places in the areas. */
-const MOVES = ['gate-swallower', 'low-bearer'];
-/** 0 to 2, and 3 once the last one is made. Only read when he rests, wakes or goes on with a journey: nothing changes under his feet. */
+const MOVES = ['gate-swallower', 'low-bearer', 'high-gatherer'];
+/** 0 to 3. Only read when he rests, wakes or goes on with a journey: nothing changes under his feet. */
 export const stepOf = (d: Deeds): number => MOVES.reduce((n, id, i) => (d.done.includes(id) ? i + 1 : n), 0);
 
 /** What decides how the areas look. It is taken when he rests, wakes or goes on with a journey, and holds until the next time. */
@@ -17,17 +17,21 @@ type Timed = { when?: When };
 const LISTS = ['floors', 'walls', 'rests', 'foes', 'items', 'people', 'doors', 'links', 'signs', 'falls', 'airs', 'props', 'lamps', 'seams', 'joins', 'shops', 'windows'] as const;
 /** One of the steps, if any are named, and every mark, or with a `!` before it none. */
 const there = (n: Now) => (q: Timed): boolean => { if (!q.when) return true; const steps = q.when.filter((w) => typeof w === 'number'); return (!steps.length || steps.includes(n.step)) && q.when.every((w) => typeof w === 'number' || (w[0] === '!' ? !n.done.includes(w.slice(1)) : n.done.includes(w))); };
+/** Whether the map says where one goes from here into that area. */
+const leads = (a: Area, id: string): boolean => [a.seams, a.joins, a.doors, a.links, a.ways].some((l) => (l as { to?: string }[] | undefined)?.some((q) => q.to === id));
 /** The area as it is now, always an object of its own, so that `renew` never touches what was fetched. */
 export function asOf(a: Area, n: Now): Area {
   const now: Record<string, unknown> = {};
   for (const k of LISTS) { const all = a[k] as Timed[] | undefined; if (all?.some((q) => !there(n)(q))) now[k] = all.filter(there(n)); }
+  // Whereto no way leads at this step is not beside it.
+  const as = { ...a, ...now } as Area, next = a.next.filter((id) => !leads(a, id) || leads(as, id));
   // Something may still lie on a floor that is not there now: world.ts brings it to where one can stand.
-  return { ...a, ...now, ...(now.floors ? { bygone: a.floors.filter((f) => !there(n)(f as Timed)) } : {}) };
+  return { ...as, next, ...(now.floors ? { bygone: a.floors.filter((f) => !there(n)(f as Timed)) } : {}) };
 }
 /** What is not seen, so that nothing has to be built anew for it. */
 const QUIET = ['joins', 'shops', 'windows'] as const;
 /** Brings that part of an area that is in the world up to now. */
-export function renew(there: Area, fetched: Area, n: Now): void { const as = asOf(fetched, n); for (const k of QUIET) if (fetched[k]) Object.assign(there, { [k]: as[k] }); }
+export function renew(there: Area, fetched: Area, n: Now): void { const as = asOf(fetched, n); there.next = as.next; for (const k of QUIET) if (fetched[k]) Object.assign(there, { [k]: as[k] }); }
 /** Whether it has to be built anew: another porch behind the same door is nothing one sees. */
 export const differs = (a: Area, one: Now, two: Now): boolean => LISTS.some((k) => !(QUIET as readonly string[]).includes(k) && (a[k] as Timed[] | undefined)?.some((q) => there(one)(q) !== there(two)(q)));
 

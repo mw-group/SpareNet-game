@@ -4,6 +4,7 @@ import type { Ctx, SceneDef } from '../../../engine/api/core';
 import { aim, closest, Eye, type Look } from './camera';
 import * as gear from './gear/gear';
 import { Hud } from './hud';
+import { Hold, Last, type Spot3 } from './last';
 import { H, L, PAPER, Screen, W } from './kit';
 import { UI_LATER } from './slips';
 import * as menu from './menu';
@@ -21,6 +22,7 @@ import { Ear, VOICED } from './sound/ear';
 import { SOFT } from './fight/index';
 import { chips, drives, feel, gives } from './fight/weight';
 import { hear } from './sounds';
+import { Shots, type End } from './sound/shots';
 import { Folk, type People } from './talk';
 import { DEG, STEP, type Area, type Body, type Deeds, type Link, type News, type Spot, type Wish } from './types';
 import { fresh, still, World } from './world';
@@ -40,6 +42,10 @@ function between(a: Look, b: Look, k: number): Look {
   const m = (p: number, q: number): number => p + (q - p) * k, way = (l: Look): number[] => { const x = l.at.x - l.eye.x, y = l.at.y - l.eye.y, z = l.at.z - l.eye.z, n = Math.hypot(x, y, z); return [x / n, y / n, z / n]; }, p = way(a), q = way(b), eye = { x: m(a.eye.x, b.eye.x), y: m(a.eye.y, b.eye.y), z: m(a.eye.z, b.eye.z) };
   return { eye, at: { x: eye.x + m(p[0], q[0]) * 4, y: eye.y + m(p[1], q[1]) * 4, z: eye.z + m(p[2], q[2]) * 4 }, fov: m(a.fov, b.fov) };
 }
+/** Seconds until the one on the last pan stands on the ground, and is no more: the pan rings just then (sound/ear.ts). */
+const LIFTED = 2.6;
+/** Which of the endings each of the three deeds leads to. */
+const LEADS: Record<Spot3, End> = { release: 'given', lastpin: 'cut', ahead: 'stood' };
 /** What is known of an area before it is fetched. */
 export interface Known { id: string; next: string[]; rests: string[] }
 
@@ -89,7 +95,7 @@ export class Play {
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? this.beside() : 0);
   }
   private probe: Probe | null = null;
-  stop(): void { this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.scene.stop(); }
+  stop(): void { this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
   start(): void { this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
   /** What people talk about later: the first weapon that is improved so far. Saves from before get it as soon as they are kept again. */
@@ -224,21 +230,48 @@ export class Play {
     if (q.t >= SINK + REST) { this.scene.plumb('', 0); this.sinks = null; this.view = null; }
   }
   private view: Look | null = null;
+  // ───────── The end of the journey (last.ts) ─────────
+  /** Whom he is lifting down from the last pan, and for how long already. */
+  private lifts: { who: Body; t: number } | null = null;
+  /** The pan is empty: what can be done at three places by holding, once he has read or heard there what it is. */
+  private read = new Set<string>(); private shots: Shots | null = null; private hold: Hold | null = null; private last: Last | null = null;
+  private spot(): Spot3 | '' {
+    const w = this.world, h = w.hero; if (!w.did('beam-shadow') || w.here !== 'beam' || w.room || h.way !== 'ground' || h.stance !== 'idle') return '';
+    const by = (at: readonly number[], far: number): boolean => Math.hypot(at[0] - h.x, at[2] - h.z) < far && Math.abs(at[1] - h.y) < 1.6;
+    for (const a of w.areas) { for (const k of ['release', 'lastpin'] as const) if (this.read.has('look-' + k) && a.signs?.some((q) => q.id === 'look-' + k && by(q.at, 1.8))) return k; if (w.did('ahead-beam-first') && a.people.some((p) => p.who === 'ahead-beam' && w.there(p) && by(p.at, 2.2))) return 'ahead'; }
+    return '';
+  }
+  private at: Spot3 | '' = '';
+  private ends(dt: number): void {
+    const w = this.world, at = this.at = this.spot(); if (!at && !this.hold) return;
+    if (at && !this.hold) void this.ctx.load(['end-hold']).catch(() => undefined);
+    this.hold ??= new Hold(this.s, () => (this.shots ??= new Shots(this.ctx)).hold()); if (at) this.wish.use = w.wantUse = false; const r = this.hold.update(dt, at, this.ctx.input.down('use'));
+    if (r === 'again') { if (at === 'ahead') this.listen('ahead-beam'); else this.tell({ t: 'read', id: 'look-' + at }); } else if (r === 'done') void this.finish(LEADS[at as Spot3]);
+  }
+  /** Kept as one who wakes at his last lamp: the pan stays empty, and the other endings are still to be had. */
+  private async finish(end: End): Promise<void> {
+    const { ctx, s, world, scene, folk } = this; this.halt(); this.target = null; while (this.tending) await ctx.time.wait(0.05); if (!this.ready) return; this.ear.stop(); this.hud.leave();
+    const bring = async (id: string, marks: string[]): Promise<boolean> => { const was = this.now; this.now = { step: was.step, done: [...was.done.filter((d) => !marks.includes('!' + d)), ...marks.filter((m) => m[0] !== '!')] }; try { return await this.bring(id); } finally { this.now = was; } };
+    this.last = new Last({ ctx, s, world, scene, bring, part: (id) => this.part(id), ends: folk.all.ends }, end, folk.all, () => { this.marks(); ctx.save.set('deeds', { ...world.keep(), at: null }); }, () => ctx.goto('title')); this.hold?.kill(); this.hold = null;
+  }
+
   /** He has just taken up what he lost when he died. */
   private took = false; private again = false;
   private lighter(): void { if (this.again) { this.again = false; this.hud.learned('now-lay'); } }
 
   update(dt: number): void {
     this.probe?.tick(dt); if (!this.ready) return;
+    if (this.last) { this.last.update(dt); this.s.update(dt); return; }
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {
-      if (this.talk) { this.hears(); } else { this.hands(dt); this.trade(); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
+      if (this.talk) { this.hears(); } else { this.hands(dt); this.ends(dt); this.trade(); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();
       if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
       if (w.dead > 3.4) void this.wake();
     }
+    if (this.lifts && !this.open && (this.lifts.t += dt) >= LIFTED) { w.released(this.lifts.who); this.lifts = null; } if (this.at) w.near = null;
     if ((this.later -= dt) <= 0 && !this.tending && !this.waking) void this.tend();
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     const f = feel(w.deeds.worn.right);
@@ -375,7 +408,7 @@ export class Play {
       case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
       case 'died':
-        if (n.who === h) { u.big('dead', 3.6, 20, 0.3); this.target = null; fell(w.deeds, n.by?.sort ?? 'fall'); } else { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
+        if (n.who === h) { u.big('dead', 3.6, 20, 0.3); this.target = null; fell(w.deeds, n.by?.sort ?? 'fall'); } else if (n.who.sort !== 'shadow') { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
         break;
       case 'landed': if (n.deep > 2) s.landed(n.who); s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
       case 'weight': s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
@@ -409,10 +442,11 @@ export class Play {
         if (slot && !w.deeds.worn[slot] && !(slot === 'left' && both)) { w.deeds = gear.wear(w.deeds, slot, n.item); w.changed(); }
         this.save(); break;
       }
-      case 'read': { const p = this.t.places[n.id]?.text; if (p) { this.halt(); menu.reading(this.s, this.s.pick(p), this.go); } break; }
+      case 'lifted': this.lifts = { who: n.who, t: 0 }; this.target = null; u.quiet(); s.shows('take'); break;
+      case 'read': { this.read.add(n.id); const p = this.t.places[n.id]?.text; if (p) { this.halt(); menu.reading(this.s, this.s.pick(p), this.go); } break; }
       case 'talk': this.listen(n.who); break;
       case 'room': this.target ??= n.boss; break;
-      case 'won': lucky(w.deeds); u.big('won', 4, 150); this.target = null; this.save(); break;
+      case 'won': lucky(w.deeds); if (n.boss.sort !== 'shadow') u.big('won', 4, 150); this.target = null; this.save(); break;
       case 'area': { const place = menu.placed(this.s, this.t, 'area-' + n.id); if (place) u.enter(n.id, place); break; }
       default: break;
     }

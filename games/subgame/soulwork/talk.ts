@@ -5,16 +5,16 @@ import type { Deeds } from './types';
 
 type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string[]; /** Not once one of these marks is set. */ unless?: string[]; /** This mark must have been there when the hero last rested. */ slept?: string; /** Once the mark is set only so many of the lines are still true. */ cut?: [mark: string, lines: number]; holds?: string; takes?: boolean; /** Handed to the hero after it. */ gives?: string; /** How many of it, one if left out. */ many?: number; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
-interface Person { /** Not here before this mark. */ from?: string; until?: string | string[]; /** But not before this has been heard, however late. */ stays?: string; /** Not here from the first of these marks to the second. */ away?: [string, string]; talks: Talk[] }
+interface Person { /** Not here before this mark, or all of these. */ from?: string | string[]; until?: string | string[]; /** But not before this has been heard, however late. */ stays?: string; /** Not here from the first of these marks to the second. */ away?: [string, string]; talks: Talk[] }
 /** content/people.ts. */
-export interface People { people: Record<string, Person>; cries: Record<string, { before: string | string[]; text: Words }>; /** Behind the windows of the street, and which stay dark until a mark is set (street.ts). */ voices?: Record<string, Words[]>; later?: Record<string, string> }
+export interface People { people: Record<string, Person>; cries: Record<string, { before: string | string[]; text: Words }>; /** Behind the windows of the street, and which stay dark until a mark is set (street.ts). */ ends: Record<string, Words>; voices?: Record<string, Words[]>; later?: Record<string, string> }
 
 export class Folk {
-  private all: People; /** How many of the lines for afterwards were said since the hero last rested. */ private said = new Map<string, number>(); /** The marks there were when he last rested. */ private then = new Set<string>(); /** The talk whose lines are being said. */ private now = '';
+  readonly all: People; /** How many of the lines for afterwards were said since the hero last rested. */ private said = new Map<string, number>(); /** The marks there were when he last rested. */ private then = new Set<string>(); /** The talk whose lines are being said. */ private now = '';
   constructor(all: People) { this.all = all; }
   /** Not here any more. */
   gone(who: string, d: Deeds): boolean {
-    const p = this.all.people[who], has = (m: string): boolean => d.done.includes(m); return !!p && ((!!p.from && !has(p.from)) || this.parted(who, d) || (!!p.away && has(p.away[0]) && !has(p.away[1])));
+    const p = this.all.people[who], has = (m: string): boolean => d.done.includes(m); return !!p && (![p.from ?? []].flat().every(has) || this.parted(who, d) || (!!p.away && has(p.away[0]) && !has(p.away[1])));
   }
   /** Gone for good. */
   parted(who: string, d: Deeds): boolean { const p = this.all.people[who]; return !!p && (!p.stays || d.done.includes(p.stays)) && [p.until ?? []].flat().some((m) => d.done.includes(m)); }

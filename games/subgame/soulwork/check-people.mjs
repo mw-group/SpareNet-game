@@ -27,7 +27,7 @@ if (new Set(talks).size !== talks.length) fault('talks', 'an id twice');
 for (const p of stand) if (!all.people[p.who]) fault(p.id, 'stands there with nothing to say');
 for (const [who, p] of Object.entries(all.people)) {
   if (!stand.some((q) => q.who === who)) later(/street|foundry|grinder|claimer|pair|beam/.test(who), who, 'stands nowhere');
-  if (p.from && !marks.has(p.from)) later(LATER.test(p.from), who, `no such mark: ${p.from}`);
+  for (const m of [p.from ?? []].flat()) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
   for (const m of p.away ?? []) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
   if (p.stays && !p.talks.some((q) => q.id === p.stays)) fault(who, `waits for what is never said: ${p.stays}`);
   for (const m of [p.until ?? []].flat()) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
@@ -59,7 +59,7 @@ const FIRST = { 'pillar-plumb': 'pillar-straightener', 'high-way': 'low-bearer',
 /** Only one of the two can be done. */
 const EITHER = { 'chain-cut': 'chain-pulled', 'chain-pulled': 'chain-cut' };
 const HOME = { grinder: 'street', 'measurer-street': 'street', 'ahead-foundry': 'foundry', claimer: 'low', pair: 'chain', 'pair-street': 'street', 'ahead-beam': 'beam' }, home = (who) => HOME[who] ?? stand.find((p) => p.who === who)?.id.split('-')[0] ?? (who.endsWith('-field') ? 'field' : 'pillar');
-const DEEDS = { street: ['way-foundry', 'shop-a-3', 'shop-b-3', 'up-3', 'up-4', 'high-way'], foundry: ['way-low'], low: ['low-bearer', 'chain-way'], high: ['high-gatherer'], chain: ['chain-cut', 'chain-pulled'], mud: ['mud-spade'], beam: [], gate: ['gate-swallower', 'mud-way'], pillar: ['beam-out', 'pillar-street', 'pillar-westgate', 'pillar-straightener', 'pillar-plumb'], field: ['gate-pitdoor', 'field-gable', 'field-household'] };
+const DEEDS = { street: ['way-foundry', 'shop-a-3', 'shop-b-3', 'up-3', 'up-4', 'high-way'], foundry: ['way-low'], low: ['low-bearer', 'chain-way'], high: ['high-gatherer'], chain: ['chain-cut', 'chain-pulled'], mud: ['mud-spade'], beam: ['beam-shadow'], gate: ['gate-swallower', 'mud-way'], pillar: ['beam-out', 'pillar-street', 'pillar-westgate', 'pillar-straightener', 'pillar-plumb'], field: ['gate-pitdoor', 'field-gable', 'field-household'] };
 const things = areas.flatMap((a) => a.items.map((i) => [a.id, i.id, i.item])), wanted = new Set(Object.values(all.people).flatMap((p) => p.talks.map((t) => t.holds)).filter(Boolean));
 for (const w of wanted) if (!lie.has(w)) things.push([w === 'shoe-tag' ? 'low' : 'pillar', `later-${w}`, w]);
 /** What must not be said once it is no longer so: the talk, which of its lines (all if left out), and when it would be wrong. `slept`: the marks there were at his last rest. */
@@ -92,7 +92,7 @@ for (let walk = 0; walk < 3000; walk++) {
     acts[rnd(acts.length)](); if (d.done.length < was) fault('marks', 'lost'); was = d.done.length;
   }
   // However late it is, he who goes first is still at the foundry or already on the beam.
-  if (folk.gone('ahead-beam', d) && folk.gone('ahead-foundry', d) && (!d.done.includes('gate-swallower') || d.done.includes('field-household'))) lost++;
+  if (folk.gone('ahead-beam', { ...d, done: [...d.done, 'beam-shadow'] }) && folk.gone('ahead-foundry', d) && (!d.done.includes('gate-swallower') || d.done.includes('field-household'))) lost++;
   // Every talk once at most, and what changes hands does so once: nothing is lost, nothing comes twice.
   if (new Set(d.done).size !== d.done.length) fault('marks', 'one is there twice');
   for (const p of Object.values(all.people)) for (const t of p.talks) { const had = d.done.includes(t.id); if (had && t.again !== 'all') t.lines.forEach((l) => { if ((told.get(l) ?? 0) > 1) fault(t.id, 'said twice'); }); if (had && t.takes) got[t.holds]--; if (had && t.gives) got[t.gives] = (got[t.gives] ?? 0) + (t.many ?? 1); }

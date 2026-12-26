@@ -27,7 +27,7 @@ interface Talk {
   lines: Words[];
   again?: Words[] | 'all';
 }
-interface Person { /** Not here before this mark is set. */ from?: string; /** Gone for good once this mark is set, or one of these. */ until?: string | string[]; /** But not before this has been heard, however late. */ stays?: string; /** Somewhere else from the first mark until the second. */ away?: [string, string]; talks: Talk[] }
+interface Person { /** Not here before this mark is set, or all of these. */ from?: string | string[]; /** Gone for good once this mark is set, or one of these. */ until?: string | string[]; /** But not before this has been heard, however late. */ stays?: string; /** Somewhere else from the first mark until the second. */ away?: [string, string]; talks: Talk[] }
 
 const people: Record<string, Person> = {
   // ───────── The Weighing Gate ─────────
@@ -612,7 +612,7 @@ const people: Record<string, Person> = {
   // ───────── The Beam ─────────
   // One step ahead, for the last time: beside the empty pan, his case at his feet. Only if his ship was seen (docs/PEOPLE.md 14). What comes after this is in `ends`.
   'ahead-beam': {
-    from: 'ahead-foundry-ship',
+    from: ['ahead-foundry-ship', 'beam-shadow'],
     talks: [
       { id: 'ahead-beam-first',
         lines: [

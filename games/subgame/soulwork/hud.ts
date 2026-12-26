@@ -70,6 +70,8 @@ export class Hud {
   private turnOver(dt: number, shown: string): void { if (shown !== this.taught) { this.taught = shown; this.lessonT = 0; } else if (shown && (this.lessonT += dt) > 20 && this.tries.length > 1) this.tries.push(this.tries.shift()!); }
   /** A sheet lies over it: nothing asks to be read. */
   quiet(): void { this.offer(null); this.voice('', '', null); this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
+  /** Before the last pictures all of it goes, and does not come back. */
+  leave(): void { this.quiet(); for (const q of [this.p, this.stop]) { q.x = 9999; q.all(); } }
   learned(what: string): boolean { if (this.known.has(what)) return false; this.known.add(what); this.tries = this.tries.filter((t) => t !== what); return true; }
   get lessons(): string[] { return [...this.known]; }
 

@@ -10,8 +10,8 @@ const GREAT = ['gate-swallower', 'field-household', 'pillar-straightener'];
 const ENDS: [land: string, done: string, told: string][] = [['low', 'low-bearer', 'road-end-low'], ['foundry', 'foundry-millift', 'road-end-foundry'], ['', '', 'road-end']];
 const endOf = (lands: string[]): typeof ENDS[0] => ENDS.find(([land]) => !land || lands.includes(land))!;
 
-/** Whether it is to be shown now; `lands`: the areas there are. */
-export const due = (d: Deeds, lands: string[]): boolean => { const [, last, told] = endOf(lands); return !d.done.includes(told) && [...GREAT, last].every((g) => !g || d.done.includes(g)); };
+/** Whether it is to be shown now: never once the road goes on to its real end (last.ts); `lands`: the areas there are. */
+export const due = (d: Deeds, lands: string[]): boolean => { const [, last, told] = endOf(lands); return !lands.includes('beam') && !d.done.includes(told) && [...GREAT, last].every((g) => !g || d.done.includes(g)); };
 
 export function ending(s: Screen, d: Deeds, lands: string[], done: () => void): void {
   d.done.push(endOf(lands)[2]);

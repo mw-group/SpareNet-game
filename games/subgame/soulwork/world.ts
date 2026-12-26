@@ -254,8 +254,8 @@ export class World implements Field {
   wanted(): string[] { const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; if (this.going) return this.has(r) ? [] : [r]; return [...(this.dead && r ? [r] : []), ...(a && this.areas.length <= BESIDE ? this.about(a) : [])].filter((id) => !this.has(id)); }
   /** The neighbours that have to be there: those one sees, and as many of the others as there is room for, the nearest first. */
   private about(a: Area): string[] {
-    if (!a.sees) return a.next; const sees = a.sees, far = (id: string, less: number): number => this.wayTo(a, id) - (this.has(id) ? less : 0);
-    return [...sees, ...a.next.filter((id) => !sees.includes(id) && far(id, KEEP) < FETCH).sort((p, q) => far(p, NEARER) - far(q, NEARER)).slice(0, Math.max(1, BESIDE - sees.length))];
+    const { next } = a; if (!a.sees && next.length <= BESIDE) return next; const sees = a.sees ?? [], far = (id: string, less: number): number => this.wayTo(a, id) - (this.has(id) ? less : 0);
+    return [...sees, ...next.filter((id) => !sees.includes(id) && far(id, KEEP) < FETCH).sort((p, q) => far(p, NEARER) - far(q, NEARER)).slice(0, Math.max(1, BESIDE - sees.length))];
   }
   /** Metres to the nearest way that leads from this area into that one; 0 if the map does not say where it is. */
   private wayTo(a: Area, id: string): number {
@@ -528,8 +528,10 @@ export class World implements Field {
   guest: readonly number[] | null = null;
   /** What she is doing, by the name of the movement: for the ear. */
   guestDoes?: string;
+  /** Who has come while one looked there: he is not there before one has looked away. The picture knows (scene.ts). */
+  readonly unseen = new Set<string>();
   /** Whether this person stands at this place now. */
-  there(p: PersonPlace): boolean { return (!p.stage || (this.deeds.people[p.who] ?? '') === p.stage) && !this.folk?.gone(p.who, this.deeds); }
+  there(p: PersonPlace): boolean { return !this.unseen.has(p.who) && (!p.stage || (this.deeds.people[p.who] ?? '') === p.stage) && !this.folk?.gone(p.who, this.deeds); }
   private find<T extends { id: string }>(of: (a: Area) => T[], id: string): T { for (const a of this.areas) { const q = of(a).find((o) => o.id === id); if (q) return q; } throw new Error(id); }
   use(): void {
     const n = this.near, h = this.hero, d = this.deeds; if (!n) return;

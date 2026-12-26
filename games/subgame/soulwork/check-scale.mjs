@@ -8,9 +8,9 @@ registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !
 const { parts } = await import('./parts.ts'), { World, fresh, still } = await import('./world.ts'), gear = await import('./gear/gear.ts'), { asOf, through, stepOf } = await import('./borders.ts');
 const get = async (n) => (await import(`./content/${n}.ts`)).default, AREAS = process.env.AREAS ? (await import(process.env.AREAS)).default : await get('areas'), tables = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 let faults = 0, checks = 0; const ok = (v, what) => { checks++; if (!v) { faults++; if (faults < 60) console.log('FAULT', what); } return v; };
-/** What is done at each step. The last one is made one day; its step is there already. */
-const STEPS = [[], ['gate-swallower'], ['gate-swallower', 'low-bearer'], ['gate-swallower', 'low-bearer']];
-for (const [i, done] of STEPS.entries()) if (i < 3) ok(stepOf({ done }) === i, `step ${i} after ${done.join(' and ') || 'nothing'}`);
+/** What is done at each step. */
+const STEPS = [[], ['gate-swallower'], ['gate-swallower', 'low-bearer'], ['gate-swallower', 'low-bearer', 'high-gatherer']];
+for (const [i, done] of STEPS.entries()) ok(stepOf({ done }) === i, `step ${i} after ${done.join(' and ') || 'nothing'}`);
 parts(tables); const now = STEPS.map((done, step) => ({ step, done })), land = now.map((n) => AREAS.map((a) => asOf(a, n))), of = (t, id) => land[t].find((a) => a.id === id);
 
 // ───────── From the beginning, at every step ─────────
