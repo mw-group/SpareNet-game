@@ -39,7 +39,7 @@ const SLITS = [[8, 10.4, 8], [15, 17.4, 8], [23.8, 26.2, 8], [30.8, 33.2, 8]];
 for (const [a, b, c, d] of [[-20.6, -20.6, 20.6, -20.6], [-20.6, -20.6, -20.6, 20.6], [20.6, -20.6, 20.6, 20.6], [-20.6, 20.6, 20.6, 20.6]]) wall(a, b, c, d, 105, 9.4, { ...SHAFT, gaps: SLITS });
 // Its outside, as the plain and the weighing gate see it.
 wall(-34, -34, 34, -34, 0, 24, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 24, 80, { ...SHAFT, t: 2, gaps: [[36.8, 42.2, 6.2]] }); wall(-34, 34, 34, 34, 0, 104, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 0, 104, { ...SHAFT, t: 2 });
-wall(-34, -34, -34, 34, 26, 56.3, { ...SHAFT, t: 2 }); wall(-34, -34, -34, 34, 82.3, 21.7, { ...SHAFT, t: 2, gaps: [[29.6, 38.4, 4.6]] }); pad(-45, -36, -33, 34, 26, 'roof', THICK);
+wall(-34, -34, -34, 34, 26, 56.3, { ...SHAFT, t: 2, gaps: [[30, 38, 5.5]] }); wall(-34, -34, -34, 34, 82.3, 21.7, { ...SHAFT, t: 2, gaps: [[29.6, 38.4, 4.6]] }); pad(-45, -36, -33, 34, 26, 'roof', THICK);
 for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -20.6, -20.6, 20.6], [20.6, -20.6, 35, 20.6]]) pad(a, b, c, d, 104.4, 'roof');
 // The needle, and the place where it ought to end.
 // It ends in a point: only from two metres up is it as thick as it looks.
@@ -62,9 +62,11 @@ t.data.seams = [{ to: 'gate', a: [-8, -46], b: [0, -46], y0: 24, y1: 30 }, { to:
 // ───── The east door. Lead goes through it, and nobody on foot.
 t.door('eastdoor', 20.6, -2, 20.6, 2, 24, 4, [24, 24, 0]); sign('board-east', 19, 24, 3.4, 270);
 
+// A window lets the day in, or the way down would be a black hole in a black wall: one sees it from the lamp.
+wall(-33.4, -4.2, -28.1, -2.85, 25.7, 6.2); wall(-33.4, 4.2, -28.1, 2.85, 25.7, 6.2);
 // ───── Down to the west gate: two long flights behind the wall. The wind comes up here, and chairs have come in with it.
 pad(-28, -3, -20, 3, 24, 'stone', THICK); slope(-28, 3, -23, 27, 12, 24, 's', 'steps', THICK); pad(-36, 27, -23, 33, 12, 'stone', THICK); slope(-36, 3, -31, 27, 0.06, 12, 'n', 'steps', THICK); pad(-36, -3, -31, 3, 0.06, 'stone', THICK); pad(-46, -2.4, -36, 2.4, 0.06, 'stone', { thick: 0.6 });
-wall(-28, -3, -21, -3, 24, 6); wall(-23, 3, -21, 3, 24, 6); wall(-28, -3, -28, 3, 16, 14); wall(-30.8, 27.2, -28.2, 27.2, -1, 18); wall(-28.2, 3, -28.2, 27, 11, 19); wall(-22.8, 3, -22.8, 33, 11, 19); wall(-36, 33.2, -22.8, 33.2, 11, 6); wall(-36.2, 27, -36.2, 33, 11, 6);
+wall(-28, -3, -21, -3, 24, 6); wall(-23, 3, -21, 3, 24, 6); wall(-28, -3, -28, 3, 16, 9.9); wall(-28, -3, -28, 3, 25.9, 4.1, { gaps: [[0.4, 5.6, 3.5]] }); wall(-30.8, 27.2, -28.2, 27.2, -1, 18); wall(-28.2, 3, -28.2, 27, 11, 19); wall(-22.8, 3, -22.8, 33, 11, 19); wall(-36, 33.2, -22.8, 33.2, 11, 6); wall(-36.2, 27, -36.2, 33, 11, 6);
 wall(-36.2, 2.4, -36.2, 27, -1, 18); wall(-30.8, -3, -30.8, 27, -1, 18); wall(-36.2, -3, -30.8, -3, 0, 6); wall(-36.2, -3, -36.2, -2.4, 0, 6); wall(-45, 2.6, -36.2, 2.6, 0, 4.4); wall(-45, -2.6, -36.2, -2.6, 0, 4.4);
 pad(-28.4, -3.2, -21, 3.2, 30, 'roof'); pad(-28.4, 3.2, -22.6, 27, 30, 'roof'); pad(-36.4, 27, -22.6, 33.4, 17, 'roof'); pad(-36.4, 2.6, -30.6, 27, 17, 'roof'); pad(-36.4, -3.2, -30.6, 2.6, 6, 'roof'); pad(-45, -2.8, -36.4, 2.8, 4.4, 'roof');
 // Where a roof steps down to the next one, the step is shut.
@@ -102,7 +104,7 @@ foe('lean-1', 'leaner', 16, 46, 2.4, 270); foe('lean-2', 'leaner', 11.6, 46, 9.6
 t.data.airs = [{ air: 'props', at: [4, 46, -4], r: 8 }];
 sign('look-props', 6.4, 46, -8.6, 270); sign('look-feet', 9.4, 46, -3, 270);
 // Two rows of them stood here and pushed, for so long that the boards have worn under their feet. The toes point to the needle.
-for (const x of [6.6, 8.2]) for (let i = 0; i < 6; i++) for (const s of [-0.16, 0.16]) flat(x + s * 0.6, -6.4 + i * 1.05 + s - 0.06, x + s * 0.6 + 0.32, -6.4 + i * 1.05 + s + 0.06, 46.015, T2, 'worn', { thick: 0.03 });
+for (const x of [6.6, 8.2]) for (let i = 0; i < 6; i++) prop('p-feet', x + 0.16, Math.round((46.012 + T2 * (x + 0.16)) * 1000) / 1000, Math.round((-6.4 + i * 1.05) * 100) / 100, 270);
  sign('look-rail', 5.8, 46, 5.8, 270); item('orders', 'prop-orders', 18.6, 46, 12.6);
 alongX(15, -1, 15, 20, 46, T2, 54, T2); edge(15, 15, -1, 15, 46.5, 54);
 flat(-20, 15, -1, 20, 54, T2); edge(-1, 15, -15, 15, 53.97, 53.48); flat(-20, 10, -15, 15, 54, T2); alongZ(10, -6, -20, -15, 54, 62, T2); flat(-20, -15, -15, -6, 62, T2); edge(-15, 15, -15, 10, 53.48); edge(-15, 10, -15, -6, 53.48, 61.48); edge(-15, -6, -15, -6.6, 61.48); edge(-15, -8.8, -15, -11.2, 61.48); edge(-15, -13.4, -15, -15, 61.48);
@@ -123,7 +125,12 @@ item('crumbs-4', 'crumb', 18.8, 76, 3.4, { count: 6 }); item('rivet-3', 'rivet',
 // ───── 4 degrees. The room of those who watched. Everything in it has been set level with something put under it, but for the lamp that hangs.
 flat(-20, -15, -15, 15, 84, T4); edge(-15, 15, -15, 1.4, 82.95); edge(-15, -1.4, -15, -6.4, 82.95); edge(-15, -8.6, -15, -15, 82.95); flat(-33.6, -10, -20, 10, 84, T4, 'wood');
 wall(-33, -10.2, -21.2, -10.2, 80.8, 9.6); wall(-33, 10.2, -21.2, 10.2, 80.8, 9.6); pad(-33, -10.4, -21.2, 10.4, 90.4, 'roof');
-block(-27.4, -1.4, -24.6, 0.6, 81.8, 1, 'table'); block(-23.6, 7, -21.6, 9.6, 82.2, 0.8, 'bed'); block(-27, 7, -25, 9.6, 82, 0.8, 'bed'); block(-30.4, 7, -28.4, 9.6, 81.8, 0.8, 'bed'); block(-32.4, -9.6, -30.4, -8.8, 81.8, 1.1, 'counter');
+block(-27.4, -1.4, -24.6, 0.6, 81.8, 1, 'table'); prop('p-slivers', -25.02, 82.62, -0.12, 35);
+// The beds stand level: their high side on the floor, bricks under the two feet of the low one.
+for (const x of [-23.6, -27, -30.4]) { const y = Math.round((84 + T4 * (x + 2)) * 1000) / 1000; block(x, 7, x + 2, 9.6, y, 0.8, 'bed'); for (const z of [7.15, 9.45]) prop('p-bricks', x + 0.12, Math.round((y - 0.13) * 1000) / 1000, z, 90); }
+// What rolls ends in the lowest corner.
+prop('p-keepsakes', -32.65, Math.round((84 + T4 * -32.65) * 1000) / 1000, 9.75, 20);
+ block(-32.4, -9.6, -30.4, -8.8, 81.8, 1.1, 'counter');
 // The lamp over the table hangs from the roof. Nobody had to put anything under that.
 block(-26.03, -0.43, -25.97, -0.37, 84.5, 5.9, 'rope'); block(-26.18, -0.58, -25.82, -0.22, 84.1, 0.45, 'lead');
 sign('look-wedges', -26, 84, -2.2, 180); sign('look-corner', -31.8, 84, 9, 45);
@@ -151,9 +158,10 @@ t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high', alone: true, 
 foe('straightener', 'straightener', -6, 96, 9, 150, { room: 'pillar-top' });
 t.room('top', 'straightener', [[-19.4, -14.4], [19.4, -14.4], [19.4, 19.4], [-19.4, 19.4]], 95, 114, [{ a: [14, -15], b: [20, -15], y0: 96, y1: 101 }], { gives: 'rule' });
 sign('look-newest', 9.6, 96, 17.4, 200);
-// The door to the street that winds round the pillar outside. For now there is only the gatehouse behind it.
-t.door('stairs', -3, 20.6, 3, 20.6, 96, 5, [0, 96, 18.6], { key: 'rule' });
-pad(-4, 20, 4, 30, 96, 'tiles', THICK); wall(-4, 21.2, -4, 30, 96, 7); wall(4, 21.2, 4, 30, 96, 7); wall(-4, 30, 4, 30, 96, 7); pad(-4.4, 20, 4.4, 30.4, 103, 'roof');
+// The door to the street that winds round the pillar outside. It is a body and no door: nothing opens it, one can only read what is heard.
+// Its name is new, so that a journey in which the old one was opened finds it shut; who had stopped behind it wakes at the lamp.
+t.data.walls.push({ a: [-3, 20.6], b: [3, 20.6], y0: 96, y1: 101, t: 0.24, look: 'door', door: 'pillar-street' }); sign('look-stairs', 0, 96, 19.2, 180);
+pad(-4, 20, 4, 20.75, 96, 'tiles', THICK);
 pad(-21, -21, 21, 21, 114, 'roof');
 
 // ───── What shows it. On every storey a door frame, built by the floor it stands on, and in it a line with a weight, which hangs as it must.
@@ -168,7 +176,7 @@ for (const z of [15, 19.65]) block(11.2, z, 11.6, z + 0.35, 23.9, 3.7, 'beam'); 
 frame(-20, -15, 11.6, 34, T1); frame(-20, -15, -10.4, 62, T2); frame(15, 20, 11.6, 76, T3); frame(-20, -15, 12.4, 84, T4);
 // The noughts: cut into the wall beside the way, each struck out and the next one cut beside it, from the first step to the top.
 const NOUGHTS = [[8, 19.98, 25, -18, 19.98, 34, 180], [-19.98, 17, 34, -19.98, -18, 40, 90], [-17, -19.98, 40, 18, -19.98, 46, 0], [19.98, -17, 46, 19.98, 18, 46, 270], [13, 19.98, 47, -18, 19.98, 54, 180], [-19.98, 8, 55, -19.98, -18, 62, 90], [-17, -19.98, 62, 18, -19.98, 69, 0], [19.98, -14, 70, 19.98, 18, 76, 270], [12, 19.98, 76, -18, 19.98, 84, 180], [-19.98, 17, 83, -19.98, 11, 83, 90], [-17, -19.98, 84, 10, -19.98, 95, 0]];
-prop('p-nought-new', 9.6, 97.7, 19.98, 180);
+prop('p-nought-new', 9.6, 97.7, 19.98, 180); prop('p-powder', 9.6, 96, 19.97, 180);
 
 // ───── What one is to see.
 sight([-3, 25.7, 3], [-1.3, 60, 1.3], 'the needle, going up into the light');
@@ -186,7 +194,7 @@ for (const [a, b, c, d] of flights) {
   t.floor((turn > 0 ? q : q.reverse()).map((p) => p.map((v) => Math.round(v * 1000) / 1000)), 'ledge', { thick: Math.round(rise * 1000) / 1000 });
 }
 
-t.soffits();
+t.soffits(); pad(-33.9, -4.4, -28.1, 4.4, 25.9, 'ledge', { thick: 0.3 }); slope(-33.9, -4.4, -28.1, 4.4, 29.65, 31.8, 'w', 'roof', { thick: 0.25 });
 // Everything that stands on a tilted floor is set down on it.
 {
   const land = new Land([t.data]), down = (at, more = 0) => { const y = land.floorAt(at[0], at[2], at[1] + 1.2); if (y !== null) at[1] = Math.round((y + more) * 1000) / 1000; };

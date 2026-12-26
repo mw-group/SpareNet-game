@@ -25,7 +25,7 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   ring.forEach(([x, z], i) => {
     const [X, Z] = ring[(i + 1) % 8], long = Math.hypot(X - x, Z - z);
     // Earth as deep as the pit goes, rock from the rim up.
-    wall(x, z, X, Z, y, i <= 2 ? 10 : 9.8, { ...ROCK, look: 'earth', gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 3]] : [] });
+    wall(x, z, X, Z, y, i <= 2 ? 10 : 9.8, { ...ROCK, look: 'earth', gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 1.95]] : [] });
     if (i <= 2) wall(x, z, X, Z, 0, 23.6, ROCK);
     if (i > 2) low(x, z, X, Z, 0, { gaps: i === 3 ? [[long / 2 - 0.9, long / 2 + 0.9]] : [] });
   });
@@ -39,7 +39,7 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   // The low door in the west wall: opens only from the field of fallen things.
   pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'earth', gaps: { e: false, w: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
   t.data.seams = [{ to: 'field', a: [-24, -113.5], b: [-24, -110.5], y0: y, y1: y + 3.4 }, { to: 'pillar', a: [-8, -46], b: [0, -46], y0: 24, y1: 30 }];
-  t.door('pitdoor', -14.5, -113, -14.5, -111, y, 3, [-17, y, -112]);
+  t.door('pitdoor', -14.5, -113, -14.5, -111, y, 1.95, [-17, y, -112]);
   foe('pit-1', 'tethered', 0, y, -117, 160, { pose: 'kneel' });
   t.start(cx, y, cz, 0);
   item('hook', 'hook', 3.6, y, -108);
@@ -167,7 +167,7 @@ pad(33.4, -126, 38, -122.4, 9, 'rock', THICK); t.data.walls = t.data.walls.filte
 t.ladder('underladder', [36, 9, -120.3], [36, 24, -118.9], 0, { first: 'low' });
 
 // ───── 7. Up to the gate. From here on it is quiet.
-slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120, 15, 8.8, ROCK); wall(20, -136, 26, -136, 16, 13, ROCK); low(30, -136, 34, -136, 16); rail(30, -136, 30, -120, 16, 24, 'low'); cliff(29.2, -136, 29.2, -120, -60, 16);
+slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120, 15, 10, ROCK); wall(20, -136, 26, -136, 16, 13, ROCK); low(30, -136, 34, -136, 16); rail(30, -136, 30, -120, 16, 24, 'low'); cliff(29.2, -136, 29.2, -120, -60, 16);
 foe('steps-1', 'tethered', 28, 24, -116, 180);
 pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -116, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -120, 35.4, -120, 24); low(36.6, -120, 38.6, -120, 24); low(16, -120, 26, -120, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
 cliff(35.2, -116.8, 35.2, -82, -60, 24);

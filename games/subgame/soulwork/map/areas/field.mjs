@@ -61,8 +61,8 @@ chairs(-84, 30, -84, 46); chairs(-84, 46, -160, 46);
 // Wherever one of those that are not empty stands, real ones stand about it, three or four of them, and never is it the first that one sees.
 for (const z of [22.4, 23.7, 26.3]) block(-98.3, z - 0.55, -97.7, z + 0.55, 0, 2.1, 'wardrobe');
 foe('shut-1', 'shutin', -98, 0, 25, 89);
-foe('shut-2', 'shutin', -107.2, 0, 42.6, 178); block(-105.95, 41.6, -104.85, 42.2, 0, 2.1, 'wardrobe'); block(-104.25, 42.5, -103.15, 43.1, 0, 2.1, 'wardrobe'); block(-112.15, 41.9, -111.05, 42.5, 0, 2.1, 'wardrobe'); block(-109.4, 41.4, -108.3, 42, 0, 2.1, 'wardrobe'); wall(-109.4, 41.3, -109.8, 40.5, 0, 2, { t: 0.08, look: 'leaf' }); item('rivet-1', 'rivet', -110.4, 0, 43.6);
-sign('look-wardrobe', -108.8, 0, 40.9, 180); sign('look-mat', -88.4, 0, 24, 90); pad(-88.9, 23.4, -87.9, 24.6, 0.04, 'mat', { thick: 0.04 });
+foe('shut-2', 'shutin', -107.2, 0, 42.6, 178); block(-105.95, 41.6, -104.85, 42.2, 0, 2.1, 'wardrobe'); block(-104.25, 42.5, -103.15, 43.1, 0, 2.1, 'wardrobe'); block(-112.15, 41.9, -111.05, 42.5, 0, 2.1, 'wardrobe'); block(-109.4, 41.4, -108.2, 42, 0, 2.1, 'unseen'); prop('p-wardrobe-open', -108.8, 0, 41.7, 180); wall(-110.5, 41, -110.9, 40.2, 0, 2, { t: 0.08, look: 'leaf' }); item('rivet-1', 'rivet', -110.4, 0, 43.6);
+sign('look-wardrobe', -108.8, 0, 40.4, 180); sign('look-mat', -88.4, 0, 24, 90); pad(-88.9, 23.4, -87.9, 24.6, 0.04, 'mat', { thick: 0.04 });
 item('tomato', 'tomato', -86.4, 0, 33); item('doorbell', 'doorbell', -104.8, 0, 11.6); item('casement', 'casement', -91.6, 0, 43.6); item('crumbs-6', 'crumb', -109.6, 0, 6.2, { count: 4 });
 // The one that is locked stands in the side of the heap. Behind it steps go down among the legs of the furniture.
 t.door('larder', -113, 1.2, -111, 1.2, 0, 2.4, null, { key: 'house-keys' });
@@ -164,7 +164,7 @@ bank(-168, -82, -168, -66, 0, 3.6); bank(-168, -58, -168, -42, 0, 3.6); bank(-20
 // The rim of the pan hangs 26 m above its underside: the rope goes up to that.
 block(-205, -64.4, -200.2, -59.6, 0, 95, 'rope'); prop('p-highpan', -290, 70, -183); sign('look-rope', -199.4, 0, -58.4, 90);
 // Their door, with the names on it, leans before the way in.
-wall(-163.6, -57.2, -163.6, -56, 0, 2.3, { t: 0.12, look: 'leaf' }); sign('look-names', -163, 0, -56.6, 90);
+wall(-163.6, -57.2, -163.6, -56, 0, 2.3, { t: 0.12, look: 'unseen' }); prop('p-leaf-names', -163.6, 0, -56.6, 90); sign('look-names', -163, 0, -56.6, 90);
 foe('household', 'household', -190, 0, -62, 90, { room: 'field-knot', carry: [-178, 0, -62] });
 t.room('knot', 'household', [[-205, -81], [-169, -81], [-169, -43], [-205, -43]], -1, 16, [{ a: [-168, -66], b: [-168, -58], y0: 0, y1: 5 }, { a: [-190, -82], b: [-184, -82], y0: 0, y1: 5 }]);
 drop('fall-7', -180, -50, 2.2); drop('fall-8', -181, -74, 2.2); drop('fall-9', -196, -49, 2.2);
@@ -176,16 +176,26 @@ block(-197, -93.2, -195, -89.8, 0, 0.8, 'table'); for (const [x, z] of [[-196, -
 walls(-196, -103, -190, -97, 0, 0.7, { look: 'chairs', t: 0.2 }); pad(-195.8, -102.8, -190.2, -97.2, 0.04, 'mud', { thick: 0.1 }); block(-191.05, -100.2, -190.95, -99.8, 0, 1.2, 'wood'); sign('look-plot', -189, 0, -100, 90);
 sign('look-path', -174, 0, -111, 270);
 // One person wide to the eye, four metres to the feet. It is straight; the plain lies on both sides, and nobody has walked there.
-wall(-176, -109.6, -70, -109.6, 0, 1.2, EARTH); wall(-198, -114.4, -70, -114.4, 0, 1.2, EARTH);
+// What stops the feet is not seen; what is seen is a soft bank of earth, trodden up and slumped, nowhere as high as a knee for long.
+wall(-176, -109.6, -24.4, -109.6, 0, 1.2, { t: 0.8, look: 'unseen' }); wall(-198, -114.4, -24.4, -114.4, 0, 1.2, { t: 0.8, look: 'unseen' });
+const banks = () => { for (const [from, z, out] of [[-176, -110.1, 1], [-198, -113.9, -1]]) {
+  const n = Math.round((-70 - from) / 11), high = [0.3, 0.52, 0.36, 0.6, 0.42, 0.28, 0.55, 0.38, 0.48], at = (i) => { const x = Math.round((from + (-70 - from) * i / n) * 100) / 100, h = i === n ? 0.5 : high[(i * 4 + (out > 0 ? 0 : 5)) % 9], side = ((i * 5) % 4) * 0.12; return [[x, z + out * side * 0.5, -0.02], [x, z + out * (1 + side), h], [x, z + out * (2.4 + side * 2), -0.02]]; };
+  for (let i = 0; i < n; i++) { const [a, b, c] = at(i), [d, e, f] = at(i + 1); for (const p of [[a, d, e], [a, e, b], [b, e, f], [b, f, c]]) t.floor(out > 0 ? p : p.reverse(), 'earth', { thick: 0.3 }); }
+} };
 // Two things have fallen on it. The feet have gone round them ever since.
 block(-141, -111.5, -139.4, -110.1, 0, 1, 'wardrobe'); block(-101.2, -113.9, -99.4, -112.5, 0, 0.8, 'table');
-line([[-176, -112], [-144, -112], [-141.6, -113], [-138.8, -113], [-136.4, -112], [-104, -112], [-101.8, -111], [-98.8, -111], [-96.4, -112], [-70.4, -112]], 0.6, 'path', 0.02);
+// The path is laid from pieces of four metres. The prints on every second one lead to the low door.
+{
+  const way = [[-178.4, -112], [-144, -112], [-141.6, -113], [-138.8, -113], [-136.4, -112], [-104, -112], [-101.8, -111], [-98.8, -111], [-96.4, -112], [-70, -112]];
+  const on = (d) => { for (let i = 1; i < way.length; i++) { const [a, b] = [way[i - 1], way[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= l || i === way.length - 1) return [a[0] + (b[0] - a[0]) * d / l, a[1] + (b[1] - a[1]) * d / l]; d -= l; } };
+  for (let i = 0; i < 27; i++) { const [a, b] = [on(i * 4), on(i * 4 + 4)]; prop(i % 2 ? 'p-path-b' : 'p-path', Math.round((a[0] + b[0]) * 50) / 100, 0.015 + (i % 2) * 0.004, Math.round((a[1] + b[1]) * 50) / 100, Math.round(Math.atan2(b[1] - a[1], a[0] - b[0]) * 57.29578 * 10) / 10); }
+}
 slope(-70, -114, -34, -110, -9, 0, 'w', 'earth', THICK); slope(-34, -114, -30, -110, -10, -9, 'w', 'earth', THICK); pad(-30, -114, -24, -110, -10, 'earth', THICK);
-wall(-70, -109.6, -24, -109.6, -11, 12.2, EARTH); wall(-70, -114.4, -24, -114.4, -11, 12.2, EARTH);
+wall(-70, -109.6, -24, -109.6, -11, 11.5, EARTH); wall(-70, -114.4, -24, -114.4, -11, 11.5, EARTH);
 // Behind the painted rock, which has gaps, solid ground.
 for (const z of [-108.9, -115.1]) wall(-70, z, -23.6, z, -11.4, 10.6, { t: 0.7, look: 'earth-back' });
 // Near the pit the land beside it lies lower: there its banks are seen from behind.
-for (const z of [-108.9, -115.1]) wall(-34.2, z, -24.4, z, -0.8, 1.7, { t: 0.7, look: 'earth-back' });
+for (const z of [-108.9, -115.1]) wall(-34.2, z, -24.4, z, -0.8, 1.15, { t: 0.7, look: 'earth-back' });
 // And in the corners where it meets the rock of the pit, beside the low opening and over it.
 block(-24.35, -115.4, -23.4, -113.25, -11.4, 11.6, 'earth-back'); block(-24.35, -110.75, -23.4, -108.6, -11.4, 11.6, 'earth-back'); block(-24.35, -113.25, -23.9, -110.75, -6.5, 6.7, 'earth-back');
 // The feet are led to the middle a step before the rock: nobody stands where it will be once the pit is there.
@@ -209,6 +219,6 @@ t.data.airs = [...[-121, -130, -139].flatMap((x) => [[x, 36], [x, 15]]).map(([x,
 // What is left of the porch roof, under the wardrobe. Floors are only ever added behind the others.
 pad(-60.6, -5.8, -57.3, -2.7, 0.08, 'planks', { thick: 0.08 });
 
-t.soffits();
+t.soffits(); banks();
 
 export default t.data;
