@@ -92,6 +92,56 @@ const talks: Talk[] = [
     ['He depends on a rope, as I do. A bit of lead, well thrown, and he is down.', 'わたしと同じで、綱だけが頼り。鉛くずをうまく当てれば、落ちる。', '他和我一样，全靠一根绳子。扔一块碎铅，打中了他就掉下来。'],
   ] },
   // What she sees of the weight on him.
+  { id: 'guide-by-weigher', by: 'weigher', lines: [
+    ['That one weighs first and strikes after.', 'あれは、まず量って、それから打つの。', '收早秤的先称人，再打人。'],
+    ['Set down what you carry. It bends to weigh the heap, and does not look at you.', '持っているものを置いて。山のほうを量ろうと、かがむから。あなたを見ていない。', '把身上的放在地上。它弯腰去称，就不看你了。'],
+    ['Go past with nothing, and it nods.', '何も持たずに通れば、うなずいてくれる。', '空着走过去，它还会点头。'],
+  ] },
+  { id: 'guide-by-underfloor', by: 'underfloor', lines: [
+    ['Under the boards they see nothing. They hear the boards.', '床の下からは、見えないの。板の音を聞いている。', '地板底下看不见你。它听的是板子。'],
+    ['Tread light, and nobody is at home.', '軽く歩けば、留守のまま。', '走轻一点，就当家里没有人。'],
+    ['When the hand has missed, it lies there a while. Strike the hand.', '手は、つかみそこねると、しばらく板の上にある。そこを。', '手抓空了，会在板上趴一会儿。砍那只手。'],
+  ] },
+  { id: 'guide-by-hungout', by: 'hungout', lines: [
+    ['They cannot leave the line they hang on.', '吊られている綱からは、離れられないの。', '晾着的，离不开那根绳子。'],
+    ['Stand between two lines, and they cannot reach.', '綱と綱のあいだに立てば、届かない。', '站在两根绳子中间，它够不着。'],
+    ['One heavy blow cuts the line. What comes down after that is only a cloth.', '重い一撃で、綱が切れる。そのあと下りてくるのは、ただの布。', '重重砍一下，绳子就断。飘下来的，只是一块布了。'],
+  ] },
+  { id: 'guide-by-ladler', by: 'ladler', lines: [
+    ['Once the ladle is poured, it has to go back to the pool.', 'ひしゃくを空けたら、池まで汲みに戻るの。', '泼完那一勺，它得回池边去舀。'],
+    ['On the way the ladle is empty.', '戻るあいだ、ひしゃくは空。', '路上，勺是空的。'],
+    ['Walk with it. Do not let it arrive.', 'ついて行って。着かせないで。', '跟上去。别让它走到。'],
+  ] },
+  { id: 'guide-by-miscast', by: 'miscast', lines: [
+    ['Break it, and it stands up again as something else.', '崩しても、別の形でまた立ちあがる。', '打散了，它换个样子再站起来。'],
+    ['While it lies about, there is a small bright piece in the middle.', '散らばっているとき、真ん中に、小さく光るところがある。', '散开的时候，中间有一小块亮的。'],
+    ['Strike that. The rest is only lead.', 'そこを。ほかは、ただの鉛。', '打那一块。别的都只是铅。'],
+  ] },
+  { id: 'guide-by-trimmer', by: 'trimmer', lines: [
+    ['That one cannot bear anything that sticks out.', 'あれは、はみだしたものが、がまんできないの。', '修边的，见不得有东西多出来。'],
+    ['Hold up a shield, and it goes for the shield. Keep your arms in.', '盾を上げれば、盾を切りにくる。腕は、引いておいて。', '你举着盾，它就剪盾。把手收起来。'],
+    ['Lead on your legs? Let it trim you.', '足に鉛がついた？　なら、切ってもらえばいい。', '腿上沾了铅？那就让它来剪。'],
+  ] },
+  { id: 'guide-by-striker', by: 'striker', lines: [
+    ['Those two strike in turn, and never lose the beat. Listen.', 'あの二人は、かわるがわる打つ。拍子は乱れない。聞いて。', '那两个一人一下，拍子从来不乱。听。'],
+    ['Turn one hammer aside, and the other comes down on its back.', '片方の槌をはじけば、もう片方が、その背中に落ちる。', '弹开一把锤，另一把就落在它背上。'],
+    ['When one is gone, the other goes on. It is only keeping time.', 'ひとりになっても、打ちつづける。拍子を取っているだけ。', '少了一个，另一个还在打。它只是在数拍子。'],
+  ] },
+  { id: 'guide-by-paving', by: 'paving', lines: [
+    ['One slab in the road stands a finger higher. No dust in its cracks.', '道の石板が一枚、指一本ぶん高い。すきまに、ほこりがない。', '路上有块石板，高出一指，缝里没有灰。'],
+    ['It gets up when somebody light steps on it.', '軽い人が踏むと、起きあがるの。', '轻的人踩上去，它会站起来。'],
+    ['Carry enough, and it cannot. Then stay where you are.', '重ければ、起きられない。そのまま、踏んでいて。', '身上够重，它就起不来。踩着别动。'],
+  ] },
+  { id: 'guide-by-turntaker', by: 'turntaker', lines: [
+    ['There are two of them. Count both.', 'あれは、ふたり。両方、数えて。', '那是两个人。两个都要数。'],
+    ['When the lower one is done, it kneels, and they change.', '下のほうが力つきると、ひざをついて、入れかわる。', '底下的没力气了，就跪下来，两个人换。'],
+    ['After that it is slower, and heavier.', 'そのあとは、遅くて、重い。', '换过以后，走得慢，也更重。'],
+  ] },
+  { id: 'guide-by-sunk', by: 'sunk', lines: [
+    ['A ripple in the lead, coming your way: that is a hand.', '鉛に波が立って、こちらへ来たら、それは手。', '铅面上一道波纹朝你来，那是手。'],
+    ['If you are light, it pulls you down. If you are heavy, you pull it out.', '軽ければ、引きこまれる。重ければ、引きあげてしまう。', '你轻，它拉你下去。你重，它给你带出来。'],
+    ['It cannot leave the lead. Stone is safe.', '鉛の外へは出られない。石の上なら、平気。', '它离不开铅。站在石头上就没事。'],
+  ] },
   { id: 'guide-pressed', pressed: true, lines: [
     ['You are bending the lamp cord.', '灯の綱が、しなっている。', '灯绳都让你压弯了。'],
     ['You take one step, and the floor answers twice.', 'あなたが一歩あるくと、床が二度鳴るの。', '你走一步，地上响两声。'],
@@ -128,6 +178,36 @@ const talks: Talk[] = [
     ['They call "as before" up there, floor after floor.', '上では、「変わりなし」と呼んでいる。一階ずつ、上へ。', '上面有人喊“照旧”。一层一层，喊上去。'],
     ['I have never heard them call anything else.', 'ほかの言葉は、聞いたことがない。', '我没有听他们喊过别的。'],
     ['Go up behind them, softly, and they will not call at all.', '後ろから、そっと上がれば、呼ばれもしない。', '轻轻地从背后上去，他们连这一句也不喊。'],
+  ] },
+  { id: 'guide-street', area: 'street', lines: [
+    ['On this street they stop talking when one comes near.', 'この通りでは、近づくと、みんな黙るの。', '这条街上，人一走近，就都不说话了。'],
+    ['One goes away, and they go on.', '離れると、また話しだす。', '你走开，他们又说。'],
+    ['I listened. It was about supper.', '聞いていたの。晩のおかずの話だった。', '我听了一会儿。说的是晚上吃什么。'],
+  ] },
+  { id: 'guide-fog', area: 'street', lamps: 7, lines: [
+    ['The fog is wet. What is wet hangs lower.', '霧は濡れている。濡れたものは、少し下がるの。', '雾是湿的。东西湿了，就沉一点。'],
+    ['I stood in it all morning.', '朝のあいだ、ずっと立っていた。', '我在雾里站了一早上。'],
+    ['My hair hung down once. Only for a moment.', '一度だけ、髪が垂れた。ほんの少しのあいだ。', '头发垂下来过一次。就一小会儿。'],
+  ] },
+  { id: 'guide-lead-dog', area: 'foundry', lines: [
+    ['There is a dog on the topmost shelf.', 'いちばん上の棚に、犬がいる。', '最上面那层架子上，有一条狗。'],
+    ['One floor down it is there again. Farther down, somebody has to tell you.', '一つ下にも、いる。もっと下では、教わらないとわからない。', '下一层还是它。再往下，要有人告诉你，才知道。'],
+    ['I still call it a dog.', 'わたしは、まだ犬と呼んでいる。', '我还是叫它狗。'],
+  ] },
+  { id: 'guide-white', area: 'foundry', lines: [
+    ['This white is cold.', 'ここの白は、冷たいの。', '这里的白，是凉的。'],
+    ['I held my hand over it, and could not find my hand.', '手をかざしてみた。どれが手か、わからなくなった。', '我把手伸到上面，找不到手在哪里了。'],
+    ['Then it dripped. So that was the pool.', 'ぽたりと落ちた。だから、そちらが池。', '后来滴了一声。那边是池子。'],
+  ] },
+  { id: 'guide-windows', area: 'low', lines: [
+    ['What shines under your feet is windows.', '足もとで光っているのは、窓。', '脚底下亮着的，是窗。'],
+    ['When you walk over, they dim. Somebody has made room.', 'あなたが通ると、少し暗くなる。誰かが、よけてくれたの。', '你走过去，灯会暗一下。是有人让开了。'],
+    ['When I walk over, they stay as they are.', 'わたしが通っても、そのまま。', '我走过去，灯不暗。'],
+  ] },
+  { id: 'guide-sinking', area: 'low', lines: [
+    ['Some of this street sinks under those who carry much.', 'この通りは、重い人が乗ると、沈むところがある。', '这条街，有几处，重的人站上去会沉。'],
+    ['There is another street below. It goes on just the same.', '下に、もう一本、通りがある。そちらからも行ける。', '底下还有一条街，一样走得通。'],
+    ['I stood there a long while. I am still up here.', 'わたしも、長いこと立ってみた。まだ、上にいる。', '我也站上去过，站了很久。我还在上面。'],
   ] },
   { id: 'guide-receipts', area: 'gate', lamps: 2, lines: [
     ['Receipts all over the weighing hall, ankle deep.', '量りの間は、預かり証だらけ。くるぶしまである。', '称重厅里到处是收条，积到脚踝那么深。'],

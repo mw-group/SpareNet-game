@@ -124,6 +124,13 @@ export class Hud {
     });
   }
 
+  private carried = -1; private hop = 0; private calm: [bit: Bit, x: number, size: number][] = [];
+  /** The number of the weight swells once, softly, whenever it changes: some of it can be taken without one's noticing. */
+  private swell(dt: number, weight: number): void {
+    if (weight !== this.carried) { if (this.carried >= 0) this.hop = this.hop <= 0 ? 1 : Math.max(this.hop, 1 - this.hop); this.carried = weight; this.calm = this.digits[2].map((b) => [b, b.x, b.a.scaleX]); }
+    if (this.hop <= 0 || !this.calm.length) return; this.hop = Math.max(0, this.hop - dt / 0.5); const k = 1 + 0.45 * Math.sin(Math.PI * this.hop), x0 = this.calm[0]![1];
+    for (const [b, x, size] of this.calm) { b.x = x0 + (x - x0) * k; b.a.scaleX = b.a.scaleY = size * k; this.p.lay(b); }
+  }
   private great(boss: { body: Body; name: string } | null): void {
     if (this.boss?.body === boss?.body) return; this.boss?.slip.go(0.4); this.boss = null; if (!boss) return;
     const s = this.s, touch = s.touch, w = touch ? 700 : 640, h = touch ? 88 : 72, q = new Slip(s, touch ? -26 : 0, s.edge.b + 16 + h / 2, w, h, 0.4, L.hud, [0, -40, 0]); q.pic('slip', 0, 0, w, h); q.word(26, touch ? 7 : 8, boss.name, touch ? 28 : 21, INK, { head: true }); const life = new Life(q, 'red', 26, touch ? 45 : 38, w - 52, touch ? 26 : 20); q.pic('half', w - 62, -20, 40, 53, 1, -8); this.boss = { slip: q.come(0, 0.4), life, body: boss.body };
@@ -131,7 +138,7 @@ export class Hud {
 
   update(dt: number, boss: { body: Body; name: string } | null, playing: boolean, open: boolean): void {
     const w = this.w, h = w.hero, s = this.s; this.passing(dt); if (open === this.on) { this.on = !open; this.p.show(this.on); this.stop.show(this.on); if (this.on) { this.counted(); } }
-    this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); this.count(0, 10, h.drinks); this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); this.count(2, 72, w.deeds.weight);
+    this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); this.count(0, 10, h.drinks); this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
     const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
