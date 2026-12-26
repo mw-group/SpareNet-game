@@ -3,10 +3,13 @@
 // not seen yet, fights whoever comes, drinks, rests, levels, dies, comes back for his heap. LOG=1 tells every event.
 // It knows the map, so it says nothing about getting lost; it says where the deaths, the long walks and the empty
 // stretches are, how heavy he goes, and what he has when he stands before the boss.
+// Of every death it also says whether he could have known better: how long the blow that killed him was in the picture
+// (the real eye of camera.ts, locked on the nearest foe, 16:9), and whether he had his body to himself in that time.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const { fighter, rnd } = await import('./check-play.mjs');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
+const { Eye } = await import('../camera.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 const AREAS = await get('areas'), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
@@ -61,11 +64,44 @@ function guide(w) {
 
 const LIKES = { sword: ['bone', 'arm', 'breath'], maul: ['shoulder', 'arm', 'bone'], pole: ['breath', 'arm', 'bone'], hook: ['hand', 'bone', 'breath'], shears: ['hand', 'breath', 'bone'] };
 
+/** Follows every blow that is on its way to the hero: seconds since it began, seconds in the picture, seconds in which he could have rolled. */
+function witness(w) {
+  const eye = new Eye(), h = w.hero, blows = new Map(), wide = Math.tan(29 / 57.2958), DT = 1 / HZ; eye.behind(h); let last = null;
+  const shows = (b) => {
+    const { eye: e, at } = eye.look, f = [at.x - e.x, at.y - e.y, at.z - e.z], n = Math.hypot(...f); f.forEach((v, i) => (f[i] = v / n));
+    const flat = Math.hypot(f[0], f[2]), side = [-f[2] / flat, 0, f[0] / flat], up = [-f[0] * f[1] / flat, flat, -f[2] * f[1] / flat], dot = (a, c) => a[0] * c[0] + a[1] * c[1] + a[2] * c[2];
+    let why = 'out'; const seen = [0.55, 0.85].some((k) => { const d = [b.x - e.x, b.y + b.tall * k - e.y, b.z - e.z], z = dot(d, f); return z > 0.2 && Math.abs(dot(d, side)) < z * wide * 16 / 9 && Math.abs(dot(d, up)) < z * wide && (why = 'hidden') && w.ground.ray(e, { x: b.x, y: b.y + b.tall * k, z: b.z }) >= 0.97; }); return seen ? '' : why;
+  };
+  // Out of being hurt he may roll before it is over.
+  const up = (b) => (b.stance !== 'hurt' && b.stance !== 'down') || b.t >= (T.blows.common.acts[b.move]?.roll ?? 9);
+  return {
+    again: () => { eye.behind(h); blows.clear(); last = null; },
+    step(target) {
+      const held = target && target.stance !== 'dead' ? target : null; eye.update(DT, h, w.ground, held, { x: 0, y: 0 }, false, held ? Math.max(0, held.y - h.y) : 0);
+      for (const b of w.foes) {
+        const m = b.stance === 'act' ? T.foes[b.sort].moves[b.move] : null, k = blows.get(b.id);
+        if (!m?.damage) { if (k && w.now - k.now > 0.5) blows.delete(b.id); continue; }
+        const q = k && k.move === b.move && b.t >= k.t ? k : { move: b.move, long: 0, seen: 0, free: 0 }; q.t = b.t; q.now = w.now;
+        if (b.t <= m.hit) { q.long += DT; const no = shows(b); if (no) q.no = no + (b === held ? ', locked on' : ', another one'); else q.seen += DT; if (up(h)) q.free += DT; q.busy = h.busy; }
+        blows.set(b.id, q);
+      }
+    },
+    /** What is to be said about the blow that just landed. */
+    of(b) {
+      const q = b && blows.get(b.id), wall = b ? w.ground.ray({ x: h.x, y: h.y + 1.1, z: h.z }, { x: b.x, y: b.y + 1.1, z: b.z }) < 0.95 : false, since = last === null ? 9 : w.now - last; last = w.now;
+      return { seen: q?.seen ?? 0, free: q?.free ?? 0, long: q?.long ?? 0, no: q?.no ?? '', room: eye.room, busy: q?.busy ?? '?', since, wall };
+    },
+  };
+}
+/** Why a death was not his own fault, or ''. Half a second is what a slow hand needs to see a blow and roll; the second blow of a row is shorter and must be seen nearly whole. */
+const unfair = (d) => (d.by === 'fall' || !d.sight ? '' : d.sight.wall ? 'through a wall' : d.sight.seen < Math.min(0.5, d.sight.long * 0.8) ? `not in the picture (${d.sight.no})` : d.sight.free < 0.25 ? 'still reeling from the last blow' : '');
+
 export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log = false } = {}) {
   const w = new World(parts(T), [AREAS[0]], { ...fresh(''), ...gear.freshGear() }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero;
   const out = { won: false, deaths: [], levels: 0, falls: 0, drinks: 0, quiet: [], grades: [0, 0, 0, 0], times: {}, lost: 0, bossTries: 0, seen: new Set(), stuck: [] };
   const lead = [], clock = () => `${Math.floor(w.now / 60)}:${String(Math.floor(w.now % 60)).padStart(2, '0')}`;
   const say = (...s) => { if (log) console.log(clock().padStart(6), `hp ${Math.round(h.hp)}/${h.hpMax} drinks ${h.drinks} weight ${w.deeds.weight} grade ${h.load}`.padEnd(48), ...s); };
+  const eyes = witness(w); let sight = null;
   const given = new Set(); let plan = null, planT = 0, lastFight = 0, build = gear.build(w.deeds), stood = 0, last = pos(h), home = false, step = 0, by = '';
   const dress = () => {
     let d = w.deeds; const bag = d.bag;
@@ -93,7 +129,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
   dress();
   while (w.now < minutes * 60) {
     step++;
-    if (h.stance === 'dead') { w.step(still()); if (w.dead > 2) { out.deaths.push({ s: w.now, by, many: out.many ?? 0, at: pos(h).map(Math.round) }); w.wake(); build = gear.build(w.deeds); plan = null; home = false; by = ''; dress(); } }
+    if (h.stance === 'dead') { w.step(still()); if (w.dead > 2) { out.deaths.push({ s: w.now, by, many: out.many ?? 0, sight, at: pos(h).map(Math.round) }); w.wake(); eyes.again(); sight = null; build = gear.build(w.deeds); plan = null; home = false; by = ''; dress(); } }
     else {
       out.grades[h.load] += 1 / HZ;
       const up = w.foes.filter((b) => b.stance !== 'dead' && b.way !== 'fall' && Math.abs(b.y - h.y) < 1.8 && Math.hypot(b.x - h.x, b.z - h.z) < (w.room ? 30 : 9) && (w.parts.awake(b) || Math.hypot(b.x - h.x, b.z - h.z) < 4.5) && w.ground.ray({ x: h.x, y: h.y + 1.2, z: h.z }, { x: b.x, y: b.y + 1.2, z: b.z }) >= 0.99);
@@ -141,12 +177,13 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       }
       if (h.way !== 'ground' && plan?.way[0]?.link) plan = null;
       const wasStill = h.way, was = [...pos(h), h.stance, h.busy];
-      w.step(wish);
+      w.step(wish); eyes.step(up.length ? wish.target : null);
       if (h.way === 'fall' && wasStill === 'ground') { say('steps off at', was.slice(0, 3).map((v) => v.toFixed(1)).join(' '), was[3], was[4], up.length ? 'fighting ' + up.map((b) => b.sort + '.' + (b.move || b.stance)) : 'walking to ' + plan?.goal.id, 'wish', wish.x.toFixed(1), wish.z.toFixed(1), wish.roll ? 'roll' : ''); }
       if (h.way === 'still' && wasStill !== 'still') plan = null;
       if (far(pos(h), last) > 1 || up.length || h.way !== 'ground') { stood = 0; last = pos(h); } else if (++stood > HZ * 12) { const g = plan?.goal; out.stuck.push(`${g?.id} at ${pos(h).map((v) => v.toFixed(1))} way ${plan?.way.length} near ${w.near?.id}`); say('stuck', out.stuck.at(-1)); if (g) out.seen.add(g.id); plan = null; home = false; stood = 0; if (out.stuck.length > 30) break; }
     }
     for (const n of w.take()) {
+      if (n.t === 'hit' && n.who === h) { sight = eyes.of(n.by); if (n.by) (out.hits ??= []).push({ by: `${n.by.sort}.${n.by.move || '?'}`, sight }); }
       if (n.t === 'hit' && n.who === h) by = n.by ? `${n.by.sort}.${n.by.move || '?'}` : 'fall';
       if (n.t === 'drank' || n.t === 'drink') out.drinks++;
       if (n.t === 'found') { say('found', n.item); out.times[n.item] ??= w.now; dress(); plan = null; }
@@ -157,7 +194,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       if (n.t === 'opened') { say('opens', n.id); plan = null; } if (n.t === 'other-side' || n.t === 'locked' || n.t === 'too-light') { say(n.t, n.id); out.seen.add(n.id); plan = null; }
       if (n.t === 'moved') { given.add(n.id); }
       if (n.t === 'died' && n.who !== h) { say('beats', n.who.sort, w.place(n.who)?.id ?? ''); }
-      if (n.t === 'died' && n.who === h) say('DIES by', by, 'at', pos(h).map(Math.round).join(' '));
+      if (n.t === 'died' && n.who === h) say('DIES by', by, 'at', pos(h).map(Math.round).join(' '), sight ? `seen ${sight.seen.toFixed(2)} of ${sight.long.toFixed(2)} s, free ${sight.free.toFixed(2)}, last blow ${sight.since.toFixed(1)} s ago, ${sight.busy}${sight.wall ? ', THROUGH A WALL' : ''}` : '');
       if (n.t === 'landed' && n.who === h && n.deep > 3) { out.falls++; by = 'fall'; say('falls', n.deep.toFixed(1)); }
       if (n.t === 'dropped') { build = gear.build(w.deeds); } if (n.t === 'lost-weight') { out.lost += n.count; say('loses for good', n.count); }
       if (n.t === 'picked-up') { out.laid = null; say('takes back', n.count); build = gear.build(w.deeds); plan = null; } if (n.t === 'weight') build = gear.build(w.deeds);
@@ -179,6 +216,11 @@ if (process.argv[1].endsWith('check-way.mjs')) {
     console.log('  first found at min:', ['gate-lamp', 'sword', 'hook', 'lid', 'maul', 'pole', 'coat-body', 'apron-body', 'shears', 'gate-lamp2'].map((k) => `${k} ${m(mid((x) => x.times[k]))}`).join(', '));
     console.log('  deaths by:', count(l.flatMap((x) => x.deaths.map((d) => d.by))));
     console.log('  foes at once when he died:', count(l.flatMap((x) => x.deaths.filter((d) => !d.by.startsWith('swallower') && d.by !== 'fall').map((d) => d.many + ' foes'))), ' minutes of fight against 1/2/3/4:', [1, 2, 3, 4].map((k) => (l.reduce((n, x) => n + (x.fights?.[k] ?? 0), 0) / 60 / l.length).toFixed(1)).join(' / '));
+    const dead = l.flatMap((x) => x.deaths).filter((d) => d.sight), hits = l.flatMap((x) => x.hits ?? []);
+    console.log(`  not his fault: ${dead.filter(unfair).length} of ${dead.length} deaths, ${hits.filter(unfair).length} of ${hits.length} blows. Deaths:`, count(dead.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)), ' Blows:', count(hits.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)));
+    const tight = (d) => d.sight.room < 1.3 && !d.by.startsWith('fall');
+    console.log(`  eye pressed against a wall (under 1.3 m from his head): ${dead.filter(tight).length} of ${dead.length} deaths, ${hits.filter(tight).length} of ${hits.length} blows. Deaths:`, count(dead.filter(tight).map((d) => d.by + ' at ' + d.at.join(' '))));
+    console.log('  what he was doing when he died:', count(dead.map((d) => d.sight.busy)));
     console.log('  deaths at:', count(l.flatMap((x) => x.deaths.map((d) => d.at.map((v) => Math.round(v / 6) * 6).join(' ')))));
     console.log('  over a minute without a fight:', JSON.stringify(l[0].quiet), ' stuck:', count(l.flatMap((x) => x.stuck.map((s) => s.slice(0, 70)))), ' never seen:', count(l.flatMap((x) => x.ready?.left ?? [])));
   }
