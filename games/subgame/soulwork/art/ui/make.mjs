@@ -14,7 +14,8 @@ const shot = async (p, to, quality) => { const r = await p.cdp('Page.captureScre
 const size = (p, width, height, deviceScaleFactor) => p.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: false });
 
 // ───────── What lies below: the game itself, without its present interface ─────────
-const PLACES = { yard: [-4, 2, -162, 180, 2], lamp2: [10.2, 0, -138.6, 130, 4], dark: [2.8, 24, -3.3, 320, 3, 0.6], fight1: [-5, 24, -95.5, 10, 2, 0.5], talk3: [0.1, 24, -0.2, 140, 0, 0.4, true] };
+// Where the hero stands, the way the eye looks, its pitch, how long the game runs, the way the hero turns.
+const PLACES = { yard: [-4, 2, -162, 180, 2], lamp2: [10.2, 0, -138.6, 130, 4], dark: [2.8, 24, -3.3, 320, 3, 0.6], fight1: [-5, 24, -95.5, 10, 2, 0.5], talk3: [2.4, 24, -0.6, 270, 2, 0.4, 227] };
 if (process.argv.includes('--again') || !Object.keys(PLACES).every((n) => existsSync(join(work, 'bg', n + '.jpg')))) {
   execFileSync('tar', ['xzf', join(tool, 'p10/look-soul/look-pillar.tgz'), '-C', game]);
   const main = join(game, 'soulwork/assets/main'), file = join(main, readdirSync(main).find((f) => /^index.*\.js$/.test(f))); let code = readFileSync(file, 'utf8');
@@ -33,8 +34,8 @@ if (process.argv.includes('--again') || !Object.keys(PLACES).every((n) => exists
       w.deeds.lit.push(w.areas[0].rests[0].id); Object.assign(w.deeds.bag, { sword: 1, lid: 1 }); w.deeds.worn.right = 'sword'; w.deeds.worn.left = 'lid'; w.changed();
     });
     for (const [n, q] of Object.entries(PLACES)) {
-      await p.run(([x, y, z, way, pitch, run = 0.5, talk]) => {
-        const P = globalThis.__p, w = P.world, go = globalThis.__run; w.walk.put(w.hero, x, y, z, way); P.eye.behind(w.hero); go(run); if (talk) { w.wantUse = true; go(1.4); } else { P.eye.pitch = pitch; go(0.05); }
+      await p.run(([x, y, z, way, pitch, run = 0.5, turned]) => {
+        const P = globalThis.__p, w = P.world, go = globalThis.__run; w.walk.put(w.hero, x, y, z, way); P.eye.behind(w.hero); go(run); if (turned !== undefined) { w.hero.yaw = turned; go(0.1); } P.eye.pitch = pitch; go(0.05);
         for (const a of globalThis.__rt.actors.values?.() ?? globalThis.__rt.actors) if ((a.layer ?? 0) >= 29) a.visible = false;
       }, q);
       await wait(500); await shot(p, join(work, 'bg', n + '.jpg'), 92); console.log('game', n);
