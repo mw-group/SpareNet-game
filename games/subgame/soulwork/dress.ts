@@ -154,10 +154,12 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
   const [x, y, z] = LIGHT.dir, k = ROCK * more + LIGHT.sun * Math.max(0, -(nx * x + nz * z) / Math.hypot(x, y, z)), v = Math.round(255 * Math.min(1, k)).toString(16).padStart(2, '0'); return `#${v}${v}${v}`;
 }
 
+/** Areas where one walks over and under the same spot. */
+const STOREYS = new Set(['high', 'chain', 'beam']);
 /** Everything the painted parts make of an area. `dressing` does it a little at a time, so that a play that is running does not stand still. */
 export function dress(a: Area, kit: Kit): Dressed { const g = dressing(a, kit); for (;;) { const q = g.next(); if (q.done) return q.value; } }
 export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
-  const storeys = a.id === 'high' || a.id === 'chain' || a.id === 'beam';
+  const storeys = STOREYS.has(a.id);
   const out: Dressed = { faces: [], parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
@@ -711,13 +713,15 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     const face = (cx: number, cz: number, ox: number, oz: number, size: number, yaw: number, main: boolean, cleft = -1): void => {
       const pic = hewn && w.look === 'cliff' && a.floors.some((f) => f.look === 'roof' && over(f, cx + ox * 0.6, cz + oz * 0.6) && ground(f, cx + ox * 0.6, cz + oz * 0.6) > w.y0 + 1.5 && ground(f, cx + ox * 0.6, cz + oz * 0.6) < w.y1 + 2) ? hewn : rock;
       // The floors that touch this side, and what lies over it.
-      const feet = new Set<number>(), real = new Map<number, number>(); let roof = false;
+      const feet = new Set<number>(), real = new Map<number, number>(), share = new Map<number, number>(); let roof = false, spots = 0;
       for (let u = 0.4; u < size || u === 0.4; u += 1.2) {
-        const k = Math.min(u, size - 0.1) - size / 2, x = cx + (main ? ux : -oz) * k + ox * 0.5, z = cz + (main ? uz : ox) * k + oz * 0.5;
-        for (const f of a.floors) if (f.look !== 'unseen' && f.look !== 'rail' && over(f, x, z)) { const y = ground(f, x, z); if (y > w.y0 - 0.4 && y < w.y1 - 0.4) { const r = Math.round(y * 2) / 2; feet.add(r); real.set(r, Math.max(real.get(r) ?? y, y)); } else if (y >= w.y1 - 0.4 && y < w.y1 + 1.5) roof = true; }
+        spots++; const k = Math.min(u, size - 0.1) - size / 2, x = cx + (main ? ux : -oz) * k + ox * 0.5, z = cz + (main ? uz : ox) * k + oz * 0.5;
+        for (const f of a.floors) if (f.look !== 'unseen' && f.look !== 'rail' && over(f, x, z)) { const y = ground(f, x, z); if (y > w.y0 - 0.4 && y < w.y1 - 0.4) { const r = Math.round(y * 2) / 2; feet.add(r); share.set(r, (share.get(r) ?? 0) + 1); real.set(r, Math.max(real.get(r) ?? y, y)); } else if (y >= w.y1 - 0.4 && y < w.y1 + 1.5) roof = true; }
       }
       // Heights with their light: 0 dark, 1 light.
       const rows: [number, number][] = [[w.y0 - sunk, [...feet].some((y) => Math.abs(y - w.y0) < 0.6) ? 0 : 1], [w.y1 + (gloom ? 0.004 : 0), roof ? 0 : 1]], add = (y: number, l: number): void => { if (y > w.y0 + 0.3 && y < w.y1 - 0.3 && !rows.some((r) => Math.abs(r[0] - y) < 0.3)) rows.push([y, l]); };
+      // Where floor lies over floor, one that touches only a part of the wall would draw a straight dark line across all of it.
+      if (STOREYS.has(a.id)) { const least = Math.min(...feet); for (const y of feet) if (y !== least && share.get(y)! < spots * 0.6) feet.delete(y); }
       const some = [...feet].sort((p, q) => p - q).slice(0, feet.size > 3 ? 1 : 3);  // beside stairs only the lowest foot counts
       for (const y of some) add(y, 0); for (const y of some) { add(y + 1.7, 1); if (y > w.y0 + 2.5) add(y - 1.4, 1); } if (roof) add(w.y1 - 1.4, 1); if (rows[0][1] === 0 && all > 2.2) add(w.y0 + 1.7, 1);
       const cols: [number, number][] = [[-size / 2, 1], [size / 2, 1]], put = (u: number, l: number): void => { if (Math.abs(u) < size / 2 - 0.2 && !cols.some((r) => Math.abs(r[0] - u) < 0.2)) cols.push([u, l]); };
@@ -743,8 +747,10 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
       if (wild) out.faces.push({ x: cx, z: cz, pic, side: 'far', part: { kind: 'glb', name: 'p-face-1111', at: [cx, w.y0, cz], turn: [0, yaw, 0], scale: [size, all, 1], color: hex(want * 0.86 * deep((w.y0 + w.y1) / 2) / k) } });
       const ex = main ? ux : -oz, ez = main ? uz : ox; sides.push({ w, main, ends: [[cx - ex * size / 2, cz - ez * size / 2], [cx + ex * size / 2, cz + ez * size / 2]], n: [ox, oz], yaw, y0: w.y0, y1: w.y1, pic, wild });
       const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !((wild ? i > 0 : stub) && dice(200 + c * 13 + i * 7) < (stub ? 0.45 : 0.3)) ? 1 : 0);
+      // One tone for all of a wall that goes through several storeys: else a line would run across it where the roof is no longer near.
+      const roofs = (y: number): number => (under(cx + ox * 0.8, Math.max(w.y0, STOREYS.has(a.id) ? rows[rows.length - 2][0] : y), cz + oz * 0.8) ? 0.86 : 1);
       for (let i = 0; i + 1 < rows.length; i++) {
-        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = under(cx + ox * 0.8, Math.max(w.y0, y0), cz + oz * 0.8) ? 0.86 : 1, color = hex((stub ? Math.min(want, 0.8) * 0.88 : cleft >= 0 ? Math.min(want, 0.86) * 0.9 : want) * dark * deep((y0 + y1) / 2) * (worn ? 1.35 : 1) / k);
+        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = roofs(y0), color = hex((stub ? Math.min(want, 0.8) * 0.88 : cleft >= 0 ? Math.min(want, 0.86) * 0.9 : want) * dark * deep((y0 + y1) / 2) * (worn ? 1.35 : 1) / k);
         for (let c = 0; c + 1 < cols.length; c++) {
           const u0 = cols[c][0], u1 = cols[c + 1][0], m = (u0 + u1) / 2, x = cx + (main ? ux : 0) * m, z = cz + (main ? uz : 0) * m;
           const [L, R] = yaw === turn || !main ? [c, c + 1] : [c + 1, c], own = wild ? dimmed(color, 0.86 + 0.14 * dice(300 + clefts.filter((q) => q < m).length)) : color;
@@ -754,7 +760,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
       // Half a metre above each floor it stands on the wall is darker still, unevenly. Above, this strip is as light as the wall behind it.
       if (!wild && !worn) for (const y of some) {
         const foot = real.get(y) ?? y, top = foot + FOOT, i = rows.findIndex((r, k) => k + 1 < rows.length && r[0] <= top && rows[k + 1][0] >= top); if (i < 0 || foot < w.y0 - 0.05) continue;
-        const dark = under(cx + ox * 0.8, Math.max(w.y0, rows[i][0]), cz + oz * 0.8) ? 0.86 : 1, own = want * dark * deep((rows[i][0] + rows[i + 1][0]) / 2) / k, share = (top - rows[i][0]) / (rows[i + 1][0] - rows[i][0]);
+        const dark = roofs(rows[i][0]), own = want * dark * deep((rows[i][0] + rows[i + 1][0]) / 2) / k, share = (top - rows[i][0]) / (rows[i + 1][0] - rows[i][0]);
         for (let c = 0; c + 1 < cols.length; c++) {
           const v = [c, c + 1].map((q) => { const [p, r] = [light(q, i), light(q, i + 1)].map((l) => (l ? 1 : SHADOW)); return p + (r - p) * share; }), n = Math.max(1, Math.round((cols[c + 1][0] - cols[c][0]) / 3.4)), all = v[0] + v[1], flat = Math.abs(v[0] - v[1]) < 0.02;
           for (let q = 0; q < n; q++) {
@@ -800,7 +806,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     }
     if (rock !== 'crag' || !bald) {
     if (gloom || !bald) { if (![-0.9, 0, 0.9].every(lies)) out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'glb', name: 'p-face-1111', at: [mx + nx * h, w.y1 + 0.004, mz + nz * h], turn: [-90, turn, 0], scale: [bare + ea + eb, w.t, 1], color: hex(0.9 * deep(w.y1)) } }); }
-    else out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'box', size: [bare + ea + eb + 0.06, 0.22, w.t + 0.08], at: [mx, w.y1 - 0.08, mz], turn: [0, turn, 0], color: '#e4e4e4' } });
+    else out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'box', size: [bare + ea + eb + 0.06, 0.22, w.t + 0.08], at: [mx, w.y1 - 0.08, mz], turn: [0, turn, 0], color: STOREYS.has(a.id) && a.floors.some((f) => f.look !== 'unseen' && over(f, mx, mz) && ground(f, mx, mz) > w.y1 - 0.1 && ground(f, mx, mz) < w.y1 + 1.5) ? '#9c9c9c' : '#e4e4e4' } });
     }
     out.gone.add(w);
   }

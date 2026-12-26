@@ -87,26 +87,6 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
     } }
   }
 
-  // ───── The foot of a bank on open ground ─────
-  // There no slab lies level: the shade is laid on the slope it has just there, along the ground and towards the bank.
-  if (a.id === 'mud') for (const w of a.walls) { yield;
-    if (w.look !== 'earth' || w.door) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), ux = dx / long, uz = dz / long, n = Math.max(1, Math.round(long / 3.6)), part = long / n;
-    const top = (x: number, z: number): { y: number; look: string } | null => { let best: { y: number; look: string } | null = null; for (const { f, x0, x1, z0, z1 } of grounds) if (!f.when && (f.look === 'grass' || f.look === 'mud') && x > x0 && x < x1 && z > z0 && z < z1 && t.over(f, x, z)) { const y = t.ground(f, x, z); if (y > w.y0 && y < w.y1 && (!best || y > best.y)) best = { y, look: f.look }; } return best; };
-    for (const k of [1, -1]) {
-      const nx = -uz * k, nz = ux * k, h = w.t / 2 - 0.05;
-      /** One piece, `part` long round `u`; false where no plane fits the ground well enough. */
-      const lay = (u: number, part: number, wide: number): boolean => {
-        const at = (q: number, v: number): [number, number] => [w.a[0] + ux * (u + q) + nx * (h + v), w.a[1] + uz * (u + q) + nz * (h + v)], c = top(...at(0, 0.1)); if (!c) return false;
-        const spots = [-0.5, -0.25, 0, 0.25, 0.5].flatMap((q) => [0.1, wide / 2, wide].map((v) => { const p = at(q * part, v), y = top(...p)?.y ?? NaN; return { q: q * part, v, y: inWall(p[0], y + 0.4, p[1]) ? NaN : y }; }));
-        // The plane that fits best, lifted until the ground nowhere comes through.
-        const mean = (f: (p: { q: number; v: number; y: number }) => number): number => spots.reduce((m, p) => m + f(p), 0) / spots.length, v0 = mean((p) => p.v), y0 = mean((p) => p.y), gu = mean((p) => p.q * (p.y - y0)) / mean((p) => p.q ** 2), gv = mean((p) => (p.v - v0) * (p.y - y0)) / mean((p) => (p.v - v0) ** 2), up = Math.max(...spots.map((p) => p.y - y0 - gu * p.q - gv * (p.v - v0)));
-        if (!(up < 0.09)) return false; const [x, z] = at(0, 0), gx = gu * (nz * ux - nx * uz);
-        out.push({ x, z, pic: t.groundOf(a.id, c.look), look: c.look, side: 'near', part: { kind: 'glb', name: 'p-shade-' + (dice(x, z) < 0.5 ? 'd' : 'e'), at: [x, y0 - gv * v0 + up + 0.015, z], turn: [-Math.asin(gv / Math.hypot(1, gx, gv)) * DEG, Math.atan2(nx, nz) * DEG, Math.atan(gx) * DEG], scale: [part + 0.004, 1, wide] } }); return true;
-      };
-      for (let i = 0; i < n; i++) if (!lay((i + 0.5) * part, part, 1.5)) for (let q = 0; q < 3; q++) lay((i + (q + 0.5) / 3) * part, part / 3, 0.9);
-    }
-  }
-
   const square = sides.filter((s) => s.pic === 'masonry' && Math.abs(s.n[0] * s.n[1]) < 1e-3);
   // ───── Doorways ─────
   // Nobody wants to see a square hole: a cracked stone carries the wall above, broken ones stick out under its ends and at the foot, and a piece is gone from the edge half way up.

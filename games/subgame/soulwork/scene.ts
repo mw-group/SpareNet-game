@@ -88,8 +88,8 @@ const hue = (table: Record<string, string>, look: string, other: string): string
 type V = [number, number, number];
 const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-/** A slab as one part: its outline laid into its own slope. */
-export function slab(f: Floor): Part {
+/** A slab as one part: its outline laid into its own slope, every corner `over` metres farther out. */
+export function slab(f: Floor, over = 0): Part {
   const n = f.p.length, mid: V = [0, 0, 0]; for (const [x, z, y] of f.p) { mid[0] += x / n; mid[1] += y / n; mid[2] += z / n; }
   // Normal by the sum over all corners, turned up.
   let up: V = [0, 0, 0];
@@ -97,7 +97,7 @@ export function slab(f: Floor): Part {
   const l = Math.hypot(...up) * Math.sign(up[1] || 1); up = [up[0] / l, up[1] / l, up[2] / l];
   // u lies level, v runs against the slope: together with the normal they are a turn.
   const h = Math.hypot(up[0], up[2]), u: V = h < 1e-6 ? [1, 0, 0] : [up[2] / h, 0, -up[0] / h], v = cross(up, u), thick = (f.thick ?? 0.4) * up[1];
-  const points = f.p.map(([x, z, y]): [number, number] => { const d: V = [x - mid[0], y - mid[1], z - mid[2]]; return [d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * v[0] + d[1] * v[1] + d[2] * v[2]]; });
+  const points = f.p.map(([x, z, y]): [number, number] => { const d: V = [x - mid[0], y - mid[1], z - mid[2]]; return [d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * v[0] + d[1] * v[1] + d[2] * v[2]]; }).map(([p, q]): [number, number] => { const k = 1 + over / (Math.hypot(p, q) || 1); return [p * k, q * k]; });
   return { kind: 'plate', points, depth: thick, at: [mid[0] - up[0] * thick / 2, mid[1] - up[1] * thick / 2, mid[2] - up[2] * thick / 2], turn: [Math.atan2(-up[1], v[1]) * DEG, Math.atan2(-u[2], u[0]) * DEG, 0], color: hue(FLOORS, f.look, '#a5a097') };
 }
 /** How much more or less paint a slope gets, so that only the rest of the `share` of its light and shade is left: soft ground is not folded like paper. */
@@ -317,7 +317,9 @@ export class Scene {
     const bare = kit ? roofed(a) : new Set<Floor>();
     for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (!bare.has(f0) && f0.bears === undefined && !f0.door && !f0.layer && f0.look !== 'unseen' && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
-      const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); if (kit?.even?.looks.includes(q.look.split('-')[0])) p.color = dimmed(p.color ?? '#ffffff', evened(q, kit.even.share)); };
+      const one = (q: Floor, over = 0): void => { const p = slab(q, over) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); if (kit?.even?.looks.includes(q.look.split('-')[0])) p.color = dimmed(p.color ?? '#ffffff', evened(q, kit.even.share)); };
+      // Open ground is a net of slabs that lean each their own way: between two of them single points of a dark side would show. So they have no sides there, and a second one a little below, a little larger, shuts the seam.
+      const lay = (q: Floor): void => { if (a.id !== 'mud' || q.p.length !== 3) { one(q); return; } one({ ...q, thick: 1e-5 }); one({ ...q, p: q.p.map(([x, z, y]): [number, number, number] => [x, z, y - 0.05]), thick: 0.05 }, 0.1); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       // Where light falls down a shaft, only the upper edge of a slab takes it.
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); const n = f.p.length, mx = f.p.reduce((q, c) => q + c[0], 0) / n, mz = f.p.reduce((q, c) => q + c[1], 0) / n, wide = 1.006; lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [mx + (x - mx) * wide, mz + (z - mz) * wide, y - EDGE]) }); }
@@ -379,7 +381,7 @@ export class Scene {
       // A very large one is built in pieces, so that no picture waits for the whole of it.
       const n = Math.ceil(few.length / MANY); for (let i = 0; i < n; i++) { const part = name + (i ? '-' + i : ''); s.model(part, few.slice(Math.floor(few.length * i / n), Math.floor(few.length * (i + 1) / n)), pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic), ...(glow?.pics.includes(pic) ? { lamps: [glow] } : {}) } : {}); s.add(part, { parent: shell }); yield; } }
     // Cells with hardly anything in them are one draw for the whole area and not one each: what goes into them costs less than asking for it.
-    const heads = new Map<string, string[]>(); for (const [k, parts] of cells) if (parts.length <= (shaft ? FEW * 4 : FEW) && !k.includes(':small')) { const h = k.replace(/-?\d+,-?\d+$/, ''); heads.set(h, [...(heads.get(h) ?? []), k]); }
+    const heads = new Map<string, string[]>(); for (const [k, parts] of cells) if (parts.length <= (shaft || a.id === 'high' ? FEW * 4 : FEW) && !k.includes(':small')) { const h = k.replace(/-?\d+,-?\d+$/, ''); heads.set(h, [...(heads.get(h) ?? []), k]); }
     for (const [h, ks] of heads) if (ks.length > 1) { const all = ks.flatMap((k) => cells.get(k)!), one = h + 'few', bright = lit.has(ks[0]); for (const k of ks) { cells.delete(k); lit.delete(k); } cells.set(one, all); if (bright) lit.add(one); }
     for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0], far: (typeof FILL)[] = glow?.pics.includes(pic) ? [glow] : []; if (soft && !lit.has(k)) far.push(soft); else if (fills.has(k)) far.push(FILL); s.model(name, parts, { ...(lit.has(k) ? { cut: shaft ? 6 : 4, lamps: [...(fills.has(k) ? lamps.map((l) => ({ ...l, power: (l.power ?? 1) * 0.55 })) : lamps), ...far] } : far.length ? { lamps: far } : {}), ...(k.includes('sheet') ? { image: pic, fit: 'file' as const } : pic ? { image: pic, tile: tileOf(pic) } : {}), ...(k.includes(':carved') ? { relief: CARVED[pic] } : {}) }); const thing = s.add(name); if (k.includes(':small')) { const [cx, cz] = k.replace(/^.*?(?=-?\d+,)/, '').split(',').map((q) => (Number(q) + 0.5) * FOOTCELL); this.swaps.push({ x: cx, z: cz, near: thing, far: s.add(null), plain: false, to: Infinity, from: FOOTNEAR }); } yield; }
     // Light comes up out of the windows in the ground. From so far that the mist has them it is not drawn.
