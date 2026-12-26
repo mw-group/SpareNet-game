@@ -12,7 +12,7 @@ import {
   director, gfx, isValid, utils, view, Vec4,
 } from 'cc';
 import type { Color as HexColor, Vec2 } from '../api/core';
-import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Vec3 as V3, View3D } from '../api/stage3d';
+import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Torch, TorchDef, Vec3 as V3, View3D } from '../api/stage3d';
 import { mixPose, restMatrices, restPose, sample, slotsOf, type GlbClip, type GlbModel, type Pose } from './glb';
 import { parseColor, registerModule, type Runtime } from './runtime';
 
@@ -520,7 +520,7 @@ class StageImpl implements Stage3D {
   private camera: CcCamera;
   private flat: CcCamera;
   private flatClear: number;
-  private models: Record<string, { mesh: Mesh; paint: Paint; picture?: string; texture?: Texture2D; twoSided?: boolean }> = {};
+  private models: Record<string, { mesh: Mesh; paint: Paint; picture?: string; texture?: Texture2D; twoSided?: boolean; facing?: boolean }> = {};
   private paints: Record<string, Material> = {};
   private textures: Record<string, Texture2D> = {};
   private facing: ThingImpl[] = [];
@@ -539,6 +539,10 @@ class StageImpl implements Stage3D {
   private how: 'none' | 'rows' | 'columns' = 'none';
   readonly views: View3D[] = [];
   private gone = false;
+  /** Whether this stage paints with lit.effect, the four places for torches, and whether the materials must hear of a change. */
+  private torching = false;
+  private torches: ({ at: V3; radius: number; color: Rgba; power: number } | null)[] = [null, null, null, null];
+  private torchesChanged = false;
   private now: Looks;
   private fade: { from: Looks; to: Looks; t: number; seconds: number } | null = null;
   readonly view: View3D;
@@ -546,6 +550,8 @@ class StageImpl implements Stage3D {
   constructor(private rt: Runtime, opts: Stage3DOptions) {
     const scene = director.getScene()!;
     this.light = { dir: unit(opts.light?.dir ?? [0.4, -1, 0.6]), sun: opts.light?.sun ?? 0.55, ambient: opts.light?.ambient ?? 0.6 };
+    if (opts.torches && !rt.effects.lit) throw new Error("stage3d: torches need effects: ['lit'] in the game's assets");
+    this.torching = !!opts.torches;
     this.root.layer = this.eye.layer = LAYER;
     scene.addChild(this.root);
     rt.releasing.add(this.onRelease);
@@ -635,7 +641,8 @@ class StageImpl implements Stage3D {
     if (this.models[name]) return;
     const l: ModelLook = typeof look === 'string' ? { paint: look } : look;
     const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models, (l.fit === 'file' && !!l.image) || !!l.ground);
-    if (l.ground || l.relief) maker.normals = [];
+    // Torches ask which way a face looks.
+    if (l.ground || l.relief || this.torching) maker.normals = [];
     for (const p of parts) maker.add(p);
     if (l.ground) { this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.groundPaint(l.ground, !!l.twoSided) }; return; }
     let texture: Texture2D | undefined;
@@ -649,7 +656,7 @@ class StageImpl implements Stage3D {
       this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.reliefPaint(l.image, texture!, l.relief, typeof l.tile === 'number' ? l.tile : (l.tile?.[0] ?? 1), !!l.twoSided) };
       return;
     }
-    this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture, twoSided: l.twoSided || undefined };
+    this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture, twoSided: l.twoSided || undefined, facing: this.torching || undefined };
   }
 
   drop(name: string): void {
@@ -760,21 +767,52 @@ class StageImpl implements Stage3D {
     // The depth is told in repeats of the picture, which is how far the walk moves across it.
     m.setProperty('relief', new Vec4(depth / tile, reach, steps, shade));
     m.setProperty('mainColor', ccColor(this.now.tint));
+    this.torchesChanged = true;
     return picture;
   }
 
+  torch(def: TorchDef): Torch {
+    if (!this.torching) throw new Error('stage3d: torch() needs a stage made with torches: true');
+    const i = this.torches.indexOf(null);
+    if (i < 0) throw new Error('stage3d: there are four torches already; remove one first');
+    const t = (this.torches[i] = { at: { ...def.at }, radius: def.radius, color: rgba(def.color ?? '#ffffff'), power: def.power ?? 1 });
+    this.torchesChanged = true;
+    return {
+      move: (at) => { if (at.x !== t.at.x || at.y !== t.at.y || at.z !== t.at.z) { t.at = { ...at }; this.torchesChanged = true; } },
+      set: (next) => { if (next.radius !== undefined) t.radius = next.radius; if (next.color !== undefined) t.color = rgba(next.color); if (next.power !== undefined) t.power = next.power; this.torchesChanged = true; },
+      remove: () => { if (this.torches[i] === t) { this.torches[i] = null; this.torchesChanged = true; } },
+    };
+  }
+
+  /** Tells every material that takes torches where they are now: only in frames in which one moved or a material is new. */
+  private tellTorches(): void {
+    this.torchesChanged = false;
+    const at: Vec4[] = [], color: Vec4[] = [];
+    for (const t of this.torches) {
+      // The stage's z runs the other way than the engine's. Colours are told as the eye sees them and reckoned linear.
+      at.push(t ? new Vec4(t.at.x, t.at.y, -t.at.z, Math.max(0, t.radius)) : new Vec4(0, 0, 0, 0));
+      color.push(t ? new Vec4(t.color[0] ** 2.2 * t.power, t.color[1] ** 2.2 * t.power, t.color[2] ** 2.2 * t.power, 0) : new Vec4(0, 0, 0, 0));
+    }
+    for (const key of Object.keys(this.paints)) {
+      if (/^(shine|glow)/.test(key) || /^solid\|ground:/.test(key)) continue;
+      const m = this.paints[key];
+      for (let i = 0; i < 4; i++) { m.setProperty('torchAt' + i, at[i]); m.setProperty('torchColor' + i, color[i]); }
+    }
+  }
+
   /** One material per way of painting and picture; every model that shares both shares it. */
-  private material(paint: Paint, picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba): Material {
-    const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '');
+  private material(paint: Paint, picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba, facing?: boolean): Material {
+    // What gives light itself is not lit by torches.
+    const lit = this.torching && paint !== 'shine' && paint !== 'glow';
+    const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '') + (lit && facing ? '|n' : '');
     let m = this.paints[key];
     if (!m) {
       if (factor) this.factors[key] = factor;
       m = this.paints[key] = new Material();
-      m.initialize({
-        effectName: 'builtin-unlit', technique: TECHNIQUE[paint],
-        defines: { USE_VERTEX_COLOR: true, USE_TEXTURE: !!texture, USE_ALPHA_TEST: paint === 'cut' },
-        states: twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined,
-      });
+      const states = twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined;
+      const defines = { USE_VERTEX_COLOR: true, USE_TEXTURE: !!texture, USE_ALPHA_TEST: paint === 'cut' };
+      if (lit) { m.initialize({ effectAsset: this.rt.effects.lit, technique: TECHNIQUE[paint], defines: { ...defines, USE_FACING: !!facing }, states }); this.torchesChanged = true; }
+      else m.initialize({ effectName: 'builtin-unlit', technique: TECHNIQUE[paint], defines, states });
       if (texture) m.setProperty('mainTexture', texture);
       if (paint === 'cut') m.setProperty('alphaThreshold', 0.5);
       if (paint !== 'shine' && paint !== 'glow') m.setProperty('mainColor', ccColor(times(this.now.tint, factor)));
@@ -882,7 +920,7 @@ class StageImpl implements Stage3D {
     if (!m) throw new Error(`stage3d: there is no model "${name}"`);
     if (renderer.mesh === m.mesh) return;
     renderer.mesh = m.mesh;
-    renderer.setSharedMaterial(this.material(m.paint, m.picture, m.texture, m.twoSided), 0);
+    renderer.setSharedMaterial(this.material(m.paint, m.picture, m.texture, m.twoSided, undefined, m.facing), 0);
   }
 
   add(model: string | null, def: ThingDef = {}): Thing {
@@ -978,6 +1016,7 @@ class StageImpl implements Stage3D {
 
   update(dt: number): void {
     this.frame();
+    if (this.torching && this.torchesChanged) this.tellTorches();
     this.emptyTrash();
     // Things that went away with their parent drop out here.
     if (this.facing.some((t) => !t.node.isValid)) this.facing = this.facing.filter((t) => t.node.isValid);

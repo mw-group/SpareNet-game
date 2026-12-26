@@ -173,6 +173,30 @@ export interface Mood {
 export interface Stage3DOptions extends Mood {
   /** Direction the light travels, its strength on the lit side and the strength everywhere (0 to 1). */
   light?: { dir: [number, number, number]; sun?: number; ambient?: number };
+  /**
+   * Let this stage carry torches (see `torch`). It needs `effects: ['lit']` in the game's assets. Without it nothing
+   * changes: a stage that does not ask is painted exactly as before, at the same cost.
+   */
+  torches?: boolean;
+}
+
+/** A small light that falls on the surfaces near it. */
+export interface TorchDef {
+  at: Vec3;
+  /** How far it reaches, in units: full at the torch, nothing from here on, soft in between. */
+  radius: number;
+  /** Its colour, default white. Surfaces are multiplied by one plus colour times power, so ink stays ink. */
+  color?: Color;
+  /** Its strength, default 1: a white torch of power 1 doubles the brightness right at it. */
+  power?: number;
+}
+
+export interface Torch {
+  /** Carry it somewhere else, every frame if need be. */
+  move(at: Vec3): void;
+  /** Change its reach, colour or strength. */
+  set(next: { radius?: number; color?: Color; power?: number }): void;
+  remove(): void;
 }
 
 export interface Stage3D {
@@ -210,6 +234,15 @@ export interface Stage3D {
    * With a split screen `view` says through which viewer (0 or 1); the point lies in that viewer's half.
    */
   toScreen(x: number, y: number, z: number, view?: number): Vec2 | null;
+  /**
+   * A light that lies on walls, floors and figures themselves, worked out for every dot from its distance to the
+   * torch: a lamp on a wall, a faint light the hero carries. Nothing shining stands in the room, so nothing is cut
+   * in half by a wall. At most four at a time; the stage must have been made with `torches: true`.
+   * There are no shadows: a torch also lights what stands behind a thin wall, except faces that look away from it
+   * (built models; figures and cards take the light from every side). 'shine' and 'glow' models and painted
+   * `ground` are not changed by torches; `relief` is.
+   */
+  torch(def: TorchDef): Torch;
 }
 
 /** The viewer. */
