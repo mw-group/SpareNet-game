@@ -14,7 +14,7 @@ const dress = (d, ...items) => items.reduce((x, i) => G.wear(x, G.slotOf(i), i),
 const set = (name) => Object.keys(T.clothes).filter((k) => k.startsWith(name + '-'));
 
 console.log('weapon carried  grade  blow: damage/push/cost, damage a second when the blow is repeated');
-for (const w of Object.keys(B.arms)) for (const weight of [0, 20, 40]) {
+for (const w of Object.keys(B.arms).filter((k) => T.weapons[k])) for (const weight of [0, 20, 40]) {
   const b = G.build(dress(deeds({ weight }), w, ...(T.weapons[w].both ? [] : ['lid'])));
   console.log(w.padEnd(6), String(weight).padStart(5), '  ', b.load.padEnd(6), Object.values(b.moves).map((m) => `${m.id} ${m.damage}/${m.push}/${m.cost ?? 0}${m.next ? ' ' + Math.round(m.damage / m.next) : ''}`).join('  '));
 }

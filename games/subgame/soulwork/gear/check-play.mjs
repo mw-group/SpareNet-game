@@ -180,7 +180,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
 if (process.argv[1].endsWith('check-play.mjs')) {
   const stats = JSON.parse(process.env.STATS ?? '{}'), more = { stats, up: +(process.env.UP ?? 0), cut: process.env.CUT ?? '', done: (process.env.DONE ?? '').split(',').filter(Boolean), flask: process.env.FLASK ? { more: +process.env.FLASK.split(',')[0], better: +process.env.FLASK.split(',')[1] } : undefined, clothes: process.env.WEAR ?? 'rags', shield: process.env.SHIELD ?? 'lid' }, picks = process.env.PICKS !== '0', runs = +(process.argv[2] ?? 40), foes = process.argv[3], arm = process.argv[4], carried = process.argv[5];
   const sets = foes ? [foes.split('+')] : [['tethered'], ['leadback'], ['hookarm'], ['tethered', 'tethered'], ['leadback', 'hookarm'], ['swallower']];
-  const arms = arm ? [arm] : Object.keys(blows.arms), loads = carried !== undefined ? [+carried] : [0, 25, 50];
+  const arms = arm ? [arm] : Object.keys(blows.arms).filter((k) => gear.weapons[k]), loads = carried !== undefined ? [+carried] : [0, 25, 50];
   for (const set of sets) for (const a of arms) for (const weight of loads) for (const style of (process.env.STYLE ?? 'roll,guard').split(',')) {
     let line = `${set.join('+').padEnd(20)} ${a.padEnd(6)} ${String(weight).padStart(2)} ${G.build(deeds(a, { ...more, weight })).load.padEnd(7)} ${style.padEnd(5)}`;
     for (const who of Object.keys(WHO)) {
