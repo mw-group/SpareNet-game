@@ -8,7 +8,10 @@
 //
 // Content a game keeps on the platform (its content/ folder, see tools/content.mjs) is asked for here too, a few
 // entries at a time, and what a level ended with is handed in here: the platform decides what opens next.
-// While an answer is on its way for longer than a moment, a plain waiting screen of the platform covers the game;
+// Nothing of this should be felt while playing. What a player comes to next is fetched ahead, quietly, at the start
+// of a play and after every result, so that entering a level finds its content here already; and a result is
+// counted on this side at once and handed to the platform behind the game's back, whose word then replaces it.
+// While an answer the game does have to wait for takes longer than two seconds, a plain waiting screen of the platform covers the game;
 // when it cannot be had, the same screen says so and offers to try again. The game never sees a failure.
 // A game that fetches ahead in the middle of play may ask quietly instead: then nothing covers it, its clock runs
 // on, and an answer that cannot be had comes back as an error for the game to try again later.
@@ -44,7 +47,11 @@ const READY_WAIT = 6000;
 const SEND_AFTER = 5000;
 const SEND_AGAIN = 30_000;
 /** How long an answer may take before the waiting screen shows. */
-const WAIT_SHOWN_AFTER = 500;
+const WAIT_SHOWN_AFTER = 2000;
+/** How long content that is not here yet waits for results that are still on their way, before it asks anyway. */
+const REPORTS_WAIT = 4000;
+/** Parts of a list that is open from its first entry on which are fetched at the start. */
+const AHEAD_PARTS = 4;
 const ASK_WAIT = 10_000;
 const DEVICE = 'mw.device';
 const LOCAL_PROGRESS = `mw.progress.${GAME_ID}`;
@@ -133,6 +140,9 @@ export class Gate {
   private parts = new Map<string, Promise<unknown>>();
   /** Parts that are on their way for a quiet question only: they may fail, so a plain question does not wait on them. */
   private hushed = new Set<string>();
+  /** Results on their way to the platform, one after the other, and what they say, for the moment the page closes. */
+  private reports: Promise<void> = Promise.resolve();
+  private unsent: Record<string, unknown>[] = [];
   /** Content that came with the build itself (content.json): everything is open, nothing is asked. */
   private own: Record<string, SetInfo & { parts: unknown[] }> | null = null;
   private cover = new Cover();
@@ -140,11 +150,11 @@ export class Gate {
 
   constructor() {
     this.times = readTimes(GUEST_TIMES) ?? {};
-    const asked = this.start().catch((e) => { console.warn('[mw] the platform could not be asked, the game runs with what this device has', e); });
+    const asked = this.start().then(() => this.ahead()).catch((e) => { console.warn('[mw] the platform could not be asked, the game runs with what this device has', e); });
     // A game that keeps content on the platform cannot begin without it; any other begins after a short wait at the latest.
     this.ready = CONTENT_SETS.length ? asked : Promise.race([asked, new Promise<void>((done) => setTimeout(done, READY_WAIT))]);
     if (typeof window !== 'undefined') {
-      const leaving = () => this.sendLast();
+      const leaving = () => { this.sendLast(); this.reportLast(); };
       window.addEventListener('pagehide', leaving);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leaving(); });
     }
@@ -226,6 +236,8 @@ export class Gate {
     let coming = this.parts.get(id);
     // A plain question never fails, so it does not lean on a quiet one that may: it asks for itself.
     if (!coming || (!quiet && this.hushed.has(id))) {
+      // What opens next hangs on results that may still be on their way.
+      if (!quiet && this.unsent.length) await Promise.race([this.reports, new Promise<void>((go) => setTimeout(go, REPORTS_WAIT))]);
       const mine = this.own ? Promise.resolve(this.own[set].parts[part]) : this.ask('/content', { set, part }, quiet).then((b) => b.items);
       coming = mine;
       this.parts.set(id, mine);
@@ -249,13 +261,68 @@ export class Gate {
       put(LOCAL_PROGRESS, JSON.stringify(this.progress));
       return { ok: true, reached: this.reached(set), best: this.best(set, i) };
     }
-    const b = await this.ask('/result', { set, i, won: !!outcome.won, score, rank: outcome.rank, board: outcome.board });
-    if (b.ok === true) {
-      (this.progress.b[set] ??= {})[String(i)] = Number(b.best) || 0;
-      if (outcome.won) this.note(set, info, i);
-      this.progress.r[set] = Number(b.reached) || 0;
+    // The game goes on at once with what this result should count for. The platform is told behind its back, and
+    // what the platform makes of it is what stays: a result it does not believe is taken back.
+    const wonBefore = !!this.progress.w?.[set]?.includes(i);
+    (this.progress.b[set] ??= {})[String(i)] = Math.max(this.best(set, i), score);
+    if (outcome.won) this.note(set, info, i);
+    const body = { set, i, won: !!outcome.won, score, rank: outcome.rank, board: outcome.board };
+    this.unsent.push(body);
+    this.reports = this.reports.then(() => this.report(body, wonBefore)).catch(() => {});
+    return { ok: true, reached: this.reached(set), best: this.best(set, i) };
+  }
+
+  /** Hands one result to the platform, again and again while there is no answer, and takes over its word. */
+  private async report(body: { set: string; i: number } & Record<string, unknown>, wonBefore: boolean): Promise<void> {
+    const { set, i } = body;
+    try {
+      for (let tries = 0; tries < 20; tries++) {
+        let b: Record<string, unknown>;
+        try { b = await this.ask('/result', body, true); }
+        catch (e) {
+          // Refused outright: asking again changes nothing. No answer: later, with longer and longer rests.
+          if (String(e).indexOf('refused') >= 0) return;
+          await new Promise<void>((go) => setTimeout(go, Math.min(15_000, 1500 * (tries + 1))));
+          continue;
+        }
+        (this.progress.b[set] ??= {})[String(i)] = Number(b.best) || 0;
+        this.progress.r[set] = Number(b.reached) || 0;
+        if (b.ok !== true && !wonBefore) { const list = this.progress.w?.[set], at = list ? list.indexOf(i) : -1; if (list && at >= 0) list.splice(at, 1); }
+        return;
+      }
+    } finally {
+      const at = this.unsent.indexOf(body);
+      if (at >= 0) this.unsent.splice(at, 1);
+      // The moment between two levels: what the player comes to next is fetched now, never in the middle of a level,
+      // because the platform times a level from the last thing it handed out.
+      this.ahead();
     }
-    return { ok: b.ok === true, reached: this.reached(set), best: this.best(set, i) };
+  }
+
+  /** Fetches quietly what a player is likely to enter next, so that entering it does not wait. */
+  private ahead(): void {
+    if (this.own || !this.url || !this.token) return;
+    const quietly = (set: string, i: number): void => {
+      const info = this.sets[set];
+      if (this.parts.has(set + '/' + (info.kind === 'one' ? 0 : Math.floor(i / info.batch)))) return;
+      this.get(set, i, true).catch(() => { /* not to be had now: it is asked for when it is needed */ });
+    };
+    for (const set of Object.keys(this.sets)) {
+      const info = this.sets[set];
+      if (!info.count) continue;
+      if (info.kind === 'one') quietly(set, 0);
+      else if (info.line) {
+        // In a line: the entry that comes next, and the last one that is open if that lies in another part.
+        quietly(set, Math.min(this.done(set), info.count - 1));
+        quietly(set, this.reached(set));
+      } else for (let part = 0; part < AHEAD_PARTS && part * info.batch < info.count; part++) quietly(set, part * info.batch);
+    }
+  }
+
+  /** The page is being hidden or closed while results are still on their way: they go out in a way that survives it. */
+  private reportLast(): void {
+    if (!this.token || !this.unsent.length) return;
+    try { for (const body of this.unsent) navigator.sendBeacon(this.url + '/result', new Blob([JSON.stringify({ ...body, token: this.token })], { type: 'text/plain' })); } catch { /* lost with the page */ }
   }
 
   /** A build that brings its content along: read it once, and what was reached from this device. */
