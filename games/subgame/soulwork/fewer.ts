@@ -1,0 +1,37 @@
+// Walls seen from afar, in fewer pieces. A cliff is laid from pieces four metres high; from a distance, a whole run of them that stand
+// on each other is one piece drawn taller. Only for forms that are shown from far off, where the mist hides the longer strokes.
+
+import type { Part } from '../../../engine/api/stage3d';
+
+type Glb = Extract<Part, { kind: 'glb' }>;
+/** How high the pieces are that may be drawn taller, by name. */
+const HIGH: Record<string, number> = { 'p-cliff-far': 4, 'p-corner-far': 4, 'p-wall-mid-a-far': 4, 'p-wall-mid-b-far': 4, 'p-shaft-far': 4 };
+/** Pieces that have no simple form of their own take the shape of another one. */
+const AS: Record<string, string> = { 'p-cliff-b-far': 'p-cliff-far' };
+/** How tall one piece may become: above the ground, and in the depth below it, where nobody ever comes near. */
+const TALL = 17, DEEP = 64, GROUND = -10;
+
+const sizes = (p: Glb): [number, number, number] => (typeof p.scale === 'number' ? [p.scale, p.scale, p.scale] : p.scale ?? [1, 1, 1]);
+
+/** The same parts with runs of wall joined upward. */
+export function fewer(parts: readonly Part[]): Part[] {
+  const out: Part[] = [], runs = new Map<string, Glb[]>();
+  // A corner is square: which way it is turned makes no difference.
+  for (const p0 of parts) {
+    if (p0.kind !== 'glb') { out.push(p0); continue; }
+    const p: Glb = AS[p0.name] ? { ...p0, name: AS[p0.name] } : p0;
+    if (!HIGH[p.name] || !p.at) { out.push(p); continue; }
+    const k = [p.name, p.at[0].toFixed(2), p.at[2].toFixed(2), (p.turn ?? [0, 0, 0]).map((t) => (p.name === 'p-corner-far' ? t % 90 : t).toFixed(1)), p.color ?? ''].join();
+    const c = runs.get(k); if (c) c.push(p); else runs.set(k, [p]);
+  }
+  for (const run of runs.values()) {
+    const high = HIGH[run[0].name], top = (p: Glb): number => p.at![1] + high * sizes(p)[1]; run.sort((p, q) => p.at![1] - q.at![1]); let last: Glb | null = null;
+    for (const p of run) {
+      // Pieces overlap a little, or leave a hand's breadth, and one may be a hair wider than the next.
+      if (last && Math.abs(p.at![1] - top(last)) < 0.4 && Math.abs(sizes(p)[0] - sizes(last)[0]) < 0.03 && Math.abs(sizes(p)[2] - sizes(last)[2]) < 0.03 && top(p) - last.at![1] < (top(p) < GROUND ? DEEP : TALL)) { const s = sizes(last); last.scale = [s[0], (top(p) - last.at![1]) / high, s[2]]; continue; }
+      if (last) out.push(last); last = { ...p };
+    }
+    if (last) out.push(last);
+  }
+  return out;
+}
