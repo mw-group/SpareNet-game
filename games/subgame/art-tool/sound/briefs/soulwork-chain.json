@@ -281,6 +281,55 @@
    "often": "now and then",
    "what": "It slips off, both are back on the floor.",
    "zh": "链子滑脱，两个人回到地上"
+  },
+  {
+   "name": "linked-reaches",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "Both hands open and sink, and it is loudest at the end.",
+   "zh": "一个拉一个的伸手"
+  },
+  {
+   "name": "linked-opens",
+   "seconds": 0.85,
+   "often": "often",
+   "what": "Arms go apart.",
+   "zh": "张开两手"
+  },
+  {
+   "name": "linked-claps",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Two hands meet.",
+   "zh": "两手合上"
+  },
+  {
+   "name": "linked-hand",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "One of them by itself wants a hand to hold.",
+   "zh": "单独一个伸手"
+  },
+  {
+   "name": "linked-lets",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "One of them lies still.",
+   "zh": "单独一个松开"
+  },
+  {
+   "name": "scrape-raises",
+   "seconds": 0.95,
+   "often": "often",
+   "what": "Both blades go up.",
+   "zh": "两把刮刀举起"
+  },
+  {
+   "name": "scrape-planes",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "Both blades are pushed on along the ground.",
+   "zh": "两把刮刀推过地面"
   }
  ]
 }

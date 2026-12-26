@@ -149,6 +149,24 @@ def foes():
     begin('sack-bursts', 2.2); knock(.002, 'pad', 110, .9, 0, 1.2, .3); cloth(.0, .4, 1, 0, 380, 3000, (0, 1, .7, .4, .2, 0)); t = clock(2); put(.06, noise(t, 700, 5200, .4)*curve(t, 0, .2, .1, 1, .8, .5, 1.9, 0), .6); finish(-21.5, .14, .9, tail=.5)
     begin('scrape-falls', 2.8); iron(.3, .9, -.2, 92, .5, 2.2); iron(.66, .5, .3, 118, .8, 1.6); grate(.7, .7, .3, .3, 820, 60, .7); cloth(0, .9, .6); finish(-22, .24, 1.5, tail=.9)
 
+    more()
+
+def more():
+    # Asked for by the moves in content/foes.ts. What warns has the length of its move and is loudest in its last moment.
+    begin('linked-reaches', 1.1); cloth(0, 1.08, .8, (0, -.4, 1, .3), 280, 1900, (0, .25, .4, .55, .8, 1), .4)
+    for i in range(4): strain(.05+i*.24, .3, 232+16*i, .3+.1*i, -.45+.3*i, 1.35, 'twine', 60+14*i)
+    b.warn([0, -3, .12, -1, .22, -6, .42, 0, .52, -5, .74, 2, .82, -3, 1.09, 8.5])
+    begin('linked-opens', .85); cloth(0, .84, 1, 0, 320, 2600, (0, .2, .35, .55, .8, 1), .35); strain(.03, .4, 210, .4, -.4, .8, 'twine', 60); strain(.3, .54, 262, .5, .4, 1.5, 'twine', 80)
+    b.warn([0, -2, .1, 1, .2, -5, .4, 1, .5, -5, .66, 1, .84, 8.5])
+    begin('linked-claps', .6); knock(.001, 'pad', 205, 1, 0, 1.1, .75); knock(.005, 'pad', 262, .7, .1, 1, .8); cloth(0, .3, .5, 0, 420, 3200, (0, 1, .4, .2, .1, 0)); finish(-20, .16, .8, tail=.14)
+    begin('linked-hand', .8); cloth(0, .79, .9, 0, 360, 2500, (0, .3, .3, .6, .7, 1), .4); strain(.1, .68, 300, .4, 0, 1.4, 'twine', 74); strain(.02, .3, 380, .2, .1, .9, 'grit', 60)
+    b.warn([0, -4, .14, 0, .24, -6, .42, 0, .5, -4, .62, 1, .79, 8.5])
+    begin('linked-lets', 1.6); cloth(0, .7, .6, 0, 280, 1700); strain(.02, .3, 262, .3, 0, .6, 'twine', 60); knock(.44, 'pad', 170, .6, 0, .8, .25); iron(.5, .3, .1, 118, .3, 1.1); finish(-24, .22, 1.3, tail=.6)
+    begin('scrape-raises', .95); grate(.0, .4, .5, -.3, 900, 60, 1.2); grate(.12, .8, .7, .2, 760, 96, 1.35); cloth(0, .94, .7, 0, 500, 3400, (0, .2, .3, .6, .8, 1), .4)
+    b.warn([0, 0, .1, 2, .24, -6, .4, 1, .52, -4, .7, 1, .94, 8.5])
+    begin('scrape-planes', 1.3); iron(.001, .7, 0, 104, .8, 1.1); grate(.01, .8, 1, 0, 700, 150, .72); cloth(.02, .8, .5, 0, 900, 5200, (0, 1, .7, .5, .2, 0)); finish(-18.5, .16, 1, tail=.25)
+
+def together():
     # The two of them: the small chain is cut. Dull; and then the rings run away below him, and further, and do not stop at once.
     begin('two-parted', 9)
     knock(.004, 'lead', 96, 1.2, 0, 1.6, .3); mass(.004, .9, 70, .9, 0, .8); knock(.02, 'pad', 120, .8, 0, 1.2, .2)
@@ -180,5 +198,5 @@ def music():
     (b.DEST/'music.json').write_text(json.dumps({'gap': dict(bpm=54, beats_per_bar=4, bars=12, seconds=round(48*beat, 3), loop=True)}, indent=2)+'\n')
 
 if __name__ == '__main__':
-    for part in (airs, signs, foes, music):
+    for part in (airs, signs, foes, together, music):
         if not ONLY or part.__name__ in ONLY: part()

@@ -106,6 +106,10 @@ export const OWN: Record<string, Record<string, [name: string, before: number, v
     ties: [6, 5, 4, 3, 2, 1].map((k): [string, number] => ['gather-ties', k]),
   },
   sunk: { reach: [['sunk-rises', 0.6]], pull: [['sunk-pulls', 0.4]], hauled: [['sunk-hauled', 9]] },
+  listener: { knock: [['listen-lifts', 1.4], ['listen-strikes', 0.8], ['rust-runs', 0.8], ['rust-leaps', 0.02]] },
+  linked: { reach: [['linked-reaches', 1.1]], clap: [['linked-opens', 0.85], ['linked-claps', 0.02]], torn: [['linked-parts', 9]], pulled: [['linked-parts', 9, 1, 0.9]] },
+  'linked-one': { clutch: [['linked-hand', 0.8]] },
+  scraper: { scrape: [['scrape-cuts', 0.55, 0.9, 1.04]], scrape2: [['scrape-cuts', 0.52, 1, 1.12]], plane: [['scrape-raises', 0.95], ['scrape-planes', 0.02]], puff: [['powder-flies', 0.15]], burst: [['sack-bursts', 9]] },
   trimmer: { clip: [['trim-opens', 0.62], ['trim-cuts', 0.02]], clip2: [['trim-opens', 0.62, 1, 1.4], ['trim-cuts', 0.02]], snip: [['trim-opens', 0.62], ['trim-cuts', 0.02]], tidy: [['trim-sweeps', 9]] },
 };
 /** What one hears of this kind's move; `move.phase` where it is another in that phase. */
@@ -138,7 +142,7 @@ const MUTE = new Set(['kill', 'backstab']);
 const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies',
   shutin: 'shut-dies', catcher: 'catch-dies', rummager: 'rummage-dies', household: 'house-ends', leaner: 'lean-dies', recarver: 'carve-dies', caller: 'call-dies', straightener: 'ruler-dies',
   striker: 'strike-dies', ladler: 'ladle-dies', miscast: 'mis-dies', trimmer: 'trim-dies', paving: 'pave-dies', turntaker: 'turn-dies', sunk: 'sunk-dies', weigher: 'weigh-dies', underfloor: 'under-dies', hungout: 'hung-dies', allbearer: 'bear-falls',
-  inverted: 'invert-lies', sweeper: 'sweep-falls', knotter: 'knot-falls', gatherer: 'gather-rests', listener: 'listen-falls', linked: 'linked-parts', scraper: 'scrape-falls' };
+  inverted: 'invert-lies', sweeper: 'sweep-falls', knotter: 'knot-falls', gatherer: 'gather-rests', listener: 'listen-falls', linked: 'linked-parts', 'linked-one': 'linked-lets', scraper: 'scrape-falls' };
 /** What only this kind of foe is heard with: its area fetches it and lets it go again. All other sounds are always there. */
 export const VOICES: Record<string, string[]> = {
   tethered: ['tied-near', 'tied-windup', 'tied-stone', 'tied-drag', 'tied-dies'],
@@ -168,8 +172,9 @@ export const VOICES: Record<string, string[]> = {
   knotter: ['knot-near', 'knot-walks', 'knot-winds', 'knot-throws', 'knot-reaches', 'knot-falls'],
   gatherer: ['gather-near', 'gather-throws', 'gather-hauls', 'gather-lets', 'gather-reaches', 'gather-all', 'gather-gives', 'gather-ties', 'gather-rests', 'ropes-slacken', 'gather-winds', 'gather-bends', 'gather-reels', 'gather-draws', 'gather-loosens', 'gather-presses', 'gather-spools', 'gather-lashes', 'gather-unwinds'],
   listener: ['listen-near', 'listen-lifts', 'listen-strikes', 'rust-runs', 'rust-leaps', 'listen-falls'],
-  linked: ['linked-sways', 'linked-holds', 'linked-parts'],
-  scraper: ['scrape-near', 'scrape-walks', 'scrape-cuts', 'powder-flies', 'sack-bursts', 'scrape-falls'],
+  linked: ['linked-sways', 'linked-holds', 'linked-parts', 'linked-reaches', 'linked-opens', 'linked-claps', 'linked-hand', 'linked-lets'],
+  'linked-one': ['linked-hand', 'linked-lets'],
+  scraper: ['scrape-near', 'scrape-walks', 'scrape-cuts', 'scrape-raises', 'scrape-planes', 'powder-flies', 'sack-bursts', 'scrape-falls'],
   sunk: ['sunk-moves', 'sunk-rises', 'sunk-grabs', 'sunk-pulls', 'sunk-hauled', 'sunk-dies'],
   trimmer: ['trim-opens', 'trim-cuts', 'trim-shield', 'trim-circles', 'trim-lead', 'trim-sweeps', 'trim-near', 'trim-dies'],
 };

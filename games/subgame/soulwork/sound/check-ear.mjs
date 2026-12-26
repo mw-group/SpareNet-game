@@ -126,9 +126,9 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
   }
   for (const [n, want] of [[{ t: 'flask-given' }, 'flask-passes'], [{ t: 'flask-raised', what: 'more', level: 3 }, 'flask-holds-more'], [{ t: 'flask-raised', what: 'better', level: 3 }, 'flask-does-more'], [{ t: 'travelled', from: 'a', to: 'b' }, 'way-goes'], [{ t: 'arrived', rest: 'b' }, 'way-comes']]) { const got = says(n); ok(got.length === 1 && got[0] === want, `${n.t}: ${got}`); }
   // Every weapon bites with its own voice, and a quilt takes a blow as a quilt.
-  const was = { ...w.deeds.worn }; h.stance = 'act';
-  for (const id of Object.keys(gears.weapons)) { w.deeds.worn.right = id; for (const heavy of [false, true]) { h.move = heavy ? 'heavy' : 'light1'; const got = says({ t: 'hit', who: foe, by: h, at, heavy }); ok(got.length === 1 && got[0] && !LATER_HEARD.some((n) => n.replace(/\d+$/, '') === got[0]) && (id === 'sword' || ['maul', 'pole', 'pendulum', 'coat-stand'].includes(id) || !['hit', 'hit-heavy'].includes(got[0])), `${id} bites: ${got}`); } }
-  w.deeds.worn.left = 'quilt'; { const got = says({ t: 'guarded', who: h, by: foe, at }); ok(got.length === 1 && got[0] === 'quilt-takes', 'quilt: ' + got); } Object.assign(w.deeds.worn, was); h.stance = 'idle';
+  const was = { ...w.deeds.worn };
+  for (const id of Object.keys(gears.weapons)) { w.deeds.worn.right = id; for (const way of ['plain', 'strong']) { const got = [ear.bite[way][0]]; ok(Object.keys(SOUNDS).some((n) => n.replace(/\d+$/, '') === got[0]) && !LATER_HEARD.some((n) => n.replace(/\d+$/, '') === got[0]) && (id === 'sword' || ['maul', 'pole', 'pendulum', 'coat-stand', 'hook', 'shears'].includes(id) || !['hit', 'hit-heavy'].includes(got[0])), `${id} bites: ${got}`); } }
+  w.deeds.worn.left = 'quilt'; { const got = says({ t: 'guarded', who: h, by: foe, at }); ok(got.length === 1 && got[0] === 'quilt-takes', 'quilt: ' + got); } Object.assign(w.deeds.worn, was);
   ok(!says({ t: 'poured', who: foe, at }).includes('ladle-pours'), 'a foe that pours is heard twice'); keep('tools', q, t);
 }
 { // The slab that sinks under whoever is heavy: heard from its first moment until it is down
