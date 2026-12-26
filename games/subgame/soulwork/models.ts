@@ -176,21 +176,15 @@ const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [],
   // The lead that has been poured here is cold, and as grey as the street.
   tints: { lead: '#b2b2b1', steps: '#dedcd8', low: '#abaaa7', rail: '#abaaa7', beam: '#b9b7b3' },
   glow: { pics: ['masonry', 'oldstone'], at: [290, -9000, 0], radius: 900000, power: 0.55, color: '#ffffff' } };
-/** The long sheets in the yard of the washing (map/areas/street.mjs): clean linen in soft folds from the line down to the floor, each a little shorter or longer, the hem still wet. */
-const LINEN: NonNullable<Kit['blocks']> = [[-25, 78], [-28.6, 77], [-32.2, 76.6]].flatMap(([z, y], r) => [-44.6, -41.6, -38.6].flatMap((x, c) => Array.from({ length: 6 }, (_, i) => {
-  const up = ((r * 5 + c * 3) % 4) * 0.12 + (i % 2) * 0.04, at = x + (i + 0.5) * 2.2 / 6, turn: [number, number, number] = [0, (i % 2 ? 1 : -1) * (15 + ((i + r + c) % 3) * 4), 0];
-  return [{ look: 'inside', color: ['#b4b0a7', '#aca89f', '#bab6ad'][(r + c) % 3], size: [0.39, 8.45 - up, 0.02] as [number, number, number], at: [at, y + 8.8 - (8.45 - up) / 2, z] as [number, number, number], turn }, { look: 'inside', color: '#8d8981', size: [0.39, 0.35, 0.02] as [number, number, number], at: [at, y + 0.175 + up, z] as [number, number, number], turn }];
-}).flat()));
 /** Morning Scale Street: smooth houses that hang on ropes; doors, windows and beams are hung on them by houses.ts. What is farther off than from one side of the pillar to the other is behind it. */
-const STREET: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 118, houses: HOUSES, stand: { sheet: { name: 'p-cloth', to: 3, flat: true } }, set: [['p-bell', 39, 58.4, -12.5, 0], ['p-horn', 38.6, 57.6, -3.5, 0]],
+const STREET: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 118, houses: HOUSES, stand: { sheet: { name: 'p-cloth', to: 9, flat: true } }, set: [['p-bell', 39, 58.4, -12.5, 0], ['p-horn', 38.6, 57.6, -3.5, 0]],
   // The bell that wakes the street, and the brass horn beside it, as large as a door: its mouth looks down the street.
   blocks: [{ look: 'inside', color: '#2b2520', round: [0.16, 0.05, 0.5], at: [39, 58.3, -12.5] }, { look: 'inside', color: '#2b2520', round: [1.24, 1.24, 0.02], at: [38.61, 57.6, -3.5], turn: [0, 0, 90] },
     ...[-4.1, -2.9].map((z) => ({ look: 'beam', size: [0.16, 1.5, 0.16] as [number, number, number], at: [37.3, 56.75, z] as [number, number, number] })), { look: 'beam', size: [0.2, 0.16, 1.5], at: [37.3, 57.06, -3.5] },
     // The great scale before the slide: from each corner of its pan a rope slants up to that end of the bar.
     ...[40.2, 45.8].flatMap((x) => [32.3, 37.7].map((z) => ({ look: 'inside', color: '#565149', size: [0.13, 6.02, 0.13] as [number, number, number], at: [x, 46.87, (z + 35) / 2] as [number, number, number], turn: [z < 35 ? 26.8 : -26.8, 0, 0] as [number, number, number] }))),
     // The pan itself: a dull sheet of iron with a low rim.
-    { look: 'inside', color: '#6b6863', size: [5.9, 0.03, 5.9], at: [43, 44.13, 35] }, ...[-3, 3].flatMap((d) => [{ look: 'inside', color: '#4b4844', size: [6.12, 0.2, 0.12] as [number, number, number], at: [43, 44.1, 35 + d] as [number, number, number] }, { look: 'inside', color: '#4b4844', size: [0.12, 0.2, 5.88] as [number, number, number], at: [43 + d, 44.1, 35] as [number, number, number] }]),
-    ...LINEN] };
+    { look: 'inside', color: '#6b6863', size: [5.9, 0.03, 5.9], at: [43, 44.13, 35] }, ...[-3, 3].flatMap((d) => [{ look: 'inside', color: '#4b4844', size: [6.12, 0.2, 0.12] as [number, number, number], at: [43, 44.1, 35 + d] as [number, number, number] }, { look: 'inside', color: '#4b4844', size: [0.12, 0.2, 5.88] as [number, number, number], at: [43 + d, 44.1, 35] as [number, number, number] }])] };
 /** Coping stones along the top of a wall at height `y`, no two alike and here and there one gone, so that it does not end in a ruled line. `low`, `more`: how high the lowest is, and how much higher the highest; `hang`: how far some reach down over the face. Without `gaps` they stand close and flush: a joint one can look into shines like a crack. */
 const course = (look: string, x0: number, z0: number, x1: number, z1: number, y: number, wide: number, low = 0.22, more = 0.3, gaps = true, hang = 0): NonNullable<Kit['blocks']> => {
   const l: NonNullable<Kit['blocks']> = [], long = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / long, uz = (z1 - z0) / long, turn = Math.atan2(-uz, ux) * 180 / Math.PI;
