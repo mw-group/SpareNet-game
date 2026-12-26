@@ -9,7 +9,6 @@
 //   y 62 > 84   3 degrees  the stairs of the callers: south, east, north
 //   y 84        4 degrees  the keepers' room, west, with a window over the plain
 //   y 84 > 96   south side, to the top; the plumb falls from there to the lamp
-import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
 import { Land } from '../ground.ts';
 
@@ -45,8 +44,9 @@ for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -2
 // The needle, and the place where it ought to end.
 // It ends in a point: only from two metres up is it as thick as it looks.
 block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle'); block(-0.75, -0.75, 0.75, 0.75, 26.5, 87.3, 'unseen');
-// What they put under it, on the side to which everything leans. It has broken, and the needle does not touch it any more.
-if (process.env.ALL || existsSync(new URL('../../assets/parts/bracing.glb', import.meta.url))) { prop('p-bracing', 0, 24, 0, 135); const k = Math.SQRT1_2; wall(0.75 * k, 0.75 * k, 9 * k, 9 * k, 24, 14, { t: 6.4, look: 'unseen' }); }
+// What they put under it, on the side to which everything leans.
+// Wide at the foot, a single beam at the top.
+prop('p-bracing', 0, 24, 0, 135); for (const [y, high, far, t] of [[24, 4, 9, 6.4], [28, 5, 6.2, 4.6], [33, 5, 3.8, 2.6]]) { const k = Math.SQRT1_2; wall(0.8 * k, 0.8 * k, far * k, far * k, y, high, { t, look: 'unseen' }); }
 sign('look-hollow', -1.7, 24, 0, 270); sign('board-needle', 4.6, 24, -6.6, 180);
 t.rest('foot', -4.2, 24, 2.6, 120);
 pad(-1.55, -0.06, -0.1, 0.06, 24.03, 'cord', { thick: 0.05 }); // her cord, from the hollow to the tip: one step
