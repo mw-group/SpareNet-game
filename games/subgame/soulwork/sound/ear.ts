@@ -56,7 +56,7 @@ export const OWN: Record<string, Record<string, [name: string, before: number, v
   straightener: {
     rule: [['ruler-line', 1.5], ['ruler-hangs', 0.6], ['ruler-falls', 0.02]], rule2: [['ruler-line', 1.6], ['ruler-hangs', 0.6], ['ruler-falls', 0.02], ['ruler-falls', -0.43]],
     rule3: [['ruler-line', 1.7], ['ruler-hangs', 0.6], ['ruler-falls', 0.02], ['ruler-falls', -0.43], ['ruler-falls', -0.88]],
-    level: [['ruler-levels', 1.0], ['ruler-sweeps', 0]], level2: [['ruler-levels', 1.0], ['ruler-sweeps', 0]], plumb: [['ruler-points', 0.75], ['ruler-sweeps', 0.05, 0.6, 1.4]],
+    level: [['ruler-levels', 1.0, 1, 1.06], ['ruler-sweeps', 0]], level2: [['ruler-levels', 1.0, 1, 1.06], ['ruler-sweeps', 0]], plumb: [['ruler-points', 0.75], ['ruler-sweeps', 0.05, 0.6, 1.4]],
     brace: [['ruler-braces', 0.9], ['ruler-presses', 0.02]], brace2: [['ruler-braces', 0.9], ['ruler-presses', 0.02]], stand: [['ruler-straight', 9]],
     look1: [['ruler-counts', 4], ['ruler-counts', 2.8], ['ruler-counts', 1.6]], look2: [['ruler-counts', 2.5], ['ruler-counts', 1.3]], look3: [['ruler-counts', 1.2]],
   },
@@ -226,7 +226,6 @@ export class Ear {
       case 'too-heavy': this.play('too-heavy'); break;
       case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) this.liftAt = n.id; break;
       case 'found': this.after(this.now.has('house-ends') ? 9.2 : this.now.has('gate-dies') || this.now.has('ruler-dies') ? 4.6 : 0, 'found', 0.8); break;
-      case 'read': this.play('paper', null, 0.8); break;
       case 'crashed': this.play(this.what(n.at), n.at, 1, 1, 60); break;
       case 'carried-off': this.play('weight-back', n.who, 0.7, 0.8); break;
       case 'set-down': this.play('weight-left', n.who); break;
