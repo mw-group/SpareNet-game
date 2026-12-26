@@ -433,8 +433,16 @@ function lays(a: Area, out: Dressed): void {
 }
 /** Broken stones where the walls end in a straight line. */
 const chipped = (a: Area, out: Dressed): void => { if (a.id === 'gate') for (const q of CHIPS) out.faces.push({ x: q.at[0], z: q.at[2], pic: 'masonry', part: { ...q, color: '#e0e0e0' } }); };
+/** Lead that has gone cold is darker along its shore: a strip on each side of a level pool, dark outside. */
+function cooled(f: Area['floors'][number], out: Dressed): void {
+  const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), y = f.p[0][2]; if (f.p.length !== 4 || f.p.some((q) => q[2] !== y)) return;
+  // The walls round the big pool stand half a metre in it.
+  const big = Math.max(...xs) - Math.min(...xs) > 20 ? 0.5 : 0, x0 = Math.min(...xs) + big, x1 = Math.max(...xs) - big, z0 = Math.min(...zs) + big, z1 = Math.max(...zs) - big, wide = Math.min(1.8, (x1 - x0) / 3, (z1 - z0) / 3), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+  for (const [x, z, yaw, long] of [[mx, z1, 0, x1 - x0], [mx, z0, 180, x1 - x0], [x1, mz, 90, z1 - z0], [x0, mz, 270, z1 - z0]]) out.faces.push({ x, z, pic: 'whitelead', part: { kind: 'glb', name: 'p-face-0011', at: [x, y + (yaw % 180 ? 0.02 : 0.03), z], turn: [-90, yaw, 0], scale: [long, wide, 1], color: '#efefef' } });
+}
 /** A wall as flat faces: dark at its foot, in its corners and under what covers it, lighter in between. */
 function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): void {
+  if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(f, out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
   const lamps = [...a.rests.map((r) => r.at), ...a.lamps.map((l) => l.at)];
