@@ -43,7 +43,7 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
 
 /** One who plays: is asked every step what he does now. `up`: the foes he has to do with. */
 export function fighter(who, style, r) {
-  const p = WHO[who], plans = new Map(); let side = 1, round = 0; const beat = { t: 9, err: 0 };
+  const p = WHO[who], plans = new Map(); let side = 1, round = 0, seen = null, waited = 0, blood = 0; const beat = { t: 9, err: 0 };
   return ({ field, h, up, build, lumps }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
@@ -52,6 +52,8 @@ export function fighter(who, style, r) {
     const soft = (b) => { const m = mv(b); return !shut(b) && (b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > 0.55 && b.t > m.miss)); };
     up.sort((a, b) => dist(a) - (soft(a) ? 2.5 : 0) - dist(b) + (soft(b) ? 2.5 : 0));
     const t = up[0], w = { ...still(), target: t };
+    // Whoever does nothing to him for a while, he begins with.
+    if (t !== seen || t.hp < blood || Math.abs(angle(bearing(t, h) - t.face)) < 40 && t.stance === 'act') waited = 0; else waited += DT; seen = t; blood = t.hp;
     const go = (a, k = 1) => { w.x = Math.sin(a) * k; w.z = Math.cos(a) * k; };
     const to = bearing(h, t) / DEG, gap = dist(t), able = h.stance === 'idle';
     const first = build.moves.light1, reach = first.reach - h.r - 0.25, near = Math.max(0.1, (first.tip ?? first.inner ?? 0) - h.r);
@@ -97,7 +99,7 @@ export function fighter(who, style, r) {
       const lump = lumps.find((l) => !l.gone && Math.hypot(l.x - h.x, l.z - h.z) < 6);
       if (who === 'masher') { if (gap > reach) go(to); else if (h.stamina > 5) w.light = true; }
       else {
-        const calm = !danger || danger.left > 1.1, open = soft(t) || (t.stance === 'idle' && r() < 0.03 && !(shut(t) && p.knows > r()));
+        const calm = !danger || danger.left > 1.1, open = soft(t) || waited > 4 || (t.stance === 'idle' && r() < 0.03 && !(shut(t) && p.knows > r()));
         const leave = t.sort === 'tethered' && m && m.id === 'stonefall' && t.t > 1.85 && p.knows > r() * 0.9;
         if (h.hp < h.hpMax * 0.5 && h.drinks > 0 && calm && (gap > 3.4 || (rest > 1.5 && m && t.t > m.miss))) w.drink = true;
         else if (h.hp < h.hpMax * 0.35 && h.drinks > 0 && gap < 3.6 && !soft(t)) go(to + Math.PI);
