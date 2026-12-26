@@ -110,10 +110,12 @@ class Debug implements Probe {
     const { p, w, play } = this; if (!play.ready || play.open || w.dead || p.talk || p.waking || p.sinks || this.busy) return;
     p.halt(); play.save(); begin(p.ctx, w.keep()); this.said = '';
     this.box = el('div', '', 'position:fixed;right:0;top:0;bottom:0;width:min(520px,60vw);overflow:auto;z-index:99999;background:#1c1c1cf2;color:#eee;font:16px sans-serif;text-align:left;padding:12px;box-sizing:border-box;user-select:none');
-    for (const n of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'wheel', 'touchstart', 'touchend', 'contextmenu']) this.box.addEventListener(n, (e) => { e.stopPropagation(); if (n === 'contextmenu') e.preventDefault(); });
+    for (const n of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'wheel', 'touchstart', 'touchend', 'contextmenu']) this.box.addEventListener(n, (e) => { e.stopPropagation(); if (n === 'contextmenu' || (n === 'mousedown' && e.target !== this.box)) e.preventDefault(); });
     home().append(this.box); this.draw(); if (!this.lands) void this.fetch();
   }
-  private close(): void { this.box?.remove(); this.box = null; if (!this.gone) this.p.go(); }
+  /** The game hears keys only while its picture has the focus, which a button that was pressed has taken. */
+  private shut(): void { this.box?.remove(); this.box = null; document.querySelector('canvas')?.focus(); }
+  private close(): void { this.shut(); if (!this.gone) this.p.go(); }
   private async fetch(): Promise<void> { const c = this.p.ctx.content, all: Area[] = []; for (let i = 0; i < c.count('areas'); i++) all.push(await c.get<Area>('areas', i, { quiet: true })); this.lands = all; this.draw(); }
 
   private item(id: string): string { return this.p.t.items[id]?.name[2] ?? id; }
@@ -177,7 +179,7 @@ class Debug implements Probe {
     const { p, w } = this, own = w as unknown as Land, area = w.known.find((q) => q.rests.includes(lamp)); if (this.busy) return;
     // Its area may have no lamp of its own: then the way leads over one that has.
     if (!area) { this.said = '这一片没有灯，去不了。'; this.draw(); return; }
-    this.busy = true; this.box?.remove(); this.box = null; if (!w.deeds.lit.includes(lamp)) w.deeds.lit.push(lamp); own.leaveRoom(); p.target = null; own.seat = '-'; w.hero.way = 'still'; w.hero.wayT = 0; w.hero.vx = w.hero.vz = w.hero.vy = 0;
+    this.busy = true; this.shut(); if (!w.deeds.lit.includes(lamp)) w.deeds.lit.push(lamp); own.leaveRoom(); p.target = null; own.seat = '-'; w.hero.way = 'still'; w.hero.wayT = 0; w.hero.vx = w.hero.vz = w.hero.vy = 0;
     try { await p.travel(lamp); if (!this.gone && a && room) this.outside(room); } finally { this.busy = false; }
   }
   /** Outside the mist, two or three steps from it, looking in. */
@@ -203,7 +205,7 @@ class Debug implements Probe {
   private back(): void { const { ctx } = this.p; this.play.save(); on = false; ctx.save.set(ON, false); for (const k of Object.keys(cheat) as Cheat[]) cheat[k] = false; show = false; sign(); this.leave(); }
   private before(): void { const { ctx } = this.p, was = ctx.save.get<Deeds | null>(BEFORE, null); if (!was) return; ctx.save.set(BEFORE, this.w.keep()); ctx.save.set('deeds', was); this.leave(); }
   /** The scene begins anew and reads the save that counts now. Nothing may write into it before. */
-  private leave(): void { this.play.save = () => undefined; this.busy = true; this.box?.remove(); this.box = null; this.p.ctx.platform.mayLeave(false); this.p.ctx.goto('title'); }
+  private leave(): void { this.play.save = () => undefined; this.busy = true; this.shut(); this.p.ctx.platform.mayLeave(false); this.p.ctx.goto('title'); }
 }
 
 export const debug: Probing = { save: saves, on: (hold) => new Debug(hold) };
