@@ -55,7 +55,13 @@ def triangulate(m):
         js=list(range(n))
         if n==4:
             a,b,c,d=(m.V[i] for i in row)
-            if norm(b-d)<norm(a-c):js=[1,2,3,0]
+            delta=norm(b-d)-norm(a-c)
+            # Equidistant diagonals in the approved body. Resolve ties
+            # explicitly so the topology is independent of BLAS rounding.
+            if m.name=='body' and abs(delta)<1e-13:
+                turn=row[0] in (483,523,849,859,874,879,899,1061)
+            else:turn=delta<0
+            if turn:js=[1,2,3,0]
         for j in range(2,n):
             seq=[js[0],js[j-1],js[j]]
             ff.append([loop[q] for q in seq]);tri.append([row[q] for q in seq]);tags.append(t)

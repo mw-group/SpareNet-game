@@ -29,41 +29,74 @@ def light(col,q,w,s,amount=1):
     d=q+w*(.24*s+.17*noise(q*.15,s))
     edge=fade(d,1.38*w,.45*w)
     return mix(col,240+11*s,amount*edge*(.20+.8*fade(s+.5*noise(q*.09,s*1.3),-.8,.21)))
+def wash(x,y):
+    """Fibres clump in the direction of the stroke. No white grain on wool."""
+    n=noise(x/38,y/62)
+    q=x+6*n+3*noise(x/16,y/42)+.09*y
+    return (n*.53+noise(q/13,y/36)*.63+noise(q/4,y/17)*.51+
+            noise(q/2,y/7)*.34+noise(x/1.8,y/2.1)*.26)
+def pigment(x,y):
+    # Low contrast, broad overlapping dry passes, angled with each fold.
+    d=noise(x/46,y/36)
+    a=x+5*d+2.6*noise(x/9,y/28)+.8*noise(x/2,y/5)
+    b=y+.83*x+7*d
+    u=noise(a/16,b/52)
+    v=noise(a/6,b/39)
+    w=noise(a/2.5,b/14)
+    return (6*np.tanh(3.2*u)+4*np.tanh(2*v)+5*w+3*noise(a,b/1.8))
+def fold(d,w,shadow):
+    # One deep turn under a wide, low-contrast plane of heavy fabric.
+    u=d/w
+    return shadow*(.41*ink(u-1.22,1.52)-.66*ink(u+.12,.84)
+                   -.33*fade(u,.22,-.36)*ink(u+.43,1.13)-.18*ink(u+1.5,1.56))
+def rim(c,dist,along,width,gate):
+    # Skip sections of the contour with a dry brush, never scatter white dots.
+    pool=noise(along/24,3.4)+.17*noise(along/9,9.1)
+    q=dist+1.9*noise(along/6,dist/10)+1.2*noise(along/3,dist/3)
+    return mix(c,225+5*pool,gate*fade(q,width*.64,width*.21)*fade(pool,-1.04,.11))
 def strap(bg,d,h,b=19,lum=1,stud=0):
     x=abs(d)-b
-    c=52+26*lum+11*sin(h*.043)+12*cos(d*.13)-.75*d
-    c=c-38*ink(x+3,1.7)+93*ink(x+1.2,1.7)+21*ink(x+5,2.4)
+    c=54+24*lum+7*sin(h*.037)+7*cos(d*.13)-.34*d+5*noise(d/4,h/13)
+    c=c-24*ink(x+4,1.9)+31*ink(x+1.4,2)+9*ink(x+7,2.5)
     if stud:
         r=np.hypot(fmod(h,stud),d)
-        c=c-63*ink(r,3.9)+57*ink(r-3.6,1.8)
-    return mix(bg*(1-.78*fade(x,10,0)),c,step(-x,2))
+        c=c-56*ink(r,4)+33*ink(r-3.6,1.8)
+    return mix(bg*(1-.84*fade(x,13,0)),c,step(-x,2))
 def buckle(bg,x,y,w=25,h=25):
     a=abs(x)-w;b=abs(y)-h
     d=np.maximum(a,b)
     c=bg*(1-.64*ink(d-3,5))
-    c=mix(c,146+51*step(y-x)+44*ink(d,1.6)-56*step(d-2),step(3.8-abs(d)))
-    c=mix(c,173-4*x,step(2.55-abs(x))*step(y)*step(h-y))
+    c=mix(c,126+32*step(y-x,5)+21*ink(d,1.8)-41*step(d-2),step(3.8-abs(d)))
+    c=mix(c,155-4*x,step(2.55-abs(x))*step(y)*step(h-y))
     return c
 def shirt(u,z,src):
     t=(u-.5)*tau
     x=sin(t)*np.interp(z,[841,894,1000,1041,1174,1255,1323,1388,1429,1445],[178,184,159,142,160,176,177,171,163,104])
     l=cos(t);a=abs(x)
     r=abs(t)*151
-    front=l>=0
     side=abs(sin(t))
     q=x*.92+z*.16+18*sin(t*3+z*.012)
-    s=daub(q,z);e=noise(z*.23,q*.45)
-    # underpainting drawn from the jacket and shoulder study
-    j=src(1463-x*.85,178+(1435-z)*.44)
-    v=48+12*sin(.031*q)+13*sin(.085*q)+13*sin(18*t+z*.008)+s*10+17*side
-    back=mix(v,j*.85+9,.82*fade(l,-.11,-.44)*fade(z,1004,1143))
+    s=wash(q,z);e=noise(z*.18,q*.33)
+    # Broad planes of coat, compressed at the small of the back.
+    upper=fade(z,1040,1425)
+    back=42+upper*28+9*side+6*sin(4*t+.006*z)+6*s
+    back+=6*sin(q*.056+z*.012)+14*fade(z+.38*a+5*s,1334,1446)
+    back+=fold(z-1069-.32*a+12*sin(t*4)+4*s,18,24)
+    back+=fold(z-1137+.43*x+4*s,27,19)*fade(-x,12,136)
+    back+=fold(x-.37*(z-1246)+7*sin(z*.018)+4*s,21,23)*fade(z,1390,1161)
+    back+=fold(a-103+.25*(z-1150)+3*s,17,17)*fade(z,1350,1054)
+    back-=20*ink(z-1013,45)+16*fade(side,.65,1)*fade(z,1137,1276)
+    back+=fold(z-893+.25*a+1.9*s,13,23)
+    back+=pigment(141*sin(t)+.36*z+12*sin(z*.019+t*2),z)
     # stretched apron bib
-    centre=1-fade(r,131+(z-1080)*.106,138+(z-1080)*.106)
-    bib=26+12*cos(t*8+sin(t*4)+z*.011)+8*s+9*sin(z*.036+t*3)
-    for h,b,angle in [(1004,16,.24),(1063,31,.32),(1148,14,.13),(1294,24,-.24)]:
-        d=z-h-angle*a-7*sin(t*5)+2*s
-        bib+=25*ink(d,b*.54)-23*ink(d+b*.72,b*.51)
-    c=mix(back,bib,centre*fade(z+.28*a,1280,1271))
+    seam=r-133-(z-1080)*.106
+    bib=29+7*cos(t*7+sin(t*4)+z*.009)+5*s+6*sin(z*.025+t*3)
+    for h,b,angle in [(1015,13,.19),(1063,18,.28),(1148,15,.13),(1294,21,-.24)]:
+        d=z-h-angle*a-10*sin(t*5)+3*s
+        bib+=fold(d,b,19)
+    edge=np.maximum(seam,z+.24*a-1281)+s
+    bib+=.6*pigment(x-.2*z,z)
+    c=mix(back*(1-.65*ink(edge-4,8)),bib+12*ink(edge+6,3),step(-edge,3))
     # apron braces laid over rolled shoulders, crossed on back
     for sign in (-1,1):
         p=x*sign
@@ -73,15 +106,21 @@ def shirt(u,z,src):
         c=mix(c,bb,step(l)*step(z-1220))
         rr=strap(c,(p-.564*(z-1215))*.87+e,z,17,.93)
         c=mix(c,rr,step(-l)*step(z-989))
+    # Continue the sling up from the leg chart into the two back buckles.
+    # The first eight stations of each thigh meet half the 16-point yoke.
+    left=71*(4*pi-8*abs(t))/5+53+.23*(841-742)
+    sling=mix(left,(2.555-abs(t))*142,fade(z,841,966))
+    c*=1-.24*fade(z,964,849)
+    c=mix(c,strap(c,sling,z,17,1),step(979-z)*step(-l))
     # stacked cast shadows at the belt
     h=z-974-(8*sin(t*2+.5)+10*cos(t*3))+1.2*e
     c=strap(c,h,x,26,1,45)
     c=mix(c,buckle(c,x+38,h,39,29),step(l))
     c=mix(c,buckle(c,a-94,h,22,28),step(-l))
-    c*=1-.57*fade(z,964,854)
     # Sling keeper stamped into the belt at the rope seat
-    br=np.maximum(abs(x)*.89-24,abs(z-973)-31)
-    c=mix(c,55+25*s+148*ink(br+2,3)+39*ink(x,10),step(-br+3)*step(-l))
+    br=np.hypot(x*.89,z-976)-33
+    ring=32+8*s+96*ink(br+3,4)+29*ink(br+9,2.2)
+    c=mix(c*(1-.8*ink(br,7)*step(-l)),ring,step(-br+3)*step(-l))
     # five stone marking pegs, black slits between the leather sockets
     for i in range(5):
         dx=x-(i-2)*39
@@ -106,12 +145,12 @@ def shirt(u,z,src):
     dial-=131*(step(d-17)*step(24-d)*step(1.42-abs(fmod(th,pi/6)*d))+ink(d,2.45))
     c*=1-.86*step(l)*ink(np.maximum(d-34,0),7)
     c=mix(c,dial,step(l)*step(35-d))
-    # reflected light and the chalk scattered at the collar
-    c+=6*s+4*e+9*fade(z,1050,1390)
-    c*=1-.68*fade(z+.76*a,1344,1469)*fade(a,154,66)
-    c+=fade(z+16*s+19*e+.17*a,1385,1470)*(70+41*s)
-    c=light(c,(1443-z)+.36*(157-a),19,s,.95)
-    return light(c,(1-side)*298,11,s,fade(z,1134,951)*.77+fade(z,1197,1340)*.53)
+    c+=4*s+2*e
+    c*=1-.72*fade(z-.64*a,1273,1406)*fade(a,159,73)*fade(l,-1,.65)
+    # A little stone flour has settled on the top plane of the yoke.
+    c+=fade(z+7*s+.14*a,1369,1454)*fade(a,44,135)*(26+4*s)
+    c+=9*fade(-l,.56,.9)*fade(z,1265,1411)
+    return c
 def head(u,z,src):
     t=(u-.5)*tau;l=cos(t);x=sin(t)*90
     arc=abs(t)*90
@@ -128,30 +167,30 @@ def head(u,z,src):
     c=mix(c,94+58*ink(ear-11,3)-69*ink(ear-6,3)+21*s+.91*(z-1572),step(16-ear))
     c=mix(c,strap(c,z-1572,x,7,0),step(24-arc))
     # Kerchief falls to a crooked point across the chin
-    b=z-1559+.33*arc-.0024*arc**2-10*cos(t*3)+5*sin(t)+s
-    cloth=84+18*sin(b*.078)+9*s+12*cos(t)+.38*(z-1500)
+    w=wash(x+.43*z,z)
+    b=z-1559+.33*arc-.0024*arc**2-10*cos(t*3)+5*sin(t)+w
+    cloth=82+8*sin(b*.062)+7*w+15*cos(t)+.36*(z-1500)
     f=src(345-.52*x,208+(1556-z)*.674-3*sin(t))
-    cloth=mix(cloth,f*1.08,fade(l,.19,.71)*fade(z,1445,1472)*fade(z,1561,1544))
-    for h,sl in [(1543,-.29),(1506,-.61),(1483,.44),(1453,-.32)]:
-        d=z-h-sl*x+3.2*s-.12*arc
-        cloth+=31*ink(d,8)-38*ink(d+8,5)
-    cloth+=58*ink(b+3,3)-41*ink(b+9,2)
+    cloth=mix(cloth,np.minimum(f,156),.66*fade(l,.19,.71)*fade(z,1445,1472)*fade(z,1561,1544))
+    for h,sl in [(1530,-.29),(1498,-.61),(1475,.44),(1446,-.32)]:
+        d=z-h-sl*x+1.8*w-.12*arc
+        cloth+=fold(d,9,24)
+    cloth+=19*ink(b+4,4)-19*ink(b+13,7)
+    cloth=np.clip(cloth+.84*pigment(b,x),24,143)
     c=mix(c*(1-.7*ink(b-4,7)),cloth,step(-b))
     # turban over the dome
     scalp=191+33*cos(t-.65)+16*s+11*e
     c=mix(c,scalp,fade(z,1619,1653))
     q=z-1633-3*sin(3*t)
-    wrap=56+14*sin(3*t)+15*s
+    wrap=58+11*sin(3*t)+7*w
     for sh in (0,17,-11):
-        h=q-sh+9*sin(2*t-.081*sh)+2*s
-        wrap+=32*ink(h,6)-31*ink(h+6,4)
-    wrap=mix(wrap,src(344-.5*x,145-(q)*.64),.58*fade(l,.2,.72))
+        h=q-sh+9*sin(2*t-.081*sh)+w
+        wrap+=fold(h+6,5,23)
+    wrap=mix(wrap,src(344-.5*x,145-(q)*.64),.58*fade(l,.2,.72))+.62*pigment(q,x)
     c=mix(c*(1-.68*ink(abs(q)-21,7)),wrap,step(21-abs(q)))
-    c+=6*s+6*e
-    c=light(c,1690-z,18,s)
-    c+=33*ink(z-1493+24*sin(2*t),4)
-    return light(c,abs(cos(t+.15*sin(z*.053)))*95,11,s,.85*fade(ink(z-1586,22),1,0))
-def lens(u,z,side):
+    c+=3*w+3*e
+    return light(c,1690-z,18,s)
+def lens(u,z,side,src):
     a=(u-.5)*2;b=(z-.5)*2
     r=np.hypot(a,b)/.748
     s=daub(a*47,b*38)
@@ -161,54 +200,92 @@ def lens(u,z,side):
     lens=232+11*s+4*lit-50*fade(r,.37,.58)-26*ink(r-.52,.04)+43*ink(r-.46,.022)*step(-lit)
     # The outer annulus returns from the hard cup onto the painted temple
     surround=100+27*b+12*s+17*sin(b*21+a*4)-34*ink(b+.32,.1)
-    surround=mix(surround,57+11*s+39*ink(abs(b)-.156,.036),step(.152-abs(b),.014))
+    band=b+.05
+    tape=55+9*s+25*ink(abs(band)-.149,.036)-17*ink(abs(band)-.104,.02)
+    surround=mix(surround,tape,step(.18-abs(band),.024))
+    # Follow the ten points of the socket back into the head chart so
+    # the kerchief and goggle tape continue through the two temples.
+    th=np.arctan2(b,a)%(2*pi)
+    sector=th/(pi/5)
+    j=np.floor(sector).astype(int)
+    arc=(sector-j)*(pi/5)
+    f=sin(arc)/(sin(arc)+sin(pi/5-arc))
+    def socket(vals):
+        v=np.array(vals)
+        return mix(v[j],v[(j+1)%10],f)
+    ax=socket([3,3,2,1,0,0,0,1,2,3])
+    hz=socket([1573,1604,1604,1604,1604,1573,1545,1545,1545,1545])
+    radial=abs(np.hypot(a,b)*cos(arc-.1*pi)/cos(.1*pi))
+    tem=radial*.5-.5
+    patch=head(.5+side*ax/16,hz+tem*2*(hz-1571),src)
+    patch*=1-.59*ink(radial-.735,.075)
+    surround=mix(surround,patch,fade(a,.32,.69)*fade(radial,.73,.91))
     metal+=37*ink(r-.82,.023)+23*ink(r-.858,.016)
     c=mix(metal,lens,step(.543-r,.029))
     return mix(c,surround,step(r-.936,.064))
 def pants(u,z,src,side):
+    # Z follows the cloth down the bent leg. Positive l is the kneecap.
     t=tau*u-pi
     o=cos(t);l=sin(t)
     x=t*71
-    s=daub(x+sin(z*.019+t)*14,z)
-    e=noise(x*.38,z*.38)
-    # angular scrapes of light on the ridges of the trousers
-    c=46+17*o+18*l+13*cos(5*t+z*.008)+10*s+6*e
-    c=mix(c,src(844-55*l-48*o,396+(841-z)*.256)*.95,.45*fade(z,838,756))
-    for h,sl,b in [(784,-49,21),(703,60,26),(593,-36,18),(506,44,34),(456,-37,21),(417,15,15)]:
-        d=z-h-sl*(l+.3*o)-18*sin(t*2+z*.006)+2.8*s
-        c+=32*ink(d,b)-36*ink(d+b,b*.88)+17*ink(d-b*.24,b*.29)
-    c*=.65+.31*o+.16*l
-    c+=21*fade(l,-.5,.91)+8*s
-    # seat webbing
-    h=z-686-55*l+41*o+3*sin(t*4)+1.2*e
+    s=wash(x+sin(z*.018+t)*16+33*side,z)
+    e=noise(x*.24,z*.32)
+    k=z-514-8*sin(t*2)+side*9
+    high=fade(l,-.44,.91)
+    exposed=fade(o,-.82,.27)
+    # Deep shade under the seat and behind the knee, pooled wash on its cap.
+    c=31+16*exposed+21*high+6*side*o+6*s+2*e
+    c+=7*cos(4*t+.006*z)+5*noise(x/24+z/125,z/84)
+    c-=18*ink(k-27,72)*fade(l,.46,-.56)+22*fade(z,733,847)
+    c+=21*ink(k-11,62)*high+9*fade(o,-.03,.84)*ink(k,89)
+    # The shadows fan away from each bent knee. Vary their direction and
+    # spread across the inner seam so each side has a different pattern.
+    q=3*s+2*side*sin(4*t+z*.02)
+    c+=fold(k-58-58*l-24*o+q,19,32)*fade(l,.81,.06)
+    c+=fold(k-108+62*l-39*o+q,23,25)*fade(l,.95,.18)
+    c+=fold(k+12+46*l+15*o+q,13,27)*fade(l,.6,-.55)
+    c+=fold(k+46-35*o+46*l+q,15,30)*fade(o,-.83,.07)
+    c+=fold(k+69+28*l+16*o+q,16,31)
+    c+=fold(k+94-16*l-16*o+q,10,20)
+    c+=fold(67*o+.38*k+5*s-11,14,22)*high*fade(k,38,-24)
+    c+=13*fade(l,.38,.91)*ink(k-47,68)
+    c+=pigment(x+side*43+.29*z+19*sin(t+z*.025),z)
+    c*=1-.17*fade(z,459,403)
+    c=np.clip(c,11,124)
+    # Seat webbing with a dark cast shadow either side of the keeper.
+    h=z-686-55*l+41*o+3*sin(t*4)+.9*e
     c=strap(c,h,x,21,.97,43)
     c=buckle(c,x-26,h,25,25)
     d=x+53+(.23*(z-742))
     c=mix(c,strap(c,d,z,17,.87),step(h-17))
-    c+=8*s
-    c=light(c,abs(fmod(t-.37*cos(z*.017),tau))*76,12,s,fade(z,726,589)+fade(z,735,842))
-    c=light(c,abs(t-1.32)*72+abs(z-507)*.48,24,s,.84)
-    # spiral puttees catching limestone in the seams
-    d=fmod(z+29*u+6*sin(t*2+z*.046)+1.45*s,29)
-    band=131+23*o+18*l+20*sin(t*3+z*.03)+19*s+7*e+15*side
-    band+=1.8*d-69*ink(d+11,2.96)+46*ink(d-10,3)
-    band*=1-.39*ink(z-388-9*l,16)
-    band=light(band,abs(fmod(t-.33,tau))*46,9,s,.88)
-    if side<0:band=light(band,abs(fmod(t+1.56,tau))*43,8,s,.75)
-    c=mix(c,band,step(397-z+8*sin(2*t)+s))
-    # boots
+    c+=3*s+1.5*e
+    # A soft ashy lip on the high fold, also seen head-on during a step.
+    cap=abs(z-(549 if side>0 else 693)-12*o)+16*abs(t-1.77)
+    c+=27*fade(cap,31,6)*fade(l,.54,.96)
+    # Overlapping puttees. Reserve the very light value for the hands.
+    roll=z+34*u+8*sin(2*t+z*.032+side)+5*cos(t+.019*z)+1.2*s
+    d=fmod(roll,34)
+    band=116+14*o+12*l+4*side+6*s+2*e+9*sin(3*t+z*.025)
+    band+=.49*d-36*ink(d+13,4.6)+5*ink(d-9,6)
+    band+=.64*pigment(roll*.79,x*.6)
+    band-=41*ink(z-390-8*l,18)+18*ink(z-171,14)
+    band=np.clip(band,31,158)
+    c=mix(c,band,step(397-z+8*sin(2*t)+s,2))
+    # Scuffed cloth shoes and a quiet turned sole. The straps are darker
+    # at the welt, with no specular streak running down the boot.
     a=t*48
-    shoe=44+22*l+12*o+11*s+5*e+8*sin(t*5)
-    for h,sl in [(142,17),(117,-13),(88,-8),(68,7)]:
-        d=z-h-sl*o-2*s
-        shoe+=18*ink(d,7)-32*ink(d-7,5)
-    toe=fade(l,.28,.90)
-    shoe+=toe*(44*ink(z-51,17)+16*e)
-    shoe=strap(shoe,z-153-6*l+e,a,11,.41)
+    shoe=50+7*l+11*o+6*s+1.6*e+5*sin(t*4+z*.036)
+    shoe+=.79*pigment(z*1.3+12*cos(t*2+.032*z),a)
+    for h,sl in [(139,15),(110,-14),(88,-9)]:
+        d=z-h-sl*o-1.5*s
+        shoe+=fold(d,7.8,25)
+    toe=fade(l,.10,.86)
+    shoe+=toe*(21*ink(z-61,22)-15*ink(z-34,6))
+    shoe+=9*fade(o,.21,.88)*ink(z-50+10*l,26)
+    shoe+=10*ink(z-32,4)
+    shoe=strap(shoe,z-153-6*l+e*.61,a,11,.28)
     shoe=buckle(shoe,a,z-153-6*l,11,14)
-    shoe=mix(shoe,18+5*s+61*ink(z-20,2)+20*ink(z-10,1.5),step(23-z))
-    shoe=light(shoe,abs(t-.45)*44,7,s,.88)
-    shoe=light(shoe,abs(z-64)+35*(1-l),5,s,.92)
+    shoe=mix(shoe,20+3*s+22*ink(z-20,3)-9*ink(z-14,2.5),step(23-z))
     return mix(c,shoe,step(170-z+6*l+e))
 def fingers(x,b,lit,s):
     h=b+1.6*sin(.072*x)+.037*x+.67*s
@@ -223,25 +300,30 @@ def sleeve(u,z,src,side):
     a=-cos(t);l=sin(t);x=t*66
     s=daub(x+9*sin(.028*z-t),z)
     e=noise(x*.49,z*.33)
-    c=52+17*a+13*l+9*sin(t*4-z*.024)+10*s
-    c=mix(c,src(896+46*abs(l)+32*a+z*.163,199+.474*z),.58)
-    for k,h in [(21,104),(-24,193),(19,213)]:
-        d=z-h+k*l+7*sin(t*3)+2*s
-        c+=24*ink(d,10)-28*ink(d-14,9)
-    # stone flour streaked across the shoulder
-    q=51-z+61*a+12*l+19*s+12*e
-    c+=fade(q,-60,30)*(62+52*a+24*s)
-    c+=6*e+8*s
-    c=light(c,(1-a)*96,11,s)
-    # cuff
+    # Weight of the folded sleeves. The powder lies in a broad muted
+    # patch on the shoulder. Only a short part of its crest catches light.
+    w=wash(x+.37*z+9*sin(t*2)+50*side,z)
+    q=z+8*sin(t*2+.7)+2.8*w
+    c=57+19*a+7*l+7*w+7*sin(3*t-.014*z)+1.8*e
+    c+=fold(q-73-38*l+24*a,18,19)*fade(a,.84,.11)
+    c+=fold(q-124+37*l-31*a,15,28)
+    c+=fold(q-158-31*l+25*a,17,25)*fade(l,.92,.2)
+    c+=fold(q-196+26*l,11,25)
+    c+=fade(57-z+46*a+12*l+6*w,-68,33)*(22+12*a+6*side)
+    c+=pigment(x+.55*z+14*sin(.025*z+t)+75*side,z)
+    c+=fold(z-84+48*l-22*a+2*w,15,20)*fade(l,.03,.80)
+    c=np.clip(c,15,132)
+    crest=abs(t-pi-.53+.001*z)*74+.1*abs(z-36)
+    c=rim(c,crest,z+57*side,29,fade(z,76,50)*fade(z,1,24)*.39)
+    # Turned cuff, two broad overlapping planes and the dark hollow
+    # beneath them. The wrist stays sharply separated from the sleeve.
     h=z-248+8*l+5*sin(t*2)+1.6*s
-    roll=111+22*a+19*l+16*s+6*e+27*cos(h*.068-1.26*l)
-    for k in (-11,16):
-        d=h-k+8*sin(t+k)+s
-        roll+=48*ink(d,8)-62*ink(d-9,5)
-    roll+=38*ink(h+31,3)-29*ink(h-32,4)
-    roll=light(roll,abs(h+33),6,s,.76)
-    c=mix(c*.56,roll,step(36-abs(h)))+c*.44*step(abs(h)-44,17)
+    roll=91+17*a+9*l+7*w+2*e+6*cos(h*.061-1.26*l)
+    roll+=fold(-h-3+7*sin(2*t+side)-1.3*w,8,29)
+    roll+=fold(-h+24+8*sin(t)-1.7*w,10,32)
+    roll+=8*ink(h+29,6)-27*ink(h-32,6)
+    roll+=.85*pigment(h*1.3,x)
+    c=mix(c*(1-.6*ink(h+35,14)),np.clip(roll,25,135),step(36-abs(h),3))
     # Chalk-white meaty ridge of the forearm, tendon strands clear of it
     q=t+.67*(z-337)/300
     skin=190+32*a+15*l+12*cos(t*3+.004*z)+12*s+7*e
@@ -265,21 +347,23 @@ def paint(tag,u,z,src):
     side=-1 if tag.endswith('L') else 1
     if tag=='coat':return shirt(u,z,src)
     if tag=='face':return head(u,z,src)
-    if tag.startswith('lens'):return lens(u,z,side)
+    if tag.startswith('lens'):return lens(u,z,side,src)
     if tag.startswith('leg'):return pants(u,z,src,side)
     if tag.startswith('arm'):return sleeve(u,z,src,side)
     if tag.startswith('fist'):return fingers(17+11*ink(u-.5,.18),(z-.5)*54/.49,.9,daub(u*44,z*59))
     s=daub(u*154,z if z.max()>2 else z*120)
     t=tau*u
     if tag=='tab':
-        h=1-z+.09*cos(8*u)
-        c=27+18*sin(t*2.45+z*2)+8*s+7*sin(t*4.25+z*3)
+        w=wash(u*166+26*sin(z*2+t),z*291)
+        c=31+13*sin(t*2.45+z*2)+5*w+6*sin(t*4.25+z*3)
         d=abs(u-.5)-.47
-        c+=17*ink(d+.035,.017)+32*ink(d+.09,.012)
-        c+=fade(z+.044*s,.57,1)*(53+16*s)
-        c+=37*ink(z-.77+.58*abs(u-.55)+.02*s,.056)-17*ink(z-.71+.58*abs(u-.55),.067)
-        return light(c,h*190,8,s,.78)
-    if tag.startswith('tie'):return 59+21*sin(t+z*4)+15*s+38*ink(u-.14,.042)
+        c+=10*ink(d+.035,.017)+12*ink(d+.09,.019)
+        c+=fade(z+.024*w,.52,1)*(37+6*w)
+        c+=fold(z-.71+.58*abs(u-.55)+.011*w,.049,24)
+        c+=pigment(u*175+12*cos(t+z*3),z*252)
+        c+=fade(z+.019*s,.86,1)*(14+6*w)
+        return np.clip(c,9,112)
+    if tag.startswith('tie'):return 53+14*sin(t+z*4)+6*s+17*ink(u-.14,.092)
     if tag=='iron':
         a=fmod(u,1/6)*6
         c=27+18*cos(t)+7*s+38*ink(a,.08)+36*ink(u-.83,.055)
@@ -295,11 +379,6 @@ def paint(tag,u,z,src):
         c-=65*ink(abs(z)-60,5)+41*ink(abs(z)-71,3)+35*fade(abs(z),73,96)
         c+=34*ink(abs(z)-54,2)
         return light(c,abs(fmod(u-.117,1))*196,14,s)
-    if tag in ('rope','end'):
-        d=fmod(3*u-z/(94 if tag=='rope' else 64)+s*.02,1)
-        c=127+36*sin(t)+14*s+54*d-72*ink(d+.37,.142)+44*ink(d-.29,.13)
-        if tag=='end':c+=fade(z,303,380)*64
-        return c
     if tag.startswith('sole'):return 19+9*s+9*sin(23*z)
     if tag=='crown':return 233+11*s
     if tag in ('strike','butt'):

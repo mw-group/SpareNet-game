@@ -1,8 +1,10 @@
 """Build command: node blender.mjs make.py
+For the 3x supersampled delivery sheet, run python3 -B sheet.py --final
+after the build. This also checks the embedded GLB against the accepted asset.
 Optional switches: preview (unlit angle tests), rig (skip the proof sheet).
 All poses are authored by the analytic IK control rig in controls.py.
 """
-import bpy,os,sys
+import bpy,bmesh,os,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.getcwd())
 from export import *
@@ -10,6 +12,7 @@ import controls as ctrl
 from mathutils import Matrix,Vector
 from gallery import material,scene,render,flip
 from inspect_asset import check
+from verify_repaint import apply_paint
 import sheet
 
 def build(m,mat):
@@ -116,17 +119,34 @@ class Plate:
             V=P*flip*scale
             if persp:V*=persp/(persp-P[:,1:2])
             V+=v(x,0,-y)
-            if m.name=='rope' and box:
-                # Cut the line exactly at each panel boundary
-                for i in range(6):
-                    d=V[i+6]-V[i]
-                    V[i+6]=V[i]+d*(-box[1]-V[i,2])/d[2]
             mesh=me.copy()
             mesh.vertices.foreach_set('co',V.astype('f').ravel());mesh.update()
+            if box:
+                # Trim the copies for the plate, interpolating UVs as well
+                # as positions. Shortening just the rope would crush its lay.
+                x0,y0,x1,y1=box
+                cuts=[(0,x0,-1),(0,x1,1),(2,-y0,1),(2,-y1,-1)]
+                bm=None
+                for axis,limit,sign in cuts:
+                    if ((V[:,axis]-limit)*sign).max()<=.001:continue
+                    if bm is None:
+                        bm=bmesh.new()
+                        bm.from_mesh(mesh)
+                    normal=Vector((0,0,0));normal[axis]=sign
+                    geom=list(bm.verts)+list(bm.edges)+list(bm.faces)
+                    bmesh.ops.bisect_plane(bm,geom=geom,plane_co=normal*(sign*limit),
+                                            plane_no=normal,clear_outer=True,dist=.0001)
+                if bm is not None:
+                    bm.to_mesh(mesh);bm.free();mesh.update()
+                    if not len(mesh.polygons):continue
             ob=bpy.data.objects.new(m.name,mesh)
             bpy.context.collection.objects.link(ob)
 def main():
+    os.makedirs('tmp',exist_ok=True)
+    os.makedirs('out',exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    if hasattr(bpy.context.preferences.filepaths,'file_preview_type'):
+        bpy.context.preferences.filepaths.file_preview_type='NONE'
     ms=assemble()
     ctrl.hang+=.02-ms[0].pose(idle(0))[:,2].min()
     init(ms)
@@ -137,13 +157,20 @@ def main():
         preview(ms,meshes)
         return
     studio(ms,meshes)
-    write(ms)
-    check(ms)
+    write(ms,'tmp/scene.glb')
+    # A clean build needs only the source. In a repaint, always carry
+    # forward the exact accepted glTF blocks, including every key sample.
+    if os.path.exists('out/sw-recarver.glb'):
+        apply_paint('out/sw-recarver.glb','tmp/scene.glb','tmp/scene.glb')
+    assert os.path.getsize('tmp/scene.glb')<700000
+    check(ms,'tmp/scene.glb')
     if 'rig' not in sys.argv:
         scene(sheet.width,sheet.height)
         p=Plate(ms,meshes)
         sheet.design(p)
         p.text()
-        bpy.context.scene.cycles.samples=6
-        render('out/sheet.png')
+        bpy.context.scene.cycles.samples=20
+        render('tmp/plate.png')
+    os.replace('tmp/scene.glb','out/sw-recarver.glb')
+    if 'rig' not in sys.argv:os.replace('tmp/plate.png','out/sheet.png')
 if __name__=='__main__':main()

@@ -3,19 +3,40 @@ from export import *
 import controls as ctrl
 from paint import paint_atlas
 from PIL import Image, ImageDraw, ImageFont
-def prepare():
+from io import BytesIO
+def authored_pose():
     ms=assemble()
     ctrl.hang+=.02-ms[0].pose(idle(0))[:,2].min()
     init(ms)
+    return ms
+def prepare():
+    ms=authored_pose()
     grey=np.array(Image.open('concept.png'),float)[:,:,:3].mean(2)
     A=paint_atlas(grey)
-    Image.fromarray(np.clip(np.rint(A[:,:,:3][::-1]*255),0,255).astype('uint8')).save('tmp/scree.jpg',quality=98,subsampling=0)
+    Image.fromarray(np.clip(np.rint(A[:,:,:3][::-1]*255),0,255).astype('uint8')).save('tmp/scree.jpg',quality=95,subsampling=0,optimize=True)
     return ms
 class Proof:
-    def __init__(self,ms,W,H,ss=2):
+    def __init__(self,ms,W,H,ss=2,asset=None):
         self.im=np.full((H*ss,W*ss,3),[189,184,178],np.uint8)
         self.ss=ss;self.W=W;self.H=H;self.ms=ms
-        self.tex=np.asarray(Image.open('tmp/scree.jpg')).astype(float)
+        source='tmp/scree.jpg'
+        if asset:
+            # Feed the unlit renderer the actual exported UVs, triangles
+            # and JPEG. Use the original control rig for the stress poses.
+            from verify_repaint import read
+            g,blocks=read(asset)
+            def get(i,fmt):
+                return np.frombuffer(blocks[g['accessors'][i]['bufferView']],fmt)
+            for m,mesh in zip(ms,g['meshes']):
+                assert mesh['name']==m.name
+                prim=mesh['primitives'][0]
+                faces=get(prim['indices'],'<u2').reshape(-1,3)
+                assert np.array_equal(faces,m.ff)
+                m.uv=get(prim['attributes']['TEXCOORD_0'],'<f4').reshape(-1,2)
+                m.ff=faces
+                m.tri=m.ix[faces]
+            source=BytesIO(blocks[g['images'][0]['bufferView']])
+        self.tex=np.asarray(Image.open(source)).astype(float)
         self.grid=np.arange(max(self.im.shape))+.5
         self.z=np.full(self.im.shape[:2],-1e9)
         self.labels=[]
