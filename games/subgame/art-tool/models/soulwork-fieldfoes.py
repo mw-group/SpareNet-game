@@ -19,7 +19,7 @@ foe('sw-moves-shutin', 'the shut-in, a wardrobe with somebody in it', 'sw-shutin
     The doors stay open until 2.30, the person hangs out of them tired; at 2.6 they are closed.
   3 gulp-hold, 1.10 s: from the pose gulp has at 1.32 s: it has caught somebody: arms with the prey before the open case, rocks it twice gently, lets go. Ends in the pose gulp has at 2.30 s.
   4 slam, 1.50 s, HIT 0.62-0.78: only its RIGHT door opens and is drawn far back to the side like a hand before a slap (held 0.25-0.52), then it flaps round flat across the front, 2.2 m far because the whole case turns into it; stands open till 1.35.
-  5 tip, 3.10 s, HIT 1.30-1.42, STEP 1.5 m from 1.05 to 1.35: the whole case leans BACK on its heels, 25 degrees, toes in the air (held 0.6-1.0), then falls forward like a plank, flat on its face at 1.35: the upper edge strikes 2.4 m before the root. Doors spring open below it; two arms press it up like a man doing a push-up, twice in vain, up at 3.1.
+  5 tip, 3.10 s, HIT 1.30-1.42, STEP 1.5 m from 1.05 to 1.35: the whole case leans BACK on its heels, 25 degrees, toes in the air (held 0.6-1.0), then falls forward like a plank, flat on its face at 1.35; while it falls the legs fold in under the plinth, so that it is not longer than the case itself: the upper edge strikes 2.4 m before the root, not further. Doors spring open below it; two arms press it up like a man doing a push-up, twice in vain, up at 3.1.
   6 fall, 4.00 s, HIT 0.65-0.75: struck from BEHIND: it staggers on its toes, arms come out and grope for something to hold, falls flat on its front at 0.70 without any step; lies there helpless, bare back board up, legs kick in the air, till 3.0; rolls half over an edge, up at 4.0.
   7 whirl, 1.90 s, HIT 0.75-1.00: somebody is behind it: both doors open to the half, case wound to the left (held 0.35-0.68), then one full turn to the right with both doors flying out straight; turns a little too far, comes to rest.
   8 hurt, 0.50 s: struck on the doors: the case rocks, clothes sway in the gap.
@@ -46,13 +46,12 @@ foe('sw-moves-rummager', 'the rummager', 'sw-rummager', IDLE, """  1 notice, 0.6
   2 throw, 1.50 s, HIT 0.85-0.95: its back to the player: bends, picks something up with both hands (0.30), holds it to its eyes (0.45-0.62), no, and throws it over its own head backwards without looking: hands let go at 0.62 high above the head, moving back; digs on at once. (The thing is made by the game.)
   3 run, 0.50 s, loop, two steps at 5.0 m/s: flees with the bundle, one hand behind on its knot.
   4 swing, 1.60 s, HIT 0.62-0.84: takes the bundle off the shoulder by its knot with both hands, winds round with it (held 0.28-0.55, bundle low behind the hip), then swings it once all round itself level at hip height, 1.7 m far, is carried round by it, sits down for a moment, shoulders it again.
-  5 swing2, 2.20 s, HIT 0.85-1.12: the same with a bundle in which there is lead: it can hardly be lifted, drags along the floor in the wind up (held 0.45-0.78), then flies wide, 2.2 m, and pulls the little one off its feet so that it lies on the belly behind it until 1.7.
-  6 scatter, 3.00 s: struck; the bundle has burst at 0.0 (the game hides 'bundle', shows 'rags'): it throws up its hands, drops on its seat at 0.35, legs apart, and sorts: this to the left, that to the right, holds one up, no; at 2.6 it ties the sheet together again and gets up.
-  7 hurt, 0.40 s: a hop and a jerk, both hands to the bundle.
-  8 open, 2.20 s, loose end: falls on its back onto the bundle like a beetle, arms and legs up, tired. Ends there.
-  9 killed, 1.60 s, from the last pose of open: """ + STAB.format('the breast, slanting downwards,') + """; Ends lying.
-  10 rise, 0.80 s, from the last pose of killed up into idle.
-  11 die, 2.20 s: gets smaller and smaller over its bundle, puts both arms round it, lays the head on it as on a pillow, still.""",
+  5 scatter, 3.00 s: struck; the bundle has burst at 0.0 (the game hides 'bundle', shows 'rags'): it throws up its hands, drops on its seat at 0.35, legs apart, and sorts: this to the left, that to the right, holds one up, no; at 2.6 it ties the sheet together again and gets up.
+  6 hurt, 0.40 s: a hop and a jerk, both hands to the bundle.
+  7 open, 2.20 s, loose end: falls on its back onto the bundle like a beetle, arms and legs up, tired. Ends there.
+  8 killed, 1.60 s, from the last pose of open: """ + STAB.format('the breast, slanting downwards,') + """; Ends lying.
+  9 rise, 0.80 s, from the last pose of killed up into idle.
+  10 die, 2.20 s: gets smaller and smaller over its bundle, puts both arms round it, lays the head on it as on a pillow, still.""",
   'Three to five of them at once, 2 to 10 metres away, mostly from behind.', "Quick, busy, absent-minded, like a bird on the ground: jerks and pauses, never smooth. It is not angry with anybody, it is only looking. The bundle is heavier than itself and always half a beat late.")
 
 foe('sw-moves-household', 'the Household in its first shape, a house on six legs', 'sw-household', IDLE, """  1 notice, 2.0 s, from the first pose of 'count': the lamp curtains are drawn aside together, the house lifts itself on its legs, front first, shakes dust off the roof, the door turns to the front. Ends in idle.
