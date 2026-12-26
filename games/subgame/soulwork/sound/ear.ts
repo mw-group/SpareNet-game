@@ -129,12 +129,14 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
   'casting-spike': { plain: ['hit-spike', 0.75, 1], strong: ['hit-spike', 0.9, 0.93], ring: 1.1, end: 1.08 },
   'hand-scale': { plain: ['hit-pan', 0.8, 1], strong: ['hit-pan', 0.95, 0.94], ring: 1.14, end: 1.08 },
   'smoothing-iron': { plain: ['hit-flat', 0.65, 1], strong: ['hit-flat', 0.85, 0.92], ring: 0.96, end: 0.94 },
-  'prop-post': { plain: ['hit-post', 0.8, 1], strong: ['hit-post', 0.95, 0.92], ring: 0.88, end: 0.88 },
+  'prop-post': { plain: ['hit-post', 0.65, 1], strong: ['hit-post', 0.85, 0.92], ring: 0.88, end: 0.88 },
   // A board like a door leaf, a spool with its rope, a scraper for rust.
   'push-board': { plain: ['hit-board', 0.7, 1], strong: ['hit-board', 0.95, 0.9], ring: 0.9, end: 0.9 },
   'rope-spool': { plain: ['hit-spool', 0.9, 1], strong: ['hit-spool', 1, 0.94], ring: 1.04, end: 1.04 },
   'rust-knife': { plain: ['hit-rust', 0.7, 1], strong: ['hit-rust', 0.9, 0.93], ring: 1.12, end: 1.1 },
 };
+/** Files that came out louder than their like in the first three areas, measured over their loudest fifth of a second: a foe goes down no louder than about -18, a blow no louder than about -13. */
+const LEVEL: Record<string, number> = { 'strike-dies': 0.54, 'ladle-dies': 0.6, 'mis-dies': 0.54, 'trim-dies': 0.85, 'hung-dies': 0.56, 'mis-scatters': 0.55, 'strike-ring': 0.72, 'strike-amiss': 0.85, 'ladle-pours': 0.8, 'mis-hit-high': 0.85, 'pave-slams': 0.58, 'invert-drops': 0.8, 'listen-strikes': 0.8 };
 /** The air of a weapon that is not swung like the others: name, how long before the blow it is loudest. */
 const AIRY: Record<string, [name: string, before: number]> = { rule: ['rule-swing', 0.12], plumb: ['plumb-swing', 0.18] };
 /** Kills and finishing thrusts have a sound of their own. */
@@ -440,7 +442,7 @@ export class Ear {
     }
     this.place(dt); this.fetch(); this.tones(dt); this.inside(dt); this.above(); this.blows(dt, still); this.rests(dt);
     for (const [name, weak] of Object.entries(OVER)) if (this.now.has(name)) for (const q of weak) this.now.delete(q);
-    for (const [name, o] of this.now) hear(this.ctx, name, o); this.now.clear();
+    for (const [name, o] of this.now) hear(this.ctx, name, LEVEL[name] ? { ...o, volume: o.volume * LEVEL[name] } : o); this.now.clear();
   }
 
   /** The feet of the foes: heavy ones are heard at every step, light ones hardly ever. */
