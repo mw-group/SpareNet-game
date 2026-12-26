@@ -1,6 +1,7 @@
 # Writes the briefs of the bodies of the second batch of soulwork: the cold foundry, the street of the morning weighing, the low pan with its boss.
 # Who they are: soulwork/docs/FOUNDRY.md, STREET.md, LOWPAN.md. Sizes and forms: soulwork/foes/boxes.ts. Moves: soulwork/content/foes.ts, docs/FOES.md.
 # The blows come afterwards, on the accepted rigs. python3 soulwork-batch2.py; do not queue before the grey boxes have been walked.
+# For the blows, from 02: the weigher's kick leans the whole body back 16 degrees with the beam level; miscast's melt motions follow its falling apart.
 import json, os, runpy
 here = os.path.dirname(os.path.abspath(__file__))
 pillar = runpy.run_path(os.path.join(here, 'soulwork-pillar.py'))
@@ -82,12 +83,12 @@ brief('sw-underfloor', """The underfloor: somebody who nailed himself in under t
 The sign of it: two very large, bony, pale hands, almost WHITE, with nails that have become broad and hard like chisels, thin arms 1.0 m long. He holds a small flat bundle pressed under his shirt.""",
   'Under a wooden floor on which the hero walks, seen from above at 1 to 4 metres; twice in its life it lies on the boards.' + STREET, 2200,
   """- SKELETON: an armature of its own, 'sw-underfloor': root (on the TOP of the floor, y = 0, never moves), 'all' (child of root: carries the body up and down), hips, spine, chest, neck, head; per side shoulder, arm, fore, hand, 'fingA', 'fingB' (index and the rest, two joints each), thumb, leg, shin, foot; and three boards: 'board', 'left', 'right' (children of root).
-- MESHES: 'body' and 'boards': three old floor planks, worn dark wood, 4 cm thick: middle 0.34 x 1.30 m, left 0.44 x 1.20, right 0.46 x 1.20, lying side by side with 1 cm gaps, tops at y = 0.02, scratched grooves round the cracks, nails. The game lays them into its own wooden floor: calm, grey, plain. One texture 1024 x 512.""" + HUES + """
+- MESHES: 'body' and 'boards': three old floor planks, worn dark wood, 4 cm thick: middle 0.34 x 1.30 m, left and right 0.45 x 1.20 each, side by side with 1 cm gaps, 1.3 m wide together, top of the middle one at y = 0.02; the left and right one rest 3 cm lower, INSIDE the game's floor, and are only seen when they are pushed up; scratched grooves round the cracks, nails. The game lays them into its own wooden floor: calm, grey, plain. One texture 1024 x 512.""" + HUES + """
 - THE BODY STANDS UPRIGHT UNDER THE FLOOR in most motions, arms straight up; what is below y = 0 is not seen in the game.
 - """ + RIG + """
   'listens' 4.0 s loop: all of it is 1.3 m below; only four finger tips feel along the crack between two boards, stop, listen.
   'drags' 1.2 s loop: nothing but the middle board lifts by 3 cm and falls back.
-- The skin must survive this: hands through the lifted boards, grasping at an ankle 0.35 m above the floor; both hands flat on the boards; the whole body lying long and flat on its belly on the floor, arms ahead.""", SHEET, BODY + [ART + 'street.jpg'])
+- The skin must survive this: all three boards pushed up at once, left and right by 0.25 m and tilted outwards like a roof turned over (the hero stands on the middle one and hides it: the outer ones are the warning); hands through the lifted boards, grasping at an ankle 0.35 m above the floor; both hands flat on the boards; the whole body lying long and flat on its belly on the floor, arms ahead.""", SHEET, BODY + [ART + 'street.jpg'])
 
 brief('sw-hungout', """The hung-out: weighed so often that nothing was left; the family pegged it to the washing line so that the wind should not take it. It hangs among sheets. A PERSON AS FLAT AS A SHIRT: 1.95 m from the shoulders to the toes, 0.62 m wide, 2 to 5 cm thick, long thin shirt sleeves in which the arms hang flat, trouser legs, flat long feet a hand's breadth above the floor. The skin is like washed linen, pale grey, with fold lines as from ironing. The face is flat too, seen from the front a gentle sleeping face, drawn with few strokes, from the side only a line.
 The signs of it: TWO BIG WOODEN PEGS on the shoulders, and the shadow of ten FINGERS through the cloth. Beside a real sheet it must be nearly the same tone: one should walk past it once.""",
@@ -127,7 +128,7 @@ brief('sw-sunk', """The sunk: one who did not move away when his street went und
 - MESHES: 'body', 'wave' (a flat round swelling of the lead's surface, 0.8 m wide, 7 cm high, its rim running out to y = 0 without an edge, dull grey with one paler ring) and 'wake' (a flatter one behind it). One texture 512 x 512.""" + HUES + """
 - """ + RIG + """
   'still' 3.0 s loop: everything 1.4 m below; the wave rises to 3 cm and sinks. 'ripples' 0.9 s loop, 2.5 m/s, moves forward under the surface: wave and wake pulse; nothing else is seen.
-- The skin must survive this: arms straight up out of the lead, hands grasping an ankle; both hands flat on the surface, half the face between them; lying on the belly on the surface, arms ahead.""", SHEET, BODY + [ART + 'lowpan.jpg'])
+- The skin must survive this: the wave grown to 1.8 m across; both hands coming up FAR APART, 0.7 m to the left and right of the middle, and closing round an ankle in it (the hero stands in the middle and hides it); arms straight up out of the lead; both hands flat on the surface, half the face between them; lying on the belly on the surface, arms ahead.""", SHEET, BODY + [ART + 'lowpan.jpg'])
 
 brief('sw-allbearer', """THE BEARER OF ALL, the boss of the low pan. He is the one who never said "only for a moment"; he said: "Put it here with me." So everybody did, and nobody came back for it. See the hill with a head at the top of refs/lowpan.jpg. An immense, gentle, tired man, 3.6 m high ALTHOUGH he is bent by 48 degrees; upright, which he has not been for centuries, he would be 4.4 m. Broad as a gate, long heavy arms that reach the ground, enormous open hands, calves like pillars, bare feet. His face always looks at the ground: broad, plain, bearded, kind, with heavy eyelids. A sleeveless coat of
 thick dark cloth, patched, a wide girdle of rope, felt pads on both shoulders.
