@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 INK, PAPER = np.array([29, 27, 25.]), np.array([226, 221, 211.])
-GROUNDS = {'stone': (158, 1.1), 'earth': (146, 1.15), 'rock': (150, 1.1), 'planks': (140, 1.05), 'plain': (188, 1.2), 'ledge': (156, 1.15), 'runs': (166, 0.4), 'runs-old': (138, 0.45)}
+GROUNDS = {'stone': (158, 1.1), 'earth': (146, 1.15), 'rock': (150, 1.1), 'planks': (140, 1.05), 'plain': (188, 1.2), 'ledge': (156, 1.15), 'runs': (166, 0.4), 'runs-old': (138, 0.45), 'black': (82, 3.2), 'lead': (214, 1.5)}
 
 src, dst = sys.argv[1:3]
 for name, (middle, strength) in GROUNDS.items():
