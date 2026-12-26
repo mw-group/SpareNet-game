@@ -1,0 +1,63 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for the interface. All menus are paper: a ledger and receipts from the weighing house, thick, soft with age, written in ink, with a red seal and small copper nails.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "A clerk's desk late in the evening. One pair of hands, very near, light and dry. No room, no reverberation, no tone, nothing electronic, no click of a button, no sparkle, no fanfare.",
+ "music": [],
+ "note": "No music in this order. Everything is heard above a quiet wind of about -45 LUFS and sometimes a soft piece of music, on headphones and on phone speakers: the paper must live between 800 Hz and 6 kHz without ever hissing. Every sound begins at once: its first clear contact within 0.02 s, since it answers a press of a button.",
+ "effects": [
+  {
+   "name": "ui-open",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "The ledger is opened, or a thick sheet is taken up: the cover comes off the pages, one soft broad rustle that rises. About -27 LUFS.",
+   "zh": "打开账本"
+  },
+  {
+   "name": "ui-close",
+   "seconds": 0.22,
+   "often": "often",
+   "what": "The ledger is shut or the sheet laid down: shorter and duller than opening, one soft clap of paper on paper and a little air. It falls where opening rises. About -27 LUFS.",
+   "zh": "合上账本"
+  },
+  {
+   "name": "ui-page",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "One page of the ledger is turned: thumb at the edge, the sheet passes over, lies down. Lighter and quicker than opening. About -28 LUFS.",
+   "zh": "翻一页",
+   "count": 3
+  },
+  {
+   "name": "ui-move",
+   "seconds": 0.1,
+   "often": "very often, up to eight times a second",
+   "what": "A fingertip moves one line down on the paper: hardly more than a touch, soft, short, dry. It must not annoy after five hundred times in a row: no click, no sharp beginning, nothing above 4 kHz that pricks. About -34 LUFS. The four differ only as four touches of the same finger differ.",
+   "zh": "手指挪一格",
+   "count": 4
+  },
+  {
+   "name": "ui-seal",
+   "seconds": 0.4,
+   "often": "rarely",
+   "what": "The heaviest of all: the player has turned weight into strength, and a red seal is pressed on the paper. First the dull, full press of a stone stamp on paper over wood, loudest within the first 0.03 s and with body on a phone too (300 to 700 Hz); then at about 0.22 s the paper lets go of the ink with a small sticky sound. About -22 LUFS.",
+   "zh": "盖红印"
+  },
+  {
+   "name": "ui-coin",
+   "seconds": 0.35,
+   "often": "rarely",
+   "what": "A small copper nail is driven into the handle of a weapon with one tap: a small bright dry tap of a light hammer, copper biting into hard wood, no ring that lasts longer than 0.1 s. About -24 LUFS.",
+   "zh": "钉一颗铜钉"
+  },
+  {
+   "name": "ui-slip",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A small slip of paper comes up at the edge of the picture because something was found: a narrow strip is pushed out from under a stack, one quick thin slide with a tiny end. Friendly, unobtrusive. About -29 LUFS.",
+   "zh": "冒出小纸条",
+   "count": 2
+  }
+ ]
+}
