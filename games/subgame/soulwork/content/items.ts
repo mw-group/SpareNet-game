@@ -607,7 +607,7 @@ const items: Record<string, Item> = {
     use: ['Short and heavy. Hot for a while after you rest at a lamp: strike then. Once cold it is only a lump of lead.', '短くて重い。灯で休んだあと、しばらく熱い。熱いうちに打つこと。冷めれば、ただの鉛。', '又短又沉。在灯旁歇过，会烫一阵子，趁热打才疼。凉了就是一块铅。'],
     text: [
       'For pressing a hem flat, until nothing shows.\nA button has left its ring on the underside.',
-      '裾を平らに押さえる道具。中に何かあると、見えなくなるまで。\n底に、釦の跡がひとつ、丸く残っている。',
+      '裾を平らに伸ばす道具。中に何か入っていても、わからなくなるまで。\n底に、釦の跡がひとつ、丸く残っている。',
       '用来熨衣摆，熨到看不出里面有东西。\n底面上，印着一颗扣子的圆痕。',
     ] },
   'lined-head': {
@@ -683,7 +683,7 @@ const items: Record<string, Item> = {
     ] },
   'casting-spike': {
     name: ['Sprue Spike', '湯口の釘', '浇口钉'],
-    use: ['Thrown. Each uses a little of your weight and slows the foe. A foe holds five; more glance off. Fetch them once it is down.', '投げる。重みを少し使い、刺さった相手は遅くなる。一体に五本まで、あとは弾かれる。倒せば拾える。', '投出去用。每支花一点重量，钉中的变慢。一只最多钉五支，再投会弹开。打倒后捡得回来。'],
+    use: ['Thrown. Each one costs you a little weight and slows the foe. A foe holds five; more glance off. Fetch them once it is down.', '投げる。重みを少し使い、刺さった相手は遅くなる。一体に五本まで、あとは弾かれる。倒せば拾える。', '投出去用。每支花一点重量，钉中的变慢。一只最多钉五支，再投会弹开。打倒后捡得回来。'],
     text: [
       'What stays in the channel when a mould is full. One breaks it off and throws it back in the pool.\nSomebody ground this one to a point, and took a long time over it.',
       '鋳型が満ちたあと、注ぎ口に残る切れ端。折って、池に戻す決まりだ。\nこの一本は、誰かが尖らせてある。ずいぶん時間をかけて。',
@@ -710,7 +710,7 @@ const items: Record<string, Item> = {
     use: ['Of middling weight. Cold lead will not cling to you.', 'ほどほどの重さ。冷たい鉛が、身につかない。', '不轻不重。冷铅沾不到身上。'],
     text: [
       'Oiled so often that it stands up by itself.\nThere is a pocket on the inside, as large as the spout of a jug.',
-      '何度も油をひいて、ひとりで立つほど固い。\n裏に、隠しがひとつ。水差しの口が、ちょうど入る大きさだ。',
+      '何度も油をひいて、ひとりで立つほど固い。\n裏に、ポケットがひとつ。水差しの口が、ちょうど入る大きさだ。',
       '上过太多次油，自己就能立住。\n里侧缝了一个口袋，正好放得下一只壶嘴。',
     ] },
   'caster-arms': {
@@ -843,16 +843,16 @@ const items: Record<string, Item> = {
     use: ['Heavy and wide. Hardly hurts, but shoves far. Against a wall, the foe stands dazed for a good while.', '重くて幅が広い。ほとんど痛くないが、遠くまで押す。壁に当てれば、相手はしばらく動けない。', '又重又宽。几乎不疼，推得很远。推到墙上，对方要愣好一会儿。'],
     text: [
       'As wide as a door. The lower edge is bound in felt, so as not to wake anyone.\nThe grip has been wiped after every use.',
-      '戸と同じ幅の板。誰も起こさないように、下の縁に羊毛が張ってある。\n握りは、使うたびに拭いてある。',
+      '戸と同じ幅の板。誰も起こさないように、下の縁に毛氈が張ってある。\n握りは、使うたびに拭いてある。',
       '有一扇门那么宽。底边包着毡子，免得吵醒别人。\n把手每次用完都擦过。',
     ] },
   'rope-spool': {
     name: ['Spool of Rope', '綱の糸巻き', '一轴绳子'],
-    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot go four metres for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手はしばらく遠くへ行けない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
+    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手はしばらく遠くへ行けない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
     text: [
-      'Two hundred metres, wound without one crossing.\nThe last arm\'s length has been tied and untied until it is soft.',
-      '二百メートル、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、やわらかい。',
-      '两百米，绕得一圈不乱。\n只有绳头那一臂长，系了又解，都软了。',
+      'Two hundred yards, wound without one crossing.\nThe last arm\'s length has been tied and untied until it is soft.',
+      '百尋あまり、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、やわらかい。',
+      '六十丈，绕得一圈不乱。\n只有绳头那一臂长，系了又解，都软了。',
     ] },
   'plain-head': {
     name: ['White Cap', '白い帽子', '白帽'],
@@ -867,7 +867,7 @@ const items: Record<string, Item> = {
     use: ['Weighs almost nothing. Carry no weight and stand still, and your breath comes back faster.', 'ほとんど重さがない。重みを何も持たずに立ち止まれば、息が早く戻る。', '几乎没有重量。身上一点重量都不带，站着不动，力气回得更快。'],
     text: [
       'There were pockets. Someone has sewn them shut, with very small stitches.\nRound the waist, the cloth is worn by a rope.',
-      '隠しがあったらしい。とても細かい針目で、縫い閉じてある。\n腰のまわりだけ、綱に擦れている。',
+      'ポケットがあったらしい。とても細かい針目で、縫い閉じてある。\n腰のまわりだけ、綱に擦れている。',
       '本来有口袋，用很细的针脚缝死了。\n腰上一圈，是绳子磨的。',
     ] },
   'plain-arms': {
@@ -965,7 +965,7 @@ const items: Record<string, Item> = {
 
   // ═════════ The ninth area, the Mud Bed: docs/MUD.md ═════════
   spade: {
-    name: ['Spade', '鋤', '铲子'],
+    name: ['Spade', 'シャベル', '铲子'],
     use: ['Long, of middling weight. A common foe finished with it never comes back. One for each rest at a lamp.', '長くて、重さはほどほど。これでとどめを刺した雑魚は、二度と戻らない。灯で休むごとに一体まで。', '很长，不轻不重。最后一下用它打倒的小怪，再也不会回来。每在灯旁歇一次，只管一只。'],
     text: [
       'Somebody left it standing in the ground.\nThe grass has grown up round it, and not over it.',
