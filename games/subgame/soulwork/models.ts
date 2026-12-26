@@ -194,7 +194,9 @@ const course = (look: string, x0: number, z0: number, x1: number, z1: number, y:
   return l;
 };
 /** The white city: walls of plaster, floors of pale stone with clear joints, its own light from the south so that every house has a side in the shade. */
-const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175, treads: 0.25, blocks: WHITE,
+const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175, treads: 0.25,
+  // The one rope that stays taut: out from under the winch, along the floor, over a worn roller and down.
+  blocks: [...WHITE, { look: 'rope', color: '#5f574b', size: [33.4, 0.09, 0.09], at: [-251.65, 100.06, 0] }, { look: 'beam', size: [0.3, 0.3, 6], at: [-234.98, 99.86, 0] }],
   tints: { roof: '#e2e0da', worn: '#8f897f', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
   things: { wardrobe: FIELD.things!.wardrobe, bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The chain: nothing but iron, and boards where somebody lives. */

@@ -592,7 +592,7 @@ export class World implements Field {
   /** How laden the hero is on a lift, with the heap that lies on it. */
   private pressing(l: Link): number { const p = this.deeds.drop, on = p && !this.bearer && flat({ x: l.high[0], z: l.high[2] }, p.at[0], p.at[2]) < 2; return this.parts.grade(this.deeds, on ? p.weight : 0); }
   /** Those nobody has to let go: they feel who stands on them. */
-  private stood = 0;
+  private stood = 0; private still = new Set<string>();
   private feels(dt: number): void {
     const h = this.hero, d = this.deeds; let on = false;
     for (const a of this.areas) for (const l of a.links) if (l.self && l.needs !== undefined) {
@@ -600,7 +600,9 @@ export class World implements Field {
       const q = d.drop, heap = !!q && !this.bearer && Math.hypot(q.at[0] - p.x, q.at[2] - p.z) < 1.6 && Math.abs(q.at[1] - p.y) < 0.6, riding = this.walk.ride?.link === l;
       if (riding) { const r = this.walk.ride!; if (heap) q!.at = [q!.at[0], q!.at[1] + spot(r.k).y - p.y, q!.at[2]]; continue; }
       if (h.way === 'ground' && h.stance === 'idle' && flat(h, p.x, p.z) < 1.2 && Math.abs(h.y - p.y) < 0.5 && (at < 0.02 || at > 0.98)) {
-        const grade = this.parts.grade(d, heap ? q!.weight : 0), down = grade >= l.needs; if (down !== (at > 0.5) || (l.to && !this.has(l.to))) continue;
+        const grade = this.parts.grade(d, heap ? q!.weight : 0), down = grade >= l.needs; if (l.to && !this.has(l.to)) continue;
+        // At rest under somebody it will not carry: said once, or he takes it for a thing that only lies there.
+        if (down !== (at > 0.5)) { if (Math.abs(at - home) < 0.02 && !this.still.has(l.id)) { on = true; if ((this.stood += dt) > 1.2) { this.stood = 0; this.still.add(l.id); this.tell({ t: l.floats ? 'too-heavy' : 'too-light', id: l.id }); } } continue; }
         on = true; if ((this.stood += dt) > 0.6) { this.stood = 0; this.called.delete(l.id); this.tell({ t: 'moved', id: l.id }); this.walk.mount(h, l); this.near = null; }
       // Never down onto his head. What lies on a mat comes down with it, so it is waiting for nobody up there.
       } else if (Math.abs(at - home) > 0.02 && (!heap || !home) && !this.called.has(l.id) && (home || h.y > p.y - 0.5 || flat(h, l.low[0], l.low[2]) > 2) && (flat(h, p.x, p.z) > 6 || Math.abs(h.y - p.y) > 3)) this.called.set(l.id, home);

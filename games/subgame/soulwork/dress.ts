@@ -198,7 +198,8 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
   // Ladders go on a little above the edge.
   if (made(kit.ladder)) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
     const high = l.high[1] - l.low[1] + 0.9, n = Math.max(1, Math.round(high / 1.8)), y = l.yaw / DEG;
-    for (let i = 0; i < n; i++) put(kit.ladder, l.low[0] + Math.sin(y) * 0.2, l.low[1] + i * high / n, l.low[2] + Math.cos(y) * 0.2, l.yaw, [1, high / n / 1.8, 1]);
+    // Let down from above only: its lower part is drawn by scene.ts, once it hangs there.
+    for (let i = l.first === 'high' ? n - 1 : 0; i < n; i++) put(kit.ladder, l.low[0] + Math.sin(y) * 0.2, l.low[1] + i * high / n, l.low[2] + Math.cos(y) * 0.2, l.yaw, [1, high / n / 1.8, 1]);
   }
   for (const w of a.walls) { yield;
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), turn = Math.atan2(-dz, dx) * DEG, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
