@@ -193,9 +193,9 @@ const rummager: Sort = {
   ]),
   answer: { after: 1, do: 'scatter' },
   choices: [
-    { do: 'throw3', gap: [1.4, 3.4], side: [150, 180], weight: 2, cool: 1.2, phase: 0 },
-    { do: 'throw5', gap: [3.2, 5.4], side: [150, 180], weight: 2, cool: 1.2, phase: 0 },
-    { do: 'throw7', gap: [5.2, 7.6], side: [150, 180], weight: 2, cool: 1.2, phase: 0 },
+    { do: 'throw3', gap: [1.4, 3.4], side: [150, 180], weight: 2, cool: 1.2, phase: 0, seen: 50, open: true },
+    { do: 'throw5', gap: [3.2, 5.4], side: [150, 180], weight: 2, cool: 1.2, phase: 0, seen: 50, open: true },
+    { do: 'throw7', gap: [5.2, 7.6], side: [150, 180], weight: 2, cool: 1.2, phase: 0, seen: 50, open: true },
     { do: 'swing', gap: [0, 1.3], side: [0, 180], weight: 3, cool: 2.4, phase: 0 },
     { do: 'swing2', gap: [0, 1.8], side: [0, 180], weight: 3, cool: 1.8, phase: 1 },
   ],
@@ -205,7 +205,7 @@ const rummager: Sort = {
 /** 一家子. Those for whom nobody came became one house. It counts: six sit there, and one place is empty. Break its legs; then they stand round the table, hand in hand. */
 const household: Sort = {
   id: 'household', hp: 1400, radius: 2.3, poise: 170, calm: 8, tall: 5.2, firm: 3, mass: 0, big: true, wary: true, taken: 0.8, weight: 80, sight: 18, view: 180, hears: 18, turn: 70, boss: true,
-  open: 3.2, legs: 3, sheds: [0.42, 0.28, 0.14], mends: 'relink', edge: { ahead: 60, side: 60, near: 4 },
+  stays: true, open: 3.2, legs: 3, sheds: [0.42, 0.28, 0.14], mends: 'relink', edge: { ahead: 60, side: 60, near: 4 },
   gathers: { do: 'catch', heal: 0.05, speed: 3.6 },
   phases: [
     phase(1, 1.9, [0.6, 1.8], [0.9, 1.7], { pace: [1, 1.12] }),
@@ -309,7 +309,7 @@ const caller: Sort = {
 /** 扶正的. It stands straight and as crooked as the needle; it bends everything to be like itself. Its answer: stand between the lines, and on the side to which it cannot reach. Half way it stands up straight, and the side is another. */
 const straightener: Sort = {
   id: 'straightener', hp: 1700, radius: 1.0, poise: 190, calm: 8, tall: 4.4, firm: 3, mass: 0.05, big: true, wary: true, taken: 0.75, weight: 60, sight: 18, view: 180, hears: 18, turn: 48, boss: true,
-  open: 3, edge: { ahead: 60, side: 60, near: 4 }, counts: ['look1', 'look2', 'look3'],
+  stays: true, open: 3, edge: { ahead: 60, side: 60, near: 4 }, counts: ['look1', 'look2', 'look3'],
   phases: [
     phase(1, 1.7, [0.6, 2.2], [0.5, 1.2], { pace: [1, 1.12] }),
     phase(0.5, 2.0, [0.6, 2.2], [0.4, 1.0], { pace: [1.04, 1.22], enter: 'stand' }),

@@ -49,6 +49,8 @@ export interface Choice {
   thirst?: number;
   /** While the hero fights somebody else, only from within this many degrees of that one, as he sees them: it must be in the picture. */
   seen?: number;
+  /** Only with nothing between it and him: what is thrown does not go through walls. */
+  open?: boolean;
 }
 
 export interface Phase {
@@ -111,6 +113,8 @@ export interface Sort extends Kind {
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */
   edge?: { ahead: number; side: number; near: number };
+  /** A boss that does not wake before the mist of its room is shut, whatever it hears outside. */
+  stays?: boolean;
   choices: Choice[];
   links: Link[];
 }

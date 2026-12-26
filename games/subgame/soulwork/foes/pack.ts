@@ -154,6 +154,7 @@ export class Pack {
         continue;
       }
       if (hero.stance === 'dead' || Math.abs(hero.y - f.y) > 3) continue;
+      const room = s.stays ? field?.place(f)?.room : undefined; if (room && field?.room?.id !== room) continue;
       const told = (this.called.get(f.id)?.until ?? 0) > this.now ? 1.5 : 1;
       const seen = d < s.sight * told && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
       const woken = f.stance === 'hurt' || d < s.hears * told * (field?.loud ?? 1) * noise;
@@ -226,7 +227,7 @@ export class Pack {
     // Struck again and again it answers at once, if nobody else's blow is on its way.
     if (s.answer && m.struck >= s.answer.after && !(m.last === s.answer.do && m.again > 0) && this.clear(f, up, s.moves[s.answer.do])) { this.begin(o, f, m, s, s.answer.do, this.pace(p.pace, m.phase, s, share)); return o; }
     if (m.wait <= 0) {
-      const pick = this.choose(f, m, s, hero, up);
+      const pick = this.choose(f, m, s, hero, up, field);
       if (pick) { m.cool.set(pick.do, pick.cool); this.begin(o, f, m, s, pick.do, this.pace(p.pace, m.phase, s, share)); return o; }
     }
     if (s.digs && m.phase === 0) this.digs(dt, f, m, s, hero, up, o, field); else if (!ear || ear.ago < 1.5) this.place(dt, f, m, s, hero, up, o);
@@ -333,7 +334,7 @@ export class Pack {
     return near ? angle(bearing(hero, f) - bearing(hero, near)) : 0;
   }
 
-  private choose(f: Body, m: Mind, s: Sort, hero: HeroBody, up: Body[]): Choice | null {
+  private choose(f: Body, m: Mind, s: Sort, hero: HeroBody, up: Body[], field?: Field): Choice | null {
     if (Math.abs(hero.y - f.y) > 1.5 || hero.stance === 'down' || hero.stance === 'dead') return null;
     const small = up.filter((b) => !this.sorts[b.sort].boss);
     if (!s.boss) {
@@ -346,7 +347,8 @@ export class Pack {
     const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - f.r - 0.35, turned = angle(bearing(f, hero) - f.face), side = Math.abs(turned), off = Math.abs(this.aside(f, hero, up));
     const list = s.choices.filter((c) => (c.phase ?? m.phase) === m.phase && (m.cool.get(c.do) ?? 0) <= 0 && gap >= c.gap[0] && gap <= c.gap[1]
       && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35)
-      && (c.seen === undefined || off <= c.seen) && (c.flank === undefined || turned * c.flank > 0));
+      && (c.seen === undefined || off <= c.seen) && (c.flank === undefined || turned * c.flank > 0)
+      && (!c.open || !field || field.ground.ray(eye(f), eye(hero)) >= 1));
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
     const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do]));
