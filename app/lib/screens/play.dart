@@ -35,6 +35,8 @@ class _PlayScreenState extends State<PlayScreen> {
   bool _mayLeave = true;
   double _pulled = 0;
   Ads? _ads;
+  // Where the game wants a strip of advertising: 'top', 'bottom' or 'none'.
+  String _strip = 'none';
 
   @override
   void didChangeDependencies() {
@@ -93,9 +95,15 @@ class _PlayScreenState extends State<PlayScreen> {
 
   /// What the game tells the app. Its word on whether the player may leave: `{"mw":"leave","data":{"ok":true}}`;
   /// its statistics of play: `{"mw":"track","data":{...}}`, passed on to the site; a short shake of the phone:
-  /// `{"mw":"vibrate","data":{"strength":"medium"}}`; a request for an ad: `{"mw":"ad","data":{"kind":"break","id":1}}`.
+  /// `{"mw":"vibrate","data":{"strength":"medium"}}`; a request for an ad: `{"mw":"ad","data":{"kind":"break","id":1}}`;
+  /// where it wants a strip of advertising: `{"mw":"ad","data":{"kind":"banner","id":0,"where":"bottom"}}`.
   /// Anything else is ignored.
   void _onGameMessage(String text) {
+    final strip = bannerSaid(text);
+    if (strip != null) {
+      if (strip != _strip && mounted) setState(() => _strip = strip);
+      return;
+    }
     final ad = adSaid(text);
     if (ad != null) { _onAd(ad.kind, ad.id); return; }
     final shake = vibrateSaid(text);
@@ -133,7 +141,7 @@ class _PlayScreenState extends State<PlayScreen> {
   }
 
   void _retry() {
-    setState(() { _failure = null; _ready = false; _mayLeave = true; });
+    setState(() { _failure = null; _ready = false; _mayLeave = true; _strip = 'none'; });
     _web.loadRequest(Uri.parse(widget.game.playUrl));
   }
 
@@ -144,7 +152,16 @@ class _PlayScreenState extends State<PlayScreen> {
       backgroundColor: Colors.black,
       body: Stack(children: [
         // The game keeps clear of the top and the bottom here; the sides are kept clear for every screen in main.dart.
-        Positioned.fill(child: SafeArea(child: WebViewWidget(controller: _web))),
+        // A strip of advertising the game asked for stands above or below the game, never on it.
+        Positioned.fill(
+          child: SafeArea(
+            child: Column(children: [
+              if (_strip == 'top') KeyedSubtree(key: const Key('strip-top'), child: (_ads ?? const NoAds()).banner()),
+              Expanded(key: const Key('game'), child: WebViewWidget(controller: _web)),
+              if (_strip == 'bottom') KeyedSubtree(key: const Key('strip-bottom'), child: (_ads ?? const NoAds()).banner()),
+            ]),
+          ),
+        ),
         if (!_ready) const Positioned.fill(child: ColoredBox(color: Colors.black, child: Center(child: SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 2.5))))),
         if (_failure != null)
           Positioned.fill(

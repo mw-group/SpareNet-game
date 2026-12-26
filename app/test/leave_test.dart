@@ -37,6 +37,23 @@ void main() {
     expect(adAnswer(4, 'done', ok: true), 'window.__mwAd&&window.__mwAd(4,"done",true)');
     expect(adAnswer(0, 'ready', ok: true), 'window.__mwAd&&window.__mwAd(0,"ready",true)');
   });
+  test('a game says where it wants a strip of advertising', () {
+    expect(bannerSaid('{"mw":"ad","data":{"kind":"banner","id":0,"where":"bottom"}}'), 'bottom');
+    expect(bannerSaid('{"mw":"ad","data":{"kind":"banner","id":0,"where":"top"}}'), 'top');
+    expect(bannerSaid('{"mw":"ad","data":{"kind":"banner","id":0,"where":"none"}}'), 'none');
+    expect(bannerSaid('{"mw":"ad","data":{"kind":"banner","id":0,"where":"left"}}'), null);
+    expect(bannerSaid('{"mw":"ad","data":{"kind":"banner","id":0}}'), null);
+    expect(bannerSaid('{"mw":"ad","data":{"kind":"break","id":3}}'), null);
+    expect(bannerSaid('not json'), null);
+  });
+  test('each store has its own place for the strip, and a test build never uses a real one', () {
+    final places = {for (final ios in [true, false]) for (final test in [true, false]) AdUnits.pick(ios: ios, test: test).bannerUnit};
+    expect(places.length, 4);
+    expect(AdUnits.pick(ios: true, test: true).bannerUnit, startsWith('ca-app-pub-3940256099942544/'));
+    expect(AdUnits.pick(ios: false, test: true).bannerUnit, startsWith('ca-app-pub-3940256099942544/'));
+    expect(AdUnits.pick(ios: true, test: false).bannerUnit, startsWith('ca-app-pub-5484814111303663/'));
+    expect(AdUnits.pick(ios: false, test: false).bannerUnit, startsWith('ca-app-pub-5484814111303663/'));
+  });
   test('what a build shows: test ads while developing, real ones when released, none when switched off', () {
     expect(adsMode(said: '', debug: true), 'test');
     expect(adsMode(said: '', debug: false), 'live');

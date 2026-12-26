@@ -12,7 +12,7 @@
 - `lib/screens/` 首页、搜索、排行、游戏页、我的、游戏画面
 - `lib/links.dart` 游戏画面里的链接分流：游戏地址留在画面里，其它交给手机
 - `lib/notes.dart` Firebase：用量统计和崩溃报告
-- `lib/ads.dart` 广告（AdMob）：游戏之间的插屏广告和玩家自己选择看的激励广告
+- `lib/ads.dart` 广告（AdMob）：游戏之间的插屏广告、玩家自己选择看的激励广告、游戏要求时显示的横幅
 
 游戏画面按游戏的横竖屏锁定方向、隐藏系统栏，左上角有关闭按钮。
 
@@ -33,7 +33,8 @@
 
 游戏自己不显示广告。游戏调用 `ctx.platform.ads.break()` 或 `reward()` 时，引擎把请求交给 App，App 用 AdMob 显示全屏广告，结束后告诉游戏继续（激励广告还告诉它有没有看完）。广告盖住画面期间游戏停住并静音。没有广告可放、或者离上一次广告不到 120 秒时，游戏立刻继续。
 
-- 调试版（`flutter run`）用 Google 的示例广告位，永远是测试广告。正式版（release）用 AdMob 里 Nendory 两个应用的广告位 game-break、game-reward。
+- 横幅：显示权在游戏。游戏调用 `ctx.platform.ads.banner('top' | 'bottom' | 'none')`，App 在游戏画面的上方或下方放一条横幅，游戏画面相应变小，横幅不盖在游戏上；广告还没到时不占位置。游戏不调用就没有横幅。重新载入游戏、离开游戏时横幅收起。宽度变化（转屏）时重新要一条合适尺寸的。
+- 调试版（`flutter run`）用 Google 的示例广告位，永远是测试广告。正式版（release）用 AdMob 里 Nendory 两个应用的广告位 game-break、game-reward、game-banner。
 - 构建参数：`--dart-define=ADS=off` 关掉，`ADS=test` 强制测试广告，`ADS=live` 强制正式广告；`--dart-define=ADS_GAP=120` 两次广告的最短间隔（秒）。
 - 两个应用的 AdMob 编号写在 `android/app/src/main/AndroidManifest.xml` 和 `ios/Runner/Info.plist` 里，`tool/platform.dart` 重新生成平台目录时会补上。
 - 游戏要用带这个功能的引擎重新构建后才会向 App 要广告；旧的游戏包在 App 里不出广告。
