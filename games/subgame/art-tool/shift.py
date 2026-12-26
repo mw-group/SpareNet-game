@@ -1,8 +1,12 @@
 # Moves the shape in a .glb against its origin: python3 art-tool/shift.py <x> <y> <z> <file.glb> ...   (metres, y up)
+# With --below <y> first, only what lies under that height is moved.
 import json, struct, sys
 
-by = [float(v) for v in sys.argv[1:4]]
-for path in sys.argv[4:]:
+args = sys.argv[1:]
+below = float(args[1]) if args[0] == '--below' else float('inf')
+args = args[2:] if args[0] == '--below' else args
+by = [float(v) for v in args[:3]]
+for path in args[3:]:
     raw = bytearray(open(path, 'rb').read())
     size = struct.unpack_from('<I', raw, 12)[0]
     g = json.loads(raw[20:20 + size])
@@ -14,7 +18,9 @@ for path in sys.argv[4:]:
         rows = []
         for n in range(a['count']):
             at = start + n * step
-            struct.pack_into('<3f', raw, at, *(p + d for p, d in zip(struct.unpack_from('<3f', raw, at), by)))
+            old = struct.unpack_from('<3f', raw, at)
+            if old[1] < below:
+                struct.pack_into('<3f', raw, at, *(p + d for p, d in zip(old, by)))
             rows.append(struct.unpack_from('<3f', raw, at))
         a['min'], a['max'] = [min(c) for c in zip(*rows)], [max(c) for c in zip(*rows)]
     text = json.dumps(g, separators=(',', ':')).encode()
