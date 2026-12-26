@@ -32,6 +32,7 @@ WALKS = """  1 {0}-ready, 3.0 s, loop: the stance described above, breathing. {r
   8 {0}-back, 0.84 s, loop at 2.0 m/s backwards, facing the enemy, ball of the foot first.
   9 {0}-guard, 3.0 s, loop: a shield is held before him: left fist in front of the chest at the height of the chin, elbow down, body behind it. {guard}
   10 {0}-guard-walk, 0.92 s, loop at 2.2 m/s forward: the upper body exactly like {0}-guard, the legs stalk forward.
+  11 {0}-toss, 0.72 s, no loop, from and to the first pose of {0}-ready: throws a small lump of lead with the LEFT hand, the weapon stays as it is in ready: short swing back beside the left ear, the hand lets go at 0.30 s in front of the shoulder, high, forwards. No lump mesh.
   In loops with steps refs/sw-moves-walk.glb holds the accepted walk, jog, run and so on with the sword: KEEP THEIR LEGS AND TIMES, change hips and trunk as the weight asks, and make the arms new."""
 SETS = {
   'sw-moves-maulwalk': ('maul', WALKS.format('maul', ready='The weight presses him down a little with every breath.', idle='The hammer stands upside down on the floor beside his right foot, head on the floor, the haft leans to him, fist on the butt; he rests on it more than it on him; once he looks aside. (The bone gripR may turn as far as this needs.)',
