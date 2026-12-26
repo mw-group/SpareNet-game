@@ -66,7 +66,8 @@ export function area(id, next = []) {
     },
     /** Where a new journey wakes up. */
     start(x, y, z, yaw) { a.start = [x, y, z, yaw]; },
-    rest(n, x, y, z, yaw = 0) { a.rests.push({ id: name(n), at: [x, y, z], yaw }); a.lamps.push({ at: [x, r3(y + 1.7), z], radius: 10 }); },
+    /** `guide`: where the Lamplighter stands and which way she faces, 1.3 to 1.8 m from the post with nothing between, clear of the hero, who sits 1.4 m from it towards `yaw`. */
+    rest(n, x, y, z, yaw = 0, guide = undefined) { a.rests.push({ id: name(n), at: [x, y, z], yaw, ...(guide && { guide }) }); a.lamps.push({ at: [x, r3(y + 1.7), z], radius: 10 }); },
     foe(n, kind, x, y, z, yaw = 0, more = {}) { a.foes.push({ id: name(n), kind, at: [x, y, z], yaw, ...more }); },
     item(n, what, x, y, z, more = {}) { a.items.push({ id: name(n), item: what, at: [x, y, z], ...more }); },
     person(n, who, x, y, z, yaw = 0, more = {}) { a.people.push({ id: name(n), who, at: [x, y, z], yaw, ...more }); },

@@ -36,7 +36,7 @@ pad(-230, -114, -70, -110, 0, 'earth', THICK); pad(-230, -160, -34, -114, 0, 'ea
 wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); pad(-57, -6, -46, 6, 0.06, 'stone', { thick: 0.3 }); // Half of the roof is left: a wardrobe came down on the rest. So the first thing one sees from the lamp is where it came from.
 pad(-52.6, -6.4, -45.6, 6.4, 5.4, 'roof'); block(-56.9, 4.9, -55.9, 5.9, 0, 4.2, 'pillar'); block(-56.9, -5.9, -55.9, -4.9, 0, 1.1, 'pillar'); for (const z of [-5.4, 5.4]) block(-52.4, z - 0.5, -51.4, z + 0.5, 0, 5.4, 'pillar');
 block(-60, -4.8, -57.9, -3.7, 0.08, 0.6, 'wardrobe'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6, gaps: [[4, 8, 4.4]] });
-t.rest('porch', -50, 0.06, 3, 270);
+t.rest('porch', -50, 0.06, 3, 270, [-48.9, 0.06, 1.95, 290]);
 // The plain of the chairs. Each looks the same way, to the edge of the high pan, and is tipped back as one tips a chair to look up.
 for (const [x, z] of [[-62, 9], [-65, 13], [-69, 8], [-63, 19], [-72, 16], [-76, 21], [-67, 24], [-79, 12], [-74, 3], [-61, -9], [-66, -14], [-71, -19], [-62, -22], [-77, -26], [-69, -28], [-58, -28], [-80, 1], [-55, 17], [-53, 25], [-55, -16]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, 231); }
 person('boaster', 'boaster', -72, 0, -7, 80); t.body(-72, 0, -7, 80, 0.7, -0.4, 0.3, 1.3);
@@ -171,7 +171,7 @@ drop('fall-7', -180, -50, 2.2); drop('fall-8', -181, -74, 2.2); drop('fall-9', -
 
 // ───── 8. Home. Nobody, and nothing to pick up.
 chairs(-198, -84, -198, -114); chairs(-198, -84, -190, -84); chairs(-184, -84, -176, -84); chairs(-176, -84, -176, -109);
-t.rest('table', -192.6, 0, -88, 0);
+t.rest('table', -192.6, 0, -88, 0, [-194.1, 0, -88.2, 35]);
 block(-197, -93.2, -195, -89.8, 0, 0.8, 'table'); for (const [x, z] of [[-196, -93.8], [-196, -89.2], [-194, -91.6]]) { block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, x > -195 ? 250 : 270); } sign('look-seat', -193.2, 0, -91.6, 90);
 walls(-196, -103, -190, -97, 0, 0.7, { look: 'chairs', t: 0.2 }); pad(-195.8, -102.8, -190.2, -97.2, 0.04, 'mud', { thick: 0.1 }); block(-191.05, -100.2, -190.95, -99.8, 0, 1.2, 'wood'); sign('look-plot', -189, 0, -100, 90);
 sign('look-path', -174, 0, -111, 270);

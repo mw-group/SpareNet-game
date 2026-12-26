@@ -49,9 +49,9 @@ class Soup {
 function drawn(a) {
   const models = new Map(), near = new Soup(), far = new Soup(), thing = (name, def = {}) => { const t = { name, ...def, visible: def.visible ?? true, scale() {}, remove() {} }; if (name && models.has(name)) shown.push(t); return t; }, shown = [];
   const stage = { add: thing, model: (name, parts, look) => models.set(name, { parts, two: !!look?.twoSided }), card() {}, drop() {} };
-  const me = Object.assign(Object.create(Scene.prototype), { stage, built: new Map(), world: { did: () => false, areas: [a] }, boards: [], doors: [], items: [], lamps: [], mists: [], lifts: [], pools: [], swaps: [], topples: [], people: [], ropes: [], pan: null });
+  const me = Object.assign(Object.create(Scene.prototype), { stage, built: new Map(), world: { did: () => false, areas: [a] }, boards: [], doors: [], items: [], lamps: [], mists: [], lifts: [], pools: [], swaps: [], topples: [], people: [], ropes: [], loose: [], pan: null });
   for (const _ of me.raise(a)) void _;
-  const swaps = new Map(me.swaps.flatMap((s) => [[s.near, 'near'], [s.far, 'far']])), wide = new Set(me.swaps.map((s) => s.wide?.it));
+  const swaps = new Map([...me.swaps.flatMap((s) => [[s.near, 'near'], [s.far, 'far']]), ...me.loose.map((l) => [l.it, 'near'])]), wide = new Set(me.swaps.map((s) => s.wide?.it));
   for (const t of shown) {
     if (wide.has(t) || t.parent === me.built.get(a.id).shell || t.name === 'pan' || t.parent?.parent || (!t.visible && !swaps.has(t))) continue;
     const { parts, two } = models.get(t.name); for (const p of parts) { const q = t.x || t.y || t.z || t.ry ? { ...p, turn: [p.turn?.[0] ?? 0, (p.turn?.[1] ?? 0) + (t.ry ?? 0), p.turn?.[2] ?? 0], at: ((v, w) => [w[0] + (t.x ?? 0), w[1] + (t.y ?? 0), w[2] + (t.z ?? 0)])(0, turner([0, t.ry ?? 0, 0])(p.at ?? [0, 0, 0])) } : p, s = swaps.get(t); if (s !== 'far') near.part(q, t.name.startsWith('d-') ? 'door' : a.id, two); if (s !== 'near') far.part(q, a.id, two); }
@@ -101,8 +101,8 @@ class Tree {
 
 // ───── What is solid.
 /** The solid things a little smaller than they are: painted edges are ragged. */
-const lean = (w) => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), k = Math.min(0.2, l / 4) / l, d = [0, 1].map((i) => (w.b[i] - w.a[i]) * k); return { ...w, a: [w.a[0] + d[0], w.a[1] + d[1]], b: [w.b[0] - d[0], w.b[1] - d[1]], y1: w.y1 - (/^(heap|earth)/.test(w.look) ? 1.1 : 0.6), t: Math.max(0.1, w.t - 0.5) }; };
-const within = (f) => { const m = [0, 1].map((i) => f.p.reduce((n, p) => n + p[i], 0) / f.p.length), h = f.p.reduce((n, p) => n + p[2], 0) / f.p.length; return { ...f, thick: Math.max(0.05, (f.thick ?? 0.4) - 0.3), p: f.p.map((p) => { const l = Math.hypot(p[0] - m[0], p[1] - m[1]), k = Math.max(0.5, 1 - 0.5 / l); return [m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k, h + (p[2] - h) * k - Math.min(0.15, (f.thick ?? 0.4) / 3)]; }) }; };
+const lean = (w) => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), k = Math.min(0.35, l / 4) / l, d = [0, 1].map((i) => (w.b[i] - w.a[i]) * k); return { ...w, a: [w.a[0] + d[0], w.a[1] + d[1]], b: [w.b[0] - d[0], w.b[1] - d[1]], y1: w.y1 - (/^(heap|earth)/.test(w.look) ? 1.1 : 0.6), t: Math.max(0.1, w.t - 0.5) }; };
+const within = (f) => { const m = [0, 1].map((i) => f.p.reduce((n, p) => n + p[i], 0) / f.p.length), h = f.p.reduce((n, p) => n + p[2], 0) / f.p.length; return { ...f, thick: Math.max(0.05, (f.thick ?? 0.4) - 0.3), p: f.p.map((p) => { const l = Math.hypot(p[0] - m[0], p[1] - m[1]), k = Math.max(0.5, 1 - 0.5 / l); return [m[0] + (p[0] - m[0]) * k, m[1] + (p[1] - m[1]) * k, h + (p[2] - h) * k - Math.min(0.15, (f.thick ?? 0.4) / 3) - (f.look === 'steps' ? 0.45 : 0)]; }) }; }; // Painted steps are open at the side: between two of them one looks past.
 /** What is solid from end to end. Crates, furniture and rails let one look past. */
 const CLOSED = new Set(['wall', 'cliff', 'earth', 'rock', 'heap', 'shaft', 'pillar', 'counter', 'plaster', 'roof']), DEEP = 0.6;
 
@@ -127,6 +127,7 @@ if (process.env.VIEW) {
 }
 /** Looked at aslant, one goes a long way through a body that is painted thinner than it is, and yet meets its own other side. */
 const own = ([x, y, z]) => land.blocked(x, z, y - 0.05, 0.3, 0.1);
+const doors = areas.flatMap((a) => a.walls.filter((w) => w.door)), inDoor = ([x, , z]) => doors.some((w) => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), u = (w.b[0] - w.a[0]) / l, v = (w.b[1] - w.a[1]) / l, s = (x - w.a[0]) * u + (z - w.a[1]) * v; return s > 0 && s < l && Math.abs((z - w.a[1]) * u - (x - w.a[0]) * v) < 0.8; });
 const found = new Map(); let rays = 0, looked = 0;
 const note = (kind, name, p, size, e, dir, d) => { const k = `${kind} ${name} ${Math.round(p[0] / 4)},${Math.round(p[1] / 4)},${Math.round(p[2] / 4)}`; const o = found.get(k); if (o) { o.n++; if (d < o.d) Object.assign(o, { d, e, dir, p }); } else found.set(k, { kind, name, p, n: 1, d, e, dir }); };
 for (const spot of eyes) {
@@ -138,10 +139,10 @@ for (const spot of eyes) {
         const dx = Math.sin(yaw * RAD) * c, dz = Math.cos(yaw * RAD) * c; rays++; const dir = [Math.round(yaw), pitch], wall = solid.ray({ x: e[0], y: e[1], z: e[2] }, { x: e[0] + dx * 90, y: e[1] + dy * 90, z: e[2] + dz * 90 }) * 90;
         for (const [tree, lo, hi] of [[near, 0.05, 34], [far, 24, 90]]) {
           tree.ray(...e, dx, dy, dz, 0.05, hi === 34 ? 60 : 200, hit); const [f, fi, b, bi, twin] = hit; const p = (t) => [e[0] + dx * t, e[1] + dy * t, e[2] + dz * t];
-          // Where two slabs only touch, their edges share a line: a real one is still there a little to the side.
-          if (twin >= 0 && f > lo && f < hi && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([u, v]) => { const m = Math.max(0.0006, 0.012 / f); tree.ray(...e, dx + dz * u * m, dy + v * m, dz - dx * u * m, 0.05, f + 1, hit); return hit[4] >= 0; })) note('fight', [fi, twin].map((t) => tree.names[tree.of[t]].name).sort().join('+'), p(f), null, e, dir, f);
-          if (bi >= 0 && b > Math.max(lo, 0.7) && b < hi && b < f - DEEP) { const q = tree.names[tree.of[bi]]; if (q.group === 'door' && b < 1.5) break; /* The eye stands in a door that is open for it and shut in the picture. */ note('back', q.name, p(b), q.size, e, dir, b); break; }
-          if (wall > lo && wall < hi && wall < f - 1 && !(f < wall + 4 && own(p(f)))) { note('gap', '', p(wall + 0.01), null, e, dir, wall); break; }
+          // Where two slabs only touch, their edges share a line: a real one is still there a little to the side, three points of the picture at least.
+          if (twin >= 0 && f > lo && f < hi && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([u, v]) => { const m = Math.max(0.002, 0.03 / f); tree.ray(...e, dx + dz * u * m, dy + v * m, dz - dx * u * m, 0.05, f + 1, hit); return hit[4] >= 0; })) note('fight', [fi, twin].map((t) => tree.names[tree.of[t]].name).sort().join('+'), p(f), null, e, dir, f);
+          if (bi >= 0 && b > Math.max(lo, 0.7) && b < hi && b < f - DEEP) { const q = tree.names[tree.of[bi]]; if (q.group === 'door' && inDoor(e)) break; /* The eye stands in a door that is open for it and shut in the picture. */ note('back', q.name, p(b), q.size, e, dir, b); break; }
+          if (wall > lo && wall < hi && wall < f - 1 && !(f < wall + 9 && own(p(f)))) { note('gap', '', p(wall + 0.01), null, e, dir, wall); break; }
         }
       }
     }

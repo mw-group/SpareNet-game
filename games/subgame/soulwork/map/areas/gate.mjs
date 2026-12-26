@@ -51,10 +51,10 @@ block(-13, -128, -9.6, -125, 0, 2); foe('rim-1', 'tethered', -11.4, 0, -130, 330
 // ───── First lamp. The basket hangs above it from the first minute.
 pad(-20, -152, 22, -122.5, 0, 'stone', THICK); low(-20, -160, -20, -122.5, 0); block(-19, -146, -15.4, -141, 0, 1.6); block(14, -132, 18, -129, 0, 2.2);
 wall(0.4, -122.5, 16.4, -122.5, 0, 23.4, ROCK); wall(16.4, -122.5, 22, -122.5, 0, 15.8, ROCK); wall(22, -152, 22, -122.5, 0, 15.8, ROCK);
-t.rest('lamp', 8, 0, -140, 200);
+t.rest('lamp', 8, 0, -140, 200, [6.35, 0, -140.2, 150]);
 person('bowls', 'bowls', 12, 0, -136, 210); t.body(12, 0, -136, 210, 0.6, -0.61, 0.3, 1.2); t.body(12, 0, -136, 210, 1.6, 0.4, 0.85, 0.57);
 item('cloth', 'fish', -16, 0, -148, { chest: true });
-pad(17.4, -147.2, 20, -144.8, 16, 'planks', { thick: 0.2 }); rail(17.4, -147.2, 17.4, -144.8, 16, 16); rail(17.4, -147.2, 20, -147.2, 16, 16); rail(17.4, -144.8, 20, -144.8, 16, 16);
+pad(17.4, -147.2, 20, -144.8, 16, 'planks', { thick: 0.2 }); rail(17.4, -147.2, 17.4, -144.8, 16, 16); rail(17.4, -147.2, 19.97, -147.2, 16, 16); rail(17.4, -144.8, 19.97, -144.8, 16, 16);
 t.lift('basket', [18.6, 0, -146], [18.6, 16, -146], 90, { first: 'high' });
 
 // ───── 3. The yard before the hall: two lanes between the crates, a shed on the right. Few of them get up.
@@ -188,7 +188,7 @@ t.door('citygate', -7, -66, -1, -66, 24, 6, [-4, 24, -68], { key: 'bare-weight' 
 
 // ───── 9. Behind the gate: a passage into the foot of the pillar.
 pad(-8, -66, 0, -46, 24, 'tiles', THICK); walls(-8, -66, 0, -46, 24, 6, { t: 0.8, gaps: { s: false, n: false } }); pad(-8.4, -65.4, 0.4, -46, 30.4, 'roof');
-t.rest('lamp2', -6.9, 24, -50, 90); sign('board-leaving', -7, 24, -62, 90);
+t.rest('lamp2', -6.9, 24, -50, 90, [-6.7, 24, -48.5, 125]); sign('board-leaving', -7, 24, -62, 90);
 
 // ───── Great dark things that lean in from one side of the picture. Bodies a little smaller than the parts, so that neither a hero nor
 // a camera goes through; the hanging ones begin above the heads.
@@ -250,7 +250,7 @@ cliff(15.2, -82, 15.2, -66.8, 16, 24); cliff(-0.8, -66.8, 15.2, -66.8, 16, 24); 
 // Below the hoist: a ceiling, and under the stairs of the gallery a wall.
 pad(-62.2, -184.2, -58.2, -173.8, -4.2, 'roof'); pad(-58.2, -184.2, -54, -180.7, -4.2, 'roof'); pad(-58.2, -177.3, -54, -173.8, -4.2, 'roof');
 wall(-2.2, -225.6, -2.2, -222.4, 2, 5.4, { t: 0.4 });
-for (let i = 1; i < 8; i++) wall(-18 + i * 2, -222.33, -16 + i * 2, -222.33, 2, i * 0.75 + 0.1, { t: 0.3 });
+for (let i = 1; i < 8; i++) wall(-18 + i * 2, -222.33, -16 + i * 2, -222.33, 2, i * 0.75 + 0.08, { t: 0.3 });
 
 // ───── What is seen from here and lies in other places (heights with the balance as it stands at first).
 sight([-17, 1.7, -108], [-300, 191, 0], 'the underside of the high city, at the corner of the rim');
@@ -264,12 +264,12 @@ sight([8, 1.7, -140], [18.6, 15.6, -146], 'the basket above the first lamp');
 sight([-4, -8.3, -117], [-4, 25.2, -98.4], 'from the pit up to the edge where he sits');
 
 // Between the narrow ledge and the sunken stairs the rock is closed.
-pad(33.9, -178, 35.35, -168, 15.5, 'rock', { thick: 0.6 }); pad(34.6, -168, 35.35, -164, 15.5, 'rock', { thick: 0.6 });
+pad(33.98, -178, 35.35, -168, 15.5, 'rock', { thick: 0.6 }); pad(34.6, -168, 35.35, -164, 15.5, 'rock', { thick: 0.6 });
 cliff(34.7, -168, 34.7, -164.6, -20, 15.3);
 // Along the rim of the pit the painted earth stands a hand before the slab: a strip of rock shuts what is between them.
 {
-  const k = 10.5 * Math.tan(Math.PI / 8), ring = [[k, 10.5], [-k, 10.5], [-10.5, k], [-10.5, -k], [-k, -10.5], [k, -10.5]], at = ([x, z], f) => [-4 + x * f, -112 + z * f, -0.1];
-  for (let i = 0; i < 5; i++) t.floor([at(ring[i], 0.998), at(ring[i + 1], 0.998), at(ring[i + 1], 0.95), at(ring[i], 0.95)], 'rock', { thick: 0.3 });
+  const k = 10.5 * Math.tan(Math.PI / 8), ring = [[10.5, k], [k, 10.5], [-k, 10.5], [-10.5, k], [-10.5, -k], [-k, -10.5], [k, -10.5], [10.5, -k]], at = ([x, z], f) => [-4 + x * f, -112 + z * f, -0.1];
+  for (let i = 0; i < 7; i++) t.floor([at(ring[i], 0.998), at(ring[i + 1], 0.998), at(ring[i + 1], 0.95), at(ring[i], 0.95)], 'rock', { thick: 0.3 });
 }
 // Under the rock over the low door.
 pad(-24.75, -113.7, -24.02, -110.3, -6.55, 'roof', { thick: 0.2 });

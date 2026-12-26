@@ -48,7 +48,7 @@ block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle'); block(-0.7, -0.7, 0.7, 0.
 // Wide at the foot, a single beam at the top. The file shows its x the other way round, so 315 is north-east.
 prop('p-bracing', 0.18, 24, 0.18, 315); for (const [y, high, far, t] of [[24, 4, 9.25, 6.4], [28, 5, 6.45, 4.6], [33, 5, 4.05, 2.6]]) { const k = Math.SQRT1_2; wall(1.05 * k, 1.05 * k, far * k, far * k, y, high, { t, look: 'unseen' }); }
 sign('look-hollow', -1.7, 24, 0, 270); sign('board-needle', 4.6, 24, -6.6, 180);
-t.rest('foot', -4.2, 24, 2.6, 120);
+t.rest('foot', -4.2, 24, 2.6, 120, [-4.02, 24, 4.12, 155]);
 pad(-1.55, -0.06, -0.1, 0.06, 24.03, 'cord', { thick: 0.05 }); // her cord, from the hollow to the tip: one step
 person('measurer', 'measurer', 1.2, 24, -1.7, 320); t.body(1.2, 24, -1.7, 320, 0.7, -0.3, 0.3, 1.2, { door: 'left-measurer' });
 
@@ -128,12 +128,12 @@ wall(-33, -10.2, -21.2, -10.2, 80.8, 9.6); wall(-33, 10.2, -21.2, 10.2, 80.8, 9.
 block(-27.4, -1.4, -24.6, 0.6, 81.8, 1, 'table'); prop('p-slivers', -25.02, 82.62, -0.12, 35);
 // The beds stand level: their high side on the floor, bricks under the two feet of the low one.
 for (const x of [-23.6, -27, -30.4]) { const y = Math.round((84 + T4 * (x + 2)) * 1000) / 1000; block(x, 7, x + 2, 9.6, y, 0.8, 'bed'); for (const z of [7.15, 9.45]) prop('p-bricks', x + 0.12, Math.round((y - 0.13) * 1000) / 1000, z, 90); }
-// What rolls ends in the lowest corner.
-prop('p-keepsakes', -32.65, Math.round((84 + T4 * -32.65) * 1000) / 1000, 9.75, 20);
+// What rolls ends at the lowest side.
+prop('p-keepsakes', -31.7, Math.round((84 + T4 * -31.7) * 1000) / 1000, 6.7, 90);
  block(-32.4, -9.6, -30.4, -8.8, 81.8, 1.1, 'counter');
 // The lamp over the table hangs from the roof. Nobody had to put anything under that.
 block(-26.03, -0.43, -25.97, -0.37, 84.5, 5.9, 'rope'); block(-26.18, -0.58, -25.82, -0.22, 84.1, 0.45, 'lead');
-sign('look-wedges', -26, 84, -2.2, 180); sign('look-corner', -31.8, 84, 9, 45);
+sign('look-wedges', -26, 84, -2.2, 180); sign('look-corner', -31.7, 84, 6.1, 90);
 item('robe-head', 'robe-head', -22.6, 84, 6.2); item('robe-body', 'robe-body', -26, 84, 6.2); item('robe-arms', 'robe-arms', -29.4, 84, 6.2); item('robe-legs', 'robe-legs', -23, 84, -8.6); item('line', 'plumb', -31.4, 84, -8); item('crumbs-5', 'crumb', -28, 84, -8.8, { count: 4 });
 flat(-20, -20, -12, -15, 84, T4); edge(-15, -15, -12, -15, 82.95, 83.16);
 alongX(-12, 12, -20, -15, 84, T4, 96, 0); pad(12, -20, 20, -15, 96, 'ledge', HUNG);
@@ -173,7 +173,7 @@ const frame = (x0, x1, z, y, k) => {
 };
 // The first is upright: without it there is nothing to hold the others against. It stands before the lowest step.
 for (const z of [15, 19.65]) block(11.2, z, 11.6, z + 0.35, 23.9, 3.7, 'beam'); pad(11.15, 15, 11.65, 20, 27.6, 'beam', { thick: 0.35 }); block(11.37, 15.59, 11.43, 15.65, 24.9, 2.4, 'rope'); block(11.29, 15.51, 11.51, 15.73, 24.6, 0.34, 'lead');
-frame(-20, -15, 11.6, 34, T1); frame(-20, -15, -10.4, 62, T2); frame(15, 20, 11.6, 76, T3); frame(-20, -15, 12.4, 84, T4);
+frame(-20, -15.03, 11.6, 34, T1); frame(-20, -15, -10.4, 62, T2); frame(15, 20, 11.6, 76, T3); frame(-20, -15, 12.4, 84, T4);
 // The noughts: cut into the wall beside the way, each struck out and the next one cut beside it, from the first step to the top.
 const NOUGHTS = [[8, 19.98, 25, -18, 19.98, 34, 180], [-19.98, 17, 34, -19.98, -18, 40, 90], [-17, -19.98, 40, 18, -19.98, 46, 0], [19.98, -17, 46, 19.98, 18, 46, 270], [13, 19.98, 47, -18, 19.98, 54, 180], [-19.98, 8, 55, -19.98, -18, 62, 90], [-17, -19.98, 62, 18, -19.98, 69, 0], [19.98, -14, 70, 19.98, 18, 76, 270], [12, 19.98, 76, -18, 19.98, 84, 180], [-19.98, 17, 83, -19.98, 11, 83, 90], [-17, -19.98, 84, 10, -19.98, 95, 0]];
 prop('p-nought-new', 9.6, 97.7, 19.98, 180); prop('p-powder', 9.6, 96, 19.97, 180);
