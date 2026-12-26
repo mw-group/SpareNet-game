@@ -66,7 +66,7 @@ function guide(w) {
       if (ends.has(kn)) { const way = []; let q = kn; while (back.has(q)) { const b = back.get(q); way.unshift({ at: b.at, link: b.link, low: b.low }); q = b.from; } way.unshift({ at: s }); return { goal: ends.get(kn), way, long: cn }; }
       const go = (at, more, link, low) => { const q = k(at), v = cn + more; if (v < (cost.get(q) ?? 1e9) - 1e-6) { cost.set(q, v); back.set(q, { from: kn, at, link, low }); (buckets[Math.floor(v * 2)] ??= []).push(at); } };
       for (const e of steps(...n)) go(e.at, e.cost + (heavy && e.bears !== undefined ? 60 : 0));
-      const j = jumps.get(kn); if (j) go(j.at, j.cost, j.link, j.low);
+      const j = jumps.get(kn); if (j && (!j.link.door || w.did(j.link.door))) go(j.at, j.cost, j.link, j.low);
     }
     return null;
   };
@@ -144,7 +144,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
     if (home && lamps.length) return lamps.map((q) => ({ id: q.id, at: q.at, rest: true }));
     // A lamp in sight draws him before anything else.
     const light = all('rests').filter((q) => !w.deeds.lit.includes(q.id) && far(q.at, pos(h)) < 30 && Math.abs(q.at[1] - h.y) < 3); if (light.length && !out.dark) return light.map((q) => ({ id: q.id, at: q.at }));
-    const l = [...all('rests').filter((q) => !w.deeds.lit.includes(q.id)), ...all('items').filter((q) => !w.did(q.id)), ...all('doors').filter((q) => !w.did(q.id) && (!q.key || w.deeds.bag[q.key])).flatMap((q) => (q.side ? [{ ...q, at: q.side }] : [1.2, -1.2].map((d) => ({ ...q, at: [q.at[0] + Math.sin(q.yaw * Math.PI / 180) * d, q.at[1], q.at[2] + Math.cos(q.yaw * Math.PI / 180) * d] })))), ...all('signs'), ...all('people').filter((q) => !q.stage), ...all('links').filter((q) => q.first && !w.did(q.id) && !out.seen.has(q.id)).map((q) => ({ id: q.id, at: q.first === 'low' ? q.low : q.high, link: q }))].filter((q) => !given.has(q.id) && !out.seen.has(q.id));
+    const l = [...all('rests').filter((q) => !w.deeds.lit.includes(q.id)), ...all('items').filter((q) => !w.did(q.id)), ...all('doors').filter((q) => !w.did(q.id) && (!q.key || w.deeds.bag[q.key])).flatMap((q) => (q.side ? [{ ...q, at: q.side }] : [1.2, -1.2].map((d) => ({ ...q, at: [q.at[0] + Math.sin(q.yaw * Math.PI / 180) * d, q.at[1], q.at[2] + Math.cos(q.yaw * Math.PI / 180) * d] })))), ...all('signs'), ...all('people').filter((q) => !q.stage), ...all('links').filter((q) => q.first && (!q.door || w.did(q.door)) && !w.did(q.id) && !out.seen.has(q.id)).map((q) => ({ id: q.id, at: q.first === 'low' ? q.low : q.high, link: q }))].filter((q) => !given.has(q.id) && !out.seen.has(q.id));
     return l;
   };
   dress();
