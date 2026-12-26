@@ -63,20 +63,39 @@ export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
 const flat = (color: string, outline: [number, number][], thick: number, at: [number, number, number], yaw = 0): Blocks[number] => ({ look: 'cloth', color, plate: [outline, thick], at, turn: [90, yaw, 0] });
 const oval = (a: number, b: number, n = 14): [number, number][] => Array.from({ length: n }, (_, i) => [Math.cos(i / n * Math.PI * 2) * a, Math.sin(i / n * Math.PI * 2) * b]);
 const piece = (color: string, size: [number, number, number], at: [number, number, number], turn: [number, number, number] = [0, 0, 0]): Blocks[number] => ({ look: 'cloth', color, size, at, turn });
+/** The blanket where one wakes: high at its rim, pressed down in the middle where somebody lay, thrown back at one corner, its edges anything but straight. u across, v along. */
+const blanket = (u: number, v: number): [number, number, number] => {
+  const rim = Math.min(1, (0.5 - Math.abs(u)) / 0.13, (0.9 - Math.abs(v)) / 0.16), lain = Math.exp(-((u / 0.27) ** 2) - ((v / 0.62) ** 2)), back = Math.max(0, 1 - Math.hypot((u - 0.3) / 0.34, (v + 0.62) / 0.36));
+  const y = 0.012 + Math.max(0, rim) * (0.085 - 0.07 * lain + 0.024 * Math.sin(u * 11 + v * 4) * (1 - lain * 0.6) + 0.016 * Math.sin(v * 9 - u * 5) + 0.09 * back);
+  const x = u * (1 + 0.1 * Math.sin(v * 4.3 + 1)) + 0.055 * Math.sin(v * 5.2), z = v + 0.07 * Math.sin(u * 6.5 + 0.6) + 0.05 * u, a = 24 / 57.3;
+  return [-11.7 + x * Math.cos(a) + z * Math.sin(a), -10 + y, -109.5 - x * Math.sin(a) + z * Math.cos(a)];
+};
+/** A piece of it, laid out of small flat corners; `lift`: so much above it, for what is sewn on. */
+const cloth = (color: string, u0: number, v0: number, u1: number, v1: number, nu: number, nv: number, lift = 0): Blocks => {
+  const l: Blocks = [], at = (i: number, j: number): [number, number, number] => { const [x, y, z] = blanket(u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv); return [x, y + lift, z]; };
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) for (const t of [[at(i, j), at(i, j + 1), at(i + 1, j)], [at(i + 1, j + 1), at(i + 1, j), at(i, j + 1)]]) {
+    const m = [0, 1, 2].map((k) => (t[0][k] + t[1][k] + t[2][k]) / 3), a = [0, 1, 2].map((k) => t[1][k] - t[0][k]), b = [0, 1, 2].map((k) => t[2][k] - t[0][k]);
+    let n: number[] = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; const long = Math.hypot(n[0], n[1], n[2]) * (n[1] < 0 ? -1 : 1); n = n.map((q) => q / long);
+    // It is turned first about x, then about y: that brings the back of the plate up along n.
+    const pitch = Math.asin(Math.min(1, n[1])), yaw = Math.atan2(-n[0], -n[2]), c = Math.cos(yaw), q = Math.sin(yaw), r = Math.sin(pitch), w = Math.cos(pitch);
+    l.push({ look: 'cloth', color, plate: [t.map((d): [number, number] => { const [x, y, z] = [d[0] - m[0], d[1] - m[1], d[2] - m[2]]; return [x * c - z * q, x * r * q + y * w + z * r * c]; }), 0.016], at: [m[0], m[1], m[2]], turn: [pitch * 57.29578, yaw * 57.29578, 0] });
+  }
+  return l;
+};
 /** What the words in the first area speak of. The bowl on its board and the blanket where one wakes; the receipts by the great scale; the doorkeeper's stool; the cloth at the hut; the smallest pan of the hall. */
 export const SPOKEN: Blocks = [
   piece('#4b4641', [0.56, 0.05, 0.4], [-10.6, -9.985, -107], [0, 14, 0]),
   { look: 'cloth', color: '#cfcbc2', round: [0.135, 0.07, 0.09], at: [-10.58, -9.915, -106.99] }, { look: 'cloth', color: '#b5b0a6', round: [0.05, 0.055, 0.022], at: [-10.58, -9.859, -106.99] },
-  // Slept in, thrown back at the head end. The patches lie on it, thick and brown.
-  flat('#7f7b74', [[-0.5, -0.94], [-0.12, -0.99], [0.44, -0.93], [0.52, -0.4], [0.47, 0.1], [0.53, 0.72], [0.2, 0.78], [-0.3, 0.72], [-0.49, 0.76], [-0.54, 0.2], [-0.48, -0.4]], 0.05, [-11.7, -9.975, -109.5], 24),
-  flat('#98948b', [[-0.5, -0.2], [0.1, -0.24], [0.52, -0.17], [0.49, 0.22], [0, 0.17], [-0.51, 0.2]], 0.045, [-11.48, -9.928, -109.03], 27),
-  ...([[-0.2, -0.45, 0.17, 0.13, 31], [0.22, -0.1, 0.13, 0.19, 12], [0.1, -0.72, 0.12, 0.1, 40], [-0.27, 0.14, 0.11, 0.15, 20]] as const).map(([u, v, a, b, yaw]) => { const n = 24 * Math.PI / 180; return piece('#443a33', [a * 2, 0.014, b * 2], [-11.7 + u * Math.cos(n) + v * Math.sin(n), -9.944, -109.5 - u * Math.sin(n) + v * Math.cos(n)], [0, yaw, 0]); }),
+  // Slept in, thrown back at the head end. The patches are sewn on it, thick and brown.
+  ...cloth('#7f7b74', -0.5, -0.9, 0.5, 0.9, 7, 9), ...([[-0.33, -0.5, -0.06, -0.24], [0.1, -0.06, 0.32, 0.24], [-0.36, 0.34, -0.14, 0.62]] as const).flatMap(([a, b, c, d]) => cloth('#4a413a', a, b, c, d, 2, 2, 0.013)),
   // Three legs, a round seat, and before it the two places where his feet stood.
   { look: 'cloth', color: '#5a534b', round: [0.2, 0.2, 0.05], at: [-1.6, 24.46, -96.9] },
   ...[0, 120, 240].map((q) => piece('#48433d', [0.045, 0.46, 0.045], [-1.6 + Math.sin(q / 57.3) * 0.15, 24.22, -96.9 + Math.cos(q / 57.3) * 0.15], [Math.cos(q / 57.3) * -9, 0, Math.sin(q / 57.3) * 9])),
   ...[-0.14, 0.14].flatMap((x) => [flat('#66635e', oval(0.085, 0.17), 0.008, [-1.6 + x, 24.004, -96.38], x * 60), flat('#4a4845', oval(0.055, 0.125), 0.006, [-1.6 + x, 24.0085, -96.37], x * 60)]),
-  // Few enough to count, drifted against each other where nobody walks.
-  ...Array.from({ length: 24 }, (_, i): Blocks[number] => { const a = i * 2.4, r = 0.16 * Math.sqrt(i) * 1.15; return piece(['#cdc9c0', '#bab5aa', '#d8d5cd'][i % 3], [0.2, 0.004, 0.28], [-11.05 + Math.cos(a) * r, 2.012 + (24 - i) * 0.0045, -207.1 + Math.sin(a) * r * 0.8], [(i % 5 - 2) * 2.4, i * 47, (i % 3 - 1) * 3]); }),
+  // Few enough to count: two small heaps that have slid over each other, and some that lie alone. x, z from the middle, heading, which in its heap.
+  ...([...[0, 1, 2, 3, 4, 5, 6].map((i) => [-0.12 + 0.035 * Math.sin(i * 2.1), 0.05 + 0.03 * Math.cos(i * 1.7) + i * 0.012, 12 + (i % 3 - 1) * 9 + i * 3, i]), ...[0, 1, 2, 3].map((i) => [0.36 + i * 0.045, -0.3 - i * 0.02, 74 + i * 11, i]),
+    [-0.62, -0.28, 130, 0], [-0.34, 0.66, 58, 0], [0.42, 0.44, 160, 0], [0.86, 0.1, 25, 0], [0.04, -0.72, 98, 0], [0.55, 0.3, 40, 1], [-0.95, 0.3, 8, 0]] as [number, number, number, number][])
+    .map(([x, z, yaw, i], k) => piece(['#cdc9c0', '#bab5aa', '#d8d5cd'][k % 3], [0.2, 0.004, 0.28], [-11.05 + x, 2.008 + i * 0.009, -207.1 + z], [(k % 5 - 2) * 0.9, yaw, (k % 3 - 1) * 1.2])),
   piece('#9b968c', [0.8, 0.05, 0.58], [-14.4, 0.025, -147], [0, 8, 0]), piece('#a8a399', [0.76, 0.045, 0.52], [-14.41, 0.0725, -147.01], [0, 10, 0]),
   // A post in the corner with an arm, three cords, and a pan no wider than two hands can reach round. In it the cloth, folded.
   piece('#4a4540', [0.5, 0.1, 0.5], [14.4, 2.05, -225.5]), piece('#4a4540', [0.09, 2.05, 0.09], [14.4, 3.1, -225.5]), piece('#4a4540', [0.07, 0.07, 0.86], [14.4, 4.03, -225.14]), piece('#4a4540', [0.05, 0.05, 0.62], [14.4, 3.82, -225.29], [-42, 0, 0]),
