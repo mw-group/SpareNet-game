@@ -283,7 +283,8 @@ export class Play {
     if (this.hud.graded(grade)) { if (grade >= 2) this.hud.teach('try-lay'); else this.lighter(); }
     // Whoever takes up what he lost and is laden by it is told once more that weight can be laid down.
     if (this.took) { this.took = false; if (grade >= 2 && this.hud.lessons.includes('try-lay')) { this.again = true; this.hud.teach('now-lay'); } }
-    this.hud.update(dt, w.boss && w.boss.stance !== 'dead' ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk && !this.view, this.open || !!this.talk);
+    // Whoever has sat down is not fought any more: no name and no stroke of blood.
+    this.hud.update(dt, w.boss && w.boss.stance !== 'dead' && !w.parts.lain?.(w.boss) ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk && !this.view, this.open || !!this.talk);
     this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
   }
   // ───────── The land comes and goes ─────────

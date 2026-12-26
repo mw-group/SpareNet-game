@@ -61,8 +61,10 @@ export class Answers extends Leaf {
   private t = 0; private two: Slip[]; private done: (i: 0 | 1) => void; private asked: Slip; private rest: number[]; private chosen = false;
   constructor(s: Screen, ask: string, answers: [string, string], done: (i: 0 | 1) => void) {
     super(s, null, 0, ''); this.done = done; const touch = s.touch, size = touch ? 34 : 27, h = size * 2 + 26, y = s.edge.b + 26 + h / 2, gap = 34;
-    this.asked = this.sized(ask, 0, y + h + 26, size, -0.4); const wide = Math.max(...answers.map((a) => this.width(a, size))) + 90;
-    this.two = answers.map((a, i) => { const q = this.slip((i ? 1 : -1) * (wide + gap) / 2, y, wide, h, 0, [0, -24, 0]); q.pic('slip', 0, 0, wide, h); q.mid(24, 0, wide - 48, h - 6, a, size, INK, { head: true }); this.place(q, 0, -8, wide, h + 16, () => this.choose(i as 0 | 1), { on: (on) => { if (!this.chosen) { q.y = this.rest[i] + (on ? 12 : 0); q.all(); } } }); return q; });
+    // They lie left of the middle: who asks stands right of it, and his face stays free.
+    const wide = Math.max(...answers.map((a) => this.width(a, size))) + 90, all = Math.max(wide * 2 + gap, this.width(ask, size) + 110), x = Math.max(s.edge.l + 26 + all / 2, s.edge.r * 0.08 - all / 2);
+    this.asked = this.sized(ask, x, y + h + 26, size, -0.4);
+    this.two = answers.map((a, i) => { const q = this.slip(x + (i ? 1 : -1) * (wide + gap) / 2, y, wide, h, 0, [0, -24, 0]); q.pic('slip', 0, 0, wide, h); q.mid(24, 0, wide - 48, h - 6, a, size, INK, { head: true }); this.place(q, 0, -8, wide, h + 16, () => this.choose(i as 0 | 1), { on: (on) => { if (!this.chosen) { q.y = this.rest[i] + (on ? 12 : 0); q.all(); } } }); return q; });
     this.rest = this.two.map((q) => q.y); this.at = -1; this.asked.come(); s.hear('ui-slip', 0.7); for (const q of this.two) q.come(1, 0.25);
   }
   private width(text: string, size: number): number { const q = new Slip(this.s, 0, 0, 10, 10), b = q.word(0, 0, text, size, INK, { at: 1, head: true }), w = b.w; q.clear(); return w; }
