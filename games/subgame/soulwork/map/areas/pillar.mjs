@@ -97,7 +97,7 @@ sign('look-props', 6.4, 46, -8.6, 270); sign('look-feet', 9.4, 46, -3, 270);
 for (const x of [6.6, 8.2]) for (let i = 0; i < 6; i++) for (const s of [-0.16, 0.16]) flat(x + s * 0.6, -6.4 + i * 1.05 + s - 0.06, x + s * 0.6 + 0.32, -6.4 + i * 1.05 + s + 0.06, 46.015, T2, 'worn', { thick: 0.03 });
  sign('look-rail', 5.8, 46, 5.8, 270); item('orders', 'prop-orders', 18.6, 46, 12.6);
 alongX(15, -1, 15, 20, 46, T2, 54, T2); edge(15, 15, -1, 15, 46.5, 54);
-flat(-20, 15, -1, 20, 54, T2); edge(-1, 15, -15, 15, 53.97, 53.48); flat(-20, 10, -15, 15, 54, T2); alongZ(10, -6, -20, -15, 54, 62, T2); flat(-20, -15, -15, -6, 62, T2); edge(-15, 15, -15, 10, 53.48); edge(-15, 10, -15, -6, 53.48, 61.48); edge(-15, -6, -15, -6.6, 61.48); edge(-15, -8.8, -15, -15, 61.48);
+flat(-20, 15, -1, 20, 54, T2); edge(-1, 15, -15, 15, 53.97, 53.48); flat(-20, 10, -15, 15, 54, T2); alongZ(10, -6, -20, -15, 54, 62, T2); flat(-20, -15, -15, -6, 62, T2); edge(-15, 15, -15, 10, 53.48); edge(-15, 10, -15, -6, 53.48, 61.48); edge(-15, -6, -15, -6.6, 61.48); edge(-15, -8.8, -15, -11.2, 61.48); edge(-15, -13.4, -15, -15, 61.48);
 foe('lean-3', 'leaner', -12, 54, 17.5, 90); foe('carve-3', 'recarver', -19.3, 55.5, 12.4, 90); item('crumbs-3', 'crumb', -18.8, 54, 18.8, { count: 5 }); item('rivet-2', 'rivet', -18.8, 62, -13.4);
 
 // ───── 3 degrees. The callers, one to a storey, each looking up to the next. Unheard, one finds the others with their backs turned.
@@ -106,14 +106,14 @@ alongX(-12, 2, -20, -15, 62, T2, 69, T3); edge(-12, -15, 2, -15, 61.6, 69.1); fl
 flat(15, -15, 20, -12, 69, T3); alongZ(-12, 2, 15, 20, 69, 76, T3); flat(15, 2, 20, 20, 76, T3); edge(15, -15, 15, -12, 69.79); edge(15, -12, 15, 2, 69.79, 76.79); edge(15, 2, 15, 15, 76.79);
 flat(12, 15, 15, 20, 76, T3); edge(15, 15, 12, 15, 76.79, 76.63); alongX(12, -4, 15, 20, 76, T3, 84, T4); edge(12, 15, -4, 15, 76.63, 83.72); flat(-20, 15, -4, 20, 84, T4); edge(-4, 15, -15, 15, 83.72, 82.95);
 sign('board-stairs', -13.4, 62, -19, 0); sign('board-call', 4, 69, -19, 0);
-foe('call-1', 'caller', 18, 69, -18, 300, { calls: ['pillar-lean-4', 'pillar-carve-4', 'pillar-lead-3'] }); foe('teth-1', 'tethered', 9, 69, -18.6, 270);
-foe('lean-4', 'leaner', 17.5, 76, 9, 0, { watch: 180 }); foe('carve-4', 'recarver', 19.3, 77.5, 5, 270); foe('lead-3', 'leadback', 13, 76, 17.5, 90, { watch: 90 });
+foe('call-1', 'caller', 18, 69, -18, 300, { calls: ['pillar-lean-4', 'pillar-carve-4'] }); foe('teth-1', 'tethered', 9, 69, -18.6, 270);
+foe('lean-4', 'leaner', 17.5, 76, 9, 0, { watch: 180 }); foe('carve-4', 'recarver', 19.3, 77.5, 5, 270);
 foe('call-2', 'caller', 18.4, 76, 18.4, 200, { calls: ['pillar-lean-5', 'pillar-carve-5', 'pillar-teth-2'] });
 foe('lean-5', 'leaner', -9, 84, 17.5, 270, { watch: 90 }); foe('carve-5', 'recarver', -13, 85, 19.3, 180); foe('teth-2', 'tethered', -17, 84, 17, 270, { watch: 90 });
 item('crumbs-4', 'crumb', 18.8, 76, 3.4, { count: 6 }); item('rivet-3', 'rivet', -18.8, 84, 18.6);
 
 // ───── 4 degrees. The room of those who watched. Everything in it has been set level with something put under it, but for the lamp that hangs.
-flat(-20, -15, -15, 15, 84, T4); edge(-15, 15, -15, 1.4, 82.95); edge(-15, -1.4, -15, -15, 82.95); flat(-33.6, -10, -20, 10, 84, T4, 'wood');
+flat(-20, -15, -15, 15, 84, T4); edge(-15, 15, -15, 1.4, 82.95); edge(-15, -1.4, -15, -6.4, 82.95); edge(-15, -8.6, -15, -15, 82.95); flat(-33.6, -10, -20, 10, 84, T4, 'wood');
 wall(-33, -10.2, -21.2, -10.2, 80.8, 9.6); wall(-33, 10.2, -21.2, 10.2, 80.8, 9.6); pad(-33, -10.4, -21.2, 10.4, 90.4, 'roof');
 block(-27.4, -1.4, -24.6, 0.6, 81.8, 1, 'table'); block(-23.6, 7, -21.6, 9.6, 82.2, 0.8, 'bed'); block(-27, 7, -25, 9.6, 82, 0.8, 'bed'); block(-30.4, 7, -28.4, 9.6, 81.8, 0.8, 'bed'); block(-32.4, -9.6, -30.4, -8.8, 81.8, 1.1, 'counter');
 // The lamp over the table hangs from the roof. Nobody had to put anything under that.
@@ -122,6 +122,14 @@ sign('look-wedges', -26, 84, -2.2, 180); sign('look-corner', -31.8, 84, 9, 45);
 item('robe-head', 'robe-head', -22.6, 84, 6.2); item('robe-body', 'robe-body', -26, 84, 6.2); item('robe-arms', 'robe-arms', -29.4, 84, 6.2); item('robe-legs', 'robe-legs', -23, 84, -8.6); item('line', 'plumb', -31.4, 84, -8); item('crumbs-5', 'crumb', -28, 84, -8.8, { count: 4 });
 flat(-20, -20, -12, -15, 84, T4); edge(-15, -15, -12, -15, 82.95, 83.16);
 alongX(-12, 12, -20, -15, 84, T4, 96, 0); pad(12, -20, 20, -15, 96, 'ledge', HUNG);
+
+// ───── Two baskets on ropes, in which wedges and stone went up to those who built. Each is let down from above once, and then goes both ways;
+// they come down beside the lamp. There is only that one lamp, and the plumb is still the way from the top.
+for (const [n, z, y] of [['basket-low', -12.3, 62 - 15 * T2], ['basket-high', -7.5, 84 - 15 * T4]]) {
+  pad(-15, z - 1.1, -12.4, z + 1.1, y, 'planks', { thick: 0.2 });
+  for (const [a, b, c, d] of [[-14.8, z - 1.1, -12.4, z - 1.1], [-14.8, z + 1.1, -12.4, z + 1.1], [-12.4, z - 1.1, -12.4, z + 1.1]]) t.rail(a, b, c, d, y, y);
+  t.lift(n, [-13.5, 24, z], [-13.5, Math.round(y * 1000) / 1000, z], 90, { first: 'high' });
+}
 
 // ───── The top. The needle in the middle, light from the windows, and a new nought with the dust still under it.
 pad(-20, -15, 20, -1.8, 96, 'tiles', THICK); pad(-20, 1.8, 20, 20, 96, 'tiles', THICK); pad(-20, -1.8, -2.9, 1.8, 96, 'tiles', THICK); pad(1.3, -1.8, 20, 1.8, 96, 'tiles', THICK);
