@@ -59,10 +59,10 @@ export class Play {
   private facing(rest: string): Look | null {
     const w = this.world, r = w.areas.flatMap((a) => a.rests).find((q) => q.id === rest), h = w.hero; if (!r) return null; const [x, y, z, yaw] = stand(r), fov = 36, far = 3.3, head = { x, y: y + 1.45, z };
     const wide = Math.atan(0.16 * Math.tan(fov / 2 / DEG) * Math.max(1, (this.s.edge.r - this.s.edge.l) / (this.s.edge.t - this.s.edge.b)));
-    // Nothing may stand between, neither the lamp nor he himself.
-    const free = (e: Spot): boolean => w.ground.ray(head, e, 0.2) >= 1 && [h, { x: r.at[0], z: r.at[2] }].every((o) => { const dx = x - e.x, dz = z - e.z, k = Math.max(0, Math.min(1, ((o.x - e.x) * dx + (o.z - e.z) * dz) / (dx * dx + dz * dz))); return Math.hypot(e.x + dx * k - o.x, e.z + dz * k - o.z) > 0.6; });
-    for (const turn of [15, -15, 35, -35, 55, -55, 75, -75, 100, -100]) {
-      const a = (yaw + turn) / DEG, eye = { x: x + Math.sin(a) * far, y: y + 1.5, z: z + Math.cos(a) * far }; if (!free(eye)) continue;
+    // Nothing may stand between, neither the lamp nor he himself, and neither fills the picture if there is a better place.
+    const free = (e: Spot, room: number): boolean => w.ground.ray(head, e, 0.2) >= 1 && [h, { x: r.at[0], z: r.at[2] }].every((o) => { const dx = x - e.x, dz = z - e.z, k = Math.max(0, Math.min(1, ((o.x - e.x) * dx + (o.z - e.z) * dz) / (dx * dx + dz * dz))); return Math.hypot(e.x + dx * k - o.x, e.z + dz * k - o.z) > room; });
+    for (const room of [1.1, 0.6]) for (const turn of [15, -15, 35, -35, 55, -55, 75, -75, 100, -100]) {
+      const a = (yaw + turn) / DEG, eye = { x: x + Math.sin(a) * far, y: y + 1.5, z: z + Math.cos(a) * far }; if (!free(eye, room)) continue;
       const b = Math.atan2(x - eye.x, z - eye.z) - wide; return { eye, at: { x: eye.x + Math.sin(b) * 4, y: eye.y - 0.28, z: eye.z + Math.cos(b) * 4 }, fov };
     }
     return null;

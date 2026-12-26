@@ -68,9 +68,9 @@ export class Figure {
   get flat(): boolean { const b = this.body, f = this.shape.foe?.flat, t = b ? f?.[b.stance === 'open' ? 'open' : b.move] : undefined; return !!b && b.stance !== 'idle' && t !== undefined && b.t >= t; }
 
   private dot: Thing | null = null;
-  /** The red dot of the one he has his eye on. It sits in the chest and goes wherever that goes. False: this one has no chest. */
+  /** The red dot of the one he has his eye on. It lies before the chest, on the side one looks from, and goes wherever that goes. False: this one has no chest. */
   marked(v: boolean): boolean {
-    if (CHESTLESS.has(this.shape.model)) return false; if (v && !this.dot) this.dot = this.stage.add('mark', { parent: this.man.joint('chest'), scale: 1 / this.size });
+    if (CHESTLESS.has(this.shape.model)) return false; if (v && !this.dot) { this.dot = this.stage.add(null, { parent: this.man.joint('chest'), face: 'viewer', scale: 1 / this.size }); this.stage.add('mark', { parent: this.dot, z: -((this.body?.r ?? 0.4) * 0.8 + 0.2) }); }
     if (this.dot && this.dot.visible !== v) this.dot.visible = v; return true;
   }
 
