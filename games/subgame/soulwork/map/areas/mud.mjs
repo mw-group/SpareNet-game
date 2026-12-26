@@ -61,7 +61,7 @@ const snug = (x, z) => {
 const round = (x, z, a, b, yaw, n = 14) => Array.from({ length: n }, (_, i) => { const k = (i + 0.5) / n * Math.PI * 2, r = yaw / 57.29578, p = Math.sin(k) * a, q = Math.cos(k) * b; return [r3(x + p * Math.cos(r) + q * Math.sin(r)), r3(z - p * Math.sin(r) + q * Math.cos(r))]; });
 /** Pressed into the grass: `a` half as wide, `b` half as long, lying towards `yaw`. A wreath of bent grass, and in it the paler ground. */
 const hollow = (s, a, b, yaw, dx = 0, dz = 0, more = {}) => {
-  const x = s.x + dx, z = s.z + dz; for (const [k, up, look] of [[1.35, 0.014, 'grass'], [1, 0.034, 'mud']]) t.floor(round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)]), look, { thick: 0.04, ...more });
+  const x = s.x + dx, z = s.z + dz; for (const [k, up, look] of [[1.35, 0.014, 'grass'], [1, 0.034, 'mud']]) /* its corners lie close together: the plane is taken from the first three, so the height is written finer than elsewhere */ t.data.floors.push({ p: round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, Math.round((plane(s.q, X, Z) + up) * 1e6) / 1e6]), look, thick: 0.04, ...more });
   return [r3(x), r3(plane(s.q, x, z) + 0.034), r3(z)];
 };
 /** The rim of a deep one: bent grass that rises round it, so that it holds something. */
