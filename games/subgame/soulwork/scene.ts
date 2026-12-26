@@ -55,7 +55,7 @@ const PAPERS = ['look-rail'], BOARDS = ['look-wanted'];
 /** The upper edge of a slab. The old wall is painted darker by so much; where the two meet it is made as light as the other. */
 const EDGE = 0.04, OLD = 1.2;
 const SHADE: Record<string, string> = { path: '#c6c0b4', 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', under: '#8f8c86', counter: '#b5afa4', rail: '#dedad2' };
-/** From here on a cell of the land shows its simple forms. */
+/** From here on a cell of the land shows its simple forms; what is painted on `cast` half as far again: chain and ladles hang in one open well and would be seen changing. */
 const PLAIN = 32;
 /** From here on a thing that lies about shows its simple form. */
 const SMALL = 14;
@@ -289,7 +289,7 @@ export class Scene {
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
         const rest = parts.filter((p) => !alone.has(p)); if (k.startsWith('parts:')) { if (rest.length) { s.model(`k-${a.id}-${k}`, rest, { image: 'parts', fit: 'file', twoSided: true }); s.add(`k-${a.id}-${k}`); } apart(k, parts, null, 'parts', true); yield; continue; }
         const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic) };
-        if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : 1) }; this.swaps.push(swap); apart(k, parts, swap, pic, look.twoSided);
+        if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : pic === 'cast' ? 1.5 : 1) }; this.swaps.push(swap); apart(k, parts, swap, pic, look.twoSided);
         const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) * sizeOf(pic) / WIDE / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
       // Four cells that are all far off are drawn at once.

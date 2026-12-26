@@ -43,16 +43,18 @@ export interface Kit {
   blocks?: { look: string; size: [number, number, number]; at: [number, number, number]; turn?: [number, number, number] }[];
   /** A cord on the ground (floors of that look), in pieces of 4 m. */
   cord?: { look: string; name: string };
-  /** One part for several blocks: these looks, walls and floors, within `r` of x, z are left out. */
-  stands?: { name: string; at: [number, number, number]; yaw: number; looks: string[]; r: number }[];
+  /** Parts that carry their light in their paint, and that light: no roof darkens them, and the sun does not reach them. */
+  own?: { names: string[]; light: string };
+  /** One part for several blocks: these looks, walls and floors, within `r` of x, z are left out. With `y` only what stands so high, a metre up or down. */
+  stands?: { name: string; at: [number, number, number]; yaw: number; looks: string[]; r: number; scale?: [number, number, number]; y?: boolean }[];
   /** The wall that falls over (Floor.door), stood on its foot. */
   gable?: string;
   /** A door frame, 5 wide and 3.6 high, for a lintel (floor of look `beam`) and its two jambs. */
   frame?: string;
   /** A lamp on 2.2 m of rope. */
   hangs?: string;
-  /** Parts that stand where the map has nothing: name, x, y, z, turn. */
-  set?: [string, number, number, number, number][];
+  /** Parts that stand where the map has nothing: name, x, y, z, turn, and how much higher than their file. */
+  set?: [name: string, x: number, y: number, z: number, turn: number, high?: number][];
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
@@ -134,7 +136,8 @@ export function dress(a: Area, kit: Kit): Dressed {
   const out: Dressed = { parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
-  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean = 0, below = under(x, y, z)): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: UNDER } : {}) } }); };
+  const lit = new Set(kit.own?.names.flatMap((n) => [n, n + '-far']));
+  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade = lit.has(name) ? kit.own!.light : undefined, lean = 0, below = under(x, y, z)): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: UNDER } : {}) } }); };
 
   for (const f of a.floors) {
     const b = f.bears === undefined ? box(f) : null; if (!b || !inside((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)) continue;
@@ -328,10 +331,10 @@ type Put = (name: string, x: number, y: number, z: number, turn: number, scale: 
 /** Furniture, the walls of a shaft, and what else stands for a block of its own. */
 function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y: number, z: number) => boolean): void {
   const angle = (p: number, q: number): number => Math.abs(((p - q) % 360 + 540) % 360 - 180);
-  for (const [name, x, y, z, turn] of kit.set ?? []) if (made(name)) put(name, x, y, z, turn, [1, 1, 1]);
+  for (const [name, x, y, z, turn, high] of kit.set ?? []) if (made(name)) put(name, x, y, z, turn, [1, high ?? 1, 1]);
   for (const s of kit.stands ?? []) if (made(s.name)) {
-    put(s.name, ...s.at, s.yaw, [1, 1, 1]); const near = (x: number, z: number): boolean => Math.hypot(x - s.at[0], z - s.at[2]) < s.r;
-    for (const w of a.walls) if (!w.door && s.looks.includes(w.look) && near((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) out.gone.add(w);
+    put(s.name, ...s.at, s.yaw, s.scale ?? [1, 1, 1]); const near = (x: number, z: number): boolean => Math.hypot(x - s.at[0], z - s.at[2]) < s.r;
+    for (const w of a.walls) if (!w.door && s.looks.includes(w.look) && (!s.y || Math.abs(w.y0 - s.at[1]) < 1) && near((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) out.gone.add(w);
     for (const f of a.floors) if (s.looks.includes(f.look) && near(f.p.reduce((n, c) => n + c[0], 0) / f.p.length, f.p.reduce((n, c) => n + c[1], 0) / f.p.length)) out.gone.add(f);
   }
   if (kit.cord && made(kit.cord.name)) for (const f of a.floors) if (f.look === kit.cord.look && f.p.length === 4) {
