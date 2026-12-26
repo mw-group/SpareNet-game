@@ -45,6 +45,11 @@ const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], [
 
 /** Houses and weights: nothing in them moves like a body. */
 const CHESTLESS = new Set(['household', 'plumb']);
+/** Bodies whose middle has another name. */
+const CHEST: Record<string, string> = { miscast: 'core' };
+
+/** A foe's file has one walk, straight on. Going aside it turns its body so many degrees at most into the way it goes, a broad one less, and backwards the clip runs backwards. */
+const ASIDE = 50, BROAD = 20;
 
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
@@ -73,7 +78,7 @@ export class Figure {
   private dot: Thing | null = null;
   /** The red dot of the one he has his eye on. It lies before the chest, on the side one looks from, and goes wherever that goes. False: this one has no chest. */
   marked(v: boolean): boolean {
-    if (CHESTLESS.has(this.shape.model)) return false; if (v && !this.dot) { this.dot = this.stage.add(null, { parent: this.man.joint('chest'), face: 'viewer', scale: 1 / this.size }); this.stage.add('mark', { parent: this.dot, z: -((this.body?.r ?? 0.4) * 0.8 + 0.2) }); }
+    if (CHESTLESS.has(this.shape.model)) return false; if (v && !this.dot) { this.dot = this.stage.add(null, { parent: this.man.joint(CHEST[this.shape.model] ?? 'chest'), face: 'viewer', scale: 1 / this.size }); this.stage.add('mark', { parent: this.dot, z: -((this.body?.r ?? 0.4) * 0.8 + 0.2) }); }
     if (this.dot && this.dot.visible !== v) this.dot.visible = v; return true;
   }
 
@@ -106,7 +111,7 @@ export class Figure {
   private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.lain = false; this.once = ''; this.nod = this.bent = 0; this.phase = -1; this.woke = false; this.shed = -1; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.lain = false; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; }
   /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
   nudge(to: number, by: number, back = 14): void { this.nod = by; this.nodTo = to; this.nodBack = back; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
@@ -206,8 +211,20 @@ export class Figure {
     const name = side > 130 ? 'back' : side > 50 ? (a > 0 ? 'strafeR' : 'strafeL') : b.guard ? 'guard-walk' : v < 2.8 ? 'walk' : v < 5.6 ? 'jog' : 'run';
     return { name, speed: v / this.size / (PACE[this.clip(name)] ?? PACE[name] ?? 4.4) };
   }
+  /** How far the body is turned off its face into the way it goes, and whether it goes backwards. */
+  private aside = 0; private backs = false;
+  /** Its feet go with the way it goes, as far as one clip lets them. Gives how much of its speed is along its feet, below 0 for backwards. */
+  private gait(b: Body, v: number, dt: number): number {
+    const q = this.shape.foe; if (!q || q.rises) return 1; let to = 0, along = 1;
+    if (v > 0.3 && b.stance === 'idle') {
+      const a = way(b.face, Math.atan2(b.vx, b.vz) * DEG); this.backs = Math.abs(a) > (this.backs ? 75 : 105); const off = this.backs ? way(180, a) : a;
+      const most = b.r > 0.7 ? BROAD : ASIDE; to = Math.max(-most, Math.min(most, off)); along = Math.max(0.4, Math.cos((off - to) / DEG)) * (this.backs ? -1 : 1);
+    } else this.backs = false;
+    // Before a blow it is straight again long before the edge comes.
+    this.aside += (to - this.aside) * (1 - Math.exp(-(b.stance === 'idle' ? 4 : 16) * dt)); return along;
+  }
   /** The same for a foe. What it has no clip for yet it does standing. */
-  private beast(b: Body, m: Mood, v: number): { name: string; at?: number; speed?: number } {
+  private beast(b: Body, m: Mood, v: number, along: number): { name: string; at?: number; speed?: number } {
     const q = this.shape.foe!, list = q.phases; let n = Math.min(m.phase, (list?.length ?? 1) - 1); const a = list?.[n]?.after;
     if (a && b.stance === 'act' && b.move === a[0] && b.t < a[1]) n--;
     if (list && n !== this.phase) { this.forms = this.phase >= 0 && this.man.clips.includes('form' + (list[n].suffix ?? '')); this.phase = n; list.forEach((p, i) => { if (p.show) this.man.show(p.show, i === n); }); }
@@ -221,7 +238,7 @@ export class Figure {
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
     if (v <= 0.3 && !m.awake && m.pose && this.man.clips.includes(m.pose)) { const long = q.turns?.[m.pose]; return long && m.now !== undefined ? { name: m.pose, at: (m.now + (b.id % 2) * long / 2) % long } : { name: m.pose, speed: 1 }; }
     if (v <= 0.3) return { name: s?.idle ?? q.stands ?? (m.awake ? own('idle') : [m.pose, q.ear, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
-    const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
+    const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) * (walk.endsWith('fly') ? 1 : along) };
   }
   /** One that floats lies on the ground in these, and its clips are made so. */
   private lies(b: Body): boolean { return b.stance === 'dead' || b.stance === 'open' || (b.stance === 'down' && b.move !== 'rise') || (b.stance === 'act' && ((b.move === 'drop' && b.t > 1.55) || (b.move === 'retch' && b.t < 2.6))); }
@@ -239,6 +256,7 @@ export class Figure {
     const b = this.body; if (!b) return; const v = Math.hypot(b.vx, b.vz), go = b.stop <= 0, rolls = busy === 'roll' && b.stance === 'act';
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
     this.prone = Math.max(0, Math.min(1, this.prone + (b.lying ? dt : -dt) / 0.3));
+    const along = go ? this.gait(b, v, dt) : 1;
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
       this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
@@ -246,7 +264,7 @@ export class Figure {
     }
     if (this.junk.length) this.tossing(b); const rent = this.shape.foe?.swaps, on = !!rent && b.stance === 'act' && b.move === rent.move && b.t < rent.until; if (rent && on !== this.tear) this.torn(on);
     if (b.way !== 'still') this.sit = -1; else if (this.sit >= 0) this.sit += dt;
-    let w = this.shape.foe ? this.beast(b, mood, v) : this.which(b, cut, busy, v);
+    let w = this.shape.foe ? this.beast(b, mood, v, along) : this.which(b, cut, busy, v);
     if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || (v > 1 && !this.once.startsWith('form')) || (this.onceT += dt) > ((this.once === 'notice' && this.shape.foe?.notice) || ONCE[this.once]))) this.once = '';
     // Whom it sees it turns up its head to, unless it strikes at once.
     if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle') this.show('notice'); else if (this.shed >= 0 && mood.shed > this.shed && !mood.phase) this.show('shed'); this.woke = mood.awake; this.shed = mood.shed; }
@@ -254,11 +272,11 @@ export class Figure {
     if (this.once) w = { name: this.once, at: this.onceT };
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
-    this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, w.speed ?? 1));
+    const pace = w.speed ?? 1; this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(1.7, Math.abs(pace))) * (pace < 0 ? -1 : 1);
     if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.swing(timed ? clip : '', w.at ?? 0, anew); this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && !this.hung && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
-    const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face;
+    const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face + this.aside;
     if (go) this.nod *= Math.exp(-this.nodBack * dt); this.bent += (this.nod - this.bent) * (1 - Math.exp(-45 * dt)); const push = (this.nodTo - this.face) / DEG; r.rx = this.bent * Math.cos(push); r.rz = -this.bent * Math.sin(push);
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
     // What comes down from above shows its place on the ground, larger and larger.
