@@ -178,7 +178,8 @@ export class Pack {
     if (m.phase && s.phases[m.phase].tall) f.tall = s.phases[m.phase].tall as number;
     if (m.phase && s.phases[m.phase].radius) f.r = (s.phases[m.phase].radius as number) - m.shed * (s.phases[m.phase].less ?? 0);
     m.hp = f.hp;
-    if (f.stance === 'dead') { o.lift = 0; return o; }
+    // What hangs on a rope hangs on when it is dead.
+    if (f.stance === 'dead') { if (!s.hangs || m.phase) o.lift = 0; return o; }
     while (s.sheds && m.shed < s.sheds.length && share <= s.sheds[m.shed]) { m.shed++; o.drop = (o.drop ?? 0) + 1; m.mend = !!s.mends; }
     // In the short halt of a blow that landed the fight listens to nobody.
     if (f.stop > 0) return o;
