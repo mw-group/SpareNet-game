@@ -422,8 +422,8 @@ const people: Record<string, Person> = {
       { id: 'grinder-gift', after: ['up-4'], gives: 'rivet', many: 2,
         lines: [
           ['Ground four times over. I haven\'t seen many.', '四度、研いである。そう何本も見ていない。', '四遍。磨到这么多遍的，我没见过几把。'],
-          ['This box of filings. I was saving it for myself.', 'この箱の粉。自分で使うつもりで、貯めてた。', '这一匣铁末，本来是给自己攒的。'],
-          ['It came off blades. Let it go back to one.', '刃から落ちたものだ。刃に返すよ。', '刀上磨下来的，还给刀。'],
+          ['Two studs. I got them for my filings.', '鋲が二つ。貯めた粉と、換えてきた。', '两颗铜钉。拿攒的铁末换来的。'],
+          ['The filings came off blades. Let it go back to one.', '刃から落ちた粉だ。刃に返すよ。', '铁末是刀上磨下来的，还给刀。'],
           ['My doorstep has gone up two steps. I\'ll have to jump.', '敷居が、二段も上がった。跳ばなきゃ出られない。', '门槛高了两级。出门得跳了。'],
         ],
         again: [['Don\'t stand there. Grind.', '突っ立ってないで。研ぎな。', '别站着。磨。']] },
@@ -462,34 +462,7 @@ const people: Record<string, Person> = {
   'measurer-street': {
     away: ['pillar-westgate', 'field-household'],
     talks: [
-      { id: 'measurer-street-high', after: ['measurer-street-first', 'high-gatherer'],
-        lines: [
-          ['One pace over. That is all.', '一歩あまる。それだけ。', '多出一步。没有别的了。'],
-          ['Nine times round, looking for it.', 'それを探して、九回まわった。', '为了找它，绕了九圈。'],
-          ['It is not on this street.', 'この通りには、ない。', '不在这条街上。'],
-        ],
-        again: [['One.', '一歩。', '一步。']] },
-      { id: 'measurer-street-low', after: ['measurer-street-first', 'low-bearer'],
-        lines: [
-          ['Seven paces over. Yesterday it was eleven.', '七歩あまる。きのうは、十一歩だった。', '多出七步。昨天是十一步。'],
-          ['Same rope.', '縄は同じ。', '绳子没有换过。'],
-          ['The street is shorter. No door is missing.', '通りが縮んだ。戸は、ひとつも減っていない。', '街短了。门一扇也没少。'],
-        ],
-        again: [['Seven.', '七歩。', '七步。']] },
-      { id: 'measurer-street-shop', after: ['measurer-street-first', 'shop-a-3'],
-        lines: [
-          ['That window was three steps down yesterday. Today, three steps up.', 'あの窓は、きのう三段低かった。今日は、三段高い。', '那扇窗，昨天低三级。今天高三级。'],
-          ['By the stair, six steps. By the road, none.', '段で数えれば、六段。歩けば、零歩。', '数台阶，六级。走路，零步。'],
-          ['I have written none.', '零、と書いた。', '我记的是零。'],
-        ],
-        again: [['Eleven, all the same.', 'それでも、十一歩。', '还是十一步。']] },
-      { id: 'measurer-street-tower', after: ['measurer-street-first', 'measurer-first'],
-        lines: [
-          ['One pace over, in the tower. Eleven, on the street.', '塔の中で、一歩。通りで、十一歩。', '塔里多一步。街上多十一步。'],
-          ['The farther out, the more of them.', '外へ行くほど、多くあまる。', '越往外，多得越多。'],
-          ['There is no such rule. I have looked.', 'そんな決まりはない。調べた。', '没有这种规矩。我查过。'],
-        ],
-        again: [['Eleven.', '十一歩。', '十一步。']] },
+      // Oldest first: her sums go eleven, seven, one, and must not jump back.
       { id: 'measurer-street-first',
         lines: [
           ['Once round the street. Eleven paces over.', '通りをひと回り。十一歩あまる。', '绕街一圈，多出十一步。'],
@@ -497,6 +470,34 @@ const people: Record<string, Person> = {
           ['It is not the corners.', '角のせいではない。', '不是拐弯的错。'],
         ],
         again: [['Eleven.', '十一歩。', '十一步。']] },
+      { id: 'measurer-street-tower', after: ['measurer-street-first', 'measurer-first'],
+        lines: [
+          ['One pace over, in the tower. Eleven, on the street.', '塔の中で、一歩。通りで、十一歩。', '塔里多一步。街上多十一步。'],
+          ['The farther out, the more of them.', '外へ行くほど、多くあまる。', '越往外，多得越多。'],
+          ['There is no such rule. I have looked.', 'そんな決まりはない。調べた。', '没有这种规矩。我查过。'],
+        ],
+        again: [['Eleven.', '十一歩。', '十一步。']] },
+      { id: 'measurer-street-shop', after: ['measurer-street-first', 'shop-a-3'],
+        lines: [
+          ['That window was three steps down yesterday. Today, three steps up.', 'あの窓は、きのう三段低かった。今日は、三段高い。', '那扇窗，昨天低三级。今天高三级。'],
+          ['By the stair, six steps. By the road, none.', '段で数えれば、六段。歩けば、零歩。', '数台阶，六级。走路，零步。'],
+          ['I have written none.', '零、と書いた。', '我记的是零。'],
+        ],
+        again: [['Eleven, all the same.', 'それでも、十一歩。', '还是十一步。']] },
+      { id: 'measurer-street-low', after: ['measurer-street-first', 'low-bearer'],
+        lines: [
+          ['Seven paces over. Yesterday it was eleven.', '七歩あまる。きのうは、十一歩だった。', '多出七步。昨天是十一步。'],
+          ['Same rope.', '縄は同じ。', '绳子没有换过。'],
+          ['The street is shorter. No door is missing.', '通りが縮んだ。戸は、ひとつも減っていない。', '街短了。门一扇也没少。'],
+        ],
+        again: [['Seven.', '七歩。', '七步。']] },
+      { id: 'measurer-street-high', after: ['measurer-street-first', 'high-gatherer'],
+        lines: [
+          ['One pace over. That is all.', '一歩あまる。それだけ。', '多出一步。没有别的了。'],
+          ['Nine times round, looking for it.', 'それを探して、九回まわった。', '为了找它，绕了九圈。'],
+          ['It is not on this street.', 'この通りには、ない。', '不在这条街上。'],
+        ],
+        again: [['One.', '一歩。', '一步。']] },
     ],
   },
 
@@ -522,7 +523,7 @@ const people: Record<string, Person> = {
         again: 'all' },
       { id: 'ahead-foundry-cold', after: ['ahead-foundry-first', 'ahead-first'],
         lines: [
-          ['First time? It looks like milk. It is cold.', 'はじめてですか。乳みたいに見えて、冷たいんですよ。', '头一回来？看着像牛奶，是凉的。'],
+          ['First time? It looks like milk. It is cold.', 'はじめてですか。牛乳みたいに見えて、冷たいんですよ。', '头一回来？看着像牛奶，是凉的。'],
           ['I fell in once. That is, I was told so.', '一度、落ちました。いえ、そう聞きました。', '我掉进去过一次。我是说，听人讲的。'],
           ['Roll, and it comes off. Three times should do.', '転がれば、はがれます。三度もやれば。', '打个滚就掉了。滚三次，差不多。'],
         ],
@@ -630,7 +631,7 @@ const cries: Record<string, { before: string | string[]; text: Words }> = {
   recarver: { before: 'chisel', text: ['Nought is here.', 'ここが零。', '这里才是。'] },
   caller: { before: 'call', text: ['As before.', '変わりなし。', '照旧。'] },
   straightener: { before: 'rule', text: ['It is not crooked.', '曲がってなどいない。', '没有歪。'] },
-  weigher: { before: 'dip', text: ['Heavier.', '昨日より、重い。', '比昨天重。'] },
+  weigher: { before: 'dip', text: ['Heavier than before.', 'きのうより、重い。', '比昨天重。'] },
   underfloor: { before: 'clutch', text: ["It's mine.", 'わたしのだ。', '是我的。'] },
   hungout: { before: 'drop', text: ['Peg me tighter.', 'きつく留めて。', '夹紧一点。'] },
   ladler: { before: 'fill', text: ['Once more.', 'もういちど。', '再来一遍。'] },

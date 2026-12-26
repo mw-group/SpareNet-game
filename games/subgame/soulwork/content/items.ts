@@ -603,7 +603,7 @@ const items: Record<string, Item> = {
 
   // ═════════ The fourth area, Morning Scale Street: docs/STREET.md ═════════
   'hand-scale': {
-    name: ['Collector\'s Hand Scale', '取り立ての手秤', '收秤的手秤'],
+    name: ['Morning Weigher\'s Hand Scale', '取り立ての手秤', '收早秤的手秤'],
     use: ['Light and weak. Every blow that lands takes a little of the foe\'s weight and puts it on you. Mind how heavy you grow.', '軽くて弱い。当てるたび、相手の重みを少し取り、自分に足す。重くなりすぎないように。', '又轻又弱。每打中一下，从对方身上拿一点重量，加到你身上。当心越来越沉。'],
     text: [
       'For going from door to door.\nThe marks end at the weight of a sleeping cat. No house on this street ever owned up to more.',
@@ -793,7 +793,7 @@ const items: Record<string, Item> = {
       '里子上别着一块小牌：“轮到你了。”\n别针已经锈住了。',
     ] },
   'bearer-arms': {
-    name: ['Bearer\'s Mitts', '担ぎ手の手甲', '背负人的手套'],
+    name: ['Carrier\'s Mitts', '担ぎ手の手甲', '背负人的手套'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'The palms are whole. The backs are worn through.\nThey must have lain under something for years.',
@@ -801,7 +801,7 @@ const items: Record<string, Item> = {
       '手心是好的，手背磨穿了。\n像是在什么东西下面垫了很多年。',
     ] },
   'bearer-legs': {
-    name: ['Bearer\'s Leggings', '担ぎ手の脚絆', '背负人的绑腿'],
+    name: ['Carrier\'s Leggings', '担ぎ手の脚絆', '背负人的绑腿'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Bound tight from ankle to knee.\nThe knots are at the back, where somebody else had to tie them.',

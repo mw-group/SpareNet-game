@@ -176,7 +176,7 @@ const talks: Talk[] = [
   ] },
   { id: 'guide-by-sunk', by: 'sunk', lines: [
     ['A ripple in the lead, coming your way: that is a hand.', '鉛に波が立って、こちらへ来たら、それは手。', '铅面上一道波纹朝你来，那是手。'],
-    ['If you are light, it pulls you down. If you are heavy, you pull it out.', '軽ければ、引きこまれる。重ければ、引きあげてしまう。', '你轻，它拉你下去。你重，它给你带出来。'],
+    ['If you are light, it pulls you down. If you are heavy, you pull it out.', '軽ければ、引きこまれる。重ければ、引きあげてしまう。', '你轻，它把你拉下去。你重，就把它带出来了。'],
     ['It cannot leave the lead. Stone is safe.', '鉛の外へは出られない。石の上なら、平気。', '它离不开铅。站在石头上就没事。'],
   ] },
   { id: 'guide-by-inverted', by: 'inverted', lines: [
