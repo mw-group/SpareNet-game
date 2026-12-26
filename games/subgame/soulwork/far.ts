@@ -26,7 +26,7 @@ const TILT = 56, LOOSE = 0.414, CHAINS = [-0.31, -0.02, 0.02, 0.31];
 export const PICTURES = ['white', 'lead', 'beam', 'pillar', 'hills'].map((n) => 'far-' + n);
 
 export class Far {
-  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private told = false;
+  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private told = false; private rise: Thing;
   /** `state`: 0 to 3, how far the scale has come back to level. */
   constructor(stage: Stage3D, state: number) {
     const s = this.stage = stage, [white, lead] = PANS[state], paint = 'clear' as const; this.at = this.to = this.from = PANS[state]; this.root = s.add(null); this.root.scale(SHARE); this.hills = s.add(null);
@@ -37,6 +37,8 @@ export class Far {
     s.model('clouds', [{ kind: 'glb', name: 'far-sky', bright: true, color: '#ffffff' }], { paint, image: 'sky', fit: 'file', twoSided: true }); this.sky = s.add('clouds');
     s.card('far-beam', { image: 'far-beam', height: long / 9, width: long, origin: 'middle', paint }); s.card('far-pillar', { image: 'far-pillar', height: 250, width: 104, paint });
     this.long = long; this.beam = s.add('far-beam', { parent: this.root, x: mid[0], y: mid[1], z: mid[2], ry: Math.atan2(-dz, dx) * DEG, rz: Math.atan2(dy, flat) * DEG }); this.pillar = s.add('far-pillar', { parent: this.root, x: mid[0], y: mid[1] - 242, z: mid[2], face: 'upright' });
+    // From the plain below one stands at the very foot of the pillar: it goes on above the rock, where it really is, up into the mist.
+    this.rise = s.add('far-pillar', { x: 0, y: 12, z: 0, face: 'upright', visible: false }); this.rise.scale(0.66, 1, 1);
     const wide = 2 * HILLS * Math.tan(Math.PI / ROUND) * 1.002; s.card('far-hills', { image: 'far-hills', height: wide / 4, width: wide, paint });
     for (let i = 0; i < ROUND; i++) { const a = (i + 0.35) * 2 * Math.PI / ROUND; s.add('far-hills', { parent: this.hills, x: Math.sin(a) * HILLS, y: -14, z: Math.cos(a) * HILLS, ry: a * DEG + 180 }); }
   }
@@ -71,6 +73,8 @@ export class Far {
   on(beam: boolean): void { const up = beam && !this.told; if (this.above === up) return; this.above = up; const l = up ? EAST : LEAD, r = up ? WEST : WHITE; this.lead.x = l[0]; this.lead.z = l[2]; this.white.x = r[0]; this.white.z = r[2]; this.hang(this.at); }
   /** Only the hills: the scale itself hangs above. */
   alone(on: boolean): void { if (this.root.visible === on) this.root.visible = !on; }
+  /** At its foot: the pillar goes on above the rock. */
+  rises(on: boolean): void { if (this.rise.visible !== on) this.rise.visible = on; }
   /** Under the ground there is no land far off and no cloud either. */
   buried(on: boolean): void { if (this.sky.visible === on) this.sky.visible = this.hills.visible = !on; }
   /** The painted beam hangs so near before the eye that it would lie on what stands here: on the street round the pillar. */
