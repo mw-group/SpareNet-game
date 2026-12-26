@@ -387,7 +387,7 @@ export class Play {
       case 'arrived': s.guide.does('raise'); break;
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
       case 'woke': s.shows('wake'); this.aside(this.guide.woke(w.deeds)); this.save(); break;
-      case 'rested': s.seat(); s.guide.does('nod'); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); }); } break;
+      case 'rested': s.seat(); s.guide.does('nod'); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { const lands = this.known.map((q) => q.id); if (due(w.deeds, lands)) ending(this.s, w.deeds, lands, () => { this.save(); rest(); }); else rest(); }); } break;
       case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
