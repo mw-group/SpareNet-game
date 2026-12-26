@@ -81,7 +81,7 @@ export interface GearTables {
   tiers: Tier[];
   stats: Record<string, { of: 'hp' | 'stamina' | 'bear' | 'arm' | 'hand'; each: [number, number]; bend: number }>;
   level: { first: number; more: number };
-  improve: { max: number; damage: number; stuff: number[]; weight: number[]; undo: number; item: string; cutAt: number; cuts: Record<Cut, { weight: number; poise: number; pace: number }> };
+  improve: { max: number; damage: number; stuff: number[]; weight: number[]; undo: number; /** Two weapons change their steps with one another for this much weight. */ swap: number; item: string; cutAt: number; cuts: Record<Cut, { weight: number; poise: number; pace: number }> };
   weapons: Record<string, Weapon>;
   bothHands: { poise: number };
   shields: Record<string, { weight: number }>;
@@ -251,6 +251,14 @@ export function undo(d: Cuts, item: string): Cuts | null {
   const cuts = { ...d.cuts };
   delete cuts[item];
   return { ...d, ...(d.cuts ? { cuts } : {}), weight: d.weight - T.improve.undo, up, bag: { ...d.bag, [T.improve.item]: (d.bag[T.improve.item] ?? 0) + back } };
+}
+
+/** The steps of one weapon go over to another, and those of the other come back: rivets, steps and the cut all stay his. Null when neither has any, or he carries too little. */
+export function swap(d: Cuts, one: string, other: string): Cuts | null {
+  const a = d.up[one] ?? 0, b = d.up[other] ?? 0;
+  if (one === other || !T.weapons[one] || !T.weapons[other] || a === b || d.weight < T.improve.swap) return null;
+  const change = <V>(all: Record<string, V>): Record<string, V> => { const { [one]: x, [other]: y, ...rest } = all; return { ...rest, ...(y ? { [one]: y } : {}), ...(x ? { [other]: x } : {}) } as Record<string, V>; };
+  return { ...d, ...(d.cuts ? { cuts: change(d.cuts) } : {}), up: change(d.up), weight: d.weight - T.improve.swap };
 }
 
 export function buy(d: Deeds, item: string): Deeds | null {

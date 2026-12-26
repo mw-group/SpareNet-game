@@ -78,7 +78,7 @@ function guide(w) {
   };
 }
 
-const LIKES = { sword: ['bone', 'arm', 'breath'], maul: ['shoulder', 'arm', 'bone'], pole: ['breath', 'arm', 'bone'], hook: ['hand', 'bone', 'breath'], shears: ['hand', 'breath', 'bone'] };
+const LIKES = { sword: ['bone', 'arm', 'breath'], maul: ['shoulder', 'arm', 'bone'], pole: ['breath', 'arm', 'bone'], hook: ['arm', 'bone', 'breath'], rule: ['shoulder', 'arm', 'bone'], shears: ['hand', 'breath', 'bone'] };
 
 /** Follows every blow that is on its way to the hero: seconds since it began, seconds in the picture, seconds in which he could have rolled. */
 function witness(w) {

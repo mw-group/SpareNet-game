@@ -24,7 +24,7 @@ const tables: GearTables = {
     hand: { of: 'hand', each: [0.04, 0.025], bend: 15 },
   },
   level: { first: 20, more: 2 },
-  improve: { max: 5, damage: 0.1, stuff: [1, 2, 2, 3, 3], weight: [10, 15, 25, 35, 50], undo: 5, item: 'rivet',
+  improve: { max: 5, damage: 0.1, stuff: [1, 2, 2, 3, 3], weight: [10, 15, 25, 35, 50], undo: 5, swap: 10, item: 'rivet',
     // From the third step on a weapon may be changed once, for good until it is taken apart.
     cutAt: 3, cuts: { lead: { weight: 1.5, poise: 1.45, pace: 0.9 }, hollow: { weight: 0.5, poise: 0.75, pace: 1.1 } } },
 
@@ -39,7 +39,7 @@ const tables: GearTables = {
       blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.2, 1.3, 1.1], heavy: [1.4, 2.6, 1.8], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1.1, 1, 0.9], 'fall-hit': [2.8, 3, 1.5] },
     },
     pole: {
-      sort: 'spear', weight: 8, damage: 17, poise: 10, stamina: 17, arm: 0.5, hand: 0.5, kill: 4.1, backstab: 3.4,
+      sort: 'spear', weight: 8, damage: 16, poise: 10, stamina: 17, arm: 0.5, hand: 0.5, kill: 4.1, backstab: 3.4,
       blows: { light1: [1, 1, 1], light2: [1.06, 1.1, 1], poke: [0.8, 0.8, 1.2], heavy: [1.53, 2.6, 1.88], 'run-hit': [1.65, 2, 1.53], 'roll-hit': [0.94, 1, 1], 'fall-hit': [3.76, 6, 1.18] },
     },
     maul: {

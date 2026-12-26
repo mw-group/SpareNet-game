@@ -37,6 +37,13 @@ for (const [id, w] of Object.entries(T.weapons)) {
   want(G.build(light).still > 1 && G.build(laden).still === undefined, 'the white clothes help only one who carries nothing at all');
   want(G.build(laden).wrings < 1 && G.build(dress(deeds(), 'ear-tube')).ears > 0, 'loose end and listening tube work whatever he carries');
 }
+// Two weapons change their steps with one another: nothing is lost but the price, and nothing is gained by doing it twice.
+{
+  const d = { ...deeds({ weight: 25 }), up: { sword: 3 }, cuts: { sword: 'lead' } }, once = G.swap(d, 'sword', 'maul'), back = once && G.swap(once, 'maul', 'sword');
+  want(once?.up.maul === 3 && !once.up.sword && once.cuts.maul === 'lead' && !once.cuts.sword && once.weight === 25 - T.improve.swap, 'the steps and the cut go over to the other weapon');
+  want(back?.up.sword === 3 && !back.up.maul && back.cuts.sword === 'lead', 'and back again');
+  want(G.swap({ ...d, weight: T.improve.swap - 1 }, 'sword', 'maul') === null && G.swap(d, 'pole', 'maul') === null && G.swap(d, 'sword', 'sword') === null, 'too poor, nothing to change, or one weapon alone: no');
+}
 // Prices and purses.
 let d = deeds({ weight: 100 });
 let n = 0;
