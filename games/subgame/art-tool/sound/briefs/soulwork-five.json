@@ -1,0 +1,56 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "The great sword and the axe. Not made by Codex: the program is sound/five.py.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker.",
+ "mood": "Heavy, plain, near.",
+ "music": [],
+ "effects": [
+  {
+   "name": "great-swing",
+   "seconds": 0.75,
+   "often": "often",
+   "what": "See the program, sound/five.py.",
+   "zh": "大剑抡过来的风",
+   "count": 2
+  },
+  {
+   "name": "hit-great",
+   "seconds": 0.75,
+   "often": "often",
+   "what": "See the program, sound/five.py.",
+   "zh": "大剑砍中",
+   "count": 2
+  },
+  {
+   "name": "axe-swing",
+   "seconds": 0.36,
+   "often": "often",
+   "what": "See the program, sound/five.py.",
+   "zh": "斧子落下的风",
+   "count": 2
+  },
+  {
+   "name": "hit-axe",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "See the program, sound/five.py.",
+   "zh": "斧子劈中",
+   "count": 2
+  },
+  {
+   "name": "great-falls",
+   "seconds": 1.5,
+   "often": "often",
+   "what": "See the program, sound/five.py.",
+   "zh": "大剑整个人砸到地上"
+  },
+  {
+   "name": "axe-pulls",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "See the program, sound/five.py.",
+   "zh": "斧背的钩往回拽"
+  }
+ ]
+}

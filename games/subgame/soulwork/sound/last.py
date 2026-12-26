@@ -17,9 +17,11 @@ for up in [HERE, *HERE.parents]:
     break
 sys.dont_write_bytecode = True
 import bear as b
-from bear import SR, TAU, U, clock, curve, ramp, edge, drift, noise, unit, put, knock, cloth, strain, mass, begin, finish, piano
+from bear import SR, TAU, U, clock, curve, ramp, edge, drift, noise, unit, put, knock, strain, mass, begin, finish, piano
 from high import low_pass, sway, wind, drone
 from chain import iron
+
+from bear import cloth as rub
 
 ONLY = set(sys.argv[2:])
 
@@ -27,6 +29,13 @@ ONLY = set(sys.argv[2:])
 CALL = [[(0, 62, 1.33, .86), (1.5, 69, 1.36, .98), (3, 70, 2.22, .94)], [(1.5, 65, .87, .84), (2.5, 64, 1.29, .76)], [(0, 62, 2.57, .84)], []]
 SONG = CALL+CALL+[[(0, 62, .88, .83), (1, 69, 1.18, .98), (2.25, 70, .61, .84), (3, 72, 1.68, .98)], [(.84, 67, .97, .91), (2, 64, 1.78, .84)],
                   [(0, 65, 1.69, .88), (1.75, 64, .67, .73), (2.5, 62, 1.93, .83)], [(.58, 58, .72, .72), (1.5, 57, 2.11, .62)]]+CALL
+
+def even(shape):
+    # Heights at equal distances, written as the pairs that `cloth` wants.
+    return tuple(x for i, v in enumerate(shape) for x in (i/(len(shape)-1), v))
+
+def cloth(at, d, g, p=0, lo=250, hi=2200, shape=(0, .6, 1, 1, .5, 0), rough=.33):
+    rub(at, d, g, p, lo, hi, even(shape), rough)
 
 def span(p, n):
     # A place that wanders: evenly from one to the next.

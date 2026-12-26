@@ -15,7 +15,7 @@ export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body |
 /** A place inside an area that sounds of its own: an air, 'doors' (they knock when a gust passes) or 'home' (a room without walls). */
 export interface Air { air: string; at: [number, number, number]; r: number }
 interface Mv { hit: number; reach: number; force?: number }
-interface Due { b: Body; move: string; at: number; name: string; volume: number; rate: number }
+interface Due { b: Body; move: string; at: number; name: string; volume: number; rate: number; hit: number }
 
 const mvOf = (b: Body): Mv | null => (b.fight as { mv?: Mv | null } | undefined)?.mv ?? null;
 /** What is heard of a foe's move: name, how long before the blow it begins, volume, rate. 9 is: with the move itself. */
@@ -132,6 +132,8 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
   // The disc is heavy but rings a little, the iron stand is thin, the ruler long and dull, the lead small and dead.
   pendulum: { plain: ['hit-heavy', 0.7, 1.04], strong: ['hit-heavy', 0.95, 0.94], ring: 0.95, end: 0.96 },
   'coat-stand': { plain: ['hit', 0.9, 1.04], strong: ['hit', 1, 0.96], ring: 1.08, end: 1.03 },
+  // The hand of a clock, as long as he is tall.
+  'minute-hand': { plain: ['hit-great', 0.8, 1.1], strong: ['hit-great', 0.95, 1], ring: 0.92, end: 0.94 },
   rule: { plain: ['hit-rule', 0.9, 1], strong: ['hit-rule', 1, 0.9], ring: 0.94, end: 0.96 },
   plumb: { plain: ['hit-plumb', 0.85, 1], strong: ['hit-plumb', 1, 0.92], ring: 1.02, end: 1.02 },
   // An iron spoon, a small spike of lead, a thin pan, a flat iron, a timber.
@@ -148,7 +150,7 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
 /** Files that came out louder than their like in the first three areas, measured over their loudest fifth of a second: a foe goes down no louder than about -18, a blow no louder than about -13. */
 const LEVEL: Record<string, number> = { 'strike-dies': 0.54, 'ladle-dies': 0.6, 'mis-dies': 0.54, 'trim-dies': 0.85, 'hung-dies': 0.56, 'mis-scatters': 0.55, 'strike-ring': 0.72, 'strike-amiss': 0.85, 'ladle-pours': 0.8, 'mis-hit-high': 0.85, 'pave-slams': 0.58, 'invert-drops': 0.8, 'listen-strikes': 0.8 };
 /** The air of a weapon that is not swung like the others: name, how long before the blow it is loudest. */
-const AIRY: Record<string, [name: string, before: number]> = { rule: ['rule-swing', 0.12], plumb: ['plumb-swing', 0.18] };
+const AIRY: Record<string, [name: string, before: number]> = { rule: ['rule-swing', 0.12], 'minute-hand': ['great-swing', 0.24], plumb: ['plumb-swing', 0.18] };
 /** Kills and finishing thrusts have a sound of their own. */
 const MUTE = new Set(['kill', 'backstab']);
 const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies',
@@ -442,7 +444,9 @@ export class Ear {
     const put = (name: string, before: number, volume = 1, rate = 1): void => { this.due.push({ b, move, at: before === 9 ? 0 : Math.max(0, mv.hit - before / rate), name, volume, rate, hit: mv.hit }); };
     if (move === 'collapse' || move === 'stand') this.second = true;
     const says = b === this.w.hero ? undefined : saysOf(b.sort, move, this.phase(b)); if (says) for (const s of says) put(...s);
-    else if (b === this.w.hero && mv.reach > 0 && AIRY[this.w.deeds.worn.right ?? '']) { const [name, before] = AIRY[this.w.deeds.worn.right as string], strong = (mv.force ?? 1) >= 3; put(name, before, strong ? 1 : 0.8, strong ? 0.88 : 1); }
+    else if (b === this.w.hero && mv.reach > 0 && AIRY[this.w.deeds.worn.right ?? '']) { const [name, before] = AIRY[this.w.deeds.worn.right as string], strong = (mv.force ?? 1) >= 3; put(name, before, strong ? 1 : 0.8, strong ? 0.88 : 1);
+      // The great sword does not stop in what it strikes: its strong blow ends on the ground.
+      if (name === 'great-swing' && move === 'heavy') this.due.push({ b, move, at: mv.hit + 0.08, name: 'great-falls', volume: 0.9, rate: 1, hit: mv.hit }); }
     else if (mv.reach > 0) (mv.force ?? 1) >= 2 ? put('swing-heavy', 0.15) : put('swing', 0.07, 0.9);
   }
 
