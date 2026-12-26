@@ -439,9 +439,9 @@ const trimmer: Sort = {
 
 /** 收早秤的. Goes from door to door and has never handed anything in. It weighs first. Its answers: carry nothing and it nods; lay it down and it bends over the heap;
  *  and whichever end of its beam goes up, the other one comes down. */
-const TAKES = { weight: 5, every: 3, most: 3 };
+const TAKES = { weight: 5, every: 2, most: 3 };
 const weigher: Sort = {
-  id: 'weigher', hp: 130, radius: 0.5, poise: 75, tall: 2.5, firm: 1, mass: 0.45, taken: 0.8, weight: 6, sight: 11, view: 75, hears: 3.5, turn: 170, wary: true,
+  id: 'weigher', hp: 180, radius: 0.5, poise: 75, tall: 2.5, firm: 1, mass: 0.45, taken: 0.8, weight: 6, sight: 11, view: 75, hears: 3.5, turn: 170, wary: true,
   weighs: { weigh: 'weigh', nod: 'nod', bend: 'bend', slower: 0.08 },
   phases: [phase(1, 2.0, [1, 2.2], [0.8, 1.7])],
   moves: table([
@@ -450,11 +450,11 @@ const weigher: Sort = {
     move('nod', 0.7, 0.7, 1.4, 0, 0, 0, { turn: 0, lock: 0 }),
     move('bend', 1.6, 1.6, 3.4, 0, 0, 0, { turn: 0, lock: 0, taken: 1.3 }),
     // The back end goes up, the front one falls.
-    move('dip', 0.9, 1.02, 2.1, 2.5, 0, 26, { shape: 'thrust', wide: 0.4, parry: true, takes: TAKES, step: 0.5, from: 0.6, to: 0.9, turn: 170, lock: 0.7, soft: 1.05, taken: 1 }),
+    move('dip', 0.9, 1.02, 2.1, 2.5, 0, 34, { shape: 'thrust', wide: 0.4, parry: true, takes: TAKES, step: 0.5, from: 0.6, to: 0.9, turn: 170, lock: 0.7, soft: 1.05, taken: 1 }),
     // The front end goes up, and it is the back one that falls.
-    move('tail', 0.9, 1.02, 2.1, 1.3, 0, 26, { shape: 'burst', at: [0, -1.6], takes: TAKES, turn: 0, lock: 0, soft: 1.05, taken: 1 }),
-    move('round', 0.8, 1.05, 2.3, 2.8, 0, 24, { shape: 'sweep', path: [150, -170], takes: TAKES, turn: 60, lock: 0.5, soft: 1.1, taken: 1 }),
-    move('kick', 0.6, 0.7, 1.4, 1.3, 50, 14, { parry: true, takes: TAKES, turn: 200, lock: 0.42, shove: 1.8, soft: 0.75, taken: 0.9 }),
+    move('tail', 0.9, 1.02, 2.1, 1.3, 0, 34, { shape: 'burst', at: [0, -1.6], takes: TAKES, turn: 0, lock: 0, soft: 1.05, taken: 1 }),
+    move('round', 0.8, 1.05, 2.3, 2.8, 0, 31, { shape: 'sweep', path: [150, -170], takes: TAKES, turn: 60, lock: 0.5, soft: 1.1, taken: 1 }),
+    move('kick', 0.6, 0.7, 1.4, 1.3, 50, 18, { parry: true, takes: TAKES, turn: 200, lock: 0.42, shove: 1.8, soft: 0.75, taken: 0.9 }),
   ]),
   choices: [
     { do: 'dip', gap: [0.5, 2.3], side: [0, 30], weight: 3, cool: 1.4, thirst: 2 }, { do: 'round', gap: [0.2, 2.2], side: [0, 110], weight: 2, cool: 2.8 },

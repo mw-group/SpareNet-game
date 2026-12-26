@@ -128,7 +128,7 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   let sinks = []; const d = go(14, (r) => { const b = r.foes[0]; if (r.now > 1 && r.now < 1.05) b.hp = 1200; if (r.now > 8 && r.now < 8.05) b.hp = 500; if (sinks.at(-1) !== r.size) sinks.push(r.size); }); say('allbearer: goes through the floor twice', d.seen.filter((q) => q.move === 'sink').length === 2 && sinks.join(' ').endsWith('11 9'), sinks.join(' '));
   const e = go(60, near, (q) => { q.ring.foes[0].hp = 400; }, [[0, 0], [3, 0], [-3, 0], [0, 4], [3, 4], [-3, 4], [0, 8], [3, 8], [-3, 8], [0, -4], [6, 4], [-6, 4]]), z = e.seen.filter((q) => q.move === 'spare').length; say('allbearer: once, late, a blow goes past', z === 1, `${z}`);
 }
-// The morning weigher: weighs first; who has nothing gets a nod and may pass, until he strikes; what lies about it goes and weighs; every third blow takes five.
+// The morning weigher: weighs first; who has nothing gets a nod and may pass, until he strikes; what lies about it goes and weighs; every second blow takes five.
 {
   const go = (weight, secs, keep, wish) => { const q = make([{ sort: 'weigher', x: 0, z: 5 }]); q.ring.hero.z = 0; q.ring.field.weight = weight; q.run(secs, (r) => { well(r); keep?.(r, q); }, wish); return q; }, row = (q) => q.seen.map((e) => e.move).join(' ');
   const a = go(0, 12), b = go(20, 50), c = go(0, 9, (r) => { if (r.now > 7 && r.now < 7.02) r.foes[0].hp -= 5; }), d = go(20, 7, (r, q) => { r.field.weight = 0; r.field.heap = { x: 3, y: 0, z: 7 }; });
