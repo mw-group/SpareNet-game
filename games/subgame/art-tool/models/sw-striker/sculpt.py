@@ -1,4 +1,5 @@
 from controls import *
+import pour
 from collections import defaultdict
 # Sculpt in transverse loops. UV charts are measured in texels, top to bottom.
 class Mesh:
@@ -45,11 +46,11 @@ class Mesh:
         links=defaultdict(list)
         for i,t in enumerate(m.F):
             for a,b in zip(t,np.roll(t,1)):links[tuple(sorted((a,b)))].append((i,1 if a>b else -1))
-        # Redistribute very short loop edges at the jaw, hairline and ankle.
+        # Redistribute very short loop edges at the jaw, crown and ankle.
         # Preserve each pair's midpoint and the plane of bilateral symmetry.
         if m.name=='body':
             edges=np.asarray(list(links),dtype=int)
-            for _ in range(12):
+            for _ in range(90):
                 a,b=edges.T
                 d=m.P[a]-m.P[b];lengths=np.linalg.norm(d,axis=1)
                 push=d*(np.maximum(.0122-lengths,0)/lengths)[:,None]*.5
@@ -113,8 +114,14 @@ def body():
             if i==0 and j in (7,9):wt=blend('hips','legR' if j==7 else 'legL',.29)
             if i==1 and j in (7,9):wt=blend('hips','legR' if j==7 else 'legL',.1)
             ring.append(m.add(v(x,y,h)*.001,wt))
-        if i:m.band(T[-1],ring,specs[i-1][-1],r,[3,4,11,12] +([6,7,8,9] if i==9 else []) if i in [8,9,10] else (),seam=4)
         T.append(ring)
+    pour.shoulders(m,T)
+    for i in range(1,len(T)):
+        cut=[14,15,0,1]
+        if i in [8,9,10]:cut+=[3,4,11,12]
+        if i==9:cut+=[6,7,8,9]
+        m.band(T[i-1],T[i],specs[i-1][-1],specs[i][-1],cut,seam=4)
+    pour.channels(m,T)
     head(m,T[-1])
     bridge=m.add(v(0,0,.79),'hips')
     for k,s in sides.items():
@@ -124,6 +131,7 @@ def body():
         opening=[T[7][idx(j)] for j in (4,5)]+[T[h][idx(5)] for h in (8,9,10)]+[T[10][idx(4)]]+[T[h][idx(3)] for h in (10,9,8,7)]
         arm(m,opening,k,s)
     apron(m,T)
+    pour.sculpt_edges(m,T)
     return m.finish()
 def head(m,prev):
     # skull sections indexed from bridge of nose via cheekbone and temporal line to nape
@@ -136,6 +144,7 @@ def head(m,prev):
             x=86*u;y=60+84*l
             z=1575-39*max(l,0)**2-8*abs(u)
             a.append(m.add(v(x,y,z)*.001,blend('neck','head',[.15,.55][i])))
+        pour.collar(m,a)
         m.band(prev,a,0,1)
         prev=a
     # y is the line under the chin to the crown. Continuous loops turn under jaw and grow over the vault.
@@ -171,7 +180,7 @@ def head(m,prev):
                 th=(h-5)*pi/10;x=xs[5]*cos(th);y=mix(ys[5],ny,sin(th))
                 z=mix(z0,nz,.66+.34*sin(th))
             pos=v(s*x*.335,111+(1170-y)*.335,z)*.001
-            a.append(m.add(pos,'head' if i>0 or h<5 else blend('neck','head',.8)))
+            a.append(m.add(pour.crown(pos,h,s,i),'head' if i>0 or h<5 else blend('neck','head',.8)))
         H.append(a)
     # transition from the sixteen neck edges to twenty at the jaw
     prev=[prev[(8-i)%16] for i in range(16)]
@@ -190,7 +199,7 @@ def head(m,prev):
     m.chart('face',430,228)
     for i in range(1,len(rows)):
         m.band(H[i-1],H[i],(802-rows[i-1][0])/750,(802-rows[i][0])/750,(),10)
-    top=m.add(v(0,.107,1.80),'head')
+    top=m.add(pour.crown(v(0,.107,1.80),0,1,12),'head')
     m.chart('crown',72,72)
     for j in range(20):
         uv=lambda j:(.5+.5*sin(j*pi/10),.5+.5*cos(j*pi/10))
@@ -210,7 +219,7 @@ def leg(m,opening,k,s):
       (37,182,49,81,170,133,0),(0,182,49,81,170,133,0)]
     m.chart('leg'+k,193,344)
     prev=opening
-    heights=[0,.085,.143,.244,.31,.361,.422,.505,.576,.629,.674,.71,.769,.805,.835,.88,.923,.95,.973,.982,1]
+    heights=[0,.085,.143,.244,.31,.361,.422,.505,.576,.629,.674,.71,.769,.805,.835,.868,.902,.927,.946,.980,1]
     for i,(z,x,y,w,a,b,tilt) in enumerate(specs):
         if i in (1,17):continue
         ring=[]
@@ -230,7 +239,14 @@ def leg(m,opening,k,s):
             elif i<12:wt=blend('leg'+k,'shin'+k,mix(smooth((625-h)/197),.50+.50*(525-h)/218,max(0,-l)**.5))
             else:wt=blend('shin'+k,'foot'+k,smooth((196-h)/80))
             ring.append(m.add(v(xx*s,yy,h)*.001,wt))
-        m.band(prev,ring,heights[i-1 if i in (2,18) else i],heights[i+1],seam=9)
+        if i==16:
+            for j,ix in enumerate(ring):
+                r=m.ps[ix]-v(.182*s,.049,0)
+                m.ps[ix][:2]+=r[:2]*(.10+.10*sin(j*3.1+1)*s)*(.5 if s<0 else 1.)
+                m.ps[ix][2]+=.009*cos(j*1.7+1)
+                m.ps[ix][1]=min(.220,m.ps[ix][1])
+        if i==18:pour.foot(m,prev,ring,s,heights[17],heights[19])
+        else:m.band(prev,ring,heights[i-1 if i==2 else i],heights[i+1],seam=9)
         prev=ring
     m.cap(ring,'sole'+k,54,96,[(.5+(m.ps[j][0]*s-.188)*5.6,(m.ps[j][1]+.085)*3.26) for j in ring])
 def arm(m,opening,k,s):
@@ -277,8 +293,9 @@ def arm(m,opening,k,s):
             elif i<=10:wt=blend('arm'+k,'fore'+k,mix(smooth((d-226)/218),.50+.50*(d-335)/215,max(0,l)**.5))
             else:wt=blend('fore'+k,'hand'+k,smooth((d-555)/106))
             a.append(m.add(p,wt))
-        m.band(prev,a,heights[i-1 if i==3 else i],heights[i+1],skip=[1,2,3,6,7,8] if i in (15,16) else ())
+        if k!='R' or i>=13:m.band(prev,a,heights[i-1 if i==3 else i],heights[i+1],skip=[1,2,3,6,7,8] if i in (15,16) else ())
         prev=a;R.append(a)
+    if k=='R':pour.new_arm(m,A,D,B,R,opening,heights)
     m.chart('fist'+k,48,48)
     at=m.add(A+.776*D,'hand'+k)
     for j in range(10):

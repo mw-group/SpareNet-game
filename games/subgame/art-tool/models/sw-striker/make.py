@@ -142,6 +142,12 @@ def audit(ms):
                 if i not in m.F[j] and n.dot(Vector(m.N[i]))>.65:near.append((i,j,round(d,5),m.tags[j],p.round(3).tolist()))
         print(m.name,'near',len(near),near[:9])
         print('crossings',[(i,j) for i,j in tree.overlap(tree) if i<j and not set(m.F[i])&set(m.F[j])][:12])
+        # Coplanar shared-edge UV folds can escape a BVH overlap test.
+        A,B,C=m.UV.transpose(1,0,2)
+        det=np.linalg.det(np.stack([B-A,C-A],axis=1))
+        assert np.min(abs(det))>1.e-5
+        for key in m.sizes:
+            assert np.ptp(np.sign(det[m.tags==key]))==0,("UV fold",key)
         u=m.UV.reshape(-1,2)
         tr=BVHTree.FromPolygons(np.c_[u,np.zeros(len(u))].tolist(),np.arange(len(u)).reshape(-1,3).tolist(),all_triangles=True)
         print('uv crossings',[(i,j) for i,j in tr.overlap(tr) if i<j and not set(m.F[i])&set(m.F[j])][:10])
@@ -166,7 +172,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene;sc.render.fps=30;sc.frame_start=0;sc.frame_end=78
     ms=[body(),hammer()]
-    assert len(ms[0].shells)==1 and len(ms[1].F)<=260 and sum(len(m.F) for m in ms)<=2800
+    assert len(ms[0].shells)==1 and len(ms[1].F)<=260 and sum(len(m.F) for m in ms)<=3200
     assert all(np.max(np.count_nonzero(m.W,axis=1))<=4 for m in ms)
     tex=bake(ms);mat=material(tex)
     rig=armature();objs=[build_mesh(m,mat,rig) for m in ms]

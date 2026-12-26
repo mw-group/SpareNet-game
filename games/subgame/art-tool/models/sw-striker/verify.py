@@ -53,7 +53,74 @@ for me in g['meshes']:
 def points(mesh,pal):
     P,w,J=meshes[mesh]
     return np.einsum('ijkl,ij,il->ik',pal[J],w,P)[:,:3]
+
+def verify_assets():
+    """Validate watertight geometry after welding the exporter's UV splits."""
+    from collections import Counter,defaultdict
+    assert set(meshes)=={'body','hammer'} and set(tracks)==set(clips)
+    assert len(g['skins'])==len(g['images'])==len(g['materials'])==1
+    assert 'KHR_materials_unlit' in g['materials'][0]['extensions']
+    assert not g.get('cameras') and 'KHR_lights_punctual' not in g['extensionsUsed']
+    assert 'sw-striker' in ids and len(skin['joints'])==24
+    triangles=0
+    islands=[]
+    for obj in g['meshes']:
+        prim,=obj['primitives']
+        assert not prim.get('targets') and 'KHR_draco_mesh_compression' not in prim.get('extensions',{})
+        attrs={k:access(j) for k,j in prim['attributes'].items()}
+        assert set(attrs)=={'POSITION','NORMAL','TEXCOORD_0','JOINTS_0','WEIGHTS_0'}
+        assert np.max(abs(np.linalg.norm(attrs['NORMAL'],axis=1)-1))<.0001
+        assert np.max(abs(attrs['WEIGHTS_0'].sum(axis=1)-1))<.0001
+        assert attrs['WEIGHTS_0'].shape[1]==4
+        P,inv=np.unique(attrs['POSITION'],axis=0,return_inverse=True)
+        inv=inv.ravel()
+        F=access(prim['indices']).reshape(-1,3)
+        triangles+=len(F)
+        uv=attrs['TEXCOORD_0']*1024
+        assert uv.min()>=0 and uv.max()<=1024
+        geom=inv[F]
+        edges=Counter()
+        uv_links=defaultdict(list)
+        links=defaultdict(set)
+        for fi,(raw,welded) in enumerate(zip(F,geom)):
+            for k in range(3):
+                a,b=welded[k-1],welded[k]
+                edges[(a,b)]+=1
+                links[a].add(b)
+                uv_links[tuple(sorted([(a,*uv[raw[k-1]]),(b,*uv[raw[k]])]))].append(fi)
+        assert all(count==edges[(b,a)]==1 for (a,b),count in edges.items())
+        seen={0};todo=[0]
+        while todo:
+            new=links[todo.pop()]-seen
+            seen.update(new);todo.extend(new)
+        assert len(seen)==len(P)
+        shortest=min(np.linalg.norm(P[a]-P[b]) for a,b in edges)
+        assert shortest>=.012-1e-6
+        if obj['name']=='body':
+            assert abs(P[:,1].max()-1.80)<1e-6 and abs(P[:,1].min())<1e-6
+        else:assert len(F)<=260
+        adj=defaultdict(set)
+        for faces in uv_links.values():
+            for fi in faces:adj[fi].update(faces)
+        remaining=set(range(len(F)))
+        while remaining:
+            comp=[remaining.pop()]
+            for fi in comp:
+                fresh=adj[fi]&remaining
+                remaining-=fresh
+                comp.extend(fresh)
+            tri=uv[F[comp]]
+            det=np.linalg.det(tri[:,1:]-tri[:,:1])
+            assert det.min()>0 or det.max()<0
+            islands.append((tri.min((0,1)),tri.max((0,1))))
+        print(obj['name'],len(P),'welded vertices, one closed shell, shortest edge %.3f mm'%(1000*shortest))
+    margin=min(np.linalg.norm(np.maximum(0,np.maximum(c-b,a-d)))
+        for i,(a,b) in enumerate(islands) for c,d in islands[:i])
+    assert triangles<=3200 and margin>=7.999
+    print(len(islands),'UV islands, minimum box gap %.3f px'%margin)
+
 if __name__=='__main__':
+    verify_assets()
     im=Image.open(io.BytesIO(chunk(g['images'][0]['bufferView'])))
     print(im.size,im.format,'chroma maximum',np.ptp(np.asarray(im.convert('RGB')),2).max())
     for n,d in clips.items():

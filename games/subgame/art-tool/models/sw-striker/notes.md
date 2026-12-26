@@ -1,11 +1,11 @@
 # The Striker
 
-2,748 triangles total. The body and apron share one closed shell of 2,500 triangles. The hammer is the second closed shell at 248. Both use one embedded 1024 × 1024 greyscale JPEG with 40 UV islands, 10 px spacing and 80.7% coverage.
+1.80 m in bind pose. 3,200 triangles in two closed shells. The body, apron and four lead runs share 2,952 triangles. The hammer has 248.
 
-The lower board swings on its original bone. A narrow strip under the belt closes the hinge. I flipped one triangle diagonal at each instep to stop a fold crossing at toe-off. The boot vertices, weights and motion stayed fixed.
+One embedded 1024 × 1024 greyscale JPEG. The 40 UV islands cover 80.7% of the image with at least 10 px between them.
 
-The 24-bone rig and three loops match the earlier export. At 30 fps the blow lands 1.50 m ahead on frame 30 and holds through 42. Offset the partner by 39 frames. Planted-foot drift measured under 1 mm.
+The 24 bones, three motions, hammer and all 1,248 original body weights match the previous GLB. The 226 new vertices interpolate those weights. The blow lands 1.50 m ahead on frame 30 and holds through frame 42. Offset the partner by 39 frames.
 
-I kept the cloth rim subdued to avoid shine in profile. The shins lose some definition against black at 10 m. The distance panels use proportional orthographic scales.
+I can still see facets on the high shoulder in profile. At 10 m against black, the shin wraps merge into the trousers. The sheet uses proportional orthographic views and a drawn 1.80 m worker for scale.
 
 Rebuild with `node blender.mjs make.py` and check with `python3 verify.py`.

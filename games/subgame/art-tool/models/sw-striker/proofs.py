@@ -9,7 +9,7 @@ def png(dest,img):
     payload=np.c_[np.zeros(h,'u1'),np.clip(img,0,255).astype('u1')].tobytes()
     Path(dest).write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,0,0,0,0))+chunk(b'IDAT',zlib.compress(payload,6))+chunk(b'IEND',b''))
 def graphics(ms):
-    H=2680;W=1600
+    H=3050;W=1600
     base=np.full((H,W),202.,'f');items=[]
     # grayscale numeric type and spacing, kept independent of installed fonts
     glyph=load('type.png')
@@ -89,6 +89,47 @@ def graphics(ms):
         caption=['78 FR   /   30 FPS','36 FR   /   1.50 M/S','78 FR   /   IMPACT 30'][i]
         label(1560,y+10,caption,15,212,'right')
         for j,t in enumerate(times):card(pose(name,t),160*j,y+39,160,high-45,a,el,sz)
+    # A rear silhouette pair at the very same scale as the distance panels.
+    # The second figure is a drawn height gauge, with bent elbows and the same
+    # square hammer end seen behind the heels. Supersample the edge on paper.
+    def worker(x0,y0,scale):
+        path=[(0,1.8),(.048,1.792),(.077,1.765),(.088,1.721),(.084,1.658),
+              (.072,1.626),(.054,1.608),(.055,1.547),(.089,1.533),(.192,1.508),
+              (.228,1.482),(.253,1.445),(.29,1.321),(.321,1.228),(.328,1.171),
+              (.317,1.138),(.285,1.102),(.233,1.091),(.188,1.102),(.172,1.124),
+              (.155,1.042),(.167,.984),(.183,.926),(.196,.844),(.204,.733),
+              (.217,.606),(.215,.53),(.225,.419),(.232,.346),(.224,.25),
+              (.216,.14),(.228,.092),(.259,.055),(.263,.0),(.148,0),(.141,.031),
+              (.149,.125),(.123,.217),(.102,.32),(.095,.434),(.069,.484),
+              (.051,.597),(.026,.723),(0,.799)]
+        path+= [(-x,y) for x,y in path[::-1]]
+        hole=[(.177,1.278),(.199,1.334),(.217,1.227),(.178,1.185)]
+        hammer=[(-.15,.032),(-.121,0),(.121,0),(.15,.032),(.15,.312),(.122,.34),(-.122,.34),(-.15,.312)]
+        r=round(.36*scale)
+        ys,xs=np.mgrid[0:round(1.82*scale)*4,0:8*r]
+        xs=(xs+.5)/(4*scale)-r/scale;ys=(ys+.5)/(4*scale)
+        def fill(loop):
+            inside=np.zeros_like(xs,bool)
+            for (x,y),(u,w) in zip(loop,loop[1:]+loop[:1]):
+                if w!=y:inside^=((y>ys)!=(w>ys))&(xs < x+(u-x)*(ys-y)/(w-y))
+            return inside
+        mask=(fill(path)&~fill(hole)&~fill([(-a,b) for a,b in hole]))|fill(hammer)|((np.abs(xs)<.023)&(ys<.84))
+        mask=mask.reshape(-1,4,2*r,4).mean((1,3))[::-1]
+        base[y0-len(mask):y0,x0-r:x0+r]*=(1-mask)
+    base[2680:3050]=222
+    base[2680:2721]=42
+    label(34,2692,"SILHOUETTE    /    STRIKER + 1.80 M WORKER",16,236,"left")
+    label(1563,2692,"POOL LIGHT    /    3 M",16,215,"right")
+    base[2721:,830:]=12
+    for x0,sz,gap,distance in [(78,80,108,'REAR   /   6 M'),(319,48,79,'REAR   /   10 M')]:
+        card(stance,x0-54,2740,108,211,180,0,sz)
+        worker(x0+gap,2948,sz)
+        label(x0+gap//2,2997,distance,14,45)
+    for x0,w,theta,title in [(536,106,0,"FRONT"),(717,183,90,"SIDE")]:
+        card(stance,x0-w//2,2740,w,211,theta,0,80)
+        label(x0,2997,title+"  /  6 M",14,45)
+    card(stance,850,2733,270,298,180,0,160)
+    card(stance,1120,2733,455,298,135,0,160)
     # Contact prints outside the sheet, in the same render and lighting.
     count=len(items)
     for i,a in enumerate([0,45,90,135,180,-65]):
@@ -120,8 +161,8 @@ def proofs(ms,mat,tex):
     ob=bpy.data.objects.new('Poses',data);sc.collection.objects.link(ob)
     cam=bpy.data.cameras.new('Flat');obj=bpy.data.objects.new('Flat',cam);sc.collection.objects.link(obj);sc.camera=obj
     cam.type='ORTHO';cam.ortho_scale=6656;cam.clip_start=.1;cam.clip_end=12000
-    obj.location=(3328,-5300,-1340);obj.rotation_euler=(pi/2,0,0)
-    sc.render.resolution_x=6656;sc.render.resolution_y=2680;sc.render.resolution_percentage=100
+    obj.location=(3328,-5300,-1525);obj.rotation_euler=(pi/2,0,0)
+    sc.render.resolution_x=6656;sc.render.resolution_y=3050;sc.render.resolution_percentage=100
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=True
     sc.view_settings.view_transform='Standard';sc.render.filepath=os.path.abspath('tmp/unlit.png')
     def flat():
@@ -137,8 +178,8 @@ def proofs(ms,mat,tex):
         mat.node_tree.links.new(em.outputs[0],nodes.get('Material Output').inputs[0])
         bpy.ops.render.render(write_still=True)
     image=bpy.data.images.load(sc.render.filepath)
-    arr=np.empty(6656*2680*4,'f');image.pixels.foreach_get(arr)
-    arr=arr.reshape(2680,6656,4)[::-1]
+    arr=np.empty(6656*3050*4,'f');image.pixels.foreach_get(arr)
+    arr=arr.reshape(3050,6656,4)[::-1]
     for i,(y,h,bg) in enumerate([(15,886,10),(916,682,167)]):
         area=arr[y:y+h,1664:5426]
         png('tmp/angles%d.png'%i,mix(bg,area[:,:,0]*255,area[:,:,3]))
@@ -148,5 +189,7 @@ def proofs(ms,mat,tex):
         a,b=x,y
         if 10<=j<13:a+=2600+(j-10)*440;b+=550
         area=arr[b:b+h,a:a+w];mask=area[:,:,3]
-        base[y:y+h,x:x+w]=mix(base[y:y+h,x:x+w],area[:,:,0]*255,mask)
-    png('out/sheet.png',base)
+        ink=0 if y==2740 else area[:,:,0]*255
+        base[y:y+h,x:x+w]=mix(base[y:y+h,x:x+w],ink,mask)
+    sheet=np.vstack([base[:1139],base[2680:],base[1139:2680]])
+    png('out/sheet.png',sheet)
