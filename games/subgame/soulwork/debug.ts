@@ -80,23 +80,22 @@ function meter(): void {
 /** How much the pictures take on the card, counted from the first one as they are handed over and let go. */
 const held = new Map<object, number>(); let bytes = 0;
 function weigh(): void {
+  document.addEventListener('visibilitychange', () => { last = 0; });
   const P = globalThis.WebGLRenderingContext?.prototype as unknown as Record<string, (...a: unknown[]) => unknown> | undefined; if (!P) return;
   const over = (name: string, then: (g: WebGLRenderingContext, a: unknown[]) => void): void => { const was = P[name]; if (was) P[name] = function (this: WebGLRenderingContext, ...a: unknown[]) { const r = was.apply(this, a); try { then(this, a); } catch { /* Only counted, never in the way. */ } return r; }; };
   const bound = (g: WebGLRenderingContext, to: unknown): object | null => (to === g.TEXTURE_2D ? g.getParameter(g.TEXTURE_BINDING_2D) : null) as object | null, note = (t: object | null, n: number): void => { if (t) { bytes += n - (held.get(t) ?? 0); held.set(t, n); } };
   const deep = (g: WebGLRenderingContext, format: unknown): number => (format === g.LUMINANCE || format === g.ALPHA ? 1 : format === g.LUMINANCE_ALPHA ? 2 : 4);
-  over('texImage2D', (g, a) => { if (a[1]) return; const p = a[5] as { width?: number; height?: number } | undefined, [w, h, f] = a.length > 6 ? [Number(a[3]), Number(a[4]), a[6]] : [p?.width ?? 0, p?.height ?? 0, a[3]]; note(bound(g, a[0]), w * h * deep(g, f)); });
+  over('texImage2D', (g, a) => { if (a[1]) return; const t = bound(g, a[0]); if (t) small.delete(t); const p = a[5] as { width?: number; height?: number } | undefined, [w, h, f] = a.length > 6 ? [Number(a[3]), Number(a[4]), a[6]] : [p?.width ?? 0, p?.height ?? 0, a[3]]; note(t, w * h * deep(g, f)); });
   over('compressedTexImage2D', (g, a) => { if (!a[1]) note(bound(g, a[0]), (a[6] as ArrayBufferView | undefined)?.byteLength ?? 0); });
   // The smaller versions of a picture are a third of it.
   over('generateMipmap', (g, a) => { const t = bound(g, a[0]), n = t && held.get(t); if (t && n && !small.has(t)) { small.add(t); note(t, (n * 4) / 3); } });
   over('deleteTexture', (_, [t]) => { const n = held.get(t as object); if (n === undefined) return; bytes -= n; held.delete(t as object); });
 }
 const small = new WeakSet<object>();
-weigh();
 
 /** The pictures of the last ten seconds and how long each was waited for; and the last few that took very long, with the place where he was. */
 const OFTEN = 500, SPAN = 10000, LONG = 100, KEPT = 8;
 let last = 0, waits: [at: number, ms: number][] = [], halts: string[] = [], where = '', view = '', told = 0;
-document.addEventListener('visibilitychange', () => { last = 0; });
 const clock = (): string => new Date().toLocaleTimeString('ja-JP', { hour12: false });
 const worst = (): number => waits.reduce((n, q) => Math.max(n, q[1]), 0);
 /** Once in every picture, before it is drawn. */
@@ -259,4 +258,4 @@ class Debug implements Probe {
   private leave(): void { this.play.save = () => undefined; this.busy = true; this.shut(); this.p.ctx.platform.mayLeave(false); this.p.ctx.goto('title'); }
 }
 
-export const debug: Probing = { save: saves, on: (hold) => new Debug(hold) };
+export const debug: Probing = { watch: weigh, save: saves, on: (hold) => new Debug(hold) };

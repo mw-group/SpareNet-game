@@ -27,6 +27,8 @@ export interface Probe {
   stop(): void;
 }
 export interface Probing {
+  /** Once, before the game has any picture. */
+  watch(): void;
   /** Before anything is read from the save, in every scene: here the names under which things are kept can be changed (`ctx.save.get` and `set` may be replaced in place). */
   save(ctx: Ctx): void;
   on(hold: Hold): Probe;
