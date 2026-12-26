@@ -434,7 +434,8 @@ test('one of the three lines is made again with the creator\'s words: only that 
   assert.equal(await w.worker.once(), true);
   let b = await board();
   // Only the art was made: its direction and its pictures. The sounds and the program stand; the run waits before the build.
-  assert.deepEqual(since(), ['art', 'image', 'image', 'image', 'image', 'image']);
+  // Four pictures and the store picture; each of the four is checked once (the store picture is not).
+  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'image', 'picture-check', 'picture-check', 'picture-check', 'picture-check']);
   assert.equal(b.flow.wait, 'build');
   assert.deepEqual(b.flow.stale, []);
   assert.equal(b.flow.notes.art, 'Everything in warm autumn colours');
@@ -470,9 +471,30 @@ test('one of the three lines is made again with the creator\'s words: only that 
   assert.equal(await w.worker.once(), true);
   b = await board();
   assert.equal(b.jobs[0].status, 'done');
-  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'image', 'programmer', 'reviewer', 'sound', 'writer']);
+  assert.deepEqual(since().sort(), ['art', 'image', 'image', 'image', 'image', 'image', 'picture-check', 'picture-check', 'picture-check', 'picture-check', 'programmer', 'reviewer', 'sound', 'writer']);
   assert.deepEqual(b.flow.stale, []);
   assert.deepEqual(b.plan.pictures.map((i: any) => i.class), ['game', 'game', 'ui', 'fx']);
+});
+
+test('a picture the check sends back is drawn again with what was wrong, as often as the setting allows', async () => {
+  // The star never passes; everything else passes at once.
+  const w = await world({ answer: (step, _round, user) => (step === 'picture-check' && /five-point star/.test(user) ? JSON.stringify({ ok: false, faults: ['two stars instead of one'], fix: 'Paint one single star.' }) : undefined) });
+  w.choice.pictures = true;
+  const made = await w.make();
+  const r = await w.job(made.job);
+  assert.equal(r.job.status, 'done');
+  const asked = (await w.db.all(`select body from game_prompts where job_id = ? and step = 'image' order by id`, made.job)).map((p) => String(p.body)).filter((b) => /five-point star/.test(b));
+  // Drawn, sent back twice (the standard setting), and the third take kept without another check.
+  assert.equal(asked.length, 3);
+  assert.equal(asked.filter((b) => /Do this differently: Paint one single star\./.test(b)).length, 2);
+  assert.equal(w.models.calls.filter((c) => c.step === 'picture-check').length, 5);
+  assert.deepEqual(r.events.filter((e) => e.code === 'image_again').map((e) => [e.data.name, e.data.k, e.data.why]), [['star', 1, 'two stars instead of one'], ['star', 2, 'two stars instead of one']]);
+  assert.equal(r.events.filter((e) => e.code === 'image').length, 4);
+  // With the setting at 0 nothing is checked.
+  await w.db.run(`insert into game_settings(key, value, updated_by, updated_at) values ('image_redraws', '0', null, ?) on conflict(key) do update set value = excluded.value`, new Date().toISOString());
+  const before = w.models.calls.length;
+  await w.make('Catch falling stars with a net');
+  assert.equal(w.models.calls.slice(before).some((c) => c.step === 'picture-check'), false);
 });
 
 test('pictures, sounds and the program are made side by side; a picture that fails gets a stand-in and the game still builds', async () => {

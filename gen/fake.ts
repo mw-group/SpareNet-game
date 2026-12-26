@@ -94,11 +94,13 @@ export function fakeModels(o: FakeOptions = {}): Models & { calls: { step: strin
       // The step is told apart by the title line of its system prompt, as a real model would see it.
       const title = req.system.split('\n')[0];
       const step = /planner/.test(title) ? 'planner' : /Step 2b/.test(title) ? 'sound' : /Step 2/.test(title) ? 'art' : /Step 3/.test(title) ? 'programmer'
-        : /Changing/.test(title) ? 'editor' : /Review/.test(title) ? 'reviewer' : /Self-check/.test(title) ? 'self-check' : /Step 5/.test(title) ? 'writer' : 'unknown';
+        : /Changing/.test(title) ? 'editor' : /Picture check/.test(title) ? 'picture-check' : /Review/.test(title) ? 'reviewer' : /Self-check/.test(title) ? 'self-check' : /Step 5/.test(title) ? 'writer' : 'unknown';
       const round = rounds.get(step) ?? 0;
       rounds.set(step, round + 1);
       calls.push({ step, model: req.model });
-      const first = req.turns[0].content as string, last = req.turns[req.turns.length - 1].content as string;
+      // A turn can carry a picture beside its words: only the words are looked at.
+      const said = (c: unknown): string => (typeof c === 'string' ? c : (Array.isArray(c) ? c : []).map((p) => (p && typeof p === 'object' && typeof (p as { text?: unknown }).text === 'string' ? (p as { text: string }).text : '')).join('\n'));
+      const first = said(req.turns[0].content), last = said(req.turns[req.turns.length - 1].content);
       const api = first.match(/from '([^']+)\/(?:core|\.\.\.)'/)?.[1] ?? '../../engine/api';
       const staged = o.answer?.(step, round, last);
       const text = staged ?? (
@@ -110,6 +112,7 @@ export function fakeModels(o: FakeOptions = {}): Models & { calls: { step: strin
             files: [{ path: 'main.ts', content: program(api, 'changed: ' + (/request\n([^\n]*)/.exec(first)?.[1] ?? '')).split('\n').slice(2, -1).join('\n') }], assets_needed: [], changed: true })
         : step === 'reviewer' ? JSON.stringify({ verdict: 'pass', findings: [], note: { en: '', ja: '', zh: '' } })
         : step === 'writer' ? JSON.stringify(words)
+        : step === 'picture-check' ? JSON.stringify({ ok: true, faults: [], fix: '' })
         : JSON.stringify({ result: 'stuck', faults: [], summary: 'stand-in model' }));
       return { text, raw: [{ type: 'text', text }], model: req.model, costMicro: o.textMicro ?? 10_000 };
     },

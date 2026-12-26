@@ -157,6 +157,8 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number' | 'ips' | 'origi
   model_review: { kind: 'text', value: 'claude-opus-5-5' },
   model_image: { kind: 'text', value: 'gpt-image-2.6-flare' },
   model_sound: { kind: 'text', value: '' },
+  // How often one picture may be drawn again when the check finds a fault in it. 0: pictures are not checked.
+  image_redraws: { kind: 'number', value: '2', min: 0, max: 5 },
   // Charged to creators on top of what the model or the build costs us, in percent: 100 means twice our cost
   // (user, 12-25). A creator can be given an own figure on the creators page.
   markup_percent: { kind: 'number', value: '100', min: 0, max: 500 },

@@ -17,6 +17,7 @@ function settingText(key: string, t: T): { group: 'models' | 'prices' | 'access'
     case 'model_code': return { group: 'models', label: t('adminOps.programAndFixes'), hint: t('adminOps.writesTheGameChanges') };
     case 'model_review': return { group: 'models', label: t('adminOps.reviewBeforeListing'), hint: t('adminOps.readsEveryGameBefore') };
     case 'model_image': return { group: 'models', label: t('adminOps.pictures'), hint: t('adminOps.drawsSpritesAndBackgrounds') };
+    case 'image_redraws': return { group: 'models', label: t('adminOps.pictureRedraws'), hint: t('adminOps.pictureRedrawsHint') };
     case 'model_sound': return { group: 'models', label: t('common.sound'), hint: t('adminOps.leaveEmptyWhileSounds') };
     case 'markup_percent': return { group: 'prices', label: t('adminOps.markupOnCost'), hint: t('adminOps.addedToWhatA') };
     case 'build_micro_per_second': return { group: 'prices', label: t('adminOps.buildCostPerSecond'), hint: t('adminOps.whatOneSecondOf') };

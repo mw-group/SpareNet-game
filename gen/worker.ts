@@ -151,6 +151,7 @@ export function startWorker(o: WorkerOptions) {
     const io: Io = {
       root, dir, models: o.models,
       model: { plan: await setting('model_plan'), code: await setting('model_code'), review: await setting('model_review'), image: await setting('model_image') },
+      redraws: Number(await setting('image_redraws')) || 0,
       note(n: Note) {
         const at = now();
         later(async () => {

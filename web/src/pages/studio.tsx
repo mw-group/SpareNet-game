@@ -20,7 +20,7 @@ export interface JobEvent { id: number; step: string; code: string; data: Record
 
 const EVENT_TEXT: Record<string, Key> = {
   'plan.start': 'job.planStart', 'plan.done': 'job.planDone', 'plan.read': 'job.planRead',
-  'art.start': 'job.artStart', 'art.listed': 'job.artListed', 'art.image': 'job.artImage', 'art.image_failed': 'job.artImageFailed', 'art.cover': 'job.artCover', 'art.cover_failed': 'job.artCoverFailed',
+  'art.start': 'job.artStart', 'art.listed': 'job.artListed', 'art.image': 'job.artImage', 'art.image_failed': 'job.artImageFailed', 'art.image_again': 'job.artImageAgain', 'art.cover': 'job.artCover', 'art.cover_failed': 'job.artCoverFailed',
   'art.sounds': 'job.artSounds', 'art.sound_failed': 'job.artSoundFailed',
   'sound.start': 'job.soundStart', 'sound.sounds': 'job.artSounds', 'sound.sound_failed': 'job.artSoundFailed',
   'code.start': 'job.codeStart', 'code.check': 'job.codeCheck', 'code.fix': 'job.codeFix',

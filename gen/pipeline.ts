@@ -25,6 +25,11 @@ export interface Io {
   dir: string;
   models: Models;
   model: { plan: string; code: string; review: string; image: string };
+  /**
+   * How often one picture may be drawn again when the check finds a fault in it (0 to 5). Missing or 0: pictures
+   * are neither checked nor drawn again.
+   */
+  redraws?: number;
   note(n: Note): Promise<void> | void;
   /** Called with every prompt before it is sent, so that the company can read it later. */
   prompt(step: string, model: string, body: string): Promise<void> | void;
@@ -331,12 +336,62 @@ export async function redoStore(io: Io, input: { which: StorePicture; prompt: st
   return { plan, assets: kept<Asset[]>(io, 'assets.json') ?? [], review: null, changed: true, summary: null };
 }
 
-async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]> {
+/** The longer side of the copy the checker is shown, in points, and the longest answer it may give. */
+const CHECK_SIDE = 768, CHECK_TOKENS = 3000;
+/** What the copy shown to the checker counts as when the most a check can cost is worked out, in characters. */
+const CHECK_PICTURE_CHARS = 6000;
+/** What the checker said about one drawn picture. */
+interface Verdict { ok: boolean; faults: string[]; fix: string }
+
+/**
+ * A second pair of eyes on a drawn picture: the review model is shown a small copy of it with what was asked for.
+ * Whatever goes wrong with the check itself counts as a pass, so that a fault of the checker never costs a picture.
+ */
+async function looksRight(io: Io, a: ImageAsk, prompt: string, bytes: Uint8Array): Promise<Verdict> {
+  const pass: Verdict = { ok: true, faults: [], fix: '' };
+  const b = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (b.length < 24 || b.readUInt32BE(0) !== 0x89504e47) return pass;
+  // The copy keeps the shape the picture came in, which is the provider's and not the one asked for.
+  const w = b.readUInt32BE(16), h = b.readUInt32BE(20), scale = Math.min(1, CHECK_SIDE / Math.max(w, h, 1));
+  const small = fitPng(bytes, Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale))) ?? (bytes.length < 3_000_000 ? bytes : null);
+  if (!small) return pass;
+  const model = io.model.review, system = prompts(io.root).pictureCheck();
+  const words = [`What it is for (class "${a.class ?? 'game'}"): ${a.for}`, `Shown in the game at ${a.width} x ${a.height} points.`,
+    `Background asked for: ${a.transparent ? 'transparent' : 'filled'}.`, '', 'The request the painter was given:', prompt].join('\n');
+  const ceiling = textCeilingMicro(model, system.length + words.length + CHECK_PICTURE_CHARS, CHECK_TOKENS);
+  if (ceiling === null) return pass;
+  await io.prompt('picture-check', model, `[system prompt: prompts/picture-check.md]\n\n[picture: ${a.name}]\n${words}`);
+  io.reserve(ceiling);
+  let answer;
+  try {
+    answer = await io.models.text({ model, system, maxTokens: CHECK_TOKENS, effort: 'low', turns: [{ role: 'user', content: [
+      { type: 'image', source: { type: 'base64', media_type: 'image/png', data: Buffer.from(small).toString('base64') } }, { type: 'text', text: words }] }] });
+  } catch { io.spend(ceiling, ceiling, true); return pass; }
+  io.spend(answer.costMicro, ceiling);
+  try {
+    const v = jsonIn(answer.text);
+    if (v.ok !== false) return pass;
+    const faults = (Array.isArray(v.faults) ? v.faults : []).filter((f): f is string => typeof f === 'string' && !!f.trim()).map((f) => f.trim().slice(0, 200)).slice(0, 6);
+    return { ok: false, faults, fix: (typeof v.fix === 'string' ? v.fix.trim() : '').slice(0, 600) || faults.join('; ') };
+  } catch { return pass; }
+}
+
+export async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]> {
   const made: Asset[] = [];
   const image = io.models.image;
   if (!image || asks.length === 0) return made;
   let next = 0, done = 0;
   const place = (a: ImageAsk) => { mkdirSync(join(io.dir, 'assets', 'img'), { recursive: true }); return join(io.dir, 'assets', 'img', `${a.name}.png`); };
+  const redraws = Math.max(0, Math.min(5, Math.round(io.redraws ?? 0) || 0));
+  const draw = async (a: ImageAsk, prompt: string) => {
+    await io.prompt('image', io.model.image, prompt);
+    io.reserve(IMAGE_CEILING_MICRO);
+    let answer;
+    try { answer = await image({ model: io.model.image, prompt, width: a.width, height: a.height, transparent: a.transparent }); }
+    catch (e) { io.spend(IMAGE_CEILING_MICRO, IMAGE_CEILING_MICRO, true); throw e; }
+    io.spend(answer.costMicro, IMAGE_CEILING_MICRO);
+    return answer;
+  };
   const planned = (a: ImageAsk): Asset => ({ kind: 'image', class: a.class ?? 'game', name: a.name, file: `img/${a.name}.png`, for: a.for, width: a.width, height: a.height });
   // Three at a time: quick enough, and gentle on the provider's rate limits.
   const worker = async () => {
@@ -344,12 +399,16 @@ async function pictures(io: Io, asks: ImageAsk[], step: StepId): Promise<Asset[]
       const a = asks[next++];
       try {
         const prompt = a.prompt + CLASS_RULE[a.class ?? 'game'];
-        await io.prompt('image', io.model.image, prompt);
-        io.reserve(IMAGE_CEILING_MICRO);
-        let answer;
-        try { answer = await image({ model: io.model.image, prompt, width: a.width, height: a.height, transparent: a.transparent }); }
-        catch (e) { io.spend(IMAGE_CEILING_MICRO, IMAGE_CEILING_MICRO, true); throw e; }
-        io.spend(answer.costMicro, IMAGE_CEILING_MICRO);
+        let answer = await draw(a, prompt);
+        // Checked, and drawn again with what was wrong added to the request. The take after the last allowed
+        // redraw is kept unchecked, and so is the take before a redraw that failed.
+        for (let k = 1; k <= redraws; k++) {
+          const verdict = await looksRight(io, a, prompt, answer.png);
+          if (verdict.ok) break;
+          await io.note({ step, code: 'image_again', data: { name: a.name, k, why: verdict.faults.join('; ').slice(0, 300) } });
+          try { answer = await draw(a, `${prompt} The last attempt was sent back. Do this differently: ${verdict.fix}`); }
+          catch (e) { if (e instanceof Stop) throw e; break; }
+        }
         writeFileSync(place(a), answer.png);
         made.push(planned(a));
         await io.note({ step, code: 'image', data: { name: a.name, i: ++done, n: asks.length } });

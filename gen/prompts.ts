@@ -53,6 +53,7 @@ export function prompts(root: string) {
     editor: (used: string[]) => fill('editor', { COMMON: common, ENGINE_API: api(used), PROGRAMMER_RULES: '\n\n' + rules + '\n' }),
     selfCheck: (used: string[]) => fill('self-check', { COMMON: common, ENGINE_API: api(used) }),
     reviewer: () => fill('reviewer', { COMMON: common }),
+    pictureCheck: () => fill('picture-check', {}),
     writer: () => fill('writer', { COMMON: common }),
   };
 }

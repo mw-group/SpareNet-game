@@ -36,6 +36,7 @@ let spent = 0, reserved = 0;
 const io: Io = {
   root, dir, models: withPictures ? models : { text: models.text },
   model: { plan: SETTINGS.model_plan.value, code: SETTINGS.model_code.value, review: SETTINGS.model_review.value, image: SETTINGS.model_image.value },
+  redraws: Number(SETTINGS.image_redraws.value) || 0,
   note: (n) => console.log(`generate: ${n.step} ${n.code}${n.data ? ' ' + JSON.stringify(n.data) : ''}`),
   prompt: () => {},
   reserve(micro) { if (spent + reserved + micro > limit) throw new Stop('limit'); reserved += micro; },
