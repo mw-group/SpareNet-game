@@ -70,7 +70,7 @@ chairs(-84, 30, -84, 46); chairs(-84, 46, -160, 46, 1);
 // Wherever one of those that are not empty stands, real ones stand about it, three or four of them, and never is it the first that one sees.
 for (const z of [22.4, 23.7, 26.3]) block(-98.3, z - 0.55, -97.7, z + 0.55, 0, 2.1, 'wardrobe');
 foe('shut-1', 'shutin', -98, 0, 25, 89);
-foe('shut-2', 'shutin', -107.2, 0, 42.6, 178); block(-105.95, 41.6, -104.85, 42.2, 0, 2.1, 'wardrobe'); block(-104.25, 42.5, -103.15, 43.1, 0, 2.1, 'wardrobe'); block(-112.15, 41.9, -111.05, 42.5, 0, 2.1, 'wardrobe'); block(-109.4, 41.4, -108.2, 42, 0, 2.1, 'unseen'); prop('p-wardrobe-open', -108.8, 0, 41.7, 180); wall(-110.5, 41, -110.9, 40.2, 0, 2, { t: 0.08, look: 'leaf' }); item('rivet-1', 'rivet', -110.4, 0, 43.6);
+foe('shut-2', 'shutin', -107.2, 0, 42.6, 178); block(-105.95, 41.6, -104.85, 42.2, 0, 2.1, 'wardrobe'); block(-104.25, 42.5, -103.15, 43.1, 0, 2.1, 'wardrobe'); block(-112.15, 41.9, -111.05, 42.5, 0, 2.1, 'wardrobe'); block(-109.7, 41.4, -108.5, 42, 0, 2.1, 'unseen'); prop('p-wardrobe-open', -109.1, 0, 41.7, 180); wall(-110.8, 41, -111.2, 40.2, 0, 2, { t: 0.08, look: 'leaf' }); item('rivet-1', 'rivet', -110.4, 0, 43.6);
 sign('look-wardrobe', -108.8, 0, 40.4, 180); sign('look-mat', -88.4, 0, 24, 90); pad(-88.9, 23.4, -87.9, 24.6, 0.04, 'mat', { thick: 0.04 });
 item('tomato', 'tomato', -86.4, 0, 33); item('doorbell', 'doorbell', -104.8, 0, 11.6); item('casement', 'casement', -91.6, 0, 43.6); item('crumbs-6', 'crumb', -109.6, 0, 6.2, { count: 4 });
 // The one that is locked stands in the side of the heap. Behind it steps go down among the legs of the furniture.
@@ -134,6 +134,13 @@ for (const [what, x, y, z, yaw, lean] of [
   ['leaf', -137.2, 3.1, -6.1, 178, -14], ['clock', -139.1, 3.2, -6.2, 186, 26], ['mirror', -135.2, 4.4, -6.05, 172, -34], ['wardrobe', -138.7, 3.1, -12.05, 8, -22], ['leaf', -135.2, 3, -12, 4, 17], ['chair', -139.7, 4.4, -12.1, 30, 150], ['clock', -137, 3.7, -11.95, 354, -63],
   ['leaf', -131.4, 3.1, -4.15, 176, 19], ['table', -128.9, 5.2, -4.2, 180, 84], ['clock', -125.5, 3.3, -4.2, 170, -31], ['leaf', -119.5, 3, -4.1, 183, -16], ['mirror', -114.6, 3.4, -4.1, 176, 38], ['clock', -108.6, 3.6, -4.1, 190, 33], ['wardrobe', -106.3, 3.6, -4, 176, -81],
 ]) prop('p-' + what, x, y, z, yaw, 1, lean);
+// What has slid down the banks round the place where the household lies stands and lies at their feet: no bank ends in one straight line.
+for (const [what, x, y, z, yaw, lean] of [
+  ['chair', -201.4, 0.1, -80.85, 20, 62], ['wardrobe', -198.3, -0.1, -80.95, 6, -21], ['leaf', -193.6, 0, -80.9, 356, 24], ['chair', -181.3, 0.3, -80.85, 340, 118], ['mirror', -177.6, 0, -80.9, 4, -28], ['chair', -171.8, 0.1, -80.85, 25, -70],
+  ['clock', -200.7, 0, -43.1, 186, 27], ['chair', -195.2, 0.2, -43.15, 160, -95], ['leaf', -188.4, 0, -43.1, 183, -19], ['chair', -182.1, 0.1, -43.15, 205, 66], ['wardrobe', -174.9, -0.1, -43.05, 176, 18],
+  ['chair', -204.85, 0.1, -75.7, 110, 64], ['leaf', -204.9, 0, -67.2, 87, -22], ['chair', -204.85, 0.3, -58.3, 75, 124], ['wardrobe', -204.95, -0.1, -50.4, 94, 20],
+  ['chair', -169.15, 0.1, -77.3, 250, -66], ['clock', -169.1, 0, -69.4, 272, 29], ['leaf', -169.1, 0, -54.6, 268, -17], ['chair', -169.15, 0.2, -46.8, 290, 97],
+]) prop('p-' + what, x, y, z, yaw, 1, lean);
 // The far side of the boards, and from there the top.
 pad(-107.6, -20, -104, -12, 3, 'junk', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });
 slope(-108, -12, -104, -4, 3, 7, 'n', 'steps', { thick: 1.2 }); for (let i = 0; i < 4; i++) heap(-108.4, -12 + i * 2, -104, -10 + i * 2, -1, 2.45 + i); pad(-109, -4, -99, 1.4, 7, 'junk', { thick: 0.6 });
@@ -157,7 +164,7 @@ slope(-104, -20, -102, -12, 3, 4, 'e', 'steps', { thick: 0.8 }); pad(-102, -22, 
 wall(-89.4, -36, -89.4, -21.2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -21.2, -89.4, -12.8, -1, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -36, -89.4, -29, 3.6, 3, { look: 'heap', t: 1.2 }); wall(-89.4, -29, -89.4, -21.2, 3.6, 5, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -8.4, 3.6, 4.4, { look: 'heap', t: 1.2 }); wall(-89.4, -8.4, -89.4, -4, 3.6, 3, { look: 'heap', t: 1.2 });
 t.door('gable', -89.4, -21.2, -89.4, -12.8, 3.6, 9.4, [-91, 4, -17]); t.data.walls.at(-1).y0 = 3;
 slope(-90, -21, -81, -13, 0, 4, 'w', 'plaster', { thick: 0.4, door: 'field-gable' });
-foe('shut-3', 'shutin', -90.9, 4, -25.4, 271); block(-91.3, -27.65, -90.7, -26.55, 4, 2.1, 'wardrobe'); block(-91.0, -24.35, -90.4, -23.25, 4, 2.1, 'wardrobe'); block(-95.8, -23.45, -95.2, -22.35, 4, 2.1, 'wardrobe'); block(-98.75, -21.8, -97.65, -21.2, 4, 2.1, 'wardrobe'); item('crumbs-3', 'crumb', -100.8, 4, -20.8, { count: 5 });
+foe('shut-3', 'shutin', -90.9, 4, -25.4, 271); block(-91.3, -27.8, -90.7, -26.7, 4, 2.1, 'wardrobe'); block(-91.0, -24.1, -90.4, -23, 4, 2.1, 'wardrobe'); block(-95.8, -23.45, -95.2, -22.35, 4, 2.1, 'wardrobe'); block(-98.75, -21.8, -97.65, -21.2, 4, 2.1, 'wardrobe'); item('crumbs-3', 'crumb', -100.8, 4, -20.8, { count: 5 });
 // Down on the other side.
 slope(-96, -36, -90, -28, 0, 4, 'n', 'steps', { thick: 0.8 }); wall(-96.4, -36.4, -96.4, -28, 0, 4.2, { look: 'heap', t: 0.8 });
 

@@ -133,7 +133,7 @@ foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('re
   const x = 10.5, z = -114, y = top(x, z), L = r3(y + 12), T = r3(y + 24), W = 2.2, CLAY = { look: 'earth', t: 0.8 };
   wall(x - W, z - W, x + W, z - W, y - 2, 36, CLAY); wall(x - W, z + W, x + W, z + W, y - 2, 36, CLAY); wall(x - W, z - W, x - W, z + W, y, 34, { ...CLAY, gaps: [[1, 3.6, 3.6]] });
   wall(x + W, z - W, x + W, z + W, y - 2, 26, CLAY); wall(x + W, z - W, x + W, z + W, T, 10, { ...CLAY, gaps: [[0.4, 2.2, 3.2]] });
-  pad(x - W, z - W, x + W, z - 0.4, L, 'earth', { thick: 0.5 }); wall(x - W, z - 0.8, x + W, z - 0.8, y - 1, 12.6, CLAY); ladder('shaft-1', [x - 0.6, y, z + 0.1], [x - 0.6, L, z - 1.3], 180, { look: 'holes' }); item('flask-more', 'flask-more', x - 1.2, L, z - 1.6);
+  pad(x - W, z - W, x + W, z - 0.4, L, 'earth', { thick: 0.5 }); wall(x - W, z - 0.8, x + W, z - 0.8, y - 1, 12.6, CLAY); ladder('shaft-1', [x - 0.6, y, z + 0.1], [x - 0.6, L, z - 1.3], 180, { look: 'holes' }); item('flask-more', 'flask-more', x - 1.45, L, z - 1.5);
   const dx = x + W + 0.4 - 14, dz = z - 1.1 + 12.5; ladder('shaft-2', [x + W - 0.9, L, z - 1.1], [x + W + 0.5, T, z - 1.1], 90, { look: 'holes' });
   pad(x + W - 0.4, z - W, x + W + 0.4, z, T, 'earth', { thick: 1 }); berth(t, dx, T + 60, dz, 'w'); t.data.joins.push({ id: 'mud-pitporch', to: 'gate', at: 'gate-mudporch', ...line(dx, T + 60, dz) });
   // Round the passage the clay goes on: from outside it is one lump.

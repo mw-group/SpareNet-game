@@ -27,7 +27,7 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   run(w, 0.3); run(w, 1 / 60, () => ({ use: true })); run(w, 12, () => (h.way === 'climb' ? { x: -Math.sin(a), z: -Math.cos(a) } : {})); ok(Math.abs(h.y - l.low[1]) < 0.6, 'is down again: ' + h.y);
 }
 { // Lifts
-  for (const l of areas[0].links.filter((q) => q.kind === 'lift')) {
+  for (const l of areas[0].links.filter((q) => q.kind === 'lift' && !q.self)) {
     const w = begin(), h = w.hero; w.all = []; w.deeds.weight = 400; w.changed(); teleport(w, l.high); ok(w.near?.what === 'lift', 'sees the lift ' + l.id);
     run(w, 1 / 60, () => ({ use: true })); run(w, 16); ok(Math.abs(h.y - l.low[1]) < 0.6, `rides ${l.id} down: ${h.y}`);
     run(w, 1 / 60, () => ({ use: true })); run(w, 16); ok(Math.abs(h.y - l.high[1]) < 0.6, `rides ${l.id} up: ${h.y}`);

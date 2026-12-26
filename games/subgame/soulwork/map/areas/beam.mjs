@@ -70,6 +70,10 @@ pad(-80, -2, -73, 2, TOP, 'beam', { thick: 4 }); pad(-62, -2, -60, 2, TOP, 'beam
   const R = 11, k = R * Math.tan(Math.PI / 8), P = [[k, -R], [R, -k], [R, k], [k, R], [-k, R], [-R, k], [-R, -k], [-k, -R]], y = TOP;
   t.floor(P.map(([x, z]) => [x, z, y]), 'pan', { thick: 0.6 }); pad(-20, -2, -R, 2, TOP, 'beam', { thick: 4 }); pad(R, -2, 20, 2, TOP, 'beam', { thick: 4 }); block(-2.4, -2.4, 2.4, 2.4, TOP - 8, 7.3, 'iron');
   P.forEach(([x, z], i) => { const [X, Z] = P[(i + 1) % 8], long = Math.hypot(X - x, Z - z), open = { 1: 2, 5: 2, 3: 1.2 }[i]; low(x, z, X, Z, y, { t: 0.3, gaps: open ? [[long / 2 - open, long / 2 + open]] : [] }); });
+  // Outside the north rim the pointer, in its yoke, and beside it the horn that calls every morning. Who sits in the pan has both before him.
+  block(-1.3, -13.8, 4.4, -R - 0.35, y - 1.6, 1.4, 'iron'); for (const x of [-0.75, 0.6]) block(x, -12, x + 0.15, -11.8, y - 0.2, 4.7, 'iron'); block(-0.75, -12, 0.75, -11.8, y + 4.5, 0.14, 'iron');
+  for (const [w, h0, h1] of [[0.13, -0.2, 1.6], [0.09, 1.6, 3.2], [0.05, 3.2, 4.3]]) { block(-w, -11.94, w, -11.86, y + h0, h1 - h0, 'needle'); t.data.walls.at(-1).when = ['!end-needle']; }
+  t.prop('p-horn', 3, y + 1.9, -12.3, 270); for (const x of [2.4, 3.45]) block(x, -13.7, x + 0.15, -13.55, y - 0.2, 2.1, 'iron');
   // What holds it all together, one storey down, on the axle itself.
   slope(-1.2, R, 1.2, 17, TOP - 3, TOP, 's', 'ironstairs', { thick: 0.3 }); pad(-1.2, 17, 1.2, 19.4, TOP - 3, 'iron', { thick: 0.4 }); pad(1.2, 12, 4.4, 19.4, TOP - 3, 'iron', { thick: 0.4 });
   t.rail(-1.4, R, -1.4, 17, TOP, TOP - 3); t.rail(1.4, R, 1.4, 17, TOP, TOP - 3); t.rail(-1.4, 17, -1.4, 19.6, TOP - 3, TOP - 3); t.rail(-1.4, 19.6, 4.6, 19.6, TOP - 3, TOP - 3); t.rail(4.6, 12, 4.6, 19.6, TOP - 3, TOP - 3);

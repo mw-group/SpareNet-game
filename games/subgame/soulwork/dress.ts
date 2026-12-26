@@ -441,7 +441,7 @@ function* furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, 
       }
       const crests = (kit.heap.crests ?? []).filter(made); if (cap && crests.length) for (const side of w.t > 1.6 ? [1, -1] : [1]) for (let u = 2.5 + Math.abs(Math.round(x + z)) % 4, c = side + 1; u < long - 1; u += 9 + (c * 5) % 4, c++) {
         const px = w.a[0] + ux * u + nx * side * (w.t / 2 - 0.35), pz = w.a[1] + uz * u + nz * side * (w.t / 2 - 0.35); if (a.floors.some((f) => f.look !== 'unseen' && [0, 1, 2, 3].some((q) => over(f, px + [1.2, -1.2, 0, 0][q], pz + [0, 0, 1.2, -1.2][q])) && Math.abs(f.p.reduce((q, c) => q + c[2], 0) / f.p.length - w.y1) < 2)) continue;
-        put(nigh(px, w.y1, pz) ? crests[c % crests.length] : plain(crests[c % crests.length]), px, w.y1 - 0.5, pz, turn + (side > 0 ? 0 : 180) + ((c * 37) % 50) - 25, [1, 1, 1]);
+        put(nigh(px, w.y1, pz) ? crests[c % crests.length] : plain(crests[c % crests.length]), px, w.y1 - 0.95, pz, turn + (side > 0 ? 0 : 180) + ((c * 37) % 50) - 25, [1, 1, 1]);
       }
       out.body.set(w, { ...w, y1: w.y0 + high + 0.1 * cap - 0.04, t: Math.max(0.1, w.t - 0.06), a: [w.a[0] + ux * 0.03, w.a[1] + uz * 0.03], b: [w.b[0] - ux * 0.03, w.b[1] - uz * 0.03] }); continue;
     }

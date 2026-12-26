@@ -84,7 +84,7 @@ edge(8, 15, -10, 15, 25, 34 - T1 * 10); sign('look-noughts', 11.6, 24, 18.6, 180
 flat(-20, 15, -10, 20, 34, T1); edge(-10, 15, -15, 15, 34 - T1 * 10, 34 - T1 * 15);
 flat(-20, 9, -15, 15, 34, T1); alongZ(9, -3, -20, -15, 34, 40, T1); flat(-20, -15, -15, -3, 40, T1); edge(-15, 15, -15, 9, 33.74); edge(-15, 9, -15, -3, 33.74, 39.74); edge(-15, -3, -15, -9, 39.74); edge(-15, -11.4, -15, -15, 39.74);
 flat(-20, -20, -3, -15, 40, T1); edge(-15, -15, -3, -15, 39.74, 39.95);
-alongX(-3, 9, -20, -15, 40, T1, 46, T2); edge(-3, -15, 0.6, -15, 39.95, 41.8); edge(2.8, -15, 9, -15, 43, 46.3);
+alongX(-3, 9, -20, -15, 40, T1, 46, T2); edge(-3, -15, 0.6, -15, 39.95, 41.8); edge(2.8, -15, 7.1, -15, 43, 45.29); // it ends under the floor above, whose own parapet goes on over it
 // One sits and looks up, before there is anybody to hear it. Then the wall with the first of the masons, seen from across the shaft.
 foe('call-0', 'caller', -18.4, 34, 13, 180, { calls: ['pillar-carve-1'] });
 foe('carve-1', 'recarver', -9, 41.5, -19.3, 0); foe('lead-2', 'leadback', -17.5, 40, -6, 180);
@@ -205,9 +205,10 @@ frame(15, 20, -13.4, 46, T2); frame(-20, -15, 14.2, 54, T2); frame(15, 20, -13.4
 {
   const land = new Land([t.data]), down = (at, more = 0) => { const y = land.floorAt(at[0], at[2], at[1] + 1.2); if (y !== null) at[1] = Math.round((y + more) * 1000) / 1000; };
   for (const list of [t.data.items, t.data.people, t.data.signs, t.data.rests]) for (const o of list) down(o.at);
-  for (const [xa, za, ya, xb, zb, yb, yaw] of NOUGHTS) {
+  let cut = 0; for (const [xa, za, ya, xb, zb, yb, yaw] of NOUGHTS) {
     const n = Math.round(Math.hypot(xb - xa, zb - za) / 2.6), s = Math.sin(yaw / 57.29578), c = Math.cos(yaw / 57.29578);
-    for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n, z = za + (zb - za) * i / n, about = ya + (yb - ya) * i / n, y = land.floorAt(x + s, z + c, about + 4.5); if (y !== null && y > about - 2.5) prop('p-nought', Math.round(x * 100) / 100, Math.round((y + 1.7) * 100) / 100, Math.round(z * 100) / 100, yaw); }
+    // Measured one by one, by different hands and years apart: two close together, then a stretch with none, one a hand higher than the next.
+    for (let i = 0; i <= n; i++) { cut++; if (i && i < n && [3, 8, 10, 15].includes(cut % 17)) continue; const u = Math.min(1, Math.max(0, (i + [0, 0.24, -0.2, 0.08, -0.27, 0.16, -0.05][cut % 7]) / n)), x = xa + (xb - xa) * u, z = za + (zb - za) * u, about = ya + (yb - ya) * u, y = land.floorAt(x + s, z + c, about + 4.5); if (y !== null && y > about - 2.5) prop('p-nought', Math.round(x * 100) / 100, Math.round((y + 1.7 + [0, -0.16, 0.1, 0.22, -0.07][cut % 5]) * 100) / 100, Math.round(z * 100) / 100, yaw); }
   }
   // The masons hang a metre and a half up.
   for (const o of t.data.foes) { down(o.at); for (const p of o.patrol ?? []) down(p); }
