@@ -533,7 +533,7 @@ const items: Record<string, Item> = {
     ] },
   'robe-body': {
     name: ["Needle Reader's Robe", '針見の衣', '看针人的长袍'],
-    use: ['Light. You lay weight down, and take it up, in half the time.', '軽い。重さを下ろすのも拾うのも、半分の間ですむ。', '很轻。放下重量和捡起重量，都快一倍。'],
+    use: ['Light. Laying weight down carries you one step back, at no cost in stamina.', '軽い。重さを下ろすと、そのまま一歩さがる。体力は使わない。', '很轻。放下重量的那一下，人会顺势退一步，不花体力。'],
     text: [
       'The back is shiny, and white with the chalk of one particular wall.\nThe needle cannot be seen from there.',
       '背中が光っている。いつも同じ壁の、白い粉がついている。\nその壁ぎわからは、針が見えない。',
