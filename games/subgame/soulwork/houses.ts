@@ -46,7 +46,7 @@ function cut(long: number, size: number, at?: number): [from: number, to: number
 }
 
 /** `gone`: blocks a part stands for wholly. `more`: the flat tops of the houses, floors that are only drawn (look `roof`). */
-export function houses(a: Area, k: Houses, put: Put): { gone: Set<Wall>; more: Floor[] } {
+export function* houses(a: Area, k: Houses, put: Put): Generator<void, { gone: Set<Wall>; more: Floor[] }> {
   const gone = new Set<Wall>(), more: Floor[] = [], posts = new Set<string>();
   const all = a.walls.filter((w) => !w.door && w.look !== 'unseen').map(outline).filter((b): b is Block => !!b), solid = all.filter((b) => ['house', 'shaft', 'cliff'].includes(b.w.look));
   const homes = all.filter((b) => b.w.look === 'house'), hangs = all.filter((b) => b.w.look === 'hangstep'), sills = all.filter((b) => b.w.look === 'window');
@@ -61,7 +61,7 @@ export function houses(a: Area, k: Houses, put: Put): { gone: Set<Wall>; more: F
   const seen = (x: number, y: number, z: number, nx: number, nz: number, but: Block, far = SEEN): boolean => eyes.some(([u, v, w]) => { const dx = u - x, dy = v - y, dz = w - z, out = dx * nx + dz * nz; return out > 0.3 && Math.hypot(dx, dy, dz) < far && !hidden(x + nx * 0.3, y, z + nz * 0.3, u, v, w, but); });
   const speaks = new Set<string>();
 
-  for (const b of homes) {
+  for (const b of homes) { yield;
     const { w, x0, x1, z0, z1 } = b, thin = Math.min(x1 - x0, z1 - z0) < THIN, steps = hangs.filter((h) => h.x1 > x0 - 1.3 && h.x0 < x1 + 1.3 && h.z1 > z0 - 1.3 && h.z0 < z1 + 1.3 && h.w.y0 > w.y0 - 1 && h.w.y0 < w.y0 + 0.4), risen = steps.length > 0;
     let front = false; const lone = new Map<string, [number, number]>(), storeyed = new Set<string>();
     for (const [side, nx, nz, long] of [['e', 1, 0, z1 - z0], ['w', -1, 0, z1 - z0], ['n', 0, 1, x1 - x0], ['s', 0, -1, x1 - x0]] as const) {

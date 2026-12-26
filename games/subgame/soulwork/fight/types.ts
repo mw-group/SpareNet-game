@@ -52,6 +52,8 @@ export interface Move extends Edge {
   steps?: readonly (readonly [from: number, to: number, metres: number])[];
   /** Draws the other one to this distance: when it strikes, or from the moment `drags` on, once it has struck. */
   pull?: number; drags?: number;
+  /** How its way through the air is drawn: one stroke down, leaning so many degrees to the right, or none at all. Without it as its edge goes; a foe's broad thrust comes down as well. */
+  stroke?: number | 'none';
   /** Damage it takes meanwhile, against 1; and whether an execution is possible meanwhile. */
   taken?: number; open?: boolean;
   /** Between these moments it is so much firmer than usual. */

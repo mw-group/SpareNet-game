@@ -145,7 +145,9 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
   const [x, y, z] = LIGHT.dir, k = ROCK * more + LIGHT.sun * Math.max(0, -(nx * x + nz * z) / Math.hypot(x, y, z)), v = Math.round(255 * Math.min(1, k)).toString(16).padStart(2, '0'); return `#${v}${v}${v}`;
 }
 
-export function dress(a: Area, kit: Kit): Dressed {
+/** Everything the painted parts make of an area. `dressing` does it a little at a time, so that a play that is running does not stand still. */
+export function dress(a: Area, kit: Kit): Dressed { const g = dressing(a, kit); for (;;) { const q = g.next(); if (q.done) return q.value; } }
+export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
   const out: Dressed = { faces: [], parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
@@ -154,7 +156,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   const lit = new Set(kit.own?.names.flatMap((n) => [n, n + '-far']));
   const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade = lit.has(name) ? kit.own!.light : undefined, lean = 0, below = under(x, y, z), tilt = 0): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [tilt, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: UNDER } : {}) } }); };
 
-  for (const f of a.floors) {
+  for (const f of a.floors) { yield;
     const b = f.bears === undefined ? box(f) : null; if (!b || !inside((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)) continue;
     const at = (x: number, z: number): number => f.p.find((p) => p[0] === x && p[1] === z)![2], y = at(b.x0, b.z0), ex = at(b.x1, b.z0) - y, ez = at(b.x0, b.z1) - y;
     if (kit.road && kit.roads.includes(f.look) && !ex && !ez) {
@@ -180,7 +182,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     }
   }
 
-  furnish(a, kit, out, put, under);
+  yield* furnish(a, kit, out, put, under);
   // The painted plate is walked on 0.32 m above its origin.
   if (made(kit.pan)) for (const f of a.floors) { const b = f.look === 'pan' ? box(f) : null; if (b) { put(kit.pan, (b.x0 + b.x1) / 2, f.p[0][2] - 0.32, (b.z0 + b.z1) / 2, 0, [(b.x1 - b.x0) / 8, 1, (b.z1 - b.z0) / 8]); out.gone.add(f); } }
   // Ladders go on a little above the edge.
@@ -188,7 +190,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     const high = l.high[1] - l.low[1] + 0.9, n = Math.max(1, Math.round(high / 1.8)), y = l.yaw / DEG;
     for (let i = 0; i < n; i++) put(kit.ladder, l.low[0] + Math.sin(y) * 0.2, l.low[1] + i * high / n, l.low[2] + Math.cos(y) * 0.2, l.yaw, [1, high / n / 1.8, 1]);
   }
-  for (const w of a.walls) {
+  for (const w of a.walls) { yield;
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), turn = Math.atan2(-dz, dx) * DEG, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
     if (w.look === 'counter' && made(kit.counter)) { put(kit.counter, x, w.y0, z, turn, [long / 4.2, (w.y1 - w.y0) / 1.1, w.t]); out.gone.add(w); }
     if (w.look !== 'rail' || !made(kit.rail)) continue;
@@ -214,7 +216,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     for (const w of row) out.gone.add(w);
   }
 
-  flats(a, kit, out, under);
+  yield* flats(a, kit, out, under);
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -243,7 +245,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   /** Whether somebody can stand so near before this piece of rock, `nx`, `nz` its face (0, 0: from any side), that he sees more than its simple form. */
   const seen = a.floors.filter((f) => f.look !== 'unseen').map((f) => ({ p: f.p, x0: Math.min(...f.p.map((c) => c[0])), x1: Math.max(...f.p.map((c) => c[0])), z0: Math.min(...f.p.map((c) => c[1])), z1: Math.max(...f.p.map((c) => c[1])), y0: Math.min(...f.p.map((c) => c[2])), y1: Math.max(...f.p.map((c) => c[2])) }));
   const close = (x: number, y: number, z: number, nx: number, nz: number): boolean => seen.some((f) => f.y1 > y - 7 && f.y0 < y + 7 && Math.hypot(Math.max(f.x0 - x, 0, x - f.x1), Math.max(f.z0 - z, 0, z - f.z1)) < SEES && (!(nx || nz) || f.p.some((c) => (c[0] - x) * nx + (c[1] - z) * nz > 1.6)));
-  for (const w of a.walls) {
+  for (const w of a.walls) { yield;
     if (out.gone.has(w) || out.body.has(w) || (kit.walls[w.look]?.bare && w.y1 - w.y0 < 2)) continue;
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
     const n = times(long, 4); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
@@ -335,7 +337,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   }
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1], undefined, p.lean ?? 0); }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !p.turn[2] && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }
-  if (kit.houses && made(kit.houses.post)) { const q = houses(a, kit.houses, (name, x, y, z, turn, scale) => { if (made(name)) put(name, x, y, z, turn, scale); }); for (const w of q.gone) out.gone.add(w); out.more.push(...q.more); }
+  if (kit.houses && made(kit.houses.post)) { const q = yield* houses(a, kit.houses, (name, x, y, z, turn, scale) => { if (made(name)) put(name, x, y, z, turn, scale); }); for (const w of q.gone) out.gone.add(w); out.more.push(...q.more); }
   unglued(out.parts);
   // Only now is it settled how thick each piece is: a thin one across, leaning with it, shuts the open end.
   for (const [p, d] of blunt) {
@@ -369,7 +371,7 @@ function unglued(parts: Dressed['parts']): void {
 
 type Put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean?: number, below?: boolean) => void;
 /** Furniture, the walls of a shaft, and what else stands for a block of its own. */
-function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y: number, z: number) => boolean): void {
+function* furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   const angle = (p: number, q: number): number => Math.abs(((p - q) % 360 + 540) % 360 - 180);
   for (const [name, x, y, z, turn, high] of kit.set ?? []) if (made(name)) put(name, x, y, z, turn, [1, high ?? 1, 1]);
   for (const s of kit.stands ?? []) if (made(s.name)) {
@@ -396,7 +398,7 @@ function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y
   /** Whether anybody comes close enough to see more than the simple form. */
   const paths = a.floors.filter((f) => f.look !== 'unseen').map((f) => { const q = (i: number): number[] => f.p.map((c) => c[i]); return { x0: Math.min(...q(0)), x1: Math.max(...q(0)), z0: Math.min(...q(1)), z1: Math.max(...q(1)), y0: Math.min(...q(2)), y1: Math.max(...q(2)) }; });
   const nigh = (x: number, y: number, z: number, nx = 0, nz = 0): boolean => paths.some((f) => y > f.y0 - 3 && y < f.y1 + 2.4 && Math.hypot(Math.max(f.x0 - x, 0, x - f.x1), Math.max(f.z0 - z, 0, z - f.z1)) < 6 && (!(nx || nz) || (nx > 0 ? f.x1 - x : x - f.x0) * Math.abs(nx) + (nz > 0 ? f.z1 - z : z - f.z0) * Math.abs(nz) > 0.4));
-  for (const w of a.walls) {
+  for (const w of a.walls) { yield;
     if (w.door || out.gone.has(w) || out.body.has(w)) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, ux = dx / long, uz = dz / long, nx = -uz, nz = ux, turn = Math.atan2(-dz, dx) * DEG, all = w.y1 - w.y0, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
     const pole = kit.pole; if (pole && w.look === pole.look && made(pole.mid) && made(pole.tip)) { const n = Math.round((all - pole.foot) / pole.high), k = (all - pole.foot) / n / pole.high, c = pole.bright ? '#ffffff' : undefined; const s = pole.wide ?? 1; put(pole.tip, x, w.y0, z, 0, [s, 1, s], pole.tint ?? c); for (let i = 0; i < n; i++) put(i > 5 ? plain(pole.mid) : pole.mid, x, w.y0 + pole.foot + i * pole.high * k, z, 0, [s, k, s], c); out.gone.add(w); continue; }
 
@@ -519,14 +521,14 @@ function within(w: Wall, x: number, z: number): boolean {
 }
 
 /** A wall as flat faces: dark at its foot, in its corners and under what covers it, lighter in between. */
-function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): void {
+function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(f, out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
   const lamps = [...a.rests.map((r) => r.at), ...a.lamps.map((l) => l.at)], flat = a.walls.filter((q) => !q.door && !out.body.has(q) && !out.gone.has(q) && !kit.skin?.[q.look] && (pics[q.look] || gloom && q.look === 'low' && q.y1 - q.y0 < 0.6)), ends = endsOf(flat);
   /** Whether a point lies in one of the walls beside this one. */
   const filled = (w: Wall, x: number, y: number, z: number): boolean => flat.some((q) => { if (q === w || y < q.y0 - 0.01 || y > q.y1 + 0.01) return false; const e = ends.get(q); if (!e) return false; const l = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), dx = (q.b[0] - q.a[0]) / l, dz = (q.b[1] - q.a[1]) / l, u = (x - q.a[0]) * dx + (z - q.a[1]) * dz, v = (x - q.a[0]) * -dz + (z - q.a[1]) * dx, j = v > 0 ? 0 : 1; return Math.abs(v) < q.t / 2 + 0.005 && u > -e.a[j] - 0.005 && u < l + e.b[j] + 0.005; });
-  for (const w of a.walls) {
+  for (const w of a.walls) { yield;
     const rock = pics[w.look] ?? (gloom && w.look === 'low' && w.y1 - w.y0 < 0.6 ? 'oldstone' : undefined); if (!rock || w.door || out.gone.has(w) || out.body.has(w) || kit.skin?.[w.look]) continue;
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], bare = Math.hypot(dx, dz); if (bare < 0.05) continue;
     const ux = dx / bare, uz = dz / bare;

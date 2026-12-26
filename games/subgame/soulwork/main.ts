@@ -13,7 +13,7 @@ import { title } from './menu';
 import { IMAGES, LATER, MODELS } from './models';
 import { UI_LATER, UI_NOW } from './slips';
 import { SHEETS } from './ui-atlas';
-import { BUTTONS, playScene } from './play';
+import { BUTTONS, ahead, playScene } from './play';
 import { probe } from './probe';
 import { LATER_HEARD } from './sound/ear';
 import { MUSIC, SOUNDS } from './sounds';
@@ -46,7 +46,7 @@ export default defineGame({
       controls: 'none',
       async enter(ctx) {
         probe?.save(ctx); page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const s = new Screen(ctx); ctx.release(Object.keys(UI_LATER)); await ctx.load(['far-hills', `word-${s.lang}-title`]);
-        title(s, !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s;
+        title(s, !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s; void ahead(ctx, () => page === s);
       },
       update(_ctx, dt) { page?.update(dt); },
       leave() { page = null; },

@@ -416,6 +416,15 @@ export class Play {
   }
 }
 
+/** While the title is up: what the play begins with is sent for, so that it is there when the button is pressed. Nothing waits for it, and what does not come is fetched again by the play itself. */
+export async function ahead(ctx: Ctx, there: () => boolean): Promise<void> {
+  try {
+    const c = ctx.content, old = ctx.save.get<Deeds | null>('deeds', null), place = old ? (old.at ? old.area : old.restArea) : '', i = Math.max(0, Array.from({ length: c.count('areas') }, (_, n) => c.info<Known>('areas', n)?.id).indexOf(place));
+    const a = asOf(await c.get<Area>('areas', i), nowOf({ ...fresh(''), ...old })), rest = a.rests.find((r) => r.id === old?.rest) ?? a.rests[0], at = old?.at ?? rest?.at; if (!there()) return;
+    await ctx.load([...ALWAYS, ...needs(a, flatGround(ctx)), ...(at ? first([a], { x: at[0], y: at[1], z: at[2] }, (old ?? (await c.get<gear.GearTables>('gear')).start).worn) : [])]);
+  } catch (e) { console.warn('ahead', e); /* without the net the play says so */ }
+}
+
 let play: Play | null = null;
 export function playScene(): SceneDef {
   return {

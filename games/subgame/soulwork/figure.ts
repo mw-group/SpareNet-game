@@ -43,11 +43,14 @@ export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-cloc
 
 /** Whose clips a weapon has where it has none of its own: those of its kind (docs/ARMS.md). A sword's are without a name before them. */
 const KIN: Record<string, string> = { rule: 'great', 'minute-hand': 'great', hook: 'axe', pendulum: 'maul', plumb: 'maul', 'smoothing-iron': 'maul', 'hand-scale': 'maul', 'push-board': 'maul', 'rope-spool': 'maul', 'coat-stand': 'pole', 'prop-post': 'pole', ladle: 'pole' };
+/** What is small and hangs in one hand is carried like the sword, however it strikes. */
+const SMALL = Object.fromEntries(['idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'guard', 'guard-walk', 'toss'].map((n) => [n, n]));
 /** Blows that go another way than those of their kind, and the clip that goes theirs. */
 const LENT: Record<string, Record<string, string>> = {
-  ladle: { light1: 'maul-light1', light2: 'maul-light2', light3: 'maul-heavy', heavy: 'pole-light1', 'run-hit': 'maul-light1' }, 'prop-post': { light1: 'maul-light1', light2: 'maul-light2', heavy: 'maul-heavy' },
-  'hand-scale': { light3: 'maul-light1', 'run-hit': 'maul-light1' }, 'smoothing-iron': { light1: 'axe-light1' },
-  'push-board': { light1: 'pole-light1', heavy: 'pole-poke', 'run-hit': 'pole-run-hit' }, 'rope-spool': { light1: 'axe-light1', light3: 'axe-light3', heavy: 'axe-light3', 'run-hit': 'axe-run-hit', 'roll-hit': 'axe-roll-hit' },
+  plumb: SMALL,
+  ladle: { light1: 'maul-light1', light2: 'maul-light2', light3: 'maul-heavy', heavy: 'pole-light1', 'run-hit': 'maul-light1' }, 'prop-post': { jog: 'maul-jog', run: 'maul-run', light1: 'maul-light1', light2: 'maul-light2', heavy: 'maul-heavy' },
+  'hand-scale': { ...SMALL, light3: 'maul-light1', 'run-hit': 'maul-light1' }, 'smoothing-iron': { ...SMALL, light1: 'axe-light1' },
+  'push-board': { light1: 'pole-light1', heavy: 'pole-poke', 'run-hit': 'pole-run-hit' }, 'rope-spool': { ...SMALL, light1: 'axe-light1', light3: 'axe-light3', heavy: 'axe-light3', 'run-hit': 'axe-run-hit', 'roll-hit': 'axe-roll-hit' },
 };
 
 /** Sets of clothes that are parts of the hero's file, and what each place shows without them. */

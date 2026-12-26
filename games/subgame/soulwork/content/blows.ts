@@ -250,5 +250,11 @@ const paving: Shield = { keeps: 1, steady: 0.65, hard: 3, parry: null, turns: 0,
 /** A quilt: what is blunt sinks into it, a point does not even notice it. Held up it swallows every sound of his, on iron too. */
 const quilt: Shield = { keeps: 0.9, steady: 0.5, hard: 0, parry: null, turns: 0, soft: true, hush: true };
 
-const blows = { common, arms: { sword, maul, pole, hook: axe, shears: knife, pendulum, 'coat-stand': stand, rule: great, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper, 'minute-hand': minute, 'lead-cutter': cutter, 'kindling-axe': kindling, axe, great, knife }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
+/** Which blows are drawn as one stroke down, how far it leans to the right, and which are not drawn: a shove, a throw, a ladle poured out. */
+const drawn = (moves: Record<string, Move>, how: Record<string, number | 'none'>): Record<string, Move> => Object.fromEntries(Object.entries(moves).map(([id, q]) => [id, how[id] === undefined ? q : { ...q, stroke: how[id] }]));
+const DOWN = { great: { heavy: 0 }, axe: { light1: -35, light2: 35, light3: 0, heavy: 0, 'run-hit': 0 }, maul: { heavy: 0, 'run-hit': 0 } };
+
+const blows = { common, arms: { sword, maul: drawn(maul, DOWN.maul), pole, hook: drawn(axe, DOWN.axe), shears: knife, pendulum: drawn(pendulum, { heavy: 0 }), 'coat-stand': stand, rule: drawn(great, DOWN.great), plumb, ladle: drawn(ladle, { light3: 0, heavy: 'none' }), 'casting-spike': spike,
+  'hand-scale': drawn(scale, { heavy: 0 }), 'smoothing-iron': iron, 'prop-post': prop, 'push-board': drawn(board, { light1: 'none', heavy: 'none', 'run-hit': 'none' }), 'rope-spool': drawn(spool, { light1: 0, light3: 0, heavy: 'none' }), 'rust-knife': scraper, 'minute-hand': drawn(minute, DOWN.great),
+  'lead-cutter': drawn(cutter, DOWN.great), 'kindling-axe': drawn(kindling, DOWN.axe), axe: drawn(axe, DOWN.axe), great: drawn(great, DOWN.great), knife }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
 export default blows;
