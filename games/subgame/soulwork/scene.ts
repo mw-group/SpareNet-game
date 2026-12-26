@@ -137,6 +137,7 @@ export function needs(a: Area, flat = false): string[] {
   for (const n of landOf(a.id)) out.add(n); for (const q of KITS[kitOf(a)]?.prints ?? []) out.add(q.image); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
+  if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow');
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
   return [...out].filter((n) => !ALWAYS.includes(n) );
@@ -368,6 +369,11 @@ export class Scene {
     const heads = new Map<string, string[]>(); for (const [k, parts] of cells) if (parts.length <= FEW && !k.includes(':small')) { const h = k.replace(/-?\d+,-?\d+$/, ''); heads.set(h, [...(heads.get(h) ?? []), k]); }
     for (const [h, ks] of heads) if (ks.length > 1) { const all = ks.flatMap((k) => cells.get(k)!), one = h + 'few', bright = lit.has(ks[0]); for (const k of ks) { cells.delete(k); lit.delete(k); } cells.set(one, all); if (bright) lit.add(one); }
     for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0], far: (typeof FILL)[] = glow?.pics.includes(pic) ? [glow] : []; if (soft && !lit.has(k)) far.push(soft); else if (fills.has(k)) far.push(FILL); s.model(name, parts, { ...(lit.has(k) ? { cut: shaft ? 6 : 4, lamps: [...(fills.has(k) ? lamps.map((l) => ({ ...l, power: (l.power ?? 1) * 0.55 })) : lamps), ...far] } : far.length ? { lamps: far } : {}), ...(k.includes('sheet') ? { image: pic, fit: 'file' as const } : pic ? { image: pic, tile: tileOf(pic) } : {}), ...(k.includes(':carved') ? { relief: CARVED[pic] } : {}) }); const thing = s.add(name); if (k.includes(':small')) { const [cx, cz] = k.replace(/^.*?(?=-?\d+,)/, '').split(',').map((q) => (Number(q) + 0.5) * FOOTCELL); this.swaps.push({ x: cx, z: cz, near: thing, far: s.add(null), plain: false, to: Infinity, from: FOOTNEAR }); } yield; }
+    // Light comes up out of the windows in the ground. From so far that the mist has them it is not drawn.
+    const panes = a.props.filter((q) => q.model === 'p-pane'); if (panes.length && MODELS['p-underglow']) {
+      s.model('underglow', panes.map((q): Part => ({ kind: 'glb', name: 'p-underglow', at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0], bright: true, color: '#e8c8a0a8' })), { image: 'lit', fit: 'file', paint: 'clear', twoSided: true });
+      const mid = [0, 2].map((i) => panes.reduce((n, q) => n + q.at[i], 0) / panes.length); this.swaps.push({ x: mid[0], z: mid[1], near: s.add('underglow'), far: s.add(null), plain: false, to: Infinity, from: 170 });
+    }
     for (const q of kit?.prints ?? []) { stage.card('print-' + q.image, { image: q.image, height: q.size, width: q.size, origin: 'middle', paint: 'clear' }); s.add('print-' + q.image, { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw }); }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.

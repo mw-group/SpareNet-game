@@ -156,6 +156,12 @@ m = Mesh(); xs = [-2, -1.75, -1.33, -0.91, -0.42, 0, 0.42, 0.91, 1.33, 1.75, 2];
 for (a, p), (b, q) in zip(zip(xs, ls), zip(xs[1:], ls[1:])): m.poly([(a, 0, -0.5), (b, 0, -0.5), (b, 0, 0.5), (a, 0, 0.5)], (0, -1, 0), [p, q, q, p], n=UP)
 m.save('ceiling')
 
+# What a lit window in the ground throws round it and into the air above, painted with lit.png: a pool, and two low faint ones upright that cross: light in dust, no flame.
+m = Mesh(); w, d, h = 2.1, 1.8, 0.8; full = [(0, 0), (1, 0), (1, 1), (0, 1)]; half = [(0.1, 0.3), (0.9, 0.3), (0.9, 0.04), (0.1, 0.04)]
+m.poly([(-w, 0.045, -d), (w, 0.045, -d), (w, 0.045, d), (-w, 0.045, d)], UP, 1, uv=full, n=UP)
+for a, b in ((1.5, 0.5), (1.5, -0.5)): m.poly([(-a, 0.02, -b), (a, 0.02, b), (a, h, b), (-a, h, -b)], (b, 0, -a), 0.98, uv=half, n=UP)
+m.save('underglow', uv=True)
+
 def white(m, name): m.c = [[{0.2: 0.3, 0.72: 0.66}.get(c[0], min(1, 1 - (EVEN - c[0]) * 2.4))] * 3 + [1] for c in m.c]; m.save(name + '-w')
 def shore(name, gaps, highs, wides):
     """`gaps`: how far from the wall it stopped; `highs`: how thick its edge is; `wides`: where it is level again. Both ends are alike in all of them."""
