@@ -23,7 +23,7 @@ let page: Screen | null = null;
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape' },
-  assets: { effects: ['relief'], models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, later: [...LATER, ...LATER_HEARD, ...Object.keys(UI_LATER), 'ui-things'], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
+  assets: { effects: ['relief', 'lit'], models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, later: [...LATER, ...LATER_HEARD, ...Object.keys(UI_LATER), 'ui-things'], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
