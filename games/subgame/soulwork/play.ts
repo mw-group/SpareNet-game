@@ -97,7 +97,7 @@ export class Play {
 
   // ───────── Sheets ─────────
   private halt(): void { this.open = true; this.hud.aside([]); this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
-  private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.held = true; this.world.free(); this.save(); };
+  private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(this.buttons()); this.caught = false; this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.held = true; this.world.free(); this.save(); };
   /** The button that has closed a sheet is still down: on a gamepad the one for going back is the one for rolling. */
   private held = false;
   private changed = (sound = 'gear'): void => { if (sound) hear(this.ctx, sound); for (const n of this.world.take()) this.tell(n); };
