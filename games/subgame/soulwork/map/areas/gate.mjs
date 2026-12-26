@@ -34,8 +34,8 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   t.floor([[...ring[5], 0], [-14.5, -101.5, 0], [...ring[4], 0]], 'rock', THICK); t.floor([[...ring[6], 0], [-14.5, -122.5, 0], [...ring[7], 0]], 'rock', THICK);
   wall(-24, -98, 16, -98, 0, 23, { look: 'cliff', t: 1.2 }); wall(6, -101.5, 6, -98, 0, 23.6, ROCK); low(-20, -122.5, -20, -97.6, 0);
   // The first thing the hand does: climb. The foot holes go on above, but there the railing is shut, from the other side.
-  t.ladder('pitsteps', [cx, y, -102.4], [cx, 0, -100.6], 0);
-  t.ladder('footholes', [cx, 0, -99], [cx, 24, -96.7], 0, { first: 'high' });
+  t.ladder('pitsteps', [cx, y, -102.4], [cx, 0, -100.6], 0, { look: 'holes' });
+  t.ladder('footholes', [cx, 0, -99], [cx, 24, -96.7], 0, { first: 'high', look: 'holes' });
   // The low door in the west wall: opens only from the field of fallen things.
   pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'earth', gaps: { e: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
   t.door('pitdoor', -14.5, -113, -14.5, -111, y, 3, [-17, y, -112]);
@@ -49,7 +49,7 @@ sign('board-ramp', -18.8, 0, -124.4, 0);
 block(-13, -128, -9.6, -125, 0, 2); foe('rim-1', 'tethered', -11.4, 0, -130, 330);
 // ───── First lamp. The basket hangs above it from the first minute.
 pad(-20, -152, 22, -122.5, 0, 'stone', THICK); low(-20, -160, -20, -122.5, 0); block(-19, -146, -15.4, -141, 0, 1.6); block(14, -132, 18, -129, 0, 2.2);
-wall(0.4, -122.5, 22, -122.5, 0, 15.8, ROCK); wall(22, -152, 22, -122.5, 0, 15.8, ROCK);
+wall(0.4, -122.5, 16.4, -122.5, 0, 23.4, ROCK); wall(16.4, -122.5, 22, -122.5, 0, 15.8, ROCK); wall(22, -152, 22, -122.5, 0, 15.8, ROCK);
 t.rest('lamp', 8, 0, -140, 200);
 person('bowls', 'bowls', 12, 0, -136, 210); t.body(12, 0, -136, 210, 0.6, -0.61, 0.3, 1.2); t.body(12, 0, -136, 210, 1.6, 0.4, 0.85, 0.57);
 item('cloth', 'fish', -16, 0, -148, { chest: true });
@@ -65,7 +65,7 @@ pad(-22, -190, 22, -160, 2, 'stone', THICK); low(-11, -160, 6, -160, 2); low(16,
 // The arch at the head of the right-hand stairs: seen from the lamp, it frames the yard. Its body is drawn by the part alone.
 prop('p-arch', 11, 2, -161, 180); block(6.1, -161.9, 7.9, -160.1, 2, 8.5, 'unseen'); block(14.1, -161.9, 15.9, -160.1, 2, 8.5, 'unseen'); block(8, -161.9, 14, -160.1, 8.1, 2.4, 'unseen');
 sight([8, 1.7, -142], [9, 3.5, -170], 'the yard through the arch, from the first lamp'); low(-22, -160, -17, -160, 2);
-wall(22, -190, 22, -152, 0, 9, ROCK); wall(-22, -190, -22, -160, 2, 1.1, { t: 0.4, look: 'low', gaps: [[4, 7]] });
+wall(22, -190, 22, -152, 0, 15.8, ROCK); wall(16.4, -190, 22, -190, 2, 13.8, ROCK); wall(-22, -190, -22, -160, 2, 1.1, { t: 0.4, look: 'low', gaps: [[4, 7]] });
 block(-5, -184, -2.4, -172, 2, 3.2); block(-8, -173, -5, -170, 2, 2); block(-2.4, -178, 0, -174, 2, 1.8); block(-17, -169, -14, -166, 2, 2.4); block(2.4, -168, 5, -164, 2, 2.2);
 // The shed: dark, and somebody long-armed in it.
 pad(11, -188, 21.6, -175, 6, 'roof'); for (const [x, z] of [[11.4, -175.4], [11.4, -187.4]]) block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 2, 3.6, 'pillar'); wall(11, -188, 21.6, -188, 2, 3.6); wall(16, -175.2, 21.6, -175.2, 2, 3.6); block(18.6, -179, 21.2, -176, 2, 1.4); block(14, -187.4, 17, -185.4, 2, 1);
@@ -161,14 +161,15 @@ pad(36, -154, 37.8, -138, 9, 'planks', { thick: 0.2, bears: 0 });
 pad(33.4, -138, 42, -126, 9, 'rock', THICK); wall(33.4, -138, 33.4, -126, 9, 5.8, ROCK); low(42, -138, 42, -126, 9); low(33.4, -126, 42, -126, 9); low(37.8, -138, 42, -138, 9); low(33.4, -138, 36, -138, 9); cliff(41.2, -138, 41.2, -126, -60, 9);
 person('scribe', 'scribe', 39.5, 9, -129, 250); t.body(39.5, 9, -129, 250, 0.82, -0.24, 0.4, 1.3); // one may walk over the papers
 item('shears', 'shears', 40.6, 9, -133.4); item('rivet-3', 'rivet', 40.8, 9, -136.6); item('slip-last', 'slip-last', 40.8, 9, -127.2);
-pad(33.4, -126, 38, -122.4, 9, 'rock', THICK); t.data.walls = t.data.walls.filter((w) => !(w.a[1] === -126 && w.b[1] === -126 && w.y0 === 9)); low(38, -126, 42, -126, 9); low(38, -126, 38, -122.4, 9); low(33.4, -122.4, 38, -122.4, 9); wall(33.4, -126, 33.4, -122.4, 9, 13, ROCK);
-t.ladder('underladder', [36.7, 9, -124.2], [35, 24, -119], 0, { first: 'low' });
+pad(33.4, -126, 38, -122.4, 9, 'rock', THICK); t.data.walls = t.data.walls.filter((w) => !(w.a[1] === -126 && w.b[1] === -126 && w.y0 === 9)); low(38, -126, 42, -126, 9); low(38, -126, 38, -120, 9); wall(33.4, -126, 33.4, -120, 9, 5.8, ROCK);
+// The ladder leans on the rock that carries the ground before the gate.
+t.ladder('underladder', [36, 9, -120.3], [36, 24, -118.9], 0, { first: 'low' });
 
 // ───── 7. Up to the gate. From here on it is quiet.
-slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120, 16, 7.8, ROCK); wall(20, -136, 26, -136, 16, 13, ROCK); low(30, -136, 34, -136, 16); rail(30, -136, 30, -120, 16, 24, 'low'); cliff(29.2, -136, 29.2, -120, -60, 16);
+slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120, 12, 11.8, ROCK); wall(20, -136, 26, -136, 16, 13, ROCK); low(30, -136, 34, -136, 16); rail(30, -136, 30, -120, 16, 24, 'low'); cliff(29.2, -136, 29.2, -120, -60, 16);
 foe('steps-1', 'tethered', 28, 24, -116, 180);
-pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -120, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -120, 34, -120, 24); low(16, -120, 26, -120, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
-cliff(35.2, -120, 35.2, -82, -60, 24); cliff(16.6, -119.6, 16.6, -98, 0, 24);
+pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -116, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -120, 35.4, -120, 24); low(36.6, -120, 38.6, -120, 24); low(16, -120, 26, -120, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
+cliff(35.2, -116.8, 35.2, -82, -60, 24);
 person('ahead', 'ahead', 32, 24, -86, 230); t.body(32, 24, -86, 230, 0.8, -0.23, 1, 1, { door: 'left-ahead' }); // the sword beside them lies flat and stops nobody
 item('rivet-4', 'rivet', 34.6, 24, -84); item('crumbs-3', 'crumb', 17.6, 24, -118.4, { count: 8 }); item('crumbs-4', 'crumb', 24, 16, -138, { count: 5 }); item('crumbs-5', 'crumb', -18.6, 0, -99, { count: 5 });
 
@@ -219,6 +220,30 @@ if (made('net')) {
   prop('p-net', 2.5, 7.7, -221.57, 0); block(0.1, -221.55, 4.9, -221.05, 2, 5.6, 'unseen');
 }
 if (made('weights')) { prop('p-weights', -23.5, 24, -81, 90); block(-23.5, -84.5, -21, -77.5, 24, 6.2, 'unseen'); }
+
+// ───── The rock under all this. Whatever is ground stands on something: on every side that can be seen it goes down to where nobody sees.
+// (Floors are only ever added at the end: saved games know the broken ones by their number.)
+pad(33.4, -122.4, 38, -120, 9, 'rock', THICK);
+cliff(16.6, -119.2, 29.2, -119.2, 14, 24); cliff(29.2, -119.2, 37.2, -119.2, -60, 24); cliff(37.2, -119.2, 37.2, -116.8, -60, 24); cliff(35.2, -116.8, 37.2, -116.8, -60, 24);
+pad(36, -120, 38.6, -116, 24, 'stone', THICK); low(38.6, -120, 38.6, -116, 24); low(36, -116, 38.6, -116, 24); cliff(29.2, -136.8, 33.2, -136.8, -60, 16); cliff(30.2, -153.2, 33.2, -153.2, -60, 16); cliff(30.2, -168.8, 33.2, -168.8, -60, 16);
+cliff(29.2, -181.2, 37.8, -181.2, -60, 16); cliff(29.2, -198.8, 31.2, -198.8, -60, 8); cliff(16.4, -211.2, 31.2, -211.2, -60, 8);
+cliff(35.2, -154.8, 39.2, -154.8, -60, 9); cliff(36.8, -163.2, 39.2, -163.2, -60, 9); cliff(35.2, -164, 35.2, -154.8, -20, 9);
+cliff(34.2, -137.2, 41.2, -137.2, -60, 9); cliff(37.2, -126.8, 41.2, -126.8, -60, 9); cliff(37.2, -126.8, 37.2, -119.2, -60, 9); cliff(34.2, -137.2, 34.2, -119.2, -20, 9);
+// West of the walls the land goes on, a little lower, over the roofs of the cellar.
+pad(-64, -183, -22, -160, 1.3, 'rock', { thick: 0.45 }); pad(-64, -203, -24.8, -186, 1.3, 'rock', { thick: 0.45 }); pad(-64, -232, -24.8, -206, 1.3, 'rock', { thick: 0.45 }); pad(-64, -186, -38, -183, 1.3, 'rock', { thick: 0.45 }); pad(-64, -206, -47, -203, 1.3, 'rock', { thick: 0.45 });
+pad(-34, -160, -20, -97.6, -0.6, 'rock', THICK); cliff(-64, -160.8, -20, -160.8, -14, 1.3);
+pad(-24.8, -190, -22, -186, 1.3, 'rock', { thick: 0.45 }); wall(-46.8, -206, -46.8, -203, -0.2, 1.4, { t: 0.4 });
+// The rock between the pit, the lamp and the cliff: its top lies below the ground before the gate, and nobody gets there.
+pad(6.5, -122.5, 16, -98, 23.2, 'rock', THICK); pad(6, -107.2, 6.5, -98, 23.2, 'rock', THICK); wall(16.4, -122.5, 16.4, -119.2, 15.4, 8, ROCK); t.floor([[0.35, -122.5, 23.2], [6.5, -122.5, 23.2], [6.5, -116.35, 23.2]], 'rock', THICK);
+for (const [x0, z0, x1, z1] of [[16.4, -122.5, 22, -119.4], [22, -136, 26, -119.4], [22, -168, 28, -154], [22, -198, 25, -182], [16.4, -198, 22, -190]]) pad(x0, z0, x1, z1, 15.6, 'rock', THICK);
+// Behind the corner of the pit the rim goes on to the rock.
+t.floor([[0.35, -101.5, 0], [6, -107.15, 0], [6, -101.5, 0]], 'rock', THICK); wall(6, -107.2, 6, -101.5, 0, 23.6, ROCK);
+// North of the gate the mountain goes on.
+pad(17, -82, 36, -24, 20.6, 'rock', THICK); pad(-30, -65.4, 17, -24, 20.6, 'rock', THICK); cliff(35.2, -82, 35.2, -24, -60, 20.6);
+cliff(15.2, -82, 15.2, -66.8, 16, 24); cliff(-0.8, -66.8, 15.2, -66.8, 16, 24); cliff(-0.8, -66, -0.8, -46.8, 16, 24); cliff(-8, -46.8, -0.8, -46.8, 16, 24); cliff(16.4, -82.8, 35.2, -82.8, 16, 24);
+// Below the hoist: a ceiling, and under the stairs of the gallery a wall.
+pad(-62.2, -184.2, -58.2, -173.8, -4.2, 'roof'); pad(-58.2, -184.2, -54, -180.7, -4.2, 'roof'); pad(-58.2, -177.3, -54, -173.8, -4.2, 'roof');
+for (let i = 1; i < 8; i++) wall(-18 + i * 2, -222.3, -16 + i * 2, -222.3, 2, i * 0.75 + 0.1, { t: 0.3 });
 
 // ───── What is seen from here and lies in other places (heights with the balance as it stands at first).
 sight([-17, 1.7, -108], [-300, 191, 0], 'the underside of the high city, at the corner of the rim');

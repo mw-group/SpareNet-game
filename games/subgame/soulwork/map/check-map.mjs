@@ -112,6 +112,49 @@ if (PLACES) for (const s of all('signs')) if (!(s.id in PLACES)) fault('no text 
   if (cracks.size) fault(`cracks in the ground, ${cracks.size} places, such as ${[...cracks].slice(0, 6).join(' | ')}`);
 }
 
+// A ladder leans on something as high as it is, half a metre behind it at most, and ends on ground.
+/** Whether a wall stands within r of x, z at the height y. `more`: so much higher do walls of rock reach under a slope. */
+const wallAt = (x, z, y, r, more = 0) => all('walls').some((w) => {
+  if (w.door || w.look === 'unseen' || w.look === 'rail' || w.y0 > y || w.y1 + (w.look === 'cliff' ? more : 0) < y) return false;
+  const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz), u = ((x - w.a[0]) * dx + (z - w.a[1]) * dz) / l, v = ((z - w.a[1]) * dx - (x - w.a[0]) * dz) / l;
+  return Math.hypot(Math.max(0, -u, u - l), Math.max(0, Math.abs(v) - w.t / 2)) <= r;
+});
+for (const l of links.filter((q) => q.kind === 'ladder')) {
+  const s = Math.sin(l.yaw / 57.29578), c = Math.cos(l.yaw / 57.29578), bare = [];
+  for (let y = l.low[1] + 0.3; y < l.high[1] - 1.2; y += 0.5) if (!wallAt(l.low[0] + s * 0.3, l.low[2] + c * 0.3, y, 0.3)) bare.push(y.toFixed(1));
+  if (bare.length) fault(`${l.id} hangs in the air at ${bare[0]} to ${bare[bare.length - 1]}`);
+  // From the edge it leans on to where one steps off there is ground all the way.
+  let gap = 0; const far = Math.hypot(l.high[0] - l.low[0], l.high[2] - l.low[2]);
+  for (let d = 0; d <= far; d += 0.1) { const g = land.floorAt(l.low[0] + (l.high[0] - l.low[0]) * d / far, l.low[2] + (l.high[2] - l.low[2]) * d / far, l.high[1] + 0.2); if (g === null || Math.abs(g - l.high[1]) > 0.2) gap = d; else break; }
+  if (gap > 1.2) fault(`${l.id} ends ${gap.toFixed(1)} m before the edge`);
+}
+
+// Ground of stone or rock is no board: wherever one can see its side, there is a wall from its lower edge down to the next ground.
+{
+  const HEAVY = ['stone', 'rock', 'steps', 'tiles', 'mud', 'earth'], DEEP = 14, eyes = [], took = new Set(), open = new Map();
+  for (const { i, j, y } of f.seen.values()) { const k = `${Math.round(i / 5)},${Math.round(j / 5)},${Math.round(y / 2)}`; if (!took.has(k)) { took.add(k); eyes.push({ x: i * G, y: y + 1.9, z: j * G }); } }
+  // SPOTS=file keeps the eyes for whoever wants to look through them.
+  if (process.env.SPOTS) writeFileSync(process.env.SPOTS, JSON.stringify(eyes));
+  for (const q of all('floors')) {
+    if (!HEAVY.includes(q.look) || q.bears !== undefined || q.door) continue;
+    const thick = q.thick ?? 0.4, mx = q.p.reduce((n, p) => n + p[0], 0) / q.p.length, mz = q.p.reduce((n, p) => n + p[1], 0) / q.p.length;
+    q.p.forEach(([ax, az, ay], e) => {
+      const [bx, bz, by] = q.p[(e + 1) % q.p.length], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.floor(l)); let nx = (bz - az) / l, nz = (ax - bx) / l; if (nx * (mx - ax) + nz * (mz - az) > 0) { nx = -nx; nz = -nz; }
+      for (let i = 0; i < n; i++) {
+        const u = (i + 0.5) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u, y = ay + (by - ay) * u, more = y - Math.min(ay, by), g = land.floorAt(x + nx * 0.7, z + nz * 0.7, y + 0.1);
+        if (g !== null && g > y - thick - 0.3) continue;
+        for (let h = y - thick - 0.3; h > (g ?? y - DEEP) + 0.3; h -= 1) {
+          if (wallAt(x, z, h, 2.2, more)) continue;
+          const spot = { x: x + nx * 0.25, y: h, z: z + nz * 0.25 };
+          const from = eyes.find((o) => Math.hypot(o.x - x, o.z - z) < 60 && (1 - land.ray(o, spot)) * Math.hypot(o.x - x, o.y - h, o.z - z) < 0.1); if (!from) continue;
+          const k = `${q.look} ${q.p[0].join('/')} side ${ax},${az} > ${bx},${bz} (y ${ay} > ${by})`, o = open.get(k) ?? [Infinity, -Infinity, 0]; open.set(k, [Math.min(o[0], h), Math.max(o[1], h), o[2] + 1, from]); break;
+        }
+      }
+    });
+  }
+  for (const [k, [lo, hi, n, e]] of open) fault(`hollow under ${k}: seen from ${lo.toFixed(1)} to ${hi.toFixed(1)}, ${n} m of it, by an eye at ${e.x} ${e.y.toFixed(1)} ${e.z}`);
+}
+
 // Slopes: nothing steeper than 40 degrees, every corner in one plane.
 for (const q of all('floors')) {
   const [p0, p1, p2] = q.p, ux = p1[0] - p0[0], uz = p1[1] - p0[1], uy = p1[2] - p0[2], vx = p2[0] - p0[0], vz = p2[1] - p0[1], vy = p2[2] - p0[2];
