@@ -68,6 +68,11 @@ export class Slip {
   number(x: number, t: number, n: number, size: number, right = false): Bit[] {
     const c = String(n), d = size * 0.56, x0 = right ? x - d * c.length : x; return [...c].map((q, i) => this.pic('n' + q, x0 + i * d - (size * 0.7 - d) / 2, t, size * 0.7, size * 1.4));
   }
+  /** The slip that says what a press does now: on every sheet it lies in the lower right corner, `r` and `b` from the upper left one. */
+  deed(r: number, b: number, text: string, dead: boolean, fn: () => void): void {
+    const s = this.s, touch = s.touch, w = touch ? 150 : 128, h = touch ? 74 : 56, l = r - w, t = b - h; this.pic(dead ? 'tab-dim' : 'tab', l, t, w, h, dead ? 0.7 : 1);
+    this.mid(l + 8, t, w - 16, h - 6, touch ? text : `${s.key('use')}　${text}`, touch ? 29 : 20, dead ? '#7d766b' : INK); this.zone(l - 6, t - 8, w + 12, h + 16, fn);
+  }
   /** A place to press. It is seen by nobody. */
   zone(l: number, t: number, w: number, h: number, fn: () => void): Bit {
     const a = this.s.ctx.world.spawn({ x: 0, y: 0, hit: { kind: 'rect', width: w, height: h }, layer: this.layer + 3 }); a.onTap(() => { if (this.alive && this.seen) fn(); }); return this.put(a, l + w / 2, t + h / 2, w, h, 0, 1);
@@ -139,6 +144,8 @@ export class Leaf implements Lying {
   loosen(): void { this.places = this.places.filter((p) => !p.loose); }
   mark(i: number, quiet = false): void { this.places[this.at]?.on?.(false); this.at = Math.max(0, Math.min(this.places.length - 1, i)); this.places[this.at]?.on?.(true); if (!quiet) this.s.hear('ui-move', 0.7); }
   press(): void { this.places[this.at]?.press(); }
+  /** The same for every sheet: at the upper right corner of its paper. */
+  wayOf(p: Slip): void { this.way(p.x + p.w / 2 + 45, p.y + p.h / 2 - 60); }
   /** The slip that leads back, at the upper right of a paper. */
   way(x: number, y: number, back = this.back): void {
     if (!back) return; const t = this.s.touch, w = t ? 118 : 104, h = t ? 62 : 44, p = this.slip(x, y, w, h, 1.2, [24, 0, 2]); p.pic('tab', 0, 0, w, h); p.mid(6, 0, w - 12, h - 4, t ? this.s.say('back') : `${this.s.ctx.input.device === 'pad' ? 'B' : 'Esc'}  ${this.s.say('back')}`, t ? 26 : 17); p.zone(-8, -12, w + 16, h + 24, () => { if (this.shown) back(); });

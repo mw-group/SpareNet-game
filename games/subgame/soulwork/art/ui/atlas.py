@@ -9,6 +9,7 @@ import random
 import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from kinds import kinds
 
 CUT, OUT, TABLE = sys.argv[1:4]
 WIDE, HIGH = 1024, 1536
@@ -112,6 +113,9 @@ for c in '0123456789+':
 things = sorted(f[2:-4] for f in os.listdir(CUT) if f.startswith('t-') and f.endswith('.png'))
 for n in ('flask', 'crumb', 'pillow'):
     P['h-' + n] = fit(cut('t-' + n), 92, 92)
+
+P.update(kinds())
+
 
 def lay(order):
     """Where each piece goes when they are laid down in this order, or None."""
