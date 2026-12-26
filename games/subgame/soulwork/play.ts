@@ -11,7 +11,7 @@ import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
 import { due, ending } from './ending';
 import { flatGround, needs, Scene } from './scene';
-import { asOf, differs, nowOf, type Now } from './borders';
+import { asOf, differs, nowOf, renew, type Now } from './borders';
 import { ALWAYS, LATER } from './models';
 import { held as offered, pay, sill, Voices } from './street';
 import { first } from './near';
@@ -254,6 +254,7 @@ export class Play {
   /** What has to look otherwise since he last rested goes, and its names come back. */
   private shifts(slow: boolean): string[] {
     const was = this.now, now = this.now = nowOf(this.world.deeds); this.scene.turn(now.step, slow);
+    for (const a of this.world.areas) { const f = this.raw.get(a.id); if (f) renew(a, f, now); }
     return this.world.areas.map((a) => a.id).filter((id) => { const a = this.raw.get(id); return !!a && differs(a, was, now); });
   }
   /** He sits down, and the world stands still: in the dark the areas are built as they are from now on. */

@@ -17,14 +17,18 @@ type Timed = { when?: When };
 const LISTS = ['floors', 'walls', 'rests', 'foes', 'items', 'people', 'doors', 'links', 'signs', 'falls', 'airs', 'props', 'lamps', 'seams', 'joins', 'shops', 'windows'] as const;
 /** One of the steps, if any are named, and every mark, or with a `!` before it none. */
 const there = (n: Now) => (q: Timed): boolean => { if (!q.when) return true; const steps = q.when.filter((w) => typeof w === 'number'); return (!steps.length || steps.includes(n.step)) && q.when.every((w) => typeof w === 'number' || (w[0] === '!' ? !n.done.includes(w.slice(1)) : n.done.includes(w))); };
-/** The area as it is now. The same object if everything in it is there. */
+/** The area as it is now, always an object of its own, so that `renew` never touches what was fetched. */
 export function asOf(a: Area, n: Now): Area {
   const now: Record<string, unknown> = {};
   for (const k of LISTS) { const all = a[k] as Timed[] | undefined; if (all?.some((q) => !there(n)(q))) now[k] = all.filter(there(n)); }
-  return Object.keys(now).length ? { ...a, ...now } : a;
+  return { ...a, ...now };
 }
+/** What is not seen, so that nothing has to be built anew for it. */
+const QUIET = ['joins', 'shops', 'windows'] as const;
+/** Brings that part of an area that is in the world up to now. */
+export function renew(there: Area, fetched: Area, n: Now): void { const as = asOf(fetched, n); for (const k of QUIET) if (fetched[k]) Object.assign(there, { [k]: as[k] }); }
 /** Whether it has to be built anew: another porch behind the same door is nothing one sees. */
-export const differs = (a: Area, one: Now, two: Now): boolean => LISTS.some((k) => k !== 'joins' && k !== 'shops' && k !== 'windows' && (a[k] as Timed[] | undefined)?.some((q) => there(one)(q) !== there(two)(q)));
+export const differs = (a: Area, one: Now, two: Now): boolean => LISTS.some((k) => !(QUIET as readonly string[]).includes(k) && (a[k] as Timed[] | undefined)?.some((q) => there(one)(q) !== there(two)(q)));
 
 type Join = NonNullable<Area['joins']>[number];
 type Spot = { x: number; y: number; z: number };
