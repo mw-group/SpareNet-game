@@ -1,0 +1,53 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 120 metres away over an open pale plain. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels; ink strokes are broad (at least 3 cm).",
+ "what": "Simple FAR forms for things of the DROPFIELDS, an open pale plain in a dark, melancholy action adventure seen from behind the hero. The near forms exist and are accepted (refs/*.glb); at 45 metres the game changes to the far form, and up to 120 metres away it stays.\nTHE LOOK IS CHOSEN: refs/field.jpg is the picture of the place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper.\nWHY: from far the wall of heaped furniture reads as a STONE WALL, because the many small pieces of the near painting shrink to pebbles. From far it must be FEWER and LARGER things that anybody recognises at once as furniture: one whole wardrobe front, one bed head, one door, one chest of drawers, each 1.4 to 2.6 metres large, at clearly different slants (10 to 35 degrees), black between them. Also the place has reached its limit of triangles, so every triangle counts.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/drop.jpg (for sw-wardrobe-shut-far refs/shutin.jpg). Paint nothing, make no new picture, use no image tool. Take the paintings of whole single pieces of furniture out of it, turned, mirrored, enlarged up to 3 times, never across the border of two paintings. Embed exactly the bytes of that one JPEG in each .glb and prove it with a checksum.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes. Do not make more proofs than asked for.",
+ "keep": "- Origin, directions and outer size of each part are exactly those of its near form in refs/ (Blender's axes: X to the right, Z up, front is -Y).\n- Average brightness as the near form, within 6 percent.\n- Every part closed all round, underside too; two faces never lie in one plane closer than 2 cm; nothing passes through anything else.\n- One material named 'set', every mesh named 'hard' (sw-wardrobe-shut-far: names of its near form). No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide in paper-coloured mist with a dark plain figure of a man 1.8 m high: a wall ten wide and two high of the far heaps, every fourth sw-heap-b-far, every second one mirrored, sw-heap-top-far on it, from 50 metres and from 90 metres; beside each the same wall of the near forms.",
+ "models": [
+  {
+   "name": "sw-heap-far",
+   "triangles": 14,
+   "what": "Far form of refs/sw-heap.glb, x -2..2, height 0..3. front relief may be flat; the borders left, right, top and bottom fit the same piece, the other one and the mirrored one without a gap. Two or three large pieces: a wardrobe front lying askew and a bed head."
+  },
+  {
+   "name": "sw-heap-b-far",
+   "triangles": 18,
+   "what": "Far form of refs/sw-heap-b.glb, same size. front relief may be flat; the borders left, right, top and bottom fit the same piece, the other one and the mirrored one without a gap. Two or three OTHER large pieces: a door upside down, a chest of drawers, a clock."
+  },
+  {
+   "name": "sw-heap-top-far",
+   "triangles": 16,
+   "what": "Far form of refs/sw-heap-top.glb. Its outline against the sky is one or two large slanting steps, not a straight line; the ends left and right stay at the height of the near form."
+  },
+  {
+   "name": "sw-gable-far",
+   "triangles": 44,
+   "what": "Far form of refs/sw-gable.glb, the torn off end wall of a house: outline, the opening of the window with daylight through it, and the painting stay."
+  },
+  {
+   "name": "sw-mirror-far",
+   "triangles": 34,
+   "what": "Far form of refs/sw-mirror.glb: an empty standing mirror frame, daylight through it, both feet."
+  },
+  {
+   "name": "sw-wardrobe-shut-far",
+   "triangles": 14,
+   "what": "Far form of refs/sw-wardrobe-shut.glb, on refs/shutin.jpg: the shut wardrobe as a box with its cornice."
+  }
+ ],
+ "refs": [
+  "soulwork/assets/sheets/drop.jpg",
+  "soulwork/assets/sheets/shutin.jpg",
+  "art-tool/build/x/refs3/drop-sheet.jpg",
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/build/x/refs5/sw-heap.glb",
+  "art-tool/build/x/refs5/sw-heap-b.glb",
+  "art-tool/build/x/refs5/sw-heap-top.glb",
+  "art-tool/build/x/refs5/sw-gable.glb",
+  "art-tool/build/x/refs5/sw-mirror.glb",
+  "art-tool/build/x/refs5/sw-wardrobe-shut.glb"
+ ]
+}
