@@ -250,7 +250,7 @@ const people: Record<string, Person> = {
       { id: 'scribe-neighbours', after: ['scribe-first'], holds: 'neighbours', teaches: ['weigher', 'underfloor', 'hungout'],
         lines: [
           ['"We are so glad for them." You mean, "When is it our turn?"', '「ほんとうに、おめでたい」。「うちの番は、いつ」、ですね。', '“真替他们高兴。”是想说，“什么时候轮到我家。”'],
-          ['The one who goes from door to door only says, "Heavier."', '戸ごとに回る者は、「昨日より、重い」。', '挨家称的那些说，“比昨天重。”'],
+          ['The one who goes from door to door only says, "Heavier than before."', '戸ごとに回る者は、「きのうより、重い」。', '挨家称的那些说，“比昨天重。”'],
           ['Under the floor it is, "It\'s mine." On the line, "Peg me tighter."', '床下では「わたしのだ」。綱の上では「きつく留めて」。', '地板下是，“是我的。”绳上是，“夹紧一点。”'],
         ] },
       { id: 'scribe-seventeen', after: ['scribe-first'], holds: 'seventeen', teaches: ['ladler', 'miscast', 'trimmer', 'striker'],
