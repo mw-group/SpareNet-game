@@ -351,7 +351,7 @@ const straightener: Sort = {
 const hammer = (id: string, hit: number, free: number, more: Partial<Move> = {}): Move =>
   move(id, hit, hit + 0.12, free, 2.3, 28, 24, { parry: true, wild: true, step: 0.8, from: hit - 0.26, to: hit, turn: 210, lock: hit - 0.24, soft: hit + 0.15, taken: 1.15, ...more });
 const striker: Sort = {
-  id: 'striker', hp: 100, radius: 0.45, poise: 65, tall: 1.8, firm: 1, mass: 0.6, taken: 0.6, weight: 5, sight: 11, view: 80, hears: 3.5, turn: 260, wary: true,
+  id: 'striker', hp: 100, radius: 0.45, poise: 65, tall: 1.8, firm: 2, mass: 0.6, taken: 0.6, weight: 5, sight: 11, view: 80, hears: 3.5, turn: 260, wary: true,
   pair: { first: 'first', second: 'second', ring: 'ring', amiss: 'amiss', alone: 'alone', keep: [1.1, 1.9], apart: 92 },
   // The two phases are the first and the second of them.
   phases: [phase(1, 2.3, [1.1, 1.9], [0.7, 1.4]), phase(-1, 2.3, [1.1, 1.9], [0.7, 1.4])],
@@ -389,7 +389,7 @@ const ladler: Sort = {
 /** 不成形的. Things that would not become square, crept together. Low it leaps, tall it falls on him, long it sweeps. Blows only shake it apart;
  *  what it is lies bright in the middle for two seconds. Then it is something else. Its answer: look what it is now. */
 const miscast: Sort = {
-  id: 'miscast', hp: 200, radius: 0.5, poise: 78, tall: 1.0, firm: 2, mass: 0.5, taken: 0.35, weight: 8, sight: 12, view: 90, hears: 3.5, turn: 220, wary: true, open: 2.3, shapes: true,
+  id: 'miscast', hp: 200, radius: 0.5, poise: 78, tall: 1.0, firm: 3, mass: 0.5, taken: 0.35, weight: 8, sight: 12, view: 90, hears: 3.5, turn: 220, wary: true, open: 2.3, shapes: true,
   phases: [
     phase(1, 2.9, [1.6, 3.4], [0.6, 1.3], { tall: 1.0, radius: 0.55 }),
     phase(-1, 1.5, [0.8, 2.0], [0.6, 1.3], { tall: 2.8, radius: 0.45 }),
@@ -558,10 +558,10 @@ const allbearer: Sort = {
   ],
   moves: table([
     // One shoulder goes down, and then all of him.
-    move('shoulder', 1.1, 1.42, 2.9, 1.25, 0, 62, { shape: 'burst', at: [0, 0.8], step: 6, from: 1.0, to: 1.45, turn: 110, lock: 0.9, shove: 1.6, soft: 1.52, taken: 1.1 }),
+    move('shoulder', 1.1, 1.42, 2.9, 1.25, 0, 62, { shape: 'burst', at: [0, 0.8], step: 6, from: 1.0, to: 1.45, turn: 110, lock: 0.9, shove: 1.6, soft: 1.52, taken: 1.3 }),
     move('stub', 0.1, 0.1, 2.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0.1, taken: 1.35 }),
     // He turns away, and what he has on his back comes round. Whoever stands at his legs is under it.
-    move('sway', 1.2, 1.45, 2.8, 4.4, 0, 62, { shape: 'sweep', path: [100, -100], inner: 2.1, turn: 80, lock: 0.8, shove: 1.8, soft: 1.5, taken: 1.15 }),
+    move('sway', 1.2, 1.45, 2.8, 4.4, 0, 62, { shape: 'sweep', path: [100, -100], inner: 2.1, turn: 80, lock: 0.8, shove: 1.8, soft: 1.5, taken: 1.35 }),
     move('shed', 0.7, 0.7, 1.7, 0, 0, 0, { turn: 60, lock: 0.7 }),
     move('knee', 1.3, 1.42, 3.9, 3.4, 180, 65, { shape: 'burst', turn: 0, lock: 0, shove: 1.8, soft: 1.45, taken: 1.35 }),
     move('press', 1.1, 1.22, 2.5, 1.3, 0, 64, { shape: 'burst', at: [0.2, 2.5], turn: 90, lock: 0.92, step: 0.5, from: 0.8, to: 1.1, soft: 1.25, taken: 1.1 }),
@@ -585,7 +585,7 @@ const allbearer: Sort = {
     { do: 'sway', gap: [0, 3.6], side: [0, 100], weight: 2.6, cool: 3, phase: 0 }, { do: 'sway', gap: [0, 4], side: [0, 100], weight: 2.4, cool: 3, phase: 1 },
     { do: 'press', gap: [0, 3], side: [0, 35], weight: 2.4, cool: 2 }, { do: 'sit', gap: [0, 1.8], side: [115, 180], weight: 5, cool: 3 },
     { do: 'knee', gap: [0, 1.6], side: [0, 180], weight: 2.2, cool: 5, phase: 0 }, { do: 'knee', gap: [0, 1.8], side: [0, 180], weight: 2.4, cool: 5, phase: 1 },
-    { do: 'shed', gap: [2.5, 12], side: [0, 180], weight: 1.6, cool: 7, phase: 0 }, { do: 'shed', gap: [1.5, 12], side: [0, 180], weight: 2, cool: 6, phase: 1 },
+    { do: 'shed', gap: [3.8, 12], side: [0, 180], weight: 1.6, cool: 7, phase: 0 }, { do: 'shed', gap: [3.4, 12], side: [0, 180], weight: 2, cool: 6, phase: 1 },
     { do: 'offer', gap: [0.2, 4], side: [0, 40], weight: 1.8, cool: 9 },
     { do: 'quake', gap: [0, 5], side: [0, 180], weight: 2.6, cool: 6, phase: 2 }, { do: 'crawl', gap: [1, 7], side: [0, 40], weight: 3, cool: 4, phase: 2, thirst: 2 },
   ],
