@@ -36,5 +36,11 @@ export const feel = (arm: string | undefined): Feel => FEELS[arm ?? ''] ?? sword
 export function drives(by: Body, who: Body, path?: readonly number[]): number {
   return Math.atan2(who.x - by.x, who.z - by.z) * DEG + (path ? Math.sign(path[1] - path[0]) * 50 : 0);
 }
-/** The large ones hardly give way. */
-export const gives = (b: Body): number => (b.r > 0.8 ? 0.35 : 1);
+/** The large ones hardly give way, the small light ones more than others. */
+export const gives = (b: Body): number => (b.r > 0.8 ? 0.35 : b.tall < 1.55 ? 1.4 : 1);
+/** Where the chips of a blow start and which way they fly. Out of one as broad as a house none would be seen: they spring back off its front. */
+export function chips(by: Body, who: Body, at: { x: number; y: number; z: number }, to: number): { at: { x: number; y: number; z: number }; to: number; fan: number } {
+  if (who.r < 1.8) return { at, to, fan: 1 };
+  const d = Math.max(0.01, Math.hypot(by.x - who.x, by.z - who.z)), k = (who.r + 0.12) / d;
+  return { at: { x: who.x + (by.x - who.x) * k, y: at.y, z: who.z + (by.z - who.z) * k }, to: to + 180, fan: 1.5 };
+}

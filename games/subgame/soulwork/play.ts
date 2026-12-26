@@ -12,7 +12,7 @@ import type { Cut } from './puppet';
 import { needs, Scene } from './scene';
 import { ALWAYS, LATER } from './models';
 import { Ear, VOICED } from './sound/ear';
-import { drives, feel, gives } from './fight/weight';
+import { chips, drives, feel, gives } from './fight/weight';
 import { hear } from './sounds';
 import { Folk, type People } from './talk';
 import { DEG, STEP, type Area, type Body, type Deeds, type News, type Spot, type Wish } from './types';
@@ -197,7 +197,7 @@ export class Play {
         s.flash(n.at, n.heavy ? 1.5 : 1);
         if (n.by === h) {
           const c = cutOf(h) as (Cut & { force?: number; path?: readonly number[]; shape?: string }) | null, more = (c?.force ?? 1) >= 2 && h.move !== 'light1' && h.move !== 'light2' ? 1.35 : 1, to = drives(h, n.who, c?.shape === 'sweep' ? c.path : undefined);
-          s.burst('chip', n.at, Math.min(12, Math.round(f.chips * more)), f.speed * more, f.long, f.size, to, f.fan); if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.5, 0.5);
+          const q = chips(h, n.who, n.at, to); s.burst('chip', q.at, Math.min(12, Math.round(f.chips * more)), f.speed * more, f.long, f.size, q.to, f.fan * q.fan); if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.5, 0.5);
           // Open or down it already moves with its whole body.
           if (!['open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, to, f.lean * more * gives(n.who), f.back);
           break;
@@ -214,7 +214,7 @@ export class Play {
       case 'carried-off': u.tell(say('carried-off'), 3); break;
       case 'set-down': s.burst('lead', chest(n.who), 7, 1.6, 0.6, 0.8); break;
       case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.4, 0.6, drives(h, n.by), 150); s.nudge(n.by, drives(h, n.by), f.turned * gives(n.by), 7); u.learned('try-guard'); break;
-      case 'riposte': case 'backstab': s.flash(n.at, 2); s.burst('chip', n.at, f.end.chips, f.speed, 0.6, f.size, drives(h, n.who), f.fan); if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.6, 0.6); if (n.who.stance !== 'dead') s.nudge(n.who, drives(h, n.who), f.end.lean * gives(n.who), f.back); break;
+      case 'riposte': case 'backstab': { const q = chips(h, n.who, n.at, drives(h, n.who)); s.flash(q.at, 2); s.burst('chip', q.at, f.end.chips, f.speed, 0.6, f.size, q.to, f.fan * q.fan); } if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.6, 0.6); if (n.who.stance !== 'dead') s.nudge(n.who, drives(h, n.who), f.end.lean * gives(n.who), f.back); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
       case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
