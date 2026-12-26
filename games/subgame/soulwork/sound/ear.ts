@@ -25,6 +25,12 @@ export const SAYS: Record<string, [name: string, before: number, volume?: number
   swoop: [['swoop-windup', 0.74], ['slap', 0.1, 1, 0.8]], drop: [['drop-windup', 1.39], ['gate-slam', 0.03, 0.9, 1.1]], billow: [['billow-windup', 0.79], ['slap', 0.1, 1, 0.75]],
   slap: [['slap-windup', 0.44], ['slap', 0.1]], slap2: [['slap-windup', 0.44], ['slap', 0.1]], slap3: [['slap-last', 0.79], ['slap', 0.1, 1, 0.9]],
 };
+/** How the hero's weapon is heard when it bites: a plain blow, a strong one, then the pitch of a turned blow and of the finishing thrust. */
+const BITES: Record<string, { plain: [name: string, volume: number, rate: number]; strong: [name: string, volume: number, rate: number]; ring: number; end: number }> = {
+  sword: { plain: ['hit', 1, 1], strong: ['hit-heavy', 0.9, 1.08], ring: 1, end: 1 },
+  maul: { plain: ['hit-heavy', 0.8, 0.95], strong: ['hit-heavy', 1, 0.86], ring: 0.92, end: 0.92 },
+  pole: { plain: ['hit', 0.85, 1.1], strong: ['hit', 1, 1.02], ring: 1.05, end: 1.05 },
+};
 /** Kills and finishing thrusts have a sound of their own. */
 const MUTE = new Set(['kill', 'backstab']);
 const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies' };
@@ -75,6 +81,7 @@ export class Ear {
   }
   private after(seconds: number, name: string, volume = 1): void { this.later.push({ in: seconds, name, volume }); }
   private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade }); }
+  private get bite(): (typeof BITES)[string] { return BITES[this.w.deeds.worn.right ?? ''] ?? BITES.sword; }
   private floor(b: Body): string { const u = this.w.ground.under?.(b.x, b.z, b.y + 0.1); return u ? UNDER[u.floor.look] ?? 'stone' : 'stone'; }
 
   tell(n: News): void {
@@ -88,11 +95,13 @@ export class Ear {
       case 'windup': this.begins(n.who, n.move); break;
       case 'hit':
         if (n.who === h) { this.play('hurt', null, n.heavy ? 1 : 0.85, n.heavy ? 0.92 : 1); break; }
-        this.play(n.heavy ? 'hit-heavy' : 'hit', n.at); break;
+        // What is thrown or falls has no weight of a weapon.
+        if (n.by !== h || h.stance !== 'act' || !mvOf(h)) { this.play(n.heavy ? 'hit-heavy' : 'hit', n.at); break; }
+        { const [name, volume, rate] = this.bite[n.heavy || h.move === 'heavy' ? 'strong' : 'plain']; this.play(name, n.at, volume, rate); } break;
       case 'guarded': this.play((mvOf(n.by)?.force ?? 1) >= 3 ? 'block-heavy' : 'block', n.at); break;
       case 'guard-broken': this.play('guard-break'); break;
-      case 'parried': this.play('parry', n.at); break;
-      case 'riposte': case 'backstab': this.play('riposte', n.at); break;
+      case 'parried': this.play('parry', n.at, 1, this.bite.ring); break;
+      case 'riposte': case 'backstab': this.play('riposte', n.at, 1, this.bite.end); break;
       case 'caught': if (n.by.sort === 'hookarm') this.play('hook-caught'); break;
       case 'clang': this.play('hit-stone', n.at ?? n.who); break;
       case 'bounced': this.play('hit-iron', n.at ?? n.who); break;
@@ -104,7 +113,7 @@ export class Ear {
       case 'notice': if (n.who.sort !== 'swallower') this.play('notice', n.who, 0.8, n.who.sort === 'tethered' ? 1.15 : n.who.sort === 'leadback' ? 0.8 : 1); break;
       case 'died':
         this.due = this.due.filter((d) => d.b !== n.who);
-        if (n.who === h) { this.due = []; this.play('death'); this.music('', 1.5); } else { const name = DIES[n.who.sort] ?? 'foe-down'; if (h.move === 'kill' || h.move === 'backstab') this.after(0.6, name, this.loud(n.who)); else this.play(name, n.who); }
+        if (n.who === h) { this.due = []; this.play('death'); this.music('', 1.5); } else { const name = DIES[n.who.sort] ?? 'foe-down'; if (h.move === 'kill' || h.move === 'backstab') this.after(0.6 / this.bite.end, name, this.loud(n.who)); else this.play(name, n.who); }
         break;
       case 'landed': if (n.deep < 30) this.play('land', n.who === h ? null : n.who, Math.min(1, 0.4 + n.deep * 0.12)); break;
       case 'weight': this.after(0.6, 'weight'); break;

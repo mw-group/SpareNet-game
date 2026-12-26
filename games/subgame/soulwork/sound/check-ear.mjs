@@ -43,7 +43,7 @@ function fight(name, kinds, who, seed, weapon, style) {
   console.log(`${name}: ${end.toFixed(0)} s, ${h.stance === 'dead' ? 'lost' : 'won'}, ${s.length} sounds (${(s.length / field.now).toFixed(1)} a second, at most ${most} in 0.25 s), music ${q.log.filter((l) => 'music' in l).map((l) => l.music ?? 'none').join(' ')}`);
   keep(name, q, field.now); return h.stance !== 'dead';
 }
-for (const [name, ...of] of [['one-tethered', ['tethered'], 'usual', 5, 'sword', 'roll'], ['leadback', ['leadback'], 'usual', 9, 'sword', 'guard'], ['hook-and-tethered', ['hookarm', 'tethered'], 'skilled', 4, 'sword', 'guard']]) fight(name, ...of);
+for (const [name, ...of] of [['one-tethered', ['tethered'], 'usual', 5, 'sword', 'roll'], ['leadback', ['leadback'], 'usual', 9, 'sword', 'guard'], ['maul-tethered', ['tethered'], 'usual', 5, 'maul', 'roll'], ['pole-tethered', ['tethered'], 'usual', 5, 'pole', 'guard'], ['hook-and-tethered', ['hookarm', 'tethered'], 'skilled', 4, 'sword', 'guard']]) fight(name, ...of);
 for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s * 31, 'sword', 'roll')) break;
 
 { // The land: which air is where, and a walk with steps, doors, a lamp, a lift
