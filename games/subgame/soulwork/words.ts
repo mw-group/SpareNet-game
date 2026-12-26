@@ -15,6 +15,9 @@ export const WORDS: Record<string, Line> = {
   loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], cries: ['Words of the foes', '敵のことば', '怪物的话'], shown: ['Shown', '表示', '显示'], hidden: ['Hidden', '非表示', '不显示'], saved: ['The journey is kept.', '旅は記録されています。', '进度已经保存。'],
   // At the lamp
   lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce arms', '武器を鍛える', '强化武器'], undo: ['Take apart (5)', 'ばらす（5）', '拆开（5）'],
+  cutLead: ['+#, filled with lead', '+#　鉛を詰める', '+#，灌铅'], cutLeadT: ['Half as heavy again and a little slower. It shakes them far more.', '重さは一倍半、少し遅い。相手をずっと崩しやすくなる。', '重一半，慢一点，更容易打破对方的架势。'],
+  cutHollow: ['+#, hollowed out', '+#　肉を抜く', '+#，镂空'], cutHollowT: ['Half the weight and a little quicker. It shakes them less.', '重さは半分、少し速い。相手は崩しにくくなる。', '轻一半，快一点，不容易打破对方的架势。'],
+  cutUndo: ['One or the other, not both. Taking it apart gives it back.', '選べるのは、どちらか一つ。ばらせば、もとに戻る。', '两样只能选一样。拆掉就还原。'], isLead: ['leaded', '鉛入り', '灌铅'], isHollow: ['hollow', '肉抜き', '镂空'],
   rivets: ['# rivets and @ weight', '鋲 #　重み @', '铆钉 # 个，重量 @'], full: ['As good as it gets.', 'これ以上は鍛えられない。', '已经不能再强化了。'],
   bone: ['Bone', '骨', '骨'], breath: ['Breath', '息', '息'], shoulder: ['Shoulder', '肩', '肩'], arm: ['Arm', '腕', '臂'], hand: ['Hand', '手', '手'],
   boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy arms hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light arms, openings and backs', '軽い武器、隙と背後への一撃', '轻武器，以及背后和破绽上的一击'],

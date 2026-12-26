@@ -82,7 +82,7 @@ function choose(s: Screen, w: World, t: Texts, slot: gear.Slot, done: () => void
   const fits = (id: string): boolean => { const q = gear.slotOf(id); return q === slot || (q === 'ring1' && slot === 'ring2'); };
   const ids = ['', ...held(w.deeds).filter(fits)];
   const rows = ids.map((id): Row => ({
-    label: id ? named(s, t, id) + (w.deeds.up[id] ? ` +${w.deeds.up[id]}` : '') : s.say('none'), note: id && w.deeds.worn[slot] === id ? '•' : id ? String(gear.weightOf(id)) : '',
+    label: id ? named(s, t, id) + (w.deeds.up[id] ? ` +${w.deeds.up[id]}` : '') : s.say('none'), note: id && w.deeds.worn[slot] === id ? '•' : id ? String(gear.weightOf(id, w.deeds)) : '',
     fn: () => { w.deeds = gear.wear(w.deeds, slot, id); w.changed(); sheet.close(); done(); },
   }));
   const sheet: Sheet = pair(s, s.say(slot), rows, (side, i) => { const id = ids[i], foot = `→  ${loadLine(s, gear.wear(w.deeds, slot, id))}`; if (id) side.item(t, id, foot); else side.show(s.say('none'), '', '', foot); });
@@ -106,13 +106,17 @@ function levels(s: Screen, w: World, on: Pick<Doings, 'changed'>): void {
 }
 function smith(s: Screen, w: World, t: Texts, on: Pick<Doings, 'changed'>): void {
   const all = gear.tables().weapons, ids = held(w.deeds).filter((id) => all[id]), stuff = gear.tables().improve.item;
-  const rows = (): Row[] => ids.map((id) => ({ label: named(s, t, id), note: `+${w.deeds.up[id] ?? 0}`, fn: () => one(id) }));
+  const rows = (): Row[] => ids.map((id) => ({ label: named(s, t, id), note: `${w.deeds.cuts?.[id] ? s.say(w.deeds.cuts[id] === 'lead' ? 'isLead' : 'isHollow') + '  ' : ''}+${w.deeds.up[id] ?? 0}`, fn: () => one(id) }));
   const one = (id: string): void => {
     const back = (): void => { q.close(); sheet.fill(rows()); }, take = (d: Deeds | null): void => { if (d) { w.deeds = d; w.changed(); on.changed(); q.fill(act()); } };
+    // What the marked line does, below the lines.
+    const tells = (i: number): string => { const cut = gear.mayCut(w.deeds, id); return cut && i === 1 ? s.say('cutLeadT') : cut && i === 2 ? s.say('cutHollowT') : cut || w.deeds.cuts?.[id] ? s.say('cutUndo') : ''; };
     const act = (): Row[] => { const p = gear.improvePrice(w.deeds, id); return [
       { label: p ? `+${(w.deeds.up[id] ?? 0) + 1}` : s.say('full'), note: p ? s.say('rivets', p.stuff, p.weight) : '', dead: !gear.improve(w.deeds, id), fn: () => take(gear.improve(w.deeds, id)) },
+      // Once, from the third step on: filled with lead or hollowed out, for the same price as the plain step.
+      ...(p && gear.mayCut(w.deeds, id) ? (['lead', 'hollow'] as const).map((c): Row => ({ label: s.say(c === 'lead' ? 'cutLead' : 'cutHollow', (w.deeds.up[id] ?? 0) + 1), note: s.say('rivets', p.stuff, p.weight), dead: !gear.improve(w.deeds, id, c), fn: () => take(gear.improve(w.deeds, id, c)) })) : []),
       { label: s.say('undo'), dead: !gear.undo(w.deeds, id), fn: () => take(gear.undo(w.deeds, id)) }, { label: s.say('back'), fn: back }]; };
-    const q: Sheet = new Sheet(s, named(s, t, id), act(), back, { w: 700, shade: 0.9 });
+    const q: Sheet = new Sheet(s, named(s, t, id), act(), back, { w: 700, shade: 0.9, on: (i) => { if (note) s.set(note, tells(i)); } }), note = s.text(0, -230, tells(0), 22, INK, L.sheet, { width: 760 }); q.add(note);
   };
   const sheet: Sheet = pair(s, s.say('mend'), rows(), (side, i) => { if (ids[i]) side.item(t, ids[i], `${named(s, t, stuff)}  × ${w.deeds.bag[stuff] ?? 0}`); });
 }
