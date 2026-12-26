@@ -6,7 +6,7 @@ import type { Stage3D } from '../../../engine/api/stage3d';
 import { ALWAYS, FIGURES, MODELS, PEOPLE } from './models';
 import { FAMILY } from './family';
 import { AWAKE, STOREY } from './world';
-import type { Area, Spot } from './types';
+import type { Area, Ground, Spot } from './types';
 
 /** Foes move and are drawn within AWAKE metres and a STOREY (world.ts), those of an area of which one sees only the rock within 26 and more as soon as its way in is near, people within 60. A run of two seconds before that their files are sent for. */
 const AHEAD = 13, AWAY = 34, FOLK = 60;
@@ -20,6 +20,14 @@ export const heldOf = (names: (string | undefined)[]): string[] => names.map((n)
 /** Somebody who may be needed: `far` for a foe of whose area one sees only the rock, `folk` for people, who are seen from any height. */
 export interface Who { files: string[]; at: Spot; far?: boolean; folk?: boolean }
 export const wanted = (q: Who, h: Spot): boolean => Math.hypot(q.at.x - h.x, q.at.z - h.z) < (q.folk ? FOLK : q.far ? AWAY : AWAKE) + AHEAD && (!!q.folk || Math.abs(q.at.y - h.y) < STOREY + 3);
+/** People stay where they are: beyond BESIDE metres only those are sent for who could be seen from where he is or from RIM metres round him, that is about a second before they come into view. */
+const BESIDE = 25, RIM = 7;
+export function seen(q: Who, h: Spot, ground: Ground): boolean {
+  const dx = q.at.x - h.x, dz = q.at.z - h.z, d = Math.hypot(dx, dz) || 1; if (!q.folk || (d < BESIDE && Math.abs(q.at.y - h.y) < 8)) return true;
+  const at = (x: number, y: number, z: number): Spot => ({ x, y, z }), free = (a: Spot, b: Spot): boolean => ground.ray(a, b) >= 1;
+  return [[0, 0], [RIM, 0], [-RIM, 0], [0, RIM], [0, -RIM]].some(([x, z]) => ((!x && !z) || free(at(h.x, h.y + 1.2, h.z), at(h.x + x, h.y + 1.2, h.z + z)))
+    && [0, -2.5, 2.5].some((k) => [0.4, 2.4].some((y) => free(at(h.x + x, h.y + 2.2, h.z + z), at(q.at.x + dz / d * k, q.at.y + y, q.at.z - dx / d * k)))));
+}
 /** What has to be there before the first picture of a play at this place. */
 export function first(areas: Area[], hero: Spot, worn: Record<string, string | null | undefined>): string[] {
   const at = (a: readonly number[]): Spot => ({ x: a[0], y: a[1], z: a[2] });
@@ -42,9 +50,9 @@ export class Near {
 
   /** The play is left: nothing more is asked for. */
   stop(): void { this.over = true; }
-  update(dt: number, all: () => Who[], hero: Spot, held: string[]): void {
+  update(dt: number, all: () => Who[], hero: Spot, held: string[], ground?: Ground): void {
     this.time += dt; if ((this.wait -= dt) > 0) return; this.wait = EVERY;
-    const want = new Set([...held, ...all().filter((q) => wanted(q, hero)).flatMap((q) => q.files)]); for (const n of want) this.last.set(n, this.time);
+    const want = new Set([...held, ...all().filter((q) => wanted(q, hero) && (!ground || seen(q, hero, ground))).flatMap((q) => q.files)]); for (const n of want) this.last.set(n, this.time);
     const next = [...want].find((n) => !ALWAYS.includes(n) && !this.have.has(n) && (this.again.get(n) ?? 0) <= this.time); this.calm = !next && !this.busy; if (this.busy) return;
     const old = [...this.have].find((n) => this.time - this.last.get(n)! > STAYS); if (old) void this.leave(old); else if (next) void this.fetch(next);
   }
