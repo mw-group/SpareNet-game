@@ -4,7 +4,7 @@ import type { Body, Cord, Dust, Field, Ground, HeroBody, News, Order, Spot, Wish
 import { STEP } from '../types';
 import { dusty } from '../iron';
 import { Walk } from '../walk';
-import { fallen, foeBody, foeStep, heroBody, heroFalls, heroStep, isHero, land, lumps, pools, post, rope } from './index';
+import { blowsOf, fallen, foeBody, foeStep, heroBody, heroFalls, heroStep, isHero, land, lumps, pools, post, rope } from './index';
 import type { Build, Sort } from './types';
 
 export interface Box { x: number; z: number; w: number; d: number }
@@ -35,6 +35,7 @@ export class Yard implements Field {
   /** Which sheet of iron is where; without it there is none. */
   sheet: ((x: number, z: number) => number | null) | null = null;
   plate(at: Spot): number | null { return this.sheet?.(at.x, at.z) ?? null; }
+  get blows(): ReturnType<typeof blowsOf> { return blowsOf(this.hero); }
   get post(): ReturnType<typeof post> { return post(this.hero); }
   place(): null { return null; }
 

@@ -4,7 +4,7 @@
 // Metres, seconds, degrees. x east, y up, z north; 0 looks north (+z), 90 looks east (+x). One set of coordinates for the whole world.
 // The rules run in fixed steps of STEP seconds and know nothing of pictures, so every check can play them alone.
 
-import type { Lump, Pool } from './fight/types';
+import type { Lump, Move, Pool } from './fight/types';
 
 export interface Spot { x: number; y: number; z: number }
 
@@ -86,6 +86,8 @@ export interface Area {
   floors: Floor[]; walls: Wall[];
   rests: Rest[]; foes: FoePlace[]; items: ItemPlace[]; people: PersonPlace[];
   doors: Door[]; links: Link[]; rooms: Room[];
+  /** Where a way leads into a neighbour that only the neighbour writes down: the lower end of its lift, say. */
+  ways?: ({ to: string; at: [number, number, number] } & Timed)[];
   /** Boards and things that say something when looked at: the id is the one in content/places.ts. */
   signs?: Placed[];
   /** Sills a hand sells over, at the height of the hand (street.ts), and lit windows people are heard behind, by the name of what they say. */
@@ -230,6 +232,12 @@ export interface Order {
   sweeps?: { x: number; z: number };
   /** A cloud of rust hangs there from now on: it hurts nobody, but nobody sees through it. */
   dust?: { x: number; z: number; r: number; secs: number };
+  /** It takes the hero's heap before it into its arms: that weight is gone, and it never comes back after the next rest. */
+  settles?: true;
+  /** The ink it has poured out is dry. */
+  dries?: true;
+  /** Struck down it stands up once more, whole. It leaves its weight only the first time. */
+  again?: true;
   /** It has come to an end by itself, as if struck down. */
   ends?: true;
   /** In this step it breaks through the floors of its room that are marked so; everybody comes down one storey, and nobody is hurt by it. */
@@ -290,6 +298,12 @@ export type News =
   | { t: 'planted' | 'post-hit' | 'toppled' | 'pulled'; at: Spot }
   /** A rope is round him; it is drawn tight; a blow slid off it; it is cut; it came loose by itself. `at`: where on it. */
   | { t: 'roped' | 'taut' | 'rope-slid' | 'rope-cut' | 'rope-loose'; who: Body; at: Spot }
+  /** It has the heap he left in its arms and lies down with it for good. */
+  | { t: 'settled'; who: Body }
+  /** He slides on wet ink. */
+  | { t: 'slid'; who: Body }
+  /** He bends down to the last one and lifts it up. */
+  | { t: 'lifted'; who: Body }
   /** He has tied it with a rope of his own; that has come off. */
   | { t: 'bound' | 'unbound'; who: Body; at: Spot }
   /** Standing still he has heard something through a wall, so many metres off. */
@@ -351,6 +365,8 @@ export interface Field {
   rings?: readonly Spot[];
   /** Ropes of others that go up from the ground: while a room is shut only those in it. */
   cords?: readonly Cord[];
+  /** The blows of the weapon in his hand. */
+  blows?: Readonly<Record<string, Move>>;
   /** Clouds of rust: `left` seconds of `secs` are still to come. */
   dusts?: readonly Dust[];
   /** Where he was last loud on iron, on which sheet, and at what `now`. Whoever listens there hears it. */

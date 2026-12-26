@@ -31,6 +31,7 @@ export const WORDS: Record<string, Line> = {
   right: ['Right hand', '右手', '右手'], left: ['Left hand', '左手', '左手'], head: ['Head', '頭', '头'], body: ['Body', '胴', '身'], arms: ['Arms', '腕', '手臂'], legs: ['Legs', '脚', '腿'], ring1: ['Charm', '下げ物', '挂件'], ring2: ['Charm', '下げ物', '挂件'], none: ['Nothing', 'なし', '空着'],
   burden: ['Burden', '重さ', '负担'], b0: ['Light', '軽い', '轻'], b1: ['Steady', '安定', '稳'], b2: ['Heavy', '重い', '沉'], b3: ['Pressed down', '潰れそう', '压住了'],
   // What the hand can do
+  'do-raise': ['Lift it down', '抱き下ろす', '抱下来'],
   'do-rest': ['Rest', '休む', '休息'], 'do-light': ['Light the lamp', '灯をともす', '点亮秤灯'], 'do-door': ['Open', '開ける', '打开'], 'do-ladder': ['Climb', 'はしご', '爬梯子'], 'do-lift': ['Step on', '乗る', '站上去'], 'do-item': ['Take', '拾う', '拾取'], 'do-chest': ['Open', '開ける', '打开'], 'do-talk': ['Speak', '話す', '交谈'], 'do-read': ['Look closer', 'よく見る', '细看'], 'do-weight': ['Take up your weight', '重みを拾う', '捡回重量'],
   // What is told
   lit: ['The lamp burns', '灯がともった', '秤灯亮了'], locked: ['Locked.', '鍵がかかっている。', '锁着。'], 'other-side': ['It does not open from this side.', 'こちら側からは開かない。', '从这一边打不开。'], 'too-light': ['Nothing moves. You are too light.', '動かない。軽すぎるようだ。', '没有动静。你太轻了。'], 'too-heavy': ['Nothing moves. You are too heavy.', '動かない。重すぎるようだ。', '没有动静。你太重了。'],

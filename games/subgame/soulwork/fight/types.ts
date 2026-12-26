@@ -78,6 +78,8 @@ export interface Move extends Edge {
   carry?: boolean;
   /** It stays where it is and lifts him straight up and over to that place, unhurt; he stands there afterwards. Whoever carries more than the second grade is only held. */
   hoists?: boolean;
+  /** While it holds him: so much breath a second. */
+  drains?: number;
   /** Between these moments its plate does not count: it has to open up to strike. */
   bare?: readonly [from: number, to: number];
   /** It strikes whoever is in the way, its own kind as well. Taking hold of one of those only hurts and throws it down. */
@@ -99,7 +101,7 @@ export interface Move extends Edge {
   /** Lets something fly at `hit` instead of touching by itself: at the chest of whom it is meant for. `speed` in metres a second, `r` half its width. */
   lob?: { what: string; speed: number; r: number };
   /** At `hit` a strip of cold lead stays before whoever strikes: metres, and seconds until it is gone. */
-  pours?: { long: number; wide: number; secs: number };
+  pours?: { long: number; wide: number; secs: number; /** Wet ink: it does not cling, but whoever runs or rolls onto it slides on the way he was going. */ what?: 'ink' };
   /** The weapon itself leaves the hand at `hit`: so many metres a second, so far without an aim. What it costs and does stands in Build.thrown. */
   throws?: { speed: number; far: number };
   /** Whom it strikes past his guard loses so much of the weight he carries, all of it with 99999 (content cannot hold Infinity): at every so-many-th blow that lands, at most so many times. It is his again once the other one is dead, has forgotten him, or he rests. */
@@ -114,7 +116,7 @@ export interface Move extends Edge {
   cuts?: boolean;
 }
 /** Cold lead on the ground: a strip that begins at x, z and runs `long` metres towards `face`. `own`: he poured it himself. `left` of `secs` until it is gone. */
-export interface Pool { id: number; x: number; y: number; z: number; face: number; long: number; wide: number; secs: number; left: number; own: boolean }
+export interface Pool { id: number; x: number; y: number; z: number; face: number; long: number; wide: number; secs: number; left: number; own: boolean; what?: 'ink'; /** The id of whoever poured it. */ by: number }
 
 /** A block of lead that comes down and stays. `left` of `secs` until it is there; `down`: it lies there and is in the way. `by`: whose it is. */
 export interface Lump { id: number; x: number; y: number; z: number; r: number; secs: number; left: number; down: boolean; damage: number; push: number; by: Body }
@@ -229,6 +231,8 @@ export interface Sort {
   wary?: boolean;
   /** Too large to be thrown down or moved about by an execution. */
   big?: boolean;
+  /** Nothing strikes it down: one point of life always stays. */
+  last?: boolean;
   /** Seconds it stays open. */
   open?: number;
   /** Seconds without a blow until its balance comes back; without it `calm` of everybody. */
@@ -319,6 +323,8 @@ export interface Mind {
   out: number; nails: { x: number; y: number; z: number; count: number }[]; stuck: number;
   /** Tied: to where, how far it gets, for how long, and what share of its pace that takes. A push that something stopped leaves it dazed for so long. */
   tied: { x: number; y: number; z: number; long: number; left: number; slow: number } | null; daze: number; wall: number;
+  /** The hero: breath a second that goes while he is held; which way he slides on wet ink and for how long still, and whether he has already slid on this piece. */
+  drain: number; slip: { x: number; z: number; left: number } | null; slid: boolean;
   /** The hero: into whom he has struck last, how often in a row, how long ago. */
   into: Body | null; deep: number; since: number;
   /** How often it was interrupted in a row. */
