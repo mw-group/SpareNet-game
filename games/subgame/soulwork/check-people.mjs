@@ -4,6 +4,7 @@ import all from './content/people.ts';
 import areas from './content/areas.ts';
 import items from './content/items.ts';
 import foes from './content/foes.ts';
+import { Folk } from './talk.ts';
 
 const MOST = [80, 38, 24], CRY = [20, 10, 7], PRESSES = 4;
 const TOO_MUCH = [/legend|it is said|\btare\b|swaddl|orphan|foundling|\bchild|knows you|remember|protect|quest|you must|—|…/i, /伝説|言い伝え|孤児|赤子|子ども|子供|守って|—|…/, /传说|据说|相传|孤儿|婴儿|孩子|皮重|认识你|认得你|护着|任务|—|…/];
@@ -26,6 +27,7 @@ if (new Set(talks).size !== talks.length) fault('talks', 'an id twice');
 for (const p of stand) if (!all.people[p.who]) fault(p.id, 'stands there with nothing to say');
 for (const [who, p] of Object.entries(all.people)) {
   if (!stand.some((q) => q.who === who)) later(!made.has('field') || !made.has('pillar'), who, 'stands nowhere');
+  for (const m of p.away ?? []) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
   if (p.until && !marks.has(p.until)) later(LATER.test(p.until), who, `no such mark: ${p.until}`);
   for (const t of p.talks) {
     if (t.lines.length > PRESSES) fault(t.id, `${t.lines.length} lines, at most ${PRESSES}`);
@@ -41,5 +43,32 @@ for (const [f, c] of Object.entries(all.cries)) {
   words(`cry ${f}`, c.text, CRY);
   if (!foes[f] || !c.before) later(!c.before, f, foes[f] ? 'which blow?' : 'no such foe'); else if (!JSON.stringify(foes[f]).includes(`"${c.before}"`)) fault(f, `no such blow: ${c.before}`);
 }
+
+// ───── Walks through the three areas in every order, by the rules of talk.ts: every line must be heard in some walk, and nobody may be in two areas one can walk between.
+const WAYS = [['gate', 'pillar', 'gate-swallower'], ['pillar', 'field', 'pillar-westgate'], ['field', 'gate', 'gate-pitdoor']];
+/** What must be had first. Everything else in an area can be done as soon as one is there. */
+const FIRST = { 'pillar-plumb': 'pillar-straightener' };
+const AREAS = ['gate', 'pillar', 'field'], home = (who) => stand.find((p) => p.who === who)?.id.split('-')[0] ?? (who.endsWith('-field') ? 'field' : 'pillar');
+const DEEDS = { gate: ['gate-swallower'], pillar: ['pillar-westgate', 'pillar-straightener', 'pillar-plumb'], field: ['gate-pitdoor', 'field-gable', 'field-household'] };
+const things = areas.flatMap((a) => a.items.map((i) => [a.id, i.id, i.item])), wanted = new Set(Object.values(all.people).flatMap((p) => p.talks.map((t) => t.holds)).filter(Boolean));
+for (const w of wanted) if (!lie.has(w)) things.push(['pillar', `later-${w}`, w]);
+const heard = new Set(), twice = new Set(); let seed = 1; const rnd = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+for (let walk = 0; walk < 3000; walk++) {
+  const folk = new Folk(all), d = { done: [], bag: {} }, been = new Set(['gate']); let at = 'gate';
+  for (let step = 0; step < 220; step++) {
+    const open = WAYS.filter(([, , m]) => d.done.includes(m)), next = open.flatMap(([a, b]) => (a === at ? [b] : b === at ? [a] : []));
+    const here = new Set([at]); for (let k = 0; k < 3; k++) for (const [a, b] of open) { if (here.has(a)) here.add(b); if (here.has(b)) here.add(a); }
+    const seen = new Map(); for (const who of Object.keys(all.people)) if (here.has(home(who)) && !folk.gone(who, d)) { const one = who.replace(/-field$/, ''); if (seen.has(one)) twice.add(`${one}: ${seen.get(one)} and ${home(who)}, after ${d.done.filter((m) => !talks.includes(m)).join(' ')}`); seen.set(one, home(who)); }
+    const acts = [
+      ...next.map((a) => () => { at = a; been.add(a); }), () => folk.rested(),
+      ...DEEDS[at].filter((m) => !d.done.includes(m) && (!FIRST[m] || d.done.includes(FIRST[m]))).map((m) => () => d.done.push(m)),
+      ...things.filter(([a, id, item]) => a === at && wanted.has(item) && !d.done.includes(id)).map(([, id, item]) => () => { d.done.push(id); d.bag[item] = (d.bag[item] ?? 0) + 1; }),
+      ...Object.keys(all.people).filter((who) => home(who) === at && !folk.gone(who, d) && !folk.silent(who, d)).flatMap((who) => Array(3).fill(() => folk.speak(who, d).forEach((l) => heard.add(l)))),
+    ];
+    acts[rnd(acts.length)]();
+  }
+}
+for (const p of Object.values(all.people)) for (const t of p.talks) { t.lines.forEach((w, i) => { if (!heard.has(w)) fault(t.id, `line ${i + 1} is never heard`); }); if (Array.isArray(t.again)) t.again.forEach((w, i) => { if (!heard.has(w)) fault(t.id, `again ${i + 1} is never heard`); }); }
+for (const w of [...twice].slice(0, 5)) fault('in two places', w);
 console.log(`${Object.keys(all.people).length} people, ${talks.length} talks, ${count} texts in three languages, ${faults} faults`);
 process.exit(faults ? 1 : 0);

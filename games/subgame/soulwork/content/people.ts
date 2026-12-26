@@ -1,4 +1,5 @@
 // What the people say, area by area, and what the foes say once the letter writer has taught it. Every text is [English, Japanese, Chinese], each written by itself.
+// Who walks from one area to another stands in this list once for each (`measurer`, `measurer-field`), and is never in two of them at a time.
 // Nobody gives orders, nobody tells the past, nobody has a name on the screen. What must not be said aloud in the first area: docs/TRACES.md. Proof: check-people.mjs.
 //
 // How a talk is chosen: from the top, the first one that has not been had, whose `after` marks are all in `deeds.done` and whose `holds` lies in the bag.
@@ -16,7 +17,7 @@ interface Talk {
   lines: Words[];
   again?: Words[] | 'all';
 }
-interface Person { /** Gone for good once this mark is set. */ until?: string; talks: Talk[] }
+interface Person { /** Gone for good once this mark is set. */ until?: string; /** Somewhere else from the first mark until the second. */ away?: [string, string]; talks: Talk[] }
 
 const people: Record<string, Person> = {
   // ───────── The Weighing Gate ─────────
@@ -30,6 +31,18 @@ const people: Record<string, Person> = {
           ['You came from up there. Did you see him?', '上から来たんだろう。見なかったかい。', '你从上面来的，看见他没有？'],
         ],
         again: [['Seven bowls. Same as ever.', '七つだよ。いつもどおり。', '七只。照旧。']] },
+      { id: 'bowls-wood', after: ['bowls-first', 'field-household'],
+        lines: [
+          ['Plenty of firewood today. Table legs. Bed legs.', '今日は薪が多い。机の脚、寝台の脚。', '今天柴多。桌子腿，床腿。'],
+          ['The broth boils fast on it.', '汁が、早く煮える。', '汤开得快。'],
+        ],
+        again: [['Seven bowls. Same as ever.', '七つだよ。いつもどおり。', '七只。照旧。']] },
+      { id: 'bowls-ahead', after: ['bowls-fish', 'ahead-field-first'],
+        lines: [
+          ['The one who always goes ahead has left the fish.', 'いつも先に行くあの人、魚を残したよ。', '总走在前头的那位，把鱼剩下了。'],
+          ['Used to eat it bones and all.', '前は、骨まで食べたのに。', '从前连骨头都嚼了吃。'],
+        ],
+        again: [['Eat.', 'お食べ。', '吃。']] },
       { id: 'bowls-fish', after: ['bowls-first'], holds: 'fish', takes: true,
         lines: [
           ['Fish. That cuts into seven.', '魚か。七つに切れるね。', '鱼。切得出七份。'],
@@ -63,6 +76,12 @@ const people: Record<string, Person> = {
           ['Your tag?', '札は、お持ちですか。', '牌子呢？'],
         ],
         again: [['Without the tag, I cannot hand it over.', '札がなければ、お渡しできません。', '没有牌子，不能给您。']] },
+      { id: 'keeper-returned', after: ['keeper-first'], holds: 'slip-returned',
+        lines: [
+          ['That is not one of our receipts.', 'それは、当方の預かり証ではございません。', '这不是我们的收条。'],
+          ['It is a return. We take things in. We never send them back.', '返品票でございます。当方は、お返しはいたしません。', '这是退回单。我们只收，从来不退。'],
+        ],
+        again: [['Mind the step.', '段差に、お気をつけください。', '慢走，当心台阶。']] },
       { id: 'keeper-tag', after: ['keeper-first'], holds: 'luggage-tag',
         lines: [
           ['That tag is not yours.', 'その札は、お客さまのものではございません。', '这块牌子不是您的。'],
@@ -85,6 +104,16 @@ const people: Record<string, Person> = {
         lines: [
           ['It has gone quiet at the gate.', '門のほうが、静かになりました。', '城门那边，没有声音了。'],
           ['I never got it down for certain. "Too light." Or was it "So light."', 'とうとう聞き取れませんでした。「軽すぎる」か、「軽いなあ」か。', '有一句一直没听准。是“太轻”，还是“真轻啊”。'],
+        ] },
+      { id: 'scribe-household', after: ['scribe-first', 'field-household'],
+        lines: [
+          ['Every night they counted, and every night they were one short.', '毎晩数えて、毎晩ひとり足りませんでした。', '他们每天夜里点数，每天都差一个。'],
+          ['Last night nobody counted.', 'ゆうべは、誰も数えませんでした。', '昨夜，没有人点数了。'],
+        ] },
+      { id: 'scribe-straight', after: ['scribe-first', 'pillar-straightener'],
+        lines: [
+          ['"It is not crooked." I have written it down.', '「曲がってなどいない」。書き取りました。', '“没有歪。”我记下来了。'],
+          ['Look. The line slopes.', 'ほら。行が、傾いています。', '您看，这一行是斜的。'],
         ] },
       { id: 'scribe-reports', after: ['scribe-first'], holds: 'needle-reports', teaches: ['caller', 'recarver', 'leaner'],
         lines: [
@@ -147,6 +176,17 @@ const people: Record<string, Person> = {
           ['You saw that table? I have sat at it.', 'あの食卓を見たのか。おれは着いたことがある。', '那张桌子，你看见了？我坐过。'],
           ['All right. I have seen it laid.', 'まあ、その、支度してあるのを見た。', '行吧，我见过它摆好的样子。'],
         ] },
+      { id: 'boaster-tower', after: ['boaster-first', 'pillar-straightener'],
+        lines: [
+          ['The Pillar? Been to the top. Straight as a rule.', '秤柱か。てっぺんまで行った。まっすぐだったね。', '秤柱？我上过顶。笔直。'],
+          ['From inside, I mean.', 'その、中から見ればな。', '我是说，从里面看。'],
+        ] },
+      { id: 'boaster-measurer', after: ['boaster-first', 'measurer-field-first'],
+        lines: [
+          ['The one with the rope asked me the way. Left, I said.', '縄の人に道を訊かれた。左だ、と言ってやった。', '拉绳子的那位来问路。我说，往左。'],
+          ['Went right. No manners.', '右へ行ったよ。失礼な話だ。', '人家往右走了。真没礼貌。'],
+        ],
+        again: [['Got there, too.', 'しかも、着いた。', '还走到了。']] },
       { id: 'boaster-marks', after: ['boaster-first', 'field-gable'],
         lines: [
           ['That house with the pencil marks? Went by it again today.', '背丈のしるしがある家か。今日も前を通ったよ。', '画着身高的那一家？今天又路过了。'],
@@ -167,6 +207,13 @@ const people: Record<string, Person> = {
   'ahead-field': {
     until: 'field-household',
     talks: [
+      { id: 'ahead-field-notches', after: ['ahead-field-first'], holds: 'notch-board',
+        lines: [
+          ['Did you cut these? Neatly done.', 'これは、あなたが刻んだのですか。きれいなものです。', '这些是您刻的？真整齐。'],
+          ['One begins again when one has lost count.', '数を忘れると、また一からですね。', '数忘了，就只好从头来。'],
+          ['I have a knife just like it.', '同じ小刀を、わたしも持っています。', '这样的刀，我也有一把。'],
+        ],
+        again: 'all' },
       { id: 'ahead-field-first',
         lines: [
           ['First time? Mine too. I have never been here.', 'はじめてですか。わたしもです。ここは来たことがない。', '头一回来？我也是。这里我没来过。'],
@@ -180,7 +227,14 @@ const people: Record<string, Person> = {
   // (273 and 193 paces are true: 205 and 145 metres at 0.75.) Stands at the foot of the heap, between the houses and the way up, where the rope's end meets its beginning.
   // Measures the roads. Numbers and directions, no other words. Her rope lies all round the heap.
   'measurer-field': {
+    until: 'field-household',
     talks: [
+      { id: 'measurer-field-left', after: ['measurer-field-first', 'boaster-first'],
+        lines: [
+          ['The one on the chair says left. So I go right.', '椅子の人は左と言う。だから右へ行く。', '椅子上那位说往左，我就往右。'],
+          ['Thirty times. Never once wrong.', '三十回。外れたことがない。', '三十次，一次没错过。'],
+        ],
+        again: [['Two hundred and seventy-three.', '二百七十三。', '两百七十三。']] },
       { id: 'measurer-field-gable', after: ['measurer-field-first', 'field-gable'],
         lines: [
           ['A wall fell on my rope.', '縄の上に、壁が倒れた。', '有面墙倒在我绳子上。'],
@@ -204,7 +258,14 @@ const people: Record<string, Person> = {
   // ───────── The Pillar, halfway up ─────────
   // The measurer again, met here first: at the lamp, her rope lies from the worn hollow in the floor to the tip of the needle.
   measurer: {
+    away: ['pillar-westgate', 'field-household'],
     talks: [
+      { id: 'measurer-back', after: ['measurer-first', 'measurer-field-first', 'field-household'],
+        lines: [
+          ['Out there it closes. In here, one pace too many.', '外では閉じた。中では、一歩あまる。', '外面合得上。里面多一步。'],
+          ['Same rope. Same feet.', '縄は同じ。足も同じ。', '绳子一样。脚也一样。'],
+        ],
+        again: [['One pace.', '一歩。', '一步。']] },
       { id: 'measurer-plumb', after: ['measurer-first', 'pillar-plumb'],
         lines: [
           ['The rope is dry.', '縄は、乾いている。', '绳子是干的。'],
@@ -229,15 +290,14 @@ const cries: Record<string, { before: string; text: Words }> = {
   leadback: { before: 'haul', text: ['Put it on me.', 'おれにつけて。', '算我的。'] },
   hookarm: { before: 'cast', text: ['Next.', 'つぎのかた。', '下一位。'] },
   swallower: { before: 'gulp', text: ['Too light. Go back.', '軽すぎる。帰れ。', '太轻。回去。'] },
-  // An empty `before` waits for the blows in foes.ts (02); until then nothing is shown.
-  shutin: { before: '', text: ['Come in.', 'どうぞ、中へ。', '请进。'] },
-  catcher: { before: '', text: ["I've got you.", 'ほら、おいで。', '有我呢。'] },
-  rummager: { before: '', text: ['Not this one.', 'これじゃない。', '不是这个。'] },
-  household: { before: '', text: ['Is everyone here?', 'みんな、いる？', '都在吗？'] },
-  leaner: { before: '', text: ['A little more.', 'もうすこし。', '再一点。'] },
-  recarver: { before: '', text: ['Nought is here.', 'ここが零。', '这里才是。'] },
-  caller: { before: '', text: ['As before.', '変わりなし。', '照旧。'] },
-  straightener: { before: '', text: ['It is not crooked.', '曲がってなどいない。', '没有歪。'] },
+  shutin: { before: 'gulp', text: ['Come in.', 'どうぞ、中へ。', '请进。'] },
+  catcher: { before: 'catch', text: ["I've got you.", 'ほら、おいで。', '有我呢。'] },
+  rummager: { before: 'throw3', text: ['Not this one.', 'これじゃない。', '不是这个。'] },
+  household: { before: 'grab', text: ['Is everyone here?', 'みんな、いる？', '都在吗？'] },
+  leaner: { before: 'lean', text: ['A little more.', 'もうすこし。', '再一点。'] },
+  recarver: { before: 'chisel', text: ['Nought is here.', 'ここが零。', '这里才是。'] },
+  caller: { before: 'call', text: ['As before.', '変わりなし。', '照旧。'] },
+  straightener: { before: 'rule', text: ['It is not crooked.', '曲がってなどいない。', '没有歪。'] },
 };
 
 export default { people, cries };
