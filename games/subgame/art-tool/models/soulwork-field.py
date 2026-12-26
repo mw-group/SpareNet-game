@@ -6,6 +6,7 @@
 #   rummager  throw run swing scatter heavy
 #   household lurch kick grab catch sit collapse, limp1 limp2 limp3 (one, two, three legs gone: standing and walking)
 #   kin       ring close fling relink count2, each for 6, 5, 4 and 3 people
+#             count2: one after the other stamps a foot on the boards, six times, the first at 0.35 s, 0.35 s apart, then a rest of 0.9 s, at 3.0 s all reach out together
 #   all       notice hurt open killed rise die
 import json, os, runpy
 here = os.path.dirname(os.path.abspath(__file__))
