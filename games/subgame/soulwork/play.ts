@@ -344,7 +344,7 @@ export class Play {
           if (!['open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, to, f.lean * more * gives(n.who), f.back);
           break;
         }
-        s.burst(n.who === h ? 'spark' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4);
+        s.burst(n.who === h ? 'ink' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4);
         if (!['hurt', 'open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, Math.atan2(n.who.x - n.by.x, n.who.z - n.by.z) * DEG, n.who.sort === 'tethered' ? 20 : 12);
         if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8) u.teach('try-guard'); }
         break;
