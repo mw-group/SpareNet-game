@@ -1629,6 +1629,8 @@ const areas: Area[] = [
       {"id":"pillar-robe-legs","item":"robe-legs","at":[-23,82.391,-8.6]},
       {"id":"pillar-line","item":"plumb","at":[-31.4,81.804,-8]},
       {"id":"pillar-crumbs-5","item":"crumb","at":[-28,82.042,-8.8],"count":4},
+      {"id":"pillar-flask-more","item":"flask-more","at":[2,42.035,-4]},
+      {"id":"pillar-flask-better","item":"flask-better","at":[11.4,96,19.2]},
     ],
     people: [
       {"id":"pillar-measurer","who":"measurer","at":[1.2,24,-1.7],"yaw":320},
@@ -2238,6 +2240,8 @@ const areas: Area[] = [
       {"id":"street-slip-street","item":"slip-street","at":[-17.4,96,49]},
       {"id":"street-crumbs-2","item":"crumb","at":[-48.8,92,-0.6],"count":6},
       {"id":"street-crumbs-3","item":"crumb","at":[-40.8,74,-48.8],"count":6},
+      {"id":"street-flask-more","item":"flask-more","at":[24.6,104,49]},
+      {"id":"street-flask-better","item":"flask-better","at":[-37.5,90.5,41.4]},
     ],
     people: [
       {"id":"street-grinder","who":"grinder","at":[-24.4,72.5,-41.3],"yaw":180},
@@ -2705,6 +2709,8 @@ const areas: Area[] = [
       {"id":"foundry-crumbs-6","item":"crumb","at":[206.6,-40,40.8],"count":6},
       {"id":"foundry-gate-short","item":"gate-short","at":[130.4,8,66.4]},
       {"id":"foundry-square-order","item":"square-order","at":[124.6,-8,78.6]},
+      {"id":"foundry-flask-more","item":"flask-more","at":[149,-24,13]},
+      {"id":"foundry-flask-better","item":"flask-better","at":[48.6,-52,-4.6]},
     ],
     people: [
       {"id":"foundry-ahead","who":"ahead-foundry","at":[206.2,-40,32.4],"yaw":90},
@@ -3088,6 +3094,8 @@ const areas: Area[] = [
       {"id":"low-prop-post","item":"prop-post","at":[224.6,-98.25,-58]},
       {"id":"low-crumbs-3","item":"crumb","at":[260.4,-98.25,-58.4],"count":5},
       {"id":"low-put-it-here","item":"put-it-here","at":[260.4,-98,-16]},
+      {"id":"low-flask-more","item":"flask-more","at":[-12.6,-60,-32.4]},
+      {"id":"low-flask-better","item":"flask-better","at":[290.8,-81,59]},
     ],
     people: [
       {"id":"low-claimer","who":"claimer","at":[308.4,-104,-37.4],"yaw":300},

@@ -132,5 +132,8 @@ sight([261.4, -96.3, -28], [300, -100.4, 0], 'his back, from the wellhead');
 sight([314, -77.3, 53.6], [300, -101, 4], 'the middle, from the eaves');
 sight([273, -88.3, 50], [312, -88.4, 52], 'along the fourth street');
 
+// What the flask can become (docs/GUIDE.md, part eight): of either thing one in every area. An end of rope, and salt where somebody sat.
+t.item('flask-more', 'flask-more', -12.6, -60, -32.4); t.item('flask-better', 'flask-better', 290.8, -81, 59);
+
 t.soffits();
 export default t.data;

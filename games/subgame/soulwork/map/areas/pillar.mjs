@@ -195,6 +195,9 @@ for (const [a, b, c, d] of flights) {
   t.floor((turn > 0 ? q : q.reverse()).map((p) => p.map((v) => Math.round(v * 1000) / 1000)), 'ledge', { thick: Math.round(rise * 1000) / 1000 });
 }
 
+// What the flask can become (docs/GUIDE.md, part eight): of either thing one in every area. An end of rope, and salt where somebody sat.
+t.item('flask-more', 'flask-more', 2, 42, -4); t.item('flask-better', 'flask-better', 11.4, 96, 19.2);
+
 t.soffits(); pad(-33.9, -4.4, -28.1, 4.4, 25.9, 'ledge', { thick: 0.3 }); slope(-33.9, -4.4, -28.1, 4.4, 29.65, 31.8, 'w', 'roof', { thick: 0.25 });
 // Everything that stands on a tilted floor is set down on it.
 {

@@ -146,5 +146,8 @@ sign('look-shelf1', 88, 8, 57.8, 0); sign('look-gap', 129.8, 8, 59, 90); sign('l
 sign('look-makeup', 110, -8, 72.2, 0); sign('look-block', 144.6, -40, 29, 90); sign('look-back', 162.6, -40, 45.4, 90); sign('look-grooves', 190, -40, 35, 90);
 sign('board-square', 95.2, 8, 46, 270); sign('board-chain', 104, -8, 63.2, 180); sign('board-dots', 113, -36, 27.8, 0); sign('board-pier', 162.8, -40, 29.6, 90);
 
+// What the flask can become (docs/GUIDE.md, part eight): of either thing one in every area. An end of rope, and salt where somebody sat.
+t.item('flask-more', 'flask-more', 149, -24, 13); t.item('flask-better', 'flask-better', 48.6, -52, -4.6);
+
 t.soffits();
 export default t.data;
