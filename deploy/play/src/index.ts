@@ -10,13 +10,16 @@
 //   /config.json, /<game>/config.json  → settings, asked for by every game (engine/cocos/config.ts)
 //   /gate/...                          → what the platform decides and keeps for a play (server/gate.ts)
 //   /net/...                           → rooms for playing together (net.ts)
+//   /live/...                          → watching a player live (live.ts)
 
 import { gate, rotate, sweep } from '../../../server/gate';
 import { openD1 } from '../../shared/d1';
+import { live, type LiveEnv } from './live';
 import { net, type NetEnv } from './net';
+export { LiveShow } from './live';
 export { NetRoom } from './net';
 
-interface Env extends NetEnv {
+interface Env extends NetEnv, LiveEnv {
   BUILDS: R2Bucket;
   SITE_ORIGINS: string;
   /** The text of config.json; release.mjs fills it in. */
@@ -64,8 +67,9 @@ async function serve(req: Request, env: Env): Promise<Response> {
 export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
-    // Rooms answer with streams and WebSockets, which must not be wrapped in a new answer.
+    // Rooms and live shows answer with streams and WebSockets, which must not be wrapped in a new answer.
     if (pathname.startsWith('/net/')) return net(req, env);
+    if (pathname.startsWith('/live/')) return live(req, env);
     // The gate sets its own headers for caching and for other addresses.
     if (pathname.startsWith('/gate/')) return gate(req, { db: openD1(env.DB), master: env.GATE_MASTER ?? '' });
     const res = await serve(req, env);

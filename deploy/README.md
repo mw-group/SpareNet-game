@@ -5,7 +5,7 @@
 | 目录 | 名字 | 做什么 | 地址 |
 |---|---|---|---|
 | `site/` | sparenets-game-site | 网站页面（`web/dist`）和接口（`server/app.ts`），上线前要输密码 | nendory.com |
-| `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），关口（`/gate/`），给游戏的设置（`config.json`）；不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
+| `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），围观直播（`/live/`），关口（`/gate/`），给游戏的设置（`config.json`）；不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
 | `builder/` | sparenets-game-builder | 生成服务：在容器里跑完整的生成流程（`gen/`），包括编译 | 没有对外地址 |
 
 用到的资源：R2 桶 `game-projects`（私有，工作台里每个游戏的工程文件）、`game-builds`（编译好的游戏），D1 数据库 `game-db`。
@@ -29,6 +29,12 @@
 规则和协议在 `server/rooms.ts`，本机开发服务器（`server/relay.ts`）和线上（`play/src/net.ts`）用的是同一份。线上每个房间是一个 Durable Object，只存在内存里，人走光就结束。重新发布 `play/` 会断开正在进行的对局。
 
 用量：现在引擎用 HTTP，每个玩家每秒最多 20 次请求。免费额度是整个账号每天 10 万次，和 sparenets.com 共用，两人连续对战约 40 分钟就用完。`/net/socket` 是省请求的 WebSocket 入口，线上已经有，引擎还没有用。对外开放之前，引擎要改用它，或者开通 Workers Paid。
+
+## 围观直播
+
+规则和协议在 `server/shows.ts`，本机开发服务器和线上（`play/src/live.ts`）用的是同一份。不传视频，只转发画面数据。线上每场直播是一个 Durable Object，只存在内存里，玩家停止或 15 秒没有发送就结束。重新发布 `play/` 会断开正在进行的直播。
+
+用量：玩家每秒最多约 15 次请求，播一小时约 5.4 万次，每次都同时算一次 Worker 请求和一次 Durable Object 请求。观看的人每次进入只算一次。
 
 ## 关口和游戏内容
 

@@ -13,7 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contentSql } from '../shared/content.mjs';
 import { COLUMNS, missingColumns } from '../shared/migrate.mjs';
-import { relay } from '../../server/relay.ts';
+import { relay, showRelay } from '../../server/relay.ts';
 import { MOVED_FIRST, OLD_INDEXES, OLD_TABLES, renames } from '../../server/tables.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -124,6 +124,59 @@ async function rooms(base) {
   assert.equal((await c.has('host')).host, c.me);
   await c.send({ k: 'leave' });
 }
+/** One show from start to end, the same for the development relay and for the online one. */
+async function show(base) {
+  const key = 'test-key-' + Math.random().toString(36).slice(2).padEnd(12, 'x');
+  const push = async (text, k = key) => { const r = await fetch(`${base}/push?key=${k}`, { method: 'POST', body: text }); return { status: r.status, ...(await r.json()) }; };
+  const state = async (id) => (await fetch(`${base}/state?id=${id}`)).json();
+  const watch = async (id) => {
+    const stop = new AbortController(), got = [];
+    const r = await fetch(`${base}/watch?id=${id}`, { signal: stop.signal });
+    const me = { got, status: r.status, type: r.headers.get('content-type'), origin: r.headers.get('access-control-allow-origin'), ended: false, hangUp: () => stop.abort() };
+    if (r.status === 200) (async () => {
+      let text = '';
+      try { for await (const part of r.body.pipeThrough(new TextDecoderStream())) {
+        text += part;
+        for (let i = text.indexOf('\n\n'); i >= 0; i = text.indexOf('\n\n')) { const d = /^data: (.*)$/m.exec(text.slice(0, i)); text = text.slice(i + 2); if (d) got.push(d[1]); }
+      } me.ended = true; } catch { /* hung up */ }
+    })();
+    return me;
+  };
+  assert.equal((await push('{}', 'short')).status, 403);
+  assert.equal((await watch('0'.repeat(20))).status, 204);
+  assert.equal((await watch('nonsense')).status, 404);
+  const first = await push('{"c":0}');
+  assert.match(first.id, /^[0-9a-f]{20}$/);
+  assert.deepEqual([first.watching, first.key], [0, false]);
+  const a = await watch(first.id);
+  assert.deepEqual([a.status, a.type, a.origin], [200, 'text/event-stream', '*']);
+  // Who just arrived waits for the whole picture; after it come the changes.
+  assert.deepEqual([(await push('{"c":1}')).key], [true]);
+  assert.equal((await push('{"c":2}\n{"whole":2}')).key, false);
+  await push('{"c":3}');
+  await until('changes', () => a.got.length === 2);
+  assert.deepEqual(a.got, ['{"whole":2}', '{"c":3}']);
+  const b = await watch(first.id);
+  assert.deepEqual(await state(first.id), { live: true, watching: 2 });
+  // A large picture arrives whole.
+  const large = JSON.stringify({ whole: 'x'.repeat(600_000) });
+  await push('{"c":4}\n' + large);
+  await until('the large picture', () => b.got.length === 1);
+  assert.equal(b.got[0], large);
+  b.hangUp();
+  let left = 2;
+  for (let i = 0; i < 40 && left !== 1; i++) { left = (await push('{"c":5}')).watching; await sleep(50); }
+  assert.equal(left, 1);
+  await fetch(`${base}/stop?key=${key}`, { method: 'POST' });
+  await until('the end', () => a.ended && a.got.at(-1) === '{"end":1}');
+  assert.deepEqual(await state(first.id), { live: false, watching: 0 });
+  // The same key opens the same show again; a player who goes silent ends it.
+  assert.equal((await push('{"c":6}')).id, first.id);
+  const c = await watch(first.id);
+  await sleep(15_500);
+  await until('the silent end', () => c.ended);
+}
+
 let passed = 0, contentVersion = '';
 const only = process.argv[2] ?? '';
 async function test(name, body) { if (!name.includes(only)) return; await body(); passed++; console.log('ok  ' + name); }
@@ -258,6 +311,13 @@ try {
     await new Promise((r) => server.listen(18805, '127.0.0.1', r));
     try { await rooms('http://127.0.0.1:18805/net'); } finally { server.closeAllConnections(); server.close(); }
   });
+  await test('live: the development relay', async () => {
+    const handle = showRelay();
+    const server = createServer((req, res) => { void handle(req, res, req.url.slice('/live'.length)); });
+    await new Promise((r) => server.listen(18807, '127.0.0.1', r));
+    try { await show('http://127.0.0.1:18807/live'); } finally { server.closeAllConnections(); server.close(); }
+  });
+  await test('live: the online relay', () => show(`${play}/live`));
   await test('rooms: the online relay', () => rooms(`${play}/net`));
   await test('rooms: a WebSocket player and an HTTP player in one room', async () => {
     const a = player(`${play}/net`), b = player(`${play}/net`);
