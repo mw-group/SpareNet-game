@@ -482,8 +482,8 @@ export const FILL = { at: [LIGHT.dir[0] * 1e4, LIGHT.dir[1] * 1e4, LIGHT.dir[2] 
 function lays(a: Area, out: Dressed): void {
   const pics = wallpics(a)?.parts; if (!pics) return;
   out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } if (wallpics(a).gloom) q.color = dimmed(q.color ?? '#ffffff', 0.56);
-      // Where houses stand so close, every other stone of a parapet has a whole edge.
-      const face = asFace(o.part) as Part & { name: string }; if (a.id === 'street' && face.name === 'p-low' && Math.round(o.x / 3 + o.z / 3) % 2) face.name = 'p-low-far';
+      // Where so much stands close together, every other stone of a parapet has a whole edge.
+      const face = asFace(o.part) as Part & { name: string }; if ((a.id === 'street' || a.id === 'foundry') && face.name === 'p-low' && Math.round(o.x / 3 + o.z / 3) % 2) face.name = 'p-low-far';
       out.faces.push({ ...o, pic, part: face }); } return !pic; });
 }
 /** Lead that has gone cold: at the foot of the walls it stopped in a bent, uneven edge, and its skin has a few shallow folds. Where it ran on into more lead there is no edge, and over a kerb it hangs down. `tone`: '-w' for the parts of a white pool. */
@@ -595,7 +595,7 @@ function teeth(out: Dressed): void {
     const y0 = Math.max(s.y0, Math.min(...met.map((r) => r.y0))), y1 = Math.min(s.y1, Math.max(...met.map((r) => r.y1))), front = Math.max(s.off, ...met.map((r) => r.off)), t = s.yaw / DEG;
     for (let five = Math.floor(y0 / 5) * 5; five < y1; five += 5) COURSES.forEach((c, i) => {
       const low = Math.max(y0, five + c), top = Math.min(y1, five + (COURSES[i + 1] ?? 5 + COURSES[0])); if (top - low < 0.2) return;
-      const v = Math.sin((five + c) * 12.9898 + end * 7.13) * 43758.5453, over = 0.12 + 0.75 * (v - Math.floor(v)), wide = over + 0.3; if (over < 0.27) return; const u = end + side * (over - 0.3) / 2, x = u * Math.cos(t) + front * Math.sin(t), z = -u * Math.sin(t) + front * Math.cos(t);
+      const v = Math.sin((five + c) * 12.9898 + end * 7.13) * 43758.5453, over = 0.12 + 0.75 * (v - Math.floor(v)), wide = over + 0.3; if (over < 0.36) return; const u = end + side * (over - 0.3) / 2, x = u * Math.cos(t) + front * Math.sin(t), z = -u * Math.sin(t) + front * Math.cos(t);
       out.faces.push({ x, z, pic: 'oldstone', side: 'near', part: { kind: 'glb', name: 'p-slab', at: [x, (low + top) / 2, z], turn: [0, s.yaw, 0], scale: [wide, top - low - 0.015, 0.06 + 0.05 * over], color: s.color } });
     });
   }
@@ -711,7 +711,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
         for (const [c, roll] of [[w.a, 90], [w.b, -90]] as const) if (!a.walls.some((q) => q !== w && q.look !== 'unseen' && q.y1 > w.y1 - all * 0.6 && q.y0 < w.y1 - 2 && apart(q, c[0], c[1]) < q.t / 2 + 0.5)) { const m = Math.max(1, Math.round(all / 9)); for (let i = 0; i < m; i++) lay(c[0], w.y0 + (i + 0.5) / m * all, c[1], roll, all / m, i ? [3.4, 1.8, 2.6][(i + seed) % 3] : 0.8, i + seed); }
       }
       if (bald && !above && !walked && bare > 1.5) for (const j of [0, 1]) {
-        const k = j ? -1 : 1, sun = -(nx * k * LIGHT.dir[0] + nz * k * LIGHT.dir[2]) / Math.hypot(...LIGHT.dir), light = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)), long = reach[j], n = Math.max(1, Math.round(long / 4.6)), from = -bare / 2 - own.a[j] + trim[0][j];
+        const k = j ? -1 : 1, sun = -(nx * k * LIGHT.dir[0] + nz * k * LIGHT.dir[2]) / Math.hypot(...LIGHT.dir), light = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)), long = reach[j], n = Math.max(1, Math.round(long / (a.id === 'field' ? 7 : 4.6))), from = -bare / 2 - own.a[j] + trim[0][j];
         for (let i = 0; i < n; i++) { const u = from + (i + 0.5) * long / n, x = (w.a[0] + w.b[0]) / 2 + ux * u + nx * h * k, z = (w.a[1] + w.b[1]) / 2 + uz * u + nz * h * k, v = Math.sin((x + z * 3) * 12.9898) * 43758.5453, die = v - Math.floor(v); out.faces.push({ x, z, pic: rock, side: 'near', part: { kind: 'glb', name: 'p-brow-' + (die < 0.5 ? 'a' : 'b'), at: [x, w.y1 - 0.01, z], turn: [0, turn + j * 180, 0], scale: [long / n, Math.min(1.1, all * 0.12) * (0.65 + 0.7 * die), h], color: hex(Math.max(SHADED, Math.min(1, light * 1.02)) * deep(w.y1) / light) } }); }
       }
     }
