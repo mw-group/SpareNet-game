@@ -35,6 +35,13 @@ const people: Record<string, Person> = {
           ['You came from up there. Did you see him?', '上から来たんだろう。見なかったかい。', '你从上面来的，看见他没有？'],
         ],
         again: [['Seven bowls. Same as ever.', '七つだよ。いつもどおり。', '七只。照旧。']] },
+      { id: 'bowls-keep', after: ['bowls-first', 'low-bearer'],
+        lines: [
+          ['Seven bowls. Some have not been touched for days.', '七つ。何日も、手つかずのもあるけどね。', '七只。有几只，好些天没动过了。'],
+          ['I do not clear them.', '椀は、下げないよ。', '碗我不收。'],
+          ['If I did, it would be me saying he is not coming back.', '下げたら、もう帰らないって、わたしが言ったことになる。', '收了，就是我说他不回来了。'],
+        ],
+        again: [['Eat.', 'お食べ。', '吃。']] },
       { id: 'bowls-wood', after: ['bowls-first', 'field-household'],
         lines: [
           ['Plenty of firewood today. Table legs. Bed legs.', '今日は薪が多い。机の脚、寝台の脚。', '今天柴多。桌子腿，床腿。'],
