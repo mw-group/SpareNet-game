@@ -275,7 +275,7 @@ export class World implements Field {
   spent(what: string): void { const b = this.deeds.bag; b[what] = Math.max(0, (b[what] ?? 0) - 1); this.changed(); }
   changed(): void { this.parts.refit(this, this.deeds, false); }
   /** Lays weight on the ground. Only one heap is the hero's own: `lostBy` says what would be lost. */
-  get heap(): number { return this.deeds.drop?.weight ?? 0; }
+  get heap(): Spot | null { const d = this.deeds.drop; return d ? { x: d.at[0], y: d.at[1], z: d.at[2] } : null; }
   layDown(share: number): void {
     const d = this.deeds, h = this.hero, n = Math.round(d.weight * share); if (n <= 0 || h.way !== 'ground' || h.stance !== 'idle') return;
     const l = this.parts.leave(d, n, [h.x, h.y, h.z]); this.deeds = l.deeds; this.changed(); if (l.lost) this.tell({ t: 'lost-weight', count: l.lost });
