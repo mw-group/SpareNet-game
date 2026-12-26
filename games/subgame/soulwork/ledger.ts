@@ -11,7 +11,7 @@ import type { World } from './world';
 const SLOTS: gear.Slot[] = ['right', 'left', 'head', 'body', 'arms', 'legs', 'ring1', 'ring2'];
 const KINDS = ['worn', 'cat-all', 'cat-arms', 'cat-shields', 'cat-clothes', 'cat-charms', 'cat-things', 'cat-papers'] as const;
 type Kind = (typeof KINDS)[number] | 'smith';
-const PAPERS = new Set(['bearer-terms', 'weigher-rules', 'zero-sheet', 'list-monday', 'slip-returned', 'letter-up', 'needle-reports', 'prop-orders', 'mason-bills', 'notch-board']);
+const PAPERS = new Set(['bearer-terms', 'weigher-rules', 'zero-sheet', 'list-monday', 'slip-returned', 'letter-up', 'needle-reports', 'prop-orders', 'mason-bills', 'notch-board', 'slip-street', 'hem-notes', 'neighbours', 'gate-short', 'square-order', 'seventeen', 'turns', 'fifth-street', 'put-it-here']);
 const held = (d: Deeds): string[] => Object.keys(d.bag).filter((id) => d.bag[id] > 0);
 function kindOf(id: string): Kind { const s = gear.slotOf(id); return !s ? (PAPERS.has(id) ? 'cat-papers' : 'cat-things') : s === 'right' ? 'cat-arms' : s === 'left' ? 'cat-shields' : s === 'ring1' ? 'cat-charms' : 'cat-clothes'; }
 const W = 1010, H = 666, DARK = '#4a453e', PALE = '#7d766b';

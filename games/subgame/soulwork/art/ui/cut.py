@@ -84,6 +84,9 @@ THINGS = {
     'ui-things-3': (4, """robe-arms robe-legs lead-tongue leek fish ankle-stone bare-weight pendulum umbrella casement beam-star doorbell thimble jam tomato notch-board rule
         plumb dial letter-up"""),
     'ui-things-4': (2, 'slip-baker slip-last bearer-terms weigher-rules zero-sheet list-monday slip-returned needle-reports prop-orders blank-slips'),
+    'ui-things-5': (4, """flask flask-more flask-better hand-scale smoothing-iron lined-head lined-body lined-arms lined-legs clothes-peg ladle casting-spike half-mold caster-head
+        caster-body caster-arms caster-legs prop-post paving-shield bearer-head"""),
+    'ui-things-6': (3, """bearer-body bearer-arms bearer-legs carry-strap shoe-tag slip-street hem-notes neighbours gate-short square-order seventeen turns fifth-street put-it-here"""),
 }
 for f, (rows, names) in THINGS.items():
     a = ink(read(f + '/things.png'))

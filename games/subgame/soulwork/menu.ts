@@ -182,8 +182,8 @@ class Give extends Leaf {
       // A stroke for every step, and pale ones for what is still to come.
       for (let q = 0; q < t.most; q++) p.pic('tally', l + 4 + q * 17 + Math.floor(q / 5) * 10, y + (touch ? 62 : 52), 11, 36, q < n ? 1 : 0.16, 0, 0.5);
       const z = touch ? 58 : 48, b = y + rh - z - 8; if (s.has('ui-things')) p.thing(id, l - 4, b, z, have ? 1 : 0.35); p.fit(l + z + 6, b + (touch ? 12 : 9), 250, 40, `${named(s, this.t, id)}　${have}`, touch ? 25 : 20, have ? INK : PALE);
-      p.word(r, b + (touch ? 12 : 9), n >= t.most ? s.say('noMore') : `${touch || !can ? '' : s.key('use') + '　'}${s.say('handOver')}`, touch ? 27 : 21, can ? INK : PALE, { at: 2 });
-      this.place(p, l - 14, y, r - l + 24, rh, () => this.hand(of, l + 20, b + z / 2), { loose: true, on: (v2) => { m.off = !v2; p.lay(m); } });
+      const told = p.word(r, b + (touch ? 12 : 9), n >= t.most ? s.say('noMore') : s.say('handOver'), touch ? 27 : 21, can ? INK : PALE, { at: 2 }), press = !touch && can ? p.word(r - told.w - 18, b + 9, s.key('use'), 21, INK, { at: 2 }) : null; if (press) { press.off = true; p.lay(press); }
+      this.place(p, l - 14, y, r - l + 24, rh, () => this.hand(of, l + 20, b + z / 2), { loose: true, on: (on) => { for (const q of [m, press]) if (q) { q.off = !on; p.lay(q); } } });
     });
   }
   private hand(of: gear.Better, x: number, y: number): void {
@@ -195,7 +195,7 @@ class Give extends Leaf {
   /** Her words, one after the other, on a slip of their own above the sheet. */
   private speak(lines: string[]): void {
     const s = this.s, now = ++this.turn, text = lines[0]; this.words?.go(0.2); this.words = null; if (!text) return;
-    const size = s.touch ? 31 : 25, q = this.slip(0, 0, 640, 80, 0.5, [0, -14, 0.4]), b = q.word(320, 0, text, size, INK, { at: 1, w: 640 - 72, head: true }), w = q.w = Math.min(640, b.w + 80), h = q.h = b.h + 34; b.x = w / 2; b.y = h / 2 - 3; q.y = s.edge.b + 26 + this.H + 20 + h / 2; q.pic('slip', 0, 0, w, h, 1, 0, -0.2); q.all(); q.come(); this.words = q;
+    const size = s.touch ? 31 : 25, q = this.slip(0, 0, 800, 80, 0.5, [0, -14, 0.4]), b = q.word(400, 0, text, size, INK, { at: 1, w: 800 - 72, head: true }), w = q.w = Math.min(800, b.w + 80), h = q.h = b.h + 34; b.x = w / 2; b.y = h / 2 - 3; q.y = s.edge.b + 26 + this.H + 20 + h / 2; q.pic('slip', 0, 0, w, h, 1, 0, -0.2); q.all(); q.come(); this.words = q;
     if (lines.length > 1) s.run(0.01, () => { if (this.turn === now && this.p.alive) this.speak(lines.slice(1)); }, 3.4);
   }
 }
