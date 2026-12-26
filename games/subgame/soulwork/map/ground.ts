@@ -37,8 +37,8 @@ function slab(f: Floor): Slab {
   return { of: f, a, b, c, thick, planes, ...bounds(f.p), y0: Math.min(...ys) - thick, y1: Math.max(...ys), seen: 0, gone: false };
 }
 
-/** Chairs, posts, cupboards, single door leaves, what hangs on a rope. A railing is open. */
-export const slim = (w: Pick<Wall, 'a' | 'b' | 't' | 'door' | 'look'>): boolean => !w.door && w.look !== 'unseen' && (w.look === 'rail' || (w.t <= 1.7 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) <= 1.7 && SLIM.has(w.look)));
+/** Chairs, posts, struts, cupboards, single door leaves, what hangs on a rope. A railing is open. */
+export const slim = (w: Pick<Wall, 'a' | 'b' | 't' | 'door' | 'look'>): boolean => !w.door && w.look !== 'unseen' && (w.look === 'rail' || (w.t <= 1.7 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) <= 1.7 && SLIM.has(w.look)) || (w.t <= 0.7 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) <= 0.7 && (w.look === 'beam' || w.look === 'brace')));
 const SLIM = new Set(['chair', 'chairs', 'wardrobe', 'clock', 'mirror', 'leaf', 'pillar', 'rope', 'lead', 'needle', 'wood', 'crate']);
 
 function upright(w: Omit<Wall, 'look'>, room = '', thin = false): Upright {

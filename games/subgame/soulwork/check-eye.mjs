@@ -6,6 +6,8 @@
 // 2. Walks along walls, round narrow things, through narrow ways, and into corners where the hand turns the view about, and
 //    says how fast the eye came nearer, went off and swung by itself, the turns of the hand taken off.  TRACE=1 tells every third frame.
 // 3. Pushes against walls, corners, pillars and door posts for five seconds: once he stands, so must the eye.
+// 4. Low walls, stairs, lifts, ladders, and a large foe locked on with a wall at his back. No hand touches the view: not locked on, its direction
+//    must not change by a hair; locked on it may only turn to the foe. Says how often the distance changed its mind and how long he was hidden.
 import { registerHooks } from 'node:module'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args.splice(i, 2)[1]; }, SPOTS = Number(flag('spots', 500)), WALKS = Number(flag('walks', 60)), WORST = Number(flag('worst', 5)), EYE = flag('eye', ''), at = flag('at', '');
@@ -53,7 +55,7 @@ function walk(x, y, z, yaw, frames, plan) {
     const [to, turn] = plan(k, h); let vx = 0, vz = 0; if (to !== null) { const m = g.move(h.x, h.z, h.y, Math.sin(to * RAD) * SPEED * DT, Math.cos(to * RAD) * SPEED * DT, 0.35, 0.6); vx = (m.x - h.x) / DT; vz = (m.z - h.z) / DT; h.x = m.x; h.z = m.z; h.y = g.floorAt(h.x, h.z, h.y + 0.1) ?? h.y; h.face = to; }
     h.vx = vx; h.vz = vz; moved += Math.hypot(vx, vz) * DT; const y0 = e.yaw; e.update(DT, h, g, null, { x: turn, y: 0 }, false);
     const q = e.look, d = far(e, h), n = [q.at.x - q.eye.x, q.at.y - q.eye.y, q.at.z - q.eye.z], l = Math.hypot(...n), a = (e.yaw - y0) * RAD, now = { d, n: n.map((v) => v / l) }; out.t += DT; if (!seen(e, h)) out.unseen++;
-    if (TRACE && (k % 3 === 0 || Math.abs(d - was.d) > 0.25)) console.log(name, k, h.x.toFixed(2), h.z.toFixed(2), 'yaw', e.yaw.toFixed(0), 'far', d.toFixed(2), 'room', e.room.toFixed(2), 'climb', e.climb?.toFixed(0), 'aside', e.aside?.toFixed(0), 'side', e.side.toFixed(2), 'over', e.over.toFixed(0), seen(e, h) ? '' : 'UNSEEN');
+    if (TRACE && (k % 3 === 0 || Math.abs(d - was.d) > 0.25)) console.log(name, k, h.x.toFixed(2), h.z.toFixed(2), 'yaw', e.yaw.toFixed(0), 'far', d.toFixed(2), 'room', e.room.toFixed(2), seen(e, h) ? '' : 'UNSEEN');
     if (was) {
       const [wx, wy, wz] = was.n, c = Math.cos(a), s = Math.sin(a), tx = wx * c + wz * s, tz = wz * c - wx * s, swing = Math.acos(Math.min(1, tx * now.n[0] + wy * now.n[1] + tz * now.n[2])) / RAD / DT, go = Math.abs(d - was.d) / DT;
       if (go > out.move) { out.move = go; out.where = `${h.x.toFixed(1)},${h.y.toFixed(1)},${h.z.toFixed(1)} yaw ${e.yaw.toFixed(0)}`; } out.swing = Math.max(out.swing, swing); if (Math.abs(d - was.d) > 0.25 || swing * DT > 6) out.jumps++;
@@ -102,4 +104,32 @@ for (const touch of [false, true]) for (const [what, list] of Object.entries(PUS
   const l = []; let c = 0; for (const [x, y, z, a] of list()) { for (const slant of [0, 25, -50]) l.push({ ...push(x, y, z, a, slant, touch), at: [x, y, z].map((v) => v.toFixed(1)).join() + ` yaw ${a} slant ${slant}` }); if (++c >= WALKS / 2) break; } if (!l.length) { console.log(`   pushes against ${what}: nowhere`); continue; }
   const stood = l.filter((r) => r.stood > 1.5), sum = (q, k) => q.reduce((s, r) => s + r[k], 0), per = (k) => (stood.length ? sum(stood, k) / stood.length : 0), w = stood.reduce((a, b) => (b.late + b.lateTurn / 10 > a.late + a.lateTurn / 10 ? b : a), stood[0] ?? {});
   console.log(`   ${touch ? 'by touch, ' : ''}pushes against ${what}: ${l.length}, he stands in ${stood.length}. There the eye goes ${per('path').toFixed(2)} m and turns ${per('turned').toFixed(1)} degrees, ${per('late').toFixed(3)} m and ${per('lateTurn').toFixed(2)} of it later than a second (worst ${(w.late ?? 0).toFixed(2)} m, ${(w.lateTurn ?? 0).toFixed(1)}: ${w.at ?? ''}). Sliding it turns by itself ${(sum(l, 'slidTurn') / l.length).toFixed(1)}. Unseen ${(100 * sum(l, 'unseen') / sum(l, 'n')).toFixed(1)}%`);
+}
+
+// ───────── Where the eye used to have a will of its own ─────────
+const floorTo = (h, x, z) => { const m = g.move(h.x, h.z, h.y, x, z, 0.35, 0.6); h.vx = (m.x - h.x) / DT; h.vz = (m.z - h.z) / DT; h.x = m.x; h.z = m.z; h.y = g.floorAt(h.x, h.z, h.y + 0.1) ?? h.y; };
+/** `go(k, h)` moves him in frame k, and gives false when it is over; `foe`: whom he is locked on. */
+function ride(x, y, z, yaw, go, foe = null) {
+  const h = { ...body, x, y, z, face: yaw }, e = new Eye(), r = { t: 0, turned: 0, off: 0, minds: 0, hidden: 0, unseen: 0, not: 0, least: 9 }; e.behind(h); for (let k = 0; k < 90; k++) e.update(DT, h, g, foe, { x: 0, y: 0 }, false);
+  let was = null, sign = 0, hid = 0;
+  for (let k = 0; k < 900 && go(k, h) !== false; k++) {
+    e.update(DT, h, g, foe, { x: 0, y: 0 }, false); const q = e.look, l = Math.hypot(q.at.x - q.eye.x, q.at.y - q.eye.y, q.at.z - q.eye.z), n = [(q.at.x - q.eye.x) / l, (q.at.y - q.eye.y) / l, (q.at.z - q.eye.z) / l]; r.t += DT; r.least = Math.min(r.least, e.room);
+    if (was) { r.turned += Math.hypot(...n.map((v, i) => v - was.n[i])) / RAD; const d = e.room - was.d; if (Math.abs(d) > 0.02) { if (sign && Math.sign(d) !== sign) r.minds++; sign = Math.sign(d); } }
+    if (foe) { const o = Math.abs(((Math.atan2(foe.x - h.x, foe.z - h.z) / RAD - Math.atan2(n[0], n[2]) / RAD) % 360 + 540) % 360 - 180); r.off = Math.max(r.off, o); }
+    if (e.room <= 0.7) r.not++; if (seen(e, h)) hid = 0; else { r.unseen++; hid += DT; r.hidden = Math.max(r.hidden, hid); } was = { n, d: e.room };
+  }
+  return r;
+}
+const links = A.flatMap((a) => a.links), low = A.flatMap((a) => a.walls).filter((w) => !w.door && w.y1 - w.y0 > 0.5 && w.y1 - w.y0 < 1.4 && Math.hypot(w.a[0] - w.b[0], w.a[1] - w.b[1]) > 3);
+const RIDES = {
+  'along a low wall': function* () { for (const w of low) { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), u = [(w.b[0] - w.a[0]) / l, (w.b[1] - w.a[1]) / l], a = Math.atan2(u[0], u[1]) / RAD; for (const s of [1, -1]) { const x = w.a[0] + u[0] * 0.5 + u[1] * s * (w.t / 2 + 0.45), z = w.a[1] + u[1] * 0.5 - u[0] * s * (w.t / 2 + 0.45), y = g.floorAt(x, z, w.y0 + 0.4); if (y === null || g.blocked(x, z, y, 0.35)) continue; for (const o of [0, 90 * s, -90 * s]) yield ride(x, y, z, a + o, (k, h) => (k < 200 ? floorTo(h, u[0] * SPEED * DT, u[1] * SPEED * DT) : false)); break; } } },
+  'on stairs': function* () { for (const [x, y, z] of spots) for (const a of [0, 90, 180, 270]) { const s = Math.sin(a * RAD), c = Math.cos(a * RAD); let f = y; for (let d = 0.3; d < 4 && f !== null; d += 0.3) { const q = g.floorAt(x + s * d, z + c * d, f + 0.45); f = q !== null && q >= f - 0.01 ? q : null; } if (f === null || f - y < 1.4) continue; for (const o of [0, 180]) yield ride(x, y, z, a + o, (k, h) => (k < 160 ? floorTo(h, s * SPEED * DT, c * SPEED * DT) : k < 320 ? floorTo(h, -s * SPEED * DT, -c * SPEED * DT) : false)); break; } },
+  'on a lift': function* () { for (const q of links) if (q.kind === 'lift') for (const o of [0, 90, 180, 270]) { const [x, y, z] = q.low, up = q.high[1] - y; yield ride(x, y, z, q.yaw + o, (k, h) => { h.way = 'lift'; h.y = Math.min(y + up, y + k * DT * 3); return h.y < y + up; }); } },
+  'on a ladder': function* () { for (const q of links) if (q.kind === 'ladder') { const [x, y, z] = q.low, up = q.high[1] - y; yield ride(x, y, z, q.yaw, (k, h) => { h.way = 'climb'; h.y = y + k * DT * 1.6; return h.y < q.high[1]; }); } },
+};
+const back = function* (tall, r) { for (const [x, y, z] of spots) for (const a of [0, 90, 180, 270]) if (open(x, y, z, a + 180, 3) < 1 && open(x, y, z, a, 9) > 7 && open(x, y, z, a + 90, 5) > 3 && open(x, y, z, a - 90, 5) > 3) { const s = Math.sin(a * RAD), c = Math.cos(a * RAD), foe = { ...body, sort: 'boss', x: x + s * (r + 2), y, z: z + c * (r + 2), r, tall }; yield ride(x, y, z, a, (k, h) => (k < 420 ? floorTo(h, c * SPEED * DT * 0.6 * (k % 240 < 120 ? 1 : -1), -s * SPEED * DT * 0.6 * (k % 240 < 120 ? 1 : -1)) : false), foe); break; } };
+RIDES['locked on a large one, a wall at his back'] = () => back(3.4, 1.3); RIDES['locked on one like himself, a wall at his back'] = () => back(1.8, 0.4);
+for (const [what, list] of Object.entries(RIDES)) {
+  const l = []; for (const r of list()) { l.push(r); if (l.length >= WALKS) break; } if (!l.length) { console.log(`   ${what}: nowhere`); continue; } const sum = (k) => l.reduce((n, r) => n + r[k], 0), top = (k) => Math.max(...l.map((r) => r[k])), t = sum('t'), far = what.startsWith('locked');
+  console.log(`   ${what}: ${l.length}, ${far ? `off the foe by ${top('off').toFixed(0)} degrees at most` : `turned by itself ${top('turned').toFixed(3)} degrees at most`}; the distance changed its mind ${(sum('minds') / t * 60).toFixed(1)} times a minute; hidden ${(100 * sum('unseen') / t * DT).toFixed(1)}%, ${top('hidden').toFixed(2)} s at a stretch; not drawn ${(100 * sum('not') / t * DT).toFixed(1)}%`);
 }
