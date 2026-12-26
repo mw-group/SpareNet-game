@@ -1,0 +1,19 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is one single sound, for the end of the third region: the Pillar, a hollow tower whose storeys are all a little crooked. On its top storey stands a gate, high and heavy, and it does not open. Everything else of the game exists already.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "Ordinary people on an ordinary day, very near and out of reach. Warm, and just because of that it hurts: for hours the player has met nobody who is still living a life. No horror, nothing comic, no fantasy sparkle, no music.",
+ "music": [],
+ "note": "No music in this order. The loop is heard for minutes: nothing in it may stand out so much that one notices when it comes round again. Almost mono.",
+ "effects": [
+  {
+   "name": "street-behind",
+   "seconds": 24.0,
+   "often": "loops for as long as somebody stands at the gate",
+   "loop": true,
+   "zh": "门里的街市",
+   "what": "A STREET WITH A MARKET BEHIND A VERY THICK CLOSED GATE. The player has climbed the whole tower, struck down its keeper, and stands before a gate that nobody opens today. He leans close and hears: people live in there. Everything comes through a hand's breadth of old wood: dull, soft, no edges, as when one lies in bed and the neighbours are up. Many small doings at different distances: a handcart over paving stones, crates set down, a shutter pushed up, a bucket, a broom, a ladle against a pot, wooden soles going by, a few planks laid on trestles, now and then a small hand bell far down the street, a child running. Under it the even murmur of a crowd, only as a warm moving colour. ABSOLUTELY no words, no syllables, no single voice that one could follow: we do not use synthesised voices; build the murmur from shaped, slowly wandering bands of noise, so blurred that nobody can tell it is not people. Doings are uneven in time and strength, no rhythm, none twice the same. It must be recognised as a street within three seconds, on a phone speaker too: muffled means that the top above about 1.6 kHz is gone and the attacks are round, NOT that only bass is left; most of its weight lies between 300 and 1200 Hz. Level about -30 LUFS, even over the whole length (the loudest doing at most 7 dB above the murmur). The end runs into the beginning without a seam: doings may cross it."
+  }
+ ]
+}

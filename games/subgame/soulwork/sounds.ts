@@ -1,5 +1,5 @@
 // Written by sound/install.mjs: run it again instead of changing this file.
-// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json.
+// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py, sound/door.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json, soulwork-door.json.
 import type { Ctx } from '../../../engine/api/core';
 
 export const SOUNDS: Record<string, string> = {
@@ -158,6 +158,7 @@ export const SOUNDS: Record<string, string> = {
   'hit-plumb2': 'sfx/hit-plumb2.wav',
   'hit-plumb3': 'sfx/hit-plumb3.wav',
   'hit-plumb4': 'sfx/hit-plumb4.wav',
+  'street-behind': 'sfx/street-behind.wav',
   'block-heavy1': 'sfx/block-heavy1.mp3',
   'block-heavy2': 'sfx/block-heavy2.mp3',
   'guard-break': 'sfx/guard-break.mp3',
