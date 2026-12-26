@@ -636,7 +636,7 @@ const knotter: Sort = {
     move('noose', 1.0, 1.05, 2.2, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 200, lock: 0.9, soft: 1.1, taken: 1.1, lob: { what: 'noose', speed: 9, r: 0.35 }, ropes: { long: 4, stays: 8 } }),
     move('slap', 0.6, 0.74, 1.7, 1.6, 50, 17, { parry: true, turn: 200, lock: 0.42, soft: 0.8 }),
   ]),
-  choices: [{ do: 'noose', gap: [1.6, 9], side: [0, 40], weight: 3, cool: 11.5, open: true, seen: 100 }, { do: 'slap', gap: [0, 1.2], side: [0, 60], weight: 2, cool: 2.2 }],
+  choices: [{ do: 'noose', gap: [1.1, 9], side: [0, 40], weight: 3, cool: 11.5, open: true, seen: 100 }, { do: 'slap', gap: [0, 1.2], side: [0, 60], weight: 2, cool: 2.2 }],
   links: [],
 };
 

@@ -421,7 +421,9 @@ export class Pack {
     const v = s.phases[m.phase].speed, h = this.roof(f.x, f.y, f.z, field);
     if (f.lift < 0.6) {
       if (h) { this.begin(o, f, m, s, q.climb, 1); return; }
-      const d = Math.hypot(m.roofed.x - f.x, m.roofed.z - f.z); if (d > 0.3) { o.face = bearing(f, m.roofed); walk(o, o.face, v * 0.35); } return;
+      // There already, and still nothing above it: the last ceiling it had was the very rim. It goes on towards where it lives.
+      if (Math.hypot(m.roofed.x - f.x, m.roofed.z - f.z) < 0.4) m.roofed = { x: m.home.x, z: m.home.z };
+      if (Math.hypot(m.roofed.x - f.x, m.roofed.z - f.z) > 0.1) { o.face = bearing(f, m.roofed); walk(o, o.face, v * 0.35); } return;
     }
     if (h) m.roofed = { x: f.x, z: f.z };
     if (Math.abs(hero.y - f.y) > 1.5 || hero.way === 'fall' || hero.stance === 'down') return;

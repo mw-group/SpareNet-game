@@ -150,6 +150,8 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   say('inverted: along the ceiling, down on him', a.seen.some((q) => q.move === 'drop') && a.ring.news.some((q) => q.t === 'caught' || q.t === 'hit') && high > 2.4 && low < 1, `${a.seen.map((q) => q.move).join(' ')}, hangs ${high.toFixed(1)}, comes to ${low.toFixed(1)}`);
   const b = make([{ sort: 'inverted', x: 0, z: 6 }]), g = b.ring.foes[0]; b.ring.open = 8; b.ring.hero.z = 10.5; b.run(9, well, (r) => (g.move === 'leap' && g.stance === 'act' && g.t > 0.6 && g.t < 1.2 ? { ...NO, x: 1 } : NO));
   say('inverted: beyond the ceiling it leaps, clings and climbs again', ['leap', 'cling', 'climb'].every((n) => b.seen.some((q) => q.move === n)), `${b.seen.map((q) => q.move).join(' ')}, z ${g.z.toFixed(1)}`);
+  let left = 0, long = 0; const c = make([{ sort: 'inverted', x: 0, z: 6 }]), k = c.ring.foes[0]; c.ring.open = 8; c.ring.hero.z = 9.2; c.run(40, (r) => { well(r); left = k.lift < 0.6 && k.stance === 'idle' ? left + 1 / 60 : 0; long = Math.max(long, left); });
+  say('inverted: is never left on the floor beside its ceiling', long < 5, `at most ${long.toFixed(1)} s, ${c.seen.map((q) => q.move).join(' ')}`);
 }
 // The sweeper bows first, pushes and never hurts; blades spring off its board but not off its side.
 {
