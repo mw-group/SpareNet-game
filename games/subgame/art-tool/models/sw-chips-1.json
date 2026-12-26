@@ -1,0 +1,35 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "0 cm",
+ "size": "Seen from 2 to 15 metres, on a phone as well.",
+ "what": "Four small pieces of broken stone for a DOORWAY and a WALL CORNER of a dark, melancholy action adventure seen from behind the hero.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg: a real 3D world that seems painted with brush and black ink on old paper.\nWHY: the walls of this game are plain boxes and every doorway is a perfect rectangle. These pieces sit over its corners and edges so that the outline is no longer square. They are NOT decoration: no carving, no mouldings, no neat masonry. They look like the worn, chipped stone of the wall itself, as if the corner had always been like that.\nTHE DOORWAY THEY ARE FOR: an opening 2.8 m wide and 5 m high between two square posts of 1.2 x 1.2 m (refs/sw-corner.glb scaled 1.333 in x and z), in a wall 0.8 m thick; above it a flat wall piece.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/walls.jpg. Paint nothing, make no new picture, use no image tool. Embed exactly the bytes of that JPEG in the .glb files and prove it with a checksum. Use the quiet washed stone of the two big wall fields at the top (x 0..880, y 0..440), at about the same scale as on the wall (4 m = 440 pixels), so that the pieces melt into the wall; only on broken faces a somewhat darker place.\nNO BLENDER IS NEEDED: write the .glb files directly with Python and NumPy (glTF counts v from the TOP of the picture) and draw sheet.png with a small software renderer from the written files. TIME: be quick, one sheet, improve once or twice, deliver.",
+ "keep": "- Every outline is uneven: no two edges parallel, no right angle that one sees, no symmetry. Flat shading, big clear broken planes, no small steps.\n- Faces which are always buried in the wall or in the ground are left out; everything that can be seen from any side in front of, below or beside the piece is closed.\n- The triangle numbers are hard limits.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png: each piece from two sides; then a doorway put together from plain boxes with the pieces in place, from the front, from 45 degrees and from inside, beside the same doorway without them.",
+ "models": [
+  {
+   "name": "sw-chip-corbel",
+   "triangles": 16,
+   "what": "Fills the upper corner of the opening, so that there is no right angle between post and lintel. Origin = the inner upper corner of the opening, middle of the thickness. It reaches 0.42 m along the lintel (+x) and 0.62 m down the post (-y), and goes 0.10 m into both of them (x to -0.10, y to +0.10). Depth z -0.64..0.64, a few centimetres different at every point. The visible underside is a rough broken slope with one step in it, not a clean triangle and not an arch. Turned by 180 degrees about y it serves the other corner: it must look different from the back."
+  },
+  {
+   "name": "sw-chip-toe",
+   "triangles": 16,
+   "what": "A worn stone at the foot of a post, standing 9 to 16 cm out from it towards the opening (+x) and lying round its edge. Origin = the inner face of the post on the ground, middle of the thickness. x -0.10..0.16, height 0.35 m at one end and 0.6 m at the other, z -0.68..0.68. Its upper side slopes and has a piece broken out."
+  },
+  {
+   "name": "sw-chip-edge",
+   "triangles": 16,
+   "what": "A block of the wall's own stone wrapped round an outer edge, with its corner knocked off. Origin = the vertical edge itself; the wall is at x < 0 and z < 0. The block reaches 0.45 m along one face and 0.3 m along the other, is 0.75 m high (y 0..0.75) and stands 4 to 7 cm out of both faces; the corner between them is broken away by one or two slanting planes, which go up to 10 cm deep from the block's own corner but never behind the wall's edge."
+  },
+  {
+   "name": "sw-chip-lintel",
+   "triangles": 24,
+   "what": "One long stone lying over the opening, which has sunk under its load. Origin = the middle of the opening's upper edge, middle of the thickness. x -1.75..1.75, z -0.66..0.66, upper side at y 0.55 at the ends and 0.48 in the middle, lower side at y 0 at the ends and y -0.09 a little left of the middle, so that the line is a slack, uneven curve of four pieces. One crack-like offset of 2 cm right of the middle. The back is not the same as the front."
+  }
+ ],
+ "refs": [
+  "soulwork/assets/sheets/walls.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/sw-walls/out/sw-corner.glb"
+ ]
+}

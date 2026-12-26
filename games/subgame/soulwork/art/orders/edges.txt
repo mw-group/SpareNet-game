@@ -1,0 +1,23 @@
+Brush edges for the stone doorways and wall corners of this game. The walls are plain boxes, and every edge is a straight line. These strips are laid along the edges, a little over them,
+so that the outline of a doorway looks as if a loaded brush had drawn it: thick and thin, broken here and there, never ruled.
+
+A program turns lightness into transparency afterwards: the ground must be ONE flat paper colour, #e2ddd3, without fibres, stains, darker corners or a gradient, and everything on it only black
+ink, #1c1a17 at its darkest. No white line, no light rim, no paler halo beside the ink.
+
+Paint four separate pictures, each as wide as the tool gives (3:1 if possible), each with ONE horizontal strip of ink which runs from the left border to the right border through the middle of the
+picture. The strip is what one sees when a wall edge lies on its side: ABOVE it is the open air, BELOW it is the face of the wall.
+- The upper side is the outline: opaque black ink with an uneven contour, like the edge of broken stone drawn with one slow stroke: long shallow swellings, a few small chips, two or three short places
+  where the brush lifts and the contour falls back. Not a regular wave, not teeth, not grass or fur. The contour goes up and down by about a third of the thickness of the strip.
+- The lower side fades away downwards into the bare paper: dry brush, bristle marks and thin wash which run a short way down into the wall, longer in some places and nearly nothing in others.
+- The opaque part is about a tenth of the height of the picture, the whole strip with its dry brush about a third of the height of the picture.
+
+even.png - the calmest one: a nearly closed edge of changing thickness, one lifted place.
+broken.png - an edge with three clear gaps of different length, where only dry bristle marks are left ("flying white").
+heavy.png - the wettest: thicker, two places where the ink has gathered, and a longer run downwards below them.
+thin.png - a lean, fast stroke, half as thick, dry over a third of its length.
+
+For all four:
+- The left and the right border continue each other without a visible seam, because the strip is repeated along a long edge. Repair it in a program if the image tool does not manage it.
+- The strip stays level: at both borders and on the average its opaque part lies at the same height.
+- No single mark so striking that one notices its return. No splashes far from the strip, no drops, no writing, no seal, no colour.
+sheet.jpg - all four below one another, each repeated twice side by side, so that the seams can be seen.
