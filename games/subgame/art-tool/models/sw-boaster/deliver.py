@@ -193,6 +193,7 @@ def verify(skins):
                 for i,j in tree.overlap(tree):
                     if i<j and not shared[i]&shared[j]:hits[(tags[i],tags[j],t)]+=1
             print('baked intersections',name,len(hits),list(hits)[:12])
+            assert not hits
 
         if name=='point':
             A=streams[0]
@@ -229,8 +230,10 @@ Counting connected surfaces before UV splits gives {s} on `body` (the figure wit
 
 **Point goes to positive GLB X.** His left index tip holds at +0.922 m from frame 21 to frame 57, or 0.7–1.9 s at 30 fps. The player sees it on the right.
 
-Start in `stay`. The hero’s standing bind pose overlaps the stationary chair before playback. The back legs extend 6 cm below zero. The chair stays rigid on `root`, so his shoulders and coat convey the creak in `flinch`. The `back` socket helps lift the brows and `belt` drives the bell.
+The curls are painted on the continuous scalp. The four raised tufts stay within the {counts['hair']*1000:.1f} mm maximum measured hair depth. The cloth has rubbed knees and seat and a broken 17–25 mm rim.
 
-The curls and folded fingers still look angular in close profile. The silent laugh comes from the head and shoulders. His smile is painted.
+Start in `stay`. The standing bind pose overlaps the chair before playback. The back legs extend 6 cm below zero. The chair stays rigid on `root`, so his shoulders and coat convey the creak in `flinch`.
+
+The folded fingers still look angular in close profile. The silent laugh comes from the head and shoulders. His smile is painted.
 """
     open('out/notes.md','w').write(report)

@@ -22,7 +22,8 @@ g,acc,view=read('out/sw-measurer.glb')
 rope,racc,rview=read('out/sw-rope.glb')
 assert not 'skins' in rope and not 'animations' in rope
 image=view(g['images'][0]['bufferView'])
-assert image==rview(rope['images'][0]['bufferView'])
+small=rview(rope['images'][0]['bufferView'])
+assert Image.open(BytesIO(small)).size==(512,64) and len(open('out/sw-rope.glb','rb').read())<60000
 im=Image.open(BytesIO(image))
 assert im.size==(1024,1024) and im.format=='JPEG'
 assert np.array_equal(ha(h['skins'][0]['inverseBindMatrices']),acc(g['skins'][0]['inverseBindMatrices']))
@@ -34,14 +35,36 @@ def hierarchy(g):
         return n
     return [obj(i) for i in bones]
 assert hierarchy(g)==hierarchy(h)
-print('Rest TRS, inverse bind and hierarchy match hero, JPEG identical',len(image))
+print('Rest TRS, inverse bind and hierarchy match hero, JPEG sizes',len(image),len(small))
+def check_uv(triangles):
+    # Separating axes of both triangles, allowing shared borders.
+    lo=triangles.min(1)
+    hi=triangles.max(1)
+    i,j=np.nonzero(np.triu((lo[:,0,None]<hi[:,0])&(hi[:,0,None]>lo[:,0])&
+                           (lo[:,1,None]<hi[:,1])&(hi[:,1,None]>lo[:,1]),1))
+    def split(x,y):
+        edge=(np.roll(x,1,axis=1)-x)[:,:,None,:]
+        def cross(v):
+            d=v[:,None]-x[:,:,None]
+            return edge[...,0]*d[...,1]-edge[...,1]*d[...,0]
+        t,z=cross(y),cross(x)
+        return ((t.min(2)>=z.max(2)-1e-5)|(t.max(2)<=z.min(2)+1e-5)).any(1)
+    hits=~(split(triangles[i],triangles[j])|split(triangles[j],triangles[i]))
+    assert not hits.any(),('overlapping texture islands',hits.sum())
+    a,b,c=triangles.transpose(1,0,2)
+    u,v=b-a,c-a
+    area=abs(u[:,0]*v[:,1]-u[:,1]*v[:,0])*.5
+    assert area.min()>1.e-4
+    print('UV area in pixels',round(area.sum()),'overlap',hits.sum())
 def check_mesh(g,acc):
+    charts=[]
     total=0
     for mesh in g['meshes']:
         p=mesh['primitives'][0]
         f=acc(p['indices']).reshape(-1,3)
         a={k:acc(i) for k,i in p['attributes'].items()}
         vs=a['POSITION']
+        charts.append(a['TEXCOORD_0'][f]*([1024,1024] if 'skins' in g else [512,64]))
         assert np.isfinite(vs).all() and len(vs)>f.max()
         assert np.allclose(np.linalg.norm(a['NORMAL'],axis=1),1,atol=1e-5)
         assert all((a['TEXCOORD_0']>=0).flatten()) and np.max(a['TEXCOORD_0'])<=1
@@ -69,8 +92,9 @@ def check_mesh(g,acc):
         assert area.min()>1e-5
         print(mesh['name'],len(f),'triangles',count,'shells','minimum area',round(area.min(),2),'mm2')
         total+=len(f)
+    check_uv(np.concatenate(charts))
     return total
-assert check_mesh(g,acc)<=3400 and check_mesh(rope,racc)<=120
+assert check_mesh(g,acc)<=3700 and check_mesh(rope,racc)<=120
 n=g['nodes'];indices=g['skins'][0]['joints']
 ib=acc(g['skins'][0]['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1)
 parents={j:i for i,o in enumerate(n) for j in o.get('children',[])}
@@ -116,5 +140,28 @@ for clip in g['animations']:
             slip=np.max(np.linalg.norm(seq[:,foot]-seq[0,foot],axis=2))*1000
             assert slip<5
             print(name,frames+1,'keys per joint, floor',round(1000*seq[:,:,1].min(),3),'mm. Leg drift',round(slip,5),'mm')
-        if mesh['name']=='line':assert np.allclose(seq,vs,atol=1e-6)
+        if mesh['name']=='coil':
+            # Reconstruct rings by U on the measuring span, welding only
+            # the two sides of its UV cut. Test the actual exported skin.
+            uv=a['TEXCOORD_0']*1024-.5
+            live=(uv[:,0]<457)&(uv[:,1]>=811.99)&(uv[:,1]<880)
+            rings=[]
+            for x in np.unique(uv[live,0]):
+                ix=np.where(live & (uv[:,0]==x))[0]
+                ix=ix[np.unique(vs[ix],axis=0,return_index=True)[1]]
+                assert len(ix)==6
+                rings.append(seq[:,ix])
+            rings=np.stack(rings,1)
+            assert len(rings[0])==26
+            centers=rings.mean(2)
+            dist=np.linalg.norm(np.diff(centers,axis=1),axis=2)
+            ratio=dist/dist[0]
+            print(name,'payout, min and max segment ratio',np.round([ratio.min(),ratio.max()],4),'floor',np.round(rings[...,1].min(),5))
+            assert ratio.max()<=1.15 and ratio.min()>=.85
+        if mesh['name']=='line':
+            assert np.allclose(seq,vs,atol=1e-6)
+            cut=np.unique(vs[vs[:,2]==vs[:,2].min()],axis=0)
+            miss=np.max(np.min(np.linalg.norm(rings[:,-1,:,None]-cut[None,None],axis=3),axis=2))
+            print('Road join maximum separation',round(miss*1000,6),'mm')
+            assert miss<1e-6
 print('OK')

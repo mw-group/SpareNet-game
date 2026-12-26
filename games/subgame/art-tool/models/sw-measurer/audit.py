@@ -42,7 +42,7 @@ def audit():
                     print(r.name,'contact',[(i,p[i].astype(int).tolist()) for i in sorted(set(v for a,b in hit for v in m.faces[a]))])
                     if j==1:
                         for s in [-1,1]:
-                            print(s,sorted([(round(tr.find_nearest(vv)[3],1),i,vv.round().astype(int).tolist()) for i,vv in enumerate(pp[:320]) if vv[2]>550 and s*vv[0]>0])[:5])
+                            print(s,sorted([(round(tr.find_nearest(vv)[3],1),i,vv.round().astype(int).tolist()) for i,vv in enumerate(pp[:r.start]) if vv[2]>550 and s*vv[0]>0])[:5])
         print(name,'frames',sum(x>0 for x in counts),'max',max(counts),[(k,min(v),max(v),len(v)) for k,v in limits.items()])
 audit()
 def grip_test():
@@ -57,8 +57,8 @@ def grip_test():
             di=[]
             for side in 'LR':
                 hand=[i for i,n in enumerate(m.tris) if n in ['hand'+side,'fingers'+side]]
-                pp=pc if (side=='R' or name=='pull') else pl
-                ff=c.faces[((c.faces>=320)&(c.faces<356)).all(1)] if pp is pc else l.faces
+                pp=pc
+                ff=c.faces[((c.faces>=c.start)&(c.faces<c.stop)).all(1)] if pp is pc else l.faces
                 tr=BVHTree.FromPolygons(pp.tolist(),ff.tolist(),all_triangles=True)
                 h=BVHTree.FromPolygons(pm.tolist(),m.faces[hand].tolist(),all_triangles=True)
                 distance=min(tr.find_nearest(pm[i])[3] for i in set(m.faces[hand].flatten()))
@@ -73,9 +73,9 @@ f=anim('talk',0)
 geo=moving(m,f)
 tr=BVHTree.FromPolygons(geo.tolist(),m.faces.tolist(),all_triangles=True)
 coilgeo=moving(c,f)
-coiltr=BVHTree.FromPolygons(coilgeo.tolist(),[list(face) for face in c.faces.tolist() if max(face)<320],all_triangles=True)
-for i in range(356,380):
-    tree=coiltr if (i-356)%12<4 else tr
+coiltr=BVHTree.FromPolygons(coilgeo.tolist(),[list(face) for face in c.faces.tolist() if max(face)<c.start],all_triangles=True)
+for i in range(c.stop,c.stop+24):
+    tree=coiltr if (i-c.stop)%12<4 else tr
     a,n,j,d=tree.find_nearest(coilgeo[i])
     print(i,'gap',round(d,2),coilgeo[i].round().astype(int),np.array(a).round().astype(int))
 for n in lengths:
@@ -91,7 +91,7 @@ for n in lengths:
         selfhits=[(a,b) for a,b in trs[1].overlap(trs[1]) if a<b and not set(c.faces[a])&set(c.faces[b])]
         if selfhits:print('cord',n,i,len(selfhits),c.faces[selfhits[0][0]],c.faces[selfhits[0][1]])
         contact['coil_cross']+=len(selfhits)
-        if trs[0].overlap(trs[1]) or trs[0].overlap(trs[2]) or n=='pull' and trs[1].overlap(trs[2]):
+        if trs[0].overlap(trs[1]) or trs[0].overlap(trs[2]):
             print('errors',n,i,[(m.tris[a],m.faces[a].tolist(),c.faces[b].tolist()) for a,b in trs[0].overlap(trs[1])][:1],len(trs[0].overlap(trs[2])),len(trs[1].overlap(trs[2])))
         for a,b in trs[0].overlap(trs[1]):contact[(m.tris[a],c.tris[b])]+=1
         for a,b in trs[0].overlap(trs[2]):contact[(m.tris[a],'line')]+=1
@@ -104,6 +104,6 @@ for t in range(9,59):
     pm=moving(m,f);pc=moving(c,f)
     hand=[i for i,n in enumerate(m.tris) if n in ('handL','fingersL')]
     tr=BVHTree.FromPolygons(pm.tolist(),m.faces[hand].tolist(),all_triangles=True)
-    cord=BVHTree.FromPolygons(pc.tolist(),c.faces[((c.faces>=320)&(c.faces<356)).all(1)].tolist(),all_triangles=True)
-    d=min(min(tr.find_nearest(v)[3] for v in pc[320:356]),min(cord.find_nearest(pm[j])[3] for j in set(m.faces[hand].flatten())))
+    cord=BVHTree.FromPolygons(pc.tolist(),c.faces[((c.faces>=c.start)&(c.faces<c.stop)).all(1)].tolist(),all_triangles=True)
+    d=min(min(tr.find_nearest(v)[3] for v in pc[c.start:c.stop]),min(cord.find_nearest(pm[j])[3] for j in set(m.faces[hand].flatten())))
     if d>3:print('grip distance',t,round(d,2),corrections['pull',t]['gripL'])

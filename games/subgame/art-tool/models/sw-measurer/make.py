@@ -21,20 +21,24 @@ tex=nodes.new('ShaderNodeTexImage');tex.image=img
 em=nodes.new('ShaderNodeEmission')
 mat.node_tree.links.new(tex.outputs['Color'],em.inputs['Color'])
 mat.node_tree.links.new(em.outputs['Emission'],nodes['Material Output'].inputs['Surface'])
+small=mat.copy()
+small.node_tree.nodes[tex.name].image=bpy.data.images.load(os.path.abspath('tmp/rope.jpg'))
 def construct(m):
+    solo=m.name=='sw-rope'
     me=bpy.data.meshes.new(m.name)
     me.from_pydata((m.P*[1,-1,1]/1000).tolist(),[],m.F)
     uv=me.uv_layers.new()
     for poly,uvs,tag in zip(me.polygons,m.U,m.parts):
         for i,(u,vv) in zip(poly.loop_indices,uvmap(tag,uvs)):
-            uv.data[i].uv=((u+.5)/1024,1-(vv+.5)/1024)
+            uv.data[i].uv=((u+.5)/512,1-(vv+.5)/64) if solo else ((u+.5)/1024,1-(vv+.5)/1024)
     bm=bmesh.new();bm.from_mesh(me)
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
     bmesh.ops.triangulate(bm,faces=list(bm.faces),quad_method='BEAUTY',ngon_method='BEAUTY')
     bm.to_mesh(me);bm.free();me.update()
     m.faces=np.array([p.vertices[:] for p in me.polygons])
     m.uv=np.array([p.uv[:] for p in me.uv_layers.active.data]).reshape(-1,3,2)*[1,-1]+[0,1]
-    m.me=me;me.materials.append(mat)
+    np.savez('tmp/geo-'+m.name,p=m.P,f=m.faces,uv=m.uv)
+    m.me=me;me.materials.append(small if solo else mat)
     m.weight=np.array([[w.get(n,0.) for n in names] for w in m.W])
     assert np.max((m.weight>0).sum(1))<=4
     m.tag=[max(w,key=w.get) for w in m.W]
@@ -64,6 +68,7 @@ for m in allm:construct(m)
 publish.bind(allm)
 moving=publish.deform
 exec(open('contact.py').read())
+np.savez('tmp/skin',p=allm[0].rest,w=allm[0].weight,n=names,ref=publish.ref)
 check(initial,True)
 publish.put('out/sw-measurer.glb',allm[:3])
 publish.put('out/sw-rope.glb',allm[3:],False)

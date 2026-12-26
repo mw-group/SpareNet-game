@@ -1,9 +1,9 @@
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
-import json
+import json,sys
 # Paper, type and the separate contact prints. The renders themselves are unlit.
 S=2
-W,H=1600,2540
+W,H=1600,2914
 ink=(36,35,33);ivory=(231,227,217);mid=(131,129,125)
 page=Image.new("RGB",(W*S,H*S),ivory)
 d=ImageDraw.Draw(page)
@@ -29,7 +29,7 @@ def paper(x,y,w,h,value):
     page.paste(Image.fromarray(np.clip(a,0,255).astype('uint8')),(x*S,y*S))
 box(0,0,W,82,ink)
 label(37,41,'THE MEASURER',36,ivory,spacing=5)
-label(1565,42,'sw-measurer    /    3 386 TRIANGLES',16,ivory,'r',2)
+label(1565,42,'sw-measurer    /    '+format(int(sys.argv[1]),',').replace(',',' ')+' TRIANGLES',16,ivory,'r',2)
 paper(0,82,W,688,(211,207,198))
 render('hero',26,82,525,639)
 render('turn',491,96,618,620)
@@ -49,9 +49,30 @@ for j,col in enumerate([(0,0,0),mid,(241,238,231)]):
     render('player',j*370,983,370,442)
 box(1110,983,490,442,(153,149,142))
 render('portrait',1110,983,490,442,False)
+box(0,1425,W,44,ink)
+for j,txt in enumerate(['5.00 m','FIELD NOTES','COUNTING','SIGHTING']):
+    label(24+j*400,1447,txt,15,ivory)
+for j,c in enumerate([(162,158,152),(214,211,201),(129,127,122),(63,62,59)]):
+    box(j*400,1469,400,330,c)
+def inset(tag,j,w,h):
+    # Clip only the magnified detail prints to their own cell.
+    src=Image.open('tmp/'+tag+'.png').convert('RGBA')
+    src=src.resize((round(S*w),round(S*h)),Image.Resampling.LANCZOS)
+    l=(src.width-400*S)//2
+    t=(src.height-330*S)//2
+    src=src.crop((l,t,l+400*S,t+330*S))
+    page.paste(src,(j*400*S,1469*S),src)
+box(0,1469,200,330,(27,26,25))
+box(200,1469,200,330,(183,179,172))
+for j,key in enumerate(['far','away']):
+    a=Image.open('tmp/'+key+'.png').convert('RGBA').resize((572,660),Image.Resampling.LANCZOS).crop((86,0,486,660))
+    page.paste(a,(j*400,1469*S),a)
+inset('packet',1,434,353)
+inset('press',2,405,343)
+render('sight',1202,1469,392,330)
 seq=json.load(open('tmp/frames.json'))
 for i,(key,frames) in enumerate(seq.items()):
-    top=1425+i*278
+    top=1799+i*278
     box(0,top,1600,40,ink)
     label(32,top+20,key,19,ivory,spacing=3)
     label(1566,top+21,['6.0 s     LOOP','4.0 s     LOOP','2.2 s','1.2 s'][i]+'      /      30 FPS',14,ivory,'r')

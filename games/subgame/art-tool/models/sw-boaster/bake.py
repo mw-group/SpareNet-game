@@ -42,7 +42,7 @@ def occlude(skins):
         total=sum(w for d,w in rays)
         mult=.57
         if tag.startswith(('revere','teacup','handle','knob','spoon','thimble','key','bell','label','pawn')):mult=.12
-        if tag in ('mask','pate','occiput','neck','jaw') or tag.startswith(('ear','curl')):mult=.18
+        if tag in ('mask','pate','occiput','neck','jaw') or tag.startswith(('ear','temple')):mult=.18
         if tag.startswith(('sleeve','trouser','wrist','palm','thumb','fist','index','oxford')):mult=.26
         for loc,pt in zip(coords[valid],bc[valid]@tri):
             origin=Vector(pt)+n*.0022

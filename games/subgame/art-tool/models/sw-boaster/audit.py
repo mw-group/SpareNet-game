@@ -3,8 +3,22 @@ from mathutils import Vector
 import bpy,bmesh
 from collections import Counter
 import numpy as np
+def hair_depth(m):
+    h,w,_=m.bare_head.shape
+    faces=[t for i in range(h-1) for j in range(w-1) for p in [i*w+j]
+           for t in [(p,p+1,p+w),(p+w,p+w+1,p+1)]]
+    bare=BVHTree.FromPolygons(m.bare_head.reshape(-1,3).tolist(),faces,all_triangles=True)
+    ids=[f for f,tag in zip(m.F,m.tags) if tag.startswith(('occiput','temple'))]
+    tri=np.array(m.V)[ids]
+    sample=np.array([[a,b,8-a-b] for a in range(9) for b in range(9-a)])/8
+    dist=max(bare.find_nearest(Vector(p))[3] for p in (sample@tri).reshape(-1,3))
+    counts=Counter(tuple(sorted((f[j-1],f[j]))) for f in m.F for j in range(3))
+    assert all(counts[tuple(sorted((f[j-1],f[j])))]==2 for f in ids for j in range(3))
+    print('continuous hair, maximum depth in mm',round(dist*1000,3))
+    assert dist<=.04
+    return dist
 def audit(skins):
-    summary={}
+    summary={'hair':hair_depth(skins[0])}
     for m in skins:
         mesh=m.mesh
         bm=bmesh.new()

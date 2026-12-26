@@ -90,7 +90,7 @@ def mainbody(m):
         tails(m,k,s)
     collar(m)
 def face(m,neck):
-    m.tile('mask',249,314);m.tile('occiput',154,192)
+    m.tile('mask',249,314);m.tile('occiput',192,154)
     # cheek, orbits and the asymmetrical nose share the forehead's loops
     # z, texture row, breadth, y distances from the bridge to temple and rear radius
     landmarks=[
@@ -109,7 +109,6 @@ def face(m,neck):
     (1789,65,68,[103,102,101,98,86,49,1],82),
     (1809,32,51,[77,76,73,69,59,39,0],64),
     (1819,19,34,[49,48,47,44,38,23,0],41)]
-    sockets=[(6,9,11),(7,8,10),(8,5,8),(7,2,5),(7,11,13)]
     rings=[]
     for i,(z,vv,w,depth,b) in enumerate(landmarks):
         ring=[]
@@ -138,8 +137,8 @@ def face(m,neck):
                 widths=np.interp(y,[19,32,65,135,216,280,335,374,401],[47,78,99,112,115,111,98,63,41])
                 return ((124+sign*widths*[0,.14,.27,.45,.67,.897,1][abs(j)])/248,(y-14)/390)
             for j in range(-6,6):
+                if 2<=i<=13 and j in (-6,5):continue
                 m.face([old[j],old[j+1],ring[j+1],ring[j]],'mask',[uv(j,prev),uv(j+1,prev),uv(j+1,vv),uv(j,vv)])
-            m.band(old,ring,'occiput', (prev-19)/382,(vv-19)/382,6,8,skip=([6,13] if i in (4,5,6,7,8) else [])+[j for u,lo,hi in sockets if lo<i<=hi for j in (u,19-u)])
         old=ring;rings.append(ring);prev=vv
     top=m.vert((0,0,1826),'head')
     m.tile('pate',64,64)
@@ -165,45 +164,98 @@ def face(m,neck):
             m.face([outer[j],outer[j+1],outer[10-j],outer[11-j]],tag,[(.47,1-j*.2),(.47,.8-j*.2),(.64,.8-j*.2),(.64,1-j*.2)])
             m.face([outer[11-j],outer[10-j],base[10-j],base[11-j]],tag,[(.64,1-j*.2),(.64,.8-j*.2),(1,.8-j*.2),(1,1-j*.2)])
         for j in (5,11):m.face([base[j],base[(j+1)%12],outer[(j+1)%12],outer[j]],m.tile('earend'+k+str(j),18,15),[(0,0),(1,0),(1,1),(0,1)])
-        locks(m,k,s,rings,sockets)
-def locks(m,k,s,rings,sockets):
-    # hooked sweeps at temple and behind ear
-    groups=[
-    [(90,0,1759,22),(112,3,1772,15),(129,2,1763,9),(130,-1,1745,0)],
-    [(92,-45,1736,15),(119,-42,1724,10),(134,-31,1743,0)],
-    [(67,-89,1688,22),(95,-84,1675,12),(112,-65,1689,0)],
-    [(80,-49,1641,17),(99,-44,1643,11),(110,-30,1655,0)],
-    [(60,-56,1785,14),(82,-53,1799,9),(104,-41,1792,0)]]
-    for h,path in enumerate(groups):
-        tag=m.tile('curl'+k+str(h),46,65)
-        j,lo,hi=sockets[h]
-        # each lock replaces a strip of scalp
-        start=[rings[i][s*j] for i in range(lo,hi+1)]+[rings[i][s*(j+1)] for i in range(hi,lo-1,-1)]
-        for i,(x,y,z,r) in enumerate(path):
-            c=v(s*x,y,z+(sin(3*h+1)*s*6))
-            if r:
-                if i==0:
-                    ux=unit(m.V[start[0]]-m.V[start[-1]])
-                    uz=unit(m.V[start[hi-lo]]-m.V[start[0]])
-                else:
-                    tr=unit(v(s*(path[i+1][0]-path[i-1][0]),path[i+1][1]-path[i-1][1],path[i+1][2]-path[i-1][2]))
-                    ux=unit(ux-tr*(ux@tr))
-                    uz=unit(np.cross(tr,ux))*s
-                ring=[m.vert(c+(ux*a+uz*b)*r*.8,'head') for a,b in [(1,-1),(1,1),(-1,1),(-1,-1)]]
-                if not i:
-                    p=hi-lo
-                    for j,(a,b) in enumerate([(0,p),(p,p+1),(p+1,2*p+1),(2*p+1,2*p+2)]):
-                        ids=start[a:b+1] if b<len(start) else start[a:]+start[:1]
-                        uv=[((j+l/(b-a))/4,0) for l in range(len(ids))]
-                        p1=(j+1)%4
-                        for l in range(len(ids)-1):
-                            m.face([ids[l],ids[l+1],ring[j]],tag,[uv[l],uv[l+1],(j/4,1/len(path))])
-                        m.face([ids[-1],ring[p1],ring[j]],tag,[uv[-1],((j+1)/4,1/len(path)),(j/4,1/len(path))])
-                else:m.band(old,ring,tag,i/len(path),(i+1)/len(path))
-                old=ring
-            else:
-                tip=m.vert(c,'head')
-                for j in range(4):m.face([old[j],old[(j+1)%4],tip],tag,[(j/4,1-1/len(path)),((j+1)/4,1-1/len(path)),((j+.5)/4,1)])
+    scalp(m,rings,landmarks)
+def scalp(m,rings,landmarks):
+    """Continuous occiput, extending the temple loops round behind the ears.
+    Radius in mm above the bare head, from the temple to the middle of the nape.
+    The extra columns terminate at the ear root and where the hair thins out.
+    """
+    # The undisplaced points are a measuring surface only. No second skin
+    # is created in Blender or sent to the exporter.
+    m.bare_head=np.asarray(m.V)[np.asarray(rings)[:,5:16]].copy()
+    fullness=[
+        # 6  7   8   9  10
+        (0,  0,  0,  0,  0),
+        (0,  0,  4,  4,  4),
+        (0,  3, 16, 14, 12),
+        (0,  0, 21, 21, 16),
+        (0,  0, 23, 24, 24),
+        (0,  0, 22, 21, 21),
+        (0,  0, 24, 22, 17),
+        (0,  0, 24, 22, 18),
+        (0,  0, 25, 20, 15),
+        (13,23, 25, 17, 11),
+        (24,26, 20, 11,  5),
+        (21,24, 16,  5,  1),
+        (5,  7,  2,  0,  0),
+        (0,  0,  0,  0,  0),
+        (0,  0,  0,  0,  0)]
+    def tuft(cell,uv,tag,axis):
+        # A short ruffle inset into the surface. No separate lock or tip.
+        P=np.array([m.V[i]*1000 for i in cell])
+        U=np.array(uv)
+        inner=[];uv2=[]
+        for j,amount in enumerate([.41,.81,1.,.65]):
+            p=mix(P.mean(0),P[j],.62)+axis*amount
+            inner.append(m.vert(p,'head'))
+            uv2.append(mix(U.mean(0),U[j],.41))
+        for j in range(4):
+            k=(j+1)%4
+            m.face([cell[j],cell[k],inner[k],inner[j]],tag,[uv[j],uv[k],uv2[k],uv2[j]])
+        m.face(inner,tag,uv2)
+    lifted={(1,6,10):v(9,-5,7), (1,8,7):v(7,-9,-2),
+            (-1,6.5,11):v(-10,1,7), (-1,7.5,9):v(-8,-8,3)}
+    for k,s in sides.items():
+        tag=m.tile('temple'+k,65,159)
+        rows=[]
+        for i,(z,_,w,depth,b) in enumerate(landmarks):
+            row={float(j):rings[i][s*j] for j in range(5,11)}
+            def shape(j,p,r):
+                if not r:return p
+                a=(j-6)*pi/8
+                d=unit(v(s*cos(a),-sin(a),.43*np.clip((z-1705)/85,-1,1)))
+                variation=2.8*sin(1.9*i+4.4*j+1.4*s)+1.6*sin(2.9*j-1.3*i+.8*s)
+                return p+d*(r+variation*min(1,r/9))
+            for j in range(6,11):
+                if j==10 and s<0:continue
+                idx=row[j]
+                if fullness[i][j-6]:
+                    m.V[idx]=shape(j,m.V[idx]*1000,fullness[i][j-6])*.001
+            if 2<=i<=12:
+                for j in ([5.5,6.5] if 9<=i<=12 else [])+[7.5,8.5,9.5]:
+                    if j==5.5:
+                        p=v(s*w*.968,(depth[5]+depth[6])*.52,z)
+                        p+=v(s,0,.23)*[6,14,12,1][i-9]
+                    else:
+                        a=(j-6)*pi/8
+                        p=v(s*w*cos(a),-b*sin(a),z)
+                        r=.5*sum(fullness[i][int(j)-6:int(j)-4])
+                        if j==7.5 and 3<=i<=8:r+=10
+                        p=shape(j,p,r)
+                    row[j]=m.vert(p,'head')
+            rows.append(row)
+        for i in range(len(rows)-1):
+            for j in range(5,10):
+                if j==5 and not 1<=i<13:continue
+                if j==6 and 3<=i<8:continue
+                chart=tag if j==5 else 'occiput'
+                def uv(h,a):
+                    if j==5:return (a-5,(1809-landmarks[h][0])/215)
+                    return (.5+(a-10)*s/8,(landmarks[h][1]-19)/382)
+                lo,hi=rows[i],rows[i+1]
+                # Triangles terminate each half column without a T-junction.
+                for a,b in [(j,j+.5),(j+.5,j+1)]:
+                    strip=[(i,a),(i,b),(i+1,b),(i+1,a)]
+                    strip=[(h,u) for h,u in strip if u in rows[h]]
+                    pts=[rows[h][u] for h,u in strip]
+                    uvs=[uv(h,u) for h,u in strip]
+                    if len(pts)==4 and (s,a,i) in lifted:tuft(pts,uvs,chart,lifted[s,a,i])
+                    elif len(pts)>2:m.face(pts,chart,uvs)
+                if j+.5 not in lo or j+.5 not in hi:
+                    strip=[(i,j),(i,j+1),(i+1,j+1),(i+1,j)]
+                    if j+.5 in lo:strip=[(i,j+.5),(i+1,j+1),(i+1,j)]
+                    if j+.5 in hi:strip=[(i,j),(i,j+1),(i+1,j+.5)]
+                    m.face([rows[h][u] for h,u in strip],chart,[uv(h,u) for h,u in strip])
 def leg(m,k,s,old):
     A='leg'+k;B='shin'+k;C='foot'+k
     tag=m.tile('trouser'+k,192,406)
@@ -375,6 +427,7 @@ def baubles(m):
             if i:m.band(last,ring,tag,1-(i-1)/(len(profile)-1),1-i/(len(profile)-1),n//2)
             last=ring
         if cap[1]:m.cap(last,name+'Inside',32)
+    assert len(m.V)==1459, "Check the ribbon and cup weld indices"
     cup=v(-53,168,1143)
     M=lean(-24)@pitch(21)
     lathe('teacup',cup,[(23,-34),(36,-22),(49,30),(37,30),(27,-10)],9,bodyw(1143),M,tex=(103,89))
@@ -445,17 +498,6 @@ def baubles(m):
     ind={p:i for i,p in enumerate(keep)}
     m.V=[m.V[i] for i in keep];m.W=[m.W[i] for i in keep]
     m.F=[tuple(ind[rep.get(j,j)] for j in f) for f in m.F]
-    # A last stray curl catches the light above his hairline.
-    t=min((i for i,n in enumerate(m.tags) if n=='pate'),key=lambda i:norm(np.mean([m.V[j] for j in m.F[i]],0)-v(.025,.02,1.823)))
-    root=list(m.F.pop(t));m.tags.pop(t);m.U.pop(t)
-    # small swept tuft: a triangular stem leading into a hook
-    ctr=np.mean([m.V[j] for j in root],0)
-    tag=m.tile('wisp',37,40)
-    hoop=[m.vert((x,y,z),'head') for x,y,z in [(29,34,1839),(36,17,1832),(17,15,1840)]]
-    m.band(root,hoop,tag,0,.52)
-    tip=m.vert((54,24,1832),'head')
-    for j in range(3):
-        m.face([hoop[j],hoop[(j+1)%3],tip],tag,[(j/3,.52),((j+1)/3,.52),((j+.5)/3,1)])
 def chair(m):
     # grain follows the line from one tenon to the next
     def local(x,y,z):return pitch(-20)@v(x,y,z)+321*Z

@@ -4,7 +4,7 @@ import numpy as np
 paper=(206,201,192);dark=(37,36,34);white=(244,241,235)
 from filmdata import moments
 def plates():
-    w,h=1600,2182
+    w,h=1600,2970
     sheet=Image.new('RGB',(w,h),paper)
     d=ImageDraw.Draw(sheet)
     def band(y,bot,col,start=0,end=w):
@@ -53,5 +53,17 @@ def plates():
             x0=10+197.5*i
             paste(name+str(i),x0,x0+197.5,y+45,y+243,6,mode='motion')
             text(x0+97,y+246,f'{t:03}',12,(84,81,76),'center',1.25)
+    band(2182,2230,dark)
+    text(28,2207,'HEAD TURN    /    DETAIL',14,white)
+    text(1570,2207,'TALK    /    FRAME 027',14,white,'right')
+    for j,angle in enumerate([0,45,90,180]):
+        band(2230,2622,(177,172,165),400*j,400*(j+1))
+        paste('curl'+str(angle),400*j,400*(j+1),2230,2622,0,'portrait')
+    band(2622,2666,dark)
+    text(28,2644,'SAME ANGLES    /    2.5 M',14,white)
+    text(1570,2644,'FRONT     /     45°     /     90°     /     180°',14,white,'right')
+    band(2666,2970,paper)
+    for j,angle in enumerate([0,45,90,180]):
+        paste('dist'+str(angle),400*j,400*(j+1),2666,2970,0,'player')
     sheet.save('out/sheet.png')
 if __name__=='__main__':plates()

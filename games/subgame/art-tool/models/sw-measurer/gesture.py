@@ -15,6 +15,7 @@ def frame(a,b,c):
     return axes(a,b)@axes(*c).T
 def rotation(x,y,z): return yaw(x)@pitch(y)@lean(z)
 corrections={}
+payout={}
 elbows={}
 def anim(name,t):
     if t>=lengths[name]-1 or t<=1:t=0
@@ -49,6 +50,13 @@ def anim(name,t):
         R=param([(0,*R),(8,*R),(13,-142,510,244),(20,-159,648,598),(26,-211,490,888),(31,-205,510,873),(39,-208,514,875),(46,-164,633,694),(53,-142,515,248),(59,*R),(64,*R),(66,*R)])
         L+=v(0,0,44)*smooth((t-19)/8)*smooth((47-t)/7)
         R+=v(0,0,44)*smooth((t-19)/8)*smooth((47-t)/7)
+        # Set the same length of cord between her hands throughout the lift.
+        active=smooth((t-8)/4)*smooth((59-t)/4)
+        sighted=smooth((t-19)/8)*smooth((47-t)/7)
+        L[0]+=active*(54-13*smooth((t-14)/6)*smooth((53-t)/6))-sighted*106
+        L[1]+=sighted*28
+        R[1]+=sighted*26
+        R[0]=mix(R[0],L[0]-np.sqrt(max(0,(274-7*sighted)**2-norm((R-L)[1:])**2)),active)
         sight=param([(0,0),(8,0),(13,.25),(19,.59),(26,1),(40,1),(47,.69),(54,.25),(59,0),(66,0)])[0]
     # Nested controls lead the shoulder blades, neck, and gaze by a few frames.
     def put(n,p,r):f[n]=(p,r)
@@ -104,6 +112,11 @@ def anim(name,t):
         wrist=g-dr*(118+6*(1-sight))-across*1
         if s==1:wrist+=v(5.4,0,0)*(1-sight)+v(10,0,6)*sat((L[2]-20)/17)*(1-sight)
         else:wrist+=v(0,.6,0)*(1-sight)
+        if name=='pull':
+            if k=='L':
+                wrist+=v(-16,1,1)*smooth((t-8)/3)*smooth((59-t)/3)*(1-smooth((sight-.24)/.19))
+            else:
+                wrist-=v(0,25,0)*smooth((sight-.16)/.32)
         pole=v(.59*s,-.96,-.65)
         if s==1:pole=v(-.29,.83,-.15)
         pole=mix(pole,v(.36*s if s<0 else -.18,.18,-1),sight)
@@ -123,6 +136,9 @@ def anim(name,t):
             shift=(wrist-aim)*.86
             A+=shift
             B,aim,ru,rf=ik(A,wrist,pole,287.33,243.5)
+        if name=='pull' and k=='L':
+            B+=v(57,29,6)*smooth((t-7)/4)*smooth((18-t)/5)*smooth((60-t)/4)
+            B+=v(57,29,6)*smooth((60-t)/4)*smooth((t-49)/5)
         if (name,t,k) in elbows:B=elbows[name,t,k]
         for n,start,end in ((U,A,B),(F,B,wrist)):
             d=P0[F if n==U else H]-P0[n]
@@ -144,6 +160,9 @@ def anim(name,t):
         put('grip'+k,g,rr)
     if (name,t) in corrections:
         for n,shift in corrections[name,t].items():put(n,f[n][0]+shift,f[n][1])
+    if payout:
+        f.update(payout[t if name=='pull' else 0])
+        if name=='flinch':f['gripR']=(f['gripR'][0]+fl*v(-3,9,6),f['gripR'][1])
     return f
 def filter_elbows():
     # Damp changes of pole near the straight-arm singularity, keeping contacts locked.

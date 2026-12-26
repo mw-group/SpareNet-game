@@ -45,10 +45,9 @@ def bind(allm):
                     m.rest[i,0]=s*max(.008,m.rest[i,0]*s)
                 if 'shinR' in w and 'legR' in w:
                     m.rest[i,2]=np.clip(m.rest[i,2],-.064,.098)
-            m.rest[1108,0]=.024
-            m.rest[502,0]=0
-            m.rest[770:773,1]=.503
-            m.rest[771,2]=.105
+            
+            m.rest[[m.idmap[k] for k in range(770,773)],1]=.503
+            m.rest[m.idmap[771],2]=.105
             m.P=deform(m,initial)
         print(m.name,'bind bounds',m.rest.min(0).round(3),m.rest.max(0).round(3))
 def deform(m,f):
@@ -61,7 +60,7 @@ def put(path,models,skinned=True):
     g=dict(asset=dict(version='2.0',generator='Blender 5.1 | Surveyor'),scene=0,
         scenes=[dict(nodes=[0])],nodes=[],buffers=[{}],bufferViews=[],accessors=[],meshes=[],
         images=[dict(mimeType='image/jpeg',name='Paper',bufferView=0)],textures=[dict(source=0)],
-        materials=[dict(name='Oiled cloth',pbrMetallicRoughness=dict(baseColorTexture=dict(index=0),metallicFactor=0,roughnessFactor=1),extensions={'KHR_materials_unlit':{}})],
+        materials=[dict(name='Oiled cloth',doubleSided=True,pbrMetallicRoughness=dict(baseColorTexture=dict(index=0),metallicFactor=0,roughnessFactor=1),extensions={'KHR_materials_unlit':{}})],
         extensionsUsed=['KHR_materials_unlit'])
     buf=bytearray()
     def view(b):
@@ -76,7 +75,7 @@ def put(path,models,skinned=True):
         if bounds:
             spec.update(min=a.reshape(len(a),-1).min(0).tolist(),max=a.reshape(len(a),-1).max(0).tolist())
         g['accessors'].append(spec);return len(g['accessors'])-1
-    view(open('tmp/paper.jpg','rb').read())
+    view(open('tmp/paper.jpg' if skinned else 'tmp/rope.jpg','rb').read())
     if skinned:
         g['nodes'].append(dict(name='sw-human',children=[1]))
         for k in skin['joints']:

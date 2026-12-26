@@ -152,8 +152,8 @@ def head(m,prev):
         tufts={5:{1:(-18,-19,-30),14:(19,-17,-27),0:(-9,-27,-4)},
               8:{2:(-21,-16,-20),13:(23,-10,-26),15:(9,-18,-18)},
               10:{3:(-15,14,-28),12:(18,7,-32),1:(-18,-24,-18),14:(15,-21,-17)},
-              11:{4:(-23,16,-30),5:(-28,11,-28),10:(13,12,-17),13:(30,0,-6)},
-              12:{3:(-31,9,-9),6:(-29,14,-29),11:(19,11,-15),14:(24,-17,-6),0:(-17,-15,8)},
+              11:{4:(-23,16,-30),5:(-19,9,-22),10:(13,12,-17),13:(30,0,-6)},
+              12:{3:(-31,9,-9),6:(-14,9,-15),11:(19,11,-15),14:(24,-17,-6),0:(-17,-15,8)},
               13:{2:(-31,2,4),12:(30,6,10),8:(-7,13,2),15:(20,-21,10)},
               14:{5:(-25,8,7),10:(17,19,-2),13:(27,-10,4)}}
         m.band(prev,L,(560 if i==0 else rows[i-1][-1])/560,d/560,'face',tufts=tufts.get(i))
@@ -206,6 +206,7 @@ def arm(m,k,s,opening):
                 w=blend(U,'shoulder'+k,[.92,.6,.24][i])
                 p+=v(5,30,0)*sat(-out+.12)*[.76,1.,.4][i]
             if i>10:w=blend(F,H,.04 if i==11 else .54)
+            if k=='L' and i==12 and j in (3,4,5,6):p+=v(.6,-1,6)
             if i in (5,6,7,8,9,10):
                 w=blend(U,F,[.17,.31,.54,.64,.80,.98][i-5])
                 if s<0:w=blend(U,F,[.34,.425,.50,.55,.66,.87][i-5])
@@ -352,6 +353,7 @@ def coil():
     prev=None
     # Five bruised crowns in an eight-sided bundle. The turns are laid in the paint.
     for j in range(41):
+        if j in (10,26):continue
         i=j%40
         u=i/40
         a=2*pi*u+.22
@@ -370,30 +372,11 @@ def coil():
             w=blend('hips','chest',smooth((p[2]-383)/351))
             L.append(m.add(p,w) if j<40 else first[l])
         if j==0:first=L
-        else:m.band(prev,L,(j-1)/40,j/40,'coil')
+        else:m.band(prev,L,oldtime,j/40,'coil')
+        oldtime=j/40
         prev=L
-    # The hand-held working length. Both ends terminate inside the curl of the fingers.
-    R=pos('gripR');L=pos('gripL')
-    for j in range(6):
-        t=j/5
-        ctr=mix(R,L,t)
-        if j==4:ctr+=v(3,-25,-38)
-        if j==3:ctr+=v(1,-22,-7)
-        ring=[]
-        for l in range(6):
-            x,y=trig(l/6)
-            p=ctr+ori('gripR')@v(0,x*16,y*16)
-            if j==5:
-                angle=(4+l)*pi/3
-                p=ctr+v(22.6*cos(angle),0,23.09401*sin(angle))
-            if j==4:
-                
-                D=unit(v(1,1.05,-.79))
-                p=ctr+axes(D,v(-.4,1,.5))@v(0,x*16,y*16)
-                
-            ring.append(m.add(p,blend('gripR','gripL',t)))
-        if j:m.band(old,ring,(j-1)/5,t,'span')
-        old=ring
+    from payout import lay
+    lay(m)
     # Saddle the hank high with hemp ties through the yoke.
     for side,anchors in [('R',[(-129,102,777),(-117,150,796),(-109,211,773)]),
                          ('L',[(141,124,772),(143,158,783),(146,215,759)])]:
@@ -416,7 +399,7 @@ def coil():
 def line(solo=False):
     m=Clay('sw-rope' if solo else 'line')
     # All running parts use an identical hexagonal lay, flat at the ground.
-    sec=[(0,1),(900,1),(960,1),(969,1.53),(984,1.87),(1000,1.9),(1018,1.75),(1031,1.45),(1040,1),(1100,1),(2000,1)] if solo else [(300,1),(370,1),(392,1.54),(414,1.55),(440,1),(490,1),(513,1.55),(537,1.55),(560,1),(710,1),(900,1)]
+    sec=[(0,1),(900,1),(960,1),(969,1.53),(984,1.87),(1000,1.9),(1018,1.75),(1031,1.45),(1040,1),(1100,1),(2000,1)] if solo else [(600,1),(900,1)]
     for j,(y,r) in enumerate(sec):
         ring=[]
         for l in range(6):
@@ -453,4 +436,6 @@ def model():
     allm=[body(),coil(),line(),line(True)]
     for m in allm:m.tidy()
     relax(allm[0])
+    import tailor
+    tailor.tailor(allm[0])
     return allm
