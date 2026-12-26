@@ -610,6 +610,11 @@ export class Pack {
     } else if (f.stance !== 'idle') return false;
     m.jam = false; this.begin(o, f, m, s, p.amiss, 1); return true;
   }
+  /** Two hammers of the same kind that come down at once sound like one: this one lifts its own only when it will be heard. */
+  private offBeat(f: Body, up: Body[], s: Sort, id: string): boolean {
+    const at = this.now + s.moves[id].hit;
+    return up.every((e) => e === f || e.sort !== f.sort || (e.stance !== 'act' && e.stance !== 'idle') || Math.abs((this.minds.get(e.id) as Mind).bites - at) >= 0.3);
+  }
   /** The two of them: to either side of him, and then in time. False: it is alone by now and fights like others. */
   private beats(dt: number, f: Body, m: Mind, s: Sort, p: NonNullable<Sort['pair']>, hero: HeroBody, up: Body[], o: Order): boolean {
     const b = up.find((q) => q.id === m.mate), v = s.phases[m.phase].speed;
@@ -620,7 +625,7 @@ export class Pack {
       const d = Math.hypot(m.lost.x - f.x, m.lost.z - f.z); o.face = bearing(f, m.lost); o.turn = s.turn; m.wait -= dt;
       // Something may stand between: then it strikes from where it is, and goes on there.
       if (m.wait < -5 && d > 2.1) { m.lost.x = f.x + (m.lost.x - f.x) / d * 1.8; m.lost.z = f.z + (m.lost.z - f.z) / d * 1.8; }
-      if (d > 2.1 && m.wait >= -5) walk(o, o.face, v * 0.7); else if (d < 1.4 && m.wait > 0) walk(o, o.face + 180, v * 0.5); else if (m.wait <= 0) { this.begin(o, f, m, s, p.alone, 1); m.wait = 0; }
+      if (d > 2.1 && m.wait >= -5) walk(o, o.face, v * 0.7); else if (d < 1.4 && m.wait > 0) walk(o, o.face + 180, v * 0.5); else if (m.wait <= 0 && this.offBeat(f, up, s, p.alone)) { this.begin(o, f, m, s, p.alone, 1); m.wait = 0; }
       return true;
     }
     this.grave.set(f.id, { x: f.x, z: f.z });
@@ -631,7 +636,7 @@ export class Pack {
       const both = [f, b], ready = b.stance === 'idle' && !q.cue && !q.jam && q.awake && b.stop <= 0 && hero.stance !== 'down' && Math.abs(hero.y - f.y) < 1.5 && both.every((e) => gap(e) < 2.6);
       const seen = both.every((e) => Math.abs(angle(bearing(hero, e) - hero.face)) < 105), wide = Math.abs(apart) > 50 && Math.abs(apart) < 135;
       const free = up.every((e) => e === f || e === b || this.now > (this.minds.get(e.id) as Mind).lastBite + 0.3);
-      if (m.wait <= 0 && ready && free && ((seen && wide) || m.wait < -3)) {
+      if (m.wait <= 0 && ready && free && ((seen && wide) || m.wait < -3) && this.offBeat(f, up, s, p.first) && this.offBeat(f, up, s, p.second)) {
         const ring = m.last !== p.ring && both.every((e) => gap(e) < 1.9) && this.rnd() < 0.34;
         this.begin(o, f, m, s, ring ? p.ring : p.first, 1); q.cue = ring ? p.ring : p.second; return true;
       }
