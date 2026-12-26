@@ -1,9 +1,18 @@
-import os,sys,bpy,bmesh
+import os,sys
+here=os.path.dirname(os.path.realpath(__file__));os.chdir(here);sys.path.insert(0,here)
+
+# For the accepted model use "python3 make.py --repaint". This path never
+# loads the DCC, triangulates the mesh or re-bakes any animation.
+if __name__ == '__main__' and '--repaint' in sys.argv:
+    import repaint
+    repaint.deliver()
+    raise SystemExit(0)
+
+import bpy,bmesh
 import numpy as np
 from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 from collections import Counter
-here=os.path.dirname(os.path.realpath(__file__));os.chdir(here);sys.path.insert(0,here)
 import form
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene

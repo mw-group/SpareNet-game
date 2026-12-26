@@ -3,8 +3,8 @@ import numpy as np,struct,json,io
 from PIL import Image
 import form,publish,controls,inspect_mesh
 class GLB:
-    def __init__(self):
-        b=open('out/sw-caller.glb','rb').read()
+    def __init__(self,path='out/sw-caller.glb'):
+        with open(path,'rb') as f:b=f.read()
         magic,v,size,n,typ=struct.unpack_from('<4sIII4s',b)
         assert magic==b'glTF' and v==2 and size==len(b)
         self.g=g=json.loads(b[20:20+n]);self.buf=b[28+n:]
@@ -12,9 +12,11 @@ class GLB:
         assert len(g['images'])==1 and len(g['materials'])==1
         image=self.raw(g['images'][0]['bufferView'])
         tex=Image.open(io.BytesIO(image));assert tex.format=='JPEG' and tex.size==(512,512)
-        assert open('tmp/ink.jpg','rb').read()==image
+        self.texture=tex.convert('RGB')
+        self.jpeg=image
         self.nodes=g['nodes'];self.parents={i:j for j,n in enumerate(self.nodes) for i in n.get('children',[])}
         self.joints=g['skins'][0]['joints'];self.names=[self.nodes[i]['name'] for i in self.joints]
+        assert self.names==list(controls.bones)
         self.bind=self.access(g['skins'][0]['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1)
         self.meshes=[]
         for num,m in enumerate(g['meshes']):
