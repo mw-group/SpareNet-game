@@ -126,9 +126,9 @@
 ### 要用户点头的
 收绳的是她丈夫、秤灯是为了找她才点的，这两件是新想的，用户还没有听过。三片里用不到，不耽误做。
 
-## 三，台词和字条（09，第一稿 12-26 17:35）
+## 三，台词和字条（09；12-26 17:50 和“二之一”对过，04 写的几句已并进来）
 
-标 ★ 的句子靠她的身世才能定，等 04 写完再对。现在的写法不碰三件事：她知不知道主角是谁，认不认得看门老人，最后能不能站在地上。
+要用的句子都在这一节，“二之一”里的那张表不必另外再读。
 
 ### 她怎么说话
 
@@ -145,7 +145,7 @@
 
 | 中 | 日 | 英 |
 |---|---|---|
-| 没让风带走。算你走运。 | 風に連れていかれなかったのね。運がいい。 | The wind did not take you. That was luck. |
+| 你的脚，踩得到地。 | あなた、足が地につくのね。 | Your feet reach the ground. |
 | 把灯点上。你飘起来，我才看得见。 | 灯をつけて。あなたが浮いてきたら、見えるように。 | Light the lamp, so that I can see you when you come floating. |
 
 点上灯以后（教打斗）：
@@ -168,10 +168,11 @@
 
 | 中 | 日 | 英 |
 |---|---|---|
-| 给我。我替你按下去。 | こちらへ。わたしが沈めてあげる。 | Give it to me. I will press it in. |
+| 给我。到了我手里，就不是谁的了。 | こちらへ。わたしの手に乗れば、誰のものでもなくなる。 | Give it here. In my hands it is nobody's. |
 | 沉到底，就是你自己的了，秤也称不出来。 | 底まで沈めば、もうあなたのもの。秤にもかからない。 | Once it is all the way down it is yours, and no scale will find it. |
 
-以后每次按印，说一句，不重复，说完一圈再从头：
+以后每次按印，说一句，照这个次序，不跳。说完最后一句，再按她也不出声；下一次来到灯旁，再从头。
+**最后那句“是一个孩子的名字”，任何人、任何文字都不解释。**
 
 | 中 | 日 | 英 |
 |---|---|---|
@@ -183,8 +184,16 @@
 | 一声对不起。说晚了。 | ごめんなさい、がひとつ。間に合わなかった。 | One sorry. It came too late. |
 | 这里头没有伤心，只是累。 | 悲しみは入っていない。疲れただけ。 | No sorrow in this one. Only tired. |
 | 回家的路。每个拐弯都记着。 | 帰り道。曲がり角を、ぜんぶ覚えている。 | The way home. Every turn of it. |
-| 是一个孩子的名字。沉。 | 子どもの名前。重い。 | A child's name. Heavy. |
 | 这一点是高兴。高兴也有重量的。 | これは、うれしかったこと。それにも重さがある。 | This one is gladness. That weighs something too. |
+| 是一个孩子的名字。沉。 | 子どもの名前。重い。 | A child's name. Heavy. |
+
+大怪倒下以后的第一次按印，换成这一句（只一次，不算在上面一圈里）：
+
+| 谁 | 中 | 日 | 英 |
+|---|---|---|---|
+| 吞砝码的 | 别的都是凉的。这一份，还是温的。 | ほかのは冷たい。これは、まだ温かい。 | The others are cold. This one is still warm. |
+| 一家子 | 这一份里有好几个人。分不开。 | ひとりぶんじゃない。何人もいて、離れないの。 | There are several people in this one. They will not come apart. |
+| 扶正的 | 这一份怎么拿都是斜的。大概是我的手歪了。 | どう持っても傾く。わたしの手のほうね、きっと。 | However I hold this one, it slants. It must be my hands. |
 
 不够时：
 
@@ -200,9 +209,9 @@
 |---|---|---|---|
 | 5 | 刚才绳子松了一下。我没飘。 | さっき、紐がゆるんだ。でも、浮かなかった。 | The cord went slack just now. I did not float. |
 | 12 | 踩到一粒沙子。疼。真好。 | 砂を一粒、踏んだ。痛い。うれしい。 | I stepped on a grain of sand. It hurt. How good. |
-| 20 ★ | 你听。这是我的脚步。 | 聞いて。これ、わたしの足音。 | Listen. Those are my own footsteps. |
+| 20 | 你听。这是我的脚步。 | 聞いて。これ、わたしの足音。 | Listen. Those are my own footsteps. |
 
-第二句是她第一次说“真好”，前面别的地方不许用这两个字。次数由 05 按正常走完三片升的级数来定，第三句要落在三片以后。
+第二句是她第一次说“真好”，前面别的地方不许用这两个字。次数由 05 按正常走完三片升的级数来定。第三句要等整只脚踩到地，在三片以后。看得见的样子见“二之一”的“脚离地多高”，同一张表。
 
 ### 别的灯，第一次
 
@@ -210,12 +219,14 @@
 |---|---|---|---|
 | 坠物原 `field-porch` | 这里风大，椅子都会飞。我把绳子打了两个结。 | ここは風が強い。椅子も飛ぶの。紐は二重に結んである。 | The wind is strong here. Chairs fly. I have tied the cord twice. |
 | 秤柱 `pillar-foot` | 往下看，会觉得自己有分量。我常往下看。 | 下を見ると、重くなった気がする。わたしは、よく下を見る。 | Look down and you feel you weigh something. I look down often. |
+| 秤柱，第二次见面 | 腰上这个结，不是我打的。 | この結び目は、わたしのじゃない。 | I did not tie this knot. |
+| | 打结的人，像是在怕什么。 | 結んだ人は、何かが怖かったみたい。 | Whoever did was afraid of something. |
 
 ### 三只大怪倒下以后，下次见面
 
 | 谁 | 中 | 日 | 英 |
 |---|---|---|---|
-| 吞砝码的 ★ | 大秤动了。绳子把我拽了一下。 | 大秤が動いた。紐が、わたしを引いた。 | The great scale moved. The cord gave me a tug. |
+| 吞砝码的 | 大秤动了。绳子把我拽了一下。 | 大秤が動いた。紐が、わたしを引いた。 | The great scale moved. The cord gave me a tug. |
 | | 你手上全是铅味。先洗手，再去吃饭。 | 手が鉛くさい。洗ってから、食べに行きなさい。 | Your hands smell of lead. Wash them before you eat. |
 | 一家子 | 从前夜里，那边总有椅子响。 | 前は、夜になると椅子の音がしたの。 | At night there used to be the sound of chairs over there. |
 | | 昨晚没有。我倒睡不着了。 | ゆうべは、しなかった。かえって眠れなかった。 | Not last night. I could not sleep for it. |
@@ -229,7 +240,8 @@
 | 第几次 | 中 | 日 | 英 |
 |---|---|---|---|
 | 1 | 抓住了。再高一点，我就够不着了。 | つかまえた。もう少し高かったら、届かなかった。 | Got you. A little higher and I could not have reached. |
-| 5 | 你飘回来的样子，我认得了。 | 浮いて帰ってくる姿、もう覚えた。 | I know you by the way you float now. |
+| 3 | 没让风带走。算你走运。 | 風に連れていかれなかったのね。運がいい。 | The wind did not take you. That was luck. |
+| 7 | 你飘回来的样子，我认得了。 | 浮いて帰ってくる姿、もう覚えた。 | I know you by the way you float now. |
 | 15 | 在这儿坐一会儿。灯不催人。 | 少し座っていって。灯は、急かさないから。 | Sit a while. The lamp is in no hurry. |
 | 30 | 我数过。后来不数了，只管接。 | 数えていたの。もうやめた。受けとめるだけ。 | I used to count. Now I only catch. |
 
@@ -238,7 +250,7 @@
 | 什么时候 | 中 | 日 | 英 |
 |---|---|---|---|
 | 压住了还走到灯旁 | 灯绳都让你压弯了。给我，或者放下。别这样走出去。 | 灯の綱がしなっている。渡すか、置くかして。そのまま行かないで。 | You are bending the lamp cord. Hand it over or set it down, but do not walk out like this. |
-| 放下过很多（一次放下，比升一级要的还多） | 你把那么多放在路上了。放得下，也是本事。 | あんなに、道に置いてきたのね。置けるのも、強さよ。 | You left all that on the road. It takes strength to set it down. |
+| 放下过很多（一次放下，比升一级要的还多） | 你把那么多放在路上了。路不嫌沉。 | あんなに、道に置いてきたのね。道は、重いとは言わない。 | You left all that on the road. The road does not complain. |
 | 身上一点也没有 | 今天和我一样轻。别站在风口。 | 今日は、わたしと同じくらい軽い。風の通り道に立たないで。 | As light as I am today. Keep out of the wind. |
 
 ### 没有新话时，和起身
@@ -247,6 +259,7 @@
 |---|---|---|---|
 | 再按一次 | 灯油还有。 | 油は、まだある。 | There is oil yet. |
 | 再按一次 | 风小了。 | 風が、やんできた。 | The wind is dropping. |
+| 按过八次印以后（一次） | 别人的，我拿得住。我自己的，本来就没有多少。 | ひとのなら、持てるの。わたしのは、もともと、あまりなかったから。 | Other people's I can hold. I never had much of my own. |
 | 起身 | 去吧。灯我看着。 | 行きなさい。灯は見ているから。 | Go on. I will mind the lamp. |
 
 一次见面只挑一条，从上往下看哪条先合：第一次见，大怪以后，别的灯第一次，她的脚，死了回来，压住了，放下很多，一点没有，没有新话。
@@ -277,12 +290,11 @@
 
 - 现在收条最下面写“身上 52 → 2，50 沉进肩里，不再压秤”，这两行数字留着，那是玩家要算的账。
 - 她的话放在纸外面，灯旁边，用对话的小纸条，跟着盖印那一下出来，自己走，不用按。
-- 印由她来盖：手从右边伸进来按下去。没有这个动作，也可以只有印，不碍事。
+- 印由她来盖：手从右边伸进来按下去。重量不够时，她的手停在印上面，按不下去。没有这个动作，也可以只有印，不碍事。
 - 连按几次印，只说第一句，别的不接着说。
 
 ### 要别人对的
 
-- 04：两处 ★；她算不算第九个“人”；摆碗的七只碗里有没有她的一只（我的稿里不提）。
 - 05：按印 5、12、20 次是不是合适；“一次放下很多”的线。
 - 02：“石头落地那一下最慢”在第一片拴脚的身上说得对不对。
-- 07：三种动作：举灯，伸手接住，按印。
+- 07：三种动作：举灯，伸手接住，按印。手不碰主角的胸口，不跪，不行礼（见“二之一”）。脚的高低有四档，绳子要能绷直和松下来。
