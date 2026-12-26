@@ -141,4 +141,6 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   const q = make([{ sort: 'hungout', x: 0, z: 6 }]); let off = 0; q.ring.hero.z = 5.2; q.run(20, (r) => { well(r); r.hero.x = 4; r.hero.z = 5; off = Math.max(off, Math.abs(r.foes[0].z - 6)); }); say('hungout: keeps to its line and comes along it', off < 0.3 && q.ring.foes[0].x > 3 && q.seen.length > 1, `${off.toFixed(2)} m off, ${q.seen.map((e) => e.move).join(' ')}`);
   const far = make([{ sort: 'hungout', x: 0, z: 6 }]); far.ring.hero.x = 0; far.run(15, (r) => { well(r); r.hero.x = 0; r.hero.z = 2.5; }); say('hungout: cannot reach one between the lines', !far.seen.length, far.seen.map((e) => e.move).join(' '));
 }
+// The other striker fell behind a bench: the one that is left does not walk against it for ever.
+{ const q = make([{ sort: 'striker', x: -1.5, z: 4 }, { sort: 'striker', x: 1.5, z: 4 }]); q.ring.hero.z = 1; let n = 0; q.run(20, (r) => { well(r); const [a, b] = r.foes; if (r.now > 3 && b.stance !== 'dead') { b.x = 4; b.z = 9; b.hp = 0; b.stance = 'dead'; } if (r.now > 3) { if (a.stance === 'idle') { a.x = -1.5; a.z = 4; } else n++; } }); say('striker: the last one strikes though it cannot get there', n > 60, `${n}`); }
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

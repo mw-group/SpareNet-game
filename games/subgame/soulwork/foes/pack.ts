@@ -396,7 +396,9 @@ export class Pack {
       if (f.hp < m.lost.hp) return false;
       // It goes on where the other one stood, and leaves out the other one's blow.
       const d = Math.hypot(m.lost.x - f.x, m.lost.z - f.z); o.face = bearing(f, m.lost); o.turn = s.turn; m.wait -= dt;
-      if (d > 2.1) walk(o, o.face, v * 0.7); else if (d < 1.4 && m.wait > 0) walk(o, o.face + 180, v * 0.5); else if (m.wait <= 0) { this.begin(o, f, m, s, p.alone, 1); m.wait = 0; }
+      // Something may stand between: then it strikes from where it is, and goes on there.
+      if (m.wait < -5 && d > 2.1) { m.lost.x = f.x + (m.lost.x - f.x) / d * 1.8; m.lost.z = f.z + (m.lost.z - f.z) / d * 1.8; }
+      if (d > 2.1 && m.wait >= -5) walk(o, o.face, v * 0.7); else if (d < 1.4 && m.wait > 0) walk(o, o.face + 180, v * 0.5); else if (m.wait <= 0) { this.begin(o, f, m, s, p.alone, 1); m.wait = 0; }
       return true;
     }
     this.grave.set(f.id, { x: f.x, z: f.z });

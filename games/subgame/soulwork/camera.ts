@@ -66,12 +66,14 @@ export class Eye {
       return seen ? k * ROUND : 1;
     };
     const plain = foe ? room(0, this.pitch) : ROUND; this.stay -= dt; this.tight = !foe ? 0 : plain < 2.1 || (this.pressed > 0.5 && !this.tight && this.stay < 0) ? 0.6 : plain > 2.8 ? this.tight - dt : this.tight;
+    // A vast one bends over him: from straight above there would be nothing to see but its back, and so that way comes last.
+    const vast = !!foe && foe.r > 0.9;
     if (this.tight > 0) {
-      const was = this.wayO || this.wayP, stay = this.stay > 0 && was && room(this.wayO, this.wayP) > 1.2; let best = -9, o = 0, p = 0;
+      const was = this.wayO || this.wayP, stay = this.stay > 0 && was && (!vast || !!this.wayO) && room(this.wayO, this.wayP) > 1.2; let best = -9, o = 0, p = 0;
       for (const u of [0, 25, -25, 45, -45, 65, -65, 80, -80, 100, -100]) for (const v of [4, 18, 34, 50, 87]) {
         // Much room is good, a long way round and a steep look are not, and the way once taken is kept. In a corner only the way straight up is free, under a low roof only a low one.
-        const same = was && u === this.wayO && v === this.wayP, side = was && Math.sign(u) === Math.sign(this.wayO); if (stay && !side) continue;
-        const k = Math.min(room(u, v), 3.2) - Math.abs(u) / 70 - (v > 60 ? 1.5 : v < 9 ? 0.3 : v / 90) + (same ? 0.35 : 0) + (side ? 0.4 : 0); if (k > best) { best = k; o = u; p = v; }
+        const same = was && u === this.wayO && v === this.wayP, side = was && (!vast || !!u) && Math.sign(u) === Math.sign(this.wayO); if (stay && !side) continue;
+        const k = Math.min(room(u, v), 3.2) - Math.abs(u) / 70 - (v > 60 ? (vast ? 2.3 : 1.5) : v < 9 ? 0.3 : v / 90) + (same ? 0.35 : 0) + (side ? 0.4 : 0); if (k > best) { best = k; o = u; p = v; }
       }
       if (!was || Math.sign(o) !== Math.sign(this.wayO)) this.stay = 1.2; if (best > -9) { this.wayO = o; this.wayP = p; }
     } else this.wayO = this.wayP = 0;
@@ -185,8 +187,8 @@ export class Eye {
     this.pressed = soft(this.pressed, foe ? Math.max(0, Math.min(1, (2 - Math.hypot(eye.x - h.x, eye.y - h.y - HEAD, eye.z - h.z)) / 0.8)) : 0, foe ? 10 : 3, dt); const both = Math.max(turned, this.pressed);
     if (both > 0.001) {
       const i = v(h.x - eye.x, h.y + 0.3 + this.pressed - eye.y, h.z - eye.z), j = v(this.top.x - eye.x, this.top.y - eye.y, this.top.z - eye.z), apart = Math.acos(Math.max(-1, Math.min(1, i[0] * j[0] + i[1] * j[1] + i[2] * j[2]))) * DEG;
-      // Too far apart for one picture: he stays in it, and of the foe the lower part.
-      const w = Math.min(0.5, 35 / Math.max(1, apart)), sin = Math.max(0.01, Math.sin(apart / DEG)), p1 = apart > 2 ? Math.sin((1 - w) * apart / DEG) / sin : 1, p2 = apart > 2 ? Math.sin(w * apart / DEG) / sin : 1, k = v(i[0] * p1 + j[0] * p2, i[1] * p1 + j[1] * p2, i[2] * p1 + j[2] * p2);
+      // Too far apart for one picture: he stays in it, and of the foe the lower part. A large one has its name and life at the bottom of the picture: he stays above that.
+      const w = Math.min(0.5, (foe && foe.r > 0.9 ? 26 : 35) / Math.max(1, apart)), sin = Math.max(0.01, Math.sin(apart / DEG)), p1 = apart > 2 ? Math.sin((1 - w) * apart / DEG) / sin : 1, p2 = apart > 2 ? Math.sin(w * apart / DEG) / sin : 1, k = v(i[0] * p1 + j[0] * p2, i[1] * p1 + j[1] * p2, i[2] * p1 + j[2] * p2);
       for (const c of [0, 1, 2]) n[c] += (k[c] - n[c]) * both;
       fov += (Math.max(66, Math.min(78, apart + 8)) - FOV) * both;
     }

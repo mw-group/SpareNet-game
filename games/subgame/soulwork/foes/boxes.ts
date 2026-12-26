@@ -643,10 +643,10 @@ const weigher: Figure = {
 
 /** Between the boards nothing is seen of it but the tips of its fingers. */
 const uf = (t: number, p: Record<string, Put> = {}): Key => k(t, { all: m(0, -1.3, 0), ...p });
-const HANDS: Record<string, Put> = { all: m(0, -0.94, 0), armL: r(-176, 0, -16), armR: r(-178, 0, 10), board: m(0, 0.24, -0.3, [-46, 0, 0]) };
+const HANDS: Record<string, Put> = { all: m(0, -0.94, 0), armL: r(-176, 0, -16), armR: r(-178, 0, 10), board: m(0, 0.24, -0.3, [-46, 0, 0]), left: m(-0.06, 0.22, -0.1, [-12, 0, 16]), right: m(0.06, 0.2, -0.1, [-10, 0, -17]) };
 const underfloor: Figure = {
   parts: [
-    { id: 'board', at: [0, 0.02, 0], size: [0.34, 0.06, 1.3], look: 'cloth' }, { id: 'left', at: [-0.44, 0.02, 0.1], size: [0.44, 0.06, 1.2], look: 'cloth' }, { id: 'right', at: [0.46, 0.02, -0.06], size: [0.46, 0.06, 1.2], look: 'cloth' }, { id: 'all', at: [0, 0, 0], look: 'skin' },
+    { id: 'board', at: [0, 0.02, 0], size: [0.34, 0.06, 1.3], look: 'cloth' }, { id: 'left', at: [-0.44, -0.06, 0.1], size: [0.44, 0.06, 1.2], look: 'cloth' }, { id: 'right', at: [0.46, -0.06, -0.06], size: [0.46, 0.06, 1.2], look: 'cloth' }, { id: 'all', at: [0, 0, 0], look: 'skin' },
     { id: 'body', on: 'all', at: [0, 0.1, 0], size: [0.5, 0.84, 0.1], mid: [0, 0.4, 0], look: 'cloth' }, { id: 'head', on: 'body', at: [0, 0.86, 0], size: [0.24, 0.24, 0.12], mid: [0, 0.1, 0], look: 'face' },
     { id: 'armL', on: 'body', at: [-0.24, 0.7, 0], size: [0.09, 1.0, 0.09], mid: [0, -0.48, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.24, 0.7, 0], size: [0.09, 1.0, 0.09], mid: [0, -0.48, 0], look: 'skin' },
     { id: 'palmL', on: 'armL', at: [0, -1.04, 0], size: [0.18, 0.2, 0.06], look: 'skin' }, { id: 'palmR', on: 'armR', at: [0, -1.04, 0], size: [0.18, 0.2, 0.06], look: 'skin' },
@@ -655,7 +655,7 @@ const underfloor: Figure = {
   poses: {
     listens: [uf(0), uf(2, { board: m(0, 0.015, 0) }), uf(4)], drags: [uf(0), uf(0.6, { board: m(0, 0.03, 0, [2, 0, 0]) }), uf(1.2)],
     // Whoever stands on it hides the middle one from the eye, so the boards on both sides of him come up as well.
-    clutch: [uf(0), uf(0.3, { board: m(0, 0.06, 0, [-6, 0, 0]), left: m(0, 0.07, 0, [-7, 0, 5]), right: m(0, 0.05, 0, [-5, 0, -5]) }), uf(0.6, { board: m(0, 0.12, -0.1, [-16, 0, 0]), left: m(0, 0.16, -0.1, [-18, 0, 12]), right: m(0, 0.14, -0.1, [-15, 0, -13]), all: m(0, -1.24, 0), armL: r(-178, 0, -8), armR: r(-178, 0, 8) }), uf(0.75, HANDS), uf(1.1, { ...HANDS, armL: r(-150, 0, -30), armR: r(-120, 0, 30) }), uf(2.3, { ...HANDS, armL: r(-140, 0, -34), armR: r(-116, 0, 34) }), uf(2.7)],
+    clutch: [uf(0), uf(0.3, { board: m(0, 0.06, 0, [-6, 0, 0]), left: m(0, 0.17, 0, [-7, 0, 6]), right: m(0, 0.14, 0, [-5, 0, -6]) }), uf(0.6, { board: m(0, 0.12, -0.1, [-16, 0, 0]), left: m(0, 0.32, -0.1, [-18, 0, 14]), right: m(0, 0.28, -0.1, [-15, 0, -15]), all: m(0, -1.24, 0), armL: r(-178, 0, -8), armR: r(-178, 0, 8) }), uf(0.75, HANDS), uf(1.1, { ...HANDS, armL: r(-150, 0, -30), armR: r(-120, 0, 30) }), uf(2.3, { ...HANDS, armL: r(-140, 0, -34), armR: r(-116, 0, 34) }), uf(2.7)],
     hurt: [uf(0, { ...HANDS, armL: r(-176, 0, -40), armR: r(-176, 0, 40) }), uf(0.6)],
     // Long and flat it is pulled out over the boards.
     open: [uf(0, HANDS), k(0.5, { board: m(0, 0.24, -0.5, [-60, 0, 0]), all: m(0, 0.02, -0.3, [87, 0, 0]), armL: r(-170, 0, -20), armR: r(-170, 0, 20) }), k(1.8, { board: m(0, 0.24, -0.5, [-60, 0, 0]), all: m(0, 0.02, -0.3, [87, 0, 0]), armL: r(-166, 0, -24), armR: r(-166, 0, 24) }), uf(2.2)],
