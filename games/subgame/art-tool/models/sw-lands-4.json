@@ -1,0 +1,42 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 120 metres away over an open pale plain. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels; ink strokes are broad (at least 3 cm).",
+ "what": "Three large shapes that were found missing when the DROPFIELDS and the PILLAR, two places of a dark, melancholy action adventure seen from behind the hero, were looked at in the running game. Everything else of these places exists and is accepted: refs/drop-sheet.jpg and refs/shaft-sheet.jpg show it. Same brush, same strokes, same brightness; compare every render of yours with them side by side.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice for the whole game, refs/field.jpg and refs/pillar.jpg are the pictures of the two places: a real 3D world that seems painted with brush and black ink on old paper.\nWHY: the owner compared the running game with refs/field.jpg and refs/pillar.jpg. The heap of furniture reads as a BRICK WALL from far, because its upper edge is a straight line; and the great needle of the pillar stands alone, although in the picture a whole sheaf of broken timbers is wedged against it. Silhouette is everything here: judge each part first as a plain black shape on white.\nTHE TEXTURES EXIST ALREADY AND ARE NOT CHANGED. The two crests use refs/drop.jpg, sw-bracing uses refs/shaft.jpg. Paint nothing, make no new picture, use no image tool. Turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. Embed exactly the bytes of that one JPEG in each .glb and prove it with a checksum.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes. Do not make more proofs than asked for.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y.\n- Everything is closed all round, underside too.\n- Nothing passes through anything else inside one part EXCEPT where a leg or a beam is stuck into a mass: there the hidden end is cut off, no face lies inside another body; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts three pictures 1600 wide in paper-coloured mist, each with a dark plain figure of a man 1.8 m high: (1) a long wall of refs/sw-heap.glb six wide and two high with refs/sw-heap-top.glb on it and the two crests taking turns along its edge, from 12 metres; (2) the same from 60 metres as flat black silhouette on white: chairs, bed and wardrobe must be recognised; (3) the foot of the pillar like refs/pillar.jpg: refs/sw-needle.glb and refs/sw-needle-tip.glb scaled to 2.2 times their width (tip end 0.5 m above the floor), sw-bracing on the left of it.",
+ "models": [
+  {
+   "name": "sw-crest-a",
+   "triangles": 260,
+   "what": "Furniture that sticks out of the top of the heap, to be stuck on its upper edge: x -1.9..1.9, y -0.5..0.5, height -0.3..2.0 (what is under 0 is hidden in the heap). From left to right: a chair UPSIDE DOWN, its four legs in the air, 1.0 high; a tall bed head with two turned posts, leaning 20 degrees to the right, its top at 1.7; a table leg and the corner of a table top pointing up. Large gaps of sky between them. No common base plate.",
+   "far": "one simple form of at most 80 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; what sticks out against the sky must stay: legs stay separate legs, daylight stays daylight; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-crest-b",
+   "triangles": 260,
+   "what": "A second one, unlike the first, same rules: x -1.9..1.9, y -0.5..0.5, height -0.3..2.4. A wardrobe stuck in askew, leaning 25 degrees to the left, only its upper half visible, top corner at 2.3; beside it the back of a chair with its spindles, tipped forward; the upper part of a tall clock leaning 12 degrees to the right, its top at 1.5; one single turned leg straight up.",
+   "far": "one simple form of at most 70 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; what sticks out against the sky must stay: legs stay separate legs, daylight stays daylight; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-bracing",
+   "triangles": 420,
+   "what": "The sheaf of timbers wedged against the needle in refs/pillar.jpg, the great shape on the left of the picture: x -9..-0.75, y -3.2..3.2, height 0..14. Origin: the point on the floor right under the needle, which hangs at x 0 (0.75 in radius up to height 8, then the same). NINE OR TEN heavy square timbers 0.35 to 0.5 thick, each standing in its own rough block of stone (0.9 x 0.8 x 0.45) at x -9..-3.5, spread in y, and all leaning towards the needle, at different heights between 5 and 14; four of them BROKEN in the middle or near the top: splintered pale ends, the upper half hangs in the others or is missing; two thinner ones run across. The upper ends stop 5 to 10 cm short of the needle. They cross each other close by but never pass through one another. Much daylight between them low down, a dense dark mass towards the top. Dark weathered wood, the broken ends pale: the darkest great shape in the room after the needle. No blue cloth.",
+   "far": "one simple form of at most 140 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; what sticks out against the sky must stay: legs stay separate legs, daylight stays daylight; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/assets/sheets/drop.jpg",
+  "soulwork/assets/sheets/shaft.jpg",
+  "art-tool/build/x/refs3/drop-sheet.jpg",
+  "art-tool/build/x/refs3/shaft-sheet.jpg",
+  "art-tool/models/sw-field-1/out/sw-heap.glb",
+  "art-tool/models/sw-field-1/out/sw-heap-top.glb",
+  "art-tool/models/sw-field-1/out/sw-chairs.glb",
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/pillar.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/sw-pillar-1/out/sw-needle.glb",
+  "art-tool/models/sw-pillar-1/out/sw-needle-tip.glb"
+ ]
+}
