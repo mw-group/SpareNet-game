@@ -36,7 +36,8 @@ export class BoxFoe {
     this.sort = sort; const f = this.f = BOXES[sort]; this.root = stage.add(null);
     for (const p of f.parts) {
       const t = this.joint[p.id] = stage.add(null, { parent: p.on ? this.joint[p.on] : this.root, x: p.at[0], y: p.at[1], z: p.at[2] });
-      if (!p.size) continue;
+      // Lines on the ground lie on the ground, whoever draws them: lines.ts.
+      if (!p.size || p.id.startsWith('line')) continue;
       const name = `b-${sort}-${p.id}`; stage.model(name, [{ kind: 'box', size: p.size, color: COLORS[p.look], bevel: Math.min(0.05, Math.min(...p.size) * 0.2) }]); this.block[p.id] = stage.add(name, { parent: t });
     }
     stage.model('b-rope', [{ kind: 'box', size: [1, 1, 1], color: '#8c8474' }]); for (const _ of f.ropes ?? []) this.ropes.push(stage.add('b-rope', { parent: this.root }));

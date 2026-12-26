@@ -7,6 +7,7 @@ import type { Look } from './camera';
 import { BoxFoe } from './boxfoe';
 import { Far } from './far';
 import { Swish } from './fight/swish';
+import { Lines } from './lines';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
 import { dress, LIGHT, shadeOf, type Dressed } from './dress';
@@ -100,7 +101,7 @@ export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   private bodies = new Map<number, Puppet | BoxFoe | Figure>(); private spare: (Puppet | BoxFoe | Figure)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  private time = 0; private swish: Swish; private far: Far; private cut: (b: Body) => Cut | null;
+  private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx;
@@ -126,7 +127,7 @@ export class Scene {
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
-    this.swish = new Swish(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
+    this.swish = new Swish(s); this.lines = new Lines(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
     for (const a of world.areas) for (const _ of this.raise(a)) void _;
   }
   /** The play is left: what is still on its way is not built any more. */
@@ -417,7 +418,7 @@ export class Scene {
       if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) p.update(dt, this.cut(f), 'swing', mood); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.bare(look, dt);
-    this.swish.update(dt, [w.hero, ...w.foes], this.cut);
+    this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground);
     on(this.lock, !!target); if (target) { this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
       q.t += dt; const k = q.t / q.long; if (k >= 1) { q.it.visible = false; this.pool[(q as Spark & { model: string }).model].push(q); return false; }
