@@ -276,6 +276,8 @@ export type News =
   | { t: 'skimmed'; who: Body; count: number; at: Spot }
   /** His post stands in the ground; it was struck; it lies there; he has it in his hands again. */
   | { t: 'planted' | 'post-hit' | 'toppled' | 'pulled'; at: Spot }
+  /** A rope is round him; it is drawn tight; a blow slid off it; it is cut; it came loose by itself. `at`: where on it. */
+  | { t: 'roped' | 'taut' | 'rope-slid' | 'rope-cut' | 'rope-loose'; who: Body; at: Spot }
   /** The ladle is full again. */
   | { t: 'filled'; who: Body }
   /** A weapon was thrown; it holds in somebody, who has so many in him now; it sprang off or fell down; he has fetched so many. */
@@ -317,6 +319,8 @@ export interface Field {
   pools?: readonly Pool[];
   /** Blocks of lead a foe has thrown down, or that are on their way. */
   lumps?: readonly Lump[];
+  /** Rings of iron in the ground, for ropes. */
+  rings?: readonly Spot[];
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
   /** The boss's room whose mist is shut. */

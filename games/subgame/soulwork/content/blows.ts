@@ -84,6 +84,8 @@ const shears: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 110, 0, 0, { reach: 2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 121, 0, 0, { reach: 2, stop: 0.12 }),
 };
 
+for (const q of Object.values(shears)) q.cuts = true;
+
 /** The pendulum of a clock: it goes at its own pace, to and fro. Whoever waits for it strikes harder with each of the three; whoever hurries it gets little. */
 const beat: Move['beat'] = { wide: 0.13, rash: 0.65 };
 const pendulum: Record<string, Move> = {

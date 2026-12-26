@@ -102,12 +102,19 @@ export interface Move extends Edge {
   plants?: { ahead: number; r: number };
   /** Cuts off the lead that has set on his legs, through a guard as well. */
   trims?: boolean;
+  /** What it lets fly is a noose: no guard keeps it off. Its other end is at the nearest ring of iron within `long` metres of him, without one at whoever threw it. After `stays` seconds it comes loose by itself. `hauls`: it is drawn tight at once, held so for `after` seconds, and then draws him near at `speed`. */
+  ropes?: { long: number; stays: number; hauls?: { after: number; speed: number } };
+  /** Goes through a rope whether that is taut or not, and with any blow. */
+  cuts?: boolean;
 }
 /** Cold lead on the ground: a strip that begins at x, z and runs `long` metres towards `face`. `own`: he poured it himself. `left` of `secs` until it is gone. */
 export interface Pool { id: number; x: number; y: number; z: number; face: number; long: number; wide: number; secs: number; left: number; own: boolean }
 
 /** A block of lead that comes down and stays. `left` of `secs` until it is there; `down`: it lies there and is in the way. `by`: whose it is. */
 export interface Lump { id: number; x: number; y: number; z: number; r: number; secs: number; left: number; down: boolean; damage: number; push: number; by: Body }
+
+/** The rope he is caught in. `x`, `y`, `z`: its other end; `by`: who threw it. `taut`: he is as far from there as it lets him, and a heavy blow goes through it. `since`: seconds since it was taut last. `drawn`: metres it still has to draw him, null while it does not. */
+export interface Rope { x: number; y: number; z: number; long: number; left: number; t: number; by: Body; held: Body | null; taut: boolean; since: number; hauls: { after: number; speed: number } | null; drawn: number | null; ready: boolean }
 
 /** A post he has left standing: nobody walks through it and no blow goes round it. After `left` seconds, or so many blows, it lies there until he takes it up. */
 export interface Post { x: number; y: number; z: number; r: number; left: number; blows: number; down: boolean }
@@ -280,7 +287,7 @@ export interface Mind {
   /** The hero: cold lead that lies about, and seconds until what has set on his legs cracks. */
   pools: Pool[]; coat: number;
   /** The hero: blocks of lead that lie about. */
-  lumps: Lump[]; post: Post | null;
+  lumps: Lump[]; post: Post | null; rope: Rope | null;
   /** The ladle is empty; which blow his shield has the print of; what he has thrown and not fetched yet, and where it lies. A foe: how many are in it. */
   poured: boolean; print: string;
   /** A foe: what counts instead of its sort's shell; how many blows that take have landed, how often they took. */

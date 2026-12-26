@@ -8,10 +8,11 @@
 import type { Body, Field, HeroBody, Order, Wish } from '../types';
 import { DEG, STEP } from '../types';
 import { angle, bearing, flat, gap, meet, touches, turned } from './reach';
-import type { Act, Build, Common, Drop, Edge, Falling, Grade, Load, Lump, Mind, Move, Pool, Post, Shield, Shot, Sort, Toss } from './types';
+import type { Act, Build, Common, Drop, Edge, Falling, Grade, Load, Lump, Mind, Move, Pool, Post, Rope, Shield, Shot, Sort, Toss } from './types';
+import { hold, spot, tie } from './rope';
 
 export { angle, bearing, flat, gap } from './reach';
-export type { Build, Common, Drop, Falling, Lump, Move, Pool, Shield, Shot, Sort, Toss } from './types';
+export type { Build, Common, Drop, Falling, Lump, Move, Pool, Rope, Shield, Shot, Sort, Toss } from './types';
 
 const LOADS: Load[] = ['light', 'even', 'heavy', 'pressed'];
 /** An execution is possible from this near and this far off the nose; a stab in the back, within this angle of the back. */
@@ -28,7 +29,7 @@ export function prepare(common: Common): void { C = common; }
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
   build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
-  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0,
+  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
   id: 0, sort, key: '', x: 0, y: 0, z: 0, face: 0, r, tall, stance: 'idle', t: 0, way: 'ground', wayT: 0, move: '', landed: '', vx: 0, vz: 0, vy: 0, from: 0,
@@ -67,7 +68,7 @@ export const isHero = (b: Body): b is HeroBody => b.sort === 'hero';
 
 /** He stands somewhere else now, turned round: what he is doing goes on in the new direction. `way` turns a direction on the ground. */
 export function turnBy(b: Body, turn: number, way: (x: number, z: number) => [number, number]): void {
-  const m = mind(b); b.face += turn; b.target = null; [b.vx, b.vz] = way(b.vx, b.vz); [m.dx, m.dz] = way(m.dx, m.dz); [m.sx, m.sz] = way(m.sx, m.sz); [m.gx, m.gz] = way(m.gx, m.gz);
+  const m = mind(b); b.face += turn; b.target = null; m.rope = null; [b.vx, b.vz] = way(b.vx, b.vz); [m.dx, m.dz] = way(m.dx, m.dz); [m.sx, m.sz] = way(m.sx, m.sz); [m.gx, m.gz] = way(m.gx, m.gz);
 }
 
 // ───────── Beginning and ending ─────────
@@ -135,7 +136,7 @@ function goOn(f: Field, b: Body, dt: number): void {
   const m = mind(b), mv = m.mv as Move, was = b.t;
   const c = mv.charge;
   if (c && m.holding && was < c.at && was + dt >= c.at && m.held < c.most) { m.held = Math.min(c.most, m.held + dt); m.times = 1 + (c.times - 1) * m.held / c.most; b.t = c.at - 1e-4; return; }
-  b.t += dt;
+  b.t += dt; if (m.rope && was < mv.hit && b.t >= mv.hit) severs(f, mv);
   if (was < mv.hit && b.t >= mv.hit && (mv.reach > 0 || mv.lob || mv.pours || mv.throws || mv.plants)) { f.tell({ t: 'swing', who: b, move: mv.id }); if (mv.lob) hurl(f, b, mv); if (mv.pours) pour(f, b, mv.pours); if (mv.throws) cast(f, mv, mv.throws); if (mv.plants && b === f.hero) plant(f, mv.plants); }
 }
 
@@ -156,7 +157,7 @@ export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
   if (h.stance === 'idle') walking(f, w, dt); else busy(f, w, dt);
   breath(f, B, dt);
   h.clings = !!B.pegged && (h.stance === 'hurt' || h.stance === 'down' || h.stance === 'open' || h.move === 'guard-hit' || m.left > 0);
-  shoved(h, dt); apart(f, h, dt); beside(f, h, dt);
+  shoved(h, dt); apart(f, h, dt); beside(f, h, dt); tethered(f, dt);
 }
 /** While the hero falls: only what he wants is noted. A light blow wanted in the air is struck on landing. */
 export function heroFalls(f: Field, w: Wish, dt = STEP): void {
@@ -259,7 +260,7 @@ function strike(f: Field, w: Wish, id: string): boolean {
   const n = Math.hypot(w.x, w.z);
   // Without any weight there is nothing to throw.
   if (mv.throws && f.weight < (m.build?.thrown?.price ?? 1)) { f.tell({ t: 'empty', who: h }); return false; }
-  begin(f, h, id); h.busy = 'swing'; m.swing = 0; m.runT = 0; m.rolledT = 9; m.gx = m.gz = 0;
+  begin(f, h, id); if (m.rope) m.rope.ready = tight(m.rope); h.busy = 'swing'; m.swing = 0; m.runT = 0; m.rolledT = 9; m.gx = m.gz = 0;
   m.dx = n > 0.3 ? w.x / n : Math.sin(h.face / DEG); m.dz = n > 0.3 ? w.z / n : Math.cos(h.face / DEG);
   return true;
 }
@@ -421,7 +422,7 @@ export function fly(f: Field, dt: number): Drop[] {
       const l = (s.x - a.x) ** 2 + (s.z - a.z) ** 2, n = l > 0 ? Math.max(0, Math.min(1, ((o.x - a.x) * (s.x - a.x) + (o.z - a.z) * (s.z - a.z)) / l)) : 0;
       if (Math.hypot(a.x + (s.x - a.x) * n - o.x, a.z + (s.z - a.z) * n - o.z) > o.r + (s.mv?.lob?.r ?? 0.12)) continue;
       const at = { x: s.x, y: s.y, z: s.z };
-      if (s.by && s.mv) { if (safe(f.hero)) continue; flung(f, s.by, s.mv, at); return drop(at, o); }
+      if (s.by && s.mv) { if (safe(f.hero)) continue; if (s.mv.ropes) { noose(f, s.by, s.mv.ropes, at); return false; } flung(f, s.by, s.mv, at); return drop(at, o); }
       const hurt = s.nail ? 0 : (q ?? C.toss).damage; if (hurt > 0) harm(f, o, f.hero, hurt * (coat(o)?.taken ?? 1), false, at); return drop(at, o);
     }
     const floor = s.vy < 0 ? f.ground.floorAt(s.x, s.z, a.y) : null;
@@ -566,6 +567,34 @@ function drops(f: Field, dt: number): void {
     if (l.down || (l.left -= dt) > 0) continue;
     l.left = 0; l.down = true; const at = { x: l.x, y: l.y, z: l.z }; f.tell({ t: 'crashed', at, r: l.r }); crush(f, at, { r: l.r, damage: l.damage, push: l.push, rolled: true, not: l.by });
   }
+}
+
+// ───────── A rope round him ─────────
+
+export function rope(h: HeroBody): Rope | null { return mind(h).rope; }
+/** Taut now, or but a moment ago: a step forward into the blow does not spoil it. */
+const tight = (r: Rope): boolean => r.taut || r.since < 0.12;
+/** Whoever hangs in one already is not caught by a second. */
+function noose(f: Field, b: Body, q: NonNullable<Move['ropes']>, at: { x: number; y: number; z: number }): void {
+  const m = mind(f.hero); if (m.rope) return;
+  m.rope = tie(f.hero, b, q, f.rings ?? []); f.tell({ t: 'roped', who: f.hero, at });
+}
+/** A blow is let loose while he hangs in it: a heavy one goes through what is taut, off what is slack it slides. */
+function severs(f: Field, mv: Move): void {
+  const h = f.hero, m = mind(h), r = m.rope as Rope, heavy = mv.id.startsWith('heavy'); if (!mv.cuts && !heavy) return;
+  const at = spot(h, r); if (!mv.cuts && !tight(r) && !r.ready) { f.tell({ t: 'rope-slid', who: h, at }); return; }
+  freed(h); f.tell({ t: 'rope-cut', who: h, at });
+}
+/** What drew him lets go: he stands on his own feet at once. */
+function freed(h: HeroBody): void { const m = mind(h), r = m.rope; m.rope = null; if (r && r.drawn !== null && h.stance === 'hurt' && h.move === 'caught' && !m.pair) { stance(h, 'idle'); m.gx = m.gz = 0; } }
+/** It lets him go no farther than it is long, whatever drives him. */
+function tethered(f: Field, dt: number): void {
+  const h = f.hero, m = mind(h), r = m.rope; if (!r) return;
+  const was = r.drawn, now = hold(h, r, dt);
+  if (now === 'loose') { const at = spot(h, r); freed(h); f.tell({ t: 'rope-loose', who: h, at }); return; }
+  if (now === 'taut') f.tell({ t: 'taut', who: h, at: spot(h, r) });
+  // A heavy blow that has begun goes on while it draws him, and may still cut it. Anything else breaks off.
+  if (was === null && r.drawn !== null && !(h.stance === 'act' && m.mv && h.t < m.mv.hit && (m.mv.cuts || m.mv.id.startsWith('heavy')))) { suffer(h, 'hurt', 'caught'); m.held = 9; m.left = 0; }
 }
 
 // ───────── Cold lead ─────────
