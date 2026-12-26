@@ -105,7 +105,7 @@ export function upright(w: Wall, color = hue(WALLS, w.look, '#7d7972')): Part {
 }
 
 /** How long what people do once takes, in seconds. */
-const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1.8 };
+const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1.8, gives: 2.8 };
 const kitOf = (a: Area): string => a.kit ?? a.id;
 /** The painted parts of an area, laid out once. */
 const LAID = new WeakMap<Area, Dressed>();
@@ -334,7 +334,7 @@ export class Scene {
     }
     for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, bright: true, color: '#c8c5c0' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: (q.yaw ?? 0) + 60 }), at: [...q.at] as V }; }
     for (const p of a.people) {
-      const it = s.add(PEOPLE[p.who] ? null : 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p });
+      const it = s.add(PEOPLE[p.who] ? null : 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p, given: !!PEOPLE[p.who]?.gift && this.world.did(PEOPLE[p.who].gift!.talk) });
       if (lays) for (let i = 0; i < lays[1]; i++) s.add(lays[0], { parent: it, y: 0.02, z: lays[2] + 2 * i });
     }
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
@@ -406,11 +406,11 @@ export class Scene {
   private ropes: Thing[] = []; private lead: { it: Thing; rope: Thing } | null = null; private leadOf = ''; private leadAt = 0;
   /** The plumb on its way down beside the lift `id`: 1 above, 0 in its hollow. Without a name it is over. */
   plumb(id: string, k: number): void { this.leadOf = id; this.leadAt = k; }
-  private people: { /** The place he sits or stands at, and himself, once his file is there. */ it: Thing; man?: Thing | null; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number }[] = [];
+  private people: { /** The place he sits or stands at, and himself, once his file is there. */ it: Thing; man?: Thing | null; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number; /** The gift is out of the house: he sits otherwise from then on. */ given?: boolean }[] = [];
   /** Who is speaking with the hero now, '' if nobody. */
   speaker = '';
   /** The talk is over, to its last word. */
-  ended(who: string): void { const p = this.people.find((q) => q.place.who === who && q.it.visible), c = PEOPLE[who]?.ends; if (p && c) { p.clip = c; p.t = 0; } }
+  ended(who: string): void { const p = this.people.find((q) => q.place.who === who && q.it.visible), g = PEOPLE[who]?.gift, gives = !!p && !!g && !p.given && this.world.did(g.talk), c = gives ? g!.clip : PEOPLE[who]?.ends; if (p && gives) p.given = true; if (p && c) { p.clip = c; p.t = 0; } }
   /** Somebody was given something. */
   took(who: string): void { const p = this.people.find((q) => q.place.who === who), c = PEOPLE[who]?.takes; if (p && c) { p.clip = c; p.t = 0; } }
   /** Whoever has left for good is not wiped away before the hero's eyes. */
@@ -430,7 +430,8 @@ export class Scene {
       if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
       if (of?.now && !p.clip) { p.idle = this.speaker === p.place.who ? 0 : (p.idle ?? 0) + dt; if (p.idle > of.now[1]) { p.idle = 0; p.clip = of.now[0]; p.t = 0; } }
       if (p.clip && (p.t += dt) > (ONCE[p.clip] ?? 2.4)) p.clip = '';
-      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : 'stay'), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: 0.25 });
+      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : 'stay') + (p.given ? '2' : ''), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: 0.25 });
+      const g = of?.gift; if (g) man.show(g.mesh, p.clip === g.clip && p.t > g.seen[0] && p.t < g.seen[1]);
     }
   }
   /** Not in the first moment of a play or after waking: nobody has seen them there yet. */
