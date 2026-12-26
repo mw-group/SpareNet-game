@@ -24,7 +24,9 @@ export const BUTTONS = ['move', 'use', 'drink', 'roll', 'light', 'guard', 'heavy
 /** Held longer than this, the roll button means running. */
 const TAP = 0.2;
 /** Seconds the plumb falls (its sound in sound/ear.ts is made for that), and how long one looks at it lying there. */
-const SINK = 4, REST = 0.5;
+const SINK = 4, REST = 1.2;
+/** Metres the eye stands beside its way. */
+const SIDE = 2.9;
 /** From one look to another: the eye on a straight line, the direction by the shortest way. */
 function between(a: Look, b: Look, k: number): Look {
   const m = (p: number, q: number): number => p + (q - p) * k, way = (l: Look): number[] => { const x = l.at.x - l.eye.x, y = l.at.y - l.eye.y, z = l.at.z - l.eye.z, n = Math.hypot(x, y, z); return [x / n, y / n, z / n]; }, p = way(a), q = way(b), eye = { x: m(a.eye.x, b.eye.x), y: m(a.eye.y, b.eye.y), z: m(a.eye.z, b.eye.z) };
@@ -136,19 +138,18 @@ export class Play {
     if (this.flickT <= 0 && Math.abs(this.flick) > 16) { const n = aim(h, w.foes, w.ground, this.eye.yaw, o, Math.sign(this.flick)); this.flick = 0; this.flickT = 0.45; if (n) { this.target = n; hear(this.ctx, 'lock'); } }
   }
 
-  /** What falls alone down a shaft the first time: meanwhile the world stands still, and the eye looks down after it along the rope. */
-  private sinks: { link: Link; t: number; from: Look } | null = null;
+  /** What falls alone down a shaft the first time: meanwhile the world stands still, and the eye looks down after it from under the upper floor. */
+  private sinks: { link: Link; t: number } | null = null;
   private sink(dt: number): void {
-    const q = this.sinks!, { input } = this.ctx, y = q.link.high[1], [x, z] = q.link.falls ?? [q.link.high[0], q.link.high[2]], low = q.link.low[1]; q.t += dt;
-    if (q.t > 0.4 && q.t < SINK + REST && ['use', 'roll', 'light', 'menu'].some((k) => input.pressed(k))) q.t = SINK + REST;
+    const q = this.sinks!, { input } = this.ctx, [x, y, z] = q.link.high, low = q.link.low[1]; q.t += dt;
+    if (q.t > 0.4 && ['use', 'roll', 'light', 'menu'].some((k) => input.pressed(k))) q.t = SINK + REST;
     if (input.captured) this.caught = true;
-    const soft = (k: number): number => { const v = Math.max(0, Math.min(1, k)); return v * v * (3 - 2 * v); }, end = q.t - SINK - REST;
+    const v = Math.max(0, Math.min(1, (q.t - 0.7) / (SINK - 1.2))), k = v * v * (3 - 2 * v);
     // It falls as things fall, and is down at the moment that is heard.
     this.scene.plumb(q.link.id, 1 - Math.min(1, q.t / SINK) ** 2); this.eye.update(dt, this.world.hero, this.world.ground, null, { x: 0, y: 0 }, false);
-    // Straight down is no direction for an eye: it stands a hand's breadth beside the rope and never turns about it.
-    const a = q.link.yaw / DEG, own = this.eye.look, over: Look = { eye: { x: x - Math.sin(a) * 0.55, y: y + 1.2, z: z - Math.cos(a) * 0.55 }, at: { x: x + Math.sin(a) * 0.1, y: low, z: z + Math.cos(a) * 0.1 }, fov: 50 - 35 * soft((q.t - 0.7) / (SINK - 1.2)) };
-    this.view = end < 0 ? between(q.from, over, soft(q.t / 0.7)) : between(over, own, soft(end / 0.8));
-    if (end > 0.8) { this.scene.plumb('', 0); this.sinks = null; this.view = null; }
+    // A little to the side, behind the way he looks when he rides: so nothing is between the eye and the place it falls to, and straight down would be no direction.
+    const a = q.link.yaw / DEG; this.view = { eye: { x: x - Math.sin(a) * SIDE, y: y - 3, z: z - Math.cos(a) * SIDE }, at: { x, y: low, z }, fov: 50 - 42 * k };
+    if (q.t >= SINK + REST) { this.scene.plumb('', 0); this.sinks = null; this.view = null; }
   }
   private view: Look | null = null;
 
@@ -265,7 +266,7 @@ export class Play {
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
       case 'woke': s.shows('wake'); break;
       case 'rested': s.seat(); this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
-      case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0, from: this.eye.look }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
+      case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;

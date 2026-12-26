@@ -74,8 +74,11 @@ const GATE: Kit = {
 };
 /** What has fallen on the plain, and the pillar from inside. Walls and rocks without parts of their own are those of the first area. */
 const FIELD: Kit = {
-  ...GATE, props: {}, pale: [], dim: [], road: 'p-deck', roads: ['junk'], plate: [2, 0.24], pole: { look: 'rope', mid: 'p-rope', tip: 'p-knot', high: 10, foot: 5 }, cord: { look: 'cord', name: 'p-line' }, gable: 'p-gable',
-  stands: [{ name: 'p-mat', at: [-88.4, 0, 24], yaw: 90, looks: ['mat'], r: 1 }, { name: 'p-plot', at: [-193, 0.02, -100], yaw: 0, looks: ['chairs', 'wood', 'mud'], r: 3.4 }, { name: 'p-crate-open', at: [-95.3, 0, -81.4], yaw: 180, looks: ['wood', 'planks'], r: 3 }, { name: 'p-marks', at: [-146, 0.05, 32.4], yaw: 270, looks: ['leaf'], r: 1.2 }],
+  ...GATE, tips: [-83, -40, -48, 29],
+  // The spade in the bed of earth.
+  blocks: [{ look: 'wood', size: [0.05, 1, 0.05], at: [-191, 0.62, -100], turn: [0, 20, 7] }, { look: 'wood', size: [0.3, 0.05, 0.05], at: [-191.065, 1.13, -100], turn: [0, 20, 7] }, { look: 'junk', size: [0.24, 0.26, 0.04], at: [-190.94, 0.1, -100], turn: [0, 20, 7] }],
+  props: {}, pale: [], dim: [], road: 'p-deck', roads: ['junk'], plate: [2, 0.24], pole: { look: 'rope', mid: 'p-rope', tip: 'p-knot', high: 10, foot: 5 }, cord: { look: 'cord', name: 'p-line' }, gable: 'p-gable',
+  stands: [{ name: 'p-mat', at: [-88.4, 0, 24], yaw: 90, looks: ['mat'], r: 1 }, { name: 'p-plot', at: [-193, 0.02, -100], yaw: 0, looks: ['chairs', 'wood', 'mud'], r: 3.4 }, { name: 'p-crate-open', at: [-95.3, 0, -81.4], yaw: 180, looks: ['wood', 'planks'], r: 3 }, { name: 'p-marks', at: [-146, 0.05, 32.4], yaw: 90, looks: ['leaf'], r: 1.2 }],
   heap: { face: 'p-heap', top: 'p-heap-top', other: 'p-heap-b', crests: ['p-crest-a', 'p-crest-b'], also: ['earth'] }, near: [{ look: 'wardrobe', name: 'p-wardrobe-shut', foe: 'shutin', r: 12 }],
   walls: { ...GATE.walls, earth: { ...GATE.walls.earth, bare: true } },
   things: { chairs: { name: 'p-chairs', size: [3.88, 1.1, 0.9] }, chair: { name: 'p-chair', size: [0.6, 1.1, 0.84], tall: true, thin: true }, leaf: { name: 'p-leaf', size: [1.1, 2.3, 0.16] }, wardrobe: { name: 'p-wardrobe', size: [1.1, 2.1, 0.6] }, bed: [{ name: 'p-bed', size: [2, 1.15, 3], tall: true }, { name: 'p-mattress', size: [5.13, 0.9, 3.9] }], table: { name: 'p-table', size: [3, 0.7, 3.6], tall: true }, clock: { name: 'p-clock', size: [0.6, 2, 0.6] } },

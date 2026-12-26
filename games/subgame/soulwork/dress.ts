@@ -35,6 +35,10 @@ export interface Kit {
   tones?: [y: number, light: number][];
   /** Something thin and very high (a block of that look), in pieces of `high` metres on its lower end, which is `foot` high. */
   pole?: { look: string; mid: string; tip: string; high: number; foot: number; bright?: boolean; wide?: number ; /** The tip is painted lighter than the rest and gets this colour. */ tint?: string };
+  /** The chair, which is tipped back on two stones, does that only in here (x0, z0, x1, z1). Elsewhere it stands level, the stones in the ground. */
+  tips?: [number, number, number, number];
+  /** Small blocks that the map does not have, painted like the ground of that look. */
+  blocks?: { look: string; size: [number, number, number]; at: [number, number, number]; turn?: [number, number, number] }[];
   /** A cord on the ground (floors of that look), in pieces of 4 m. */
   cord?: { look: string; name: string };
   /** One part for several blocks: these looks, walls and floors, within `r` of x, z are left out. */
@@ -93,7 +97,11 @@ export const dimmed = (color: string, k: number): string => '#' + [1, 3, 5].map(
 export function bands(kit: Kit | undefined, w: Wall): Wall[] {
   const s = kit?.skin?.[w.look]; if (!s?.laid || Math.hypot((w.a[0] + w.b[0]) / 2 - s.at[0], (w.a[1] + w.b[1]) / 2 - s.at[1]) > s.out) return [w];
   const l = kit!.tones ?? [], cuts = [w.y0, w.y1, ...(s.old ? [s.old] : [])]; for (const [y] of l) cuts.push(y);
-  const at = [...new Set(cuts)].filter((y) => y >= w.y0 && y <= w.y1).sort((p, q) => p - q); return at.slice(1).map((y, i) => ({ ...w, y0: at[i], y1: y, look: s.old && y <= s.old ? w.look + '-old' : w.look }));
+  const at = [...new Set(cuts)].filter((y) => y >= w.y0 && y <= w.y1).sort((p, q) => p - q);
+  // A second, thin one stands close behind: where two pieces meet, no light comes through the hairline between them.
+  const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, out = Math.sign(((w.a[0] + w.b[0]) / 2 - s.at[0]) * -dz + ((w.a[1] + w.b[1]) / 2 - s.at[1]) * dx) || 1, x = -dz / long * out * (w.t / 2 + 0.06), z = dx / long * out * (w.t / 2 + 0.06), e = 0.1 / long;
+  const behind: Wall = { ...w, a: [w.a[0] + x - dx * e, w.a[1] + z - dz * e], b: [w.b[0] + x + dx * e, w.b[1] + z + dz * e], t: 0.08 };
+  return [behind, ...at.slice(1).map((y, i) => ({ ...w, y0: at[i], y1: y, look: s.old && y <= s.old ? w.look + '-old' : w.look }))];
 }
 /** How light it is there (Kit.tones); round a lamp it stays as light as the lamp makes it. */
 export function tone(a: Area, kit: Kit, x: number, y: number, z: number): number {
@@ -276,6 +284,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     out.gone.add(w);
   }
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]); }
+  const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }
   if (kit.tones) for (const { x, z, part } of out.parts) { const p = part as { at: [number, number, number]; color?: string }, t = tone(a, kit, x, p.at[1] + 1.5, z); if (t < 1) p.color = dimmed(p.color ?? '#ffffff', t); }
   return out;
 }
