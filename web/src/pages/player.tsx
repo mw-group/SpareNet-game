@@ -685,7 +685,7 @@ function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScor
       <div data-game-frame className="relative shrink-0 self-center bg-black shadow-[0_0_48px_rgba(0,0,0,.55)] ring-1 ring-white/10"
         style={{ width: `min(100cqw, 100cqh * ${gw} / ${gh})`, height: `min(100cqh, 100cqw * ${gh} / ${gw})` }}>
         {playing
-          ? <iframe key={round} ref={frame} src={frameSrc} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
+          ? <iframe key={round} ref={frame} data-game-frame src={frameSrc} title={game.title} allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock" className="absolute inset-0 h-full w-full border-0" />
           : (
             <>
               <div className="absolute inset-0"><Cover id={game.id} colors={game.cover} title="" className="h-full w-full" /></div>
@@ -910,6 +910,8 @@ export function GamePage({ id }: { id: string }) {
 
   if (!page.data) return page.error ? <Empty>{page.error.status === 404 ? t('player.thisGameWasNot') : errorText(page.error, t)}</Empty> : <div className="py-16 text-center text-dim">{t('common.loading')}</div>;
   const game = page.data.game;
+  // The call stands beside the game it began on; a call that began on another game stays in the corner of the page.
+  const beside = call.status === 'off' ? !!call.invited : call.game === id;
   const state = mine ?? { liked: false, favorite: false, likes: game.likes };
   const listed = game.status === 'listed';
 
@@ -973,10 +975,10 @@ export function GamePage({ id }: { id: string }) {
       </div>
       <aside className="min-w-0 space-y-6">
         {/* In a call, or invited to one, this side belongs to the friends: their pictures stand where the board and other games were. */}
-        {(call.status !== 'off' || call.invited) && <CallPanel call={call} gameId={game.id} gameRoom={gameRoom} />}
-        {call.status === 'off' && !call.invited && <AdSlot place="game-aside" size="300x250" />}
-        {call.status === 'off' && !call.invited && <RankCard gameId={game.id} turn={scored} />}
-        {call.status === 'off' && !call.invited && !!more.length && (
+        {beside && <CallPanel call={call} gameId={game.id} gameRoom={gameRoom} />}
+        {!beside && <AdSlot place="game-aside" size="300x250" />}
+        {!beside && <RankCard gameId={game.id} turn={scored} />}
+        {!beside && !!more.length && (
           <div>
             <h2 className="mb-3 font-semibold">{t('player.moreGames')}</h2>
             <div className="grid grid-cols-2 gap-3">{more.map((x) => <GameCard key={x.id} game={x} />)}</div>

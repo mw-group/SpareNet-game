@@ -77,7 +77,8 @@ export function livekitCalls(env: () => { url: string; key: string; secret: stri
         sub: o.identity, name: o.name,
         video: {
           room: ours(o.room), roomJoin: true, canSubscribe: true, canPublish: true, canPublishData: false,
-          canPublishSources: o.camera ? ['microphone', 'camera'] : ['microphone'],
+          // A subscriber may show a camera and the picture of the game they play.
+          canPublishSources: o.camera ? ['microphone', 'camera', 'screen_share'] : ['microphone'],
         },
         roomConfig: { maxParticipants: CALL_MAX_PEOPLE, emptyTimeout: EMPTY_S },
       }, PASS_S);

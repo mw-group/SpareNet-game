@@ -5,7 +5,7 @@ import { Copy, Gamepad2, Phone, PhoneOff, UserPlus } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { api, errorText, refreshAll, useApi } from './api';
 import { Avatar } from './avatar';
-import { PlusDialog, usePlusReturn } from './call';
+import { CallDock, PlusDialog, usePlusReturn } from './call';
 import { PlusParty } from './party';
 import { day } from './data';
 import { useT } from './i18n';
@@ -262,6 +262,7 @@ export function PeopleHost() {
       {adding && me && <AddFriendDialog onClose={() => usePeople.setState({ adding: false })} />}
       {plus && <PlusDialog onClose={() => usePeople.setState({ plus: false })} />}
       {me && <RingCard />}
+      <CallDock />
       {party && <PlusParty onClose={() => usePeople.setState({ party: false })} />}
     </>
   );
