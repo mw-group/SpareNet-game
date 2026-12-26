@@ -33,7 +33,7 @@ export class Eye {
   /** With his back to a wall the eye would sit in his neck, and what the foe lifts its hand for would be out of the picture. Then it goes round to the side with the most room. */
   private round(dt: number, h: Body, ground: Ground, foe: Body | null): void {
     const head = { x: h.x, y: h.y + HEAD, z: h.z }, room = (o: number, p: number): number => {
-      const a = (this.yaw + o) / DEG, q = p / DEG, c = Math.cos(q) * ROUND, k = ground.ray(head, { x: head.x - Math.sin(a) * c, y: head.y + Math.sin(q) * ROUND, z: head.z - Math.cos(a) * c }, 0.2), eye = { x: head.x - Math.sin(a) * c * k, y: head.y + Math.sin(q) * ROUND * k, z: head.z - Math.cos(a) * c * k };
+      const a = (this.yaw + o) / DEG, q = p / DEG, c = Math.cos(q) * ROUND, k = ground.ray(head, { x: head.x - Math.sin(a) * c, y: head.y + Math.sin(q) * ROUND, z: head.z - Math.cos(a) * c }, SKIN - 0.08 * Math.min(1, Math.abs(o) / 30 + Math.abs(p - this.pitch) / 45)), eye = { x: head.x - Math.sin(a) * c * k, y: head.y + Math.sin(q) * ROUND * k, z: head.z - Math.cos(a) * c * k };
       // From a doorway behind him the post would hide him: both his shoulders must be seen from there.
       const seen = k * ROUND < 1 || [-0.28, 0.28].every((w) => ground.ray(eye, { x: h.x + Math.cos(a) * w, y: h.y + 1.1, z: h.z - Math.sin(a) * w }) >= 1);
       return seen ? k * ROUND : 1;
@@ -89,7 +89,11 @@ export class Eye {
     const p = Math.min(HIGHEST + 21 * turned, this.pitch + this.over * (1 - turned) - this.rise * 13 + this.steep) / DEG, cx = Math.cos(b) * this.side, cz = -Math.sin(b) * this.side;
     const head = { x: this.x, y: this.y, z: this.z };
     // A step to the right, so that the hero does not cover what lies ahead; not into a wall beside him.
-    const k = ground.ray(head, { x: head.x + cx * 1.8, y: head.y, z: head.z + cz * 1.8 }, skin); this.side = soft(this.side, (0.35 + 0.95 * this.locked) * (1 - turned) * Math.min(1, Math.max(0, k * 1.8 - 0.4)), 5, dt);
+    const k = ground.ray(head, { x: head.x + Math.cos(b) * 1.8, y: head.y, z: head.z - Math.sin(b) * 1.8 }, skin), step = (0.35 + 0.95 * this.locked) * (1 - turned) * Math.min(1, Math.max(0, k * 1.8 - 0.4));
+    // In a corner the step itself can put a wall behind the eye that is not behind him: then it is made shorter, or not at all.
+    const free = (side: number): number => { const x = head.x + Math.cos(b) * side, z = head.z - Math.sin(b) * side; return ground.ray({ x, y: head.y, z }, { x: x - Math.sin(b) * Math.cos(p) * this.far, y: head.y + Math.sin(p) * this.far, z: z - Math.cos(b) * Math.cos(p) * this.far }, skin) * this.far; };
+    let fit = step, most = free(step); if (most < 2.1) for (const q of [step / 2, 0]) { const m = free(q); if (m > most + 0.5) { fit = q; most = m; } }
+    this.side = soft(this.side, fit, fit < step ? 9 : 5, dt);
     const from = { x: head.x + cx, y: head.y, z: head.z + cz };
     const to = { x: from.x - Math.sin(b) * Math.cos(p) * this.far, y: from.y + Math.sin(p) * this.far, z: from.z - Math.cos(b) * Math.cos(p) * this.far };
     const clear = ground.ray(from, to, skin) * this.far;
