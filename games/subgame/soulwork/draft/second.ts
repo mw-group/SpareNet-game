@@ -75,10 +75,17 @@ export const people: Record<string, Person> = {
   },
 
   // ───────── The Cold Foundry ─────────
-  // One step ahead, once more for the first time. Friendly, full of advice. There is a small scale nearby.
+  // One step ahead, once more for the first time. Sits at the end of the broken pier, where the grooves stop, and looks at the empty place.
   'ahead-foundry': {
     away: ['gate-swallower', 'field-household'],
     talks: [
+      { id: 'ahead-foundry-ship', after: ['ahead-foundry-first', 'low-bearer'],
+        lines: [
+          ['First time? Look. The ship has come.', 'はじめてですか。ほら、船が来ましたよ。', '头一回来？您看，船来了。'],
+          ['I always said there was one. I forget to whom.', '船があると、わたしは言っていたんです。誰に言ったのか。', '我说过有船的。对谁说的，忘了。'],
+          ['After you.', 'お先に、どうぞ。', '您先请。'],
+        ],
+        again: 'all' },
       { id: 'ahead-foundry-fish', after: ['ahead-foundry-first', 'bowls-ahead'],
         lines: [
           ['First time? Somebody gave me fish broth on the way.', 'はじめてですか。途中で、魚の汁をもらいました。', '头一回来？路上有人给了我一碗鱼汤。'],
@@ -86,17 +93,18 @@ export const people: Record<string, Person> = {
           ['I finished it. I cannot think why.', 'ぜんぶ飲みました。なぜでしょうね。', '全喝完了。不知道为什么。'],
         ],
         again: 'all' },
-      { id: 'ahead-foundry-scale', after: ['ahead-foundry-first', 'ahead-first'],
+      { id: 'ahead-foundry-cold', after: ['ahead-foundry-first', 'ahead-first'],
         lines: [
-          ['First time? There is a small scale over there.', 'はじめてですか。あそこに、小さな秤があるでしょう。', '头一回来？那边有一杆小秤，看见了吧。'],
-          ['I go round it. No reason at all.', 'わたしは、よけて通ります。わけは、ないんですが。', '我都绕着走。没有什么道理。'],
+          ['First time? It looks like milk. It is cold.', 'はじめてですか。乳みたいに見えて、冷たいんですよ。', '头一回来？看着像牛奶，是凉的。'],
+          ['I fell in once. That is, I was told so.', '一度、落ちました。いえ、そう聞きました。', '我掉进去过一次。我是说，听人讲的。'],
+          ['Roll, and it comes off. Three times should do.', '転がれば、はがれます。三度もやれば。', '打个滚就掉了。滚三次，差不多。'],
         ],
         again: 'all' },
       { id: 'ahead-foundry-first',
         lines: [
-          ['First time? It looks hot. It is cold.', 'はじめてですか。熱そうに見えて、冷たいんですよ。', '头一回来？看着烫，其实是凉的。'],
-          ['I fell in once. That is, I was told so.', '一度、落ちました。いえ、そう聞きました。', '我掉进去过一次。我是说，听人讲的。'],
-          ['It does not hurt. One only gets up slowly.', '痛くはありません。起きるのが、遅くなるだけで。', '不疼。就是起来得慢。'],
+          ['First time? I believe there used to be a ship here.', 'はじめてですか。ここには、船があったような気がします。', '头一回来？从前这里好像有条船。'],
+          ['I thought I would wait a little.', '少し、待ってみようかと。', '我想着，等一等看。'],
+          ['Mind the grooves. They go on, and the floor does not.', '溝に気をつけて。床のほうが、先に終わります。', '当心那两道槽。槽没有完，地先完了。'],
         ],
         again: 'all' },
     ],
@@ -174,17 +182,26 @@ export const more: Record<string, Talk[]> = {
           ['The one who goes from door to door says, "Heavier than yesterday."', '戸ごとに回る者は、「昨日より、重い」。', '挨家称的那些说，“比昨天重。”'],
           ['Under the floor it is, "It\'s mine." On the line, "Peg me tighter."', '床下では「わたしのだ」。綱の上では「もっと、きつく留めて」。', '地板下是，“是我的。”绳上是，“夹紧一点。”'],
         ] },
+    { id: 'scribe-seventeen', after: ['scribe-first'], holds: 'seventeen', teaches: ['ladler', 'miscast', 'trimmer'],
+      lines: [
+        ['"Keep it." You mean, "I cannot do it again."', '「とっておけ」。「もう、できない」、ですね。', '“留着吧。”是想说，“我下不了手了。”'],
+        ['At the pool they say, "Once more." And at the bench, "Too much."', '池のそばでは「もういちど」。台のほうでは「はみだしてる」。', '池子边上是，“再来一遍。”台子那边是，“多了。”'],
+        ['And what was melted down says, "Not forgotten."', '溶かされたものは、「まだ、覚えてる」と。', '化掉的那些说，“还记得。”'],
+      ] },
   ],
 };
 
-/** What the foes of the street say (docs/STREET.md). `before`: 02 fills in the blow. */
+/** What the foes of the street and the foundry say (docs/STREET.md, docs/FOUNDRY.md). `before`: 02 fills in the blow. */
 export const cries: Record<string, { before: string; text: Words }> = {
   weigher: { before: '', text: ['Heavier.', '昨日より、重い。', '比昨天重。'] },
   underfloor: { before: '', text: ["It's mine.", 'わたしのだ。', '是我的。'] },
   hungout: { before: '', text: ['Peg me tighter.', 'きつく留めて。', '夹紧一点。'] },
+  ladler: { before: '', text: ['Once more.', 'もういちど。', '再来一遍。'] },
+  miscast: { before: '', text: ['Not forgotten.', 'まだ、覚えてる。', '还记得。'] },
+  trimmer: { before: '', text: ['Too much.', 'はみだしてる。', '多了。'] },
 };
 
-/** The lamplighter on the street, for content/guide.ts; `by` goes to the others of that kind. */
+/** The lamplighter on the street and in the foundry, for content/guide.ts; `by` goes to the others of that kind. */
 export const guide = [
   { id: 'guide-by-weigher', by: 'weigher', lines: [
     ['That one weighs first and strikes after.', 'あれは、まず量って、それから打つの。', '收早秤的先称人，再打人。'],
@@ -210,5 +227,30 @@ export const guide = [
     ['The fog is wet. What is wet hangs lower.', '霧は濡れている。濡れたものは、少し下がるの。', '雾是湿的。东西湿了，就沉一点。'],
     ['I stood in it all morning.', '朝のあいだ、ずっと立っていた。', '我在雾里站了一早上。'],
     ['My hair hung down once. Only for a moment.', '一度だけ、髪が垂れた。ほんの少しのあいだ。', '头发垂下来过一次。就一小会儿。'],
+  ] },
+  { id: 'guide-by-ladler', by: 'ladler', lines: [
+    ['Once the ladle is poured, it has to go back to the pool.', 'ひしゃくを空けたら、池まで汲みに戻るの。', '泼完那一勺，它得回池边去舀。'],
+    ['On the way the ladle is empty.', '戻るあいだ、ひしゃくは空。', '路上，勺是空的。'],
+    ['Walk with it. Do not let it arrive.', 'ついて行って。着かせないで。', '跟上去。别让它走到。'],
+  ] },
+  { id: 'guide-by-miscast', by: 'miscast', lines: [
+    ['Break it, and it stands up again as something else.', '崩しても、別の形でまた立ちあがる。', '打散了，它换个样子再站起来。'],
+    ['While it lies about, there is a small bright piece in the middle.', '散らばっているとき、真ん中に、小さく光るところがある。', '散开的时候，中间有一小块亮的。'],
+    ['Strike that. The rest is only lead.', 'そこを。ほかは、ただの鉛。', '打那一块。别的都只是铅。'],
+  ] },
+  { id: 'guide-by-trimmer', by: 'trimmer', lines: [
+    ['That one cannot bear anything that sticks out.', 'あれは、はみだしたものが、がまんできないの。', '修边的，见不得有东西多出来。'],
+    ['Hold up a shield, and it goes for the shield. Keep your arms in.', '盾を上げれば、盾を切りにくる。腕は、引いておいて。', '你举着盾，它就剪盾。把手收起来。'],
+    ['Lead on your legs? Let it trim you.', '足に鉛がついた？　なら、切ってもらえばいい。', '腿上沾了铅？那就让它来剪。'],
+  ] },
+  { id: 'guide-lead-dog', area: 'foundry', lines: [
+    ['There is a dog on the topmost shelf.', 'いちばん上の棚に、犬がいる。', '最上面那层架子上，有一条狗。'],
+    ['One floor down it is there again. Farther down, somebody has to tell you.', '一つ下にも、いる。もっと下では、教わらないとわからない。', '下一层还是它。再往下，要有人告诉你，才知道。'],
+    ['I still call it a dog.', 'わたしは、まだ犬と呼んでいる。', '我还是叫它狗。'],
+  ] },
+  { id: 'guide-white', area: 'foundry', lines: [
+    ['This white is cold.', 'ここの白は、冷たいの。', '这里的白，是凉的。'],
+    ['I held my hand over it, and could not find my hand.', '手をかざしてみた。どれが手か、わからなくなった。', '我把手伸到上面，找不到手在哪里了。'],
+    ['Then it dripped. So that was the pool.', 'ぽたりと落ちた。だから、そちらが池。', '后来滴了一声。那边是池子。'],
   ] },
 ];
