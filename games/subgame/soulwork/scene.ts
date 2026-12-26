@@ -10,7 +10,7 @@ import { Family, FAMILY } from './family';
 import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
 import { Far } from './far';
 import { fewer } from './fewer';
-import { roofs } from './roof';
+import { roofed, roofs } from './roof';
 import { Swish } from './fight/swish';
 import { Lamplighter } from './lamplighter';
 import { Lead } from './lead';
@@ -111,7 +111,7 @@ const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1
 const kitOf = (a: Area): string => a.kit ?? a.id;
 /** The painted parts of an area, laid out once. */
 const LAID = new WeakMap<Area, Dressed>();
-function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) LAID.set(a, d = dress(a, kit)); return d; }
+function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) { LAID.set(a, d = dress(a, kit)); for (const q of roofs(a)) if (q.part?.kind === 'glb' && MODELS[q.part.name]) d.parts.push({ x: q.x, z: q.z, part: q.part }); } return d; }
 /** The floors that may be carved: stairs have painted steps, and what lies under other things is not seen. */
 const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge', 'lead']);
 /** Whether no ground is carved: on a phone, and where the address says ?flat=1, for a machine that finds it heavy. */
@@ -257,7 +257,8 @@ export class Scene {
         const n = Math.max(1, Math.round(long / 2)); s.model(name, Array.from({ length: n }, (_, i): Part => ({ kind: 'glb', name: 'p-bridge', at: [(Math.max(...xs) + Math.min(...xs)) / 2, f.p[0][2], Math.min(...zs) + (i + 1) * long / n], scale: [wide / 1.8, 1, long / n / 2] })), { image: 'parts', fit: 'file', twoSided: true }); this.boards.push({ it: s.add(name), floor: f }); continue;
       }
       const pic = kit ? groundOf(a.id, f.look) : ''; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: tileOf(pic) } : {}); const it = s.add(name, { visible: !f.door }); if (!f.door) this.boards.push({ it, floor: f }); else this.leans(a, f, it, name); yield; }
-    for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (f0.bears === undefined && !f0.door && !f0.layer && f0.look !== 'unseen' && !low?.gone.has(f0)) {
+    const bare = kit ? roofed(a) : new Set<Floor>();
+    for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (!bare.has(f0) && f0.bears === undefined && !f0.door && !f0.layer && f0.look !== 'unseen' && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
       const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
@@ -265,7 +266,7 @@ export class Scene {
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); const n = f.p.length, mx = f.p.reduce((q, c) => q + c[0], 0) / n, mz = f.p.reduce((q, c) => q + c[1], 0) / n, wide = 1.006; lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [mx + (x - mx) * wide, mz + (z - mz) * wide, y - EDGE]) }); }
       else if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
-    if (kit) for (const q of roofs(a)) { const p = q.floor ? slab(q.floor) : q.part!; put(q.x, q.z, p, q.look, false, q.far ? 'far' : q.near ? 'near' : ''); if (q.dim) p.color = dimmed(p.color ?? '#ffffff', q.dim); }
+    if (kit) for (const q of roofs(a)) if (q.part?.kind !== 'glb') { const p = q.floor ? slab(q.floor) : q.part!; put(q.x, q.z, p, q.look, false, q.far ? 'far' : q.near ? 'near' : ''); if (q.dim) p.color = dimmed(p.color ?? '#ffffff', q.dim); }
     // Blocks under a stair and beams under a gallery are as dark as the slabs they carry, and reach a hair into each other, so that no light comes through between them.
     // The posts under one flight stand side by side: all of them in one plane and a little into one another, or the narrow side of each shows as a bright thread. Those of another flight lie in another plane.
     const flight = (q: Wall): number => (Math.round(Math.min(...(Math.abs(q.a[0] - q.b[0]) > Math.abs(q.a[1] - q.b[1]) ? [q.a[0], q.b[0]] : [q.a[1], q.b[1]]))) % 3 + 3) % 3;
@@ -278,7 +279,8 @@ export class Scene {
     // Holes cut into the rock, a piece for every 1.8 metres: close together below, farther and farther apart above.
     const rock = WALLPICS[kitOf(a)]?.looks.cliff, holes: { x: number; z: number; part: Part }[] = [];
     if (low && MODELS['p-holes']) for (const l of a.links) if (l.look === 'holes') {
-      const high = l.high[1] - l.low[1], n = Math.max(1, Math.round(high / 1.8)), all = n + 0.12 * n * (n - 1) / 2; let y = l.low[1];
+      // They end a hand's breadth below the edge: whoever stands up there does not see the back of them.
+      const high = l.high[1] - l.low[1] - 0.2, n = Math.max(1, Math.round(high / 1.8)), all = n + 0.12 * n * (n - 1) / 2; let y = l.low[1];
       for (let i = 0; i < n; i++) { const part = high * (1 + 0.12 * i) / all; holes.push({ x: l.low[0], z: l.low[2], part: { kind: 'glb', name: 'p-holes', at: [l.low[0] + Math.sin(l.yaw / DEG) * HOLES, y, l.low[2] + Math.cos(l.yaw / DEG) * HOLES], turn: [0, l.yaw, 0], scale: [1, part / 1.8, 1], bright: true, color: shadeOf(-Math.sin(l.yaw / DEG), -Math.cos(l.yaw / DEG)) } }); y += part; }
     }
     for (const q of [...(low?.faces ?? []), ...(rock ? holes.map((h) => ({ ...h, pic: rock, side: 'near' as const })) : [])]) {
