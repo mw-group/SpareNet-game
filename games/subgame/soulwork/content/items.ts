@@ -962,5 +962,39 @@ const items: Record<string, Item> = {
       '「前は、鳴らなかった。ある朝、一度だけ、鳴った」\n「みんなで、上を見た」',
       '“从前不响的。有一天早上，响了一声。”\n“我们都抬头看。”',
     ] },
+
+  // ═════════ The ninth area, the Mud Bed: docs/MUD.md ═════════
+  spade: {
+    name: ['Spade', '鋤', '铲子'],
+    use: ['Long, of middling weight. A common foe finished with it never comes back. One for each rest at a lamp.', '長くて、重さはほどほど。これでとどめを刺した雑魚は、二度と戻らない。灯で休むごとに一体まで。', '很长，不轻不重。最后一下用它打倒的小怪，再也不会回来。每在灯旁歇一次，只管一只。'],
+    text: [
+      'Somebody left it standing in the ground.\nThe grass has grown up round it, and not over it.',
+      '誰かが、地面に立てたままにしていった。\n草は、まわりに伸びている。上には、かかっていない。',
+      '有人把它插在地里，就没有回来拿。\n草围着它长，没有盖过它。',
+    ] },
+  'green-leaf': {
+    name: ['A Green Leaf', '緑の葉', '一片绿叶'],
+    use: ['Stand still, and nothing far off takes notice of you.', '立ち止まっていれば、遠くのものには気づかれない。', '站着不动，远处的就不会注意到你。'],
+    text: [
+      'One leaf. It has not wilted.\nIt weighs what a leaf weighs.',
+      '葉が、一枚。しおれていない。\n葉の重さが、ちゃんとある。',
+      '一片叶子，没有蔫。\n该有多重，就有多重。',
+    ] },
+  farewell: {
+    name: ['Words for a Parting', '見送りの言葉', '送行的话'],
+    text: [
+      '"Lie down now. It has all been set down."\nBelow is a line for the name. It is empty.',
+      '「横におなり。もう、ぜんぶ下ろしたから」\n下に、名前を書く欄がある。空いたままだ。',
+      '“躺下吧，都放下了。”\n下面留着一格写名字，空着。',
+    ] },
+
+  // ═════════ The tenth area, the top of the Pillar and the Beam: docs/BEAM.md ═════════
+  'last-report': {
+    name: ['Two Reports', '二枚の報告', '两张报告'],
+    text: [
+      'One from the bottom of the heap, one from the top. "As before." "As before."\nThe hands are different. The words are not.',
+      '山のいちばん下の一枚と、いちばん上の一枚。「変わりなし」「変わりなし」\n筆跡は違う。言葉は、同じだ。',
+      '一张在最底下，一张在最上面。“照旧。”“照旧。”\n笔迹不同，字一样。',
+    ] },
 };
 export default items;

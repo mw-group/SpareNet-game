@@ -230,5 +230,29 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-bareboards': { text: ['A bed, made. There is only the board.', '整えられた寝台。板だけだ。', '床铺得很整齐，只有一块板。'] },
   'look-hatch': { text: ['A hatch. There is light in the crack.', '跳ね上げ戸。隙間から、光がもれている。', '一扇舱门，缝里透着光。'] },
   'look-thin': { text: ['Nothing was ever put in this joint.\nThe iron is no thicker than a wrist here, and bright enough to see a face in.', 'この合わせ目には、何も詰められていない。\n鉄は手首ほどに細り、顔が映るほど光っている。', '这个接头里什么也没有垫过。\n铁只剩手腕那么细，亮得照见人。'] },
+
+  // ═════════ The ninth area, the Mud Bed: docs/MUD.md. No boards: nobody ever made a rule down here ═════════
+  'rest-meadow': { name: ['The Lamp in the Grass', '草の中の灯', '草里的灯'] },
+  'foe-unsettled': { name: ['The Unsettled', '眠れぬもの', '躺不住的'] },
+  'foe-planted': { name: ['The Planted', '植わったもの', '栽下去的'] },
+  'look-hollows': { text: ['A hollow in the grass, the size of someone lying on their side.\nA few crumbs of lead have half sunk into it. Grass comes up between them.', '草の中のくぼみ。横向きに寝た、人ひとりの形だ。\n鉛のかけらが、半ば沈んでいる。そのあいだから、草が出ている。', '草里一个窝，像有人侧着身子睡过。\n几粒碎铅沉进去一半，草从中间长出来。'] },
+  'look-wide': { text: ['A hollow, broad enough for two.\nIt has kept to one side.', 'ふたりぶんはある、広いくぼみ。\n片側に、寄っている。', '一个很宽的窝，睡得下两个人。\n可是只占着一边。'] },
+  'look-widefull': { text: ['The broad hollow is full now. There is grass on it.\nOn one side the earth has been heaped a little higher, as if against the wind.', '広いくぼみは、もう埋まっている。草が生えた。\n片側だけ、土が少し高い。風をよけるように。', '很宽的那个窝满了，上面长了草。\n有一边的土堆得高一点，像在挡风。'] },
+  'look-yours': { text: ['Very shallow. But it is there.', 'とても浅い。けれど、ある。', '很浅。可是有。'] },
+  'look-pairbed': { text: ['Two hollows, head to head, one deep and one shallow.\nA narrow groove runs from the one to the other.', '頭と頭をつけた、ふたつのくぼみ。深いのと、浅いの。\n細い溝が、ふたつをつないでいる。', '两个窝，头碰着头，一个深，一个浅。\n中间连着一条细沟。'] },
+  'look-sweptbed': { text: ['The grass round this one has been combed flat, all in one direction.', 'ここだけ、まわりの草が、きれいに同じ向きへ撫でつけてある。', '这一个，周围的草梳得整整齐齐，全朝一边。'] },
+
+  // ═════════ The tenth area, the top of the Pillar and the Beam: docs/BEAM.md ═════════
+  'rest-lastdoor': { name: ['Before the Last Door', '最後の戸の前', '最后一扇门前'] },
+  'rest-axle': { name: ['The Axle House', '軸の間', '转轴房'] },
+  'foe-copyist': { name: ['The Copyist', '写し手', '抄写的'] },
+  'foe-shadow': { name: ['The Shadow on the Scale', '秤の影', '秤上的影子'] },
+  'board-under': { text: ['Reports go under the door. There is no need to knock.', '報告は、戸の下から入れること。叩くには及ばない', '报告请从门缝塞进去。不必敲门。'] },
+  'board-silence': { text: ['No answer means that all is well.', '返事のないのは、無事のしるしである', '没有回话，就是没有事。'] },
+  'look-kneel': { text: ['Two hollows in the stone before the door, side by side.\nThey are the width of a pair of knees.', '戸の前の石に、くぼみが二つ並んでいる。\n両膝の幅だ。', '门前的石头上，并排两个凹。\n是跪出来的。'] },
+  'look-heap': { text: ['Paper, from the floor to the ceiling.\nNot one sheet has been unfolded.', '床から天井まで、紙。\n開かれたものは、一枚もない。', '从地上堆到天花板，全是纸。\n没有一张打开过。'] },
+  'look-lastline': { text: ['Small letters, cut into the rim of the pan. "One, empty."\nIt has not been struck out.', '皿の縁に、小さな字が彫ってある。「空、ひとつ」\n消されては、いない。', '盘沿上刻着一行小字：“空的一个。”\n没有划掉。'] },
+  'look-release': { text: ['An iron pin through the axle, with a plate beside it.\n"Once drawn, everything goes back where it came from."', '軸を貫く、鉄の留め栓。脇に、銘板がある。\n「抜けば、すべて、もとの所へ帰る」', '转轴上插着一根铁销，旁边一块小铜牌。\n“拔出以后，各归各处。”'] },
+  'look-lastpin': { text: ['The whole chain hangs from this one nail.', '鎖は、ぜんぶ、この釘一本に掛かっている。', '整条链子，都挂在这一颗钉上。'] },
 };
 export default places;
