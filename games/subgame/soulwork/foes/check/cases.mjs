@@ -186,6 +186,8 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   const a = go(3), b = go(0, (r) => { if (r.now > 3) r.foes[0].hp = Math.min(r.foes[0].hp, 90); }), first = (q) => q.seen.find((n) => n.move === 'clutch')?.at ?? 99, end = (q, n) => q.seen.find((m) => m.move === n)?.at ?? -99;
   say('linked: a heavy one pulls it down', a.seen.some((q) => q.move === 'pulled') && a.ring.foes.length === 4 && a.ring.foes[0].stance === 'dead' && first(a) - end(a, 'pulled') > 3.2, `${a.seen.map((q) => q.move + q.at.toFixed(1)).join(' ')}`);
   say('linked: struck through it falls apart', b.seen.some((q) => q.move === 'torn') && b.ring.foes.length === 4 && b.ring.foes[0].stance === 'dead', b.seen.map((q) => q.move + q.at.toFixed(1)).join(' '));
+  const k = make([{ sort: 'linked', x: 0, z: 4 }]); k.run(4, (r) => { well(r); if (r.foes[0].stance !== 'dead') { r.foes[0].hp = 0; r.foes[0].stance = 'dead'; } });
+  say('linked: killed at one blow it leaves its three all the same', k.ring.foes.length === 4, `${k.ring.foes.length - 1}`);
 }
 // The scraper: rust, and it strikes where he was; the bag, struck from behind, runs out for good.
 {

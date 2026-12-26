@@ -251,6 +251,8 @@ export class Pack {
     m.hp = f.hp;
     // What hangs on a rope hangs on when it is dead.
     if (f.stance === 'dead' && s.sinks?.again && (m.lain += dt) > s.sinks.again && Math.hypot(him.x - f.x, him.z - f.z) > 2.5) { m.lain = 0; m.awake = false; m.wait = 1; m.hp = s.hp; o.again = true; return o; }
+    // Killed before it could come apart by itself: what held on to it lets go all the same.
+    if (f.stance === 'dead' && s.joined && !m.let) { m.let = true; this.born.push({ sort: s.joined.into, count: s.joined.count, x: f.x, y: f.y, z: f.z, face: f.face, lie: s.joined.lie.cut }); }
     if (f.stance === 'dead') { if (!s.hangs || m.phase) o.lift = 0; return o; }
     while (s.sheds && m.shed < s.sheds.length && share <= s.sheds[m.shed]) { m.shed++; o.drop = (o.drop ?? 0) + 1; m.mend = !!s.mends; }
     // In the short halt of a blow that landed the fight listens to nobody.
