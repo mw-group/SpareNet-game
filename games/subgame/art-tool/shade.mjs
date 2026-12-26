@@ -1,6 +1,7 @@
 // Makes the shadow on the scale out of the hero himself: the same body, bones, motions and clothes, no picture, no face, a wash of thin ink with a soft edge.
 //   node shade.mjs <hero.glb> <out.glb> [clip,clip,...]      without a list all motions stay
-// Each part of him is one solid skin of thin ink, and round it three more, each a little wider and thinner (the paint "clear"), so that the edge runs out as on wet paper.
+// Each part of him is one solid skin of thin ink, and round it six more of the same tone, each a little wider and thinner (the paint "clear"), so that the edge runs out as on wet paper,
+// here broad, there narrow. Because all skins have one tone, nothing of the cloth or the face shows inside. Below the knees the solid skin becomes clear as well and runs out into the ground.
 import { readFileSync, writeFileSync } from 'node:fs';
 const [, , from, to, list] = process.argv, b = readFileSync(from), n = b.readUInt32LE(12), g = JSON.parse(b.subarray(20, 20 + n)), D = b.subarray(28 + n);
 const WIDE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }, SIZE = { 5121: 1, 5123: 2, 5125: 4, 5126: 4 };
@@ -12,8 +13,10 @@ const get = (i) => {
   }
   return out;
 };
-/** How far out each skin lies in metres, how thick its ink is. */
-const SKINS = [[0, 1], [0.01, 0.24], [0.026, 0.16], [0.048, 0.1]], INK = [14, 14, 15], THIN = [84, 82, 84];
+/** How far out each skin lies in metres (before it is made uneven), how thick its ink is. TONE is the ink itself (as light, not as on the screen), ARMS how much darker what strikes is. */
+const SKINS = [[0, 1], [0.006, 0.2], [0.014, 0.15], [0.024, 0.11], [0.037, 0.08], [0.053, 0.055], [0.073, 0.035]], TONE = (process.env.TONE ?? '25,24,25').split(',').map(Number), ARMS = 0.72, FADE = 0.42;
+/** How broad the wet edge is at a place, 0.25 to 1.75: slow, so that no step and no thorn appears. */
+const broad = (x, y, z) => 1 + 0.45 * Math.sin(y * 6.1 + 2.2 * Math.sin(x * 4.3 + 0.7)) + 0.3 * Math.sin(x * 7.7 - z * 5.2 + 1.9 * Math.sin(y * 3.7));
 /** Slow blots over the body, 0 to 1. */
 const blot = (x, y, z) => 0.5 + 0.25 * Math.sin(x * 9 + 1.7 * Math.sin(y * 5 + z * 4)) + 0.25 * Math.sin(y * 7 - z * 8 + 2 * Math.sin(x * 6));
 const parts = [], views = [], acc = [], meshes = [], kept = new Map();
@@ -39,22 +42,25 @@ g.meshes.forEach((m, mi) => {
   }
   const pos = new Float32Array(c * S * 3), col = new Uint8Array(c * S * 4), jo = new Uint8Array(c * S * 4), we = new Uint8Array(c * S * 4), ix = new Uint16Array(T.length * S), lo = [9, 9, 9], hi = [-9, -9, -9];
   if (c * S > 65535) throw Error(`${m.name}: too many points`);
+  const arms = /hands|arms/.test(m.name) ? ARMS : 1;
   SKINS.forEach(([out, ink], s) => {
     for (let k = 0; k < c; k++) {
-      const o = s * c + k, l = Math.hypot(N[k * 3], N[k * 3 + 1], N[k * 3 + 2]) || 1, y = v(k, 1);
-      for (let j = 0; j < 3; j++) { const q = (pos[o * 3 + j] = v(k, j) + (N[k * 3 + j] / l) * out); lo[j] = Math.min(lo[j], q); hi[j] = Math.max(hi[j], q); }
-      // Thinner towards the feet.
-      const a = (0.55 + 0.6 * blot(v(k, 0), y, v(k, 2))) * Math.min(1, 0.7 + y / 1.6);
-      col.set(s ? [...INK, Math.round(255 * Math.min(1, ink * (0.4 + a)))] : [...THIN.map((q) => Math.round(q + (1 - a) * 62)), 255], o * 4);
+      const o = s * c + k, l = Math.hypot(N[k * 3], N[k * 3 + 1], N[k * 3 + 2]) || 1, x = v(k, 0), y = v(k, 1), z = v(k, 2), w = out * broad(x, y, z);
+      for (let j = 0; j < 3; j++) { const q = (pos[o * 3 + j] = v(k, j) + (N[k * 3 + j] / l) * w); lo[j] = Math.min(lo[j], q); hi[j] = Math.max(hi[j], q); }
+      const low = Math.max(0, Math.min(1, y / FADE)), tone = arms * (0.86 + 0.3 * blot(x, y, z)) * (1.25 - 0.25 * Math.min(1, y / 1.2));
+      col.set([...TONE.map((q) => Math.round(q * tone)), Math.round(255 * ink * (0.12 + 0.88 * low * low * (3 - 2 * low)))], o * 4);
       let sum = 0;
       for (let j = 0; j < 4; j++) { jo[o * 4 + j] = J[one[k] * 4 + j]; we[o * 4 + j] = Math.round(255 * W[one[k] * 4 + j]); sum += we[o * 4 + j]; }
       we[o * 4] += 255 - sum;
     }
     T.forEach((q, k) => { ix[s * T.length + k] = q + s * c; });
   });
+  // What lies below FADE goes from the solid skin to the clear ones.
+  const three = []; for (let k = 0; k < T.length; k += 3) three.push([T[k], T[k + 1], T[k + 2]]);
+  const above = three.filter((t) => t.every((q) => v(q, 1) >= FADE)), solid = above.length * 3; ix.set([...above, ...three.filter((t) => !above.includes(t))].flat());
   faces += ix.length / 3; kept.set(mi, meshes.length);
   const attributes = { POSITION: put(pos, 'VEC3', 5126, c * S, { min: lo, max: hi }, 34962), COLOR_0: put(col, 'VEC4', 5121, c * S, { normalized: true }, 34962), JOINTS_0: put(jo, 'VEC4', 5121, c * S, {}, 34962), WEIGHTS_0: put(we, 'VEC4', 5121, c * S, { normalized: true }, 34962) };
-  meshes.push({ name: m.name, primitives: [[0, T.length, 0], [T.length, ix.length, 1]].map(([a, z, material]) => ({ attributes, indices: put(ix.slice(a, z), 'SCALAR', 5123, z - a, {}, 34963), material })) });
+  meshes.push({ name: m.name, primitives: [[0, solid, 0], [solid, ix.length, 1]].filter(([a, z]) => z > a).map(([a, z, material]) => ({ attributes, indices: put(ix.slice(a, z), 'SCALAR', 5123, z - a, {}, 34963), material })) });
 });
 const moved = new Map(), carry = (i) => {
   if (!moved.has(i)) {
