@@ -47,6 +47,12 @@ export class Figure {
   private shape: Shape; private phase = -1; private woke = true; private shed = 0; private sit = -1;
   /** Caught by a hook it is pulled over the ground, else held. */
   dragged = false;
+  /** Its blow has got somebody and holds him. */
+  holds = false;
+  /** Nothing gives it away yet. */
+  get still(): boolean { return !!this.shape.foe?.hides && !this.woke && !!this.body && this.body.stance === 'idle'; }
+  /** It lies on the ground. */
+  get flat(): boolean { const b = this.body, f = this.shape.foe?.flat, t = b ? f?.[b.stance === 'open' ? 'open' : b.move] : undefined; return !!b && b.stance !== 'idle' && t !== undefined && b.t >= t; }
 
   constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
     const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);
@@ -124,10 +130,11 @@ export class Figure {
     const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c; return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
     // One that lay already when it died does not stand up first to fall: what flies away is lifted off the ground slowly, the rest goes on from the end of its fall.
     if (b.stance === 'dead') return { name: own('die'), at: b.t + (this.lain && !q.rises ? 1 : 0) }; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
+    const h = this.holds && b.stance === 'act' ? q.held?.[b.move] : undefined; if (h && b.t >= h[0] && b.t < h[1]) return { name: own(b.move + '-hold'), at: b.t - h[0] };
     if (b.stance === 'act') return { name: own(b.move), at: b.t };
     if (b.stance === 'open') return { name: own('open'), at: b.t };
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
-    if (v <= 0.3) return { name: s?.idle ?? (m.awake ? own('idle') : this.man.clips.includes(m.pose ?? 'weigh') ? m.pose ?? 'weigh' : own('idle')), speed: 1 };
+    if (v <= 0.3) return { name: s?.idle ?? (m.awake ? own('idle') : [m.pose, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
     const walk = own(s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
   }
   /** One that floats lies on the ground in these, and its clips are made so. */
@@ -167,7 +174,7 @@ export class Figure {
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
     // What comes down from above shows its place on the ground, larger and larger.
     const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
-    const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall'; if (q.visible !== show) q.visible = show;
+    const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall' && !this.still; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
   }
 }

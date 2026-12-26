@@ -12,6 +12,7 @@ import type { Cut } from './puppet';
 import { needs, Scene } from './scene';
 import { ALWAYS, LATER } from './models';
 import { Ear, VOICED } from './sound/ear';
+import { SOFT } from './fight/index';
 import { chips, drives, feel, gives } from './fight/weight';
 import { hear } from './sounds';
 import { Folk, type People } from './talk';
@@ -23,7 +24,7 @@ export const BUTTONS = ['move', 'use', 'drink', 'roll', 'light', 'guard', 'heavy
 /** Held longer than this, the roll button means running. */
 const TAP = 0.2;
 /** Seconds the plumb falls (its sound in sound/ear.ts is made for that), and how long one looks at it lying there. */
-const SINK = 4, REST = 1;
+const SINK = 4, REST = 0.5;
 /** From one look to another: the eye on a straight line, the direction by the shortest way. */
 function between(a: Look, b: Look, k: number): Look {
   const m = (p: number, q: number): number => p + (q - p) * k, way = (l: Look): number[] => { const x = l.at.x - l.eye.x, y = l.at.y - l.eye.y, z = l.at.z - l.eye.z, n = Math.hypot(x, y, z); return [x / n, y / n, z / n]; }, p = way(a), q = way(b), eye = { x: m(a.eye.x, b.eye.x), y: m(a.eye.y, b.eye.y), z: m(a.eye.z, b.eye.z) };
@@ -108,11 +109,12 @@ export class Play {
   }
   /** Where the eye looks at the ground, no nearer than a few steps: there one throws who has nobody in view. */
   private ahead(): Spot { const h = this.world.hero, a = this.eye.yaw / DEG, far = Math.max(4, Math.min(14, 11 - this.eye.pitch * 0.3)); return { x: h.x + Math.sin(a) * far, y: h.y, z: h.z + Math.cos(a) * far }; }
-  /** What he would throw now. At an edge with a floor far enough below it is the pillow, which he means to land on; else lead scrap. Nobody has to choose, and the bag beside the drinks shows it. */
+  /** What he would throw now. At an open edge with a floor so far below that he would be hurt it is the pillow, which he means to land on; else lead scrap. Nobody has to choose, and the bag beside the drinks shows it. */
   private tosses(): 'crumb' | 'pillow' | '' {
     const b = this.world.deeds.bag, h = this.world.hero, g = this.world.ground, a = h.face / DEG; if (!b.pillow) return b.crumb ? 'crumb' : '';
     if (!b.crumb) return 'pillow'; if (this.target) return 'crumb';
-    const deep = [1.4, 2.4].some((d) => { const y = g.floorAt(h.x + Math.sin(a) * d, h.z + Math.cos(a) * d, h.y); return y !== null && h.y - y > 2.5; }); return deep ? 'pillow' : 'crumb';
+    const at = (d: number, up: number): Spot => ({ x: h.x + Math.sin(a) * d, y: h.y + up, z: h.z + Math.cos(a) * d }); if ([0.5, 1].some((up) => g.ray(at(0, up), at(2, up), 0.1) < 1)) return 'crumb';
+    return [1.4, 2.4].some((d) => { const p = at(d, 0), y = g.floorAt(p.x, p.z, p.y); return y !== null && h.y - y > SOFT[h.load]; }) ? 'pillow' : 'crumb';
   }
   /** The round buttons: throwing only while there is something to throw. */
   private buttons(): string[] { return this.world.deeds.bag.crumb || this.world.deeds.bag.pillow ? [...BUTTONS, 'toss'] : BUTTONS; }
@@ -142,7 +144,7 @@ export class Play {
     // It falls as things fall, and is down at the moment that is heard.
     this.scene.plumb(q.link.id, 1 - Math.min(1, q.t / SINK) ** 2); this.eye.update(dt, this.world.hero, this.world.ground, null, { x: 0, y: 0 }, false);
     // Straight down is no direction for an eye: it stands a hand's breadth beside the rope and never turns about it.
-    const a = q.link.yaw / DEG, own = this.eye.look, over: Look = { eye: { x: x - Math.sin(a) * 0.55, y: y + 1.2, z: z - Math.cos(a) * 0.55 }, at: { x: x + Math.sin(a) * 0.1, y: low, z: z + Math.cos(a) * 0.1 }, fov: 50 };
+    const a = q.link.yaw / DEG, own = this.eye.look, over: Look = { eye: { x: x - Math.sin(a) * 0.55, y: y + 1.2, z: z - Math.cos(a) * 0.55 }, at: { x: x + Math.sin(a) * 0.1, y: low, z: z + Math.cos(a) * 0.1 }, fov: 50 - 35 * soft((q.t - 0.7) / (SINK - 1.2)) };
     this.view = end < 0 ? between(q.from, over, soft(q.t / 0.7)) : between(over, own, soft(end / 0.8));
     if (end > 0.8) { this.scene.plumb('', 0); this.sinks = null; this.view = null; }
   }
@@ -183,7 +185,7 @@ export class Play {
     const i = this.known.findIndex((q) => q.id === id); if (i < 0) { this.unmade.add(id); return false; }
     this.tending = true;
     try {
-      const a = await this.ctx.content.get<Area>('areas', i).catch(() => null); if (!a) { this.later = 4; return false; }
+      const a = await this.ctx.content.get<Area>('areas', i, { quiet: true }).catch(() => null); if (!a) { this.later = 4; return false; }
       if (this.ready && !(await this.scene.bring(a))) { this.later = 4; return false; } if (this.ready) this.world.add([a]); return true;
     } finally { this.tending = false; }
   }

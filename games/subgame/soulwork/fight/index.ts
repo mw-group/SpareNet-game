@@ -592,7 +592,7 @@ export function crush(f: Field, at: { x: number; y: number; z: number }, q: Fall
 // ───────── Falling ─────────
 
 /** Metres one lands without harm, and from where on nobody gets up. A heavy one falls harder. */
-const SOFT = [5, 4.5, 3.6, 2.8], DEADLY = [19, 17, 14, 11];
+export const SOFT = [5, 4.5, 3.6, 2.8], DEADLY = [19, 17, 14, 11];
 /** A body has landed after so many metres. */
 export function fallen(f: Field, b: Body, deep: number): void {
   const m = mind(b); if (b.stance === 'dead') return;

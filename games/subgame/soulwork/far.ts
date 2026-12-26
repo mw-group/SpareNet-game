@@ -29,6 +29,8 @@ export class Far {
     const wide = 2 * HILLS * Math.tan(Math.PI / ROUND) * 1.002; s.card('far-hills', { image: 'far-hills', height: wide / 4, width: wide, paint });
     for (let i = 0; i < ROUND; i++) { const a = (i + 0.35) * 2 * Math.PI / ROUND; s.add('far-hills', { parent: this.hills, x: Math.sin(a) * HILLS, y: -14, z: Math.cos(a) * HILLS, ry: a * DEG + 180 }); }
   }
+  /** Only the hills: the scale itself hangs above. */
+  alone(on: boolean): void { if (this.root.visible === on) this.root.visible = !on; }
   /** `there`: the real pillar stands before the eye, and the painted one is left out. `within`: the eye is inside it, and the beam would go right through its walls. */
   update(eye: { x: number; y: number; z: number }, there: boolean, within = false): void {
     if (this.pillar.visible === there) this.pillar.visible = !there; if (this.beam.visible === within) this.beam.visible = !within;

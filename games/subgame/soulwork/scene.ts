@@ -10,7 +10,7 @@ import { Swish } from './fight/swish';
 import { Lines } from './lines';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
-import { dress, LIGHT, shadeOf, type Dressed } from './dress';
+import { dimmed, dress, LIGHT, shadeOf, tone, type Dressed } from './dress';
 import { ALWAYS, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
@@ -35,8 +35,10 @@ const SEAM = 32;
 const TOPPLE = 1.1;
 /** The same for the painted parts, which are light. */
 const WIDE = 32;
+/** The share of its distance at which the great pan is drawn. */
+const PAN = 0.55;
 /** Painted blocks that are darker than their picture. */
-const SHADE: Record<string, string> = { 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', counter: '#b5afa4', rail: '#dedad2' };
+const SHADE: Record<string, string> = { 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', counter: '#b5afa4', shaft: '#8a857c', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms. */
 const PLAIN = 32;
 /** From here on a thing that lies about shows its simple form. */
@@ -64,6 +66,8 @@ export function slab(f: Floor): Part {
   const points = f.p.map(([x, z, y]): [number, number] => { const d: V = [x - mid[0], y - mid[1], z - mid[2]]; return [d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * v[0] + d[1] * v[1] + d[2] * v[2]]; });
   return { kind: 'plate', points, depth: thick, at: [mid[0] - up[0] * thick / 2, mid[1] - up[1] * thick / 2, mid[2] - up[2] * thick / 2], turn: [Math.atan2(-up[1], v[1]) * DEG, Math.atan2(-u[2], u[0]) * DEG, 0], color: hue(FLOORS, f.look, '#a5a097') };
 }
+/** The middle of a block. */
+const heightOf = (p: Part): number => { const q = p as { at?: V; points?: V[] }; return (q.at?.[1] ?? 0) + (q.points ? q.points.reduce((n, c) => n + c[1], 0) / q.points.length : 0); };
 export function upright(w: Wall, color = hue(WALLS, w.look, '#7d7972')): Part {
   const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1];
   return { kind: 'box', size: [Math.hypot(dx, dz), w.y1 - w.y0, w.t], at: [(w.a[0] + w.b[0]) / 2, (w.y0 + w.y1) / 2, (w.a[1] + w.b[1]) / 2], turn: [0, Math.atan2(-dz, dx) * DEG, 0], color };
@@ -78,7 +82,7 @@ function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) r
 /** The files an area is made of, besides those that always stay. */
 export function needs(a: Area): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
-  if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) part('p-holes'); }
+  if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) part('p-holes'); }
   for (const n of landOf(a.id)) out.add(n);
   for (const f of a.foes) { if (FIGURES[f.kind]) out.add(FIGURES[f.kind].model); for (const n of voices(f.kind)) out.add(n); }
   for (const p of a.people) if (PEOPLE[p.who]) out.add(PEOPLE[p.who].model);
@@ -158,6 +162,7 @@ export class Scene {
     for (const i of this.cover.keys()) if (i < 0 || !w.all.some((f) => f.id === i)) this.cover.delete(i);
     this.spare = this.spare.filter((p) => { if (kinds.has(p.sort)) return true; if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); return false; });
     for (const t of b.things) t.remove(); for (const m of b.models) this.stage.drop(m);
+    if (this.pan && b.things.has(this.pan.it)) this.pan = null;
     const used = new Set([...this.built.values()].flatMap((q) => q.needs)), free = b.needs.filter((n) => !used.has(n)); if (free.length) this.ctx.release(free);
   }
 
@@ -172,7 +177,7 @@ export class Scene {
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
     const put = (x: number, z: number, p: Part, look = ''): void => {
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => Math.hypot(l.at[0] - x, l.at[2] - z) < l.radius + half(p)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff';
+      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => Math.hypot(l.at[0] - x, l.at[2] - z) < l.radius + half(p)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const t = tone(a, kit, x, heightOf(p), z); if (t < 1 && p.color) p.color = dimmed(p.color, t); }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
     for (const f of a.floors) if (f.bears !== undefined || f.door) {
@@ -227,14 +232,15 @@ export class Scene {
       // Two leaves, one hung at each side.
       const leaf = (at: [number, number], ry: number): Part => ({ kind: 'glb', name: 'p-door', at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 2, high / 3, 1], bright: true });
       const half = (at: [number, number], ry: number, which: string): Part => ({ kind: 'glb', name: which, at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 6, (high + 0.35) / 6, 1] });
-      if (kit && MODELS['p-gateleaf'] && wide > 4 && high > 4) s.model(name, [half(q.a, turn + 180, 'p-gateleaf'), half(q.b, turn + 180, 'p-gateleaf-b')], { image: 'parts', fit: 'file' });
-      else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file' }); else s.model(name, [upright(q)]); this.doors.push({ it: s.add(name), id: q.door });
+      if (kit && MODELS['p-gateleaf'] && wide > 3.9 && high > 3.9) s.model(name, [half(q.a, turn + 180, 'p-gateleaf'), half(q.b, turn + 180, 'p-gateleaf-b')], { image: 'parts', fit: 'file' });
+      else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file' }); else s.model(name, [upright(q, kit ? '#ffffff' : undefined)], kit ? { image: 'planks', tile: tileOf('planks') } : {}); this.doors.push({ it: s.add(name), id: q.door });
     }
     for (const i of a.items) {
       const at = { x: i.at[0], y: i.at[1], z: i.at[2] }, name = FINDS[i.item] ?? 'find', held = name.startsWith('held-'); if (i.chest) { this.items.push({ it: s.add('chest', { ...at, ry: i.yaw ?? 0 }), id: i.id }); continue; }
       const it = s.add(null, { ...at, ry: i.yaw ?? 0 }), near = s.add(name, { parent: it, ...LYING[name] }); s.add('gleam', { parent: it, y: GLEAM[name] ?? 0.28, face: 'viewer' });
       this.items.push({ it, id: i.id, near, far: held ? undefined : s.add(name + '-far', { parent: it, visible: false }), turn: i.yaw === undefined });
     }
+    for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: q.yaw ?? 0 }), at: [...q.at] as V }; }
     for (const p of a.people) this.people.push({ clip: '', t: 0, it: s.add(PEOPLE[p.who]?.model ?? 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), place: p });
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
     for (const l of a.links) if (l.kind === 'lift') { const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 })); }
@@ -287,7 +293,7 @@ export class Scene {
   private bare(look: Look, dt: number): void {
     const all = [this.hero, ...this.bodies.values()], seen = all.filter((p) => p.visible && p.body).map((p) => { const b = p.body!, dx = b.x - look.eye.x, dz = b.z - look.eye.z; return { p, b, d: Math.hypot(dx, dz) || 1, a: Math.atan2(dx, dz) }; }), done = new Set<Figure>();
     for (const q of seen) {
-      const { p, b, d } = q; if (!(p instanceof Figure) || d > 26 || (b.stance === 'dead' && b !== this.world.hero)) continue; done.add(p);
+      const { p, b, d } = q; if (!(p instanceof Figure) || p.still || d > 26 || (b.stance === 'dead' && b !== this.world.hero)) continue; done.add(p);
       const hides = seen.some((o) => o !== q && o.d > d && o.d < d + 14 && Math.abs(Math.sin((o.a - q.a) / 2)) * 2 < (b.r + 0.6) / d + (o.b.r + 0.3) / o.d);
       let h = this.halos.get(p); if (!h) this.halos.set(p, h = { it: this.stage.add('halo', { face: 'viewer' }), k: 0 }); h.k += ((hides ? 0 : 1) - h.k) * (1 - Math.exp(-6 * dt));
       const it = h.it, back = b.r + 0.35, k = b.tall * 1.5 * h.k, v = h.k > 0.05; if (it.visible !== v) it.visible = v; if (!v) continue;
@@ -295,6 +301,8 @@ export class Scene {
     }
     for (const [p, h] of this.halos) if (!done.has(p)) { h.k = 0; if (h.it.visible) h.it.visible = false; }
   }
+  /** The great pan right above the plain. The haze would swallow it where it hangs: it is drawn nearer and as much smaller, seen from the eye. */
+  private pan: { it: Thing; at: V } | null = null;
   /** The rope of each lift, from its ring up to where the wheel is. */
   private ropes: Thing[] = []; private lead: { it: Thing; rope: Thing } | null = null; private leadOf = ''; private leadAt = 0;
   /** The plumb on its way down beside the lift `id`: 1 above, 0 in its hollow. Without a name it is over. */
@@ -380,7 +388,7 @@ export class Scene {
   }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
     const w = this.world, s = this.stage; this.time += dt;
-    s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
+    s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss(); this.rain();
     // Of the other areas only ground and rock, except close to the way that leads there.
@@ -432,11 +440,11 @@ export class Scene {
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
       const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) };
       if (f.tall > 3) this.spout(f, dt);
-      if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) p.update(dt, this.cut(f), 'swing', mood); else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
+      if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.bare(look, dt);
     this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground);
-    on(this.lock, !!target); if (target) { this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
+    on(this.lock, !!target); if (target) { this.lock.x = target.x; const p = this.bodies.get(target.id); this.lock.y = target.y + (p instanceof Figure && p.flat ? 0.4 : this.high(target) + target.tall * 0.62); this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
       q.t += dt; const k = q.t / q.long; if (k >= 1) { q.it.visible = false; this.pool[(q as Spark & { model: string }).model].push(q); return false; }
       q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if (!q.grow) q.vy -= 9 * dt; q.it.x = q.x; q.it.y = q.y; q.it.z = q.z; q.it.scale(Math.max(0.01, q.size * (q.grow ? 1 + q.grow * k : 1 - k * k))); return true;
