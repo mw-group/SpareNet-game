@@ -614,8 +614,10 @@ export class Scene {
     const den = Object.keys(SHUT).find((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)), hall = den && SHUT[den], home = den ?? w.here, inside = !!hall && (look.eye.y < hall.window[0] || look.eye.y > hall.window[1]) && !(hall.gap && through(look, hall.gap));
     // A way between two areas may be written down in either of them.
     const ways = [...this.built.values()].flatMap((b) => (b.area.seams ?? []).filter((q) => this.built.has(q.to)).map((q) => ({ of: b.area.id, q })));
+    // The scale that carries him from one into the other, and the hole it goes through, are written down in two areas: on the way both are there, and at its foot what lies ready to take him up again.
+    const rides = new Set([...this.built.values()].flatMap((b) => b.area.links.flatMap((l) => (l.self && l.to && this.built.has(l.to) && (w.walk.ride?.link === l || (w.here === l.to && Math.hypot(l.low[0] - look.eye.x, l.low[1] - look.eye.y, l.low[2] - look.eye.z) < 30)) ? [b.area.id, l.to] : []))));
     for (const [id, b] of this.built) {
-      const near = id === home || ways.some(({ of, q }) => (of === id || q.to === id) && Math.hypot((q.a[0] + q.b[0]) / 2 - look.eye.x, Math.max(0, Math.abs(q.y0 + 1 - look.eye.y) - LEVEL) * 3, (q.a[1] + q.b[1]) / 2 - look.eye.z) < (q.near ?? SEAM) + (b.fine.visible ? 2 : -2));
+      const near = id === home || rides.has(id) || ways.some(({ of, q }) => (of === id || q.to === id) && Math.hypot((q.a[0] + q.b[0]) / 2 - look.eye.x, Math.max(0, Math.abs(q.y0 + 1 - look.eye.y) - LEVEL) * 3, (q.a[1] + q.b[1]) / 2 - look.eye.z) < (q.near ?? SEAM) + (b.fine.visible ? 2 : -2));
       on(b.fine, near && !!b.whole); on(b.shell, !near && !inside && buried === (id === 'mud') && (!hall || id === hall.sees) && !!b.whole);
     }
     // Far off the pool of light draws in and is gone, so that it costs nothing.
