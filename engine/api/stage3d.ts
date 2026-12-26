@@ -89,6 +89,12 @@ export interface Lamp {
 export interface ModelLook {
   paint?: Paint;
   /**
+   * Draw the back of every face too. For thin things made of single sheets (cloth, leaves, a broken wall seen from
+   * both sides) whose backs would otherwise be holes. The back is lit as the front is. Costs no extra draws or
+   * triangles, but closed shapes gain nothing from it: leave it off for them. Default false.
+   */
+  twoSided?: boolean;
+  /**
    * A picture (a name in assets.images) laid over every face and repeated. It is multiplied by the part's colour
    * and its light, so a white part shows the picture as it is. Flat faces carry it without stretching; faces that
    * touch continue each other's pattern. Use one model per picture.

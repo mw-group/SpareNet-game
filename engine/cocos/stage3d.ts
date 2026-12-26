@@ -637,14 +637,14 @@ class StageImpl implements Stage3D {
     const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models, (l.fit === 'file' && !!l.image) || !!l.ground);
     if (l.ground) maker.normals = [];
     for (const p of parts) maker.add(p);
-    if (l.ground) { this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.groundPaint(l.ground) }; return; }
+    if (l.ground) { this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.groundPaint(l.ground, !!l.twoSided) }; return; }
     let texture: Texture2D | undefined;
     if (l.image) {
       const frame = this.rt.images[l.image];
       if (!frame) throw new Error(`stage3d: there is no image "${l.image}"`);
       texture = this.textures[l.image] ??= repeating(frame, l.fit === 'file' ? 2048 : 1024);
     }
-    this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture };
+    this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture, twoSided: l.twoSided || undefined };
   }
 
   drop(name: string): void {
@@ -720,12 +720,13 @@ class StageImpl implements Stage3D {
   }
 
   /** The material of painted ground, made once for its four pictures; returns the name it is found by. */
-  private groundPaint(g: NonNullable<ModelLook['ground']>): string {
-    const tile = typeof g.tile === 'number' || !g.tile ? [0, 1, 2, 3].map(() => (g.tile as number) ?? 5) : g.tile, picture = `ground:${g.images.join(',')}:${tile.join(',')}`;
+  private groundPaint(g: NonNullable<ModelLook['ground']>, twoSided = false): string {
+    // Ground that shows its back is another material, so the picture's name says which one it is.
+    const tile = typeof g.tile === 'number' || !g.tile ? [0, 1, 2, 3].map(() => (g.tile as number) ?? 5) : g.tile, picture = `ground:${g.images.join(',')}:${tile.join(',')}${twoSided ? ':2' : ''}`;
     if (this.paints['solid|' + picture]) return picture;
     if (!this.rt.effects.ground) throw new Error("stage3d: painted ground needs effects: ['ground'] in the game's assets");
     const m = (this.paints['solid|' + picture] = new Material());
-    m.initialize({ effectAsset: this.rt.effects.ground });
+    m.initialize({ effectAsset: this.rt.effects.ground, states: twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined });
     (['grass', 'earth', 'rock', 'sand'] as const).forEach((slot, i) => {
       const frame = this.rt.images[g.images[i]];
       if (!frame) throw new Error(`stage3d: there is no image "${g.images[i]}"`);
@@ -741,7 +742,7 @@ class StageImpl implements Stage3D {
 
   /** One material per way of painting and picture; every model that shares both shares it. */
   private material(paint: Paint, picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba): Material {
-    const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') + (twoSided ? '|2' : '') : '');
+    const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '');
     let m = this.paints[key];
     if (!m) {
       if (factor) this.factors[key] = factor;
