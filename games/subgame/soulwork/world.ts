@@ -181,6 +181,13 @@ export class World implements Field {
     for (const a of this.areas) for (const f of a.floors) if (f.layer && this.did(this.through(a, f.layer))) this.gone.add(f);
     this.ground = this.parts.ground(this.areas); for (const id of this.deeds.done) this.ground.open(id); this.left.clear();
     this.over = this.areas.flatMap((a) => a.falls ?? []); if (this.room) this.ground.mist(this.room.id, true); for (const f of this.gone) this.ground.fall?.(f);
+    this.unbury();
+  }
+  /** The floors of a boss's room are whole again, and his heap would lie under them: it lies on the uppermost one instead. */
+  private unbury(): void {
+    const d = this.deeds.drop; if (!d || this.bearer) return; const [x, y, z] = d.at; let top = -Infinity;
+    for (const a of this.areas) for (const f of a.floors) if (f.layer && !this.gone.has(f) && within(f.p, x, z)) top = Math.max(top, heightOf(f)[1]);
+    if (top > y + 0.5) d.at = [x, this.ground.floorAt(x, z, top + 0.3) ?? y, z];
   }
   /** The places where things come down, of all areas that are there. */
   private over: NonNullable<Area['falls']> = [];
