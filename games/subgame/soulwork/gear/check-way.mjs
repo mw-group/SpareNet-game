@@ -11,6 +11,7 @@ const { fighter, rnd } = await import('./check-play.mjs');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
 const { Eye } = await import('../camera.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
+// HIGH=1: he would rather not go down into the dark under the heap.
 // AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
 const AREA = process.env.AREA ?? 'gate', AREAS = (await get('areas')).filter((a) => a.id === AREA), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
@@ -42,7 +43,7 @@ function guide(w) {
       if (g - y > 0.15 && !reaches(i * G, j * G, y, x, z)) continue;
       l.push({ bears: w.ground.under(x, z, g + 0.1)?.floor.bears, at: [i + u, j + v, g], cost: Math.hypot(u, v) * G + (y - g > 1 ? 6 : 0) });
     }
-    for (const s of l) s.cost += edge * 0.4;
+    for (const s of l) s.cost += edge * 0.4 + (process.env.HIGH && s.at[2] < -0.5 ? 40 : 0);
     grid.set(k, l); return l;
   };
   return (from, goals) => {
