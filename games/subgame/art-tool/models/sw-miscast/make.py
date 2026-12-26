@@ -76,6 +76,11 @@ def object_for(m,name,tex,rects):
             if any(e.other_vert(a) in bm.faces[i].verts for e in a.link_edges):continue
             tight.append((a.index,m.faces[i][0],round(d,5)))
     print('REST',len(hits),'crosses',hits[:8],len(tight),'under 6mm',tight[:20],sum(not e.is_manifold for e in bm.edges),'nonmanifold')
+    # A flat BVH catches any UV triangle overlap independently of the packer.
+    coords3=np.pad(data[3].reshape(-1,2),((0,0),(0,1)))
+    uv_tree=BVHTree.FromPolygons(coords3.tolist(),np.arange(len(coords3)).reshape(-1,3).tolist(),all_triangles=True)
+    overlap=[(a,b) for a,b in uv_tree.overlap(uv_tree) if a<b and not set(bm.faces[a].verts)&set(bm.faces[b].verts)]
+    print('UV overlaps',len(overlap),overlap[:5])
     bm.free()
     return ob
 def rig(objects):
@@ -170,6 +175,9 @@ def bake(arm,fn):
     pack(g,buf,'out/sw-miscast.glb')
     arm.animation_data.action=bpy.data.actions['towers']
     bpy.context.scene.frame_set(0)
+    # Save only project data. No desktop previews on the render worker.
+    try:bpy.context.preferences.filepaths.file_preview_type='NONE'
+    except (AttributeError,TypeError):pass
     bpy.ops.wm.save_as_mainfile(filepath=str(here/'tmp/miscast.blend'))
 def workbench(data,objects):
     # One flat Workbench render of 15 views. These preview objects are built after export.
@@ -203,6 +211,7 @@ def main():
     sc=bpy.context.scene;sc.render.fps=30;sc.frame_start=0;sc.frame_end=90
     (here/'out').mkdir(exist_ok=True);(here/'tmp').mkdir(exist_ok=True)
     meshes=casting.model()
+    assert [len(m.faces) for m in meshes]==[2914,80]
     data,coords=proof.layout(meshes)
     from inspectmesh import margin
     margin(data)

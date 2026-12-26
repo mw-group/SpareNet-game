@@ -1,4 +1,4 @@
-"""Sweep all triangles of the closed castings at 30 fps, driven by the exported joints."""
+"""Sweep all triangles of the closed castings at 30 fps with optional subframes, driven by the exported joints."""
 from inspectmesh import *
 from verify import Glb
 mm=casting.model()
@@ -34,16 +34,22 @@ def collisions(p,ids):
  hit=check(i,j)|check(j,i)
  return np.stack([ids[i[hit]],ids[j[hit]]],1)
 if __name__=='__main__':
+    import sys
+    step=.5 if "--half" in sys.argv else 1.
     gl=Glb()
     margin(gl.data)
     export_pts=gl.data[0][:,:3]
     base=d[0][:,:3]
     # Rejoin glTF's attribute splits to recover face adjacency.
-    index={tuple(x):i for i,x in enumerate(np.round(export_pts,5))}
-    take=[index[tuple(x)] for x in np.round(base.astype('f').astype(float),5)]
+    # Index splits by geometric distance rather than rounding at half a decimal ulp.
+    take=[]
+    for q in base:
+        ds=np.max(np.abs(export_pts-q),1)
+        assert np.min(ds)<1e-6
+        take.append(np.argmin(ds))
     for n in list(DUR)+['apart','raised','belly','reach','rest']:
         ct=Counter()
-        if n in DUR:frames=[gl.points(n,t)[take] for t in range(DUR[n]+1)]
+        if n in DUR:frames=[gl.points(n,t)[take] for t in np.arange(0,DUR[n]+.01,step)]
         elif n=='rest':frames=[export_pts[take]]
         else:frames=[skin(gl.data,stress(n,gl.data))[take]]
         for p in frames:

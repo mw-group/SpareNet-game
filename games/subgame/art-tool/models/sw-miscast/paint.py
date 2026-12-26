@@ -39,7 +39,7 @@ def piece(name,style,w,h):
     g=np.random.default_rng(sum((i+17)*ord(a) for i,a in enumerate(name)))
     u,y=np.meshgrid((np.arange(w)+.5)/w,(np.arange(h)+.5)/h)
     kind=style[0]
-    wide=kind in ('lid','rail','spout','stile','spindle','web')
+    wide=kind in ('lid','frame','spout','spindle','web')
     pitch=1 if wide else .53
     def n(x,z,fx,fy):return noise(g,x,z,max(2,int(fx*pitch)),max(2,int(fy*pitch)))
     a=n(u,y,7,8);b=n(u,y,15,13)
@@ -72,138 +72,224 @@ def piece(name,style,w,h):
         d=np.hypot(u-.5,y-.5)*2
         C=style[1]+.6*shape-21*d+18*gauss(d-.9,.087)
         if style[1]>180:C=style[1]+shape*.15
-    if kind in ('rail','stile'):
-        angle=(U+.0625)*2*pi
-        # Creased ovolo moulding and damage around the mitres
-        face=np.abs(np.sin(angle));z=np.cos(angle)
-        across=np.minimum(abs(dist(.6875)),abs(dist(.1875)))
-        side=kind=='stile'
-        end=np.minimum(y,1-y)
-        if side:
-            C=49+74*face+31*z+5*np.sin(angle+.6)
-            C-=51*gauss(z+.82,.19)+26*gauss(end,.064)
-            C-=23*gauss(y-.745,.05)*ramp(z,0,-1)
-            C+=19*np.sin(3.5*y)-14*gauss(y-.75,.13)
+    # Flat pools of dilute ink over a ground of pale rubbed lead. The smaller
+    # bristle marks only catch on the stroke edges, never as white speckle.
+    broad=n(x+.02*b,v,6,5)
+    sweep=n(x+.015*wash,v-.21*x,31,10)
+    dab=n(x-.19*v,v,19,17)
+    tint=9*broad+6*wash+4*grain+7*sweep+3*bristle+4*ob+3*chalk
+    tint+=7*np.sign(dab+.5*wash-.15)+5*np.sign(sweep+.2*ob)+3*np.sign(grain)
+    span=n(u+.02*b,v,8,7)
+    scuff=clamp(.64+.78*span+.3*grain+.32*bristle+.21*chalk+.26*sweep)
+    # Dry, chisel-ended pulls of the brush following the length of a casting.
+    # Lay an occasional transverse stroke on the raised areas of the turning.
+    pool=n(u+.02*grain-.11*v,y,14,8)
+    long=n(u+.006*grain+.07*y,y,25,6)
+    brk=clamp(.69+.59*grain+.3*b+.33*bristle)
+    dry=(ramp(long+.26*grain,.15,.36)*18-ramp(pool-.18*grain,-.3,-.51)*20)*brk
+    def stud(x,y,r=1):
+        dx=x/r;dy=y/r
+        D=np.hypot(dx,dy)+.035*grain
+        S=C-67*gauss(D-1,.25)-32*gauss(D,1.54)
+        S=S+48*gauss(D-1.32,.173)*ramp(dy,-.52,.4)
+        return S*(1-ramp(D,.99,.74))+ramp(D,.99,.74)*(150-42*dx+39*dy+58*gauss(dy+.53,.21)+.58*tint)
+    def punch(dx,dy,r):
+        dx=dx/r;dy=dy/r
+        D=np.hypot(dx,dy)+.04*grain+.032*bristle
+        S=C-33*gauss(D,1.58)+(dy*44+dx*20+22)*gauss(D-1.14,.243)
+        return mixpaint(S,ramp(D,1.06,.73),18+6*dab+11*dy)
+    def mixpaint(b,m,a):return b*(1-clamp(m))+a*clamp(m)
+    if kind=='frame':
+        rail=style[1]
+        horiz=rail[-1] in 'TB'
+        # Coordinates in millimetres on the front and rear of the moulding.
+        hpos=233*u
+        d=np.interp(hpos,[0,10,45,54,113,129,158,174,233],[7,0,0,6,65,78,78,66,7])
+        z=d+.71*ob+.94*b+.49*stroke
+        face=arch(hpos,46,128,2)+arch(hpos,160,242,2)
+        front=arch(hpos,45,133,2)
+        if horiz:
+            along=y*604
+            edge=np.minimum(along,604-along)
+            faceval=154 if rail=='barT' else 173
+            sideval=116 if rail=='barT' else 196
         else:
-            C=49+69*face-35*z+7*np.sin(angle)+19*np.sin(5*y)
-            C-=46*gauss(dist(.936),.088)
-            C-=32*gauss(end,.05)
-            if style[1]=='barT':C-=50*gauss(y-.55,.33)*ramp(z,-.48,.03)
-        # Carved channel veers outwards into a scroll at each end
-        chase=across-(.072+.035*gauss(end-.12,.058)+.012*np.sin(4*pi*y))
-        C+=8*gauss(across,.053)-32*gauss(chase,.014)+25*gauss(chase-.028,.016)
-        C+=shape+8*ob-8*gauss(end,.081)
-        C-=34*gauss(chase+.015,.027)
-        C=paper(gauss(chase-.023,.012)*ramp(grain+wash,-.08,.29),.59)
-        if side:
-            C=paper(stripe(.902,.068)*(.93+.29*a)+stripe(.847,.014)*ramp(ob,.06,.58))
-            C=paper(stripe(.075,.012)*arch(y,.023,.25))
+            along=y*800
+            edge=np.minimum(along,800-along)
+            faceval=166 if rail=='barL' else 145
+            sideval=128 if rail=='barL' else 103
+        C=np.interp(hpos,[0,10,43,54,62,100,115,128,158,175,199,229,233],[189,sideval,sideval,195,faceval,faceval-7,125,78,80,136,faceval-10,faceval,189])
+        C+=tint*.85+9*broad+5*dab+4*ob+dry*.8
+        C-=17*gauss(edge,42)
+        if rail=='barT':C-=33*gauss(along-336,180)*ramp(z,68,0)
+        if rail=='barB':C+=12*gauss(edge-165,86)
+        if horiz:
+            # Join the glazing groove around both mitres, including the return
+            # along the stile. The cut on the show face continues onto the back.
+            seam=edge-z+1.12*grain
+            channel=np.minimum(z,edge+.9*ob+.45*grain)
+        else:channel=z
+        C+=face*(35*gauss(channel-46,3.8)-57*gauss(channel-55,4.5)-25*gauss(channel-57,7.5)+44*gauss(channel-64,3.3))
+        C-=29*gauss(hpos-136,5)+24*gauss(hpos-151,3.6)
+        C+=17*gauss(channel-15,4.5)-14*gauss(channel-21,2.5)
+        if horiz:
+            C+=face*(-106*gauss(seam,2.94)+42*gauss(seam-4.2,2.4))
+        # Broken reflected rim, confined to the exposed arris.
+        C=paper(face*gauss(channel-7,7.2),1.18)
+        C=paper(gauss(hpos-11,9)*(.4+.59*arch(y,.05,.72)),.7)
+        if horiz:
+            # Wrought corner plates, a mitred seam and two countersunk heads.
+            A=edge+.62*b
+            B=z+.63*grain
+            q=np.maximum.reduce([12-A,13-B,np.minimum(B-35,A-35),A+B-122,A-103,B-68])
+            q=np.maximum(q,22-A*.59-B*.67)
+            C-=face*(47*gauss(q-2,3.1)+28*gauss(q-3,6))
+            C=lay(face*ramp(q,1,-.9),86+tint*.63+14*dab+41*gauss(q+3,1.72)-28*gauss(q,1.44)+11*ramp(B,11,34))
+            C=stud(A-25,(B-48)+(1-face)*140,6.2)
+            C=stud(A-76,(B-24)+(1-face)*140,6.1)
+            C=stud(A-26,(B-24)+(1-face)*140,5.7)
+            for j in [-2,-1,0,1,2]:
+                C=punch(along-302-18*j,d-31+(1-face)*160,5.6)
         else:
-            C=paper(stripe(.842,.032)+stripe(.038,.035))
-            C=paper(stripe(.577,.018)*arch(y,.18,.83),.68)
-        for axis in [.1875,.6875]:
-            for sign in [1,-1]:
-                dx=dist(axis);dy=(V if sign==1 else 1-V)
-                if side:
-                    t=dy/.14;dx=dx/.10
-                    # Raised tongue tapering out of the sockets
-                    line=np.abs(dx)-.78+np.maximum(t,0)*.53
-                    C=C+arch(t,.06,1.5,.07)*(30*gauss(line-.18,.13)-48*gauss(line,.115))
-                else:
-                    dx=dx/.102
-                    dy=(dy-.098)/.088
-                    rad=np.hypot(dx,dy)
-                    phi=np.arctan2(dy*sign,dx)
-                    dg=rad-(.56+.31*np.sin(phi+.55*rad)+.05*grain)
-                    C+=(-47*gauss(dg,.21)+28*gauss(dg-.26,.18)-24*gauss(rad,.56)+42*dy*gauss(rad,.82))*ramp(rad,1.25,.84)
-                    C=paper(gauss(dg-.24,.116)*ramp(dy,-.7,-.05),.69)
-        if side:
-            C=dotrow(15,.936,.253,.013,-.3125)
-        else:
-            for axis in [.6875,.1875]:
-                for j in range(3):
-                    # three marks clustered on each face of the apron
-                    cx=.5+(j-1)*.054
-                    dx=dist(axis-.018)/.023;dy=(y-cx)/.014
-                    dd=np.hypot(dx,dy)+.061*chalk
-                    C=C+gauss(dd-1.02,.27)*(34+48*dx)
-                    C=lay(ramp(dd,1,.68),17+7*grain)
+            # Corner irons continue over the sliding cheek.
+            edge=797*np.minimum(y,1-y)
+            C-=32*gauss(edge,7)
+            if rail=='barL':
+                for center in [170.5,635.5]:
+                    dy=along-center+.7*b
+                    q=np.maximum.reduce([abs(dy)-20+z*.115,z+abs(dy)*.7-69,z-65])
+                    C-=53*face*gauss(q-2,5)
+                    C=lay(face*ramp(q,1.6,-.7),83+.78*tint-26*gauss(q,.94)+34*gauss(q+3,2.2)+14*ramp(dy,-10,11))
+                    C=stud(z-21,dy+(1-face)*164,6.5)
+                    C=stud(z-49,dy+(1-face)*164,5.9)
+            else:
+                dy=along-432.5+.7*b
+                q=np.maximum(abs(dy)-62+.65*abs(z-42),abs(z-42)-17)
+                C-=face*54*gauss(q-1.6,4.5)
+                C=lay(face*ramp(q,1.6,-1),78+.62*tint+36*gauss(q+3,2.6))
+                for j in [0,41,-41]:C=stud(z-42,dy-j+(1-face)*154,11 if j==0 else 5.5)
+                C=lay(front*arch(dy,-9,9,2)*ramp(z,44,49),71+.65*tint+52*gauss(dy+6,2))
+            for j in [-1,0,1]:C=punch(d-32-15*j,along-739+(1-face)*120,5.0)
     elif kind=='spindle':
         phi=(U+.0625)*2*pi
-        C=87-9*np.sin(phi+.58)+16*np.cos(2*phi+.73)+36*np.cos(phi+.22)
-        C+=np.interp(V,[0,.05,.103,.15,.243,.356,.4,.438,.49,.526,.55,.60,.638,.72,.77,.802,.84,.867,.93,1],[-55,28,2,-27,-3,12,42,-14,-38,4,5,12,-35,-15,-3,41,-37,-24,44,68])
-        C-=16*np.sin(phi*4+.7*grain) + 27*gauss(y,.135) + 24*gauss(y-.968,.07)
-        for pos in [.115,.378,.476,.546,.632,.796,.846]:
-            C-=58*gauss(V-pos,.009)+21*gauss(V-pos,.022)
-            C+=43*gauss(V-pos-.014,.006)
-        flutes=8*(U+.055)+.12*grain
-        C+=ramp(V,.855,.896)*(-57*gauss((flutes+.5)%1-.5,.147)+32*np.sin(2*pi*flutes))
-        C+=shape*.95+8*np.sign(stroke+grain+.15)+9*gauss(V-.253,.11)
-        C=paper(stripe(.833,.062)*ramp(.8+ob+wash,-.08,.92),.98)
-        C=paper((gauss(V-.417,.017)+gauss(V-.810,.01)+gauss(V-.09,.015)+gauss(V-.987,.012))*ramp(-np.sin(phi+.78),-.65,.26)*ramp(grain+.6*b,-.66,.38),.86)
-        C=dotrow(8,.957,.247,.018,.5)
+        # The left side of each ring sinks into the same broad shadow.
+        d=y*.58519
+        p=d+.0014*grain+.0009*chalk+.001*b
+        C=127+34*np.cos(phi-.16)+15*np.cos(2*phi-.73)-1*np.sin(phi)
+        C+=14*np.sign(np.cos(phi-.05)+.19*grain+.08*bristle)+tint+7*dab
+        C+=np.interp(p,[0,.027,.044,.069,.078,.086,.095,.103,.127,.155,.192,.217,.233,.25,.29,.335,.35,.36,.37,.38,.435,.49,.531,.547,.57,.58,.585],[-66,-26,4,17,-30,12,36,-37,-12,2,18,23,13,-7,-17,-12,20,38,0,-28,8,4,-13,27,41,24,0])
+        C+=.87*dry+9+8*pool-13*ramp(np.cos(phi-.28),.63,.9)
+        C+=arch(d,.022,.071,.006)*(-18*np.cos(phi*4)+11)
+        C-=18*ramp(d,.51,.57)
+        C+=19*gauss(p-.571,.0035)
+        C+=27*gauss(p-.093,.004)*np.cos(phi)
+        C-=36*gauss(p-.545,.0037)+27*gauss(p-.541,.007)
+        C+=24*gauss(p-.537,.0026)
+        C-=25*gauss(p-.244,.015)
+        C+=16*gauss(p-.266,.009)
+        for pos in [.074,.104,.345,.377,.536]:
+            C-=49*gauss(p-pos,.0029)+25*gauss(p-pos,.0075)
+            C+=35*gauss(p-pos-.005,.0032)
+        C-=23*gauss(p-.013,.022)
+        # Quiet fluting, painted onto the vase. Broad shadows, no drawn outline.
+        C+=arch(p,.134,.247,.023)*(-12*np.cos(7*phi+.28*grain)+11*np.cos(3*phi+1.02))
+        C=paper((stripe(.944,.055)+stripe(.99,.025))*ramp(wash+.39*grain,-.72,.1),1.)
+        C=paper((gauss(p-.094,.006)+gauss(p-.358,.006)+gauss(p-.561,.005))*ramp(np.cos(phi-.39),-.44,.42),.87)
+        C=dotrow(16,.084,.239,.0038,.24)
+        C=dotrow(15,.971,.223,.005,.42)
+        C=dotrow(11,.614,.18,.0031,.42,.7)
     elif kind=='lid':
         phi=U*2*pi
-        C=np.interp(V,[0,.09,.195,.215,.265,.288,.355,.384,.408,.45,.56,.696,.735,.77,.816,.864,.939,.98,1],[30,65,112,183,179,142,134,32,36,72,107,182,77,46,50,121,171,141,172])
-        C+=35*np.cos(phi+2.62)+.86*shape
-        C+=29*gauss(V-.437,.012)-31*gauss(V-.458,.009)
-        C-=44*gauss(V-.789,.017)
-        C=paper(gauss(V-.259,.017)+gauss(V-.21,.014)+gauss(V-.695,.022)*ramp(-np.cos(phi),-.35,.4)+gauss(V-.939,.029))
-        C=dotrow(17,.321,.223,.032,.22)
-        C=dotrow(17,.139,.205,.029,.22)
+        C=np.interp(V,[0,.06,.126,.17,.24,.275,.31,.341,.371,.405,.417,.45,.466,.48,.55,.65,.692,.74,.764,.79,.814,.872,.921,1],[119,182,158,147,135,116,81,58,108,174,187,135,65,71,123,164,139,62,53,88,158,171,134,176])
+        C+=-22*np.cos(phi-.17)-11*np.cos(phi*2+.42)+.93*tint+9*wash+.86*dry
+        C-=32*gauss(V-.345,.017)+21*gauss(V-.472,.013)
+        C+=28*gauss(V-.074,.018)+24*gauss(V-.259,.01)
+        for freq,pos,rx,ry,phase in [(22,.209,.152,.021,.25),(17,.528,.152,.022,.46)]:
+            C=stud(((u*freq+phase+.5)%1-.5)/rx,(y-pos)/ry+25*arch(u,.48,.686,.002) if pos<.4 else (y-pos)/ry)
+        C=dotrow(21,.096,.128,.016,.22)
+        C=paper(gauss(V-.412,.015)+gauss(V-.872,.028)+gauss(V-.632,.051)*arch(u,.29,.47,.06),1.02)
+        C=paper(gauss(V-.148,.034)*arch(U,.42,.8,.15),.64)
     elif kind=='spout':
         phi=2*pi*U
-        C=98+49*np.cos(phi+.8)+17*np.cos(3*phi)+shape
-        C+=np.interp(V,[0,.043,.076,.095,.14,.26,.68,.766,.812,.848,.882,.93,1],[-38,36,-48,-37,-18,-3,10,-29,43,76,-73,-92,-94])
-        C=lay(ramp(V,.869,.898),14+shape*.25+23*stripe(.24,.13))
-        C=paper((stripe(.52,.048)+stripe(.082,.033)*.74)*arch(v,.12,.703))
-        C=paper(gauss(V-.855,.014)+gauss(V-.05,.011))
-        C=dotrow(11,.119,.226,.015)
-    elif kind in ('rib','stay','rung','snap','cord'):
-        dark=kind in ('rib','stay')
-        offset={'stay':0,'rib':1/12,'snap':0,'rung':.125,'cord':0}[kind]
-        phi=2*pi*(U+offset)
-        C=60-41*np.sin(phi)+16*np.cos(phi*2+.5)+shape*.7
+        C=133+24*np.cos(phi-.24)+18*np.sin(2*phi+.48)+tint+6*dab+dry
+        C+=np.interp(V,[0,.056,.108,.135,.156,.209,.39,.56,.77,.8,.836,.859,.884,.918,1],[-27,0,19,-51,-4,10,12,4,21,-38,28,51,16,-80,-90])
+        C=lay(ramp(V,.878,.899),21+tint*.24+16*stripe(.24,.11))
+        C=paper(stripe(.51,.055)*arch(v,.185,.782)+stripe(.96,.04)*arch(v,.23,.426),1.06)
+        C=paper(gauss(V-.862,.019)+gauss(V-.117,.014))
+        C=dotrow(12,.192,.158,.013,.27)
+    elif kind in ('hinge','drip','catch','bail','shoe'):
+        phi=U*2*pi
+        C=(154 if kind=='drip' else 81)+32*np.cos(phi+.85)+24*np.cos(phi*2-.83)+tint*.67
+        C+=np.interp(V,[0,.078,.143,.72,.87,1],[-46,-8,16,7,29,2])
+        if kind=='hinge':C-=27*gauss(U-.19,.039)+25*gauss(U-.81,.045)
+        if kind=='drip':C+=22*ramp(y,.2,.81)
+        C=paper(stripe(.858,.07),.86)
+        if kind=='shoe':C=stud((u-.625)/.062,(y-.693)/.143)
+        if kind in ['bail','catch']:C=dotrow(7,.875,.217,.017 if kind=='bail' else .044,.58)
+    elif kind in ('rib','stay','brace','rung','snap'):
+        phi=2*pi*(U+.125)
+        dark=kind in ('rib','stay','brace')
+        C=(72 if dark else 128)+29*np.cos(phi+.23)+16*np.cos(2*phi-.71)+tint*.7
         if dark:
-            C-=16
-            for pos in ([.032,.461,.881] if kind=='rib' else [.26,.515,.822]):
-                C+=45*gauss(V-pos,.018)-48*gauss(abs(V-pos)-.023,.005)+23*gauss(V-pos-.007,.006)
-                C=paper(gauss(V-pos+.006,.007))
-            C=paper(stripe(.04 if kind=="stay" else .851,.102)*.98)
-            C=dotrow(5,.90,.241,.008)
-        elif kind=='cord':
-            C=C*.45+15*stripe(.49,.13)
+            C+=-25*arch(U,.52,.69,.018)+15*arch(U,.21,.25,.02)
+            C=paper(stripe(.826,.082)+stripe(.097,.06),1.15)
+            C+=31*arch(U,.87,.958,.02)+.5*dry+6
+            ends={'rib':[.016,.258,.461,.882,.98],'stay':[.26,.495,.837,.972],'brace':[]}
+            for pos in ends[kind]:
+                distY=y-pos
+                C=lay(arch(distY,-.016,.016,.004),118+tint*.71+22*np.cos(phi*2)+31*gauss(distY-.009,.003))
+                C-=43*gauss(abs(distY)-.017,.0028)
+                for off in [.125,.625]:
+                    C=stud((u-off)/.087,distY/(.0074 if kind=='rib' else .009))
+                C=paper(gauss(distY+.012,.0035),.78)
+            C=dotrow(8,.938,.214,.004,.4)
+        elif kind=='snap':
+            C+=np.interp(u,[0,.12,.24,.36,.48,.62,.745,.79,.85,.92,1],[37,14,2,-10,-49,-13,8,-33,4,11,37])
+            C-=29*gauss(y,.091)
+            C=paper(stripe(.932,.05)+stripe(.051,.052))
+            C=dotrow(11,.756,.22,.018,.5)
         else:
-            C+=8-48*gauss(V,.14)+32*gauss(V-.21,.076)
-            C=paper(stripe(.90,.065))
-            C=dotrow(10,.277,.228,.045)
+            C+=12+dry-24*gauss(V,.12)-29*gauss(V-.202,.019)-26*gauss(dist(.61),.097)+43*gauss(dist(.845),.072)
+            C+=36*gauss(V-.325,.027)
+            C=paper(stripe(.103,.062))
+            C=dotrow(8,.753,.213,.014,.33)
     elif kind=='web':
-        # Wash collects inside the ribs. Long angular folds below the stitched edge.
-        d=np.minimum(u,1-u)/.468
-        p=V*16
-        f=d+.044*grain+.019*bristle+.055*a
-        C=65+shape*.79+14*wash-21*gauss(d,.16)
-        C+=23*clamp(1.4-d)*ramp(grain+wash,-.27,.0)
-        C+=np.interp(p,[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],[-17,-6,28,26,-11,16,-21,-23,27,7,-16,21,-6,18,6,-15,8])
-        for start,slope in [(3.2,.93),(6.0,.25),(9.25,1.35),(10.9,.36),(13.1,1.14),(15.2,.44)]:
-            t=p-start+slope*(1-f)
-            C-=(43*gauss(t,.128)+26*gauss(t+.22,.31))
-            C+=29*gauss(t-.185,.17)
-        C+=34*gauss(f-.122,.046)-27*gauss(f-.209,.043)
-        C-=25*arch(f+.095*ob,.63,1.22,.06)+18*gauss(f-.4,.19)*ramp(wash,-.4,-.02)
-        C+=21*gauss(d-.024,.019)-27*gauss(d-.076,.016)
-        for low in (2.1,8.0,12.23):
-            shaft=p-low+.47-.84*d+.029*grain
-            C-=58*gauss(shaft,.095)+16*gauss(shaft,.25)
-            C+=27*gauss(shaft-.12,.055)
-            C=paper(gauss(shaft-.105,.044)*arch(d,.08,.79),.52)
-        C-=41*ramp(f,.56,.836)+24*gauss(f-.9,.06)
-        C+=29*gauss(d-.98,.054)
-        C=paper(gauss(d-.998,.048)*ramp(grain+ob,-.46,.46),.74)
-        C=dotrow(12,.957,.235,.018,.5,arch(d,.22,.85))
+        # Raincloth. Substantial seams, pale darning thread and downwards
+        # broken folds made with a broad brush. The fabric is darker than lead.
+        small=style[2]
+        z=np.minimum(u,1-u)/.477
+        f=z+.044*grain+.016*bristle+.061*a
+        t=y+.04*grain+.033*b+.012*sweep
+        shade=n(u-.48*v,v,13,6)
+        C=89+tint*.55+9*wash+dry*.64-27*gauss(z,.13)+16*shade
+        C+=9*np.sign(shade+.22*ob)+14*gauss(t-.3,.13)
+        C-=18*ramp(f,.54,.83)+16*gauss(y-.95,.1)
+        for start,ang in [(.005,.48),(.28,.26),(.51,.18),(.82,-.08)]:
+            line=y-start-.03*b-.009*grain-ang*(1-z)
+            C+=20*gauss(line-.035,.038)-26*gauss(line,.018)-14*gauss(line+.024,.063)
+        # Double turned hem along the selvage, including little interrupted stitches.
+        S=z+.008*grain+.013*ob
+        C=lay(arch(S,.06,.193,.012),123+.74*tint+17*broad)
+        C-=45*gauss(S-.21,.018)+36*gauss(S-.045,.011)
+        C+=28*gauss(S-.171,.019)
+        for pr,bar in [(.112,0),(.25,.51)]:
+            d=S-pr+.071*((y*16+bar)%1-.5)
+            dot=ramp(np.abs(((y*(10 if small else 15)+bar) % 1)-.5),.342,.235)
+            C-=39*dot*gauss(d+.016,.023)
+            C=lay(dot*gauss(d,.017),202+.50*tint)
+        C+=29*gauss(z-.96,.034)
+        C=paper(gauss(z-.993,.037),.54)
+        for i in range(4):C=punch((z-.342-.113*i)*w*.477,(y-.911)*h,2.93)
+    elif kind=='cord':
+        phi=2*pi*U
+        C=(60-41*np.sin(phi)+16*np.cos(phi*2+.5)+shape*.7)*.45+15*stripe(.49,.13)
     elif kind=='milk':
         C=245+14*gauss(dist(.752),.166)-77*gauss(dist(.493),.083)+shape*.09+12*y-52*gauss(y,.147)
         C-=27*gauss(dist(.005),.073)*arch(y,.04,.81,.14)+16*ramp(y,.84,1)
+    # On the lead keep the shadow floor above ink black, reserving that
+    # value for the lip, engraved metalwork, holes and the suspended cord.
+    if kind in ('web','spindle','rib','brace','stay','rung','bail'):
+        C+=12*ramp(C,92,38)*ramp(C,10,36)
     return np.clip(C,9,255).astype('uint8')
 def paint(meshes,rects):
     atlas=np.full((1024,1024),61,np.uint8)
@@ -212,4 +298,21 @@ def paint(meshes,rects):
             x,y,w,h=rects[n]
             p=piece(n,st,w,h)
             atlas[y-5:y+h+5,x-5:x+w+5]=np.pad(p,5,mode='edge')
+    # Carry the wash on the kettle over the eight sides of the spout
+    # opening. The raised collar begins beyond this uninterrupted patch.
+    x,y,w,h=rects['ewer']
+    i,j,a,b=rects['lid']
+    t,l=np.meshgrid((np.arange(w)+.5)*8/w,(np.arange(h)+.5)/h)
+    u=np.interp(t,np.arange(9),[7,6,6,6,7,8,8,8,7])/12
+    v=np.interp(t,np.arange(9),[.108,.108,.192,.273,.273,.273,.192,.108,.108])
+    q=ramp(l,0,.105)
+    u=u*(1-q)+q*7/12
+    v=v*(1-q)+q*.192
+    wash=atlas[j+(v*b).astype(int),i+(u*a).astype(int)].astype(float)
+    old=atlas[y:y+h,x:x+w].astype(float)
+    f=ramp(q,.24,.94)
+    line=gauss(l-.102,.009)
+    shade=gauss(l-.083,.018)
+    ring=wash*(1-f)+f*old+27*line-42*shade
+    atlas[y-5:y+h+5,x-5:x+w+5]=np.pad(np.clip(ring,10,247).astype('uint8'),5,mode='edge')
     return atlas

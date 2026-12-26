@@ -39,9 +39,9 @@ def intro(y):
     return y+79
 def turn(y):
     for i,(n,label,sub,sz,ppm,angles,el,widths,bg) in enumerate([
-        ('towers','01    TALL','2.80 M',653,211,[0,90,180,-38],6,[423,295,440,442],190),
-        ('crouches','00    LOW','1.00 M',315,194,[0,90,180,38],13,[393,363,398,446],211),
-        ('spreads','02    LONG','1.50 M    /    SPAN 3.00 M',292,152,[0,90,180,-38],8,[485,205,485,425],183)]):
+        ('towers','01    TALL','2.80 M',661,211,[0,90,180,-45],6,[423,295,440,442],190),
+        ('crouches','00    LOW','1.00 M',315,194,[0,90,180,45],13,[393,363,398,446],211),
+        ('spreads','02    LONG','1.50 M    /    SPAN 3.00 M',292,152,[0,90,180,-45],8,[485,205,485,425],183)]):
         rect(0,y,W,sz,bg)
         text(24,y+23,label,15,40)
         text(1574,y+23,sub,14,40,'r')
@@ -58,6 +58,18 @@ def turn(y):
     for x,w,n,el in [(0,501,'crouches',4),(501,442,'towers',5),(943,657,'spreads',7)]:
         image(x,y,w,234,book.points(n),47 if n=='crouches' else 0,el,233,4,silhouette=True)
     return y+234
+def details(y):
+    y=strip(y,'CASTINGS','LEAD     /     UNLIT DETAILS',40)
+    P=book.points('towers')
+    rect(0,y,W,427,33)
+    for x,w,a,e,pm,c,tag,bg in [
+        (0,495,-14,11,484,(-.121,.05,2.544),'KETTLE',86),
+        (497,413,8,3,378,(0,0,2.04),'CASEMENT',135),
+        (912,320,-7,3,422,(-.722,-.064,1.26),'UMBRELLA',173),
+        (1234,366,25,9,334,(0,.033,.506),'CHAIR',109)]:
+        image(x,y,w,392,P,a,e,bg,4,center=v(*c),ppm=pm)
+        text(x+w//2,y+410,tag,13,216,'c')
+    return y+427
 def values(y):
     y=strip(y,'DISTANCE    /    FRONT','TRAVELLER    1.80 M      /      UNLIT')
     h=801
@@ -75,7 +87,17 @@ def values(y):
                 origin=x+u-(w+.66*ppm+7)/2
                 image(origin,y+z-h2+3,w,h2,P,0,el,bg,4,ppm=ppm)
                 man(origin+w+.35*ppm+4,y+z,ppm,bg)
-    return y+h
+    y=strip(y+h,'SIX METRES    /    REAR THREE QUARTERS','LOW     /     TALL     /     LONG     /     TRAVELLER')
+    for j,bg in enumerate((0,128,239)):
+        x=[0,533,1066][j]
+        rect(x,y,534,194,bg)
+        for u,n in [(82,'crouches'),(218,'towers'),(364,'spreads')]:
+            P=book.points(n)
+            p=P@eyes(157,6).T
+            w,h2=np.ceil(np.ptp(p[:,:2],axis=0)*49).astype(int)+6
+            image(x+u-w//2,y+173-h2,w,h2,P,157,6,bg,5,ppm=49)
+        man(x+480,y+170,49,bg)
+    return y+194
 def hard(y):
     y=strip(y,'RANGE OF MOTION','SKIN TESTS')
     rect(0,y,W,391,172)
@@ -110,7 +132,7 @@ def film(y):
 if __name__=='__main__':
     book=Glb();book.check()
     d=book.data;ink=np.full_like(book.tex,12)
-    y=film(hard(values(turn(intro(0)))))
+    y=film(hard(values(details(turn(intro(0))))))
     y=strip(y,'SW    /    MISCAST','ONE ATLAS     /     1 024  x  1 024     /     JPEG')
     page=page.crop((0,0,W,y))
     print('sheet',page.size)
