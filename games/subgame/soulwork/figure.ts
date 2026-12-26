@@ -317,8 +317,9 @@ export class Figure {
     if (this.pivot > 0) w = { name: foot, speed: Math.max(0.5, Math.min(1.1, this.turns / DEG * b.r * 1.5 / ((this.shape.foe?.pace ?? PACE)[foot] ?? 1.6))) };
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     const from = this.man.clip, at = this.man.time, foe = !!this.shape.foe;
+    // Who takes long strides gets into them more slowly while it turns: at full length on the spot they look like the start of a blow.
     // Into a blow it goes at once, as its times ask; out of one, and to what is only seen, it takes its time.
-    const fade = b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? (foe && this.ran ? 0.15 : 0.09) : foe && (this.once || b.stance === 'dead' || b.stance === 'open') ? 0.14 : 0.05) : this.pivot > 0 ? 0.6 : still ? 0.3 : foe && !this.ran ? 0.28 : 0.18;
+    const fade = b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? (foe && this.ran ? 0.15 : 0.09) : foe && (this.once || b.stance === 'dead' || b.stance === 'open') ? 0.14 : 0.05) : this.pivot > 0 ? (foe ? Math.max(0.6, Math.min(2, this.shape.foe!.pace[foot] * 0.55)) : 0.6) : still ? 0.3 : foe && !this.ran ? 0.28 : 0.18;
     this.man.play(clip, { loop: !timed, fade, restart: anew, flow: !timed }); if (!timed && clip !== from) this.enter(b, w.name, from, at, still); this.ran = !timed;
     const pace = w.speed ?? 1; this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(QUICK.includes(w.name) ? 2 : 1.7, Math.abs(pace))) * (pace < 0 ? -1 : 1);
     if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
