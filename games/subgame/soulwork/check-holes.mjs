@@ -120,6 +120,8 @@ if (process.env.VIEW) {
   const chunk = (n, d) => { const b = Buffer.concat([Buffer.from(n), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc32(b)); return Buffer.concat([l, b, c]); }, head = Buffer.alloc(13); head.writeUInt32BE(W * cols, 0); head.writeUInt32BE(H * rows, 4); head[8] = 8; head[9] = 2;
   writeFileSync(process.env.VIEW + '.png', Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(px)), chunk('IEND', Buffer.alloc(0))])); process.exit(0);
 }
+/** Looked at aslant, one goes a long way through a body that is painted thinner than it is, and yet meets its own other side. */
+const own = ([x, y, z]) => land.blocked(x, z, y - 0.05, 0.3, 0.1);
 const found = new Map(); let rays = 0, looked = 0;
 const note = (kind, name, p, size, e, dir, d) => { const k = `${kind} ${name} ${Math.round(p[0] / 4)},${Math.round(p[1] / 4)},${Math.round(p[2] / 4)}`; const o = found.get(k); if (o) { o.n++; if (d < o.d) Object.assign(o, { d, e, dir, p }); } else found.set(k, { kind, name, p, n: 1, d, e, dir }); };
 for (const spot of eyes) {
@@ -133,7 +135,7 @@ for (const spot of eyes) {
           tree.ray(...e, dx, dy, dz, 0.05, hi === 34 ? 60 : 200, hit); const [f, , b, bi] = hit; const p = (t) => [e[0] + dx * t, e[1] + dy * t, e[2] + dz * t];
           const seen = BOTH ? Math.min(f, b) : f;
           if (!BOTH && bi >= 0 && b > Math.max(lo, 0.7) && b < hi && b < f - DEEP) { const q = tree.names[tree.of[bi]]; note('back', q.name, p(b), q.size, e, dir, b); break; }
-          if (wall > lo && wall < hi && wall < seen - 1) { note('gap', '', p(wall + 0.01), null, e, dir, wall); break; }
+          if (wall > lo && wall < hi && wall < seen - 1 && !(seen < wall + 4 && own(p(seen)))) { note('gap', '', p(wall + 0.01), null, e, dir, wall); break; }
         }
       }
     }
