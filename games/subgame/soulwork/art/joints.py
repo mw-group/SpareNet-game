@@ -162,6 +162,12 @@ m.poly([(-w, 0.045, -d), (w, 0.045, -d), (w, 0.045, d), (-w, 0.045, d)], UP, 1, 
 for a, b in ((1.5, 0.5), (1.5, -0.5)): m.poly([(-a, 0.02, -b), (a, 0.02, b), (a, h, b), (-a, h, -b)], (b, 0, -a), 0.98, uv=half, n=UP)
 m.save('underglow', uv=True)
 
+# The edge of an old felt, a metre long, that has curled up and over: it lies along x and curls towards +z, onto the felt.
+m = Mesh(); ROLL = [(-0.07, 0.0), (-0.085, 0.06), (-0.03, 0.105), (0.05, 0.08), (0.07, 0.03)]
+for (z0, y0), (z1, y1), k in zip(ROLL, ROLL[1:], (0.7, 0.95, 1, 0.55)): m.poly([(-0.5, y0, z0), (0.5, y0, z0), (0.5, y1, z1), (-0.5, y1, z1)], (0, z1 - z0, y0 - y1), k)
+for side in (-0.5, 0.5): m.poly([(side, y, z) for z, y in ROLL], (side, 0, 0), 0.45)
+m.save('roll')
+
 def white(m, name): m.c = [[{0.2: 0.3, 0.72: 0.66}.get(c[0], min(1, 1 - (EVEN - c[0]) * 2.4))] * 3 + [1] for c in m.c]; m.save(name + '-w')
 def shore(name, gaps, highs, wides):
     """`gaps`: how far from the wall it stopped; `highs`: how thick its edge is; `wides`: where it is level again. Both ends are alike in all of them."""

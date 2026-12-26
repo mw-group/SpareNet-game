@@ -22,5 +22,14 @@ def strokes(across, along, seed):
     b = np.fft.ifft2(np.fft.fft2(n) * np.exp(-2 * np.pi ** 2 * ((fx * across) ** 2 + (fy * along) ** 2))).real; return b / b.std()
 dry = strokes(1.1, 26, 1) * 0.6 + strokes(3, 60, 2) * 0.7; pits = strokes(1.6, 1.8, 3); wide = strokes(38, 90, 4)
 a = 112 + dry * 15 + wide * 9 + np.where(pits > 1.7, -34, 0) + (dry > 1.5) * 26; rust = ((strokes(24, 70, 5) * 0.42 + dry * -0.1 + pits * 0.08) - 0.15).clip(0, 0.62)[..., None]
+# Plates of three metres, every other row half a plate further on, brushed crosswise by turns: with one grain only it looks like boards. They lie over one another a little, and rivets hold them.
+y, x = np.mgrid[:SIDE, :SIDE]; HALF = SIDE // 2; row = y // HALF; px = (x + row * HALF // 2) % SIDE; col = px // HALF; u, v = px % HALF, y % HALF; across = ((row + col) % 2 == 1)
+a = np.where(across, a.T, a) + 26 + np.array([[4, -9], [-5, 8]])[row, col]; rust = np.where(across[..., None], rust.transpose(1, 0, 2), rust); edge = np.minimum(np.minimum(u, HALF - 1 - u), np.minimum(v, HALF - 1 - v))
+a += np.where((u > HALF - 14) | (v > HALF - 14), -3.2 * (14 - np.minimum(HALF - 1 - u, HALF - 1 - v)).clip(0), 0) + np.where(edge < 7, 14, 0) * ((u < 7) | (v < 7)); a = np.where((u < 3) | (v < 3), 34, a); a = np.where(((u >= 3) & (u < 6)) & (v > 5) | ((v >= 3) & (v < 6)) & (u > 5), 205, a)
+rust = (rust + np.where(edge < 26, (26 - edge) / 26 * 0.3, 0)[..., None] * (0.5 + 0.5 * np.tanh(wide))[..., None]).clip(0, 0.62)
+STEP, IN = HALF / 6, 17
+for q in range(6):
+    for cu, cv in ((q * STEP + STEP / 2, IN), (q * STEP + STEP / 2, HALF - IN), (IN, q * STEP + STEP / 2), (HALF - IN, q * STEP + STEP / 2)):
+        dx, dy = u - cu, v - cv; r = np.hypot(dx, dy); a = np.where(np.hypot(dx - 2, dy - 3) < 8.5, a * 0.55, a); a = np.where(r < 6.8, 150 - 11 * (dx + dy) * 0.7, a); rust = np.where(r[..., None] < 6.8, rust * 0.4, rust)
 t = (a / 255).clip(0, 1)[..., None]; cold = np.array([26, 25, 25.]) + np.array([204, 200, 193.]) * t; warm = np.array([36, 24, 18.]) + np.array([200, 148, 116.]) * t
 Image.fromarray((cold * (1 - rust) + warm * rust).clip(0, 255).astype(np.uint8)).save(f'{DIR}/iron.jpg', quality=90); print('iron', a.mean().round(), rust.mean().round(2))

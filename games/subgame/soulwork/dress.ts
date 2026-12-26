@@ -580,6 +580,16 @@ function ceilings(a: Area, out: Dressed): void {
   }
 }
 
+/** Old felt lies thick and dark on the iron, and its edges have curled up: from afar one sees where it is soft. */
+function felts(a: Area, out: Dressed, tint: string): void {
+  for (const f of a.floors) if (f.look === 'felt') f.p.forEach((c, i) => {
+    const d = f.p[(i + 1) % f.p.length], long = Math.hypot(d[0] - c[0], d[1] - c[1]), n = Math.max(1, Math.round(long / 2.4)), yaw = Math.atan2(-(d[1] - c[1]), d[0] - c[0]) * DEG, mid = f.p.reduce((s, q) => [s[0] + q[0] / f.p.length, s[1] + q[1] / f.p.length], [0, 0]);
+    for (let k = 0; k < n; k++) {
+      const u = (k + 0.5) / n, x = c[0] + (d[0] - c[0]) * u, z = c[1] + (d[1] - c[1]) * u, v = Math.sin((x * 3.1 + z) * 12.9898) * 43758.5453, die = v - Math.floor(v), side = Math.sin(yaw / DEG) * (mid[0] - x) + Math.cos(yaw / DEG) * (mid[1] - z) > 0 ? 0 : 180;
+      out.faces.push({ x, z, pic: 'earth', part: { kind: 'glb', name: 'p-roll', at: [x, c[2] - 0.004 + (k % 2) * 0.003, z], turn: [0, yaw + side + (die - 0.5) * 2, 0], scale: [long / n - 0.02 + (k % 2) * 0.05, 0.75 + 0.6 * die, 0.9 + 0.7 * die], color: tint } });
+    }
+  });
+}
 /** The joints between the courses of oldstone.jpg, metres above a multiple of its five. */
 const COURSES = [0.2, 0.86, 1.17, 2.07, 2.7, 3.09, 3.63, 3.98, 4.79];
 /** Where masonry goes over into rock in one plane, whole stones of it reach over the rock, in some courses far and in some hardly: as if it had been built up against it. */
@@ -604,6 +614,7 @@ function teeth(out: Dressed): void {
 function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(a, f, kit.tints?.lead ? '' : '-w', out);
   if (a.id === 'street') ceilings(a, out);
+  if (kit.tints?.felt) felts(a, out, kit.tints.felt);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const sides: Side[] = [];
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
