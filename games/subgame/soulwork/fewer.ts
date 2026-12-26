@@ -13,11 +13,26 @@ const TALL = 17, DEEP = 64, GROUND = -10;
 
 const sizes = (p: Glb): [number, number, number] => (typeof p.scale === 'number' ? [p.scale, p.scale, p.scale] : p.scale ?? [1, 1, 1]);
 
+/** What lies along the top of a heap comes in pieces of so many metres. Two that lie end to end, about as high, are one twice as long. */
+const LONG: Record<string, number> = { 'p-heap-top-far': 4, 'p-heap-far': 4 };
+function paired(parts: readonly Part[]): Part[] {
+  const out: Part[] = [], rows = new Map<string, Glb[]>();
+  for (const p of parts) { if (p.kind !== 'glb' || !LONG[p.name] || !p.at) { out.push(p); continue; } const k = `${p.name},${(p.turn?.[1] ?? 0).toFixed(1)}`, l = rows.get(k); if (l) l.push(p); else rows.set(k, [p]); }
+  for (const row of rows.values()) {
+    const t = (row[0].turn?.[1] ?? 0) * Math.PI / 180, u = (p: Glb): number => p.at![0] * Math.cos(t) - p.at![2] * Math.sin(t), v = (p: Glb): number => p.at![0] * Math.sin(t) + p.at![2] * Math.cos(t), long = (p: Glb): number => LONG[p.name] * Math.abs(sizes(p)[0]), left = new Set(row.sort((p, q) => u(p) - u(q)));
+    for (const p of row) if (left.delete(p)) {
+      const q = [...left].find((o) => Math.abs(v(o) - v(p)) < 0.35 && Math.abs(o.at![1] - p.at![1]) < 0.5 && Math.abs(sizes(o)[1] - sizes(p)[1]) < 0.4 && Math.abs(u(o) - u(p) - (long(o) + long(p)) / 2) < 0.5); if (!q) { out.push(p); continue; }
+      left.delete(q); const [a, b, c] = sizes(p), [x, y, z] = p.at!, [X, Y, Z] = q.at!; out.push({ ...p, at: [(x + X) / 2, (y + Y) / 2, (z + Z) / 2], scale: [a * (1 + long(q) / long(p)), b, c] });
+    }
+  }
+  return out;
+}
+
 /** The same parts with runs of wall joined upward. */
 export function fewer(parts: readonly Part[]): Part[] {
   const out: Part[] = [], runs = new Map<string, Glb[]>();
   // A corner is square: which way it is turned makes no difference.
-  for (const p0 of parts) {
+  for (const p0 of paired(parts)) {
     if (p0.kind !== 'glb') { out.push(p0); continue; }
     const p: Glb = AS[p0.name] ? { ...p0, name: AS[p0.name] } : p0;
     if (!HIGH[p.name] || !p.at) { out.push(p); continue; }
