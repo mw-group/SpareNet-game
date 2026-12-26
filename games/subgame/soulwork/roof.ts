@@ -11,8 +11,8 @@ type Side = 'e' | 'w' | 'n' | 's';
 /** Which slab, by a place on it (docs/ROOFS.md). `cope`: only uneven stones along these edges, seen from below. `beams`: only beams inside, so many metres apart, so high.
  *  `high`: it leans with that side against something higher, else it has its ridge in the middle. `rise`: metres up for each metre in. `sag`: how far it has sunk in its middle.
  *  `joins`: at this end it goes on as another one. `broken`: many slates are gone along the eaves.
- *  `open`: no ceiling, one looks up between the beams to the slates; the slab is not drawn. `net`: at this end of the eaves a net with stones hangs down. `later`: not shown yet. */
-interface Roof { at: [x: number, z: number, y: number]; high?: Side; rise?: number; sag?: number; joins?: Side; broken?: true; cope?: string; beams?: [apart: number, high: number]; open?: true; net?: Side; later?: true; along?: 'x' | 'z' }
+ *  `open`: no ceiling, one looks up between the beams to the slates; the slab is not drawn. `plain`: nobody is ever inside. `net`: at this end of the eaves a net with stones hangs down. `later`: not shown yet. */
+interface Roof { at: [x: number, z: number, y: number]; high?: Side; rise?: number; sag?: number; joins?: Side; broken?: true; cope?: string; beams?: [apart: number, high: number]; open?: true; plain?: true; net?: Side; later?: true; along?: 'x' | 'z' }
 const ROOFS: Record<string, Roof[]> = {
   gate: [
     // The open shed beside the yard, seen from the first lamp.
@@ -59,11 +59,10 @@ const slabOf = (a: Area, r: Roof): Floor | undefined => a.floors.find((q) => { i
 /** The slabs that are not drawn. */
 export const roofed = (a: Area): Set<Floor> => new Set((ROOFS[a.id] ?? []).filter((r) => r.open && !r.later).map((r) => slabOf(a, r)!));
 
-export function roofs(a: Area): Piece[] {
-  const all: Piece[] = [];
-  for (const r of ROOFS[a.id] ?? []) {
-    if (r.later) continue;
-    const f = slabOf(a, r); if (!f) continue;
+/** `tops`: flat tops of houses (houses.ts). Each gets a roof of its own, no two alike: how steep, how far it has sunk, where slates are gone. */
+export function roofs(a: Area, tops: Floor[] = []): Piece[] {
+  const all: Piece[] = [], own = tops.map((f): [Roof, Floor] => { const s = span(f), q = luck(s.x0, s.y, s.z0), p = luck(s.z0, s.x1, s.y); return [{ at: [0, 0, s.y], rise: 0.34 + q * 0.3, sag: 0.05 + p * 0.22, plain: true, ...(p > 0.7 ? { broken: true } : {}) }, f]; });
+  for (const [r, f] of [...(ROOFS[a.id] ?? []).flatMap((q): [Roof, Floor][] => { const f = q.later ? undefined : slabOf(a, q); return f ? [[q, f]] : []; }), ...own]) {
     const s = span(f), alongX = r.along ? r.along === 'x' : r.high ? r.high === 'n' || r.high === 's' : s.x1 - s.x0 > s.z1 - s.z0, long = alongX ? s.x1 - s.x0 : s.z1 - s.z0, wide = alongX ? s.z1 - s.z0 : s.x1 - s.x0, thick = f.thick ?? 0.4;
     /** u along the ridge from its middle, v away from it, to the world. */
     const at = (u: number, v: number): [number, number] => (alongX ? [(s.x0 + s.x1) / 2 + u, (s.z0 + s.z1) / 2 + v] : [(s.x0 + s.x1) / 2 + v, (s.z0 + s.z1) / 2 + u]);
@@ -105,7 +104,7 @@ export function roofs(a: Area): Piece[] {
       for (const e of [-1, 1] as const) { if (joins(e) || !free(e, true)) continue; const [x, z] = at(e * (long / 2 - 0.16), 0), peak = run * rise; all.push({ x, z, look: 'wall', part: { kind: 'plate', points: [[-half, -0.05], [half, -0.05], [alongX ? -crest : crest, peak]], depth: 0.28, color: COLORS.wall, at: [x, s.y, z], turn: [0, alongX ? 90 : 0, 0] } }); }
     }
     // Inside: beams from wall to wall and one along the middle that they carry, close below the slab.
-    const below = a.floors.some((q) => { if (q === f || q.look === 'unseen' || q.look === 'roof') return false; const g = span(q), [x, z] = [(s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2]; return x > g.x0 && x < g.x1 && z > g.z0 && z < g.z1 && g.y < s.y - 2.2 && g.y > s.y - 14; }), [apart, high] = r.beams ?? [BEAM, 0.3];
+    const below = !r.plain && a.floors.some((q) => { if (q === f || q.look === 'unseen' || q.look === 'roof') return false; const g = span(q), [x, z] = [(s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2]; return x > g.x0 && x < g.x1 && z > g.z0 && z < g.z1 && g.y < s.y - 2.2 && g.y > s.y - 14; }), [apart, high] = r.beams ?? [BEAM, 0.3];
         // Uneven stones along the edges, for whoever looks up from below.
     for (const c of r.cope ?? '') {
       const run = c === 'n' || c === 's', l = run ? s.x1 - s.x0 : s.z1 - s.z0, n = Math.max(2, Math.round(l / 2.3)); let p = 0;

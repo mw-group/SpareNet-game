@@ -115,7 +115,9 @@ const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1
 const kitOf = (a: Area): string => a.kit ?? a.id;
 /** The painted parts of an area, laid out once. */
 const LAID = new WeakMap<Area, Dressed>();
-function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) { LAID.set(a, d = dress(a, kit)); for (const q of roofs(a)) if (q.part?.kind === 'glb' && MODELS[q.part.name]) d.parts.push({ x: q.x, z: q.z, part: q.part }); } return d; }
+/** What roofs are made of besides the painted parts. */
+const COVERS = new WeakMap<Area, ReturnType<typeof roofs>>();
+function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) { LAID.set(a, d = dress(a, kit)); const tops = d.more.filter((f) => f.look === 'roof'), l = roofs(a, tops); d.more = d.more.filter((f) => !tops.includes(f)); COVERS.set(a, l); for (const q of l) if (q.part?.kind === 'glb' && MODELS[q.part.name]) d.parts.push({ x: q.x, z: q.z, part: q.part }); } return d; }
 /** The floors that may be carved: stairs have painted steps, and what lies under other things is not seen. */
 const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge', 'lead', 'street', 'tread']);
 /** Whether no ground is carved: on a phone, and where the address says ?flat=1, for a machine that finds it heavy. */
@@ -272,7 +274,7 @@ export class Scene {
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); const n = f.p.length, mx = f.p.reduce((q, c) => q + c[0], 0) / n, mz = f.p.reduce((q, c) => q + c[1], 0) / n, wide = 1.006; lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [mx + (x - mx) * wide, mz + (z - mz) * wide, y - EDGE]) }); }
       else if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
-    if (kit) for (const q of roofs(a)) if (q.part?.kind !== 'glb') { const p = q.floor ? slab(q.floor) : q.part!; put(q.x, q.z, p, q.look, false, q.far ? 'far' : q.near ? 'near' : ''); if (q.dim) p.color = dimmed(p.color ?? '#ffffff', q.dim); }
+    if (kit) for (const q of COVERS.get(a) ?? []) if (q.part?.kind !== 'glb') { const p = q.floor ? slab(q.floor) : q.part!; put(q.x, q.z, p, q.look, false, q.far ? 'far' : q.near ? 'near' : ''); if (q.dim) p.color = dimmed(p.color ?? '#ffffff', q.dim); }
     // Blocks under a stair and beams under a gallery are as dark as the slabs they carry, and reach a hair into each other, so that no light comes through between them.
     // The posts under one flight stand side by side: all of them in one plane and a little into one another, or the narrow side of each shows as a bright thread. Those of another flight lie in another plane.
     const flight = (q: Wall): number => (Math.round(Math.min(...(Math.abs(q.a[0] - q.b[0]) > Math.abs(q.a[1] - q.b[1]) ? [q.a[0], q.b[0]] : [q.a[1], q.b[1]]))) % 3 + 3) % 3;
