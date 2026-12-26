@@ -106,11 +106,30 @@ const tables: GearTables = {
       blows: { light1: [1, 1, 1], light2: [1.05, 1.05, 1], heavy: [1.2, 1.5, 1.25], 'run-hit': [1.15, 1.3, 1.1], 'roll-hit': [0.9, 0.8, 0.95], 'fall-hit': [2.2, 2.5, 0.95] },
       stands: { stays: 20, blows: 3 },
     },
+    // Third batch, docs/NUMBERS.md 14: starting points, not fought with yet. Their moves are still to come in content/blows.ts.
+    // Hardly hurts and sends far. Whoever is pushed against something that stands is dazed; one who sits on the ground cannot be moved.
+    'push-board': {
+      weight: 14, damage: 15, poise: 22, stamina: 25, arm: 0.8, hand: 0.2, kill: 6, backstab: 4,
+      blows: { light1: [1, 1, 1], light2: [1.05, 1.05, 1], heavy: [1.3, 2.2, 1.45], 'run-hit': [1.2, 1.5, 1.2], 'roll-hit': [0.9, 0.8, 0.95], 'fall-hit': [3, 3.4, 1] },
+      sends: { far: 4.5, wall: 1.6 },
+    },
+    // The strong blow throws a loop: for a while the foe gets no farther than the rope is long. A boss only goes slower.
+    'rope-spool': {
+      weight: 4, damage: 18, poise: 10, stamina: 14, arm: 0.3, hand: 0.7, kill: 4.8, backstab: 4.3,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.3, 1.5, 1.15], heavy: [0.3, 0.5, 1.4], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.9, 3.4, 1.4] },
+      binds: { long: 4, stays: 6, boss: 0.15 },
+    },
+    // Blow after blow into the same foe goes deeper, up to the fifth; another one, or three seconds, and it begins again.
+    'rust-knife': {
+      weight: 4, damage: 14, poise: 8, stamina: 12, arm: 0.4, hand: 0.6, kill: 6, backstab: 5,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.15, 1.3, 1.1], heavy: [1.5, 2.2, 1.7], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.6, 1.5] },
+      deeper: { each: 0.15, most: 4, within: 3 },
+    },
   },
   /** Nothing in the left hand: the right one is helped. */
   bothHands: { poise: 1.25 },
   // What they do stands in content/blows.ts, shields.
-  shields: { lid: { weight: 3 }, door: { weight: 12 }, umbrella: { weight: 1 }, casement: { weight: 4 }, dial: { weight: 2 }, 'half-mold': { weight: 5 }, 'paving-shield': { weight: 14 } },
+  shields: { lid: { weight: 3 }, door: { weight: 12 }, umbrella: { weight: 1 }, casement: { weight: 4 }, dial: { weight: 2 }, 'half-mold': { weight: 5 }, 'paving-shield': { weight: 14 }, quilt: { weight: 6 } },
   // `less`: share of a blow that stays outside. The trait sits on the body piece.
   clothes: {
     'rags-body': { slot: 'body', weight: 1, less: 0, trait: 'quick-breath' },
@@ -133,10 +152,13 @@ const tables: GearTables = {
     // The body piece takes more off the blow the heavier he goes: 8, 14, 22, 28 in a hundred for the whole set.
     'bearer-head': { slot: 'head', weight: 2, less: 0.02 }, 'bearer-body': { slot: 'body', weight: 8, less: 0.02, laden: { light: 0, even: 0.06, heavy: 0.14, pressed: 0.2 } },
     'bearer-arms': { slot: 'arms', weight: 2, less: 0.02 }, 'bearer-legs': { slot: 'legs', weight: 2, less: 0.02 },
+    // Everyday clothes of the white city: next to nothing, and good only for one who carries nothing.
+    'plain-head': { slot: 'head', weight: 0, less: 0.01 }, 'plain-body': { slot: 'body', weight: 1, less: 0.02, trait: 'at-rest' },
+    'plain-arms': { slot: 'arms', weight: 0, less: 0.01 }, 'plain-legs': { slot: 'legs', weight: 0, less: 0.01 },
     'plate-arms': { slot: 'arms', weight: 3, less: 0.05 }, 'plate-legs': { slot: 'legs', weight: 5, less: 0.06 },
   },
-  traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1, 'soft-step': 0.5, 'soft-fall': 0.4, padded: 0.35, thimble: 1.5, doorbell: 9, 'quick-hands': 0.5, 'sewn-in': 10, oiled: 1 },
-  charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 }, doorbell: { weight: 0 }, thimble: { weight: 0 }, 'clothes-peg': { weight: 0 }, 'carry-strap': { weight: 0 } },
+  traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1, 'soft-step': 0.5, 'soft-fall': 0.4, padded: 0.35, thimble: 1.5, doorbell: 9, 'quick-hands': 0.5, 'sewn-in': 10, oiled: 1, 'at-rest': 1.6, 'loose-end': 0.5, 'ear-tube': 12 },
+  charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 }, doorbell: { weight: 0 }, thimble: { weight: 0 }, 'clothes-peg': { weight: 0 }, 'carry-strap': { weight: 0 }, 'loose-end': { weight: 0 }, 'ear-tube': { weight: 0 } },
   shop: { lid: { price: 15, count: 1 }, 'coat-body': { price: 18, count: 1 }, 'coat-head': { price: 6, count: 1 }, 'coat-arms': { price: 6, count: 1 }, 'coat-legs': { price: 6, count: 1 }, rivet: { price: 40, count: 1 }, crumb: { price: 1, count: 99 } },
   // The three windows of the street (street.ts). Each thing is sold once; what is left stands in the street for nothing when they have gone.
   shops: {

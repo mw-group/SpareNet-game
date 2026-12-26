@@ -31,6 +31,12 @@ for (const [id, w] of Object.entries(T.weapons)) {
   want(Math.abs(w.arm + w.hand - 1) < 1e-9, `${id}: arm and hand add up to one`);
   want(w.stamina * w.blows.heavy[2] < T.hero.stamina / 2, `${id}: a heavy blow leaves breath for a roll`);
 }
+// The third batch: what the clothes and charms of the high pan and the chain do, and when they do not.
+{
+  const light = dress(deeds(), 'sword', ...set('plain'), 'loose-end'), laden = { ...light, weight: 1 };
+  want(G.build(light).still > 1 && G.build(laden).still === undefined, 'the white clothes help only one who carries nothing at all');
+  want(G.build(laden).wrings < 1 && G.build(dress(deeds(), 'ear-tube')).ears > 0, 'loose end and listening tube work whatever he carries');
+}
 // Prices and purses.
 let d = deeds({ weight: 100 });
 let n = 0;

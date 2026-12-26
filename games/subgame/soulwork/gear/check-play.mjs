@@ -1,5 +1,6 @@
 // Plays the real fight (fight/), the real heads of the foes (foes/) and the real gear against each other, without a screen:
 //   node gear/check-play.mjs [runs] [foes, e.g. swallower or tethered+hookarm] [weapon] [carried]
+// CORDS=6: ropes of others stand round the boss of the high pan, and everybody but the masher cuts them.
 // Four players: masher never defends, first is new to such games, usual, skilled. What they can do is assumed, not measured on people;
 // it says whether a fight can be won and whether one weapon or one burden is worth less than another, not whether it is fun.
 import { registerHooks } from 'node:module';
@@ -43,8 +44,8 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
 
 /** One who plays: is asked every step what he does now. `up`: the foes he has to do with. */
 export function fighter(who, style, r) {
-  const p = WHO[who], plans = new Map(); let side = 1, round = 0, seen = null, waited = 0, blood = 0; const beat = { t: 9, err: 0 };
-  return ({ field, h, up, build, lumps }) => {
+  const p = WHO[who], plans = new Map(); let side = 1, bound = 9, round = 0, seen = null, waited = 0, blood = 0; const beat = { t: 9, err: 0 };
+  return ({ field, h, up, build, lumps, cords = [] }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
     // Behind closed doors nothing touches it: only while they stand open.
@@ -74,13 +75,22 @@ export function fighter(who, style, r) {
     for (const b of up) {
       let m = mv(b);
       if (m?.path && m.path[0] === m.path[1]) { const e = [m, ...(m.more ?? [])].find((q) => b.t < q.miss && lined(b, q)); if (!e) continue; m = { ...m, ...e, line: true, id: m.id + e.hit }; }
-      if (!m || !m.damage || b.t > m.miss) continue;
+      // A noose flies: it is there a moment after the hand has let go, and over once it has gone by.
+      if (m?.ropes && !F.rope(h)) { const by = m.hit + dist(b) / m.lob.speed; m = { ...m, reach: m.ropes.long, hit: by, miss: by + 0.15 }; }
+      if (!m || (!m.damage && !m.ropes && !m.force) || (m.ropes && F.rope(h)) || b.t > m.miss) continue;
       const pace = b.pace || 1, key = b.id + m.id + Math.round((field.now - b.t / pace) * 20);
       if (!plans.has(key)) plans.set(key, { read: r() < p.read, err: (r() * 2 - 1) * p.late, greed: r() < p.greed, know: r() < p.knows, side: r() < 0.5 ? 1 : -1, done: false });
       const left = (m.hit - b.t) / pace, range = m.line ? true : m.at && Math.abs(m.at[1]) > 2 ? Math.hypot(b.x + Math.sin(b.face / DEG) * m.at[1] - h.x, b.z + Math.cos(b.face / DEG) * m.at[1] - h.z) < m.reach + 0.6 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan: plans.get(key) };
     }
-    if (danger && danger.plan.read && who !== 'masher') {
+    // Tied: a heavy blow as soon as the rope is tight. Slack, he pulls it tight first, unless it leads to the one he wants to strike anyway.
+    const tie = F.rope(h), pressed = danger && danger.plan.read && danger.left < 0.5; if (!tie) bound = 9;
+    if (tie && bound > 8) bound = r() < p.knows ? p.late * 2 : 0.6;
+    // Ropes of others: he goes to the next one whenever nothing comes, and strikes it through.
+    const cord = cords.filter((c) => !c.cut).sort((a, b) => Math.hypot(a.x - h.x, a.z - h.z) - Math.hypot(b.x - h.x, b.z - h.z))[0], busy = t.stance === 'open' || soft(t);
+    if (tie && who !== 'masher' && !pressed && (bound -= DT) < 0 && (tie.hauls || tie.by !== t)) { if (tie.taut || (tie.hauls && tie.t > 0.05)) w.heavy = able; else go(bearing(tie, h) / DEG); }
+    else if (cord && who !== 'masher' && !pressed && !busy && able) { w.target = null; const at = bearing(h, cord) / DEG; go(at); if (Math.hypot(cord.x - h.x, cord.z - h.z) < 1.3 && h.stamina > 35) w.heavy = true; }
+    else if (danger && danger.plan.read && who !== 'masher') {
       const { b, m, left, plan } = danger, pace = b.pace || 1, at = bearing(h, b) / DEG;
       if (m.line) { const q = (b.face + m.path[0] + (off(b, m) > 0 ? 90 : -90)) / DEG; if (left > 0.3) go(q); else if (left < 0.16 + plan.err && left > -0.12) { w.roll = !plan.done; go(q); if (able) plan.done = true; } }
       else if (m.parry && plan.know && build.shield?.parry && !m.grab) {
@@ -129,12 +139,15 @@ export function fighter(who, style, r) {
   };
 }
 
-export function play(kinds, who, seed, d, { picks = true, seconds = 480, style = 'roll' } = {}) {
+export function play(kinds, who, seed, d, { picks = true, seconds = 480, style = 'roll', cords: many = 0 } = {}) {
   const r = rnd(seed), boss = kinds.some((k) => SORTS[k].boss);
   let build = G.build(d), stale = false;
   const lumps = [], field = new Yard(build, SORTS, [], seed + 7, boss ? 12 : 9), h = field.hero; field.weight = d.weight;
   kinds.forEach((k, i) => field.call(k, { x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: (boss ? 7 : 6) + (k === 'hookarm' ? 2 : 0) }, 180));
-  const pack = new Pack(SORTS, rnd(seed + 11)), mind = fighter(who, style, r), out = { rolls: 0, taken: 0, blows: 0, opened: 0, hits: {}, spent: 0 };
+  // Ropes of others round the middle, two and two.
+  const cords = Array.from({ length: many }, (_, i) => { const a = (Math.floor(i / 2) * 120 + (i % 2 ? 100 : 60)) / DEG; return { x: Math.sin(a) * 5, y: 0, z: 7 + Math.cos(a) * 4.5, cut: false }; });
+  field.cords = cords;
+  const pack = new Pack(SORTS, rnd(seed + 11)), mind = fighter(who, style, r), out = { rolls: 0, taken: 0, blows: 0, opened: 0, roped: 0, freed: 0, hits: {}, spent: 0 };
   let was = '';
   const end = (won) => ({ won, s: field.now, hp: h.hp, drinks: h.drinks, weight: d.weight, ...out });
   while (field.now < seconds) {
@@ -142,9 +155,12 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
     if (h.stance === 'dead' || h.hp <= 0) return end(false);
     if (!up.length) return end(true);
     const orders = pack.step(DT, h, field.foes, field);
-    const w = mind({ field, h, up, build, lumps: picks ? lumps : [] });
+    if (field.foes.some((b) => orders.get(b.id)?.ends)) return end(true);
+    const w = mind({ field, h, up, build, lumps: picks ? lumps : [], cords });
     for (const b of field.foes) for (let i = 0; i < (orders.get(b.id)?.drop ?? 0); i++) { const a = r() * 6.28; lumps.push({ x: b.x + Math.sin(a) * 2.4, z: b.z + Math.cos(a) * 2.4, n: gear.lump, gone: false }); }
     field.step(w, orders); F.fly(field, DT);
+    const cuts = h.stance === 'act' && h.move === 'heavy' ? build.moves.heavy : null;
+    if (cuts && h.t >= cuts.hit) for (const c of cords) if (!c.cut && Math.hypot(c.x - h.x, c.z - h.z) < 1.9) { c.cut = true; out.cut = (out.cut ?? 0) + 1; }
     for (const l of lumps) if (!l.gone && picks && Math.hypot(l.x - h.x, l.z - h.z) < 0.9) { l.gone = true; d = { ...d, weight: d.weight + l.n }; stale = true; field.weight = d.weight; }
     // What was taken off him, or thrown, he no longer carries.
     if (field.weight !== d.weight) { d = { ...d, weight: field.weight }; stale = true; }
@@ -155,6 +171,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
       if (n.t === 'hit' && n.who === h) { out.taken += n.damage; const k = n.by ? n.by.sort + '.' + (n.by.move || '?') : '?'; out.hits[k] = (out.hits[k] ?? 0) + 1; }
       if (n.t === 'hit' && n.who !== h) out.blows++;
       if (n.t === 'opened-up' && n.who !== h) out.opened++;
+      if (n.t === 'roped') out.roped++; if (n.t === 'rope-cut') out.freed++;
     }
   }
   return end(false);
@@ -167,9 +184,10 @@ if (process.argv[1].endsWith('check-play.mjs')) {
   for (const set of sets) for (const a of arms) for (const weight of loads) for (const style of (process.env.STYLE ?? 'roll,guard').split(',')) {
     let line = `${set.join('+').padEnd(20)} ${a.padEnd(6)} ${String(weight).padStart(2)} ${G.build(deeds(a, { ...more, weight })).load.padEnd(7)} ${style.padEnd(5)}`;
     for (const who of Object.keys(WHO)) {
-      const l = Array.from({ length: runs }, (_, i) => play(set, who, 1000 + i * 37, deeds(a, { ...more, weight }), { style, picks }));
+      const l = Array.from({ length: runs }, (_, i) => play(set, who, 1000 + i * 37, deeds(a, { ...more, weight }), { style, picks, cords: +(process.env.CORDS ?? 0) }));
       const won = l.filter((x) => x.won), mean = (q, f) => (q.length ? q.reduce((n, x) => n + f(x), 0) / q.length : 0);
       line += `| ${who} ${String(Math.round(won.length / runs * 100)).padStart(3)}% ${mean(won.length ? won : l, (x) => x.s).toFixed(0).padStart(3)}s ${mean(l, (x) => x.blows).toFixed(0).padStart(2)}b o${mean(l, (x) => x.opened).toFixed(1)} d${mean(won, (x) => x.drinks).toFixed(1)} `;
+      if (l.some((x) => x.roped)) line += `tied ${mean(l, (x) => x.roped).toFixed(1)}/${mean(l, (x) => x.freed).toFixed(1)} `;
       if (process.env.WHY && who === process.env.WHY) { const all = {}; for (const x of l) for (const [k, v] of Object.entries(x.hits)) all[k] = (all[k] ?? 0) + v; line += JSON.stringify(all); }
     }
     console.log(line);

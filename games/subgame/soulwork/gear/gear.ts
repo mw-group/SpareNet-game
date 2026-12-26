@@ -29,6 +29,12 @@ export interface Weapon {
   hot?: { stays: number; damage: number; poise: number };
   /** Its strong blow leaves it standing for so long, or until it has been struck so often. */
   stands?: { stays: number; blows: number };
+  /** Its strong blow sends a foe so many metres; one stopped by something on the way is dazed for `wall` seconds. */
+  sends?: { far: number; wall: number };
+  /** Its strong blow ties a foe: no farther than `long` metres for `stays` seconds. A boss only goes slower by `boss`. */
+  binds?: { long: number; stays: number; boss: number };
+  /** Every blow into the same foe within so many seconds does `each` more than the first, `most` times. */
+  deeper?: { each: number; most: number; within: number };
 }
 /** From the third step on a weapon can be filled with lead or hollowed out: that changes how it is used, not how strong it is. */
 export type Cut = 'lead' | 'hollow';
@@ -53,6 +59,13 @@ export interface Worn extends Build {
   early?: number;
   /** Cold lead does not cling to him; no blow sends him over an edge; pressed down he still rolls, though not far. */
   oiled?: boolean; pegged?: boolean; strapped?: boolean;
+  /** While he stands still and carries nothing at all, breath comes back so much faster. */
+  still?: number;
+  /** Share of the time a rope, a hook or a pair of arms holds him. */
+  wrings?: number;
+  /** Standing still he hears, so many metres through walls, that something is there and on which side. */
+  ears?: number;
+  sends?: Weapon['sends']; binds?: Weapon['binds']; deeper?: Weapon['deeper'];
 }
 export interface Cloth { slot: Slot; weight: number; less: number; trait?: string; /** What stays outside besides, by the grade of load. */ laden?: Record<Load, number> }
 export interface GearTables {
@@ -190,6 +203,8 @@ export function build(d: Deeds, hot = false): Worn {
     falls: traits.has('soft-fall') ? T.traits['soft-fall'] : 1, pads: traits.has('padded') ? T.traits.padded : 1,
     sting: traits.has('thimble') ? T.traits.thimble : 1, hands: traits.has('quick-hands') ? T.traits['quick-hands'] : 1, yields: traits.has('quick-hands'), ...(w?.early ? { early: w.early } : {}), ...(w?.thrown ? { thrown: w.thrown } : {}), ...(w?.pool ? { pool: w.pool } : {}), ...(w?.takes ? { skims: w.takes } : {}), ...(w?.stands ? { stands: { ...w.stands, bare: !worn.left } } : {}),
     ...(traits.has('oiled') ? { oiled: true } : {}), ...(traits.has('clothes-peg') ? { pegged: true } : {}), ...(traits.has('carry-strap') ? { strapped: true } : {}),
+    ...(traits.has('at-rest') && d.weight === 0 ? { still: T.traits['at-rest'] } : {}), ...(traits.has('loose-end') ? { wrings: T.traits['loose-end'] } : {}), ...(traits.has('ear-tube') ? { ears: T.traits['ear-tube'] } : {}),
+    ...(w?.sends ? { sends: w.sends } : {}), ...(w?.binds ? { binds: w.binds } : {}), ...(w?.deeper ? { deeper: w.deeper } : {}),
   };
 }
 
