@@ -57,6 +57,9 @@ export const SHEETS: Record<string, string> = { gate: 'gate' };
 /** Parts that are painted on another picture than the rest of their area. */
 const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ gate: 'buttress buttress-high breach', parts: 'sign chest burden ladder rail basket pan counter gateleaf gateleaf-b bridge', things: 'crates gallery hoist scale scale-small net stack weights', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar door' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
 export const sheetOf = (area: string, part: string): string => OTHER[part] ?? SHEETS[area];
+/** What stays from the beginning to the end of a play. Everything else comes and goes with the areas that use it, see needs() in scene.ts. */
+const STAYS = ['hero', 'parts', 'lit', 'halo', 'stone', 'earth', 'rock', 'planks'];
+export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('held-') || n.startsWith('far-') || OTHER[n.replace(/-far$/, '')] === 'parts');
 
 /** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks' };

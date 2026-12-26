@@ -9,8 +9,8 @@ import { AMBER, H, L, INK, PAPER, RED, Screen, W } from './kit';
 import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
-import { Scene } from './scene';
-import { LATER } from './models';
+import { needs, Scene } from './scene';
+import { ALWAYS, LATER } from './models';
 import { Ear } from './sound/ear';
 import { hear } from './sounds';
 import { Folk, type People } from './talk';
@@ -36,7 +36,7 @@ export class Play {
   open = false; target: Body | null = null;
   private ctx: Ctx; private t: menu.Texts; private known: Known[];
   private left = 0; private wish: Wish = still(); private rollFor = 0; private caught = false; private saveT = 15; private blind = 0; private flick = 0; private flickT = 0;
-  private waking = false; private lid; private lidTo = 0; private moved = 0; private looked = 0; private swings = 0; private fetching = false; private ear: Ear;
+  private waking = false; private lid; private lidTo = 0; private moved = 0; private looked = 0; private swings = 0; private tending = false; private later = 0; private unmade = new Set<string>(); private ear: Ear;
 
   /** Lines still to be said by whoever the hero talks with; null while he talks with nobody. */
   private talk: string[] | null = null; private folk: Folk; private cries: { who: Body; at: number; text: string }[] = [];
@@ -48,7 +48,7 @@ export class Play {
     this.hud = new Hud(this.s, world, gear.tables().tiers.map((q) => q.upTo).filter((q) => q < 10), ctx.save.get<string[]>('learned', []), () => this.pause());
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero);
   }
-  stop(): void { this.ear.stop(); }
+  stop(): void { this.ready = false; this.ear.stop(); this.scene.stop(); }
   start(): void { this.ready = true; const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   save(): void { this.ctx.save.set('deeds', this.world.keep()); }
 
@@ -127,8 +127,8 @@ export class Play {
       this.learn(dt);
       if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
       if (w.dead > 3.4) void this.wake();
-      if (!this.fetching && w.wanted().length) void this.fetch(w.wanted()[0]);
     }
+    if ((this.later -= dt) <= 0 && !this.tending && !this.waking) void this.tend();
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
     this.ear.update(dt, this.open);
@@ -138,15 +138,29 @@ export class Play {
     this.hud.update(dt, w.boss && w.boss.stance !== 'dead' ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk);
     this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
   }
-  private async fetch(id: string): Promise<void> {
-    this.fetching = true; const i = this.known.findIndex((q) => q.id === id);
-    // An area that is not made yet is not asked for again.
-    if (i < 0) return;
-    const a = await this.ctx.content.get<Area>('areas', i); this.world.add([a]); this.scene.build(); this.fetching = false;
+  // ───────── The land comes and goes ─────────
+  /** First what lies far behind goes, then what lies ahead is fetched, one area at a time. */
+  private async tend(): Promise<void> {
+    const w = this.world; this.later = 0.25;
+    for (const id of w.stale()) this.part(id);
+    const id = w.wanted().find((q) => !this.unmade.has(q)); if (id) await this.bring(id);
+  }
+  private part(id: string): void { if (this.target && !this.world.foes.includes(this.target)) this.target = null; this.world.remove(id); this.scene.drop(id); }
+  /** Seen first, then there to be stepped on. False if it could not be fetched: later it is tried again. */
+  private async bring(id: string): Promise<boolean> {
+    const i = this.known.findIndex((q) => q.id === id); if (i < 0) { this.unmade.add(id); return false; }
+    this.tending = true;
+    try {
+      const a = await this.ctx.content.get<Area>('areas', i).catch(() => null); if (!a) { this.later = 4; return false; }
+      if (this.ready) await this.scene.bring(a); if (this.ready) this.world.add([a]); return true;
+    } finally { this.tending = false; }
   }
   private async wake(): Promise<void> {
     if (this.waking) return; this.waking = true; this.lidTo = 1; await this.ctx.time.wait(0.8);
-    this.target = null; this.world.wake(); this.eye.behind(this.world.hero); this.save(); this.lidTo = 0; this.waking = false;
+    const w = this.world, home = w.deeds.restArea || this.known[0].id;
+    while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
+    if (!this.ready) return;
+    this.target = null; w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); this.lidTo = 0; this.waking = false;
   }
 
   // ───────── First steps ─────────
@@ -204,6 +218,7 @@ export class Play {
       case 'rested': s.seat(); this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
       case 'opened': if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
+      case 'slow': s.shows('push'); break;
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;
       case 'broke': s.burst('chip', feet(h), 14, 3, 0.8, 1.6); break;
       case 'found': {
@@ -231,7 +246,6 @@ export function playScene(): SceneDef {
     async enter(ctx, data) {
       play = null; const c = ctx.content, old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null);
       const all = parts({ gear: await c.get<gear.GearTables>('gear'), blows: await c.get<gear.BlowTables>('blows'), foes: await c.get<Tables['foes']>('foes') });
-      await ctx.load(LATER);
       const texts = { items: await c.get<menu.Texts['items']>('items'), places: await c.get<menu.Texts['places']>('places') };
       const folk = new Folk(await c.get<People>('people'));
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
@@ -239,6 +253,8 @@ export function playScene(): SceneDef {
       // The one he stands in and the one he would wake in.
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), areas: Area[] = [];
       for (const i of need) areas.push(await c.get<Area>('areas', i));
+      // What an earlier play has left behind goes first.
+      const files = [...ALWAYS, ...areas.flatMap(needs)]; ctx.release(LATER.filter((n) => !files.includes(n))); await ctx.load(files);
       play = new Play(ctx, new World(all, areas, deeds), texts, known, folk); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },

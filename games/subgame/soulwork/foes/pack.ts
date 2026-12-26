@@ -53,6 +53,8 @@ export class Pack {
 
   /** Everybody forgets everything: the hero rested or died. */
   reset(): void { this.minds.clear(); this.fell = []; this.now = 0; }
+  /** These are no longer in the world. */
+  forget(ids: number[]): void { for (const id of ids) this.minds.delete(id); }
   awake(id: number): boolean { return this.minds.get(id)?.awake ?? false; }
   phase(id: number): number { return this.minds.get(id)?.phase ?? 0; }
   private fell: { at: { x: number; y: number; z: number }; who: Body | null }[] = [];

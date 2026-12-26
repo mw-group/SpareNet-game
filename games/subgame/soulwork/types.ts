@@ -30,17 +30,23 @@ export interface FoePlace extends Placed {
 export interface ItemPlace extends Placed { item: string; count?: number; /** Lies in something that is opened. */ chest?: boolean }
 export interface PersonPlace extends Placed { who: string; /** Stands here only while this stage of its story is reached. */ stage?: string }
 /** `side`: the point of the side it can be opened from; without it from both. `key`: an item one must carry. */
-export interface Door { id: string; at: [number, number, number]; yaw: number; wide: number; side?: [number, number, number]; key?: string }
+export interface Door { id: string; at: [number, number, number]; yaw: number; wide: number; side?: [number, number, number]; key?: string; /** The area behind it: it opens only once that is there. */ to?: string }
 /** A ladder or a lift between two places. `first`: the end at which it must be set going once ('low' or 'high'); without it, it works at once. */
 export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
   /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
-  needs?: number }
+  needs?: number;
+  /** The area at its other end: it goes only once that is there. */
+  to?: string }
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
 export interface Room { id: string; boss: string; /** Item the hero holds once the boss is down. */ gives?: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
 export interface Area {
   id: string;
   /** Areas that must be there while the hero is in this one: whatever is seen or stepped into from here. */
   next: string[];
+  /** Whose painted parts it is built from (KITS in models.ts), if not its own. */
+  kit?: string;
+  /** Across every open way into another area: nobody passes while that one is not there yet. */
+  seams?: { to: string; a: [number, number]; b: [number, number]; y0: number; y1: number }[];
   /** Where a new journey begins, in the first area. */
   start?: [x: number, y: number, z: number, face: number];
   floors: Floor[]; walls: Wall[];
@@ -175,6 +181,8 @@ export type News =
   | { t: 'weight' | 'dropped' | 'picked-up' | 'lost-weight' | 'laid-down'; count: number }
   | { t: 'rested' | 'lit'; rest: string }
   | { t: 'opened' | 'locked' | 'other-side' | 'too-light' | 'too-heavy' | 'moved'; id: string }
+  /** A door that waits for what lies behind it. */
+  | { t: 'slow'; id: string }
   | { t: 'found'; item: string; count: number }
   | { t: 'talk'; who: string }
   | { t: 'read'; id: string }
