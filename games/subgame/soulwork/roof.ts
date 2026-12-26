@@ -39,9 +39,9 @@ const ROOFS: Record<string, Roof[]> = {
   ],
 };
 
-/** A roof as high as `TALL` is only ever seen from far below: its slates are the simple ones, only the eaves are whole.
+/** A roof as high as `TALL` is only ever seen from far below: its slates are the simple ones, only the eaves are whole. So are the houses along the upper street, whose tops lie above `STREET`.
  *  How far the eaves stand out, metres between two rafters and two beams, the parts along the eaves. */
-const OUT = 0.42, TALL = 12, RAFTER = 1.5, BEAM = 2.7, EAVES = ['p-roof-edge-a', 'p-roof-edge-b'];
+const OUT = 0.42, TALL = 12, STREET = 90, RAFTER = 1.5, BEAM = 2.7, EAVES = ['p-roof-edge-a', 'p-roof-edge-b'];
 
 /** The simple slates are lighter in their paint than the whole ones. */
 const FARTHER = '#d9d9d9';
@@ -63,7 +63,7 @@ export const roofed = (a: Area): Set<Floor> => new Set((ROOFS[a.id] ?? []).filte
 export function roofs(a: Area, tops: Floor[] = []): Piece[] {
   const all: Piece[] = [], own = tops.map((f): [Roof, Floor] => { const s = span(f), q = luck(s.x0, s.y, s.z0), p = luck(s.z0, s.x1, s.y); return [{ at: [0, 0, s.y], rise: 0.34 + q * 0.3, sag: 0.05 + p * 0.22, plain: true, ...(p > 0.7 ? { broken: true } : {}) }, f]; });
   for (const [r, f] of [...(ROOFS[a.id] ?? []).flatMap((q): [Roof, Floor][] => { const f = q.later ? undefined : slabOf(a, q); return f ? [[q, f]] : []; }), ...own]) {
-    const s = span(f), alongX = r.along ? r.along === 'x' : r.high ? r.high === 'n' || r.high === 's' : s.x1 - s.x0 > s.z1 - s.z0, long = alongX ? s.x1 - s.x0 : s.z1 - s.z0, wide = alongX ? s.z1 - s.z0 : s.x1 - s.x0, thick = f.thick ?? 0.4;
+    const s = span(f), tall = s.y >= (r.plain ? STREET : TALL), alongX = r.along ? r.along === 'x' : r.high ? r.high === 'n' || r.high === 's' : s.x1 - s.x0 > s.z1 - s.z0, long = alongX ? s.x1 - s.x0 : s.z1 - s.z0, wide = alongX ? s.z1 - s.z0 : s.x1 - s.x0, thick = f.thick ?? 0.4;
     /** u along the ridge from its middle, v away from it, to the world. */
     const at = (u: number, v: number): [number, number] => (alongX ? [(s.x0 + s.x1) / 2 + u, (s.z0 + s.z1) / 2 + v] : [(s.x0 + s.x1) / 2 + v, (s.z0 + s.z1) / 2 + u]);
     const quad = (look: string, u0: number, u1: number, v0: number, v1: number, y: (u: number, v: number) => number, deep: number, more: Partial<Piece> = {}): void => { const [x, z] = at((u0 + u1) / 2, (v0 + v1) / 2); all.push({ x, z, look, floor: { p: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([u, v]) => [...at(u, v), y(u, v)] as [number, number, number]), look, thick: deep } as Floor, ...more }); };
@@ -77,20 +77,20 @@ export function roofs(a: Area, tops: Floor[] = []): Piece[] {
     /** One made part on the slope of this side: `u` along it, `d` metres up from the wall, over `w` metres of it. */
     const piece = (name: string, side: number, u: number, d: number, w: number, scale: [number, number, number], more: Partial<Piece> = {}, turn = 0): void => {
       let color: string | undefined;
-      if (s.y >= TALL && !EAVES.includes(name) && name !== 'p-roof-hang') { name += '-far'; color = FARTHER; }
+      if (tall && !EAVES.includes(name) && name !== 'p-roof-hang') { name += '-far'; color = FARTHER; }
       const [x, z] = at(u, crest + side * (run - d * out1)), [ox, oz] = alongX ? [0, side] : [side, 0], yaw = Math.atan2(ox, oz) * 57.29578, along = alongX ? side : -side, tilt = Math.atan((low(u - along * w / 2) - low(u + along * w / 2)) / w) * 57.29578;
       all.push({ x, z, look: '', part: { kind: 'glb', name, at: [x, s.y + d * down1 - low(u) + 0.02, z], turn: [pitch * 57.29578, yaw + turn, tilt], scale, ...(color ? { color } : {}) }, ...more });
     };
     if (slope) for (const side of [-1, 1] as const) {
       if (side === lean) continue;
-      const hangs = free(side, false), first = hangs ? 0.35 : 0, n = Math.max(1, Math.round(long / 4)), w = long / n, rows = Math.max(1, Math.round(down - first)), deep = (down - first) / rows;
+      const hangs = free(side, false), first = hangs ? 0.35 : 0, n = Math.max(1, Math.round(long / 4)), w = long / n, rows = Math.max(1, Math.round((down - first) / (tall && r.plain ? 2 : 1))), deep = (down - first) / rows;
       for (let j = 0; j < n; j++) {
         const u = -long / 2 + (j + 0.5) * w; if (hangs) piece(EAVES[(j + (side > 0 ? 1 : 0)) % EAVES.length], side, u, 0, w, [w / 4, 1, 1]);
         for (let i = 0; i < rows; i++) { const c = luck(j, i, side * 3 + s.z0); piece(c < (r.broken ? 0.34 - i * 0.05 : 0.09) ? 'p-roof-slates-gone' : c < 0.55 ? 'p-roof-slates-a' : 'p-roof-slates-b', side, u, first + i * deep, w, [w / 4, 1, deep]); }
       }
       // A net with stones lies on it here and there, where the wind gets under the slates.
-      if (s.y < TALL) for (let k = 0; k < Math.floor(long * down / 60); k++) piece('p-roof-weight', side, (luck(k, 3, s.z0) - 0.5) * (long - 3), down * (0.35 + luck(k, 5, s.x0) * 0.4), 1.6, [1.1, 1, 1.1], {}, (luck(k, 7, 1) - 0.5) * 24);
-      for (const e of [-1, 1] as const) if (!joins(e) && free(e, true)) { const m = Math.max(1, Math.round(down)), q = down / m, turned = alongX ? side : -side; for (let i = 0; i < m; i++) piece('p-roof-verge', side, e * long / 2, i * q, 1, [e * turned, 1, q]); }
+      if (!tall) for (let k = 0; k < Math.floor(long * down / 60); k++) piece('p-roof-weight', side, (luck(k, 3, s.z0) - 0.5) * (long - 3), down * (0.35 + luck(k, 5, s.x0) * 0.4), 1.6, [1.1, 1, 1.1], {}, (luck(k, 7, 1) - 0.5) * 24);
+      for (const e of [-1, 1] as const) if (!joins(e) && free(e, true)) { const m = Math.max(1, Math.round(down / (tall && r.plain ? 2 : 1))), q = down / m, turned = alongX ? side : -side; for (let i = 0; i < m; i++) piece('p-roof-verge', side, e * long / 2, i * q, 1, [e * turned, 1, q]); }
       if (r.net && hangs) piece('p-roof-hang', side, (r.net === 'n' || r.net === 'e' ? 1 : -1) * (long / 2 - 0.3), -0.3, 1, [1, 1, 1]);
       quad('rock', -long / 2, long / 2, crest, crest + side * (run + (hangs ? OUT : 0)), (_, v) => top(0, v) + 0.1, 0.14, { far: true, dim: 0.7 });
       // The boards below the slates, for whoever looks up inside; the stones of the eaves throw their shadow by themselves.
@@ -99,7 +99,7 @@ export function roofs(a: Area, tops: Floor[] = []): Piece[] {
       if (r.open) { const m = Math.max(2, Math.round(long / RAFTER)); for (let j = 0; j < m; j++) { const u = -long / 2 + (j + 0.5 + (luck(j, 13, s.z0) - 0.5) * 0.4) * long / m; quad('wood', u - 0.09, u + 0.09, crest, crest + side * (run - 0.05), (_, v) => top(u, v) - 0.08, 0.2, { near: true, dim: 0.95 }); } }
     }
     if (slope) {
-      if (!lean) { const n = Math.max(1, Math.round(long / 4)), w = long / n; for (let j = 0; j < n; j++) { const u = -long / 2 + (j + 0.5) * w, [x, z] = at(u, crest), a0 = Math.atan((low(u - w / 2) - low(u + w / 2)) / w) * 57.29578; all.push({ x, z, look: '', part: { kind: 'glb', name: s.y >= TALL ? 'p-roof-ridge-far' : 'p-roof-ridge', at: [x, top(u, crest) + 0.12, z], turn: [0, alongX ? 0 : 90, alongX ? a0 : -a0], scale: [w / 4, 1, 1], ...(s.y >= TALL ? { color: FARTHER } : {}) } }); } }
+      if (!lean) { const n = Math.max(1, Math.round(long / 4)), w = long / n; for (let j = 0; j < n; j++) { const u = -long / 2 + (j + 0.5) * w, [x, z] = at(u, crest), a0 = Math.atan((low(u - w / 2) - low(u + w / 2)) / w) * 57.29578; all.push({ x, z, look: '', part: { kind: 'glb', name: tall ? 'p-roof-ridge-far' : 'p-roof-ridge', at: [x, top(u, crest) + 0.12, z], turn: [0, alongX ? 0 : 90, alongX ? a0 : -a0], scale: [w / 4, 1, 1], ...(tall ? { color: FARTHER } : {}) } }); } }
       // The gables.
       for (const e of [-1, 1] as const) { if (joins(e) || !free(e, true)) continue; const [x, z] = at(e * (long / 2 - 0.16), 0), peak = run * rise; all.push({ x, z, look: 'wall', part: { kind: 'plate', points: [[-half, -0.05], [half, -0.05], [alongX ? -crest : crest, peak]], depth: 0.28, color: COLORS.wall, at: [x, s.y, z], turn: [0, alongX ? 90 : 0, 0] } }); }
     }
