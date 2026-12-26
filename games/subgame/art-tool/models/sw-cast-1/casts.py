@@ -122,24 +122,85 @@ def kettle(n):
     rows.append([R[i] for i in [1,0,3,2]])
     sweep(rows,lambda i,j:tile('lead',j,.08,.53 if i==1 else .1,.92 if i!=3 else .42))
 def umbrella(n):
-    h=HEIGHT
-    N=5
-    def ring(z,x,r,a=0):return hring(x,0,z,r,r,N,-pi/2+a)
-    A=ring(h,-.058,.04)
-    C=ring(.533,.012,.143 if n==1 else .155,.37)
-    D=ring(.62,.031,.066 if n==1 else .089,.58)
-    plinth(n,.56,.52,[A])
-    for L,H,u,v in [(A,C,.17,1),(C,D,0,.17)]:
-        for j,(p,q) in enumerate(zip(pairs(L),pairs(H))):
-            poly(strip(p,q),('fold',j%3/3,u,(1+j%3)/3,v))
-    w=.023 if n==1 else .034
-    a=.724 if n==1 else .712
-    pts=[(.029-w,.62),(.029+w,.62),(.117,a-.016),(.158,a-.05),(.156,a-.087),(.209,a-.085),(.211,a-.029),(.113,a+.043),(.021,a+.006)]
-    if n==2:pts=[(-.008,.62),(.066,.62),(.117,.717),(.146,.666),(.212,.689),(.139,.744),(.015,.719)]
-    F,G=profile(pts,w)
-    join(F,G,lambda j:tile('lead',j,.089,.1,.7),[0])
-    cap(F,'rail',ax=(0,2));cap(G,'rail',ax=(0,2))
-    cap(D,tile('lead',3,.102,.07,.42),[[F[0],F[1],G[1],G[0]]])
+    # One surface from the punch-marked foot to the return of the crook.
+    # The rack roof starts at y=-.18, 81 cm up. Bring the crook just past it.
+    first=n==1
+    x=-.060
+    w=.020 if first else .027
+    def loop(z,dx,y,r,angle):
+        return hring(dx,y,z,r,r,4,math.radians(angle))
+    def point(angle,r,x,y,z):
+        a=math.radians(angle)
+        return x+r*cos(a),y+r*sin(a),z
+
+    toe=loop(HEIGHT,-.052,-.157,w*math.sqrt(2),-152)
+    seam=[(a,b,z+.05) for a,b,z in toe]
+    plinth(n,.56,.52,[toe])
+    join(toe,seam,lambda i:('pot',.026,.07,.947,.309) if i%2==0 else ('ingot',.19,.098,.7,.428))
+
+    # Four ribs turn as the cloth gathers into the tie. In the first pour
+    # a second, inset edge runs down the return of each fold.
+    turn=-104 if first else -117
+    ribs=[.082,.065,.081,.068] if first else [.098,.083,.09,.074]
+    px=-.031 if first else -.032
+    pleats=[]
+    for i,r in enumerate(ribs):
+        a=turn+90*i
+        pleats.extend([point(a,r,px,-.184,[.473,.442,.469,.432][i]),
+                       point(a+44,r*.786,px,-.186,[.418,.431,.411,.404][i])])
+    tie=loop(.516 if first else .518,-.045,-.20,.046 if first else .056,turn+4)
+    rim=loop(.553 if first else .558,-.047,-.204,.046 if first else .053,turn+6)
+    # Align the dark cuts of the existing folded lead trim with the mesh,
+    # avoiding both horizontal bands in the source on the tall panels.
+    def fold(i,v,r):
+        return ((1+i%2+r-1.2*v**1.35)/4.5,v)
+    for i in range(4):
+        j=(i+1)%4
+        a=seam[i],seam[j],pleats[i*2],pleats[i*2+1],pleats[j*2],tie[i],tie[j]
+        uv=[fold(i,v,t) for v,t in [(.781,.125),(.781,2.333),(.32,.041),(.419,1.105),(.313,2.205),(.203,-.015),(.203,2.154)]]
+        faces=[(0,1,2),(1,3,2),(1,4,3),(2,3,5),(3,6,5),(3,4,6)] if first else [(0,1,2),(1,4,2),(2,4,5),(5,4,6)]
+        for f in faces:
+            poly([a[t] for t in f],uv=tex('fold',[uv[t] for t in f]))
+    join(tie,rim,lambda i:('pot',.015,.067,.973,.297) if i%2==0 else ('pot',.878,.067,.117,.297))
+    hem=rim
+    if first:
+        hem=[point(-109+i*90,r,-.045,-.21,z)
+             for i,(r,z) in enumerate([(.067,.592),(.06,.586),(.066,.593),(.056,.579)])]
+        join(rim,hem,lambda i:('fold',.16+.22*(i%2),.245,.59+.22*(i%2),.667))
+
+    # A 12 cm plain shank, then a half circle of 8 cm outside radius.
+    # Keep the front and rear strokes continuous right round the bend.
+    def section(a,z):
+        c,s=cos(a),sin(a)
+        return [(x+.08-(.08-w-u*w)*c,-.214-.041*(1-c)*.5+v*w,z+(.08-w-u*w)*s/crown)
+                for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    count=6 if first else 5
+    crown=1 if first else sin(2*pi/5)
+    pole=section(0,.62)
+    join(hem,pole,('fold',.286,.204,.71,.535))
+    shaft=[pole]+[section(pi*i/count,.74) for i in range(count+1)]
+    if first:
+        shaft[-1]=[(a,b,c-.014) for a,b,c in shaft[-1]]
+    else:
+        shaft[-1]=[(a if j in [0,3] else a+.002,b,c-(.027 if j in [0,3] else .021)) for j,(a,b,c) in enumerate(shaft[-1])]
+    tone=[.85,.658,.595,.472,.355,.447,.573,.729] if first else [.84,.634,.512,.339,.465,.614,.736]
+    for j,(a,b) in enumerate(zip(shaft,shaft[1:])):
+        h0,h1=tone[j:j+2]
+        for i,(p,q) in enumerate(zip(pairs(a),pairs(b))):
+            if i in (0,2):
+                l,r=(.006,.851) if i==0 else (.851,.006)
+                poly(strip(p,q),uv=tex('pot',[(l,h0),(r,h0),(r,h1),(l,h1)]))
+            else:
+                u,v=(.076+.82*j/(count+1),.076+.82*(j+1)/(count+1))
+                poly([p[0],q[0],q[1],p[1]],('ingot',u,.49,v,.943) if i==1 else ('ingot',u,.056,v,.23))
+    a,b,c,d=shaft[-1]
+    if first:
+        e,f,g=[(x+.08+.06+u,-.255+v,z) for u,v,z in [(-.013,-.01,.704),(.008,-.011,.702),(-.006,.015,.706)]]
+        for p in [[a,b,e],[a,e,f],[a,f,d],[d,f,g],[d,g,c],[b,c,g],[b,g,e],[e,f,g]]:
+            poly(p,('pot',.154,.645,.894,.807))
+    else:
+        tip=(x+.08+.05,-.265,.702)
+        for a,b in pairs(shaft[-1]):poly([a,b,tip],('pot',.154,.675,.894,.807))
 def chair(n):
     # Mortises run through to the outside corners of the seat. A single
     # continuous surface goes up the legs and around both back openings.
@@ -375,7 +436,27 @@ def distant_lane(n):
     poly(f+[b],('bar',.011,.924,.97,.153))
     for j in (0,1):
         poly([a[j],b,f[j],p[j]],tile('ingot',j,.692))
+def distant_umbrella(n):
+    # The two high vertices span the crook. One punched hollow gives its
+    # return a dark inside edge against the wall at the change of detail.
+    a=(-.146,-.254,.14)
+    b=(.28,-.26,0)
+    c=(.279,.26,.144)
+    d=(-.28,.26,0)
+    q=(-.053,-.221,.82)
+    r=(.008 if n==1 else .028,-.194,.156)
+    t=(-.067,-.073,.153)
+    h=(.066 if n==1 else .08,-.27,.789)
+    for f in [[a,b,d],[a,b,r],[b,t,r],[b,c,t]]:
+        cap(f,'p'+str(n),ax=(0,2),box=[(-.28,.28),(0,.156)])
+    for f in [[b,c,d],[d,c,t],[a,t,d]]:
+        poly(f,('bar',.045,.049,.824,.762))
+    for f in [[r,a,q],[t,a,q],[r,t,h]]:
+        poly(f,uv=tex('fold',[(.926,.713),(.113,.717),(.18,.043)]))
+    for v in [r,t]:
+        poly([q,h,v],uv=tex('p1',[(.413,.042),(.443,.627),(.989,.027)]))
 def proxy(n,j,dust=False):
+    if n<=2 and j==3:return distant_umbrella(n)
     if n<=3 and j==5:return distant_lane(n)
     if n<=2 and j==4:return distant_chair(n)
     # Coarse mould silhouettes. Share exact lead swatches with close casts.
@@ -443,6 +524,6 @@ def gap(far):
         p=[(-.355+t,.259-t),(-.395-t,-.267+t),(.407+t,-.271-t),(.349-t,.245+t)]
         for i in range(3):
             poly([(a,b,.015) for a,b in [p[i],p[i+1],q[i+1],q[i]]],('dust',.18,.348,.83,1))
-for n,limit in enumerate([600,500,340,220,120],1):
+for n,limit in enumerate([660,540,340,220,120],1):
     specs['six-'+str(n)]=(lambda far,n=n:six(n,far),limit,72 if n<3 else 60,False)
 specs['six-gap']=(gap,130,50,True)
