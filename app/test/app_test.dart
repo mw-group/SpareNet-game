@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nendory/ads.dart';
 import 'package:nendory/api.dart';
 import 'package:nendory/main.dart';
+import 'package:nendory/notes.dart';
 import 'package:nendory/state.dart';
 
 /// Answers like the site, without a network.
@@ -22,6 +24,28 @@ class FakeApi extends Api {
   Future<void> played(String id) async {}
 }
 
+/// A phone that can show notifications and has not been asked yet.
+class FakeNotes extends Notes {
+  FakeNotes() : super.none();
+  bool allowed = false;
+  int asked = 0;
+
+  @override
+  Future<bool?> pushAllowed() async => allowed;
+  @override
+  Future<bool> askPush() async { asked++; return allowed = true; }
+}
+
+/// A player who lives where the choice about advertising must stay within reach.
+class FakeAds extends NoAds {
+  int shown = 0;
+
+  @override
+  Future<bool> privacyChoice() async => true;
+  @override
+  Future<void> showPrivacyChoice() async { shown++; }
+}
+
 Game game(String id, String title, {String category = 'arcade', bool featured = false, int players = 1, bool online = false, String rating = 'all'}) => Game.fromJson({
       'id': id, 'title': title, 'blurb': 'About $title', 'category': category, 'orientation': 'landscape', 'cover': ['#203040', '#102030'],
       'featured': featured, 'playable': true, 'minutes': 3, 'players': players, 'online': online, 'rating': rating, 'plays': 10, 'likes': 1, 'creator': 'Studio', 'created': '2026-12-0${id.length % 9 + 1}',
@@ -30,9 +54,9 @@ Game game(String id, String title, {String category = 'arcade', bool featured = 
 void main() {
   final games = [game('meteor', 'Meteor', featured: true), game('windbend', 'Windbend', category: 'sports', players: 4, online: true), game('tallow', 'Tallow Hollow', category: 'shooter', rating: '15')];
 
-  Future<AppState> open(WidgetTester tester, {String lang = 'en_US'}) async {
+  Future<AppState> open(WidgetTester tester, {String lang = 'en_US', Notes notes = const Notes.none(), Ads ads = const NoAds()}) async {
     final state = AppState(file: File('${Directory.systemTemp.createTempSync().path}/s.json'), deviceLang: lang);
-    await tester.pumpWidget(NendoryApp(state: state, api: FakeApi(games)));
+    await tester.pumpWidget(NendoryApp(state: state, api: FakeApi(games), notes: notes, ads: ads));
     await tester.pumpAndSettle();
     return state;
   }
@@ -81,5 +105,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.lang, 'zh');
     expect(find.text('首页'), findsOneWidget);
+  });
+
+  testWidgets('notifications are asked for with a button, once', (tester) async {
+    final notes = FakeNotes();
+    await open(tester, notes: notes);
+    await tester.tap(find.text('Me'));
+    await tester.pumpAndSettle();
+    expect(find.text('Calls from friends and news about new games.'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('push-ask')));
+    await tester.pumpAndSettle();
+    expect(notes.asked, 1);
+    expect(find.text('Notifications are on.'), findsOneWidget);
+    expect(find.byKey(const Key('push-ask')), findsNothing);
+  });
+
+  testWidgets('a build without notifications or a due choice shows neither', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Me'));
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications'), findsNothing);
+    expect(find.text('Privacy'), findsNothing);
+  });
+
+  testWidgets('where the law asks for it, the choice about advertising can be opened again', (tester) async {
+    final ads = FakeAds();
+    await open(tester, ads: ads);
+    await tester.tap(find.text('Me'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ad-choice')));
+    await tester.pumpAndSettle();
+    expect(ads.shown, 1);
   });
 }

@@ -82,6 +82,10 @@ void main() {
   });
 
   edit(plist, (s) {
+    if (!s.contains('NSUserTrackingUsageDescription')) {
+      // The sentence the system shows with its question about tracking.
+      s = s.replaceFirst('<key>CFBundleDisplayName</key>', '<key>NSUserTrackingUsageDescription</key>\n\t<string>This identifier is used to show you ads that fit you better.</string>\n\t<key>CFBundleDisplayName</key>');
+    }
     if (s.contains('GADApplicationIdentifier')) return s;
     // The app's id in AdMob, and Google's name in Apple's own way of counting installs that came from an ad.
     return s.replaceFirst('<key>CFBundleDisplayName</key>',

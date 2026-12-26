@@ -21,6 +21,12 @@ abstract class Ads {
 
   /// An ad for a reward. Completes with true only when it was watched to the end.
   Future<bool> showReward({VoidCallback? shown});
+
+  /// Whether the law where this player lives asks for a way to change the choice about advertising later.
+  Future<bool> privacyChoice();
+
+  /// Shows that choice again.
+  Future<void> showPrivacyChoice();
 }
 
 /// No advertising at all: tests, and builds made with `--dart-define=ADS=off`.
@@ -34,6 +40,10 @@ class NoAds implements Ads {
   Future<void> showBreak({VoidCallback? shown}) async {}
   @override
   Future<bool> showReward({VoidCallback? shown}) async => false;
+  @override
+  Future<bool> privacyChoice() async => false;
+  @override
+  Future<void> showPrivacyChoice() async {}
 }
 
 /// The ad places of one store's app.
@@ -82,12 +92,46 @@ class AdMobAds implements Ads {
     if (_started) return;
     _started = true;
     try {
+      // Where the law asks for it, the player is asked first; nothing is requested from the ad network before the answer.
+      if (!await _consent()) return;
       await MobileAds.instance.initialize();
     } catch (_) {
       return; // No advertising on this device; games go on without.
     }
     _loadBreak();
     _loadReward();
+  }
+
+  /// Google's own form (set up in AdMob under "Privacy & messaging"): the consent question in Europe and,
+  /// on an iPhone, the explanation before the system's question about tracking. It is shown only where and
+  /// when it is due. True when ads may be requested. When Google cannot say whether a form is due (no line,
+  /// or no form set up in AdMob), the answer of an earlier start counts, and without one ads go on as for
+  /// a player who was never asked.
+  Future<bool> _consent() async {
+    final asked = Completer<bool>();
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      ConsentRequestParameters(),
+      () => ConsentForm.loadAndShowConsentFormIfRequired((_) { if (!asked.isCompleted) asked.complete(true); }),
+      (_) { if (!asked.isCompleted) asked.complete(false); },
+    );
+    final known = await asked.future.timeout(const Duration(seconds: 60), onTimeout: () => false);
+    return !known || await ConsentInformation.instance.canRequestAds();
+  }
+
+  @override
+  Future<bool> privacyChoice() async {
+    try {
+      return await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() == PrivacyOptionsRequirementStatus.required;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<void> showPrivacyChoice() {
+    final done = Completer<void>();
+    ConsentForm.showPrivacyOptionsForm((_) { if (!done.isCompleted) done.complete(); });
+    return done.future;
   }
 
   /// A failed load is tried again later, each time after a longer wait, so a phone without a line is left in peace.

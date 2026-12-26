@@ -11,6 +11,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>This identifier is used to show you ads that fit you better.</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-5484814111303663~9238406082</string>
 	<key>SKAdNetworkItems</key>

@@ -37,6 +37,7 @@
 - 构建参数：`--dart-define=ADS=off` 关掉，`ADS=test` 强制测试广告，`ADS=live` 强制正式广告；`--dart-define=ADS_GAP=120` 两次广告的最短间隔（秒）。
 - 两个应用的 AdMob 编号写在 `android/app/src/main/AndroidManifest.xml` 和 `ios/Runner/Info.plist` 里，`tool/platform.dart` 重新生成平台目录时会补上。
 - 游戏要用带这个功能的引擎重新构建后才会向 App 要广告；旧的游戏包在 App 里不出广告。
+- 同意弹窗：启动广告前先问 Google 的同意平台（UMP）。欧洲等要求同意的地区会弹出同意表单，iPhone 上会在系统的跟踪询问前先出说明；其他地区什么都不弹。表单本身在 AdMob 的“プライバシーとメッセージ”里设置，没设置时广告照常。需要保留入口的地区，“我的”页面会多出“广告选项”按钮。
 
 ## Firebase
 
@@ -45,8 +46,8 @@
 - 用量统计（Analytics）：现在记“打开游戏”（`game_open`，带游戏 id）。要记别的，在画面里调 `Scope.notesOf(context).event('名字', {...})`，不要放任何关于玩家本人的内容。
 - 崩溃报告（Crashlytics）：界面和后台的未处理错误都会上报。
 - 调试版不上报任何东西，正式版才上报。
-- 推送（Cloud Messaging）只装了组件，没有申请通知权限，服务器也没有发送的部分。
-- iOS 还没有登记，苹果那边的配置文件（GoogleService-Info.plist）没有，所以 iOS 上 Firebase 不启动。
+- 推送（Cloud Messaging）：“我的”页面里有“通知”一栏，玩家点“开启”才弹出系统的询问，不在启动时打扰。服务器发送的部分还没有；iOS 还缺推送能力和 APNs 密钥（要在苹果开发者后台做），所以 iPhone 上现在收不到。
+- iOS 的配置文件是 `ios/Runner/GoogleService-Info.plist`，已加进 Xcode 工程。iOS 的原生崩溃符号上传脚本没有加，Dart 一层的错误能上报。
 
 ## Android 正式包
 
@@ -62,4 +63,4 @@ flutter build appbundle --release      # 得到 build/app/outputs/bundle/release
 
 - 已验证（云端 Linux，Flutter 3.44.4）：代码分析无问题，测试 15 项通过（文字表、本机状态、链接分流、四个画面的点按流程，数据是测试里的假数据）。
 - 未验证：iOS 和 Android 的编译、任何模拟器或真机上的运行、连真实网站取数据、WebView 里的游戏。
-- 没做：登录（所以需要登录的分级游戏在 App 里还不能玩，分数、点赞、好友、评论也没有）、联机房间的邀请链接、广告的同意弹窗（欧洲地区要求的 UMP）和 iOS 的跟踪许可询问、订阅会员免广告（App 里没有登录，认不出会员）、内购、推送、Cocos 原生运行库和热更新包、正式图标（现在是纯色占位）。
+- 没做：登录（所以需要登录的分级游戏在 App 里还不能玩，分数、点赞、好友、评论也没有）、联机房间的邀请链接、订阅会员免广告（App 里没有登录，认不出会员）、内购、推送、Cocos 原生运行库和热更新包、正式图标（现在是纯色占位）。
