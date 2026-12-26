@@ -18,11 +18,11 @@ const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, SHAFT = { look: 's
 const lead = (x0, z0, x1, z1, y) => pad(x0, z0, x1, z1, y - 0.25, 'lead', THICK);
 
 // ───── The well: its walls, its roof, the chain with the ladles, the pool.
-wall(94, 68, 126, 68, -50, 41.2, SHAFT); wall(94, 68, 126, 68, -8, 15.2, { ...SHAFT, gaps: [[3, 11, 5], [19, 27, 5]] }); wall(94, 68, 132, 68, 8, 16, SHAFT);
-wall(126, 36, 126, 68, -50, 25.2, SHAFT); wall(126, 36, 126, 68, -24, 31.2, { ...SHAFT, gaps: [[24, 27, 3.4]] });
-wall(94, 36, 126, 36, -50, 33.2, SHAFT); wall(94, 36, 126, 36, -16, 40, { ...SHAFT, gaps: [[2, 8, 7], [11, 13, 3], [16, 22, 7], [24, 30, 7]] }); for (const x of [96, 110, 118]) low(x, 36, x + 6, 36, -16); wall(126, 36, 132, 36, 8, 16, SHAFT);
+wall(94, 68, 126, 68, -50, 42, SHAFT); wall(94, 68, 126, 68, -8, 16, { ...SHAFT, gaps: [[3, 11, 5], [19, 27, 5]] }); wall(94, 68, 132, 68, 8, 16, SHAFT);
+wall(126, 36, 126, 68, -50, 26, SHAFT); wall(126, 36, 126, 68, -24, 32, { ...SHAFT, gaps: [[24, 27, 3.4]] });
+wall(94, 36, 126, 36, -50, 34, SHAFT); wall(94, 36, 126, 36, -16, 40, { ...SHAFT, gaps: [[2, 8, 7], [11, 13, 3], [16, 22, 7], [24, 30, 7]] }); for (const x of [96, 110, 118]) low(x, 36, x + 6, 36, -16); wall(126, 36, 132, 36, 8, 16, SHAFT);
 wall(100, 36, 100, 68, -50, 17.4, SHAFT);
-wall(94, 36, 94, 68, -16, 23.2, { ...SHAFT, gaps: [[6, 12, 5.5], [15, 21, 5.5]] }); wall(94, 36, 94, 68, 8, 16, { ...SHAFT, gaps: [[14, 20, 5]] });
+wall(94, 36, 94, 68, -16, 24, { ...SHAFT, gaps: [[6, 12, 5.5], [15, 21, 5.5]] }); wall(94, 36, 94, 68, 8, 16, { ...SHAFT, gaps: [[14, 20, 5]] });
 wall(132, 36, 132, 68, 8, 16, { ...SHAFT, gaps: [[0.6, 5.4, 4.5]] }); pad(93.4, 35.4, 132.6, 68.6, 24.4, 'roof');
 pad(100, 36, 126, 68, -50, 'lead', THICK);
 block(111.9, 51.9, 112.1, 52.1, -36, 60, 'rope'); for (const y of [2, -9, -20, -31]) block(110.6, 50.6, 113.4, 53.4, y, 2.2, 'lead');
@@ -63,7 +63,7 @@ pad(84, 36, 100, 68, -32, 'stone', THICK); wall(84, 36, 84, 68, -32, 15, ROCK); 
 wall(95.4, 61.5, 98.6, 61.5, -32, 14.8, { ...ROCK, t: 1 }); t.ladder('floor-ladder', [97, -32, 62.3], [97, -16, 60.4], 180, { first: 'low' });
 
 // ───── 5. Out on the cliff: boards on brackets, wind, the quay on the left below and the weighing gate across the void.
-pad(126, 60, 142, 63, -24, 'stone', THICK); wall(126.5, 60, 142, 60, -24, 3.4, ROCK); wall(126.5, 63, 145.4, 63, -24, 3.4, ROCK); pad(126.5, 59.4, 142, 63.6, -20.6, 'roof', THICK);
+pad(126, 60, 142, 63, -24, 'stone', THICK); wall(125.44, 60, 142, 60, -24, 3.4, ROCK); wall(125.44, 63, 145.4, 63, -24, 3.4, ROCK); pad(126.5, 59.4, 142, 63.6, -20.6, 'roof', THICK);
 cliff(126.5, 60.4, 142, 60.4, -34, -24); pad(142, 24, 145, 63, -24, 'planks', { thick: 0.5 }); wall(142, 23, 142, 60, -30, 20, ROCK); wall(142, 60, 142, 63, -20.6, 10.6, ROCK); low(145, 24, 145, 62.4, -24);
 pad(140, 12, 150, 24, -24, 'planks', { thick: 0.5 }); rail(145.2, 24, 150, 24, -24, -24); rail(150, 12, 150, 24, -24, -24); low(140, 12, 150, 12, -24); low(140, 12, 140, 20, -24);
 pad(104, 20, 140, 23, -24, 'planks', { thick: 0.5 }); low(104, 20, 140, 20, -24); low(112, 23, 140, 23, -24); low(140, 23, 142, 23, -24);
@@ -154,11 +154,19 @@ t.item('flask-more', 'flask-more', 149, -24, 13); t.item('flask-better', 'flask-
 const put = (what, x, y, z, yaw, w, d, high) => { t.prop('p-' + what, x, y, z, yaw); block(x - w, z - d, x + w, z + d, y, high, 'unseen'); };
 /** Pigs of lead somebody took off his back here: three or four, the last one on top of the others. */
 const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [-0.06, 0.45, 0.04, 64], [0.2, 0, -0.44, 80]].slice(turn % 2, 4).forEach(([u, h, v, yaw]) => t.prop('p-burden', x + u, y + h, z + v, yaw + turn * 37)); block(x - 0.5, z - 0.5, x + 0.5, z + 0.5, y, 0.8, 'unseen'); };
-put('molds', 86.9, -32, 64.9, 96, 2.1, 2.1, 1.2); put('ladle', 90.9, -32, 65.9, 30, 1.2, 1.2, 2); pigs(96.4, -32, 60.4, 1); pigs(85.2, -32, 55.2, 2);
+/** Square pigs, all of one size, as they come out of the simplest form there is: [along, up, across, whether turned]. */
+const squares = (x, y, z, list) => { for (const [u, h, v, q] of list) block(...(q ? [x + u - 0.2, z + v - 0.38, x + u + 0.2, z + v + 0.38] : [x + u - 0.38, z + v - 0.2, x + u + 0.38, z + v + 0.2]), y + h * 0.27, 0.262 + (h % 2) * 0.004, 'lead'); };
+const HEAP = [[-0.8, 0, -0.42, 0], [0.02, 0, -0.47, 0], [0.86, 0, -0.38, 0], [-0.74, 0, 0.03, 0], [0.1, 0, 0.01, 0], [-0.62, 0, 0.5, 0], [-0.55, 1, -0.2, 1], [0.3, 1, -0.24, 0], [-0.1, 1, 0.1, 1], [0.05, 2, -0.17, 0], [1.3, 0, 0.45, 1]], FEW = [[0, 0, 0, 0], [0.1, 0, 0.46, 0], [0.04, 1, 0.2, 1], [-0.75, 0, 0.3, 1]];
+// Above, forms for every kind of thing, whole and in order. Further down fewer; at the bottom nothing is cast any more but squares. It is never said.
+put('molds', 90.9, 8, 46.6, 88, 2.1, 2.1, 1.2); put('trim', 86, 8, 45.6, 172, 1.1, 0.9, 1); pigs(80.2, 8, 58.6, 10); pigs(131, 8, 38, 11);
 put('trim', 102.4, -8, 78.4, 8, 1.1, 0.9, 1); put('block', 96.8, -8, 78.6, 24, 0.6, 0.6, 0.9); put('ladle', 108.6, -8, 70.1, 215, 1.3, 1.3, 2); pigs(111, -8, 69.4, 3); pigs(131, -8, 73.4, 4);
 put('trim', 81.8, -16, 55, 86, 0.9, 1.1, 1); pigs(92.4, -16, 41.4, 5);
-put('ladle', 113.6, -36, 34.2, 160, 1.3, 1.2, 2); pigs(119.4, -36, 34.8, 6); put('trim', 135.4, -40, 34.3, 176, 1.1, 0.9, 1); pigs(138.7, -40, 34.8, 7);
-put('molds', 142.9, -40, 38.4, 183, 2.1, 2.1, 1.2); put('ladle', 151.6, -40, 26.2, 340, 1.2, 1.3, 2); pigs(162.6, -40, 26, 8); pigs(146.6, -40, 46.8, 9);
-put('trim', 86.2, 8, 45.8, 172, 1.1, 0.9, 1); pigs(80.2, 8, 58.6, 10); pigs(131, 8, 38, 11);
+put('ladle', 90.9, -32, 65.9, 30, 1.2, 1.2, 2); put('trim', 86, -32, 65.6, 97, 0.9, 1.1, 1); pigs(96.4, -32, 60.4, 1); pigs(85.2, -32, 55.2, 2); squares(86.4, -32, 62.6, FEW);
+put('ladle', 113.6, -36, 34.2, 160, 1.3, 1.2, 2); squares(119.6, -36, 34.6, FEW); pigs(109, -36, 25.2, 6); put('trim', 135.4, -40, 34.3, 176, 1.1, 0.9, 1); squares(138.4, -40, 34.5, FEW);
+squares(142.3, -40, 38.4, HEAP); squares(142.6, -40, 36.9, FEW); put('ladle', 151.6, -40, 26.2, 340, 1.2, 1.3, 2); squares(162.4, -40, 25.6, FEW); squares(145.8, -40, 46.9, HEAP); squares(162.6, -40, 39.6, [[0, 0, 0, 1], [0.02, 1, 0.05, 1]]);
+// On every table lies a bar with a clean cut through it; the other half is gone, and there is not a crumb on the floor.
+for (const [x, y, z, l] of [[111.3, -36, 29.7, 0.62], [115.2, -36, 29.3, 0.4], [119.4, -36, 29.6, 0.7], [121.3, -36, 29.2, 0.35], [89.2, -32, 30.2, 0.66], [92.6, -32, 29.8, 0.45], [102.3, -8, 78.3, 0.5], [135.6, -40, 34.3, 0.55]]) block(x - l, z - 0.17, x + l, z + 0.17, y + 1.0, 0.16, 'lead');
+// The two grooves begin at the block where the two of them strike, go to the door and out to where the quay breaks off.
+for (const [i, [x, z, yaw]] of [[164, 36, 90], [160, 36, 90], [156, 36, 55.4], [152.7, 33.73, 55.4], [149.4, 31.46, 55.4]].entries()) t.prop('p-groove', x, -40 + 0.003 * (i % 2), z, yaw);
 t.soffits();
 export default t.data;

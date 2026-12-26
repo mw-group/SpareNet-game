@@ -14,6 +14,8 @@ export type Put = (name: string, x: number, y: number, z: number, turn: number, 
 const WIDE = 3, HIGH = 3, LEAST = 0.55, MOST = 1.35, DOOR = 1.5, DEEP = 0.06;
 /** How far one sees a front in the mist, and up to which thickness a wall is only a wall. */
 const SEEN = 46, THIN = 1.5;
+/** So near somebody has to be able to stand for the beams between the storeys to be worth their place: beyond that the corners of the house and its windows say it all. */
+const CLOSE = 13;
 
 const mean = (f: Floor): number => f.p.reduce((n, c) => n + c[2], 0) / f.p.length;
 function over(f: Floor, x: number, z: number): boolean {
@@ -56,12 +58,12 @@ export function houses(a: Area, k: Houses, put: Put): { gone: Set<Wall>; more: F
   const hidden = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, but: Block): boolean => { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 0.9); for (let i = 1; i < n; i++) { const u = i / n; if (filled(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u, but)) return true; } return false; };
   // Where eyes can be: every three metres of ground.
   const eyes: [number, number, number][] = []; for (const f of ground) { const xs = f.p.map((c) => c[0]), zs = f.p.map((c) => c[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), n = Math.max(1, Math.round((x1 - x0) / 3)), m = Math.max(1, Math.round((z1 - z0) / 3)); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const x = x0 + (i + 0.5) * (x1 - x0) / n, z = z0 + (j + 0.5) * (z1 - z0) / m; if (over(f, x, z)) eyes.push([x, level(f, x, z) + 2.2, z]); } }
-  const seen = (x: number, y: number, z: number, nx: number, nz: number, but: Block): boolean => eyes.some(([u, v, w]) => { const dx = u - x, dy = v - y, dz = w - z, out = dx * nx + dz * nz; return out > 0.3 && Math.hypot(dx, dy, dz) < SEEN && !hidden(x + nx * 0.3, y, z + nz * 0.3, u, v, w, but); });
+  const seen = (x: number, y: number, z: number, nx: number, nz: number, but: Block, far = SEEN): boolean => eyes.some(([u, v, w]) => { const dx = u - x, dy = v - y, dz = w - z, out = dx * nx + dz * nz; return out > 0.3 && Math.hypot(dx, dy, dz) < far && !hidden(x + nx * 0.3, y, z + nz * 0.3, u, v, w, but); });
   const speaks = new Set<string>();
 
   for (const b of homes) {
     const { w, x0, x1, z0, z1 } = b, thin = Math.min(x1 - x0, z1 - z0) < THIN, steps = hangs.filter((h) => h.x1 > x0 - 1.3 && h.x0 < x1 + 1.3 && h.z1 > z0 - 1.3 && h.z0 < z1 + 1.3 && h.w.y0 > w.y0 - 1 && h.w.y0 < w.y0 + 0.4), risen = steps.length > 0;
-    let front = false;
+    let front = false; const lone = new Map<string, [number, number]>(), storeyed = new Set<string>();
     for (const [side, nx, nz, long] of [['e', 1, 0, z1 - z0], ['w', -1, 0, z1 - z0], ['n', 0, 1, x1 - x0], ['s', 0, -1, x1 - x0]] as const) {
       if (thin && long < THIN) continue;
       // Along the face, seen from outside, from left to right; `at` gives the place in the world.
@@ -73,12 +75,12 @@ export function houses(a: Area, k: Houses, put: Put): { gone: Set<Wall>; more: F
       const door = stair ? middle(stair) : sill ? undefined : !thin && long >= 2.9 && walk > base - 0.3 && walk < base + 1.6 ? (long < 4.4 ? long / 2 : Math.max(DOOR, Math.min(long - DOOR, long * (luck(x0, w.y0, z1) < 0.5 ? 0.3 : 0.7)))) : undefined;
       const columns = cut(long, WIDE, door ?? (sill ? middle(sill) : undefined)), up = w.y1 - base, few = Math.max(1, Math.round(up / HIGH)), rows = few + +(up / few > HIGH * MOST), tall = up / rows, below = Math.round((base - w.y0) / HIGH) * +(base - w.y0 > HIGH * LEAST);
       if (tall / HIGH < LEAST * 0.6 || tall / HIGH > MOST) continue;
-      let any = false;
+      let any = false; const nearby = [0.15, 0.5, 0.85].some((q) => { const [px, pz] = at(long * q, 0.25); for (let y = w.y0 + 1; y < w.y1; y += HIGH) if (seen(px, y, pz, nx, nz, b, CLOSE)) return true; return false; });
       for (const [from, to] of columns) for (let r = -below; r < rows; r++) {
         const high = r < 0 ? (base - w.y0) / below : tall, y = r < 0 ? w.y0 + (r + below) * high : base + r * high, u = (from + to) / 2, [x, z] = at(u, 0), [ox, oz] = at(u, 0.25), wide = to - from;
         // Against another house, or where nobody ever sees it, the block is enough.
         if ([0.15, 0.5, 0.85].every((q) => { const [px, pz] = at(from + wide * q, 0.25); return filled(px, y + high * 0.5, pz, b) && filled(px, y + high * 0.92, pz, b); }) || !seen(ox, y + high / 2, oz, nx, nz, b)) continue;
-        any = true; const here = floorAt(...at(u, 0.8), y + 0.7), chance = luck(x, y, z), k1 = high / HIGH;
+        any = true; const close = seen(ox, y + high / 2, oz, nx, nz, b, CLOSE), here = floorAt(...at(u, 0.8), y + 0.7), chance = luck(x, y, z), k1 = high / HIGH;
         const voice = a.windows?.find((q) => !speaks.has(q.id) && Math.abs(q.at[1] - y - 1.6) < 1.7 && Math.hypot(q.at[0] - x, q.at[2] - z) < wide / 2 + 0.6);
         const isDoor = door !== undefined && r === 0 && Math.abs(u - door) < 0.05, shop = !!sill && sill.w.y0 < y + high && sill.w.y1 > y && middle(sill) > from && middle(sill) < to;
         let name = ''; if (isDoor) name = risen ? k.fresh : k.door;
@@ -87,9 +89,12 @@ export function houses(a: Area, k: Houses, put: Put): { gone: Set<Wall>; more: F
         else if (r >= 0 && wide > 1.95 && high > 1.95 && !(thin && here > y - 1)) name = risen ? (chance < 0.5 ? k.dark : '') : chance < 0.4 ? '' : chance < 0.72 ? k.dark : chance < 0.95 ? k.lit : k.head;
         // A window keeps its size, and stands in the middle between two beams.
         if (name) put(name, x, isDoor ? y : y + (high - HIGH) / 2, z, turn, [1, isDoor && high < 2.5 ? high / 2.5 : 1, 1]);
-        if (!isDoor) put(k.tie, x, y, z, turn, [wide / WIDE, 1, 1]);
+        if (!isDoor && close) put(k.tie, x, y, z, turn, [wide / WIDE, 1, 1]);
         // Over an opening there is only the beam.
         if (high > 1.4) for (const [e, end] of [[from, from < 0.01 ? 1 : 0], [to, to > long - 0.01 ? -1 : 0]]) {
+          if (!close && !end) continue;
+          // Far from everybody one long post stands for all its storeys.
+          const [cx, cz] = at(e + end * DEEP, -DEEP), corner = [cx, cz].map((v) => Math.round(v * 50)).join(); if (!nearby) { if (end) lone.set(corner, [cx, cz]); continue; } if (end) storeyed.add(corner);
           // At a corner of the house one post serves both sides.
           const [px, pz] = at(e + end * DEEP, -DEEP), key = [px, y, pz].map((v) => Math.round(v * 50)).join(); if (posts.has(key)) continue; posts.add(key); put(k.post, px, y, pz, 0, [1, k1, 1]);
         }
@@ -99,13 +104,15 @@ export function houses(a: Area, k: Houses, put: Put): { gone: Set<Wall>; more: F
       if (sill) { const [x, z] = at(middle(sill), 0); put(k.window, x, sill.w.y0, z, turn, [1, 1, 1]); gone.add(sill.w); }
       const [ex, ez] = at(long / 2, 0.5), open = !filled(ex, w.y1 - 0.2, ez, b);
       // Two ropes carry it, before the front, near its corners: as long as nothing is in the way, up into the mist. Nothing pulls at those of an empty one.
+      const stout = luck(z0, w.y1, x0) < 0.45 ? 1.5 : 0.9;
       if (!thin && open && walk > -Infinity && walk > base - 1.6 && walk < base + 2) for (const q of [0.22, long - 0.22]) {
         const [x, z] = at(q, 0.2), free = covers.reduce((n, f) => (over(f, x, z) && mean(f) > base + 2 ? Math.min(n, mean(f) - (f.thick ?? 0.4)) : n), w.y1 + 9), n = Math.max(1, Math.round((free - base - 0.2) / 4)), s = (free - base - 0.2) / n / 4;
-        for (let i = 0; i < n; i++) put(risen ? k.slack : k.taut, x, base + 0.2 + i * 4 * s, z, q < 1 ? turn : turn + 180, [risen ? 0.55 : 1, s, 1]);
+        for (let i = 0; i < n; i++) put(risen ? k.slack : k.taut, x, base + 0.2 + i * 4 * s, z, q < 1 ? turn : turn + 180, [risen ? 0.55 : stout, s, stout]);
       }
       // The edge of the roof, where no floor lies on the house.
       if (open && !covers.some((f) => over(f, ex, ez) && mean(f) > w.y1 - 0.6 && mean(f) < w.y1 + 1)) for (const [from, to] of cut(long, WIDE)) { const [x, z] = at((from + to) / 2, 0); put(k.eave, x, w.y1 - 0.4, z, turn, [(to - from) / WIDE, 1, 1]); }
     }
+    for (const [corner, [x, z]] of lone) if (!storeyed.has(corner)) put(k.post, x, w.y0, z, 0, [1, (w.y1 - w.y0) / HIGH, 1]);
     // Its flat top, for whoever walks over the roofs.
     if (front && !thin && !covers.some((f) => over(f, (x0 + x1) / 2, (z0 + z1) / 2) && mean(f) > w.y1 - 0.6 && mean(f) < w.y1 + 1.2)) more.push({ p: [[x0, z0, w.y1 + 0.05], [x1, z0, w.y1 + 0.05], [x1, z1, w.y1 + 0.05], [x0, z1, w.y1 + 0.05]], look: 'roof', thick: 0.09 });
   }
