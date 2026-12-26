@@ -528,7 +528,7 @@ export class Scene {
     for (const d of this.doors) on(d.it, !w.did(d.id));
     // What the eye itself runs into is left out.
     for (const i of this.items) {
-      const d = Math.hypot(i.it.x - look.eye.x, i.it.y + 0.3 - look.eye.y, i.it.z - look.eye.z); on(i.it, !w.did(i.id) && d > 0.8 && d < 70); if (!i.near || !i.it.visible) continue;
+      const d = Math.hypot(i.it.x - look.eye.x, i.it.y + 0.3 - look.eye.y, i.it.z - look.eye.z); on(i.it, !w.did(i.id) && d > 0.8 && d < 62); if (!i.near || !i.it.visible) continue;
       if (i.far) { const far = d > SMALL + (i.far.visible ? -1 : 1); on(i.near, !far); on(i.far, far && d < 25); }
       if (i.turn && d < 40) { i.turn = false; i.it.ry = this.open(i.it); }
     }
