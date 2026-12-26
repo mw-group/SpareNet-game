@@ -1,0 +1,38 @@
+# Writes the brief of the guide's motions, made on her accepted model: python3 soulwork-guidemoves.py guide
+# Names and use follow soulwork/lamplighter.ts and docs/GUIDE.md (section 7), times of the cord and sleeves soulwork/sound/GUIDE.md.
+import os, runpy
+here = os.path.dirname(os.path.abspath(__file__))
+foe = runpy.run_path(os.path.join(here, 'soulwork-fieldfoes.py'))['foe']
+
+FIRST = """She is no foe, nobody fights here. Drop the five one-frame poses from the published file and publish these motions instead.
+  SHE FLOATS: the game itself sets how high the toe tips are (10 cm at first, in the end 0) and moves the whole figure slowly up, down and sideways. In the file the root never moves and the tips of the toes stay within 15 mm of y = 0 at x = z = 0, feet hanging, except in the three motions called 'ground-'.
+  AIR, in every motion: hair, sash ends, sleeves and hem drift all the time like in slow water, outwards and a little UP, to her right side, as in the pose 'lamp'; each chain in its own slow rhythm (periods of 3 to 7 s that fit the length of the loop), the tip later than the root. They never come to rest, never whip, never go through body, arms, face or lantern, no hair across the eyes. After every movement of head or arm hair and sleeve follow 0.2 to 0.4 s late and swing out softly.
+  THE LANTERN is held in both hands before the waist unless something else is said; it hangs quiet, fingers on it exactly.
+  FACE: she blinks (0.18 s, now and then two close together, never in an even beat), eyes go first, then the head, then a little the shoulders. Eyes in small quick jumps with rests between, never sliding, never fixed like a doll's. The mouth's corners at most a breath of a smile. She breathes: breast and shoulders, 5 s.
+  Loops close without a jump in pose AND speed. All that are played once begin and end in the first pose of 'look' unless another is given."""
+foe('sw-moves-guide', 'the woman who keeps the lamps', 'sw-guide', FIRST, """  1 idle, 16.0 s, loop: she waits. Head bowed 20 degrees, lids low, gaze in the light. She floats: spine and hips sway by 1 to 2 degrees, the hanging feet cross a little and part again, the toes trail. At 6.0 she raises head and eyes slowly into the distance past us, listens until 8.5, looks down again. At 12 a thumb strokes once over the lantern's glass.
+  2 look, 10.0 s, loop: she looks at the player: he stands 2 m in front of her, his eyes at 1.65 m above the ground. Head up, tilted 4 degrees to one side, eyes on him; at 4 the gaze goes for one second to what he carries on his back, and returns; tilts to the other side by 3 degrees at 6.5.
+  3 up, 1.2 s, once: from the first pose of idle to the first pose of look: she has heard him: eyes first (0.10), head (0.20-0.80), shoulders turn 6 degrees after it, the sleeves come along at 0.35.
+  4 talk, 8.0 s, loop: she speaks, quietly, eyes on him: the jaw opens by little, in uneven syllables with pauses, 3 phrases (0.3-2.4, 3.0-4.6, 5.4-7.2); the head goes along with the phrases by a few degrees, brows rise a trace at the second; the lantern stays in both hands.
+  5 talk2, 9.0 s, loop: as talk, other phrases (0.4-2.8, 3.8-6.0, 6.6-8.2); the right hand leaves the lantern at 0.6, turns palm up at the height of the waist, fingers relaxed, half a forearm out, weighs something that is not there (2.0-3.5), comes back to the lantern by 6.5. The left holds the lantern alone meanwhile.
+  6 talk3, 9.0 s, loop: she says something odd without weight: looks aside into the light first (0-1.2), speaks to the lantern (1.4-3.2), then eyes come up to him from below, 3.6, one phrase (4.0-6.0), a very small smile that goes again by 8; the free fingers of the right hand put a drifting lock back that at once floats up again (6.2-8.2).
+  7 nod, 1.8 s, once: she listens: lids go half down, one slow nod of 9 degrees (0.3-1.1), eyes back on him.
+  8 raise, 2.4 s, once: he has come back from a death: she lifts the lantern with both hands to the height of her breast to see his face (0.2-1.1), looks at him over the light, head forward by a hand's breadth, lowers it again (1.6-2.4). The sleeves slide back to the forearms by a little and return.
+  9 farewell, 2.6 s, once, from the first pose of look to the first pose of idle: he goes: the eyes follow him past her left side, the head turns 25 degrees after him (0.3-1.4), rests, then she sinks back over the light.
+  10 cord, 2.4 s, once, first pose of idle to the same: a breath of air lifts her: hips and breast are drawn up and away to her left, feet trail behind, and at 0.60 the cord at the knot on her front right is tight and holds her by the waist: a soft stop, everything loose swings on and up for a moment, she settles back by 2.2, unmoved, as one who knows it.
+  11 sway, 2.6 s, once, first pose of look to the same: something has passed close by and its wind pushes her off: the whole body leans over to her left like a reed, up to 22 degrees at 0.7, the feet last, both hands keep the lantern safe; at 1.10 the cord catches her at the waist; swings back past the middle once, is quiet by 2.5. Not hurt, not frightened; looks at him.
+  12 ground-idle, 14.0 s, loop: once, at the end of a long road, she STANDS: both feet flat on the floor at y = 0, still and heavy, weight now on one leg and at 7 on the other; hair, sash, sleeves and hem HANG STRAIGHT DOWN and only breathe; looks into the light; looks once at her feet at 9.
+  13 ground-look, 10.0 s, loop: as look, standing like that. 14 ground-talk, 8.0 s, loop: as talk, standing like that.""",
+  'Seen from 1.1 m (her face, while she talks) to 30 m.', 'No weight at all, and at peace with it. Everything slow, soft, late; no gesture for the gallery. Where others would move, she lets it be. Every movement must look beautiful in every single frame: test the talk motions at 1.1 m, twelve frames each, and look at eyes and mouth like a stranger would.', 8000)
+import json
+p = os.path.join(here, 'sw-moves-guide.json')
+if os.path.exists(p):
+  d = json.load(open(p)); d['keep'] = d.get('keep', '') + "\n- Do not change the mesh, the paint or the weights, except where a weight tears in one of these motions; say where. A second file sw-guide-far.glb is not needed in this run, but its bones are the same: publish the same motions in it too, if your script can do that from refs/sw-guide-far.glb without other work."
+  # What is said there about blows does not hold for her.
+  import re
+  k = d['keep']; k = re.sub(r"- THE GAME MOVES THE FIGURE.*?(?=- THE MOTIONS:)", '- The bone root stays at zero in every motion.\n', k, flags=re.S); k = k.replace('; the moment of the greatest speed of the striking part of every blow', '')
+  k = k.replace(' Look at the silhouette of every held warning in black: each must differ clearly from all others.', ''); k = k.replace('from above behind the hero (he stands 2.5 m in front and is 1.8 m tall)', "from the player's eyes (2 m in front, 1.65 m up), and her face alone at 1.1 m for idle, up, look, talk, talk2, talk3, nod")
+  d['keep'] = k; d['what'] = d['what'].replace('The game is a slow, weighty sword game in which the player reads every blow from its pose: what comes must be understood from the silhouette alone. ', 'She is the guide of a slow, dark, drawn game, and the one beautiful and gentle thing in it. ')
+  d['sheet'] = d['sheet'].replace(', and one row with the black silhouettes of all held warnings', ', and under each talking motion the same twelve moments of the face alone, large')
+  d['refs'] = d['refs'][:1] + ['art-tool/models/sw-guide/out/sw-guide-far.glb', 'soulwork/art/concepts/guide-1.jpg'] + d['refs'][1:]
+  json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
