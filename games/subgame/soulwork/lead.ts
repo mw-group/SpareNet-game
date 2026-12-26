@@ -1,6 +1,7 @@
 // Lead that moves or lies about: what was poured on the ground and is cold, what sticks to his legs, the nails he throws, and the blocks that
 // come down and stay. What counts is worked out in fight/; here it is only drawn. The shapes are plain until 03 has painted them.
 
+import { solid } from './faint';
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { DEG, type Body } from './types';
 import type { Shot } from './fight/types';
@@ -32,7 +33,7 @@ export class Lead {
   private add(name: 'cold' | 'nail' | 'block' | 'coat' | 'post' | 'slab' | 'shade', at?: Thing): Thing {
     const s = this.stage, own = name === 'nail' ? 'held-casting-spike' : name === 'post' ? 'held-prop-post' : '';
     // The weapon itself, which runs along its y from the hand.
-    if (own && MODELS[own] && this.there(own)) { const it = s.add(null, at ? { parent: at } : {}); s.add(own, name === 'nail' ? { parent: it, rx: 90, z: -0.11 } : { parent: it, y: 0.6 }); return it; }
+    if (own && MODELS[own] && this.there(own)) { const it = s.add(null, at ? { parent: at } : {}); solid(s.add(own, name === 'nail' ? { parent: it, rx: 90, z: -0.11 } : { parent: it, y: 0.6 }), own); return it; }
     if (name !== 'shade' && !this.made.has(name)) {
       this.made.add(name);
       if (name === 'cold') s.model('cold-lead', [{ kind: 'box', size: [1, 0.03, 1], at: [0, 0, 0.5], color: '#4d4b47' }, { kind: 'box', size: [0.84, 0.03, 0.96], at: [0, 0.012, 0.5], color: '#b9b6af' }]);

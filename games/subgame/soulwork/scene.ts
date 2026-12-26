@@ -17,6 +17,7 @@ import type { Shot } from './fight/types';
 import { Lines } from './lines';
 import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
+import { solid, stepAt } from './faint';
 import { Figure, JUNK } from './figure';
 import { FILL, bands, dimmed, dress, LIGHT, shadeOf, tone, type Dressed } from './dress';
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
@@ -156,7 +157,7 @@ export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
   private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   /** What is seen in his hands. */
-  private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
+  private step = 0; private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
@@ -333,7 +334,7 @@ export class Scene {
     }
     for (const i of a.items) {
       const at = { x: i.at[0], y: i.at[1], z: i.at[2] }, name = FINDS[i.item] ?? 'find', held = name.startsWith('held-'); if (i.chest) { this.items.push({ it: s.add('chest', { ...at, ry: i.yaw ?? 0 }), id: i.id }); continue; }
-      const it = s.add(null, { ...at, ry: i.yaw ?? 0 }), near = s.add(name, { parent: it, ...LYING[name] }); s.add('gleam', { parent: it, y: GLEAM[name] ?? 0.28, face: 'viewer' });
+      const it = s.add(null, { ...at, ry: i.yaw ?? 0 }), near = solid(s.add(name, { parent: it, ...LYING[name] }), name); s.add('gleam', { parent: it, y: GLEAM[name] ?? 0.28, face: 'viewer' });
       this.items.push({ it, id: i.id, near, far: held ? undefined : s.add(name + '-far', { parent: it, visible: false }), turn: i.yaw === undefined });
     }
     for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, bright: true, color: '#c8c5c0' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: (q.yaw ?? 0) + 60 }), at: [...q.at] as V }; }
@@ -467,7 +468,7 @@ export class Scene {
       // As fast as anything falls after so long a way.
       t.it.x = q.x; t.it.z = q.z; t.it.y = at[1] + left * 34 + 0.4; t.it.scale(q.r * 0.8); t.it.rx = left * 160; t.it.rz = 20 + left * 90;
     }
-    const p = this.near.has(['held-pillow']) ? w.parts.pads() : []; for (let i = 0; i < Math.max(p.length, this.soft.length); i++) { const it = this.soft[i] ??= this.stage.add(MODELS['held-pillow'] ? 'held-pillow' : 'pillow'), q = p[i]; on(it, !!q); if (q) { it.x = q.x; it.y = q.y + 0.09; it.z = q.z; } }
+    const p = this.near.has(['held-pillow']) ? w.parts.pads() : []; for (let i = 0; i < Math.max(p.length, this.soft.length); i++) { const it = this.soft[i] ??= MODELS['held-pillow'] ? solid(this.stage.add('held-pillow'), 'held-pillow') : this.stage.add('pillow'), q = p[i]; on(it, !!q); if (q) { it.x = q.x; it.y = q.y + 0.09; it.z = q.z; } }
   }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
@@ -568,7 +569,7 @@ export class Scene {
     const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', ...this.leads.needs(w)]), w.ground);
-    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) ? '' : this.arms.right, w.hero.lying ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.dress(show); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero)); } on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) ? '' : this.arms.right, w.hero.lying ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.dress(show); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero)); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     for (const f of w.foes) {

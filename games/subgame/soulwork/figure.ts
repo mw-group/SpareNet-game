@@ -4,6 +4,7 @@
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
 import type { Mood } from './boxfoe';
+import { Faint } from './faint';
 import { MODELS, sheetOf, type Shape } from './models';
 import { DEG, type Body } from './types';
 
@@ -78,7 +79,7 @@ export class Figure {
 
   constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
     const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);
-    this.root = stage.add(null); this.root.scale(this.size); this.man = stage.add(model, { parent: this.root }); for (const q of shape.foe?.unseen ?? []) this.man.show(q, false); this.torn(false);
+    this.root = stage.add(null); this.root.scale(this.size); this.man = stage.add(model, { parent: this.root }); this.whole = new Faint(this.man, model); for (const q of shape.foe?.unseen ?? []) this.man.show(q, false); this.torn(false);
     if (shape.foe?.tosses) this.junk = JUNK.filter(([part]) => MODELS[part]).map(([part, size]) => {
       stage.model('junk-' + part, [{ kind: 'glb', name: part }], { image: sheetOf('field', part), fit: 'file' });
       return [stage.add('junk-' + part, { parent: this.man.joint('handR'), scale: size / this.size, visible: false }), stage.add('junk-' + part, { scale: size, visible: false })];
@@ -119,25 +120,30 @@ export class Figure {
   dress(worn: Record<string, string>): void {
     for (const [slot, own] of COVERS) {
       const id = worn[slot] ?? '', set = id.slice(0, id.lastIndexOf('-')), now = SETS.includes(set) && this.parts.has(set) ? set : ''; if (this.clad[slot] === now) continue; this.clad[slot] = now;
-      this.man.show(own, !now); for (const q of SETS) if (this.parts.has(q)) this.man.show(`${q}-${slot}`, q === now);
+      this.whole.show(own, !now); for (const q of SETS) if (this.parts.has(q)) this.whole.show(`${q}-${slot}`, q === now);
     }
   }
 
+  /** The same things as their files know them: they grow faint together when the eye is close behind him. */
+  private whole: Faint; private in: Record<string, Faint | null> = { right: null, left: null }; private thrown: Faint | null = null; private step = 0;
+  private faded(it: Thing, model: string): Faint { const f = new Faint(it, model); f.at(this.step); return f; }
+  faint(step: number): void { if (step === this.step) return; this.step = step; for (const f of [this.whole, this.in.right, this.in.left, this.thrown]) f?.at(step); }
+
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {
-      if (this.held[side] === name) continue; this.held[side] = name; if (side === 'right') { this.known.clear(); this.line?.remove(); this.line = null; } this.tool[side]?.remove(); this.tool[side] = null; if (side === 'left') this.plate = null;
-      const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.man.show(mesh, own);
+      if (this.held[side] === name) continue; this.held[side] = name; if (side === 'right') { this.known.clear(); this.line?.remove(); this.line = null; } this.tool[side]?.remove(); this.tool[side] = null; this.in[side] = null; if (side === 'left') this.plate = null;
+      const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.whole.show(mesh, own);
       const blocks = TOOLS[name]; if (own || !blocks?.length) continue;
       // In the hand the blade runs along the bone's y. The painted weapons are made that way, the blocks point along z.
       const tool = MODELS['held-' + name] ? 'held-' + name : 'tool-' + name; if (tool.startsWith('tool-')) this.stage.model(tool, inked(blocks));
-      if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: tool.startsWith('held-') ? 0 : -90 }), this.string(tool);
-      else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add(tool, { parent: hung }); this.bear(); this.spread(false, true); if (name === 'casement') this.plate.show('shards', false); }
+      if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: tool.startsWith('held-') ? 0 : -90 }), this.in.right = this.faded(this.tool.right, tool), this.string(tool);
+      else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add(tool, { parent: hung }); this.in.left = this.faded(this.plate, tool); this.bear(); this.spread(false, true); if (name === 'casement') this.in.left.show('shards', false); }
     }
   }
 
   /** The bob on its line, thrown: a second one that hangs on the root of the body and plays the clip of the same name. In between it is wound up in the hand. */
   private line: Thing | null = null;
-  private string(tool: string): void { const hand = this.tool.right; if (tool !== 'held-plumb' || !hand) return; hand.show('line', false); hand.show('bob', false); const l = this.line = this.stage.add(tool, { parent: this.root, visible: false }); l.show('held', false); }
+  private string(tool: string): void { const hand = this.in.right; this.thrown = null; if (tool !== 'held-plumb' || !hand) return; hand.show('line', false); hand.show('bob', false); const l = this.line = this.stage.add(tool, { parent: this.root, visible: false }); this.thrown = this.faded(l, tool); this.thrown.show('held', false); }
   private swing(clip: string, t: number, anew: boolean): void {
     const l = this.line; if (!l) return; const flies = l.clips.includes(clip); if (l.visible !== flies) { l.visible = flies; this.tool.right!.visible = !flies; }
     if (flies) { l.play(clip, { loop: false, fade: 0, restart: anew, flow: false }); l.speed = 0; l.time = t; }
@@ -145,14 +151,14 @@ export class Figure {
 
   /** What his weapon shows of its state: whether there is lead in the ladle, whether the iron is hot, and the pan of the scale, which stands out straight while it strikes. */
   tend(full: boolean, hot: boolean, cut: Cut | null): void {
-    const t = this.tool.right, b = this.body; if (!t || !b || !MODELS['held-' + this.held.right]) return;
+    const t = this.in.right, b = this.body; if (!t || !b || !MODELS['held-' + this.held.right]) return;
     if (this.held.right === 'ladle') t.show('lead', full);
     if (this.held.right === 'smoothing-iron') t.show('sole', hot);
     if (this.held.right === 'hand-scale') { const out = b.stance === 'act' && !!cut && cut.reach > 0 && b.t > cut.hit - 0.04 && b.t < cut.hit + 0.08; t.show('swung', out); t.show('still', !out); }
   }
   /** An umbrella is open only while he holds it up. */
   private wide = false;
-  private spread(on: boolean, anew = false): void { if (this.held.left !== 'umbrella' || !this.plate || (on === this.wide && !anew)) return; this.wide = on; this.plate.show('open', on); this.plate.show('closed', !on); }
+  private spread(on: boolean, anew = false): void { if (this.held.left !== 'umbrella' || !this.in.left || (on === this.wide && !anew)) return; this.wide = on; this.in.left.show('open', on); this.in.left.show('closed', !on); }
 
   /** Whether the file has a clip for each of these moves, in one of its phases. */
   can(moves: string[]): boolean { const has = this.man.clips, heads = ['', ...(this.shape.foe?.phases ?? []).map((p) => p.prefix)]; const q = this.shape.foe; return moves.every((m) => q?.never?.includes(m) || heads.some((h) => has.includes(h + (q?.as?.[m] ?? m)))); }

@@ -134,8 +134,6 @@ export class Play {
   }
   private still(): void { this.talk = null; this.scene.speaker = ''; this.hud.speech(''); this.world.free(); this.ctx.input.controls(this.buttons()); this.wish = still(); this.rollFor = 0; }
   private hears(): void { const { input } = this.ctx; this.wish = still(); const away = this.caught && !input.captured; this.caught = input.captured; if (away || input.pressed('menu')) { this.hush(); this.pause(); } else if (input.pressed('use') || input.pressed('light')) this.further(); else if (this.scene.speaker === 'guide' && !this.gift && this.sit >= 1 && Math.hypot(input.stick('move').x, input.stick('move').y) > 0.6) this.hush(); }
-  /** The eye goes a little to the side, so that the hero does not hide whoever speaks. */
-  private side(dt: number): void { const e = this.eye, off = (((e.yaw - this.world.hero.face) % 360) + 540) % 360 - 180, to = off < 0 ? -32 : 32; if (Math.abs(off) < 32) e.yaw += (to - off) * (1 - Math.exp(-3 * dt)); }
   /** The words of a foe come up half a second before its blow falls. */
   private cryOut(dt: number): void {
     this.cries = this.cries.filter((c) => { if (c.who.stance !== 'act') return false; if (c.who.t < c.at) return true; this.hud.cry(c.who, c.text); return false; });
@@ -232,7 +230,7 @@ export class Play {
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {
-      if (this.talk) { this.hears(); if (this.scene.speaker !== 'guide') this.side(dt); } else { this.hands(dt); this.trade(); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
+      if (this.talk) { this.hears(); } else { this.hands(dt); this.trade(); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();
       if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
@@ -240,7 +238,7 @@ export class Play {
     }
     if ((this.later -= dt) <= 0 && !this.tending && !this.waking) void this.tend();
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
-    const f = feel(w.deeds.worn.right); this.eye.near = h.stance === 'act' && (h.move === 'kill' || h.move === 'backstab') && h.t < 0.95 ? f.end.near : 0;
+    const f = feel(w.deeds.worn.right);
     if (!this.view) this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
     this.ear.update(dt, this.open); this.sit = Math.max(0, Math.min(1, this.sit + (this.talk && this.scene.speaker === 'guide' ? dt : -dt) / 0.9));
     const k = this.sit * this.sit * (3 - 2 * this.sit), sight = this.view ?? (k && this.face ? between(this.eye.look, this.face, k) : this.eye.look);
