@@ -56,7 +56,7 @@ foe('turn-1', 'turntaker', 316, -79, 56, 270); item('carry-strap', 'carry-strap'
 // The lead lies across the whole street, twice; in the second there is a stone one can stand on.
 for (const [a, b, c, d] of [[262, 48, 300, 62], [308, 48, 316, 62], [328, 48, 350, 62], [320.5, 53.4, 323.7, 56.6]]) pad(a, b, c, d, -90, 'stone', THICK);
 for (const [a, b, c, d] of [[300, 48, 308, 62], [316, 48, 320.5, 62], [323.7, 48, 328, 62], [320.5, 48, 323.7, 53.4], [320.5, 56.6, 323.7, 62]]) pad(a, b, c, d, -90.25, 'lead', THICK);
-wall(262, 48, 262, 62, -90, 8, { look: HOUSE, t: 1 }); wall(262, 62, 350, 62, -90, 18, { look: HOUSE, t: 1 }); wall(262, 47.4, 292, 47.4, -90, 8, { look: HOUSE, t: 1 }); wall(292, 47.4, 346, 47.4, -90, 5, { look: HOUSE, t: 1 });
+wall(262, 48, 262, 62, -90, 8, { look: HOUSE, t: 1 }); wall(262, 62, 350, 62, -90, 18, { look: HOUSE, t: 1 }); wall(262, 47.4, 292, 47.4, -90, 8, { look: HOUSE, t: 1 }); wall(292, 47.4, 350, 47.4, -90, 5, { look: HOUSE, t: 1 });
 for (const [x, z] of [[276, 49], [288, 49], [276, 60.4], [288, 60.4]]) block(x, z, x + 0.8, z + 0.8, -90, 8, 'pillar');
 for (const x of [298, 310, 319.8, 331]) for (const z of [53.4, 58.4]) block(x, z, x + 0.5, z + 0.5, x === 319.8 ? -90.3 : -90, x === 310 ? 10.6 : x === 319.8 ? 10.9 : 8.6, 'beam');
 foe('sunk-1', 'sunk', 303.4, -90.25, 55, 270); foe('sunk-2', 'sunk', 325.8, -90.25, 55, 270); item('paving-shield', 'paving-shield', 322.8, -90, 55); item('crumbs-2', 'crumb', 264, -90, 60, { count: 6 });
@@ -71,7 +71,7 @@ cliff(363.4, -60, 363.4, 62, BED, -98); cliff(350.6, -46, 350.6, 46, BED, -98); 
 foe('pave-3', 'paving', 356.6, -98, -22, 0); foe('turn-2', 'turntaker', 357.4, -98, -27, 0); item('bearer-body', 'bearer-body', 362.4, -98, -58.6); item('bearer-legs', 'bearer-legs', 351.6, -98, -58.8); item('bearer-arms', 'bearer-arms', 362.6, -94, 0); item('bearer-head', 'bearer-head', 351.4, -90, 60.6); item('turns', 'turns', 362.6, -98, -36);
 
 // ───── 6. West again along the south side, and the wellhead: dry ground, lead on three sides of it.
-pad(262, -60, 350, -46, -98, 'stone', THICK); wall(262, -60, 350, -60, -98, 9, { look: HOUSE, t: 1 }); wall(288, -46, 350, -46, -98, 5, { look: HOUSE, t: 1 }); cliff(222, -59.4, 350, -59.4, BED, -98); cliff(262, -46.6, 350, -46.6, BED, -98);
+pad(262, -60, 350, -46, -98, 'stone', THICK); wall(262, -60, 364, -60, -98, 9, { look: HOUSE, t: 1 }); wall(288, -46, 350, -46, -98, 5, { look: HOUSE, t: 1 }); cliff(222, -59.4, 350, -59.4, BED, -98); cliff(262, -46.6, 350, -46.6, BED, -98);
 block(318, -56, 324, -52, -98, 3, HOUSE); block(296, -60, 302, -54, -98, 4, HOUSE);
 foe('turn-3', 'turntaker', 308, -98, -50, 90); foe('pave-4', 'paving', 330, -98, -49, 90);
 const pool = (x0, z0, x1, z1) => pad(x0, z0, x1, z1, -98.25, 'lead', THICK);
@@ -84,11 +84,15 @@ foe('sunk-3', 'sunk', 252, -98.25, -56, 0); foe('sunk-4', 'sunk', 232, -98.25, -
 item('prop-post', 'prop-post', 224.6, -98.25, -58); item('crumbs-3', 'crumb', 260.4, -98.25, -58.4, { count: 5 }); item('put-it-here', 'put-it-here', 260.4, -98, -16);
 
 // ───── 7. Everything slides towards the middle. The bearers walk here one by one, set down what they carry, and turn round. They do not fight.
-pad(262, -46, 270, -30, -98, 'stone', THICK); slope(270, -44, 288, -32, -104, -98, 'w', 'steps', THICK); pad(288, -44, 312, -32, -104, 'stone', THICK); slope(295, -32, 305, -20, -106, -104, 's', 'steps', THICK); pad(295, -20, 305, -14.5, -106, 'stone', THICK);
+pad(262, -46, 270, -30, -98, 'stone', THICK); slope(270, -44, 288, -32, -104, -98, 'w', 'steps', THICK); pad(288, -45, 312, -32, -104, 'stone', THICK); slope(295, -32, 305, -20, -106, -104, 's', 'steps', THICK); pad(295, -20, 305, -14.5, -106, 'stone', THICK);
 low(270, -30, 262, -30, -98); wall(270, -46, 288, -46, -104, 11, { look: HOUSE, t: 1 }); wall(288, -45, 312, -45, -104, 7, { look: HOUSE, t: 1 }); wall(312, -45, 312, -32, -104, 5, { look: HOUSE, t: 1 }); rail(270, -44.2, 288, -44.2, -98, -104, 'low'); rail(270, -31.8, 288, -31.8, -98, -104, 'low'); low(270, -46, 270, -44.2, -98); low(270, -31.8, 270, -30, -98);
 low(288, -32, 295, -32, -104); low(305, -32, 312, -32, -104); rail(294.8, -32, 294.8, -20, -104, -106, 'low'); rail(305.2, -32, 305.2, -20, -104, -106, 'low'); wall(294.8, -20, 294.8, -13.6, -106, 4, ROCK); wall(305.2, -20, 305.2, -13.6, -106, 4, ROCK);
 for (const [a, b, c, d, y] of [[262, -30.6, 270, -30.6, -98], [270, -32.6, 288, -32.6, -104], [288, -32.6, 295, -32.6, -104], [305, -32.6, 312, -32.6, -104], [269.4, -46, 269.4, -30, -98], [270, -43.4, 288, -43.4, -104], [288, -43.4, 312, -43.4, -104], [295.6, -20, 295.6, -15.2, -106], [304.4, -20, 304.4, -15.2, -106], [295.6, -32, 295.6, -20, -106], [304.4, -32, 304.4, -20, -106]]) cliff(a, b, c, d, BED, y);
 sign('board-load', 306.6, -104, -34, 60); sign('look-nolist', 311, -104, -39, 90);
+
+// He has come down to take back his own piece. They all look the same.
+t.person('claimer', 'claimer', 308.4, -104, -37.4, 300); t.body(308.4, -104, -37.4, 300, 0.7, -0.3, 0.3, 1.6);
+for (const [x, z, w, d, h] of [[309.4, -36.6, 1.4, 1, 0.7], [309.6, -38.6, 1, 1.2, 0.9], [307.6, -35, 1.2, 0.9, 0.5], [306.6, -39.4, 0.9, 0.9, 0.6]]) block(x, z, x + w, z + d, -104, h, 'lead');
 
 // ───── 8. The middle. Three round floors, one straight under the other, no edge left of the two upper ones: whoever stands anywhere falls.
 const round = (r, n = 16) => Array.from({ length: n }, (_, i) => { const a = (i + 0.5) / n * 2 * Math.PI; return [300 + Math.sin(a) * r / Math.cos(Math.PI / n), Math.cos(a) * r / Math.cos(Math.PI / n)]; });
@@ -105,8 +109,8 @@ for (const [a, b] of [[295, 297.2], [302.8, 305]]) wall(a, -14.1, b, -14.1, -106
 foe('bearer', 'allbearer', 300, -106, 4, 180, { room: 'low-middle', things: [[296, 5], [304.6, 4], [306.6, -1.6], [303, -5.8], [296.6, -5], [293.6, 1.6], [300.6, 7.2]] });
 t.room('middle', 'allbearer', round(13.6), -122, -98, [{ a: [297, -14.7], b: [303, -14.7], y0: -106, y1: -101 }], { gives: 'shoe-tag' });
 // The way out, at the bottom: a door that yields to who has the tag, a passage, a hoist beside the second lamp.
-pad(258, -1.5, 285.5, 1.5, -116, 'ledge', THICK); pad(255, -26, 258, 1.5, -116, 'ledge', THICK);
-wall(258, 1.5, 285, 1.5, -116, 3, ROCK); wall(258, -1.5, 285, -1.5, -116, 3, ROCK); wall(254.4, 1.5, 258, 1.5, -116, 3, ROCK); wall(255, -26, 255, 1.5, -116, 3, ROCK); wall(258, -26, 258, -1.5, -116, 3, ROCK); wall(255, -26, 258, -26, -116, 3, ROCK);
+pad(258, -1.5, 285.54, 1.5, -116, 'ledge', THICK); pad(255, -26, 258, 1.5, -116, 'ledge', THICK);
+wall(258, 1.5, 285.6, 1.5, -116, 3, ROCK); wall(258, -1.5, 285.6, -1.5, -116, 3, ROCK); wall(254.4, 1.5, 258, 1.5, -116, 3, ROCK); wall(255, -26, 255, 1.5, -116, 3, ROCK); wall(258, -26, 258, -1.5, -116, 3, ROCK); wall(255, -26, 258, -26, -116, 3, ROCK);
 pad(258, -2.1, 285, 2.1, -113, 'roof'); pad(254.4, -21.6, 258.6, 2.1, -113, 'roof');
 t.door('bottom', 283.6, -0.95, 283.6, 0.95, -116, 2.9, [286.2, -116, 0], { key: 'shoe-tag' });
 wall(255, -26, 255, -21.6, -113, 14.4, ROCK); wall(258, -26, 258, -21.6, -113, 14.4, ROCK); wall(255, -26, 258, -26, -113, 14.4, ROCK); wall(255, -21.6, 258, -21.6, -113, 14.4, ROCK);
