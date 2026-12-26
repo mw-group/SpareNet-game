@@ -88,7 +88,8 @@ export function houses(a: Area, k: Houses, put: Put): { gone: Set<Wall>; more: F
         // A window keeps its size, and stands in the middle between two beams.
         if (name) put(name, x, isDoor ? y : y + (high - HIGH) / 2, z, turn, [1, isDoor && high < 2.5 ? high / 2.5 : 1, 1]);
         if (!isDoor) put(k.tie, x, y, z, turn, [wide / WIDE, 1, 1]);
-        for (const [e, end] of [[from, from < 0.01 ? 1 : 0], [to, to > long - 0.01 ? -1 : 0]]) {
+        // Over an opening there is only the beam.
+        if (high > 1.4) for (const [e, end] of [[from, from < 0.01 ? 1 : 0], [to, to > long - 0.01 ? -1 : 0]]) {
           // At a corner of the house one post serves both sides.
           const [px, pz] = at(e + end * DEEP, -DEEP), key = [px, y, pz].map((v) => Math.round(v * 50)).join(); if (posts.has(key)) continue; posts.add(key); put(k.post, px, y, pz, 0, [1, k1, 1]);
         }
