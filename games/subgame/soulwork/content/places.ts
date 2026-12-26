@@ -70,7 +70,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   ] },
   'look-crates': { text: ['Every label is in a different hand. Every crate is the same size.', '札の字は、どれも違う。箱の大きさは、どれも同じだ。', '签条上的字各不相同。箱子全都一样大。'] },
   'look-receipts': { text: ['Receipts, ankle deep.', '預かり証が、くるぶしまで積もっている。', '收条，积到脚踝那么深。'] },
-  'look-view': { text: ['Up there, the underside of a city. Down there, its lights.', '上に、都の底。下に、都の灯。', '抬头，是一座城的底。低头，是一座城的灯。'] },
+  'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは、白い。低いほうには、灯がともっている。あいだに、梁が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
 
   // ═════════ The second area, the Dropfields: docs/FIELD.md ═════════
   'rest-porch': { name: ['The West Porch', '西の軒先', '西门檐下'] },
