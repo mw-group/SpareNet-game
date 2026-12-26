@@ -132,6 +132,10 @@ CCProgram relief-fs %{
   }
 
   #if USE_BUMP
+    // Whole numbers with a short soft step from each to the next.
+    float flatTones (float x) {
+      return floor(x) + smoothstep(0.4, 0.6, fract(x));
+    }
     // How deep inside a torch's reach this dot is: 1 at the torch, 0 from its reach on.
     float reachOf (vec4 at) {
       return at.w <= 0.0 ? 0.0 : clamp(1.0 - length(at.xyz - v_world) / at.w, 0.0, 1.0);
@@ -206,9 +210,10 @@ CCProgram relief-fs %{
       vec3 land = normalize(n - normalize(v_along) * slope.x - normalize(v_up) * slope.y);
       float turn = daylight(land) / max(daylight(n), 0.05);
       if (bump.y > 0.5) {
-        // A few flat tones with short steps between them, as a brush lays them.
-        float t = turn * bump.y, whole = floor(t);
-        turn = (whole + smoothstep(0.3, 0.7, t - whole)) / bump.y;
+        // A few flat tones with short steps between them, as a brush lays them. The land turns the sun's light by a
+        // fifth or so either way, so the tones are laid over that span around the flat face's own light.
+        float wide = 0.5 / bump.y;
+        turn = 1.0 + (flatTones((turn - 1.0) / wide + 0.5) - 0.5) * wide;
       }
       o.rgb *= mix(1.0, clamp(turn, 0.35, 1.9), within);
       if (bump.z > 0.0) {
@@ -222,7 +227,13 @@ CCProgram relief-fs %{
       n = land;
       }
     #endif
-    o.rgb *= 1.0 + torch(torchAt0, torchColor0, n) + torch(torchAt1, torchColor1, n) + torch(torchAt2, torchColor2, n) + torch(torchAt3, torchColor3, n);
+    vec3 lamps = torch(torchAt0, torchColor0, n) + torch(torchAt1, torchColor1, n) + torch(torchAt2, torchColor2, n) + torch(torchAt3, torchColor3, n);
+    #if USE_BUMP
+      // The torches' light in the same flat tones, from none up to about what stands right at a lamp.
+      float most = max(lamps.r, max(lamps.g, lamps.b));
+      if (bump.y > 0.5 && most > 0.0) { float wide = 0.8 / bump.y; lamps *= flatTones(most / wide) * wide / most; }
+    #endif
+    o.rgb *= 1.0 + lamps;
     CC_APPLY_FOG(o);
     return CCFragOutput(o);
   }
