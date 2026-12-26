@@ -1,0 +1,20 @@
+{
+ "game": "soulwork",
+ "thin": "2 cm",
+ "gap": "1 cm",
+ "size": "Seen from 2 to 10 metres, looking down on a pale plank floor, on a phone as well.",
+ "what": "One small group of things for THE KEEPERS' ROOM high in a leaning tower, in a dark, melancholy action adventure seen from behind the hero. The floor of the room is tilted, though nobody there admits it: whatever is round has rolled into the lowest corner and lies there. The player should notice the group from the door and understand it by himself.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg: a real 3D world that seems painted with brush and black ink on old paper.\nWHY AGAIN: the first version (refs/sw-keepsakes.glb: button, pencil stub, marble) is so small and so pale that in the game it looks like dust on the boards. The new one replaces it under the same name.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/traces.jpg. Paint nothing, make no new picture, use no image tool. Embed exactly the bytes of that JPEG in the .glb and prove it with a checksum. Take only quiet, DARK places of it for these things (average brightness 45 to 80 of 255), with a small paler place on the upper side of each.\nNO BLENDER IS NEEDED: write the .glb file directly with Python and NumPy (glTF counts v from the TOP of the picture) and draw sheet.png with a small software renderer from the written file. TIME: be quick, one sheet, improve once or twice, deliver.",
+ "keep": "- The corner of the room is towards -x and +z of the file's own space (left and front seen from above with +z towards the viewer): the things lie closest together there and looser away from it.\n- Lowest point at y 0, everything rests on the floor and nothing overlaps or touches a neighbour's face.\n- Closed all round; faces that nobody can see (on the floor) are left out only if nothing shows from the side.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png: the group from 3 metres and from 7 metres, seen from 2.4 m height on pale boards (#b9b4a8), beside the first version from the same place; one view from straight above; one close view.",
+ "models": [
+  {
+   "name": "sw-keepsakes",
+   "triangles": 170,
+   "what": "Lost round things, within x -0.45..0.45 and z -0.4..0.4: a wooden bowl on its rim, leaning, 26 cm wide; a ball of dark yarn, 17 cm; an empty wooden thread reel lying on its side, 14 cm long; a big coat button, 9 cm, flat; a glass marble, 7 cm, dark, with one pale spot; a stub of a pencil, 20 cm long and 3 cm thick. Larger than life on purpose. Each is recognised by its outline."
+  }
+ ],
+ "refs": [
+  "soulwork/assets/sheets/traces.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/sw-lands-6/out/sw-keepsakes.glb"
+ ]
+}
