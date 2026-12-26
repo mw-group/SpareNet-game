@@ -114,8 +114,9 @@ item('pole', 'pole', -4, 2.3, -209.6);
 sign('board-scale', -9, 2, -203, 0); sign('look-receipts', -11, 2, -207); sign('look-pan', 14.4, 2, -224.4);
 // The counter of the one who keeps things, a small room to the west.
 pad(-34, -219, -24, -211, 2, 'wood', THICK); walls(-34, -219, -24.4, -211, 2, 4, { gaps: { e: false } }); pad(-34.2, -219.2, -24.5, -210.8, 6.4, 'roof');
-block(-30, -218.6, -29, -214.4, 2, 1.1, 'counter');
-person('keeper', 'keeper', -31.6, 2, -216, 90);
+// Near enough to talk to him across it (2.2 m from his feet).
+block(-29.6, -218.6, -28.8, -214.4, 2, 1.1, 'counter');
+person('keeper', 'keeper', -30.5, 2, -216, 90); t.body(-30.5, 2, -216, 90, 0.7, -0.21, 0.35, 1.72);
 item('lid', 'lid', -26, 2, -218);
 
 // ───── 5. The gallery. Up the south wall, then north; the rail is broken above a heap of crates.

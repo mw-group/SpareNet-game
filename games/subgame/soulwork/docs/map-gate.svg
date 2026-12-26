@@ -164,7 +164,8 @@
 <line x1="217.6" y1="1145.6" x2="279.0" y2="1145.6" stroke="#07090a" stroke-width="3.2" />
 <line x1="217.6" y1="1094.4" x2="279.0" y2="1094.4" stroke="#07090a" stroke-width="3.2" />
 <line x1="217.6" y1="1145.6" x2="217.6" y2="1094.4" stroke="#07090a" stroke-width="3.2" />
-<line x1="246.4" y1="1143.0" x2="246.4" y2="1116.2" stroke="#07090a" stroke-width="6.4" />
+<line x1="248.3" y1="1143.0" x2="248.3" y2="1116.2" stroke="#07090a" stroke-width="5.1" />
+<line x1="240.4" y1="1124.2" x2="240.4" y2="1128.6" stroke="#07090a" stroke-width="3.6" />
 <line x1="320.0" y1="1164.8" x2="337.1" y2="1164.8" stroke="#8fa0a8" stroke-width="1.5" />
 <line x1="337.1" y1="1164.8" x2="354.1" y2="1164.8" stroke="#8fa0a8" stroke-width="1.5" />
 <line x1="354.1" y1="1164.8" x2="371.2" y2="1164.8" stroke="#8fa0a8" stroke-width="1.5" />
@@ -408,8 +409,8 @@
 <text x="321.7" y="381.6" font-size="10" fill="#e6d98a" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">crumb</text>
 <circle cx="512.0" cy="614.4" r="5" fill="#7fc07f" stroke="#0a0c0d"/>
 <text x="519" y="618.4" font-size="10" fill="#a8dca8" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">bowls</text>
-<circle cx="233.0" cy="1126.4" r="5" fill="#7fc07f" stroke="#0a0c0d"/>
-<text x="240" y="1130.4" font-size="10" fill="#a8dca8" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">keeper</text>
+<circle cx="240.0" cy="1126.4" r="5" fill="#7fc07f" stroke="#0a0c0d"/>
+<text x="247" y="1130.4" font-size="10" fill="#a8dca8" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">keeper</text>
 <circle cx="688.0" cy="569.6" r="5" fill="#7fc07f" stroke="#0a0c0d"/>
 <text x="695" y="573.6" font-size="10" fill="#a8dca8" paint-order="stroke" stroke="#0a0c0d" stroke-width="3">scribe</text>
 <circle cx="640.0" cy="294.4" r="5" fill="#7fc07f" stroke="#0a0c0d"/>
