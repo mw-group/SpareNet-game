@@ -223,13 +223,14 @@ export class World implements Field {
     // Pushing towards the ladder goes up.
     const k = w.x * Math.sin(h.face / DEG) + w.z * Math.cos(h.face / DEG); return Math.abs(k) < 0.25 ? 0 : Math.sign(k);
   }
-  /** Thin boards creak under one who is too heavy, and then they are gone. */
-  private creak = 0;
+  /** Thin boards creak under one who is too heavy, and then they are gone. Whoever comes down on one from above counts as one grade heavier, and it goes at once. */
+  private creak = 0; private air = false;
   private boards(dt: number): void {
-    const h = this.hero, u = h.way === 'ground' ? this.ground.under?.(h.x, h.z, h.y) : null;
-    if (!u || u.floor.bears === undefined || h.load <= u.floor.bears) { this.creak = Math.max(0, this.creak - dt); return; }
-    this.creak += dt; if (this.creak < 0.7) return;
-    this.creak = 0; this.gone.add(u.floor); for (const a of this.areas) { const i = a.floors.indexOf(u.floor); if (i >= 0) this.broken.add(a.id + ':' + i); } this.ground.fall?.(u.floor); this.tell({ t: 'broke' });
+    const h = this.hero, u = h.way === 'ground' ? this.ground.under?.(h.x, h.z, h.y) : null, down = this.air && h.way === 'ground' && h.from - h.y > 1.2; this.air = h.way === 'fall';
+    if (!u || u.floor.bears === undefined || h.load + (down ? 1 : 0) <= u.floor.bears) { this.creak = Math.max(0, this.creak - dt); return; }
+    this.creak += dt; if (this.creak < 0.7 && !down) return;
+    this.creak = 0; this.gone.add(u.floor); for (const a of this.areas) { const i = a.floors.indexOf(u.floor); if (i >= 0) this.broken.add(a.id + ':' + i); } this.ground.fall?.(u.floor); this.tell({ t: 'broke', at: { x: h.x, y: h.y, z: h.z } });
+    this.air = true; this.walk.through(h);
   }
   /** Boards that have broken since the hero last rested. */
   gone = new Set<Floor>();

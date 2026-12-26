@@ -10,6 +10,8 @@ const PULL = 19, FASTEST = 34;
 const EDGE = 0.55;
 /** Beyond this depth below the edge nobody gets up, and nobody waits for a floor. */
 export const ABYSS = 28;
+/** Metres of a fall that a breaking board takes away. */
+const BREAKS = 1.5;
 /** So far below the top the climb over it begins. */
 const OVER = 0.9;
 const RUNGS = 1.7, SLIDE = 4.2, LIFT = 2.4;
@@ -119,6 +121,9 @@ export class Walk {
   private off(b: Body, at: [number, number, number]): void {
     this.ride = null; b.x = at[0]; b.y = this.field.ground.floorAt(at[0], at[2], at[1] + 0.3) ?? at[1]; b.z = at[2]; b.vx = b.vz = 0; this.go(b, 'ground');
   }
+
+  /** What it stood on breaks: wood gives way slowly and takes some of the fall. */
+  through(b: Body): void { b.from = b.y - BREAKS; b.vy = 0; b.vx *= 0.4; b.vz *= 0.4; this.go(b, 'fall'); this.field.tell({ t: 'fell', who: b, deep: 0 }); }
 
   /** Letting go of a ladder: a blow does that. */
   drop(b: Body): void { this.ride = null; b.from = b.y; b.vy = 0; b.vx = -Math.sin(b.face / DEG) * 1.2; b.vz = -Math.cos(b.face / DEG) * 1.2; this.go(b, 'fall'); }
