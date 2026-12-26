@@ -119,6 +119,17 @@ create table if not exists game_call_rings (
 create index if not exists game_call_rings_to on game_call_rings(to_id, at);
 
 -- Calls with friends: the rooms we hold on the shared call server, so that we never hold more than allowed.
+-- Who is showing which game live right now (the picture itself goes through the relay, see server/shows.ts).
+-- One row per player; a row whose beat is old is a show that ended without saying so.
+create table if not exists game_live (
+  id         text primary key,
+  user_id    text not null unique references game_users(id),
+  game_id    text not null references game_games(id),
+  started_at text not null,
+  beat_at    text not null
+);
+create index if not exists game_live_game on game_live(game_id, beat_at);
+
 create table if not exists game_call_rooms (
   room text primary key,
   at   text not null

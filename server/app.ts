@@ -7,6 +7,7 @@ import { cleanTexts, type GameTexts } from './texts.ts';
 import { SUPER_ADMINS, TERMS_VERSION } from './config.ts';
 import { GATE_LEVELS, GATE_SETTINGS, newTicket, originList } from './gate.ts';
 import { CALL_MAX_PEOPLE, CALL_MAX_ROOMS, CALL_PREFIX, type Calls } from './call.ts';
+import { isShowId, showId } from './shows.ts';
 
 export interface Deps {
   db: Db;
@@ -238,6 +239,8 @@ function need(ok: unknown, status: number, code: string, message: string): asser
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 
+/** A show whose page has not been heard from for this many seconds is no longer listed. */
+const LIVE_KEPT_S = 50;
 const token = () => [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const slug = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 
@@ -785,6 +788,38 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const u = signedIn();
     await db.run(`update game_call_rings set state = 'ended' where from_id = ? and code = ? and state = 'ringing'`, u.id, str((await body(req)).code, 20).toUpperCase());
     return json({ ok: true });
+  }
+  // ── Showing a game live (server/shows.ts carries the picture; here is only who shows what) ──
+  // A player switches it on for the game they are in. The key goes to their game alone; others get the id it stands for.
+  if (is('POST', '/api/live/start')) {
+    const u = signedIn();
+    const game = str((await body(req)).game, 80);
+    need(await db.get(`select id from game_games where id = ?`, game), 404, 'no_game', 'There is no such game.');
+    const key = token();
+    const id = await showId(key);
+    await db.run(`delete from game_live where user_id = ?`, u.id);
+    await db.run(`insert into game_live(id, user_id, game_id, started_at, beat_at) values (?, ?, ?, ?, ?)`, id, u.id, game, now, now);
+    return json({ key, id });
+  }
+  // The page of the one who shows says every little while that it is still there.
+  if (is('POST', '/api/live/beat')) {
+    const u = signedIn();
+    const id = str((await body(req)).id, 40);
+    await db.run(`update game_live set beat_at = ? where user_id = ? and id = ?`, now, u.id, id);
+    return json({ ok: true, live: !!(await db.get(`select id from game_live where user_id = ? and id = ?`, u.id, id)) });
+  }
+  if (is('POST', '/api/live/stop')) {
+    const u = signedIn();
+    await db.run(`delete from game_live where user_id = ?`, u.id);
+    return json({ ok: true });
+  }
+  // Who shows this game right now. Anybody may ask and anybody may watch.
+  if (is('GET', '/api/live')) {
+    const game = url.searchParams.get('game') ?? '';
+    const since = new Date(Date.parse(now) - LIVE_KEPT_S * 1000).toISOString();
+    const rows = await db.all(`select l.id, l.started_at, u.id as user_id, u.name, ${AVATAR} from game_live l join game_users u on u.id = l.user_id
+      where l.game_id = ? and l.beat_at > ? and u.banned_at is null order by l.started_at limit 30`, game, since);
+    return json({ live: rows.filter((r) => isShowId(r.id)).map((r) => ({ id: r.id, since: r.started_at, user: { id: r.user_id, name: r.name, avatar: r.avatar, plus: !!r.plus } })) });
   }
   if ((m = match('POST', /^\/api\/call\/rings\/(\d+)\/answer$/))) {
     const u = signedIn();

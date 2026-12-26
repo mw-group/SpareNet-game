@@ -11,7 +11,8 @@ import { usePeople } from '../store/people';
 import { api, errorText, useApi, type ApiError } from '../api';
 import { CATEGORIES, categoryName, inLang, ratingName, type Category, type Game } from '../data';
 import { compact, useLang, useT } from '../i18n';
-import { Link, navigate } from '../router';
+import { Link, navigate, useLocationKey } from '../router';
+import { LiveButton, LiveList, WatchStrip, useShow } from '../live';
 import { notePlayed, usePlayHistory } from '../history';
 import { HomeShelves } from './discover';
 import { ManualDialog } from './manual';
@@ -505,7 +506,11 @@ const BAR_PHONE = 'max-sm:[&_button[aria-label]]:h-9 max-sm:[&_button[aria-label
 const BAR_SMALL = 'disabled:opacity-40';
 const BAR_BUTTON = 'inline-flex h-11 items-center justify-center rounded-full text-dim transition hover:bg-soft hover:text-ink disabled:opacity-40';
 
-function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScore: () => void; onGate: () => void; onRoom?: (code: string | null) => void; actions?: ReactNode }) {
+function Player({ game, onScore, onGate, onRoom, actions, watch, onWatch, onShow }: {
+  game: Game; onScore: () => void; onGate: () => void; onRoom?: (code: string | null) => void; actions?: ReactNode;
+  /** The id of somebody's live show: the frame then draws their play and the game itself does not run. */
+  watch?: string; onWatch?: (state: 'waiting' | 'on' | 'end') => void; onShow?: (id: string) => void;
+}) {
   const t = useT();
   const { me, signIn, reload: reloadMe } = useSession();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -517,7 +522,7 @@ function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScor
   // A game played over the network learns where its page is (for invite links) and which room the visitor was invited to.
   const page = location.origin + '/g/' + game.id;
   const invited = useMemo(() => (new URLSearchParams(location.search).get('room') ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8), [game.id]);
-  const frameSrc = game.online ? `${src}?from=${encodeURIComponent(page)}${invited ? '&room=' + invited : ''}` : src;
+  const frameSrc = watch ? `${src}?watch=${watch}` : game.online ? `${src}?from=${encodeURIComponent(page)}${invited ? '&room=' + invited : ''}` : src;
   // The room the game is in, as the game tells it.
   const [room, setRoom] = useState<{ code: string; count: number; max: number } | null>(null);
   useEffect(() => {
@@ -569,7 +574,11 @@ function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScor
         return;
       }
       // The game asks whether advertising is off for this player (a subscriber). See engine/cocos/ads.ts.
-      if (e.data.mw === 'ads_ask') { frame.current?.contentWindow?.postMessage({ mw: 'ads_off', on: !!me?.plus }, '*'); return; }
+      // That question is also the sign that the game has (re)started: a show that is on is handed to it again.
+      if (e.data.mw === 'ads_ask') { frame.current?.contentWindow?.postMessage({ mw: 'ads_off', on: !!me?.plus }, '*'); showRef.current.again(); return; }
+      // Showing live: the game says how many watch; a frame that watches says whether the picture is there.
+      if (e.data.mw === 'live_state') { showRef.current.heard(Number(e.data.watching) || 0); return; }
+      if (e.data.mw === 'live_watch') { if (e.data.state === 'waiting' || e.data.state === 'on' || e.data.state === 'end') onWatch?.(e.data.state); return; }
       // Messages look like { mw: 'rank_submit', data: { score, board } }. See engine/cocos/platform.ts.
       if (e.data.mw !== 'rank_submit') return;
       const score = Number(e.data.data?.score);
@@ -586,11 +595,16 @@ function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScor
   }, [t, me, game.id]);
 
   const portrait = game.orientation === 'portrait';
-  const playing = started && state === 'ready';
+  const playing = (started || (!!watch && !game.gate)) && state === 'ready';
 
   // Arranging the on-screen controls happens inside the game itself: this page only switches the mode.
   const [arranging, setArranging] = useState(false);
   const tell = (message: object) => frame.current?.contentWindow?.postMessage(message, '*');
+  // The player's own live show of this game: off until they switch it on.
+  const show = useShow(game.id, tell, playing && !watch);
+  const showRef = useRef(show);
+  showRef.current = show;
+  useEffect(() => { onShow?.(show.id); }, [show.id]);
   const arrange = (on: boolean) => {
     if (on && !playing) { toast(t('player.startTheGameFirst')); return; }
     tell({ mw: 'controls_edit', on });
@@ -756,6 +770,7 @@ function Player({ game, onScore, onGate, onRoom, actions }: { game: Game; onScor
           <span className="flex shrink-0 items-center">
             {/* What a player does with the game itself (like, save, share, fork). On a phone a room's invite needs the width. */}
             {actions && !arranging && <span className={cx('items-center', room ? 'hidden sm:flex' : 'flex')} data-game-actions>{actions}</span>}
+            {!arranging && !watch && <LiveButton show={show} />}
             <IconButton label={t('player.fullScreen')} onClick={enterFull}><Maximize size={19} /></IconButton>
           </span>
         </div>
@@ -903,6 +918,11 @@ export function GamePage({ id }: { id: string }) {
   const [mine, setMine] = useState<{ liked: boolean; favorite: boolean; likes: number } | null>(null);
   // A call with friends beside the game, and the room the game itself is in, for the invitation link.
   const call = useCall(id);
+  // Watching somebody play this game live (?watch=<id>), and the visitor's own show of it.
+  const watch = /[?&]watch=([0-9a-f]{20})(?:&|$)/.exec(useLocationKey())?.[1] ?? '';
+  const [watchState, setWatchState] = useState<'waiting' | 'on' | 'end'>('waiting');
+  const [myShow, setMyShow] = useState('');
+  useEffect(() => { setWatchState('waiting'); }, [watch]);
   const [gameRoom, setGameRoom] = useState<string | null>(null);
   // Told to the server with each pulse, so that friends see what is played.
   useEffect(() => { usePeople.setState({ playing: id }); return () => usePeople.setState({ playing: '' }); }, [id]);
@@ -946,7 +966,8 @@ export function GamePage({ id }: { id: string }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('player.onlyYouAndThe')}</div>}
-        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} onRoom={setGameRoom} actions={actions} />
+        {watch && <WatchStrip gameId={game.id} show={watch} state={watchState} />}
+        <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} onRoom={setGameRoom} actions={actions} watch={watch} onWatch={setWatchState} onShow={setMyShow} />
         <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
         <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
@@ -975,6 +996,7 @@ export function GamePage({ id }: { id: string }) {
       </div>
       <aside className="min-w-0 space-y-6">
         {/* In a call, or invited to one, this side belongs to the friends: their pictures stand where the board and other games were. */}
+        <LiveList gameId={game.id} mine={myShow} watching={watch} />
         {beside && <CallPanel call={call} gameId={game.id} gameRoom={gameRoom} />}
         {!beside && <AdSlot place="game-aside" size="300x250" />}
         {!beside && <RankCard gameId={game.id} turn={scored} />}
