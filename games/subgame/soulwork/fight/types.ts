@@ -96,7 +96,7 @@ export interface Move extends Edge {
   pours?: { long: number; wide: number; secs: number };
   /** The weapon itself leaves the hand at `hit`: so many metres a second, so far without an aim. What it costs and does stands in Build.thrown. */
   throws?: { speed: number; far: number };
-  /** Whom it strikes past his guard loses so much of the weight he carries, all of it with Infinity: at every so-many-th blow that lands, at most so many times. It is his again once the other one is dead, has forgotten him, or he rests. */
+  /** Whom it strikes past his guard loses so much of the weight he carries, all of it with 99999 (content cannot hold Infinity): at every so-many-th blow that lands, at most so many times. It is his again once the other one is dead, has forgotten him, or he rests. */
   takes?: { weight: number; every?: number; most?: number };
   /** Cuts off the lead that has set on his legs, through a guard as well. */
   trims?: boolean;
