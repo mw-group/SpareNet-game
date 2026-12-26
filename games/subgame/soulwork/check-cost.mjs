@@ -1,5 +1,5 @@
 // How heavy the picture is: node games/subgame/soulwork/check-cost.mjs [area ...] [--step 8] [--all]
-// Builds the three areas with the real scene code on a stage that only counts, stands everywhere one can stand, looks eight
+// Builds each area and its neighbours, never more than three together as in the game, with the real scene code on a stage that only counts, stands everywhere one can stand, looks eight
 // ways round, and fails where a picture has more triangles or more draws than it may. Then it says what they go to.
 // The numbers agree with the running game to within a few hundredths; foes stand where they wait, and nobody fights.
 import { registerHooks } from 'node:module'; import fs from 'node:fs';
@@ -43,9 +43,11 @@ function weigh(name) {
   weights.set(name, n); return n;
 }
 /** What stays, what the areas need, and whoever may be met or seen from here. */
-const land = [...new Set([...ALWAYS, ...areas.flatMap((q) => needs(q))])];
-const who = areas.flatMap((a) => { const at = (q) => ({ x: q.at[0], y: q.at[1], z: q.at[2] }); return [...a.foes.map((f) => ({ files: filesOf(f.kind), at: at(f) })), ...a.people.map((p) => ({ files: folkOf(p.who), at: at(p), folk: true }))]; });
-const card = (hero, ground) => { const l = [...new Set([...land, 'held-maul', 'held-lid', 'held-pillow', ...who.filter((q) => wanted(q, hero) && sent(q, hero, ground)).flatMap((q) => q.files)])]; return { mb: l.reduce((n, q) => n + weigh(q), PAGES + LEFT), l }; };
+const landOf = (l) => [...new Set([...ALWAYS, ...l.flatMap((q) => needs(q))])];
+const whoIn = (l) => l.flatMap((a) => { const at = (q) => ({ x: q.at[0], y: q.at[1], z: q.at[2] }); return [...a.foes.map((f) => ({ files: filesOf(f.kind), at: at(f) })), ...a.people.map((p) => ({ files: folkOf(p.who), at: at(p), folk: true }))]; });
+/** Who can be there together with this one: its neighbours that are always there, and one of the others at a time (World.about). */
+const mates = (a) => { const by = (l) => l.map((id) => areas.find((q) => q.id === id)).filter(Boolean); if (!a.sees) return [by(a.next)]; const more = by(a.next.filter((id) => !a.sees.includes(id))); return more.length ? more.map((q) => [...by(a.sees), q]) : [by(a.sees)]; };
+const card = (hero, ground, land, who) => { const l = [...new Set([...land, 'held-maul', 'held-lid', 'held-pillow', ...who.filter((q) => wanted(q, hero) && sent(q, hero, ground)).flatMap((q) => q.files)])]; return { mb: l.reduce((n, q) => n + weigh(q), PAGES + LEFT), l }; };
 
 // ───────── What a built model holds ─────────
 /** How many pieces a triangle is cut into, by the rule of the stage: the longest side is halved until it is short enough. */
@@ -91,19 +93,20 @@ function seen() {
 // ───────── Standing everywhere ─────────
 const ctx = { use: () => stage, time: { wait: async () => {} }, load: async () => {}, release() {}, save: { get: (_, d) => d, set() {} } };
 const doors = areas.flatMap((a) => a.doors.map((d) => d.id)); let faults = 0;
-for (const area of areas) if (!args.length || args.includes(area.id)) {
-  // Everything beside him is there too, as in the game. What he wears is the first there is.
-  const world = new World(parts(tables), [area, ...areas.filter((a) => a !== area)], { ...fresh(''), ...gear.freshGear(), done: doors, lit: areas.flatMap((a) => a.rests.map((r) => r.id)), area: area.id, restArea: area.id, bag: { sword: 1, lid: 1, 'rags-body': 1 }, worn: { right: 'sword', left: 'lid', body: 'rags-body' } }), hero = world.hero;
+for (const area of areas) if (!args.length || args.includes(area.id)) for (const with_ of mates(area)) {
+  const here = [area, ...with_], land = landOf(here), who = whoIn(here), name = here.map((a) => a.id).join(' + ');
+  // What he wears is the first there is.
+  const world = new World(parts(tables), here, { ...fresh(''), ...gear.freshGear(), done: doors, lit: areas.flatMap((a) => a.rests.map((r) => r.id)), area: area.id, restArea: area.id, bag: { sword: 1, lid: 1, 'rags-body': 1 }, worn: { right: 'sword', left: 'lid', body: 'rags-body' } }), hero = world.hero;
   stage.root.kids.clear(); stage.models.clear(); const scene = new Scene(ctx, world, () => null), /* Nothing is fetched here: whoever would be sent for is there. */ _ = Object.assign(scene.near, { has: () => true, update() {} }), eye = new Eye(), spots = [], had = new Set();
   const put = (x, z, top) => { const y = world.ground.floorAt(x, z, top + 0.3); if (y === null || y === undefined || y < top - 3) return; const k = [x, y, z].map((v) => Math.round(v / 2)).join(); if (!had.has(k)) { had.add(k); spots.push([x, y, z]); } };
   for (const f of area.floors) { const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), top = Math.max(...f.p.map((q) => q[2])), x0 = Math.min(...xs), z0 = Math.min(...zs), x1 = Math.max(...xs), z1 = Math.max(...zs); for (let x = Math.ceil(x0 / STEP) * STEP; x <= x1; x += STEP) for (let z = Math.ceil(z0 / STEP) * STEP; z <= z1; z += STEP) put(x, z, top); put((x0 + x1) / 2, (z0 + z1) / 2, top); }
   const rows = []; let full = { mb: 0 };
-  for (const s of spots) { world.walk.put(hero, ...s, 0); world.look(); world.take(); if (world.here !== area.id) continue; const c = card(hero, world.ground); if (c.mb > full.mb) full = { ...c, s };
+  for (const s of spots) { world.walk.put(hero, ...s, 0); world.look(); world.take(); if (world.here !== area.id) continue; const c = card(hero, world.ground, land, who); if (c.mb > full.mb) full = { ...c, s };
     for (let k = 0; k < 8; k++) { hero.face = k * 45; eye.behind(hero); eye.yaw = k * 45; for (let i = 0; i < 4; i++) { eye.update(1 / 60, hero, world.ground, null, { x: 0, y: 0 }, false); scene.update(0.05, eye.look, eye.room, null, world.deeds.worn, 0.05); } const l = seen(); rows.push({ s, way: k * 45, tris: l.reduce((n, q) => n + q[1], 0) + FIGHT.tris, draws: l.length + SCREEN + FIGHT.draws, l }); } }
   const bad = rows.filter((r) => r.tris > TRIS[area.id] || r.draws > DRAWS), most = (k) => rows.reduce((a, b) => (b[k] > a[k] ? b : a)), at = (r) => `${r.s.map((v) => v.toFixed(1)).join(' ')} looking ${r.way}`, a = most('tris'), b = most('draws'); faults += bad.length;
-  console.log(`${area.id}: ${rows.length} pictures from ${rows.length / 8} places; most triangles ${a.tris} of ${TRIS[area.id]} at ${at(a)}; most draws ${b.draws} of ${DRAWS} at ${at(b)}; too heavy: ${bad.length}`);
+  console.log(`${name}: ${rows.length} pictures from ${rows.length / 8} places; most triangles ${a.tris} of ${TRIS[area.id]} at ${at(a)}; most draws ${b.draws} of ${DRAWS} at ${at(b)}; too heavy: ${bad.length}`);
   if (full.mb > MEMORY) faults++;
-  console.log(`${full.mb > MEMORY ? 'FAULT ' : ''}${area.id}: pictures on the card ${full.mb.toFixed(0)} MB of ${MEMORY} at ${full.s.map((v) => v.toFixed(1)).join(' ')}${full.mb > MEMORY || all ? ': ' + full.l.sort((p, q) => weigh(q) - weigh(p)).slice(0, 24).map((n) => `${n} ${weigh(n).toFixed(1)}`).join(', ') : ''}`);
+  console.log(`${full.mb > MEMORY ? 'FAULT ' : ''}${name}: pictures on the card ${full.mb.toFixed(0)} MB of ${MEMORY} at ${full.s.map((v) => v.toFixed(1)).join(' ')}${full.mb > MEMORY || all ? ': ' + full.l.sort((p, q) => weigh(q) - weigh(p)).slice(0, 24).map((n) => `${n} ${weigh(n).toFixed(1)}`).join(', ') : ''}`);
   for (const r of bad.sort((p, q) => q.tris - p.tris).filter((r, i, l) => l.findIndex((o) => Math.hypot(o.s[0] - r.s[0], o.s[2] - r.s[2]) < 16 && o.way === r.way) === i).slice(0, all ? 99 : 6)) console.log(`FAULT ${r.tris} triangles, ${r.draws} draws at ${at(r)}: ${r.l.sort((p, q) => q[1] - p[1]).slice(0, 6).map((q) => q.join(' ')).join(', ')}`);
 }
 console.log(faults, 'pictures too heavy'); process.exit(faults ? 1 : 0);
