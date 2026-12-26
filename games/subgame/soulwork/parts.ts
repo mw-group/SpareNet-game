@@ -24,7 +24,7 @@ export function parts(t: Tables): Parts {
   const grade = { light: 0, even: 1, heavy: 2, pressed: 3 } as const;
   return {
     ground: (areas) => new Land(areas),
-    hot, keeps: gear.keeps,
+    hot, keeps: gear.keeps, flask: { of: gear.flask, given: gear.givenFlask, better: gear.better, holds: (d) => gear.build(d).drinks },
     hero: (d) => fight.heroBody(gear.build(d)),
     refit: (f, d, full) => { fight.refit(f.hero, gear.build(d, hot(f, d))); if (!full) return; const back = fight.refund(f.hero); fight.refresh(f.hero); if (back) f.weight += back; },
     foe: (sort) => fight.foeBody(sort, t.foes[sort]),

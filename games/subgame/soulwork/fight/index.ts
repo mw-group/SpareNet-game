@@ -241,7 +241,7 @@ function walking(f: Field, w: Wish, dt: number): void {
 function answer(f: Field, w: Wish): boolean {
   const h = f.hero, m = mind(h), want = m.want;
   if (want === 'roll') { m.want = ''; return roll(f, w); }
-  if (want === 'drink') { m.want = ''; if (h.drinks <= 0) { f.tell({ t: 'empty', who: h }); return false; } stance(h, 'act', 'drink'); m.mv = null; m.bitten = false; h.busy = 'drink'; h.running = false; return true; }
+  if (want === 'drink') { m.want = ''; if ((m.build as Build).drinks <= 0) return false; if (h.drinks <= 0) { f.tell({ t: 'empty', who: h }); return false; } stance(h, 'act', 'drink'); m.mv = null; m.bitten = false; h.busy = 'drink'; h.running = false; return true; }
   if (want === 'toss') { m.want = ''; stance(h, 'act', 'toss'); m.mv = null; m.bitten = false; h.busy = 'free'; h.running = false; m.gx = m.gz = 0; return true; }
   if (want !== 'light' && want !== 'heavy') return false;
   m.want = '';

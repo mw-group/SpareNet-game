@@ -248,6 +248,12 @@ export type News =
   /** Weight taken from the dead; left where the hero fell; taken up again; lost for good; laid down by hand. */
   | { t: 'weight' | 'dropped' | 'picked-up' | 'lost-weight' | 'laid-down'; count: number }
   | { t: 'rested' | 'lit'; rest: string }
+  /** She has put the flask into his hand, once in a game; one step better, and how far that is now. */
+  | { t: 'flask-given' }
+  | { t: 'flask-raised'; what: 'more' | 'better'; level: number }
+  /** He goes from one lamp to another: told when it begins; and when he stands there, as after a rest. */
+  | { t: 'travelled'; from: string; to: string }
+  | { t: 'arrived'; rest: string }
   | { t: 'opened' | 'locked' | 'other-side' | 'too-light' | 'too-heavy' | 'moved'; id: string }
   /** A door that waits for what lies behind it. */
   | { t: 'slow'; id: string }
@@ -333,6 +339,8 @@ export interface Deeds {
   /** Where the hero stands when the game is closed in the middle of the way; null wakes it at the rest point. */
   at: [x: number, y: number, z: number, face: number] | null;
   hp: number; drinks: number;
+  /** How far the flask has come both ways; null: she has not given it to him yet; missing: a game begun before that. */
+  flask?: { more: number; better: number } | null;
   /** The weight the hero carries: it is spent like money, slows the roll, sinks lifts and breaks thin bridges. */
   weight: number;
   /** What lies where the hero died last. It still weighs on what is below it. */

@@ -33,6 +33,8 @@ export interface Parts {
   refit(field: Field, deeds: Deeds, full: boolean): void;
   /** Whether his weapon is still hot from the last rest; how much of his weight stays on him when he falls. */
   hot?(field: Field, deeds: Deeds): boolean; keeps?(deeds: Deeds): number;
+  /** The flask: how far it has come, what the deeds are once she has given it or has taken one thing for it, and how often one can drink. */
+  flask?: { of(d: Deeds): Deeds['flask'] | null; given(d: Deeds): Deeds; better(d: Deeds, what: 'more' | 'better'): Deeds | null; holds(d: Deeds): number };
   foe(sort: string): Body;
   /** The names of all its blows. */
   moves(sort: string): string[];
@@ -95,6 +97,8 @@ const heightOf = (f: Floor): [number, number] => { const y = f.p.map((c) => c[2]
 
 /** So long the hero must be in another area before one that is no longer next to him is let go: he may turn round at the seam. */
 const LINGER = 8;
+/** Metres from her within which she takes something from his hand. */
+const BY_HER = 4;
 /** How many areas are there beside the one he is in; from how many metres before its way in one is fetched, how many more it stays, and how much nearer another has to be to take its place: so nobody who walks to and fro has them fetched each time. */
 const BESIDE = 2, FETCH = 60, KEEP = 20, NEARER = 8;
 
@@ -131,6 +135,8 @@ export class World implements Field {
     this.parts = parts; this.deeds = deeds; this.seed = seed;
     this.ground = parts.ground(areas); this.hero = parts.hero(deeds); this.walk = new Walk(this);
     this.add(areas);
+    // In a game begun before the flask was hers to give he has it, and what was done for it by then is counted once.
+    if (deeds.flask === undefined && parts.flask) deeds.flask = parts.flask.of(deeds);
     if (deeds.at === null) this.rested = this.now; parts.refit(this, deeds, deeds.at === null); this.hot = !!parts.hot?.(this, deeds);
     // The land may have been built anew since then: where nothing is under him any more he wakes at his lamp.
     if (deeds.at && !this.areaAt(deeds.at[0], deeds.at[1], deeds.at[2], 1)) deeds.at = null;
@@ -208,7 +214,7 @@ export class World implements Field {
   private leaves(): void { for (const a of this.areas) for (const p of a.people) if (!this.left.has(p.who) && this.folk?.gone(p.who, this.deeds)) { this.left.add(p.who); this.ground.open('left-' + p.who); } }
   has(id: string): boolean { return this.areas.some((a) => a.id === id); }
   /** Ids of areas that should be fetched now; for a dead hero first the one he will wake in. While there are as many as there is room for, one has to go first. */
-  wanted(): string[] { const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; return [...(this.dead && r ? [r] : []), ...(a && this.areas.length <= BESIDE ? this.about(a) : [])].filter((id) => !this.has(id)); }
+  wanted(): string[] { const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; if (this.going) return this.has(r) ? [] : [r]; return [...(this.dead && r ? [r] : []), ...(a && this.areas.length <= BESIDE ? this.about(a) : [])].filter((id) => !this.has(id)); }
   /** The neighbours that have to be there: those one sees, and as many of the others as there is room for, the nearest first. */
   private about(a: Area): string[] {
     if (!a.sees) return a.next; const sees = a.sees, far = (id: string, less: number): number => this.wayTo(a, id) - (this.has(id) ? less : 0);
@@ -221,6 +227,7 @@ export class World implements Field {
   }
   /** Ids of areas that may go: neither here nor next to here, and nobody in them has to do with the hero. `now`: without lingering. */
   stale(now = false): string[] {
+    if (this.going) { const to = this.deeds.restArea, by = this.known.find((q) => q.id === to)?.next ?? []; return this.areas.filter((q) => q.id !== to && !by.includes(q.id)).map((q) => q.id); }
     const a = this.areas.find((q) => q.id === this.here); if (!a || (!now && (this.hereT < LINGER || this.dead || this.room || this.hero.way !== 'ground'))) return [];
     const about = this.about(a); return this.areas.filter((q) => q !== a && !about.includes(q.id) && (now || !this.foes.some((f) => f.stance !== 'dead' && this.parts.awake(f) && q.foes.includes(this.places.get(f.id)!)))).map((q) => q.id);
   }
@@ -376,13 +383,45 @@ export class World implements Field {
     const a = (r.yaw ?? 0) / DEG; this.walk.put(this.hero, r.at[0] + Math.sin(a) * 1.4, r.at[1], r.at[2] + Math.cos(a) * 1.4, r.yaw ?? 0);
   }
   private rest(id: string): void {
-    const d = this.deeds, first = !d.lit.includes(id); d.rest = id; d.restArea = this.areas.find((a) => a.rests.some((q) => q.id === id))?.id ?? ''; if (first) { d.lit.push(id); this.tell({ t: 'lit', rest: id }); return; }
+    const d = this.deeds, first = !d.lit.includes(id); this.seat = first ? '' : id; d.rest = id; d.restArea = this.areas.find((a) => a.rests.some((q) => q.id === id))?.id ?? ''; if (first) { d.lit.push(id); this.tell({ t: 'lit', rest: id }); return; }
     const h = this.hero, r = this.areas.flatMap((a) => a.rests).find((q) => q.id === id)!;
     h.face = Math.atan2(r.at[0] - h.x, r.at[2] - h.z) * DEG; h.way = 'still'; h.wayT = 0; h.vx = h.vz = 0;
     this.folk?.rested(); this.raiseAll(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
   }
   /** Up from the rest point, away from the door, the talk is over. */
-  free(): void { const h = this.hero; if (h.way === 'still') { h.way = 'ground'; h.wayT = 0; } }
+  free(): void { const h = this.hero; if (this.going) return; this.seat = ''; if (h.way === 'still') { h.way = 'ground'; h.wayT = 0; } }
+  /** The lamp he sits at, and whether he is on his way to another. */
+  private seat = ''; private going = false;
+  /** All areas there are, near and far, with the ids of their rest points: play.ts knows them. */
+  known: { id: string; next: string[]; rests: string[] }[] = [];
+  /** The lamps that burn, in the order of the areas; `here` is the one he sits at. */
+  lamps(): { id: string; area: string; here: boolean }[] {
+    const all = this.known.length ? this.known : this.areas.map((a) => ({ id: a.id, rests: a.rests.map((r) => r.id) }));
+    return all.flatMap((a) => a.rests.filter((id) => this.deeds.lit.includes(id)).map((id) => ({ id, area: a.id, here: id === this.seat })));
+  }
+  /** He sits at one lamp and goes to another that burns. The picture turns dark, takes away what is stale(true), brings what is wanted(), then calls arrive(). */
+  travel(id: string): boolean {
+    const to = this.lamps().find((l) => l.id === id), d = this.deeds; if (!to || !this.seat || to.here || this.going || this.room || this.hero.way !== 'still') return false;
+    const from = this.seat; this.going = true; d.rest = id; d.restArea = to.area; this.tell({ t: 'travelled', from, to: id }); return true;
+  }
+  /** Like waking there: life and flask are full, and what was struck down stands again. False while the area is not there yet. */
+  arrive(): boolean {
+    const d = this.deeds; if (!this.going || !this.has(d.restArea)) return false;
+    this.going = false; this.seat = ''; this.folk?.rested(); this.raiseAll(); this.toRest(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, d, true); this.look(); this.tell({ t: 'arrived', rest: d.rest }); return true;
+  }
+
+  // ───────── The flask ─────────
+  /** She gives it to him, full. False if he has it already. */
+  handFlask(): boolean {
+    const p = this.parts.flask; if (!p || p.of(this.deeds)) return false;
+    this.deeds = p.given(this.deeds); this.fill(); this.tell({ t: 'flask-given' }); return true;
+  }
+  /** He gives her one thing for it: only while she is there and he is with her. One step at once, and it is full again. */
+  fillFlask(what: 'more' | 'better'): boolean {
+    const p = this.parts.flask, g = this.guest; if (!p || !g || flat(this.hero, g[0], g[2]) > BY_HER || Math.abs(g[1] - this.hero.y) > 1.6) return false;
+    const d = p.better(this.deeds, what); if (!d) return false; this.deeds = d; this.fill(); this.tell({ t: 'flask-raised', what, level: d.flask![what] }); return true;
+  }
+  private fill(): void { this.changed(); this.hero.drinks = this.parts.flask!.holds(this.deeds); }
   /** After the menu changed what is worn or bought. */
   /** One is out of the hand. */
   spent(what: string): void { const b = this.deeds.bag; b[what] = Math.max(0, (b[what] ?? 0) - 1); this.changed(); }
