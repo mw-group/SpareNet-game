@@ -1,15 +1,15 @@
 # 声音
 
-声音由 Codex 照两份需求做：`../../art-tool/sound/briefs/soulwork.json`（战斗和走路）和 `soulwork-world.json`（环境、怪物、大秤、音乐）。
+声音由 Codex 照三份需求做，都在 `../../art-tool/sound/briefs/`：`soulwork.json`（战斗和走路），`soulwork-world.json`（环境、怪物、大秤、音乐），`soulwork-field.json`（坠物原的空气、掉东西、新武器）。
 
 | 文件 | 做什么 |
 |---|---|
 | `ear.ts` | 听一步里发生的事，看身体，放声音。主程序只调 `tell` 和 `update`，不用自己挑名字 |
-| `install.mjs` | 把两批声音放进 `assets/sfx`，写 `sounds.ts` |
-| `fight.py` `world.py` | 算出声音的程序，再跑一遍结果一样 |
+| `install.mjs` | 把三批声音放进 `assets/sfx`，写 `sounds.ts` |
+| `fight.py` `world.py` `field.py` | 算出声音的程序，再跑一遍结果一样 |
 | `check-ear.mjs` | 用真的规则打几场、走一段，查名字都在、出手的声音对得上、不挤成一团 |
 | `mix.py` | 把上面那几场混成能听的文件 |
-| `FIELD-PILLAR.md` | 坠物原和秤柱中段的声音单子，还没有做声音 |
+| `FIELD-PILLAR.md` | 坠物原和秤柱中段的声音单子；坠物原做了空气、掉东西、新武器，怪物和秤柱还没做 |
 
 ## 接法（10）
 
@@ -26,6 +26,9 @@ ear.stop();                         // 离开场景
 - 怪物的每一招响什么，写在 `ear.ts` 的 `SAYS`，招式改名或加新招要告诉 08。预备的声音正好在打中那一刻结束，闭着眼也躲得开。
 - 某种敌人独有的声音还要写进 `VOICES`：它在的场景才取进内存，走远就放掉。漏写的话 `check-world.mjs` 会报错。`check-ear.mjs` 会查有没有放一个不在内存里的声音，也查正在响的会不会被放掉。
 - 所在的地方由地形自己决定：头上有顶是厅里，旁边是深渊是悬崖，四面有墙是坑，其他是关口的风。新的一片不用填。
+- 坠物原（片的 `id` 是 `field`）自己认得出露天、堆顶（地面 `look` 是 `junk`）、堆里（头上有顶）。地形看不出来的，在片里写 `airs: [{ air, at: [x, y, z], r }]`：`air-below-pan` 高盘正下方，`home` 没有墙的家（踏进去风退开），`doors` 门田（一阵风过，门挨个响）。
+- 坠物原的风一阵一阵来，隔 15 到 40 秒。`ear.gust` 是这阵风开始以后的秒数，2.5 秒到主角身上，6 秒过去；草和布跟着它动。
+- 上面掉东西：影子出现响 `drop-loose`，落地前 1.2 秒响 `drop-fall`，落地响哪一种按那一处定，每次一样；`falls` 的 `id` 里写 `mattress` 或 `clock` 就响床垫、座钟。
 - 灯的火声来自 `Area.lamps`，看见之前先听见。
 - 大怪的曲子三段，同一个速度，越轻越快：剩 68% 换第二段，飘起来换第三段。
 - 平时没有音乐。
@@ -62,4 +65,9 @@ ear.stop();                         // 离开场景
 | `gulp-windup` `swoop-windup` `drop-windup` `billow-windup` `slap-windup` `slap-last` `slap` | 大怪每一招自己的预备声，和扇过去的那一下 |
 | `stamp-windup` `belly-windup` `spew-windup` `shove-windup` `rake-windup` | 大怪抬腿、挺起来压下、要吐铅；背铅的收肘；钩秤的往回带钩 |
 | `reap-windup` `heave-knees` `tied-drag` `thrown-lead` | 举钩劈，蹲得更深，石头拖起来转，铅块飞过 |
+| `beat1` `beat2` `beat3` | 连着第一、二、三下跟上钟摆的拍子 |
+| `shattered` `burst` | 窗扇的玻璃碎；落在枕头上 |
+| `gust` `gust-doors` `home-in` `home-out` | 一阵风，门挨个响，踏进踏出没有墙的家 |
+| `drop-loose` `drop-fall` `drop-wardrobe` `drop-bed` `drop-chairs` `drop-mattress` `drop-clock` | 上面掉东西 |
+| `junk-breaks` `step-junk` `bolt-soft` | 踩穿，走在家具堆上，裹着布的插销（还没有接） |
 | 音乐 `title` `lamp` `boss1` `boss2` `boss3` | 标题，坐在灯旁，大怪三段 |

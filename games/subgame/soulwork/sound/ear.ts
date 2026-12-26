@@ -9,7 +9,9 @@ import { hear, MUSIC, SOUNDS } from '../sounds';
 import type { Area, Body, Deeds, Field, News, Spot } from '../types';
 
 /** What of the world is looked at. World in world.ts has all of it. */
-export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; lifts: Map<string, number> }
+export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; lifts: Map<string, number>; /** The area the hero is in. */ here?: string }
+/** A place inside an area that sounds of its own: an air, 'doors' (they knock when a gust passes) or 'home' (a room without walls). */
+export interface Air { air: string; at: [number, number, number]; r: number }
 interface Mv { hit: number; reach: number; force?: number }
 interface Due { b: Body; move: string; at: number; name: string; volume: number; rate: number }
 
@@ -40,17 +42,24 @@ export const VOICES: Record<string, string[]> = {
   leadback: ['laden-step', 'laden-windup', 'laden-blow', 'heave-knees', 'shove-windup', 'laden-dies'],
   hookarm: ['hook-windup', 'hook-throw', 'hook-caught', 'hook-dies', 'reap-windup', 'rake-windup'],
   swallower: ['gate-voice', 'gate-step', 'gate-slam', 'gate-swipe', 'gate-spill', 'gate-drift', 'gate-dies', 'gulp-windup', 'laden-windup', 'swoop-windup', 'drop-windup', 'billow-windup', 'slap-windup', 'slap', 'slap-last', 'stamp-windup', 'belly-windup', 'spew-windup'],
+  // Borrowed until it has its own.
+  shutin: ['gulp-windup'],
 };
 /** The files of a kind of foe, with all their variants. */
 export function voices(kind: string): string[] { const of = VOICES[kind] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); }
 /** The long ones, by far the biggest: each is fetched when it begins and let go RESTS seconds after it was last heard. */
 const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift')], RESTS = 10;
+/** What is only heard in one area: fetched when the area comes, let go when it goes. */
+const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-in', 'home-out', 'drop-loose', 'drop-fall', 'drop-wardrobe', 'drop-bed', 'drop-chairs', 'drop-mattress', 'drop-clock', 'junk-breaks', 'step-junk', 'bolt-soft'] };
+const local = (id: string): string[] => { const of = PLACES[id] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); };
 /** What is not fetched at the start of the game. */
-export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED];
+export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED, ...Object.keys(PLACES).flatMap(local)];
+/** What a thing that comes down sounds like: by the name of its place, else always the same one for the same place. */
+const DOWN = ['drop-wardrobe', 'drop-bed', 'drop-chairs'], WHISTLE = 1.2;
 /** Of what a floor is made; everything else is stone. */
-const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', pan: 'iron', rail: 'iron', iron: 'iron', water: 'water' };
+const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', junk: 'junk', pan: 'iron', rail: 'iron', iron: 'iron', water: 'water' };
 /** How far a kind of place is heard, and how loud. */
-const AIR: Record<string, number> = { 'air-pit': 0.55, 'air-gate': 0.5, 'air-hall': 0.55, 'air-cliff': 0.6 };
+const AIR: Record<string, number> = { 'air-pit': 0.55, 'air-gate': 0.5, 'air-hall': 0.55, 'air-cliff': 0.6, 'air-field': 0.5, 'air-heap-top': 0.6, 'air-heap-in': 0.5, 'air-below-pan': 0.5 };
 /** The stronger sound swallows the weaker one of the same moment. */
 const OVER: Record<string, string[]> = { parry: ['block', 'block-heavy', 'hit-iron'], 'guard-break': ['block', 'block-heavy'], riposte: ['hit', 'hit-heavy'] };
 
@@ -61,6 +70,10 @@ export class Ear {
   private flame: Loop | null = null; private lift: Loop | null = null; private liftT = 0; private liftAt = '';
   private song = ''; private resting = false; private steps = 0; private sip = false; private creaks = false; private load = -1;
   private walks = new Map<number, { x: number; z: number; far: number; t: number }>();
+  private got = new Set<string>(); private home = false; private gustT = 9; private gusts = 0; private doorsIn = -1;
+  /** Seconds since the last gust began, for the grass and the cloth; it is upon the hero at 2.5 and gone at 6. */
+  gust = 99;
+  private coming = new Map<string, number>();
   private farT = 25; private ropeT = 12; private voiceT = 3;
 
   /** Seconds since each long one was last heard; one that has been let go is not on it. */
@@ -75,8 +88,8 @@ export class Ear {
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
   /** `at` says from where; without it, it is close to the body. The same name sounds once in a moment, as loud as its loudest. */
-  play(name: string, at: Spot | null = null, volume = 1, rate = 1): void {
-    const v = volume * (at ? this.loud(at) : 1); if (v < 0.03) return;
+  play(name: string, at: Spot | null = null, volume = 1, rate = 1, far = 26): void {
+    const v = volume * (at ? this.loud(at, far) : 1); if (v < 0.03) return;
     const old = this.now.get(name); if (!old || old.volume < v) this.now.set(name, { volume: v, rate });
   }
   private after(seconds: number, name: string, volume = 1): void { this.later.push({ in: seconds, name, volume }); }
@@ -130,14 +143,13 @@ export class Ear {
       case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) this.liftAt = n.id; break;
       case 'found': this.after(this.now.has('gate-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'read': this.play('paper', null, 0.8); break;
-      case 'crashed': this.play('laden-topple', n.at, 1, 0.8); break;
+      case 'crashed': this.play(this.what(n.at), n.at, 1, 1, 60); break;
       case 'carried-off': this.play('weight-back', n.who, 0.7, 0.8); break;
       case 'set-down': this.play('weight-left', n.who); break;
-      case 'broke': this.play('laden-topple', null, 0.9, 1.5); break;
-      // Borrowed until these have their own.
-      case 'beat': this.play('scale-small', null, 0.6 + 0.1 * Math.min(4, n.row), 0.9 + 0.12 * n.row); break;
-      case 'shattered': this.play('hit-iron', n.at, 1, 1.35); break;
-      case 'burst': this.play('land', null, 0.5, 0.7); break;
+      case 'broke': if (this.got.has('field')) this.play('junk-breaks'); else this.play('laden-topple', null, 0.9, 1.5); break;
+      case 'beat': this.play('beat' + Math.max(1, Math.min(3, n.row)), null, 0.8); break;
+      case 'shattered': this.play('shattered'); break;
+      case 'burst': this.play('burst'); break;
       case 'room': this.play('mist'); this.voiceT = 2; this.music('boss1', 1.2, 0.55); for (const n of ['boss2', 'boss3']) this.idle.set(n, 0); void this.ctx.load(['boss2', 'boss3']); break;
       case 'won': this.music('', 2.5); this.after(7.5, 'scale-moves'); break;
       default: break;
@@ -168,7 +180,7 @@ export class Ear {
       if (h.load !== this.load) { if (this.load >= 0 && h.stance !== 'dead') this.after(0.9, h.load > this.load ? 'heavier' : 'lighter'); this.load = h.load; }
       this.goes(dt); this.fight(dt); this.lifts(dt); this.far(dt);
     }
-    this.place(dt); this.rests(dt);
+    this.place(dt); this.fetch(); this.above(); this.blows(dt, still); this.rests(dt);
     for (const [name, weak] of Object.entries(OVER)) if (this.now.has(name)) for (const q of weak) this.now.delete(q);
     for (const [name, o] of this.now) hear(this.ctx, name, o); this.now.clear();
   }
@@ -207,11 +219,51 @@ export class Ear {
     this.idleT = 0;
   }
 
+  // ───────── The open land ─────────
+  /** The sounds of an area come and go with it. */
+  private fetch(): void {
+    for (const id of Object.keys(PLACES)) {
+      const there = this.w.areas.some((a) => a.id === id); if (there === this.got.has(id)) continue;
+      if (there) { this.got.add(id); void this.ctx.load(local(id)); } else { this.got.delete(id); this.ctx.release(local(id)); }
+    }
+  }
+  private what(at: Spot): string {
+    const f = this.w.areas.flatMap((a) => a.falls ?? []).find((q) => q.at[0] === at.x && q.at[2] === at.z), id = f?.id ?? '';
+    if (id.includes('mattress')) return 'drop-mattress'; if (id.includes('clock')) return 'drop-clock';
+    return DOWN[Math.abs(Math.round(at.x * 7 + at.z * 13)) % DOWN.length];
+  }
+  /** Three seconds before something lands it comes loose, a little over one second before it is heard falling. */
+  private above(): void {
+    const w = this.w, h = w.hero, here = new Set<string>();
+    for (const q of w.falls ?? []) {
+      const key = q.x + ' ' + q.z, left = q.at - w.now, stage = this.coming.get(key) ?? 0, at = { x: q.x, y: h.y, z: q.z }; here.add(key);
+      if (stage < 1) { this.coming.set(key, 1); this.play('drop-loose', at, 1, 1, 40); }
+      if (stage < 2 && left <= WHISTLE) { this.coming.set(key, 2); this.play('drop-fall', at, 0.9, 1, 45); }
+    }
+    for (const k of this.coming.keys()) if (!here.has(k)) this.coming.delete(k);
+  }
+  /** The place inside the area he stands in, if it has one of its own. */
+  private spot(what: (air: string) => boolean): Air | undefined {
+    const h = this.w.hero; return this.w.areas.flatMap((a) => (a as { airs?: Air[] }).airs ?? []).find((q) => what(q.air) && Math.hypot(h.x - q.at[0], h.z - q.at[2]) < q.r && Math.abs(h.y - q.at[1]) < 4);
+  }
+  /** Wind comes in gusts and really stops in between; in a room without walls one is indoors. */
+  private blows(dt: number, still: boolean): void {
+    this.gust += dt; const open = this.air === 'air-field' || this.air === 'air-heap-top';
+    const home = open && !!this.spot((a) => a === 'home'); if (home !== this.home) { this.home = home; if (!still) this.play(home ? 'home-in' : 'home-out', null, 0.8); }
+    if (this.doorsIn >= 0 && (this.doorsIn -= dt) < 0) this.play('gust-doors', null, 0.8);
+    if (!open || still || home || this.song || (this.gustT -= dt) > 0) return;
+    this.gustT = 15 + Math.random() * 25; this.gust = 0; this.play('gust', null, 0.8);
+    if (this.gusts++ % 2 === 0 && this.spot((a) => a === 'doors')) this.doorsIn = 0.4;
+  }
+
   // ───────── The place ─────────
   /** Told by the ground itself, so that every new area sounds by its shape: a roof, an abyss beside one, walls all round. */
   private shape(): string {
     const { ground: g, hero: h } = this.w, eye = { x: h.x, y: h.y + 1.6, z: h.z };
-    if (g.ray(eye, { x: h.x, y: h.y + 16, z: h.z }) < 1) return 'air-hall';
+    const own = this.spot((a) => a.startsWith('air-')); if (own) return own.air;
+    const field = this.w.here === 'field', roof = g.ray(eye, { x: h.x, y: h.y + 16, z: h.z }) < 1;
+    if (field) return roof ? 'air-heap-in' : g.under?.(h.x, h.z, h.y + 0.1)?.floor.look === 'junk' ? 'air-heap-top' : 'air-field';
+    if (roof) return 'air-hall';
     let shut = 0, open = 0;
     for (let k = 0; k < 8; k++) {
       const x = Math.sin(k * Math.PI / 4), z = Math.cos(k * Math.PI / 4), r = g.ray(eye, { x: h.x + x * 18, y: eye.y, z: h.z + z * 18 }); if (r < 1) shut++;
@@ -226,7 +278,7 @@ export class Ear {
       this.airFor = s === this.airNext ? this.airFor + 1 : 0; this.airNext = s;
       if (s !== this.air && (this.airFor >= 2 && !this.song.startsWith('boss') || !this.air)) { if (this.wind) this.old.push({ l: this.wind, v: this.wind.volume, name: this.air }); this.air = s; this.idle.set(s, 0); this.wind = this.ctx.audio.loop(s, { volume: 0 }); }
     }
-    const quiet = this.song === '' ? 1 : this.song === 'lamp' ? 0.5 : 0.35, to = (AIR[this.air] ?? 0.5) * quiet;
+    const quiet = this.song === '' ? 1 : this.song === 'lamp' ? 0.5 : 0.35, to = (AIR[this.air] ?? 0.5) * quiet * (this.home ? 0.2 : 1);
     if (this.wind) this.wind.volume += (to - this.wind.volume) * Math.min(1, dt * 0.9);
     for (const o of this.old) { o.v -= dt * 0.25; if (o.v <= 0) o.l.stop(0.1); else o.l.volume = o.v; } this.old = this.old.filter((o) => o.v > 0);
     let near = 0; for (const a of this.w.areas) for (const l of a.lamps) near = Math.max(near, this.loud({ x: l.at[0], y: l.at[1] - 1.7, z: l.at[2] }, 14));
@@ -237,6 +289,7 @@ export class Ear {
     if (this.song || this.w.foes.some((f) => f.stance === 'act')) return;
     const one = (of: string[]): string => of[Math.floor(Math.random() * of.length)], inside = this.air === 'air-hall';
     if ((this.farT -= dt) <= 0) { this.farT = 55 + Math.random() * 65; this.play(inside ? 'far-chain' : one(['far-chain', 'far-chain', 'far-fall']), null, inside ? 0.4 : 0.75); }
+    if (this.got.has('field') && this.w.here === 'field') return;
     if ((this.ropeT -= dt) <= 0) { this.ropeT = 18 + Math.random() * 28; this.play(this.air === 'air-pit' ? 'far-rope' : inside ? one(['far-rope', 'far-rope', 'paper', 'scale-small']) : one(['far-rope', 'paper']), null, 0.55); }
   }
 }

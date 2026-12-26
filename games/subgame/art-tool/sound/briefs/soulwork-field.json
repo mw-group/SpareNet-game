@@ -1,0 +1,166 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for the second region, the Dropfields: the waste land right beneath the hanging city. Up there nothing may be heavy, so everything that has grown heavy is pushed over the edge, and things grow heavy because somebody cannot let go of them. First the chairs fell, then the people who sat in them. Those people do not die. They have set up what fell as it was at home: bedrooms without walls, doors without houses, a mat in front of each. They wait. There is a mountain of furniture that light people can walk over and heavy people fall into, and now and then something new comes down from above. The first region was a stone gate where every step had an answer; here nothing answers. The sounds of weapons, ordinary steps, rolls, blows, creatures and the first region exist already.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. Coming out of the gate he should know with closed eyes that there is no roof and no wall any more. He must also hear, in the middle of a fight, that something is coming down on him, and when.",
+ "mood": "EMPTY. Empty does not mean silent: it means that there are sounds and nothing catches them. Therefore out here nothing echoes and nothing has a tail of reverberation: every sound is near, dry, small in a wide space, and then gone. Dry grass, thin wind, good old furniture: oiled wood, brass handles, bed springs, drawers that were opened every day. Nothing here is rubbish; every piece was the one somebody loved most. Sadness without tears, at moments something homely, which is worse. Never a horror-film trick, never gory, no fantasy sparkle.",
+ "music": [],
+ "note": "There is NO music in this order: write no music, and out/music.json is an empty list. The places loop for many minutes: nothing in them may stand out so that one notices the repetition, and they are almost mono and 10 s long to stay small. Everything the listener should notice is a file of its own, and the game strews it in with long pauses.",
+ "effects": [
+  {
+   "name": "air-field",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "Open waste land, wide and flat, no wall and no tree near. Wind so low and thin along the dry grass that one notices it only when it stops. One hears distance and never an edge. No birds, no insects, nothing alive. This is the emptiest place in the game and the most important file of this order: clearly quieter than the wind at the gate, but never plain hiss.",
+   "zh": "坠物原的风",
+   "loop": true
+  },
+  {
+   "name": "gust",
+   "seconds": 6,
+   "often": "every 15 to 40 seconds",
+   "what": "A gust of wind crosses the open land. For the first 2 s it is far off and coming; at about 2.5 s it is upon the listener, in his cloth and in the grass at his feet; then it goes on away to the other side and leaves real silence behind (the last half second is nothing). Not threatening: it only tells him that he stands in the middle and nothing shelters him. Of the three one travels from left to right, one from right to left, one from ahead over his head.",
+   "zh": "一阵风",
+   "count": 3
+  },
+  {
+   "name": "gust-doors",
+   "seconds": 5,
+   "often": "with every second gust, in one place",
+   "what": "The field of doors: hundreds of house doors standing alone in the grass, without houses. A gust passes and door after door gives its frame a light knock, the far ones first, nearer and nearer, like a row of people passing a word on; right beside the listener it stops, and the last door does not knock. Wood on wood, latches, no slamming.",
+   "zh": "几百扇门挨个响",
+   "count": 2
+  },
+  {
+   "name": "air-heap-top",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "High up on a mountain of furniture, on loose boards. Stronger wind than below, in gaps and drawers; the wood under the feet is not firm. One hears that one stands high and should not stay.",
+   "zh": "家具堆上面",
+   "loop": true
+  },
+  {
+   "name": "air-heap-in",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "Fallen down into the heap: suddenly no wind at all, dull, close and dark, as if one sat in the wardrobe of strangers. Above, something now and then settles, very softly. A little afraid, and strangely sheltered.",
+   "zh": "家具堆里面",
+   "loop": true
+  },
+  {
+   "name": "air-below-pan",
+   "seconds": 10,
+   "often": "loops for minutes",
+   "what": "Exactly beneath the hanging city: it keeps the wind away. A silence that presses down from above. Extremely high up the weight of a whole city hangs in its ropes, more felt than heard. One wants to look up.",
+   "zh": "高盘正下方",
+   "loop": true
+  },
+  {
+   "name": "home-in",
+   "seconds": 2,
+   "often": "when entering one of a few rooms",
+   "what": "A bedroom set out in the open field, with a door mat and no walls. The player steps onto the mat, and it is like coming indoors: the wind steps back, everything becomes near, soft and familiar. Tender, and wrong, because there are no walls.",
+   "zh": "踏进没有墙的家"
+  },
+  {
+   "name": "home-out",
+   "seconds": 1.2,
+   "often": "when leaving it",
+   "what": "One step off the mat and the open land is there again, cold and wide.",
+   "zh": "踏出来"
+  },
+  {
+   "name": "drop-loose",
+   "seconds": 1.2,
+   "often": "once before every falling thing",
+   "what": "Extremely high above something has come loose. A very small sound, quite alone, then nothing. The first time one ignores it; later one starts to run at it, so it must be unmistakable, and heard through wind and through a fight without being loud. It is the first sign, three seconds before something lands.",
+   "zh": "上面有东西松了"
+  },
+  {
+   "name": "drop-fall",
+   "seconds": 1.2,
+   "often": "before every falling thing",
+   "what": "Something as large as a wardrobe comes down out of a great height straight at the listener: the air is pushed ahead of it, nearer and nearer. The end of the file is exactly the moment of impact: it is loudest there and is cut off there, the impact follows as a file of its own.",
+   "zh": "落下来"
+  },
+  {
+   "name": "drop-wardrobe",
+   "seconds": 2.5,
+   "often": "often in one place",
+   "what": "Impact of a large wardrobe that somebody owned for a whole life. First everything at once (loudest within the first 0.03 s), heavy and dull on earth; then boards burst, a door flies open, one part tumbles twice, dust sinks. Not an explosion. The feeling is a sinking heart: so that was it.",
+   "zh": "柜子落地"
+  },
+  {
+   "name": "drop-bed",
+   "seconds": 2.5,
+   "often": "often in one place",
+   "what": "The same with a bed: a long frame hits the ground first with one end, then with the other shortly after, slats jump out, one iron spring goes on for a moment. Loudest within the first 0.03 s.",
+   "zh": "床落地"
+  },
+  {
+   "name": "drop-chairs",
+   "seconds": 2.2,
+   "often": "often in one place",
+   "what": "The same with a table and its chairs, tied together: many thin legs, no single heavy weight, a clatter that ends with one chair which stays standing after all. Loudest within the first 0.03 s.",
+   "zh": "桌椅落地"
+  },
+  {
+   "name": "drop-mattress",
+   "seconds": 1.4,
+   "often": "often in one place",
+   "what": "The fall ends on mattresses that somebody has laid out here. The terrible blow does not come: something is caught, deep and soft, dust, a little rocking. Relief. Much softer than the other impacts.",
+   "zh": "落在床垫上"
+  },
+  {
+   "name": "drop-clock",
+   "seconds": 4,
+   "often": "rarely",
+   "what": "A standing clock comes down: wood and glass and a box full of weights; then a second of silence; then, exactly at 2.2 s, it strikes the hour after all, once, bent but calm, and fades.",
+   "zh": "座钟落地，还是敲了一下"
+  },
+  {
+   "name": "junk-breaks",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "The hero was too heavy: the boards and bed slats give way under both feet at once and he falls through into the dark together with the wood. The first instant is the fright, then the ground is simply gone. A few pieces fall after him. A fright, no pain.",
+   "zh": "踩穿"
+  },
+  {
+   "name": "step-junk",
+   "seconds": 0.35,
+   "often": "every step, all the time",
+   "what": "One boot step on a heap of furniture: a drawer, a bed board, the back of a chair. Hollow beneath, each one different, each one small. Never tiring.",
+   "zh": "走在家具堆上",
+   "count": 4
+  },
+  {
+   "name": "bolt-soft",
+   "seconds": 1.6,
+   "often": "once",
+   "what": "A bolt on the outside of a low door is drawn, and one expects the shriek of old iron. But somebody has wrapped it in cloth, long ago, so as to wake nobody: almost nothing is heard, only cloth on wood and at the end a soft stop. Kindness that one understands only later.",
+   "zh": "裹着布的插销"
+  },
+  {
+   "name": "beat",
+   "seconds": 0.45,
+   "often": "many times in a fight",
+   "what": "The hero fights with the pendulum of a great clock. He struck exactly in time with it. A short, light, certain sign that this was right: something falls into its place. Laid under or shortly before a blow that is much louder, so it must be small and yet stand out, never sweet and never like a prize. Files 1, 2, 3 are rising steps: first, second and third blow in time, each more certain than the one before.",
+   "zh": "跟上了钟摆的拍子",
+   "count": 3
+  },
+  {
+   "name": "shattered",
+   "seconds": 1.1,
+   "often": "once in a fight",
+   "what": "The hero holds up a window sash as a shield. A blow bursts the pane: bright, sharp, sudden, splinters fly at the enemy and patter down; the wooden frame remains in the hand, and it is lighter now.",
+   "zh": "窗扇的玻璃碎了"
+  },
+  {
+   "name": "burst",
+   "seconds": 1.0,
+   "often": "rarely",
+   "what": "The hero jumps from high above onto a feather pillow. It bursts beneath him; no pain at all. Soft and full, a breath of air, and feathers that make almost no sound any more. He would nearly smile.",
+   "zh": "枕头炸开"
+  }
+ ]
+}

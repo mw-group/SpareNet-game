@@ -61,4 +61,18 @@ for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s 
   ok(q.gone.has('lift') && q.gone.has('air-pit'), 'the long ones are let go when nobody hears them');
   ok(q.loops.some((x) => x.n === 'lift' && x.to !== null), 'the lift ran and stopped'); ok(q.loops.some((x) => x.n === 'lamp-near'), 'the flame was heard'); keep('land', q, t); void s;
 }
+{ // The open waste land, made up: wind that comes and goes, things from above, rooms without walls, a heap one can stand on and fall into
+  const flat = (x, z, X, Z, y, look, more = {}) => ({ p: [[x, z, y], [x, Z, y], [X, Z, y], [X, z, y]], look, thick: 0.3, ...more });
+  const land = { id: 'field', next: [], start: [0, 0, 0, 0], floors: [flat(-90, -90, 90, 90, 0, 'earth'), flat(40, -10, 60, 10, 4, 'junk')], walls: [], rests: [{ id: 'f-rest', at: [-60, 0, -60] }], foes: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], lamps: [],
+    falls: [{ id: 'f-one', at: [6, 0, 30], r: 1.4 }, { id: 'f-mattress', at: [-14, 0, 30], r: 1.4 }], airs: [{ air: 'home', at: [0, 0, -30], r: 4 }, { air: 'doors', at: [0, 0, 0], r: 25 }, { air: 'air-below-pan', at: [-60, 0, 40], r: 12 }] };
+  const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(), ear = new Ear(q.ctx, w), had = (n) => q.log.filter((x) => x.n?.replace(/\d$/, '') === n); let t = 0;
+  const run = (seconds) => { for (let i = 0; i < seconds * 60; i++) { h.hp = h.hpMax; w.step(still()); t += DT; q.at(t); for (const n of w.take()) ear.tell(n); ear.update(DT, false); if (h.way === 'still') w.free(); } }, put = (x, z, y = 0) => { w.walk.put(h, x, y, z, 0); };
+  put(0, 0); run(80); ok(ear.air === 'air-field', 'the open land: ' + ear.air); ok(had('gust').length >= 2 && had('gust').length <= 5, 'gusts in 80 s: ' + had('gust').length); ok(had('gust-doors').length > 0, 'the doors knock');
+  const g = had('gust').map((x) => x.t); ok(g.every((x, i) => !i || x - g[i - 1] > 14), 'it is still between two gusts');
+  put(0, 20); run(40); const loose = had('drop-loose'), fall = had('drop-fall'), down = q.log.filter((x) => /^drop-(ward|bed|cha|mat)/.test(x.n ?? ''));
+  ok(down.length >= 4 && had('drop-mattress').length > 0, 'things land: ' + down.length); for (const d of down) { ok(loose.some((x) => Math.abs(d.t - x.t - 3) < 0.05), `comes loose 3 s before ${d.n} at ${d.t.toFixed(2)}`); ok(fall.some((x) => Math.abs(d.t - x.t - 1.2) < 0.05), `falls 1.2 s before ${d.n} at ${d.t.toFixed(2)}`); }
+  put(0, -30); run(2); ok(had('home-in').length === 1, 'indoors without walls'); put(0, -20); run(2); ok(had('home-out').length === 1, 'and out again');
+  put(50, 0, 4); run(4); ok(ear.air === 'air-heap-top', 'on the heap: ' + ear.air); put(50, 0, 0); run(4); ok(ear.air === 'air-heap-in', 'in the heap: ' + ear.air); put(-60, 40); run(4); ok(ear.air === 'air-below-pan', 'beneath the city: ' + ear.air);
+  console.log(`  waste land: ${had('gust').length} gusts, ${down.length} things from above in ${t.toFixed(0)} s, ${(q.log.length / t).toFixed(2)} sounds a second`); keep('field', q, t);
+}
 console.log(`${checks} checks, ${faults} faults`); process.exit(faults ? 1 : 0);

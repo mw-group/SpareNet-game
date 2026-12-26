@@ -1,16 +1,16 @@
-// Puts both sets of sounds (fight: briefs/soulwork.json, world and music: briefs/soulwork-world.json) into the game.
+// Puts all sets of sounds (fight: briefs/soulwork.json, world and music: soulwork-world.json, the Dropfields: soulwork-field.json) into the game.
 //
 //   node games/subgame/soulwork/sound/install.mjs
 //
-// It joins the two into one order and one folder in art-tool/build, lets art-tool/sound/install.mjs do the work, keeps
-// the two programs as fight.py and world.py, and makes the long loops small (mono, 24 kHz: there is nothing above).
+// It joins them into one order and one folder in art-tool/build, lets art-tool/sound/install.mjs do the work, keeps
+// the programs as fight.py, world.py and field.py, and makes the long loops small (mono, 24 kHz: there is nothing above).
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), tool = join(here, '../../art-tool'), sfx = join(here, '../assets/sfx');
-const sets = [['soulwork', 'fight'], ['soulwork-world', 'world']], build = (g) => join(tool, 'build/codex-sound', g);
+const sets = [['soulwork', 'fight'], ['soulwork-world', 'world'], ['soulwork-field', 'field']], build = (g) => join(tool, 'build/codex-sound', g);
 const all = 'soulwork-all', brief = join(tool, 'sound/briefs', all + '.json'), out = join(build(all), 'out');
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { encoding: 'utf8' }); if (r.status) throw new Error(cmd + ' failed: ' + (r.stderr || r.error)); return r.stdout; };
 
@@ -32,5 +32,5 @@ for (const e of joined.effects) if (e.loop) {
   renameSync(small, file);
 }
 const list = join(here, '../sounds.ts');
-writeFileSync(list, readFileSync(list, 'utf8').replace('art-tool/sound/install.mjs', 'sound/install.mjs').replace('sound/make.py', 'sound/fight.py and sound/world.py').replace(`${all}.json`, 'soulwork.json and soulwork-world.json'));
+writeFileSync(list, readFileSync(list, 'utf8').replace('art-tool/sound/install.mjs', 'sound/install.mjs').replace('sound/make.py', 'sound/fight.py, sound/world.py and sound/field.py').replace(`${all}.json`, 'soulwork.json, soulwork-world.json and soulwork-field.json'));
 console.log((readdirSync(sfx).reduce((s, f) => s + statSync(join(sfx, f)).size, 0) / 1e6).toFixed(2) + ' MB altogether');

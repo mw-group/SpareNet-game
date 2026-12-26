@@ -1,5 +1,5 @@
 // Written by sound/install.mjs: run it again instead of changing this file.
-// The sounds themselves are computed by sound/fight.py and sound/world.py; what each one is for stands in art-tool/sound/briefs/soulwork.json and soulwork-world.json.
+// The sounds themselves are computed by sound/fight.py, sound/world.py and sound/field.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json and soulwork-field.json.
 import type { Ctx } from '../../../engine/api/core';
 
 export const SOUNDS: Record<string, string> = {
@@ -101,6 +101,17 @@ export const SOUNDS: Record<string, string> = {
   'rake-windup1': 'sfx/rake-windup1.wav',
   'rake-windup2': 'sfx/rake-windup2.wav',
   'rake-windup3': 'sfx/rake-windup3.wav',
+  'air-field': 'sfx/air-field.wav',
+  'air-heap-top': 'sfx/air-heap-top.wav',
+  'air-heap-in': 'sfx/air-heap-in.wav',
+  'air-below-pan': 'sfx/air-below-pan.wav',
+  'step-junk1': 'sfx/step-junk1.wav',
+  'step-junk2': 'sfx/step-junk2.wav',
+  'step-junk3': 'sfx/step-junk3.wav',
+  'step-junk4': 'sfx/step-junk4.wav',
+  beat1: 'sfx/beat1.wav',
+  beat2: 'sfx/beat2.wav',
+  beat3: 'sfx/beat3.wav',
   'block-heavy1': 'sfx/block-heavy1.mp3',
   'block-heavy2': 'sfx/block-heavy2.mp3',
   'guard-break': 'sfx/guard-break.mp3',
@@ -216,6 +227,24 @@ export const SOUNDS: Record<string, string> = {
   'stamp-windup2': 'sfx/stamp-windup2.mp3',
   'belly-windup': 'sfx/belly-windup.mp3',
   'spew-windup': 'sfx/spew-windup.mp3',
+  gust1: 'sfx/gust1.mp3',
+  gust2: 'sfx/gust2.mp3',
+  gust3: 'sfx/gust3.mp3',
+  'gust-doors1': 'sfx/gust-doors1.mp3',
+  'gust-doors2': 'sfx/gust-doors2.mp3',
+  'home-in': 'sfx/home-in.mp3',
+  'home-out': 'sfx/home-out.mp3',
+  'drop-loose': 'sfx/drop-loose.mp3',
+  'drop-fall': 'sfx/drop-fall.mp3',
+  'drop-wardrobe': 'sfx/drop-wardrobe.mp3',
+  'drop-bed': 'sfx/drop-bed.mp3',
+  'drop-chairs': 'sfx/drop-chairs.mp3',
+  'drop-mattress': 'sfx/drop-mattress.mp3',
+  'drop-clock': 'sfx/drop-clock.mp3',
+  'junk-breaks': 'sfx/junk-breaks.mp3',
+  'bolt-soft': 'sfx/bolt-soft.mp3',
+  shattered: 'sfx/shattered.mp3',
+  burst: 'sfx/burst.mp3',
 };
 export const MUSIC: Record<string, string> = {
   title: 'sfx/title.mp3',
@@ -226,7 +255,7 @@ export const MUSIC: Record<string, string> = {
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */
-const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'stamp-windup': 2, 'shove-windup': 2, 'rake-windup': 3 };
+const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'stamp-windup': 2, 'shove-windup': 2, 'rake-windup': 3, 'gust': 3, 'gust-doors': 2, 'step-junk': 4, 'beat': 3 };
 const last: Record<string, number> = {};
 let calls = 0;
 /** Plays an effect; of one with variants never the same twice in a row. */
