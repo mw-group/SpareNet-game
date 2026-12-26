@@ -180,7 +180,9 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     } else if (kit.treads && (f.look === 'steps' || f.look === 'ironstairs') && Math.min(Math.abs(ex), Math.abs(ez)) < 0.01 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
       // Whole slabs, one behind the other, half a step above and below the slope one walks on. They are floors like the paving they lead to, so the same stones go on over them.
       const long = Math.abs(ex) > Math.abs(ez), up = long ? ex : ez, n = Math.max(2, Math.round(Math.abs(up) / kit.treads)), low = Math.min(y, y + up), [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1];
-      for (let i = 0; i < n; i++) { const p = u0 + (u1 - u0) * i / n, q = u0 + (u1 - u0) * (i + 1) / n, h = low + (up > 0 ? i + 0.5 : n - i - 0.5) * Math.abs(up) / n; out.more.push({ ...f, thick: 0.6, p: long ? [[p, b.z0, h], [q, b.z0, h], [q, b.z1, h], [p, b.z1, h]] : [[b.x0, p, h], [b.x1, p, h], [b.x1, q, h], [b.x0, q, h]] }); }
+      // Iron stairs hang free: their treads stand out a little at both sides, or they would lie in one plane with the slab under them.
+      const side = f.look === 'ironstairs' ? 0.015 : 0, [v0, v1] = long ? [b.z0 - side, b.z1 + side] : [b.x0 - side, b.x1 + side];
+      for (let i = 0; i < n; i++) { const p = u0 + (u1 - u0) * i / n, q = u0 + (u1 - u0) * (i + 1) / n, h = low + (up > 0 ? i + 0.5 : n - i - 0.5) * Math.abs(up) / n; out.more.push({ ...f, thick: 0.6, p: long ? [[p, v0, h], [q, v0, h], [q, v1, h], [p, v1, h]] : [[v0, p, h], [v1, p, h], [v1, q, h], [v0, q, h]] }); }
       out.lower.set(f, 0.4);
     } else if (kit.steps && f.look === 'steps' && Math.min(Math.abs(ex), Math.abs(ez)) < 0.4 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
       // In a house that leans the stairs lean a little to one side as well.
