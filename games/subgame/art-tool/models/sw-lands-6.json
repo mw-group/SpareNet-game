@@ -1,0 +1,78 @@
+{
+ "game": "soulwork",
+ "thin": "1.5 cm",
+ "gap": "1 cm",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things; the camera stands 3 to 5 metres behind the hero, 1.8 m high. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels.",
+ "what": "TRACES: small things that tell who lived here, for a dark, melancholy action adventure seen from behind the hero. Nobody explains them; the player must understand each at a glance from 4 metres. They are the most important things of the whole place, so each needs ONE clear sign that is large enough: the cloth round the bolt, the different handwritings, the handle on the inside.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice for the whole game, refs/field.jpg and refs/pillar.jpg are pictures of the places: a real 3D world that seems painted with brush and black ink on old paper. No colour, only warm greys. refs/drop.jpg and refs/shaft.jpg are accepted texture sheets of the same places: same brush, same strokes, same brightness.\nONE NEW TEXTURE for all of them: a sheet of 1024 x 1024, JPEG quality 92, no transparency, painted by you with your image tool like refs/drop.jpg, places for the parts in proportion to their size on the screen (the low door, the names and the mat get the most). Embed exactly the same bytes in every .glb and prove it with a checksum; keep the paintings beside the script.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM. TIME: start Blender as rarely as you can: render ALL pictures of a proof in ONE call, never one call for each picture; no call longer than 2 minutes.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y; origin in the middle at the bottom unless said otherwise.\n- Everything is closed all round, underside too, EXCEPT sw-feet, sw-path and sw-path-b, which are single upward facing sheets without underside.\n- Nothing passes through anything else; two faces never lie in one plane closer than 1 cm.\n- One material named 'set', every mesh named 'hard'. No transparency. No letters that can be read, no numbers, no real names, no brands.\n- sheet.png shows each part from the front, from 45 degrees and from behind, and from 4 metres with a plain dark figure of a man 1.8 m high beside it; and refs/plain.jpg as ground under sw-path (five pieces in a row, every second one sw-path-b turned by 180 degrees), sw-doormat and sw-powder, dark boards from refs/shaft.jpg under sw-feet (six pairs in two rows).",
+ "models": [
+  {
+   "name": "sw-lowdoor",
+   "triangles": 200,
+   "what": "A very low, wide door of old boards, x -1..1, 0.10 thick (y -0.05..0.05), only 1.95 high: five broad uneven upright boards, two cross boards at the FRONT, wood worn smooth and pale at hand height. THE SIGN: the bolt is on the front (the OUTSIDE), a stout wooden beam 0.9 long at height 1.0 in two wooden brackets, and it is WRAPPED ROUND AND ROUND WITH SOFT OLD CLOTH, thick, pale, frayed ends hanging down 10 cm, worn grey in the middle by hands. The brackets are padded with the same cloth. Behind (+Y) only plain boards: no handle, no bolt, and no scratches. No iron rings, no iron studs.",
+   "far": "one simple form of at most 24 triangles with the same outline and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. The pale wrapped bolt stays."
+  },
+  {
+   "name": "sw-leaf-names",
+   "triangles": 84,
+   "what": "The door leaf refs/sw-leaf.glb again, exactly its size and simple panels, but across the upper half of its FRONT stand SIX lines of handwriting in ink, one under the other, 0.5 to 0.9 long and 6 to 11 cm high, each line in a clearly different hand: a careful one, a large childish one, a tiny slanting one, one with a broad brush, one almost faded, one trembling. Handwriting-like strokes that cannot be read in any script; the last third of every line looks the same in all six (the same family name). Pale wood behind it so that it is seen from 5 metres.",
+   "far": "one simple form of at most 16 triangles with the same outline and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Six dark lines stay."
+  },
+  {
+   "name": "sw-wardrobe-open",
+   "triangles": 190,
+   "what": "A wardrobe of the size and kind of refs/sw-wardrobe.glb (body x -0.55..0.55, y -0.3..0.3, 2.1 high), its two doors standing WIDE OPEN to the front (left one 100, right one 120 degrees), EMPTY inside: only the bare rail and pale back boards, so that the emptiness is seen from 6 metres. THE SIGN: a big wooden handle is fixed on the INSIDE of the right door at height 1.0, tied fast with string; on the OUTSIDE of the same door at the same height only two dark nail holes in a pale spot where a handle used to be.",
+   "far": "one simple form of at most 40 triangles with the same outline and the same average brightness, painted from the same places of the SAME texture; the change at 45 metres must not be noticed. Open doors and pale empty inside stay."
+  },
+  {
+   "name": "sw-doormat",
+   "triangles": 44,
+   "what": "An old woven doormat of straw rope, x -0.6..0.6, y -0.4..0.4, 0.04 high, edges slightly wavy, a few loose ends; in the middle worn through in the shape of two feet side by side, the pale ground seen as paint. No frame, no buckles, no buttons."
+  },
+  {
+   "name": "sw-path",
+   "triangles": 44,
+   "what": "A piece of a trodden footpath lying on refs/plain.jpg, x -2..2 along the way, joins itself end to end. Trodden earth: palest and smoothest in the middle 0.35 m, darker towards both sides, about 0.75 m wide, its borders NOT straight: they run out in uneven lobes and separate crumbs up to 1.1 m wide, in the very tone of refs/plain.jpg, so that no cut edge is seen. Almost flat: 1.5 cm above the ground in the middle, borders at 0.5 cm; no banks."
+  },
+  {
+   "name": "sw-path-b",
+   "triangles": 44,
+   "what": "A second piece of the same path with other borders, joins sw-path and itself; two or three faint footprints of the same shoe one after the other, all in one direction (+X)."
+  },
+  {
+   "name": "sw-feet",
+   "triangles": 36,
+   "what": "One pair of foot-shaped hollows worn into dark floor boards by somebody who stood and pushed there for ages: two bare feet side by side, each 0.28 long and 0.11 wide, 0.30 apart, toes towards -Y. Lying flat 1 cm above the floor, cut out along the outline of the feet. DARK (about 25 of 255), deepest and blackest at the toes and the ball, running out paler at the heel, a pale worn rim round the toes, wood grain visible: they must read as hollows, not as something lying there."
+  },
+  {
+   "name": "sw-slivers",
+   "triangles": 36,
+   "what": "Three thin wedges of wood pushed under the foot of a bowl: together x -0.14..0.14, y -0.05..0.05, 0.035 high at one side, 0 at the other."
+  },
+  {
+   "name": "sw-bricks",
+   "triangles": 48,
+   "what": "Two flat worn bricks one on the other, slightly turned, 0.24 x 0.12 x 0.13 high, to stand under the foot of a bed."
+  },
+  {
+   "name": "sw-keepsakes",
+   "triangles": 120,
+   "what": "Three lost little things that rolled into a corner, lying within x -0.2..0.2, y -0.15..0.15: a coat button (5 cm, larger than life), the stub of a pencil (12 cm) and a glass marble (4 cm) with a white spot of light. Pale enough to be seen on dark boards from 3 metres."
+  },
+  {
+   "name": "sw-powder",
+   "triangles": 44,
+   "what": "A small heap of white stone dust that trickled down a wall: x -0.4..0.4, y -0.3..0.0 (it leans on a wall at y 0), 0.09 high at the wall, running out flat in uneven tongues; a few crumbs of stone in it. Paper white, grey in its shade."
+  }
+ ],
+ "refs": [
+  "soulwork/assets/sheets/drop.jpg",
+  "soulwork/assets/sheets/plain.jpg",
+  "soulwork/assets/sheets/shaft.jpg",
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/pillar.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/build/x/refs5/sw-leaf.glb",
+  "art-tool/build/x/refs5/sw-wardrobe.glb"
+ ]
+}
