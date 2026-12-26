@@ -39,6 +39,9 @@ const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.2
 /** Whose clips a weapon borrows. */
 const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole' };
 
+/** Sets of clothes that are parts of the hero's file, and what each place shows without them. */
+const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
+
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 export class Figure {
@@ -88,6 +91,15 @@ export class Figure {
   /** Down at a rest point: it stays so until it may walk again. */
   seat(): void { this.sit = 0; }
   remove(): void { this.root.remove(); this.shadow.remove(); for (const [, air] of this.junk) air.remove(); }
+
+  /** What it wears, slot by slot: a set that its file holds as parts of their own stands in for the clothes of that place. */
+  private clad: Record<string, string> = {};
+  dress(worn: Record<string, string>): void {
+    for (const [slot, own] of COVERS) {
+      const id = worn[slot] ?? '', set = id.slice(0, id.lastIndexOf('-')), now = SETS.includes(set) && this.parts.has(set) ? set : ''; if (this.clad[slot] === now) continue; this.clad[slot] = now;
+      this.man.show(own, !now); for (const q of SETS) if (this.parts.has(q)) this.man.show(`${q}-${slot}`, q === now);
+    }
+  }
 
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {

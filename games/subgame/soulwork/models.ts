@@ -50,7 +50,7 @@ export interface Shape {
   };
 }
 export const FIGURES: Record<string, Shape> = {
-  hero: { model: 'hero', tall: 1.8, parts: ['sword'] },
+  hero: { model: 'hero', tall: 1.8, parts: ['sword', 'robe'] },
   tethered: { model: 'tethered', parts: ['body', 'stone'], foe: { pace: { walk: 2.4 }, die: 3, rises: 'body' } },
   hookarm: { model: 'hookarm', parts: ['body', 'arm'], foe: { pace: { walk: 2.9 } } },
   leadback: { model: 'leadback', parts: [], foe: { pace: { walk: 1.5 } } },
