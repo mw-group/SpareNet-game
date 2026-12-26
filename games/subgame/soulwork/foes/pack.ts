@@ -52,6 +52,8 @@ interface Mind {
   broken: number; wasOpen: boolean; mend: boolean;
   /** Struck from behind: it is about to fall on its face; when it did so last. */
   tips: boolean; tipped: number;
+  /** Until then it puts itself together into its new shape and does nothing else. */
+  forms: number;
   /** Carries his weight. */
   laden: boolean;
   /** A laden one struck into its open door and broke through the floor. */
@@ -119,7 +121,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0 };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0 };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -213,6 +215,7 @@ export class Pack {
     if (m.lost && f.stance === 'act' && f.hp >= m.lost.hp) o.aim = bearing(f, m.lost);
     if (o.begin) return o;
     if (f.stance === 'act') { this.follow(f, m, s, p.pace, share, hero, o, up); return o; }
+    if (this.now < m.forms) { o.turn = 0; return o; }
     if (f.stance !== 'idle') { m.wait = Math.max(m.wait, 0.25); return o; }
     if (m.tips) { m.tips = false; m.tipped = this.now; this.begin(o, f, m, s, (s.fells as NonNullable<Sort['fells']>).do, 1); return o; }
     // Whoever comes down near one that waits for somebody from above is caught.
@@ -345,7 +348,7 @@ export class Pack {
   /** Fallen apart it lies there; as soon as it comes together it is one of the other shapes. */
   private shape(f: Body, m: Mind, s: Sort): void {
     if (f.stance === 'open') m.apart = true;
-    else if (m.apart && (f.stance === 'idle' || (f.stance === 'down' && f.move === 'rise'))) { m.apart = false; m.phase = (m.phase + (this.rnd() < 0.5 ? 1 : 2)) % s.phases.length; m.cool.clear(); m.last = ''; m.wait = 0.7; }
+    else if (m.apart && (f.stance === 'idle' || (f.stance === 'down' && f.move === 'rise'))) { m.apart = false; m.phase = (m.phase + (this.rnd() < 0.5 ? 1 : 2)) % s.phases.length; m.cool.clear(); m.last = ''; m.wait = 0.95; m.forms = this.now + 0.95; }
     const p = s.phases[m.phase]; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r;
   }
   /** What fell there must not lie there. Its back is turned to everybody. */
