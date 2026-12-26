@@ -323,6 +323,11 @@ export class Play {
       case 'poured': s.burst('lead', n.at, 8, 1.6, 0.5, 0.8); break;
       case 'cracked': s.burst('lead', feet(n.who), 9, 1.8, 0.6, 0.7); break;
       case 'stuck': s.burst('chip', n.at, 3, 1.4, 0.3, 0.7); break;
+      case 'skimmed': s.burst('lead', n.at, 3, 1.4, 0.6, 0.7); break;
+      case 'planted': s.burst('chip', n.at, 9, 3, 0.6, 1.2); s.burst('dust', n.at, 4, 1.6, 0.7, 1.4); break;
+      case 'pulled': s.burst('chip', n.at, 5, 2, 0.5); s.burst('dust', n.at, 2, 1, 0.6); break;
+      case 'post-hit': s.burst('chip', { ...n.at, y: n.at.y + 1.2 }, 5, 2.6, 0.4, 0.8); break;
+      case 'toppled': s.burst('dust', n.at, 5, 1.8, 0.8, 1.6); break;
       case 'robbed': case 'repaid': s.burst('lead', chest(n.who), Math.min(10, 2 + n.count), 1.4, 0.7, 0.8); break;
       case 'lead-fell': s.burst('chip', n.at, 5, 1.8, 0.4); break;
       case 'crashed': s.burst('chip', n.at, 11, 5, 0.9, 2.2); s.burst('dust', n.at, 5, 3, 0.9, 2.4); break;

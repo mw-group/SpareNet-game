@@ -11,20 +11,25 @@ const DRIES = 1.2;
 /** Strips lie one over the other, each a hair higher than the last. */
 const LAYER = 0.007;
 
+/** Seconds in which the slab comes down over him. */
+const COVERS = 0.3;
+
 export class Lead {
-  private stage: Stage3D; private strips: Thing[] = []; private lying: Thing[] = []; private flies: Thing[] = []; private stuck = new Map<number, Thing[]>(); private blocks: { it: Thing; dark: Thing }[] = []; private legs: Thing[] = []; private made = new Set<string>();
+  private stage: Stage3D; private strips: Thing[] = []; private lying: Thing[] = []; private flies: Thing[] = []; private stuck = new Map<number, Thing[]>(); private blocks: { it: Thing; dark: Thing }[] = []; private legs: Thing[] = []; private post: Thing | null = null; private slab: Thing | null = null; private over = 0; private made = new Set<string>();
   private shins: () => Thing[];
   /** `shins`: the bones of his lower legs. */
   constructor(stage: Stage3D, shins: () => Thing[]) { this.stage = stage; this.shins = shins; }
 
   /** Shapes are made the first time that somebody needs them. */
-  private add(name: 'cold' | 'nail' | 'block' | 'coat' | 'shade', at?: Thing): Thing {
+  private add(name: 'cold' | 'nail' | 'block' | 'coat' | 'post' | 'slab' | 'shade', at?: Thing): Thing {
     const s = this.stage;
     if (name !== 'shade' && !this.made.has(name)) {
       this.made.add(name);
       if (name === 'cold') s.model('cold-lead', [{ kind: 'box', size: [1, 0.03, 1], at: [0, 0, 0.5], color: '#4d4b47' }, { kind: 'box', size: [0.84, 0.03, 0.96], at: [0, 0.012, 0.5], color: '#b9b6af' }]);
       if (name === 'nail') s.model('lead-nail', [{ kind: 'box', size: [0.045, 0.045, 0.34], color: '#3a3733' }, { kind: 'box', size: [0.12, 0.12, 0.05], at: [0, 0, -0.17], color: '#8d8981' }]);
       if (name === 'block') s.model('lead-block', [{ kind: 'box', size: [1.5, 1.5, 1.5], at: [0, 0.75, 0], color: '#5b5852' }, { kind: 'box', size: [1.3, 0.1, 1.3], at: [0, 1.52, 0], color: '#a5a199' }]);
+      if (name === 'post') s.model('lead-post', [{ kind: 'box', size: [0.17, 2.1, 0.17], at: [0, 1.05, 0], color: '#5a4836' }, { kind: 'box', size: [0.21, 0.16, 0.21], at: [0, 1.95, 0], color: '#55585c' }]);
+      if (name === 'slab') s.model('lead-slab', [{ kind: 'box', size: [0.78, 0.12, 1.5], color: '#8d8981', bevel: 0.03 }]);
       if (name === 'coat') s.model('lead-coat', [{ kind: 'cylinder', radius: 0.085, top: 0.07, height: 0.3, sides: 8, at: [0, 0.2, 0], color: '#c4c1ba' }]);
     }
     return s.add(name === 'cold' ? 'cold-lead' : name === 'shade' ? 'shade' : 'lead-' + name, at ? { parent: at } : {});
@@ -32,8 +37,11 @@ export class Lead {
   private row<T>(l: readonly T[], things: Thing[], make: () => Thing, put: (it: Thing, q: T, i: number) => void): void {
     for (let i = 0; i < Math.max(l.length, things.length); i++) { const it = things[i] ??= make(), on = i < l.length; if (it.visible !== on) it.visible = on; if (on) put(it, l[i], i); }
   }
-  update(w: World): void {
+  update(w: World, dt: number): void {
     const h = w.hero, p = w.parts;
+    // The post he drove into the ground, standing or fallen over; the slab over him while he lies.
+    const post = p.post(h); if (post || this.post?.visible) { const it = this.post ??= this.add('post'); if (it.visible !== !!post) it.visible = !!post; if (post) { it.x = post.x; it.z = post.z; it.y = post.y + (post.down ? 0.1 : -0.15); it.rx = post.down ? 90 : 0; it.ry = post.x * 50; } }
+    this.over = Math.max(0, Math.min(1, this.over + (h.lying ? dt : -dt) / COVERS)); if (this.over || this.slab?.visible) { const it = this.slab ??= this.add('slab'), on = this.over > 0; if (it.visible !== on) it.visible = on; it.x = h.x; it.z = h.z; it.y = h.y + 0.42 + (1 - this.over) * 0.5; it.ry = h.face; it.rx = (1 - this.over) * -60; }
     this.row(p.pools(h), this.strips, () => this.add('cold'), (it, q) => { const k = Math.min(1, q.left / DRIES); it.x = q.x; it.y = q.y + 0.01 + (q.id % 6) * LAYER; it.z = q.z; it.ry = q.face; it.scale(Math.max(0.05, q.wide * k), 1, q.long); });
     this.row(p.nails(h).flatMap((n) => Array.from({ length: Math.min(3, n.count) }, (_, i) => ({ ...n, i }))), this.lying, () => this.add('nail'), (it, q) => { it.x = q.x + (q.i - 1) * 0.13; it.y = q.y + 0.05; it.z = q.z + (q.i % 2) * 0.1; it.ry = q.x * 200 + q.i * 70; });
     this.row((p.flying() as readonly Shot[]).filter((s) => s.what === 'casting-spike'), this.flies, () => this.add('nail'), (it, s) => { it.x = s.x; it.y = s.y; it.z = s.z; it.ry = Math.atan2(s.vx, s.vz) * DEG; it.rx = -Math.atan2(s.vy, Math.hypot(s.vx, s.vz)) * DEG; });

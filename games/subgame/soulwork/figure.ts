@@ -34,10 +34,10 @@ const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-
 const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 /** What is thrown out of a heap of furniture, how large; when it is taken up, let go and down, and how high the hands are then. */
-export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]]; const TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
+export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]]; const LAIN = 0.7, TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
 
 /** Whose clips a weapon borrows. */
-const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole' };
+const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole', ladle: 'maul', 'prop-post': 'maul', 'hand-scale': 'hook', 'smoothing-iron': 'hook' };
 
 /** Sets of clothes that are parts of the hero's file, and what each place shows without them. */
 const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
@@ -94,6 +94,8 @@ export class Figure {
   }
   private tear = false;
   /** What it carries lies about in rags. */
+  /** How far he has lain down under his slab, 0 to 1. */
+  private prone = 0;
   /** So many times as large as it came. */
   grow(k: number): void { this.root.scale(this.size * k); }
   /** The bones of the lower legs, for what sticks to them. */
@@ -165,6 +167,8 @@ export class Figure {
   /** Which clip, and at which of its moments; without one it runs by itself at `speed`. */
   private which(b: Body, cut: Cut | null, busy: string, v: number): { name: string; at?: number; speed?: number } {
     if (b.stance === 'dead') return { name: 'die', at: b.t };
+    // Flat on the ground under his slab.
+    if (this.prone > 0) return { name: 'down', at: this.prone * LAIN };
     // Under an umbrella he hangs still.
     if (b.way === 'fall') return b.guard ? { name: 'glide', speed: 0.5 } : { name: 'fall', speed: 1 };
     // Hands and feet go with the rungs, up and down.
@@ -216,6 +220,7 @@ export class Figure {
   update(dt: number, cut: Cut | null, busy = '', mood: Mood = CALM): void {
     const b = this.body; if (!b) return; const v = Math.hypot(b.vx, b.vz), go = b.stop <= 0, rolls = busy === 'roll' && b.stance === 'act';
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
+    this.prone = Math.max(0, Math.min(1, this.prone + (b.lying ? dt : -dt) / 0.3));
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
       this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
