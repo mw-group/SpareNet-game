@@ -652,11 +652,19 @@ function teeth(out: Dressed): void {
 const LINK = ['#aba498', '#ecc4aa', '#dedad2', '#9a958d', '#bcc4c2', '#d8b39c', '#ffffff'];
 function irons(out: Dressed): void {
   const more: Dressed['faces'] = [], die = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+  // A wall that goes through several links is cut at every floor, so that the iron changes there and nowhere else.
+  const cut = 4.9, up = 23.8, all: Dressed['faces'] = [];
   for (const q of out.faces) {
-    const p = q.part; if (q.pic !== 'iron' || !('at' in p) || !p.at || !p.color) continue; const [x, y, z] = p.at, k = Math.max(0, Math.min(6, Math.floor((y - 2.8) / 23.8))), was = p.color;
+    const p = q.part; if (q.pic !== 'iron' || p.kind !== 'glb' || !/^p-face-[01]{4}$/.test(p.name) || !p.at || !p.scale || p.turn?.[0] || p.turn?.[2]) { all.push(q); continue; }
+    const [x, y, z] = p.at, [wide, high] = p.scale as [number, number, number], c = p.name.slice(7), ends = [y]; for (let e = cut + up * Math.ceil((y - cut + 0.3) / up); e < y + high - 0.3; e += up) ends.push(e); ends.push(y + high);
+    ends.slice(1).forEach((to, i) => all.push(ends.length === 2 ? q : { ...q, part: { ...p, name: 'p-face-' + (i < ends.length - 2 ? c[0] + c[1] + c[1] + c[0] : c[3] + c[2] + c[2] + c[3]), at: [x, ends[i], z], scale: [wide, to - ends[i], 1] } }));
+  }
+  out.faces.splice(0, out.faces.length, ...all);
+  for (const q of out.faces) {
+    const p = q.part; if (q.pic !== 'iron' || !('at' in p) || !p.at || !p.color) continue; const [x, y, z] = p.at, tall = p.kind === 'glb' && p.name.startsWith('p-face-') && !p.turn?.[0] ? (p.scale as [number, number, number])[1] : 0, k = Math.max(0, Math.min(6, Math.floor((y + tall / 2 - cut) / up))), was = p.color;
     p.color = '#' + [1, 3, 5].map((i) => Math.round(parseInt(was.slice(i, i + 2), 16) * parseInt(LINK[k].slice(i, i + 2), 16) / 255).toString(16).padStart(2, '0')).join('') + was.slice(7);
     if (q.side === 'far' || p.kind !== 'glb' || !p.name.startsWith('p-face-') || p.turn?.[0] || p.turn?.[2]) continue;
-    const [wide, high] = p.scale as [number, number, number], yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), foot = (y - 5) % 23.8, on = (u: number, up: number, w: number, h: number, off: number, roll: number, pic: string, color: string): void => { const X = x + c * u + s * off, Z = z - s * u + c * off; more.push({ x: X, z: Z, pic, side: 'near', part: { kind: 'glb', name: 'p-face-1111', at: [X, y + up, Z], turn: [0, yaw, roll], scale: [w, h, 1], color } }); };
+    const [wide, high] = p.scale as [number, number, number], yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), foot = (y - cut + 0.05) % up, on = (u: number, up: number, w: number, h: number, off: number, roll: number, pic: string, color: string): void => { const X = x + c * u + s * off, Z = z - s * u + c * off; more.push({ x: X, z: Z, pic, side: 'near', part: { kind: 'glb', name: 'p-face-1111', at: [X, y + up, Z], turn: [0, yaw, roll], scale: [w, h, 1], color } }); };
     if (k === 3 && foot < 0.3 && wide > 0.8) on(0, 1 - foot, wide, 0.55, 0.006, 0, 'iron', dimmed(was, 0.86));
     if (wide < 2.4 || high < 2.5 || foot > 2) continue;
     if (k === 2 || k === 5) { const n = Math.max(1, Math.floor(wide / 5)); for (let i = 0; i < n; i++) { const u = (i + 0.3 + 0.4 * die(x + z + i)) / n * wide - wide / 2, up = 0.8 - foot + die(z - x + i) * 1.4; for (let b = 0; b < 3; b++) if (Math.abs(u) < wide / 2 - 0.9) on(u + (die(i * 3 + b) - 0.5) * 0.2, up + b * 0.27, 1.3 + die(i + b * 7) * 0.4, 0.25, 0.012 + b * 0.003, (die(b + x) - 0.5) * 7, 'planks', dimmed(was, 0.85 + 0.2 * die(b + i))); } }

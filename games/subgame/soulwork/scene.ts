@@ -42,7 +42,7 @@ const CELL = 20;
 /** What lies at the foot of the walls, in cells of its own: farther off than FOOTNEAR, from the middle of the cell, it is not drawn. */
 const FOOTCELL = 24, FOOTNEAR = 34;
 /** Areas whose small things are put together in larger cells: many of them lie near one another there, and every cell is a draw. */
-const FOOTWIDE: Record<string, number> = { high: 48 };
+const FOOTWIDE: Record<string, number> = { high: 48, chain: 48 };
 /** How far from the climber's feet the face of the rock is that holes are cut into. */
 const HOLES = 0.46;
 /** Metres from the way between two areas at which the other one is shown whole. */
@@ -345,7 +345,7 @@ export class Scene {
     for (const q of [...(low?.faces ?? []), ...(rock ? holes.map((h): Dressed['faces'][0] => ({ ...h, pic: rock, side: 'near' })) : [])]) {
       if (q.side === 'far') { afar(q.pic, q.part); continue; }
       if (q.look) { put(q.x, q.z, q.part, q.look, true, 'near'); continue; }
-      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = q.sheet ? FOOTWIDE[a.id] ?? FOOTCELL : (near ? lamplit : CELL * 4) * (a.id === 'low' ? 8 : WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${q.sheet ? 'smallsheet' : own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
+      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = q.sheet ? FOOTWIDE[a.id] ?? FOOTCELL : (near ? lamplit : CELL * 4) * (a.id === 'low' ? 8 : a.id === 'chain' || WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${q.sheet ? 'smallsheet' : own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z) && !(q.part.kind === 'glb' && turnedAway(a.id, q.part.name, q.part.at![0], q.part.at![2], q.part.turn?.[1] ?? 0))) afar(q.pic, q.part);
     }
     if (low) {

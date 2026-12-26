@@ -27,7 +27,9 @@ const trodden = (l: [x: number, z: number, y: number][], wide = 1.5): Blocks => 
     const p = way[i], mid: V = mix(p, q, 0.5), long = far(p, q) || 1, yaw = Math.atan2(-(q[1] - p[1]), q[0] - p[0]), lean = Math.atan2(q[2] - p[2], long), half = (j: number, side: number): number => wide / 2 * (k as number) * (0.6 + 0.8 * chance(j * 2.3 + side * 5 + n * 31)) * (0.86 + 0.14 * Math.sin(j * 0.7));
     // Seen in its own plane: along the way, and across it.
     const at = (c: V, j: number, side: number): [number, number] => { const x = c[0] + out[j][0] * half(j, side) * side - mid[0], z = c[1] + out[j][1] * half(j, side) * side - mid[1]; return [(x * Math.cos(yaw) - z * Math.sin(yaw)) / Math.cos(lean), x * Math.sin(yaw) + z * Math.cos(yaw)]; };
-    return { look: look as string, plate: [[at(p, i, 1), at(q, i + 1, 1), at(q, i + 1, -1), at(p, i, -1)], 0.012], at: [X + mid[0], Y + mid[2] - (low as number), mid[1]], turn: [90, yaw * 57.29578, lean * 57.29578] };
+    // Neighbours lie a little over each other, every other one a hair lower: no light comes through between them.
+    const lap = (c: V, j: number, side: number, by: number): [number, number] => { const e = at(c, j, side); return [e[0] + by, e[1]]; };
+    return { look: look as string, plate: [[lap(p, i, 1, -0.05), lap(q, i + 1, 1, 0.05), lap(q, i + 1, -1, 0.05), lap(p, i, -1, -0.05)], 0.012], at: [X + mid[0], Y + mid[2] - (low as number) - (i % 2) * 0.0015, mid[1]], turn: [90, yaw * 57.29578, lean * 57.29578] };
   }));
 };
 /** A doorway made for people who walk on the ceiling: the sill is on top. */
