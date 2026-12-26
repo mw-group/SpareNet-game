@@ -9,6 +9,7 @@
 //   y 62 > 84   3 degrees  the stairs of the callers: south, east, north
 //   y 84        4 degrees  the keepers' room, west, with a window over the plain
 //   y 84 > 96   south side, to the top; the plumb falls from there to the lamp
+import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
 import { Land } from '../ground.ts';
 
@@ -18,10 +19,12 @@ const THICK = { thick: 1 }, HUNG = { thick: 0.8 }, SHAFT = { look: 'shaft', t: 1
 
 /** A piece of gallery over the rectangle: its height at x is y + tilt·x. Along the way it may rise: y0, k0 where it begins, y1, k1 where it ends. */
 const flat = (x0, z0, x1, z1, y, k, look = 'ledge', more = HUNG) => t.floor([[x0, z0, y + k * x0], [x1, z0, y + k * x1], [x1, z1, y + k * x1], [x0, z1, y + k * x0]], look, more);
+/** The hanging flights, whose undersides are shut at the end of this file: floors are only ever added behind the others. */
+const flights = [];
 /** Stairs along x from xa to xb: across they are level, so the tilt may change on them. */
-const alongX = (xa, xb, z0, z1, y0, k0, y1, k1) => { const a = y0 + k0 * xa, b = y1 + k1 * xb; if (xa < xb) t.floor([[xa, z0, a], [xb, z0, b], [xb, z1, b], [xa, z1, a]], 'steps', HUNG); else t.floor([[xb, z0, b], [xa, z0, a], [xa, z1, a], [xb, z1, b]], 'steps', HUNG); };
+const alongX = (xa, xb, z0, z1, y0, k0, y1, k1) => { const a = y0 + k0 * xa, b = y1 + k1 * xb; if (xa < xb) t.floor([[xa, z0, a], [xb, z0, b], [xb, z1, b], [xa, z1, a]], 'steps', HUNG); flights.push([[xa, z0, a], [xa, z1, a], [xb, z1, b], [xb, z0, b]]); if (xa > xb) t.floor([[xb, z0, b], [xa, z0, a], [xa, z1, a], [xb, z1, b]], 'steps', HUNG); };
 /** Stairs along z from za to zb, tilted sideways like the storey they belong to. */
-const alongZ = (za, zb, x0, x1, y0, y1, k) => { const f = za < zb, lo = Math.min(za, zb), hi = Math.max(za, zb), a = f ? y0 : y1, b = f ? y1 : y0; t.floor([[x0, lo, a + k * x0], [x1, lo, a + k * x1], [x1, hi, b + k * x1], [x0, hi, b + k * x0]], 'steps', HUNG); };
+const alongZ = (za, zb, x0, x1, y0, y1, k) => { const f = za < zb, lo = Math.min(za, zb), hi = Math.max(za, zb), a = f ? y0 : y1, b = f ? y1 : y0; t.floor([[x0, lo, a + k * x0], [x1, lo, a + k * x1], [x1, hi, b + k * x1], [x0, hi, b + k * x0]], 'steps', HUNG); flights.push([[x0, za, y0 + k * x0], [x1, za, y0 + k * x1], [x1, zb, y1 + k * x1], [x0, zb, y1 + k * x0]]); };
 /** The parapet along the open side. */
 const edge = (xa, za, xb, zb, ya, yb = ya) => t.rail(xa, za, xb, zb, ya, yb, 'low');
 
@@ -40,7 +43,10 @@ wall(-34, -34, 34, -34, 0, 24, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 24, 
 wall(-34, -34, -34, 34, 26, 56.3, { ...SHAFT, t: 2 }); wall(-34, -34, -34, 34, 82.3, 21.7, { ...SHAFT, t: 2, gaps: [[29.6, 38.4, 4.6]] }); pad(-45, -36, -33, 34, 26, 'roof', THICK);
 for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -20.6, -20.6, 20.6], [20.6, -20.6, 35, 20.6]]) pad(a, b, c, d, 104.4, 'roof');
 // The needle, and the place where it ought to end.
-block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle');
+// It ends in a point: only from two metres up is it as thick as it looks.
+block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle'); block(-0.75, -0.75, 0.75, 0.75, 26.5, 87.3, 'unseen');
+// What they put under it, on the side to which everything leans. It has broken, and the needle does not touch it any more.
+if (process.env.ALL || existsSync(new URL('../../assets/parts/bracing.glb', import.meta.url))) { prop('p-bracing', 0, 24, 0, 135); const k = Math.SQRT1_2; wall(0.75 * k, 0.75 * k, 9 * k, 9 * k, 24, 14, { t: 6.4, look: 'unseen' }); }
 sign('look-hollow', -1.7, 24, 0, 270); sign('board-needle', 4.6, 24, -6.6, 180);
 t.rest('foot', -4.2, 24, 2.6, 120);
 pad(-1.55, -0.06, -0.1, 0.06, 24.03, 'cord', { thick: 0.05 }); // her cord, from the hollow to the tip: one step
@@ -84,7 +90,7 @@ item('rivet-1', 'rivet', -18.8, 34, 18.8);
 flat(9, -20, 20, -15, 46, T2); flat(5, -15, 20, 14, 46, T2, 'wood'); flat(15, 14, 20, 20, 46, T2);
 edge(9, -15, 5, -15, 46.3, 46.2); edge(5, -15, 5, 0, 46.17); edge(5, 5, 5, 14, 46.17); edge(5, 14, 15, 14, 46.17, 46.52);
 for (const z of [-12, -10.2, -8.6, -6.8, -5, -3.2, 7, 8.8, 10.6, 12.4]) { const k = 5.2 / Math.hypot(5.2, z * 0.5); t.wall(4.8, z, 4.8 - 2.8 * k, z - z * 0.25, 46.6, 0.35, { t: 0.3, look: 'beam' }); }
-for (const z of [-0.6, 1.8, 4]) t.wall(1.6, z * 0.4, 0.5, z * 0.15, 46.6, 0.35, { t: 0.3, look: 'beam' });
+for (const z of [-0.6, 1.8, 4]) t.wall(1.9, z * 0.4, 0.8, z * 0.15, 46.6, 0.35, { t: 0.3, look: 'beam' });
 // Where the railing ends: whoever pushes on lands on the ring below, and so may one who jumps after him. A step leads back to the stairs.
 flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -2, 42.02);
 // Broken props have piled up on its rim, right below the gap: whoever is pushed over flies against them and not past.
@@ -137,7 +143,7 @@ wall(-20, -15, 14, -15, 96, 4.4, { t: 0.6 });
 for (const [a, b, c, d] of [[-20, 12, -12, 20], [12, 20, 20, 12], [-20, -7, -12, -15]]) wall(a, b, c, d, 96, 18, SHAFT);
 low(-2.9, -1.8, 1.3, -1.8, 96); low(-2.9, 1.8, 1.3, 1.8, 96); low(1.3, -1.8, 1.3, 1.8, 96); low(-2.9, -1.8, -2.9, -0.9, 96); low(-2.9, 0.9, -2.9, 1.8, 96);
 // The plate by the plumb hangs in the hole; the hollow it falls into is the one beside the lamp, and nothing is in between.
-pad(-2.9, -0.9, -0.7, 0.9, 96, 'planks', { thick: 0.2 }); t.rail(-2.9, -0.9, -0.7, -0.9, 96, 96); t.rail(-2.9, 0.9, -0.7, 0.9, 96, 96); t.rail(-0.7, -0.9, -0.7, 0.9, 96, 96);
+pad(-2.9, -0.9, -0.85, 0.9, 96, 'planks', { thick: 0.2 }); t.rail(-2.9, -0.9, -0.85, -0.9, 96, 96); t.rail(-2.9, 0.9, -0.85, 0.9, 96, 96); t.rail(-0.85, -0.9, -0.85, 0.9, 96, 96);
 t.door('hatch', -2.9, -0.9, -2.9, 0.9, 96, 1.1, [-4.2, 96, 0], { key: 'rule' });
 t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high', alone: true, falls: [0.35, 1.15] });
 foe('straightener', 'straightener', -6, 96, 9, 150, { room: 'pillar-top' });
@@ -169,6 +175,14 @@ sight([-15.3, 63.2, -7.7], [-4.2, 25.6, 2.6], 'the lamp, before the stairs of th
 sight([-15.3, 84.9, 0], [-4.2, 25.6, 2.6], 'the lamp, from before the keepers\' room');
 sight([-32.4, 84, 1], [-190, 3, -62], 'the plain and the rope, from the window');
 sight([-16.4, 35.8, 14], [-9, 42, -19], 'the first mason, across the shaft');
+
+// ───── Under the flights. The painted stairs come in pieces of four metres, each with a level bottom; a slab in their slope shuts what is between.
+for (const [a, b, c, d] of flights) {
+  const long = Math.hypot(d[0] - a[0], d[1] - a[1]), n = Math.round(long / 4), rise = Math.abs(d[2] - a[2]) / n, wide = Math.hypot(b[0] - a[0], b[1] - a[1]), in0 = 0.03 / wide;
+  const at = (u, v) => { const p = [0, 1, 2].map((i) => { const lo = a[i] + (b[i] - a[i]) * v, hi = d[i] + (c[i] - d[i]) * v; return lo + (hi - lo) * u; }); return [p[0], p[1], p[2] - 0.04]; };
+  const q = [at(1 / n, in0), at(1 / n, 1 - in0), at(1, 1 - in0), at(1, in0)], turn = q.reduce((m, p, i) => m + p[0] * q[(i + 1) % 4][1] - q[(i + 1) % 4][0] * p[1], 0);
+  t.floor((turn > 0 ? q : q.reverse()).map((p) => p.map((v) => Math.round(v * 1000) / 1000)), 'ledge', { thick: Math.round(rise * 1000) / 1000 });
+}
 
 // Everything that stands on a tilted floor is set down on it.
 {

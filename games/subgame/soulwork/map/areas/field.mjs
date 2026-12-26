@@ -32,7 +32,7 @@ wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); 
 for (const z of [-5.4, 5.4]) block(-56.9, z - 0.5, -55.9, z + 0.5, 0, 5.4, 'pillar'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6, gaps: [[4, 8, 4.4]] });
 t.rest('porch', -50, 0.06, 3, 270);
 // The plain of the chairs. Each looks the same way, to the edge of the high pan, and is tipped back as one tips a chair to look up.
-for (const [x, z] of [[-62, 9], [-65, 13], [-69, 8], [-63, 19], [-72, 16], [-76, 21], [-67, 24], [-79, 12], [-74, 3], [-61, -9], [-66, -14], [-71, -19], [-62, -22], [-77, -26], [-69, -28], [-58, -28], [-80, 1], [-55, 17], [-53, 25], [-55, -16]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, 268); }
+for (const [x, z] of [[-62, 9], [-65, 13], [-69, 8], [-63, 19], [-72, 16], [-76, 21], [-67, 24], [-79, 12], [-74, 3], [-61, -9], [-66, -14], [-71, -19], [-62, -22], [-77, -26], [-69, -28], [-58, -28], [-80, 1], [-55, 17], [-53, 25], [-55, -16]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, 231); }
 person('boaster', 'boaster', -72, 0, -7, 80); t.body(-72, 0, -7, 80, 0.7, -0.4, 0.3, 1.3);
 sign('look-chairs', -59, 0, 4.5, 270); sign('board-shadow', -64, 0, 2, 90);
 chairs(-46, 30, -84, 30); chairs(-46, -34, -88, -34);
@@ -52,9 +52,10 @@ chairs(-84, 30, -84, 46); chairs(-84, 46, -160, 46);
   for (let i = 0; i < 14; i++) leaf(-70 - i * 7.3, 50 + (i * 11 % 17), (i * 41) % 160);
 }
 // Four wardrobes side by side. Three are shut.
-for (const z of [22.4, 23.7, 25]) block(-98.3, z - 0.55, -97.7, z + 0.55, 0, 2.1, 'wardrobe');
-foe('shut-1', 'shutin', -98, 0, 26.4, 90);
-foe('shut-2', 'shutin', -107.4, 0, 41.6, 160); block(-109.4, 41.4, -108.3, 42, 0, 2.1, 'wardrobe'); wall(-109.4, 41.3, -109.8, 40.5, 0, 2, { t: 0.08, look: 'leaf' }); item('rivet-1', 'rivet', -110.4, 0, 43.6);
+// Wherever one of those that are not empty stands, real ones stand about it, three or four of them, and never is it the first that one sees.
+for (const z of [22.4, 23.7, 26.3]) block(-98.3, z - 0.55, -97.7, z + 0.55, 0, 2.1, 'wardrobe');
+foe('shut-1', 'shutin', -98, 0, 25, 89);
+foe('shut-2', 'shutin', -107.2, 0, 42.6, 178); block(-105.95, 41.6, -104.85, 42.2, 0, 2.1, 'wardrobe'); block(-104.25, 42.5, -103.15, 43.1, 0, 2.1, 'wardrobe'); block(-112.15, 41.9, -111.05, 42.5, 0, 2.1, 'wardrobe'); block(-109.4, 41.4, -108.3, 42, 0, 2.1, 'wardrobe'); wall(-109.4, 41.3, -109.8, 40.5, 0, 2, { t: 0.08, look: 'leaf' }); item('rivet-1', 'rivet', -110.4, 0, 43.6);
 sign('look-wardrobe', -108.8, 0, 40.9, 180); sign('look-mat', -88.4, 0, 24, 90); pad(-88.9, 23.4, -87.9, 24.6, 0.04, 'mat', { thick: 0.04 });
 item('tomato', 'tomato', -86.4, 0, 33); item('doorbell', 'doorbell', -104.8, 0, 11.6); item('casement', 'casement', -91.6, 0, 43.6); item('crumbs-6', 'crumb', -109.6, 0, 6.2, { count: 4 });
 // The one that is locked stands in the side of the heap. Behind it steps go down among the legs of the furniture.
@@ -96,7 +97,7 @@ slope(-146, -20, -136, -15, -1, 0, 'w', 'earth', THICK);
 wall(-160, -35, -146, -35, 0, 5, HEAP);
 // Round the corner, away from the way: three of them have found a new place to look.
 foe('rum-10', 'rummager', -156, 0, -28, 90); foe('rum-11', 'rummager', -153, 0, -30.4, 0); foe('rum-12', 'rummager', -157.6, 0, -31, 45); item('rivet-2', 'rivet', -158.4, 0, -32.8); item('crumbs-4', 'crumb', -148.4, 0, -32.6, { count: 5 });
-foe('shut-4', 'shutin', -158.6, 0, -17, 100); block(-158.9, -15.6, -158.3, -14.5, 0, 2.1, 'wardrobe'); block(-158.9, -19.6, -158.3, -18.5, 0, 2.1, 'wardrobe');
+foe('shut-4', 'shutin', -158.8, 0, -17, 91); block(-158.5, -13.45, -157.9, -12.35, 0, 2.1, 'wardrobe'); block(-158.7, -21.75, -158.1, -20.65, 0, 2.1, 'wardrobe'); block(-158.9, -15.6, -158.3, -14.5, 0, 2.1, 'wardrobe'); block(-158.9, -19.6, -158.3, -18.5, 0, 2.1, 'wardrobe');
 sign('board-planks', -139.2, 3, -6.8, 135);
 // Below: the floor of the rummagers.
 pad(-136, -28, -104, 0, -1, 'earth', THICK);
@@ -130,7 +131,7 @@ slope(-104, -20, -102, -12, 3, 4, 'e', 'steps', { thick: 0.8 }); pad(-102, -22, 
 wall(-89.4, -36, -89.4, -21.2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -21.2, -89.4, -12.8, -1, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -36, -89.4, -21.2, 3.6, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -4, 3.6, 4, { look: 'heap', t: 1.2 });
 t.door('gable', -89.4, -21.2, -89.4, -12.8, 3.6, 9.4, [-91, 4, -17]); t.data.walls.at(-1).y0 = 3;
 slope(-90, -21, -81, -13, 0, 4, 'w', 'plaster', { thick: 0.4, door: 'field-gable' });
-foe('shut-3', 'shutin', -91.6, 4, -25.6, 300); item('crumbs-3', 'crumb', -100.8, 4, -20.8, { count: 5 });
+foe('shut-3', 'shutin', -90.9, 4, -25.4, 271); block(-91.3, -27.65, -90.7, -26.55, 4, 2.1, 'wardrobe'); block(-91.0, -24.35, -90.4, -23.25, 4, 2.1, 'wardrobe'); block(-95.8, -23.45, -95.2, -22.35, 4, 2.1, 'wardrobe'); block(-98.75, -21.8, -97.65, -21.2, 4, 2.1, 'wardrobe'); item('crumbs-3', 'crumb', -100.8, 4, -20.8, { count: 5 });
 // Down on the other side.
 slope(-96, -36, -90, -28, 0, 4, 'n', 'steps', { thick: 0.8 }); wall(-96.4, -36.4, -96.4, -28, 0, 4.2, { look: 'heap', t: 0.8 });
 
@@ -143,7 +144,7 @@ for (const [x, z] of [[-108, -58], [-127, -70], [-145, -52]]) { block(x - 2.6, z
 block(-120.6, -62.6, -117.6, -61.2, 0, 3, 'wardrobe'); block(-134.4, -50.6, -132, -48.8, 0, 2.7, 'heap'); block(-147.4, -76.6, -144.6, -76, 0, 3.4, 'bed'); block(-103.6, -51.2, -102.2, -49.8, 0, 3.6, 'clock'); block(-122.6, -78.4, -119.8, -76.4, 0, 2.6, 'heap');
 drop('fall-1', -108, -58, 2.4); drop('mattress-2', -127, -70, 2.4); drop('clock-3', -145, -52, 2.4); drop('fall-4', -117, -46, 2); drop('mattress-5', -136, -61, 2); drop('fall-6', -154, -70, 2.2);
 foe('catch-2', 'catcher', -113, 0, -62, 30); foe('catch-3', 'catcher', -131, 0, -65, 200); foe('catch-4', 'catcher', -141, 0, -56, 120);
-foe('catch-5', 'catcher', -156, 0, -58, 80); foe('shut-5', 'shutin', -163.4, 0, -76, 90); block(-164, -79, -163.4, -77.9, 0, 2.1, 'wardrobe'); block(-164, -74.6, -163.4, -73.5, 0, 2.1, 'wardrobe');
+foe('catch-5', 'catcher', -156, 0, -58, 80); foe('shut-5', 'shutin', -163.6, 0, -76, 90); block(-163.7, -71.95, -163.1, -70.85, 0, 2.1, 'wardrobe'); block(-163.8, -80.95, -163.2, -79.85, 0, 2.1, 'wardrobe'); block(-164, -79, -163.4, -77.9, 0, 2.1, 'wardrobe'); block(-164, -74.6, -163.4, -73.5, 0, 2.1, 'wardrobe');
 foe('rum-7', 'rummager', -104, 0, -78, 90, { patrol: [[-104, 0, -78], [-120, 0, -79], [-112, 0, -72]] }); foe('rum-8', 'rummager', -106.5, 0, -80, 60); foe('rum-9', 'rummager', -101.6, 0, -76.6, 200);
 sign('look-mattress', -111.6, 0, -56, 90); sign('board-cup', -97.6, 0, -44, 200); sign('board-missing', -126, 0, -43, 180); sign('board-morning', -150, 0, -66, 100);
 block(-141.2, -42.2, -138.6, -41.3, 0, 0.8, 'clock'); item('pendulum', 'pendulum', -139.8, 0, -43.6); item('rivet-4', 'rivet', -162.6, 0, -82.6); item('crumbs-5', 'crumb', -162, 0, -39, { count: 6 });
@@ -154,7 +155,8 @@ item('mover-head', 'mover-head', -99.4, 0, -82.9); item('mover-body', 'mover-bod
 // ───── 7. The rope that holds the city down, and those who sit on its knot.
 wall(-168, -66, -165, -66, 0, 4, EARTH); wall(-168, -58, -165, -58, 0, 4, EARTH);
 wall(-168, -82, -168, -66, 0, 3.4, HEAP); wall(-168, -58, -168, -42, 0, 3.4, HEAP); wall(-206, -42, -168, -42, 0, 3.4, HEAP); wall(-206, -82, -206, -42, 0, 3.4, HEAP); wall(-206, -82, -190, -82, 0, 3.4, HEAP); wall(-184, -82, -168, -82, 0, 3.4, HEAP);
-block(-205, -64.4, -200.2, -59.6, 0, 180, 'rope'); prop('p-highpan', -270, 180, -50); sign('look-rope', -199.4, 0, -58.4, 90);
+// The rim of the pan hangs 26 m above its underside: the rope goes up to that.
+block(-205, -64.4, -200.2, -59.6, 0, 95, 'rope'); prop('p-highpan', -290, 70, -183); sign('look-rope', -199.4, 0, -58.4, 90);
 // Their door, with the names on it, leans before the way in.
 wall(-163.6, -57.2, -163.6, -56, 0, 2.3, { t: 0.12, look: 'leaf' }); sign('look-names', -163, 0, -56.6, 90);
 foe('household', 'household', -190, 0, -62, 90, { room: 'field-knot', carry: [-178, 0, -62] });
@@ -184,10 +186,10 @@ t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -
 
 // ───── What one is to see.
 sight([-52, 1.8, 0], [-89.4, 9, -17], 'the gable on the heap, from the lamp');
-sight([-60, 1.8, 0], [-122, 180, -20], 'the edge of the high pan, one step out from under the roof');
+sight([-60, 1.8, 0], [-175, 70, -92], 'the edge of the high pan, one step out from under the roof');
 sight([-86, 1.7, 27], [-136, 7.8, 1.9], 'the heap over the doors');
 sight([-104, 8.8, -1], [-190, 5, -62], 'the house on the knot, from the top');
-sight([-104, 8.8, -1], [-215, 180, 0], 'the pan from the top');
+sight([-104, 8.8, -1], [-215, 70, -110], 'the pan from the top');
 sight([-93.5, 5.7, -27], [-145, 1, -52], 'mattresses, before one goes down to them');
 sight([-121.7, 4.7, -13], [-118, 0.5, -11], 'who stands below the boards');
 sight([-104, 8.8, -1], [-24.6, 31.5, -80], 'the wall of the swallower\'s yard, once the gable is down');
