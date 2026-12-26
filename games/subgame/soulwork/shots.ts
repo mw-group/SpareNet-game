@@ -51,7 +51,7 @@ interface Side {
   /** From this second on nothing steams any more. */ cools?: number;
   /** What is said, from the second second on. */ says?: string;
 }
-interface Shot { area: string; marks?: string[]; /** Painted parts its extras are made of. */ parts?: string[]; /** Painted parts its area leaves out. */ without?: string[]; /** Its houses have the doors without the small scale beside them: the picture hangs its own there. */ bare?: boolean; eye: V; yaw: number; pitch: number; fov: number; sides: Side[] }
+interface Shot { area: string; marks?: string[]; /** Painted parts its extras are made of. */ parts?: string[]; /** Painted parts its area leaves out. */ without?: string[]; /** Its houses have the doors without the small scale beside them: the picture hangs its own there. */ bare?: boolean; /** Nothing that is written up stands in it. */ noBoards?: boolean; eye: V; yaw: number; pitch: number; fov: number; sides: Side[] }
 
 /** When the last bowl leaves his hand and lies there (07: 3.6 its rim is down, 3.7 it is let go). */
 const LET_GO = 3.7;
@@ -133,8 +133,12 @@ const pointer = (s: Stage3D): Extra => {
   s.model('end-needle', ([[0.13, 0, 1.8], [0.09, 1.8, 3.4], [0.05, 3.4, 4.5]] as const).map(([w, y0, y1]) => ({ kind: 'box' as const, size: [w * 2, y1 - y0, 0.08] as V, at: [0, (y0 + y1) / 2, 0] as V, color: '#38342e' })), 'solid');
   const it = s.add('end-needle', { x: 0, y: 253.8, z: -11.9 }); return { things: [it, part(s, 'street', 'p-horn', { x: 3, y: 255.9, z: -12.3, ry: 315 }, true)], move(t) { const k = Math.min(1, Math.max(0, (t - 1.6) / 1.3)); it.rz = 2.2 * (1 - k * k * (3 - 2 * k)); } };
 };
-/** What burns behind the four open doors of the empty houses. */
-const lit = (s: Stage3D): Extra => { s.model('end-lit', [{ kind: 'box', size: [0.04, 1.98, 0.94], color: '#fff4d6', bright: true }], 'solid'); return { things: [36.15, 30.05, 25.9, 9.99].map((z) => s.add('end-lit', { x: -44.2, y: 93.03, z })) }; };
+/** What burns behind the four open doors of the empty houses: a lamp that stands on the floor, brightest low down. */
+const lit = (s: Stage3D): Extra => {
+  const from = [0xf0, 0xd8, 0xaa], to = [0x8c, 0x76, 0x5c], n = 40, h = 1.98 / n;
+  s.model('end-lit', Array.from({ length: n }, (_, i) => { const k = Math.abs(i / (n - 1) - 0.25) / 0.75, e = k * k * (3 - 2 * k); return { kind: 'box' as const, size: [0.04, h, 0.94] as V, at: [0, (i + 0.5) * h - 0.99, 0] as V, color: '#' + from.map((c, q) => Math.round(c + (to[q] - c) * e).toString(16).padStart(2, '0')).join(''), bright: true }; }), 'solid');
+  return { things: [36.15, 30.05, 25.9, 9.99].map((z) => s.add('end-lit', { x: -44.2, y: 93.03, z })) };
+};
 const DOORS: V = [-46.9, 94.4, 35.2];
 const CORNER = { area: 'street', eye: [50.3, 64.1, -42] as V, yaw: 75.7, pitch: -39, fov: 45 };
 
@@ -144,7 +148,7 @@ export const REEL: Record<End, (Shot | null)[]> = {
     { area: 'foundry', eye: [150.2, -38.5, 43.6], yaw: 0, pitch: 0, fov: 45, parts: ['p-six-1', 'p-six-5'], without: ['p-six-5'], sides: [{ long: 1.5, extra: shelf('p-six-5') }, { long: 5.4, sweep: true, extra: shelf('p-six-1') }] },
     { area: 'street', eye: [-49.5, 93.8, 40], yaw: 143, pitch: 0, fov: 45, sides: [{ long: 1.8 }, { long: 4.2, marks: ['end-given'], extra: lit }] },
     { area: 'high', eye: [-303.4, 126.5, -62], yaw: 270, pitch: 0, fov: 58, sides: [{ long: 2 }, { long: 4, extra: foot([-304.9, 126.02, -62.1], 250) }] },
-    { area: 'mud', marks: ['!gate-swallower'], eye: [-10.6, -205.4, -96.5], yaw: 184, pitch: -14, fov: 45, sides: [{ long: 1.8, extra: nests(false) }, { long: 4.2, extra: nests(true) }] },
+    { area: 'mud', noBoards: true, marks: ['!gate-swallower'], eye: [-10.6, -205.4, -96.5], yaw: 184, pitch: -14, fov: 45, sides: [{ long: 1.8, extra: nests(false) }, { long: 4.2, extra: nests(true) }] },
     table([
     { long: 7.6, bowls: SEVEN, sit: () => [HER], says: 'given' },
     { long: 6.2, hero: [0, -0.62, 0], washes: true, bowls: [{ at: [0.42, 0], over: true }, { at: [0.24, 0], over: true }, { at: [-0.1, -0.07], over: true }] },
@@ -218,8 +222,11 @@ export class Reel {
   }
   /** Straight to the receipt, if this ending is known. */
   skip(): boolean { if (!this.seen || this.done) return false; this.close(); return true; }
-  stop(): void { this.close(); }
-  private close(): void { if (this.over) return; this.over = this.done = true; Object.assign(KITS, this.kits); this.sound.stop(); this.clear(); this.ink?.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
+  /** Everything of it goes. */
+  stop(): void { this.close(); if (this.gone) return; this.gone = true; this.clear(); this.ink?.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
+  private gone = false;
+  /** The reel is over. Its last picture stays as it is, for the receipt to come down on. */
+  private close(): void { if (this.over) return; this.over = this.done = true; Object.assign(KITS, this.kits); this.sound.stop(); this.slip?.go(); this.slip = null; }
 
   /** So many seconds of the reel, which stand still with it. */
   private wait(left: number): Promise<void> { return new Promise((then) => { this.waits.push({ left, then }); }); }
@@ -248,7 +255,11 @@ export class Reel {
   /** The area as this side of the picture has it. False if it does not come in time: the reel goes on without this picture. */
   private async raise(shot: Shot, side: Side): Promise<boolean> {
     const marks = [...(shot.marks ?? []), ...(side.marks ?? [])], as = marks.join() + (shot.bare ? ' bare' : ''), { world, part, bring, ctx } = this.q; if (world.has(shot.area) && (this.built.get(shot.area) ?? '') !== as) part(shot.area);
-    this.built.set(shot.area, as); for (let tries = 0; !this.over && !world.has(shot.area); tries++) { if (tries >= TRIES) return false; if (!(await bring(shot.area, marks))) await ctx.time.wait(1); } return true;
+    this.built.set(shot.area, as); for (let tries = 0; !this.over && !world.has(shot.area); tries++) { if (tries >= TRIES) return false; if (!(await this.boards(!shot.noBoards, () => bring(shot.area, marks)))) await ctx.time.wait(1); } return true;
+  }
+  /** Brings a land with what is written up in it, or without. */
+  private async boards(all: boolean, bring: () => Promise<boolean>): Promise<boolean> {
+    if (all) return bring(); const { scene } = this.q, own = scene.bring; scene.bring = (a) => own.call(scene, { ...a, signs: [] }); try { return await bring(); } finally { scene.bring = own; }
   }
   private built = new Map<string, string>(); private nowIn = ''; private extra: Extra | null = null;
   private leave(keep: (string | undefined)[]): void { for (const a of this.q.world.areas.map((o) => o.id)) if (!keep.includes(a)) this.q.part(a); }
