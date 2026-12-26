@@ -11,6 +11,8 @@ import { DEG, type Area, type Floor, type Wall } from './types';
 export interface Kit {
   /** Names in assets.models. A part that is not made yet is left out, and its blocks stay. */
   road?: string; steps?: string; pier?: string; pillar?: string; rail?: string; counter?: string; pan?: string; ladder?: string;
+  /** What the map calls so and is no higher than `to` is this part, as long, as high and as thick. `flat`: the part has no thickness of its own to change. */
+  stand?: Record<string, { name: string; to: number; flat?: boolean }>;
   /** Looks of floors that the road stands for. */
   roads: string[];
   /** The road's piece is so many metres wide, else 4, and so thick. */
@@ -307,6 +309,10 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     // Two faces back to back are open at their ends: a pier closes them there.
     const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn, { w, ix: i ? -ux : ux, iz: i ? -uz : uz, long: l0 });
     if (s.bare) out.body.set(w, { ...w, y0: w.y1 - 0.25, y1: w.y1 + 0.02, t: w.t - 0.02 }); else out.gone.add(w);
+  }
+  for (const w of a.walls) {
+    const s = kit.stand?.[w.look]; if (!s || !made(s.name) || w.door || w.when || w.y1 - w.y0 > s.to) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
+    put(s.name, x, w.y0, z, Math.atan2(-dz, dx) * DEG + (s.flat ? 0 : Math.sin(x * 37 + z * 91) * 5), [Math.hypot(dx, dz), w.y1 - w.y0, s.flat ? 1 : w.t]); out.gone.add(w);
   }
   if (made(kit.pillar) && !wallpics(a)?.looks.pillar) for (const w of a.walls) {
     const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (w.look !== 'pillar' || Math.abs(long - w.t) > 0.3) continue; const m = Math.max(1, Math.round((w.y1 - w.y0) / 4)), k = (w.y1 - w.y0) / m;
@@ -641,5 +647,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     }
     out.gone.add(w);
   }
-  out.faces.push(...joints(a, sides, { over, ground, apart, groundOf, under, deep, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } }));
+  const small = joints(a, sides, { over, ground, apart, groundOf, under, deep, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } });
+  // Hewn rock is not split: no loose slabs lean on its edges, and what lies at its foot is as dark as it is.
+  if (hewn) for (const q of small) { if (q.part.kind === 'glb' && q.part.name.startsWith('p-knag')) continue; out.faces.push({ ...q, part: { ...q.part, color: dimmed(q.part.color ?? '#ffffff', 0.8 * deep(q.part.at![1])) } }); } else out.faces.push(...small);
 }

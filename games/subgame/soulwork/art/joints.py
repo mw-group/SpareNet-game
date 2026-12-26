@@ -116,4 +116,29 @@ for name, xs, hs in (('brow-a', [-0.5, -0.24, 0.03, 0.27, 0.5], [0.3, 0.82, 0.42
         x0, x1 = xs[k:k + 2]; m.poly([(x0, 0, 0), (x1, 0, 0), (x1, hs[k + 1], 0), (x0, hs[k], 0)], FRONT, 1, n=FRONT); m.poly([(x0, hs[k], 0), (x1, hs[k + 1], 0), (x1, mid[k + 1], -1)], UP, 0.8, n=FRONT); m.poly([(x0, hs[k], 0), (x1, mid[k + 1], -1), (x0, mid[k], -1)], UP, 0.8, n=FRONT)
     for x in (-0.5, 0.5): m.poly([(x, 0, 0), (x, 0.3, 0), (x, 0.42, -1), (x, 0, -1)], (x, 0, 0), 0.7, n=FRONT)
     m.save(name)
+# ───── Small things, each on a piece of the picture its area has anyway: x0, y0, x1, y1 in points of 1024 ─────
+def spot(x0, y0, x1, y1): return lambda u, v: ((x0 + (x1 - x0) * u) / 1024, (y1 + (y0 - y1) * v) / 1024)
+LEAD, SMALL, CLOTH, BRONZE = spot(518, 863, 740, 1018), spot(904, 939, 1018, 1018), spot(532, 822, 756, 1020), spot(770, 890, 1012, 956)
+def round_(m, ring, uv, sides=14):
+    """Rings round the Y axis: radius, height, light. The picture runs up it, and to and fro round it."""
+    a = [2 * np.pi * k / sides for k in range(sides + 1)]; to = lambda k: abs((k * 4 / sides) % 2 - 1); top = max(r[1] for r in ring); low = min(r[1] for r in ring)
+    for (r0, y0, l0), (r1, y1, l1) in zip(ring, ring[1:]):
+        for k in range(sides):
+            c = (np.cos((a[k] + a[k + 1]) / 2), 0.25, np.sin((a[k] + a[k + 1]) / 2)); v0, v1 = (y0 - low) / (top - low), (y1 - low) / (top - low)
+            m.poly([(r0 * np.cos(a[k]), y0, r0 * np.sin(a[k])), (r0 * np.cos(a[k + 1]), y0, r0 * np.sin(a[k + 1])), (r1 * np.cos(a[k + 1]), y1, r1 * np.sin(a[k + 1])), (r1 * np.cos(a[k]), y1, r1 * np.sin(a[k]))], c, [l0, l0, l1, l1], [uv(v0, to(k)), uv(v0, to(k + 1)), uv(v1, to(k + 1)), uv(v1, to(k))])
+# An ingot, 1 x 1 x 1 on the ground: narrower above, its edges knocked blunt.
+m = Mesh(); a, b = 0.5, 0.42; q = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+m.poly([(x * b, 1, z * 0.36) for x, z in q], UP, 0.72, [LEAD((x + 1) / 2, (z + 1) / 2) for x, z in q])
+for k in range(4):
+    (x0, z0), (x1, z1) = q[k], q[(k + 1) % 4]; uv = LEAD if z0 == z1 else SMALL; m.poly([(x0 * a, 0, z0 * a), (x1 * a, 0, z1 * a), (x1 * b, 1, z1 * 0.36), (x0 * b, 1, z0 * 0.36)], (x0 + x1, 0, z0 + z1), [0.3, 0.3, 0.52, 0.52], [uv(0, 0), uv(1, 0), uv(1, 1), uv(0, 1)])
+m.save('ingot', True)
+# A cloth hung by its corners: 1 x 1, it sags between the pegs and its lower edge is uneven. Z in metres.
+m = Mesh(); xs = [-0.5, -0.3, -0.08, 0.14, 0.33, 0.5]; tops = [1, 0.965, 0.94, 0.945, 0.97, 1]; ends = [0.05, 0, 0.035, 0.01, 0.045, 0.015]; out = [(0, 0.03), (0.03, 0.1), (-0.02, -0.06), (0.02, 0.08), (-0.03, -0.05), (0, 0.04)]
+for k in range(5):
+    p = [(xs[k], ends[k], out[k][1]), (xs[k + 1], ends[k + 1], out[k + 1][1]), (xs[k + 1], tops[k + 1], out[k + 1][0]), (xs[k], tops[k], out[k][0])]; uv = [CLOTH(x + 0.5, y) for x, y, _ in p]; l = [0.76 if out[i][1] > 0 else 0.62 for i in (k, k + 1, k + 1, k)]
+    m.poly(p, FRONT, l, uv, n=FRONT); m.poly(p, (0, 0, -1), [v * 0.82 for v in l], uv, n=(0, 0, -1))
+m.save('cloth', True)
+# The bell, from its rim up, and the horn: it lies, its mouth towards +X.
+m = Mesh(); round_(m, [(0.98, 0, 0.75), (0.86, 0.3, 0.95), (0.62, 1.1, 0.85), (0.42, 1.7, 0.7), (0.14, 1.94, 1), (0.1, 2.66, 0.6)], BRONZE); m.save('bell', True)
+m = Mesh(); round_(m, [(1.42, 0, 1), (0.98, 0.32, 0.6), (0.52, 0.94, 0.8), (0.26, 1.84, 0.7), (0.2, 2.54, 0.5)], BRONZE); m.p = [np.array([p[1], p[0], p[2]]) for p in m.p]; m.n = [np.array([n[1], n[0], n[2]]) for n in m.n]; m.i = [m.i[k + j] for k in range(0, len(m.i), 3) for j in (0, 2, 1)]; m.save('horn', True)
 (Path(sys.argv[1]) if len(sys.argv) > 1 else Path('/dev/stdout')).write_text(json.dumps({'names': NAMES, 'courses': TABLE}) + '\n')
