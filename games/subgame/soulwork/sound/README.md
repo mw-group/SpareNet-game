@@ -115,3 +115,20 @@ ear.stop();                         // 离开场景
 
 **怪**：高盘的三种和收绳的，每一招的预备声都按 02 的时间做好接好了，最响处就是打到的那一刻；改了 `hit` 要跑 `check-ear.mjs`。吊链的三种只有脚步、在附近、倒下，招式还没有；已经有的零件：`listen-lifts` `listen-strikes` `rust-runs`（最响处正好在 0.8 秒的最后）`rust-leaps`，`linked-holds`，`scrape-cuts` `powder-flies` `sack-bursts`。绳子的消息都有声音，绷直是一声低音，拖人的时候绞盘一直转（`gather-hauls`）。
 收绳的曲子 `gather1`、`gather2` 小节一样，按他的 `phase` 换；倒下 2 秒后绳子松，8 秒后 `gather-end` 响一遍，剩一个低音。
+
+## 三个结局的十五张画面（`shots.ts`，程序 `shots.py`）
+
+照 `docs/SHOTS.md` 做，一张画面一个文件，从墨开始化开的那一刻算起，秒数和分镜对得上。**给放画面的（01、10）**：
+
+1. 第一张以前先 `ear.stop()`，再 `await ctx.load(SHOT_FILES('given'))`；
+2. 换到第 n 张的那一刻 `shots.show('given', n)`，每帧 `shots.update(dt)`，暂停时不调就停住；
+3. 最后或者跳过时 `shots.stop()`；回标题以后重新建 `Ear`。
+4. 按住三秒：按下去 `const h = shots.hold()`，松手或满了 `h.stop()`。纸条、印章仍用 `ui-slip` `ui-seal`。
+
+| 画面 | 文件 | 里面的时刻（秒） |
+|---|---|---|
+| 还回去 1 到 5 | `end-lead` `end-houses` `end-footstep` `end-nests` `end-bowls` | 三格铅 1.7、2.9、4.1；屋子近 2.05、远 3.15，哭 4.35 到 6；脚步 0.1 到 2，地板 4.15；风 2.5 停，草 2.5 起；她收碗到 6，水 7.2 到 10.8，扣碗 11.35 |
+| 剪绳 1 到 5 | `end-chain` `end-away` `end-tilt` `end-scales` `end-one-more` | 锤子的尾声 3 秒，以后没有；钟 0.9、2.35、3.8、5.25，一声比一声轻；木头 1.45 到 2.6，绳子一个音到完；小秤近处 1.3 先停，最后一杆 4.8；碗 0.95 |
+| 站上去 1 到 5 | `end-wind-stops` `end-needle` 街上的 `air-street` `end-far-wind` `end-cools` | 风 1.5 停，问句在这以后；指针 2.36 停，喇叭 2.7，开窗 4.75，倒水 5.75，咳嗽 7.05；第三张和平常走过一样；第五张碗 0.95，汤 6.5 起淡，9.5 没有 |
+
+哭只有呼吸，没有嗓音。剪绳第 2 张没有喊声，也没有别的。改了哪张的时刻，告诉 08。

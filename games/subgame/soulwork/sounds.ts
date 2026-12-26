@@ -1,5 +1,5 @@
 // Written by sound/install.mjs: run it again instead of changing this file.
-// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py, sound/door.py, sound/ui.py, sound/guide.py, sound/cast.py, sound/low.py, sound/street.py, sound/bear.py, sound/high.py, sound/chain.py, sound/tools.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json, soulwork-door.json, soulwork-ui.json, soulwork-guide.json, soulwork-cast.json, soulwork-low.json, soulwork-street.json, soulwork-bear.json, soulwork-high.json, soulwork-chain.json, soulwork-tools.json.
+// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py, sound/door.py, sound/ui.py, sound/guide.py, sound/cast.py, sound/low.py, sound/street.py, sound/bear.py, sound/high.py, sound/chain.py, sound/tools.py, sound/shots.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json, soulwork-door.json, soulwork-ui.json, soulwork-guide.json, soulwork-cast.json, soulwork-low.json, soulwork-street.json, soulwork-bear.json, soulwork-high.json, soulwork-chain.json, soulwork-tools.json, soulwork-shots.json.
 import type { Ctx } from '../../../engine/api/core';
 
 export const SOUNDS: Record<string, string> = {
@@ -837,6 +837,21 @@ export const SOUNDS: Record<string, string> = {
   'flask-does-more': 'sfx/flask-does-more.mp3',
   'way-goes': 'sfx/way-goes.mp3',
   'way-comes': 'sfx/way-comes.mp3',
+  'end-lead': 'sfx/end-lead.mp3',
+  'end-houses': 'sfx/end-houses.mp3',
+  'end-footstep': 'sfx/end-footstep.mp3',
+  'end-nests': 'sfx/end-nests.mp3',
+  'end-bowls': 'sfx/end-bowls.mp3',
+  'end-chain': 'sfx/end-chain.mp3',
+  'end-away': 'sfx/end-away.mp3',
+  'end-tilt': 'sfx/end-tilt.mp3',
+  'end-scales': 'sfx/end-scales.mp3',
+  'end-one-more': 'sfx/end-one-more.mp3',
+  'end-wind-stops': 'sfx/end-wind-stops.mp3',
+  'end-needle': 'sfx/end-needle.mp3',
+  'end-far-wind': 'sfx/end-far-wind.mp3',
+  'end-cools': 'sfx/end-cools.mp3',
+  'end-hold': 'sfx/end-hold.mp3',
 };
 export const MUSIC: Record<string, string> = {
   title: 'sfx/title.mp3',

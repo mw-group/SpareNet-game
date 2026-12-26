@@ -221,6 +221,16 @@ for (const id of ['high', 'chain']) { // The High Pan and the Chain, made up unt
   await rest(); ok(!had('scale-moves') && !had('scale-greater'), 'the scale stands'); w.deeds.done.push('gate-swallower'); await rest(); await rest(); ok(had('scale-moves') === 1 && !had('scale-greater'), 'one step, once');
   const boss = foeBody('allbearer', SORTS.allbearer); boss.id = 990; ear.tell({ t: 'won', room: 'x', boss }); w.deeds.done.push('low-bearer'); await run(30); const songs = q.log.filter((l) => 'music' in l).map((l) => l.music ?? 'none'); ok(songs.at(-2) === 'bear-end' && songs.at(-1) === 'none', 'his tune once and to its end: ' + songs.slice(-3)); ok(!had('scale-greater'), 'not before he rests'); await rest(); await rest(); ok(had('scale-greater') === 1, 'the great step, once');
 }
+{ // The fifteen pictures of the endings: every file is there and fetched, each picture has the sound that was made for it, nothing goes on after the last
+  const { Shots, SHOTS, SHOT_FILES } = await import('./shots.ts'); const long = { given: [6, 6, 6, 6, 13], cut: [6, 6, 6, 6, 11], stood: [6, 6, 6, 6, 11] };
+  for (const end of Object.keys(SHOTS)) {
+    const q = listener([]), tracks = []; let t = 0; q.ctx.audio.track = (n, o = {}) => { ok(SOUNDS[n], 'no file ' + n); const l = { n, from: t, volume: o.volume ?? 1, stop(f) { l.to ??= t + (f ?? 0); } }; tracks.push(l); return l; };
+    await q.ctx.load(SHOT_FILES(end)); ok(SHOTS[end].length === 5, end + ': five pictures'); const s = new Shots(q.ctx);
+    for (let n = 1; n <= 5; n++) { s.show(end, n); for (let i = 0; i < long[end][n - 1] * 60; i++) { t += DT; q.at(t); s.update(DT); } ok(tracks.filter((l) => !(l.to <= t)).length <= 1, `${end} ${n}: two pictures at once`); }
+    s.stop(); ok(q.loops.every((l) => l.to !== null) && tracks.every((l) => l.to !== undefined), end + ': something goes on'); const hand = s.hold(); hand.stop(); ok(tracks.at(-1).n === 'end-hold' && tracks.at(-1).to !== undefined, 'the hand');
+    ok(q.log.length === SHOTS[end].flatMap((x) => x.also ?? []).length, end + ': ' + q.log.map((l) => l.n)); console.log(`  ending ${end}: ${[...tracks.slice(0, -1).map((l) => `${l.n} at ${l.from.toFixed(0)}`), ...q.log.map((l) => `${l.n} at ${l.t.toFixed(1)}`)].join(', ')}`);
+  }
+}
 // From one land into the next, on the real ground and both ways: the air never breaks off and never leaps, though the files come late
 for (const [from, to] of [['gate', 'field'], ['gate', 'pillar'], ['field', 'pillar']]) for (const back of [false, true]) {
   const all3 = areas.filter((a) => a.id === from || a.id === to), seam = all3[0].seams.find((q) => q.to === to) ?? all3[1].seams.find((q) => q.to === from), X = (seam.a[0] + seam.b[0]) / 2, Z = (seam.a[1] + seam.b[1]) / 2, along = Math.abs(seam.a[0] - seam.b[0]) < 0.1;

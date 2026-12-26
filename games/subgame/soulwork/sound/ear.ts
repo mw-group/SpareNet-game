@@ -194,7 +194,7 @@ const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-i
   chain: ['chain-bears', 'chain-drags', 'joint-padded', 'joint-bare', 'step-link', 'land-link', 'roll-link', 'wall-knock', 'wall-answer', 'crumb-rings', 'tube-hears', 'two-parted', 'two-freed'] };
 const local = (id: string): string[] => { const of = PLACES[id] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); };
 /** What is not fetched at the start of the game. */
-export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED, ...Object.keys(PLACES).flatMap(local)];
+export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED, ...Object.keys(PLACES).flatMap(local), ...Object.keys(SOUNDS).filter((n) => n.startsWith('end-'))];
 /** What a thing that comes down sounds like: by the name of its place, else always the same one for the same place. */
 const DOWN = ['drop-wardrobe', 'drop-bed', 'drop-chairs'], WHISTLE = 1.2;
 /** Of what a floor is made; everything else is stone. */

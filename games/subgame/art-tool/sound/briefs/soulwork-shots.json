@@ -1,0 +1,115 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "The three endings, one file for each picture (docs/SHOTS.md). Not made by Codex: the program is sound/shots.py.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker.",
+ "mood": "Quiet. Nothing swells, nothing consoles.",
+ "music": [],
+ "effects": [
+  {
+   "name": "end-lead",
+   "seconds": 6.2,
+   "often": "once",
+   "what": "Three pieces of lead cool, one after the other.",
+   "zh": "还回去 1：三格铅冷下来"
+  },
+  {
+   "name": "end-houses",
+   "seconds": 7.2,
+   "often": "once",
+   "what": "Two houses stand on the ground again; somebody weeps behind a window, breath only.",
+   "zh": "还回去 2：屋子落地"
+  },
+  {
+   "name": "end-footstep",
+   "seconds": 6.4,
+   "often": "once",
+   "what": "Steps on the ceiling stop; the floor answers once.",
+   "zh": "还回去 3：第一个脚印"
+  },
+  {
+   "name": "end-nests",
+   "seconds": 7.0,
+   "often": "once",
+   "what": "The wind stops, the grass stands up.",
+   "zh": "还回去 4：窝"
+  },
+  {
+   "name": "end-bowls",
+   "seconds": 13.0,
+   "often": "once",
+   "what": "Bowls, then only water, then the last bowl on the wood.",
+   "zh": "还回去 5：洗碗"
+  },
+  {
+   "name": "end-chain",
+   "seconds": 3.4,
+   "often": "once",
+   "what": "The end of the last stroke of the hammer, then nothing.",
+   "zh": "剪绳 1：锤子的尾声"
+  },
+  {
+   "name": "end-away",
+   "seconds": 7.6,
+   "often": "once",
+   "what": "Wind, and a bell that gets fainter.",
+   "zh": "剪绳 2：低盘远了"
+  },
+  {
+   "name": "end-tilt",
+   "seconds": 7.4,
+   "often": "once",
+   "what": "Low wood that ends itself, then one tone of a rope.",
+   "zh": "剪绳 3：大梁翘着"
+  },
+  {
+   "name": "end-scales",
+   "seconds": 5.6,
+   "often": "once",
+   "what": "Hands of small scales, fewer and fewer.",
+   "zh": "剪绳 4：小秤停下"
+  },
+  {
+   "name": "end-one-more",
+   "seconds": 2.4,
+   "often": "once",
+   "what": "A bowl is set down.",
+   "zh": "剪绳 5：多一只碗"
+  },
+  {
+   "name": "end-wind-stops",
+   "seconds": 2.0,
+   "often": "once",
+   "what": "Wind on the beam stops.",
+   "zh": "站上去 1：风停"
+  },
+  {
+   "name": "end-needle",
+   "seconds": 8.0,
+   "often": "once",
+   "what": "A needle comes to rest; a morning like any other.",
+   "zh": "站上去 2：指针停住"
+  },
+  {
+   "name": "end-far-wind",
+   "seconds": 7.4,
+   "often": "once",
+   "what": "Wind, very far.",
+   "zh": "站上去 4：远处的风"
+  },
+  {
+   "name": "end-cools",
+   "seconds": 10.0,
+   "often": "once",
+   "what": "A bowl is set down, the soup goes quiet.",
+   "zh": "站上去 5：先凉一凉"
+  },
+  {
+   "name": "end-hold",
+   "seconds": 3.0,
+   "often": "once",
+   "what": "Paper takes up ink for three seconds.",
+   "zh": "按住三秒"
+  }
+ ]
+}
