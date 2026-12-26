@@ -69,7 +69,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
     '看门人的凳子。\n脚下的石头，磨出了两个窝。',
   ] },
   'look-crates': { text: ['Every label is in a different hand. They all name the same goods.', '札の字は、どれも違う。書いてある品は、どれも同じだ。', '签条上的字各不相同。写的都是同一种货。'] },
-  'look-receipts': { text: ['Receipts, ankle deep.', '預かり証が、くるぶしまで積もっている。', '收条，积到脚踝那么深。'] },
+  'look-receipts': { text: ['Receipts, lying where they were let go.', '預かり証が、落ちたままになっている。', '收条，掉在哪里，就还在哪里。'] },
   'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは、白い。低いほうには、灯がともっている。あいだに、梁が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
 
   // ═════════ The second area, the Dropfields: docs/FIELD.md ═════════

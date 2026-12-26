@@ -292,7 +292,7 @@ const talks: Talk[] = [
     ['It is soft.', 'やわらかい。', '是软的。'],
   ] },
   { id: 'guide-receipts', area: 'gate', lamps: 2, lines: [
-    ['Receipts all over the weighing hall, ankle deep.', '量りの間は、預かり証だらけ。くるぶしまである。', '称重厅里到处是收条，积到脚踝那么深。'],
+    ['There are receipts on the floor of the weighing hall.', '量りの間の床に、預かり証が落ちています。', '称重厅的地上，掉着几张收条。'],
     ['I wanted to pick one up. When I bend down, my feet go up.', '一枚、拾おうとしたの。かがむと、足が上がってしまう。', '我想捡一张。一弯腰，脚就上去了。'],
     ['So I have only read the ones that lie face up.', 'だから、表を向いているのしか、読んでいない。', '所以只看过正面朝上的那几张。'],
     ['They all say thank you.', 'どれも、「ありがとうございました」で終わっている。', '每张最后都写着“多谢光临”。'],
