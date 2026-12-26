@@ -1,0 +1,70 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "The second set of parts of the DROPFIELDS, second place of a dark, melancholy action adventure seen from behind the hero: a wide, empty, windy plain under the edge of a city that hangs in the sky. Whatever grew too heavy up there was pushed over the edge, and it lies here. NOTHING HERE IS RUBBISH: every single thing was somebody's favourite; the people who fell after their things have set them up again as at home, without walls.\nTHE LOOK IS CHOSEN: refs/field.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/sheet.jpg shows the ACCEPTED first set of this same place: same wood, same cloth, same strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: a DRY brush, streaky, much paper left white; the paper a little yellower than next door (about #dcd6c4), ink a warm black (about #1d1b19); warm greys, never blue; no other colour. The plain itself is pale, so the things standing alone (chair, door, wardrobe, clock, bed) may be dark and strong in outline; the great masses (heap, gable) have one lit side of middle grey, average brightness 105 to 140, broad calm planes, dark only in the gaps. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction: clear planes, not little facets.\nOld furniture of no particular country: solid, turned legs, panels, worn by hands. No writing, no letters, no brand, no cross-like marks.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/drop.jpg, painted for that first set. Paint nothing, make no new picture, use no image tool. Take planks, cloth, wood ends, plaster, rope and dark gaps from where they are; turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. Embed exactly these bytes of the JPEG in every .glb and prove it with a checksum.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 120 metres away over an open pale plain. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels; ink strokes are broad (at least 3 cm).",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide on a pale plain in paper-coloured mist, each with a dark plain figure of a man 1.8 m high: (1) sw-gable standing, seen from the front, and beside it lying flat on a slope of 25 degrees with the figure walking on it; (2) sw-knot with two sw-rope above it, a pile of mattresses, the table with its plates. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-gable",
+   "triangles": 260,
+   "what": "The only wall of a house on the whole plain: a gable wall x -4.2..4.2, y -0.2..0.2, height 0..7.4 at the eaves and 9.4 at the point, of old plaster over timber, one window 1.4 wide and 1.8 high (sill at height 2.6, bars and shutters, one shutter open, one sees THROUGH it), a pale place where a picture hung. Both sides are seen: outside plaster, inside wallpaper gone grey. Closed all round, because it falls over flat on its back (+Y) and becomes a ramp that one walks on: the front must have no part sticking out more than 6 cm.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-mattress",
+   "triangles": 140,
+   "what": "Eight mattresses, one on the other, x -2.6..2.6, y -2..2, height 0..0.9: broad, soft, a little shifted, the seams told by one dark line each, two corners hanging down. Only the uppermost is clean paper white, the lower ones grey. In the middle of the top a wide shallow dent.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-table",
+   "triangles": 150,
+   "what": "A long kitchen table with FIVE legs, x -1.5..1.5, y -1.8..1.8, height 0..0.8: the fifth leg, of another kind than the others, stands at the edge in the middle of the long side +X. On it, laid for a meal, six plain plates and a jug, no food. Closed all round.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-mat",
+   "triangles": 20,
+   "what": "A door mat, x -0.4..0.4, y -0.28..0.28, height 0..0.045, thick, worn through in two places where feet stood, edge a little uneven. No underside.",
+   "far": "one simple closed form of at most 2 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-mirror",
+   "triangles": 70,
+   "what": "A standing mirror with a round top, x -0.35..0.35, y -0.25..0.25, height 0..1.75, on two feet. In the frame NO glass: one sees through it. Closed all round.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-deck",
+   "triangles": 60,
+   "what": "What one walks on upon the heap, for laying side by side: x -1..1, y -1..1, upper side at height 0 (uneven by at most 3 cm), down to -0.2: the back of a wardrobe, two doors and a table top laid beside each other, gaps dark and closed. Borders fit each other in any direction, also turned by 90 degrees; no end faces. Middle grey and calm.",
+   "far": "one simple closed form of at most 4 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-rope",
+   "triangles": 64,
+   "what": "A piece of the rope that ties the city down, thick as a house, for stacking upwards: about 4.6 wide at x and y (within -2.4..2.4), height 0..10, three strands twisted by exactly one third of a turn, so that the upper border is the same line as the lower one; open there. Broad calm dry strokes along the strands, no single fibres.",
+   "far": "one simple closed form of at most 18 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-knot",
+   "triangles": 320,
+   "what": "The knot of that rope round a stake of black wood: x -3.4..3.4, y -3.4..3.4, height 0..5: two great turns lying one on the other, one end tucked in and pulled tight, above it at height 5 the open border that fits sw-rope exactly. Freshly tightened: where hands pulled, the strands are pale.",
+   "far": "one simple closed form of at most 40 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-plot",
+   "triangles": 130,
+   "what": "A small plot of ground fenced off with chair legs and one string: a square ring x -3..3, y -3..3, 0.7 high, ten thin crooked posts, one string from post to post, open on the side -Y between x -0.6 and 0.6; inside, off the middle, a spade standing upright in the ground, 1.1 high. No earth moved, no mound, no stone.",
+   "far": "one simple closed form of at most 30 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/drop.jpg",
+  "art-tool/models/sw-field-1/sheet.jpg"
+ ]
+}

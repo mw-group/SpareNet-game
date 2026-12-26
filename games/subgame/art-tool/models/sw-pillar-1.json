@@ -1,0 +1,89 @@
+{
+ "game": "soulwork",
+ "thin": "3 cm",
+ "gap": "2 cm",
+ "what": "The parts of the PILLAR, third place of a dark, melancholy action adventure seen from behind the hero: the hollow inside of an enormous tower, forty metres square and ninety high. In its middle hangs a needle, as long as the tower: the pointer of the great balance of the world. One day the needle stood a hair's breadth off. Nobody was allowed to report it. So they pushed against it with timber; when it did not move, they chiselled out the nought on the wall and cut a new one beside it; at last they built every storey askew after the new nought, until the needle LOOKED straight. The needle is right. The tower is crooked.\nTHE LOOK IS CHOSEN: refs/pillar.jpg and refs/pillar-2.jpg are the pictures of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg and refs/sheet.jpg show ACCEPTED parts of the neighbouring place: same ink black, same paper white, same width of brush strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: calm upright washes, clean and exact masonry of people who measured everything; the paper yellowish like an account book (about #dbd3bf), ink a warm black (about #1d1b19); warm greys, never blue; a single dull indigo (#3c4656) only on the cloth named below. The walls are quiet: average brightness 120 to 150, nothing under 60 but the joints; the timber and the needle are the dark strokes. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction and darkens the depth of the shaft itself: paint no gradient from top to bottom, make clear planes, not little facets.\nEVERY PART IS BUILT PERFECTLY UPRIGHT AND LEVEL. The program tilts the storeys, the frames and the props itself; what hangs stays plumb. No writing, no letters, no figures, no cross-like marks.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with refs/pillar.jpg and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Four such pictures are enough: smooth old masonry of large exact blocks with thin joints; heavy squared timber with broken splintered ends; dark iron of the needle with long vertical strokes; pale polished stone, stone dust, cord and lead.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the set, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted. At least 100 pixels per metre on what the player stands beside, 50 on the shaft wall. The same part stands ten times in a row and ten times in a stack without the eye finding the repetition: no single striking stain in its middle.\nLIGHT: soft light from high above is painted in, but weak on upright faces; tops are lightest, undersides darkest.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things, and sees them up to 60 metres above and below himself across the open middle of the shaft. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels; ink strokes are broad (at least 3 cm).",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 high in paper-coloured mist, each with a dark plain figure of a man 1.8 m high: (1) the foot: shaft wall three pieces wide and three high, sw-needle twice with sw-needle-tip below it ending 0.4 above the ground beside sw-hollow, one sw-frame turned by four degrees with sw-cord hanging plumb in it, so that one sees the angle between them; (2) a row of six sw-prop leaning towards the needle from a gallery, and a wall with seven sw-nought and one sw-nought-new beside them. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-shaft",
+   "triangles": 40,
+   "what": "The inner wall of the shaft, for rows and stacks: x -2..2, height 0..6, front about y 0 (blocks step by at most 4 cm), no back: large exact blocks, five courses, thin joints, one shallow ledge line. Borders left, right, top and bottom fit the same piece again.",
+   "far": "one simple closed form of at most 4 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-shaft-b",
+   "triangles": 64,
+   "what": "The same wall with something in it: x -2..2, height 0..6: an old walled-up window niche 1.2 wide and 2.4 high, 0.25 deep, its sill worn. Borders exactly those of sw-shaft.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-slit",
+   "triangles": 90,
+   "what": "The window high up from which all the light comes, set round an opening x -1.2..1.2, height 0..8 that stays EMPTY: a deep jamb of blocks left and right (x -1.6..-1.2 and 1.2..1.6, y -0.15..1.1), a flat arch above up to height 8.6, a sloping sill below down to -0.5. The inner faces of the jamb are nearly white: light falls along them.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-needle",
+   "triangles": 56,
+   "what": "A piece of the needle, for stacking upwards: height 0..8, eight-sided, about 0.7 wide at x and y (within -0.36..0.36), dark iron with one light edge, a fine raised spine; the upper border is the same line as the lower one, open there. Absolutely straight.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-needle-tip",
+   "triangles": 70,
+   "what": "The end of the needle: its upper border at height 8 fits sw-needle, open there; downwards it narrows slowly and evenly to a real point at x 0, y 0, height 0. The last half metre is bright from being polished.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-hollow",
+   "triangles": 60,
+   "what": "A round plate of pale stone let into the floor: radius 1.3, upper side at height 0.03, rim going down to -0.1, in its middle a round hollow 0.8 wide and 0.14 deep, polished like glass by a weight that rested in it: that was the oldest nought. Twelve-sided or rounder. A ring of ink round the hollow.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-prop",
+   "triangles": 60,
+   "what": "A squared timber with which they pushed against the needle, now broken: it lies along X, x 0..2.8, y -0.15..0.15, z -0.16..0.16; at x 0 an iron shoe, at x 2.8 broken off in three long splinters. Closed all round. A strip of dull indigo cloth is wound round it where shoulders leaned.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-frame",
+   "triangles": 110,
+   "what": "A door frame without a door: outside x -2.5..2.5, y -0.2..0.2, height 0..3.95; jambs 0.35 wide, a lintel 0.35 high with a small carved balance beam in the middle (flat relief), no threshold. Heavy timber, seen from both sides and walked through. Closed all round. Jambs go 0.3 below 0.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-cord",
+   "triangles": 40,
+   "what": "A line with a weight, the only thing that shows what is upright: a cord 5 cm thick from height 2.4 down to 0.3, four-sided, open above; at it a slim pointed lead weight 0.22 wide, its point at height 0. Exactly straight.",
+   "far": "one simple closed form of at most 10 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-nought",
+   "triangles": 14,
+   "what": "A struck-out nought cut into the wall, only the cut itself, no ground behind it: flat dark shapes at y -0.02 facing -Y inside x -0.35..0.35, height 0..1.3: ONE long upright groove 5 cm wide from height 0.35 to 1.3; one short slanting groove that crosses only its LOWER half; below its end a round hollow 0.22 wide around height 0.16, with a pale lower edge. The two grooves are of very different length and never cross in the middle: it must NOT look like a cross.",
+   "far": "exactly the same shapes with at most 8 triangles."
+  },
+  {
+   "name": "sw-nought-new",
+   "triangles": 60,
+   "what": "The newest nought, not struck out: the same long upright groove and the round hollow, but freshly cut: edges paper white, and on the floor below (height -1.6, given by the program, so make it as a separate low heap standing at height -1.6..-1.45, x -0.4..0.4, y -0.6..-0.05) a small heap of white stone dust with a chisel lying on it.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-table-level",
+   "triangles": 130,
+   "what": "The table of the keepers, x -1.4..1.4, y -1..1, height 0..0.82: plain and exact; under two of its legs neat wooden wedges, on it four bowls, each with a small wedge under one side, and an open book without writing. Closed all round.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/pillar.jpg",
+  "soulwork/art/concepts/pillar-2.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "art-tool/models/sw-gate-2/sheet.jpg"
+ ]
+}

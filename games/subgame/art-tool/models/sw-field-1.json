@@ -1,0 +1,64 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "The first set of parts of the DROPFIELDS, second place of a dark, melancholy action adventure seen from behind the hero: a wide, empty, windy plain under the edge of a city that hangs in the sky. Whatever grew too heavy up there was pushed over the edge, and it lies here. NOTHING HERE IS RUBBISH: every single thing was somebody's favourite; the people who fell after their things have set them up again as at home, without walls.\nTHE LOOK IS CHOSEN: refs/field.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg and refs/sheet.jpg show ACCEPTED parts that stand in the neighbouring place: same ink black, same paper white, same width of brush strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: a DRY brush, streaky, much paper left white; the paper a little yellower than next door (about #dcd6c4), ink a warm black (about #1d1b19); warm greys, never blue; no other colour. The plain itself is pale, so the things standing alone (chair, door, wardrobe, clock, bed) may be dark and strong in outline; the great masses (heap, gable) have one lit side of middle grey, average brightness 105 to 140, broad calm planes, dark only in the gaps. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction: clear planes, not little facets.\nOld furniture of no particular country: solid, turned legs, panels, worn by hands. No writing, no letters, no brand, no cross-like marks.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with refs/field.jpg and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Five such pictures are enough: furniture wood in middle grey (planks, panels, turned pieces); dark furniture ends and black gaps between heaped things; pale quilted cloth and blanket; old plaster and greyed wallpaper; very thick rope strands and stone. A SECOND SET (a gable wall, mattresses, a rope thick as a house, a table, a mat) will use the same picture later: keep a good place for plaster, wallpaper, mattress cloth and rope in it although this set hardly needs them.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the set, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted. At least 100 pixels per metre on what the player stands beside. The same part stands three times in a row without the eye finding the repetition: no single striking stain in its middle.\nLIGHT: soft light from high above on the left is painted in, but weak on upright faces, because every part is also used turned; tops are lightest, undersides and feet darkest.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 120 metres away over an open pale plain. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels; ink strokes are broad (at least 3 cm).",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide on a pale plain in paper-coloured mist, each with a dark plain figure of a man 1.8 m high: (1) a hill made of nine sw-heap and three sw-heap-top, a row of three sw-chairs in front, two single chairs; (2) twelve doors standing by themselves in crooked rows, four wardrobes side by side, a bed and three clocks. The figure has to be found at once in both; the heap must read as one dark mass from far and as single pieces of furniture from near.",
+ "models": [
+  {
+   "name": "sw-heap",
+   "triangles": 130,
+   "what": "A piece of the side of a hill of heaped furniture, for stacking and for rows: x -2..2, height 0..3, front between y -0.35 and y 0, no back. Chests, drawers, table tops, bed heads and chair backs wedged together like dry stone, six to eight LARGE pieces, one or two legs sticking out (at most 12 cm), the gaps between them simply black. Borders left, right, top and bottom fit the same piece again in every direction. Mirrored and shifted it must not be recognised as the same piece.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-heap-top",
+   "triangles": 120,
+   "what": "The upper end of that hill side: x -2..2, height 0..1.2, y -0.35..1.2: the border below fits the top of sw-heap, then it bends back to a flat top at height about 0.9 (0.75 to 1.05) that ends straight at y 1.2; on the edge a tipped chair back, a rolled mattress and the leg of a table make the outline ragged, up to height 1.2. Joined left and right without a gap.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-chairs",
+   "triangles": 190,
+   "what": "A piece of an endless row of chairs that stops the feet and not the eye: x -2..2, y -0.45..0.45, height 0..1.1: four wooden chairs, no two alike, all looking to -Y and all TIPPED BACK by about twenty degrees, a stone or a wooden wedge under the front legs, so that whoever sat in them would look up at the sky. Every chair closed all round, not touching the borders.",
+   "far": "one simple closed form of at most 40 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-chair",
+   "triangles": 76,
+   "what": "One single chair of the same kind, x -0.3..0.3, y -0.42..0.42, height 0..1.1, looking to -Y, tipped back by twenty degrees with a flat stone under its front legs, seat worn pale in the middle.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-leaf",
+   "triangles": 84,
+   "what": "A house door standing upright by itself in its frame, x -0.55..0.55, y -0.08..0.08, height 0..2.3, shut, seen from both sides: four panels, a round knob worn bright, pale paint nearly gone. At its foot on the side -Y nothing (the mat is another part).",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-wardrobe",
+   "triangles": 120,
+   "what": "A tall wardrobe with two doors, x -0.55..0.55, y -0.3..0.3, height 0..2.1, all doors shut tight, a cornice, short feet, a dark line between the leaves. A MONSTER THAT LOOKS LIKE THIS stands among them and differs only by a gap in its door: so this one is plain, heavy and quiet.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-bed",
+   "triangles": 130,
+   "what": "A made bed, x -1..1, y -1.5..1.5, height 0..0.62 (the head board at y 1.5 up to 1.15): turned posts, a smooth pale blanket hanging down at both sides, one pillow, neat as if somebody came home tonight. Its underside at height 0.28 is seen by whoever crouches: closed.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-clock",
+   "triangles": 96,
+   "what": "A tall standing clock, x -0.3..0.3, y -0.3..0.3, height 0..2: a case with a long narrow door, a round pale dial with two plain hands and no figures, a small roof. It is also used at 0.55 and at 0.8 of its height, scaled as a whole.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "art-tool/models/sw-gate-2/sheet.jpg"
+ ]
+}
