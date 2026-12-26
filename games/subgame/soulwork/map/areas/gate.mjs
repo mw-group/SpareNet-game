@@ -210,7 +210,7 @@ if (made('buttress-high')) {
 }
 if (made('buttress')) { prop('p-buttress', -23.5, 24, -93, 90); block(-23.5, -94.2, -21.9, -91.8, 24, 7.6, 'unseen'); }
 if (made('breach')) {
-  prop('p-breach', 15.6, 2, -198.5, -90); block(14.3, -201.1, 15.6, -195.9, 2, 0.9, 'unseen');
+  prop('p-breach', 15.6, 1.94, -198.5, -90); block(14.3, -201.1, 15.6, -195.9, 2, 0.9, 'unseen');
   prop('p-breach', 8, 24, -66.6, 180); block(5.4, -67.9, 10.6, -66.6, 24, 0.9, 'unseen');
 }
 if (made('net')) {
