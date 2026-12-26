@@ -52,7 +52,7 @@ block(-18.25, -126.35, -17.55, -125.65, 0, 0.8, 'chair'); prop('p-chair', -17.9,
 block(-13, -128, -9.6, -125, 0, 2); foe('rim-1', 'tethered', -11.4, 0, -130, 330);
 // ───── First lamp. The basket hangs above it from the first minute.
 pad(-20, -152, 22, -122.5, 0, 'stone', THICK); low(-20, -160, -20, -122.5, 0); block(-19, -146, -15.4, -141, 0, 1.6); block(14, -132, 18, -129, 0, 2.2);
-wall(0.4, -122.5, 16.4, -122.5, 0, 23.4, ROCK); wall(16.4, -122.5, 22, -122.5, 0, 15.8, ROCK); wall(22, -152, 22, -122.5, 0, 15.8, ROCK);
+wall(0.4, -122.5, 16.4, -122.5, 0, 23.7, ROCK); wall(16.4, -122.5, 22, -122.5, 0, 15.8, ROCK); wall(22, -152, 22, -122.5, 0, 15.8, ROCK);
 t.rest('lamp', 8, 0, -140, 200, [6.35, 0, -140.2, 150]);
 person('bowls', 'bowls', 12, 0, -136, 210); t.body(12, 0, -136, 210, 0.6, -0.61, 0.3, 1.2); t.body(12, 0, -136, 210, 1.6, 0.4, 0.85, 0.57);
 item('cloth', 'fish', -16, 0, -148, { chest: true });
@@ -137,18 +137,18 @@ pad(16.4, -212, 32, -198, 8, 'rock', THICK); wall(16.4, -212, 32, -212, 8, 7, RO
 foe('cliff-1', 'tethered', 27, 8, -200, 200);
 sign('board-cliff', 24, 8, -199, 180);
 slope(25, -198, 30, -182, 8, 16, 'n', 'steps', THICK); wall(25, -198, 25, -182, 8, 13, ROCK); wall(16.4, -198, 25, -198, 8, 13, ROCK); rail(30, -198, 30, -182, 8, 16, 'low'); cliff(29.2, -198, 29.2, -182, -60, 8);
-pad(22, -182, 34, -168, 16, 'rock', THICK); wall(22, -182, 22, -168, 16, 7, ROCK); low(22, -182, 25, -182, 16); low(30, -182, 34, -182, 16); low(34, -178, 34, -168, 16); cliff(33.2, -182, 33.2, -168, -60, 16);
+pad(22, -182, 34, -168, 16, 'rock', THICK); wall(22, -182, 22, -168, 15.8, 7.2, ROCK); low(22, -182, 25, -182, 16); low(30, -182, 34, -182, 16); low(33.78, -178, 33.78, -168, 16); cliff(33.2, -182, 33.2, -168, -60, 16);
 foe('cliff-2', 'tethered', 25, 16, -171, 160); foe('cliff-3', 'tethered', 32, 16, -170, 200); 
 item('rivet-2', 'rivet', 23.2, 16, -180.8);
 // The narrow ledge: three metres. A low wall where one has to roll aside from the laden one; behind him it is broken off, and one sees why.
 low(31, -168, 31, -157, 16);
-pad(28, -168, 31, -154, 16, 'rock', THICK); wall(28, -168, 28, -154, 16, 7, ROCK); cliff(30.2, -168, 30.2, -154, -60, 16);
-wall(22, -168, 28, -168, 16, 7, ROCK); low(31, -168, 34, -168, 16);
+pad(28, -168, 31, -154, 16, 'rock', THICK); wall(28, -168, 28, -154, 15.5, 7.5, ROCK); cliff(30.2, -168, 30.2, -154, -60, 16);
+wall(22, -168, 28, -168, 15.5, 7.5, ROCK); low(31, -168, 34, -168, 16);
 // One laden body with its back to the comer; the hook waits round the corner behind it.
 foe('cliff-4', 'leadback', 29.5, 16, -161, 0);
 foe('ledge-1', 'hookarm', 22.8, 16, -150, 60);
 // The crane: the other end of the rope that hangs above the lamp.
-pad(20, -154, 34, -136, 16, 'rock', THICK); low(34, -154, 34, -150, 16); low(34, -141, 34, -136, 16); low(31, -154, 34, -154, 16); wall(20, -154, 28, -154, 16, 7, ROCK); cliff(33.2, -154, 33.2, -136, -60, 16);
+pad(20, -154, 34, -136, 16, 'rock', THICK); low(33.78, -154, 33.78, -150, 16); low(33.78, -141, 33.78, -136, 16); low(31, -154, 34, -154, 16); wall(20, -154, 28, -154, 15.5, 7.5, ROCK); cliff(33.2, -154, 33.2, -136, -60, 16);
 low(20, -154, 20, -147.2, 16); low(20, -144.8, 20, -136, 16);
 prop('crane', 23, 16, -146, 270);
 foe('crane-1', 'leadback', 31, 16, -140, 200);
@@ -169,9 +169,9 @@ pad(33.4, -126, 38, -122.4, 9, 'rock', THICK); t.data.walls = t.data.walls.filte
 t.ladder('underladder', [36, 9, -120.3], [36, 24, -118.9], 0, { first: 'low' });
 
 // ───── 7. Up to the gate. From here on it is quiet.
-slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120, 15, 10, ROCK); wall(20, -136, 26, -136, 16, 13, ROCK); low(30, -136, 34, -136, 16); rail(30, -136, 30, -120, 16, 24, 'low'); cliff(29.2, -136, 29.2, -120, -60, 16);
+slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120, 15, 10, ROCK); wall(20, -136, 26, -136, 15.5, 9.3, ROCK); low(30, -136, 34, -136, 16); rail(30, -136, 30, -120, 16, 24, 'low'); cliff(29.2, -136, 29.2, -120, -60, 16);
 foe('steps-1', 'tethered', 28, 24, -116, 180);
-pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -116, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -120, 35.4, -120, 24); low(36.6, -120, 38.6, -120, 24); low(16, -120, 26.4, -120, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
+pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -116, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -119.78, 35.4, -119.78, 24); low(36.6, -119.78, 38.6, -119.78, 24); low(16, -119.78, 26.4, -119.78, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
 cliff(35.2, -116.8, 35.2, -82, -60, 24);
 // Over this low wall one has both at once: the white town up in the north-west, the dark one far down in the south-east, and the beam between them.
 sign('look-view', 35.1, 24, -112, 90); sight([34.4, 25.7, -112], [-400, 70, -172], 'the high town, from before the gate'); sight([35.4, 25.7, -112], [80, 6.4, -30], 'towards the low town, from the same place');
@@ -232,8 +232,8 @@ pad(33.4, -122.4, 38, -120, 9, 'rock', THICK);
 cliff(16.6, -119.2, 29.2, -119.2, 14, 24); cliff(29.2, -119.2, 37.2, -119.2, -60, 24); cliff(37.2, -119.2, 37.2, -116.8, -60, 24); cliff(35.2, -116.8, 37.2, -116.8, -60, 24);
 pad(36, -120, 38.6, -116, 24, 'stone', THICK); low(38.6, -120, 38.6, -116, 24); low(36, -116, 38.6, -116, 24); cliff(29.2, -136.8, 33.2, -136.8, -60, 16); cliff(30.2, -153.2, 33.2, -153.2, -60, 16); cliff(30.2, -168.8, 33.2, -168.8, -60, 16);
 cliff(29.2, -181.2, 37.8, -181.2, -60, 16); cliff(29.2, -198.8, 31.2, -198.8, -60, 8); cliff(16.4, -211.2, 31.2, -211.2, -60, 8);
-cliff(35.2, -154.8, 39.2, -154.8, -60, 9); cliff(36.8, -163.2, 39.2, -163.2, -60, 9); cliff(35.2, -164, 35.2, -154.8, -20, 9);
-cliff(34.2, -137.2, 41.2, -137.2, -60, 9); cliff(37.2, -126.8, 41.2, -126.8, -60, 9); cliff(37.2, -126.8, 37.2, -119.2, -60, 9); cliff(34.2, -137.2, 34.2, -119.2, -20, 9);
+cliff(35.2, -154.8, 39.2, -154.8, -60, 9); cliff(36.8, -163.2, 39.2, -163.2, -60, 9); cliff(35.2, -164, 35.2, -154.8, -60, 9);
+cliff(34.2, -137.2, 41.2, -137.2, -60, 9); cliff(37.2, -126.8, 41.2, -126.8, -60, 9); cliff(37.2, -126.8, 37.2, -119.2, -60, 9); cliff(34.2, -137.2, 34.2, -119.2, -60, 9);
 // West of the walls the land goes on, a little lower, over the roofs of the cellar.
 pad(-64, -183, -22, -160, 1.3, 'rock', { thick: 0.45 }); pad(-64, -203, -24.8, -186, 1.3, 'rock', { thick: 0.45 }); pad(-64, -232, -24.8, -206, 1.3, 'rock', { thick: 0.45 }); pad(-64, -186, -38, -183, 1.3, 'rock', { thick: 0.45 }); pad(-64, -206, -47, -203, 1.3, 'rock', { thick: 0.45 });
 pad(-24, -160, -20, -97.6, -0.6, 'rock', THICK); pad(-34, -160, -24, -115, -0.6, 'rock', THICK); pad(-34, -109, -24, -97.6, -0.6, 'rock', THICK);
@@ -268,7 +268,7 @@ sight([8, 1.7, -140], [18.6, 15.6, -146], 'the basket above the first lamp');
 sight([-4, -8.3, -117], [-4, 25.2, -98.4], 'from the pit up to the edge where he sits');
 
 // Between the narrow ledge and the sunken stairs the rock is closed.
-pad(33.98, -178, 35.35, -168, 15.5, 'rock', { thick: 0.6 }); pad(34.6, -168, 35.35, -164, 15.5, 'rock', { thick: 0.6 });
+pad(33.98, -178, 35.42, -168, 15.64, 'rock', { thick: 0.74 }); pad(34.1, -168, 35.42, -163.98, 15.64, 'rock', { thick: 0.74 });
 cliff(34.7, -168, 34.7, -164.6, -20, 15.3);
 // Along the rim of the pit the painted earth stands a hand before the slab: a strip of rock shuts what is between them.
 {

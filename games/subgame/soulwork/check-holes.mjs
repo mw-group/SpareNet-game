@@ -5,7 +5,7 @@
 //   fight  two drawn faces in one place, either of which may win: it flickers when one moves
 //   gap    past something solid: the land has a wall or a floor there and the picture has nothing
 // GRID=metres between eyes (4), TURN=degrees between rays (4), ALL=1 lists every place, OUT=file writes them all as JSON.
-// VIEW=file, a list of [name, x, y, z, yaw, pitch, zoom], draws what is seen from there into VIEW.png instead: backs are red, gaps blue.
+// VIEW=file, a list of [name, x, y, z, yaw, pitch, zoom], draws what is seen from there into VIEW.png instead: backs are red, gaps blue; WHO=1 names the red ones.
 import { registerHooks } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { tmpdir } from 'node:os'; import { deflateSync, crc32 } from 'node:zlib';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const HERE = fileURLToPath(new URL('.', import.meta.url)), RAD = Math.PI / 180, GRID = Number(process.env.GRID ?? 4), TURN = Number(process.env.TURN ?? 4);
@@ -115,13 +115,13 @@ const hit = [0, 0, 0, 0, 0];
 if (process.env.VIEW) {
   const W = 400, H = 260, cols = 3, list = JSON.parse(readFileSync(process.env.VIEW, 'utf8')), rows = Math.ceil(list.length / cols), px = Buffer.alloc((W * cols * 3 + 1) * H * rows, 255), F = Math.tan(29 * RAD) / (H / 2);
   for (let y = 0; y < H * rows; y++) px[y * (W * cols * 3 + 1)] = 0;
-  list.forEach(([, x, y, z, yaw, pitch, zoom = 1], n) => { const a = yaw * RAD, b = pitch * RAD; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+  list.forEach(([title, x, y, z, yaw, pitch, zoom = 1], n) => { const reds = new Map(), a = yaw * RAD, b = pitch * RAD; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const u = (i - W / 2) * F / zoom, v = (H / 2 - j) * F / zoom, up = Math.sin(b) + v * Math.cos(b), on = Math.cos(b) - v * Math.sin(b), l = Math.hypot(1, u, v), d = [(Math.sin(a) * on + Math.cos(a) * u) / l, up / l, (Math.cos(a) * on - Math.sin(a) * u) / l]; near.ray(x, y, z, ...d, 0.05, 200, hit);
     const [f, t, bk, bt] = hit, wall = solid.ray({ x, y, z }, { x: x + d[0] * 60, y: y + d[1] * 60, z: z + d[2] * 60 }) * 60; let c = [235, 235, 230];
     if (t >= 0) { const T = near.T, p = t * 9, e = [0, 1, 2].map((k) => T[p + 3 + k] - T[p + k]), g = [0, 1, 2].map((k) => T[p + 6 + k] - T[p + k]), m = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]], s = Math.hypot(...m), k = 0.55 + 0.25 * m[1] / s + 0.15 * m[0] / s + 0.1 * m[2] / s, h = near.names[near.of[t]].name.length * 37 % 50, fog = Math.min(0.75, f / 110); c = [170 + h, 175, 205 - h].map((q) => q * k * (1 - fog) + 235 * fog); }
-    if (bt >= 0 && bk > 0.7 && bk < f - DEEP) c = [c[0] * 0.4 + 150, c[1] * 0.4, c[2] * 0.4]; else if (wall < 59.9 && wall < f - 1) c = [c[0] * 0.4, c[1] * 0.4, c[2] * 0.4 + 150];
+    if (bt >= 0 && bk > 0.7 && bk < f - DEEP) { c = [c[0] * 0.4 + 150, c[1] * 0.4, c[2] * 0.4]; const g = [x + d[0] * bk, y + d[1] * bk, z + d[2] * bk], k = near.names[near.of[bt]].name + ' ' + g.map((m) => Math.round(m)).join(' '); reds.set(k, (reds.get(k) ?? 0) + 1); } else if (wall < 59.9 && wall < f - 1) c = [c[0] * 0.4, c[1] * 0.4, c[2] * 0.4 + 150];
     const o = (Math.floor(n / cols) * H + j) * (W * cols * 3 + 1) + 1 + ((n % cols) * W + i) * 3; for (let k = 0; k < 3; k++) px[o + k] = i === 0 || j === 0 ? 0 : c[k];
-  } });
+  } if (process.env.WHO) for (const [k, m] of [...reds].sort((p, q) => q[1] - p[1]).slice(0, 5)) console.log(title, k, m); });
   const chunk = (n, d) => { const b = Buffer.concat([Buffer.from(n), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc32(b)); return Buffer.concat([l, b, c]); }, head = Buffer.alloc(13); head.writeUInt32BE(W * cols, 0); head.writeUInt32BE(H * rows, 4); head[8] = 8; head[9] = 2;
   writeFileSync(process.env.VIEW + '.png', Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(px)), chunk('IEND', Buffer.alloc(0))])); process.exit(0);
 }

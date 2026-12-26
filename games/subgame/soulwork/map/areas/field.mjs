@@ -95,6 +95,8 @@ item('gown-head', 'gown-head', -118.8, 0.05, 38.4); item('gown-body', 'gown-body
 // Right third bed. Under the left third there is nothing.
 item('keys', 'house-keys', -139.8, 0.05, 39.4); item('letter-up', 'letter-up', -141.4, 0.05, 37.2); item('jam', 'jam', -155.2, 0.05, 20.4);
 sign('board-ours', -114.6, 0, 24.4, 90); sign('look-table5', -148.4, 0.05, 25.8, 90); sign('look-marks', -146.4, 0.05, 32.4, 90); wall(-146, 31.4, -146, 33.4, 0.05, 2.7, { t: 0.14, look: 'leaf', gaps: [[0.2, 1.8, 2.45]] }); sign('look-clocks', -155.4, 0.05, 31.6, 90);
+// Behind the clocks lies the hand of one that is not among them. One sees it between two of them, and goes round their north end for it.
+item('minute-hand', 'minute-hand', -158.4, 0, 30.85); block(-159.9, 26.4, -156.9, 27.2, 0, 1.9, 'wardrobe'); sight([-147, 1.75, 30.85], [-158.4, 0.6, 30.85], 'the minute hand, between two clocks');
 chairs(-160, 46, -160, -34);
 
 // ───── 4. The heap. Light, one goes over it by the boards; heavy, one learns what is under them.
@@ -123,6 +125,12 @@ board(-122.4, -15, -121, -11, 1); stand(-123.4, -18.6, -120, -15); board(-120, -
 // To the side: a hollow of the north bank, and a shelf to the south.
 board(-122.4, -7.4, -121, -4, 0); pad(-125, -4, -120, 0.4, 3, 'junk', { thick: 0.6 }); item('rivet-3', 'rivet', -124, 3, -0.6);
 board(-114.5, -23.2, -113.1, -19, 0); stand(-116, -26, -111.4, -23.2); item('crumbs-1', 'crumb', -112.2, 3, -25.2, { count: 6 });
+// Where the way goes close by a face of the heap, single things stick out of it, wedged in as they fell: they break its straight edge.
+for (const [what, x, y, z, yaw, lean] of [
+  ['wardrobe', -132.7, 4.4, -4, 172, 74], ['chair', -130.6, 6.3, -4.1, 200, 105], ['chair', -129.2, 4.2, -4.05, 150, -62], ['chair', -127.9, 5.6, -4.1, 215, 160], ['wardrobe', -126.4, 6.3, -3.95, 190, -16],
+  ['chair', -138.4, 4.6, -5.95, 165, 98], ['chair', -135.3, 4.8, -5.9, 205, -40], ['chair', -136.8, 4.1, -12.1, 20, 75],
+  ['chair', -107.2, 5.2, -4.1, 160, -100], ['chair', -105.3, 6, -4.05, 210, 35], ['wardrobe', -116.4, 5.2, -4, 184, 63], ['chair', -118.6, 6.6, -4.1, 145, 120],
+]) prop('p-' + what, x, y, z, yaw, 1, lean);
 // The far side of the boards, and from there the top.
 pad(-107.6, -20, -104, -12, 3, 'junk', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });
 slope(-108, -12, -104, -4, 3, 7, 'n', 'steps', { thick: 1.2 }); for (let i = 0; i < 4; i++) heap(-108.4, -12 + i * 2, -104, -10 + i * 2, -1, 2.45 + i); pad(-109, -4, -99, 1.4, 7, 'junk', { thick: 0.6 });
@@ -184,7 +192,8 @@ t.lift('highbasket', [-197.6, 0, -65], [-197.6, 126, -65], 90, { to: 'high', whe
 // ───── 8. Home. Nobody, and nothing to pick up.
 chairs(-198, -84, -198, -114); chairs(-198, -84, -190, -84); chairs(-184, -84, -176, -84); chairs(-176, -84, -176, -109);
 t.rest('table', -192.6, 0, -88, 0, [-194.1, 0, -88.2, 35]);
-block(-197, -93.2, -195, -89.8, 0, 0.8, 'table'); for (const [x, z] of [[-196, -93.8], [-196, -89.2], [-194, -91.6]]) { block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, x > -195 ? 250 : 270); } sign('look-seat', -193.2, 0, -91.6, 90);
+block(-197, -93.2, -195, -89.8, 0, 0.8, 'table'); // The one that is drawn back stands alone on this side, clear of the table; the others were pushed away long ago.
+for (const [x, z, yaw] of [[-198.9, -94.6, 290], [-199.4, -88.4, 215], [-193.9, -91.6, 250]]) { block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, yaw); } sign('look-seat', -193.2, 0, -91.6, 90);
 walls(-196, -103, -190, -97, 0, 0.7, { look: 'chairs', t: 0.2 }); pad(-195.8, -102.8, -190.2, -97.2, 0.04, 'mud', { thick: 0.1 }); block(-191.05, -100.2, -190.95, -99.8, 0, 1.2, 'wood'); sign('look-plot', -189, 0, -100, 90);
 sign('look-path', -174, 0, -111, 270);
 // One person wide to the eye, four metres to the feet. It is straight; the plain lies on both sides, and nobody has walked there.
