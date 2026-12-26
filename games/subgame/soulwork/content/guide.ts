@@ -63,7 +63,7 @@ const talks: Talk[] = [
   { id: 'guide-household', after: 'field-household', lines: [
     ['At night there used to be the sound of chairs over there.', '前は、夜になると椅子の音がしたの。', '从前夜里，那边总有椅子响。'],
     ['Not last night. I listened until it was light.', 'ゆうべは、しなかった。明るくなるまで、耳をすませていたのに。', '昨晚没有。我听到天亮。'],
-    ['There are several people in what you brought from there. They will not come apart.', 'そこから持ってきたのは、ひとりぶんじゃない。何人もいて、離れないの。', '你从那边带来的一份，里面有好几个人。分不开。'],
+    ['Several people are in what you brought from there. They will not come apart.', 'そこから持ってきたのは、ひとりぶんじゃない。何人もいて、離れないの。', '你从那边带来的一份，里面有好几个人。分不开。'],
     ['Leave them so. They like it crowded.', 'そのままにしてあげて。狭いのが、いいみたい。', '别去分。他们喜欢挤着。'],
   ] },
   { id: 'guide-straightener', after: 'pillar-straightener', lines: [
@@ -85,7 +85,7 @@ const talks: Talk[] = [
   ] },
   { id: 'guide-by-fall', by: 'fall', lines: [
     ['You fell. I heard the wind change its tune.', '落ちたのね。風の音が、変わったもの。', '你是掉下去的。我听见风换了个声音。'],
-    ['I like to look down from the edge too. But I have a cord, and you have none.', '端から下をのぞくのは、わたしも好き。でも、わたしには紐がある。あなたにはない。', '我也爱站在边上往下看。可我有绳子，你没有。'],
+    ['I like to look down from the edge too. But I have a cord, and you have none.', 'わたしも、端から下をのぞくのが好き。でも、紐がある。あなたにはない。', '我也爱站在边上往下看。可我有绳子，你没有。'],
     ['Next time you come to an edge, stop one step before it.', '次に端まで来たら、一歩手前で止まって。', '下次走到边上，早一步停下来。'],
   ] },
   { id: 'guide-by-tethered', by: 'tethered', lines: [
@@ -114,7 +114,7 @@ const talks: Talk[] = [
     ['Or strike it from behind. It falls on its face, and takes long to get up.', 'それか、後ろから斬って。前へ倒れて、起きるのに長くかかる。', '要不就绕到背后砍一刀。它往前扑倒，爬起来要很久。'],
   ] },
   { id: 'guide-by-rummager', by: 'rummager', lines: [
-    ['That one never meant to hit you. It throws things behind it, and there you stood.', 'あなたを狙ったんじゃないの。後ろへ放った先に、あなたがいた。', '翻东西的不是要打你。它往后扔，你正好站在后面。'],
+    ['It never meant to hit you. It throws things behind it, and there you stood.', 'あなたを狙ったんじゃないの。後ろへ放った先に、あなたがいた。', '翻东西的不是要打你。它往后扔，你正好站在后面。'],
     ['Strike the bundle on its back.', '背中の包みを、狙って。', '打它背上那包。'],
     ['When that bursts, it sits down and sorts it all again. It has no time for you.', '包みが破けると、座りこんで、はじめから選り分ける。あなたどころじゃなくなる。', '包一散，它就坐下来从头拣，顾不上你了。'],
   ] },
@@ -126,7 +126,7 @@ const talks: Talk[] = [
   { id: 'guide-by-recarver', by: 'recarver', lines: [
     ['He draws first. Then he strikes.', 'あの人は、先に線を引く。それから打つの。', '他先画线，再下凿子。'],
     ['Do not look at him. Look at the line.', '人を見ないで。線を見て。', '别看他，看线。'],
-    ['He depends on a rope, as I do. A bit of lead, well thrown, and he is down.', 'わたしと同じで、綱だけが頼り。鉛くずをうまく当てれば、落ちる。', '他和我一样，全靠一根绳子。扔一块碎铅，打中了他就掉下来。'],
+    ['He depends on a rope, as I do. A bit of lead, well thrown, and he is down.', 'わたしと同じで、綱だけが頼り。鉛くずをうまく当てれば、落ちる。', '他和我一样，全靠绳子。碎铅打中了，他就掉下来。'],
   ] },
   // What she sees of the weight on him.
   { id: 'guide-by-weigher', by: 'weigher', lines: [
@@ -227,7 +227,7 @@ const talks: Talk[] = [
   ] },
   { id: 'guide-road', road: true, lines: [
     ['You left all that on the road. The road does not complain.', 'あんなに、道に置いてきたのね。道は、重いとは言わない。', '你把那么多放在路上了。路不嫌沉。'],
-    ['Some will come to look at it, and look so hard that they do not hear you pass.', 'のぞきに来る者がいる。見とれて、後ろを通っても気がつかない。', '有几个会过去看。看得出神，你从背后走过，他们都不知道。'],
+    ['Some will come to look at it, and look so hard that they do not hear you pass.', 'のぞきに来る者がいる。見とれて、後ろを通っても気がつかない。', '有几个会过去看，看得出神，你从背后走过也不知道。'],
     ['Only remember where. One heap looks much like another.', '場所だけは、覚えておいて。置いてしまえば、どれも似ているから。', '就是要记得在哪。放下来以后，看着都差不多。'],
   ] },
   // The lamps.
