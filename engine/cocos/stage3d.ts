@@ -635,7 +635,7 @@ class StageImpl implements Stage3D {
     if (this.models[name]) return;
     const l: ModelLook = typeof look === 'string' ? { paint: look } : look;
     const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models, (l.fit === 'file' && !!l.image) || !!l.ground);
-    if (l.ground) maker.normals = [];
+    if (l.ground || l.relief) maker.normals = [];
     for (const p of parts) maker.add(p);
     if (l.ground) { this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.groundPaint(l.ground, !!l.twoSided) }; return; }
     let texture: Texture2D | undefined;
@@ -643,6 +643,11 @@ class StageImpl implements Stage3D {
       const frame = this.rt.images[l.image];
       if (!frame) throw new Error(`stage3d: there is no image "${l.image}"`);
       texture = this.textures[l.image] ??= repeating(frame, l.fit === 'file' ? 2048 : 1024);
+    }
+    if (l.relief) {
+      if (!l.image || l.fit === 'file') throw new Error("stage3d: relief needs an image that is laid flat (fit 'lay')");
+      this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.reliefPaint(l.image, texture!, l.relief, typeof l.tile === 'number' ? l.tile : (l.tile?.[0] ?? 1), !!l.twoSided) };
+      return;
     }
     this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture, twoSided: l.twoSided || undefined };
   }
@@ -736,6 +741,24 @@ class StageImpl implements Stage3D {
       m.setProperty(slot, t);
     });
     m.setProperty('scale', new Vec4(1 / tile[0], 1 / tile[1], 1 / tile[2], 1 / tile[3]));
+    m.setProperty('mainColor', ccColor(this.now.tint));
+    return picture;
+  }
+
+  /** The material of a carved face; models with the same pictures and numbers share it. Its name stands in for the picture. */
+  private reliefPaint(image: string, texture: Texture2D, r: NonNullable<ModelLook['relief']>, tile: number, twoSided: boolean): string {
+    const depth = r.depth ?? 0.05, reach = r.reach ?? 12, steps = Math.max(0, Math.min(32, Math.round(r.steps ?? 16))), shade = Math.max(0, Math.min(1, r.shade ?? 0));
+    const picture = `relief:${image}:${r.height}:${tile}:${depth}:${reach}:${steps}:${shade}${twoSided ? ':2' : ''}`;
+    if (this.paints['solid|' + picture]) return picture;
+    if (!this.rt.effects.relief) throw new Error("stage3d: relief needs effects: ['relief'] in the game's assets");
+    const frame = this.rt.images[r.height];
+    if (!frame) throw new Error(`stage3d: there is no image "${r.height}"`);
+    const m = (this.paints['solid|' + picture] = new Material());
+    m.initialize({ effectAsset: this.rt.effects.relief, states: twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined });
+    m.setProperty('mainTexture', texture);
+    m.setProperty('heightMap', (this.textures[r.height] ??= repeating(frame)));
+    // The depth is told in repeats of the picture, which is how far the walk moves across it.
+    m.setProperty('relief', new Vec4(depth / tile, reach, steps, shade));
     m.setProperty('mainColor', ccColor(this.now.tint));
     return picture;
   }

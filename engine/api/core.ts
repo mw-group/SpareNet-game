@@ -74,8 +74,8 @@ export interface AssetList {
    * (it begins as soon as it is there).
    */
   later?: string[];
-  /** Ways of painting that only few games need: 'ground' for ModelLook.ground. The build adds what is named here. */
-  effects?: 'ground'[];
+  /** Ways of painting that only few games need: 'ground' for ModelLook.ground, 'relief' for ModelLook.relief. The build adds what is named here. */
+  effects?: ('ground' | 'relief')[];
 }
 
 export interface SheetDef {

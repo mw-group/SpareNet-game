@@ -121,6 +121,19 @@ export interface ModelLook {
    * Its normals must be the real ones: steep faces take the picture from the side.
    */
   ground?: { images: [string, string, string, string]; tile?: number | [number, number, number, number] };
+  /**
+   * Makes the flat faces of this model look carved, without one more triangle (parallax occlusion mapping). Needs
+   * effects: ['relief'] in the game's assets, an `image` laid flat ('lay', the default) and a square `tile`.
+   * `height` is a name in assets.images: a grey picture as large as `image` that repeats with it, white where the
+   * surface is highest, black where it is deepest. `depth` is how deep black lies, in units (default 0.05); keep it
+   * small, a few centimetres of joints and dents, not steps. `reach` is the distance in units at which the face is
+   * flat again; it is fully carved up to half of it (default 12). `steps` is the longest walk along the line of sight
+   * per pixel, 4 to 32 (default 16): more is smoother at flat angles and costs more; 0 draws the face flat.
+   * `shade` darkens the deep parts, 0 to 1 (default 0). The light stays the one worked out when the model was
+   * built. Edges do not change: where a carved floor meets a wall or ends, it still ends in a straight line.
+   * Costs a good deal more per pixel than a plain picture: use it for ground near the viewer, not for everything.
+   */
+  relief?: { height: string; depth?: number; reach?: number; steps?: number; shade?: number };
   lamps?: Lamp[];
   /**
    * Cut large faces into pieces no longer than this many units. Lamp light and haze are worked out at the
