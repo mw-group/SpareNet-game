@@ -293,7 +293,7 @@ const people: Record<string, Person> = {
         lines: [
           ['Let me see. "Received: all of it." What a dreadful hand.', '見せてみな。「受領。すべて」。ひどい字だ。', '我看看。“收到：全部。”这字真难看。'],
           ['That calls for a story. A white house. A chair by the window.', 'ひとつ話してやろう。白い家だ。窓ぎわに、椅子がある。', '给你讲一个。白房子，窗边放着一把椅子。'],
-          ['Second door on the right. The key is on top of the frame.', '右の、二つめの扉。鍵は、鴨居の上だ。', '右边第二扇门。钥匙在门框上头。'],
+          ['Second door on the right. The key is on top of the frame.', '右の、二つめの扉。鍵は、戸枠の上だ。', '右边第二扇门。钥匙在门框上头。'],
           ['I\'ve never been there, mind.', '行ったことは、ないけどな。', '那地方我可没去过。'],
         ],
         again: [['Now the fourth on the left, that is worth a look.', '見るなら、左の四つめだな。', '要看就看左边第四扇。']] },
