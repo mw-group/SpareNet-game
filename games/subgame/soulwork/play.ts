@@ -442,6 +442,7 @@ export class Play {
         if (slot && !w.deeds.worn[slot] && !(slot === 'left' && both)) { w.deeds = gear.wear(w.deeds, slot, n.item); w.changed(); }
         this.save(); break;
       }
+      case 'sat': this.save(); break;
       case 'lifted': this.lifts = { who: n.who, t: 0 }; this.target = null; u.quiet(); s.shows('take'); break;
       case 'read': { this.read.add(n.id); const p = this.t.places[n.id]?.text; if (p) { this.halt(); menu.reading(this.s, this.s.pick(p), this.go); } break; }
       case 'talk': this.listen(n.who); break;
