@@ -58,6 +58,8 @@ export interface Link extends Timed { id: string; kind: 'ladder' | 'lift'; low: 
   falls?: [number, number];
   /** The area at its other end: it goes only once that is there. */
   to?: string;
+  /** It goes this one way: at the other end it stays, and nobody calls it back. */
+  one?: true;
   /** A ladder that is none: `holes` cut into the rock, close together below, farther and farther apart above. */
   look?: 'holes';
   /** It comes out behind this door: while the door is shut, nobody gets on at either end. */

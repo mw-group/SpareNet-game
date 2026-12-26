@@ -205,12 +205,12 @@ export class World implements Field {
   add(areas: Area[]): void {
     const more = areas.filter((a) => !this.areas.some((o) => o.id === a.id)); if (!more.length) return;
     this.areas.push(...more); for (const a of more) a.floors.forEach((f, i) => { if (this.broken.has(a.id + ':' + i)) this.gone.add(f); }); this.lay();
-    for (const a of more) { this.raise(a); for (const l of a.links) if (l.kind === 'lift' && !this.lifts.has(l.id)) this.lifts.set(l.id, l.first === 'high' || (l.needs !== undefined && !l.floats) ? 1 : 0); }
+    for (const a of more) { this.raise(a); for (const l of a.links) if (l.kind === 'lift' && !this.lifts.has(l.id)) this.lifts.set(l.id, l.one && this.did(l.id) ? (l.first === 'high' ? 0 : 1) : l.first === 'high' || (l.needs !== undefined && !l.floats) ? 1 : 0); }
     this.settle(more);
   }
   /** Lifts that were let go once wait at the end that is nearer to the hero: after a rest, after waking, and in an area that comes. */
   private settle(areas: Area[]): void {
-    for (const a of areas) for (const l of a.links) if (l.kind === 'lift' && l.needs === undefined && this.walk.ride?.link !== l && (!l.first || this.did(l.id))) { this.called.delete(l.id); this.lifts.set(l.id, Math.abs(this.hero.y - l.low[1]) < Math.abs(this.hero.y - l.high[1]) ? 0 : 1); }
+    for (const a of areas) for (const l of a.links) if (l.kind === 'lift' && !l.one && l.needs === undefined && this.walk.ride?.link !== l && (!l.first || this.did(l.id))) { this.called.delete(l.id); this.lifts.set(l.id, Math.abs(this.hero.y - l.low[1]) < Math.abs(this.hero.y - l.high[1]) ? 0 : 1); }
   }
   private lay(): void {
     for (const a of this.areas) for (const f of a.floors) if (f.layer && this.did(this.through(a, f.layer))) this.gone.add(f);
@@ -538,6 +538,7 @@ export class World implements Field {
       else if (!this.waitsFor(q.to, n)) { this.mark(q.id); this.ground.open(q.id); this.tell({ t: 'opened', id: q.id }); }
     } else {
       const l = this.find((a) => a.links, n.id), low = Math.abs(h.y - l.low[1]) < Math.abs(h.y - l.high[1]);
+      if (l.one && this.did(l.id)) { this.tell({ t: 'other-side', id: l.id }); return; }
       if (l.first && !this.did(l.id)) { if ((l.first === 'low') !== low) { this.tell({ t: 'other-side', id: l.id }); return; } this.mark(l.id); this.tell({ t: 'opened', id: l.id }); if (l.alone) { this.lifts.set(l.id, 0); return; } }
       if (l.kind === 'lift') {
         const at = this.lifts.get(l.id) ?? 0;
