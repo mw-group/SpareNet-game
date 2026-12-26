@@ -1,0 +1,39 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE COLD FOUNDRY, fifth place of a dark, melancholy action adventure seen from behind the hero. What the scales take from the living comes down here as cold white lead. They want square bars, all alike; but each time the lead sets it turns back into the thing somebody could not let go of. So it is melted and cast again and again, until it has forgotten. Nobody tells the player: he sees it on the shelves while he climbs down.\nTHE LOOK IS CHOSEN: refs/foundry.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg and refs/sheet.jpg show ACCEPTED parts of a neighbouring place: same paper white, same width of brush strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: BLACK, HARD, STILL: deep burnt ink in large quiet shapes with hard edges, few broad strokes; the paper colder and whiter than next door (about #dedbd2), ink a warm black (about #1d1b19). THE LIGHT COMES FROM BELOW, from the white lead: undersides and lower edges are the palest, tops the darkest. That is painted in, softly: every part is also used turned round its upright axis, never upside down. The hero is dark too, so what stands behind him (walls, floor) never is pure black: average 55 to 80, and a pale dry stroke tells every big edge. Cast lead is a dull grey, average 130 to 160. Molten lead is bare paper, 225 to 235, with one thin wet edge, no shine, no ripples.\nNo fire, no red, no orange, no glow, no smoke, no oven, no chimney. No writing, no figures, no numbers. NEVER heaps; no shoes, hair, clothes, cases. Things stand one by one, as if somebody had loved them.\nTHE PAINT IS THERE ALREADY: refs/cast.jpg is the finished picture of the first set. Use it UNCHANGED as the only texture and write it into every file. Do not paint anything new. What follows says how it was made. SOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with refs/foundry.jpg and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Four such pictures are enough: black rock in broad flat strokes; dull cast lead; heavy dark timber and black iron; bare paper with a thin wet edge.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the whole place, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted. At least 100 pixels per metre on what the player stands beside, 60 on walls. It is finished; choose good places in it. No single striking stain.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right along these walls; they are stacked up to 80 metres high round a well 26 x 32 metres wide and seen across it. Everything must stay calm when the camera moves: about nine tenths of a wall is one quiet dark wash.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) a wall four pieces high and eight long, mixed from sw-black and sw-black-b, with sw-black-low as its foot above a white floor; neither borders nor repetition may be found; (2) sw-backprint in the middle of such a wall. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-black",
+   "triangles": 44,
+   "what": "A piece of the wall of the well, hewn black rock, for rows and stacks: x -2..2, height 0..4, face near y 0 looking to -Y, stepping by at most 15 cm in three or four broad hard-edged planes, no back. Almost only quiet dark wash, one pale dry edge. All four borders are straight lines at y 0 that fit the same piece again.",
+   "far": "one simple closed form of at most 4 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-black-b",
+   "triangles": 36,
+   "what": "Its quiet partner with the same borders and the same tone there: two broad planes, one long upright chisel mark, nothing else.",
+   "far": "one simple closed form of at most 4 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-black-low",
+   "triangles": 60,
+   "what": "The foot of the same wall where it stands beside the molten lead: same borders, height 0..4: the lowest metre is lit from below, palest at height 0, and there a thin crust of white lead has crept up the rock, 0.2 to 0.6 high.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-backprint",
+   "triangles": 170,
+   "what": "The same wall, x -2..2, height 0..4, same borders, but worn hollow by ONE enormous back that leaned here for years: a wide, round, smooth hollow between height 0.7 and 3.2, 2.4 wide, 0.4 deep, clearly the shape of two shoulders and a bent spine, polished pale; at the foot in the floor line two hollows for heels, 0.5 apart from the middle. No face, no hands. One must think first: somebody rested here; and then: how large he was.",
+   "far": "one simple closed form of at most 40 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/foundry.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/cast.jpg"
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE LOW PAN, sixth place of a dark, melancholy action adventure seen from behind the hero: a leaden city on the heavy side of the balance of the world. Bar upon bar of lead has been stacked here; each time the stack rose the street was buried and people paved the roofs as a new street. Five streets lie one upon another. Those who did not move stayed below; their lamps still burn, under one's feet.\nTHE LOOK IS CHOSEN: refs/lowpan.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg and refs/sheet.jpg show ACCEPTED parts of a neighbouring place: same ink black, same paper white, same width of brush strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: LAID ON IN LAYERS, FLAT, THICK, LOW: one dry wash over another, broad level strokes, everything lies, nothing rises. Ink a warm black (about #1d1b19), warm greys, never blue; large surfaces average 80 to 115, quiet; the only pale things are worn upper edges. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction: clear planes, not little facets. The only colour: window panes in dull amber (about #b98a4a), clearly weaker than a lamp.\nALL DOORS are ordinary tall narrow plank doors with a straight lintel, of which only the upper half stands out of the paving. NEVER a low arch, never a little roof of its own over a door: it must not look like a kennel or an oven. No writing, no letters, no figures behind the panes, no rubbish, no bodies.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with refs/lowpan.jpg and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Four such pictures are enough: house fronts of dark plaster and planks in level washes; lead slabs, dull and dented; heavy squared props and slates; amber window panes, one set clean and one dusty.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the whole place, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted. At least 100 pixels per metre on what the player stands beside, 60 on walls. Two thirds of it for fronts and layers, which cover most of the place. No single striking stain.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right along these fronts and looks from railings at the layered edges up to 90 metres away. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad, level.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) a street between two rows of fronts, two pieces high, five long, sw-front-door, sw-front and sw-front-window mixed, three panes in the floor, sw-lowsign beside a door, sw-brace on both sides carrying a slab ceiling; (2) a broken edge three pieces high and six long: sw-layer above, sw-layer-old below, seen from 30 metres. One must count the streets, and find in the lowest one a window, a dog and a kettle. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-front",
+   "triangles": 40,
+   "what": "A quiet piece of house front for rows and stacks: x -2..2, height 0..4, face near y 0 looking to -Y (steps at most 10 cm), no back: dark plaster in level washes between a few level planks, one broad beam at height 3.7..4. All four borders straight lines at y 0 that fit the same piece again.",
+   "far": "one simple closed form of at most 4 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-front-door",
+   "triangles": 84,
+   "what": "The same front, same borders, height 0..4, with the UPPER HALF of a plank door: 1.1 wide, 1.15 high above the ground, 0.12 deep in the wall, straight heavy lintel; the paving simply cuts it off at height 0. Beside it a dark window, shut by boards.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-front-window",
+   "triangles": 76,
+   "what": "The same front, same borders, height 0..4, with one low window near the ground (height 0.25..1.05, 1.2 wide, 0.12 deep), six dull amber panes, and above it a strip of old eaves of slate sticking out by 0.1.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-layer",
+   "triangles": 150,
+   "what": "A piece of the edge where the city is cut open, one street high, for rows and stacks: x -2..2, height 0..8, between y -0.35 and y 0, no back. From above to below: a thick band of perfectly square lead bars laid like masonry (1 m), under it three short thick props and a dark house front with one half buried door and one small amber window, under it again slabs, level and quiet. All four borders fit the same piece again, sideways, upwards and downwards.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-layer-old",
+   "triangles": 190,
+   "what": "The lowest of these edges, same borders, same place, height 0..8: the same order of things, but the bars are no longer square: worn, thick, unequal, and among them, pressed flat like the others and carrying the same load, three that can still be recognised: a window frame, a dog lying down, a kettle. Dull grey lead, only a little paler than their neighbours: one finds them, they are not shown.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-brace",
+   "triangles": 60,
+   "what": "A prop that carries a street, for stacking upwards: x and y -0.3..0.3, height 0..3.5: a slab of lead 0.16 thick at the foot, on it a short thick timber, bulging a little under its load, a crack; its upper border fits the foot of the next one: prop, slab, prop, slab. Open above and below.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-pane",
+   "triangles": 40,
+   "what": "A window set flat into the paving: x -0.6..0.6, y -0.4..0.4, a frame of lead 6 cm wide with its upper side at height 0.03, inside it six panes at height 0.015, dull amber, dusty and scratched by feet, a little darker towards the frame. Only the upper side and a low rim down to -0.05.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-pane-clean",
+   "triangles": 40,
+   "what": "Exactly the same window, but every pane polished quite clean from below, evenly bright amber (still weaker than a lamp), one thin wet streak of a cloth. There is only one in the whole city.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-pane-dark",
+   "triangles": 40,
+   "what": "Exactly the same window without light: black panes, one of them cracked.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-lowsign",
+   "triangles": 44,
+   "what": "A shop sign that once hung high above a door and now hangs at the height of a knee: a blank board x -0.45..0.45, y -0.04..0.04, height 0.3..0.68, on two short irons 0.12 long that come out of a stub of wall beam at y 0..0.35, height 0.8..0.95 (the beam ends open at y 0.35). Not a swing: the irons are short and stiff.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-load",
+   "triangles": 120,
+   "what": "What the lead-bearers have set down: x -1..1, y -0.6..0.6, height 0..1: about nine square bars of lead, set down neatly, two courses and one single bar on top, none crooked. Closed all round.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-oldfloor",
+   "triangles": 200,
+   "what": "A piece of the oldest floor, made of the very first casts, trodden flat: x -1.5..1.5, y -1.5..1.5, upper side between height 0 and 0.08, rim down to -0.05: an umbrella, a half open window, a kettle and a chair, lying close beside each other like flat stones, polished by one who sat on them; plain lead between them. Square borders that fit the same piece turned by a quarter.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/lowpan.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "art-tool/models/sw-gate-2/sheet.jpg"
+ ]
+}

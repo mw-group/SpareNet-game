@@ -1,0 +1,94 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "THE COLD FOUNDRY, fifth place of a dark, melancholy action adventure seen from behind the hero. What the scales take from the living comes down here as cold white lead. They want square bars, all alike; but each time the lead sets it turns back into the thing somebody could not let go of. So it is melted and cast again and again, until it has forgotten. Nobody tells the player: he sees it on the shelves while he climbs down.\nTHE LOOK IS CHOSEN: refs/foundry.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg and refs/sheet.jpg show ACCEPTED parts of a neighbouring place: same paper white, same width of brush strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: BLACK, HARD, STILL: deep burnt ink in large quiet shapes with hard edges, few broad strokes; the paper colder and whiter than next door (about #dedbd2), ink a warm black (about #1d1b19). THE LIGHT COMES FROM BELOW, from the white lead: undersides and lower edges are the palest, tops the darkest. That is painted in, softly: every part is also used turned round its upright axis, never upside down. The hero is dark too, so what stands behind him (walls, floor) never is pure black: average 55 to 80, and a pale dry stroke tells every big edge. Cast lead is a dull grey, average 130 to 160. Molten lead is bare paper, 225 to 235, with one thin wet edge, no shine, no ripples.\nNo fire, no red, no orange, no glow, no smoke, no oven, no chimney. No writing, no figures, no numbers. NEVER heaps; no shoes, hair, clothes, cases. Things stand one by one, as if somebody had loved them.\nSOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with refs/foundry.jpg and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Four such pictures are enough: black rock in broad flat strokes; dull cast lead; heavy dark timber and black iron; bare paper with a thin wet edge.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the whole place, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted. At least 100 pixels per metre on what the player stands beside, 60 on walls. Keep the left upper quarter for black rock and the strip below it for bare molten lead: a SECOND SET of walls will use the same picture later. No single striking stain.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things; the ladles in the well are seen from every side, from above and from below, up to 60 metres away. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) five storeys of shelves one above the other, each sw-rack with sw-six-1 to sw-six-5 from above to below: one must understand at one glance that the same six things lose their shape; (2) a black hall with sw-ladle three times on sw-chain, a row of three sw-trim, sw-basin and sw-block, light from a white floor below. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-six-1",
+   "triangles": 560,
+   "what": "Six things on one shelf, as ONE part: they stand on height 0, their middles at x -3, -1.8, -0.6, 0.6, 1.8, 3, each inside 0.9 wide, y -0.3..0.3 and at most 0.85 high, never touching each other. From left to right ALWAYS the same six: a window frame half open, a dog lying down, a kettle, a closed umbrella standing upright, a chair, a short piece of an old trodden lane with one bend (two cart ruts, low worn stones at its edges; no paint, no asphalt). All of dull grey cast lead. FIRST CAST: every thing perfectly clear and tender, as if real: the bars of the window, the dog with its head on its paws, the spout and handle of the kettle, the folds of the umbrella. Every thing stands on its own low square foot; in the front of each foot a row of small round dents, punched one after the other, the same number for all six: one.",
+   "far": "one simple closed form of at most 72 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-six-2",
+   "triangles": 460,
+   "what": "Six things on one shelf, as ONE part: they stand on height 0, their middles at x -3, -1.8, -0.6, 0.6, 1.8, 3, each inside 0.9 wide, y -0.3..0.3 and at most 0.85 high, never touching each other. From left to right ALWAYS the same six: a window frame half open, a dog lying down, a kettle, a closed umbrella standing upright, a chair, a short piece of an old trodden lane with one bend (two cart ruts, low worn stones at its edges; no paint, no asphalt). All of dull grey cast lead. SECOND SHELF: still easy to name, but all thin pieces have become thick, edges round, the window nearly shut, the dog without ears. Every thing stands on its own low square foot; in the front of each foot a row of small round dents, punched one after the other, the same number for all six: four.",
+   "far": "one simple closed form of at most 72 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-six-3",
+   "triangles": 340,
+   "what": "Six things on one shelf, as ONE part: they stand on height 0, their middles at x -3, -1.8, -0.6, 0.6, 1.8, 3, each inside 0.9 wide, y -0.3..0.3 and at most 0.85 high, never touching each other. From left to right ALWAYS the same six: a window frame half open, a dog lying down, a kettle, a closed umbrella standing upright, a chair, a short piece of an old trodden lane with one bend (two cart ruts, low worn stones at its edges; no paint, no asphalt). All of dull grey cast lead. THIRD SHELF: half forgotten: the holes of the window, chair and kettle handle are only hollows, the dog is a long soft lump with a head. Whoever has seen the first shelf still knows each one; whoever has not, does not. Every thing stands on its own low square foot; in the front of each foot a row of small round dents, punched one after the other, the same number for all six: seven.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-six-4",
+   "triangles": 220,
+   "what": "Six things on one shelf, as ONE part: they stand on height 0, their middles at x -3, -1.8, -0.6, 0.6, 1.8, 3, each inside 0.9 wide, y -0.3..0.3 and at most 0.85 high, never touching each other. From left to right ALWAYS the same six: a window frame half open, a dog lying down, a kettle, a closed umbrella standing upright, a chair, a short piece of an old trodden lane with one bend (two cart ruts, low worn stones at its edges; no paint, no asphalt). All of dull grey cast lead. FOURTH SHELF: nearly square blocks, each with one last sign: a groove, a spout like a thumb, a slanting back, a bend in the upper edge. Every thing stands on its own low square foot; in the front of each foot a row of small round dents, punched one after the other, the same number for all six: eleven, in two rows.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-six-5",
+   "triangles": 120,
+   "what": "Six things on one shelf, as ONE part: they stand on height 0, their middles at x -3, -1.8, -0.6, 0.6, 1.8, 3, each inside 0.9 wide, y -0.3..0.3 and at most 0.85 high, never touching each other. From left to right ALWAYS the same six: a window frame half open, a dog lying down, a kettle, a closed umbrella standing upright, a chair, a short piece of an old trodden lane with one bend (two cart ruts, low worn stones at its edges; no paint, no asphalt). All of dull grey cast lead. LAST SHELF: six perfectly equal square bars, 0.5 x 0.4 and 0.35 high, nothing left. Every thing stands on its own low square foot; in the front of each foot a row of small round dents, punched one after the other, the same number for all six: seventeen, in three rows, the last row not full.",
+   "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-rack",
+   "triangles": 96,
+   "what": "The shelf they stand on: x -4..4, y -0.4..0.4, height 0..2: one long board of black stone, its upper side exactly at height 1.05, 0.14 thick, on three heavy stone brackets that stand on the ground; above it at height 1.86..2 a second narrow board as a cover, held by two posts at x -3.9 and 3.9 (nothing in front of the things). Back at y 0.4 stands against a wall: no back. The upper side of the board palely worn at six places. Closed all round otherwise.",
+   "far": "one simple closed form of at most 20 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-ladle",
+   "triangles": 230,
+   "what": "A casting ladle as large as a small room, hanging in the well: x and y -1.4..1.4, height 0..2.2: a plain heavy round tub of black iron (twelve-sided), wide lip, one broad spout towards -Y (at most to y -1.5), inside nearly full: the surface of the white lead at height 1.75, bare paper. An iron bow over it ends at x 0, y 0, height 2.2 in a ring. The underside is seen most: palest there, closed. Nothing drips.",
+   "far": "one simple closed form of at most 44 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-chain",
+   "triangles": 64,
+   "what": "A piece of the chain, for stacking upwards: height 0..2, inside x and y -0.16..0.16: four heavy long links, each turned by a quarter against the next, simple six-sided or four-sided iron; the border above and below lies in the middle of a link and fits, open there.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-trim",
+   "triangles": 110,
+   "what": "A piece of a long cutting table, for rows: x -1..1, y -0.9..0.9, height 0..1: a thick top of black timber covered with a sheet of lead, scored by long exact cuts, one straight iron rule let in along the front edge; below a cross board and one pair of legs at x 0. Spotlessly clean: not a crumb, not a tool. Joined left and right without a gap, open there.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-basin",
+   "triangles": 120,
+   "what": "The basin at which a caster kneels: x -2..2, y -1.5..1.5, height 0..0.8: a low trough hewn from black stone, rim 0.3 broad, at the front (-Y) two hollows worn into the rim by knees, inside the white lead at height 0.62. Closed all round.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-block",
+   "triangles": 90,
+   "what": "The block between two strikers: x and y -0.6..0.6, height 0..0.9: a stump of black iron-bound timber 0.62 high, on it ONE perfectly square bar of lead 0.55 x 0.55 x 0.28, long since square, its upper side covered all over with small dents.",
+   "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-molds",
+   "triangles": 150,
+   "what": "A low stone table, x and y -2..2, height 0..1.2 (the top at 0.95), on it in two exact rows fourteen tiny open moulds, each 0.22 wide, all empty, and beside them in a third row fourteen tiny casts which are nothing but thin hollow shells. A practice that never succeeded. Closed all round.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-groove",
+   "triangles": 24,
+   "what": "Two grooves worn into a stone floor by centuries of pushing, only the grooves themselves, flat dark shapes lying at height 0.02, for rows along Y: y 0..4; each 0.34 wide, their middles at x -0.8 and x 0.8, edges broken unevenly by at most 5 cm, a pale dry line along one edge; borders at y 0 and y 4 fit each other.",
+   "far": "exactly the same shapes with at most 8 triangles."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/foundry.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "art-tool/models/style-ink.jpg",
+  "art-tool/models/sw-gate-2/sheet.jpg"
+ ]
+}
