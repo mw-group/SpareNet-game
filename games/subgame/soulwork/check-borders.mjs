@@ -1,7 +1,7 @@
 // The steps of the great scale and the porches between areas: node games/subgame/soulwork/check-borders.mjs
 import { registerHooks } from 'node:module';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
-const { stepOf, asOf, differs, renew, through } = await import('./borders.ts'), areas = (await import('./content/areas.ts')).default, at = (step, ...done) => ({ step, done });
+const { stepOf, asOf, differs, renew, crossed, through } = await import('./borders.ts'), areas = (await import('./content/areas.ts')).default, at = (step, ...done) => ({ step, done });
 let faults = 0, checks = 0; const ok = (v, what) => { checks++; if (!v) { faults++; console.log('FAULT', what); } }, near = (a, b) => Math.abs(a - b) < 1e-6;
 const deeds = (...done) => ({ done });
 ok(stepOf(deeds()) === 0 && stepOf(deeds('gate-swallower')) === 1 && stepOf(deeds('gate-swallower', 'low-bearer')) === 2, 'steps');
@@ -16,7 +16,7 @@ for (const deg of [0, 90, 180, 270]) {
   // Whoever looks along his way still does: 0 looks along z, 90 along x.
   const [vx, vz] = go.way(1, 0), face = (90 + go.turn) * Math.PI / 180; ok(near(Math.sin(face), vx) && near(Math.cos(face), vz), `${deg}: looks another way than he goes`);
   const back = through(all, 'two', out, go.at(p)); ok(back?.to === 'one', `${deg}: no way back`); if (back) { const e = back.at(go.at(p)); ok(near(e.x, p.x) && near(e.y, p.y) && near(e.z, p.z) && near(((go.turn + back.turn) % 360 + 360) % 360 % 360, 0), `${deg}: not back where he was`); }
-  ok(!through(all, 'two', out, go.at({ x: 11, y: 5, z: 1 })), `${deg}: goes over twice`); ok(!through(all, 'one', { ...p, z: 5 }, { ...q, z: 5 }), `${deg}: beside the porch`); ok(!through(all, 'one', { ...p, y: 15 }, { ...q, y: 15 }), `${deg}: on another storey`); ok(!through([one], 'one', p, q), `${deg}: into an area that is not there`);
+  ok(!through(all, 'two', out, go.at({ x: 11, y: 5, z: 1 })), `${deg}: goes over twice`); ok(!through(all, 'one', { ...p, z: 5 }, { ...q, z: 5 }), `${deg}: beside the porch`); ok(!through(all, 'one', { ...p, y: 15 }, { ...q, y: 15 }), `${deg}: on another storey`); ok(!through([one], 'one', p, q), `${deg}: into an area that is not there`); ok(crossed([one], 'one', p, q)?.to === 'two' && !crossed([one], 'one', p, p), `${deg}: does not wait at the line`);
   ok(asOf(one, at(2)).joins.length === 0 && asOf(one, at(1)).joins.length === 1 && !differs(one, at(1), at(2)), `${deg}: a porch at another step`);
   // It is not built anew for a porch, so what is in the world gets the porch by itself, and what was fetched stays whole.
   const in0 = asOf(one, at(0)); renew(in0, one, at(1)); const on = in0.joins.length; renew(in0, one, at(2)); ok(on === 1 && in0.joins.length === 0 && one.joins.length === 1, `${deg}: a porch that opens while the area is there`);

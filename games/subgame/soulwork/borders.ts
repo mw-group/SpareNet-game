@@ -48,13 +48,17 @@ function passage(from: Join, to: Join, area: string): Passage {
   // Headings go the other way round than x to z: 0 looks along z, 90 along x.
   return { to: area, turn: -Math.atan2(sin, cos) * 180 / Math.PI, way, at: (p) => { const [x, z] = way(p.x - from.a[0], p.z - from.a[1]); return { x: to.a[0] + x, y: p.y - from.y0 + to.y0, z: to.a[1] + z }; } };
 }
-/** If the way from `p` to `q` goes through the middle of a porch, what leads on; `areas`: those that are there, as they are at this step. */
-export function through(areas: Area[], here: string, p: Spot, q: Spot): Passage | null {
+/** The porch whose middle the way from `p` to `q` goes through, whether or not the area behind it is there. */
+export function crossed(areas: Area[], here: string, p: Spot, q: Spot): Join | null {
   for (const j of areas.find((a) => a.id === here)?.joins ?? []) {
     if (q.y < j.y0 - 1 || q.y > j.y0 + HIGH) continue;
     const dx = j.b[0] - j.a[0], dz = j.b[1] - j.a[1], side = (s: Spot): number => dx * (s.z - j.a[1]) - dz * (s.x - j.a[0]), u = side(p), v = side(q); if (u === 0 || u * v > 0 || u === v) continue;
     const t = u / (u - v), x = p.x + (q.x - p.x) * t, z = p.z + (q.z - p.z) * t, k = ((x - j.a[0]) * dx + (z - j.a[1]) * dz) / (dx * dx + dz * dz); if (k < 0 || k > 1) continue;
-    const to = areas.find((a) => a.id === j.to), other = to?.joins?.find((o) => o.id === j.at); if (other) return passage(j, other, to!.id);
+    return j;
   }
   return null;
+}
+/** If the way from `p` to `q` goes through the middle of a porch, what leads on; `areas`: those that are there, as they are at this step. */
+export function through(areas: Area[], here: string, p: Spot, q: Spot): Passage | null {
+  const j = crossed(areas, here, p, q), to = j && areas.find((a) => a.id === j.to), other = to?.joins?.find((o) => o.id === j!.at); return other ? passage(j!, other, to!.id) : null;
 }

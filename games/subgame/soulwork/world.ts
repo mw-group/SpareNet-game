@@ -8,7 +8,7 @@ import type { Post, Rope } from './fight/types';
 import type { Folk } from './talk';
 import type { Area, Body, Cord, Deeds, Dust, Field, Floor, FoePlace, Ground, HeroBody, Iron, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
 import { DEG, STEP } from './types';
-import { through } from './borders';
+import { crossed, through } from './borders';
 import { dusty, plateAt, sheets } from './iron';
 import { long, pace, Walk } from './walk';
 
@@ -214,7 +214,10 @@ export class World implements Field {
   // ───────── The areas ─────────
   /** Through the middle of a porch he goes on in the other one, which lies elsewhere and looks just the same (docs/SCALE.md). What lies about or flies stays behind. */
   private passes(was: Spot): void {
-    const h = this.hero; if (h.way !== 'ground' || h.stance === 'dead') return; const p = through(this.areas, this.here, was, h); if (!p) return;
+    const h = this.hero; if (h.way !== 'ground' || h.stance === 'dead') return; const j = crossed(this.areas, this.here, was, h); if (!j) return;
+    // The other one is still on its way: he waits at the line. Beyond it lies the half of the passage that has no door, and from there no way leads out.
+    if (!this.has(j.to)) { h.x = was.x; h.z = was.z; h.vx = h.vz = 0; return; }
+    const p = through(this.areas, this.here, was, h); if (!p) return;
     const from = { x: h.x, y: h.y, z: h.z }, at = p.at(h); Object.assign(h, at); h.from = h.y; this.parts.turnBy(h, p.turn, p.way); this.walk.safe = this.walk.safe.map((q) => p.at(q));
     this.near = null; this.held = null; this.tell({ t: 'passed', to: p.to, turn: p.turn, from, at: { x: at.x, y: at.y, z: at.z } }); this.look();
   }
