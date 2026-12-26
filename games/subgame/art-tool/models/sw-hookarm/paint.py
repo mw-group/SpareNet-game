@@ -102,7 +102,7 @@ def paint(name,u,v,w,h):
         c=inkline(c,side-5.2,y,where(u<.5,1,42),3.12,.89,g)
         rim=cut((y-h+4+3*dry)/4)*.48
     elif name=='head':
-        c=portrait(u,v,study,g,dry)
+        c=portrait(u,v,study,lambda x,y:pick(flaps,x,y),g,dry)
     elif name=='sleeveR':
         # Match both halves of each numbered extension.
         H=v*1707-98
@@ -209,8 +209,9 @@ def paint(name,u,v,w,h):
     else:c=23+g*6
     return np.clip(light((c-26)*1.065+22,rim),6,252)
 
-def bake(box,source,portrait_art,turnaround):
-    global art,noise,hood,revision
+def bake(box,source,portrait_art,turnaround,patch):
+    global art,noise,hood,revision,flaps
+    flaps=patch
     art,hood,revision=source,portrait_art,turnaround
     noise=np.random.default_rng(410).normal(0,.78,(128,128))
     canvas=np.full((1024,1024),29.)

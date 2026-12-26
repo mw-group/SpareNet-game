@@ -51,14 +51,21 @@ def verify(meshes):
         uv=data(a['TEXCOORD_0'])[ix].astype('d')
         tx.extend(uv)
         area+=abs(np.linalg.det(uv[:,1:]-uv[:,:1])).sum()/2
-        print(m.name,'triangles',len(ix),'shells by vertex count',shells(m))
+        pieces=shells(m)
+        print(m.name,'triangles',len(ix),'shells by vertex count',pieces)
+        assert len(ix)==len(m.faces) and len(pieces)==(5 if m.name=='body' else 2)
+        if m.name=='body':
+            charts=Counter(name for name,uv in m.maps)
+            masses=[charts[f'mass{k}']+charts[f'plug{k}0']+charts[f'plug{k}-1'] for k in range(4)]
+            print('chest triangles including caps',masses)
+            assert all(0<t<=60 for t in masses)
         if m.name=='arm':
             js=data(a['JOINTS_0'])
             cw=(weights*(js==joints.index(ids['cord']))).sum(1)
             cord=np.unique(data(a['POSITION'])[cw>.9999],axis=0)
             assert len(cord)==16
     print('atlas coverage',round(area*100,2),'percent')
-    assert count<=4000 and len(prim)==2
+    assert 3050<=count<=3200 and len(prim)==2
     pts,index=np.unique(np.array(tx).reshape(-1,2),axis=0,return_inverse=True)
     assert pts.min()>=4/1024 and pts.max()<=1020/1024
     tri=index.reshape(-1,3).tolist()
@@ -148,4 +155,4 @@ def verify(meshes):
         assert not collisions
     for n in tests:assert not report(meshes,test_pose(n)),n
     print('Verified hard poses')
-    return max(drift)
+    return round(max(drift),1),round(area*100,2),masses

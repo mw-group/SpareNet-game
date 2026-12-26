@@ -1,8 +1,9 @@
 """Cut and sew surface sections. The sleeve and the bodice share the same
 armscye. Chart coordinates follow the tailoring, including the sloped joins."""
 from rig import *
-from hood import head
+from hood import head,throat
 from shoes import boot
+from tailor import cloth as sew_rows,join
 from math import copysign
 def blend(a,b,t):
     t=np.clip(t,0,1)
@@ -17,7 +18,11 @@ class Skin:
         self.W.append({w:1} if type(w)==str else {n:x for n,x in w.items() if x>1e-7})
         return len(self.V)-1
     def finish(self):
-        self.V=np.array(self.V)
+        # Omitted stations are construction guides, never loose mesh points.
+        ids,tri=np.unique(self.faces,return_inverse=True)
+        self.V=np.array(self.V)[ids]
+        self.W=[self.W[i] for i in ids]
+        self.faces=tri.reshape(-1,3).tolist()
         self.weights=np.array([[w.get(n,0) for n in bones] for w in self.W])
         assert abs(self.weights.sum(1)-1).max()<1e-5
         print(self.name,len(self.V),len(self.faces))
@@ -25,20 +30,7 @@ class Skin:
         for i in range(1,len(idx)-1):
             self.faces.append((idx[0],idx[i],idx[i+1]))
             self.maps.append((name,np.array([uv[0],uv[i],uv[i+1]])))
-    def cloth(self,name,w,h,rings,steps,skip=None,open=False):
-        self.sizes[name]=(w,h)
-        for i,(a,b) in enumerate(zip(rings,rings[1:])):
-            n=len(a)-int(open)
-            assert len(a)==len(b)
-            for j in range(n):
-                if skip and skip(i,j):continue
-                k=(j+1)%len(a)
-                t=j/n;s=(j+1)/n
-                ids=[a[j],a[k],b[k],b[j]]
-                uv=[(t,steps[i]),(s,steps[i]),(s,steps[i+1]),(t,steps[i+1])]
-                if length(self.V[ids[0]]-self.V[ids[2]])>length(self.V[ids[1]]-self.V[ids[3]]):
-                    ids=ids[1:]+ids[:1];uv=uv[1:]+uv[:1]
-                self.poly(name,ids,uv)
+    cloth=sew_rows
     def cap(self,name,w,h,ring):
         self.sizes[name]=(w,h)
         uv=[(.5+.5*sin(j*2*pi/len(ring)),.5-.5*cos(j*2*pi/len(ring))) for j in range(len(ring))]
@@ -86,8 +78,13 @@ def torso(m,arm):
             else:row.append(m.pt((x,y,zz),wt))
         rings.append(row)
     offset=lambda a:a[-5:]+a[:-5]
+    # The uninterrupted runs sit on the back, away from both armholes.
+    # Change to shorter circuits on the narrow standing collar.
+    collar=(1,3,7,9,11,13,15,17,19)
     m.cloth('coat',450,356,[offset(a) for a in rings],np.array([0,65,130,200,275,398,520,595,655,715,785,826,882,899,942])/942,
-      lambda i,j:(6<=i<9 and (j%10 in (0,1,8,9))) or (i==2 and j<10))
+      lambda i,j:(6<=i<9 and (j%10 in (0,1,8,9))) or (i==2 and j<10),
+      trim={2:(3,7),10:collar,11:collar,12:collar,13:collar,14:throat},
+      longer=[(2,10,20),(4,9,21),(8,12,18)])
     for s,k in sides.items():
         # paired saddle loops along the shoulder opening
         def r(i,j):return rings[i][k*j%20]
@@ -133,10 +130,14 @@ def legs(m,base):
                 if yy< -127:wt=blend(foot,'toe'+s,smooth((-yy-127)/70))
                 row.append(m.pt((xx*k,yy,zz),wt))
             rings.append(row)
-        m.cloth('leg'+s,155,470,[a[-1:]+a[:-1] for a in rings],np.array([0,82,173,303,370,422,482,527,562,597,690,810,855,897,993,1036,1063,1092])/1092)
+        m.cloth('leg'+s,155,470,[a[-1:]+a[:-1] for a in rings],np.array([0,82,173,303,370,422,482,527,562,597,690,810,855,897,993,1036,1063,1092])/1092,
+            # Lengthen the return at the heel and the long leather wraps.
+            # Do not disturb the toe hinge or either heel-strike contact.
+            trim={11:(3,5),12:(1,6),13:(6,),17:(6,)},
+            longer=[(8,7,11),(9,1,6),(14,7,11),(16,7,13)])
         # Work across the sole in pairs so triangles flex at the toe joint.
         m.sizes['sole'+s]=(42,79)
-        for loop in ((1,2,3),(0,1,3,4),(11,0,4,5),(10,11,5,6),(9,10,6,7),(9,7,8)):
+        for loop in ((1,2,3),(0,1,3,4),(11,0,4),(10,11,4,6),(9,10,6,7),(9,7,8)):
             m.poly('sole'+s,[row[j] for j in loop],
                    [(.5+.5*sin(j*pi/6),.5-.5*cos(j*pi/6)) for j in loop])
 
@@ -160,7 +161,9 @@ def apron(m,base):
         rings.append(a)
     # Split the hem into irregular scallops so the abrasion has a silhouette.
     bottom=rings.pop()
-    m.cloth('apron',343,365,rings,[0,.076,.19,.352,.50,.679,.832,.907],open=True)
+    m.cloth('apron',343,365,rings,[0,.076,.19,.352,.50,.679,.832,.907],open=True,
+        trim={1:(3,5,8),2:(3,8)},
+        longer=[(6,0,6),(6,8,10)])
     for j in range(10):
         a,b=rings[-1][j:j+2];d,c=bottom[j:j+2]
         x=lerp(m.V[d],m.V[c],.48)
@@ -230,7 +233,18 @@ def sleeve(m,opening,s):
         rowset.append(row)
     coords=[0]+[h+98 for h,r,d in dims]
     if R:coords[-1]+=22
-    m.cloth('sleeve'+s,228 if R else 175,777 if R else 344,rowset,np.array(coords)/coords[-1])
+    # Full courses at the armholes, shoulder, elbows and wrists. Take the
+    # long runs through the straight of the leather, including the inside
+    # of its iron binding. Leave the two sloping needle lines in register.
+    if R:
+        trim={3:(1,4,6,9),4:(3,8,11),8:(4,7,12),
+              15:(1,6,9),18:(2,),24:(1,3,5,9,11,13)}
+        longer=[(6,10,24),(13,8,20),(16,2,5),(17,5,15),(22,0,14)]
+    else:
+        trim={3:(1,4,6,9),10:(1,6,11),11:(3,5,9,13)}
+        longer=[]
+    m.cloth('sleeve'+s,228 if R else 175,777 if R else 344,rowset,np.array(coords)/coords[-1],
+            trim=trim,longer=longer)
     if not R:hand(m,row)
 
 def hand(m,wrist):
@@ -268,19 +282,30 @@ def hand(m,wrist):
 
 def weights(m):
     for i,(x,z,y,rad) in enumerate([(-99,1547,-172,44),(-12,1528,-183,34),(56,1518,-169,26),(108,1510,-146,18)]):
-        a=[]
-        for j,(h,r) in enumerate([(0,.37),(.43,.26),(.72,.79),(.99,1),(2.40,.985),(2.62,.9)]):
-            row=[]
-            for k in range(8):
-                t=k*pi/4
+        # Four rails at the suspension and a wider skirt. The shoulder and
+        # bottom bevel are already turned into the paint on the large faces.
+        name='mass'+str(i)
+        m.sizes[name]=(112-i*16,69-i*8)
+        n=8 if i<2 else 6
+        row=None
+        for j,(h,r,num,t) in enumerate([(0,.37,4,0),(.43,.26,4,.15),
+                                          (.93,1,n,.327),(2.62,.963,n,1)]):
+            ring=[]
+            for k in range(num):
+                a=k*2*pi/num
                 radius=max(r*rad,8.5)
-                row.append(m.pt((x+sin(t)*radius,y+cos(t)*radius+([30,31,22,18][i] if j==0 else [19,15,12,10][i] if j==1 else 0),z-h*rad*1.24),'weights'))
-            a.append(row)
-        m.cloth('mass'+str(i),112-i*16,69-i*8,a,[0,.15,.25,.327,.937,1])
-        for idx in [0,-1]:m.cap('plug%d%d'%(i,idx),16 if idx==0 else 31-i*4,16 if idx==0 else 31-i*4,a[idx])
+                dx=sin(a)*radius*(1.13 if num==6 else 1)
+                dy=cos(a)*radius+([30,31,22,18][i] if j==0 else [19,15,12,10][i] if j==1 else 0)
+                ring.append(m.pt((x+dx,y+dy,z-h*rad*1.24),'weights'))
+            last=row
+            row=[(ring[k%num],k/num,t) for k in range(num+1)]
+            if last:join(m,name,last,row)
+            if j in (0,3):
+                size=16 if not j else 31-i*4
+                m.cap('plug%d%d'%(i,-1 if j else 0),size,size,ring)
 
 def iron(m):
-    sides=8
+    # Leave both sockets matched to the eight rails of the leader.
     # Eye with open sockets at the crown and heel of the forging
     rows=[]
     for j in range(12):
@@ -288,41 +313,51 @@ def iron(m):
         out=X*sin(t)+Z*cos(t)
         ctr=W-Z*62+29*out
         a=[]
-        for i in range(6):
-            u=i*pi/3
-            p=ctr+14*cos(u)*out-16*sin(u)*Y
+        for i in range(4):
+            u=i*pi/2
+            p=ctr+14*cos(u)*out-17*sin(u)*Y
             if i==0 and j in (0,6):a.append(None)
             else:a.append(m.pt(p,'hook'))
         rows.append(a)
     # close the torus without a coincident seam
     rows.append(rows[0])
-    m.cloth('eye',47,118,[a[3:]+a[:3] for a in rows],np.arange(13)/12,lambda i,j:i in (0,5,6,11) and j in (2,3))
-    first=[rows[7][0],rows[7][1],rows[6][1],rows[5][1],rows[5][0],rows[5][5],rows[6][5],rows[7][5]]
+    m.cloth('eye',47,118,[a[2:]+a[:2] for a in rows],np.arange(13)/12,lambda i,j:i in (0,5,6,11) and j in (1,2))
+    first=[rows[7][0],rows[7][1],rows[6][1],rows[5][1],rows[5][0],rows[5][3],rows[6][3],rows[7][3]]
     path=[(0,99,19),(0,121,20),(-22,150,24),(-54,196,25),(-83,248,27),(-96,298,28),
           (-92,338,29),(-75,365,28),(-47,385,27),(-12,394,26),(22,390,23),
           (49,378,21),(73,353,19),(89,320,15),(97,278,9),(99,240,0)]
     ctr=[W+x*X-z*Z for x,z,r in path]
+    # Match the inner and outer rails of the previous eight-sided forging.
+    # Use the intervening facets for the white face and its dark return.
+    rails=[0,1,3,4,5,7,8]
     a=[first];tvals=[0]
+    distances=np.r_[0,np.cumsum(np.linalg.norm(np.diff(ctr,axis=0),axis=1))]
     for j,p in enumerate(ctr[1:-1],1):
+        if j==3:continue  # Straight part of the shank
         ax=unit(ctr[j+1]-ctr[j-1])
         right=np.cross(ax,Y)
         radius=path[j][2]
-        row=[]
-        for k in range(sides):
-            t=2*pi*k/sides
-            row.append(m.pt(p-radius*(rounder(cos(t),.7)*right+rounder(sin(t),.82)*Y*.93),'hook'))
-        a.append(row);tvals.append(tvals[-1]+length(ctr[j]-ctr[j-1]))
-    total=tvals[-1]+length(ctr[-1]-ctr[-2])
-    m.cloth('iron',103,411,a,np.array(tvals)/total)
+        row=[None]*8
+        for k in rails[:-1]:
+            t=pi*k/4
+            if k%2:
+                facet=.74*np.sign(cos(t))*right+.901*np.sign(sin(t))*Y
+            else:
+                facet=cos(t)*right
+            row[k]=m.pt(p-radius*facet,'hook')
+        a.append(row)
+        tvals.append(distances[j]/distances[-1])
+    m.cloth('iron',103,411,a,tvals,trim={i:(2,6) for i in range(1,len(a))})
     tip=m.pt(ctr[-1],'hook')
-    for j in range(8):m.poly('iron',[a[-1][j],a[-1][(j+1)%8],tip],[(j/8,tvals[-1]/total),((j+1)/8,tvals[-1]/total),((j+.5)/8,1)])
+    for j,k in zip(rails,rails[1:]):
+        m.poly('iron',[a[-1][j],a[-1][k%8],tip],[(j/8,tvals[-1]),(k/8,tvals[-1]),((j+k)/16,1)])
     # 100 mm leader, eight rails, fibres continue at all extension ratios
     rotD=turn(-Z,D)
     rings=[[m.pt(W+D*h+rotD@(9*(X*cos(t*pi/4)+Y*sin(t*pi/4))),'cord') for t in range(8)] for h in (-100,0)]
     m.cloth('cord',42,58,rings,[0,1])
     # Socket lip uses the very last cable loop. Its eight vertices lie
     # in the plane perpendicular to the cord, so there is no scale drift.
-    lip=[rows[11][0],rows[11][1],rows[0][1],rows[1][1],rows[1][0],rows[1][5],rows[0][5],rows[11][5]]
+    lip=[rows[11][0],rows[11][1],rows[0][1],rows[1][1],rows[1][0],rows[1][3],rows[0][3],rows[11][3]]
     m.cloth('socket',42,22,[rings[-1][4:]+rings[-1][:4],lip],[0,1])
 def build():
     m=Skin('body');arm=Skin('arm')

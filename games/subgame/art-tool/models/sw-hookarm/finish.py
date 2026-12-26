@@ -1,6 +1,4 @@
-"""Paint the hood from a three-view portrait. One opaque plate across the
-face, with a shallow silvered lip. The strap and stitching are all paint.
-"""
+"""Register the face, soft leather flaps and boot wraps to the sewn surface."""
 import numpy as np
 from numpy import sin,cos,pi,abs,where,interp
 from hood import stations
@@ -22,7 +20,7 @@ def inkline(c,dist,h,phase=0,r=4,power=1,bristle=0):
     pigment=sat(footprint+strand)*sat((wet-.14)*1.13+.09*bristle)
     return wash(c,243+9*bristle,power*pigment)
 
-def portrait(u,v,src,g,dry):
+def portrait(u,v,src,patch,g,dry):
     def section(*ys):return interp(v,stations,ys)
     # Register front painting to chin contour, mouth corners and nose wings.
     a=(u-.5)*20
@@ -44,36 +42,9 @@ def portrait(u,v,src,g,dry):
         section(655,610,577,524,501,475,447,423,397,194,152,102,70),
         section(633,582,550,514,490,458,434,419,411,209,169,113,74))
     face=src(cx+np.sign(a)*px,py)
-    # Stand the plate upright and let the bridge carry a shallow arch.
-    plate=sat((v*250-129)/2)*sat((3.63-j)*26)*sat((193-9*(j/3.5)**2-v*250)/1.5)
     q=v*250
-    left=a<0
-    k=j/3.6
-    # Retain broad leather grain without the markings from the study.
-    p=258+46*a
-    ty=355-2.48*(q-135)+k*k*42
-    ty=np.clip(ty,190,354)
-    ty=where(ty>299+12*k*k,ty+14,ty)
-    leather=src(p.clip(96,420),ty)
-    leather=wash(leather,49+12*dry,sat((j-3.0)*1.65))
-    # Let the sagittal stitches end at the forehead seam.
-    clear=src(290+22*a,ty.clip(237,351))
-    leather=wash(leather,clear+7+5*dry,sat((q-157)/3)*sat((.78-j)*3))
-    leather+=edge(q-189+9*k*k,1,1.4)*(31+11*dry)
-    # Dark cut, picked up only by the edge on its lower side.
-    slit=q-155.5-.95*j-.3*sin(3*a)
-    leather+=edge(slit+2.5,.66,1.2)*36*edge(a,2.74,.21)
-    leather=wash(leather,5,edge(slit,1.85,1.)*edge(a,2.82,.16))
-    leather-=edge(q-131,3,1.4)*19
-    leather+=edge(j-3.52,.032,.07)*69
-    # Three pressure changes along the worn leather binding.
     h=u*398
-    broken=sat(.78+.28*sin(.14*h)+.27*sin(.62*h)+.21*dry)
-    leather=wash(leather,248+6*g,edge(q-135-.39*dry,2.0*broken,1.2)*sat(broken*1.39))
-    leather+=edge(q-138.4,.7,.9)*sat(dry+.32)*69
-    # Tongue of shadow behind the plate.
-    face*=1-.45*sat((q-118)/14)
-    face=wash(face,leather,plate)
+    left=a<0
     # Side texture climbs to the central seam at the occiput.
     sx=section(754,780,787,780,771,768,766,763,761,754,747,740,733)
     sx-=section(32,44,51,53,55,57,56,55,55,54,47,34,15)*(j-3.5)
@@ -85,26 +56,54 @@ def portrait(u,v,src,g,dry):
     back=src(bx,by)
     c=wash(side,back,sat((j-5.45)*.81))
     c=wash(c,face,sat((3.94-j)/.28))
-    # Leather binding, just beyond the corners of the mask.
-    c=wash(c,18+g*5,edge(j-3.66,.058,.056)*edge(q-156,28,3))
-    c+=51*edge(j-3.73,.027,.05)*edge(q-156,27,4)
-    # Coarse tie crossing both temples. A folded join at the cheek.
-    dy=q-142-.75*(j-3.5)
-    strap=edge(dy,10,1.4)*sat((j-3.6)*18)
-    c=wash(c,16+3*g,edge(dy+1,15,5)*sat((j-3.6)*12))
-    belt=48+dry*6+g*6+cos(a*4)*5
-    belt+=edge(dy-8.6,.86,1.2)*(100+23*dry)+edge(dy+8.8,.66,1.1)*39
-    belt+=edge(j-3.97,.12,.06)*(18+g*7)+edge(j-4.14,.036,.05)*58
-    c=wash(c,belt,strap)
+    # Fit the new drawing to the turn of the lip. The atlas spends extra
+    # texels on the cheek return to keep the edge dark at grazing angles.
+    jx=[-4,-3.65,-3.13,-2.75,-2.1,-1.72,-1,0,.82,1.02,1.83,2.05,2.77,3.08,3.62,4]
+    px=interp(a,jx,[244,260,286,302,327,344,385,429,469,475,514,519,545,558,588,608])
+    lip=interp(a,jx,[355,426,401,407,374,385,353,325,361,347,397,356,383,372,420,349])
+    tie=181+1.4*cos(1.57*a)
+    py=wash(lip+47,lip-3,(q-112)/23)
+    py=wash(py,220,(q-135)/(tie-135))
+    py-=2.77*np.maximum(q-tie,0)
+    # Follow the skived edge and diagonal crease. Reserve the brightest
+    # dry brush for the turned-up side of the fold.
+    front=patch(np.clip(px,258+sat((py-382)/45)*6,594-sat((py-367)/62)*8),py.clip(60,440))
+    front=wash(front,(front-40)*1.24+47,sat((q-127)*.17))
+    front+=edge(q-136+.8*dry,1.3,2)*sat(.54+.35*dry+.29*cos(16*a))*where(left,75,53)
+    front+=edge(q-135+g,1.1,1.5)*sat(.28+.37*g)*26
+    # Darken the turned-under leather, especially where its far corner
+    # projects beyond the nose in three-quarter view.
+    front*=1-.54*sat((134-q)/5)*sat((j-.4)*2)
+    # Carry clean leather around the temple. Preserve the sagittal seam
+    # above and below a small tied knot at the back.
+    around=10-j
+    fx=1645+where(left,around*68,-around*32)
+    fx=fx.clip(1545,1870)
+    belt=179-4*sat((j-4)/5)+2.3*cos((10-j)*1.13)-.5*sin(2.55*a)
+    fy=266-2.62*(q-belt)-9*sat((around-2)/2)
+    rear=patch(fx,fy.clip(112,479))
+    temple=patch(1113+(j-4)*37,(229-2.8*(q-belt)).clip(74,480))
+    # Stay within the leather ground on the left side of the back view.
+    covered=wash(temple,rear,sat((j-6.57)/.9))
+    c=wash(c,covered,sat((q-112)/11)*sat((196-q)/10)*sat((j-3.43)*4))
+    # Shadow of each torn end fades out before the original alar folds.
+    shadow=wash(111,121,sat(1.4-j))
+    fade=sat((q-shadow)/9)*sat((3.89-j)/.26)*sat((205-q)/11)
+    c=wash(c,front,fade)
+    # Bundled fibres read as a single fine curved string at game scale.
+    d=wash(q-belt,q-tie,sat((4.25-j)*2))
+    protect=sat((abs(a-1.37)-.14)*4)*sat((abs(a+8.62)-.24)*3)
+    c+=edge(d-.35,.77,1.25)*(38+13*g)*protect
+    c-=edge(d+3.6,1.05,1.8)*protect*11
     # Rolled edges of the chin strap travel from the eye tie to the jaw.
     seam=section(1,1.21,3.24,3.38,3.42,3.38,3.34,3.31,3.32,3.3,3.3,3.3,3.3)
-    turn=sat((q-21)/19)*sat((129-q)/6)
+    turn=sat((q-21)/19)*sat((121-q)/6)
     border=j-seam-.38
     c=wash(c,20+4*g,turn*edge(border,.089,.1))
     c+=turn*(edge(border+.109,.038,.06)*(48+17*dry)+edge(border+.35,.21,.2)*(15+g*7))
     # Brush turn at the temple and the upper contour.
     rim=(j-4.27)*19.9
-    c=inkline(c,rim,q,where(left,18,63),2.85,where(left,.96,.75)*sat((q-117)/87),g)
+    c=inkline(c,rim,q,where(left,18,63),2.85,where(left,.96,.75)*sat((q-161)/50),g)
     # Spread just the first light over the upper plane of the hood.
     c+=sat((q-184)/50)*edge(j-4,1.3,2.4)*where(left,50+9*dry,18+g*5)
     c=inkline(c,250-q,h*.7,20,4.1,.83,g)

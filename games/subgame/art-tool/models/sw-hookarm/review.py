@@ -34,3 +34,31 @@ def details(meshes,obs,im):
     for j,a in enumerate([0,-38,90,145]):
         sh.place(245+484*j,4760,4030,a,0)
     sh.render('tmp/details.png',12)
+
+def closeup(meshes,obs,im):
+    sh=Sheet(meshes,obs,im,2100,1550)
+    sh.rect(-1,-1,2102,1552,(158,154,149))
+    def place(i,x,y,h,a,box):
+        sh.models=meshes[i:i+1]
+        sh.objects=obs[i:i+1]
+        sh.place(x,y,h,a)
+        data=bpy.context.collection.objects[-1].data
+        bm=bmesh.new()
+        bm.from_mesh(data)
+        left,top,right,bottom=box
+        for co,no in [((left,0,0),(-1,0,0)),((right,0,0),(1,0,0)),
+                      ((0,0,-top),(0,0,1)),((0,0,-bottom),(0,0,-1))]:
+            bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],
+                                   plane_co=Vector(co)*.001,plane_no=no,clear_outer=True)
+        bm.to_mesh(data)
+        bm.free()
+    place(0,730,1530,2300,0,(384,1010,1076,1550))
+    place(1,725,1530,2300,0,(0,1010,384,1550))
+    place(0,1420,1530,2300,-90,(1076,1010,1710,1550))
+    place(1,1540,1530,2300,90,(1710,1010,2100,1550))
+    for i,(x,a) in enumerate([(356,0),(1108,-30),(1648,53)]):
+        for mesh in range(2):
+            place(mesh,x,2500,2210,a,(700*i,526,700*(i+1),1000))
+    for x,a in [(192,0),(586,-57),(1035,-90),(1476,48),(1900,156)]:
+        place(0,x,3730,3710,a,(0,0,2100,515))
+    sh.render('tmp/study.png',10)

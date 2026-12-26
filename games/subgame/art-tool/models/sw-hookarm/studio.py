@@ -15,13 +15,14 @@ def init():
 def texture(box):
     def read_ink(path):
         source=bpy.data.images.load(os.path.abspath(path))
-        assert tuple(source.size)==(1536,1024)
-        src=np.empty(1536*1024*4,np.float32)
+        w,h=source.size
+        assert (w,h)==((2172,724) if path=='concept-flaps.png' else (1536,1024)),path
+        src=np.empty(w*h*4,np.float32)
         source.pixels.foreach_get(src)
         bpy.data.images.remove(source)
-        src=src.reshape(1024,1536,4)[::-1,:,:3]
+        src=src.reshape(h,w,4)[::-1,:,:3]
         return src@np.array([.299,.587,.114])*255
-    atlas=bake(box,read_ink('concept.png'),read_ink('hood-study.png'),read_ink('concept-hood.png'))
+    atlas=bake(box,read_ink('concept.png'),read_ink('hood-study.png'),read_ink('concept-hood.png'),read_ink('concept-flaps.png'))
     im=bpy.data.images.new('Brush & lampblack',width=1024,height=1024,alpha=False)
     im.pixels.foreach_set(np.dstack([atlas/255,np.ones((1024,1024))]).astype('f').flatten())
     im.file_format='JPEG'
