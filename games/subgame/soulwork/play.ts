@@ -317,6 +317,10 @@ export class Play {
       case 'guarded': s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
       case 'guard-broken': break;
       case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (this.buttons().length === BUTTONS.length) this.ctx.input.controls(this.buttons()); break;
+      case 'poured': s.burst('lead', n.at, 8, 1.6, 0.5, 0.8); break;
+      case 'cracked': s.burst('lead', feet(n.who), 9, 1.8, 0.6, 0.7); break;
+      case 'stuck': s.burst('chip', n.at, 3, 1.4, 0.3, 0.7); break;
+      case 'robbed': case 'repaid': s.burst('lead', chest(n.who), Math.min(10, 2 + n.count), 1.4, 0.7, 0.8); break;
       case 'lead-fell': s.burst('chip', n.at, 5, 1.8, 0.4); break;
       case 'crashed': s.burst('chip', n.at, 11, 5, 0.9, 2.2); s.burst('dust', n.at, 5, 3, 0.9, 2.4); break;
       case 'carried-off': u.tell(say('carried-off'), 3); break;
@@ -344,6 +348,7 @@ export class Play {
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;
+      case 'sunk-in': { const h = this.world.hero; for (const [x, z] of [[2.5, 1], [-2, 2.5], [-1.5, -3], [3, -2.5], [0, 5], [-5, 0]]) { const at = { x: h.x + x, y: h.y, z: h.z + z }; s.burst('chip', at, 5, 3.4, 1, 2); s.burst('dust', at, 2, 1.6, 0.9, 2.2); } break; }
       case 'broke': s.burst('chip', n.at, 11, 3, 0.8, 1.6); s.burst('dust', n.at, 5, 1.6, 0.7, 1.4); break;
       case 'beat': s.burst('lead', chest(h), 2 + n.row, 1.4, 0.4, 0.5); break;
       case 'shattered': s.burst('spark', n.at, 10, 5, 0.5, 0.7); break;

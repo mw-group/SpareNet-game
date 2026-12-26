@@ -94,6 +94,10 @@ export class Figure {
   }
   private tear = false;
   /** What it carries lies about in rags. */
+  /** So many times as large as it came. */
+  grow(k: number): void { this.root.scale(this.size * k); }
+  /** The bones of the lower legs, for what sticks to them. */
+  shins(): Thing[] { return ['shinL', 'shinR'].map((n) => this.man.joint(n)); }
   private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }

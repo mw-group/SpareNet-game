@@ -12,6 +12,8 @@ import { Far } from './far';
 import { fewer } from './fewer';
 import { Swish } from './fight/swish';
 import { Lamplighter } from './lamplighter';
+import { Lead } from './lead';
+import type { Shot } from './fight/types';
 import { Lines } from './lines';
 import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
@@ -61,6 +63,8 @@ const SMALL = 14;
 const GLEAM: Record<string, number> = { 'find-lid': 0.66, 'find-pole': 0.5 };
 /** How a weapon lies on the ground: across the way, its middle at the spot, the heavy head a little higher. */
 const LYING: Record<string, ThingDef> = { 'held-maul': { x: -0.63, y: 0.06, rx: 85.7, ry: 90 } };
+/** For so many seconds a floor that gave way is seen to fall. */
+const DOWN = 1.4;
 /** How thick the boards of a wooden floor are. */
 const BOARD = 0.1;
 
@@ -146,10 +150,10 @@ interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: n
 const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, bead: 20, flash: 2 };
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
-  private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
+  private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   /** What is seen in his hands. */
   private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
+  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private leads: Lead; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx; this.flat = flatGround(ctx);
@@ -176,7 +180,7 @@ export class Scene {
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
-    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, stepOf(world.deeds));
+    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []));
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
     ctx.release(COPIED);
   }
@@ -239,14 +243,14 @@ export class Scene {
       const pic = kit ? groundOf(a.id, look) : '', near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${floor && kit && SLABS.has(look) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
-    for (const f of a.floors) if (f.bears !== undefined || f.door) {
+    for (const f of a.floors) if (f.bears !== undefined || f.door || f.layer) {
       const name = `f-${a.id}-${own.models.length}`, xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]), long = Math.max(...zs) - Math.min(...zs), wide = Math.max(...xs) - Math.min(...xs);
       // A narrow bridge of boards on ropes, laid from pieces of two metres.
       if (kit && MODELS['p-bridge'] && f.look === 'planks' && Math.abs(wide - 1.8) < 0.3 && f.p.every((p) => p[2] === f.p[0][2])) {
         const n = Math.max(1, Math.round(long / 2)); s.model(name, Array.from({ length: n }, (_, i): Part => ({ kind: 'glb', name: 'p-bridge', at: [(Math.max(...xs) + Math.min(...xs)) / 2, f.p[0][2], Math.min(...zs) + (i + 1) * long / n], scale: [wide / 1.8, 1, long / n / 2] })), { image: 'parts', fit: 'file', twoSided: true }); this.boards.push({ it: s.add(name), floor: f }); continue;
       }
       const pic = kit ? groundOf(a.id, f.look) : ''; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: tileOf(pic) } : {}); const it = s.add(name, { visible: !f.door }); if (!f.door) this.boards.push({ it, floor: f }); else this.leans(a, f, it, name); yield; }
-    for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (f0.bears === undefined && !f0.door && f0.look !== 'unseen' && !low?.gone.has(f0)) {
+    for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (f0.bears === undefined && !f0.door && !f0.layer && f0.look !== 'unseen' && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
       const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
@@ -426,7 +430,12 @@ export class Scene {
     else s.model(name + '-wall', [{ ...p, at: [p.at[0] - x, p.at[1] - foot, p.at[2] - z] }]); this.topples.push({ slope, wall: s.add(name + '-wall', { x, y: foot, z }), id: f.door!, t: this.world.did(f.door!) ? 1 : 0, dx, dz, whole, turn: 90 + Math.atan2(foot - Math.min(...ys), Math.max(...xs) - Math.min(...xs)) * DEG, mid: [mid[0], mid[2], mid[1]], wide: Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1]) });
   }
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: Swap[] = []; private loose: Loose[] = [];
-  private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
+  /** A board that broke is away at once; a floor of a boss's room is seen to go down, unless it was gone when he came. */
+  private stays(b: { it: Thing; floor: Floor; fell?: number }, gone: boolean, dt: number): void {
+    if (gone && b.floor.layer && b.fell !== undefined && b.fell < DOWN) { b.fell += dt; b.it.y = -9 * b.fell * b.fell; gone = b.fell >= DOWN; } else { b.fell = gone ? DOWN : 0; if (!gone && b.it.y) b.it.y = 0; }
+    if (b.it.visible === gone) b.it.visible = !gone;
+  }
+  private toss(): void { const l = (this.world.parts.flying() as readonly Shot[]).filter((q) => q.what !== 'casting-spike'); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** What comes down from above: its shadow grows for three seconds, in the last one the thing itself is seen falling. Pillows lie where they were thrown. */
   private falling: { dark: Thing; it: Thing }[] = []; private soft: Thing[] = [];
   private rain(): void {
@@ -442,12 +451,19 @@ export class Scene {
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
   /** The hero does this once, if he is left the time. */
+  /** A foe that swells or shrinks does so before the eye, within a second. */
+  private sizes = new Map<number, number>();
+  private swell(b: Body, p: Puppet | BoxFoe | Figure | Family, dt: number): void {
+    const to = b.grown ?? 1, was = this.sizes.get(b.id); if (was === undefined && to === 1) return;
+    const k = to + ((was ?? to) - to) * Math.exp(-5 * dt), now = Math.abs(k - to) < 0.002 ? to : k; if (now === was) return; if (now === 1) this.sizes.delete(b.id); else this.sizes.set(b.id, now);
+    if (p instanceof Figure) p.grow(now); else if (p instanceof BoxFoe) p.root.scale(now);
+  }
   shows(clip: 'take' | 'push' | 'wake'): void { if (this.hero instanceof Figure) this.hero.show(clip); }
   seat(): void { if (this.hero instanceof Figure) this.hero.seat(); }
   drag(on: boolean): void { if (this.hero instanceof Figure) this.hero.dragged = on; }
   private puppet(b: Body): Puppet | BoxFoe | Figure | Family {
     let p = this.bodies.get(b.id);
-    if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort); p = i >= 0 ? this.spare.splice(i, 1)[0] : this.make(b.sort, b.tall); p.wear(b); p.visible = true; this.bodies.set(b.id, p); }
+    if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort); p = i >= 0 ? this.spare.splice(i, 1)[0] : this.make(b.sort, b.tall); p.wear(b); p.visible = true; this.bodies.set(b.id, p); this.sizes.delete(b.id); if (p instanceof Figure) p.grow(1); else if (p instanceof BoxFoe) p.root.scale(1); }
     return p;
   }
   /** Farther off, whoever stands wholly behind walls is neither posed nor drawn. A rim around him is asked for, so that he is there before he comes into view. */
@@ -489,7 +505,7 @@ export class Scene {
     const w = this.world, s = this.stage; this.time += dt;
     s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
-    this.toss(); this.rain();
+    this.toss(); this.rain(); this.leads.update(w);
     // Of the other areas only ground and rock, except close to the way that leads there.
     const den = Object.keys(SHUT).find((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)), hall = den && SHUT[den], home = den ?? w.here, inside = !!hall && (look.eye.y < hall.window[0] || look.eye.y > hall.window[1]) && !(hall.gap && through(look, hall.gap));
     // A way between two areas may be written down in either of them.
@@ -502,7 +518,7 @@ export class Scene {
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
     for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); q.plain = d > q.from + (q.plain ? -2 : 2); }
     for (const q of this.swaps) { const all = !!q.wide && q.wide.of.every((o) => o.plain); on(q.near, !q.plain); on(q.far, q.plain && !all); if (q.wide) on(q.wide.it, all); }
-    this.clear(look, target, real); for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
+    this.clear(look, target, real); for (const b of this.boards) this.stays(b, w.gone.has(b.floor), dt);
     for (const q of this.topples) {
       if (w.did(q.id) && q.t < 1) { q.t = Math.min(1, q.t + dt / TOPPLE); if (q.t === 1) for (const u of [-0.4, -0.15, 0.15, 0.4]) this.burst('dust', { x: q.mid[0] + q.dz * u * q.wide, y: q.mid[1] + 0.3, z: q.mid[2] + q.dx * u * q.wide }, 1, 2, 3); }
       const lies = q.t === 1; on(q.slope, lies && !q.whole); on(q.wall, !lies || q.whole); if (!lies || q.whole) { const k = q.t * q.t * q.turn; q.wall.rx = q.dz * k; q.wall.rz = -q.dx * k; }
@@ -533,7 +549,7 @@ export class Scene {
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     for (const f of w.foes) {
-      if (!this.near.has(filesOf(f.sort))) continue; const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z);
+      if (!this.near.has(filesOf(f.sort))) continue; const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z); this.swell(f, p, dt);
       // Behind the eye nobody is posed.
       if (d > 5 && (f.x - look.eye.x) * (look.at.x - look.eye.x) + (f.z - look.eye.z) * (look.at.z - look.eye.z) < 0) { p.visible = false; continue; }
       if (d > 26 && this.away(f)) { p.visible = false; continue; }
