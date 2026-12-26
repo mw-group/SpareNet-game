@@ -201,7 +201,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
               else if (n) { const d = Math.hypot(n.at[0] * G - h.x, n.at[1] * G - h.z) || 1; wish.x = (n.at[0] * G - h.x) / d; wish.z = (n.at[1] * G - h.z) / d; wish.run = home || !!w.deeds.drop; }
               else {
                 const g = plan.goal, d = Math.hypot(g.at[0] - h.x, g.at[2] - h.z) || 1;
-                if (w.near?.id === g.id) { if (step % 20 === 0) { wish.use = true; if (g.rest) { home = false; } } } else if (d > 0.5) { wish.x = (g.at[0] - h.x) / d * 0.5; wish.z = (g.at[2] - h.z) / d * 0.5; }
+                if (w.near?.id === g.id || (d <= 0.6 && w.near && ['item', 'chest'].includes(w.near.what))) { if (step % 20 === 0) { wish.use = true; if (g.rest) { home = false; } } } else if (d > 0.5) { wish.x = (g.at[0] - h.x) / d * 0.5; wish.z = (g.at[2] - h.z) / d * 0.5; }
               }
             }
           }
