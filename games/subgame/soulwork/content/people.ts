@@ -177,25 +177,25 @@ const people: Record<string, Person> = {
     ],
   },
 
-  // (640 and 190 paces: to be counted again once 06 has drawn the area.) Stands at the foot of the heap, between the houses and the way up, where the rope's end meets its beginning.
+  // (273 and 193 paces are true: 205 and 145 metres at 0.75.) Stands at the foot of the heap, between the houses and the way up, where the rope's end meets its beginning.
   // Measures the roads. Numbers and directions, no other words. Her rope lies all round the heap.
   'measurer-field': {
     talks: [
       { id: 'measurer-field-gable', after: ['measurer-field-first', 'field-gable'],
         lines: [
           ['A wall fell on my rope.', '縄の上に、壁が倒れた。', '有面墙倒在我绳子上。'],
-          ['Straight across, one hundred and ninety. That closes too.', '突っ切れば、百九十歩。それも閉じた。', '从墙上穿过去，一百九十步。也合上了。'],
+          ['Straight across, one hundred and ninety-three. That closes too.', '突っ切れば、百九十三歩。それも閉じた。', '从墙上穿过去，一百九十三步。也合上了。'],
           ['Two ways, and both come out. I must be tired.', '二通りとも合う。疲れているらしい。', '两条路都对得上。我大概是累了。'],
         ],
-        again: [['One hundred and ninety.', '百九十。', '一百九十。']] },
+        again: [['One hundred and ninety-three.', '百九十三。', '一百九十三。']] },
       { id: 'measurer-field-first',
         lines: [
-          ['Six hundred and forty paces round. Back at the first one.', 'ひと回り、六百四十歩。はじめの一歩に戻った。', '绕一圈，六百四十步。回到第一步。'],
+          ['Two hundred and seventy-three paces round. Back at the first one.', 'ひと回り、二百七十三歩。はじめの一歩に戻った。', '绕一圈，两百七十三步。回到第一步。'],
           ['It has never closed before.', '閉じたのは、はじめてだ。', '以前从来没有合上过。'],
           ['So one of the paces is wrong. I am going round again.', 'なら、どこかの一歩が違う。もう一度回る。', '那就是有一步量错了。我再走一遍。'],
         ],
         again: [
-          ['Six hundred and forty.', '六百四十。', '六百四十。'],
+          ['Two hundred and seventy-three.', '二百七十三。', '两百七十三。'],
           ['In the city I am always eleven over.', '都では、いつも十一歩あまる。', '在城里，每次都多出十一步。'],
         ] },
     ],
