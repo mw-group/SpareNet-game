@@ -192,10 +192,10 @@ export function dress(a: Area, kit: Kit): Dressed {
   }
 
   // Where a wall ends there is a pier, one for all walls that meet there.
-  const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number }>();
-  const pier = (x: number, z: number, w: Wall, turn: number): void => {
+  const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
+  const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
     const k = `${Math.round(x * 2)},${Math.round(z * 2)}`, p = piers.get(k);
-    if (p) { p.y0 = Math.min(p.y0, w.y0); p.y1 = Math.max(p.y1, w.y1); p.t = Math.max(p.t, w.t); } else piers.set(k, { x, z, y0: w.y0, y1: w.y1, turn, t: w.t });
+    if (p) { p.y0 = Math.min(p.y0, w.y0); p.y1 = Math.max(p.y1, w.y1); p.t = Math.max(p.t, w.t); p.ends.push(end); } else piers.set(k, { x, z, y0: w.y0, y1: w.y1, turn, t: w.t, ends: [end] });
   };
   /** Whether a roof or a floor lies on it: then its upper edge has to be straight. */
   const roofed = (w: Wall): boolean => {
@@ -265,7 +265,7 @@ export function dress(a: Area, kit: Kit): Dressed {
       for (let q = 0; q < o; q++) for (const f of ways) { const off = fore * (f ? -1 : 1); put(behind(f) ? plain(s.mid[0]) : s.mid[(i + q) % s.mid.length], x + nx * off, w.y1 + q * more / o, z + nz * off, turn + f, [long / c / 4, more / o / 4, behind(f) ? 0.17 : fold], shadeOf(nx * (f ? -1 : 1), nz * (f ? -1 : 1), pale)); }
     }
     // Two faces back to back are open at their ends: a pier closes them there.
-    const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn);
+    const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn, { w, ix: i ? -ux : ux, iz: i ? -uz : uz, long: l0 });
     if (s.bare) out.body.set(w, { ...w, y0: w.y1 - 0.25, y1: w.y1 + 0.02, t: w.t - 0.02 }); else out.gone.add(w);
   }
   if (made(kit.pillar)) for (const w of a.walls) {
@@ -275,6 +275,11 @@ export function dress(a: Area, kit: Kit): Dressed {
   // A little higher and thicker than its walls, so that no two faces lie in one plane.
   if (made(kit.pier)) for (const p of piers.values()) {
     const high = p.y1 - p.y0 + 0.05, m = Math.max(1, Math.round(high / 4)), wide = Math.max(1, p.t / 0.6);
+    // Where one wall ends and nothing goes on, the pier stands within its length: beyond it one walks, and a doorway keeps its width. A lintel that goes on over the opening does not count, a wall round the corner does. How far it stands out goes by its width, so that two side by side are not in one plane.
+    const feet = p.ends.filter((q) => q.w.y0 < p.y0 + 1), one = feet.length === 1 && p.ends.every((q) => q === feet[0] || q.ix * feet[0].ix + q.iz * feet[0].iz < -0.9) ? feet[0] : null;
+    if (one && !a.walls.some((q) => q !== one.w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.y0 < p.y0 + 1.5 && q.y1 > p.y0 + 0.5 && Math.min(apart(q, p.x, p.z), apart(q, p.x - one.ix * 0.35, p.z - one.iz * 0.35)) < q.t / 2 + 0.05)) {
+      const by = Math.min(0.45 * wide - 0.02 - wide * 0.015, one.long / 2); p.x += one.ix * by; p.z += one.iz * by;
+    }
     // Close under a roof the sun does not reach it: one bright side would look like a slit in the wall.
     const dim = a.floors.some((f) => { const h = f.p.reduce((q, c) => q + c[2], 0) / f.p.length; return h > p.y0 + 2.5 && h < p.y0 + 5 && over(f, p.x, p.z); }) ? DIM : undefined;
     // In the shade or not, but the whole of it: a pier that is dark below and bright above looks patched.
