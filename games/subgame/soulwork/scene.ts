@@ -145,7 +145,7 @@ interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: n
 const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, bead: 20, flash: 2 };
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
-  private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
+  private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   /** What is seen in his hands. */
   private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
@@ -295,8 +295,8 @@ export class Scene {
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
       if (!own.models.includes('scale-lamp-' + a.id)) s.model('scale-lamp-' + a.id, [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: sheetOf(kitOf(a), 'p-lamp'), fit: 'file', twoSided: true }); stage.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'clear' });
-      const post = s.add('scale-lamp-' + a.id, { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); this.pools.push({ it: s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }), x: r.at[0], z: r.at[2] }); this.lamps.push({ it, id: r.id });
-    } else for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
+      const post = s.add('scale-lamp-' + a.id, { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); this.pools.push({ it: s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }), x: r.at[0], z: r.at[2] }); this.lamps.push({ it, id: r.id, at: r.at });
+    } else for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id, at: r.at }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
     for (const q of a.walls) if (q.door && q.look !== 'unseen' && !a.floors.some((f) => f.door === q.door)) {
       const name = `d-${a.id}-${own.models.length}`; const wide = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), high = q.y1 - q.y0, turn = Math.atan2(q.a[1] - q.b[1], q.b[0] - q.a[0]) * DEG;
       // Two leaves, one hung at each side.
@@ -510,7 +510,8 @@ export class Scene {
       if (i.turn && d < 40) { i.turn = false; i.it.ry = this.open(i.it); }
     }
     this.folk(dt, look); this.guide.update(real, w, look, this.speaker === 'guide', (b, d) => this.covered(b, d, look, real)); this.seenOnce = !w.dead;
-    for (const l of this.lamps) on(l.it, w.deeds.lit.includes(l.id));
+    // A light that walls hide wholly is not drawn.
+    this.lamps.forEach((l, i) => { const [x, y, z] = l.at; on(l.it, w.deeds.lit.includes(l.id) && !this.covered({ id: -600 - i, r: 0.4, x, y, z, lift: 1.1, tall: 0.6 }, Math.hypot(x - look.eye.x, z - look.eye.z), look, dt)); });
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; on(l.it, l.id !== this.leadOf); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });
     if (this.leadOf || this.lead) {
