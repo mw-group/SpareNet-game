@@ -60,7 +60,7 @@ export const WORDS: Record<string, Line> = {
   click: ['Click to go on', 'クリックで続ける', '点一下继续'],
   // Names of keys
   wasd: ['W A S D', 'W A S D', 'W A S D'], mouse: ['Move the mouse', 'マウス', '移动鼠标'], mouseL: ['Left button', '左クリック', '鼠标左键'], mouseR: ['Right button', '右クリック', '鼠标右键'], mouseM: ['Middle button', '中クリック', '鼠标中键'], shiftL: ['Shift + left button', 'Shift＋左クリック', 'Shift + 鼠标左键'], space: ['Space', 'スペース', '空格'], esc: ['Esc', 'Esc', 'Esc'],
-  stickL: ['Left stick', '左スティック', '左摇杆'], stickR: ['Right stick', '右スティック', '右摇杆'], drag: ['Drag on the right', '画面の右をなぞる', '在右边滑动'], ring: ['The ring', '左の輪', '左边的圆圈'],
+  stickL: ['Left stick', '左スティック', '左摇杆'], stickR: ['Right stick', '右スティック', '右摇杆'], drag: ['Drag on the right', '画面の右側', '在右边滑动'], ring: ['The ring', '左の輪', '左边的圆圈'],
   't-toss': ['Throw', '投げる', '扔'], 't-light': ['Strike', '攻撃', '攻击'], 't-heavy': ['Heavy', '強攻撃', '重击'], 't-guard': ['Guard', '防御', '防御'], 't-roll': ['Roll', '転がる', '翻滚'], 't-lock': ['Lock', '注視', '盯住'], 't-drink': ['Drink', '飲む', '喝'], 't-use': ['Use', '調べる', '使用'],
   // The list of controls
   'h-toss': ['Throw lead scrap', '鉛くずを投げる', '扔碎铅'], 'h-move': ['Walk', '歩く', '走动'], 'h-look': ['Look', '見まわす', '看四周'], 'h-light': ['Strike', '攻撃', '攻击'], 'h-heavy': ['Strike hard', '強攻撃', '重击'], 'h-guard': ['Guard; at the last moment: throw back', '防御。寸前で押せば弾く', '防御，最后一瞬间按下是弹开'], 'h-roll': ['Roll; hold: run', '転がる。押し続けて走る', '翻滚，按住是跑'], 'h-lock': ['Fix your eyes on a foe', '狙いを定める', '盯住敌人'], 'h-drink': ['Drink from the flask', '瓶の露を飲む', '喝瓶子里的'], 'h-use': ['Open, take, speak', '開ける・拾う・話す', '打开、拾取、交谈'], 'h-lay': ['Set weight down', '重みを下ろす', '放下重量'], 'h-menu': ['Pause', '一時停止', '暂停'],

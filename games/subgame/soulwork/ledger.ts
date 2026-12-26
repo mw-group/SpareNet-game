@@ -23,13 +23,13 @@ export class Ledger extends Leaf {
     this.cols = touch ? 4 : 5; this.rows = touch ? 4 : 5;
     if (kind !== 'smith') KINDS.forEach((k, i) => {
       const h = touch ? 62 : 52, p = this.slip(x - W / 2 - 38, H / 2 - 66 - h / 2 - i * (h + (touch ? 10 : 14)), 116, h, 0, [60, 0, 0]); p.layer = L.sheet - 0.8; this.tabs.push(p);
-      this.place(p, -8, -4, 116, h + 8, () => this.open(k), { on: (on) => { p.x = x - W / 2 - (this.kind === k ? 48 : on ? 44 : 38); p.all(); } });
+      this.place(p, touch ? -36 : -8, -4, touch ? 144 : 116, h + 8, () => this.open(k), { on: (on) => { p.x = x - W / 2 - (this.kind === k ? 48 : on ? 44 : 38); p.all(); } });
     });
     // The book and the pictures of the things may still be on their way: then they come when they are there.
     const book = this.slip(x, 0, W, H), bind = (): void => { if (book.alive) book.own('ui-ledger', -W * 24 / 1475, -H * 24 / 985, W * (1 + 48 / 1475), H * (1 + 48 / 985), -0.5); }, there = s.has('ui-ledger') && s.has('ui-things'); if (there) bind(); void Promise.all([this.hold('ui-ledger'), s.take('ui-things')]).then(() => { if (there || !book.alive) return; bind(); this.open(this.kind, this.at - Math.max(0, this.places.findIndex((p) => p.loose))); });
     this.grid = this.slip(x, 0, W, H); this.side = this.slip(x, 0, W, H); this.wayOf(book); this.labels(); this.open(kind); this.come();
   }
-  private labels(): void { this.tabs.forEach((p, i) => { const on = KINDS[i] === this.kind, z = p.bits.filter((b) => b.a.layer !== p.layer + 3); p.drop(...z); p.pic(on ? 'tab' : 'tab-dim', 0, 0, 128, p.h); p.mid(8, 0, 88, p.h - 4, this.s.say(KINDS[i]), this.s.touch ? 25 : 19); p.x = -W / 2 + 14 - (on ? 48 : 38); p.all(); }); }
+  private labels(): void { this.tabs.forEach((p, i) => { const on = KINDS[i] === this.kind, z = p.bits.filter((b) => b.a.layer !== p.layer + 3); p.drop(...z); const more = this.s.touch ? 28 : 0; p.pic(on ? 'tab' : 'tab-dim', -more, 0, 128 + more, p.h); p.mid(8 - more, 0, 88 + more, p.h - 4, this.s.say(KINDS[i]), this.s.touch ? 25 : 19); p.x = -W / 2 + 14 - (on ? 48 : 38); p.all(); }); }
   protected turnTo(by: number): void { if (this.kind === 'smith') return; const i = KINDS.indexOf(this.kind); this.slot = null; this.open(KINDS[(i + by + KINDS.length) % KINDS.length]); }
   /** Another kind, or the same after something changed. */
   private open(kind: Kind, at = 0): void {
@@ -43,7 +43,8 @@ export class Ledger extends Leaf {
   private draw(): void {
     const s = this.s, g = this.grid, d = this.w.deeds, touch = s.touch, x0 = 50, y0 = touch ? 92 : 98, per = this.cols * this.rows, pages = Math.max(1, Math.ceil(this.list.length / per)), worn = this.kind === 'worn'; this.loosen(); g.clear();
     const smith = this.kind === 'smith', b = g.fit(56, 38, smith ? 204 : 380, 44, s.say(smith ? 'mend' : this.slot && !worn ? this.slot : worn ? 'worn' : 'bag'), touch ? 32 : 28, INK, { head: true }); b.y = 58; g.lay(b);
-    if (this.kind === 'smith') { const st = gear.tables().improve.item; g.thing(st, 372, 32, 44); g.number(424, 42, d.bag[st] ?? 0, 25); g.pic('stone', 268, 38, 34, 34); g.number(306, 42, d.weight, 25); }
+    // Beside the title; when the slip for the next page lies there, below the prices.
+    if (smith) { const st = gear.tables().improve.item, l = pages > 1 ? W / 2 + 42 : 268, t = pages > 1 ? 588 : 38; g.pic('stone', l, t, 34, 34); g.number(l + 38, t + 4, d.weight, 25); g.thing(st, l + 104, t - 6, 44); g.number(l + 156, t + 4, d.bag[st] ?? 0, 25); }
     if (pages > 1) { const w = touch ? 170 : 130, h = touch ? 56 : 40, l = 470 - w, t = 34; g.pic('tab', l, t, w, h); g.mid(l, t, w, h - 4, `${s.say('nextPage')}  ${this.page + 1} / ${pages}`, touch ? 23 : 17); g.zone(l, t - 10, w, h + 20, () => { this.page = (this.page + 1) % pages; s.hear('ui-page'); this.open(this.kind, 0); }); }
     const cols = worn ? 4 : this.cols, cw = 424 / cols, ch = worn ? (touch ? 270 : 262) : (touch ? 142 : 108), z = Math.min(cw - 10, worn ? 100 : touch ? 98 : 74);
     this.list.slice(worn ? 0 : this.page * per, worn ? 8 : (this.page + 1) * per).forEach(({ id, slot }, i) => {
@@ -55,7 +56,7 @@ export class Ledger extends Leaf {
       this.place(g, l, t, cw, worn ? 170 : ch - 4, () => this.choose(id, slot), { loose: true, slow: true, on: (on) => { under.off = !on; g.lay(under); if (on) this.about(id || null, slot); } });
     });
     if (!this.list.length) g.word(x0 + 8, y0 + 20, s.say('empty'), touch ? 26 : 20, FAINT);
-    if (worn) this.load(g, x0 + 4, 566, 330);
+    if (worn) this.load(g, x0 + 4, 566, 412);
   }
   /** What he carries against what he can bear, in words. */
   private load(g: Slip, l: number, t: number, w: number): void { const d = this.w.deeds; g.fit(l, t, w, 60, `${this.s.say('burden')}  ${gear.wornWeight(d) + d.weight} / ${gear.bears(d)}　${this.s.say('b' + gradeOf(d))}`, this.s.touch ? 26 : 20, DARK); }
@@ -155,4 +156,10 @@ export class Ledger extends Leaf {
     super.steer(dt);
   }
   private wait = 0;
+  /** Over the lower or the upper edge of the pictures lies the next page: a slip to press is of no use to keys and gamepads. */
+  protected step(dx: number, dy: number): void {
+    const per = this.cols * this.rows, pages = Math.ceil(this.list.length / per), n = this.places.findIndex((p) => p.loose), i = this.at - n, last = this.places.length - n - 1, row = (k: number): number => Math.floor(k / this.cols);
+    if (this.kind === 'worn' || pages < 2 || n < 0 || i < 0 || !dy || row(i) !== (dy > 0 ? row(last) : 0)) { super.step(dx, dy); return; }
+    this.page = (this.page + dy + pages) % pages; this.s.hear('ui-page'); this.open(this.kind, (i % this.cols) + (dy > 0 ? 0 : per - this.cols));
+  }
 }

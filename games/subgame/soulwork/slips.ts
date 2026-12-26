@@ -151,7 +151,7 @@ export class Leaf implements Lying {
     if (!back) return; const t = this.s.touch, w = t ? 118 : 104, h = t ? 62 : 44, p = this.slip(x, y, w, h, 1.2, [24, 0, 2]); p.pic('tab', 0, 0, w, h); p.mid(6, 0, w - 12, h - 4, t ? this.s.say('back') : `${this.s.ctx.input.device === 'pad' ? 'B' : 'Esc'}  ${this.s.say('back')}`, t ? 26 : 17); p.zone(-8, -12, w + 16, h + 24, () => { if (this.shown) back(); });
   }
   show(on: boolean): void { this.shown = on; for (const p of this.slips) p.show(on); this.born = true; }
-  private step(dx: number, dy: number): void {
+  protected step(dx: number, dy: number): void {
     const here = this.places[this.at]; if (!here) return; const X = (p: Place): number => p.slip.x - p.slip.w / 2 + p.x, Y = (p: Place): number => -p.slip.y - p.slip.h / 2 + p.y;
     let best = -1, least = 1e9; const x = X(here), y = Y(here);
     this.places.forEach((p, i) => { if (p === here) return; const u = X(p) - x, v = Y(p) - y, far = u * dx + v * dy, off = Math.max(0, Math.abs(u * dy + v * dx) - (dx ? p.h : p.w) * 0.3); if (far < 8) return; const n = far + off * 3; if (n < least) { least = n; best = i; } });

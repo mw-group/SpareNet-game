@@ -27,7 +27,8 @@ export class Screen {
   constructor(ctx: Ctx) { this.ctx = ctx; this.skin = skin(ctx, TOUCH); const l = ctx.platform.lang.slice(0, 2); this.lang = l === 'ja' || l === 'zh' ? l : 'en'; this.body = l === 'ja' ? 'body-ja' : 'body'; this.head = l === 'zh' ? 'title-zh' : 'title'; }
   say(key: string, a: string | number = '', b: string | number = ''): string { return pick(WORDS[key] ?? [key, key, key], this.lang).replace('#', String(a)).replace('@', String(b)); }
   pick(l: Line | readonly string[]): string { return pick(l as Line, this.lang); }
-  key(what: string): string { const k = KEYS[what][{ keys: 0, pad: 1, touch: 2 }[this.ctx.input.device]]; return WORDS[k] ? this.say(k) : k; }
+  /** What it is called where it is pressed. The round buttons bear words that also stand in the sentence, so they are quoted. */
+  key(what: string): string { const k = KEYS[what][{ keys: 0, pad: 1, touch: 2 }[this.ctx.input.device]]; if (!WORDS[k]) return k; const word = this.say(k); return !k.startsWith('t-') ? word : this.lang === 'ja' ? `「${word}」` : `“${word}”`; }
   /** Small and held in the hand: letters and places to press are larger. */
   get touch(): boolean { return this.ctx.input.device === 'touch'; }
   /** The edges of what is seen, inside notch and home bar. */

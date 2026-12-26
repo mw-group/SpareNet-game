@@ -104,7 +104,10 @@ P['ring'], P['brush'], P['tally'] = fit(cut('m0'), 160, 160), small(cut('m2'), 2
 P['seal'], P['worn'], P['half'] = fit(cut('seal0'), 250, 250), fit(cut('seal1'), 96, 96), fit(cut('seal2'), 96, 128)
 w = cut('wash')
 P['mark'] = small(Image.merge('RGBA', (*Image.new('RGB', w.size, (110, 106, 96)).split(), w.getchannel('A').point(lambda v: int(v * .42)))), 636, 84)
-P['dark'], P['blank'] = Image.new('RGBA', (32, 32), (26, 24, 21, 255)), Image.new('RGBA', (32, 32), (233, 228, 217, 255))
+P['dark'], P['blank'] = Image.new('RGBA', (32, 32), (26, 24, 21, 0)), Image.new('RGBA', (32, 32), (233, 228, 217, 0))
+for n in ('dark', 'blank'):
+    # Always laid far over the edges of the screen, so the clear rim is never seen; without it a line of the colour shows at the edge of a neighbour.
+    P[n].paste(P[n].getpixel((0, 0))[:3] + (255,), (2, 2, 30, 30))
 font = ImageFont.truetype(os.path.join(CUT, 'body.ttf'), 46)
 for c in '0123456789+':
     i = Image.new('RGBA', (32, 64), (36, 33, 30, 0))

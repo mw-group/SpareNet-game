@@ -189,9 +189,9 @@ export class Play {
     this.dived = o.hidden ? this.dived + dt : 0; if (this.dived > 1) { this.target = null; this.dived = 0; return; }
     const seen = w.ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: o.x, y: o.y + o.tall * 0.7, z: o.z }) >= 1; this.blind = seen ? 0 : this.blind + dt;
     if (this.blind > 2.5 || Math.hypot(o.x - h.x, o.z - h.z) > 22 || !w.foes.includes(o)) { this.target = null; this.blind = 0; return; }
-    // A quick push to the side goes over to the next one.
+    // A quick push to the side goes over to the next one; a stick has little way to go, so less of it is enough.
     this.flickT -= dt; this.flick = this.flick * Math.exp(-9 * dt) + this.ctx.input.look.x;
-    if (this.flickT <= 0 && Math.abs(this.flick) > 16) { const n = aim(h, w.foes.filter((f) => !f.hidden), w.ground, this.eye.yaw, o, Math.sign(this.flick)); this.flick = 0; this.flickT = 0.45; if (n) { this.target = n; hear(this.ctx, 'lock'); } }
+    if (this.flickT <= 0 && Math.abs(this.flick) > (this.ctx.input.device === 'pad' ? 8 : 16)) { const n = aim(h, w.foes.filter((f) => !f.hidden), w.ground, this.eye.yaw, o, Math.sign(this.flick)); this.flick = 0; this.flickT = 0.45; if (n) { this.target = n; hear(this.ctx, 'lock'); } }
   }
 
   /** The window he stands before, and how often he has come to it. */
