@@ -1,0 +1,40 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things and sees them up to 120 metres away over an open pale plain. Everything must stay calm when the camera moves: no fine hatching or thin lines that turn into dancing pixels; ink strokes are broad (at least 3 cm).",
+ "what": "Three parts that were found missing when the DROPFIELDS and the PILLAR, two places of a dark, melancholy action adventure seen from behind the hero, were looked at in the running game. Everything else of these places exists and is accepted: refs/drop-sheet.jpg and refs/shaft-sheet.jpg show it. Same brush, same strokes, same brightness; compare every render of yours with them side by side.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice for the whole game, refs/field.jpg and refs/pillar.jpg are the pictures of the two places: a real 3D world that seems painted with brush and black ink on old paper.\nTHE TEXTURES EXIST ALREADY AND ARE NOT CHANGED. sw-heap-b and sw-chairs use refs/drop.jpg, sw-parapet uses refs/shaft.jpg. Paint nothing, make no new picture, use no image tool. Turned, mirrored and shifted, never across the border of two paintings, never stretched more than 1.5 times. Embed exactly the bytes of that one JPEG in each .glb and prove it with a checksum.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes. Do not make more proofs than asked for.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide in paper-coloured mist, each with a dark plain figure of a man 1.8 m high: (1) a wall of heaped furniture seven pieces wide and three high, refs/sw-heap.glb and sw-heap-b taking turns, some of both mirrored, refs/sw-heap-top.glb on top, and in front of it at 50 metres' look a row of ten sw-chairs-far; (2) a gallery with six sw-parapet in a row, seen from 6 metres and from slightly above, an open shaft behind it.",
+ "models": [
+  {
+   "name": "sw-heap-b",
+   "triangles": 140,
+   "what": "The brother of refs/sw-heap.glb, to stand beside it, above it and below it in any order: exactly the same borders left, right, top and bottom (read them from that file, corner by corner), x -2..2, height 0..3, front between y -0.35 and y 0, no back. But OTHER THINGS lie in it: the wardrobe lying on its side, the tall clock lying aslant with its face to the front, the door on edge, a rolled mattress and a pillow squeezed in between, a table top with a turned leg sticking out at most 12 cm. Five to seven LARGE pieces, the gaps simply black. Seen from 20 metres in a row of ten nobody may see a pattern: put the lightest and the darkest piece somewhere else than sw-heap has them. Same average brightness as sw-heap.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-chairs",
+   "triangles": 190,
+   "what": "The near file exists: copy refs/sw-chairs.glb byte for byte to out/sw-chairs.glb. ONLY THE FAR ONE IS NEW: today's far one looks like a row of little black flags against the pale sky, because its chairs have no legs.",
+   "far": "the same four tipped chairs with at most 96 triangles (24 each): each chair has a back (a flat box or two faces), a seat, and FOUR SEPARATE LEGS with daylight between them; a leg may be a single three-sided spike. Against a white sky at 45 to 120 metres each must read at once as a chair tipped backwards. Same texture, same brightness."
+  },
+  {
+   "name": "sw-parapet",
+   "triangles": 90,
+   "what": "The low railing of stone along the open side of the galleries in refs/pillar.jpg, for rows: x -2..2, y -0.2..0.2, height 0..1.1: two square posts (middle at x -1 and x 1, 0.34 wide), a heavy rail of stone blocks 0.22 high on top of them from border to border, and at the foot a kerb 0.3 high from border to border; between rail and kerb OPEN, one sees through into the depth. Both long sides are seen, and the top. Rail and kerb end at the borders without end faces, the same outline at both ends. The kerb has no underside; it is sometimes drawn longer downwards. Middle grey stone of the wall painting in refs/shaft.jpg, a paler worn upper edge, darker than the floor.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. The opening between rail and kerb must stay open."
+  }
+ ],
+ "refs": [
+  "soulwork/assets/sheets/drop.jpg",
+  "soulwork/assets/sheets/shaft.jpg",
+  "art-tool/build/x/refs3/drop-sheet.jpg",
+  "art-tool/build/x/refs3/shaft-sheet.jpg",
+  "art-tool/models/sw-field-1/out/sw-heap.glb",
+  "art-tool/models/sw-field-1/out/sw-heap-top.glb",
+  "art-tool/models/sw-field-1/out/sw-chairs.glb",
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/pillar.jpg",
+  "soulwork/art/concepts/ink-a.jpg"
+ ]
+}
