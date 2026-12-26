@@ -23,7 +23,7 @@ Seen from behind: a hill of coils on a drum, the row of pegs on which the ends a
 - MESHES: 'body' (at most 5600 triangles) and 'bundle' (at most 600; the game hides it at the end, when all ropes have gone slack). The rope he throws is made by the game: 'gripR' and 'gripL' (children of the hands) mark where it begins. One texture 1024 x 1024; rope is painted as calm broad turns with dark gaps, never as fine noise; the knot and the hands get a generous share.""" + HUES + """
 - """ + RIG + """
   'sits' 4.0 s loop: the bundle draws upwards, he gives by a hand's breadth and takes it back; the spools creak round by five degrees; the knot looks at each rope in turn.
-  'sits2' 2.6 s loop, second half: everything gathered in both hands, bent forward, wound tight, trembling, wind in the loose ends.
+  'sits2' 2.6 s loop, second half: everything gathered in both hands, bent forward, wound tight, hard and motionless as a knot, only the back sinks by 30 mm and rises again, slowly; wind in the loose ends.
   'turns' 2.0 s loop: feet he has none: the drum grinds round by 90 degrees and the trunk after it; the game turns the figure, the drum turns against it by the same angle, so that the drum's foot stands still.
 - The skin must survive this: the right arm wound far back and flung straight out ahead at the height of a man's breast, 4.5 m; both hands hauling hand over hand before the chest; one arm stretched straight up to its full length after a rope that flies away, breast and side wide open; both spools brought down flat on the floor 3 m ahead; the trunk turned round by 180 degrees, its back to the hero, bent down to the floor, tying something small with both hands; sunk together, arms on the floor with the palms up.""", SHEET, BODY + ART)
 
@@ -36,7 +36,7 @@ The black shape from below must be that of a spread, crooked-limbed thing with a
 - """ + RIG + """
   'clings' 3.6 s loop on the ceiling: presses itself close, breathes, one hand feels for a better board.
   'crawls' 1.0 s loop on the ceiling at 2.2 m/s, crosswise, quick, soundless; planted hands and feet travel backwards at exactly 2.2 m/s, slip under 20 mm.
-  'clasps' 2.4 s loop, UPRIGHT ON THE GROUND SIDE: root here is on the FLOOR (y = 0, figure above it): arms and legs wound round a post 0.3 x 0.3 m that stands at the origin, feet off the ground, hair and gown pulled upwards; it shivers and holds on.
+  'clasps' 2.4 s loop, UPRIGHT ON THE GROUND SIDE: root here is on the FLOOR (y = 0, figure above it): arms and legs wound round a post 0.3 x 0.3 m that stands at the origin, feet off the ground, hair and gown pulled upwards; it holds on, wound tight and still; once, slowly, the grip slides 40 mm and closes again.
 - The skin must survive this: held only by its toes and shins, body hanging straight down 1.9 m with both arms stretched down another 0.8 m, palms open, cloth face to the front; the head turned right round to look down; arms closed round a pair of shoulders below it; one hand torn off the post, the body streaming upwards like a flag.""", SHEET, BODY + ART)
 
 brief('sw-sweeper', """The sweeper: see the white figure with the board in both pictures, that is it. The one whose work it was, every morning, to ask somebody over the edge; the politest of all. Very tall, 2.6 m, straight, narrow, a long stiff WHITE APRON GOWN that widens downwards like a bell and hides the feet; a high standing collar, open above: THERE IS NO HEAD IN IT, ONLY A SMALL DARK BELL, which hangs from a little bow across the collar and has a clapper.

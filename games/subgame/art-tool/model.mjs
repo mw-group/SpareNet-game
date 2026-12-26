@@ -54,7 +54,7 @@ HOW IT MUST BE BUILT (checked by a program afterwards)
 ${b.far ? `- A second file for far away: ${b.far}\n` : ''}- 1 unit = 1 metre, standing on the origin, front towards Blender's -Y, exported as .glb with +Y up, transforms applied, no
   Draco, no lamps, no cameras, no shape keys, with normals and UVs, no vertex colours (they would multiply).
 - Material names decide how the engine draws: a name ending in _shine ignores the colour of the hour; plain names are solid.
-${b.keep ?? ''}
+${b.keep ?? ''}${b.game === 'soulwork' ? '\n- NOTHING TREMBLES in any motion, whatever is said above: no quick small movement to and fro of a body, a limb or a thing. Effort is shown by a pose wound tight and still, or by one slow sinking.' : ''}
 
 HOW TO WORK
 - Start Blender only like this: node blender.mjs make.py [arguments after --]

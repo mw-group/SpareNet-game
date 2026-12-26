@@ -39,7 +39,7 @@ The sign of it: BOTH ARMS HAVE GROWN TOGETHER from the elbows on into ONE long h
   f"""- SKELETON: an armature of its own, 'sw-ladler', {HUMAN}: root, hips, spine, chest, neck, head; per side shoulder, arm, leg, shin, foot; then ONE chain in the middle: 'handle1' (where the forearms meet), 'handle2', 'bowl'; 'lead' (child of bowl; turned in every motion so that the surface stays level; scale 0 = empty); 'smockF', 'smockB' (child of hips). The two elbows are led to the handle, its middle in front of the breast.
 - MESHES: 'body' (with handle and bowl) and 'lead' (the white disc with a slightly curved rim, at most 40 triangles, skinned to 'lead'; the game hides it when the ladle is empty). One texture 1024 x 1024.""" + HUES + """
 - """ + RIG + """
-  'holds' 3.0 s loop, ladle FULL, held level before it at the height of the knee; the face follows the surface, a tremble goes through the handle and is corrected.
+  'holds' 3.0 s loop, ladle FULL, held level before it at the height of the knee; the face follows the surface, the handle sinks by 20 mm, slowly, and is corrected.
   'shuffle' 1.6 s loop, full, two small careful steps at 1.0 m/s, nothing may spill.
   'hollow' 2.0 s loop, EMPTY: the ladle upside down over the right shoulder, bowl behind the back, like a spade; it looks for the pool. The two states must be told apart as black shapes at 10 m.
   'hurries' 1.0 s loop, empty over the shoulder, two hasty bent steps at 2.4 m/s. Planted feet travel backwards at exactly the given speeds, slip under 15 mm.
@@ -118,7 +118,7 @@ A, who carries first: broad, dark ragged coat and hood, bare feet, long hands th
   """- SKELETON: one armature 'sw-turntaker': root (on the floor, never moves), and two complete simple people as children of root: 'a-' and 'b-' before every name: root, hips, spine, chest, neck, head; per side arm, fore, hand, leg, shin, foot; at most 46 bones. In every motion the hanging one is led by the back of the one who carries, hands and knees hold on.
 - MESHES: 'a', 'b' (about 1500 triangles each) and 'strap' (at most 100, follows both chests). One texture 1024 x 1024.""" + HUES + """
 - """ + RIG + """
-  'carries' 3.0 s loop, A under B: breathes, hitches B up by a hand's breadth once; B's fingers close in sleep. 'carries2' 3.0 s loop, B under A: bent deeper, knees shake.
+  'carries' 3.0 s loop, A under B: breathes, hitches B up by a hand's breadth once; B's fingers close in sleep. 'carries2' 3.0 s loop, B under A: bent deeper, the knees give by 30 mm, slowly, and push up again.
   'walks' 1.4 s loop, A under B, two steps at 2.1 m/s. 'walks2' 1.8 s loop, B under A, two heavy steps at 1.6 m/s. Planted feet travel backwards at exactly these speeds, slip under 15 mm.
 - The skin must survive this: the legs of the one on top floating out straight behind while the lower one spins; A on both knees and B standing on the ground beside him; B taking A up; both falling over backwards; both lying side by side on their backs, hands still touching.""", SHEET, BODY + [ART + 'lowpan.jpg'])
 

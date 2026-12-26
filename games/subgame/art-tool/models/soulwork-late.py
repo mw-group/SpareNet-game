@@ -23,7 +23,7 @@ The sign of it: ONE EAR AS BIG AS A COPPER BASIN, 0.62 m across, thick rolled ri
 - MESH: 'body', one texture 1024 x 1024; the ear gets a generous share.""" + RUST + """
 - """ + RIG + """
   'listens' 4.0 s loop: quite still, ear against the iron; only the breath and the finger that goes to the mouth and sinks again.
-  'uneasy' 2.4 s loop: presses the ear closer, head trembles by a few millimetres, the free hand spreads on the iron.
+  'uneasy' 2.4 s loop: presses the ear closer, the neck sinks towards it by 15 mm, slowly, and comes back, the free hand spreads on the iron.
 - The skin must survive this: the free arm drawn back from the wall as far as it will go, 0.8 s, then the knob struck against the slab beside its own ear; the head torn from the wall and turned to the front; sunk down along the wall, arm on the floor, palm up.""", SHEET, BODY + CHAIN)
 
 brief('sw-linked', """THE HAND-OVER-HAND: one fell, one reached after him, and the one who reached needed somebody to hold him too. FOUR PEOPLE, ONE BELOW THE OTHER, ONE SINGLE LONG CREATURE of 5.4 m. THEY ARE JOINED, THEY DO NOT HANG LIKE THE HANGED: hands clasped round ankles and wrists, every arm working, every back bent in pulling. The topmost hooks BOTH FEET AND KNEES over a cross beam (a thin grey stand-in, not exported) and lets the body down head first; each next one is held by the ankles by the one above, head down like it, and holds the next. NO ROPE ANYWHERE, nothing round any neck.
@@ -34,7 +34,7 @@ All four differ in width, clothing and pose; the outline is a crooked, knotted c
 - MESHES: 'upper' (a and b) and 'lower' (c and d), cut at b's hands and closed on both sides: the game hides 'lower' when the middle is struck through; the cut shows closed fists that let go, no wound. One texture 1024 x 1024.""" + RUST + """
 - """ + RIG + """
   'hangs' 5.0 s loop: a very slow swing, 0.25 m to each side at the lowest hands, running down through the four one after the other; the lowest hands open and close.
-  'reaches' 2.0 s loop: all four stretched, the lowest hands 0.4 m lower, trembling.
+  'reaches' 2.0 s loop: all four stretched, the lowest hands 0.4 m lower, taut as a rope and quite still; only once, slowly, they sink 40 mm further and are drawn back.
 - The skin must survive this: gathered up like an accordion to 3.6 m with something heavy held between the lowest hands; pulled down to 6.0 m; the swing 1.2 m forward along +z; 'lower' away and the upper two left with empty open hands.""", SHEET, BODY + CHAIN)
 
 brief('sw-linkedone', """ONE OF THE HAND-OVER-HAND AFTER IT HAS COME APART: it lies on the floor and crawls towards you, one hand still closed as if somebody were in it. Used three times at once, therefore cheap. A grown-up's body drawn long and thin by pulling, 1.9 m from hands to heels, 0.45 m high in the crawl; arms like drawn-out dough, 1.1 m; ANKLES WITH A GROWN-ON RING OF FINGERS, the hands of the one who held it, smooth and grey like a cuff of clay. The head hangs, a cloth has slid over it, no face. The same faded clothes as the four of 'sw-linked', the back torn open in folds, nothing beneath but grey cloth.""",
