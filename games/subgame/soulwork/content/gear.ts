@@ -64,7 +64,7 @@ const tables: GearTables = {
     },
     // Only goes straight: nothing beside it, much before it.
     rule: {
-      weight: 12, damage: 30, poise: 18, stamina: 25, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2,
+      weight: 12, damage: 33, poise: 18, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2,
       blows: { light1: [1, 1, 1], light2: [1.15, 1.4, 1.1], heavy: [1.7, 2.4, 1.4], 'run-hit': [1.35, 1.5, 1.2], 'roll-hit': [0.85, 0.8, 0.9], 'fall-hit': [2.6, 3.6, 1] },
     },
     // On its line it goes round a shield, the further the lighter its bearer.
