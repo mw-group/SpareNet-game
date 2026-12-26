@@ -10,7 +10,7 @@
 //   y -50   the pool at the bottom of the well, and a ladder out of it
 import { area } from '../build.mjs';
 
-const t = area('foundry', ['pillar', 'low']);
+const t = area('foundry', ['pillar', 'street', 'low']);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sight } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, SHAFT = { look: 'shaft', t: 1 };
 /** Cold lead one wades through: a hand below the floor round it. */
@@ -29,7 +29,7 @@ t.ladder('pool', [100.8, -50, 48], [99, -32, 48], 270); item('crumbs-pool', 'cru
 
 // ───── 1. Where the slide ends, three metres up in the west wall: whoever has come down it does not go back.
 pad(78, 44, 94, 60, 8, 'stone', THICK); wall(78, 44, 78, 60, 8, 9, { ...ROCK, gaps: [[6, 10, 5.8]] }); wall(78, 50, 78, 54, 8, 3.2, ROCK); wall(78, 44, 93.5, 44, -7.4, 24.4, ROCK); wall(78, 60, 93.5, 60, 8, 9, ROCK); pad(77.4, 43.4, 93.5, 60.6, 17, 'roof');
-slope(78.6, 49, 82.6, 55, 8, 8.7, 'w', 'lead', { thick: 0.6 }); for (const z of [48.8, 55.2]) wall(78.6, z, 82.6, z, 8, 0.4, { t: 0.4, look: 'low' });
+slope(78.6, 49, 82.6, 55, 8, 8.7, 'w', 'lead', { thick: 0.6 }); pad(78, 50, 78.7, 54, 11.2, 'slide', { thick: 0.6 }); for (const z of [48.8, 55.2]) wall(78.6, z, 82.6, z, 8, 0.4, { t: 0.4, look: 'low' });
 pad(94, 36, 100, 68, 8, 'ledge', THICK); pad(100, 62, 120, 68, 8, 'ledge', THICK); low(100, 36, 100, 62, 8); low(100, 62, 120, 62, 8);
 
 // ───── 2. The east side: the channel lies across it from the wall almost to the edge. Behind it the ladler with its basin.
@@ -56,7 +56,7 @@ slope(120, 42, 126, 58, -24, -16, 's', 'steps', THICK); pad(120, 58, 126, 68, -2
 rail(120, 42, 120, 58, -16, -24, 'low'); low(120, 58, 120, 62, -24); rail(120, 62, 104, 62, -24, -32, 'low'); low(100, 62, 104, 62, -32);
 // The wide floor right under the lamp: here the first of the miscast is to stand alone.
 pad(84, 36, 100, 68, -32, 'stone', THICK); wall(84, 36, 84, 68, -32, 15, ROCK); wall(84, 68, 93.5, 68, -32, 15, ROCK); wall(84, 36, 93.5, 36, -32, 15, { ...ROCK, gaps: [[2, 9.5, 5]] }); low(100, 36, 100, 62, -32, { gaps: [[11.1, 12.9]] }); pad(83.4, 35.4, 94, 68.6, -17, 'roof', { thick: 0.5 });
- block(84.6, 60, 88, 67.4, -32, 2.2, 'ledge'); item('crumbs-3', 'crumb', 85.4, -32, 38, { count: 5 });
+ block(84.6, 60, 88, 67.4, -32, 2.2, 'ledge'); item('ladle', 'ladle', 85.4, -32, 38); item('half-mold', 'half-mold', 86, -32, 57.6);
 
 // ───── 5. Out on the cliff: boards on brackets, wind, the quay on the left below and the weighing gate across the void.
 pad(126, 60, 142, 63, -24, 'stone', THICK); wall(126.5, 60, 142, 60, -24, 3.4, ROCK); wall(126.5, 63, 145.4, 63, -24, 3.4, ROCK); pad(126.5, 59.4, 142, 63.6, -20.6, 'roof', THICK);
@@ -75,7 +75,7 @@ low(84, 24, 100, 24, -32); rail(100, 24, 108, 24, -32, -36, 'low'); low(108, 24,
 for (const [x, y] of [[88, -32], [98, -32], [110, -36], [122, -36], [134, -40]]) block(x, 23.6, x + 1, 24.6, y, -24.8 - y, 'pillar');
 cliff(84, 24.7, 100, 24.7, -90, -32); cliff(100, 24.7, 108, 24.7, -90, -36); cliff(108, 24.7, 124, 24.7, -90, -36); cliff(124, 24.7, 132, 24.7, -90, -40); cliff(132, 24.7, 164, 24.7, -90, -40); cliff(84.6, 24, 84.6, 36, -48.8, -32);
 block(110, 28.6, 116, 30.4, -36, 1, 'counter'); block(118, 28.6, 122, 30.4, -36, 1, 'counter'); block(88, 29, 94, 31, -32, 1, 'counter');
- item('rivet-2', 'rivet', 130, -8, 78); item('crumbs-5', 'crumb', 85.4, -32, 26, { count: 4 });
+ item('rivet-2', 'rivet', 130, -8, 78); item('caster-body', 'caster-body', 85.4, -32, 26); item('seventeen', 'seventeen', 96, -32, 34.8); item('caster-arms', 'caster-arms', 109.4, -36, 34.8); item('caster-head', 'caster-head', 122.6, -36, 34.8); item('caster-legs', 'caster-legs', 139, -40, 25.4);
 
 // ───── 7. The loading mouth. The last hard fight of this place.
 pad(140, 24, 164, 48, -40, 'stone', THICK); wall(140, 36, 140, 48, -40, 9.8, { ...ROCK, gaps: [[5, 8, 2.8]] }); wall(140, 48, 164, 48, -40, 9.8, ROCK); wall(164, 24, 164, 48, -40, 9.8, { ...ROCK, gaps: [[7, 17, 6]] }); wall(140, 24, 164, 24, -40, 9.8, { ...ROCK, gaps: [[3, 9, 6], [14, 20, 6]] }); low(143, 24, 149, 24, -40); low(154, 24, 160, 24, -40);
@@ -85,7 +85,8 @@ pad(139.4, 23.4, 164.6, 48.6, -30.2, 'roof', { thick: 0.6 }); cliff(163.4, 24, 1
 // ───── 8. The broken quay: nobody on it. Two grooves run out to where it ends.
 pad(164, 30, 208, 42, -40, 'stone', THICK); low(164.6, 30, 208, 30, -40); low(164.6, 42, 208, 42, -40); low(208, 30, 208, 34, -40); low(208, 38, 208, 42, -40);
 cliff(164, 30.6, 208, 30.6, -52, -40, 0.8); cliff(164, 41.4, 208, 41.4, -52, -40, 0.8); cliff(207.4, 30, 207.4, 42, -52, -40, 0.8); for (const x of [172, 184, 196]) for (const z of [32, 40]) block(x - 1, z - 1, x + 1, z + 1, -96, 55, 'pillar');
-item('crumbs-6', 'crumb', 206, -40, 36, { count: 6 });
+item('casting-spike', 'casting-spike', 206, -40, 36); item('crumbs-6', 'crumb', 206.6, -40, 40.8, { count: 6 });
+item('gate-short', 'gate-short', 130.4, 8, 66.4); item('square-order', 'square-order', 124.6, -8, 78.6);
 
 // ───── 9. The lead road. Low, dark, too narrow for two; under the cutting tables and on to the pillar.
 slope(131, 41, 140, 44, -46, -40, 'e', 'steps', THICK); pad(128, 41, 131, 44, -46, 'stone', THICK); pad(128, 30, 131, 41, -46, 'stone', THICK); pad(128, 27, 131, 30, -46, 'stone', THICK); slope(116, 27, 128, 30, -52, -46, 'e', 'stone', THICK); pad(46, 27, 116, 30, -52, 'stone', THICK); pad(46, 6, 49, 27, -52, 'stone', THICK);
@@ -109,7 +110,7 @@ t.data.seams = [{ to: 'street', a: [78, 50], b: [78, 54], y0: 11.2, y1: 13.8 }, 
 
 // ───── What one is to see.
 sight([99, 9.7, 52], [125, 9, 45], 'the ladler across the well, from the first gallery');
-sight([97, -6.3, 62.5], [97, -15, 51], 'the lead-bearer below, through the railing of the second storey');
+sight([97, -6.3, 62.5], [97, -15, 51], 'the storey of the lamp, through the railing of the second');
 sight([99.4, -14.3, 58], [118, -23.6, 65], 'the way down round the well, from beside the lamp');
 sight([148, -22.3, 14], [36, 9, -200], 'the cliff of the weighing gate, from the lookout');
 sight([149.4, -22.3, 16], [206, -36, 36], 'the end of the quay, from the lookout');
@@ -120,19 +121,19 @@ sight([207.4, -38.3, 36], [236, -74, 8], 'down to where the low pan lies');
 const ladler = (n, x, y, z, yaw) => foe(n, 'ladler', x, y, z, yaw, { patrol: [[x, y, z]] });
 ladler('ladler-1', 126.6, 8, 45, 90);
 foe('trimmer-1', 'trimmer', 124, -8, 76, 270); foe('teth-1', 'tethered', 102, -8, 71, 90);
-foe('lead-1', 'leadback', 97, -16, 58, 180); foe('trimmer-2', 'trimmer', 116, -16, 39, 270);
+foe('lead-1', 'leadback', 100, -8, 77, 90); foe('trimmer-2', 'trimmer', 116, -16, 39, 270);
 foe('miscast-1', 'miscast', 92, -32, 54, 60);
 block(108.6, 29.6, 111.4, 32.6, -24, 0.8, 'counter'); ladler('ladler-2', 107.6, -24, 31, 90); foe('teth-2', 'tethered', 147, -24, 16, 300);
 foe('trimmer-3', 'trimmer', 104, -34, 33, 270); foe('trimmer-4', 'trimmer', 118, -36, 33, 270); foe('trimmer-5', 'trimmer', 122, -36, 26.4, 270); foe('miscast-2', 'miscast', 136, -40, 30, 270);
 block(153, 25.4, 157, 28.2, -40, 0.8, 'counter'); ladler('ladler-3', 155, -40, 29.2, 180);
-for (const [n, x, z] of [[1, 148, 32], [3, 157, 40]]) { block(x - 0.6, z - 0.6, x + 0.6, z + 0.6, -40, 0.9, 'counter'); foe(`strike-${n}`, 'striker', x, -40, z - 1.5, 0, { pose: 'work' }); foe(`strike-${n + 1}`, 'striker', x, -40, z + 1.5, 180, { pose: 'work' }); }
+for (const [n, x, z] of [[1, 148.5, 31], [3, 153, 38]]) { block(x - 0.6, z - 0.6, x + 0.6, z + 0.6, -40, 0.9, 'counter'); foe(`strike-${n}`, 'striker', x, -40, z - 1.5, 0, { pose: 'work' }); foe(`strike-${n + 1}`, 'striker', x, -40, z + 1.5, 180, { pose: 'work' }); }
 foe('road-1', 'leadback', 74, -52, 28.5, 90, { patrol: [[74, -52, 28.5], [104, -52, 28.5]] });
 
 // ───── The same six things on every storey, always in the same order; on the second and the fourth nothing is said about them.
 const { sign } = t;
 for (const [x0, z0, x1, z1, y] of [[84, 58.6, 92, 59.4, 8], [130.6, 56, 131.4, 62, 8], [112, 78.6, 120, 79.4, -8], [83, 40.6, 91, 41.4, -16], [84.6, 44, 85.4, 52, -32], [148, 46.6, 156, 47.4, -40]]) block(x0, z0, x1, z1, y, 2, 'shelf');
 sign('look-shelf1', 88, 8, 57.8, 0); sign('look-gap', 129.8, 8, 59, 90); sign('look-shelf3', 87, -16, 42.2, 180); sign('look-shelf5', 152, -40, 45.8, 0);
-sign('look-makeup', 110, -8, 72.2, 0); sign('look-block', 146.4, -40, 32, 90); sign('look-back', 162.6, -40, 45.4, 90); sign('look-grooves', 190, -40, 35, 90);
+sign('look-makeup', 110, -8, 72.2, 0); sign('look-block', 147, -40, 31, 90); sign('look-back', 162.6, -40, 45.4, 90); sign('look-grooves', 190, -40, 35, 90);
 sign('board-square', 95.2, 8, 46, 270); sign('board-chain', 104, -8, 63.2, 180); sign('board-dots', 113, -36, 27.8, 0); sign('board-pier', 162.8, -40, 29.6, 90);
 
 t.soffits();

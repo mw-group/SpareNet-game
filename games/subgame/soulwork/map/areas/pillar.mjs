@@ -12,7 +12,7 @@
 import { area } from '../build.mjs';
 import { Land } from '../ground.ts';
 
-const t = area('pillar', ['gate', 'field', 'foundry']);
+const t = area('pillar', ['gate', 'field', 'street', 'foundry']);
 t.data.sees = ['field'];
 const { pad, slope, wall, low, block, foe, item, person, prop, sight, sign } = t;
 const THICK = { thick: 1 }, HUNG = { thick: 0.8 }, SHAFT = { look: 'shaft', t: 1.2 }, T = (deg) => Math.tan(deg / 57.29578), T1 = T(1), T2 = T(2), T3 = T(3), T4 = T(4);
@@ -39,7 +39,7 @@ wall(-20.6, -20.6, 20.6, -20.6, 94, 11, SHAFT); wall(-20.6, -20.6, -20.6, 20.6, 
 const SLITS = [[8, 10.4, 8], [15, 17.4, 8], [23.8, 26.2, 8], [30.8, 33.2, 8]];
 for (const [a, b, c, d] of [[-20.6, -20.6, 20.6, -20.6], [-20.6, -20.6, -20.6, 20.6], [20.6, -20.6, 20.6, 20.6], [-20.6, 20.6, 20.6, 20.6]]) wall(a, b, c, d, 105, 9.4, { ...SHAFT, gaps: SLITS });
 // Its outside, as the plain and the weighing gate see it.
-wall(-34, -34, 34, -34, 0, 23.97, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[36.8, 42.2, 6.23]] }); /* under the tiles of the passage, not level with them */ wall(-34, 34, 34, 34, 0, 104, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 0, 23.97, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[31.6, 36.4, 4.4]] });
+wall(-34, -34, 34, -34, 0, 23.97, { ...SHAFT, t: 2 }); wall(-34, -34, 34, -34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[36.8, 42.2, 6.23]] }); /* under the tiles of the passage, not level with them */ wall(-34, 34, 34, 34, 0, 95.97, { ...SHAFT, t: 2 }); wall(-34, 34, 34, 34, 95.97, 8.03, { ...SHAFT, t: 2, gaps: [[21.6, 25.4, 4.6]] }); wall(34, -34, 34, 34, 0, 23.97, { ...SHAFT, t: 2 }); wall(34, -34, 34, 34, 23.97, 80.03, { ...SHAFT, t: 2, gaps: [[31.6, 36.4, 4.4]] });
 wall(-34, -34, -34, 34, 26, 56.3, { ...SHAFT, t: 2, gaps: [[30, 38, 5.5]] }); wall(-34, -34, -34, 34, 82.3, 21.7, { ...SHAFT, t: 2, gaps: [[29.6, 38.4, 4.6]] }); pad(-45, -36, -33, 34, 26, 'roof', THICK);
 for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -20.6, -20.6, 20.6], [20.6, -20.6, 35, 20.6]]) pad(a, b, c, d, 104.4, 'roof');
 // The needle, and the place where it ought to end.
@@ -159,9 +159,9 @@ t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high', alone: true, 
 foe('straightener', 'straightener', -6, 96, 9, 150, { room: 'pillar-top' });
 t.room('top', 'straightener', [[-19.4, -14.4], [19.4, -14.4], [19.4, 19.4], [-19.4, 19.4]], 95, 114, [{ a: [14, -15], b: [20, -15], y0: 96, y1: 101 }], { gives: 'rule' });
 sign('look-newest', 9.6, 96, 17.4, 200);
-// The door to the street that winds round the pillar outside. It is a body and no door: nothing opens it, one can only read what is heard.
-// Its name is new, so that a journey in which the old one was opened finds it shut; who had stopped behind it wakes at the lamp.
-t.data.walls.push({ a: [-3, 20.6], b: [3, 20.6], y0: 96, y1: 101, t: 0.24, look: 'door', door: 'pillar-street' }); sign('look-stairs', 0, 96, 19.2, 180);
+// The door to the street that winds round the pillar outside. Without that area it is a body and no door (map/make-areas.mjs): nothing opens
+// it, one can only read what is heard. Its name must stay: older journeys know it.
+t.door('street', -3, 20.6, 3, 20.6, 96, 5, undefined, { to: 'street' }); sign('look-stairs', 0, 96, 19.2, 180);
 pad(-4, 20, 4, 20.75, 96, 'tiles', THICK);
 pad(-21, -21, 21, 21, 114, 'roof');
 

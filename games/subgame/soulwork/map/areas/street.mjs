@@ -1,0 +1,133 @@
+// Morning Scale Street (docs/STREET.md). It hangs on the outside of the pillar, once round it: from the door on the top floor, y 96, west,
+// south, east, always downhill, to the slide into the foundry, y 44. Outermost the street, 6 m wide, with the houses along its inner side;
+// between the houses and the pillar the back lane. Where the street has fallen away one goes through the lane, and there they are.
+//
+//   north  y 96 > 92  x  -4 > -50  the gatehouse, first lamp, first shop; the long stairs go on upwards and are shut
+//   west   y 92        z  50 > -2   sunk thresholds, the first house with its steps in the air, the bay over the plain
+//          y 92 > 88  z  -2 > -18  the street has fallen away: under the houses. Below this stretch the pillar has its window to the plain
+//                                  (x -33, y 82 .. 87, z -4 .. 4): nothing may hang lower than y 88 there
+//          y 88 > 74  z -18 > -44  the yard with the washing; a basket back to the first lamp over the roofs
+//   south  y 74 > 62  x -44 > 38   the craftsmen; from x 16 the lane again
+//   east   y 62       z -50 > -36  the windy corner, second lamp; all of the low pan
+//          y 56       z -24 > 0    the bell; the gate that opens on nothing; the house of the rope
+//          y 44       z  26 > 54   the great scale before the slide, y 44 > 11
+import { area } from '../build.mjs';
+import gear from '../../content/gear.ts';
+
+const t = area('street', ['pillar', 'foundry']);
+const { pad, slope, wall, low, rail, block, item, sign, sight } = t;
+t.data.sees = []; t.data.airs = [];
+const ROAD = { thick: 0.8 }, HOUSE = { look: 'house', t: 0.8 }, SHAFT = { look: 'shaft', t: 0.4 }, ROCK = { look: 'cliff', t: 0.6 };
+const foe = t.foe;
+const road = (x0, z0, x1, z1, y) => pad(x0, z0, x1, z1, y, 'street', ROAD), steps = (x0, z0, x1, z1, y0, y1, to) => slope(x0, z0, x1, z1, y0, y1, to, 'tread', ROAD), boards = (x0, z0, x1, z1, y, thick = 0.3) => pad(x0, z0, x1, z1, y, 'planks', { thick });
+/** A house nobody goes into. Its window is on the side towards the street, which is the one farther from the pillar. `home`: which of the six households is heard in it (sound/STREET-LOWPAN.md); an empty one is silent. */
+const house = (x0, z0, x1, z1, y, high, home, deep = 0.8) => { block(x0, z0, x1, z1, y - deep, high + deep, 'house'); if (!home) return; const x = Math.abs(x0) > Math.abs(x1) ? x0 : x1, z = Math.abs(z0) > Math.abs(z1) ? z0 : z1, side = Math.abs(x) > Math.abs(z); t.data.airs.push({ air: 'home-' + home, at: side ? [x, y + 1.5, (z0 + z1) / 2] : [(x0 + x1) / 2, y + 1.5, z], r: 15 }); };
+
+/** A front: which way it looks, and from where to where along it. The line `out` before the wall of the house. */
+const front = (x0, z0, x1, z1, [[dx, dz], a, b], out, wide = 0.35) => (dx ? (dx > 0 ? [x1 + out, a, x1 + out + wide, b] : [x0 - out - wide, a, x0 - out, b]) : dz > 0 ? [a, z1 + out, b, z1 + out + wide] : [a, z0 - out - wide, b, z0 - out]);
+/** The house of somebody who had enough: it has gone up by a metre, and three steps hang under its door and reach nothing. */
+const risen = (x0, z0, x1, z1, y, high, face, when) => {
+  const from = t.data.walls.length; block(x0, z0, x1, z1, y + 0.9, high - 0.9, 'house');
+  for (const i of [0, 1, 2]) { const [a, b, c, d] = front(x0, z0, x1, z1, face, 0.02 + i * 0.37); block(a, b, c, d, y + 0.72 - i * 0.24, 0.14, 'hangstep'); }
+  if (when) for (const w of t.data.walls.slice(from)) w.when = when;
+};
+/** A shop: a window and a hand. It hangs one step low from the start; two marks let it down by one more each, and with the third it is
+ *  three steps up, for good (docs/STREET.md, part three). What was not sold will lie before it, under the paper. */
+const shop = (n, x0, z0, x1, z1, y, high, face) => {
+  const id = `shop-${n}`, last = `${id}-3`, [a, b, c, d] = front(x0, z0, x1, z1, face, 0); t.data.shops ??= [];
+  for (const [i, when] of [[`!${id}-1`], [`${id}-1`, `!${id}-2`], [`${id}-2`, `!${last}`]].entries()) {
+    const down = 0.3 * (i + 1), from = t.data.walls.length; block(x0, z0, x1, z1, y - 0.8 - down, high + 0.8, 'house'); block(a, b, c, d, y + 1.45 - down, 1, 'window');
+    for (const w of t.data.walls.slice(from)) w.when = when; t.data.shops.push({ id, at: [(a + c) / 2, y + 1.55 - down, (b + d) / 2], when });
+  }
+  risen(x0, z0, x1, z1, y, high, face, [last]); const [e, f, g, h] = front(x0, z0, x1, z1, face, 1.3, 0.4); sign('look-takeall', (e + g) / 2, y, (f + h) / 2, 0); t.data.signs.at(-1).when = [last];
+  const left = gear.shops[id].goods; for (const [i, w] of left.entries()) { const k = (i - (left.length - 1) / 2) * 0.8; item(`${id}-${w.item}`, w.item, (e + g) / 2 + (g - e > h - f ? k : 0), y, (f + h) / 2 + (g - e > h - f ? 0 : k), { ...(w.count && { count: w.count }), when: [last, `!sold-${id}-${w.item}`] }); }
+};
+/** A lit window with people behind it, by the name of what they say. */
+const lit = (id, x, y, z) => (t.data.windows ??= []).push({ id, at: [x, y, z] });
+
+// ───── The pillar, which all of it hangs on: only its outside.
+wall(-35.3, 35.3, 35.3, 35.3, 20, 76, SHAFT); wall(-35.3, 35.3, 35.3, 35.3, 96, 30, { ...SHAFT, gaps: [[23.3, 26.3, 4]] }); wall(-35.3, -35.3, 35.3, -35.3, 32, 94, SHAFT); wall(-35.3, -35.3, -35.3, 35.3, 20, 61.6, SHAFT); wall(-35.3, -35.3, -35.3, 35.3, 81.6, 44.4, { ...SHAFT, gaps: [[30.5, 40.1, 5.8]] }); wall(35.3, -35.3, 35.3, 35.3, 30, 96, SHAFT);
+
+// ───── 1. The gatehouse: through the wall of the pillar with two bends, and out into the mist.
+pad(-3, 20.75, 3, 26, 96, 'tiles', ROAD); pad(-12, 23, -3, 26, 96, 'tiles', ROAD); pad(-12, 26, -9, 35.6, 96, 'tiles', ROAD);
+wall(3, 21.2, 3, 26, 96, 4); wall(-9, 26, 3, 26, 96, 4); wall(-12, 23, -3, 23, 96, 4); wall(-3, 21.2, -3, 23, 96, 4); wall(-12, 23, -12, 35, 96, 4); wall(-9, 26, -9, 35, 96, 4); pad(-12.4, 21.2, 3.4, 26.4, 100.2, 'roof'); pad(-12.4, 26.4, -8.6, 35, 100.2, 'roof');
+road(-20, 35.6, 2, 50, 96); low(-20, 50, 2, 50, 96); t.rest('gatehouse', -14, 96, 45, 200, [-15.6, 96, 45.2, 160]);
+block(-4.6, 37, -3.4, 38, 96, 1.2, 'counter'); sign('board-daily', -4, 96, 39, 0);
+// The long stairs go on: up to a skylight that is locked.
+steps(2, 44, 18, 50, 96, 104, 'e'); road(18, 44, 26, 50, 104); rail(2, 50, 18, 50, 96, 104, 'low'); low(18, 50, 26, 50, 104); low(26, 44, 26, 50, 104); house(2, 38, 26, 44, 96, 14, 'a'); block(20, 44.1, 23, 45, 104, 3.4, 'door');
+// The first shop: one small window, breast-high.
+shop('a', -20, 35.6, -16.4, 41, 96, 6, [[1, 0], 37.6, 39.4]);
+
+// ───── 2. The street of sunk thresholds. Whoever has saved more hangs lower; an empty one has gone up, its steps hang under its door.
+road(-26, 44, -20, 50, 96); steps(-34, 44, -26, 50, 92, 96, 'e'); road(-50, 44, -34, 50, 92); low(-26, 50, -20, 50, 96); rail(-34, 50, -26, 50, 92, 96, 'low'); low(-50, 50, -34, 50, 92); low(-50, 38, -50, 50, 92);
+house(-26, 40, -20, 44, 96, 5, 'b'); house(-34, 40, -26, 44, 94, 6, 'c');
+// Nine steps down to a door.
+steps(-39, 42, -36, 44, 90.5, 92, 'n'); road(-39, 40.8, -36, 42, 90.5); house(-39, 40, -36, 40.8, 90.5, 6, 'd'); house(-36, 40, -34, 44, 92, 6); house(-44, 40, -39, 44, 92, 6); sign('look-lowstep', -37.5, 92, 45, 180);
+road(-50, -2, -44, 44, 92);
+risen(-44, 32, -40.4, 38, 92, 6, [[-1, 0], 34.2, 35.8]);
+house(-44, 38, -40.4, 40, 92, 6); house(-44, 24, -40.4, 32, 91.4, 6, 'e'); house(-44, 12, -40.4, 24, 92, 5, 'f'); sign('look-doorscale', -45, 92, 26, 90); block(-44.4, 26.6, -44, 27.4, 92, 1.1, 'counter');
+risen(-44, 6, -40.4, 12, 92, 5, [[-1, 0], 8.2, 9.8]); house(-44, 2, -40.4, 6, 92, 5);
+// The window over the plain, in a bay that stands out over the edge.
+low(-50, 20, -50, 38, 92); road(-54, 12, -50, 20, 92); wall(-54, 12, -54, 20, 92, 3.6, { ...HOUSE, gaps: [[2.5, 5.5]] }); low(-54, 14.5, -54, 17.5, 92); wall(-54, 12, -50, 12, 92, 3.6, HOUSE); wall(-54, 20, -50, 20, 92, 3.6, HOUSE); pad(-54.4, 11.6, -50, 20.4, 95.6, 'roof');
+sign('look-window', -53, 92, 18.8, 270); low(-50, -2, -50, 12, 92); item('crumbs-1', 'crumb', -53, 92, 13.2, { count: 6 });
+
+// ───── 3. Under the houses. The street has fallen away; what holds the houses comes down past one, and overhead people live.
+road(-44, -2, -35.6, 2, 92); wall(-40.4, 2, -35.6, 2, 92, 4, HOUSE); steps(-40, -10, -35.6, -2, 88, 92, 'n'); boards(-44, -18, -35.6, -10, 88, 0.5);
+house(-50, -17.6, -40.4, -2, 92, 5, 'a'); pad(-40.4, -18, -35.6, -11, 92, 'house', { thick: 0.8 }); rail(-40.2, -10, -40.2, -2, 88, 92, 'low'); low(-44, -10, -40.2, -10, 88); low(-44, -18, -44, -10, 88);
+for (const [x, z] of [[-42.6, -11.4], [-37.6, -12.6], [-42.6, -15.6]]) block(x, z, x + 0.12, z + 0.12, 88, 3.2, 'rope');
+foe('under-1', 'underfloor', -39.6, 88, -12.4, 0); foe('under-2', 'underfloor', -41.6, 88, -15.4, 0); item('lined-body', 'lined-body', -43.2, 88, -11); t.data.airs.push({ air: 'air-under', at: [-40, 89, -14], r: 9 });
+
+// ───── 4. The yard with the washing. Four storeys of windows round a well; sheets from the top to the bottom; one patch of sky.
+boards(-50, -22, -35.6, -18, 88); steps(-50, -36, -47, -22, 81, 88, 'n'); boards(-50, -40, -47, -36, 81); steps(-47, -40, -37, -37, 74, 81, 'w'); boards(-50, -36, -35.6, -22, 74, 0.6); boards(-37, -40, -35.6, -36, 74, 0.6); boards(-47, -37, -37, -36, 74, 0.6);
+wall(-50.4, -40.4, -50.4, -17.6, 73, 26, HOUSE); wall(-50.4, -40.4, -35.6, -40.4, 73, 26, { ...HOUSE, gaps: [[11.4, 14.4, 5]] }); wall(-50.4, -17.6, -44, -17.6, 87.2, 4, HOUSE); wall(-50, -21.6, -35.6, -21.6, 73, 14.2, HOUSE);
+low(-47, -22, -35.6, -22, 88); rail(-47, -36, -47, -22, 81, 88, 'low'); low(-47, -36.6, -47, -36, 81); rail(-47, -36.8, -37, -36.8, 81, 74, 'low');
+for (const [z, y] of [[-25, 78], [-28.6, 77], [-32.2, 76.6]]) { block(-46, z - 0.03, -36.4, z + 0.03, y + 9, 0.06, 'rope'); for (const x of [-44.6, -41.6, -38.6]) block(x, z - 0.04, x + 2.2, z + 0.04, y, 8.8, 'sheet'); }
+// Their own lines, low, as far apart as one can stand between: `patrol` is the line from end to end.
+for (const [n, z, x] of [[1, -28.6, -41.4], [2, -32.2, -43]]) { block(-46, z + 0.05, -36.4, z + 0.09, 76.4, 0.04, 'rope'); foe(`hung-${n}`, 'hungout', x, 74, z, 0, { patrol: [[-45.4, 74, z], [-37, 74, z]] }); } item('smoothing-iron', 'smoothing-iron', -46, 74, -23.6); item('rivet-1', 'rivet', -49, 74, -24); t.data.airs.push({ air: 'air-well', at: [-43, 80, -30], r: 13 });
+// The basket on the washing line: up to the roofs, and over them back to the first lamp.
+t.lift('basket', [-37.4, 74, -24], [-37.4, 96, -24], 0, { first: 'low' }); boards(-39, -26, -35.6, 40, 96); boards(-35.6, 35.6, -20, 40, 96); low(-39, -26, -39, 40, 96); low(-39, -26, -35.6, -26, 96); low(-39, 40, -26, 40, 96);
+
+// ───── 5. The craftsmen, on the south side: the grinder a few steps down, the empty shoemaker's.
+boards(-39, -44, -36, -40, 74, 0.8); road(-42, -50, -20, -44, 74); steps(-20, -50, -12, -44, 68, 74, 'w'); road(-12, -50, 20, -44, 68); low(-42, -50, -20, -50, 74); low(-42, -50, -42, -44, 74); rail(-20, -50, -12, -50, 74, 68, 'low'); low(-12, -50, 20, -50, 68); low(20, -50, 20, -44, 68);
+wall(-42, -44, -39, -44, 74, 5, HOUSE); house(-36, -44, -28, -40, 74, 6, 'b'); steps(-26, -44, -23, -42, 72.5, 74, 's'); road(-26, -42, -23, -40.8, 72.5); house(-28, -44, -26, -40, 74, 6); house(-26, -40.8, -23, -40, 72.5, 7, 'd'); house(-23, -44, -12, -40, 74, 6, 'c'); house(-12, -44, -4, -40, 68, 7, 'e');
+// The shoemaker's: open, dark, swept.
+boards(-4, -44, 4, -36, 68); wall(-4, -44, -4, -36, 68, 4, HOUSE); wall(4, -44, 4, -36, 68, 4, HOUSE); wall(-4, -36, 4, -36, 68, 4, HOUSE); wall(-4, -44, 4, -44, 68, 4, { ...HOUSE, gaps: [[2.6, 5.4, 2.8]] }); pad(-4.4, -44.4, 4.4, -35.6, 72, 'roof'); block(-3, -37.4, 3, -36.4, 68, 1.4, 'shelf'); sign('look-lasts', 0, 68, -38.2, 180); item('neighbours', 'neighbours', 3, 68, -42.8);
+shop('b', 4, -44, 15, -40, 68, 6, [[0, -1], 9, 10.8]); sign('look-rings', -8, 68, -47.4, 180); block(-9.6, -49, -6.4, -48, 68, 0.8, 'counter');
+// The lane on the south side. The first weigher is seen from the far end of it, before he has seen anybody.
+boards(15, -44, 19, -36, 68); steps(19, -40, 31, -36, 62, 68, 'w'); boards(31, -44, 38, -35.6, 62); wall(15, -36, 31, -36, 62, 11, HOUSE); wall(15, -44, 15, -40, 68, 5, HOUSE); wall(15, -40, 15, -36, 68, 5, HOUSE); wall(19, -44, 19, -40, 62, 11, HOUSE); wall(19, -40, 31, -40, 62, 11, HOUSE); wall(31, -44, 31, -40, 62, 5, HOUSE); wall(31, -44, 38, -44, 62, 5, HOUSE);
+foe('weigh-1', 'weigher', 34.5, 62, -39.4, 0, { patrol: [[33.4, 62, -38.2], [36.4, 62, -41.6]] });
+
+// ───── 6. The windy corner. No mist here: one looks down on the low pan and sees how it sinks.
+road(38, -50, 50, -36, 62); low(38, -50, 50, -50, 62); low(50, -50, 50, -45, 62); rail(50, -45, 50, -38, 62, 62); low(50, -38, 50, -36, 62); wall(38, -50, 38, -44, 62, 4, HOUSE); shop('c', 38, -36, 44, -32, 62, 7, [[0, -1], 40.2, 42]);
+t.rest('corner', 41.4, 62, -47, 60, [39.8, 62, -46.8, 50]); sign('board-hems', 46.6, 62, -49, 180); t.data.airs.push({ air: 'air-turn', at: [44, 63, -43], r: 9 }, { air: 'air-turn', at: [43, 57, -12], r: 13 }); item('hem-notes', 'hem-notes', 39, 62, -42.6);
+
+// ───── 7. The bell. Under it the floor is polished by feet; two weighers wait there.
+steps(44, -36, 50, -24, 56, 62, 's'); road(36, -24, 50, 0, 56); rail(50, -36, 50, -24, 62, 56, 'low'); house(38, -32, 44, -24, 58, 8, 'a', 3);
+low(50, -24, 50, -12, 56); wall(50, -12, 50, -4, 56, 5, HOUSE); block(50.1, -11, 50.6, -5, 56, 4, 'door'); sign('look-landgate', 48.6, 56, -8, 90); low(50, -4, 50, 0, 56); wall(36, -24, 38, -24, 56, 5, HOUSE); wall(36, -24, 36, 2, 56, 7, HOUSE);
+for (const [x, z] of [[39, -15], [39, -10]]) block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 56, 5, 'beam'); block(38.7, -15.3, 39.3, -9.7, 61, 0.5, 'beam'); block(38.2, -13.4, 39.8, -11.6, 58.4, 2, 'bell'); sign('board-bell', 40.8, 56, -16.6, 270); block(36.6, -5, 38.6, -2, 56, 3, 'horn'); sign('look-horn', 39.8, 56, -3.5, 270);
+foe('weigh-2', 'weigher', 42, 56, -8, 180, { patrol: [[42, 56, -8], [42, 56, -18]] }); foe('weigh-3', 'weigher', 46, 56, -14, 180, { patrol: [[46, 56, -14], [46, 56, -4]] }); item('hand-scale', 'hand-scale', 37.2, 56, -21); item('crumbs-4', 'crumb', 48.8, 56, -2, { count: 6 });
+// The house of the rope, for one day.
+road(36, 0, 44, 8, 56); wall(36, 2, 36, 8, 56, 7, HOUSE); wall(36, 8, 44, 8, 56, 7, HOUSE); wall(44, 1, 44, 8, 56, 7, HOUSE); wall(36, 1, 44, 1, 56, 7, { ...HOUSE, gaps: [[4, 7, 3]] }); pad(35.6, 0.6, 44.4, 8.4, 63, 'roof'); sign('look-cable', 40, 56, 5, 0);
+
+// ───── 8. Down to the slide. A scale as large as a house stands before it, and one has to stand on it.
+steps(44, 0, 50, 24, 44, 56, 's'); rail(50, 0, 50, 24, 56, 44, 'low'); rail(44, 8, 44, 24, 52, 44, 'low'); road(36, 24, 50, 48, 44); low(50, 24, 50, 48, 44); low(36, 24, 44, 24, 44); wall(36, 24, 36, 44, 44, 6, HOUSE); wall(36, 48, 50, 48, 44, 6, HOUSE);
+pad(40, 32, 46, 38, 44.12, 'pan', { thick: 0.12 }); sign('board-chute', 37.2, 44, 42, 270);
+foe('lead-1', 'leadback', 47.6, 44, 42, 180, { patrol: [[47.6, 44, 42], [47.6, 44, 27]] });
+road(26, 44, 36, 54, 44); wall(26, 44, 26, 54, 44, 5, HOUSE); wall(26, 44, 36, 44, 44, 5, HOUSE); wall(26, 54, 34, 54, 44, 5, HOUSE); pad(25.6, 43.6, 36.4, 54.4, 49, 'roof'); wall(36, 44, 36, 48, 44, 5, { ...HOUSE, gaps: [[0.4, 3.6, 3.4]] }); wall(36, 48, 36, 50, 44, 5, HOUSE);
+slope(36, 50, 78, 54, 11.2, 44, 'w', 'slide', { thick: 0.8 });
+const N = 6; for (let i = 0; i < N; i++) { const a = 36 + 42 * i / N, b = 36 + 42 * (i + 1) / N, y = 44 - 32.8 * (i + 1) / N; for (const z of [49.8, 54.2]) wall(a, z, b === 78 ? 77.4 : b, z, y - 0.6, 9.2, { ...ROCK, t: 0.4 }); }
+slope(36, 49.4, 77.4, 54.6, 14.9, 47.2, 'w', 'roof');
+t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6 }];
+
+// ───── Behind the lit windows. The last one speaks only once the great one in the low pan is down, and is the first on the way back into the street.
+lit('lighter', -23, 97.6, 43.8); lit('steps', -41.5, 93.6, 43.8); lit('coat', -43.8, 93.4, 28); lit('same', -43.8, 93.6, 16); lit('sum', -32, 75.6, -44.2); lit('paint', -8, 69.6, -44.2); lit('horn', 41, 59.6, -23.8);
+item('slip-street', 'slip-street', -17.4, 96, 49); item('crumbs-2', 'crumb', -48.8, 92, -0.6, { count: 6 }); item('crumbs-3', 'crumb', -40.8, 74, -48.8, { count: 6 });
+
+// ───── What one is to see.
+sight([49.4, 63.7, -42], [215, -75, 0], 'all of the low pan, from the windy corner');
+sight([-53.6, 93.7, 16], [-150, 4, -40], 'the plain with the furniture, from the window');
+sight([-47, 93.7, 42], [-47, 93, 0], 'along the street of sunk thresholds');
+sight([-37.4, 75.6, -26], [-41, 95, -31], 'the patch of sky over the yard');
+
+t.soffits();
+export default t.data;

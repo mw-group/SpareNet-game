@@ -8,7 +8,9 @@ import { writeFileSync } from 'node:fs';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
 const { Land } = await import('./ground.ts');
 // AREAS=file looks at another file than the one of the game (map/make-areas.mjs with OUT).
-const { default: AREAS } = await import(process.env.AREAS ?? '../content/areas.ts');
+const { default: WHOLE } = await import(process.env.AREAS ?? '../content/areas.ts'), { asOf } = await import('../borders.ts');
+/** The world as it stands at one step of the scale (STEP), with these marks in the save (MARKS=shop-a-1,shop-a-2). */
+const AREAS = WHOLE.map((a) => asOf(a, { step: Number(process.env.STEP ?? 1), done: (process.env.MARKS ?? '').split(',').filter(Boolean) }));
 /** Doors that are opened only from an area that is not made. */
 const SHUT = AREAS.some((a) => a.id === 'foundry') ? [] : ['pillar-eastdoor'];
 const { default: ITEMS } = await import('../content/items.ts').catch(() => ({ default: null }));
@@ -175,8 +177,8 @@ const hung = (q) => q.p.some(([ax, az, ay], e) => { const [bx, bz, by] = q.p[(e 
 for (const q of all('floors')) {
   const n = q.p.length, high = (e) => (q.p[e][2] + q.p[(e + 1) % n][2]) / 2, es = q.p.map((_, e) => e).sort((a, b) => high(a) - high(b)), lo = es[0], hi = es[n - 1];
   const mx = q.p.reduce((s, p) => s + p[0], 0) / n, mz = q.p.reduce((s, p) => s + p[1], 0) / n;
-  // A floor that merely leans is no slope: it may end at a wall.
-  if (n !== 4 || high(hi) - high(lo) < 0.8 || (high(hi) - high(lo)) / Math.hypot(...[0, 1].map((k) => q.p[hi][k] + q.p[(hi + 1) % 4][k] - q.p[lo][k] - q.p[(lo + 1) % 4][k])) * 2 < 0.09 || q.look === 'roof') continue;
+  // A floor that merely leans is no slope: it may end at a wall. A slide ends in the air.
+  if (n !== 4 || high(hi) - high(lo) < 0.8 || (high(hi) - high(lo)) / Math.hypot(...[0, 1].map((k) => q.p[hi][k] + q.p[(hi + 1) % 4][k] - q.p[lo][k] - q.p[(lo + 1) % 4][k])) * 2 < 0.09 || q.look === 'roof' || q.look === 'slide') continue;
   /** A point at u along an edge, 0.7 m out of the slab. */
   const spot = (e, u) => { const a = q.p[e], b = q.p[(e + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let nx = (b[1] - a[1]) / l, nz = (a[0] - b[0]) / l; if (nx * (mx - a[0]) + nz * (mz - a[1]) > 0) { nx = -nx; nz = -nz; } return [a[0] + (b[0] - a[0]) * u + nx * 0.7, a[1] + (b[1] - a[1]) * u + nz * 0.7, a[2] + (b[2] - a[2]) * u]; };
   const walk = (from, to) => { let x = from[0], z = from[1], y = land.floorAt(x, z, from[2] + 0.1); if (y === null || Math.abs(y - from[2]) > 0.45 || land.blocked(x, z, y, R)) return false; const l = Math.hypot(to[0] - x, to[1] - z), dx = (to[0] - x) / l * 0.043, dz = (to[1] - z) / l * 0.043; for (let d = 0; d < l; d += 0.043) { ({ x, z } = land.move(x, z, y, dx, dz, R, 0.6)); y = land.floorAt(x, z, y) ?? y; } return Math.hypot(x - to[0], z - to[1]) < 0.4 && Math.abs(y - to[2]) < 0.45; };

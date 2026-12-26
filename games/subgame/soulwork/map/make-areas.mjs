@@ -6,11 +6,14 @@ import { writeFileSync } from 'node:fs';
 import gate from './areas/gate.mjs';
 import field from './areas/field.mjs';
 import pillar from './areas/pillar.mjs';
+import street from './areas/street.mjs';
 import foundry from './areas/foundry.mjs';
 import low from './areas/low.mjs';
 
 const { ONLY, OUT } = process.env;
-export const AREAS = [gate, field, pillar, foundry, low].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
+export const AREAS = [gate, field, pillar, street, foundry, low].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
+// The door to the street opens once there is a street; until then it can only be listened at.
+if (AREAS.includes(street)) pillar.signs = pillar.signs.filter((s) => s.id !== 'look-stairs'); else pillar.doors = pillar.doors.filter((d) => d.id !== 'pillar-street');
 // An opening towards an area that is left out is a wall.
 for (const a of AREAS) {
   for (const s of a.seams ?? []) if (!AREAS.some((b) => b.id === s.to)) a.walls.push({ a: s.a, b: s.b, y0: s.y0, y1: s.y1, t: 0.6, look: 'wall' });
