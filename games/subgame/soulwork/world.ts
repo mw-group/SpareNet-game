@@ -52,6 +52,8 @@ export interface Parts {
   pads(): readonly { x: number; y: number; z: number }[];
   /** Strips of cold lead that lie about. */
   pools(hero: HeroBody): NonNullable<Field['pools']>;
+  /** Takes back what a foe has taken off the hero; the weight of what he has thrown and not fetched. */
+  repay(foe: Body): number; owed(hero: HeroBody): number;
   /** Spikes that lie about, how many hold in a foe, whether there is something in his ladle: for the picture. */
   nails(hero: HeroBody): readonly { x: number; y: number; z: number; count: number }[]; stuckIn(foe: Body): number; ladleful(hero: HeroBody): boolean;
   /** Moves on what falls from above and says what has landed; `soon`: what is on its way; `clear`: all of it begins anew. */
@@ -171,6 +173,7 @@ export class World implements Field {
     const a = this.areas.find((q) => q.id === id); if (!a) return;
     const mine = new Set(a.foes), off = this.all.filter((f) => mine.has(this.places.get(f.id)!)), ids = off.map((f) => f.id);
     this.areas = this.areas.filter((q) => q !== a); this.all = this.all.filter((f) => !off.includes(f)); this.foes = this.foes.filter((f) => !off.includes(f));
+    for (const f of off) this.repaid(f);
     for (const i of ids) { this.places.delete(i); if (this.bearer?.id === i) this.bearer = null; } this.parts.forget(ids); if (a.falls?.length) this.parts.clear();
     for (const f of a.floors) this.gone.delete(f);
     for (const l of a.links) { const to = this.called.get(l.id); if (to !== undefined) { this.lifts.set(l.id, to); this.called.delete(l.id); } }
@@ -212,6 +215,7 @@ export class World implements Field {
   }
   /** Everything that was struck down stands again, but for bosses and what falls only once. */
   private raiseAll(): void {
+    for (const f of this.all) this.repaid(f);
     this.all = []; this.foes = []; this.places.clear(); this.felled.clear(); this.broken.clear(); this.parts.forget(); this.parts.clear(); this.bearer = null; this.leaveRoom();
     if (this.gone.size) { this.gone.clear(); this.lay(); }
     for (const a of this.areas) this.raise(a);
@@ -229,7 +233,7 @@ export class World implements Field {
   }
   /** Which area and which boss's room the hero stands in, and which foes are near. */
   private look(): void {
-    const h = this.hero; this.leaves();
+    const h = this.hero; this.leaves(); for (const f of this.all) if (f.holds && h.stance !== 'dead' && !this.parts.awake(f)) this.repaid(f);
     this.foes = this.all.filter((f) => f.way === 'fall' || (flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY));
     const best = this.areaAt(h.x, h.y, h.z, 6);
     if (best && best !== this.here) { this.here = best; this.hereT = 0; this.tell({ t: 'area', id: best }); }
@@ -294,10 +298,12 @@ export class World implements Field {
 
   /** Who rushed over an edge, and from where: what it carried stays up there. */
   private went = new Map<number, Spot>();
+  /** What it had taken off him is his again. */
+  private repaid(b: Body): void { const n = b.holds ? this.parts.repay(b) : 0; if (n) { this.weight += n; this.tell({ t: 'repaid', who: b, count: n }); } }
   private killed(b: Body): void {
     // Its load lies where it fell, unless that is where nobody gets down to: then where it was taken.
     if (this.bearer === b) { const d = this.deeds.drop, w = this.went.get(b.id); this.bearer = null; if (d) { if (w) d.at = [w.x, w.y, w.z]; else if (b.way === 'ground') d.at = [b.x, b.y, b.z]; this.tell({ t: 'set-down', who: b }); } }
-    const w = this.parts.worth(b.sort); if (w) { this.weight += w; this.news.push({ t: 'weight', count: w }); }
+    this.repaid(b); const w = this.parts.worth(b.sort); if (w) { this.weight += w; this.news.push({ t: 'weight', count: w }); }
     const p = this.place(b); if (p?.room || p?.once) this.mark(p.id); else if (p) this.felled.add(p.id);
     if (p?.room && this.room?.id === p.room) { const g = this.room.gives; if (g && !this.deeds.bag[g]) { this.deeds.bag[g] = 1; this.news.push({ t: 'found', item: g, count: 1 }); } this.news.push({ t: 'won', room: p.room, boss: b }); this.leaveRoom(); }
   }
@@ -305,6 +311,7 @@ export class World implements Field {
   // ───────── Dying and resting ─────────
   /** What the hero carried stays where he last stood safely. An older heap is gone. */
   private lose(): void {
+    for (const f of this.all) if (f.holds) this.deeds.weight += this.parts.repay(f);
     const n = this.deeds.weight, at = this.walk.safe[this.walk.safe.length - 1] ?? this.hero;
     if (n > 0) { const l = this.parts.leave(this.deeds, n, [at.x, at.y, at.z]); this.deeds = l.deeds; this.bearer = null; if (l.lost) this.news.push({ t: 'lost-weight', count: l.lost }); this.news.push({ t: 'dropped', count: n }); }
     this.deeds.deaths++; this.deeds.at = null;
@@ -412,6 +419,7 @@ export class World implements Field {
     // The area belongs to that place: at a seam he may be over it already while the last safe step was before it, or the other way round.
     d.area = (s && this.areaAt(s.x, s.y, s.z, 1)) || this.here;
     d.at = h.stance === 'dead' || this.room || !s ? null : [s.x, s.y, s.z, h.face]; d.hp = h.hp; d.drinks = h.drinks;
-    return JSON.parse(JSON.stringify(d)) as Deeds;
+    // What others have of his, and what he has thrown, is his again when he goes on.
+    const all = JSON.parse(JSON.stringify(d)) as Deeds; all.weight += this.all.reduce((n, f) => n + (f.holds ?? 0), 0) + this.parts.owed(h); return all;
   }
 }

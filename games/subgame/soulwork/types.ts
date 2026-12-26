@@ -138,6 +138,8 @@ export interface Body {
   hp: number; hpMax: number;
   /** Cold lead: 2 it stands in it, 1 it has set on the legs of the hero, 0 or nothing none. He is one grade heavier for it; a foe is slower. */
   mired?: 0 | 1 | 2;
+  /** Under the ground: no blow finds it and it is in nobody's way. The weight it has taken off the hero and carries. */
+  hidden?: boolean; holds?: number;
   /** Balance left before it staggers. */
   poise: number; poiseMax: number;
   /** How laden it is, by the four marks of the beam (docs/NUMBERS.md): 0 light, 1 steady, 2 heavy, 3 pressed down (over the limit). Rolls, falls, lifts and bridges go by it. */
@@ -193,6 +195,8 @@ export interface Order {
   aim?: number;
   /** It stands at the heap the hero left and takes it on its back; when it dies the heap lies there again. */
   take?: boolean;
+  /** From now on until the next one: what counts instead of the `taken` and the `plate` of its sort (null: none), and whether it is under the ground, where nobody touches it. */
+  shell?: { taken?: number; plate?: { back: number; taken: number; front?: number } | null; hidden?: boolean };
 }
 
 // ───────── What happens ─────────
@@ -232,6 +236,9 @@ export type News =
   /** Cold lead was poured over the ground; somebody stepped into some; what had set on his legs came off. */
   | { t: 'poured'; who: Body; at: Spot }
   | { t: 'mired' | 'cracked'; who: Body }
+  /** It has taken so much weight off him; he has it back. */
+  | { t: 'robbed'; who: Body; count: number; at: Spot }
+  | { t: 'repaid'; who: Body; count: number }
   /** The ladle is full again. */
   | { t: 'filled'; who: Body }
   /** A weapon was thrown; it holds in somebody, who has so many in him now; it sprang off or fell down; he has fetched so many. */

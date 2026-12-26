@@ -28,7 +28,7 @@ export function prepare(common: Common): void { C = common; }
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
   build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
-  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], coat: 0, poured: false, print: '', out: 0, nails: [], stuck: 0,
+  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
   id: 0, sort, key: '', x: 0, y: 0, z: 0, face: 0, r, tall, stance: 'idle', t: 0, way: 'ground', wayT: 0, move: '', landed: '', vx: 0, vz: 0, vy: 0, from: 0,
@@ -91,9 +91,9 @@ function shoved(b: Body, dt: number): void {
 }
 /** Nobody stands in anybody. The heavier one stays. */
 function apart(f: Field, b: Body, dt: number): void {
-  const m = mind(b); if (m.pair) return;
+  const m = mind(b); if (m.pair || b.hidden) return;
   for (const o of b === f.hero ? f.foes : [f.hero, ...f.foes]) {
-    if (o === b || o.stance === 'dead' || Math.abs(o.y - b.y) > 1.5) continue;
+    if (o === b || o.hidden || o.stance === 'dead' || Math.abs(o.y - b.y) > 1.5) continue;
     const d = flat(o, b), over = b.r + o.r - d; if (over <= -0.4) continue;
     const mass = (q: Body): number => (isHero(q) ? 1 : q.r * q.r * 6 / Math.max(0.01, mind(q).sort?.mass ?? 1)), share = mass(o) / (mass(o) + mass(b)), v = over > 0.01 ? Math.min((over - 0.01) * share / dt * 0.3, 4) : 0;
     const x = d > 0.01 ? (b.x - o.x) / d : Math.sin(b.id), z = d > 0.01 ? (b.z - o.z) / d : Math.cos(b.id);
@@ -351,7 +351,7 @@ function cast(f: Field, mv: Move, q: NonNullable<Move['throws']>): void {
 }
 /** It meets a foe: it holds, or springs off lead, off a shell, and off whoever is full of them. */
 function nailed(f: Field, o: Body, s: Shot, at: Drop['at']): void {
-  const h = f.hero, q = mind(o), S = q.sort as Sort, mv = s.nail as Move, off = Math.abs(angle(bearing(o, { x: o.x - s.vx, z: o.z - s.vz }) - o.face)), bare = o.stance === 'act' && q.mv?.bare && o.t >= q.mv.bare[0] && o.t <= q.mv.bare[1];
+  const h = f.hero, q = mind(o), S = coat(o) as Sort, mv = s.nail as Move, off = Math.abs(angle(bearing(o, { x: o.x - s.vx, z: o.z - s.vz }) - o.face)), bare = o.stance === 'act' && q.mv?.bare && o.t >= q.mv.bare[0] && o.t <= q.mv.bare[1];
   const shut = S.plate && !bare && (off > 180 - S.plate.back || (o.stance !== 'open' && off <= (S.plate.front ?? -1)));
   if (shut || q.stuck >= nailsOf(f).most) { lies(f, at, 1); return; }
   q.stuck++; f.tell({ t: 'stuck', who: o, count: q.stuck, at }); const soft = o.stance === 'act' && !!q.mv && o.t >= (q.mv.soft ?? 0) && q.mv.taken !== undefined;
@@ -369,6 +369,8 @@ function fetch(f: Field): void {
 }
 /** Before a rest makes everything new: the weight of what is still out there. */
 export function refund(h: HeroBody): number { const m = mind(h), n = m.out * (m.build?.thrown ?? NAILS).price; m.out = 0; m.nails = []; m.shots = m.shots.filter((s) => !s.nail); return n; }
+/** The weight of what is still out there. */
+export function owed(h: HeroBody): number { return mind(h).out * (mind(h).build?.thrown ?? NAILS).price; }
 /** What he has thrown and where it lies, for the picture; `stuckIn`: how many hold in a foe. */
 export function nails(h: HeroBody): readonly { x: number; y: number; z: number; count: number }[] { return mind(h).nails; }
 export function stuckIn(b: Body): number { return mind(b).stuck; }
@@ -392,13 +394,13 @@ export function fly(f: Field, dt: number): Drop[] {
     if (below !== null && s.y <= below + 0.05) { m.pads.push({ x: s.x, y: below, z: s.z }); if (m.pads.length > 6) m.pads.shift(); return drop({ x: s.x, y: below, z: s.z }, null); }
     if (wall < 1) return drop({ x: a.x + (s.x - a.x) * wall, y: a.y + (s.y - a.y) * wall, z: a.z + (s.z - a.z) * wall }, null);
     for (const o of s.by ? [f.hero] : f.foes) {
-      if (o.stance === 'dead' || s.y < o.y + o.lift - 0.1 || s.y > o.y + o.lift + o.tall + 0.1) continue;
+      if (o.hidden || o.stance === 'dead' || s.y < o.y + o.lift - 0.1 || s.y > o.y + o.lift + o.tall + 0.1) continue;
       // The nearest point of its way in this step.
       const l = (s.x - a.x) ** 2 + (s.z - a.z) ** 2, n = l > 0 ? Math.max(0, Math.min(1, ((o.x - a.x) * (s.x - a.x) + (o.z - a.z) * (s.z - a.z)) / l)) : 0;
       if (Math.hypot(a.x + (s.x - a.x) * n - o.x, a.z + (s.z - a.z) * n - o.z) > o.r + (s.mv?.lob?.r ?? 0.12)) continue;
       const at = { x: s.x, y: s.y, z: s.z };
       if (s.by && s.mv) { if (safe(f.hero)) continue; flung(f, s.by, s.mv, at); return drop(at, o); }
-      const hurt = s.nail ? 0 : (q ?? C.toss).damage; if (hurt > 0) harm(f, o, f.hero, hurt * (mind(o).sort?.taken ?? 1), false, at); return drop(at, o);
+      const hurt = s.nail ? 0 : (q ?? C.toss).damage; if (hurt > 0) harm(f, o, f.hero, hurt * (coat(o)?.taken ?? 1), false, at); return drop(at, o);
     }
     const floor = s.vy < 0 ? f.ground.floorAt(s.x, s.z, a.y) : null;
     if (floor !== null && s.y <= floor) return drop({ x: s.x, y: floor, z: s.z }, null);
@@ -415,7 +417,7 @@ export function isOpen(o: Body): boolean { const m = mind(o); return o.stance ==
 export function victim(f: Field, h: HeroBody): { foe: Body; how: 'kill' | 'backstab' } | null {
   const m = mind(h); let best: { foe: Body; how: 'kill' | 'backstab' } | null = null, near = NEAR;
   for (const o of f.foes) {
-    const d = gap(h, o), s = mind(o).sort as Sort; if (o.stance === 'dead' || o.stance === 'down' || mind(o).pair || d > near || Math.abs(o.y - h.y) > 0.8) continue;
+    const d = gap(h, o), s = coat(o) as Sort; if (o.hidden || o.stance === 'dead' || o.stance === 'down' || mind(o).pair || d > near || Math.abs(o.y - h.y) > 0.8) continue;
     if (Math.abs(angle(bearing(h, o) - h.face)) > AHEAD) continue;
     if (isOpen(o) && m.moves.kill) { best = { foe: o, how: 'kill' }; near = d; continue; }
     const behind = Math.abs(angle(bearing(o, h) - o.face)) > 180 - BACK;
@@ -450,6 +452,7 @@ function pair(f: Field, h: HeroBody, mv: Move, dt: number): void {
 export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   const m = mind(b), s = m.sort as Sort;
   if (o.pace !== undefined) b.pace = o.pace;
+  if (o.shell) { m.shell = o.shell; b.hidden = !!o.shell.hidden; }
   if (o.lift !== undefined) b.lift += Math.max(-3 * dt, Math.min(3 * dt, o.lift - b.lift));
   const heal = (o as Order & { heal?: number }).heal; if (heal && b.stance !== 'dead') b.hp = Math.min(b.hpMax, b.hp + heal);
   if (b.stop > 0) { b.stop -= dt; return; }
@@ -474,7 +477,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
       else if (b.move === 'down') stance(b, 'down', 'rise'); else free(b);
     }
   }
-  const deep = b.stance !== 'dead' && b.lift < 0.3 && swims(f, b); if (deep !== (b.mired === 2)) { b.mired = deep ? 2 : 0; if (deep) f.tell({ t: 'mired', who: b }); }
+  const deep = b.stance !== 'dead' && !b.hidden && b.lift < 0.3 && swims(f, b); if (deep !== (b.mired === 2)) { b.mired = deep ? 2 : 0; if (deep) f.tell({ t: 'mired', who: b }); }
   const slow = (deep ? WADES : 1) * (1 - m.stuck * (s.big ? nailsOf(f).boss : nailsOf(f).slow)); if (slow < 1) { b.vx *= slow; b.vz *= slow; }
   shoved(b, dt); if (b.stance !== 'dead') apart(f, b, dt);
 }
@@ -532,7 +535,7 @@ function edge(f: Field, b: Body, mv: Move, e: Edge & { hit: number; miss: number
     if (far < 1) { m.touched.add('wall'); f.tell({ t: 'clang', who: b, at: { x: b.x + Math.sin(a) * r * far, y, z: b.z + Math.cos(a) * r * far } }); suffer(b, 'hurt', 'clang'); return; }
   }
   for (const o of others) {
-    if (o.stance === 'dead' || o.stance === 'down' || m.touched.has(`${o.id}/${n}`) || !touches(b, e, o, k0, k1)) continue;
+    if (o.hidden || o.stance === 'dead' || o.stance === 'down' || m.touched.has(`${o.id}/${n}`) || !touches(b, e, o, k0, k1)) continue;
     const om = mind(o).mv, up = o.stance === 'act' ? om?.aloft : undefined; if (up && o.t >= up[0] && o.t < up[1]) continue;
     if (f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: o.x, y: o.y + 1.1, z: o.z }) < 1) continue;
     meets(f, b, mv, o, share, n); if (m.mv !== mv) return;
@@ -552,9 +555,9 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
       if (!mv.pierce) { m.touched.add(key); guarded(f, b, mv, o, share, at); return; }
     }
   }
-  m.touched.add(key); if (mv.trims && isHero(o)) crack(f, o);
-  if (mv.grab && !isHero(o)) { if (!harm(f, o, b, mv.damage * (q.sort?.taken ?? 1), true, at) && !q.sort?.big) suffer(o, 'down', 'down'); b.landed = 'hit'; return; }
-  const s = q.sort, d = flat(b, o), behind = Math.abs(angle(bearing(o, b) - o.face)) > 90;
+  m.touched.add(key); if (isHero(o)) { if (mv.trims) crack(f, o); if (mv.takes) takes(f, b, mv, at); }
+  if (mv.grab && !isHero(o)) { if (!harm(f, o, b, mv.damage * (coat(o)?.taken ?? 1), true, at) && !q.sort?.big) suffer(o, 'down', 'down'); b.landed = 'hit'; return; }
+  const s = coat(o), d = flat(b, o), behind = Math.abs(angle(bearing(o, b) - o.face)) > 90;
   const soft = o.stance === 'act' && !!q.mv && o.t >= (q.mv.soft ?? 0) && q.mv.taken !== undefined;
   let hurt = mv.damage * share * m.times * (soft ? (q.mv as Move).taken as number : s?.taken ?? 1), wear = mv.push * share * m.times;
   if (mv.tip !== undefined && d < mv.tip) { hurt *= 0.5; wear *= 0.5; }
@@ -590,6 +593,15 @@ function shake(f: Field, b: Body, mv: Move, o: Body, behind: boolean): void {
   to(); suffer(o, 'hurt', name); if (!behind && !(s && (s.mass ?? 1) === 0)) o.face = angle(o.face + Math.max(-35, Math.min(35, angle(bearing(o, b) - o.face))));
   f.tell({ t: 'staggered', who: o, by: b, at });
 }
+/** Its sort with the shell it has now. */
+function coat(b: Body): Sort | null { const m = mind(b), s = m.sort, q = m.shell; return !s || !q ? s : { ...s, taken: q.taken ?? s.taken, plate: q.plate === null ? undefined : q.plate ?? s.plate }; }
+/** It has struck him past his guard, or holds him: some of his weight goes over to it. */
+function takes(f: Field, b: Body, mv: Move, at: { x: number; y: number; z: number }): void {
+  const m = mind(b), q = mv.takes; if (!q || ++m.landed % (q.every ?? 1) || m.took >= (q.most ?? Infinity)) return; const n = Math.min(q.weight, f.weight); if (n <= 0) return;
+  m.took++; b.holds = (b.holds ?? 0) + n; f.weight -= n; f.tell({ t: 'robbed', who: b, count: n, at });
+}
+/** What it had taken, given back. */
+export function repay(b: Body): number { const n = b.holds ?? 0; b.holds = 0; mind(b).landed = mind(b).took = 0; return n; }
 /** Takes the damage off. True when it was the end. */
 function harm(f: Field, o: Body, by: Body | null, damage: number, heavy: boolean, at: { x: number; y: number; z: number }): boolean {
   const n = Math.max(1, Math.round(damage)); o.hp = Math.max(0, o.hp - n);
@@ -606,7 +618,7 @@ function guarded(f: Field, b: Body, mv: Move, h: HeroBody, share: number, at: { 
   const through = mv.damage * share * (1 - S.keeps) * (1 - B.absorb);
   if (through >= 1 && harm(f, h, b, through, false, at)) return;
   if (S.glass && !mv.lob) {
-    m.cracked = true; f.tell({ t: 'shattered', who: h, at }); const s = mind(b).sort;
+    m.cracked = true; f.tell({ t: 'shattered', who: h, at }); const s = coat(b);
     if (harm(f, b, h, S.glass.damage * (s?.taken ?? 1), false, at)) return;
     b.poise -= S.glass.push; mind(b).calm = 0; if (s && b.poise <= 0 && b.stance !== 'open') { b.poise = 0; suffer(b, 'open', 'open'); f.tell({ t: 'opened-up', who: b, at }); }
   }
@@ -625,7 +637,7 @@ function turnedAside(f: Field, b: Body, mv: Move, h: HeroBody, turns: number, at
   if (drag > 0) push(b, h.x - b.x, h.z - b.z, drag); else push(b, b.x - h.x, b.z - h.z, (b.stance === 'open' ? 0.3 : 0.7) * Math.min(1, s.mass ?? 1));
 }
 function grabbed(f: Field, b: Body, mv: Move, h: HeroBody, at: { x: number; y: number; z: number }): void {
-  b.landed = 'hit'; f.tell({ t: 'caught', who: h, by: b, at });
+  b.landed = 'hit'; f.tell({ t: 'caught', who: h, by: b, at }); if (mv.takes) takes(f, b, mv, at);
   if (harm(f, h, b, mv.damage * (1 - (mind(h).build as Build).absorb), true, at)) return;
   suffer(h, 'hurt', 'caught');
   const to = mv.carry ? (f.place(b) as { carry?: [number, number, number] } | null)?.carry : null;
@@ -656,7 +668,7 @@ function flung(f: Field, b: Body, mv: Move, at: { x: number; y: number; z: numbe
 /** Something from above comes down at `at`: on the hero, and on whatever foe has let itself be drawn there. */
 export function crush(f: Field, at: { x: number; y: number; z: number }, q: Falling): void {
   for (const b of [f.hero, ...f.foes]) {
-    if (b.stance === 'dead' || Math.abs(b.y - at.y) > 1.5 || flat(b, at) > q.r + b.r) continue;
+    if (b.hidden || b.stance === 'dead' || Math.abs(b.y - at.y) > 1.5 || flat(b, at) > q.r + b.r) continue;
     const m = mind(b), hit = { x: b.x, y: b.y + b.tall * 0.9, z: b.z };
     if (isHero(b)) {
       if (m.pair) continue; const S = guardOf(m), B = m.build as Build;

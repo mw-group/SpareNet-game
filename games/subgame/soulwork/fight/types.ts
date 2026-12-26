@@ -96,6 +96,8 @@ export interface Move extends Edge {
   pours?: { long: number; wide: number; secs: number };
   /** The weapon itself leaves the hand at `hit`: so many metres a second, so far without an aim. What it costs and does stands in Build.thrown. */
   throws?: { speed: number; far: number };
+  /** Whom it strikes past his guard loses so much of the weight he carries, all of it with Infinity: at every so-many-th blow that lands, at most so many times. It is his again once the other one is dead, has forgotten him, or he rests. */
+  takes?: { weight: number; every?: number; most?: number };
   /** Cuts off the lead that has set on his legs, through a guard as well. */
   trims?: boolean;
 }
@@ -256,7 +258,10 @@ export interface Mind {
   /** The hero: cold lead that lies about, and seconds until what has set on his legs cracks. */
   pools: Pool[]; coat: number;
   /** The ladle is empty; which blow his shield has the print of; what he has thrown and not fetched yet, and where it lies. A foe: how many are in it. */
-  poured: boolean; print: string; out: number; nails: { x: number; y: number; z: number; count: number }[]; stuck: number;
+  poured: boolean; print: string;
+  /** A foe: what counts instead of its sort's shell; how many blows that take have landed, how often they took. */
+  shell: { taken?: number; plate?: Sort['plate'] | null } | null; landed: number; took: number;
+  out: number; nails: { x: number; y: number; z: number; count: number }[]; stuck: number;
   /** How often it was interrupted in a row. */
   row: number;
 }
