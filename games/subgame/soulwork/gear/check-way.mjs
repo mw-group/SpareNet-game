@@ -101,7 +101,9 @@ function witness(w) {
   };
 }
 /** Why a death was not his own fault, or ''. Half a second is what a slow hand needs to see a blow and roll; the second blow of a row is shorter and must be seen nearly whole. */
-const unfair = (d) => (d.by === 'fall' || !d.sight ? '' : d.sight.wall ? 'through a wall' : d.sight.seen < Math.min(0.5, d.sight.long * 0.8) ? `not in the picture (${d.sight.no})` : d.sight.free < 0.25 ? 'still reeling from the last blow' : '');
+/** How long before it lands somebody notices that something is coming down on him, in seconds. A guess. */
+const NOTICE = { masher: 0.5, first: 1, usual: 1.6, skilled: 2.5 };
+const unfair = (d) => (d.by === 'fall' || d.by === 'from above' || !d.sight ? '' : d.sight.wall ? 'through a wall' : d.sight.seen < Math.min(0.5, d.sight.long * 0.8) ? `not in the picture (${d.sight.no})` : d.sight.free < 0.25 ? 'still reeling from the last blow' : '');
 
 /** Out of the first area he comes with five levels, a stranger to such games with ten; the weapon once made better, the lid, the coat, two rivets left and the bowls full. */
 function begins(who, weapon) {
@@ -150,6 +152,9 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       let wish;
       if (up.length && h.way === 'ground') {
         if (w.now - lastFight > 60) out.quiet.push([Math.round(lastFight), Math.round(w.now - lastFight)]); lastFight = w.now; out.many = up.length; out.fights = out.fights ?? {}; out.fights[up.length] = (out.fights[up.length] ?? 0) + 1 / HZ; wish = mind({ field: w, h, up, build, lumps: lead.filter((l) => !w.did(l.id)) });
+        // He sees the shadow of what comes down, sooner or later as his eyes are, and walks out of it unless he is in the middle of something.
+        const over = w.falls.find((q) => q.at > w.now && q.at - w.now < NOTICE[who] && Math.hypot(q.x - h.x, q.z - h.z) < q.r + 0.6);
+        if (over && h.stance === 'idle') { const d = Math.hypot(h.x - over.x, h.z - over.z) || 1; wish.x = (h.x - over.x) / d || 1; wish.z = (h.z - over.z) / d; wish.light = wish.heavy = wish.drink = false; if (over.at - w.now < 0.7) wish.roll = true; }
         // He sees the edge: whatever he does, he does it towards the floor.
         const n = Math.hypot(wish.x, wish.z), reach = wish.roll ? 4.2 : 1, holds = (a) => { for (let q = 0.5; q <= reach; q += 0.5) { const f = w.ground.floorAt(h.x + Math.sin(a) * q, h.z + Math.cos(a) * q, h.y + 0.3); if (f === null || h.y - f > 1.2) return false; } return true; };
         if (n > 0.1) { const a = Math.atan2(wish.x, wish.z), turn = [0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6, Math.PI].find((q) => holds(a + q)); if (turn === undefined) { wish.roll = false; wish.x = wish.z = 0; } else { wish.x = Math.sin(a + turn) * n; wish.z = Math.cos(a + turn) * n; } }
@@ -200,7 +205,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
     }
     for (const n of w.take()) {
       if (n.t === 'hit' && n.who === h) { sight = eyes.of(n.by); if (n.by) (out.hits ??= []).push({ by: `${n.by.sort}.${n.by.move || '?'}`, sight }); }
-      if (n.t === 'hit' && n.who === h) by = n.by ? `${n.by.sort}.${n.by.move || '?'}` : 'fall';
+      if (n.t === 'hit' && n.who === h) by = n.by ? `${n.by.sort}.${n.by.move || '?'}` : 'from above';
       if (n.t === 'drank' || n.t === 'drink') out.drinks++;
       if (n.t === 'found') { say('found', n.item); out.times[n.item] ??= w.now; dress(); plan = null; }
       if (n.t === 'read') { given.add(n.id); say('reads', n.id); plan = null; }
