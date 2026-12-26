@@ -1,103 +1,104 @@
-// What lies over the picture while one plays: life, stamina, the beam that shows the burden, drinks, what the hand can do,
-// the name and life of a boss, places entered, dying. Quiet, at the edges, nothing that blinks.
+// What lies over the picture while one plays: one small slip with life, breath, the steelyard, broth and weight; the name and life of a boss;
+// what the hand can do, places entered, dying. Quiet, at the edges, nothing that blinks. All that is painted here is one draw, each piece of text one more.
 
-import type { Actor } from '../../../engine/api/core';
-import { FAINT, AMBER, GREEN, L, INK, PAPER, RED, type Screen } from './kit';
+import { FAINT, INK, L, type Screen } from './kit';
+import { Slip, Stroke, Yard, type Bit } from './slips';
 import type { Body } from './types';
 import type { World } from './world';
 
-const X = -600, TOP = 322, LONG = 300;
-
-/** A bar whose left end stands still. `slow`: a paler part that follows late, so that one sees how much was lost. */
-class Bar {
-  private fill: Actor; private late: Actor; private back: Actor; private edge: Actor; private was = 1; private wait = 0; private w: number; private x: number;
-  constructor(s: Screen, x: number, y: number, w: number, h: number, color: string, layer = L.hud) {
-    this.w = w; this.x = x; this.edge = s.box(x + w / 2, y, w + 4, h + 4, '#24211ed0', layer); this.back = s.box(x + w / 2, y, w, h, '#cfc8ba', layer); this.late = s.box(x + w / 2, y, w, h, '#c98f78', layer + 1); this.fill = s.box(x + w / 2, y, w, h, color, layer + 2);
-  }
-  set(k: number, dt: number): void {
-    k = Math.max(0, Math.min(1, k)); if (k < this.was) { this.wait -= dt; if (this.wait <= 0) this.was = Math.max(k, this.was - dt * 0.6); } else { this.was = k; this.wait = 0.5; } if (k >= this.was) this.wait = 0.5;
-    const to = (a: Actor, v: number): void => { a.scaleX = Math.max(0.0001, v); a.x = this.x + this.w * v / 2; }; to(this.fill, k); to(this.late, this.was);
-  }
-  set visible(v: boolean) { for (const a of [this.edge, this.back, this.late, this.fill]) a.visible = v; }
+/** A stroke, and a paler one below that dries later, so that one sees how much was lost. */
+class Life {
+  private a: Stroke; private late: Stroke; private was = 1; private wait = 0;
+  constructor(p: Slip, name: 'red' | 'grey', l: number, t: number, w: number, h: number) { p.pic('pale', l, t, w, h, 0.9); this.late = new Stroke(p, name, l, t, w, h, 0.34); this.a = new Stroke(p, name, l, t, w, h); }
+  set(k: number, dt: number): void { k = Math.max(0, Math.min(1, k)); if (k < this.was) { this.wait -= dt; if (this.wait <= 0) this.was = Math.max(k, this.was - dt * 0.6); } else { this.was = k; this.wait = 0.5; } this.a.set(k); this.late.set(this.was); }
 }
+/** A slip that comes when it has something to say and goes when it has not. */
+class Note { slip: Slip | null = null; said = ''; private make: (text: string) => Slip; constructor(make: (text: string) => Slip) { this.make = make; } set(text: string): void { if (text === this.said) return; this.said = text; this.slip?.go(); this.slip = text ? this.make(text).come() : null; } }
+
+/** The places whose names are written by hand. */
+const HAND: Record<string, string> = { gate: 'place', field: 'field', pillar: 'pillar' };
 
 export class Hud {
-  private s: Screen; private w: World; private life: Bar; private breath: Bar; private boss: Bar; private bossName: Actor; private drinks: Actor; private flask: Actor; private stone: Actor; private scrap: Actor; private scrapBox: Actor; private pillow: Actor; private beam: Actor[] = []; private marks: number[]; private count: Actor; private hint: Actor; private hintBack: Actor; private said: Actor; private place: Actor; private lesson: Actor; private saidT = 0; private placeT = 0; private countT = 0; private kx = 0; private big: Actor[] = [];
+  private s: Screen; private w: World; private p: Slip; private stop: Slip; private life: Life; private breath: Life; private yard: Yard; private digits: Bit[][] = [[], [], []]; private shown = ['', '', '']; private flask: Bit; private scrap: Bit; private pillow: Bit; private u: number; private kx = 0; private on = true;
+  private boss: { slip: Slip; life: Life; body: Body } | null = null; private hint: Note; private told: Note; private lesson: Note; private mood: Note; private saidT = 0; private gradeT = 0;
   /** Set by what makes the hero: burden from 0 upwards, 1 is all he can bear. */
   burden = 0;
   /** What is being learned: what it says, and the mark under which it counts as learned. */
   private tries: string[] = []; private known: Set<string>;
 
-  constructor(s: Screen, w: World, marks: number[], known: string[], pause: () => void) {
-    this.s = s; this.w = w; this.marks = marks; this.known = new Set(known);
-    // A breath of paper behind it all, so that ink can be read before a black wall.
-    s.box(X + 160, TOP - 38, 364, 124, '#e9e4d98c', L.hud - 1, 8);
-    this.life = new Bar(s, X, TOP, LONG, 13, RED); this.breath = new Bar(s, X, TOP - 21, LONG * 0.86, 9, GREEN);
-    // The beam: a thin line with the marks of the four grades; the stone slides along it and sinks a little.
-    const y = TOP - 48; this.beam.push(s.box(X + LONG / 2, y, LONG, 3, INK, L.hud), s.box(X + 2, y, 4, 14, INK, L.hud)); for (const m of marks) this.beam.push(s.box(X + this.at(m), y, 2, 12, m >= 1 ? RED : INK, L.hud));
-    this.stone = s.box(X, y - 10, 15, 15, AMBER, L.hud + 1, 3); this.count = s.left(X + LONG - 130, y - 34, '', 20, AMBER, L.hud, 120);
-    this.flask = s.box(X + 9, TOP - 82, 14, 20, AMBER, L.hud, 5); this.drinks = s.left(X + 26, TOP - 82, '', 22, INK, L.hud, 90);
-    this.scrapBox = s.box(X + 76, TOP - 84, 13, 11, INK, L.hud, 3); this.pillow = s.box(X + 75, TOP - 84, 20, 13, '#f6f1e6', L.hud, 6); this.scrap = s.left(X + 91, TOP - 82, '', 22, INK, L.hud, 60); this.counted();
-    this.boss = new Bar(s, -320, -286, 640, 11, RED); this.boss.visible = false; this.bossName = s.left(-320, -262, '', 23, INK, L.hud);
-    this.hintBack = s.box(0, -212, 420, 44, '#e9e4d9d0', L.hud, 6); this.hint = s.text(0, -212, '', 23, INK, L.hud + 1); this.hintBack.onTap(() => { w.wantUse = true; });
-    this.said = s.text(0, -160, '', 24, INK, L.hud + 1); this.place = s.title(0, 150, '', 46, INK, L.big); this.place.alpha = 0; this.lesson = s.text(0, 268, '', 24, INK, L.hud + 1);
-    const p = s.box(604, 324, 48, 48, '#e9e4d9b0', L.hud, 8); p.onTap(pause); s.box(597, 324, 6, 20, INK, L.hud + 1); s.box(611, 324, 6, 20, INK, L.hud + 1);
+  constructor(s: Screen, w: World, known: string[], pause: () => void) {
+    this.s = s; this.w = w; this.known = new Set(known); const touch = s.touch, u = this.u = touch ? 1.32 : 1, e = s.edge, W = 332 * u, H = 112 * u;
+    const p = this.p = new Slip(s, e.l + (touch ? 18 : 22) + W / 2, e.t - (touch ? 14 : 18) - H / 2, W, H, -0.7, L.hud); p.pic('slip', 0, 0, W, H);
+    this.life = new Life(p, 'red', 16 * u, 11 * u, 226 * u, 20 * u); this.breath = new Life(p, 'grey', 16 * u, 33 * u, 190 * u, 11 * u); this.yard = new Yard(p, 14 * u, 43 * u, 236 * u);
+    const z = 26 * u, x = 254 * u; this.flask = p.thing('flask', x, 9 * u, z); this.scrap = p.thing('crumb', x, 40 * u, z); this.pillow = p.thing('pillow', x, 40 * u, z); p.pic('stone', x + 2 * u, 71 * u, 22 * u, 22 * u); this.counted(); p.all();
+    const mid = touch ? -26 : 0, note = (text: string, y: number, size: number, more = 0, turn = 0.4): Slip => { const q = new Slip(s, mid, y, 200, size * 2 + 6, turn, L.hud, [0, -16, 1]), b = q.word(0, 0, text, size, INK, { at: 1 }), w = Math.min(900, b.w + 64 + more); q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h); q.mid(26, 0, w - 52, q.h - 5, text, size); return q; };
+    this.hint = new Note((t) => { const q = note(t, touch ? -304 : -318, touch ? 30 : 22, 10); q.zone(-20, -14, q.w + 40, q.h + 28, () => { w.wantUse = true; }); return q; });
+    this.told = new Note((t) => note(t, this.low, touch ? 28 : 22, 0, -0.5));
+    this.lesson = new Note((t) => { const size = touch ? 27 : 20, q = new Slip(s, 0, 0, 200, size * 2 + 6, 0.5, L.hud, [30, 0, 1]), b = q.word(0, 0, t, size, INK, { at: 1 }), most = touch ? 660 : 600, w = Math.min(most, b.w + 58), two = b.w + 58 > most; q.drop(b); q.w = w; if (two) q.h = size * 3.6; q.x = e.r - 96 - w / 2; q.y = e.t - 20 - q.h / 2; q.pic('slip', 0, 0, w, q.h); if (two) { const m = q.fit(w / 2, 0, w - 50, q.h - 10, t, size, INK, { at: 1 }); m.y = q.h / 2 - 3; q.lay(m); } else q.mid(24, 0, w - 48, q.h - 5, t, size); return q; });
+    this.mood = new Note((t) => { const size = touch ? 27 : 20, q = new Slip(s, 0, p.y - H / 2 - size - 10, 200, size * 2, 0.6, L.hud, [-20, 0, 1]), b = q.word(0, 0, t, size, INK, { at: 1 }), w = b.w + 44; q.drop(b); q.w = w; q.x = p.x - W / 2 + 12 + w / 2; q.pic('tab', 0, 0, w, q.h); q.mid(14, 0, w - 28, q.h - 4, t, size); return q; });
+    const b = touch ? 62 : 46, m = this.stop = new Slip(s, e.r - 20 - b / 2, e.t - 18 - b / 2, b, b, 1, L.hud); m.pic('chip', 0, 0, b, b); for (const k of [0.27, 0.53]) m.pic('tally', b * k, b * 0.2, b * 0.2, b * 0.6); m.zone(-14, -14, b + 24, b + 18, pause); m.all();
   }
-  private at(k: number): number { return Math.min(1, k / 1.2) * LONG; }
-  tell(text: string, seconds = 2.6): void { this.s.set(this.said, text); this.saidT = seconds; }
-  enter(name: string): void { this.s.set(this.place, name); this.placeT = 4.2; }
-  /** Weight came or went. */
-  weighed(): void { this.countT = 2.4; }
-  /** Lead scrap went out of the bag. */
-  counted(): void { const n = this.thing ? this.w.deeds.bag[this.thing] ?? 0 : 0; this.s.set(this.scrap, n ? String(n) : ''); this.scrapBox.visible = !!n && this.thing === 'crumb'; this.pillow.visible = !!n && this.thing === 'pillow'; }
+  private count(i: number, y: number, n: number, on = true): void { const t = on ? String(n) : ''; if (t === this.shown[i]) return; this.shown[i] = t; this.p.drop(...this.digits[i]); this.digits[i] = on ? this.p.number(283 * this.u, y * this.u, n, (t.length > 3 ? 15 : 18) * this.u) : []; }
+  /** Above the hint, or above the slip of a boss. */
+  private get low(): number { return this.s.touch ? -226 : this.boss ? -226 : -258; }
+  tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
+  /** Something was picked up: its picture and its name. */
+  got(id: string, text: string): void {
+    const s = this.s, z = s.touch ? 74 : 60, size = s.touch ? 30 : 24, q = new Slip(s, 0, this.low + 6, 200, z + 14, -0.8, L.hud, [0, -30, 2]), b = q.word(0, 0, text, size, INK, { at: 1 }), w = b.w + z + 80; q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h); q.thing(id, 22, 5, z); q.mid(z + 34, 0, w - z - 58, q.h - 4, text, size);
+    this.told.set(''); this.told.slip = q.come(); this.told.said = text + id; this.saidT = 3.2; s.hear('ui-slip');
+  }
+  /** Lead scrap or a pillow went out of the bag. */
+  counted(): void { const n = this.thing ? this.w.deeds.bag[this.thing] ?? 0 : 0; this.scrap.off = !n || this.thing !== 'crumb'; this.pillow.off = !n || this.thing !== 'pillow'; this.p.lay(this.scrap); this.p.lay(this.pillow); this.count(1, 41, n, n > 0); }
   private thing: 'crumb' | 'pillow' | '' = 'crumb';
   /** What the button would throw now. */
   tossing(thing: 'crumb' | 'pillow' | ''): void { if (thing !== this.thing) { this.thing = thing; this.counted(); } }
-  /** Which of the four grades the burden is in; its name stands beside the beam for a while when it changes. */
-  private grade = -1; private gradeT = 0;
-  graded(n: number): boolean { if (n === this.grade) return false; const first = this.grade < 0; this.grade = n; this.gradeT = 3; return !first; }
+  /** Which of the four grades the burden is in; its name hangs below the steelyard for a while when it changes. */
+  private grade = -1;
+  graded(n: number): boolean { if (n === this.grade) return false; const first = this.grade < 0; this.grade = n; if (!first) this.gradeT = 3; return !first; }
   teach(what: string): void { if (!this.known.has(what) && !this.tries.includes(what)) this.tries.push(what); }
   /** A sheet lies over it: nothing asks to be read. */
-  quiet(): void { this.s.set(this.lesson, ''); this.s.set(this.hint, ''); this.hintBack.visible = false; }
+  quiet(): void { this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
   learned(what: string): boolean { if (this.known.has(what)) return false; this.known.add(what); this.tries = this.tries.filter((t) => t !== what); return true; }
   get lessons(): string[] { return [...this.known]; }
 
-  /** Large words in the middle, slowly there and slowly gone. */
-  say(text: string, color: string, long = 3): void {
-    const s = this.s, back = s.box(0, 10, 2600, 150, PAPER, L.big - 1), t = s.title(0, 10, text, 74, color, L.big); this.big.push(back, t);
-    s.run(long, (k) => { const v = Math.min(1, k * 4, (1 - k) * 4); t.alpha = v; back.alpha = v * 0.86; if (k >= 1) { t.kill(); back.kill(); } });
+  /** Large handwriting, slowly there and slowly gone. */
+  big(word: string, long = 3, y = 40, veil = 0): void {
+    const s = this.s, q = new Slip(s, 0, y, 10, 10, 0, L.big); if (veil) q.pic('dark', -1400, -900, 2800, 1800, veil, 0, -1); const a = s.ctx.world.spawn({ x: 0, y, image: `word-${s.lang}-${word}`, layer: L.big }); a.scaleX = a.scaleY = Math.min(0.5, 640 / a.width); const v = q.bits[0]?.a;
+    a.alpha = 0; if (v) v.alpha = 0; s.run(long, (k) => { const o = Math.max(0, Math.min(1, k * long * 1.6, (1 - k) * long * 1.3)); a.alpha = o; if (v) v.alpha = o * veil; if (k >= 1) { a.kill(); q.clear(); } });
   }
+  enter(id: string, name: string): void { if (HAND[id]) this.big(HAND[id], 4.2, 190); else this.tell(name, 4); }
 
   // ───────── What people and foes say ─────────
-  private line: Actor[] = [];
-  /** One line of a person on a strip of paper; '' takes it away. A finger anywhere asks for the next. */
-  speech(text: string, next: (() => void) | null = null): void {
-    for (const a of this.line) a.kill(); this.line = []; if (!text) return; const s = this.s;
-    this.line.push(s.box(0, -232, 900, 104, '#e9e4d9ee', L.big, 6), s.text(0, -232, text, 28, INK, L.big + 1, { width: 830 }));
-    if (next) { const z = s.box(0, 0, 2600, 1500, '#00000001', L.big + 2); z.onTap(next); this.line.push(z); }
+  private line: Slip[] = [];
+  /** One line of a person; '' takes it away. A finger anywhere asks for the next. It lies below, or above where it would cover who speaks (`low`: how low he is seen, in pixels from the middle upwards). */
+  speech(text: string, next: (() => void) | null = null, low = 0): void {
+    const s = this.s, was = this.line.length > 0; for (const a of this.line) a.go(); this.line = []; if (!text) { if (was) s.hear('ui-close', 0.6); return; } const touch = s.touch, e = s.edge, w = touch ? 900 : 760, size = touch ? 35 : 28;
+    const q = new Slip(s, 0, 0, w, 120, -0.4, L.big, [0, -20, 0.8]), b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 130, head: true }), h = q.h = Math.max(touch ? 118 : 96, b.h + 52); b.y = h / 2 - 4; const up = low < e.b + h + 60; q.y = up ? e.t - 26 - h / 2 : e.b + 24 + h / 2;
+    const c = q.pic('slip', 0, 0, w, h); void c; const bw = touch ? 172 : 148, bh = touch ? 62 : 44; q.pic('tab', w - bw + 34, h - bh + 16, bw, bh, 1, 1.6, 0.2); const m = q.mid(w - bw + 42, h - bh + 16, bw - 16, bh - 5, touch ? s.say('next') : `${s.key('use')}　${s.say('next')}`, touch ? 26 : 18); m.turn = 1.6;
+    if (next) q.zone(w / 2 - 1400, h / 2 - 1500, 2800, 3000, next); this.line = [was ? q : q.come()]; q.all(); s.hear(was ? 'ui-page' : 'ui-slip', 0.8);
   }
-  private cries: { body: Body; it: Actor; t: number }[] = [];
+  private cries: { body: Body; it: Slip; t: number }[] = [];
   /** Words over the head of a foe, for as long as one needs to read three of them. */
-  cry(body: Body, text: string): void { this.cries = this.cries.filter((c) => { if (c.body === body) c.it.kill(); return c.body !== body; }); const it = this.s.text(0, 0, text, 26, INK, L.hud + 1); it.alpha = 0; this.cries.push({ body, it, t: 0 }); }
+  cry(body: Body, text: string): void { this.cries = this.cries.filter((c) => { if (c.body === body) c.it.go(); return c.body !== body; }); const size = this.s.touch ? 30 : 23, it = new Slip(this.s, 0, 0, 100, size * 2 + 4, -1.6, L.hud, [0, -10, 0]), b = it.word(0, 0, text, size, INK, { at: 1, head: true }), w = b.w + 56; it.drop(b); it.w = w; it.pic('slip', 0, 0, w, it.h); it.mid(20, 0, w - 40, it.h - 5, text, size, INK, { head: true }); it.show(false); this.cries.push({ body, it: it.come(), t: 0 }); }
   /** `at` tells where on the screen the head of a body is, or that it cannot be seen. */
   hover(dt: number, at: (b: Body) => { x: number; y: number } | null): void {
     this.cries = this.cries.filter((c) => {
-      c.t += dt; if (c.t > 1.7 || c.body.stance === 'dead') { c.it.kill(); return false; }
-      const p = at(c.body); c.it.visible = !!p; if (p) { c.it.x = p.x; c.it.y = Math.min(250, p.y); } c.it.alpha = Math.min(1, c.t * 6, (1.7 - c.t) * 4); return true;
+      c.t += dt; if (c.t > 1.7 || c.body.stance === 'dead') { c.it.go(0.2); return false; }
+      const p = at(c.body); if (p) { c.it.x = p.x; c.it.y = Math.min(250, p.y + 14); } c.it.show(!!p); return true;
     });
   }
 
-  update(dt: number, boss: { body: Body; name: string } | null, playing: boolean): void {
-    const w = this.w, h = w.hero, s = this.s;
-    this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); s.set(this.drinks, String(h.drinks)); this.flask.alpha = h.drinks ? 1 : 0.35;
-    this.kx += (this.at(this.burden) - this.kx) * (1 - Math.exp(-6 * dt)); this.stone.x = X + this.kx; this.stone.y = TOP - 58 - this.burden * 5;
-    // The number only for a moment after it changed.
-    this.countT -= dt; this.gradeT -= dt; const long = Math.max(this.countT, this.gradeT);
-    s.set(this.count, long <= 0 ? '' : [this.gradeT > 0 && this.grade >= 0 ? s.say('b' + this.grade) : '', this.countT > 0 && w.deeds.weight ? String(w.deeds.weight) : ''].filter(Boolean).join('  ')); this.count.alpha = Math.min(1, Math.max(0, long));
-    this.boss.visible = !!boss; s.set(this.bossName, boss?.name ?? ''); if (boss) this.boss.set(boss.body.hp / boss.body.hpMax, dt);
-    const n = playing ? w.near : null, text = n ? `${s.key('use')}   ${s.say('do-' + n.what)}` : ''; s.set(this.hint, text); this.hintBack.visible = !!n;
-    this.saidT -= dt; this.said.alpha = Math.max(0, Math.min(1, this.saidT * 2)); this.placeT -= dt; this.place.alpha = Math.max(0, Math.min(1, this.placeT, (4.2 - this.placeT) * 1.2));
-    const t = this.tries[0]; s.set(this.lesson, t && playing && !boss ? s.say(t, s.key(t.slice(4))) : ''); this.lesson.y = 268;
-    void FAINT; void this.marks;
+  private great(boss: { body: Body; name: string } | null): void {
+    if (this.boss?.body === boss?.body) return; this.boss?.slip.go(0.4); this.boss = null; if (!boss) return;
+    const s = this.s, touch = s.touch, w = touch ? 700 : 640, h = touch ? 88 : 72, q = new Slip(s, touch ? -26 : 0, s.edge.b + 16 + h / 2, w, h, 0.4, L.hud, [0, -40, 0]); q.pic('slip', 0, 0, w, h); q.word(26, touch ? 7 : 8, boss.name, touch ? 28 : 21, INK, { head: true }); const life = new Life(q, 'red', 26, touch ? 45 : 38, w - 52, touch ? 26 : 20); q.pic('half', w - 62, -20, 40, 53, 1, -8); this.boss = { slip: q.come(0, 0.4), life, body: boss.body };
+  }
+
+  update(dt: number, boss: { body: Body; name: string } | null, playing: boolean, open: boolean): void {
+    const w = this.w, h = w.hero, s = this.s; if (open === this.on) { this.on = !open; this.p.show(this.on); this.stop.show(this.on); if (this.on) { this.counted(); } }
+    this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); this.count(0, 10, h.drinks); this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); this.count(2, 72, w.deeds.weight);
+    this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
+    this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
+    const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
+    const t = this.tries[0]; this.lesson.set(t && playing && !boss ? s.say(t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }

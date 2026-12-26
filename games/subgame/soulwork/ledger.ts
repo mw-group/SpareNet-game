@@ -1,0 +1,132 @@
+// The bag is a ledger: things as small ink pictures on the left page, what the marked one is on the right page, kinds as slips along the edge.
+// What is worn bears a seal. The same book lies open when a weapon is reinforced.
+
+import * as gear from './gear/gear';
+import { FAINT, INK, type Screen } from './kit';
+import { gradeOf, named, type Doings, type Texts } from './menu';
+import { Leaf, Yard, type Slip } from './slips';
+import type { Deeds } from './types';
+import type { World } from './world';
+
+const SLOTS: gear.Slot[] = ['right', 'left', 'head', 'body', 'arms', 'legs', 'ring1', 'ring2'];
+const KINDS = ['worn', 'cat-all', 'cat-arms', 'cat-shields', 'cat-clothes', 'cat-charms', 'cat-things', 'cat-papers'] as const;
+type Kind = (typeof KINDS)[number] | 'smith';
+const PAPERS = new Set(['bearer-terms', 'weigher-rules', 'zero-sheet', 'list-monday', 'slip-returned', 'letter-up', 'needle-reports', 'prop-orders', 'mason-bills', 'notch-board']);
+const held = (d: Deeds): string[] => Object.keys(d.bag).filter((id) => d.bag[id] > 0);
+function kindOf(id: string): Kind { const s = gear.slotOf(id); return !s ? (PAPERS.has(id) ? 'cat-papers' : 'cat-things') : s === 'right' ? 'cat-arms' : s === 'left' ? 'cat-shields' : s === 'ring1' ? 'cat-charms' : 'cat-clothes'; }
+const W = 1010, H = 666, DARK = '#4a453e', PALE = '#7d766b';
+
+export class Ledger extends Leaf {
+  private w: World; private t: Texts; private did: Doings; private kind: Kind; private slot: gear.Slot | null = null; private page = 0; private grid: Slip; private side: Slip; private tabs: Slip[] = []; private list: { id: string; slot?: gear.Slot }[] = []; private big = ''; private cols: number; private rows: number;
+  constructor(s: Screen, w: World, t: Texts, did: Doings, kind: Kind, back: () => void) {
+    super(s, () => { if (this.slot && this.kind !== 'worn') this.open('worn', SLOTS.indexOf(this.slot)); else { this.close(); back(); } }); this.w = w; this.t = t; this.did = did; this.kind = kind; const touch = s.touch, x = kind === 'smith' ? 0 : 14;
+    this.cols = touch ? 4 : 5; this.rows = touch ? 4 : 5;
+    if (kind !== 'smith') KINDS.forEach((k, i) => {
+      const h = touch ? 62 : 52, p = this.slip(x - W / 2 - 38, H / 2 - 66 - h / 2 - i * (h + (touch ? 10 : 14)), 116, h, 0, [60, 0, 0]); this.tabs.push(p);
+      this.place(p, -8, -4, 116, h + 8, () => this.open(k), { on: (on) => { p.x = x - W / 2 - (this.kind === k ? 48 : on ? 44 : 38); p.all(); } });
+    });
+    this.slip(x, 0, W, H).own('ui-ledger', -W * 24 / 1475, -H * 24 / 985, W * (1 + 48 / 1475), H * (1 + 48 / 985));
+    this.grid = this.slip(x, 0, W, H); this.side = this.slip(x, 0, W, H); this.way(x + W / 2 + 46, H / 2 - 92); this.labels(); this.open(kind); this.come();
+  }
+  private labels(): void { this.tabs.forEach((p, i) => { const on = KINDS[i] === this.kind, z = p.bits.filter((b) => b.a.layer !== p.layer + 3); p.drop(...z); p.pic(on ? 'tab' : 'tab-dim', 0, 0, 128, p.h); p.mid(8, 0, 88, p.h - 4, this.s.say(KINDS[i]), this.s.touch ? 25 : 19); p.x = -W / 2 + 14 - (on ? 48 : 38); p.all(); }); }
+  protected turnTo(by: number): void { if (this.kind === 'smith') return; const i = KINDS.indexOf(this.kind); this.slot = null; this.open(KINDS[(i + by + KINDS.length) % KINDS.length]); }
+  /** Another kind, or the same after something changed. */
+  private open(kind: Kind, at = 0): void {
+    if (kind !== this.kind) { if (kind === 'worn') this.slot = null; this.page = 0; this.kind = kind; this.labels(); this.s.hear('ui-page'); }
+    const d = this.w.deeds, fits = (id: string): boolean => { const q = gear.slotOf(id); return !this.slot || q === this.slot || (q === 'ring1' && this.slot === 'ring2'); };
+    if (kind === 'worn') this.list = SLOTS.map((k) => ({ id: d.worn[k] ?? '', slot: k }));
+    else { const order = (id: string): number => KINDS.indexOf(kindOf(id) as (typeof KINDS)[number]) * 10 + SLOTS.indexOf(gear.slotOf(id) ?? 'ring2'); this.list = held(d).filter((id) => (kind === 'cat-all' || (kind === 'smith' ? !!gear.tables().weapons[id] : kindOf(id) === kind)) && fits(id)).sort((a, b) => order(a) - order(b)).map((id) => ({ id })); }
+    const per = this.cols * this.rows; if (at >= 0) this.page = Math.min(this.page, Math.max(0, Math.ceil(this.list.length / per) - 1)); this.draw(); const n = this.places.findIndex((p) => p.loose), to = Math.min(n + at, this.places.length - 1);
+    if (n >= 0) this.mark(to, true); else { this.mark(Math.max(0, KINDS.indexOf(this.kind as 'worn')), true); this.about(null); }
+  }
+  private draw(): void {
+    const s = this.s, g = this.grid, d = this.w.deeds, touch = s.touch, x0 = 50, y0 = touch ? 92 : 98, per = this.cols * this.rows, pages = Math.max(1, Math.ceil(this.list.length / per)), worn = this.kind === 'worn'; this.loosen(); g.clear();
+    g.word(56, 38, s.say(this.kind === 'smith' ? 'mend' : this.slot && !worn ? this.slot : worn ? 'worn' : 'bag'), touch ? 32 : 28, INK, { head: true });
+    if (this.kind === 'smith') { const st = gear.tables().improve.item; g.thing(st, 372, 32, 44); g.number(424, 42, d.bag[st] ?? 0, 25); }
+    if (pages > 1) { const w = touch ? 170 : 130, h = touch ? 56 : 40, l = 470 - w, t = 34; g.pic('tab', l, t, w, h); g.mid(l, t, w, h - 4, `${s.say('nextPage')}  ${this.page + 1} / ${pages}`, touch ? 23 : 17); g.zone(l, t - 10, w, h + 20, () => { this.page = (this.page + 1) % pages; s.hear('ui-page'); this.open(this.kind, 0); }); }
+    const cols = worn ? 4 : this.cols, cw = 424 / cols, ch = worn ? (touch ? 270 : 262) : (touch ? 142 : 108), z = Math.min(cw - 10, worn ? 100 : touch ? 98 : 74);
+    this.list.slice(worn ? 0 : this.page * per, worn ? 8 : (this.page + 1) * per).forEach(({ id, slot }, i) => {
+      const l = x0 + (i % cols) * cw, t = y0 + Math.floor(i / cols) * ch, ix = l + (cw - z) / 2, iy = t + (worn ? 50 : 4);
+      if (slot) g.mid(l, t + 4, cw, 34, s.say(slot), touch ? 24 : 18, FAINT);
+      if (id) { g.thing(id, ix, iy, z); if (d.bag[id] > 1) g.number(l + cw - 2, iy + z - (touch ? 22 : 18), d.bag[id], touch ? 24 : 18, true); if (d.up[id]) { g.pic('n+', ix - 4, iy + z - 22, 14, 28); g.number(ix + 6, iy + z - 22, d.up[id], 20); } if (!worn && gear.wears(d, id)) g.pic('worn', l + cw - (touch ? 40 : 32), t - 4, touch ? 36 : 30, touch ? 36 : 30, 1, -9); }
+      else g.pic('ring', ix + z * 0.2, iy + z * 0.2, z * 0.6, z * 0.6, 0.28);
+      const under = g.pic('brush', l + 4, iy + z + (worn ? 6 : 1), cw - 8, touch ? 16 : 12); under.off = true; g.lay(under);
+      this.place(g, l, t, cw, worn ? 170 : ch - 4, () => this.choose(id, slot), { loose: true, slow: true, on: (on) => { under.off = !on; g.lay(under); if (on) this.about(id || null, slot); } });
+    });
+    if (!this.list.length) g.word(x0 + 8, y0 + 20, s.say('empty'), touch ? 26 : 20, FAINT);
+    if (worn) this.load(g, x0 + 4, 566, 330);
+  }
+  /** What he carries against what he can bear, in words. */
+  private load(g: Slip, l: number, t: number, w: number): void { const d = this.w.deeds; g.fit(l, t, w, 60, `${this.s.say('burden')}  ${gear.wornWeight(d) + d.weight} / ${gear.bears(d)}　${this.s.say('b' + gradeOf(d))}`, this.s.touch ? 26 : 20, DARK); }
+
+  /** What pressing it would do: the thing in its place, and the hero as he would be then. */
+  private then(id: string): { word: string; deeds: Deeds } | null {
+    const d = this.w.deeds; if (this.kind === 'worn') return { word: this.s.say('change'), deeds: d };
+    const own = gear.slotOf(id); if (!own) return null;
+    const on = SLOTS.find((k) => d.worn[k] === id); if (on && (!this.slot || on === this.slot)) return { word: this.s.say('putOff'), deeds: gear.wear(d, on, '') };
+    const to = this.slot ?? (own === 'ring1' && d.worn.ring1 && !d.worn.ring2 ? 'ring2' : own); return { word: this.s.say(own === 'right' || own === 'left' ? 'hold' : own === 'ring1' ? 'hang' : 'putOn'), deeds: gear.wear(d, to, id) };
+  }
+  private choose(id: string, slot?: gear.Slot): void {
+    if (this.kind === 'smith') { this.work(id); return; }
+    if (this.kind === 'worn' && slot) { this.slot = slot; const k: Kind = slot === 'right' ? 'cat-arms' : slot === 'left' ? 'cat-shields' : slot.startsWith('ring') ? 'cat-charms' : 'cat-clothes'; this.open(k); return; }
+    const q = id ? this.then(id) : null; if (!q) return; const from = this.slot, i = this.at - this.places.findIndex((p) => p.loose); this.w.deeds = q.deeds; this.w.changed(); this.did.changed('gear'); if (from) this.open('worn', SLOTS.indexOf(from)); else this.open(this.kind, i);
+  }
+
+  // ───────── The right page ─────────
+  
+  private about(id: string | null, slot?: gear.Slot): void {
+    const s = this.s, p = this.side, d = this.w.deeds, touch = s.touch, x = W / 2 + 46, w = W / 2 - 104; p.clear(); this.big = id ?? '';
+    if (!id) { if (slot) { p.word(x, 58, s.say(slot), touch ? 34 : 32, INK, { head: true }); p.word(x, 112, s.say('none'), touch ? 26 : 20, FAINT); this.button(x, w, s.say('change')); } return; }
+    const i = this.t.items[id], z = touch ? 150 : 166, own = gear.slotOf(id), cut = (d as gear.Cuts).cuts?.[id];
+    const pic = p.thing(id, x + w - z + 6, 36, z); this.sharp(id, pic, z);
+    p.fit(x, touch ? 46 : 58, w - z - 4, 84, named(s, this.t, id) + (d.up[id] ? ` +${d.up[id]}` : ''), touch ? 34 : 32, INK, { head: true });
+    p.fit(x, touch ? 136 : 146, w - z - 4, 58, [own ? s.say(own) : '', own ? s.say('weighs', gear.weightOf(id, d)) : '', cut ? s.say(cut === 'lead' ? 'isLead' : 'isHollow') : ''].filter(Boolean).join('　'), touch ? 25 : 19, FAINT);
+    if (this.kind === 'smith') { this.price(id, x, w); return; }
+    const use = i?.use ? p.fit(x, touch ? 202 : 218, w, touch ? 126 : 108, s.pick(i.use), touch ? 27 : 20) : null, y = use ? Math.max(use.y + use.h / 2 + 14, touch ? 290 : 312) : touch ? 214 : 226;
+    p.pic('line', x, y, w, 4, 0.5); if (i) p.fit(x, y + 14, w, (own ? (touch ? 482 : 484) : 600) - y - 16, s.pick(i.text), touch ? 25 : 19, DARK, {});
+    const q = this.then(id); if (!own || !q) return;
+    const now = gear.burden(d), to = gear.burden(q.deeds), a = gradeOf(d), b = gradeOf(q.deeds), yw = touch ? 250 : 280, yd = new Yard(p, x, touch ? 492 : 494, yw, true); yd.set(to, now);
+    p.fit(x, touch ? 574 : 584, 256, 42, a === b ? s.say('b' + a) : `${s.say('b' + a)} → ${s.say('b' + b)}`, touch ? 26 : 20, a === b ? DARK : INK); this.button(x, w, q.word);
+  }
+  /** The picture in the common file is small: the large one is fetched and laid over it. */
+  private sharp(id: string, small: { off?: boolean; a: { visible: boolean } }, z: number): void {
+    const p = this.side, name = 'big-' + id, l = W / 2 + 46 + W / 2 - 104 - z + 6; void this.s.ctx.load([name]).then(() => { if (this.big !== id || !p.alive || !p.bits.includes(small as never)) return; const b = p.own(name, l, 36, z, z); small.off = true; p.lay(small as never); p.lay(b); }).catch(() => undefined);
+  }
+  private button(x: number, w: number, text: string, dead = false): void {
+    const s = this.s, p = this.side, touch = s.touch, bw = touch ? 150 : 128, bh = touch ? 74 : 56, l = x + w - bw + 12, t = touch ? 556 : 566; p.pic(dead ? 'tab-dim' : 'tab', l, t, bw, bh, dead ? 0.7 : 1); p.mid(l + 8, t, bw - 16, bh - 6, touch ? text : `${s.key('use')}　${text}`, touch ? 29 : 20, dead ? PALE : INK); p.zone(l - 6, t - 8, bw + 12, bh + 16, () => this.press());
+  }
+
+  // ───────── Reinforcing ─────────
+  /** Four strokes for the steps that are done, and what the next one costs. */
+  private price(id: string, x: number, w: number): void {
+    const s = this.s, p = this.side, d = this.w.deeds, touch = s.touch, most = gear.tables().improve.max, n = d.up[id] ?? 0, stud = gear.tables().improve.item, z = touch ? 46 : 40;
+    for (let i = 0; i < most; i++) { p.thing(stud, x + i * (z + 6), 206, z, i < n ? 1 : 0.2); }
+    const rows = this.acts(id), h = touch ? 74 : 62;
+    rows.forEach((r, i) => { const y = 268 + i * h, c = r.dead ? PALE : INK; if (i === this.row && this.deep) p.pic('mark', x - 14, y - 4, w + 26, h - 4); const b = p.fit(x, y + 10, r.note ? w * 0.52 : w, h - 14, r.label, touch ? 28 : 23, c); b.y = y + h / 2 - 5; p.lay(b); if (r.note) { const q = p.fit(x + w, y + 10, w * 0.46, h - 14, r.note, touch ? 23 : 18, r.dead ? PALE : FAINT, { at: 2 }); q.y = y + h / 2 - 5; p.lay(q); } p.zone(x - 14, y - 4, w + 26, h - 2, () => { if (this.deep && this.row === i) { if (!s.touch) this.press(); } else { this.deep = true; this.row = i; s.hear('ui-move', 0.7); this.about(id); } }); });
+    const tell = rows[this.deep ? this.row : 0]?.tell; if (tell) p.fit(x, 268 + rows.length * h + 8, w, 64, tell, touch ? 23 : 18, DARK);
+    this.button(x, w, s.say(this.deep ? 'nail' : 'choose'), this.deep && rows[this.row]?.dead); p.fit(x, touch ? 574 : 584, 250, 50, s.say('carry', d.weight), touch ? 25 : 19, DARK);
+  }
+  /** Whether the hand is on the right page, and on which line of it. */
+  private deep = false; private row = 0;
+  private acts(id: string): { label: string; note?: string; dead: boolean; tell?: string; to: () => Deeds | null }[] {
+    const s = this.s, d = this.w.deeds, p = gear.improvePrice(d, id), n = (d.up[id] ?? 0) + 1, cost = p ? s.say('rivets', p.stuff, p.weight) : '', cut = gear.mayCut(d, id), un = cut || (d as gear.Cuts).cuts?.[id] ? s.say('cutUndo') : '';
+    return [{ label: p ? `+${n}` : s.say('full'), note: cost, dead: !gear.improve(d, id), tell: un, to: () => gear.improve(this.w.deeds, id) },
+      ...(p && cut ? (['lead', 'hollow'] as const).map((c) => ({ label: s.say(c === 'lead' ? 'cutLead' : 'cutHollow', n), note: cost, dead: !gear.improve(d, id, c), tell: s.say(c === 'lead' ? 'cutLeadT' : 'cutHollowT'), to: () => gear.improve(this.w.deeds, id, c) })) : []),
+      { label: s.say('undo'), dead: !gear.undo(d, id), tell: un, to: () => gear.undo(this.w.deeds, id) }];
+  }
+  private work(id: string): void {
+    if (!this.deep) { this.deep = true; this.row = 0; this.s.hear('ui-move'); this.about(id); return; }
+    const d = this.acts(id)[this.row]?.to(); if (!d) return; this.w.deeds = d; this.w.changed(); this.s.hear('ui-coin'); this.did.changed(''); this.row = Math.min(this.row, this.acts(id).length - 1); const i = this.at - this.places.findIndex((p) => p.loose); this.open('smith', i);
+  }
+  mark(i: number, quiet = false): void { if (!quiet) this.deep = false; super.mark(i, quiet); }
+  steer(dt: number): void {
+    if (this.kind === 'smith' && this.deep) {
+      const { input } = this.s.ctx, y = input.stick('move').y, id = this.list[this.page * this.cols * this.rows + this.at - this.places.findIndex((p) => p.loose)]?.id; this.wait -= dt;
+      if (Math.abs(y) > 0.5) { if (this.wait <= 0 && id) { this.wait = 0.22; const n = this.acts(id).length; this.row = (this.row + (y > 0 ? -1 : 1) + n) % n; this.s.hear('ui-move', 0.7); this.about(id); } } else this.wait = 0;
+      if (input.pressed('use')) this.press(); else if (input.pressed('menu') || (input.device === 'pad' && input.pressed('roll')) || input.stick('move').x < -0.6) { this.deep = false; if (id) this.about(id); }
+      return;
+    }
+    super.steer(dt);
+  }
+  private wait = 0;
+}

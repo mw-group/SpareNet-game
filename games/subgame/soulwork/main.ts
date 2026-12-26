@@ -5,12 +5,14 @@
 // map/        makes the areas and is the ground (06); fight/ the rules of blows (01); foes/ what the foes think (02); gear/ what is worn (05)
 // walk.ts     how the ground carries a body; world.ts everything that happens; parts.ts puts them together
 // scene.ts    what is seen, figure.ts bodies from files (models.ts), puppet.ts and boxfoe.ts bodies of blocks, camera.ts the eye
-// play.ts     hands and events; hud.ts the flat screen while playing; menu.ts the sheets; kit.ts letters and rows; words.ts every word
+// play.ts     hands and events; hud.ts the flat screen while playing; menu.ts and ledger.ts the sheets; slips.ts papers, strokes, the steelyard; kit.ts letters; words.ts every word
 
 import { defineGame } from '../../../engine/api/core';
 import { Screen } from './kit';
-import { title, type Texts } from './menu';
+import { title } from './menu';
 import { IMAGES, LATER, MODELS } from './models';
+import { UI_LATER, UI_NOW, wanted } from './slips';
+import { SHEETS } from './ui-atlas';
 import { BUTTONS, playScene } from './play';
 import { LATER_HEARD } from './sound/ear';
 import { MUSIC, SOUNDS } from './sounds';
@@ -20,7 +22,7 @@ let page: Screen | null = null;
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape' },
-  assets: { models: MODELS, images: IMAGES, later: [...LATER, ...LATER_HEARD], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
+  assets: { models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, later: [...LATER, ...LATER_HEARD, ...Object.keys(UI_LATER)], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
@@ -32,17 +34,18 @@ export default defineGame({
     guard: { kind: 'button', label: 'Guard', keys: ['Mouse2', 'KeyK'] },
     heavy: { kind: 'button', label: 'Heavy', keys: ['KeyF'] },
     lock: { kind: 'button', label: 'Lock', keys: ['Mouse1', 'Tab'] },
+    // Ninth, so that its round button stands above the others and not over the edge.
+    toss: { kind: 'button', label: 'Throw', keys: ['KeyQ'] },
     menu: { kind: 'button', label: 'Menu', keys: ['Escape', 'KeyP'] },
     mod: { kind: 'button', label: 'Mod', keys: ['ShiftLeft', 'ShiftRight'] },
-    toss: { kind: 'button', label: 'Throw', keys: ['KeyQ'] },
   },
   start: 'title',
   scenes: {
     title: {
       controls: 'none',
       async enter(ctx) {
-        page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const places = await ctx.content.get<Texts['places']>('places'), s = new Screen(ctx);
-        title(s, s.pick(places.title.name!), !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s;
+        page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const s = new Screen(ctx); await ctx.load(['far-hills', ...wanted(s.lang)]);
+        title(s, !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s;
       },
       update(_ctx, dt) { page?.update(dt); },
       leave() { page = null; },

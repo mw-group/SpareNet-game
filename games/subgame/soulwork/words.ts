@@ -13,6 +13,11 @@ export const WORDS: Record<string, Line> = {
   pause: ['Pause', '一時停止', '暂停'], resume: ['Go on', '戻る', '继续'], worn: ['Equipment', '装備', '装备'], bag: ['Belongings', '持ち物', '物品'], put: ['Set weight down', '重みを下ろす', '放下重量'], toTitle: ['Leave to the title', 'タイトルへ', '回到标题'], back: ['Back', '戻る', '返回'],
   putAll: ['All of it (#)', 'ぜんぶ（#）', '全部（#）'], putHalf: ['Half of it (#)', '半分（#）', '一半（#）'], nothing: ['You carry no weight.', '重みは持っていない。', '身上没有重量。'],
   loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], cries: ['Words of the foes', '敵のことば', '怪物的话'], shown: ['Shown', '表示', '显示'], hidden: ['Hidden', '非表示', '不显示'], saved: ['The journey is kept.', '旅は記録されています。', '进度已经保存。'],
+  // On the papers
+  'cat-all': ['All', 'すべて', '全部'], 'cat-arms': ['Arms', '武器', '武器'], 'cat-shields': ['Shields', '盾', '盾'], 'cat-clothes': ['Clothes', '衣', '衣'], 'cat-charms': ['Charms', '下げ物', '挂件'], 'cat-things': ['Things', '品物', '杂物'], 'cat-papers': ['Papers', '紙', '纸'],
+  weighs: ['Weight #', '重さ #', '重量 #'], hold: ['Hold', '持つ', '拿上'], putOn: ['Put on', '着る', '穿上'], hang: ['Hang on', '下げる', '挂上'], putOff: ['Take off', 'はずす', '取下'], change: ['Change', '替える', '换'], choose: ['Choose', '選ぶ', '选'], nail: ['Drive in', '打つ', '钉上'],
+  empty: ['Nothing here yet.', 'まだ何もない。', '还什么都没有。'], nextPage: ['Next', '次へ', '下一页'], next: ['Go on', '続ける', '继续'], sealIt: ['Seal it', '印を押す', '按印'], carry: ['You carry #', '所持 #', '身上有 #'],
+  after: ['You carry # → @', '所持 # → @', '身上 # → @'], into: ['# go into the @ for good', '#は@に沈み、もう重くない', '# 沉进@里，不再压秤'], notHere: ['Not here.', 'ここではできない。', '这里不行。'],
   // At the lamp
   lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce arms', '武器を鍛える', '强化武器'], undo: ['Take apart (5)', 'ばらす（5）', '拆开（5）'],
   cutLead: ['+#, filled with lead', '+#　鉛を詰める', '+#，灌铅'], cutLeadT: ['Half as heavy again, a little slower. Foes lose their footing sooner.', '五割重く、少し遅い。相手を崩しやすくなる。', '重一半，慢一点，更容易打破对方的架势。'],

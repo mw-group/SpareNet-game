@@ -1,0 +1,8 @@
+THE ORDER: large titles written with the brush, in Chinese.
+THIS IS THE ONE EXCEPTION to "no writing": exactly the words below and nothing else. refs/place.png and refs/lit.png are three finished titles of this set: open them and write all others with the same worn, thick brush and the same tired clerk's
+hand: heavy, plain, uneven ink, wet starts and dry ends, clearly legible, no flourish, no splashes, but a little less knobbly at the ends of the strokes. One horizontal row, left to right. Black ink on PURE WHITE (#ffffff), perfectly flat ground, no seal, no signature. Leave white all round.
+Check every sign stroke by stroke against the order; a wrong, missing or invented sign is a failure.
+1. field.png: 坠物原   (U+5760 U+7269 U+539F)
+2. pillar.png: 秤柱   (U+79E4 U+67F1)
+3. won.png: 大秤动了   (U+5927 U+79E4 U+52A8 U+4E86)
+4. title.png: 比死者更轻   (U+6BD4 U+6B7B U+8005 U+66F4 U+8F7B), the title of the game, written the most carefully

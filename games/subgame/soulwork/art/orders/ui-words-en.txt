@@ -1,0 +1,11 @@
+THE ORDER: large titles written with the brush, in ENGLISH, in roman letters as a clerk with a thick worn brush would write them on a crate: upright, close to a book face, strong stems, no script joins, capitals exactly as given.
+THIS IS THE ONE EXCEPTION to "no writing": exactly the words below and nothing else. refs/place.png and refs/lit.png are three finished titles of this set: open them and write all others with the same worn, thick brush and the same tired clerk's
+hand: heavy, plain, uneven ink, wet starts and dry ends, clearly legible, no flourish, no splashes, but a little less knobbly at the ends of the strokes. One horizontal row, left to right. Black ink on PURE WHITE (#ffffff), perfectly flat ground, no seal, no signature. Leave white all round.
+Check every sign stroke by stroke against the order; a wrong, missing or invented sign is a failure.
+1. place.png: The Weighing Gate
+2. field.png: The Dropfields
+3. pillar.png: The Pillar
+4. dead.png: Back to nought
+5. lit.png: The lamp burns
+6. won.png: The scale moves
+7. title.png: Lighter Than the Dead   (the title of the game, written the most carefully)

@@ -1,0 +1,7 @@
+THE ORDER: more small pictures of the things one carries, for the list of belongings. refs/things.png is the first sheet of this set, already accepted: open it and paint this one so that both could be one sheet: same brush, same blackness,
+same size in the cell, same view. Black ink with grey washes on PURE WHITE (#ffffff), perfectly flat white ground, no shadow on the ground, no frame, no writing (where a thing is a paper with words, only short
+strokes that are no letters). Readable when only 60 pixels high. Each stands alone in the middle of its cell, fills about 75 percent of it and never touches a neighbour. No colour at all.
+things.png, landscape, exactly FIVE columns and TWO rows, equal cells, no lines between them. Papers: they must differ from each other at a glance by shape, fold and what is attached. Row by row, left to right:
+row 1: a narrow receipt with a torn lower edge and a small weight drawn on it | a short receipt tied round with a piece of cord and a small stone on it | a stained sheet covered in tally marks that run past its edge | a page torn out of a stitched book of rules |
+ a form with many equal lines, one place crossed out so hard that the paper tore
+row 2: a pocket notebook list with a pencil on a string | a printed return slip with a cut corner and a round empty stamp ring | three sheets fanned out, held by one clip | a sheet nailed up by one bent nail, a corner hanging | a bundle of blank slips tied crosswise with cord

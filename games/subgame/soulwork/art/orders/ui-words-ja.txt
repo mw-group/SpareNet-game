@@ -1,0 +1,10 @@
+THE ORDER: large titles written with the brush, in JAPANESE: use the Japanese forms of the characters.
+THIS IS THE ONE EXCEPTION to "no writing": exactly the words below and nothing else. refs/place.png and refs/lit.png are three finished titles of this set: open them and write all others with the same worn, thick brush and the same tired clerk's
+hand: heavy, plain, uneven ink, wet starts and dry ends, clearly legible, no flourish, no splashes, but a little less knobbly at the ends of the strokes. One horizontal row, left to right. Black ink on PURE WHITE (#ffffff), perfectly flat ground, no seal, no signature. Leave white all round.
+Check every sign stroke by stroke against the order; a wrong, missing or invented sign is a failure.
+1. place.png: 量り関   (U+91CF U+308A U+95A2)
+2. field.png: 落とし野   (U+843D U+3068 U+3057 U+91CE)
+3. dead.png: 零に戻る   (U+96F6 U+306B U+623B U+308B)
+4. lit.png: 灯がともった   (U+706F U+304C U+3068 U+3082 U+3063 U+305F; the fifth sign is a SMALL tsu)
+5. won.png: 秤が動く   (U+79E4 U+304C U+52D5 U+304F)
+6. title.png: 死者より軽く   (U+6B7B U+8005 U+3088 U+308A U+8EFD U+304F), the title of the game, written the most carefully

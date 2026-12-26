@@ -48,6 +48,12 @@ for (y0, y1), n in zip([(120, 300), (310, 470), (520, 620), (660, 760)], ['red',
     part(a, n, 0, y0, a.shape[1], y1)
 for n in ['dead', 'lit', 'place']:
     save(ink(read('ui-words/' + n + '.png')), 'w-' + n)
+# The large words of the game: <language>-<word>. The pillar is written alike in Chinese and Japanese.
+for l, names in [('zh', 'field pillar won title'), ('ja', 'place field dead lit won title'), ('en', 'place field pillar dead lit won title')]:
+    for n in names.split():
+        save(ink(read('ui-words-%s/%s.png' % (l, n))), 'w-%s-%s' % (l, n))
+for n, f in [('zh-place', 'ui-words/place'), ('zh-dead', 'ui-words/dead'), ('zh-lit', 'ui-words/lit'), ('ja-pillar', 'ui-words-zh/pillar')]:
+    save(ink(read(f + '.png')), 'w-' + n)
 a = ink(read('ui-strokes/marks.png'))
 for i in range(6):
     part(a, 'm%d' % i, i % 3 * 512, i // 3 * 512, (i % 3 + 1) * 512, (i // 3 + 1) * 512)
@@ -70,9 +76,17 @@ save(a, 'ledger')
 a = paper('ui-paper/slips.png')
 for i, b in enumerate([(0, 110, 1024, 310), (0, 385, 1024, 750), (0, 790, 245, 1275), (245, 790, 625, 1275), (625, 790, 1024, 1275), (0, 1340, 1024, 1450)]):
     part(a, 'p%d' % i, *b)
-a = ink(read('ui-things/things.png'))
-h, w = a.shape[:2]
-THINGS = '''sword hook pole maul shears coat-stand lid door coat-body plate-body apron-body old-shoes empty-pan luggage-tag flask mason-bills house-keys rivet
-crumb pillow'''.split()
-for i, n in enumerate(THINGS):
-    part(a, 't-' + n, round(i % 5 * w / 5), round(i // 5 * h / 4), round((i % 5 + 1) * w / 5), round((i // 5 + 1) * h / 4))
+THINGS = {
+    'ui-things': (4, """sword hook pole maul shears coat-stand lid door coat-body plate-body apron-body old-shoes empty-pan luggage-tag flask mason-bills house-keys
+        rivet crumb pillow"""),
+    'ui-things-2': (4, """rags-body coat-head coat-arms coat-legs apron-head apron-arms apron-legs plate-head plate-arms plate-legs gown-head gown-body gown-arms gown-legs
+        mover-head mover-body mover-arms mover-legs robe-head robe-body"""),
+    'ui-things-3': (4, """robe-arms robe-legs lead-tongue leek fish ankle-stone bare-weight pendulum umbrella casement beam-star doorbell thimble jam tomato notch-board rule
+        plumb dial letter-up"""),
+    'ui-things-4': (2, 'slip-baker slip-last bearer-terms weigher-rules zero-sheet list-monday slip-returned needle-reports prop-orders blank-slips'),
+}
+for f, (rows, names) in THINGS.items():
+    a = ink(read(f + '/things.png'))
+    h, w = a.shape[:2]
+    for i, n in enumerate(names.split()):
+        part(a, 't-' + n, round(i % 5 * w / 5), round(i // 5 * h / rows), round((i % 5 + 1) * w / 5), round((i // 5 + 1) * h / rows))
