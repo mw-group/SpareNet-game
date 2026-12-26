@@ -1,0 +1,81 @@
+// The first ten Codex runs after the quota starts again (2 January 2027, 7:48 Japan time), one key press each or all together.
+//   node games/subgame/art-tool/january.mjs                  tells what is ready and what is done; starts nothing
+//   node games/subgame/art-tool/january.mjs go first          the first six (or `rest`: the other four, `all`, or names)
+//   node games/subgame/art-tool/january.mjs again <name> "what must become better"     the one second try that is allowed
+// Before every start it looks: is it time, is there quota, are fewer than six runs going in the whole project, are the brief and all its
+// files there, is the piece not made already. After every run january-check.mjs asks its questions and january-look.py draws the strips. Nothing is committed here.
+// It waits by itself for a free place, so it may be started once and left alone. Log: art-tool/build/january/log.txt.
+import { execFileSync, spawn } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url)), own = join(here, 'build/january/'), START = new Date('2027-01-02T07:49:00+09:00'), STOP = 95, TELL = 90, PLACES = 6, COST = 1.3;
+const FIRST = ['sw-side-hookarm', 'sw-side-leadback', 'sw-side-swallower', 'sw-side-leaner', 'sw-moves-caller2', 'sw-moves-sidejog'], REST = ['sw-flask', 'sw-side-shutin', 'sw-own-first', 'sw-own-roll'], ALL = [...FIRST, ...REST];
+const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), clock = () => new Date().toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
+const say = (t) => { console.log(clock() + ' ' + t); appendFileSync(own + 'log.txt', clock() + ' ' + t + '\n'); };
+const run = (file, args) => { try { return execFileSync(file, args, { encoding: 'utf8', timeout: 40000, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return e.stdout ?? ''; } };
+
+const out = (n) => join(here, 'build/codex-model', n, 'out'), brief = (n) => JSON.parse(readFileSync(join(here, 'models', n + '.json'), 'utf8'));
+const files = (b, n) => (b.models ?? [{ name: n }]).map((m) => m.name + '.glb');
+/** What stands in the way of a run; empty when it can start. */
+function missing(n) {
+  if (!existsSync(join(here, 'models', n + '.json'))) return ['no brief'];
+  const b = brief(n), names = (b.refs ?? []).map((r) => basename(r)), no = (b.refs ?? []).filter((r) => !existsSync(join(here, '..', r))).map((r) => 'no ' + r);
+  if (b.game !== 'soulwork') no.push('not of this game'); if (!b.keep || !b.what) no.push('brief has no text'); if (new Set(names).size < names.length) no.push('two files of one name');
+  return no;
+}
+const made = (n) => files(brief(n), n).every((f) => existsSync(join(out(n), f))), kept = (n) => existsSync(join(here, 'models', n, 'out'));
+const busy = () => run('/bin/ps', ['-axo', 'command']).split('\n').filter((l) => /^\/\S*codex exec /.test(l)).length;
+const surfaces = () => +(run('/usr/sbin/ioclasscount', ['IOSurfaceRootUserClient']).match(/= (\d+)/)?.[1] ?? 0); // Blender leaks these; at 1020 it crashes until the computer starts again
+/** Percent of the week that is used, or null when the program does not answer. */
+const used = () => { const m = [...run(process.execPath, [join(here, 'build/x/quota.mjs')]).matchAll(/(\d+(?:\.\d+)?) %/g)].map((x) => +x[1]); return m.length ? Math.max(...m) : null; };
+
+mkdirSync(own, { recursive: true });
+const [verb, ...rest] = process.argv.slice(2);
+if (!verb) {
+  for (const n of ALL) { const no = missing(n); console.log(`${n.padEnd(20)} ${no.length ? 'NOT READY: ' + no.join(', ') : kept(n) ? 'accepted' : made(n) ? 'made, not accepted yet' : `ready, ${brief(n).refs.length} files with it`}`); }
+  const q = used(); console.log(`\nused ${q ?? '?'} %, ${busy()} runs going, ${surfaces()} graphics clients; ${new Date() < START ? 'too early: starts ' + START.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) : 'may start'}. Ten runs are about ${ALL.length * COST} %.`);
+  process.exit(0);
+}
+if (verb !== 'go' && verb !== 'again') { console.error('Usage: node january.mjs [go first|rest|all|<name ...>] [again <name> "..."]'); process.exit(2); }
+if (new Date() < START) { console.error('Too early: the quota starts again on 2 January 2027, 7:48. Nothing was started.'); process.exit(2); }
+
+const better = verb === 'again' ? rest[1] : undefined, list = verb === 'again' ? [rest[0]] : rest.flatMap((x) => ({ first: FIRST, rest: REST, all: ALL })[x] ?? [x]);
+if (!list.length || list.some((n) => !ALL.includes(n)) || (verb === 'again' && !better)) { console.error('Only these: ' + ALL.join(' ')); process.exit(2); }
+if (better && existsSync(own + list[0] + '.again')) { console.error(list[0] + ' had its second try already. More is decided by 00.'); process.exit(2); }
+
+let halt = '', told = false, turn = Promise.resolve();
+/** Lets one after the other through, so that two of them never take the same last place. */
+const gate = (f) => (turn = turn.then(f, f));
+async function mayStart(n) {
+  for (;;) {
+    if (halt) return false;
+    if (surfaces() > 700) { halt = 'too many graphics clients: the computer must be started anew first'; return false; }
+    if (busy() < PLACES) {
+      const q = used(); if (q === null) { halt = 'the quota cannot be read'; return false; }
+      if (q >= TELL && !told) { told = true; say(`${q} % used: TELL 00`); }
+      if (q + COST * (busy() + 1) > STOP) { halt = `${q} % used, one more might pass ${STOP} %`; return false; }
+      return true;
+    }
+    await wait(20);
+  }
+}
+async function one(n) {
+  const no = missing(n); if (no.length) return say(`${n} left out: ${no.join(', ')}`);
+  if (!better && (made(n) || kept(n))) return say(n + ' left out: it is made already');
+  let over; const ok = await gate(async () => {
+    if (!(await mayStart(n))) return false;
+    if (better) writeFileSync(own + n + '.again', better);
+    say(`start ${n}${better ? ' again' : ''}`); const log = openSync(own + n + '.log', 'a');
+    over = new Promise((r) => spawn(process.execPath, [join(here, 'model.mjs'), n, ...(better ? ['--again', better] : [])], { stdio: ['ignore', log, log] }).on('exit', r));
+    await wait(30); return true; // until ps shows it
+  });
+  if (!ok) return say(`${n} not started: ${halt}`);
+  const code = await over; if (code) { halt = `${n} ended with ${code}, see build/january/${n}.log`; return say(halt); }
+  const text = run(process.execPath, [join(here, 'january-check.mjs'), n]); writeFileSync(own + n + '.check.txt', text); say(`done ${n}, ${used() ?? '?'} % used\n${text.trim()}`);
+  // The strips for the eyes. Blender takes its turn like every heavy program.
+  if (n !== 'sw-flask') await new Promise((r) => spawn(process.execPath, [join(here, 'heavy.mjs'), '/Applications/Blender.app/Contents/MacOS/Blender', '-b', '-P', join(here, 'january-look.py'), '--', n], { stdio: 'ignore' }).on('exit', r));
+}
+await Promise.all(list.map(one)); say(halt ? 'STOPPED: ' + halt : 'all done');
+process.exit(halt ? 1 : 0);
