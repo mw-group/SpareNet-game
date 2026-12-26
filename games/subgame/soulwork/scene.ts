@@ -162,6 +162,10 @@ interface Item extends Shown { near?: Thing; far?: Thing; /** Has still to be tu
 interface Loose { it: Thing; swap: Swap | null; pieces: { x: number; z: number; y0: number; y1: number; r: number; part: Part; /** Seconds it stays away yet. */ off: number }[]; each: Thing[]; own: Built }
 interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; grow: number }
 
+/** Three splashes of a few drops each, about the size of a finger's end. */
+const SPLASH: [x: number, y: number, z: number, size: number, long: number, turn: number][][] = [
+  [[0, 0, 0, 0.026, 1.5, 30], [0.055, 0.03, 0.01, 0.013, 1.1, 75], [-0.03, 0.06, -0.03, 0.009, 1.9, 110]], [[0, 0, 0, 0.02, 2.1, 65], [-0.05, -0.02, 0.03, 0.016, 1.2, 15], [0.035, 0.05, 0.02, 0.008, 1, 0]], [[0, 0, 0, 0.017, 1.3, 100], [0.04, -0.035, -0.02, 0.019, 1.7, 50], [-0.045, 0.025, 0.035, 0.011, 1.4, 140], [0.01, 0.08, 0, 0.007, 1, 0]],
+];
 /** The most of each kind in the air at once. */
 const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, ink: 9, bead: 20, flash: 2 };
 export class Scene {
@@ -187,7 +191,9 @@ export class Scene {
     s.model('person', [{ kind: 'cylinder', radius: 0.32, top: 0.2, height: 1.35, at: [0, 0.68, 0], color: '#7e7468' }, { kind: 'sphere', radius: 0.15, at: [0, 1.56, 0], color: '#c9ab90' }]);
     if (!this.painted('plate', 'basket')) s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
-    s.model('spark', [{ kind: 'sphere', radius: 0.034, detail: 8, color: '#d98f3a', bright: true }], 'shine'); s.model('ink', [{ kind: 'sphere', radius: 0.05, detail: 8, color: '#26221e', bright: true }]); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
+    s.model('spark', [{ kind: 'sphere', radius: 0.034, detail: 8, color: '#d98f3a', bright: true }], 'shine'); s.model('ink', [{ kind: 'sphere', radius: 0.05, detail: 8, color: '#26221e', bright: true }]); s.model('chip', [{ kind: 'sphere', radius: 0.05, detail: 5, scale: [1, 0.7, 0.85], turn: [20, 35, 10], color: '#3a3733' }]);
+    // What splashes and splinters: a few small uneven drops that fly together, no two of the three alike.
+    for (const [i, drops] of SPLASH.entries()) s.model('drops' + i, drops.map(([x, y, z, size, long, turn]) => ({ kind: 'sphere' as const, radius: size, detail: 5, scale: [0.7, long, 0.55] as [number, number, number], at: [x, y, z] as [number, number, number], turn: [turn, turn * 2.3, turn * 0.7] as [number, number, number], color: '#34312d' })));
     s.model('flash', [{ kind: 'sphere', radius: 0.14, detail: 10, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [[0.15, '0b'], [0.125, '0c'], [0.1, '0c'], [0.072, '0b'], [0.042, '0a']].map(([radius, pale]) => ({ kind: 'sphere' as const, radius: radius as number, detail: 9, color: '#5d5850' + pale })), 'clear'); s.model('bead', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.045, detail: 8, color: WARM, bright: true }], 'shine');
     // Edges darker than the middle would look like a hole: it is one even wash.
     s.model('shade', [{ kind: 'cylinder', radius: 1, height: 0.02, color: '#1b1a187a', bright: true }], 'clear'); s.model('pillow', [{ kind: 'box', size: [0.72, 0.2, 0.46], at: [0, 0.11, 0], color: '#cfcabf', bevel: 0.09 }]);
@@ -380,7 +386,7 @@ export class Scene {
   /** Every one costs a draw: when a kind is at its most, the oldest of it flies again. */
   private one(model: string, x: number, y: number, z: number, long: number, size: number): Spark {
     const same = this.sparks.filter((q) => (q as Spark & { model: string }).model === model); if (same.length >= (MOST[model] ?? 8)) { this.sparks.splice(this.sparks.indexOf(same[0]), 1); (this.pool[model] ??= []).push(same[0]); }
-    const free = (this.pool[model] ??= []).pop(), s: Spark = free ?? { it: this.stage.add(model), t: 0, long, x, y, z, vx: 0, vy: 0, vz: 0, size, grow: 0 };
+    const free = (this.pool[model] ??= []).pop(), s: Spark = free ?? { it: this.stage.add(model === 'chip' || model === 'ink' ? 'drops' + this.sparks.length % SPLASH.length : model), t: 0, long, x, y, z, vx: 0, vy: 0, vz: 0, size, grow: 0 };
     s.t = 0; s.long = long; s.x = x; s.y = y; s.z = z; s.size = size; s.vx = s.vy = s.vz = s.grow = 0; s.it.visible = true; (s as Spark & { model: string }).model = model; this.sparks.push(s); return s;
   }
   /** To all sides, or `to` one side in degrees, within a fan of `fan`. */
