@@ -3,7 +3,7 @@
 // what sounded when, and mix.py makes a file out of it that one can listen to.
 import { writeFileSync } from 'node:fs';
 const P = await import('../gear/check-play.mjs'), G = await import('../gear/gear.ts'), F = await import('../fight/index.ts');
-const { Yard } = await import('../fight/yard.ts'), { Pack } = await import('../foes/pack.ts'), { Ear, LATER_HEARD, voices } = await import('./ear.ts'), { SOUNDS, MUSIC } = await import('../sounds.ts');
+const { Yard } = await import('../fight/yard.ts'), { Pack } = await import('../foes/pack.ts'), { Ear, LATER_HEARD, VOICES, saysOf, voices } = await import(process.env.EAR ?? './ear.ts'), { SOUNDS, MUSIC } = await import('../sounds.ts');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 const [areas, gears, blows, SORTS] = await Promise.all(['areas', 'gear', 'blows', 'foes'].map(get)), DT = 1 / 60, folder = process.argv[2];
@@ -22,8 +22,16 @@ function listener(kinds = []) {
 }
 const keep = (name, q, seconds) => { if (folder) writeFileSync(`${folder}/${name}.json`, JSON.stringify({ seconds, log: q.log, loops: q.loops })); };
 
+/** What was heard in any of the fights. */
+const all = new Set();
+for (const [kind, s] of Object.entries(SORTS)) {
+  const own = voices(kind), files = (n) => Object.keys(SOUNDS).filter((f) => f === n || f.replace(/\d+$/, '') === n), later = new Set(Object.keys(VOICES).flatMap(voices));
+  for (const n of VOICES[kind] ?? []) ok(files(n).length, `${kind}: no file ${n}`);
+  for (const [m, mv] of Object.entries(s.moves)) { const says = saysOf(kind, m); ok(says, `${kind} ${m}: nothing is heard before it`); for (const [n, before, , rate = 1] of says ?? []) { ok(files(n).length && files(n).every((f) => own.includes(f) || !later.has(f)), `${kind} ${m}: ${n} is not fetched with it`); ok(before === 9 || mv.hit - before / rate >= -0.02, `${kind} ${m}: ${n} would begin before the move`); } }
+}
+
 function fight(name, kinds, who, seed, weapon, style) {
-  const r = P.rnd(seed), boss = kinds.includes('swallower'), d = P.deeds(weapon, {}), build = G.build(d), field = new Yard(build, SORTS, [], seed, boss ? 12 : 9), h = field.hero;
+  const r = P.rnd(seed), boss = kinds.some((k) => SORTS[k].boss), d = P.deeds(weapon, {}), build = G.build(d), field = new Yard(build, SORTS, [], seed, boss ? 12 : 9), h = field.hero;
   kinds.forEach((k, i) => field.call(k, { x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: 7 }, 180));
   const pack = new Pack(SORTS, P.rnd(seed + 11)), mind = P.fighter(who, style, r), q = listener(kinds), lamps = [];
   const heard = Object.assign(field, { areas: [{ doors: [], links: [], lamps }], deeds: d, boss: boss ? field.foes[0] : null, lifts: new Map() }), ear = new Ear(q.ctx, heard);
@@ -34,9 +42,10 @@ function fight(name, kinds, who, seed, weapon, style) {
     const orders = pack.step(DT, h, field.foes, field), w = over ? still() : mind({ field, h, up, build, lumps: [] });
     for (const f of field.foes) { const n = orders.get(f.id)?.drop; if (n) ear.tell({ t: 'shed', who: f, count: n }); }
     field.step(w, orders); q.at(field.now);
-    for (const n of field.take()) { ear.tell(n); if (n.t === 'swing' && n.who === h) lands.push(field.now); if (n.t === 'died' && n.who.sort === 'swallower') { ear.tell({ t: 'weight', count: 60 }); ear.tell({ t: 'won', room: 'x', boss: n.who }); } else if (n.t === 'died' && n.who !== h) ear.tell({ t: 'weight', count: 3 }); }
+    for (const n of field.take()) { ear.tell(n); if (n.t === 'swing' && n.who === h) lands.push(field.now); if (n.t === 'died' && SORTS[n.who.sort]?.boss) { ear.tell({ t: 'weight', count: 60 }); ear.tell({ t: 'won', room: 'x', boss: n.who }); } else if (n.t === 'died' && n.who !== h) ear.tell({ t: 'weight', count: 3 }); }
     ear.update(DT, false);
   }
+  for (const l of q.log) if (l.n) all.add(l.n); for (const l of q.loops) all.add(l.n);
   // The air of every blow of the hero is heard before it lands, the loudest of it about when it lands.
   const air = q.log.filter((l) => /^swing/.test(l.n ?? '')); for (const t of lands) ok(air.some((l) => t - l.t > -0.02 && t - l.t < 0.2), `blow at ${t.toFixed(2)} without air in ${name}`);
   let most = 0; const s = q.log.filter((l) => l.n); for (const a of s) most = Math.max(most, s.filter((b) => b.t >= a.t && b.t < a.t + 0.25).length); ok(most <= 7, `${name}: ${most} sounds within a quarter of a second`);
@@ -45,6 +54,16 @@ function fight(name, kinds, who, seed, weapon, style) {
 }
 for (const [name, ...of] of [['one-tethered', ['tethered'], 'usual', 5, 'sword', 'roll'], ['leadback', ['leadback'], 'usual', 9, 'sword', 'guard'], ['maul-tethered', ['tethered'], 'usual', 5, 'maul', 'roll'], ['pole-tethered', ['tethered'], 'usual', 5, 'pole', 'guard'], ['hook-and-tethered', ['hookarm', 'tethered'], 'skilled', 4, 'sword', 'guard']]) fight(name, ...of);
 for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s * 31, 'sword', 'roll')) break;
+for (const [name, kinds, style] of [['shutin', ['shutin'], 'roll'], ['catcher', ['catcher'], 'roll'], ['rummagers', ['rummager', 'rummager', 'rummager'], 'roll'], ['leaner', ['leaner'], 'roll'], ['recarver', ['recarver'], 'roll'], ['caller', ['caller', 'tethered'], 'roll']]) for (const seed of [5, 77]) fight(`${name}-${seed}`, kinds, 'skilled', seed, 'sword', style);
+for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if (fight(`${kind}-${s}`, [kind], 'skilled', s * 31, 'sword', 'roll')) break;
+{ // Nobody has noticed anything yet: each is heard by what it does all day, and the Household counts itself
+  for (const kind of ['shutin', 'catcher', 'rummager', 'leaner', 'recarver', 'caller', 'household']) {
+    const field = new Yard(G.build(P.deeds('sword', {})), SORTS, [], 7, 12), q = listener([kind]), f = field.call(kind, { x: 0, y: 0, z: 9 }, 180), ear = new Ear(q.ctx, Object.assign(field, { areas: [], deeds: P.deeds('sword', {}), boss: null, lifts: new Map() })); f.stance = 'idle';
+    for (let i = 0; i < 24 * 60; i++) { q.at(i * DT); ear.update(DT, false); } const own = voices(kind), heard = q.log.filter((l) => own.includes(l.n) || own.some((n) => n.replace(/\d+$/, '') === l.n)); for (const l of q.log) if (l.n) all.add(l.n);
+    ok(kind === 'household' ? heard.length === 28 : heard.length >= 2, `${kind} waits: heard ${heard.length} times in 24 s`);
+  }
+}
+{ const kinds = ['shutin', 'catcher', 'rummager', 'household', 'leaner', 'recarver', 'caller', 'straightener'], never = kinds.flatMap(voices).map((n) => n.replace(/\d+$/, '')).filter((n) => ![...all].some((x) => x.replace(/\d+$/, '') === n)); console.log('  in none of these fights: ' + ([...new Set(never)].join(', ') || 'nothing')); }
 
 { // The land: which air is where, and a walk with steps, doors, a lamp, a lift
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(areas[0].foes.map((f) => f.kind)), ear = new Ear(q.ctx, w); let t = 0; w.all = [];
@@ -74,5 +93,14 @@ for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s 
   put(0, -30); run(2); ok(had('home-in').length === 1, 'indoors without walls'); put(0, -20); run(2); ok(had('home-out').length === 1, 'and out again');
   put(50, 0, 4); run(4); ok(ear.air === 'air-heap-top', 'on the heap: ' + ear.air); put(50, 0, 0); run(4); ok(ear.air === 'air-heap-in', 'in the heap: ' + ear.air); put(-60, 40); run(4); ok(ear.air === 'air-below-pan', 'beneath the city: ' + ear.air);
   console.log(`  waste land: ${had('gust').length} gusts, ${down.length} things from above in ${t.toFixed(0)} s, ${(q.log.length / t).toFixed(2)} sounds a second`); keep('field', q, t);
+}
+{ // The pillar, made up: a stair and a wide floor over the hollow; the two tones part with height; the Household counts before anybody comes in
+  const flat = (x, z, X, Z, y, look) => ({ p: [[x, z, y], [x, Z, y], [X, Z, y], [X, z, y]], look, thick: 0.3 }), none = { next: [], start: [0, 0, 0, 0], walls: [], rests: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], lamps: [], foes: [] };
+  const land = { ...none, id: 'pillar', rests: [{ id: 'p-rest', at: [0, 24, 0] }], floors: [flat(-30, -30, 30, 30, 24, 'stone'), flat(40, -10, 60, 10, 55, 'stone'), flat(40, -10, 60, 10, 62, 'stone'), flat(-60, -10, -40, 10, 96, 'stone')], airs: [{ air: 'props', at: [50, 55, 0], r: 8 }] };
+  const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(['household']), ear = new Ear(q.ctx, w), rate = () => q.loops.filter((l) => l.n === 'tower').at(-1)?.rate; let t = 0;
+  const run = (seconds) => { for (let i = 0; i < seconds * 60; i++) { h.hp = h.hpMax; w.step(still()); t += DT; q.at(t); for (const n of w.take()) ear.tell(n); ear.update(DT, false); if (h.way === 'still') w.free(); } }, had = (n) => q.log.filter((x) => x.n?.replace(/\d$/, '') === n);
+  w.walk.put(h, 5, 24, 5, 0); run(5); ok(rate() === 1, 'at the foot the two tones are one: ' + rate()); w.walk.put(h, 50, 55, 0, 0); run(40); const mid = rate(); ok(mid > 1.003 && mid < 1.008, 'half way they rub: ' + mid); ok(ear.air === 'air-stairs', 'under a storey: ' + ear.air); ok(had('props-creak').length >= 2, 'the props creak');
+  w.walk.put(h, -50, 96, 0, 0); run(60); ok(rate() > 1.009, 'on top most of all: ' + rate()); ok(ear.air === 'air-shaft', 'over the hollow: ' + ear.air); ok(had('above').length >= 1, 'somebody lives above'); ear.tell({ t: 'opened', id: 'plumb' }); run(1); ok(had('plumb-falls').length === 1, 'the plumb falls');
+  keep('pillar', q, t);
 }
 console.log(`${checks} checks, ${faults} faults`); process.exit(faults ? 1 : 0);

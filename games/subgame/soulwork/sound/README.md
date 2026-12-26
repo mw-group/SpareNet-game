@@ -1,15 +1,15 @@
 # 声音
 
-声音由 Codex 照三份需求做，都在 `../../art-tool/sound/briefs/`：`soulwork.json`（战斗和走路），`soulwork-world.json`（环境、怪物、大秤、音乐），`soulwork-field.json`（坠物原的空气、掉东西、新武器）。
+声音由 Codex 照五份需求做，都在 `../../art-tool/sound/briefs/`：`soulwork.json`（战斗和走路），`soulwork-world.json`（环境、怪物、大秤、音乐），`soulwork-field.json`（坠物原的空气、掉东西、新武器），`soulwork-kin.json`（坠物原三种怪和一家子），`soulwork-pillar.json`（秤柱的空气、长音、三种怪和扶正的）。
 
 | 文件 | 做什么 |
 |---|---|
 | `ear.ts` | 听一步里发生的事，看身体，放声音。主程序只调 `tell` 和 `update`，不用自己挑名字 |
-| `install.mjs` | 把三批声音放进 `assets/sfx`，写 `sounds.ts` |
-| `fight.py` `world.py` `field.py` | 算出声音的程序，再跑一遍结果一样 |
+| `install.mjs` | 把五批声音放进 `assets/sfx`，写 `sounds.ts` |
+| `fight.py` `world.py` `field.py` `kin.py` `pillar.py` | 算出声音的程序，再跑一遍结果一样 |
 | `check-ear.mjs` | 用真的规则打几场、走一段，查名字都在、出手的声音对得上、不挤成一团 |
 | `mix.py` | 把上面那几场混成能听的文件 |
-| `FIELD-PILLAR.md` | 坠物原和秤柱中段的声音单子；坠物原做了空气、掉东西、新武器，怪物和秤柱还没做 |
+| `FIELD-PILLAR.md` | 坠物原和秤柱中段的声音单子；标 ○ 的还没做 |
 
 ## 接法（10）
 
@@ -23,7 +23,7 @@ ear.stop();                         // 离开场景
 接上以后，`play.ts` 里 `this.sound(...)` 那些都去掉，不然会响两遍。只有菜单里的归主程序：锁定 `lock`，换装备 `gear`，升级 `grow`，用 `hear(ctx, 名字)`。标题画面自己放 `ctx.audio.music('title', { volume: 0.5, fade: 2 })`。
 
 - 出手的风声比打中早一点响，所以按身体的时钟排，不等 `swing` 那条消息。
-- 怪物的每一招响什么，写在 `ear.ts` 的 `SAYS`，招式改名或加新招要告诉 08。预备的声音正好在打中那一刻结束，闭着眼也躲得开。
+- 怪物的每一招响什么，写在 `ear.ts` 的 `SAYS`；坠物原和秤柱的怪按种分开写在 `OWN`，因为招式有重名。查一招用 `saysOf(种, 招)`。招式改名或加新招要告诉 08。预备的声音正好在打中那一刻结束，闭着眼也躲得开。
 - 某种敌人独有的声音还要写进 `VOICES`：它在的场景才取进内存，走远就放掉。漏写的话 `check-world.mjs` 会报错。`check-ear.mjs` 会查有没有放一个不在内存里的声音，也查正在响的会不会被放掉。
 - 所在的地方由地形自己决定：头上有顶是厅里，旁边是深渊是悬崖，四面有墙是坑，其他是关口的风。新的一片不用填。
 - 坠物原（片的 `id` 是 `field`）自己认得出露天、堆顶（地面 `look` 是 `junk`）、堆里（头上有顶）。地形看不出来的，在片里写 `airs: [{ air, at: [x, y, z], r }]`：`air-below-pan` 高盘正下方，`home` 没有墙的家（踏进去风退开），`doors` 门田（一阵风过，门挨个响）。
@@ -31,6 +31,10 @@ ear.stop();                         // 离开场景
 - 上面掉东西：影子出现响 `drop-loose`，落地前 1.2 秒响 `drop-fall`，落地响哪一种按那一处定，每次一样；`falls` 的 `id` 里写 `mattress` 或 `clock` 就响床垫、座钟。
 - 灯的火声来自 `Area.lamps`，看见之前先听见。
 - 大怪的曲子三段，同一个速度，越轻越快：剩 68% 换第二段，飘起来换第三段。
+- 一家子和扶正的各两段：散开（`collapse`）、站直（`stand`）那一招开始时换第二段。三场的曲子写在 `SONGS`。
+- 怪物还没发现人时，各有一种日常的声音，写在 `NEAR`；发现了就停。翻东西的只要站着翻就一直响。
+- 一家子在开打以前自己敲桌子数人：0.5 秒第一下，隔 0.6 秒，六下，第七下是空椅子挪了一点，6 秒一轮（`KNOCK`）。
+- 秤柱（片的 `id` 是 `pillar`）有两声长音，针的永远准，楼的按人站的高度走高一点点：24 米合在一起，84 米以上错得最开（`CROOKED`）。头上有楼板是 `air-stairs`，没有是 `air-shaft`。断木撑旁边写 `airs` 的 `props`。铅坠第一次放下（`opened`，`plumb`）响一次 `plumb-falls`。
 - 平时没有音乐。
 
 ## 名字
@@ -70,4 +74,12 @@ ear.stop();                         // 离开场景
 | `gust` `gust-doors` `home-in` `home-out` | 一阵风，门挨个响，踏进踏出没有墙的家 |
 | `drop-loose` `drop-fall` `drop-wardrobe` `drop-bed` `drop-chairs` `drop-mattress` `drop-clock` | 上面掉东西 |
 | `junk-breaks` `step-junk` `bolt-soft` | 踩穿，走在家具堆上，裹着布的插销（还没有接） |
+| `shut-…` `catch-…` `rummage-…` `rummage` | 关着门的，接人的，翻东西的 |
+| `count-1` 到 `count-6` `count-missing` | 一家子坐着敲桌子，六个人六种敲法；空着的那一位 |
+| `tread-1` 到 `tread-6` | 同样六个人站起来跺脚 |
+| `house-…` `ring-…` | 一家子还是房子时；散开以后手拉手 |
+| `needle` `tower` `air-shaft` `air-stairs` | 针的长音，楼的长音，柱心，楼梯和廊子 |
+| `above` `below` `props-creak` `plumb-falls` | 上面有人过日子，很深处有东西翻身，断木撑，铅坠落到底 |
+| `lean-…` `carve-…` `call-…` `ruler-…` | 顶着的，改零的，报数的（`call-1` 是它自己，2 到 4 一层比一层远），扶正的 |
+| 音乐 `house1` `house2` `ruler1` `ruler2` | 一家子两段，扶正的两段 |
 | 音乐 `title` `lamp` `boss1` `boss2` `boss3` | 标题，坐在灯旁，大怪三段 |

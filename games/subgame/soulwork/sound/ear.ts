@@ -23,34 +23,83 @@ export const SAYS: Record<string, [name: string, before: number, volume?: number
   topple: [['laden-topple', 9, 1, 1.2]], shove: [['shove-windup', 0.44], ['swing-heavy', 0.15, 0.8]],
   cast: [['hook-windup', 0.88], ['hook-throw', 0.12]], reap: [['reap-windup', 0.49], ['hook-throw', 0.12, 1, 0.85]], rake: [['rake-windup', 0.35], ['hook-throw', 0.12, 0.8, 1.15]], rake2: [['rake-windup', 0.35], ['hook-throw', 0.12, 0.8, 1.2]],
   bellyfall: [['belly-windup', 1.29], ['gate-slam', 0.03]], stamp: [['stamp-windup', 0.64], ['gate-slam', 0.03, 0.8, 1.15]], armsweep: [['gate-swipe', 0.33]], armback: [['gate-swipe', 0.33]],
-  spew: [['spew-windup', 1.29], ['gate-spill', 0.02, 0.8]], gulp: [['gulp-windup', 1.09]], retch: [['laden-windup', 9, 1, 0.75], ['gate-spill', 2.6], ['gate-spill', 1.2]],
-  swoop: [['swoop-windup', 0.74], ['slap', 0.1, 1, 0.8]], drop: [['drop-windup', 1.39], ['gate-slam', 0.03, 0.9, 1.1]], billow: [['billow-windup', 0.79], ['slap', 0.1, 1, 0.75]],
+  spew: [['spew-windup', 1.29], ['gate-spill', 0.02, 0.8]], retch: [['laden-windup', 9, 1, 0.75], ['gate-spill', 2.6], ['gate-spill', 1.2]],
+  swoop: [['swoop-windup', 0.74], ['slap', 0.1, 1, 0.8]], billow: [['billow-windup', 0.79], ['slap', 0.1, 1, 0.75]],
   slap: [['slap-windup', 0.44], ['slap', 0.1]], slap2: [['slap-windup', 0.44], ['slap', 0.1]], slap3: [['slap-last', 0.79], ['slap', 0.1, 1, 0.9]],
 };
+/** The same, for the kinds whose moves share their names with those of others; looked up first. A negative `before` comes after the blow. */
+export const OWN: Record<string, Record<string, [name: string, before: number, volume?: number, rate?: number][]>> = {
+  swallower: { gulp: [['gulp-windup', 1.09]], drop: [['drop-windup', 1.39], ['gate-slam', 0.03, 0.9, 1.1]] },
+  shutin: {
+    gulp: [['shut-opens', 1.1], ['shut-closes', -1.15]], slam: [['shut-slams', 0.55], ['shut-closes', -0.8]], tip: [['shut-leans', 1.25], ['shut-falls', 0.02]],
+    fall: [['shut-falls', 0.02]], whirl: [['shut-whirls', 0.7], ['shut-closes', -0.95]],
+  },
+  catcher: { catch: [['catch-opens', 1.0]], missed: [['catch-misses', 9]], crush: [['catch-holds', 9]], sweep: [['catch-sweep', 0.72]] },
+  rummager: {
+    throw3: [['rummage-throws', 0.85], ['rummage-lands', 0.01]], throw5: [['rummage-throws', 0.85], ['rummage-lands', 0.01]], throw7: [['rummage-throws', 0.85], ['rummage-lands', 0.01]],
+    swing: [['rummage-swing', 0.62]], swing2: [['rummage-swing', 0.62, 1, 0.75]], scatter: [['rummage-spills', 9]],
+  },
+  household: {
+    lurch: [['house-leans', 1.25], ['house-rushes', 0]], kick: [['house-lifts', 0.85], ['house-stamps', 0.02]], kick2: [['house-lifts', 0.85, 1, 1.1], ['house-stamps', 0.02]],
+    grab: [['house-door', 1.3]], sit: [['house-rises', 1.5], ['house-sits', 0.02]], catch: [['house-builds', 9]], collapse: [['house-opens', 9]],
+    ring: [['ring-winds', 0.95], ['ring-swings', -0.1]], ringback: [['ring-winds', 0.95, 0.9, 1.2], ['ring-swings', -0.1]], close: [['ring-closes', 1.15], ['house-stamps', 0.02, 0.6, 1.3]],
+    fling: [['ring-lets-go', 0.8], ['ring-swings', 0, 0.8, 1.15]], relink: [['ring-breaks', 9]],
+    // Six feet one after another; where the seventh is missing, a chair moves, and then nothing until they reach out.
+    count2: [...[1, 2, 3, 4, 5, 6].map((k): [string, number] => [`tread-${k}`, 3 - 0.35 * k]), ['count-missing', 0.85]],
+  },
+  leaner: { lean: [['lean-sets', 1.1]], slump: [['lean-wall', 9]], press: [['lean-shove', 0.7]], turn: [['lean-turns', 0.62]] },
+  recarver: {
+    chisel: [['carve-line', 1.4], ['carve-lifts', 0.55], ['carve-strikes', 0.02]], cross: [['carve-line', 1.4], ['carve-lifts', 0.55], ['carve-strikes', 0.02], ['carve-strikes', -0.38, 1, 1.05]],
+    drop: [['carve-rope', 9]], peck: [['carve-lifts', 0.55], ['carve-strikes', 0.02, 0.8, 1.1]],
+  },
+  caller: { call: [['call-breath', 1.6], ['call-1', 0]] },
+  straightener: {
+    rule: [['ruler-line', 1.5], ['ruler-hangs', 0.6], ['ruler-falls', 0.02]], rule2: [['ruler-line', 1.6], ['ruler-hangs', 0.6], ['ruler-falls', 0.02], ['ruler-falls', -0.43]],
+    rule3: [['ruler-line', 1.7], ['ruler-hangs', 0.6], ['ruler-falls', 0.02], ['ruler-falls', -0.43], ['ruler-falls', -0.88]],
+    level: [['ruler-levels', 1.0], ['ruler-sweeps', 0]], level2: [['ruler-levels', 1.0], ['ruler-sweeps', 0]], plumb: [['ruler-points', 0.75], ['ruler-sweeps', 0.05, 0.6, 1.4]],
+    brace: [['ruler-braces', 0.9], ['ruler-presses', 0.02]], brace2: [['ruler-braces', 0.9], ['ruler-presses', 0.02]], stand: [['ruler-straight', 9]],
+    look1: [['ruler-counts', 4], ['ruler-counts', 2.8], ['ruler-counts', 1.6]], look2: [['ruler-counts', 2.5], ['ruler-counts', 1.3]], look3: [['ruler-counts', 1.2]],
+  },
+};
+/** What one hears of this kind's move. */
+export const saysOf = (kind: string, move: string): (typeof SAYS)[string] | undefined => OWN[kind]?.[move] ?? SAYS[move];
 /** How the hero's weapon is heard when it bites: a plain blow, a strong one, then the pitch of a turned blow and of the finishing thrust. */
 const BITES: Record<string, { plain: [name: string, volume: number, rate: number]; strong: [name: string, volume: number, rate: number]; ring: number; end: number }> = {
   sword: { plain: ['hit', 1, 1], strong: ['hit-heavy', 0.9, 1.08], ring: 1, end: 1 },
   maul: { plain: ['hit-heavy', 0.8, 0.95], strong: ['hit-heavy', 1, 0.86], ring: 0.92, end: 0.92 },
   pole: { plain: ['hit', 0.85, 1.1], strong: ['hit', 1, 1.02], ring: 1.05, end: 1.05 },
+  // The disc is heavy but rings a little, the iron stand is thin, the ruler long and dull, the lead small and dead.
+  pendulum: { plain: ['hit-heavy', 0.7, 1.04], strong: ['hit-heavy', 0.95, 0.94], ring: 0.95, end: 0.96 },
+  'coat-stand': { plain: ['hit', 0.9, 1.04], strong: ['hit', 1, 0.96], ring: 1.08, end: 1.03 },
+  rule: { plain: ['hit', 1, 0.9], strong: ['hit-heavy', 0.9, 0.98], ring: 0.94, end: 0.96 },
+  plumb: { plain: ['hit-heavy', 0.55, 1.18], strong: ['hit-heavy', 0.85, 1.06], ring: 1.02, end: 1.02 },
 };
 /** Kills and finishing thrusts have a sound of their own. */
 const MUTE = new Set(['kill', 'backstab']);
-const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies' };
+const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies',
+  shutin: 'shut-dies', catcher: 'catch-dies', rummager: 'rummage-dies', household: 'house-ends', leaner: 'lean-dies', recarver: 'carve-dies', caller: 'call-dies', straightener: 'ruler-dies' };
 /** What only this kind of foe is heard with: its area fetches it and lets it go again. All other sounds are always there. */
 export const VOICES: Record<string, string[]> = {
   tethered: ['tied-near', 'tied-windup', 'tied-stone', 'tied-drag', 'tied-dies'],
   leadback: ['laden-step', 'laden-windup', 'laden-blow', 'heave-knees', 'shove-windup', 'laden-dies'],
   hookarm: ['hook-windup', 'hook-throw', 'hook-caught', 'hook-dies', 'reap-windup', 'rake-windup'],
   swallower: ['gate-voice', 'gate-step', 'gate-slam', 'gate-swipe', 'gate-spill', 'gate-drift', 'gate-dies', 'gulp-windup', 'laden-windup', 'swoop-windup', 'drop-windup', 'billow-windup', 'slap-windup', 'slap', 'slap-last', 'stamp-windup', 'belly-windup', 'spew-windup'],
-  // Borrowed until it has its own.
-  shutin: ['gulp-windup'],
+  shutin: ['shut-near', 'shut-walks', 'shut-opens', 'shut-slams', 'shut-leans', 'shut-falls', 'shut-whirls', 'shut-closes', 'shut-dies'],
+  catcher: ['catch-near', 'catch-listens', 'catch-opens', 'catch-holds', 'catch-misses', 'catch-sweep', 'catch-dies'],
+  rummager: ['rummage', 'rummage-runs', 'rummage-throws', 'rummage-lands', 'rummage-swing', 'rummage-spills', 'rummage-dies'],
+  household: ['count-', 'count-missing', 'tread-', 'house-walks', 'house-leans', 'house-rushes', 'house-lifts', 'house-stamps', 'house-door', 'house-rises', 'house-sits', 'house-leg', 'house-builds', 'house-opens', 'ring-winds', 'ring-swings', 'ring-closes', 'ring-lets-go', 'ring-breaks', 'house-ends'],
+  leaner: ['lean-near', 'lean-sets', 'lean-rush', 'lean-wall', 'lean-shove', 'lean-turns', 'lean-over', 'lean-dies'],
+  recarver: ['carve-near', 'carve-line', 'carve-lifts', 'carve-strikes', 'carve-rope', 'carve-dies'],
+  caller: ['call-near', 'call-breath', 'call-', 'call-cut', 'call-dies'],
+  straightener: ['ruler-steps', 'ruler-line', 'ruler-hangs', 'ruler-falls', 'ruler-levels', 'ruler-sweeps', 'ruler-points', 'ruler-braces', 'ruler-presses', 'ruler-counts', 'ruler-straight', 'ruler-dies'],
 };
 /** The files of a kind of foe, with all their variants. */
 export function voices(kind: string): string[] { const of = VOICES[kind] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); }
 /** The long ones, by far the biggest: each is fetched when it begins and let go RESTS seconds after it was last heard. */
-const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift')], RESTS = 10;
+const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower')], RESTS = 10;
 /** What is only heard in one area: fetched when the area comes, let go when it goes. */
-const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-in', 'home-out', 'drop-loose', 'drop-fall', 'drop-wardrobe', 'drop-bed', 'drop-chairs', 'drop-mattress', 'drop-clock', 'junk-breaks', 'step-junk', 'bolt-soft'] };
+const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-in', 'home-out', 'drop-loose', 'drop-fall', 'drop-wardrobe', 'drop-bed', 'drop-chairs', 'drop-mattress', 'drop-clock', 'junk-breaks', 'step-junk', 'bolt-soft'],
+  pillar: ['above', 'below', 'props-creak', 'plumb-falls'] };
 const local = (id: string): string[] => { const of = PLACES[id] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); };
 /** What is not fetched at the start of the game. */
 export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED, ...Object.keys(PLACES).flatMap(local)];
@@ -59,7 +108,19 @@ const DOWN = ['drop-wardrobe', 'drop-bed', 'drop-chairs'], WHISTLE = 1.2;
 /** Of what a floor is made; everything else is stone. */
 const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', junk: 'junk', pan: 'iron', rail: 'iron', iron: 'iron', water: 'water' };
 /** How far a kind of place is heard, and how loud. */
-const AIR: Record<string, number> = { 'air-pit': 0.55, 'air-gate': 0.5, 'air-hall': 0.55, 'air-cliff': 0.6, 'air-field': 0.5, 'air-heap-top': 0.6, 'air-heap-in': 0.5, 'air-below-pan': 0.5 };
+const AIR: Record<string, number> = { 'air-pit': 0.55, 'air-gate': 0.5, 'air-hall': 0.55, 'air-cliff': 0.6, 'air-field': 0.5, 'air-heap-top': 0.6, 'air-heap-in': 0.5, 'air-below-pan': 0.5, 'air-shaft': 0.55, 'air-stairs': 0.45 };
+/** The pieces of a great fight; it goes from one to the next and never back to the first. All of one fight have the same bars. */
+const SONGS: Record<string, string[]> = { swallower: ['boss1', 'boss2', 'boss3'], household: ['house1', 'house2'], straightener: ['ruler1', 'ruler2'] }, GREAT = new Set(Object.values(SONGS).flat());
+/** What a foe is heard with while it knows of nobody: name, the shortest wait, how much longer it may be, how far it is heard. */
+const NEAR: Record<string, [name: string, least: number, more: number, far?: number]> = { shutin: ['shut-near', 6, 6, 14], catcher: ['catch-near', 5, 4, 18], rummager: ['rummage', 1, 1, 34], leaner: ['lean-near', 3, 3], recarver: ['carve-near', 3, 2.5, 40], caller: ['call-near', 4, 3] };
+/** Feet of their own: name, metres from one step to the next. */
+const FEET: Record<string, [name: string, far: number]> = { shutin: ['shut-walks', 0.55], rummager: ['rummage-runs', 0.9], household: ['house-walks', 1.3], straightener: ['ruler-steps', 1.5] };
+/** These say by themselves that they have seen him, or never say it. */
+const SILENT = new Set(['swallower', 'household', 'straightener', 'shutin', 'caller']);
+/** The Household sits round its table and counts itself: the first knock, from one to the next, and the whole round, in seconds. */
+const KNOCK = [0.5, 0.6, 6];
+/** How crooked the tower is, by height; its tone rises with it against that of the needle, which is always right. */
+const CROOKED: [y: number, degrees: number][] = [[24, 0], [46, 1.5], [62, 2.5], [84, 4]], OFF = 0.0025;
 /** The stronger sound swallows the weaker one of the same moment. */
 const OVER: Record<string, string[]> = { parry: ['block', 'block-heavy', 'hit-iron'], 'guard-break': ['block', 'block-heavy'], riposte: ['hit', 'hit-heavy'] };
 
@@ -71,6 +132,8 @@ export class Ear {
   private song = ''; private resting = false; private steps = 0; private sip = false; private creaks = false; private load = -1;
   private walks = new Map<number, { x: number; z: number; far: number; t: number }>();
   private got = new Set<string>(); private home = false; private gustT = 9; private gusts = 0; private doorsIn = -1;
+  private second = false; private rush: Loop | null = null; private needle: Loop | null = null; private tower: Loop | null = null; private aware = new Set<number>();
+  private count = { id: -1, t: 0 }; private aboveT = 20; private belowT = 90; private propsT = 4;
   /** Seconds since the last gust began, for the grass and the cloth; it is upon the hero at 2.5 and gone at 6. */
   gust = 99;
   private coming = new Map<string, number>();
@@ -83,7 +146,7 @@ export class Ear {
   constructor(ctx: Ctx, w: Heard) { this.ctx = ctx; this.w = w; ctx.audio.music(null); }
 
   /** Everything running ends: the scene is left. */
-  stop(): void { for (const l of [this.wind, this.flame, this.lift]) l?.stop(0.4); for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
+  stop(): void { for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower]) l?.stop(0.4); for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
 
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
@@ -118,16 +181,18 @@ export class Ear {
       case 'caught': if (n.by.sort === 'hookarm') this.play('hook-caught'); break;
       case 'clang': this.play('hit-stone', n.at ?? n.who); break;
       case 'bounced': this.play('hit-iron', n.at ?? n.who); break;
-      case 'opened-up': if (n.who !== h) this.play('opened', n.who); break;
+      case 'opened-up': if (n.who !== h) { this.play('opened', n.who); if (n.who.sort === 'household' && !this.second) this.play('house-leg', n.who); } break;
       case 'staggered': this.play('stagger', n.who === h ? null : n.at, 0.9); break;
       case 'thrown': this.play('thrown-lead', n.who); break;
       case 'lost-weight': this.after(2.6, 'weight-lost', 0.9); break;
-      case 'shed': this.play('gate-spill', n.who); break;
-      case 'notice': if (n.who.sort !== 'swallower') this.play('notice', n.who, 0.8, n.who.sort === 'tethered' ? 1.15 : n.who.sort === 'leadback' ? 0.8 : 1); break;
+      case 'shed': if (n.who.sort === 'swallower') this.play('gate-spill', n.who); break;
+      case 'lost': this.aware.delete(n.who.id); break;
+      case 'notice': this.aware.add(n.who.id); if (n.who.sort === 'catcher') this.play('catch-listens', n.who); else if (!SILENT.has(n.who.sort)) this.play('notice', n.who, 0.8, n.who.sort === 'tethered' ? 1.15 : n.who.sort === 'leadback' ? 0.8 : 1); break;
       case 'died':
         this.due = this.due.filter((d) => d.b !== n.who);
         if (n.who === h) { this.due = []; this.play('death'); this.music('', 1.5); } else { const name = DIES[n.who.sort] ?? 'foe-down'; if (h.move === 'kill' || h.move === 'backstab') this.after(0.6 / this.bite.end, name, this.loud(n.who)); else this.play(name, n.who); }
         break;
+      case 'fell': if (n.who.sort === 'leaner' && n.who.loose) this.play('lean-over', n.who); break;
       case 'landed': if (n.deep < 30) this.play('land', n.who === h ? null : n.who, Math.min(1, 0.4 + n.deep * 0.12)); break;
       case 'weight': this.after(0.6, 'weight'); break;
       case 'dropped': this.after(1.5, 'weight-left', 0.8); break;
@@ -135,13 +200,16 @@ export class Ear {
       case 'picked-up': this.play('weight-back'); break;
       case 'lit': this.play('lamp-lit'); break;
       case 'rested': this.after(this.now.has('lamp-lit') ? 1.6 : 0, 'rest', 0.9); this.resting = true; this.music('lamp', 2.5, 0.5); break;
-      case 'woke': this.play('wake'); this.walks.clear(); break;
-      case 'opened': { const d = w.areas.flatMap((a) => a.doors).find((q) => q.id === n.id); this.play(d && !d.side ? 'door' : 'bar'); if (d?.side) this.after(0.9, 'door', 0.8); break; }
+      case 'woke': this.play('wake'); this.walks.clear(); this.aware.clear(); break;
+      case 'opened': { if (n.id === 'plumb') { this.play('plumb-falls'); break; }
+        // A wall that turns over and lies as a slope lands after a little more than a second.
+        if (w.areas.some((a) => a.floors.some((f) => f.door === n.id))) { this.play('drop-loose'); this.after(1.1, 'drop-wardrobe'); break; }
+        const d = w.areas.flatMap((a) => a.doors).find((q) => q.id === n.id); this.play(d && !d.side ? 'door' : 'bar'); if (d?.side) this.after(0.9, 'door', 0.8); break; }
       case 'locked': case 'other-side': this.play('door-shut'); break;
       case 'too-light': this.play('too-light'); break;
       case 'too-heavy': this.play('too-heavy'); break;
       case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) this.liftAt = n.id; break;
-      case 'found': this.after(this.now.has('gate-dies') ? 4.6 : 0, 'found', 0.8); break;
+      case 'found': this.after(this.now.has('house-ends') ? 9.2 : this.now.has('gate-dies') || this.now.has('ruler-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'read': this.play('paper', null, 0.8); break;
       case 'crashed': this.play(this.what(n.at), n.at, 1, 1, 60); break;
       case 'carried-off': this.play('weight-back', n.who, 0.7, 0.8); break;
@@ -150,8 +218,9 @@ export class Ear {
       case 'beat': this.play('beat' + Math.max(1, Math.min(3, n.row)), null, 0.8); break;
       case 'shattered': this.play('shattered'); break;
       case 'burst': this.play('burst'); break;
-      case 'room': this.play('mist'); this.voiceT = 2; this.music('boss1', 1.2, 0.55); for (const n of ['boss2', 'boss3']) this.idle.set(n, 0); void this.ctx.load(['boss2', 'boss3']); break;
-      case 'won': this.music('', 2.5); this.after(7.5, 'scale-moves'); break;
+      case 'room': { const own = SONGS[n.boss.sort] ?? SONGS.swallower, rest = own.slice(1); this.play('mist'); this.voiceT = 2; this.second = false; this.music(own[0], 1.2, 0.55); for (const q of rest) this.idle.set(q, 0); void this.ctx.load(rest); break; }
+      // The Household counts itself once more, to the empty place; nothing may cover that.
+      case 'won': this.music('', 2.5); this.after(n.boss.sort === 'household' ? 11 : 7.5, 'scale-moves'); break;
       default: break;
     }
   }
@@ -160,7 +229,8 @@ export class Ear {
   private begins(b: Body, move: string): void {
     this.due = this.due.filter((d) => d.b !== b); const mv = mvOf(b); if (!mv || MUTE.has(move)) return;
     const put = (name: string, before: number, volume = 1, rate = 1): void => { this.due.push({ b, move, at: before === 9 ? 0 : Math.max(0, mv.hit - before / rate), name, volume, rate }); };
-    if (b !== this.w.hero && SAYS[move]) for (const s of SAYS[move]) put(...s);
+    if (move === 'collapse' || move === 'stand') this.second = true;
+    const says = b === this.w.hero ? undefined : saysOf(b.sort, move); if (says) for (const s of says) put(...s);
     else if (mv.reach > 0) (mv.force ?? 1) >= 2 ? put('swing-heavy', 0.15) : put('swing', 0.07, 0.9);
   }
 
@@ -171,16 +241,17 @@ export class Ear {
     for (const l of this.later) if ((l.in -= dt) <= 0) this.play(l.name, null, l.volume); this.later = this.later.filter((l) => l.in > 0);
     if (!still) {
       if (this.resting) { this.resting = false; this.music('', 3); }
-      for (const d of this.due) if (d.b.move !== d.move || d.b.stance !== 'act') d.at = -1; else if (d.b.t >= d.at) { this.play(d.name, d.b === h ? null : d.b, d.volume, d.rate); d.at = -1; }
+      for (const d of this.due) if (d.b.move !== d.move || d.b.stance !== 'act') { d.at = -1; if (d.name === 'call-1') this.play('call-cut', d.b); }
+      else if (d.b.t >= d.at) { this.play(d.name, d.b === h ? null : d.b, d.volume, d.rate, d.name === 'call-1' ? 60 : 26); d.at = -1; if (d.name === 'call-1') for (const [k, wait] of [[2, 0.9], [3, 1.6], [4, 2.3]]) this.after(wait, `call-${k}`, this.loud(d.b, 60)); }
       this.due = this.due.filter((d) => d.at >= 0);
       // The swallow comes 0.45 s after the stopper, and the life with it.
       const sips = h.stance === 'act' && h.move === 'drink'; if (sips && !this.sip && h.t >= 0.17) { this.sip = true; this.play('drink'); } else if (!sips) this.sip = false;
       const u = h.way === 'ground' ? w.ground.under?.(h.x, h.z, h.y) : null, creaks = !!u && u.floor.bears !== undefined && h.load > u.floor.bears; if (creaks && !this.creaks) this.play('too-heavy'); this.creaks = creaks;
       // The mark of the beam he stands at; a load lost by dying needs no word more.
       if (h.load !== this.load) { if (this.load >= 0 && h.stance !== 'dead') this.after(0.9, h.load > this.load ? 'heavier' : 'lighter'); this.load = h.load; }
-      this.goes(dt); this.fight(dt); this.lifts(dt); this.far(dt);
+      this.goes(dt); this.counts(dt); this.runs(); this.fight(dt); this.lifts(dt); this.far(dt);
     }
-    this.place(dt); this.fetch(); this.above(); this.blows(dt, still); this.rests(dt);
+    this.place(dt); this.fetch(); this.tones(dt); this.inside(dt); this.above(); this.blows(dt, still); this.rests(dt);
     for (const [name, weak] of Object.entries(OVER)) if (this.now.has(name)) for (const q of weak) this.now.delete(q);
     for (const [name, o] of this.now) hear(this.ctx, name, o); this.now.clear();
   }
@@ -191,14 +262,44 @@ export class Ear {
       let q = this.walks.get(f.id); if (!q) this.walks.set(f.id, q = { x: f.x, z: f.z, far: 0, t: 1 + (f.id % 5) });
       const d = Math.hypot(f.x - q.x, f.z - q.z); q.x = f.x; q.z = f.z; if (f.stance === 'dead' || d > 1) continue; q.t -= dt;
       if (f.sort === 'tethered') { if (q.t <= 0) { q.t = 4 + Math.random() * 4; if (f.stance === 'idle') this.play('tied-near', f, 0.9); } continue; }
+      const near = NEAR[f.sort]; if (near && q.t <= 0) { q.t = near[1] + Math.random() * near[2]; if (f.stance === 'idle' && (f.sort === 'rummager' ? d < 0.01 : !this.aware.has(f.id))) this.play(near[0], f, 0.9, 1, near[3]); }
       if (f.stance !== 'idle') continue; q.far += d;
+      const feet = f.sort === 'household' && this.second ? undefined : FEET[f.sort]; if (feet) { if (q.far > feet[1]) { q.far = 0; this.play(feet[0], f, 0.9); } continue; }
       const big = f.sort === 'swallower'; if (big && f.lift > 0.3) { if (q.far > 6) { q.far = 0; this.play('gate-drift', f, 0.6); } continue; }
       if (q.far > (big ? 1.7 : f.sort === 'leadback' ? 0.95 : 1.3)) { q.far = 0; big ? this.play('gate-step', f) : f.sort === 'leadback' ? this.play('laden-step', f, 0.9) : this.play('step-' + this.floor(f), f, 0.7); }
     }
   }
+  /** The Household at its table, until somebody comes in: six knocks, and nothing where the seventh sits. */
+  private counts(dt: number): void {
+    const f = this.w.foes.find((q) => q.sort === 'household'), c = this.count; if (!f || f.stance !== 'idle' || GREAT.has(this.song)) { c.id = -1; return; }
+    if (c.id !== f.id) { c.id = f.id; c.t = 0; } const [first, gap, round] = KNOCK, was = c.t; c.t += dt;
+    for (let k = 0; k < 7; k++) { const at = first + gap * k; if (was < at && c.t >= at) this.play(k < 6 ? `count-${k + 1}` : 'count-missing', f, 1, 1, 40); }
+    if (c.t >= round) c.t -= round;
+  }
+  /** The one that cannot stop is heard for as long as it runs. */
+  private runs(): void {
+    const f = this.w.foes.find((q) => q.sort === 'leaner' && q.stance === 'act' && q.move === 'lean' && !!q.loose);
+    if (f) { this.rush ??= this.ctx.audio.loop('lean-rush', { volume: 0 }); this.rush.volume = this.loud(f); } else if (this.rush) { this.rush.stop(0.08); this.rush = null; }
+  }
+  /** The two long tones of the pillar: at its foot they are one. */
+  private tones(dt: number): void {
+    const on = this.w.here === 'pillar'; if (!on && !this.needle) return;
+    if (!this.needle || !this.tower) { for (const n of ['needle', 'tower']) this.idle.set(n, 0); this.needle = this.ctx.audio.loop('needle', { volume: 0 }); this.tower = this.ctx.audio.loop('tower', { volume: 0 }); }
+    const y = this.w.hero.y; let bent = 0; for (let i = 1; i < CROOKED.length; i++) { const [a, from] = CROOKED[i - 1], [b, to] = CROOKED[i]; if (y > a) bent = from + (to - from) * Math.min(1, (y - a) / (b - a)); }
+    const to = on ? (this.song === 'lamp' ? 0.5 : 0.9) : 0; for (const l of [this.needle, this.tower]) l.volume += (to - l.volume) * Math.min(1, dt * 0.6); this.tower.rate = 1 + bent * OFF;
+    if (!on && this.needle.volume < 0.01) { this.needle.stop(0.3); this.tower.stop(0.3); this.needle = this.tower = null; }
+  }
+  /** The pillar is lived in above and deep below. */
+  private inside(dt: number): void {
+    if (this.w.here !== 'pillar' || !this.got.has('pillar') || this.song) return;
+    if ((this.aboveT -= dt) <= 0) { this.aboveT = 45 + Math.random() * 45; this.play('above', null, 0.8); }
+    if ((this.belowT -= dt) <= 0) { this.belowT = 150 + Math.random() * 150; this.play('below', null, 0.8); }
+    if ((this.propsT -= dt) <= 0) { this.propsT = 7 + Math.random() * 9; if (this.spot((a) => a === 'props')) this.play('props-creak', null, 0.7); }
+  }
   /** The music of the great fight gets lighter as he does; in between he mumbles. */
   private fight(dt: number): void {
-    const b = this.w.boss; if (!b || b.stance === 'dead' || !this.song.startsWith('boss')) return;
+    const b = this.w.boss; if (!b || b.stance === 'dead' || !GREAT.has(this.song)) return; const own = SONGS[b.sort];
+    if (own && b.sort !== 'swallower') { this.music(own[this.second ? 1 : 0], 2.5, 0.55); return; }
     const left = b.hp / b.hpMax; this.music(b.lift > 0.3 || left < 0.45 ? 'boss3' : left < 0.68 ? 'boss2' : 'boss1', 1.2, 0.55);
     if ((this.voiceT -= dt) <= 0) { this.voiceT = 7 + Math.random() * 6; if (b.stance === 'idle') this.play('gate-voice', b, 0.9, b.lift > 0.3 ? 1.12 : 1); }
   }
@@ -212,9 +313,9 @@ export class Ear {
   /** Lets the long ones go that nobody hears any more. */
   private rests(dt: number): void {
     if ((this.idleT += dt) < 1) return;
-    const used = new Set([this.song, this.wind ? this.air : '', this.lift ? 'lift' : '', ...this.old.map((o) => o.name)]);
-    // All three songs of a great fight stay to its end.
-    for (const n of this.idle.keys()) if (used.has(n) || (n.startsWith('boss') && this.song.startsWith('boss'))) this.idle.set(n, 0);
+    const used = new Set([this.song, this.wind ? this.air : '', this.lift ? 'lift' : '', ...(this.needle ? ['needle', 'tower'] : []), ...this.old.map((o) => o.name)]);
+    // All pieces of a great fight stay to its end.
+    for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song)))) this.idle.set(n, 0);
     for (const [n, t] of this.idle) if (t < RESTS) this.idle.set(n, t + this.idleT); else { this.idle.delete(n); this.ctx.release([n]); }
     this.idleT = 0;
   }
@@ -263,6 +364,7 @@ export class Ear {
     const own = this.spot((a) => a.startsWith('air-')); if (own) return own.air;
     const field = this.w.here === 'field', roof = g.ray(eye, { x: h.x, y: h.y + 16, z: h.z }) < 1;
     if (field) return roof ? 'air-heap-in' : g.under?.(h.x, h.z, h.y + 0.1)?.floor.look === 'junk' ? 'air-heap-top' : 'air-field';
+    if (this.w.here === 'pillar') return roof ? 'air-stairs' : 'air-shaft';
     if (roof) return 'air-hall';
     let shut = 0, open = 0;
     for (let k = 0; k < 8; k++) {
@@ -276,7 +378,7 @@ export class Ear {
       this.airT = 0.7; const s = this.shape();
       // Only a place one stays in changes the air.
       this.airFor = s === this.airNext ? this.airFor + 1 : 0; this.airNext = s;
-      if (s !== this.air && (this.airFor >= 2 && !this.song.startsWith('boss') || !this.air)) { if (this.wind) this.old.push({ l: this.wind, v: this.wind.volume, name: this.air }); this.air = s; this.idle.set(s, 0); this.wind = this.ctx.audio.loop(s, { volume: 0 }); }
+      if (s !== this.air && (this.airFor >= 2 && !GREAT.has(this.song) || !this.air)) { if (this.wind) this.old.push({ l: this.wind, v: this.wind.volume, name: this.air }); this.air = s; this.idle.set(s, 0); this.wind = this.ctx.audio.loop(s, { volume: 0 }); }
     }
     const quiet = this.song === '' ? 1 : this.song === 'lamp' ? 0.5 : 0.35, to = (AIR[this.air] ?? 0.5) * quiet * (this.home ? 0.2 : 1);
     if (this.wind) this.wind.volume += (to - this.wind.volume) * Math.min(1, dt * 0.9);
@@ -289,7 +391,7 @@ export class Ear {
     if (this.song || this.w.foes.some((f) => f.stance === 'act')) return;
     const one = (of: string[]): string => of[Math.floor(Math.random() * of.length)], inside = this.air === 'air-hall';
     if ((this.farT -= dt) <= 0) { this.farT = 55 + Math.random() * 65; this.play(inside ? 'far-chain' : one(['far-chain', 'far-chain', 'far-fall']), null, inside ? 0.4 : 0.75); }
-    if (this.got.has('field') && this.w.here === 'field') return;
+    if (this.w.here === 'field' || this.w.here === 'pillar') return;
     if ((this.ropeT -= dt) <= 0) { this.ropeT = 18 + Math.random() * 28; this.play(this.air === 'air-pit' ? 'far-rope' : inside ? one(['far-rope', 'far-rope', 'paper', 'scale-small']) : one(['far-rope', 'paper']), null, 0.55); }
   }
 }
