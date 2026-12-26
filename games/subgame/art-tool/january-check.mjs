@@ -102,7 +102,7 @@ function tool(name) {
 }
 
 function motions(name, want, path, say) {
-  const g = open(path), game = want.of ? open(GAME + want.of + '.glb') : g;
+  const g = open(path), game = want.body ? open(want.body) : want.of ? open(GAME + want.of + '.glb') : g;
   if (want.triangles) { const n = g.nodes.filter((x) => x.mesh !== undefined && !/^Icosphere/.test(x.name)), all = n.reduce((s, x) => s + g.d.meshes[x.mesh].primitives.reduce((q, p) => q + g.d.accessors[p.indices ?? p.attributes.POSITION].count / 3, 0), 0), no = want.meshes.filter((m) => !n.some((x) => base(x.name) === m)); say(all <= want.triangles, `at most ${want.triangles} triangles`, String(all)); say(!no.length, 'all its meshes by name', no.length ? 'missing: ' + no.join(' ') : n.map((x) => x.name).join(' ')); }
   // The same body: every bone of the game's file rests in the same place, or clips.mjs will refuse and the figure would be bent.
   const lost = [...game.named.keys()].filter((b) => !g.named.has(b)), moved = [...game.named].filter(([b, i]) => { const j = g.named.get(b); if (j === undefined) return false; const a = game.nodes[i], c = g.nodes[j], p = a.translation ?? REST.translation, q = c.translation ?? REST.translation, r = a.rotation ?? REST.rotation, s = c.rotation ?? REST.rotation; return far(p, q) > 0.002 || Math.abs(r.reduce((n, x, k) => n + x * s[k], 0)) < 0.99999; }).map(([b]) => b);
@@ -128,7 +128,7 @@ function motions(name, want, path, say) {
     }
     // Nothing leaps from one picture to the next.
     let leap = [0, '', 0]; for (let i = 1; i <= n; i++) for (const b of bones) { const q = Math.abs(P[i][b].q.reduce((s, x, k) => s + x * P[i - 1][b].q[k], 0)), a = (Math.acos(Math.min(1, q)) * 360) / Math.PI / dt / 30; if (a > leap[0]) leap = [a, g.nodes[b].name, T[i]]; }
-    ask(leap[0] < 60 || (w.rolls || w.hit || w.hand ? null : false), 'no bone turns 60 degrees in a thirtieth of a second', `${Math.round(leap[0])} ${leap[1]} at ${leap[2].toFixed(2)} s`);
+    ask(leap[0] < 60 || (w.loop ? false : null), 'no bone turns 60 degrees in a thirtieth of a second', `${Math.round(leap[0])} ${leap[1]} at ${leap[2].toFixed(2)} s`);
     // The mannequin's own sword does not count where another weapon is held: that one is asked about below.
     const S = P.map((p) => skin.map((q) => g.stand(q, p))), low = S.reduce((m, s, i) => { let k = 0; s.forEach((v, j) => { if (v[1] < s[k][1] && !(w.holds && skin[j].mesh === 'sword')) k = j; }); return s[k][1] < m[0] ? [s[k][1], T[i], skin[k].mesh] : m; }, [9, 0, '']);
     if (!w.under) ask(low[0] > -0.016, 'nothing under the floor', `${mm(low[0])} (${low[2]}) at ${low[1].toFixed(2)} s`);
@@ -189,9 +189,16 @@ function things(want, dir, say) {
 /** Width and height of a jpeg or png. */
 function sizeOf(b) { if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)]; for (let i = 2; i < b.length; ) { const m = b[i + 1]; if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2); } return [0, 0]; }
 
+/** What a brief of blows says itself: the numbered motions with their lengths, and the body they are made for. */
+function read(name) {
+  const path = MODELS + name + '.json'; if (!existsSync(path)) return null; const b = JSON.parse(readFileSync(path, 'utf8')), body = (b.refs ?? []).find((r) => r.endsWith('.glb')), clips = {};
+  for (const m of (b.keep ?? '').matchAll(/^ {2}\d+ ([\w-]+), ([\d.]+) s\b(, loop)?/gm)) clips[m[1]] = { long: +m[2], loop: m[3] ? 1 : 0 };
+  return body && Object.keys(clips).length ? { body: join(here, '..', body), clips } : null;
+}
+
 /** Asks everything about one run. Returns the number of faults. */
 export function check(name, file) {
-  const want = WANT[name]; if (!want) { console.log(`${name}: nothing is written here about it`); return 1; }
+  const want = WANT[name] ?? read(name); if (!want) { console.log(`${name}: nothing is written here about it`); return 1; }
   const dir = join(here, 'build/codex-model', name, 'out'), rows = [], say = (ok, what, got = '') => rows.push([ok === null ? 'look' : ok ? 'ok' : 'NO', what, got]);
   const path = file ?? join(dir, name + '.glb');
   if (want.things) things(want, file ?? dir, say); else if (!existsSync(path)) say(false, 'the file is there', path); else motions(name, want, path, say);
@@ -204,7 +211,7 @@ export function check(name, file) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2).filter((x) => x !== '--all'), k = a.indexOf('--file'), file = k >= 0 ? a.splice(k, 2)[1] : undefined;
-  if (a[0] === '--clips') { console.log(JSON.stringify(Object.entries(WANT[a[1]].clips).map(([clip, w]) => [clip, w.long, place(w.holds) ?? null]))); process.exit(0); }
+  if (a[0] === '--clips') { console.log(JSON.stringify(Object.entries((WANT[a[1]] ?? read(a[1])).clips).map(([clip, w]) => [clip, w.long, place(w.holds) ?? null]))); process.exit(0); }
   if (!a.length) { console.error('Usage: node january-check.mjs <name ...> [--file <x.glb>] [--all]\n' + Object.keys(WANT).join('\n')); process.exit(2); }
   process.exit(a.map((n) => check(n, file)).some(Boolean) ? 1 : 0);
 }

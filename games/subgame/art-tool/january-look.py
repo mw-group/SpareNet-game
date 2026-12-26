@@ -17,7 +17,7 @@ for page in range(0, len(clips), 4):
     for t in list(arm.animation_data.nla_tracks): arm.animation_data.nla_tracks.remove(t)
     mine = clips[page:page + 4]; held = {c[2] for c in mine if c[2]}; tools = {}
     # The game's hero file also holds clothes that he does not wear all at once.
-    body = [o for o in hide if o.type == 'MESH' and not o.name.startswith(('Icosphere', 'robe', 'lead', 'feather', 'soaked', 'shield'))]; own = list(bpy.data.actions)
+    body = [o for o in hide if o.type == 'MESH' and not o.name.startswith('Icosphere') and not ('part-legs' in {q.name for q in hide} and o.name.startswith(('robe', 'lead', 'feather', 'soaked', 'shield')))]; own = list(bpy.data.actions)
     for h in held:
         old = set(sc.objects); bpy.ops.import_scene.gltf(filepath=h); new = [o for o in sc.objects if o not in old]; hide += new
         bpy.context.view_layer.update(); tools[h] = [(o.data, o.matrix_world.copy()) for o in new if o.type == 'MESH' and not o.name.startswith('Icosphere')]

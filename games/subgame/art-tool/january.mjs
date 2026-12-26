@@ -2,7 +2,7 @@
 //   node games/subgame/art-tool/january.mjs                  tells what is ready and what is done; starts nothing
 //   node games/subgame/art-tool/january.mjs go first          the first six (or `street`, `rest`, `sides`, `all`, or names, in the order given)
 //   node games/subgame/art-tool/january.mjs again <name> "what must become better"     the one second try that is allowed
-// Before every start it looks: is there quota, are fewer than six runs going in the whole project, are the brief and all its
+// Before every start it looks: is there quota, are fewer than ten runs going (eight when memory is short) in the whole project, are the brief and all its
 // files there, is the piece not made already. After every run january-check.mjs asks its questions and january-look.py draws the strips. Nothing is committed here.
 // It waits by itself for a free place, so it may be started once and left alone. Log: art-tool/build/january/log.txt.
 import { execFileSync, spawn } from 'node:child_process';
@@ -10,7 +10,7 @@ import { appendFileSync, existsSync, mkdirSync, openSync, readFileSync, writeFil
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const here = dirname(fileURLToPath(import.meta.url)), own = join(here, 'build/january/'), STOP = 95, TELL = 90, PLACES = 6, COST = 1.3;
+const here = dirname(fileURLToPath(import.meta.url)), own = join(here, 'build/january/'), STOP = 95, TELL = 90, PLACES = 10, FEWER = 8, COST = 1.3;
 const FIRST = ['sw-side-hookarm', 'sw-side-leadback', 'sw-side-swallower', 'sw-side-leaner', 'sw-moves-caller2', 'sw-moves-sidejog'], STREET = ['sw-hungout', 'sw-weigher', 'sw-underfloor'], REST = ['sw-flask', 'sw-side-shutin'], SIDES = ['sw-side-striker', 'sw-side-ladler', 'sw-side-trimmer', 'sw-side-miscast'], OTHERS = ['sw-own-first', 'sw-own-roll'], ALL = [...STREET, ...FIRST, ...REST, ...SIDES, ...OTHERS]; // OTHERS belong to 08
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), clock = () => new Date().toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
 const say = (t) => { console.log(clock() + ' ' + t); appendFileSync(own + 'log.txt', clock() + ' ' + t + '\n'); };
@@ -28,6 +28,8 @@ function missing(n) {
 const made = (n) => files(brief(n), n).every((f) => existsSync(join(out(n), f))), kept = (n) => existsSync(join(here, 'models', n, 'out'));
 const busy = () => run('/bin/ps', ['-axo', 'command']).split('\n').filter((l) => /^\/\S*codex exec /.test(l)).length;
 const surfaces = () => +(run('/usr/sbin/ioclasscount', ['IOSurfaceRootUserClient']).match(/= (\d+)/)?.[1] ?? 0); // Blender leaks these; at 1020 it crashes until the computer starts again
+/** How many may run in the whole project: fewer when the computer is short of memory. */
+const places = () => (+(run('/usr/bin/memory_pressure', ['-Q']).match(/free percentage: (\d+)/)?.[1] ?? 100) < 15 ? FEWER : PLACES);
 /** Percent of the week that is used, or null when the program does not answer. */
 const used = () => { const m = [...run(process.execPath, [join(here, 'build/x/quota.mjs')]).matchAll(/(\d+(?:\.\d+)?) %/g)].map((x) => +x[1]); return m.length ? Math.max(...m) : null; };
 
@@ -41,7 +43,7 @@ if (!verb) {
 if (verb !== 'go' && verb !== 'again') { console.error('Usage: node january.mjs [go street|first|rest|sides|all|<name ...>] [again <name> "..."]'); process.exit(2); }
 
 const better = verb === 'again' ? rest[1] : undefined, list = verb === 'again' ? [rest[0]] : rest.flatMap((x) => ({ first: FIRST, street: STREET, rest: REST, sides: SIDES, all: [...STREET, ...FIRST, ...REST, ...SIDES] })[x] ?? [x]);
-if (!list.length || list.some((n) => !ALL.includes(n)) || (verb === 'again' && !better)) { console.error('Only these: ' + ALL.join(' ')); process.exit(2); }
+if (!list.length || list.some((n) => !existsSync(join(here, 'models', n + '.json'))) || (verb === 'again' && !better)) { console.error('No such brief. In the list: ' + ALL.join(' ')); process.exit(2); }
 if (better && existsSync(own + list[0] + '.again')) { console.error(list[0] + ' had its second try already. More is decided by 00.'); process.exit(2); }
 
 let halt = '', told = false, turn = Promise.resolve();
@@ -51,7 +53,7 @@ async function mayStart(n) {
   for (;;) {
     if (halt) return false;
     if (surfaces() > 700) { halt = 'too many graphics clients: the computer must be started anew first'; return false; }
-    if (busy() < PLACES) {
+    if (busy() < places()) {
       const q = used(); if (q === null) { halt = 'the quota cannot be read'; return false; }
       if (q >= TELL && !told) { told = true; say(`${q} % used: TELL 00`); }
       if (q + COST * (busy() + 1) > STOP) { halt = `${q} % used, one more might pass ${STOP} %`; return false; }
