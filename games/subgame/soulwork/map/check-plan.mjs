@@ -48,6 +48,8 @@ function canReach(all, goal) {
   return ok;
 }
 
+for (const w of WAYS) if (!['door', 'ladder', 'lift', 'slide'].includes(w.seam?.[0]) || !w.seam[1]) fault(`${w.zh} has no narrow place to change areas at`);
+
 for (const strong of [false, true]) {
   const all = explore(strong), seen = new Set([...all.values()].map((v) => v.s.at));
   for (const [key, p] of Object.entries(PLACES)) if (!seen.has(key) && (p.must || strong)) fault(`${p.zh} is never reached (${strong ? 'with' : 'without'} weight)`);
