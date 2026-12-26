@@ -15,7 +15,7 @@ CCEffect %{
         mainTexture: { value: grey }
         heightMap:   { value: white }
         mainColor:   { value: [1, 1, 1, 1], linear: true, editor: { type: color } }
-        # depth in picture repeats, reach in units, most steps, how much the sides and the deep parts darken
+        # depth in picture repeats, reach in units, most steps, how much the deep parts darken
         relief:      { value: [0.0125, 12, 16, 0] }
         torchAt0:    { value: [0, 0, 0, 0] }
         torchAt1:    { value: [0, 0, 0, 0] }
@@ -117,7 +117,7 @@ CCProgram relief-fs %{
     vec3 v = v_view / max(far, 0.0001);
     // Full up to half the reach, flat from the reach on.
     float strength = clamp((relief.y - far) / (relief.y * 0.5), 0.0, 1.0);
-    float deep = 0.0, walked = 0.0;
+    float deep = 0.0;
     if (strength > 0.0 && relief.z > 0.5 && v.z > 0.0) {
       // Fewer steps when looking straight down, where the line of sight barely moves across the picture.
       float steps = max(2.0, ceil(relief.z * mix(1.0, 0.35, v.z) * (0.5 + 0.5 * strength)));
@@ -146,20 +146,13 @@ CCProgram relief-fs %{
       float t = over / max(over + under, 0.00001);
       uv = mix(before, uv, t);
       deep = mix(pd, d, t);
-      walked = 1.0;
     }
     vec4 o = mainColor;
     o.rgb *= SRGBToLinear(v_color.rgb);
-    // The sides of a dip show a strip of the picture only a few dots wide, pulled long: that reads as fur. There the
-    // picture is taken from its smaller, smoother copies and darkened, so a side is one even stroke. Where the sides
-    // are is told by the green of the height picture (white: face, black: rim and joint). In a grey picture green
-    // is the height itself, so there everything that lies low counts as side.
-    float rim = 1.0 - fragTextureGrad(heightMap, uv, gx, gy).g;
-    float side = smoothstep(0.03, 0.22, rim) * strength * walked;
-    vec3 picture = fragTextureGrad(mainTexture, uv, gx, gy).rgb;
-    if (side > 0.0) picture = mix(picture, fragTextureGrad(mainTexture, uv, gx * 6.0, gy * 6.0).rgb, side);
-    // What lies deep is darker as well, by the same number: that is what lets the eye read a worn face.
-    o.rgb *= SRGBToLinear(picture) * (1.0 - relief.w * max(side, deep * strength));
+    // What lies deep is darker: that lets the eye read a worn face. The picture is taken as it is, sharp, also on
+    // the sides of the dips; reading the sides from a smoother copy was tried and made the joints grey and dull.
+    vec4 picture = fragTextureGrad(mainTexture, uv, gx, gy);
+    o.rgb *= SRGBToLinear(picture.rgb) * (1.0 - relief.w * deep * strength);
     vec3 n = normalize(v_normal);
     o.rgb *= 1.0 + torch(torchAt0, torchColor0, n) + torch(torchAt1, torchColor1, n) + torch(torchAt2, torchColor2, n) + torch(torchAt3, torchColor3, n);
     CC_APPLY_FOG(o);

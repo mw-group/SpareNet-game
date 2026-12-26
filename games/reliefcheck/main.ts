@@ -25,9 +25,9 @@ import { stage3d, type Part, type Stage3D, type Thing, type Torch } from '../../
 
 const STEPS = [0, 8, 16, 32];
 const DEPTHS = [3, 4, 6];
-const TILE = 4, REACH = 10, SHADE = 0.25;
-// The floor of the yard twice: as it first was (height from lightness alone, 6 cm, darker with depth) and as it is now.
-const VERSIONS = [{ label: '第一版', height: 'heightFirst', shade: 0.3 }, { label: '新版', height: 'height', shade: 0.3 }];
+// Height from the lightness of the picture, 6 cm, darker with depth: the first version of this sample, which the
+// person this is for chose over two later ones with flattened slabs and eased rims.
+const TILE = 4, REACH = 10, SHADE = 0.3;
 const INK = '#1d1b19';
 // The game code knows no browser types, so the page is reached through the global object.
 const page = globalThis as unknown as { console?: { log(line: string): void }; performance?: { now(): number }; __relief?: unknown };
@@ -106,7 +106,7 @@ const POSES: View[] = [
   { x: 0, y: 1.6, z: -3, yaw: 0, pitch: -45 },   // 6: down at 45 degrees
 ];
 
-let yard: { eye: Eye; step: number; depth: number; version: number; tell: () => void } | null = null;
+let yard: { eye: Eye; step: number; depth: number; tell: () => void } | null = null;
 
 // ───────── The lane ─────────
 
@@ -183,7 +183,7 @@ let corner: { eye: Eye; lamp: boolean; fill: number; hold: number | null; tell: 
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape' },
-  assets: { effects: ['relief', 'lit'], models: { figure: 'figure.glb' }, images: { stone: 'stone.jpg', height: 'stone-h.png', heightFirst: 'stone-h1.png', rock: 'rock.jpg', rockHeight: 'rock-h.png', ledge: 'ledge.jpg', ledgeHeight: 'ledge-h.png' } },
+  assets: { effects: ['relief', 'lit'], models: { figure: 'figure.glb' }, images: { stone: 'stone.jpg', height: 'stone-h.png', rock: 'rock.jpg', rockHeight: 'rock-h.png', ledge: 'ledge.jpg', ledgeHeight: 'ledge-h.png' } },
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'wasd' },
     steps: { kind: 'button', label: 'E', keys: ['KeyE'] },
@@ -192,7 +192,6 @@ export default defineGame({
     low: { kind: 'button', label: 'Low', keys: ['KeyQ'] },
     depth: { kind: 'button', label: 'Depth', keys: ['KeyR'] },
     scene: { kind: 'button', label: 'Scene', keys: ['KeyT'] },
-    version: { kind: 'button', label: 'Version', keys: ['KeyV'] },
   },
   start: 'yard',
   scenes: {
@@ -202,17 +201,13 @@ export default defineGame({
         const stage = stage3d(ctx, { sky: { top: paper, horizon: paper, bottom: paper }, fog: { color: paper, near: 14, far: 46 }, light: { dir: [0.45, -1, 0.35], sun: 0.55, ambient: 0.62 } });
         stage.model('plain', half(-1), { image: 'stone', tile: TILE });
         stage.add('plain');
-        // Built when first shown: two versions, four numbers of steps and three depths are 24 models.
-        const name = (version: number, steps: number, cm: number): string => {
-          const n = `carved${version}-${steps}-${cm}`, k = VERSIONS[version];
-          stage.model(n, half(1), { image: 'stone', tile: TILE, relief: { height: k.height, depth: cm / 100, reach: REACH, steps, shade: k.shade } });
-          return n;
-        };
-        const right = stage.add(name(1, 16, 6));
+        const name = (steps: number, cm: number): string => `carved${steps}-${cm}`;
+        for (const cm of DEPTHS) for (const n of STEPS) stage.model(name(n, cm), half(1), { image: 'stone', tile: TILE, relief: { height: 'height', depth: cm / 100, reach: REACH, steps: n, shade: SHADE } });
+        const right = stage.add(name(16, 6));
         const label = ctx.ui.text({ anchor: 'top', dy: -14, text: '', size: 22, color: INK, align: 'center' });
-        const e = eye(ctx, stage, circle(0), 'E 步数   R 深度   V 第一版/新版   T 去石巷   空格 停/走（停下后 WASD 走动）   Q 贴地看   拖动转视角');
-        const v = yard = { eye: e, step: 2, depth: 2, version: 1, tell: () => {} };
-        const tell = v.tell = (): void => { right.model(name(v.version, STEPS[v.step], DEPTHS[v.depth])); label.set(`左：普通   |   右：凹凸（${VERSIONS[v.version].label}），${STEPS[v.step]} 步，深 ${DEPTHS[v.depth]} 厘米`); say(`version ${v.version} steps ${STEPS[v.step]} depth ${DEPTHS[v.depth]}`); };
+        const e = eye(ctx, stage, circle(0), 'E 步数   R 深度   T 去石巷   空格 停/走（停下后 WASD 走动）   Q 贴地看   拖动转视角');
+        const v = yard = { eye: e, step: 2, depth: 2, tell: () => {} };
+        const tell = v.tell = (): void => { right.model(name(STEPS[v.step], DEPTHS[v.depth])); label.set(`左：普通   |   右：凹凸，${STEPS[v.step]} 步，深 ${DEPTHS[v.depth]} 厘米`); say(`steps ${STEPS[v.step]} depth ${DEPTHS[v.depth]}`); };
         // For looking at it from a test: a fixed view, a moment of the circle, a number of steps.
         page.__relief = {
           pose: (i: number) => { e.fixed = POSES[i] ?? null; },
@@ -221,7 +216,6 @@ export default defineGame({
           glide: (t: number) => { e.fixed = { x: 0, y: 1.6, z: -8 + 0.5 * t, yaw: 0, pitch: -14 }; },
           steps: (n: number) => { const i = STEPS.indexOf(n); if (i >= 0) { v.step = i; tell(); } },
           depth: (cm: number) => { const i = DEPTHS.indexOf(cm); if (i >= 0) { v.depth = i; tell(); } },
-          version: (i: number) => { if (VERSIONS[i]) { v.version = i; tell(); } },
           scene: (to: string) => ctx.goto(to),
         };
         tell();
@@ -232,7 +226,6 @@ export default defineGame({
         if (ctx.input.pressed('scene')) { ctx.goto('lane'); return; }
         if (ctx.input.pressed('steps')) { v.step = (v.step + 1) % STEPS.length; v.tell(); }
         if (ctx.input.pressed('depth')) { v.depth = (v.depth + 1) % DEPTHS.length; v.tell(); }
-        if (ctx.input.pressed('version')) { v.version = (v.version + 1) % VERSIONS.length; v.tell(); }
         see(ctx, v.eye, dt, circle, (w) => ({ ...w, y: 0.3, pitch: -3 }));
       },
     },
@@ -241,8 +234,7 @@ export default defineGame({
         // The paper sky of the game and its light: the blocks on the right stand in it, the rock on the left in the shade.
         const paper = '#fffcf4';
         const stage = stage3d(ctx, { sky: { top: paper, horizon: paper, bottom: paper }, fog: { color: paper, near: 26, far: 330 }, tint: '#cfccc6', light: { dir: [0.8, -0.55, 0.3], sun: 0.8, ambient: 0.46 } });
-        // The drawn joints of the walls are thin: their sides are darkened more, so that the ink line stays a line.
-        const SETS: [string, Part[], string, string, number][] = [['ground', GROUND, 'stone', 'height', SHADE], ['quiet', QUIET, 'rock', 'rockHeight', 0.3], ['blocks', BLOCKS, 'ledge', 'ledgeHeight', 0.6]];
+        const SETS: [string, Part[], string, string, number][] = [['ground', GROUND, 'stone', 'height', SHADE], ['quiet', QUIET, 'rock', 'rockHeight', SHADE], ['blocks', BLOCKS, 'ledge', 'ledgeHeight', SHADE]];
         const things: Thing[] = [];
         for (const [name, parts, image, height, shade] of SETS) {
           stage.model(name, parts, { image, tile: TILE });
@@ -251,7 +243,7 @@ export default defineGame({
         }
         const label = ctx.ui.text({ anchor: 'top', dy: -14, text: '', size: 22, color: INK, align: 'center' });
         const e = eye(ctx, stage, stroll(0), 'E 开/关   F 地面/墙   R 深度   T 去灯光   空格 停/走（停下后 WASD 走动）   Q 贴墙看   拖动转视角');
-        const v: NonNullable<typeof lane> = lane = { eye: e, on: true, part: 0, depth: 1, tell: () => {} };
+        const v: NonNullable<typeof lane> = lane = { eye: e, on: true, part: 0, depth: 2, tell: () => {} };
         const tell = v.tell = (): void => {
           SETS.forEach(([name], i) => { const carved = v.on && (v.part === 0 || (v.part === 1) === (i === 0)); things[i].model(carved ? `${name}-${DEPTHS[v.depth]}` : name); });
           label.set(v.on ? `凹凸：开（${PARTS[v.part]}），深 ${DEPTHS[v.depth]} 厘米` : '凹凸：关');
@@ -289,7 +281,7 @@ export default defineGame({
         const balls: Thing[] = [], wicks: Thing[] = [], people: Thing[] = [];
         for (const ox of [-APART / 2, APART / 2]) {
           const r = room(ox), side = ox < 0 ? 'old' : 'new';
-          stage.model('floor-' + side, r.floor, { image: 'stone', tile: TILE, relief: { height: 'height', depth: 0.04, reach: REACH, steps: 16, shade: SHADE } });
+          stage.model('floor-' + side, r.floor, { image: 'stone', tile: TILE, relief: { height: 'height', depth: 0.06, reach: REACH, steps: 16, shade: SHADE } });
           stage.model('walls-' + side, r.walls, { image: 'rock', tile: TILE });
           stage.add('floor-' + side); stage.add('walls-' + side);
           wicks.push(stage.add('wick', { x: ox + LAMP.x, y: LAMP.y, z: LAMP.z }));
