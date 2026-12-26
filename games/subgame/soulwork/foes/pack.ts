@@ -170,6 +170,7 @@ export class Pack {
       if (f.stance === 'open' && !m.wasOpen && m.phase === 0) m.broken = Math.min(s.legs, m.broken + 1);
       m.wasOpen = f.stance === 'open'; if (f.stance === 'hurt' && f.move === 'killed' && him.load >= 2 && m.phase === 0) m.through = true;
     }
+    if (m.phase && s.phases[m.phase].tall) f.tall = s.phases[m.phase].tall as number;
     if (m.phase && s.phases[m.phase].radius) f.r = (s.phases[m.phase].radius as number) - m.shed * (s.phases[m.phase].less ?? 0);
     m.hp = f.hp;
     if (f.stance === 'dead') { o.lift = 0; return o; }

@@ -209,7 +209,7 @@ const household: Sort = {
   gathers: { do: 'catch', heal: 0.05, speed: 3.6 },
   phases: [
     phase(1, 1.9, [0.6, 1.8], [0.9, 1.7], { pace: [1, 1.12] }),
-    phase(0.55, 2.7, [0.7, 2.2], [0.7, 1.4], { pace: [1, 1.25], enter: 'collapse', radius: 1.85, less: 0.2 }),
+    phase(0.55, 2.7, [0.7, 2.2], [0.7, 1.4], { pace: [1, 1.25], enter: 'collapse', tall: 1.9, radius: 1.85, less: 0.2 }),
   ],
   moves: table([
     // ── The house ──

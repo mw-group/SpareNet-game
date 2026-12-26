@@ -339,7 +339,7 @@ household.poses = {
 // ───────── The third area ─────────
 
 /** A line on the ground, drawn from the feet outwards; `far` as long as the blow reaches. It hangs on no other part: it does not lean with the body. */
-const mark = (id: string, side: number, yaw: number, far: number): Part => ({ id, at: [side, 0.04, 0], size: [0.34, 0.04, far], mid: [0, 0, far / 2], look: 'iron' });
+const mark = (id: string, side: number, yaw: number, far: number): Part => ({ id, at: [side, 0.04, 0], size: [0.34, 0.04, far], mid: [0, 0, far / 2], look: 'lead' });
 const no: Put = { s: [0, 0, 0] };
 /** So much of the line is there: thin while it is drawn, broad when the blow comes down on it. */
 const drawn = (yaw: number, long: number, broad = 0.75, down = 0): Put => ({ r: [0, yaw, 0], m: [0, down, 0], s: [broad, 1, long] });
