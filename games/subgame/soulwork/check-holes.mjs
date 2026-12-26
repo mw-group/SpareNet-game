@@ -128,6 +128,62 @@ if (process.env.VIEW) {
 /** Looked at aslant, one goes a long way through a body that is painted thinner than it is, and yet meets its own other side. */
 const own = ([x, y, z]) => land.blocked(x, z, y - 0.05, 0.3, 0.1);
 const doors = areas.flatMap((a) => a.walls.filter((w) => w.door)), inDoor = ([x, , z]) => doors.some((w) => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), u = (w.b[0] - w.a[0]) / l, v = (w.b[1] - w.a[1]) / l, s = (x - w.a[0]) * u + (z - w.a[1]) * v; return s > 0 && s < l && Math.abs((z - w.a[1]) * u - (x - w.a[0]) * v) < 0.8; });
+// ENDS=1: only the ends and the corners of the walls, each looked at from where one stands. Kinds, the first two seen in the picture, the others in the map:
+//   open     one looks into the wall: its end or its corner is not shut      through  the map has a wall there and the picture shows what is behind it
+//   notch    round the outside of a corner neither of the two walls reaches  crack    a wall ends a little before the next one
+//   inside   a wall of another look stands within a wall
+if (process.env.ENDS) {
+  const SOLID = /^(wall|cliff|earth|rock|heap|shaft|plaster|low|house|stone|brick|iron|counter)/, round = (v) => Math.round(v * 10) / 10, out = [];
+  for (const a of areas) {
+    if (only.length && !only.includes(a.id)) continue;
+    const walls = a.walls.filter((w) => !w.door && SOLID.test(w.look) && w.look !== 'unseen' && w.y1 - w.y0 > 0.6 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) > 0.05).map((w) => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); return { w, l, u: [(w.b[0] - w.a[0]) / l, (w.b[1] - w.a[1]) / l] }; });
+    /** How far the point lies outside the wall as one looks down on it; 0: within. */
+    const away = ({ w, l, u }, x, z) => { const s = (x - w.a[0]) * u[0] + (z - w.a[1]) * u[1], v = Math.abs((x - w.a[0]) * u[1] - (z - w.a[1]) * u[0]); return Math.hypot(Math.max(-s, 0, s - l), Math.max(0, v - w.t / 2)); };
+    const lies = (q, x, z, y) => q.w.y0 < y && q.w.y1 > y && away(q, x, z) < 0.015, covered = (x, y, z) => walls.some((q) => lies(q, x, z, y)) || a.walls.some((w) => w.look !== 'unseen' && w.look !== 'rail' && !w.door && !SOLID.test(w.look) && w.y0 < y && w.y1 > y && (() => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1; return away({ w, l, u: [(w.b[0] - w.a[0]) / l, (w.b[1] - w.a[1]) / l] }, x, z) < 0.015; })()) || a.floors.some((f) => { const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), h = f.p.reduce((n, q) => n + q[2], 0) / f.p.length; return x > Math.min(...xs) && x < Math.max(...xs) && z > Math.min(...zs) && z < Math.max(...zs) && y < h && y > h - (f.thick ?? 0.4); });
+    const mine = eyes.filter((e) => { const k = at(e.x, e.y - 1.9, e.z); return k === a.id || a.next.includes(k); });
+    /** From where the point is seen, near ones first, no two from nearly the same side. */
+    const from = (x, y, z, far = 45, many = 5) => { const l = mine.map((e) => ({ e, d: Math.hypot(e.x - x, e.y - y, e.z - z) })).filter((q) => q.d < far && q.d > 1.2).sort((p, q) => p.d - q.d), r = []; let tried = 0; for (const { e, d } of l) { if (r.length >= many || tried++ > 160) break; const k = Math.atan2(e.x - x, e.z - z); if (r.some((q) => Math.abs(Math.atan2(Math.sin(q.k - k), Math.cos(q.k - k))) < 0.5)) continue; if (land.ray({ x: e.x, y: e.y - 0.2, z: e.z }, { x, y, z }) > 1 - 0.12 / d) r.push({ e, d, k }); } return r; };
+    const add = (kind, w, x, y, z, more, by) => { const o = out.find((q) => q.kind === kind && q.area === a.id && Math.hypot(q.x - x, q.z - z) < 1 && (kind === 'open' || kind === 'through' || Math.abs(q.y - y) < 2)); if (o) { o.n++; o.d = Math.min(o.d, by?.d ?? 999); o.y1 = Math.max(o.y1, y); o.y = Math.min(o.y, y); return; } out.push({ kind, area: a.id, x, y, y1: y, z, look: w.look, more, d: by?.d ?? 999, e: by?.e, n: 1 }); };
+    for (const q of walls) {
+      const { w, u } = q, n = [-u[1], u[0]];
+      for (const s of [-1, 1]) {
+        const p = s < 0 ? w.a : w.b, o = [u[0] * s, u[1] * s], heights = [w.y1 - 0.12, w.y1 - 0.7, w.y0 + (w.y1 - w.y0) * 0.66, w.y0 + (w.y1 - w.y0) * 0.33, w.y0 + 1.4].filter((y, i, l) => y > w.y0 + 0.2 && l.indexOf(y) === i);
+        // In the picture.
+        for (const side of [-1, 0, 1]) for (const y of heights) {
+          const x = p[0] + n[0] * side * (w.t / 2 + 0.05) + o[0] * (side ? -0.05 : 0.05), z = p[1] + n[1] * side * (w.t / 2 + 0.05) + o[1] * (side ? -0.05 : 0.05); if (covered(x, y, z)) continue;
+          for (const v of from(x, y, z, 45, 2)) for (const k of [-0.5, -0.3, -0.15, -0.05, 0.05, 0.15, 0.3]) for (const j of [0, -0.35]) {
+            const e = [v.e.x, v.e.y - 0.2, v.e.z], c = Math.cos(v.k), i = Math.sin(v.k), g = [x + c * k - e[0], y + j - e[1], z - i * k - e[2]], l = Math.hypot(...g), d = g.map((m) => m / l); near.ray(...e, ...d, 0.05, 120, hit); const [f, , b] = hit;
+            if (b > 0.7 && b < f - 0.06 && Math.abs(b - l) < 2.5) add('open', w, p[0], y, p[1], '', v);
+            else { const m = land.ray({ x: e[0], y: e[1], z: e[2] }, { x: e[0] + d[0] * 120, y: e[1] + d[1] * 120, z: e[2] + d[2] * 120 }) * 120; if (m > 1 && Math.abs(m - l) < 1.2 && f > m + 2.5 && !/^(heap|earth|low)/.test(w.look) && walls.some((r) => [0.12, 0.3].every((g) => away(r, e[0] + d[0] * (m + g), e[2] + d[2] * (m + g)) < 0.001 && r.w.y1 > e[1] + d[1] * (m + g) + 0.1 && r.w.y0 < e[1] + d[1] * (m + g)))) add('through', w, p[0], y, p[1], '', v); }
+          }
+        }
+        // In the map: its two outer edges, against each wall that comes to the same corner.
+        for (const r of walls) if (r !== q && Math.min(w.y1, r.w.y1) - Math.max(w.y0, r.w.y0) > 0.5) {
+          const y = Math.min(w.y1, r.w.y1) - 0.2, gap = away(r, p[0], p[1]);
+          const near2 = [r.w.a, r.w.b].map((c, i) => [Math.hypot(c[0] - p[0], c[1] - p[1]), i]).sort((m, k) => m[0] - k[0])[0];
+          if (near2[0] < (w.t + r.w.t) / 2 + 0.05 && walls.indexOf(r) > walls.indexOf(q)) {
+            const t = near2[1] ? r.w.b : r.w.a, ro = near2[1] ? r.u : r.u.map((m) => -m), rn = [-r.u[1], r.u[0]], turn = Math.abs(u[0] * r.u[1] - u[1] * r.u[0]); if (turn < 0.05) continue;
+            // The outer edges are those that look away from the other wall.
+            const ce = [p[0] - n[0] * Math.sign(n[0] * -ro[0] + n[1] * -ro[1]) * w.t / 2, p[1] - n[1] * Math.sign(n[0] * -ro[0] + n[1] * -ro[1]) * w.t / 2], cr = [t[0] - rn[0] * Math.sign(rn[0] * -o[0] + rn[1] * -o[1]) * r.w.t / 2, t[1] - rn[1] * Math.sign(rn[0] * -o[0] + rn[1] * -o[1]) * r.w.t / 2];
+            const m = [(ce[0] + cr[0]) / 2, (ce[1] + cr[1]) / 2], wide = Math.hypot(ce[0] - cr[0], ce[1] - cr[1]); if (wide < 0.06 || covered(m[0], y, m[1])) continue;
+            const dir = [m[0] - (p[0] + t[0]) / 2, m[1] - (p[1] + t[1]) / 2], dl = Math.hypot(...dir) || 1, v = from(m[0] + dir[0] / dl * 0.15, y, m[1] + dir[1] / dl * 0.15, 60, 1)[0]; add('notch', w, m[0], y, m[1], `缺口宽 ${wide.toFixed(2)}，${w.look}+${r.w.look}`, v);
+          } else if (gap > 0.03 && gap < 0.7) {
+            const m = [p[0] + o[0] * gap / 2, p[1] + o[1] * gap / 2]; if (away(r, p[0] + o[0] * (gap + 0.05), p[1] + o[1] * (gap + 0.05)) > 0.02 || covered(m[0], y, m[1])) continue;
+            const v = from(m[0] + n[0] * (w.t / 2 + 0.1), y, m[1] + n[1] * (w.t / 2 + 0.1), 60, 1)[0] ?? from(m[0] - n[0] * (w.t / 2 + 0.1), y, m[1] - n[1] * (w.t / 2 + 0.1), 60, 1)[0]; add('crack', w, m[0], y, m[1], `缝宽 ${gap.toFixed(2)}，${w.look}+${r.w.look}`, v);
+          }
+        }
+      }
+      // A wall that runs within another one, and of another look.
+      for (const r of walls) if (r !== q && r.w.look !== w.look && r.w.t >= w.t && Math.abs(u[0] * r.u[1] - u[1] * r.u[0]) < 0.35 && Math.min(w.y1, r.w.y1) - Math.max(w.y0, r.w.y0) > 0.8) {
+        let k = 0; for (let i = 1; i < 10; i++) if (away(r, w.a[0] + (w.b[0] - w.a[0]) * i / 10, w.a[1] + (w.b[1] - w.a[1]) * i / 10) < 0.01) k++; if (k * q.l / 9 < 0.5) continue;
+        const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2, y = Math.min(w.y1, r.w.y1) - 0.3, v = [1, -1].map((g) => from(x + n[0] * g * (r.w.t + 0.2), y, z + n[1] * g * (r.w.t + 0.2), 60, 1)[0]).find(Boolean); add('inside', w, x, y, z, `${w.look} 在 ${r.w.look} 里面，长 ${q.l.toFixed(1)}`, v);
+      }
+    }
+  }
+  const order = ['open', 'through', 'notch', 'crack', 'inside']; out.sort((p, q) => order.indexOf(p.kind) - order.indexOf(q.kind) || p.area.localeCompare(q.area) || p.d - q.d);
+  for (const kind of order) { const l = out.filter((o) => o.kind === kind), by = {}; for (const o of l) { by[o.area] ??= [0, 0]; by[o.area][o.d < 999 ? 0 : 1]++; } console.log(`${kind}: ${Object.entries(by).map(([k, [m, h]]) => `${k} ${m} seen, ${h} hidden`).join('; ') || 'none'}`); for (const o of l) if (o.d < 999 || process.env.ALL) console.log(`  ${o.area}\t${round(o.x)}, ${round(o.y)}${o.y1 - o.y > 0.3 ? '..' + round(o.y1) : ''}, ${round(o.z)}\t${o.look}\t${o.more}\t${o.d < 999 ? `${o.d.toFixed(0)} m from ${round(o.e.x)} ${round(o.e.y)} ${round(o.e.z)}` : 'not seen'}`); }
+  if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify(out)); process.exit(out.some((o) => o.d < 999 && order.indexOf(o.kind) < 2) ? 1 : 0);
+}
 const found = new Map(); let rays = 0, looked = 0;
 const note = (kind, name, p, size, e, dir, d) => { const k = `${kind} ${name} ${Math.round(p[0] / 4)},${Math.round(p[1] / 4)},${Math.round(p[2] / 4)}`; const o = found.get(k); if (o) { o.n++; if (d < o.d) Object.assign(o, { d, e, dir, p }); } else found.set(k, { kind, name, p, n: 1, d, e, dir }); };
 for (const spot of eyes) {
