@@ -29,7 +29,7 @@ export class Eye {
   private x = 0; private y = 0; private z = 0; private far = FAR; private idle = 9; private locked = 0; private mx = 0; private my = 0; private mz = 0; private side = 0.35; private over = 0;
 
   /** At once behind the hero. */
-  behind(h: Body): void { this.yaw = this.wasYaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.sideways = this.seek = this.climb = this.climbV = this.roomV = this.lean = this.aside = this.hold = this.turning = this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = this.near = this.drawn = 0; }
+  behind(h: Body): void { this.yaw = this.wasYaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.sideways = this.seek = this.climb = this.climbV = this.roomV = this.lean = this.aside = this.hold = this.turning = this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = this.near = this.drawn = this.pressed = 0; this.kept = 1; }
 
   /** Seconds that he still counts as on a lift: the point the eye hangs on comes after him. */
   private ride = 0;
@@ -55,20 +55,20 @@ export class Eye {
       const seen = k * ROUND < 1 || [-0.28, 0.28].every((w) => ground.ray(eye, { x: h.x + Math.cos(a) * w, y: h.y + 1.1, z: h.z - Math.sin(a) * w }, 0, true) >= 1);
       return seen ? k * ROUND : 1;
     };
-    const plain = foe ? room(0, this.pitch) : ROUND; this.stay -= dt; this.tight = !foe ? 0 : plain < 2.1 ? 0.6 : plain > 2.8 ? this.tight - dt : this.tight;
+    const plain = foe ? room(0, this.pitch) : ROUND; this.stay -= dt; this.tight = !foe ? 0 : plain < 2.1 || (this.pressed > 0.5 && !this.tight && this.stay < 0) ? 0.6 : plain > 2.8 ? this.tight - dt : this.tight;
     if (this.tight > 0) {
-      const was = this.wayO || this.wayP; let best = -9, o = 0, p = 0;
+      const was = this.wayO || this.wayP, stay = this.stay > 0 && was && room(this.wayO, this.wayP) > 1.2; let best = -9, o = 0, p = 0;
       for (const u of [0, 25, -25, 45, -45, 65, -65, 80, -80, 100, -100]) for (const v of [4, 18, 34, 50, 87]) {
         // Much room is good, a long way round and a steep look are not, and the way once taken is kept. In a corner only the way straight up is free, under a low roof only a low one.
-        const same = was && u === this.wayO && v === this.wayP, side = was && Math.sign(u) === Math.sign(this.wayO); if (this.stay > 0 && was && !side) continue;
+        const same = was && u === this.wayO && v === this.wayP, side = was && Math.sign(u) === Math.sign(this.wayO); if (stay && !side) continue;
         const k = Math.min(room(u, v), 3.2) - Math.abs(u) / 70 - (v > 60 ? 1.5 : v < 9 ? 0.3 : v / 90) + (same ? 0.35 : 0) + (side ? 0.4 : 0); if (k > best) { best = k; o = u; p = v; }
       }
       if (!was || Math.sign(o) !== Math.sign(this.wayO)) this.stay = 1.2; if (best > -9) { this.wayO = o; this.wayP = p; }
     } else this.wayO = this.wayP = 0;
-    this.bend = soft(this.bend, this.wayO, this.tight > 0 ? 4.5 : 3, dt); this.steep = soft(this.steep, this.wayP ? this.wayP - this.pitch : 0, this.tight > 0 ? 4.5 : 3, dt);
+    const rate = this.tight > 0 ? 4.5 + 4 * this.pressed : 3; this.bend = soft(this.bend, this.wayO, rate, dt); this.steep = soft(this.steep, this.wayP ? this.wayP - this.pitch : 0, rate, dt);
   }
   /** Nobody locked on: how far the eye has gone up, and to the side, because there is no room behind him. `yaw` and `pitch` stay as his hand left them. */
-  private climb = 0; private aside = 0; private lean = 0; private sideways = 0; private flat = false; private seek = 0; private climbV = 0; private roomV = 0; private shrug = 0; private hold = 0; private turning = 0; private wasYaw = 0;
+  private climb = 0; private aside = 0; private lean = 0; private sideways = 0; private flat = false; private seek = 0; private climbV = 0; private roomV = 0; private shrug = 0; private hold = 0; private turning = 0; private wasYaw = 0; private pressed = 0; private kept = 1;
   /** How far before his head the point may lie that a steep eye hangs over. */
   private space(ground: Ground): number { const a = this.yaw / DEG; return Math.max(0, ground.ray({ x: this.x, y: this.y, z: this.z }, { x: this.x + Math.sin(a), y: this.y, z: this.z + Math.cos(a) }, 0.3, true) - 0.05) * 0.45; }
   /** With a wall behind him it goes up and looks down on him, as far as that takes; only where a roof forbids it a little to the side. It looks a few steps ahead and to both sides, so that it has begun before the wall is there. */
@@ -84,7 +84,7 @@ export class Eye {
     const room = (o: number, p: number): number => Math.min(ray(0, o, p), ray(AHEAD, o, p), ray(AHEAD * 2, o, p) + 0.4, ray(0, o + 14, p) + 0.5, ray(0, o - 14, p) + 0.5, ...(Math.abs(lead) > 4 ? [ray(0, o + lead, p) + 0.3, ray(0, o + lead / 2, p) + 0.1] : [])), want = Math.max(1.75, WANT - 0.05 + Math.min(0, base) * 0.025);
     /** The least slant with room enough, or the one with the most. */
     const least = (o: number): [number, number] => { let was = 0, most = -1, at = base; for (let p = base; ; p = Math.min(TOP, p + 6)) { const m = room(o, p); if (m >= want) return [p === base ? p : p - 6 * (m - want) / Math.max(0.01, m - was), m]; if (m > most + 0.1) { most = m; at = p; } was = m; if (p >= TOP) return [at, most]; } };
-    let [to, most] = turned > 0.02 ? [base, WANT] : least(0), o = 0;
+    let [to, most] = least(0), o = 0;
     // Under a low roof up is no way either, and level there is more room than aslant. The way round is looked for now and then and kept meanwhile.
     if (most >= 1.5) { this.sideways = 0; this.flat = false; } else {
       if ((this.seek -= dt) <= 0) { this.seek = 0.15; let best = most + 0.25; this.sideways = 0; this.flat = false; for (const u of [0, 15, -15, 30, -30, 45, -45, 65, -65, 85, -85, 110, -110]) { for (const flat of [false, true]) { if (flat && base < 5) continue; const m = (flat ? room(u, FLAT) : least(u)[1]) - Math.abs(u) / 130 + (Math.sign(u) === Math.sign(Math.round(this.aside / 9)) ? 0.3 : 0); if (m > best) { best = m; this.sideways = u; this.flat = flat; } } } }
@@ -116,7 +116,9 @@ export class Eye {
       far = FAR + Math.min(1.1, big * 0.55) + Math.min(1.2, Math.max(0, d - 4) * 0.12) + Math.min(3, high) * 0.4;
       const reach = Math.min(0.34, 1.7 / Math.max(1, d)); mx = dx * reach; mz = dz * reach; my = (foe.y - h.y) * reach + big * 0.24;
     } else {
-      this.yaw += look.x; this.pitch = Math.max(LOWEST, Math.min(HIGHEST, this.pitch - look.y));
+      this.yaw += look.x;
+      // On a ladder it comes round behind him: there the wall he climbs is never between them.
+      if (h.way === 'climb' && this.idle > 0.8) this.yaw += turn(this.yaw, h.face) * (1 - Math.exp(-2.2 * dt)); this.pitch = Math.max(LOWEST, Math.min(HIGHEST, this.pitch - look.y));
       // Without a hand on it, it comes slowly round behind one who walks away; never when he walks towards it.
       const pace = Math.hypot(h.vx, h.vz);
       if (this.idle > (touch ? 0.8 : 2.6) && pace > 1.2 && h.way === 'ground') {
@@ -155,23 +157,30 @@ export class Eye {
       const feel = (o: number, x = 0, z = 0): number => { const q = b + o / DEG; return ground.ray({ x: from.x + x, y: from.y, z: from.z + z }, { x: from.x + x - Math.sin(q) * Math.cos(p) * this.far, y: to.y, z: from.z + z - Math.cos(q) * Math.cos(p) * this.far }, skin, true) * this.far; };
       // Where it has gone round to the side it lies close along a wall, and what is beside it says nothing.
       const wide = 8 * Math.max(turned, Math.min(1, Math.abs(this.aside) / 30)), near = Math.min(clear, feel(9) + 0.5 + wide, feel(-9) + 0.5 + wide, feel(20) + 1.3 + wide, feel(-20) + 1.3 + wide, feel(0, h.vx * AHEAD, h.vz * AHEAD) + 0.2, feel(0, h.vx * AHEAD * 2, h.vz * AHEAD * 2) + 0.9);
-      [this.room, this.roomV] = ease(this.room, this.roomV, near, near < this.room ? 11 : 3.5, 12, dt); if (this.room > clear) this.room = Math.max(clear, this.room - FAST * dt);
+      const wants = Math.max(near, Math.min(clear, 2.4 * this.locked));
+      [this.room, this.roomV] = ease(this.room, this.roomV, wants, wants < this.room ? 11 : 3.5, 12, dt); if (this.room > clear) this.room = Math.max(clear, this.room - FAST * dt); this.room = Math.max(0, this.room);
     }
     this.drawn = soft(this.drawn, this.near * Math.max(0, Math.min(1, this.room - 2.4)), this.near ? 4 : 2, dt);
     const q = this.room * (1 - this.drawn) / this.far, eye = { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q, z: from.z + (to.z - from.z) * q };
     // Pressed against a wall it looks over the hero's shoulder from a little higher, as far as the ceiling allows.
     const shy = Math.max(0, 1.5 - this.room) * 0.45 * (1 - raised); this.shrug = soft(this.shrug, shy && shy * ground.ray(eye, { x: eye.x, y: eye.y + shy, z: eye.z }, 0.15, true), 8, dt); eye.y += this.shrug;
+    // The point it hangs on may itself be close to a wall, and a wall one already touches stops no ray. So once more from his own head: what lies behind a wall from there is no place for an eye.
+    const own = { x: h.x, y: this.y, z: h.z }, whole = this.ride > 0 || this.locked < 0.1 ? 1 : ground.ray(own, eye, 0.1, true), least = this.kept - 20 * dt / Math.max(0.5, this.room); this.kept = Math.max(least, Math.min(whole, soft(this.kept, 1, 6, dt))); eye.x = own.x + (eye.x - own.x) * this.kept; eye.y = own.y + (eye.y - own.y) * this.kept; eye.z = own.z + (eye.z - own.z) * this.kept;
     const l = this.locked;
     const at = { x: from.x + this.mx * l + Math.sin(b) * Math.cos(p) * 2, y: from.y + this.my * l - Math.sin(p) * 2, z: from.z + this.mz * l + Math.cos(b) * Math.cos(p) * 2 };
     // From the side it looks between the two, from his feet to the top of the foe, and as wide as that takes; and it turns no faster than one can follow.
     type V = [number, number, number]; const v = (x: number, y: number, z: number): V => { const n = Math.hypot(x, y, z) || 1; return [x / n, y / n, z / n]; }, n = v(at.x - eye.x, at.y - eye.y, at.z - eye.z); let fov = FOV;
     if (foe) this.top = { x: foe.x, y: foe.y + Math.min(3, high) + foe.tall, z: foe.z };
-    if (turned > 0.001) {
-      const i = v(h.x - eye.x, h.y + 0.3 - eye.y, h.z - eye.z), j = v(this.top.x - eye.x, this.top.y - eye.y, this.top.z - eye.z), k = v(i[0] + j[0], i[1] + j[1], i[2] + j[2]);
-      for (const c of [0, 1, 2]) n[c] += (k[c] - n[c]) * turned;
-      fov += (Math.max(66, Math.min(78, Math.acos(Math.max(-1, Math.min(1, i[0] * j[0] + i[1] * j[1] + i[2] * j[2]))) * DEG + 8)) - FOV) * turned;
+    // Close to him because of a wall it does the same, or he would be below the picture.
+    this.pressed = soft(this.pressed, foe ? Math.max(0, Math.min(1, (2 - Math.hypot(eye.x - h.x, eye.y - h.y - HEAD, eye.z - h.z)) / 0.8)) : 0, foe ? 10 : 3, dt); const both = Math.max(turned, this.pressed);
+    if (both > 0.001) {
+      const i = v(h.x - eye.x, h.y + 0.3 + this.pressed - eye.y, h.z - eye.z), j = v(this.top.x - eye.x, this.top.y - eye.y, this.top.z - eye.z), apart = Math.acos(Math.max(-1, Math.min(1, i[0] * j[0] + i[1] * j[1] + i[2] * j[2]))) * DEG;
+      // Too far apart for one picture: he stays in it, and of the foe the lower part.
+      const w = Math.min(0.5, 35 / Math.max(1, apart)), sin = Math.max(0.01, Math.sin(apart / DEG)), p1 = apart > 2 ? Math.sin((1 - w) * apart / DEG) / sin : 1, p2 = apart > 2 ? Math.sin(w * apart / DEG) / sin : 1, k = v(i[0] * p1 + j[0] * p2, i[1] * p1 + j[1] * p2, i[2] * p1 + j[2] * p2);
+      for (const c of [0, 1, 2]) n[c] += (k[c] - n[c]) * both;
+      fov += (Math.max(66, Math.min(78, apart + 8)) - FOV) * both;
     }
-    const off = Math.acos(Math.max(-1, Math.min(1, (n[0] * this.dir[0] + n[1] * this.dir[1] + n[2] * this.dir[2]) / Math.hypot(...n) / Math.hypot(...this.dir)))) * DEG, share = this.slow = Math.max(turned, this.slow - 1.5 * dt);
+    const off = Math.acos(Math.max(-1, Math.min(1, (n[0] * this.dir[0] + n[1] * this.dir[1] + n[2] * this.dir[2]) / Math.hypot(...n) / Math.hypot(...this.dir)))) * DEG, share = this.slow = Math.max(both, this.slow - 1.5 * dt);
     const part = share > 0.001 ? Math.min(1 - Math.exp(-(9 + 200 * (1 - share) ** 4) * dt), (180 + 3000 * (1 - share) ** 8) * dt / Math.max(off, 0.01)) : 1; for (const c of [0, 1, 2]) this.dir[c] += (n[c] - this.dir[c]) * part; this.wide = soft(this.wide, fov, 6, dt);
     at.x = eye.x + this.dir[0] * 4; at.y = eye.y + this.dir[1] * 4; at.z = eye.z + this.dir[2] * 4;
     this.look = { eye, at, fov: this.wide };
