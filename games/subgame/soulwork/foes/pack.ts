@@ -533,7 +533,8 @@ export class Pack {
       if (f.move === q.kinds.parry[0]) { if (f.t > 1.2) w.sore = 0; if (f.t >= mv.hit && him.move === 'bounce' && gap < 2.2) this.borrow(o, f, m, s, q, 'light1', 0.42, field); return true; }
       // It may be struck while it asks, but not hammered upon: the third slow blow running meets its raised hands.
       if (f.move === q.ask && w.shy === 1 && w.row >= 3 && gap < 2.8 && him.busy === 'swing' && him.t < 0.12) { o.face = bearing(f, him); o.turn = 720; this.begin(o, f, m, s, q.kinds.parry[0], 1); return true; }
-      if (m.linked !== f.move && mv.reach > 0 && f.t >= Math.max(mv.miss, mv.next ?? 0)) { m.linked = f.move; const next = mv.then?.light; if (next && s.moves[next] && gap < s.moves[next].reach && this.rnd() < (f.move === 'light1' ? 0.6 : 0.35) + 0.1 * Math.min(3, w.used.light / 6)) this.borrow(o, f, m, s, q, next, 0.46, field); }
+      // From three metres off nobody gets away between one blow and the next: with the long ones it goes on half as often.
+      if (m.linked !== f.move && mv.reach > 0 && f.t >= Math.max(mv.miss, mv.next ?? 0)) { m.linked = f.move; const next = mv.then?.light; if (next && s.moves[next] && gap < s.moves[next].reach && this.rnd() < ((field?.blows?.[next]?.reach ?? s.moves[next].reach) > 3 ? 0.5 : 1) * (f.move === 'light1' ? 0.6 : 0.35) + 0.1 * Math.min(3, w.used.light / 6)) this.borrow(o, f, m, s, q, next, 0.46, field); }
       return true;
     }
     if (f.stance !== 'idle' || !m.awake) return false;
