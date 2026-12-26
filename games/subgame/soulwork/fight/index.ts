@@ -30,7 +30,7 @@ export function prepare(common: Common): void { C = common; }
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
   build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
-  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0,
+  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0, tied: null, daze: 0, wall: 0, into: null, deep: 0, since: 9,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
   id: 0, sort, key: '', x: 0, y: 0, z: 0, face: 0, r, tall, stance: 'idle', t: 0, way: 'ground', wayT: 0, move: '', landed: '', vx: 0, vz: 0, vy: 0, from: 0,
@@ -91,10 +91,13 @@ function push(b: Body, x: number, z: number, metres: number, straight = false): 
 function drive(b: Body, mv: Move, o: Body, metres: number): void { if (mv.straight) push(o, Math.sin(b.face / DEG), Math.cos(b.face / DEG), metres, true); else push(o, o.x - b.x, o.z - b.z, metres); }
 /** Metres a second of a push that is meant to be seen. */
 const DRIVES = 7;
+/** Something stood in the way of whoever was driven: it does not know for a while where it is. */
+function dazed(f: Field, b: Body): void { const m = mind(b), secs = m.wall; m.wall = 0; if (!secs || b.stance === 'dead' || b.stance === 'open' || m.pair) return; suffer(b, 'hurt', 'hurt-big'); m.daze = secs; f.tell({ t: 'dazed', who: b, at: { x: b.x, y: b.y + 1.2, z: b.z } }); }
 /** A shove spends itself: fast at first. */
 function shoved(f: Field, b: Body, dt: number): void {
   const m = mind(b); if (m.left <= 0) return;
-  if (m.straight) { const to = f.ground.move(b.x, b.z, b.y, m.sx * 0.15, m.sz * 0.15, b.r); if (Math.hypot(to.x - b.x - m.sx * 0.15, to.z - b.z - m.sz * 0.15) > 0.03) { m.left = 0; return; } }
+  if (m.straight) { const to = f.ground.move(b.x, b.z, b.y, m.sx * 0.15, m.sz * 0.15, b.r); if (Math.hypot(to.x - b.x - m.sx * 0.15, to.z - b.z - m.sz * 0.15) > 0.03) { m.left = 0; dazed(f, b); return; } }
+  if (m.left < 0.03) m.wall = 0;
   const step = Math.min(m.left, Math.min(Math.max(m.left * 11, 0.5), m.straight ? DRIVES : 999) * dt); m.left -= step; b.vx += m.sx * step / dt; b.vz += m.sz * step / dt;
 }
 /** Nobody stands in anybody. The heavier one stays. */
@@ -158,7 +161,7 @@ export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
   const kept = h.stance === 'act' && !!m.mv && h.t >= m.mv.hit * 0.7 && h.t < (m.mv.next ?? m.mv.free);
   if (m.want && !kept && (m.wantT -= dt) <= 0) m.want = '';
   mire(f, dt); if (m.nails.length) fetch(f); if (m.post && !m.post.down && (m.post.left -= dt) <= 0) topple(f);
-  m.rest += dt; m.calm += dt; m.rolledT += dt; m.keen = Math.max(0, m.keen - dt);
+  m.rest += dt; m.calm += dt; m.rolledT += dt; m.keen = Math.max(0, m.keen - dt); m.since += dt;
   shield(h, w, dt);
   if (h.stance === 'idle') walking(f, w, dt); else busy(f, w, dt);
   breath(f, B, dt);
@@ -216,7 +219,7 @@ const covers = (h: HeroBody, S: Shield | null, off: number): boolean => !!S && h
 function breath(f: Field, B: Build, dt: number): void {
   const h = f.hero, m = mind(h);
   if (h.running) return;
-  if (m.rest > B.breath && (h.stance === 'idle' || (h.stance === 'act' && (h.move === 'drink' || h.move === 'guard-hit')))) h.stamina = Math.min(h.staminaMax, h.stamina + B.back * (h.guard ? 0.35 : 1) * dt);
+  if (m.rest > B.breath && (h.stance === 'idle' || (h.stance === 'act' && (h.move === 'drink' || h.move === 'guard-hit')))) h.stamina = Math.min(h.staminaMax, h.stamina + B.back * (h.guard ? 0.35 : 1) * (B.still && h.stance === 'idle' && Math.hypot(h.vx, h.vz) < 0.1 ? B.still : 1) * dt);
   if (h.stamina > h.staminaMax * 0.25) m.winded = false;
   if (m.calm > C.calm) h.poise = Math.min(h.poiseMax, h.poise + h.poiseMax * C.whole * dt);
 }
@@ -489,7 +492,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   if (o.lift !== undefined) b.lift += Math.max(-3 * dt, Math.min(3 * dt, o.lift - b.lift));
   const heal = (o as Order & { heal?: number }).heal; if (heal && b.stance !== 'dead') b.hp = Math.min(b.hpMax, b.hp + heal);
   if (b.stop > 0) { b.stop -= dt; return; }
-  const step = b.stance === 'act' ? dt * b.pace : dt, wild = b.stance === 'act' && !m.pair ? m.mv?.heedless : undefined; m.calm += dt; b.target = f.hero; b.loose = !!wild && b.t >= wild[0] && b.t <= wild[1];
+  const step = b.stance === 'act' ? dt * b.pace : dt, wild = b.stance === 'act' && !m.pair ? m.mv?.heedless : undefined; m.calm += dt; b.target = f.hero; b.loose = (!!wild && b.t >= wild[0] && b.t <= wild[1]) || (m.straight && m.left > 0);
   if (m.calm > (s.calm ?? C.calm) && b.stance !== 'open') { b.poise = Math.min(b.poiseMax, b.poise + b.poiseMax * C.whole * dt); m.row = 0; }
   const mv = m.mv, was = b.t;
   if (b.stance === 'idle') {
@@ -503,8 +506,9 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
     if (b.t >= mv.free) free(b);
   } else {
     b.t += dt;
-    const T = b.stance === 'open' ? s.open ?? C.open : b.stance === 'dead' ? Infinity : act(b)?.time ?? 0.5;
+    const T = b.stance === 'open' ? s.open ?? C.open : b.stance === 'dead' ? Infinity : Math.max(act(b)?.time ?? 0.5, b.stance === 'hurt' ? m.daze : 0);
     if (b.t >= T) {
+      m.daze = 0;
       if (b.stance === 'open') { b.poise = b.poiseMax; free(b); }
       else if ((b.move === 'killed' || b.move === 'stabbed') && !s.big) stance(b, 'down', 'down'), m.pair = null;
       else if (b.move === 'down') stance(b, 'down', 'rise'); else free(b);
@@ -513,7 +517,24 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   const deep = b.stance !== 'dead' && !b.hidden && b.lift < 0.3 && swims(f, b); if (deep !== (b.mired === 2)) { b.mired = deep ? 2 : 0; if (deep) f.tell({ t: 'mired', who: b }); }
   const slow = (deep ? WADES : 1) * (1 - m.stuck * (s.big ? nailsOf(f).boss : nailsOf(f).slow)); if (slow < 1) { b.vx *= slow; b.vz *= slow; }
   shoved(f, b, dt); rams(f, b); if (b.stance !== 'dead') { apart(f, b, dt); beside(f, b, dt); }
+  if (m.tied) held(f, b, dt);
 }
+/** What he holds up swallows every sound of his; how far he hears through walls when he stands still. */
+export const muffled = (h: Body): boolean => !!(h as HeroBody).guard && !!mind(h).build?.shield?.hush, ears = (h: Body): number => mind(h).build?.ears ?? 0;
+/** One that is tied gets as far as the rope lets it, and still goes round. */
+function held(f: Field, b: Body, dt: number): void {
+  const m = mind(b), q = m.tied!; if ((q.left -= dt) <= 0 || b.stance === 'dead' || Math.abs(b.y - q.y) > 1.6) { m.tied = null; f.tell({ t: 'unbound', who: b, at: { x: b.x, y: b.y + 1, z: b.z } }); return; }
+  b.vx *= 1 - q.slow; b.vz *= 1 - q.slow; if (!q.long) return;
+  const dx = b.x - q.x, dz = b.z - q.z, d = Math.hypot(dx, dz) || 1e-6, x = dx / d, z = dz / d, out = b.vx * x + b.vz * z, less = out - Math.max((q.long - d) / dt, -4); if (less > 0) { b.vx -= x * less; b.vz -= z * less; }
+}
+/** Ties it to the nearest ring, without one to where it stands. A large one only drags the rope along. */
+function binds(f: Field, o: Body, B: NonNullable<Build['binds']>): void {
+  const m = mind(o), big = !!m.sort?.big || m.sort?.mass === 0; let at: { x: number; y: number; z: number } = o, near = B.long;
+  if (!big) for (const r of f.rings ?? []) { const d = flat(r, o); if (d < near && Math.abs(r.y - o.y) < 1.6) { near = d; at = r; } }
+  m.tied = { x: at.x, y: at.y, z: at.z, long: big ? 0 : B.long, left: B.stays, slow: big ? B.boss : 0 }; f.tell({ t: 'bound', who: o, at: { x: o.x, y: o.y + 1, z: o.z } });
+}
+/** What he has tied, for the picture: from where to whom. */
+export function ties(f: Field): { who: Body; at: { x: number; y: number; z: number } | null }[] { return f.foes.flatMap((o) => { const q = mind(o).tied; return q ? [{ who: o, at: q.long ? { x: q.x, y: q.y, z: q.z } : null }] : []; }); }
 /** The same blows by somebody so many times as large. */
 function grow(moves: Record<string, Move>, k: number): Record<string, Move> {
   if (k === 1) return moves;
@@ -675,6 +696,8 @@ function edge(f: Field, b: Body, mv: Move, e: Edge & { hit: number; miss: number
     meets(f, b, mv, o, share, n); if (m.mv !== mv) return;
   }
 }
+/** Blow after blow into the same one goes deeper. */
+function deeper(m: Mind, o: Body): number { const D = m.build?.deeper; if (!D) return 1; m.deep = m.into === o && m.since <= D.within ? Math.min(D.most, m.deep + 1) : 0; m.into = o; m.since = 0; return 1 + D.each * m.deep; }
 /** The blow has reached o: what comes of it? */
 function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): void {
   const m = mind(b), q = mind(o), at = meet(b, o), key = `${o.id}/${n}`;
@@ -683,7 +706,7 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
     const B = q.build as Build, S = guardOf(q), c = q.mv?.catches;
     if (c && !mv.grab && mv.parry && o.stance === 'act' && o.t >= c.from && o.t <= c.to && Math.abs(angle(bearing(o, b) - o.face)) < COVER) { m.touched.add(key); turnedAside(f, b, mv, o, c.turns, at); return; }
     if (mv.grab && !B.slick) { m.touched.add(key); grabbed(f, b, mv, o, at); return; }
-    if (!mv.grab && S && covers(o, S, angle(bearing(o, b) - o.face))) {
+    if (!mv.grab && S && !(S.soft && (mv.shape === 'thrust' || mv.trims)) && covers(o, S, angle(bearing(o, b) - o.face))) {
       if (S.parry && mv.parry && q.fresh && q.up >= S.parry[0] - 1e-6 && q.up <= S.parry[1]) { m.touched.add(key); turnedAside(f, b, mv, o, S.turns, at); return; }
       if (mv.trims) crack(f, o);
       if (!mv.pierce) { m.touched.add(key); guarded(f, b, mv, o, share, at); return; }
@@ -697,7 +720,7 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
   if (mv.tip !== undefined && d < mv.tip) { hurt *= 0.5; wear *= 0.5; }
   if (mv.counter && o.stance === 'act' && q.mv && o.t < q.mv.hit) hurt *= mv.counter;
   if (o.stance === 'open') hurt *= 1.15;
-  if (isHero(b)) hurt *= keen(m);
+  if (isHero(b)) hurt *= keen(m) * deeper(m, o);
   const off = Math.abs(angle(bearing(o, b) - o.face)), bare = o.stance === 'act' && q.mv?.bare && o.t >= q.mv.bare[0] && o.t <= q.mv.bare[1];
   if (s?.plate && !bare && (off > 180 - s.plate.back || (o.stance !== 'open' && !mv.round && off <= (s.plate.front ?? -1)))) {
     harm(f, o, b, hurt * s.plate.taken, false, at);
@@ -708,12 +731,13 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
   b.landed = 'hit'; const hold = mv.stop * (m.times > 1.2 ? 1.4 : 1); b.stop = Math.max(b.stop, hold); o.stop = Math.max(o.stop, hold);
   if (o.stance === 'dead') { push(o, o.x - b.x, o.z - b.z, mv.shove * 0.9 * (s?.mass ?? 1)); return; }
   q.calm = 0; o.poise -= wear;
+  if (isHero(b) && mv.id === 'heavy' && m.build?.binds) binds(f, o, m.build.binds);
   shake(f, b, mv, o, behind);
 }
 /** What the blow does to the stand of o. */
 function shake(f: Field, b: Body, mv: Move, o: Body, behind: boolean): void {
-  const q = mind(o), s = q.sort, away = mv.shove * (1 + (o.eased ? o.eased / Math.max(1, s?.weight ?? 1) : 0)) * (s?.mass ?? (mv.straight && mv.heft ? HEFT[o.load] : o.load === 0 ? 1.15 : o.load >= 2 ? 0.75 : 1)), at = meet(b, o);
-  const to = (): void => { if (mv.pull && !q.build?.slick) push(o, b.x - o.x, b.z - o.z, flat(b, o) - mv.pull); else drive(b, mv, o, away); };
+  const q = mind(o), s = q.sort, his = isHero(b) && mv.id === 'heavy' ? mind(b).build : null, sends = s && s.mass !== 0 && !s.big ? his?.sends : undefined, away = sends ? sends.far * Math.min(1, s?.mass ?? 1) : mv.shove * (1 + (o.eased ? o.eased / Math.max(1, s?.weight ?? 1) : 0)) * (s?.mass ?? (mv.straight && mv.heft ? HEFT[o.load] : o.load === 0 ? 1.15 : o.load >= 2 ? 0.75 : 1)), at = meet(b, o);
+  const to = (): void => { if (mv.pull && !q.build?.slick) push(o, b.x - o.x, b.z - o.z, flat(b, o) - mv.pull); else drive(b, mv, o, away); if (sends) q.wall = sends.wall; };
   if (o.stance === 'open') { to(); return; }
   if (s && o.poise <= 0) { o.poise = 0; to(); suffer(o, 'open', 'open'); f.tell({ t: 'opened-up', who: o, at }); return; }
   const arm = q.mv?.armour, inArm = o.stance === 'act' && arm && o.t >= arm[0] && o.t < arm[1] ? arm[2] : 0;
@@ -777,7 +801,7 @@ function grabbed(f: Field, b: Body, mv: Move, h: HeroBody, at: { x: number; y: n
   suffer(h, 'hurt', 'caught');
   const to = mv.carry ? (f.place(b) as { carry?: [number, number, number] } | null)?.carry : null;
   if (to) { mind(b).door = { x: to[0], z: to[2] }; mind(h).pair = b; mind(b).pair = h; mind(b).held = 0; return; }
-  mind(h).held = mv.hold ?? 0; push(h, b.x + Math.sin(b.face / DEG) * (b.r + 0.6) - h.x, b.z + Math.cos(b.face / DEG) * (b.r + 0.6) - h.z, 0.8);
+  mind(h).held = (mv.hold ?? 0) * (mind(h).build?.wrings ?? 1); push(h, b.x + Math.sin(b.face / DEG) * (b.r + 0.6) - h.x, b.z + Math.cos(b.face / DEG) * (b.r + 0.6) - h.z, 0.8);
 }
 
 /** It walks with him in its hands to the place the land gives for it, and sets him down there. */

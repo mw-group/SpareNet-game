@@ -25,6 +25,8 @@ export interface Parts {
   loud(deeds: Deeds): number;
   /** He has just set weight down. */
   yields?(field: Field): void;
+  /** What he holds up swallows every sound of his; how far he hears through walls when he stands still. */
+  muffled?(hero: HeroBody): boolean; ears?(hero: HeroBody): number;
   awake(foe: Body): boolean; phase(foe: Body): number;
   /** It notices the hero, whatever it hears or sees. */
   rouse(foe: Body): void;
@@ -161,7 +163,7 @@ export class World implements Field {
   private iron = new Map<Floor, number>(); rung: Field['rung'] = null;
   plate(at: Spot): number | null { return plateAt(this.iron, this.ground, at); }
   private rang(what: 'step' | 'roll' | 'landed'): void {
-    const h = this.hero; if (what === 'step' && !h.running) return; const plate = this.plate(h); if (plate === null) return;
+    const h = this.hero; if ((what === 'step' && !h.running) || this.parts.muffled?.(h)) return; const plate = this.plate(h); if (plate === null) return;
     const loud = what === 'step' ? 1 : what === 'roll' ? 2 : 3; this.rung = { x: h.x, y: h.y, z: h.z, plate, now: this.now, loud }; this.news.push({ t: 'rang', at: { x: h.x, y: h.y, z: h.z }, loud });
   }
   /** Ropes from the ground up, and those cut since he last woke or rested in the room of a boss that stands. */
@@ -186,7 +188,7 @@ export class World implements Field {
   }
   get pools(): NonNullable<Field['pools']> { return this.parts.pools(this.hero); }
   get lumps(): NonNullable<Field['lumps']> { return this.parts.lumps(this.hero); }
-  get loud(): number { return this.parts.loud(this.deeds); }
+  get loud(): number { return this.parts.muffled?.(this.hero) ? 0 : this.parts.loud(this.deeds); }
   place(foe: Body): FoePlace | null { return this.places.get(foe.id) ?? null; }
 
   // ───────── The areas ─────────
@@ -287,8 +289,17 @@ export class World implements Field {
     return best;
   }
   /** Which area and which boss's room the hero stands in, and which foes are near. */
+  /** With the tube on him he hears, while he stands still, the nearest of those he cannot see. One knock every two seconds or so. */
+  private listens(): void {
+    const h = this.hero, far = this.parts.ears?.(h) ?? 0; if (!far || h.stance !== 'idle' || h.way !== 'ground' || Math.hypot(h.vx, h.vz) > 0.1) { this.quietT = this.now; return; }
+    if (this.now - this.quietT < 0.8 || this.now - this.heardT < 2.2) return;
+    let best: Body | null = null, near = far; const eye = { x: h.x, y: h.y + 1.5, z: h.z };
+    for (const f of this.foes) { const d = Math.hypot(f.x - h.x, f.y - h.y, f.z - h.z); if (d < near && f.stance !== 'dead' && f.way !== 'fall' && this.ground.ray(eye, { x: f.x, y: f.y + 1, z: f.z }) < 1) { best = f; near = d; } }
+    if (best) { this.heardT = this.now; this.tell({ t: 'overheard', at: { x: best.x, y: best.y + 1, z: best.z }, far: near }); }
+  }
+  private quietT = 0; private heardT = 0;
   private look(): void {
-    const h = this.hero; this.leaves(); for (const f of this.all) if (f.holds && h.stance !== 'dead' && !this.parts.awake(f)) this.repaid(f);
+    const h = this.hero; this.leaves(); this.listens(); for (const f of this.all) if (f.holds && h.stance !== 'dead' && !this.parts.awake(f)) this.repaid(f);
     this.foes = this.all.filter((f) => f.way === 'fall' || (flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY));
     const best = this.areaAt(h.x, h.y, h.z, 6);
     if (best && best !== this.here) { this.here = best; this.hereT = 0; this.tell({ t: 'area', id: best }); }

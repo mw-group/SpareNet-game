@@ -191,6 +191,41 @@ const prop: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 97, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.17 }), backstab: m('backstab', 0.55, 0.55, 1.5, 71, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.17 }),
 };
 
+/** A board on a pole, wide and slow. What it pushes goes, over an edge as well; it hardly cuts. */
+const board: Record<string, Move> = {
+  light1: m('light1', 0.56, 0.7, 1.36, 15, 22, 25, { shape: 'thrust', wide: 0.75, reach: 2.3, step: 0.8, from: 0.24, to: 0.62, next: 0.98, roll: 0.94, block: 0.98, force: 2, turn: 260, hard: 2, stop: 0.07, shove: 1.2, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.54, 0.7, 1.4, 16, 23, 25, { shape: 'sweep', path: [-80, 70], inner: 0.3, reach: 2.3, step: 0.6, from: 0.22, to: 0.6, next: 1, roll: 0.96, block: 1, force: 2, turn: 260, hard: 2, stop: 0.07, shove: 1, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.78, 0.96, 1.66, 20, 48, 36, { shape: 'thrust', wide: 0.9, reach: 2.4, step: 1.9, from: 0.4, to: 0.88, next: 1.26, roll: 1.2, force: 3, turn: 200, lock: 0.66, hard: 3, stop: 0.12, shove: 1.8, straight: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.5, 0.68, 1.42, 18, 33, 30, { shape: 'thrust', wide: 0.8, reach: 2.3, step: 2.6, from: 0, to: 0.6, next: 1, roll: 0.96, force: 3, turn: 90, hard: 2, stop: 0.1, shove: 1.8, straight: true, then: { light: 'light1' } }),
+  'roll-hit': m('roll-hit', 0.4, 0.54, 1.18, 14, 18, 24, { shape: 'sweep', path: [-80, 60], band: [0, 1], inner: 0.3, reach: 2.2, step: 0.5, from: 0.08, to: 0.44, next: 0.84, roll: 0.8, force: 1, turn: 220, hard: 2, stop: 0.05, shove: 0.8, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.12, 1.2, 45, 75, 25, { shape: 'burst', reach: 1.8, force: 3, parry: false, roll: 0.94, stop: 0.15, shove: 1.4 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 90, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }), backstab: m('backstab', 0.55, 0.55, 1.5, 60, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }),
+};
+
+/** A spool with its rope: thrown out and drawn back. The strong blow throws a loop; what it catches stays near. */
+const spool: Record<string, Move> = {
+  light1: m('light1', 0.26, 0.38, 0.8, 18, 10, 14, { shape: 'thrust', wide: 0.3, reach: 2.8, step: 0.4, from: 0.06, to: 0.3, next: 0.54, roll: 0.5, stop: 0.04, shove: 0.3, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.28, 0.42, 0.84, 18, 10, 14, { shape: 'sweep', path: [-85, 75], inner: 0.6, reach: 2.7, step: 0.4, from: 0.06, to: 0.32, next: 0.56, roll: 0.52, stop: 0.04, shove: 0.3, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.4, 0.52, 1.02, 23, 15, 16, { shape: 'thrust', wide: 0.36, reach: 3.1, step: 0.6, from: 0.14, to: 0.46, next: 0.76, roll: 0.7, force: 2, stop: 0.07, shove: 0.6, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.56, 0.66, 1.5, 5, 5, 20, { shape: 'thrust', wide: 0.45, reach: 5, step: 0, turn: 300, next: 1.16, roll: 1.1, block: 1.14, force: 1, parry: false, stop: 0.03, shove: 0, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.28, 0.42, 0.92, 22, 14, 17, { shape: 'thrust', wide: 0.34, reach: 2.9, step: 1.9, from: 0, to: 0.38, next: 0.62, roll: 0.6, force: 2, turn: 120, stop: 0.05, shove: 0.5, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.18, 0.32, 0.72, 18, 10, 13, { shape: 'sweep', path: [80, -70], band: [0, 1.1], inner: 0.4, reach: 2.6, step: 0.5, from: 0, to: 0.24, next: 0.48, roll: 0.44, stop: 0.03, shove: 0.3, then: { light: 'light2' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 0.94, 52, 34, 20, { shape: 'burst', reach: 1.4, force: 3, parry: false, roll: 0.72, stop: 0.12, shove: 0.7 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 86, 0, 0, { reach: 2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 77, 0, 0, { reach: 2, stop: 0.12 }),
+};
+
+/** A scraper for rust, very short: it goes on in the same place, deeper each time. */
+const scraper: Record<string, Move> = {
+  light1: m('light1', 0.17, 0.27, 0.56, 14, 8, 12, { shape: 'sweep', path: [70, -50], reach: 1.55, step: 0.7, from: 0.02, to: 0.2, next: 0.36, roll: 0.34, stop: 0.03, shove: 0.12, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.16, 0.26, 0.56, 14, 8, 12, { shape: 'sweep', path: [-70, 50], reach: 1.55, step: 0.7, from: 0.02, to: 0.19, next: 0.36, roll: 0.34, stop: 0.03, shove: 0.12, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.22, 0.34, 0.7, 16, 10, 13, { shape: 'thrust', wide: 0.26, reach: 1.75, step: 0.8, from: 0.04, to: 0.26, next: 0.46, roll: 0.44, stop: 0.04, shove: 0.15, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.42, 0.54, 1, 21, 18, 20, { shape: 'thrust', wide: 0.3, reach: 1.9, step: 1.3, from: 0.18, to: 0.46, next: 0.74, roll: 0.7, force: 2, counter: 1.4, stop: 0.08, shove: 0.2, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.22, 0.36, 0.78, 17, 11, 14, { shape: 'thrust', wide: 0.3, reach: 1.8, step: 2.3, from: 0, to: 0.32, next: 0.52, roll: 0.5, turn: 120, stop: 0.04, shove: 0.2, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.12, 0.26, 0.58, 14, 8, 11, { shape: 'sweep', path: [80, -60], reach: 1.55, step: 0.9, from: 0, to: 0.18, next: 0.38, roll: 0.36, stop: 0.03, shove: 0.12, then: { light: 'light2' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 0.84, 42, 29, 18, { shape: 'burst', reach: 1.3, force: 3, parry: false, roll: 0.64, stop: 0.12, shove: 0.6 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 84, 0, 0, { reach: 2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 70, 0, 0, { reach: 2, stop: 0.12 }),
+};
+
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
 /** Nothing in the left hand: the weapon itself is held up. It turns a blow aside, but it stops little. */
@@ -211,5 +246,8 @@ const mold: Shield = { keeps: 0.6, steady: 0.3, hard: 2, parry: [0.02, 0.15], tu
 /** A slab of the pavement: too heavy to turn anything aside with. He lies down under it, and nothing gets at him, and he gets nowhere. */
 const paving: Shield = { keeps: 1, steady: 0.65, hard: 3, parry: null, turns: 0, over: true, lies: true };
 
-const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving } };
+/** A quilt: what is blunt sinks into it, a point does not even notice it. Held up it swallows every sound of his, on iron too. */
+const quilt: Shield = { keeps: 0.9, steady: 0.5, hard: 0, parry: null, turns: 0, soft: true, hush: true };
+
+const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
 export default blows;

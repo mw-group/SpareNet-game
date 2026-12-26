@@ -70,6 +70,8 @@ export interface Area {
   next: string[];
   /** Neighbours that can be seen from in here, and are there all the time. Without it all are. Of the others only the one is there whose way in is nearest: a graphics card has no room for four. */
   sees?: string[];
+  /** At which steps of the scale it can be reached at all; before that it hangs elsewhere, is only seen from afar and is never fetched. */
+  when?: number[];
   /** Whose painted parts it is built from (KITS in models.ts), if not its own. */
   kit?: string;
   /** Across every open way into another area: nobody passes while that one is not there yet. */
@@ -286,6 +288,12 @@ export type News =
   | { t: 'planted' | 'post-hit' | 'toppled' | 'pulled'; at: Spot }
   /** A rope is round him; it is drawn tight; a blow slid off it; it is cut; it came loose by itself. `at`: where on it. */
   | { t: 'roped' | 'taut' | 'rope-slid' | 'rope-cut' | 'rope-loose'; who: Body; at: Spot }
+  /** He has tied it with a rope of his own; that has come off. */
+  | { t: 'bound' | 'unbound'; who: Body; at: Spot }
+  /** Standing still he has heard something through a wall, so many metres off. */
+  | { t: 'overheard'; at: Spot; far: number }
+  /** It was driven against something that stands and does not know where it is. */
+  | { t: 'dazed'; who: Body; at: Spot }
   /** Somebody else's rope was cut through; its upper part goes up. */
   | { t: 'cord-cut'; id: string; at: Spot }
   /** His foot, or all of him, rang on a sheet of iron: 1 a step while running, 2 a roll, 3 a landing. */

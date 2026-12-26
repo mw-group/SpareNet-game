@@ -131,6 +131,10 @@ export interface Shield {
   parry: readonly [from: number, to: number] | null; turns: number;
   /** The last blow it stopped has left its print: the same one from the same kind of foe is stopped like this. */
   print?: { keeps: number; steady: number };
+  /** A point goes right through it. */
+  soft?: true;
+  /** While it is held up nobody hears him, on iron either. */
+  hush?: true;
   /** Held up it also keeps off small things that come down from above. */
   over?: boolean;
   /** Held up he lies flat under it: it keeps off what comes from any side and from above, but he cannot move, and it takes a moment to get down and up again. */
@@ -181,6 +185,18 @@ export interface Build {
   skims?: number;
   /** Seconds and blows a weapon that he plants stays upright. `bare`: he has nothing in the left hand either, so without it he cannot guard. */
   stands?: { stays: number; blows: number; bare?: boolean };
+  /** His strong blow drives a foe so many metres straight before it, over an edge as well; one that something stops on the way is dazed for `wall` seconds. */
+  sends?: { far: number; wall: number };
+  /** His strong blow ties a foe: no farther than `long` metres from there for `stays` seconds. A large one only goes slower by this share. */
+  binds?: { long: number; stays: number; boss: number };
+  /** Each blow into the same foe within so many seconds does `each` more than the first, at most `most` times. */
+  deeper?: { each: number; most: number; within: number };
+  /** While he stands still breath comes back so many times as fast. */
+  still?: number;
+  /** Share of the time that a rope or a pair of arms holds him. */
+  wrings?: number;
+  /** Standing still he hears so many metres through walls that something is there. */
+  ears?: number;
   /** No blow drives him over an edge; pressed down he still rolls, though not far. */
   pegged?: boolean; strapped?: boolean;
   /** Cold lead does not take to him. */
@@ -297,6 +313,10 @@ export interface Mind {
   /** A foe: what counts instead of its sort's shell; how many blows that take have landed, how often they took. */
   shell: { taken?: number; plate?: Sort['plate'] | null } | null; landed: number; took: number;
   out: number; nails: { x: number; y: number; z: number; count: number }[]; stuck: number;
+  /** Tied: to where, how far it gets, for how long, and what share of its pace that takes. A push that something stopped leaves it dazed for so long. */
+  tied: { x: number; y: number; z: number; long: number; left: number; slow: number } | null; daze: number; wall: number;
+  /** The hero: into whom he has struck last, how often in a row, how long ago. */
+  into: Body | null; deep: number; since: number;
   /** How often it was interrupted in a row. */
   row: number;
 }
