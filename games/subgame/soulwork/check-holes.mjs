@@ -133,7 +133,7 @@ const doors = areas.flatMap((a) => a.walls.filter((w) => w.door)), inDoor = ([x,
 //   notch    round the outside of a corner neither of the two walls reaches  crack    a wall ends a little before the next one
 //   inside   a wall of another look stands within a wall
 if (process.env.ENDS) {
-  const SOLID = /^(wall|cliff|earth|rock|heap|shaft|plaster|low|house|stone|brick|iron|counter)/, round = (v) => Math.round(v * 10) / 10, out = [];
+  const SOLID = /^(wall|cliff|earth|rock|heap|shaft|plaster|low|house|stone|brick|iron)/, round = (v) => Math.round(v * 10) / 10, out = [];
   for (const a of areas) {
     if (only.length && !only.includes(a.id)) continue;
     const walls = a.walls.filter((w) => !w.door && SOLID.test(w.look) && w.look !== 'unseen' && w.y1 - w.y0 > 0.6 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) > 0.05).map((w) => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); return { w, l, u: [(w.b[0] - w.a[0]) / l, (w.b[1] - w.a[1]) / l] }; });

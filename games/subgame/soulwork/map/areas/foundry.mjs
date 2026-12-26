@@ -168,5 +168,7 @@ squares(142.3, -40, 38.4, HEAP); squares(142.6, -40, 36.9, FEW); put('ladle', 15
 for (const [x, y, z, l] of [[111.3, -36, 29.7, 0.62], [115.2, -36, 29.3, 0.4], [119.4, -36, 29.6, 0.7], [121.3, -36, 29.2, 0.35], [89.2, -32, 30.2, 0.66], [92.6, -32, 29.8, 0.45], [102.3, -8, 78.3, 0.5], [135.6, -40, 34.3, 0.55]]) block(x - l, z - 0.17, x + l, z + 0.17, y + 1.0, 0.16, 'lead');
 // The two grooves begin at the block where the two of them strike, go to the door and out to where the quay breaks off.
 for (const [i, [x, z, yaw]] of [[164, 36, 90], [160, 36, 90], [156, 36, 55.4], [152.7, 33.73, 55.4], [149.4, 31.46, 55.4]].entries()) t.prop('p-groove', x, -40 + 0.003 * (i % 2), z, yaw);
+// The sill of the door over the lamp's ladder: the wall below ends there.
+pad(105, 35.45, 107, 36, -16, 'ledge', { thick: 0.5 });
 t.soffits();
 export default t.data;
