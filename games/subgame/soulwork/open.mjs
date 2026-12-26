@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../../..'), PORT = Number(process.env.PORT ?? 37990), ID = 'soulwork';
 const { gate } = await import(join(root, 'server/gate.ts')), { openLocal } = await import(join(root, 'server/local.ts'));
-const { seed } = await import(join(root, 'server/seed.ts')), { localContent } = await import(join(root, 'server/dev.ts'));
+const { seed } = await import(join(root, 'server/first.ts')), { localContent } = await import(join(root, 'server/dev.ts'));
 
 const db = openLocal(':memory:'); await seed(db, { demo: true });
 // The game's own row, copied from another game's, so that the gate knows it.
