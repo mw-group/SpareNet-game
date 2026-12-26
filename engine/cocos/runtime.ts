@@ -996,7 +996,11 @@ export class Runtime {
         this.lookSum.x += e.movementX * MOUSE_DEGREES; this.lookSum.y -= e.movementY * MOUSE_DEGREES;
       }, true);
       // The browser hands the mouse over only in answer to a click.
-      game.canvas?.addEventListener('mousedown', () => { if (this.wantLook && !this.paused && !this.modal && !document.pointerLockElement) this.lockMouse(true); });
+      game.canvas?.addEventListener('mousedown', () => this.retake());
+      // A key will do as well, so closing a menu with the keyboard does not leave the pointer outside. Asked from inside the
+      // browser's own event: a frame later it may no longer count as the player's doing. Escape is the browser's key for letting go.
+      // A held key keeps asking too: for a second after Escape the browser refuses, and the player is often walking by then.
+      window.addEventListener('keydown', (e) => { if (e.code !== 'Escape') this.retake(); }, true);
       const press = (k: number) => { if (!this.keysDown.has(k)) this.keysPressed.add(k); this.keysDown.add(k); };
       // The engine hands key and touch events over at the next frame; the browser's own events carry the true moment.
       window.addEventListener('keydown', (e) => { if (!e.repeat) this.pressAt.set(toKeyCode(e.code), e.timeStamp); }, true);
@@ -1062,9 +1066,17 @@ export class Runtime {
       else if (document.pointerLockElement) document.exitPointerLock();
     } catch { /* a browser without it: fingers and the gamepad still work */ }
   }
+  /** Takes the mouse when the game wants it and nothing is in the way. A browser that refuses is asked again at the next key or click. */
+  private retake() {
+    if (!this.wantLook || this.paused || this.modal || this.device !== 'keys' || typeof document === 'undefined') return;
+    if (document.pointerLockElement || !document.hasFocus() || !window.matchMedia?.('(pointer: fine)').matches) return;
+    this.lockMouse(true);
+  }
+  /** A pause or a dialog stood in the way last frame. */
+  private heldBack = false;
   setCapture(on: boolean) {
     this.wantLook = on;
-    if (!on) this.lockMouse(false);
+    if (on) this.retake(); else this.lockMouse(false);
   }
 
   /** While the settings panel waits for "press the button you want", newly pressed gamepad buttons are reported to it. */
@@ -1692,6 +1704,10 @@ export class Runtime {
     this.keysReleased.clear();
     // A dialog or a pause gives the mouse back; the player's next click on the game takes it again.
     if (this.captured && (this.paused || this.modal)) this.lockMouse(false);
+    // The moment the pause or the dialog is gone, the mouse is asked for again.
+    const held = this.paused || !!this.modal;
+    if (this.heldBack && !held) this.retake();
+    this.heldBack = held;
     this.dialogKeys();
     this.tellLeave();
     this.analytics.frame(rawDt, this.sceneName, this.loaded, this.paused);
