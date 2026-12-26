@@ -40,7 +40,7 @@ export class Hud {
   }
   private count(i: number, y: number, n: number, on = true): void { const t = on ? String(n) : ''; if (t === this.shown[i]) return; this.shown[i] = t; this.p.drop(...this.digits[i]); this.digits[i] = on ? this.p.number(283 * this.u, y * this.u, n, (t.length > 3 ? 15 : 18) * this.u) : []; }
   /** Above the hint, or above the slip of a boss. */
-  private get low(): number { return this.s.touch ? -226 : this.boss ? -226 : -258; }
+  private get low(): number { const a = this.by; if (a?.alive && !this.s.open) return a.y + a.h / 2 + 40; return this.s.touch ? -226 : this.boss ? -226 : -258; }
   tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
@@ -74,10 +74,24 @@ export class Hud {
   private line: Slip[] = [];
   /** One line of a person; '' takes it away. A finger anywhere asks for the next. It lies below, or above where it would cover who speaks (`low`: how low he is seen, in pixels from the middle upwards). */
   speech(text: string, next: (() => void) | null = null, low = 0): void {
-    const s = this.s, was = this.line.length > 0; for (const a of this.line) a.go(); this.line = []; if (!text) { if (was) s.hear('ui-close', 0.6); return; } const touch = s.touch, e = s.edge, w = touch ? 900 : 760, size = touch ? 35 : 28;
+    if (text) this.aside([]); const s = this.s, was = this.line.length > 0; for (const a of this.line) a.go(); this.line = []; if (!text) { if (was) s.hear('ui-close', 0.6); return; } const touch = s.touch, e = s.edge, w = touch ? 900 : 760, size = touch ? 35 : 28;
     const q = new Slip(s, 0, 0, w, 120, -0.4, L.big, [0, -20, 0.8]), b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 130, head: true }), h = q.h = Math.max(touch ? 118 : 96, b.h + 52); b.y = h / 2 - 4; const up = low < e.b + h + 60; q.y = up ? e.t - 26 - h / 2 : e.b + 24 + h / 2;
     const c = q.pic('slip', 0, 0, w, h); void c; const bw = touch ? 172 : 148, bh = touch ? 62 : 44; q.pic('tab', w - bw + 34, h - bh + 16, bw, bh, 1, 1.6, 0.2); const m = q.mid(w - bw + 42, h - bh + 16, bw - 16, bh - 5, touch ? s.say('next') : `${s.key('use')}　${s.say('next')}`, touch ? 26 : 18); m.turn = 1.6;
     if (next) q.zone(w / 2 - 1400, h / 2 - 1500, 2800, 3000, next); this.line = [was ? q : q.come()]; q.all(); s.hear(was ? 'ui-page' : 'ui-slip', 0.8);
+  }
+  private by: Slip | null = null; private lines: string[] = []; private byT = 0; private byOpen = false;
+  /** Said in passing: one line after the other, each for as long as it takes to read. It stops nothing and asks for no press. New lines take the place of the old ones, none takes them away. Beside the papers of a lamp it lies on the side of the lamp. */
+  aside(lines: string[]): void { this.lines = [...lines]; this.byT = 0; if (!lines.length) { this.by?.go(); this.by = null; } else this.passing(0); }
+  private passing(dt: number): void {
+    if (!this.lines.length) return; const s = this.s, text = this.lines[0];
+    if (this.by && this.byT > 0) { this.byT -= dt; if (this.byT <= 0) { this.lines.shift(); this.by.go(0.25); this.by = null; this.byT = 0; } else if (this.byOpen !== s.open) this.beside(text, false); return; }
+    this.byT = Math.min(7.5, Math.max(3.5, 1.4 + [...text].reduce((n, c) => n + (c > '\u2e80' ? 0.17 : 0.062), 0))); this.beside(text, true); s.hear('ui-slip', 0.5);
+  }
+  private beside(text: string, fresh: boolean): void {
+    const s = this.s, e = s.edge, touch = s.touch, open = (this.byOpen = s.open), l = e.l + 664, most = open ? Math.min(560, e.r - 20 - l) : touch ? 800 : 640, size = touch ? 31 : 24; this.by?.go(); this.by = null;
+    const q = new Slip(s, 0, 0, most, 100, 0.5, open ? L.sheet + 5 : L.hud, [0, -14, 0.6]), one = q.word(0, 0, text, size, INK, { at: 1, head: true }), rows = Math.ceil(one.w / (most - 80)), w = (q.w = Math.min(most, rows > 1 ? (one.w / rows) * 1.18 + 84 : one.w + 84)); q.drop(one);
+    const b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 72, head: true }), h = (q.h = b.h + (touch ? 34 : 30)); b.y = h / 2 - 3; q.x = open ? (l + e.r - 20) / 2 : touch ? -26 : 0; q.y = open ? e.b + 30 + h / 2 : (this.told.said ? this.low + 44 : e.b + (this.boss ? 116 : 76)) + h / 2;
+    q.pic('slip', 0, 0, w, h); this.by = fresh ? q.come(0, 0.25) : q; q.all();
   }
   private cries: { body: Body; it: Slip; t: number }[] = [];
   /** Words over the head of a foe, for as long as one needs to read three of them. */
@@ -96,11 +110,11 @@ export class Hud {
   }
 
   update(dt: number, boss: { body: Body; name: string } | null, playing: boolean, open: boolean): void {
-    const w = this.w, h = w.hero, s = this.s; if (open === this.on) { this.on = !open; this.p.show(this.on); this.stop.show(this.on); if (this.on) { this.counted(); } }
+    const w = this.w, h = w.hero, s = this.s; this.passing(dt); if (open === this.on) { this.on = !open; this.p.show(this.on); this.stop.show(this.on); if (this.on) { this.counted(); } }
     this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); this.count(0, 10, h.drinks); this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); this.count(2, 72, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
     const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
-    const t = this.tries[0]; this.lesson.set(t && playing && !boss ? s.say(t, s.key(t.slice(4))) : ''); void FAINT;
+    const t = this.tries[0]; this.lesson.set(t && playing && !boss ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }

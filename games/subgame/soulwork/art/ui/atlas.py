@@ -175,8 +175,8 @@ for f in sorted(os.listdir(CUT)):
     word = cut(f[:-4])
     k = min(1100 / word.width, 250 / word.height)
     word = small(word, round(word.width * k), round(word.height * k))
-    # The title stands on plain paper, the others lie over the picture.
-    w = Image.new('RGBA', (word.width + 300, word.height + 110)) if f.endswith('-title.png') else small(cut('wash'), word.width + 300, word.height + 110)
+    # The title and the last sentence stand on plain paper, the others lie over the picture.
+    w = Image.new('RGBA', (word.width + 300, word.height + 110)) if f.endswith(('-title.png', '-end.png')) else small(cut('wash'), word.width + 300, word.height + 110)
     w.alpha_composite(word, (150, 55))
     if w.width < BIG:
         i = Image.new('RGBA', (BIG, w.height))

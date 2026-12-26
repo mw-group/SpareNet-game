@@ -15,5 +15,6 @@ export const due = (d: Deeds): boolean => !d.done.includes(TOLD) && GREAT.every(
 export function ending(s: Screen, d: Deeds, done: () => void): void {
   d.done.push(TOLD);
   // Saves from before the time was counted have none.
-  const min = Math.floor(d.time / 60); reading(s, s.say('end'), done, [min ? s.say('endTime', Math.floor(min / 60), min % 60) : '', s.say('endFalls', d.deaths), s.say('endWeight', d.weight)].filter(Boolean), true);
+  const min = Math.floor(d.time / 60), word = `word-${s.lang}-end`, lines = [min ? s.say('endTime', Math.floor(min / 60), min % 60) : '', s.say('endFalls', d.deaths), s.say('endWeight', d.weight)].filter(Boolean);
+  void s.take(word).then(() => { reading(s, s.say('end'), done, lines, word); s.give(word); }, () => reading(s, s.say('end'), done, lines));
 }

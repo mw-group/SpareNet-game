@@ -8,7 +8,7 @@ import { BIG, FILLS, SPOTS, THINGS } from './ui-atlas';
 
 /** Pictures with a file of their own; the large ones are fetched when they are first shown. */
 export const UI_NOW: Record<string, string> = { 'ui-card': 'ui/card.png', 'ui-pad': 'ui/pad.png', 'ui-pad-big': 'ui/pad-big.png', 'ui-stick': 'ui/stick.png', 'ui-knob': 'ui/knob.png' };
-const WORDS = ['title', 'place', 'field', 'pillar', 'dead', 'lit', 'won'];
+const WORDS = ['title', 'place', 'field', 'pillar', 'dead', 'lit', 'won', 'end'];
 export const UI_LATER: Record<string, string> = {
   'ui-ledger': 'ui/ledger.png', ...Object.fromEntries(THINGS.map((t) => [`big-${t}`, `ui/big/${t}.png`])),
   ...Object.fromEntries(['en', 'ja', 'zh'].flatMap((l) => WORDS.map((w) => [`word-${l}-${w}`, `ui/words/${l}-${w}.png`]))),
@@ -35,6 +35,8 @@ export class Slip {
   }
   /** A thing as a small picture; what has none yet is a bundle of slips. */
   thing(id: string, l: number, t: number, z: number, o = 1): Bit { return this.pic(SPOTS['t-' + id] ? 't-' + id : 't-blank-slips', l, t, z, z, o); }
+  /** A picture as wide as this, as high as it wants to be; `x` is its middle. */
+  wide(name: string, x: number, t: number, w: number): Bit { const a = this.s.ctx.world.spawn({ x: 0, y: 0, image: name, layer: this.layer + 1 }), k = w / a.width, h = a.height * k; a.scaleX = a.scaleY = k; return this.put(a, x, t + h / 2, w, h, 0, 1); }
   /** The large picture of a thing; it has to be there. */
   big(id: string, l: number, t: number, z: number): Bit { return this.own(large(id), l - z * (BIG - 1) / 2, t, z * BIG, z); }
   /** A picture with a file of its own. */

@@ -139,10 +139,11 @@ class Rest extends Leaf {
   }
 }
 
-/** Words on a board, or what one sees; more lines stand smaller below. Any press takes it away. */
-export function reading(s: Screen, text: string, done: () => void, lines: string[] = [], large = false): void {
-  const back = (): void => { sheet.close(); done(); }, touch = s.touch, w = large ? 900 : 860, sheet = new Leaf(s, back, large ? 0.5 : 0.3), z = large ? 44 : touch ? 32 : 27, p = sheet.slip(0, large ? 0 : -150, w, 100, -0.5), b = p.word(w / 2, 48, text, z, INK, { at: 1, w: w - 130, head: large });
-  let y = b.y + b.h / 2 + (lines.length ? 34 : 0); for (const l of lines) { const q = p.word(w / 2, y, l, touch ? 29 : 25, DARK, { at: 1 }); y += q.h + 10; }
+/** Words on a board, or what one sees; more lines stand smaller below. Any press takes it away. `hand`: a picture of the words, written by hand, instead of the text. */
+export function reading(s: Screen, text: string, done: () => void, lines: string[] = [], hand = ''): void {
+  const large = !!hand;
+  const back = (): void => { sheet.close(); done(); }, touch = s.touch, w = large ? 900 : 860, sheet = new Leaf(s, back, large ? 0.5 : 0.3), z = large ? 44 : touch ? 32 : 27, p = sheet.slip(0, large ? 0 : -150, w, 100, -0.5), b = hand ? p.wide(hand, w / 2, 24, w + 80) : p.word(w / 2, 48, text, z, INK, { at: 1, w: w - 130 });
+  let y = b.y + b.h / 2 + (lines.length ? (hand ? 6 : 34) : 0); for (const l of lines) { const q = p.word(w / 2, y, l, touch ? 29 : 25, DARK, { at: 1 }); y += q.h + 10; }
   p.h = y + 56; const c = p.card(0, 0, w, p.h); c.a.layer = p.layer - 0.5; const bw = touch ? 176 : 156, bh = touch ? 66 : 50; p.pic('tab', w - bw + 26, p.h - bh + 20, bw, bh, 1, 1.5, 0.2); const m = p.mid(w - bw + 34, p.h - bh + 20, bw - 16, bh - 5, touch ? s.say('next') : `${s.key('use')}　${s.say('next')}`, touch ? 27 : 19); m.turn = 1.5; p.all();
-  sheet.place(p, w / 2 - 1400, p.h / 2 - 900, 2800, 1800, back); sheet.come();
+  if (hand) void sheet.hold(hand); sheet.place(p, w / 2 - 1400, p.h / 2 - 900, 2800, 1800, back); sheet.come();
 }

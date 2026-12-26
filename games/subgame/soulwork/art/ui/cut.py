@@ -52,7 +52,7 @@ for n in ['dead', 'lit', 'place']:
 for l, names in [('zh', 'field pillar won title'), ('ja', 'place field dead lit won title'), ('en', 'place field pillar dead lit won title')]:
     for n in names.split():
         save(ink(read('ui-words-%s/%s.png' % (l, n))), 'w-%s-%s' % (l, n))
-for n, f in [('zh-place', 'ui-words/place'), ('zh-dead', 'ui-words/dead'), ('zh-lit', 'ui-words/lit'), ('ja-pillar', 'ui-words-zh/pillar')]:
+for n, f in [('zh-end', 'ui-words-end/zh'), ('ja-end', 'ui-words-end/ja'), ('en-end', 'ui-words-end/en'), ('zh-place', 'ui-words/place'), ('zh-dead', 'ui-words/dead'), ('zh-lit', 'ui-words/lit'), ('ja-pillar', 'ui-words-zh/pillar')]:
     save(ink(read(f + '.png')), 'w-' + n)
 a = ink(read('ui-strokes/marks.png'))
 for i in range(6):

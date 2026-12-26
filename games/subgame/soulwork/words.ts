@@ -42,6 +42,7 @@ export const WORDS: Record<string, Line> = {
   // Learning
   'try-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   // The same once more, after he took up what he lost.
+  'just-lay': ['# to set weight down', '# で重みを置く', '# 放下重量'],
   'now-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   'try-toss': ['# to throw lead: they go and look where it falls', '# で鉛くずを投げる。落ちた所へ敵が見に行く', '# 扔碎铅，敌人会走去看'],
   'try-move': ['# to walk', '# で歩く', '# 走动'], 'try-look': ['# to look round', '# で見まわす', '# 看四周'], 'try-light': ['# to strike', '# で攻撃', '# 攻击'], 'try-heavy': ['# to strike hard', '# で強攻撃', '# 重击'], 'try-guard': ['# to guard, pressed at the last moment it throws the blow back', '# で防御。当たる瞬間に押せば弾き返す', '# 防御，挨打的一瞬间按下可以弹开'], 'try-roll': ['Tap # to roll, hold it to run', '# を短く押して転がる、押し続けて走る', '轻按 # 躲开，按住就是跑'], 'try-lock': ['# to fix your eyes on one', '# で狙いを定める', '# 盯住一个敌人'], 'try-drink': ['# to drink the broth', '# で汁を飲む', '# 喝汤'],
