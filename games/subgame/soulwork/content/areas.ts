@@ -797,8 +797,8 @@ const areas: Area[] = [
       {"a":[-147.4,-76.3],"b":[-144.6,-76.3],"y0":0,"y1":3.4,"t":0.6,"look":"bed"},
       {"a":[-102.9,-51.2],"b":[-102.9,-49.8],"y0":0,"y1":3.6,"t":1.4,"look":"clock"},
       {"a":[-122.6,-77.4],"b":[-119.8,-77.4],"y0":0,"y1":2.6,"t":2,"look":"heap"},
-      {"a":[-162.8,-79],"b":[-162.8,-77.9],"y0":0,"y1":2.1,"t":0.6,"look":"wardrobe"},
-      {"a":[-162.8,-74.6],"b":[-162.8,-73.5],"y0":0,"y1":2.1,"t":0.6,"look":"wardrobe"},
+      {"a":[-163.7,-79],"b":[-163.7,-77.9],"y0":0,"y1":2.1,"t":0.6,"look":"wardrobe"},
+      {"a":[-163.7,-74.6],"b":[-163.7,-73.5],"y0":0,"y1":2.1,"t":0.6,"look":"wardrobe"},
       {"a":[-141.2,-41.75],"b":[-138.6,-41.75],"y0":0,"y1":0.8,"t":0.9,"look":"clock"},
       {"a":[-97,-82.8],"b":[-93.6,-82.8],"y0":0,"y1":1.5,"t":0.14,"look":"wood"},
       {"a":[-97,-80],"b":[-93.6,-80],"y0":0,"y1":1.5,"t":0.14,"look":"wood"},
@@ -858,7 +858,7 @@ const areas: Area[] = [
       {"id":"field-catch-3","kind":"catcher","at":[-131,0,-65],"yaw":200},
       {"id":"field-catch-4","kind":"catcher","at":[-141,0,-56],"yaw":120},
       {"id":"field-catch-5","kind":"catcher","at":[-156,0,-58],"yaw":80},
-      {"id":"field-shut-5","kind":"shutin","at":[-162.8,0,-76],"yaw":90},
+      {"id":"field-shut-5","kind":"shutin","at":[-163.4,0,-76],"yaw":90},
       {"id":"field-rum-7","kind":"rummager","at":[-104,0,-78],"yaw":90,"patrol":[[-104,0,-78],[-120,0,-79],[-112,0,-72]]},
       {"id":"field-rum-8","kind":"rummager","at":[-106.5,0,-80],"yaw":60},
       {"id":"field-rum-9","kind":"rummager","at":[-101.6,0,-76.6],"yaw":200},
@@ -1419,7 +1419,7 @@ const areas: Area[] = [
     links: [
       {"id":"pillar-basket-low","kind":"lift","low":[-13.5,24,-12.3],"high":[-13.5,61.476,-12.3],"yaw":90,"first":"high"},
       {"id":"pillar-basket-high","kind":"lift","low":[-13.5,24,-7.5],"high":[-13.5,82.951,-7.5],"yaw":90,"first":"high"},
-      {"id":"pillar-plumb","kind":"lift","low":[-1.7,24,0],"high":[-1.7,96,0],"yaw":90,"first":"high","alone":true},
+      {"id":"pillar-plumb","kind":"lift","low":[-1.7,24,0],"high":[-1.7,96,0],"yaw":90,"first":"high","alone":true,"falls":[0.35,1.15]},
     ],
     rooms: [
       {"id":"pillar-top","boss":"straightener","p":[[-19.4,-14.4],[19.4,-14.4],[19.4,19.4],[-19.4,19.4]],"y0":95,"y1":114,"mist":[{"a":[14,-15],"b":[20,-15],"y0":96,"y1":101}],"gives":"rule"},

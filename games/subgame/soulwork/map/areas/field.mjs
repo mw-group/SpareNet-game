@@ -141,7 +141,7 @@ for (const [x, z] of [[-108, -58], [-127, -70], [-145, -52]]) { block(x - 2.6, z
 block(-120.6, -62.6, -117.6, -61.2, 0, 3, 'wardrobe'); block(-134.4, -50.6, -132, -48.8, 0, 2.7, 'heap'); block(-147.4, -76.6, -144.6, -76, 0, 3.4, 'bed'); block(-103.6, -51.2, -102.2, -49.8, 0, 3.6, 'clock'); block(-122.6, -78.4, -119.8, -76.4, 0, 2.6, 'heap');
 drop('fall-1', -108, -58, 2.4); drop('mattress-2', -127, -70, 2.4); drop('clock-3', -145, -52, 2.4); drop('fall-4', -117, -46, 2); drop('mattress-5', -136, -61, 2); drop('fall-6', -154, -70, 2.2);
 foe('catch-2', 'catcher', -113, 0, -62, 30); foe('catch-3', 'catcher', -131, 0, -65, 200); foe('catch-4', 'catcher', -141, 0, -56, 120);
-foe('catch-5', 'catcher', -156, 0, -58, 80); foe('shut-5', 'shutin', -162.8, 0, -76, 90); block(-163.1, -79, -162.5, -77.9, 0, 2.1, 'wardrobe'); block(-163.1, -74.6, -162.5, -73.5, 0, 2.1, 'wardrobe');
+foe('catch-5', 'catcher', -156, 0, -58, 80); foe('shut-5', 'shutin', -163.4, 0, -76, 90); block(-164, -79, -163.4, -77.9, 0, 2.1, 'wardrobe'); block(-164, -74.6, -163.4, -73.5, 0, 2.1, 'wardrobe');
 foe('rum-7', 'rummager', -104, 0, -78, 90, { patrol: [[-104, 0, -78], [-120, 0, -79], [-112, 0, -72]] }); foe('rum-8', 'rummager', -106.5, 0, -80, 60); foe('rum-9', 'rummager', -101.6, 0, -76.6, 200);
 sign('look-mattress', -111.6, 0, -56, 90); sign('board-cup', -97.6, 0, -44, 200); sign('board-missing', -126, 0, -43, 180); sign('board-morning', -150, 0, -66, 100);
 block(-141.2, -42.2, -138.6, -41.3, 0, 0.8, 'clock'); item('pendulum', 'pendulum', -139.8, 0, -43.6); item('rivet-4', 'rivet', -162.6, 0, -82.6); item('crumbs-5', 'crumb', -162, 0, -39, { count: 6 });
