@@ -1,7 +1,7 @@
 // The eye behind the hero. It never stands in a wall and never looks through one, it moves softly, and nothing ever shakes it.
 // Locked on a foe it keeps both in the picture: the hero below the middle, the foe above it, and it steps back for a large one.
 
-import type { Body, Ground } from './types';
+import type { Body, Ground, Spot } from './types';
 import { DEG } from './types';
 
 /** From now towards `to`, the same at any frame rate. */
@@ -30,6 +30,16 @@ export class Eye {
 
   /** At once behind the hero. */
   behind(h: Body): void { this.yaw = this.wasYaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.sideways = this.seek = this.climb = this.climbV = this.roomV = this.lean = this.aside = this.hold = this.turning = this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = this.near = this.drawn = this.pressed = 0; this.kept = 1; }
+
+  /** He has been moved from one place to another that looks just the same, `turn` degrees round. All it remembers goes along in the same frame, so that nothing is seen of it. */
+  pass(from: Spot, to: Spot, turn: number): void {
+    const c = Math.cos(turn / DEG), s = Math.sin(turn / DEG), go = (x: number, z: number): [number, number] => [x * c + z * s, z * c - x * s];
+    const move = (q: Spot): Spot => { const [x, z] = go(q.x - from.x, q.z - from.z); return { x: to.x + x, y: q.y + to.y - from.y, z: to.z + z }; };
+    const own = move({ x: this.x, y: this.y, z: this.z }); this.x = own.x; this.y = own.y; this.z = own.z; this.top = move(this.top);
+    this.look = { eye: move(this.look.eye), at: move(this.look.at), fov: this.look.fov };
+    this.yaw += turn; this.wasYaw += turn; if (this.open !== null) this.open += turn;
+    [this.mx, this.mz] = go(this.mx, this.mz); const [x, z] = go(this.dir[0], this.dir[2]); this.dir = [x, this.dir[1], z];
+  }
 
   /** Seconds that he still counts as on a lift: the point the eye hangs on comes after him. */
   private ride = 0;
