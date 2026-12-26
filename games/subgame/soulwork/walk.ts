@@ -20,6 +20,8 @@ const RUNGS = 1.7, SLIDE = 4.2, LIFT = 2.4;
 export interface Ride { link: Link; up: boolean; /** 0 at the foot, 1 at the top. */ k: number }
 
 export const long = (l: Link): number => Math.hypot(l.high[0] - l.low[0], l.high[1] - l.low[1], l.high[2] - l.low[2]);
+/** Metres a second of a lift: a long one goes faster, so that nobody stands on it for more than some twelve seconds. */
+export const pace = (l: Link): number => Math.max(LIFT, long(l) / 10.5);
 
 export class Walk {
   /** The last places where the hero stood safely, newest first. What he loses lies there. */
@@ -115,10 +117,10 @@ export class Walk {
   }
   private rides(b: Body, dt: number): void {
     const r = this.ride; if (!r) { this.go(b, 'ground'); return; }
-    const l = r.link;
-    // It starts and stops softly.
-    const near = Math.min(1, 0.25 + Math.min(b.wayT, (r.up ? 1 - r.k : r.k) * long(l) / LIFT) * 1.5);
-    r.k = Math.min(1, Math.max(0, r.k + (r.up ? 1 : -1) * LIFT * near * dt / long(l)));
+    const l = r.link, v = pace(l);
+    // It starts and stops softly, a fast one over a longer way.
+    const near = Math.min(1, 0.25 + Math.min(b.wayT, (r.up ? 1 - r.k : r.k) * long(l) / v) * 1.5 * LIFT / v);
+    r.k = Math.min(1, Math.max(0, r.k + (r.up ? 1 : -1) * v * near * dt / long(l)));
     b.x = l.low[0] + (l.high[0] - l.low[0]) * r.k; b.y = l.low[1] + (l.high[1] - l.low[1]) * r.k; b.z = l.low[2] + (l.high[2] - l.low[2]) * r.k;
     if (r.k === (r.up ? 1 : 0)) this.off(b, r.up ? l.high : l.low);
   }

@@ -7,7 +7,7 @@
 import type { Folk } from './talk';
 import type { Area, Body, Deeds, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
 import { DEG, STEP } from './types';
-import { long, Walk } from './walk';
+import { long, pace, Walk } from './walk';
 
 /** What the other parts hand in: main.ts and the checks put them together, see parts.ts. */
 export interface Parts {
@@ -106,6 +106,8 @@ export class World implements Field {
     this.ground = parts.ground(areas); this.hero = parts.hero(deeds); this.walk = new Walk(this);
     this.add(areas);
     parts.refit(this, deeds, deeds.at === null);
+    // The land may have been built anew since then: where nothing is under him any more he wakes at his lamp.
+    if (deeds.at && !this.areaAt(deeds.at[0], deeds.at[1], deeds.at[2], 1)) deeds.at = null;
     if (deeds.at) { this.walk.put(this.hero, ...deeds.at); if (deeds.hp > 0) this.hero.hp = Math.min(deeds.hp, this.hero.hpMax); if (deeds.drinks >= 0) this.hero.drinks = deeds.drinks; } else this.toRest();
     this.look();
   }
@@ -184,15 +186,20 @@ export class World implements Field {
   }
   private leaveRoom(): void { if (this.room) this.ground.mist(this.room.id, false); this.room = null; this.boss = null; }
 
+  /** The area of the nearest floor above or below this place, no farther than `far` metres. */
+  private areaAt(x: number, y: number, z: number, far: number): string {
+    let best = '', gap = far;
+    for (const a of this.areas) for (const f of a.floors) {
+      const [lo, hi] = heightOf(f), d = y < lo ? lo - y : y > hi ? y - hi : 0;
+      if (d < gap && within(f.p, x, z)) { gap = d; best = a.id; }
+    }
+    return best;
+  }
   /** Which area and which boss's room the hero stands in, and which foes are near. */
   private look(): void {
     const h = this.hero; this.leaves();
     this.foes = this.all.filter((f) => f.way === 'fall' || (flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY));
-    let best = '', gap = 6;
-    for (const a of this.areas) for (const f of a.floors) {
-      const [lo, hi] = heightOf(f), d = h.y < lo ? lo - h.y : h.y > hi ? h.y - hi : 0;
-      if (d < gap && within(f.p, h.x, h.z)) { gap = d; best = a.id; }
-    }
+    const best = this.areaAt(h.x, h.y, h.z, 6);
     if (best && best !== this.here) { this.here = best; this.hereT = 0; this.tell({ t: 'area', id: best }); }
     if (!this.room && h.stance !== 'dead') for (const a of this.areas) for (const r of a.rooms) {
       if (h.y < r.y0 - 0.5 || h.y > r.y1 || !within(r.p, h.x, h.z)) continue;
@@ -339,7 +346,7 @@ export class World implements Field {
       else if (!this.waitsFor(q.to, n)) { this.mark(q.id); this.ground.open(q.id); this.tell({ t: 'opened', id: q.id }); }
     } else {
       const l = this.find((a) => a.links, n.id), low = Math.abs(h.y - l.low[1]) < Math.abs(h.y - l.high[1]);
-      if (l.first && !this.did(l.id)) { if ((l.first === 'low') !== low) { this.tell({ t: 'other-side', id: l.id }); return; } this.mark(l.id); this.tell({ t: 'opened', id: l.id }); }
+      if (l.first && !this.did(l.id)) { if ((l.first === 'low') !== low) { this.tell({ t: 'other-side', id: l.id }); return; } this.mark(l.id); this.tell({ t: 'opened', id: l.id }); if (l.alone) { this.lifts.set(l.id, 0); return; } }
       if (l.kind === 'lift') {
         const at = this.lifts.get(l.id) ?? 0;
         if (Math.abs(at - (low ? 0 : 1)) > 0.02) { this.called.set(l.id, low ? 0 : 1); this.tell({ t: 'moved', id: l.id }); return; }
@@ -358,7 +365,7 @@ export class World implements Field {
   private liftsMove(dt: number): void {
     const r = this.walk.ride; if (r && r.link.kind === 'lift') this.lifts.set(r.link.id, r.k);
     for (const [id, to] of this.called) {
-      const l = this.find((a) => a.links, id), at = this.lifts.get(id) ?? 0, step = 2.4 * dt / long(l), next = Math.abs(to - at) <= step ? to : at + Math.sign(to - at) * step;
+      const l = this.find((a) => a.links, id), at = this.lifts.get(id) ?? 0, step = pace(l) * dt / long(l), next = Math.abs(to - at) <= step ? to : at + Math.sign(to - at) * step;
       this.lifts.set(id, next); if (next === to) this.called.delete(id);
     }
   }
@@ -367,7 +374,8 @@ export class World implements Field {
   keep(): Deeds {
     const h = this.hero, d = this.deeds, s = this.walk.safe[0];
     // Never in the middle of a fall, of a boss's room or of dying.
-    d.area = this.here;
+    // The area belongs to that place: at a seam he may be over it already while the last safe step was before it, or the other way round.
+    d.area = (s && this.areaAt(s.x, s.y, s.z, 1)) || this.here;
     d.at = h.stance === 'dead' || this.room || !s ? null : [s.x, s.y, s.z, h.face]; d.hp = h.hp; d.drinks = h.drinks;
     return JSON.parse(JSON.stringify(d)) as Deeds;
   }

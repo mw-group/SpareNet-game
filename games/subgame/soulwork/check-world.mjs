@@ -32,6 +32,14 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
     run(w, 1 / 60, () => ({ use: true })); run(w, 16); ok(Math.abs(h.y - l.high[1]) < 0.6, `rides ${l.id} up: ${h.y}`);
   }
 }
+{ // Long lifts take some twelve seconds, and one is let go first without the hero
+  for (const c of areas.slice(1)) for (const l of c.links.filter((q) => q.kind === 'lift')) for (const alone of [false, true]) {
+    const w = begin(); w.add([c]); const h = w.hero, k = c.links.indexOf(l), own = { ...l, ...(alone ? { alone: true, first: 'high' } : { first: undefined, alone: undefined }) }; c.links[k] = own; w.all = []; w.lifts.set(l.id, 1); w.deeds.bag.rule = 1; teleport(w, l.high); w.all = []; news.length = 0;
+    run(w, 1 / 60, () => ({ use: true })); let s = 0;
+    if (alone) { run(w, 1); ok(had('opened') && Math.abs(h.y - l.high[1]) < 0.6 && h.way === 'ground' && w.lifts.get(l.id) === 0, `lets ${l.id} go and stays`); run(w, 1 / 60, () => ({ use: true })); run(w, 16); ok(w.lifts.get(l.id) === 1 && Math.abs(h.y - l.high[1]) < 0.6, 'calls it up: ' + w.lifts.get(l.id)); run(w, 1 / 60, () => ({ use: true })); }
+    while (h.way === 'lift' && s < 40) { run(w, 0.1); s += 0.1; } ok(Math.abs(h.y - l.low[1]) < 0.6 && s > 8 && s < 13.5, `rides ${l.id} down: ${h.y.toFixed(1)} after ${s.toFixed(1)} s`); c.links[k] = l;
+  }
+}
 { // Taking a sword, dying with weight, coming back for it
   const w = begin(), h = w.hero, i = areas[0].items.find((q) => q.item === 'sword'); w.all = []; teleport(w, i.at); ok(w.near?.what === 'item', 'sees the sword'); run(w, 1 / 60, () => ({ use: true })); ok(w.deeds.bag.sword === 1, 'has the sword');
   w.deeds = gear.wear(w.deeds, 'right', 'sword'); w.changed(); w.weight = 30; news.length = 0; run(w, 0.5); const at = [h.x, h.y, h.z];
@@ -94,8 +102,8 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   ok(count() === first, `thirty times there and back: ${first} things before, ${count()} after`); ok(most <= 3, 'never more than three areas at rest: ' + most);
 }
 { // Sounds: whatever a kind of foe is heard with is there where it stands
-  const { SAYS, VOICES, VOICED, voices } = await import('./sound/ear.ts'), { SOUNDS } = await import('./sounds.ts'), sorts = await get('foes'), files = (n) => Object.keys(SOUNDS).filter((k) => k.replace(/\d+$/, '') === n || k === n), miss = [];
-  for (const [kind, s] of Object.entries(sorts)) { const own = voices(kind); for (const m of Object.keys(s.moves)) for (const [n] of SAYS[m] ?? []) if (!files(n).length || files(n).some((f) => VOICED.includes(f) && !own.includes(f))) miss.push(`${kind} ${m} ${n}`); for (const n of VOICES[kind] ?? []) if (!files(n).length) miss.push(n); }
+  const { saysOf, VOICES, VOICED, voices } = await import('./sound/ear.ts'), { SOUNDS } = await import('./sounds.ts'), sorts = await get('foes'), files = (n) => Object.keys(SOUNDS).filter((k) => k.replace(/\d+$/, '') === n || k === n), miss = [];
+  for (const [kind, s] of Object.entries(sorts)) { const own = voices(kind); for (const m of Object.keys(s.moves)) for (const [n] of saysOf(kind, m) ?? []) if (!files(n).length || files(n).some((f) => VOICED.includes(f) && !own.includes(f))) miss.push(`${kind} ${m} ${n}`); for (const n of VOICES[kind] ?? []) if (!files(n).length) miss.push(n); }
   // Whoever stands nowhere yet may still wait for his voice.
   const here = new Set(areas.flatMap((a) => a.foes.map((f) => f.kind))), now = miss.filter((m) => here.has(m.split(' ')[0]) || !m.includes(' '));
   ok(!now.length, 'sounds of foes missing: ' + now.join(', ')); if (miss.length > now.length) console.log('still without a voice: ' + miss.filter((m) => !now.includes(m)).join(', '));

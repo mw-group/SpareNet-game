@@ -39,6 +39,8 @@ export interface Door { id: string; at: [number, number, number]; yaw: number; w
 export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
   /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
   needs?: number;
+  /** The first time it goes down by itself, and who let it go stays where he is. After that it is a lift like others. */
+  alone?: true;
   /** The area at its other end: it goes only once that is there. */
   to?: string;
   /** A ladder that is none: `holes` cut into the rock, close together below, farther and farther apart above. */
