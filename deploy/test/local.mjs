@@ -291,6 +291,9 @@ try {
       assert.equal((await get(site + path, { authorization: 'Basic ' + btoa('me:wrong') })).status, 401, path);
     }
     assert.equal((await get(site, { authorization: 'Basic %%%' })).status, 401);
+    // Only this one file is open, for Google.
+    assert.notEqual((await get(`${site}/ads.txt`)).status, 401);
+    for (const path of ['/ads.txt/', '//ads.txt', '/x/ads.txt']) assert.equal((await get(site + path)).status, 401, path);
   });
   await test('site: with the password, pages and the API on D1 work', async () => {
     const home = await get(site, auth);

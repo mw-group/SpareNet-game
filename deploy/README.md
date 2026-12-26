@@ -40,7 +40,7 @@
 
 ## 广告
 
-设置写在 `web/.env.local`（格式见 `web/.env.example`），发布时网站、游戏和 `ads.txt` 都跟着它。没有这个文件就没有广告。改了以后运行 `node release.mjs --site`，游戏不用重新编译。密码保护打开时，Google 读不到 `ads.txt`。
+设置写在 `web/.env.local`（格式见 `web/.env.example`），发布时网站、游戏和 `ads.txt` 都跟着它。没有这个文件就没有广告。改了以后运行 `node release.mjs --site`，游戏不用重新编译。`ads.txt` 不经网站密码，Google 可以读到。
 
 ## 本机测试（不需要登录，不碰 Cloudflare）
 
