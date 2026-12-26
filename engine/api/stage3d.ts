@@ -133,7 +133,16 @@ export interface ModelLook {
    * built. Edges do not change: where a carved floor meets a wall or ends, it still ends in a straight line.
    * Costs a good deal more per pixel than a plain picture: use it for ground near the viewer, not for everything.
    */
-  relief?: { height: string; depth?: number; reach?: number; steps?: number; shade?: number };
+  relief?: {
+    height: string; depth?: number; reach?: number; steps?: number; shade?: number;
+    /**
+     * A sample, not yet for games: the stage's light is reckoned anew for every dot from the way the carved land
+     * looks there (taken from `height`, no further picture), so dents and joints catch the sun and the torches.
+     * `strength` exaggerates the slopes (default 1), `bands` lays the light in that many flat tones (0: smooth),
+     * `soften` takes out the picture's own broad light and dark, 0 to 1. No gleam, no shadows.
+     */
+    bump?: { strength?: number; bands?: number; soften?: number };
+  };
   lamps?: Lamp[];
   /**
    * Cut large faces into pieces no longer than this many units. Lamp light and haze are worked out at the
