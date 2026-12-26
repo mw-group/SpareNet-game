@@ -3,7 +3,7 @@
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
 const { Ring, NO } = await import('./ring.mts');
-const { rope } = await import('../../fight/index.ts');
+const { rope, lain } = await import('../../fight/index.ts');
 const { Pack, bearing, angle } = await import('../pack.ts');
 const GREY = (await import('../../content/foes.ts')).default;
 const runs = +(process.argv[2] ?? 60), only = process.argv[3] ?? '', arm = process.argv[4] ?? 'sword', DT = 1 / 60, DEG = 180 / Math.PI;
@@ -20,7 +20,8 @@ const SETS = {
   ladler: ['ladler'], miscast: ['miscast'], trimmer: ['trimmer'], 'trimmers3': ['trimmer', 'trimmer', 'trimmer'], foundry: ['ladler', 'miscast', 'trimmer'], lastroom: ['striker', 'striker', 'striker', 'striker', 'ladler'],
   weigher: ['weigher'], weighers: ['weigher', 'weigher'], hungout: ['hungout'], underfloor: ['underfloor'], street: ['weigher', 'hungout', 'underfloor'], allbearer: ['allbearer'], paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
   inverted: ['inverted'], sweeper: ['sweeper'], knotter: ['knotter'], 'knot+sweep': ['knotter', 'sweeper'], highpan: ['knotter', 'sweeper', 'inverted'], gatherer: ['gatherer'],
-  linked: ['linked'], 'linked-one': ['linked-one', 'linked-one', 'linked-one'], scraper: ['scraper'], scrapers: ['scraper', 'scraper'], 'listen+scrape': ['listener', 'scraper'],
+  linked: ['linked'], planted: ['planted'], copyist: ['copyist'], unsettled: ['unsettled'], shadow: ['shadow'],
+  'linked-one': ['linked-one', 'linked-one', 'linked-one'], scraper: ['scraper'], scrapers: ['scraper', 'scraper'], 'listen+scrape': ['listener', 'scraper'],
   strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
@@ -31,7 +32,7 @@ export function play(set, who, seed, watch) {
   const pack = new Pack(GREY, rnd(seed + 7));
   const long = f.hero.fight.moves.light1.hit + 0.25, plans = new Map(); let cuts = 0, held = false;
   for (let n = 0; n < 60 * 480; n++) {
-    const h = f.hero, up = f.foes.filter((b) => b.stance !== 'dead');
+    const h = f.hero, up = f.foes.filter((b) => b.stance !== 'dead' && !lain(b));
     if (!up.length || h.stance === 'dead') return { won: !up.length, s: f.now, hp: h.hp, drinks: h.drinks, news: f.news };
     const orders = pack.step(DT, h, f.foes, f.field);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;

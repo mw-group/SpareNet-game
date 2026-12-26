@@ -22,7 +22,7 @@ export interface Move extends Blow {
   /** Between these moments its shell stands open: `plate` does not count. */
   bare?: readonly [from: number, to: number];
   /** At `hit` a strip of cold lead stays before it: metres, and seconds until it is gone. Whoever stands on it is one grade heavier. */
-  pours?: { long: number; wide: number; secs: number };
+  pours?: { long: number; wide: number; secs: number; what?: 'ink' };
   /** Cuts off the lead that has set on his legs. */
   trims?: boolean;
   /** Reaches its own comrades as well; whom it grabs among them is hurt and thrown down. */
@@ -87,6 +87,9 @@ export interface Phase {
   /** How tall it is from now on. */
   tall?: number;
 }
+
+/** What he does: comes running, strikes from close by, lightly, strongly, turns aside. */
+export type Kin = 'far' | 'near' | 'light' | 'heavy' | 'parry';
 
 export interface Sort extends Kind {
   id: string;
@@ -169,6 +172,15 @@ export interface Sort extends Kind {
   joined?: { hands: string; torn: string; pulled: string; below: number; into: string; count: number; lie: { cut: number; pulled: number } };
   /** Throws up rust that hides both: `do`. On its back is the bag it comes out of: `holds` life of its own, struck from behind; then all of it runs out at once, `burst`, and it has none left (its second phase). */
   rusts?: { do: string; burst: string; r: number; secs: number; holds: number };
+  /** Weight set down before it, within `near` metres: it takes hold of that, `do`, and at the `hit` is gone for good. Without it, one that has fallen comes up again after `again` seconds and leaves nothing more. */
+  sinks?: { do: string; near: number; again?: number };
+  /** It lies there and minds nobody who stays farther off than this. */
+  rests?: number;
+  /** After so many blows it stops and does `do`: what it has poured out is dry then. */
+  blows?: { do: string; after: number };
+  /** It is he himself: his weight two seconds later, the blows of the weapon in his hand, no quicker than they can be read. `kinds`: what he has done often enough it does as well. `asks`: at these shares
+   *  of its life it stops and lifts up its hands, for so many seconds. At the last point of life it goes back to its place, `down`, and `waits`; nothing touches it any more. */
+  mirrors?: { grades: { speed: number; pace: number; damage: number; taken: number }[]; harm: { light: number; heavy: number }; kinds: Record<Kin, string[]>; asks: [below: number, secs: number][]; ask: string; down: string; waits: string };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

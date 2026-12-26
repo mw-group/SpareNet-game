@@ -3,7 +3,7 @@
 // them can be answered. A boss waits for nobody.
 
 import type { Body, Field, HeroBody, Order } from '../types';
-import type { Choice, Move, Sort } from './types';
+import type { Choice, Kin, Move, Sort } from './types';
 import { rope } from '../fight/index';
 
 const DEG = 180 / Math.PI;
@@ -73,6 +73,10 @@ interface Mind {
   mate: number; cue: string; jam: boolean; lost: { x: number; z: number; hp: number } | null;
   /** It lies apart and will come together in another shape; when it picked something up last. */
   apart: boolean; tidied: number;
+  /** Seconds since it fell; blows since the page was dry. */
+  lain: number; wrote: number;
+  /** The one who is he himself: how heavy it goes, since when he goes otherwise; what he has done how often, and from when on it does so too; the blow it saw him begin; how often it has lifted its hands; it has gone back. */
+  self: { load: number; other: number; used: Record<Kin, number>; from: Record<Kin, number>; saw: string; asked: number; over: boolean } | null;
   /** Where it saw him last, before the rust; what is left of its bag. */
   seen: { x: number; z: number } | null; bag: number;
   /** So much heavier than it came, what it held a step ago, heaps it has fetched, floors that are gone; the one blow it turned aside; this move has let go of its lump. */
@@ -135,7 +139,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, seen: null, bag: 1, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0, up: -1, roofed: { x: f.x, z: f.z }, greeted: false, cords: 0, grasps: 0, mourns: 0, pulls: false, ends: false };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, lain: 0, wrote: 0, self: null, seen: null, bag: 1, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0, up: -1, roofed: { x: f.x, z: f.z }, greeted: false, cords: 0, grasps: 0, mourns: 0, pulls: false, ends: false };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -196,12 +200,13 @@ export class Pack {
       if (m.awake) {
         if (!s.tidies) m.lure = null;
         // It gives up when he is gone, far from where it stood, or on another storey for good.
-        if (hero.stance === 'dead' || (!s.boss && d > s.sight * 2)) { m.awake = false; m.startle = 0; m.weighed = 0; field?.tell({ t: 'lost', who: f }); }
+        if (hero.stance === 'dead' || (!s.boss && d > (s.rests ? s.rests * 3 : s.sight ? s.sight * 2 : 16))) { m.awake = false; m.startle = 0; m.weighed = 0; field?.tell({ t: 'lost', who: f }); }
         continue;
       }
       if (hero.stance === 'dead' || Math.abs(hero.y - f.y) > 3) continue;
       if (s.under?.wakes && laden(hero) < s.under.wakes) continue;
       const room = s.stays ? field?.place(f)?.room : undefined; if (room && field?.room?.id !== room) continue;
+      if (s.rests || !s.sight) { if (f.stance === 'hurt' || (s.rests && d < s.rests)) { m.awake = true; m.wait = 0.1; field?.tell({ t: 'notice', who: f }); } continue; }
       const told = (this.called.get(f.id)?.until ?? 0) > this.now ? 1.5 : 1;
       const seen = d < s.sight * told && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
       const woken = f.stance === 'hurt' || d < s.hears * told * (field?.loud ?? 1) * noise;
@@ -230,6 +235,7 @@ export class Pack {
     if (s.paves) { const lies = m.phase === 0 && f.move !== s.paves.heave; o.shell = lies ? { taken: 0.05, plate: f.move === s.paves.pinned ? null : { back: 180, front: 180, taken: 0.05 } } : {}; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r; }
     if (s.weighs) { const n = Math.round((f.holds ?? 0) / 5); m.grade = n; if (n) o.pace = f.pace > 0 ? 1 - s.weighs.slower * Math.min(3, n) : 1; if (m.struck && m.weighed === 2) m.weighed = 1; if (m.struck && !m.weighed) m.weighed = 1; }
     if (s.bears) this.bears(f, m, s, s.bears, hero, o, field);
+    if (s.mirrors) this.mirrors(dt, f, m, s, s.mirrors, him, o, field);
     if (s.rusts) this.rusts(f, m, s, s.rusts, him, o);
     if (s.ceils) this.ceils(f, m, s, s.ceils, o, field);
     if (s.broom && f.stance === 'act' && f.move === s.broom.do && field?.heap) { const mv = s.moves[f.move], a = f.face / DEG; if (f.t > (mv.from ?? 0) && f.t < (mv.to ?? 0) && Math.hypot(field.heap.x - f.x, field.heap.z - f.z) < f.r + 1.6) o.sweeps = { x: f.x + Math.sin(a) * (f.r + 0.9), z: f.z + Math.cos(a) * (f.r + 0.9) }; }
@@ -239,6 +245,7 @@ export class Pack {
     if (s.dips && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.dips.pour) m.phase = 1; else if (f.move === s.dips.fill) m.phase = 0; }
     m.hp = f.hp;
     // What hangs on a rope hangs on when it is dead.
+    if (f.stance === 'dead' && s.sinks?.again && (m.lain += dt) > s.sinks.again && Math.hypot(him.x - f.x, him.z - f.z) > 2.5) { m.lain = 0; m.awake = false; m.wait = 1; m.hp = s.hp; o.again = true; return o; }
     if (f.stance === 'dead') { if (!s.hangs || m.phase) o.lift = 0; return o; }
     while (s.sheds && m.shed < s.sheds.length && share <= s.sheds[m.shed]) { m.shed++; o.drop = (o.drop ?? 0) + 1; m.mend = !!s.mends; }
     // In the short halt of a blow that landed the fight listens to nobody.
@@ -249,6 +256,9 @@ export class Pack {
     if (s.rings && ear && f.stance === 'act' && Math.hypot(him.x - ear.x, him.z - ear.z) < 2.6) o.aim = bearing(f, him);
     if (s.pair && m.jam && this.jammed(f, m, s, s.pair, up, o)) return o;
     if (m.lost && f.stance === 'act' && f.hp >= m.lost.hp) o.aim = bearing(f, m.lost);
+    if (s.sinks && this.sinks(f, m, s, s.sinks, o, field)) return o;
+    if (s.blows && f.stance === 'act' && f.move === s.blows.do && f.t >= s.moves[f.move].hit && m.wrote) { m.wrote = 0; o.dries = true; }
+    if (s.mirrors && m.self && this.itself(dt, f, m, s, s.mirrors, m.self, him, share, o, field)) return o;
     if (s.joined && this.joined(f, m, s, s.joined, him, o)) return o;
     if (s.reels && this.reels(f, m, s, s.reels, share, o, field)) return o;
     if (o.begin) return o;
@@ -284,6 +294,7 @@ export class Pack {
       m.wait -= dt; o.turn = 0; if (m.wait <= 0 && ear && ear.ago < 1.2) { o.face = bearing(f, ear); this.begin(o, f, m, s, s.rings.do, 1); }
       return o;
     }
+    if (s.blows && m.wrote >= s.blows.after) { this.begin(o, f, m, s, s.blows.do, 1); return o; }
     if (s.greets && !m.greeted) { m.greeted = true; o.face = bearing(f, hero); this.begin(o, f, m, s, s.greets, 1); return o; }
     o.face = bearing(f, hero); o.turn = s.turn;
     for (const [k, v] of m.cool) m.cool.set(k, v - dt);
@@ -457,6 +468,68 @@ export class Pack {
     if (f.stance !== 'act' || f.move !== q.do) { m.let = false; return; }
     if (!m.let && f.t >= s.moves[q.do].hit) { m.let = true; const a = f.face / DEG; o.dust = { x: f.x + Math.sin(a) * 0.9, z: f.z + Math.cos(a) * 0.9, r: q.r, secs: q.secs }; }
   }
+  /** Weight that lies before it: it takes hold of that and wants nothing more. */
+  private sinks(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['sinks']>, o: Order, field?: Field): boolean {
+    if (f.stance === 'act' && f.move === q.do) { if (!m.let && f.t >= s.moves[q.do].hit) { m.let = true; o.settles = true; m.lain = -99999; } o.aim = f.face; return true; }
+    m.let = false; const h = field?.heap; if (!h || f.stance !== 'idle' || Math.abs(h.y - f.y) > 1.2 || Math.hypot(h.x - f.x, h.z - f.z) > q.near + f.r) return false;
+    o.face = bearing(f, h); o.turn = s.turn; if (Math.abs(angle(o.face - f.face)) < 25) this.begin(o, f, m, s, q.do, 1); return true;
+  }
+  /** What he weighs, and what he does: it looks on. */
+  private mirrors(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, him: HeroBody, o: Order, field?: Field): void {
+    const none = (n: number): Record<Kin, number> => ({ far: n, near: n, light: n, heavy: n, parry: n });
+    const w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false }, load = laden(him);
+    if (load === w.load) w.other = 0; else if ((w.other += dt) > 2) { w.load = load; w.other = 0; }
+    const parried = f.landed === 'parried', now = him.busy === 'swing' ? him.move : parried ? 'parried' : '';
+    if (now && now !== w.saw && m.awake) {
+      const gap = Math.hypot(him.x - f.x, him.z - f.z) - f.r - 0.35, k: Kin = now === 'parried' ? 'parry' : him.move === 'run-hit' || gap > 2.8 ? 'far' : him.move.startsWith('heavy') ? 'heavy' : gap < 0.6 || him.move === 'roll-hit' ? 'near' : 'light';
+      if (++w.used[k] === 2) w.from[k] = this.now + 4;
+    }
+    w.saw = now; const g = q.grades[w.load], wards = f.stance === 'act' && f.move === q.kinds.parry[0] && f.t > 0.25 && f.t < 0.95 && !(him.busy === 'swing' && him.move.startsWith('heavy'));
+    o.shell = w.over ? { hidden: true } : { taken: g.taken, plate: wards ? { back: 0, front: 70, taken: 0.1 } : null };
+    // Drawn back slowly, let loose as quickly as his own.
+    if (f.stance === 'act' && q.kinds.parry[0] !== f.move && s.moves[f.move].reach > 0 && f.t >= s.moves[f.move].hit - 0.03) o.pace = f.t < s.moves[f.move].miss ? 0.9 : g.pace;
+    if (f.stance === 'act' && f.move === q.ask) o.pace = f.t > 1.2 && f.t < 4.2 ? 3 / q.asks[Math.min(q.asks.length, Math.max(1, w.asked)) - 1][1] : 1;
+  }
+  /** One blow of his, as it does it: with its own harm, and drawn back so long that he can see which it is. */
+  private borrow(o: Order, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, id: string, seconds: number, field?: Field): void {
+    const g = q.grades[(m.self as NonNullable<Mind['self']>).load], his = field?.blows?.[id], b = his && his.reach > 0 ? his : null, strong = id === 'heavy', quick = field?.blows?.light1?.hit ?? 0.28;
+    // What he swings slowly hurts more when it comes back.
+    const damage = Math.round((strong ? q.harm.heavy : q.harm.light) * g.damage * Math.min(1.4, Math.max(1, (quick / 0.3) ** 0.5)));
+    if (b) s.moves[id] = { id, hit: b.hit, miss: b.miss, free: b.free, next: b.next, reach: b.reach, shape: b.shape, path: b.path, arc: b.arc, wide: b.wide, inner: b.inner, at: b.at, band: b.band, step: b.step, steps: b.steps, from: b.from, to: b.to, more: b.more, then: b.then, armour: b.armour, stop: b.stop, shove: b.shove,
+      damage, push: damage, guard: Math.round(damage * 0.6), force: strong ? 3 : 2, parry: !strong, turn: 300, lock: Math.max(0.05, b.hit - 0.12), soft: b.miss, taken: g.taken * 1.1 };
+    this.begin(o, f, m, s, id, id === q.kinds.parry[0] ? 1 : Math.min(g.pace, s.moves[id].hit / seconds));
+  }
+  /** What he would do. True: that is all for this step. */
+  private itself(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, w: NonNullable<Mind['self']>, him: HeroBody, share: number, o: Order, field?: Field): boolean {
+    const d = Math.hypot(him.x - f.x, him.z - f.z), gap = d - f.r - 0.35, g = q.grades[w.load];
+    if (!w.over && f.hp <= 1 && him.stance !== 'dead') w.over = true;
+    if (w.over) {
+      const back = Math.hypot(m.home.x - f.x, m.home.z - f.z); o.aim = f.face; if (f.stance === 'act' && (f.move === q.waits || f.t < s.moves[f.move].hit)) return true;
+      if (f.stance === 'act' && f.move === q.down) { this.begin(o, f, m, s, q.waits, 1); return true; } if (f.stance !== 'idle') return true;
+      if (back > 0.25) { o.face = bearing(f, m.home); o.turn = 160; walk(o, o.face, Math.min(1.3, back * 2)); } else { o.face = m.home.face; o.turn = 120; if (Math.abs(angle(m.home.face - f.face)) < 6) this.begin(o, f, m, s, q.down, 1); }
+      return true;
+    }
+    if (f.stance === 'act') {
+      const mv = s.moves[f.move];
+      if (f.move === q.kinds.parry[0]) { if (f.t >= mv.hit && him.move === 'bounce' && gap < 2.2) this.borrow(o, f, m, s, q, 'light1', 0.42, field); return true; }
+      if (m.linked !== f.move && mv.reach > 0 && f.t >= Math.max(mv.miss, mv.next ?? 0)) { m.linked = f.move; const next = mv.then?.light; if (next && s.moves[next] && gap < s.moves[next].reach && this.rnd() < (f.move === 'light1' ? 0.6 : 0.35) + 0.1 * Math.min(3, w.used.light / 6)) this.borrow(o, f, m, s, q, next, 0.46, field); }
+      return true;
+    }
+    if (f.stance !== 'idle' || !m.awake) return false;
+    if (w.asked < q.asks.length && share <= q.asks[w.asked][0]) { while (w.asked < q.asks.length && share <= q.asks[w.asked][0]) w.asked++; this.begin(o, f, m, s, q.ask, 1); m.wait = 1; return true; }
+    o.face = bearing(f, him); o.turn = s.turn; m.wait -= dt * (him.busy === 'drink' ? 3 : 1); for (const [k, v] of m.cool) m.cool.set(k, v - dt);
+    if (m.wait <= 0 && him.stance !== 'down' && Math.abs(him.y - f.y) < 1.5 && Math.abs(angle(o.face - f.face)) < 30) {
+      const all = Object.values(w.used).reduce((a, b) => a + b, 0) || 1, may = (k: Kin): number => (this.now >= w.from[k] ? 1 : 0) * (1 + 3 * w.used[k] / all), long = (id: string): number => { const b = field?.blows?.[id]?.reach ? field.blows[id] : s.moves[id]; return b.reach + Math.max(0, b.step ?? 0) * 0.8 - 0.3; };
+      const list: [string, number, number][] = [
+        ['light1', gap < long('light1') ? 1 + may('light') : 0, 0.62], ['heavy', gap < long('heavy') + 0.4 ? 0.4 + may('heavy') : 0, 0.95],
+        [q.kinds.far[0], gap > 1.8 && gap < long('run-hit') + 0.6 ? may('far') + (him.busy === 'drink' ? 2 : 0) : 0, 0.62], [q.kinds.near[0], gap < 1 ? may('near') : 0, 0.55], [q.kinds.parry[0], gap < 2.4 && (m.cool.get('ward') ?? 0) <= 0 ? may('parry') : 0, 1],
+      ];
+      let r = this.rnd() * list.reduce((n, l) => n + l[1], 0);
+      for (const [id, k, secs] of list) { if (!k) continue; r -= k; if (r <= 0) { if (id === q.kinds.parry[0]) m.cool.set('ward', 6); this.borrow(o, f, m, s, q, id, secs, field); return true; } }
+    }
+    this.place(dt, f, m, s, him, [f], o); const k = g.speed / s.phases[0].speed * (m.wait <= 0 && gap > 1.6 ? 1.15 : 0.8); o.vx *= k; o.vz *= k; if (m.wait <= 0 && gap > 1.4) walk(o, o.face, g.speed);
+    return true;
+  }
   /** As long as they hold. True: they do not any more. */
   private joined(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['joined']>, him: HeroBody, o: Order): boolean {
     const apart = f.stance === 'act' && (f.move === q.torn || f.move === q.pulled);
@@ -598,7 +671,7 @@ export class Pack {
     o.begin = id; o.pace = pace; m.linked = ''; m.struck = 0; m.ran = 0;
     m.again = m.last === id ? m.again + 1 : 0; m.last = id;
     m.bites = this.now + s.moves[id].hit / pace; m.lastBite = this.now + lastHit(s.moves[id]) / pace;
-    m.wait = p.wait[0] + this.rnd() * (p.wait[1] - p.wait[0]);
+    m.wait = p.wait[0] + this.rnd() * (p.wait[1] - p.wait[0]); if (s.moves[id].reach > 0) m.wrote++;
   }
 
   /** In the middle of a move: does another one follow? */

@@ -737,5 +737,83 @@ const scraper: Sort = {
   links: [{ after: 'scrape', at: 0.72, when: 'any', do: 'scrape2', chance: 0.7 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer, inverted, sweeper, knotter, gatherer, listener, linked, 'linked-one': linkedOne, scraper };
+// ───────── The Mud Bed ─────────
+
+/** 躺不住的. Dug its own way down and cannot stay. Its answer: leave it alone; or give it something that holds it down. */
+const unsettled: Sort = {
+  id: 'unsettled', hp: 70, radius: 0.45, poise: 30, tall: 0.8, firm: 0, mass: 0.8, taken: 1, weight: 1, sight: 0, view: 0, hears: 0, turn: 140,
+  rests: 1.5, sinks: { do: 'settles', near: 1.8, again: 14 },
+  phases: [phase(1, 1.1, [0.1, 0.5], [0.8, 1.6])],
+  moves: table([
+    // It sits up and puts both arms round him, and is as heavy as it can be.
+    move('hugs', 1.0, 1.2, 2.3, 1.15, 60, 0, { force: 2, grab: true, hold: 2.4, drains: 26, turn: 120, lock: 0.8, step: 0.5, from: 0.8, to: 1.1, soft: 1.25, taken: 1.2 }),
+    move('settles', 1.6, 1.6, 3.2, 0, 0, 0, { turn: 0, lock: 0 }),
+  ]),
+  choices: [{ do: 'hugs', gap: [0, 0.8], side: [0, 70], weight: 1, cool: 4 }],
+  links: [],
+};
+
+/** 栽下去的. Tied stones to himself and went in as far as the waist. Its answer: round it, or set a little weight down before it. */
+const planted: Sort = {
+  id: 'planted', hp: 190, radius: 0.55, poise: 90, tall: 1.2, firm: 2, mass: 0, taken: 0.85, weight: 5, sight: 5.5, view: 180, hears: 4, turn: 55, wary: true,
+  sinks: { do: 'settles', near: 3 },
+  phases: [phase(1, 0, [0, 30], [1.0, 2.0])],
+  moves: table([
+    // An arm goes far out and lies down on the grass; then it comes, slowly, along the ground.
+    move('mows', 1.35, 1.9, 3.1, 3.4, 0, 44, { shape: 'sweep', path: [110, -80], band: [0, 0.8], turn: 55, lock: 0.9, soft: 1.95, taken: 1.25 }),
+    move('mows2', 1.35, 1.9, 3.1, 3.4, 0, 44, { shape: 'sweep', path: [-110, 80], band: [0, 0.8], turn: 55, lock: 0.9, soft: 1.95, taken: 1.25 }),
+    move('beats', 1.0, 1.12, 2.1, 1.7, 40, 36, { turn: 80, lock: 0.7, soft: 1.15, taken: 1.15 }),
+    move('settles', 1.9, 1.9, 3.6, 0, 0, 0, { turn: 0, lock: 0 }),
+  ]),
+  choices: [{ do: 'mows', gap: [0.6, 3.2], side: [0, 60], weight: 2, cool: 1.5 }, { do: 'mows2', gap: [0.6, 3.2], side: [0, 60], weight: 2, cool: 1.5 }, { do: 'beats', gap: [0, 1.2], side: [0, 50], weight: 3, cool: 1.2 }],
+  links: [],
+};
+
+// ───────── Up the Pillar ─────────
+
+/** 抄写的. Copies what comes up from below and sends it on. Its answer: not into the wet ink; and strike while it blows on the page. */
+const copyist: Sort = {
+  id: 'copyist', hp: 210, radius: 0.45, poise: 60, tall: 1.75, firm: 1, mass: 0.7, taken: 1, weight: 5, sight: 11, view: 75, hears: 3, turn: 220,
+  blows: { do: 'dries', after: 3 },
+  phases: [phase(1, 2.5, [1.2, 2.6], [0.7, 1.5])],
+  moves: table([
+    // One line along the ground, away from itself: wet for a while.
+    move('line', 0.85, 1.0, 1.7, 2.7, 0, 30, { shape: 'thrust', wide: 0.35, parry: true, step: 0.8, from: 0.5, to: 0.9, turn: 200, lock: 0.62, soft: 1.05, pours: { long: 3.4, wide: 0.9, secs: 7, what: 'ink' } }),
+    move('stroke', 0.65, 0.8, 1.5, 2.3, 0, 26, { shape: 'sweep', path: [95, -70], parry: true, step: 0.5, from: 0.35, to: 0.7, turn: 220, lock: 0.44, soft: 0.85 }),
+    move('stroke2', 0.55, 0.7, 1.5, 2.3, 0, 26, { shape: 'sweep', path: [-95, 70], parry: true, step: 0.5, from: 0.25, to: 0.6, turn: 180, lock: 0.34, soft: 0.75 }),
+    // The page is full. It bends down to it and blows until it is dry.
+    move('dries', 0.5, 0.5, 2.9, 0, 0, 0, { turn: 0, lock: 0, soft: 0.3, taken: 1.35 }),
+  ]),
+  choices: [{ do: 'line', gap: [0.8, 3.2], side: [0, 30], weight: 3, cool: 3 }, { do: 'stroke', gap: [0, 1.9], side: [0, 45], weight: 2, cool: 1.4, thirst: 2 }],
+  links: [{ after: 'stroke', at: 0.85, when: 'any', do: 'stroke2', chance: 0.6 }],
+};
+/** The one who writes something else. It looks up only when it is struck. */
+const still: Sort = { ...copyist, id: 'copyist-still', sight: 0, view: 0, hears: 0 };
+
+/** 秤上的影子. He himself, as he stood on the scale. No life beyond his own measure; it is hard because it is as good as he is. */
+const shadow: Sort = {
+  id: 'shadow', hp: 1500, radius: 0.4, poise: 200, calm: 6, tall: 1.8, firm: 2, mass: 0.4, wary: true, taken: 1, weight: 0, sight: 30, view: 200, hears: 30, turn: 320, boss: true, stays: true, last: true,
+  edge: { ahead: 60, side: 60, near: 4 },
+  mirrors: {
+    // As light, as even, as heavy, as pressed down as he goes.
+    grades: [{ speed: 4.2, pace: 0.66, damage: 0.85, taken: 1.15 }, { speed: 3.7, pace: 0.6, damage: 1, taken: 1 }, { speed: 2.9, pace: 0.54, damage: 1.1, taken: 0.88 }, { speed: 1.7, pace: 0.46, damage: 1.25, taken: 0.78 }],
+    harm: { light: 46, heavy: 70 },
+    kinds: { far: ['run-hit'], near: ['roll-hit'], light: ['light1'], heavy: ['heavy'], parry: ['ward'] },
+    asks: [[0.85, 3], [0.68, 3.6], [0.5, 4.2], [0.32, 5], [0.16, 6]], ask: 'asks', down: 'goes-down', waits: 'waits',
+  },
+  phases: [phase(1, 3.7, [1.4, 3.0], [0.7, 1.5])],
+  moves: table([
+    // His own blows come in here as soon as it sees what he has in his hand (foes/pack.ts); these stand for the straight sword until then.
+    move('light1', 0.28, 0.38, 0.86, 2.2, 0, 46, { shape: 'sweep', path: [75, -65], parry: true }), move('light2', 0.24, 0.34, 0.84, 2.2, 0, 46, { shape: 'sweep', path: [-75, 65], parry: true }), move('light3', 0.4, 0.5, 1.08, 2.4, 0, 50, { shape: 'thrust', wide: 0.32, parry: true }),
+    move('heavy', 0.6, 0.72, 1.3, 2.75, 0, 70, { shape: 'thrust', wide: 0.2 }), move('run-hit', 0.3, 0.42, 0.98, 2.3, 0, 52, { shape: 'sweep', path: [80, -60], step: 1.7, from: 0, to: 0.36, parry: true }), move('roll-hit', 0.2, 0.3, 0.78, 2.4, 0, 46, { shape: 'thrust', wide: 0.24, step: 0.8, from: 0, to: 0.24, parry: true }),
+    // Open hands before it: a blow from the front springs off, and it answers. A strong one goes through.
+    move('ward', 0.35, 0.35, 1.3, 0, 0, 0, { turn: 200, lock: 0.35 }),
+    move('asks', 1.0, 1.0, 4.6, 0, 0, 0, { turn: 60, lock: 0.8, armour: [0, 99, 9] }),
+    move('goes-down', 3.0, 3.0, 3.6, 0, 0, 0, { turn: 0, lock: 0, armour: [0, 99, 9] }),
+    move('waits', 99999, 99999, 99999, 0, 0, 0, { turn: 0, lock: 0, armour: [0, 99999, 9] }),
+  ]),
+  choices: [], links: [],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer, inverted, sweeper, knotter, gatherer, listener, linked, 'linked-one': linkedOne, scraper, unsettled, planted, copyist, 'copyist-still': still, shadow };
 export default foes;

@@ -50,7 +50,8 @@ export class Ring {
     for (const b of all) { b.vx = 0; b.vz = 0; }
     heroStep(f, w, STEP);
     // The room of the one who breaks through gets smaller: 14, 11 and 9 metres.
-    for (const b of f.foes) { const o = orders.get(b.id) as Order; if (o.sinks) this.size = o.sinks === 1 ? 11 : 9; if (o.dust) this.clouds.push({ id: this.clouds.length, y: 0, left: o.dust.secs, ...o.dust }); foeStep(f, b, o, STEP); }
+    f.blows = (this.hero as unknown as { fight: { moves: Record<string, Move> } }).fight.moves as never;
+    for (const b of f.foes) { const o = orders.get(b.id) as Order; if (o.settles) { f.heap = null; b.stance = 'dead'; b.hp = 0; } if (o.again) { b.stance = 'idle'; b.hp = b.hpMax; } if (o.sinks) this.size = o.sinks === 1 ? 11 : 9; if (o.dust) this.clouds.push({ id: this.clouds.length, y: 0, left: o.dust.secs, ...o.dust }); foeStep(f, b, o, STEP); }
     for (const b of all) { const p = f.ground.move(b.x, b.z, b.y, b.vx * STEP, b.vz * STEP, b.r); b.x = p.x; b.z = p.z; }
     land(f, STEP); fly(f, STEP); f.now += STEP;
     // Running, rolling and landing ring on iron.
