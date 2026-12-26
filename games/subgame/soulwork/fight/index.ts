@@ -8,7 +8,7 @@
 import type { Body, Field, HeroBody, Order, Wish } from '../types';
 import { DEG, STEP } from '../types';
 import { carries as runsIn } from '../iron';
-import { angle, bearing, flat, gap, meet, touches, turned } from './reach';
+import { angle, bearing, flat, gap, length, meet, touches, turned } from './reach';
 import type { Act, Build, Common, Drop, Edge, Falling, Grade, Load, Lump, Mind, Move, Pool, Post, Rope, Shield, Shot, Sort, Toss } from './types';
 import { hold, spot, tie } from './rope';
 
@@ -29,7 +29,7 @@ export function prepare(common: Common): void { C = common; }
 
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
-  build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), hooked: null, past: null, up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
+  build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), hooked: null, past: null, scraped: null, up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
   dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0, tied: null, lift: null, drain: 0, slip: null, slid: false, daze: 0, wall: 0, into: null, deep: 0, since: 9,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
@@ -159,7 +159,7 @@ function stride(f: Field, b: Body, mv: Move, t: number, dt: number): void {
 }
 function begin(f: Field, b: Body, id: string): boolean {
   const m = mind(b), mv = m.moves[id]; if (!mv) return false;
-  stance(b, 'act', id); m.mv = mv; m.held = 0; m.times = 1; m.touched = new Set(); m.hooked = null; m.past = null; m.bitten = false; m.tap = -1; b.landed = ''; b.running = false;
+  stance(b, 'act', id); m.mv = mv; m.held = 0; m.times = 1; m.touched = new Set(); m.hooked = null; m.past = null; m.scraped = null; m.bitten = false; m.tap = -1; b.landed = ''; b.running = false;
   f.tell({ t: 'windup', who: b, move: id });
   return true;
 }
@@ -180,8 +180,9 @@ export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
   listen(h, w);
   if (h.stance === 'dead') { h.t += dt; shoved(f, h, dt); return; }
   if (h.stop > 0) { h.stop -= dt; return; }
-  // What is pressed while a blow is let loose waits until the hand is free again.
-  const kept = h.stance === 'act' && !!m.mv && h.t >= m.mv.hit * 0.7 && h.t < (m.mv.next ?? m.mv.free);
+  // What is pressed during a blow, a roll, a sip or a throw waits until the hand is free for it; the flask and the throw have to wait for the very end.
+  // Two things are not noted down that long: the same sip, roll or throw once more, and a blow pressed as the roll begins; that one made the first great foe harder (39 of 100 won became 22).
+  const later = m.want === 'drink' || m.want === 'toss', kept = h.stance === 'act' && (m.mv ? h.t < (later ? m.mv.free : m.mv.next ?? m.mv.free) : h.move !== 'guard-hit' && h.move !== m.want && !((h.move === 'roll' || h.move === 'backstep') && ['roll', 'light', 'heavy'].includes(m.want)));
   if (m.want && !kept && (m.wantT -= dt) <= 0) m.want = '';
   mire(f, dt); if (m.nails.length) fetch(f); if (m.post && !m.post.down && (m.post.left -= dt) <= 0) topple(f);
   m.rest += dt; m.calm += dt; m.rolledT += dt; m.keen = Math.max(0, m.keen - dt); m.since += dt;
@@ -194,7 +195,7 @@ export function heroStep(f: Field, w: Wish & Toss, dt: number): void {
 }
 /** While the hero falls: only what he wants is noted. A light blow wanted in the air is struck on landing. */
 export function heroFalls(f: Field, w: Wish, dt = STEP): void {
-  const h = f.hero, m = mind(h); listen(h, w); if (h.stance === 'idle' && w.light && m.moves['fall-hit']) m.plunge = true;
+  const h = f.hero, m = mind(h); if (m.want && (m.wantT -= dt) <= 0) m.want = ''; listen(h, w); if (h.stance === 'idle' && w.light && m.moves['fall-hit']) m.plunge = true;
   // Whoever jumps after a pillow means to land on it: he turns towards one that lies near where he would come down.
   let best: { x: number; z: number } | null = null, near = 6, left = 0;
   for (const q of m.pads) {
@@ -288,7 +289,7 @@ function answer(f: Field, w: Wish): boolean {
   return strike(f, w, id);
 }
 function strike(f: Field, w: Wish, id: string): boolean {
-  const h = f.hero, m = mind(h), mv = m.moves[id]; if (!mv || !spend(f, mv.cost ?? 0)) return false;
+  const h = f.hero, m = mind(h), mv = m.moves[id]; if (!mv && !Object.keys(m.moves).length) f.tell({ t: 'no-weapon', who: h }); if (!mv || !spend(f, mv.cost ?? 0)) return false;
   // A blow goes where he wants it: at whom he keeps in view, where the stick points, or at whoever stands about there.
   const n = Math.hypot(w.x, w.z);
   // Without any weight there is nothing to throw.
@@ -470,12 +471,14 @@ export function fly(f: Field, dt: number): Drop[] {
 
 /** Whether o lies open right now. */
 export function isOpen(o: Body): boolean { const m = mind(o); return o.stance === 'open' || (o.stance === 'act' && !!m.mv?.open && o.t >= (m.mv.soft ?? 0)); }
+/** Whether a wall stands between the two, at the height of the breast. */
+const hides = (f: Field, a: Body, b: Body): boolean => f.ground.ray({ x: a.x, y: a.y + 1.1, z: a.z }, { x: b.x, y: b.y + 1.1, z: b.z }) < 1;
 /** Whom a light blow would finish now, or stab in the back. The picture may show it. */
 export function victim(f: Field, h: HeroBody): { foe: Body; how: 'kill' | 'backstab' } | null {
   const m = mind(h); let best: { foe: Body; how: 'kill' | 'backstab' } | null = null, near = NEAR;
   for (const o of f.foes) {
     const d = gap(h, o), s = coat(o) as Sort; if (o.hidden || o.stance === 'dead' || o.stance === 'down' || mind(o).pair || d > near || Math.abs(o.y - h.y) > 0.8) continue;
-    if (Math.abs(angle(bearing(h, o) - h.face)) > AHEAD) continue;
+    if (Math.abs(angle(bearing(h, o) - h.face)) > AHEAD || hides(f, h, o)) continue;
     if (isOpen(o) && m.moves.kill) { best = { foe: o, how: 'kill' }; near = d; continue; }
     const behind = Math.abs(angle(bearing(o, h) - o.face)) > 180 - BACK;
     if (behind && d < 0.8 && !s.wary && !s.plate?.back && m.moves.backstab && o.lift < 0.6 && (o.stance === 'idle' || o.stance === 'act')) { best = { foe: o, how: 'backstab' }; near = d; }
@@ -726,8 +729,8 @@ function edge(f: Field, b: Body, mv: Move, e: Edge & { hit: number; miss: number
   const long = Math.max(0.001, e.miss - e.hit), k0 = Math.max(0, (t0 - e.hit) / long), k1 = Math.min(1, (t1 - e.hit) / long);
   // In a narrow place a wide blow ends in the wall.
   if (b === f.hero && e.shape === 'sweep' && !mv.through && !m.touched.has('wall')) {
-    const a = (b.face + turned(e, k1)) / DEG, r = e.reach * 0.5, y = b.y + 1.1, far = f.ground.ray({ x: b.x, y, z: b.z }, { x: b.x + Math.sin(a) * r, y, z: b.z + Math.cos(a) * r });
-    if (far < 1) { m.touched.add('wall'); f.tell({ t: 'clang', who: b, at: { x: b.x + Math.sin(a) * r * far, y, z: b.z + Math.cos(a) * r * far } }); suffer(b, 'hurt', 'clang'); return; }
+    const at = stopped(f, b, b.face + turned(e, k1), e.reach * 0.5);
+    if (at) { m.touched.add('wall'); f.tell({ t: 'clang', who: b, at }); suffer(b, 'hurt', 'clang'); return; }
   }
   const P = mind(f.hero).post; if (P && !P.down && !isHero(b) && !m.touched.has('post') && touches(b, e, { ...P, tall: 2, hidden: false } as unknown as Body, k0, k1)) { m.touched.add('post'); struck(f); }
   if (b === f.hero) for (const c of f.cords ?? []) if (!c.cut && touches(b, e, { ...c, r: 0.05, tall: 3, lift: 0, hidden: false } as unknown as Body, k0, k1) && f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: b.x + (c.x - b.x) * 0.8, y: b.y + 1.1, z: b.z + (c.z - b.z) * 0.8 }) === 1) { c.cut = true; f.tell({ t: 'cord-cut', id: c.id, at: { x: c.x, y: c.y + 1.1, z: c.z } }); }
@@ -735,9 +738,20 @@ function edge(f: Field, b: Body, mv: Move, e: Edge & { hit: number; miss: number
     if (mv.iron && !(f.plate && runsIn((q) => f.plate!(q), b, o))) continue;
     if (o.hidden || o.stance === 'dead' || o.stance === 'down' || m.touched.has(`${o.id}/${n}`) || !touches(b, e, o, k0, k1)) continue;
     const om = mind(o).mv, up = o.stance === 'act' ? om?.aloft : undefined; if (up && o.t >= up[0] && o.t < up[1]) continue;
-    if (f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: o.x, y: o.y + 1.1, z: o.z }) < 1 || (isHero(o) && !mv.grab && e.shape !== 'burst' && !m.sort?.big && behindPost(f, b, o))) continue;
+    if (hides(f, b, o) || (isHero(o) && !mv.grab && e.shape !== 'burst' && !m.sort?.big && behindPost(f, b, o))) continue;
     meets(f, b, mv, o, share, n); if (m.mv !== mv) return;
   }
+  if (b !== f.hero || n || m.touched.has('wall')) return;
+  // The point runs into a wall, or the wide blow scrapes along one, and nobody was in the way: that is seen and heard, and does him nothing.
+  const wide = e.shape === 'sweep', at = m.scraped ?? stopped(f, b, b.face + (wide ? turned(e, k1) : 0), e.shape === 'thrust' ? length(e, k1) : e.reach);
+  if (at && wide && t1 < e.miss) { m.scraped = at; return; }
+  if (at && ![...m.touched].some((q) => q.includes('/'))) { m.touched.add('wall'); f.tell({ t: 'scraped', who: b, at }); }
+}
+/** Where a blow breast-high that way ends in a wall. It rises and sinks with the ground, so that no step stops it that the foot takes. */
+function stopped(f: Field, b: Body, way: number, long: number): { x: number; y: number; z: number } | null {
+  const x = Math.sin(way / DEG), z = Math.cos(way / DEG); let y = b.y;
+  for (let d = 0.3; d < long + 0.29; d += 0.3) { const q = Math.min(d, long), g = f.ground.floorAt(b.x + x * q, b.z + z * q, y + 0.1); if (g === null || Math.abs(g - y) > 0.45) break; y = g; }
+  const k = f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: b.x + x * long, y: y + 1.1, z: b.z + z * long }); return k < 1 ? { x: b.x + x * long * k, y: b.y + 1.1 + (y - b.y) * k, z: b.z + z * long * k } : null;
 }
 /** Blow after blow into the same one goes deeper. */
 function deeper(m: Mind, o: Body): number { const D = m.build?.deeper; if (!D) return 1; m.deep = m.into === o && m.since <= D.within ? Math.min(D.most, m.deep + 1) : 0; m.into = o; m.since = 0; return 1 + D.each * m.deep; }

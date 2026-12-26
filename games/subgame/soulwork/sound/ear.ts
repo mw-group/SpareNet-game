@@ -432,6 +432,9 @@ export class Ear {
       case 'post-hit': this.play('post-struck', n.at, 0.9); break;
       case 'toppled': this.play('post-falls', n.at, 0.9); break;
       case 'pulled': this.play('post-out', null, 0.8); break;
+      // The point on the wall: what the wall is made of, lightly.
+      case 'scraped': this.play('on-' + this.wall(n.at), n.at, h.move === 'heavy' ? 0.6 : 0.45, this.bite.ring * 1.1); break;
+      case 'no-weapon': this.play('empty', null, 0.6); break;
       case 'clang': { const at = n.at ?? n.who, on = this.wall(at); if (n.who === h) this.bites(on, at, h.move === 'heavy'); else this.play('on-' + on, at, 0.8); break; }
       // The blade comes back: iron in his hand, and what threw it back under it.
       case 'bounced': { const at = n.at ?? n.who; this.play('hit-iron', at); const by = n.who === h ? w.foes.reduce<Body | null>((a, b) => !a || Math.hypot(b.x - at.x, b.z - at.z) < Math.hypot(a.x - at.x, a.z - at.z) ? b : a, null) : null; if (by) { const on = this.made(by); if (on !== 'soft') this.play('on-' + on, at, 0.7, this.bite.ring); } break; }

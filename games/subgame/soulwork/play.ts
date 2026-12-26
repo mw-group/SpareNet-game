@@ -176,8 +176,6 @@ export class Play {
   }
   /** The round buttons, only what he can do: the flask once she has given it, the throw once he has something to throw. */
   private buttons(): string[] { const d = this.world.deeds, l = gear.flask(d) ? BUTTONS : BUTTONS.filter((b) => b !== 'drink'); return d.bag.crumb || d.bag.pillow ? [...l, 'toss'] : l; }
-  /** With which weapon he was last told that there is no guard. */
-  private bare: string | null = null;
   private dived = 0;
   private lock(): void {
     if (this.target) { this.target = null; return; }
@@ -351,7 +349,7 @@ export class Play {
         }
         s.burst(n.who === h ? 'ink' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4);
         if (!['hurt', 'open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, Math.atan2(n.who.x - n.by.x, n.who.z - n.by.z) * DEG, n.who.sort === 'tethered' ? 20 : 12);
-        if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8 && w.deeds.worn.left) u.teach('try-guard'); }
+        if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8) u.teach('try-guard'); }
         break;
       case 'guarded': s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
       case 'guard-broken': break;
@@ -373,7 +371,7 @@ export class Play {
       case 'riposte': case 'backstab': { const q = chips(h, n.who, n.at, drives(h, n.who)); s.flash(q.at, 2); s.burst('chip', q.at, f.end.chips, f.speed, 0.6, f.size, q.to, f.fan * q.fan); } if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.6, 0.6); if (n.who.stance !== 'dead') s.nudge(n.who, drives(h, n.who), f.end.lean * gives(n.who), f.back); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
       case 'scraped': s.burst('spark', n.at, 4, 2.6, 0.3); break;
-      case 'no-guard': { const of = w.deeds.worn.right ?? ''; if (this.bare !== of) { this.bare = of; u.tell(say(gear.tables().weapons[of]?.both ? 'no-guard' : 'no-shield'), 2.6); } break; }
+      case 'no-weapon': u.tell(say('no-weapon'), 2.2); break;
       case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
       case 'died':

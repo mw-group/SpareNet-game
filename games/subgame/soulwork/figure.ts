@@ -79,6 +79,8 @@ export class Figure {
   dragged = false;
   /** Its blow has got somebody and holds him. */
   holds = false;
+  /** Metres to the wall before him and to the one behind him, looked up only while he strikes. */
+  walls: readonly [number, number] = [9, 9]; private away = 0;
   /** It is the mirrored one of two. */
   get other(): boolean { return this.shape.model === this.shape.twin; }
   /** Nothing gives it away yet. */
@@ -295,11 +297,13 @@ export class Figure {
     if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.swing(timed ? clip : '', w.at ?? 0, anew); this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && !this.hung && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
-    const r = this.root; r.x = b.x; r.z = b.z; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face + this.aside;
+    // He leans far into a blow. Close before a wall he is drawn a little further back, so that his head does not go into the stone; the rules know nothing of it.
+    const lean = b.stance === 'act' && cut && busy === 'swing' ? Math.max(0, Math.min((b.move === 'heavy' ? 1.1 : 0.85) - this.walls[0], this.walls[1] - 0.4, 0.7)) : 0; if (go) this.away += (lean - this.away) * (1 - Math.exp(-(lean > this.away ? 9 : 5) * dt));
+    const r = this.root; r.x = b.x - Math.sin(b.face / DEG) * this.away; r.z = b.z - Math.cos(b.face / DEG) * this.away; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face + this.aside;
     if (go) this.nod *= Math.exp(-this.nodBack * dt); this.bent += (this.nod - this.bent) * (1 - Math.exp(-45 * dt)); const push = (this.nodTo - this.face) / DEG; r.rx = this.bent * Math.cos(push); r.rz = -this.bent * Math.sin(push);
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
     // What comes down from above shows its place on the ground, larger and larger.
-    const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
+    const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; q.x = r.x; q.z = r.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
     const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall' && !this.still; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
   }

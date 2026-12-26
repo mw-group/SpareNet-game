@@ -1,0 +1,58 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A slow, heavy sword-fighting game among cold stone, lead and rope. Everything has weight. These are the sounds of swinging and biting that the game still borrows from other weapons.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker. Each sound is heard hundreds of times.",
+ "mood": "Heavy, plain, near, dry. Like real things swung by a tired man, not like a film.",
+ "music": [],
+ "effects": [
+  {
+   "name": "pole-air",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "A long wooden pole thrust straight forward, not swept: a short narrow push of air that begins at once and is gone, with a faint dry slide of a hand along the wood. Clearly shorter and narrower than the sweep of a sword. The three differ a little in height. No voice, no metal ring, no music, no room echo longer than a breath.",
+   "zh": "长枪直刺的风声",
+   "count": 3
+  },
+  {
+   "name": "maul-air",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "A very heavy hammer head on a long handle swung through a wide arc: a deep slow rush of air that swells, is widest just before the end, and stops. The strongest part stands at 0.45 s. Low, broad, no whistle. No voice, no metal ring, no music, no room echo longer than a breath.",
+   "zh": "大锤抡起来的风声",
+   "count": 3
+  },
+  {
+   "name": "pole-bite",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "The iron-tipped wooden pole meets a clothed body: a small dull stab and at once the knock of the wooden shaft in the hands. The hit is in the first 20 ms. Nothing wet, no blood. No voice, no metal ring, no music, no room echo longer than a breath.",
+   "zh": "长杆扎到东西",
+   "count": 3
+  },
+  {
+   "name": "maul-bite",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "The heavy hammer lands on a clothed body: one low blow felt in the chest, a second softer give of cloth and weight right after it, then quiet. The hit is in the first 20 ms. Must also be heard on a phone speaker, so a woody knock lies on top. Nothing wet, no blood. No voice, no metal ring, no music, no room echo longer than a breath.",
+   "zh": "大锤砸到东西",
+   "count": 3
+  },
+  {
+   "name": "small-hammer-air",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "A small heavy thing on a short handle (a hand scale, a flat iron, a rope spool) swung fast: a short round puff of air, lower than a sword and without its edge. No voice, no metal ring, no music, no room echo longer than a breath.",
+   "zh": "小锤子的风声",
+   "count": 3
+  },
+  {
+   "name": "spike-thrown",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "An iron casting spike as long as a hand leaves the hand: a sharp little rush of air that goes away from the listener, with a slow turning flutter in it. No voice, no metal ring, no music, no room echo longer than a breath.",
+   "zh": "浇口钉掷出去",
+   "count": 1
+  }
+ ]
+}

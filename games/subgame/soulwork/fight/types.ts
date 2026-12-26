@@ -296,6 +296,8 @@ export interface Mind {
   held: number; times: number;
   /** Whom which edge has touched. */
   touched: Set<string>;
+  /** Where this wide blow has run along a wall. */
+  scraped: { x: number; y: number; z: number } | null;
   /** Who hangs on its hook until it is drawn back. */
   hooked: Body | null;
   /** Whom this blow takes him past, how much of the blow's metres that takes, which way aslant for `leg` metres, and then on towards `to` (Move.passes). */

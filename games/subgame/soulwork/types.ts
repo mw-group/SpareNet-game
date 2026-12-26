@@ -258,6 +258,10 @@ export type News =
   | { t: 'guarded' | 'parried' | 'dodged' | 'staggered' | 'backstab' | 'riposte' | 'caught'; who: Body; by: Body; at: Spot }
   /** The blade met a wall; was thrown back by a shield or by lead; the balance is gone and it can be finished; the drink was spilled. */
   | { t: 'clang' | 'bounced' | 'opened-up' | 'spilled'; who: Body; at?: Spot }
+  /** The point of the blade met a wall and nothing more came of it. */
+  | { t: 'scraped'; who: Body; at: Spot }
+  /** He wants to strike and there is nothing in his right hand. */
+  | { t: 'no-weapon'; who: Body }
   | { t: 'died'; who: Body; by: Body | null }
   | { t: 'notice' | 'lost'; who: Body }
   | { t: 'thrown'; who: Body; what: string }
