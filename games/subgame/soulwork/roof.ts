@@ -18,30 +18,33 @@ const ROOFS: Record<string, Roof[]> = {
     // The open shed beside the yard, seen from the first lamp.
     { at: [16, -181, 6], high: 'e', rise: 0.5, open: true, net: 's' },
     // The hall of weighing: four wings round its well of light.
-    { at: [-4, -220, 14.4], rise: 0.3, along: 'x', beams: [5, 0.45], later: true }, { at: [-4, -196, 14.4], rise: 0.3, along: 'x', beams: [5, 0.45], later: true },
-    { at: [-16, -208, 14.4], rise: 0.26, along: 'z', beams: [5, 0.45], later: true }, { at: [8, -208, 14.4], rise: 0.26, along: 'z', beams: [5, 0.45], later: true },
-    { at: [-29, -215, 6.4], later: true }, { at: [-27, -204.4, 6.2], later: true }, { at: [-48.4, -197, 0], later: true }, { at: [-4, -55, 30.4], along: 'z', joins: 'n', later: true },
-    { at: [-46, -174, 0.8], cope: 'wn', later: true }, { at: [-56, -179, 0.8], cope: 'w', later: true },
-    { at: [-20, -112, -6.6], beams: [2.4, 0.14], later: true }, { at: [-60, -179, -4.2], beams: [2.6, 0.14], later: true },
+    { at: [-4, -220, 14.4], rise: 0.3, along: 'x', beams: [5, 0.45] }, { at: [-4, -196, 14.4], rise: 0.3, along: 'x', beams: [5, 0.45] },
+    { at: [-16, -208, 14.4], rise: 0.26, along: 'z', beams: [5, 0.45] }, { at: [8, -208, 14.4], rise: 0.26, along: 'z', beams: [5, 0.45] },
+    { at: [-29, -215, 6.4] }, { at: [-27, -204.4, 6.2] }, { at: [-48.4, -197, 0] }, { at: [-4, -55, 30.4], along: 'z', joins: 'n' },
+    { at: [-46, -174, 0.8], cope: 'wn' }, { at: [-56, -179, 0.8], cope: 'w' },
+    { at: [-20, -112, -6.6], beams: [2.4, 0.14] }, { at: [-60, -179, -4.2], beams: [2.6, 0.14] },
   ],
   // The halls of the foundry are cut into the rock and shut with beams.
   foundry: [
     { at: [113, 52, 24.4], beams: [4, 0.5] }, { at: [85, 52, 17], beams: [4, 0.34] }, { at: [135, 58, 14], beams: [4, 0.3] }, { at: [113, 75, 0], beams: [4, 0.34] }, { at: [91, 66, -0.1], beams: [4, 0.26] }, { at: [86, 48, -7], beams: [4, 0.34] },
     { at: [89, 52, -17], beams: [4, 0.32] }, { at: [112, 30, -24.6], beams: [4, 0.36] }, { at: [152, 36, -30.2], beams: [4, 0.42] }, { at: [211, 41, -36.6], beams: [4, 0.28] }, { at: [80, 28.5, -49.2], beams: [4, 0.24] }, { at: [47.5, 16, -49.2], beams: [4, 0.24] },
   ],
-  field: [{ at: [-49, 0, 5.4], high: 'e', broken: true, later: true }],
+  field: [{ at: [-49, 0, 5.4], high: 'e', broken: true }],
   pillar: [
-    { at: [-41, 0, 4.4], later: true }, { at: [-4, -41, 30.4], along: 'z', joins: 's', later: true },
-    { at: [0, -28, 104.4], cope: 's', later: true }, { at: [0, 28, 104.4], cope: 'n', later: true }, { at: [-28, 0, 104.4], cope: 'w', later: true }, { at: [28, 0, 104.4], cope: 'e', later: true }, { at: [-39, 0, 26], cope: 'w', later: true },
-    { at: [0, 0, 114], cope: 'nsew', beams: [8.4, 0.9], later: true },
-    { at: [-27, -0.4, 90.4], beams: [4.1, 0.34], along: 'z', later: true }, { at: [4, -40, 30.4], beams: [4, 0.26], later: true }, { at: [5, -29, 30.4], beams: [4, 0.26], later: true }, { at: [-25, 0, 30], beams: [4, 0.26], later: true }, { at: [-25, 15, 30], beams: [4, 0.26], later: true },
-    { at: [-30, 30, 17], beams: [4, 0.26], later: true }, { at: [-33, 15, 17], beams: [4, 0.26], later: true }, { at: [-33, 0, 6], beams: [3, 0.2], later: true },
+    { at: [-41, 0, 4.4] }, { at: [-4, -41, 30.4], along: 'z', joins: 's' },
+    { at: [0, -28, 104.4], cope: 's' }, { at: [0, 28, 104.4], cope: 'n' }, { at: [-28, 0, 104.4], cope: 'w' }, { at: [28, 0, 104.4], cope: 'e' }, { at: [-39, 0, 26], cope: 'w' },
+    { at: [0, 0, 114], cope: 'nsew', beams: [8.4, 0.9] },
+    { at: [-27, -0.4, 90.4], beams: [4.1, 0.34], along: 'z' }, { at: [4, -40, 30.4], beams: [4, 0.26] }, { at: [5, -29, 30.4], beams: [4, 0.26] }, { at: [-25, 0, 30], beams: [4, 0.26] }, { at: [-25, 15, 30], beams: [4, 0.26] },
+    { at: [-30, 30, 17], beams: [4, 0.26] }, { at: [-33, 15, 17], beams: [4, 0.26] }, { at: [-33, 0, 6], beams: [3, 0.2] },
   ],
 };
 
-/** How far the eaves stand out, metres between two rafters and two beams, the parts along the eaves. */
-const OUT = 0.42, RAFTER = 1.5, BEAM = 2.7, EAVES = ['p-roof-eave'];
+/** A roof as high as `TALL` is only ever seen from far below: its slates are the simple ones, only the eaves are whole.
+ *  How far the eaves stand out, metres between two rafters and two beams, the parts along the eaves. */
+const OUT = 0.42, TALL = 12, RAFTER = 1.5, BEAM = 2.7, EAVES = ['p-roof-edge-a', 'p-roof-edge-b'];
 
+/** The simple slates are lighter in their paint than the whole ones. */
+const FARTHER = '#d9d9d9';
 /** Where an area has no picture for it. */
 const COLORS: Record<string, string> = { roof: '#8a8780', rock: '#8a8780', under: '#4a4742', cord: '#3b362f', wall: '#8e8b85', wood: '#574b3e' };
 /** A number from 0 to 1 that belongs to this place. */
@@ -74,8 +77,10 @@ export function roofs(a: Area): Piece[] {
     const top = (u: number, v: number): number => s.y + (run - Math.abs(v - crest)) * rise - low(u);
     /** One made part on the slope of this side: `u` along it, `d` metres up from the wall, over `w` metres of it. */
     const piece = (name: string, side: number, u: number, d: number, w: number, scale: [number, number, number], more: Partial<Piece> = {}, turn = 0): void => {
+      let color: string | undefined;
+      if (s.y >= TALL && !EAVES.includes(name) && name !== 'p-roof-hang') { name += '-far'; color = FARTHER; }
       const [x, z] = at(u, crest + side * (run - d * out1)), [ox, oz] = alongX ? [0, side] : [side, 0], yaw = Math.atan2(ox, oz) * 57.29578, along = alongX ? side : -side, tilt = Math.atan((low(u - along * w / 2) - low(u + along * w / 2)) / w) * 57.29578;
-      all.push({ x, z, look: '', part: { kind: 'glb', name, at: [x, s.y + d * down1 - low(u) + 0.02, z], turn: [pitch * 57.29578, yaw + turn, tilt], scale }, ...more });
+      all.push({ x, z, look: '', part: { kind: 'glb', name, at: [x, s.y + d * down1 - low(u) + 0.02, z], turn: [pitch * 57.29578, yaw + turn, tilt], scale, ...(color ? { color } : {}) }, ...more });
     };
     if (slope) for (const side of [-1, 1] as const) {
       if (side === lean) continue;
@@ -95,7 +100,7 @@ export function roofs(a: Area): Piece[] {
       if (r.open) { const m = Math.max(2, Math.round(long / RAFTER)); for (let j = 0; j < m; j++) { const u = -long / 2 + (j + 0.5 + (luck(j, 13, s.z0) - 0.5) * 0.4) * long / m; quad('wood', u - 0.09, u + 0.09, crest, crest + side * (run - 0.05), (_, v) => top(u, v) - 0.08, 0.2, { near: true, dim: 0.95 }); } }
     }
     if (slope) {
-      if (!lean) { const n = Math.max(1, Math.round(long / 4)), w = long / n; for (let j = 0; j < n; j++) { const u = -long / 2 + (j + 0.5) * w, [x, z] = at(u, crest), a0 = Math.atan((low(u - w / 2) - low(u + w / 2)) / w) * 57.29578; all.push({ x, z, look: '', part: { kind: 'glb', name: 'p-roof-ridge', at: [x, top(u, crest) + 0.12, z], turn: [0, alongX ? 0 : 90, alongX ? a0 : -a0], scale: [w / 4, 1, 1] } }); } }
+      if (!lean) { const n = Math.max(1, Math.round(long / 4)), w = long / n; for (let j = 0; j < n; j++) { const u = -long / 2 + (j + 0.5) * w, [x, z] = at(u, crest), a0 = Math.atan((low(u - w / 2) - low(u + w / 2)) / w) * 57.29578; all.push({ x, z, look: '', part: { kind: 'glb', name: s.y >= TALL ? 'p-roof-ridge-far' : 'p-roof-ridge', at: [x, top(u, crest) + 0.12, z], turn: [0, alongX ? 0 : 90, alongX ? a0 : -a0], scale: [w / 4, 1, 1], ...(s.y >= TALL ? { color: FARTHER } : {}) } }); } }
       // The gables.
       for (const e of [-1, 1] as const) { if (joins(e) || !free(e, true)) continue; const [x, z] = at(e * (long / 2 - 0.16), 0), peak = run * rise; all.push({ x, z, look: 'wall', part: { kind: 'plate', points: [[-half, -0.05], [half, -0.05], [alongX ? -crest : crest, peak]], depth: 0.28, color: COLORS.wall, at: [x, s.y, z], turn: [0, alongX ? 90 : 0, 0] } }); }
     }
