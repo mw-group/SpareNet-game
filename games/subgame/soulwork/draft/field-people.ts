@@ -42,10 +42,17 @@ export const people: Record<string, { until?: string; talks: Talk[] }> = {
     ],
   },
 
-  // (640 paces: to be counted again once 06 has drawn the area.)
+  // (640 and 190 paces: to be counted again once 06 has drawn the area.) Stands at the foot of the heap, between the houses and the way up, where the rope's end meets its beginning.
   // Measures the roads. Numbers and directions, no other words. Her rope lies all round the heap.
   measurer: {
     talks: [
+      { id: 'measurer-gable', after: ['measurer-first', 'field-gable'],
+        lines: [
+          ['A wall fell on my rope.', '縄の上に、壁が倒れた。', '有面墙倒在我绳子上。'],
+          ['Straight across, one hundred and ninety. That closes too.', '突っ切れば、百九十歩。それも閉じた。', '从墙上穿过去，一百九十步。也合上了。'],
+          ['Two ways, and both come out. I must be tired.', '二通りとも合う。疲れているらしい。', '两条路都对得上。我大概是累了。'],
+        ],
+        again: [['One hundred and ninety.', '百九十。', '一百九十。']] },
       { id: 'measurer-first',
         lines: [
           ['Six hundred and forty paces round. Back at the first one.', 'ひと回り、六百四十歩。はじめの一歩に戻った。', '绕一圈，六百四十步。回到第一步。'],
