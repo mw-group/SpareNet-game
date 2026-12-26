@@ -46,7 +46,7 @@ interface Bowl { at: [along: number, across: number]; over?: boolean; steams?: b
 interface Extra { things: Thing[]; move?(t: number): void }
 interface Side {
   long: number; /** The ink takes the picture in three pieces, the left one first, a second apart. */ sweep?: boolean; asks?: boolean; extra?(stage: Stage3D, world: World): Extra; /** The area is as it is with these marks besides those of the shot. */ marks?: string[];
-  /** People who stand somewhere: the place in the land. */ cast?: { who: string; at: V; yaw: number; clip: string; less?: string[] }[]; /** The hero is seen, and sits at the table; `washes`: he turns over the last bowl. */ hero?: [along: number, across: number, turn: number]; washes?: boolean; /** The hero is seen, and stands somewhere in the land. */ stands?: [...at: V, yaw: number];
+  /** People who stand somewhere: the place in the land. */ cast?: { who: string; at: V; yaw: number; clip: string; /** Stays in the clip at this second. */ holds?: number; less?: string[] }[]; /** The hero is seen, and sits at the table; `washes`: he turns over the last bowl. */ hero?: [along: number, across: number, turn: number]; washes?: boolean; /** The hero is seen, and stands somewhere in the land. */ stands?: [...at: V, yaw: number];
   bowls?: Bowl[]; sit?: (d: Deeds) => Sitter[]; /** The great scale far off. */ scale?: 'level' | 'cut' | 'stood';
   /** From this second on nothing steams any more. */ cools?: number;
   /** What is said, from the second second on. */ says?: string;
@@ -77,7 +77,7 @@ function met(d: Deeds): Sitter[] {
 const table = (sides: Side[]): Shot => ({ area: 'gate', eye: [8.6, 1.5, -137.2], yaw: 85, pitch: -14, fov: 45, sides });
 
 /** A painted part by itself, on the sheet of this land. */
-function part(s: Stage3D, land: string, name: string, at: { x: number; y: number; z: number; rx?: number; ry?: number; rz?: number }): Thing { s.model('end-' + name, [{ kind: 'glb', name }], { image: sheetOf(land, name), fit: 'file' }); return s.add('end-' + name, at); }
+function part(s: Stage3D, land: string, name: string, at: { x: number; y: number; z: number; rx?: number; ry?: number; rz?: number }, twoSided = false): Thing { s.model('end-' + name, [{ kind: 'glb', name }], { image: sheetOf(land, name), fit: 'file', twoSided }); return s.add('end-' + name, at); }
 /** The fifth shelf of the foundry: its six blocks, and what stood on the first. */
 const shelf = (six: string) => (s: Stage3D): Extra => ({ things: [part(s, 'foundry', six, { x: 152, y: -38.95, z: 47, ry: 180 })] });
 /** One bare foot, once. */
@@ -128,6 +128,13 @@ const scales = (from: V, every: number) => (s: Stage3D, world: World): Extra => 
   all.sort((p, q) => p.still - q.still).forEach((q, i) => { q.still = 1.2 + i * every; });
   return { things: all.map((q) => q.it), move(t) { for (const q of all) { const k = Math.min(1, Math.max(0, (q.still - t) / 0.9)); q.it.rz = q.wide * k * Math.sin(t * q.pace + q.at); } } };
 };
+/** The pointer of the great scale, a hair beside the middle of its yoke. It goes to the middle, and stops. Beside it the horn. */
+const pointer = (s: Stage3D): Extra => {
+  s.model('end-needle', ([[0.13, 0, 1.8], [0.09, 1.8, 3.4], [0.05, 3.4, 4.5]] as const).map(([w, y0, y1]) => ({ kind: 'box' as const, size: [w * 2, y1 - y0, 0.08] as V, at: [0, (y0 + y1) / 2, 0] as V, color: '#38342e' })), 'solid');
+  const it = s.add('end-needle', { x: 0, y: 253.8, z: -11.9 }); return { things: [it, part(s, 'street', 'p-horn', { x: 3, y: 255.9, z: -12.3, ry: 270 }, true)], move(t) { const k = Math.min(1, Math.max(0, (t - 1.6) / 1.3)); it.rz = 2.2 * (1 - k * k * (3 - 2 * k)); } };
+};
+/** What burns behind the four open doors of the empty houses. */
+const lit = (s: Stage3D): Extra => { s.model('end-lit', [{ kind: 'box', size: [0.04, 1.98, 0.94], color: '#fff4d6', bright: true }], 'solid'); return { things: [36.15, 30.05, 25.9, 9.99].map((z) => s.add('end-lit', { x: -44.2, y: 93.03, z })) }; };
 const DOORS: V = [-48.3, 93.8, 36];
 const CORNER = { area: 'street', eye: [50.3, 64.1, -42] as V, yaw: 75.7, pitch: -39, fov: 45 };
 
@@ -135,7 +142,7 @@ const CORNER = { area: 'street', eye: [50.3, 64.1, -42] as V, yaw: 75.7, pitch: 
 export const REEL: Record<End, (Shot | null)[]> = {
   given: [
     { area: 'foundry', eye: [150.2, -38.5, 43.6], yaw: 0, pitch: 0, fov: 45, parts: ['p-six-1', 'p-six-5'], without: ['p-six-5'], sides: [{ long: 1.5, extra: shelf('p-six-5') }, { long: 5.4, sweep: true, extra: shelf('p-six-1') }] },
-    { area: 'street', eye: [-46.6, 93.6, 39.5], yaw: 168, pitch: 0, fov: 45, sides: [{ long: 1.8 }, { long: 4.2, marks: ['end-given'] }] },
+    { area: 'street', eye: [-46.6, 93.6, 39.5], yaw: 168, pitch: 0, fov: 45, sides: [{ long: 1.8 }, { long: 4.2, marks: ['end-given'], extra: lit }] },
     { area: 'high', eye: [-303.4, 126.5, -62], yaw: 270, pitch: 0, fov: 58, sides: [{ long: 2 }, { long: 4, extra: foot([-304.9, 126.02, -62.1], 250) }] },
     { area: 'mud', marks: ['!gate-swallower'], eye: [-10.6, -205.4, -96.5], yaw: 184, pitch: -14, fov: 45, sides: [{ long: 1.8, extra: nests(false) }, { long: 4.2, extra: nests(true) }] },
     table([
@@ -149,8 +156,8 @@ export const REEL: Record<End, (Shot | null)[]> = {
     { long: 11, bowls: [...SEVEN, { at: [0.02, 0.14], steams: true }], sit: (d) => [HER, ...met(d)], says: 'cut' },
   ])],
   stood: [
-    { area: 'beam', eye: [-3.4, 255.6, 1.5], yaw: 104, pitch: 0, fov: 45, sides: [{ long: 6, asks: true, stands: [-1.4, 254, 1.5, 110], cast: [{ who: 'ahead-field', at: [2.4, 254, -0.9], yaw: 290, clip: 'stand', less: ['sword'] }] }] },
-    null,
+    { area: 'beam', eye: [-3.4, 255.6, 1.5], yaw: 104, pitch: 0, fov: 45, sides: [{ long: 6, asks: true, stands: [-1.4, 254, 1.5, 110], cast: [{ who: 'ahead-field', at: [2.4, 254, -0.9], yaw: 290, clip: 'stand', holds: 2, less: ['sword', 'case'] }] }] },
+    { area: 'beam', marks: ['end-needle'], eye: [1.5, 255.6, -2.4], yaw: 180, pitch: 10, fov: 45, parts: ['p-horn'], sides: [{ long: 6, extra: pointer }] },
     { ...CORNER, sides: [{ long: 6, extra: pan(false) }] },
     { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', eye: [14.8, 1.6, -138.6], yaw: 320, pitch: -13, fov: 45, sides: [
     { long: 11, hero: [-0.85, 0.62, 80], bowls: [...SEVEN.slice(0, 6), { at: [-0.3, 0.16], steams: true }], sit: () => [HER], says: 'stood', cools: SAID + STAYS },
@@ -279,7 +286,7 @@ export class Reel {
   }
   private people(side: Side): void {
     for (const p of side.sit?.(this.q.world.deeds) ?? []) { const [x, y, z] = spot(...p.at), it = this.q.scene.stage.add(PEOPLE[p.who].model, { x, y, z, ry: TABLE.yaw + p.turn }); for (const m of p.less ?? []) { it.show(m, false); } it.play(it.clips.includes('table') ? 'table' : 'stay', { fade: 0 }); this.set.push(it); }
-    for (const p of side.cast ?? []) { const it = this.q.scene.stage.add(PEOPLE[p.who].model, { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw }); for (const m of p.less ?? []) it.show(m, false); it.play(p.clip, { fade: 0 }); this.set.push(it); }
+    for (const p of side.cast ?? []) { const it = this.q.scene.stage.add(PEOPLE[p.who].model, { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw }); for (const m of p.less ?? []) it.show(m, false); it.play(p.clip, { loop: p.holds === undefined, fade: 0 }); if (p.holds !== undefined) { it.time = p.holds; it.speed = 0; } this.set.push(it); }
   }
   /** He is in his own clothes and has nothing in his hands; the first of these moves that he has. */
   private shows([x, y, z]: V, yaw: number, clips: string[], washes = false): void {
