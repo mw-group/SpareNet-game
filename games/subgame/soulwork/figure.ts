@@ -108,7 +108,7 @@ export class Figure {
   grow(k: number): void { this.root.scale(this.size * k); }
   /** The bones of the lower legs, for what sticks to them. */
   shins(): Thing[] { return ['shinL', 'shinR'].map((n) => this.man.joint(n)); }
-  private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); this.man.show(q.hides, !on); }
+  private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); if (q.hides) this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
   wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.lain = false; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; }
