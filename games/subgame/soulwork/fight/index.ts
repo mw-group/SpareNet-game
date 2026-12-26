@@ -541,7 +541,8 @@ function rams(f: Field, b: Body): void {
 
 /** The hand-scale takes its share while the other one still stands. */
 function skim(f: Field, n: number, o: Body, at: { x: number; y: number; z: number }): void {
-  const got = Math.min(n, (mind(o).sort?.weight ?? 0) - (o.eased ?? 0)); if (got <= 0) return;
+  // Not a large one: what it has is given once, and would be there again after every fight he loses.
+  const s = mind(o).sort, got = s?.boss ? 0 : Math.min(n, (s?.weight ?? 0) - (o.eased ?? 0)); if (got <= 0) return;
   // Told as well when it was the last blow: then it leaves the less.
   o.eased = (o.eased ?? 0) + got; f.weight += got; f.tell({ t: 'skimmed', who: o, count: got, at });
 }

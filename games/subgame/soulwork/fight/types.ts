@@ -194,6 +194,8 @@ export interface Sort {
   plate?: { back: number; taken: number;
     /** The same in front: whatever comes from within so many degrees to each side of its nose. */
     front?: number };
+  /** It leaves its weight only once, and nothing takes any of it before. */
+  boss?: unknown;
   /** Cannot be stabbed in the back. */
   wary?: boolean;
   /** Too large to be thrown down or moved about by an execution. */

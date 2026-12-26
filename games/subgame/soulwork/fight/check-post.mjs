@@ -15,6 +15,7 @@ SORTS.rush = { hp: 300, radius: 0.5, poise: 100, firm: 1, moves: { rush: cut('ru
 SORTS.pays = { hp: 300, radius: 0.4, poise: 400, firm: 0, mass: 1, weight: 3, moves: {} };
 // The hand-scale.
 { const [y, f] = yard(arm('hand-scale', { skims: 1 }), 'pays', 1.8), hits = [], w = y.weight; for (let k = 0; k < 5; k++) { y.walk.put(y.hero, 0, 0, f.z - 1.6, 0); f.stance = 'idle'; f.move = ''; f.fight.left = 0; const z = f.z, n = press(y, 'light', 1); hits.push([count(n, 'skimmed'), +(f.z - z).toFixed(2)]); } ok('one with every blow, no more than it has', y.weight === w + 3 && f.eased === 3 && hits.map((q) => q[0]).join('') === '11100', JSON.stringify(hits)); ok('the lighter, the farther it goes', hits[2][1] > hits[0][1] * 1.3, JSON.stringify(hits)); }
+{ SORTS.pays.boss = {}; const [y, f] = yard(arm('hand-scale', { skims: 1 }), 'pays', 1.8), w = y.weight; press(y, 'light', 1); ok('nothing of a boss', y.weight === w && !f.eased && f.hp < 300); delete SORTS.pays.boss; }
 { const [y] = yard(arm('sword'), 'pays', 1.8), w = y.weight; press(y, 'light', 1); ok('other weapons take nothing', y.weight === w); }
 // The post.
 const S = { stays: 20, blows: 3 }, planted = (sort, z, more = {}) => { const [y, f] = yard(arm('prop-post', { stands: S, ...more }), sort, z); const n = press(y, 'heavy', 1.6); return [y, f, n]; };
