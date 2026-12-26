@@ -21,7 +21,7 @@ G.learn(gear, blows);
 // Trying a number without touching anybody's table: TRY='{"calm":8}' for the common ones, FOE='{"swallower":{"poise":120}}' for a foe.
 Object.assign(blows.common, JSON.parse(process.env.TRY ?? '{}'));
 // `harder` there makes all its blows so much stronger.
-for (const [id, { harder, ...change }] of Object.entries(JSON.parse(process.env.FOE ?? '{}'))) { Object.assign(SORTS[id], change); if (harder) for (const m of Object.values(SORTS[id].moves)) m.damage = Math.round(m.damage * harder); }
+for (const [id, { harder, moves = {}, ...change }] of Object.entries(JSON.parse(process.env.FOE ?? '{}'))) { Object.assign(SORTS[id], change); for (const [k, v] of Object.entries(moves)) Object.assign(SORTS[id].moves[k], v); if (harder) for (const m of Object.values(SORTS[id].moves)) m.damage = Math.round(m.damage * harder); }
 F.prepare(blows.common);
 
 const DT = 1 / 60, DEG = 180 / Math.PI;

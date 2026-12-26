@@ -13,8 +13,9 @@ const { Eye } = await import('../camera.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 // HIGH=1: he would rather not go down into the dark under the heap.
 // AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
+// START=88,8,52,90 puts him there for as long as no lamp is lit: for an area whose neighbour is not built yet. An area without a boss ends when nothing is left to see.
 // AREA=gate,field,pillar plays them one after another in this order, in one save: nothing is given to him on the way.
-const ROUTE = (process.env.AREA ?? 'gate').split(','), AREA = ROUTE[0], known = await get('areas'), AREAS = ROUTE.map((id) => known.find((a) => a.id === id)).filter(Boolean), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
+const ROUTE = (process.env.AREA ?? 'gate').split(','), AREA = ROUTE[0], known = await get('areas'), AREAS = ROUTE.map((id, i) => { const a = known.find((q) => q.id === id); return a && !i && process.env.START ? { ...a, start: process.env.START.split(',').map(Number) } : a; }).filter(Boolean), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
 const G = 0.5, R = 0.35, HZ = 60, every = (k) => AREAS.flatMap((a) => a[k] ?? []);
 /** How many of the areas he has been sent to by now; what lies in the later ones he passes by, but for lamps and doors. */
@@ -182,7 +183,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
               if (!plan && home) { home = false; shutOut = w.deeds.done.length; if (out.noHome?.at(-1) !== shutOut) { (out.noHome ??= []).push(shutOut); say('NO WAY BACK to a lamp from here'); } }
               else if (!plan && w.deeds.drop) { say('cannot reach the heap'); out.stuck.push('heap ' + w.deeds.drop.at.map(Math.round)); w.deeds.drop = null; }
               else if (!plan) {
-                const boss = all('foes').find((q) => q.room && !w.did(q.id)); if (!boss) break;
+                const boss = all('foes').find((q) => q.room && !w.did(q.id)); if (!boss) { const left = [...all('items'), ...all('signs')].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id); out.ready ??= { left }; stage(); if (sent === AREAS.length) { out.won = true; break; } sent++; out.ready = undefined; shutOut = -1; continue; }
                 // Nothing left to see: once more to the lamp, then the boss.
                 if (!out.ready) { out.ready = { s: w.now, levels: out.levels, up: w.deeds.up ?? {}, worn: { ...w.deeds.worn }, deaths: out.deaths.length, left: [...all('items'), ...all('signs')].filter((q) => !w.did(q.id) && !given.has(q.id)).map((q) => q.id) }; home = true; continue; }
                 plan = way(h, [{ id: boss.id, at: boss.at }]); if (!plan) { out.stuck.push('boss from ' + pos(h).map(Math.round)); break; }
