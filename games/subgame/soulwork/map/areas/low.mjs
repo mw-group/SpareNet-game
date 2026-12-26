@@ -223,6 +223,9 @@ const lap = (a, c, b, d, y, nx, nz) => { const long = Math.hypot(b - a, d - c), 
 for (const [x, way] of [[300, -1], [308, 1], [316, -1], [328, 1]]) lap(x, 48.6, x, 61.4, -90, way, 0);
 lap(222.6, -44, 240, -44, -98, 0, 1); lap(240, -52, 262, -52, -98, 0, 1);
 
+// Piers where a wall ends in the open or two of unequal height meet.
+block(294.1, -20.5, 295.5, -19.8, -106, 4.2, HOUSE); block(304.5, -20.5, 305.9, -19.8, -106, 4.2, HOUSE); block(291.6, 46.9, 292.4, 48, -90, 8.2, HOUSE);
+
 // ───── The chain that holds the pan (docs/CHAIN.md). Once nobody down here carries everything any more, a basket goes up along it, out of the
 // middle and through the open air to a landing at the lowest link, and through the same porch as elsewhere into the chain itself.
 {

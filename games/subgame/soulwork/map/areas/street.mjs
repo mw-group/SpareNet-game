@@ -165,6 +165,25 @@ t.person('grinder', 'grinder', -24.5, 72.5, -38.8, 180); t.body(-24.5, 72.5, -38
 t.person('pair', 'pair-street', 8, 68, -48.4, 0); /* From the Chain, once they have been pulled up: people.ts says from when. */
 t.person('measurer', 'measurer-street', -22, 96, 47.4, 120); t.body(-22, 96, 47.4, 120, 0.7, -0.3, 0.3, 1.7);
 
+// ───── One thing of its own before every door, never the same as next door. Whoever hides something has had to put something else outside; before the
+// new painted doors nothing stands any more, and it is swept. Where a scale or a table stands already, that is it.
+{
+  /** `w`, `d`: half its width and half its depth as it stands; without them it is only lain on. `lean`: against the wall. */
+  const own = (what, x, y, z, yaw, w, d, high) => { t.prop('p-' + what, x, y, z, yaw); if (w) block(x - w, z - d, x + w, z + d, y, high, 'unseen'); };
+  own('clock', 1.45, 96, 41.6, 270, 0.32, 0.32, 2); own('mat', 19.35, 104, 44.75, 2);
+  // She sweeps all day (home-b): the mat, and nothing else, not a crumb.
+  own('mat', -21.7, 96, 44.6, 1); own('mirror', -34.7, 92, 44.5, 4, 0.36, 0.26, 1.7);
+  // The old leaf no longer went into the frame, since the sill sank.
+  own('leaf', -42.7, 92, 44.16, 0, 0.55, 0.12, 2.2); own('chair', -44.7, 92, 40.7, 250, 0.42, 0.42, 1); own('mat', -45.4, 92, 30.05, 90);
+  // The floor in there is up: the wardrobe has had to go out for so long.
+  own('wardrobe', -44.4, 92, 23.35, 270, 0.32, 0.56, 2.1);
+  // The chair she rocks him in stands inside (home-f); outside stands the one for whoever used to sit beside it.
+  own('chair', -44.6, 92, 19.1, 290, 0.42, 0.42, 1); own('clock', -44.05, 92, 12.75, 270, 0.32, 0.32, 2);
+  own('leaf', -44.04, 92, 5.2, 90, 0.12, 0.55, 2.2); own('leaf', -44.3, 92, 5.0, 94, 0.12, 0.55, 2.2);
+  own('chair', -35.5, 74, -44.7, 170, 0.42, 0.42, 1); own('chair', -32.9, 74, -44.7, 196, 0.42, 0.42, 1); own('wardrobe', -28.75, 74, -44.42, 180, 0.56, 0.32, 2.1); own('mirror', -22.65, 74, -44.5, 184, 0.36, 0.26, 1.7);
+  own('clock', -11.5, 68, -44.45, 180, 0.32, 0.32, 2); own('chair', 43.7, 62, -54.4, 80, 0.42, 0.42, 1); own('mat', 39.5, 62, -49.7, 0); own('clock', 41.4, 56, -23.5, 0, 0.32, 0.32, 2);
+}
+
 // ───── What one is to see.
 sight([49.4, 63.7, -42], [215, -75, 0], 'all of the low pan, from the windy corner');
 sight([-53.6, 93.7, 16], [-150, 4, -40], 'the plain with the furniture, from the window'); t.data.sights.at(-1).when = [0, 1];
