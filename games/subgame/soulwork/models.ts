@@ -159,7 +159,7 @@ const FOUNDRY: Kit = {
 /** The posts of the street under the props: how far along it, the ground there, how many props stand one on the other. */
 const POSTS = [[40, -90, 2], [24, -94, 3], [12, -94, 3], [4, -94, 3], [-20, -98, 4], [-30, -98, 4], [-40, -98, 4], [-50, -98, 4]] as const;
 /** A city of lead: street upon street, all of it smooth and painted; the parts of its own hang on that. */
-const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175, treads: 0.22,
+const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175, treads: 0.22, treads: 0.22,
   // The windows in the ground are lit from below: neither a roof nor the shade takes anything from them.
   own: { names: ['p-pane', 'p-pane-clean'], light: '#ffffff' },
   // Props, one on the other, up to what they carry; and a wardrobe that has become one.
@@ -168,7 +168,7 @@ const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [],
   blocks: [...POSTS.flatMap(([z, y]) => [{ look: 'beam', size: [13, 0.4, 0.5] as [number, number, number], at: [357, -83.195, z + 0.3] as [number, number, number] }, ...[353.7, 360.3].flatMap((x) => [{ look: 'beam', size: [1.7, 0.2, 0.42] as [number, number, number], at: [x, -83.49, z + 0.3] as [number, number, number] }, { look: 'planks', size: [0.95, 0.1, 0.8] as [number, number, number], at: [x, y + 0.045, z + 0.3] as [number, number, number], turn: [0, (z * 7) % 13 - 6, 0] as [number, number, number] }])]),
     ...[45, 35.5, 31, 27.6, 19, 15.8, 8.2, 0, -4.4, -8.7, -13, -16.5, -25, -35, -45, -55].map((z) => ({ look: 'beam', size: [13, 0.24, 0.26] as [number, number, number], at: [357, -83.115, z] as [number, number, number], turn: [0, z % 2 ? 0.7 : -0.5, 0] as [number, number, number] }))],
   // The lead that has been poured here is cold, and as grey as the street.
-  tints: { lead: '#b2b2b1', steps: '#a3a19d', low: '#abaaa7', rail: '#abaaa7', beam: '#b9b7b3' },
+  tints: { lead: '#b2b2b1', steps: '#dedcd8', low: '#abaaa7', rail: '#abaaa7', beam: '#b9b7b3' },
   glow: { pics: ['low-front', 'low-layer'], at: [290, -9000, 0], radius: 900000, power: 0.55, color: '#ffffff' } };
 /** Morning Scale Street: smooth houses that hang on ropes; doors, windows and beams are hung on them by houses.ts. What is farther off than from one side of the pillar to the other is behind it. */
 const STREET: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 118, houses: HOUSES, tints: { ...GATE.tints, brass: '#c09a58' },

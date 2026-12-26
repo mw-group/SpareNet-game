@@ -68,6 +68,8 @@ export interface Kit {
   glow?: { pics: string[]; at: [number, number, number]; radius: number; power: number; color: string };
   /** Painted parts farther off than this are not drawn: for a land that lies in two places. */
   hides?: number;
+  /** Stairs are laid of whole slabs that are about this much higher each, instead of the painted piece `steps`. */
+  treads?: number;
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
@@ -165,6 +167,11 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
       for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) put(kit.road, b.x0 + (i + 0.5) * wx, y, b.z0 + (k + 0.5) * wz, ((i * 7 + k * 5) % 3) % 2 * 180, [wx / tile, 1, wz / tile]);
       // A little less than the plate is thick, or one would look in between the two at the edge.
       out.lower.set(f, thick > 0.1 ? thick - 0.08 : thick);
+    } else if (kit.treads && f.look === 'steps' && Math.min(Math.abs(ex), Math.abs(ez)) < 0.01 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
+      // Whole slabs, one behind the other, half a step above and below the slope one walks on. They are floors like the paving they lead to, so the same stones go on over them.
+      const long = Math.abs(ex) > Math.abs(ez), up = long ? ex : ez, n = Math.max(2, Math.round(Math.abs(up) / kit.treads)), low = Math.min(y, y + up), [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1];
+      for (let i = 0; i < n; i++) { const p = u0 + (u1 - u0) * i / n, q = u0 + (u1 - u0) * (i + 1) / n, h = low + (up > 0 ? i + 0.5 : n - i - 0.5) * Math.abs(up) / n; out.more.push({ ...f, thick: 0.6, p: long ? [[p, b.z0, h], [q, b.z0, h], [q, b.z1, h], [p, b.z1, h]] : [[b.x0, p, h], [b.x1, p, h], [b.x1, q, h], [b.x0, q, h]] }); }
+      out.lower.set(f, 0.4);
     } else if (kit.steps && f.look === 'steps' && Math.min(Math.abs(ex), Math.abs(ez)) < 0.4 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
       // In a house that leans the stairs lean a little to one side as well.
       const long = Math.abs(ex) > Math.abs(ez), along = long ? b.x1 - b.x0 : b.z1 - b.z0, across = long ? b.z1 - b.z0 : b.x1 - b.x0, up = long ? ex : ez, tilt = long ? ez : ex, n = times(along, 4), m = times(across, 4); if (!n || !m) continue;
