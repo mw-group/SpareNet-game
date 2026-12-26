@@ -224,13 +224,13 @@ const household: Sort = {
     move('catch', 0.4, 0.4, 2.0, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.3 }),
     move('collapse', 3.2, 3.2, 3.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 0.2 }),
     // ── The family ──
-    move('ring', 0.95, 1.6, 2.2, 4.3, 180, 33, { shape: 'sweep', path: [185, -185], turn: 0, lock: 0, soft: 1.65, taken: 1.15 }),
-    move('ringback', 0.8, 1.35, 2.3, 4.3, 180, 33, { shape: 'sweep', path: [-185, 185], turn: 0, lock: 0, soft: 1.4, taken: 1.2 }),
+    move('ring', 0.95, 1.6, 2.2, 2.45, 180, 33, { shape: 'sweep', path: [185, -185], step: 1.8, from: 0.92, to: 1.22, turn: 120, lock: 0.9, soft: 1.65, taken: 1.15 }),
+    move('ringback', 0.8, 1.35, 2.3, 2.45, 180, 33, { shape: 'sweep', path: [-185, 185], step: 1.8, from: 0.77, to: 1.05, turn: 120, lock: 0.75, soft: 1.4, taken: 1.2 }),
     // They run up to him and all lean in.
-    move('close', 1.15, 1.3, 2.7, 3.3, 180, 42, { shape: 'burst', step: 4, from: 0.6, to: 1.1, turn: 160, lock: 0.75, soft: 1.35, taken: 1.3 }),
-    move('fling', 0.8, 1.02, 1.9, 5.6, 80, 29, { shape: 'sweep', path: [80, -80], parry: true, turn: 140, lock: 0.52, soft: 1.05, taken: 1.15 }),
+    move('close', 1.15, 1.3, 2.7, 2.4, 180, 42, { shape: 'burst', step: 4, from: 0.6, to: 1.1, turn: 160, lock: 0.75, soft: 1.35, taken: 1.3 }),
+    move('fling', 0.8, 1.02, 1.9, 4.7, 60, 29, { shape: 'sweep', path: [56, -18], parry: true, turn: 140, lock: 0.52, soft: 1.05, taken: 1.15 }),
     // Six feet stamp on the boards one after another, 0.35 s apart. Where the seventh is missing it is still for 0.9 s; then they reach for him.
-    move('count2', 3.0, 3.16, 4.6, 4.7, 180, 37, { shape: 'burst', grab: true, hold: 1.2, turn: 0, lock: 0, soft: 3.2, taken: 1.4 }),
+    move('count2', 3.0, 3.16, 4.6, 2.4, 180, 37, { shape: 'burst', grab: true, hold: 1.2, step: 1.5, from: 2.92, to: 3.1, turn: 60, lock: 2.9, soft: 3.2, taken: 1.4 }),
     // A hand is gone; they look for the next one.
     move('relink', 1.0, 1.0, 2.0, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.2 }),
   ]),
@@ -240,9 +240,9 @@ const household: Sort = {
     { do: 'grab', gap: [0, 2.2], weight: 2.4, cool: 4.5, phase: 0 },
     { do: 'sit', gap: [0, 1.8], side: [0, 180], weight: 1.6, cool: 7, phase: 0 },
     { do: 'ring', gap: [0, 2.4], side: [0, 180], weight: 3, cool: 3, phase: 1 },
-    { do: 'close', gap: [0.8, 6], side: [0, 180], weight: 2.4, cool: 4, phase: 1, thirst: 3 },
-    { do: 'fling', gap: [0.4, 3.6], weight: 2.6, cool: 2.6, phase: 1 },
-    { do: 'count2', gap: [0, 3.5], side: [0, 180], weight: 1.4, cool: 12, phase: 1 },
+    { do: 'close', gap: [0.8, 4.4], side: [0, 180], weight: 2.4, cool: 4, phase: 1, thirst: 3 },
+    { do: 'fling', gap: [0.2, 2.6], weight: 2.6, cool: 2.6, phase: 1 },
+    { do: 'count2', gap: [0, 1.8], side: [0, 180], weight: 1.4, cool: 12, phase: 1 },
   ],
   links: [
     { after: 'kick', at: 1.1, when: 'any', do: 'kick2', chance: 0.55 },
