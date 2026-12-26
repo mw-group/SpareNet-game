@@ -1,0 +1,32 @@
+{
+  "game": "soulwork",
+  "what": "Two shields in a slow, melancholy sword game, for a hero of 1.80 m. Neither was made as a shield: one is half of a mould for casting, the other a piece of the road.\n\nONE FAMILY. refs/style-sw-hero.jpg, style-sw-leadback.jpg and style-sw-swallower.jpg show the three figures of this game that are finished and loved: same brush, same values, same amount of detail,\nsame kind of faces. The new ones must stand beside them as if the same hand had made it in the same week.\nIT ALSO STANDS IN FRONT OF BLACK. The world has large patches of deep wet ink close by. So the broken paper white rim along every long edge is not decoration: on a black ground\nthe whole thing must be recognised by it alone, on a pale ground by its dark patches. Prove both in the sheet.\n\nTHE LOOK. refs/ink-a.jpg is the chosen picture of this game and binding: a dark, melancholy world painted with brush and ink on old paper, and yet a\nreal 3D world. (Where the general text below says bright and friendly, this picture counts instead.) Broad wet and dry brush strokes that follow the form,\ndeep ink black in the folds, warm greys, paper white where light falls from above left, edges that break up into dry brush. NO colour except where it is\nnamed here. No clean gradients, no cartoon outline round everything, no plastic. The strokes must be large enough to be read at 5 metres on a phone;\nfine hatching turns into noise there.\nREADABLE IN GREY: walls, floor and mist of the world are grey too, so the figure must stand out at one glance. (1) A clear silhouette of its own. (2) Along\nthe upper and outer edges (head, shoulders, back, forearms, thighs) a broken rim of paper white, 1.5 to 3 cm wide, as if light came from behind and above, painted into the texture.\n(3) The hand or weapon that strikes is much darker or much lighter than the body. (4) Large calm patches of three values: dark, middle, light;\nsquint at your render on a middle grey ground, on a dark ground and on a pale one: it must read on all three.\nReal bodies and real proportions, not chibi, no large heads or hands where it is not said. The design is original: no known creature or hero of another game or film. No blood, no gore.",
+  "size": "Seen in the hands of the hero from 4 to 6 metres, and alone and large in the menu.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 600,
+  "keep": "- Each is a file of its own, meshes named as written, a texture of its own of 512 x 512, no skeleton. The sentences above about the origin on the floor, one common texture and the outer size of an old file do not count here.\n- FOR THE LEFT HAND: origin and directions exactly like refs/sw-lid.glb, the hero's shield; straps and grip on the back like there, the left forearm lies along it.\n- Dark face with a light rim: what stops a blow must be seen at any distance on black and on pale ground.\nBLENDER IS SCARCE HERE: start it as seldom as you can, at most about ten times in the whole run. Put the building, all checks, all film strips, all angles and the export of one round into ONE start; look at many poses joined in one picture; never start it for a single view or a single number. Read finished .glb files with plain python or node instead. If Blender crashes at its start, try once more after a minute, then stop and say so.\nCLOTH IS DULL. The last figures came out with long, hard, white, speckled streaks down backs, sleeves, trousers and boots, as if they were wet leather or metal. Not so: old, dry, matt cloth in broad calm strokes, big quiet dark and middle patches; the pale rim is thin (1.5 to 3 cm), broken, and lies ONLY along the outer upper edges, never down the middle of a surface, never on both sides of a seam. Look at it from 45, 90, 135 and 180 degrees as well: the sides and the back get the same care as the front.",
+  "sheet": ", each beside the shield of refs/sw-lid.glb in the same scale and in the hands of refs/sw-hero.glb, on a black, a middle grey and a pale ground",
+  "refs": [
+    "soulwork/art/concepts/ink-a.jpg",
+    "art-tool/models/style-sw-hero.jpg",
+    "art-tool/models/style-sw-leadback.jpg",
+    "art-tool/models/style-sw-swallower.jpg",
+    "art-tool/build/sw-third/sw-hero.glb",
+    "art-tool/models/sw-hero/out/sw-lid.glb",
+    "soulwork/art/concepts/foundry.jpg",
+    "soulwork/art/concepts/lowpan.jpg"
+  ],
+  "models": [
+    {
+      "name": "sw-mold",
+      "triangles": 420,
+      "what": "HALF A MOULD for casting square blocks; the other half is missing. A thick square frame of dark iron, 0.52 m high, 0.46 m wide, 0.09 m thick, two ears with holes at the sides where the halves were pinned together, a pouring channel cut into the upper rim. The HOLLOW LOOKS FORWARD: a square pit 6 cm deep, smooth and pale inside with a skin of old lead, NOT QUITE square: one of its corners has been rounded with a thumb. Two meshes: 'mold' and 'print', a shallow plate that lies in the bottom of the pit,\nat most 60 triangles, bearing the plain pale dent of a blow: the game shows it only while the mould remembers one."
+    },
+    {
+      "name": "sw-slab",
+      "triangles": 360,
+      "what": "A PAVING SLAB, 0.78 m high, 0.70 m wide, 0.09 m thick, real grey stone, corners chipped, one long crack that does not go through. BOTH sides are worn smooth by shoes, slightly hollowed, paler in the middle; the edges stay rough and dark with old mortar. On the back two broad leather straps and a rope handle. Held up it is a small wall; the hero also lies down under it, then the front side is the upper one: it must look like any other stone of a road."
+    }
+  ]
+}

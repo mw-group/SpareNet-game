@@ -1,0 +1,49 @@
+{
+  "game": "soulwork",
+  "what": "Five things to hold in a slow, melancholy sword game, for a hero of 1.80 m. None was made as a weapon: they are tools of people who weighed, ironed, cast and propped up, all their lives. Worn by hands, plain, exact.\n\nONE FAMILY. refs/style-sw-hero.jpg, style-sw-leadback.jpg and style-sw-swallower.jpg show the three figures of this game that are finished and loved: same brush, same values, same amount of detail,\nsame kind of faces. The new ones must stand beside them as if the same hand had made it in the same week.\nIT ALSO STANDS IN FRONT OF BLACK. The world has large patches of deep wet ink close by. So the broken paper white rim along every long edge is not decoration: on a black ground\nthe whole thing must be recognised by it alone, on a pale ground by its dark patches. Prove both in the sheet.\n\nTHE LOOK. refs/ink-a.jpg is the chosen picture of this game and binding: a dark, melancholy world painted with brush and ink on old paper, and yet a\nreal 3D world. (Where the general text below says bright and friendly, this picture counts instead.) Broad wet and dry brush strokes that follow the form,\ndeep ink black in the folds, warm greys, paper white where light falls from above left, edges that break up into dry brush. NO colour except where it is\nnamed here. No clean gradients, no cartoon outline round everything, no plastic. The strokes must be large enough to be read at 5 metres on a phone;\nfine hatching turns into noise there.\nREADABLE IN GREY: walls, floor and mist of the world are grey too, so the figure must stand out at one glance. (1) A clear silhouette of its own. (2) Along\nthe upper and outer edges (head, shoulders, back, forearms, thighs) a broken rim of paper white, 1.5 to 3 cm wide, as if light came from behind and above, painted into the texture.\n(3) The hand or weapon that strikes is much darker or much lighter than the body. (4) Large calm patches of three values: dark, middle, light;\nsquint at your render on a middle grey ground, on a dark ground and on a pale one: it must read on all three.\nReal bodies and real proportions, not chibi, no large heads or hands where it is not said. The design is original: no known creature or hero of another game or film. No blood, no gore.",
+  "size": "Seen in the hands of the hero from 4 to 6 metres, and alone and large in the menu.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 600,
+  "keep": "- Each is a file of its own, meshes named as written, a texture of its own of 512 x 512, no skeleton. The sentences above about the origin on the floor, one common texture and the outer size of an old file do not count here.\n- FOR THE RIGHT HAND: ORIGIN IN THE MIDDLE OF THE FIST'S GRIP, the thing points up along +Y of the glb (Blender's +Z), its broad side to +Z of the glb (Blender's -Y), exactly like refs/sw-pole.glb. Lengths below are measured from that origin.\n- Dark handle, light end: what strikes must be seen at any distance on black and on pale ground. As black shapes at 6 metres the five must be told apart at once.\nBLENDER IS SCARCE HERE: start it as seldom as you can, at most about ten times in the whole run. Put the building, all checks, all film strips, all angles and the export of one round into ONE start; look at many poses joined in one picture; never start it for a single view or a single number. Read finished .glb files with plain python or node instead. If Blender crashes at its start, try once more after a minute, then stop and say so.\nCLOTH IS DULL. The last figures came out with long, hard, white, speckled streaks down backs, sleeves, trousers and boots, as if they were wet leather or metal. Not so: old, dry, matt cloth in broad calm strokes, big quiet dark and middle patches; the pale rim is thin (1.5 to 3 cm), broken, and lies ONLY along the outer upper edges, never down the middle of a surface, never on both sides of a seam. Look at it from 45, 90, 135 and 180 degrees as well: the sides and the back get the same care as the front.",
+  "sheet": ", each beside the sword of refs/sw-sword.glb in the same scale and in the hands of refs/sw-hero.glb, on a black, a middle grey and a pale ground",
+  "refs": [
+    "soulwork/art/concepts/ink-a.jpg",
+    "art-tool/models/style-sw-hero.jpg",
+    "art-tool/models/style-sw-leadback.jpg",
+    "art-tool/models/style-sw-swallower.jpg",
+    "art-tool/build/sw-third/sw-hero.glb",
+    "art-tool/models/sw-hero/out/sw-sword.glb",
+    "art-tool/models/sw-arms/out/sw-pole.glb",
+    "soulwork/art/concepts/foundry.jpg",
+    "soulwork/art/concepts/street.jpg",
+    "soulwork/art/concepts/lowpan.jpg"
+  ],
+  "models": [
+    {
+      "name": "sw-ladle",
+      "triangles": 560,
+      "what": "The LONG LADLE of the casters. Dark iron handle from 0.55 m below the origin to 1.30 m above it, 3.5 cm thick, slightly bent; where the fist is it has kept the print of a hand, four shallow hollows. At the upper end a round deep bowl 0.36 m across, its opening to the side the blow goes (+Z of the glb), a small lip for pouring, rim worn nearly white, a crust of old splashes. Two meshes: 'ladle', and 'lead', the pale surface in the bowl, a\nflat disc with a slightly raised rim, at most 40 triangles, which the game hides once it is poured out; the empty bowl is modelled inside, dark."
+    },
+    {
+      "name": "sw-spike",
+      "triangles": 260,
+      "what": "The SPRUE SPIKE: what stays in the channel when a mould is full, broken off, and ground to a point by somebody with much time. Pale lead, 0.46 m long: from 0.12 m below the origin to 0.34 m above. The thick end, 5 cm, is round, rough, with the broken face and a rag of thread wound about it as a grip; it tapers in long flat hand-ground facets to a point almost white. The game also throws it and leaves it sticking in things, so it is good from all sides."
+    },
+    {
+      "name": "sw-scale",
+      "triangles": 600,
+      "what": "The HAND SCALE for going from door to door: a small steelyard. A beam of dark wood, 2.4 cm thick, notched along one edge with pale strokes, from 0.22 m below the origin to 0.62 m above it; a lead poise as big as a plum on it just above the fist; at the upper end an iron hook with three thin chains 0.40 m long to a shallow round pan of beaten metal, 0.22 m across, rim nearly white. TWO MESHES, of which the game shows one: 'still' (the pan hangs truly down beside the beam when the beam points forward\nand level, hang it at a right angle to the beam, towards the same side as the lower edge of refs/sw-sword.glb) and 'swung' (chains tight, pan flown out in the line of the beam, its outer rim 1.24 m from the origin, edge first). Chains as thin five-sided rods with a few hinted links."
+    },
+    {
+      "name": "sw-iron",
+      "triangles": 480,
+      "what": "The SMOOTHING IRON of lead, held like a fist: a boat-shaped heavy block 0.24 m long, 0.12 m wide, 0.09 m high, with a dark wooden handle on two iron posts over it. ORIGIN IN THE HANDLE; the pointed end looks along +Y of the glb and reaches 0.17 m; THE SOLE looks to +Z of the glb, so that the hero can press with it. Two meshes: 'iron' and 'sole', the smooth pale under side with a plain round print of a button in it, at most 40 triangles, material name ending in _glow: the game lets it shine faintly\nwhile it is hot; in the file it is simply pale, not hot, no colour."
+    },
+    {
+      "name": "sw-prop",
+      "triangles": 420,
+      "what": "The HOUSE PROP, a short post that held a house up. Squared old timber, 0.17 x 0.17 m, from 0.45 m below the origin to 1.55 m above it, edges rounded by age, deep long cracks; at the upper end the notch in which a beam used to lie, its two cheeks worn pale; at the lower end a square dark iron shoe. Where both hands take it, at the origin and 0.35 m below, it is cut thinner, 7 cm, dark with sweat. A line of chalk strokes on one side, not to be read as writing. The game also stands it in the ground, upright, iron shoe down: good from all sides, clear and heavy as a black shape."
+    }
+  ]
+}
