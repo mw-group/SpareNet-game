@@ -1,6 +1,6 @@
 # The Reader
 
-| Mesh | Triangles | Connected shells |
+| Piece | Triangles | Connected shells |
 | --- | ---: | ---: |
 | robe-head | 1,186 | 1 |
 | robe-body | 2,570 | 1 |
@@ -8,14 +8,20 @@
 | robe-legs | 972 | 1 |
 | **Total** | **5,612** | **5** |
 
-One 768 × 768 unlit JPEG covers all four pieces. The 32 UV islands use about 82% of the atlas, with 10 px gutters. The forearms are separate. Each other mesh is continuous.
+One unlit 768 × 768 JPEG, 224,136 bytes. The 32 UV islands cover 81.5% of the atlas. Only the two forearms are separate.
 
-The rig keeps all 32 hero joints and the original inverse binds. No motions are embedded. The sheet uses a relaxed standing pose and three rear views at 5 m.
+## Preservation check
 
-## Fit and limitations
+`python3 make.py --verify` compares the output with `accepted.glb`. All 25 non-image buffer views match byte for byte, including UVs, indices, normals, positions, weights, joint indices and inverse binds. Only the JPEG, padding and packing offsets or lengths changed. Both files have 32 joints and no motion clips.
 
-The robe cleared both pairs of trousers in 475 samples across ready, run, roll, heavy, climb and sit-down. To clear the tucked heel, the rear panel flares farther than I wanted in profile. The skirt can stretch into sharp folds. The hood and collar can intersect in the roll, and bent forearms can clip the sleeves or waist.
+The 216,316 non-image binary bytes in each file have the same SHA-256 digest.
 
-The last Blender render predates two small changes. I inset 12 vertices under the sleeves by up to 2.25 mm and restored the source face weights. Blender then failed at startup. Direct GLB checks found a minimum rest gap of 10.04 mm between interchangeable pieces.
+`e0c3539ee7ab1636005b1e6add4de1b7f6225195e7d4a6a1572e80e8b773eb0f`
 
-Rebuild with `node blender.mjs make.py`. The build uses the supplied references, `concept.png` and the fitted cloth weights in `drape.json`.
+The face, hair, forearms and hands match exactly across 80,107 decoded RGB pixels including margins.
+
+## Review
+
+`python3 make.py` rebuilds the repaint and renders the sheet in NumPy. The 5 m views look down 20°. All six poses use the original hero’s motion data.
+
+The rear skirt still flares in profile and stretches sharply during the roll. The unchanged ink cuff keeps its bright side highlight.

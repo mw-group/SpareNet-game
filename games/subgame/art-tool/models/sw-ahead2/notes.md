@@ -1,9 +1,17 @@
 # One Step Ahead II
 
-- 3,498 triangles. The body uses 3,350, the sword 104 and the case 44.
-- One unlit 1024 × 1024 JPEG at quality 98. UV coverage is 88%, with 9 px minimum chart spacing.
-- 7 shells before UV splits. The continuous figure, mantle with hood, skirt, shoulder plate, cord, sword and case each form one shell.
-- The body mesh, skin, UVs, facial painting, 32-joint rig and four source actions match `sw-ahead.glb`. I removed five blade loops, losing two small nicks, and repacked the sword UVs to fit the case.
-- Six new cloth repairs. The case rests on its long edge, 0.55 m to his left. In `count` the index traces the first two diagonal cuts within 1.02 mm at quarter-frame samples. Foot and seat joint drift is 0.0 mm.
+3,498 triangles across the body (3,350), sword (104) and case (44). Seven connected shells before UV splits. One unlit 1024 × 1024 JPEG at quality 98.
 
-The seated hem still folds through the hip in places. The sleeve pinches at the bent elbow, and the fingers share one control, limiting how far the index can open.
+All 15 repairs have worn grey cloth and short, broken runs of dark thread. Their visible interiors average 24–107 grey levels lighter than the adjacent fabric on a 0–255 scale. The front and back comparisons use the same lens, a 1.63 m eye height and frame 22 of `talk` in both files.
+
+## Preservation
+
+Only the JPEG at byte range [184240, 805271) changed. All 443,489 other bytes match `accepted/sw-ahead2.glb` exactly, including all 189 non-image buffer views, the UVs, skin, rig and five motions. The decoded face, case, tallies and sword match pixel for pixel. The blade retains its accepted edge.
+
+Run `python3 -B make.py --verify` for a direct comparison. Both files have this SHA-256 with the JPEG omitted.
+
+`92768d640c7a106fec89c61c3099c7651735554a02c7df59b044e38ee4a6bd65`
+
+## Still visible
+
+The hood's front repair nearly merges into the lit fold at 6 m. The seated hem still clips the hip and the bent sleeve pinches.
