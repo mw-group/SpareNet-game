@@ -30,7 +30,7 @@ export function parts(t: Tables): Parts {
     think: (f, dt) => { field = f; return pack.step(dt, f.hero, f.foes, f); },
     forget: (ids) => (ids ? pack.forget(ids) : pack.reset()),
     awake: (b) => pack.awake(b.id), rouse: (b) => pack.wake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => pack.shed(b.id),
-    heroStep: fight.heroStep, foeStep: fight.foeStep, heroFalls: fight.heroFalls, land: fight.land, fallen: fight.fallen,
+    heroStep: fight.heroStep, foeStep: fight.foeStep, heroFalls: fight.heroFalls, land: fight.land, yields: fight.yields, fallen: fight.fallen,
     fly: (f, dt) => { for (const d of fight.fly(f, dt)) { if (fight.soft(d.what)) continue; pack.hear(d.at, d.who); f.tell({ t: 'lead-fell', at: d.at }); } }, flying: () => (field ? fight.flying(field.hero) : []), pads: () => (field ? fight.pads(field.hero) : []),
     above: (f, falls, dt) => above.step(f, falls, dt).map((at) => { pack.hear(at, null); return { at, r: falls.find((q) => q.at[0] === at.x && q.at[2] === at.z)!.r }; }),
     soon: (now) => above.soon(now), clear: () => above.forget(),

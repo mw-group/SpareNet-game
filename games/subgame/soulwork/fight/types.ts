@@ -84,6 +84,12 @@ export interface Move extends Edge {
   beat?: { wide: number; rash: number };
   /** Between these moments it takes hold of a blow from the front that could be turned aside, and wrings it away; it takes `turns` off the balance. */
   catches?: { from: number; to: number; turns: number };
+  /** Between these moments it minds no edge: it goes over it, if there is one. */
+  heedless?: readonly [from: number, to: number];
+  /** Behind the raised shield he is driven back by it, the less the more he carries. */
+  heft?: boolean;
+  /** It goes round what is held in front: a hard front does not stop it. */
+  round?: boolean;
   /** Lets something fly at `hit` instead of touching by itself: at the chest of whom it is meant for. `speed` in metres a second, `r` half its width. */
   lob?: { what: string; speed: number; r: number };
 }
@@ -132,6 +138,8 @@ export interface Build {
   pads?: number;
   /** The blow after a deflect does so many times as much, for three seconds. */
   sting?: number;
+  /** Setting weight down carries him one step back, for no breath at all. */
+  yields?: boolean;
   /** What a blow of a weapon with a beat still does when asked for too early, against 1. */
   early?: number;
 }

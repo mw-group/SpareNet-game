@@ -25,6 +25,8 @@ export class Walk {
   /** The last places where the hero stood safely, newest first. What he loses lies there. */
   safe: { x: number; y: number; z: number }[] = [];
   ride: Ride | null = null;
+  /** Where the last one went over an edge: the last ground under it. */
+  brink: { x: number; y: number; z: number } | null = null;
   private field: Field; private safeT = 0; private strideT = 0;
   constructor(field: Field) { this.field = field; }
 
@@ -56,11 +58,11 @@ export class Walk {
       // Never further at once than a wall is thick.
       const n = Math.ceil(Math.hypot(dx, dz) / 0.15);
       for (let i = 0; i < n; i++) {
-        const to = g.move(b.x, b.z, b.y, dx / n, dz / n, b.r, hero ? undefined : EDGE);
+        const to = g.move(b.x, b.z, b.y, dx / n, dz / n, b.r, hero || b.loose ? undefined : EDGE);
         const y = g.floorAt(to.x, to.z, b.y);
         if (y === null || y < b.y - EDGE) {
-          if (!hero) return;
-          b.x = to.x; b.z = to.z; b.from = b.y; b.vy = 0; this.go(b, 'fall');
+          if (!hero && !b.loose) return;
+          this.brink = { x: b.x, y: b.y, z: b.z }; b.x = to.x; b.z = to.z; b.from = b.y; b.vy = 0; this.go(b, 'fall');
           // Over the edge with a little less speed, so that one falls beside it and not far out.
           b.vx *= 0.75; b.vz *= 0.75; this.field.tell({ t: 'fell', who: b, deep: 0 });
           return;

@@ -109,6 +109,29 @@ const stand: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 74, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 60, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }),
 };
 
+/** A rule as long as a door is high: thrust or brought down, never swung. Nothing beside it is ever struck. */
+const rule: Record<string, Move> = {
+  light1: m('light1', 0.5, 0.66, 1.36, 30, 18, 25, { shape: 'thrust', wide: 0.16, inner: 0.7, reach: 3.7, step: 0.8, from: 0.28, to: 0.54, next: 0.98, roll: 1, block: 1.06, force: 2, turn: 200, lock: 0.4, tip: 1.2, stop: 0.09, shove: 1, hard: 2, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.56, 0.68, 1.46, 34, 25, 27, { shape: 'thrust', wide: 0.2, inner: 0.4, reach: 3.5, step: 0.6, from: 0.32, to: 0.58, next: 1.08, roll: 1.08, block: 1.14, force: 2, turn: 190, lock: 0.44, stop: 0.12, shove: 0.9, hard: 3, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.86, 0.96, 1.8, 51, 43, 35, { shape: 'thrust', wide: 0.24, inner: 0.3, reach: 4.2, step: 1, from: 0.58, to: 0.88, roll: 1.4, block: 1.46, force: 3, turn: 140, lock: 0.7, charge: { at: 0.54, most: 0.8, times: 1.4 }, stop: 0.16, shove: 1.4, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.42, 0.62, 1.36, 40, 27, 30, { shape: 'thrust', wide: 0.2, inner: 0.5, reach: 3.7, step: 2.8, from: 0, to: 0.56, roll: 1.06, force: 2, turn: 70, stop: 0.11, shove: 1.3, hard: 2 }),
+  'roll-hit': m('roll-hit', 0.36, 0.5, 1.16, 25, 14, 22, { shape: 'thrust', wide: 0.16, inner: 0.5, reach: 3.5, step: 0.6, from: 0.08, to: 0.4, next: 0.88, roll: 0.86, tip: 1.2, stop: 0.07, shove: 0.8, hard: 2, then: { light: 'light2' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 1.1, 78, 65, 25, { shape: 'burst', reach: 1.5, force: 3, parry: false, roll: 0.9, stop: 0.14, shove: 1 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 87, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }), backstab: m('backstab', 0.55, 0.55, 1.5, 66, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }),
+};
+
+/** A bob of lead on a line, thrown and drawn back. It goes round whatever is held up in front; right before one's feet it has no way to swing. */
+const plumb: Record<string, Move> = {
+  light1: m('light1', 0.36, 0.5, 0.96, 16, 9, 15, { shape: 'thrust', wide: 0.3, reach: 3.3, step: 0.3, from: 0.1, to: 0.34, next: 0.66, roll: 0.62, block: 0.66, tip: 1.3, round: true, stop: 0.05, shove: 0.4, hard: 2, turn: 420, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.34, 0.5, 0.96, 17, 9, 15, { shape: 'sweep', path: [-80, 60], inner: 0.6, reach: 3, step: 0.3, from: 0.1, to: 0.34, next: 0.66, roll: 0.62, block: 0.66, tip: 1.3, round: true, stop: 0.05, shove: 0.4, hard: 2, turn: 420, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.46, 0.6, 1.16, 22, 14, 18, { shape: 'thrust', wide: 0.34, reach: 3.6, step: 0.6, from: 0.2, to: 0.46, next: 0.84, roll: 0.8, block: 0.84, tip: 1.3, round: true, force: 2, stop: 0.07, shove: 0.6, hard: 2, turn: 360, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.72, 0.9, 1.5, 27, 22, 27, { shape: 'sweep', path: [170, -170], inner: 0.8, reach: 3.2, turn: 260, lock: 0.5, roll: 1.16, block: 1.2, tip: 1.3, round: true, force: 2, stop: 0.08, shove: 0.9, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.32, 0.46, 1, 20, 13, 18, { shape: 'thrust', wide: 0.34, reach: 3.5, step: 1.8, from: 0, to: 0.4, next: 0.74, roll: 0.68, tip: 1.2, round: true, stop: 0.06, shove: 0.6, hard: 2, then: { light: 'light2' } }),
+  'roll-hit': m('roll-hit', 0.24, 0.36, 0.8, 16, 9, 14, { shape: 'sweep', path: [70, -60], reach: 2.9, next: 0.54, roll: 0.5, tip: 1.1, round: true, stop: 0.05, shove: 0.4, hard: 2, then: { light: 'light2' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 0.9, 48, 31, 21, { shape: 'burst', reach: 1.5, force: 3, parry: false, roll: 0.7, stop: 0.12, shove: 0.8 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 90, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 80, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }),
+};
+
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
 /** Nothing in the left hand: the weapon itself is held up. It turns a blow aside, but it stops little. */
@@ -120,5 +143,8 @@ const umbrella: Shield = { keeps: 0.55, steady: 0.1, hard: 0, parry: [0.02, 0.17
 const frame: Shield = { keeps: 0.3, steady: 0, hard: 0, parry: [0.02, 0.21], turns: 55 };
 const casement: Shield = { keeps: 0.9, steady: 0.5, hard: 1, parry: [0.02, 0.17], turns: 45, glass: { damage: 20, push: 26, then: frame } };
 
-const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand }, shields: { lid, door, blade, umbrella, casement } };
+/** The face of a gauge: a little longer to turn a blow aside with, and not much else. */
+const dial: Shield = { keeps: 0.4, steady: 0.25, hard: 1, parry: [0.02, 0.24], turns: 60 };
+
+const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb }, shields: { lid, door, blade, umbrella, casement, dial } };
 export default blows;

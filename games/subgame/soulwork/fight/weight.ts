@@ -25,6 +25,8 @@ const FEELS: Record<string, Feel> = {
   pole: { chips: 8, speed: 6, size: 1, fan: 64, long: 0.7, dust: 0, lean: 12, back: 17, turned: 11, end: { lean: 6, chips: 10, near: 0.09 } },
   pendulum: { chips: 9, speed: 4, size: 1.4, fan: 140, long: 0.5, dust: 2, lean: 21, back: 8, turned: 17, end: { lean: 13, chips: 11, near: 0.12 } },
   'coat-stand': { chips: 7, speed: 4.4, size: 1.1, fan: 90, long: 0.55, dust: 0, lean: 14, back: 13, turned: 16, end: { lean: 8, chips: 10, near: 0.1 } },
+  rule: { chips: 9, speed: 5.6, size: 1.3, fan: 60, long: 0.65, dust: 2, lean: 19, back: 8, turned: 18, end: { lean: 10, chips: 11, near: 0.1 } },
+  plumb: { ...sword, chips: 5, speed: 4.6, size: 0.9, fan: 80, lean: 12, back: 15 },
   hook: { ...sword, chips: 5, size: 0.8, lean: 9, back: 17 },
   shears: { ...sword, chips: 5, size: 0.8, fan: 90, lean: 10, back: 17 },
 };

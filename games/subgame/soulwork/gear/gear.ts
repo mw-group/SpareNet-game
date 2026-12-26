@@ -31,6 +31,8 @@ export interface Worn extends Build {
   sting: number;
   /** Share of the time it takes him to lay weight down or take it up. */
   hands: number;
+  /** The reader's robe: setting weight down carries him one step back. */
+  yields?: boolean;
   /** A weapon that keeps its own time: struck too early, a blow does only this share. */
   early?: number;
 }
@@ -90,6 +92,7 @@ function paced(m: Move, pace: number): Move {
   if (m.steps) o.steps = m.steps.map(([a, b, far]) => [t(a), t(b), far] as const);
   if (m.more) o.more = m.more.map((e) => ({ ...e, hit: t(e.hit), miss: t(e.miss) }));
   if (m.armour) o.armour = [t(m.armour[0]), t(m.armour[1]), m.armour[2]];
+  if (m.catches) o.catches = { ...m.catches, from: t(m.catches.from), to: t(m.catches.to) };
   if (m.charge) o.charge = { ...m.charge, at: t(m.charge.at) };
   return o;
 }
@@ -144,7 +147,7 @@ export function build(d: Deeds): Worn {
     ghost: load === 'light' && traits.has('empty-pan') && d.weight === 0 ? T.traits['empty-pan'] : 0,
     firm: traits.has('rooted') ? T.traits.rooted : 0,
     falls: traits.has('soft-fall') ? T.traits['soft-fall'] : 1, pads: traits.has('padded') ? T.traits.padded : 1,
-    sting: traits.has('thimble') ? T.traits.thimble : 1, hands: traits.has('quick-hands') ? T.traits['quick-hands'] : 1, ...(w?.early ? { early: w.early } : {}),
+    sting: traits.has('thimble') ? T.traits.thimble : 1, hands: traits.has('quick-hands') ? T.traits['quick-hands'] : 1, yields: traits.has('quick-hands'), ...(w?.early ? { early: w.early } : {}),
   };
 }
 

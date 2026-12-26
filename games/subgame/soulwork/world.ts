@@ -20,6 +20,8 @@ export interface Parts {
   /** The grade of burden with so much more on it. */
   grade(deeds: Deeds, more: number): 0 | 1 | 2 | 3;
   loud(deeds: Deeds): number;
+  /** He has just set weight down. */
+  yields?(field: Field): void;
   awake(foe: Body): boolean; phase(foe: Body): number;
   /** It notices the hero, whatever it hears or sees. */
   rouse(foe: Body): void;
@@ -113,6 +115,7 @@ export class World implements Field {
   tell(n: News): void {
     this.news.push(n);
     if (n.t === 'died' && n.who !== this.hero) this.killed(n.who);
+    if (n.t === 'fell' && n.who.loose) this.went.set(n.who.id, { ...(this.walk.brink ?? n.who) });
     if (n.t === 'landed') this.parts.fallen(this, n.who, n.deep);
   }
   take(): News[] { const n = this.news; this.news = []; return n; }
@@ -184,7 +187,7 @@ export class World implements Field {
   /** Which area and which boss's room the hero stands in, and which foes are near. */
   private look(): void {
     const h = this.hero; this.leaves();
-    this.foes = this.all.filter((f) => flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY);
+    this.foes = this.all.filter((f) => f.way === 'fall' || (flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY));
     let best = '', gap = 6;
     for (const a of this.areas) for (const f of a.floors) {
       const [lo, hi] = heightOf(f), d = h.y < lo ? lo - h.y : h.y > hi ? h.y - hi : 0;
@@ -250,9 +253,11 @@ export class World implements Field {
     b.x += (mx - b.x) / d * 0.08; b.z += (mz - b.z) / d * 0.08;
   }
 
+  /** Who rushed over an edge, and from where: what it carried stays up there. */
+  private went = new Map<number, Spot>();
   private killed(b: Body): void {
     // Its load lies where it fell, unless that is where nobody gets down to: then where it was taken.
-    if (this.bearer === b) { const d = this.deeds.drop; this.bearer = null; if (d) { if (b.way === 'ground') d.at = [b.x, b.y, b.z]; this.tell({ t: 'set-down', who: b }); } }
+    if (this.bearer === b) { const d = this.deeds.drop, w = this.went.get(b.id); this.bearer = null; if (d) { if (w) d.at = [w.x, w.y, w.z]; else if (b.way === 'ground') d.at = [b.x, b.y, b.z]; this.tell({ t: 'set-down', who: b }); } }
     const w = this.parts.worth(b.sort); if (w) { this.weight += w; this.news.push({ t: 'weight', count: w }); }
     const p = this.place(b); if (p?.room || p?.once) this.mark(p.id); else if (p) this.felled.add(p.id);
     if (p?.room && this.room?.id === p.room) { const g = this.room.gives; if (g && !this.deeds.bag[g]) { this.deeds.bag[g] = 1; this.news.push({ t: 'found', item: g, count: 1 }); } this.news.push({ t: 'won', room: p.room, boss: b }); this.leaveRoom(); }
@@ -293,7 +298,7 @@ export class World implements Field {
   layDown(share: number): void {
     const d = this.deeds, h = this.hero, n = Math.round(d.weight * share); if (n <= 0 || h.way !== 'ground' || h.stance !== 'idle') return;
     const l = this.parts.leave(d, n, [h.x, h.y, h.z]); this.deeds = l.deeds; this.bearer = null; this.changed(); if (l.lost) this.tell({ t: 'lost-weight', count: l.lost });
-    this.tell({ t: 'laid-down', count: n });
+    this.tell({ t: 'laid-down', count: n }); this.parts.yields?.(this);
   }
 
   // ───────── The hand ─────────

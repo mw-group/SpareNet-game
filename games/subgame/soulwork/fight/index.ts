@@ -159,6 +159,8 @@ export function heroFalls(f: Field, w: Wish, dt = STEP): void {
 }
 /** Metres a second one comes down with it. */
 const FLOAT = 3;
+/** How far a rush drives him back behind his shield, by burden. */
+const HEFT = [1.35, 1, 0.55, 0.2];
 /** How fast he falls: the same as in walk.ts. */
 const PULLS = 19;
 
@@ -242,10 +244,14 @@ function aim(f: Field, h: HeroBody): number {
 function roll(f: Field, w: Wish): boolean {
   const h = f.hero, m = mind(h), n = Math.hypot(w.x, w.z), back = n < 0.25;
   if (!spend(f, back ? C.cost.backstep : C.cost.roll)) return false;
-  const g = C.grades[(m.build as Build).load]; m.grade = g; m.mv = null; m.gx = m.gz = 0; m.touched = new Set();
+  away(f, w, back); return true;
+}
+/** What he laid down no longer holds him: one step back, if what he wears lets him. */
+export function yields(f: Field): void { const h = f.hero; if (mind(h).build?.yields && h.stance === 'idle' && h.way === 'ground') away(f, { x: 0, z: 0 }, true); }
+function away(f: Field, w: { x: number; z: number }, back: boolean): void {
+  const h = f.hero, m = mind(h), n = Math.hypot(w.x, w.z), g = C.grades[(m.build as Build).load]; m.grade = g; m.mv = null; m.gx = m.gz = 0; m.touched = new Set();
   if (back) { m.dx = -Math.sin(h.face / DEG); m.dz = -Math.cos(h.face / DEG); } else { m.dx = w.x / n; m.dz = w.z / n; if (g.safe > 0) h.face = Math.atan2(m.dx, m.dz) * DEG; }
   stance(h, 'act', back ? 'backstep' : 'roll'); h.busy = 'roll'; h.running = false; m.runT = 0; f.tell({ t: 'roll', who: h });
-  return true;
 }
 /** Nothing touches him now. */
 function safe(h: HeroBody): boolean {
@@ -401,7 +407,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   if (o.lift !== undefined) b.lift += Math.max(-3 * dt, Math.min(3 * dt, o.lift - b.lift));
   const heal = (o as Order & { heal?: number }).heal; if (heal && b.stance !== 'dead') b.hp = Math.min(b.hpMax, b.hp + heal);
   if (b.stop > 0) { b.stop -= dt; return; }
-  const step = b.stance === 'act' ? dt * b.pace : dt; m.calm += dt; b.target = f.hero;
+  const step = b.stance === 'act' ? dt * b.pace : dt, wild = b.stance === 'act' && !m.pair ? m.mv?.heedless : undefined; m.calm += dt; b.target = f.hero; b.loose = !!wild && b.t >= wild[0] && b.t <= wild[1];
   if (m.calm > (s.calm ?? C.calm) && b.stance !== 'open') { b.poise = Math.min(b.poiseMax, b.poise + b.poiseMax * C.whole * dt); m.row = 0; }
   const mv = m.mv, was = b.t;
   if (b.stance === 'idle') {
@@ -476,7 +482,7 @@ function meets(f: Field, b: Body, mv: Move, o: Body, share: number, n: number): 
   if (o.stance === 'open') hurt *= 1.15;
   if (isHero(b)) hurt *= keen(m);
   const off = Math.abs(angle(bearing(o, b) - o.face)), bare = o.stance === 'act' && q.mv?.bare && o.t >= q.mv.bare[0] && o.t <= q.mv.bare[1];
-  if (s?.plate && !bare && (off > 180 - s.plate.back || (o.stance !== 'open' && off <= (s.plate.front ?? -1)))) {
+  if (s?.plate && !bare && (off > 180 - s.plate.back || (o.stance !== 'open' && !mv.round && off <= (s.plate.front ?? -1)))) {
     harm(f, o, b, hurt * s.plate.taken, false, at);
     if (!mv.through && (mv.hard ?? 0) <= 2) { f.tell({ t: 'bounced', who: b, at }); b.landed = 'guarded'; push(b, b.x - o.x, b.z - o.z, 0.5); suffer(b, 'hurt', 'bounce'); b.stop = 0.06; return; }
     wear *= 0.5;
@@ -525,7 +531,7 @@ function guarded(f: Field, b: Body, mv: Move, h: HeroBody, share: number, at: { 
   }
   f.tell({ t: 'guarded', who: h, by: b, at }); b.stop = Math.max(b.stop, 0.05); h.stop = 0.05;
   if (h.stamina <= 0) { h.stamina = 0; m.rest = -0.35; suffer(h, 'hurt', 'guard-broken'); f.tell({ t: 'guard-broken', who: h }); push(h, h.x - b.x, h.z - b.z, 1.1); return; }
-  push(h, h.x - b.x, h.z - b.z, mv.shove * (S.hard >= 2 ? 0.35 : 0.6));
+  push(h, h.x - b.x, h.z - b.z, mv.shove * (S.hard >= 2 ? 0.35 : 0.6) * (mv.heft ? HEFT[h.load] : 1));
   if (h.stance === 'idle' || h.move === 'guard-hit') { stance(h, 'act', 'guard-hit'); h.busy = 'guard'; m.mv = null; }
 }
 function turnedAside(f: Field, b: Body, mv: Move, h: HeroBody, turns: number, at: { x: number; y: number; z: number }): void {
