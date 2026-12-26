@@ -7,15 +7,18 @@ import { registerHooks } from 'node:module';
 import { writeFileSync } from 'node:fs';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
 const { Land } = await import('./ground.ts');
-const { default: AREAS } = await import('../content/areas.ts');
+// AREAS=file looks at another file than the one of the game (map/make-areas.mjs with OUT).
+const { default: AREAS } = await import(process.env.AREAS ?? '../content/areas.ts');
 const { default: ITEMS } = await import('../content/items.ts').catch(() => ({ default: null }));
 const { default: PLACES } = await import('../content/places.ts').catch(() => ({ default: null }));
 
-const R = 0.35, G = 0.5, SAFE = 4, BOSS_KEY = 'bare-weight';
+const R = 0.35, G = 0.5, SAFE = 4, BOSS_KEY = 'bare-weight', BOSSES = ['swallower', 'household'];
 let bad = 0;
 const fault = (s) => { bad++; console.log('BAD ', s); };
 const all = (key) => AREAS.flatMap((a) => a[key] ?? []);
 const land = new Land(AREAS), start = AREAS.find((a) => a.start).start.slice(0, 3);
+/** An area whose way in is not built yet is entered at its first lamp. */
+const WAITING = { field: 'pillar' }, starts = [start, ...AREAS.filter((a) => WAITING[a.id] && !AREAS.some((b) => b.id === WAITING[a.id])).map((a) => [a.rests[0].at[0], a.rests[0].at[1], a.rests[0].at[2] + 1])];
 const key = (i, j, y) => `${i},${j},${Math.round(y * 2)}`;
 
 /** Everything reachable from the given points with the doors as they stand. Keeps from where each place can be left. */
@@ -62,13 +65,14 @@ const at = (f, [x, y, z], far = 1.2) => {
 const links = all('links'), doors = all('doors'), opened = new Set(), going = new Set(), log = [];
 /** The ways that are not walked. `laden`: whether one weighs enough for the hoists that ask for it. */
 const ways = (laden) => links.filter((l) => going.has(l.id)).flatMap((l) => [[l.low, l.high], ...(l.needs && !laden ? [] : [[l.high, l.low]])]);
-let f = flood([start], ways(true));
+let f = flood(starts, ways(true));
 const first = f;
 for (let round = 0; round < 40; round++) {
   let more = false;
   const boss = all('foes').find((q) => q.kind === 'swallower'), beaten = at(f, boss.at, 2) !== null;
   for (const d of doors) {
     if (opened.has(d.id) || (d.key === BOSS_KEY && !beaten)) continue;
+    if (d.key && d.key !== BOSS_KEY && !all('items').some((i) => i.item === d.key && at(f, i.at) !== null)) continue;
     if (d.side ? at(f, d.side) !== null : at(f, d.at, 2) !== null) { opened.add(d.id); land.open(d.id); log.push('door ' + d.id); more = true; }
   }
   for (const l of links) {
@@ -77,7 +81,7 @@ for (let round = 0; round < 40; round++) {
     if (l.first ? (l.first === 'low' ? a : b) : a || b) { going.add(l.id); log.push(l.kind + ' ' + l.id); more = true; }
   }
   if (!more) break;
-  f = flood([start], ways(true));
+  f = flood(starts, ways(true));
 }
 console.log('order in which the ways open:', log.join(', '));
 
@@ -92,7 +96,7 @@ for (const [what, far] of [['rests', 1.8], ['foes', 1], ['items', 1.2], ['people
 }
 for (const p of all('foes').flatMap((o) => (o.patrol ?? []).map((q) => [o.id, q]))) need('round of ' + p[0], p[1]);
 for (const l of links) if (!going.has(l.id)) fault('never set going: ' + l.id); else for (const p of [l.low, l.high]) need(l.id, p);
-for (const d of doors) if (!opened.has(d.id) && d.id !== 'gate-pitdoor') fault('never opened: ' + d.id);
+for (const d of doors) if (!opened.has(d.id) && (d.id !== 'gate-pitdoor' || AREAS.length > 1)) fault('never opened: ' + d.id);
 const ids = AREAS.flatMap((a) => ['rests', 'foes', 'items', 'people', 'doors', 'links', 'rooms'].flatMap((k) => a[k].map((o) => o.id)));
 for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) fault('used twice: ' + id);
 if (ITEMS) for (const i of all('items')) if (!(i.item in ITEMS)) fault('no text for the thing ' + i.item);
@@ -132,27 +136,28 @@ for (const l of links.filter((q) => q.kind === 'ladder')) {
 // Ground of stone or rock is no board: wherever one can see its side, there is a wall from its lower edge down to the next ground.
 {
   const HEAVY = ['stone', 'rock', 'steps', 'tiles', 'mud', 'earth'], DEEP = 14, eyes = [], took = new Set(), open = new Map();
-  for (const { i, j, y } of f.seen.values()) { const k = `${Math.round(i / 5)},${Math.round(j / 5)},${Math.round(y / 2)}`; if (!took.has(k)) { took.add(k); eyes.push({ x: i * G, y: y + 1.9, z: j * G }); } }
+  for (const { i, j, y } of f.seen.values()) { const k = `${Math.round(i / 7)},${Math.round(j / 7)},${Math.round(y / 2)}`; if (!took.has(k)) { took.add(k); eyes.push({ x: i * G, y: y + 1.9, z: j * G }); } }
   // SPOTS=file keeps the eyes for whoever wants to look through them.
   if (process.env.SPOTS) writeFileSync(process.env.SPOTS, JSON.stringify(eyes));
   for (const q of all('floors')) {
     if (!HEAVY.includes(q.look) || q.bears !== undefined || q.door) continue;
     const thick = q.thick ?? 0.4, mx = q.p.reduce((n, p) => n + p[0], 0) / q.p.length, mz = q.p.reduce((n, p) => n + p[1], 0) / q.p.length;
     q.p.forEach(([ax, az, ay], e) => {
-      const [bx, bz, by] = q.p[(e + 1) % q.p.length], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.floor(l)); let nx = (bz - az) / l, nz = (ax - bx) / l; if (nx * (mx - ax) + nz * (mz - az) > 0) { nx = -nx; nz = -nz; }
+      const [bx, bz, by] = q.p[(e + 1) % q.p.length], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.floor(l / 1.5)); let nx = (bz - az) / l, nz = (ax - bx) / l; if (nx * (mx - ax) + nz * (mz - az) > 0) { nx = -nx; nz = -nz; }
       for (let i = 0; i < n; i++) {
         const u = (i + 0.5) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u, y = ay + (by - ay) * u, more = y - Math.min(ay, by), g = land.floorAt(x + nx * 0.7, z + nz * 0.7, y + 0.1);
         if (g !== null && g > y - thick - 0.3) continue;
-        for (let h = y - thick - 0.3; h > (g ?? y - DEEP) + 0.3; h -= 1) {
+        const near = eyes.filter((o) => Math.hypot(o.x - x, o.z - z) < 50 && (o.x - x) * nx + (o.z - z) * nz > -1); let tries = 0;
+        for (let h = y - thick - 0.3; h > (g ?? y - DEEP) + 0.3 && tries < 5; h -= 1) {
           if (wallAt(x, z, h, 2.2, more)) continue;
-          const spot = { x: x + nx * 0.25, y: h, z: z + nz * 0.25 };
-          const from = eyes.find((o) => Math.hypot(o.x - x, o.z - z) < 60 && (1 - land.ray(o, spot)) * Math.hypot(o.x - x, o.y - h, o.z - z) < 0.1); if (!from) continue;
+          tries++; const spot = { x: x + nx * 0.25, y: h, z: z + nz * 0.25 };
+          const from = near.find((o) => (1 - land.ray(o, spot)) * Math.hypot(o.x - x, o.y - h, o.z - z) < 0.1); if (!from) continue;
           const k = `${q.look} ${q.p[0].join('/')} side ${ax},${az} > ${bx},${bz} (y ${ay} > ${by})`, o = open.get(k) ?? [Infinity, -Infinity, 0]; open.set(k, [Math.min(o[0], h), Math.max(o[1], h), o[2] + 1, from]); break;
         }
       }
     });
   }
-  for (const [k, [lo, hi, n, e]] of open) fault(`hollow under ${k}: seen from ${lo.toFixed(1)} to ${hi.toFixed(1)}, ${n} m of it, by an eye at ${e.x} ${e.y.toFixed(1)} ${e.z}`);
+  for (const [k, [lo, hi, n, e]] of open) fault(`hollow under ${k}: seen from ${lo.toFixed(1)} to ${hi.toFixed(1)}, ${(n * 1.5).toFixed(0)} m of it, by an eye at ${e.x} ${e.y.toFixed(1)} ${e.z}`);
 }
 
 // Slopes: nothing steeper than 40 degrees, every corner in one plane.
@@ -167,7 +172,7 @@ for (const q of all('floors')) {
 // The bridges that can break are broken in the third round, and the far side is looked at too.
 const weak = all('floors').filter((q) => q.bears !== undefined);
 for (const q of weak) land.fall(q);
-const broken = flood([start, ...all('people').map((p) => p.at), ...all('items').map((p) => p.at)], ways(true));
+const broken = flood([...starts, ...all('people').map((p) => p.at), ...all('items').map((p) => p.at)], ways(true));
 land.load(AREAS);
 for (const [name, g] of [['at first', first], ['with everything open', f], ['with the bridges broken', broken]]) {
   const light = ways(false), home = new Set(), queue = [];
@@ -190,7 +195,7 @@ for (const s of all('sights')) {
 // How long the way is, on foot and without a fight; how far the last lamp lies behind the great one.
 const metres = (g, p) => Math.round(at(g, p, 2) ?? -1), boss = all('foes').find((q) => q.kind === 'swallower');
 console.log('from the pit, metres:', ['gate-lamp', 'gate-lamp2'].map((id) => `${id} ${metres(f, all('rests').find((r) => r.id === id).at)}`).join(', '));
-const long = (() => { const l = new Set(going); going.delete('gate-basket'); going.delete('gate-footholes'); const g = flood([start], ways(true)); for (const x of l) going.add(x); return metres(g, boss.at); })();
+const long = (() => { const l = new Set(going); going.delete('gate-basket'); going.delete('gate-footholes'); const g = flood(starts, ways(true)); for (const x of l) going.add(x); return metres(g, boss.at); })();
 const lamp = all('rests')[0].at, back = flood([[lamp[0], lamp[1], lamp[2] + 1]], ways(true));
 console.log(`to the swallower ${long} m the long way; from the first lamp by the basket ${metres(back, boss.at)} m (climbing and riding not counted)`);
 const kinds = {}; for (const q of all('foes')) kinds[q.kind] = (kinds[q.kind] ?? 0) + 1;

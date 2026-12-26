@@ -10,7 +10,7 @@
 import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
 
-const t = area('gate', []);
+const t = area('gate', ['field']);
 const { pad, slope, wall, walls, low, rail, cliff, block, foe, item, person, prop, sight, sign } = t;
 /** A part has a body only once it can be seen: until its file is there the place stays as it was. ALL=1 tries them all. */
 const made = (part) => !!process.env.ALL || existsSync(new URL(`../../assets/parts/${part}.glb`, import.meta.url));
@@ -37,7 +37,8 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   t.ladder('pitsteps', [cx, y, -102.4], [cx, 0, -100.6], 0, { look: 'holes' });
   t.ladder('footholes', [cx, 0, -99], [cx, 24, -96.7], 0, { first: 'high', look: 'holes' });
   // The low door in the west wall: opens only from the field of fallen things.
-  pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'earth', gaps: { e: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
+  pad(-24, -113.5, -14.5, -110.5, y, 'mud', THICK); walls(-24, -113.5, -14.5, -110.5, y, 3.4, { look: 'earth', gaps: { e: false, w: false } }); pad(-24, -113.8, -14.9, -110.2, y + 3.4, 'roof');
+  t.data.seams = [{ to: 'field', a: [-24, -113.5], b: [-24, -110.5], y0: y, y1: y + 3.4 }];
   t.door('pitdoor', -14.5, -113, -14.5, -111, y, 3, [-17, y, -112]);
   foe('pit-1', 'tethered', 0, y, -117, 160, { pose: 'kneel' });
   t.start(cx, y, cz, 0);
@@ -231,7 +232,12 @@ cliff(35.2, -154.8, 39.2, -154.8, -60, 9); cliff(36.8, -163.2, 39.2, -163.2, -60
 cliff(34.2, -137.2, 41.2, -137.2, -60, 9); cliff(37.2, -126.8, 41.2, -126.8, -60, 9); cliff(37.2, -126.8, 37.2, -119.2, -60, 9); cliff(34.2, -137.2, 34.2, -119.2, -20, 9);
 // West of the walls the land goes on, a little lower, over the roofs of the cellar.
 pad(-64, -183, -22, -160, 1.3, 'rock', { thick: 0.45 }); pad(-64, -203, -24.8, -186, 1.3, 'rock', { thick: 0.45 }); pad(-64, -232, -24.8, -206, 1.3, 'rock', { thick: 0.45 }); pad(-64, -186, -38, -183, 1.3, 'rock', { thick: 0.45 }); pad(-64, -206, -47, -203, 1.3, 'rock', { thick: 0.45 });
-pad(-34, -160, -20, -97.6, -0.6, 'rock', THICK); cliff(-64, -160.8, -20, -160.8, -14, 1.3);
+pad(-24, -160, -20, -97.6, -0.6, 'rock', THICK); pad(-34, -160, -24, -115, -0.6, 'rock', THICK); pad(-34, -109, -24, -97.6, -0.6, 'rock', THICK);
+// The face of rock over the low door, and the mountain as one sees it from the plain in the west.
+cliff(-24.2, -120, -24.2, -113.6, -11, 0.8); cliff(-24.2, -110.4, -24.2, -104, -11, 0.8); cliff(-24.2, -113.6, -24.2, -110.4, -6.6, 0.8);
+pad(-34, -97.6, -24.6, -24, -0.1, 'rock', THICK); pad(-24.6, -97.6, -20, -95, -0.1, 'rock', THICK); cliff(-24.6, -98, -24.6, -65.4, -1, 24); cliff(-29.2, -65.4, -29.2, -24, -1, 20.6);
+item('returned', 'slip-returned', -21.6, -10, -110.9); block(-22.6, -110.9, -22, -110.6, -10, 0.6, 'crate'); sign('look-bolt', -16.4, -10, -111, 0);
+item('leek-1', 'leek', 35.8, 9, -156.4); item('leek-2', 'leek', 35.6, 9, -136.2); sign('look-cloth', -14.4, 0, -147, 270); cliff(-64, -160.8, -20, -160.8, -14, 1.3);
 pad(-24.8, -190, -22, -186, 1.3, 'rock', { thick: 0.45 }); wall(-46.8, -206, -46.8, -203, -0.2, 1.4, { t: 0.4 });
 // The rock between the pit, the lamp and the cliff: its top lies below the ground before the gate, and nobody gets there.
 pad(6.5, -122.5, 16, -98, 23.2, 'rock', THICK); pad(6, -107.2, 6.5, -98, 23.2, 'rock', THICK); wall(16.4, -122.5, 16.4, -119.2, 15.4, 8, ROCK); t.floor([[0.35, -122.5, 23.2], [6.5, -122.5, 23.2], [6.5, -116.35, 23.2]], 'rock', THICK);

@@ -8,7 +8,7 @@ const CELL = 8, SPAN = 4096;
 
 /** Outward normals n and distances d: a point is inside where n·p <= d for all of them. */
 interface Block { planes: [number, number, number, number][]; x0: number; x1: number; z0: number; z1: number; y0: number; y1: number; seen: number }
-interface Slab extends Block { of: Floor; /** Height of the top: a·x + b·z + c. */ a: number; b: number; c: number; thick: number }
+interface Slab extends Block { of: Floor; /** Height of the top: a·x + b·z + c. */ a: number; b: number; c: number; thick: number; /** Lies there only once its door is open. */ gone: boolean }
 interface Upright extends Block { /** Middle, direction along, half length, half thickness. */ mx: number; mz: number; ux: number; uz: number; half: number; deep: number; door: string; room: string; gone: boolean }
 interface Cell { slabs: Slab[]; walls: Upright[] }
 
@@ -34,7 +34,7 @@ function slab(f: Floor): Slab {
     planes.push([ex, 0, ez, ex * x + ez * z]);
   }
   const ys = f.p.map((q) => q[2]);
-  return { of: f, a, b, c, thick, planes, ...bounds(f.p), y0: Math.min(...ys) - thick, y1: Math.max(...ys), seen: 0 };
+  return { of: f, a, b, c, thick, planes, ...bounds(f.p), y0: Math.min(...ys) - thick, y1: Math.max(...ys), seen: 0, gone: false };
 }
 
 function upright(w: Omit<Wall, 'look'>, room = ''): Upright {
@@ -74,7 +74,7 @@ export class Land implements Ground {
     };
     const stand = (u: Upright): void => { this.uprights.push(u); put(u, (c) => c.walls.push(u)); };
     for (const area of areas) {
-      for (const f of area.floors) { const s = slab(f); put(s, (c) => c.slabs.push(s)); }
+      for (const f of area.floors) { const s = slab(f); s.gone = f.door !== undefined && !this.opened.has(f.door); put(s, (c) => c.slabs.push(s)); }
       for (const w of area.walls) { const u = upright(w); u.gone = u.door !== '' && this.opened.has(u.door); stand(u); }
       for (const s of area.seams ?? []) if (!areas.some((o) => o.id === s.to)) stand(upright({ ...s, t: 0.4 }));
       for (const r of area.rooms) for (const m of r.mist) stand(upright({ ...m, t: 0.4 }, r.id));
@@ -84,6 +84,7 @@ export class Land implements Ground {
   open(door: string): void {
     this.opened.add(door);
     for (const u of this.uprights) if (u.door === door) u.gone = true;
+    for (const c of this.cells.values()) for (const s of c.slabs) if (s.of.door === door) s.gone = false;
   }
 
   mist(room: string, closed: boolean): void {
@@ -100,7 +101,7 @@ export class Land implements Ground {
     const cell = this.at(x, z);
     let best: Slab | null = null, high = -Infinity;
     if (cell) for (const s of cell.slabs) {
-      if (!over(s, x, z)) continue;
+      if (s.gone || !over(s, x, z)) continue;
       const h = s.a * x + s.b * z + s.c;
       if (h <= y + STEP_UP && h > high) { high = h; best = s; }
     }
@@ -200,7 +201,7 @@ export class Land implements Ground {
       for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) {
         const cell = this.cells.get((i + u + SPAN) * SPAN * 2 + j + v + SPAN);
         if (!cell) continue;
-        for (const s of cell.slabs) test(s);
+        for (const s of cell.slabs) if (!s.gone) test(s);
         for (const w of cell.walls) if (!w.gone) test(w);
       }
     }
@@ -212,7 +213,7 @@ export class Land implements Ground {
   private ledge(x: number, z: number, y: number, tall: number): boolean {
     const cell = this.at(x, z);
     if (cell) for (const s of cell.slabs) {
-      if (s.y1 <= y + STEP_UP || s.y0 >= y + tall || !over(s, x, z)) continue;
+      if (s.gone || s.y1 <= y + STEP_UP || s.y0 >= y + tall || !over(s, x, z)) continue;
       const h = s.a * x + s.b * z + s.c;
       if (h > y + STEP_UP && h - s.thick < y + tall) return true;
     }
