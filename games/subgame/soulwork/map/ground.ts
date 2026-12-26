@@ -9,7 +9,7 @@ const CELL = 8, SPAN = 4096;
 /** Outward normals n and distances d: a point is inside where n·p <= d for all of them. */
 interface Block { planes: [number, number, number, number][]; x0: number; x1: number; z0: number; z1: number; y0: number; y1: number; seen: number }
 interface Slab extends Block { of: Floor; /** Height of the top: a·x + b·z + c. */ a: number; b: number; c: number; thick: number; /** Lies there only once its door is open. */ gone: boolean }
-interface Upright extends Block { /** Middle, direction along, half length, half thickness. */ mx: number; mz: number; ux: number; uz: number; half: number; deep: number; door: string; room: string; gone: boolean }
+interface Upright extends Block { /** Middle, direction along, half length, half thickness. */ mx: number; mz: number; ux: number; uz: number; half: number; deep: number; door: string; room: string; gone: boolean; /** So narrow that one looks past it: the eye does not come nearer for it. */ slim: boolean }
 interface Cell { slabs: Slab[]; walls: Upright[] }
 
 const bounds = (p: readonly (readonly number[])[]) => ({
@@ -37,13 +37,17 @@ function slab(f: Floor): Slab {
   return { of: f, a, b, c, thick, planes, ...bounds(f.p), y0: Math.min(...ys) - thick, y1: Math.max(...ys), seen: 0, gone: false };
 }
 
-function upright(w: Omit<Wall, 'look'>, room = ''): Upright {
+/** Chairs, posts, cupboards, single door leaves, what hangs on a rope. A railing is open. */
+export const slim = (w: Pick<Wall, 'a' | 'b' | 't' | 'door' | 'look'>): boolean => !w.door && w.look !== 'unseen' && (w.look === 'rail' || (w.t <= 1.7 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) <= 1.7 && SLIM.has(w.look)));
+const SLIM = new Set(['chair', 'chairs', 'wardrobe', 'clock', 'mirror', 'leaf', 'pillar', 'rope', 'lead', 'needle', 'wood', 'crate']);
+
+function upright(w: Omit<Wall, 'look'>, room = '', thin = false): Upright {
   const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), ux = dx / long, uz = dz / long;
   const mx = (w.a[0] + w.b[0]) / 2, mz = (w.a[1] + w.b[1]) / 2, half = long / 2, deep = w.t / 2;
   const along = ux * mx + uz * mz, across = -uz * mx + ux * mz;
   const px = Math.abs(ux) * half + Math.abs(uz) * deep, pz = Math.abs(uz) * half + Math.abs(ux) * deep;
   return {
-    mx, mz, ux, uz, half, deep, door: w.door ?? '', room, gone: room !== '',
+    mx, mz, ux, uz, half, deep, door: w.door ?? '', room, gone: room !== '', slim: thin,
     planes: [[ux, 0, uz, along + half], [-ux, 0, -uz, half - along], [-uz, 0, ux, across + deep], [uz, 0, -ux, deep - across], [0, 1, 0, w.y1], [0, -1, 0, -w.y0]],
     x0: mx - px, x1: mx + px, z0: mz - pz, z1: mz + pz, y0: w.y0, y1: w.y1, seen: 0,
   };
@@ -75,7 +79,7 @@ export class Land implements Ground {
     const stand = (u: Upright): void => { this.uprights.push(u); put(u, (c) => c.walls.push(u)); };
     for (const area of areas) {
       for (const f of area.floors) { const s = slab(f); s.gone = f.door !== undefined && !this.opened.has(f.door); put(s, (c) => c.slabs.push(s)); }
-      for (const w of area.walls) { const u = upright(w); u.gone = u.door !== '' && this.opened.has(u.door); stand(u); }
+      for (const w of area.walls) { const u = upright(w, '', slim(w)); u.gone = u.door !== '' && this.opened.has(u.door); stand(u); }
       for (const s of area.seams ?? []) if (!areas.some((o) => o.id === s.to)) stand(upright({ ...s, t: 0.4 }));
       for (const r of area.rooms) for (const m of r.mist) stand(upright({ ...m, t: 0.4 }, r.id));
     }
@@ -171,7 +175,7 @@ export class Land implements Ground {
     return { x, z };
   }
 
-  ray(a: Spot, b: Spot, r = 0): number {
+  ray(a: Spot, b: Spot, r = 0, past = false): number {
     const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, parts = Math.max(1, Math.ceil(Math.hypot(dx, dz) / (CELL / 2)));
     const y0 = Math.min(a.y, b.y) - r, y1 = Math.max(a.y, b.y) + r;
     let best = 1;
@@ -202,7 +206,7 @@ export class Land implements Ground {
         const cell = this.cells.get((i + u + SPAN) * SPAN * 2 + j + v + SPAN);
         if (!cell) continue;
         for (const s of cell.slabs) if (!s.gone) test(s);
-        for (const w of cell.walls) if (!w.gone) test(w);
+        for (const w of cell.walls) if (!w.gone && !(past && w.slim)) test(w);
       }
     }
     return best;

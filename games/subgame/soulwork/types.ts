@@ -17,8 +17,7 @@ export interface Floor { p: [number, number, number][]; look: string; thick?: nu
 /** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open; 'left-<who>' opens when that person has gone for good. */
 export interface Wall { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
 interface Placed { id: string; at: [number, number, number]; yaw?: number }
-/** `guide`: where the lamplighter stands beside it, x, y, z, and where she looks (docs/GUIDE.md). */
-export interface Rest extends Placed { guide?: [x: number, y: number, z: number, yaw: number] }
+export type Rest = Placed;
 export interface FoePlace extends Placed {
   kind: string; patrol?: [number, number, number][];
   /** The room of a boss, which it never leaves. Whatever has a room stays dead. */
@@ -85,8 +84,8 @@ export interface Ground {
   blocked(x: number, z: number, y: number, r: number, tall?: number): boolean;
   /** Where a step ends that slides along what is in the way. Never steps over an edge deeper than `drop` (default: any). */
   move(x: number, z: number, y: number, dx: number, dz: number, r: number, drop?: number): { x: number; z: number };
-  /** How far one sees from a to b: 1 all the way, 0.4 when something stands at two fifths. `r` keeps that far from what is hit. */
-  ray(a: Spot, b: Spot, r?: number): number;
+  /** How far one sees from a to b: 1 all the way, 0.4 when something stands at two fifths. `r` keeps that far from what is hit. `past`: narrow things (map/ground.ts, slim) do not count. */
+  ray(a: Spot, b: Spot, r?: number, past?: boolean): number;
   open(door: string): void;
   /** The slab one stands on with the feet at y. */
   /** This slab is gone until the areas are laid anew. */

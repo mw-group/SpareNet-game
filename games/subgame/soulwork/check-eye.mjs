@@ -1,0 +1,75 @@
+// Whether the hero is in the picture wherever he stands, and whether the eye behind him stays calm:
+// node games/subgame/soulwork/check-eye.mjs [area ...] [--spots 500] [--walks 60] [--worst 5] [--eye other-camera.ts]
+// 1. Stands on spots spread over all the ground one can reach, half of them pressed against what is near, looks sixteen ways
+//    round and in three slants, and waits until the eye has settled. He is seen when his hips, breast and head are inside the
+//    picture with nothing large before them. Narrow things do not count: the scene leaves them out while they hide him.
+// 2. Walks along walls, round narrow things, through narrow ways, and into corners where the hand turns the view about, and
+//    says how fast the eye came nearer, went off and swung by itself, the turns of the hand taken off.  TRACE=1 tells every third frame.
+import { registerHooks } from 'node:module'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
+const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args.splice(i, 2)[1]; }, SPOTS = Number(flag('spots', 500)), WALKS = Number(flag('walks', 60)), WORST = Number(flag('worst', 5)), EYE = flag('eye', ''), at = flag('at', '');
+const areas = args.length ? args : ['gate', 'field', 'pillar'];
+if (areas.length > 1) { // Each area by itself, side by side.
+  let bad = 0; await Promise.all(areas.map((id) => new Promise((done) => { const p = spawn(process.execPath, ['--no-warnings', fileURLToPath(import.meta.url), id, '--spots', SPOTS, '--walks', WALKS, '--worst', WORST, ...(EYE ? ['--eye', EYE] : [])]); let out = ''; p.stdout.on('data', (d) => out += d); p.stderr.on('data', (d) => out += d); p.on('close', (c) => { if (c) bad = 1; console.log(out.trimEnd()); done(); }); }))); process.exit(bad);
+}
+const { parts } = await import('./parts.ts'), { World, fresh } = await import('./world.ts'), { Eye } = await import(EYE ? 'file://' + EYE : './camera.ts');
+const get = async (n) => (await import(`./content/${n}.ts`)).default, T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') }, A = (await get('areas')).filter((a) => a.id === areas[0]);
+const g = new World(parts(T), A, fresh(''), 1).ground, RAD = Math.PI / 180, HEAD = 1.55, body = { sort: 'hero', key: '', r: 0.35, tall: 1.8, stance: 'idle', t: 0, way: 'ground', wayT: 9, vx: 0, vy: 0, vz: 0, load: 0, lift: 0 };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, shuffle = (l) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+
+/** Hips, breast and head inside the picture, nothing large before them. */
+function seen(e, h) {
+  const { eye: q, at: t, fov } = e.look; if (e.room <= 0.7) return false; const f = [t.x - q.x, t.y - q.y, t.z - q.z], n = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= n;
+  const s = Math.hypot(f[0], f[2]) || 1, side = [f[2] / s, 0, -f[0] / s], up = [f[1] * side[2], f[2] * side[0] - f[0] * side[2], -f[1] * side[0]], wide = Math.tan(fov / 2 * RAD);
+  return [1, 1.3, 1.6].every((y) => { const d = [h.x - q.x, h.y + y - q.y, h.z - q.z], dot = (v) => d[0] * v[0] + d[1] * v[1] + d[2] * v[2], z = dot(f); return z > 0.1 && Math.abs(dot(side)) < z * wide * 16 / 9 && Math.abs(dot(up)) < z * wide && g.ray(q, { x: h.x, y: h.y + y, z: h.z }, 0, true) >= 0.97; });
+}
+const far = (e, h) => Math.hypot(e.look.eye.x - h.x, e.look.eye.y - h.y - HEAD, e.look.eye.z - h.z);
+
+// ───────── Every spot one can stand on ─────────
+const found = new Map(), todo = [], add = (x, y, z) => { const i = Math.round(x), j = Math.round(z), f = g.floorAt(i, j, y + 0.45); if (f === null || Math.abs(f - y) > 1.1) return; const k = `${i},${j},${Math.round(f * 2)}`; if (!found.has(k)) { found.set(k, [i, f, j]); todo.push([i, f, j]); } };
+for (const a of A) { for (const k of ['rests', 'foes', 'items', 'people', 'signs']) for (const o of a[k] ?? []) if (o.at) add(...o.at); for (const l of a.links) { add(...l.low); add(...l.high); } }
+while (todo.length) { const [x, y, z] = todo.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) add(x + a, y, z + b); }
+const spots = shuffle([...found.values()].filter(([x, y, z]) => !g.blocked(x, z, y, 0.35)));
+function settle(x, y, z, yaw, pitch) { const h = { ...body, x, y, z, face: yaw }, e = new Eye(); e.behind(h); e.yaw = yaw; e.pitch = pitch; for (let k = 0; k < 36; k++) { e.update(1 / 24, h, g, null, { x: 0, y: 0 }, false); e.yaw = yaw; e.pitch = pitch; } return [e, h]; }
+if (at) { const [x, y, z, yaw, pitch] = at.split(',').map(Number), [e, h] = settle(x, y, z, yaw, pitch); console.log('seen', seen(e, h), 'far', far(e, h).toFixed(2), 'room', e.room.toFixed(2), JSON.stringify(e.look)); process.exit(); }
+let n = 0, good = 0, close = 0, shut = 0; const bad = new Map(), tight = spots.filter(([x, y, z]) => [0, 90, 180, 270].some((a) => { const m = g.move(x, z, y, Math.sin(a * RAD), Math.cos(a * RAD), 0.35); return Math.hypot(m.x - x, m.z - z) < 0.9; })), some = spots.slice(0, SPOTS / 2).flatMap((s, i) => (tight[i] ? [s, tight[i]] : [s]));
+for (const [i, s] of some.entries()) {
+  let [x, y, z] = s; if (i % 2) { const a = Math.floor(rnd() * 8) * 45 * RAD, m = g.move(x, z, y, Math.sin(a), Math.cos(a), 0.35, 0.6); x = m.x; z = m.z; y = g.floorAt(x, z, y + 0.3) ?? y; }
+  for (let k = 0; k < 16; k++) for (const pitch of [-10, 12, 35]) { const [e, h] = settle(x, y, z, k * 22.5, pitch), ok = seen(e, h), d = far(e, h); n++; if (ok) good++; if (d < 1.6) close++; if (e.room <= 0.7) shut++; if (!ok || d < 1.3) { const key = [x, y, z].map((v) => v.toFixed(2)).join(','), b = bad.get(key) ?? { n: 0, at: '', least: 9 }; b.n++; if (d < b.least) { b.least = d; b.at = `${key},${k * 22.5},${pitch}`; } bad.set(key, b); } }
+}
+const pc = (v) => (100 * v / n).toFixed(2) + '%', id = areas[0];
+console.log(`${id}: ${some.length} of ${spots.length} spots, ${n} looks. He is seen in ${pc(good)}; the eye nearer than 1.6 m in ${pc(close)}; he is not drawn in ${pc(shut)}.`);
+for (const [, b] of [...bad].sort((p, q) => q[1].n - p[1].n || p[1].least - q[1].least).slice(0, WORST)) console.log(`   ${b.n} of 48 bad, ${b.least.toFixed(2)} m: --at ${b.at}`);
+
+// ───────── Walks ─────────
+const DT = 1 / 60, SPEED = 3.6, open = (x, y, z, a, l) => g.ray({ x, y: y + 1.1, z }, { x: x + Math.sin(a * RAD) * l, y: y + 1.1, z: z + Math.cos(a * RAD) * l }) * l;
+/** `plan(k, h)`: where he goes in this frame (degrees, null: he stands) and how far the hand turns the view. */
+let name = ''; const TRACE = process.env.TRACE;
+function walk(x, y, z, yaw, frames, plan) {
+  const h = { ...body, x, y, z, face: yaw }, e = new Eye(); e.behind(h); for (let k = 0; k < 90; k++) { e.update(DT, h, g, null, { x: 0, y: 0 }, false); e.yaw = yaw; }
+  const out = { t: 0, unseen: 0, move: 0, swing: 0, jumps: 0, flips: 0, where: '' }; let was = null, sign = 0, moved = 0;
+  for (let k = 0; k < frames; k++) {
+    const [to, turn] = plan(k, h); let vx = 0, vz = 0; if (to !== null) { const m = g.move(h.x, h.z, h.y, Math.sin(to * RAD) * SPEED * DT, Math.cos(to * RAD) * SPEED * DT, 0.35, 0.6); vx = (m.x - h.x) / DT; vz = (m.z - h.z) / DT; h.x = m.x; h.z = m.z; h.y = g.floorAt(h.x, h.z, h.y + 0.1) ?? h.y; h.face = to; }
+    h.vx = vx; h.vz = vz; moved += Math.hypot(vx, vz) * DT; const y0 = e.yaw; e.update(DT, h, g, null, { x: turn, y: 0 }, false);
+    const q = e.look, d = far(e, h), n = [q.at.x - q.eye.x, q.at.y - q.eye.y, q.at.z - q.eye.z], l = Math.hypot(...n), a = (e.yaw - y0) * RAD, now = { d, n: n.map((v) => v / l) }; out.t += DT; if (!seen(e, h)) out.unseen++;
+    if (TRACE && (k % 3 === 0 || Math.abs(d - was.d) > 0.25)) console.log(name, k, h.x.toFixed(2), h.z.toFixed(2), 'yaw', e.yaw.toFixed(0), 'far', d.toFixed(2), 'room', e.room.toFixed(2), 'climb', e.climb?.toFixed(0), 'aside', e.aside?.toFixed(0), 'side', e.side.toFixed(2), 'over', e.over.toFixed(0), seen(e, h) ? '' : 'UNSEEN');
+    if (was) {
+      const [wx, wy, wz] = was.n, c = Math.cos(a), s = Math.sin(a), tx = wx * c + wz * s, tz = wz * c - wx * s, swing = Math.acos(Math.min(1, tx * now.n[0] + wy * now.n[1] + tz * now.n[2])) / RAD / DT, go = Math.abs(d - was.d) / DT;
+      if (go > out.move) { out.move = go; out.where = `${h.x.toFixed(1)},${h.y.toFixed(1)},${h.z.toFixed(1)} yaw ${e.yaw.toFixed(0)}`; } out.swing = Math.max(out.swing, swing); if (Math.abs(d - was.d) > 0.25 || swing * DT > 6) out.jumps++;
+      const g1 = Math.sign(d - was.d); if (Math.abs(d - was.d) > 0.02) { if (sign && g1 !== sign) out.flips++; sign = g1; }
+    } was = now;
+  }
+  return moved > 1.2 ? out : null;
+}
+const narrow = A.flatMap((a) => a.walls).filter((w) => !w.door && w.y1 - w.y0 > 1.3 && Math.hypot(w.a[0] - w.b[0], w.a[1] - w.b[1]) <= 1.3 && w.t <= 1.3);
+const KINDS = {
+  'along a wall': function* () { for (const [x, y, z] of spots) for (const a of [0, 90, 180, 270]) if (open(x, y, z, a, 2) < 1.2 && open(x, y, z, a + 90, 6) > 5) { yield () => walk(x, y, z, a + 90 + [0, 60, 180, -90][Math.floor(rnd() * 4)], 150, () => [a + 90, 0]); break; } },
+  'round a narrow thing': function* () { for (const w of shuffle([...narrow])) { const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2, r = Math.max(w.t, Math.hypot(w.a[0] - w.b[0], w.a[1] - w.b[1])) / 2 + 0.75, y = g.floorAt(x + r, z, w.y0 + 0.4); if (y === null || g.blocked(x + r, z, y, 0.35)) continue; yield () => walk(x + r, y, z, 180, 240, (k, h) => { const b = Math.atan2(h.x - x, h.z - z) + SPEED * DT / r; return [Math.atan2(x + Math.sin(b) * r - h.x, z + Math.cos(b) * r - h.z) / RAD, 0]; }); } },
+  'through a narrow way': function* () { for (const [x, y, z] of spots) for (const a of [0, 90]) if (open(x, y, z, a, 2) + open(x, y, z, a + 180, 2) < 3 && open(x, y, z, a + 90, 5) > 4.5 && open(x, y, z, a - 90, 5) > 4) { const m = g.move(x, z, y, -Math.sin((a + 90) * RAD) * 3, -Math.cos((a + 90) * RAD) * 3, 0.35, 0.6), f = g.floorAt(m.x, m.z, y + 0.3); if (f === null) continue; yield () => walk(m.x, f, m.z, a + 90, 130, () => [a + 90, 0]); break; } },
+  'about in a corner': function* () { for (const [x, y, z] of spots) for (const a of [0, 90, 180, 270]) if (open(x, y, z, a, 3) < 2 && open(x, y, z, a + 90, 3) < 2) { yield () => walk(x, y, z, a + 45, 200, (k) => [k < 40 ? a + 45 : k < 100 ? null : a + 225, k >= 40 && k < 100 ? 3 : 0]); break; } },
+};
+for (const [what, list] of Object.entries(KINDS)) { name = what;
+  const l = []; for (const go of list()) { const r = go(); if (r) l.push(r); if (l.length >= WALKS) break; } if (!l.length) { console.log(`   ${name}: nowhere`); continue; }
+  const top = (k, p) => l.map((r) => r[k]).sort((a, b) => a - b)[Math.min(l.length - 1, Math.floor(l.length * p))], sum = (k) => l.reduce((s, r) => s + r[k], 0), min = sum('t') / 60, w = l.reduce((a, b) => (b.move > a.move ? b : a));
+  console.log(`   ${name}: ${l.length} walks, unseen ${(100 * sum('unseen') / (sum('t') * 60)).toFixed(1)}%, fastest nearer or off ${top('move', 0.5).toFixed(1)} m/s (half of them), ${top('move', 1).toFixed(1)} (worst, ${w.where}), swing ${top('swing', 0.5).toFixed(0)} and ${top('swing', 1).toFixed(0)} degrees/s, jumps ${(sum('jumps') / min).toFixed(1)} and changes of mind ${(sum('flips') / min).toFixed(1)} a minute`);
+}

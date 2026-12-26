@@ -11,6 +11,7 @@ import { Far } from './far';
 import { fewer } from './fewer';
 import { Swish } from './fight/swish';
 import { Lines } from './lines';
+import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
 import { Figure, JUNK } from './figure';
 import { bands, dimmed, dress, LIGHT, shadeOf, tone, type Dressed } from './dress';
@@ -38,6 +39,8 @@ const SEAM = 32;
 const TOPPLE = 1.1;
 /** The same for the painted parts, which are light. */
 const WIDE = 32;
+/** Metres across which narrow things are drawn together. */
+const HANDFUL = 24;
 /** The heaps of furniture lie close together and are all relief: in smaller cells, so that fewer of them are near. */
 const sizeOf = (sheet: string): number => (sheet === 'drop' ? WIDE / 2 : WIDE);
 /** The share of its distance at which the great pan is drawn. */
@@ -129,6 +132,8 @@ interface Built {
 
 interface Shown { it: Thing; id: string }
 interface Item extends Shown { near?: Thing; far?: Thing; /** Has still to be turned to the open side. */ turn?: boolean }
+/** Narrow things that stand near each other, one draw; while one of them hides him, the others are shown without it. `without`: the same with some left out, made when first needed. */
+interface Loose { it: Thing; swap: Swap | null; image: string; twoSided: boolean; pieces: { x: number; z: number; y0: number; y1: number; r: number; part: Part; /** Seconds it stays away yet. */ off: number }[]; name: string; without: Map<string, Thing | null>; own: Built }
 interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; grow: number }
 
 /** The most of each kind in the air at once. */
@@ -187,7 +192,7 @@ export class Scene {
     const b = this.built.get(id); if (!b) return; this.built.delete(id);
     const w = this.world, stays = (q: { it: Thing }): boolean => !b.things.has(q.it), kinds = new Set(w.areas.flatMap((a) => a.foes.map((f) => f.kind)));
     this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays);
-    this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
+    this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.loose = this.loose.filter((q) => q.own !== b); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
     // Bodies of foes that no area here has any more.
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
     for (const i of this.cover.keys()) if (i < 0 || !w.all.some((f) => f.id === i)) this.cover.delete(i);
@@ -251,6 +256,13 @@ export class Scene {
     if (low) {
       const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (a.id === 'field' ? 3 : 2) : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
+      // What the eye does not make way for (map/ground.ts, slim) is left out while it hides him, and so it is not one with the rest.
+      const thin = a.walls.filter((q) => slim(q) && q.look !== 'rail' && q.y1 - q.y0 > 1.3 && q.y1 - q.y0 < 14), alone = new Map<Part, Loose['pieces'][0]>();
+      for (const p of low.parts) { const y = (p.part as { at: V }).at[1], q = thin.find((o) => Math.hypot((o.a[0] + o.b[0]) / 2 - p.x, (o.a[1] + o.b[1]) / 2 - p.z) < 0.6 && y > o.y0 - 0.3 && y < o.y1); if (q) alone.set(p.part, { x: p.x, z: p.z, y0: q.y0, y1: q.y1, r: Math.max(q.t, Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1])) / 2 + 0.05, part: p.part, off: 0 }); }
+      const apart = (k: string, parts: Part[], swap: Swap | null, image: string, twoSided: boolean): void => {
+        const groups = new Map<string, Loose['pieces']>(); for (const p of parts) { const q = alone.get(p); if (!q) continue; const c = `${Math.floor(q.x / HANDFUL)},${Math.floor(q.z / HANDFUL)}`; let g = groups.get(c); if (!g) groups.set(c, g = []); g.push(q); }
+        for (const [c, pieces] of groups) { const name = `l-${a.id}-${k}-${c}`; s.model(name, pieces.map((q) => q.part), { image, fit: 'file', twoSided }); this.loose.push({ it: s.add(name), swap, image, twoSided, pieces, name, without: new Map(), own }); }
+      };
       // Holes cut into the rock, a piece for every 1.8 metres: close together below, farther and farther apart above.
       for (const q of kit?.blocks ?? []) put(q.at[0], q.at[2], { kind: 'box', size: q.size, at: [...q.at], turn: q.turn ?? [0, 0, 0], color: '#ffffff' }, q.look);
       if (MODELS['p-holes']) for (const l of a.links) if (l.look === 'holes') {
@@ -263,9 +275,9 @@ export class Scene {
       for (const [k, parts] of drawn) {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
-        if (k.startsWith('parts:')) { s.model(`k-${a.id}-${k}`, parts, { image: 'parts', fit: 'file', twoSided: true }); s.add(`k-${a.id}-${k}`); yield; continue; }
+        const rest = parts.filter((p) => !alone.has(p)); if (k.startsWith('parts:')) { if (rest.length) { s.model(`k-${a.id}-${k}`, rest, { image: 'parts', fit: 'file', twoSided: true }); s.add(`k-${a.id}-${k}`); } apart(k, parts, null, 'parts', true); yield; continue; }
         const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic) };
-        s.model(name, parts, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }), plain: false, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : 1) }; this.swaps.push(swap);
+        if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : 1) }; this.swaps.push(swap); apart(k, parts, swap, pic, look.twoSided);
         const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) * sizeOf(pic) / WIDE / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
       // Four cells that are all far off are drawn at once.
@@ -331,6 +343,7 @@ export class Scene {
     }
   }
   /** How high a jump has carried the body as it is drawn. */
+  private aim: Puppet | BoxFoe | Figure | Family | null = null;
   high(b: Body): number { const p = this.bodies.get(b.id); return p instanceof Figure ? p.above : b.lift + (p instanceof BoxFoe ? p.high : 0); }
   nudge(b: Body, to: number, by: number, back?: number): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.nudge(to, by, back); else p?.nudge(to, by); }
   flash(at: Spot, size: number): void { this.one('flash', at.x, at.y, at.z, 0.16, size); }
@@ -402,7 +415,7 @@ export class Scene {
     const part = KITS[kitOf(a)]?.gable, whole = !!part && !!MODELS[part]; if (whole) s.model(name + '-wall', [{ kind: 'glb', name: part, at: [dx * 0.2, 0, dz * 0.2], turn: [0, Math.atan2(-dx, -dz) * DEG, 0] }], { image: sheetOf(kitOf(a), part), fit: 'file' });
     else s.model(name + '-wall', [{ ...p, at: [p.at[0] - x, p.at[1] - foot, p.at[2] - z] }]); this.topples.push({ slope, wall: s.add(name + '-wall', { x, y: foot, z }), id: f.door!, t: this.world.did(f.door!) ? 1 : 0, dx, dz, whole, turn: 90 + Math.atan2(foot - Math.min(...ys), Math.max(...xs) - Math.min(...xs)) * DEG, mid: [mid[0], mid[2], mid[1]], wide: Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1]) });
   }
-  private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: Swap[] = [];
+  private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: Swap[] = []; private loose: Loose[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** What comes down from above: its shadow grows for three seconds, in the last one the thing itself is seen falling. Pillows lie where they were thrown. */
   private falling: { dark: Thing; it: Thing }[] = []; private soft: Thing[] = [];
@@ -443,6 +456,19 @@ export class Scene {
       const k = u / long; return y1 > e.y + (b.y - e.y) * k && y0 < e.y + (b.y + b.tall - e.y) * k;
     });
   }
+  /** Leaves out the narrow things between the eye and him, and what it stands in itself. */
+  private clear(look: Look, target: Body | null, dt: number): void {
+    for (const g of this.loose) {
+      const there = !g.swap?.plain; let gone = false;
+      if (there && g.own.fine.visible) for (const q of g.pieces) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); if (d < 9 && ((d < q.r + 0.35 && look.eye.y > q.y0 - 0.3 && look.eye.y < q.y1 + 0.3) || this.before(look, target, q.x, q.z, q.y0, q.y1, q.r + (q.off > 0 ? 0.15 : 0)))) q.off = 0.3; else q.off -= dt; if (q.off > 0) gone = true; }
+      const k = !there ? '-' : gone ? g.pieces.flatMap((q, i) => (q.off > 0 ? [i] : [])).join() : '';
+      if (k !== '' && k !== '-' && !g.without.has(k)) {
+        const left = g.pieces.filter((q) => q.off <= 0).map((q) => q.part), name = `${g.name}-${k}`; if (left.length) { this.stage.model(name, left, { image: g.image, fit: 'file', twoSided: g.twoSided }); g.own.models.push(name); }
+        const it = left.length ? this.stage.add(name, { parent: g.own.fine }) : null; if (it) g.own.things.add(it); g.without.set(k, it);
+      }
+      if (g.it.visible !== (k === '')) g.it.visible = k === ''; for (const [n, it] of g.without) if (it && it.visible !== (n === k)) it.visible = n === k;
+    }
+  }
   /** Whether it belongs to an area of which only the rock is shown. */
   private away(f: Body): boolean { const place = this.world.place(f); if (!place) return false; for (const b of this.built.values()) if (!b.fine.visible && b.area.foes.includes(place)) return true; return false; }
   private covered(f: Pick<Body, 'id' | 'r' | 'x' | 'y' | 'z' | 'lift' | 'tall'>, d: number, look: Look, dt: number): boolean {
@@ -466,7 +492,7 @@ export class Scene {
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
     for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); q.plain = d > q.from + (q.plain ? -2 : 2); }
     for (const q of this.swaps) { const all = !!q.wide && q.wide.of.every((o) => o.plain); on(q.near, !q.plain); on(q.far, q.plain && !all); if (q.wide) on(q.wide.it, all); }
-    for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
+    this.clear(look, target, real); for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const q of this.topples) {
       if (w.did(q.id) && q.t < 1) { q.t = Math.min(1, q.t + dt / TOPPLE); if (q.t === 1) for (const u of [-0.4, -0.15, 0.15, 0.4]) this.burst('dust', { x: q.mid[0] + q.dz * u * q.wide, y: q.mid[1] + 0.3, z: q.mid[2] + q.dx * u * q.wide }, 1, 2, 3); }
       const lies = q.t === 1; on(q.slope, lies && !q.whole); on(q.wall, !lies || q.whole); if (!lies || q.whole) { const k = q.t * q.t * q.turn; q.wall.rx = q.dz * k; q.wall.rz = -q.dx * k; }
@@ -511,7 +537,8 @@ export class Scene {
     }
     this.bare(look, dt);
     this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground);
-    on(this.lock, !!target); if (target) { this.lock.x = target.x; const p = this.bodies.get(target.id); this.lock.y = target.y + (p instanceof Figure && p.flat ? 0.4 : this.high(target) + target.tall * 0.62); this.lock.z = target.z; }
+    const aim = target && this.bodies.get(target.id), sits = aim instanceof Figure && aim.marked(true); if (this.aim !== aim) { if (this.aim instanceof Figure) this.aim.marked(false); this.aim = aim ?? null; }
+    on(this.lock, !!target && !sits); if (target && !sits) { this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
       q.t += dt; const k = q.t / q.long; if (k >= 1) { q.it.visible = false; this.pool[(q as Spark & { model: string }).model].push(q); return false; }
       q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if (!q.grow) q.vy -= 9 * dt; q.it.x = q.x; q.it.y = q.y; q.it.z = q.z; q.it.scale(Math.max(0.01, q.size * (q.grow ? 1 + q.grow * k : 1 - k * k))); return true;
