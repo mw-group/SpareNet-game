@@ -12,7 +12,7 @@ import { berth, line } from './berth.mjs';
 
 const t = area('chain', ['low', 'street']);
 const { pad, slope, wall, low, block, foe, item, sign, sight, door, ladder, lift } = t;
-t.data.when = [2, 3]; t.data.sees = [];
+t.data.when = [2, 3]; t.data.sees = []; t.data.airs = [];
 const CX = 300, UP = 23.8, RISE = UP / 8, HIGH = 5.4, OUT = 18.5, IN = 6.5, W = 6;
 const IRON = { look: 'iron', t: 0.5 }, base = (k) => 5 + UP * (k - 1);
 /** On which side of its link the stairs are. */
@@ -117,6 +117,9 @@ const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(
   block(265, 5, 266.4, 6.2, y, 0.8, 'table'); item('check-book', 'check-book', 264.2, y, 5.4); sign('look-hatch', 264.6, y, -1.4, 180); block(263.8, -2.2, 265.6, -1.9, y, 3.4, 'iron');
   lift('cable', [40, 56, 3.4], [260, y, 2], 270, { first: 'high', one: true, to: 'street', when: [2, 3] });
 }
+// What one is to hear (sound/README.md): the joint one walks over, dull where somebody has put something in it, shrill in the last one.
+for (const q of [a, b, c, d, e, f]) t.data.airs.push({ air: 'joint-padded', at: q.p(3, 0, 1), r: 4 });
+t.data.airs.push({ air: 'joint-bare', at: g.p(3, 0, 1), r: 4 }, { air: 'air-gap', at: [274, base(7) + RISE * 6, 2], r: 9 });
 t.data.seams = [{ to: 'low', ...line(dx, dy, dz), y1: dy - 56.6 }];
 t.data.joins = [{ id: 'chain-porch', to: 'low', at: 'low-porch', ...line(dx, dy, dz), when: [2, 3] }];
 t.soffits();

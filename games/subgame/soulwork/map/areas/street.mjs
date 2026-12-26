@@ -147,6 +147,7 @@ item('slip-street', 'slip-street', -17.4, 96, 49); item('crumbs-2', 'crumb', -48
 
 // ───── Who lives here (docs/PEOPLE.md, part twelve). She works in the shop that hangs low; the other measures the street where her cord meets its own beginning.
 t.person('grinder', 'grinder', -24.5, 72.5, -38.8, 180); t.body(-24.5, 72.5, -38.8, 180, 1.6, -0.5, 1, 1.3);
+t.person('pair', 'pair-street', 8, 68, -48.4, 0); /* From the Chain, once they have been pulled up: people.ts says from when. */
 t.person('measurer', 'measurer-street', -22, 96, 47.4, 120); t.body(-22, 96, 47.4, 120, 0.7, -0.3, 0.3, 1.7);
 
 // ───── What one is to see.

@@ -15,7 +15,7 @@ import { area } from '../build.mjs';
 const t = area('high', ['field', 'street']);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, door, ladder, lift } = t;
 const AT = [-270, 100, 0], THICK = { thick: 1 }, SLAB = { thick: 0.5 }, HOUSE = { look: 'house', t: 0.8 }, SHAFT = { look: 'shaft', t: 0.8 }, THIN = { look: 'house', t: 0.5 };
-t.data.when = [2, 3]; t.data.sees = []; t.data.rings = []; t.data.ropes = [];
+t.data.when = [2, 3]; t.data.sees = []; t.data.rings = []; t.data.ropes = []; t.data.airs = [];
 /** An iron ring in the ground, and the rope that stands straight up from it: tied round somebody who floats, never hanging down. */
 const tied = (n, x, y, z, high) => { t.data.rings.push([x, y, z]); t.data.ropes.push({ id: `high-${n}`, at: [x, y, z], high }); };
 /** The wall of a house under a roof that rises from y0 to y1 along x: a piece to every metre of it, from `base` up to just under its edge. */
@@ -130,6 +130,11 @@ pad(15, -3, 32, 3, 0, 'stone', THICK); wall(15.8, -3, 38, -3, 0, 5, SHAFT); wall
 for (const [a, b, c, d] of [[-46, -74.8, 46, -60], [-64, -60, 64, -3.6], [-64, 3.6, 64, 60], [-46, 60, 46, 75], [-64, -3.6, 32, 3.6], [38, -3.6, 64, 3.6], [-78, -46, -64, 46], [64, -46, 78, 46]]) pad(a, b, c, d, -1.2, 'roof', { thick: 2 });
 for (const [a, b, c, d, h] of [[-64, -50, -52, -20, 30], [-70, -12, -50, 14, 36], [-60, 22, -36, 44, 41], [-30, 26, -8, 50, 44], [-20, 54, 12, 70, 34], [20, 40, 44, 58, 38], [24, -18, 40, -4.4, 34], [46, -44, 62, -24, 30], [48, -14, 70, 6, 24], [30, 22, 52, 36, 30], [58, 24, 74, 40, 24]]) block(a, b, c, d, -1, h, 'house');
 
+// ───── What one is to hear (sound/README.md). One family after the other wishes a good morning through its ceiling.
+const air = (what, x, y, z, r) => t.data.airs.push({ air: what, at: [x, y, z], r });
+air('air-court', 25, 36, -52, 19); air('air-dome', 0, 52, 0, 22); for (const y of [44, 32, 20, 10]) air('air-ropes', 0, y, 0, 15);
+air('morning', -36, 27, -62, 5); air('morning-light', -12, 31, -62, 5); air('morning', 34, 41, -29, 6); air('morning', 6, 45, -29, 6); air('morning', -36, 49, -30, 6); air('morning-lost', -18, 49, -30, 5);
+
 // ───── What one is to see.
 sight([37.2, 27.7, -79.4], [270, -80, -200], 'the Weighing Gate, from the rim');
 sight([-15, 51.7, 14], [0, 60, 2], 'all the ropes, from the lamp under the dome');
@@ -142,7 +147,7 @@ t.soffits();
   const [X, Y, Z] = AT, r = (v) => Math.round(v * 1000) / 1000, p3 = (p) => [r(p[0] + X), r(p[1] + Y), r(p[2] + Z), ...p.slice(3)], p2 = (p) => [r(p[0] + X), r(p[1] + Z)], h = (o) => { o.y0 = r(o.y0 + Y); o.y1 = r(o.y1 + Y); }, d = t.data;
   for (const f of d.floors) f.p = f.p.map(([x, z, y]) => [r(x + X), r(z + Z), r(y + Y)]);
   for (const w of d.walls) { w.a = p2(w.a); w.b = p2(w.b); h(w); }
-  for (const key of ['rests', 'foes', 'items', 'people', 'doors', 'signs', 'props', 'lamps', 'ropes']) for (const o of d[key]) { o.at = p3(o.at); if (o.guide) o.guide = p3(o.guide); if (o.side) o.side = p3(o.side); if (o.patrol) o.patrol = o.patrol.map(p3); }
+  for (const key of ['rests', 'foes', 'items', 'people', 'doors', 'signs', 'props', 'lamps', 'ropes', 'airs']) for (const o of d[key]) { o.at = p3(o.at); if (o.guide) o.guide = p3(o.guide); if (o.side) o.side = p3(o.side); if (o.patrol) o.patrol = o.patrol.map(p3); }
   for (const l of d.links) { l.low = p3(l.low); l.high = p3(l.high); } d.rings = d.rings.map(p3);
   for (const o of d.rooms) { o.p = o.p.map(p2); h(o); for (const m of o.mist) { m.a = p2(m.a); m.b = p2(m.b); h(m); } }
   for (const s of d.sights) { s.from = p3(s.from); s.to = p3(s.to); }

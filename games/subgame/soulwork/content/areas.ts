@@ -2721,6 +2721,7 @@ const areas: Area[] = [
     ],
     people: [
       {"id":"street-grinder","who":"grinder","at":[-24.5,72.5,-38.8],"yaw":180},
+      {"id":"street-pair","who":"pair-street","at":[8,68,-48.4],"yaw":0},
       {"id":"street-measurer","who":"measurer-street","at":[-22,96,47.4],"yaw":120},
     ],
     doors: [
@@ -4576,6 +4577,20 @@ const areas: Area[] = [
       {"id":"high-other-5","at":[-273,100,11],"high":6.6},
       {"id":"high-other-6","at":[-266,100,-11],"high":6.6},
     ],
+    airs: [
+      {"air":"air-court","at":[-245,136,-52],"r":19},
+      {"air":"air-dome","at":[-270,152,0],"r":22},
+      {"air":"air-ropes","at":[-270,144,0],"r":15},
+      {"air":"air-ropes","at":[-270,132,0],"r":15},
+      {"air":"air-ropes","at":[-270,120,0],"r":15},
+      {"air":"air-ropes","at":[-270,110,0],"r":15},
+      {"air":"morning","at":[-306,127,-62],"r":5},
+      {"air":"morning-light","at":[-282,131,-62],"r":5},
+      {"air":"morning","at":[-236,141,-29],"r":6},
+      {"air":"morning","at":[-264,145,-29],"r":6},
+      {"air":"morning","at":[-306,149,-30],"r":6},
+      {"air":"morning-lost","at":[-288,149,-30],"r":5},
+    ],
     ways: [
       {"to":"field","at":[-197.6,126,-65]},
     ],
@@ -5196,6 +5211,16 @@ const areas: Area[] = [
     ],
     when: [2,3],
     sees: [],
+    airs: [
+      {"air":"joint-padded","at":[303,6,0],"r":4},
+      {"air":"joint-padded","at":[300,29.8,3],"r":4},
+      {"air":"joint-padded","at":[297,53.6,0],"r":4},
+      {"air":"joint-padded","at":[300,77.4,-3],"r":4},
+      {"air":"joint-padded","at":[303,101.2,0],"r":4},
+      {"air":"joint-padded","at":[300,125,3],"r":4},
+      {"air":"joint-bare","at":[297,148.8,0],"r":4},
+      {"air":"air-gap","at":[274,165.65,2],"r":9},
+    ],
     seams: [
       {"to":"low","a":[268.5,-5],"b":[271.5,-5],"y0":5,"y1":8.399999999999999},
     ],
