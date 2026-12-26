@@ -13,9 +13,10 @@ import type { PixelData } from '../../../engine/api/paint';
 import { pixels, type Pixels } from '../../../engine/api/pixels';
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import type { Look } from './camera';
+import { houses } from './houses';
 import { INK, L, PAPER, type Screen } from './kit';
 import { Figure } from './figure';
-import { FIGURES, KITS, PEOPLE, sheetOf } from './models';
+import { FIGURES, KITS, MODELS, PEOPLE, sheetOf } from './models';
 import type { Scene } from './scene';
 import { Slip } from './slips';
 import { SHOT_FILES, Shots, type End } from './sound/shots';
@@ -50,7 +51,7 @@ interface Side {
   /** From this second on nothing steams any more. */ cools?: number;
   /** What is said, from the second second on. */ says?: string;
 }
-interface Shot { area: string; marks?: string[]; /** Painted parts its extras are made of. */ parts?: string[]; /** Painted parts its area leaves out. */ without?: string[]; eye: V; yaw: number; pitch: number; fov: number; sides: Side[] }
+interface Shot { area: string; marks?: string[]; /** Painted parts its extras are made of. */ parts?: string[]; /** Painted parts its area leaves out. */ without?: string[]; /** Its houses have the doors without the small scale beside them: the picture hangs its own there. */ bare?: boolean; eye: V; yaw: number; pitch: number; fov: number; sides: Side[] }
 
 /** When the last bowl leaves his hand and lies there (07: 3.6 its rim is down, 3.7 it is let go). */
 const LET_GO = 3.7;
@@ -114,13 +115,27 @@ const pan = (falls: boolean) => (s: Stage3D): Extra => {
   const at = (down: number, share: number): void => { root.x = ex + (PAN[0] - ex) * share; root.y = ey + (PAN[1] - down - ey) * share; root.z = ez + (PAN[2] - ez) * share; root.scale(share); };
   at(0, 0.3); return { things: [root], move(t) { if (!falls) return; const k = Math.max(0, t - 0.6); at(2.8 * k * k, 0.3 + 0.62 * Math.min(1, k / 5.4) ** 1.8); for (const l of lamps) l.it.visible = k < (l === lamps[0] ? 5.5 : 0.7 + (RINGS - 1 - l.ring) * 0.85); } };
 };
+/**
+ * The small scale beside every door of the street, each finding its balance all the time. Then they hang straight and still, one after the other, the nearest first.
+ * Hung from its pin, 1.1 to the right of the middle of the door and 1.79 up.
+ */
+const scales = (from: V, every: number) => (s: Stage3D, world: World): Extra => {
+  const land = world.areas.find((a) => a.id === 'street'), kit = KITS.street.houses, all: { it: Thing; still: number; wide: number; pace: number; at: number }[] = []; if (!land || !kit || !MODELS['p-housescale']) return { things: [] };
+  for (const _ of houses(land, kit, (name, x, y, z, turn, scale) => {
+    if (name !== kit.door && name !== kit.fresh) return; const a = turn / DEG, u = 1.1 * scale[0], q = { x: x + Math.cos(a) * u, y: y + 1.79 * scale[1], z: z + Math.sin(a) * u }, far = Math.hypot(q.x - from[0], q.z - from[2]), n = all.length;
+    if (far < 60) all.push({ it: part(s, 'street', 'p-housescale', { ...q, ry: turn }), still: far, wide: 5 + 4 * ((n * 0.37) % 1), pace: 1.5 + 0.7 * ((n * 0.61) % 1), at: n * 2.1 });
+  }));
+  all.sort((p, q) => p.still - q.still).forEach((q, i) => { q.still = 1.2 + i * every; });
+  return { things: all.map((q) => q.it), move(t) { for (const q of all) { const k = Math.min(1, Math.max(0, (q.still - t) / 0.9)); q.it.rz = q.wide * k * Math.sin(t * q.pace + q.at); } } };
+};
+const DOORS: V = [-48.3, 93.8, 36];
 const CORNER = { area: 'street', eye: [50.3, 64.1, -42] as V, yaw: 75.7, pitch: -39, fov: 45 };
 
 /** The order is that of docs/SHOTS.md. `null`: its land is not built yet, the reel goes on without it. */
 export const REEL: Record<End, (Shot | null)[]> = {
   given: [
     { area: 'foundry', eye: [150.2, -38.5, 43.6], yaw: 0, pitch: 0, fov: 45, parts: ['p-six-1', 'p-six-5'], without: ['p-six-5'], sides: [{ long: 1.5, extra: shelf('p-six-5') }, { long: 5.4, sweep: true, extra: shelf('p-six-1') }] },
-    null,
+    { area: 'street', eye: [-46.6, 93.6, 39.5], yaw: 168, pitch: 0, fov: 45, sides: [{ long: 1.8 }, { long: 4.2, marks: ['end-given'] }] },
     { area: 'high', eye: [-303.4, 126.5, -62], yaw: 270, pitch: 0, fov: 58, sides: [{ long: 2 }, { long: 4, extra: foot([-304.9, 126.02, -62.1], 250) }] },
     { area: 'mud', marks: ['!gate-swallower'], eye: [-10.6, -205.4, -96.5], yaw: 184, pitch: -14, fov: 45, sides: [{ long: 1.8, extra: nests(false) }, { long: 4.2, extra: nests(true) }] },
     table([
@@ -130,7 +145,7 @@ export const REEL: Record<End, (Shot | null)[]> = {
   cut: [
     { area: 'beam', marks: ['end-cut'], eye: [287.5, 256.2, -7.5], yaw: 52, pitch: -24, fov: 45, parts: ['p-chain'], sides: [{ long: 1.8, extra: chain(false) }, { long: 4.2, extra: chain(true) }] },
     { ...CORNER, sides: [{ long: 6.4, extra: pan(true) }] },
-    { area: 'gate', eye: [-17, 1.7, -108], yaw: 285, pitch: 22, fov: 58, sides: [{ long: 2.2, scale: 'level' }, { long: 3.8, scale: 'cut' }] }, null, table([
+    { area: 'gate', eye: [-17, 1.7, -108], yaw: 285, pitch: 22, fov: 58, sides: [{ long: 2.2, scale: 'level' }, { long: 3.8, scale: 'cut' }] }, { area: 'street', eye: DOORS, yaw: 140, pitch: 0, fov: 45, bare: true, parts: ['p-housescale'], sides: [{ long: 6.6, extra: scales(DOORS, 0.42) }] }, table([
     { long: 11, bowls: [...SEVEN, { at: [0.02, 0.14], steams: true }], sit: (d) => [HER, ...met(d)], says: 'cut' },
   ])],
   stood: [
@@ -197,7 +212,7 @@ export class Reel {
   /** Straight to the receipt, if this ending is known. */
   skip(): boolean { if (!this.seen || this.done) return false; this.close(); return true; }
   stop(): void { this.close(); }
-  private close(): void { if (this.over) return; this.over = this.done = true; this.sound.stop(); this.clear(); this.ink?.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
+  private close(): void { if (this.over) return; this.over = this.done = true; Object.assign(KITS, this.kits); this.sound.stop(); this.clear(); this.ink?.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
 
   /** So many seconds of the reel, which stand still with it. */
   private wait(left: number): Promise<void> { return new Promise((then) => { this.waits.push({ left, then }); }); }
@@ -214,21 +229,23 @@ export class Reel {
     }
     this.close();
   }
+  /** What the lands are made of outside of these pictures. */
+  private kits: typeof KITS = {};
   private async land(shot: Shot): Promise<boolean> {
     const { world, ctx } = this.q, files = this.files(shot); for (const f of files) if (f.startsWith('end-')) this.mine.add(f); const come = ctx.load(files).catch(() => undefined);
     await come;
-    const kit = KITS[shot.area]; if (shot.without && kit?.set) KITS[shot.area] = { ...kit, set: kit.set.filter((q) => !shot.without!.includes(q[0])) };
+    const kit = this.kits[shot.area] ??= KITS[shot.area]; if (kit) KITS[shot.area] = { ...kit, ...(shot.without && kit.set ? { set: kit.set.filter((q) => !shot.without!.includes(q[0])) } : {}), ...(shot.bare && kit.houses && MODELS['p-housescale'] ? { houses: { ...kit.houses, door: kit.houses.door + '-bare', fresh: kit.houses.fresh + '-bare' } } : {}) };
     // What is on show just now is not built anew before the eyes: that waits until ink lies over it.
     return this.nowIn === shot.area || this.raise(shot, shot.sides[0]);
   }
   /** The area as this side of the picture has it. False if it does not come in time: the reel goes on without this picture. */
   private async raise(shot: Shot, side: Side): Promise<boolean> {
-    const marks = [...(shot.marks ?? []), ...(side.marks ?? [])], as = marks.join(), { world, part, bring, ctx } = this.q; if (world.has(shot.area) && (this.built.get(shot.area) ?? '') !== as) part(shot.area);
+    const marks = [...(shot.marks ?? []), ...(side.marks ?? [])], as = marks.join() + (shot.bare ? ' bare' : ''), { world, part, bring, ctx } = this.q; if (world.has(shot.area) && (this.built.get(shot.area) ?? '') !== as) part(shot.area);
     this.built.set(shot.area, as); for (let tries = 0; !this.over && !world.has(shot.area); tries++) { if (tries >= TRIES) return false; if (!(await bring(shot.area, marks))) await ctx.time.wait(1); } return true;
   }
   private built = new Map<string, string>(); private nowIn = ''; private extra: Extra | null = null;
   private leave(keep: (string | undefined)[]): void { for (const a of this.q.world.areas.map((o) => o.id)) if (!keep.includes(a)) this.q.part(a); }
-  private files(shot: Shot): string[] { const near = shot.sides.some((s) => s.bowls); return [...(near ? ['end-table', 'end-bowl'] : []), ...(shot.parts ?? []), ...new Set(shot.sides.flatMap((s) => this.sitters(s)))]; }
+  private files(shot: Shot): string[] { const near = shot.sides.some((s) => s.bowls); return [...(near ? ['end-table', 'end-bowl'] : []), ...(shot.parts ?? []).filter((n) => MODELS[n]), ...new Set(shot.sides.flatMap((s) => this.sitters(s)))]; }
   private sheets(shot: Shot): string[] { return [...new Set((shot.parts ?? []).map((n) => sheetOf('foundry', n)))]; }
   private sitters(side: Side): string[] { return (side.sit?.(this.q.world.deeds) ?? []).concat((side.cast ?? []) as never[]).map((p) => PEOPLE[p.who].model); }
 
