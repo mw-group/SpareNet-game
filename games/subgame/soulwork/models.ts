@@ -164,8 +164,8 @@ const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [],
   // The lead that has been poured here is cold, and as grey as the street.
   tints: { lead: '#b2b2b1', steps: '#a3a19d', low: '#abaaa7', rail: '#abaaa7', beam: '#b9b7b3' },
   glow: { pics: ['low-front', 'low-layer', 'runs-old'], at: [290, -9000, 0], radius: 900000, power: 0.55, color: '#ffffff' } };
-/** Morning Scale Street: smooth houses that hang on ropes; doors, windows and beams are hung on them by houses.ts. */
-const STREET: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, houses: HOUSES };
+/** Morning Scale Street: smooth houses that hang on ropes; doors, windows and beams are hung on them by houses.ts. What is farther off than from one side of the pillar to the other is behind it. */
+const STREET: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 118, houses: HOUSES };
 export const KITS: Record<string, Kit> = { street: STREET,
   // The corner between the end of the shed's wall and the post before it is broken: in the shade it looked like a gap.
   gate: { ...GATE, blocks: [{ look: 'wall', size: [0.22, 3.6, 0.22], at: [11.105, 3.8, -187.755], turn: [0, 45, 0] }] }, field: FIELD, pillar: PILLAR, foundry: FOUNDRY, low: LOW };
