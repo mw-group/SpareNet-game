@@ -1,0 +1,266 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for the great fight at the bottom of everything, on the Low Pan: HE WHO BEARS FOR ALL. When others said \"only for a moment\" he said \"put it down with me\", and they all did, and nobody came to fetch it again: on his back stands a mountain of crates, bundles, chairs, ropes and lead, higher than a house. He is no enemy; he reaches out to take the player's burden as well. He grows heavier, slower and lower: first he walks, then he goes on one hand, at last he crawls; twice the floor gives way and both fall into an older street below.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "Immense, warm, tired, patient. Weight without anger. Wood, rope, leather, lead, stone; many small things that rub against each other whenever he moves. The picture never shakes and never flashes (the player's eyes cannot bear it), so all weight has to be heard: dense, deep, exact, with a body between 300 and 900 Hz that a phone can play. No roar, no throat, no voice, no breath, no blood, nothing comic.",
+ "music": [
+  {
+   "name": "bear1",
+   "seconds": 48,
+   "zh": "替众人背的 一",
+   "what": "First part of the great fight. 60 bpm, 4/4, 12 bars. Like carrying something upstairs: every bar leans on its last beat. A very warm, simple tune, one that a person could hum at work, lies deep in the middle and is pressed down the whole time by what stands on it. Urgent enough for a hard fight, never aggressive."
+  },
+  {
+   "name": "bear2",
+   "seconds": 48,
+   "zh": "替众人背的 二",
+   "what": "After the first fall: the same bars and harmonies; of the warm tune half the notes are missing, the listener completes them. The load is a step heavier."
+  },
+  {
+   "name": "bear3",
+   "seconds": 48,
+   "zh": "替众人背的 三",
+   "what": "After the second fall he crawls: only the heavy notes are left, slow, bare, no drum that drives; now and then the first two notes of the tune, which do not get any further."
+  },
+  {
+   "name": "bear-end",
+   "seconds": 16,
+   "zh": "替众人背的 放下",
+   "what": "He has fallen, the mountain has slid off his back, he has stood upright for the first time. The warm tune, complete for once, played by one single instrument, unhurried, to its last note, which dies away within the file. Heard ONCE, it does not loop. The most tender 16 seconds of the game."
+  }
+ ],
+ "note": "bear1, bear2 and bear3 loop without a seam and have exactly the same tempo, number of bars and harmony bar by bar; the game fades from one to the other at any point. They are siblings of a slow, sparse, heavy fight music of 60 bpm, with a tune of their own, and quiet enough in the middle that the warnings stand above them. The warnings of the blows stand above 300 Hz at about -21 dB from their first 0.1 s and carry their movement clearly on top of it (accents of 6 to 9 dB, swelling by 7 to 9 dB towards the blow, loudest at the very end, then cut off: the blow is a file of its own). A level carpet is a fault. Each warning must be told from the others with closed eyes.",
+ "effects": [
+  {
+   "name": "bear-walks",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "He walks: one enormous slow foot, then the mountain on his back follows and settles, a hundred things by a finger's breadth.",
+   "zh": "第一段：走一步",
+   "count": 2
+  },
+  {
+   "name": "bear-props",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "He goes on one hand now: hand, foot, and the mountain leans to that side and is caught.",
+   "zh": "第二段：撑着手走",
+   "count": 2
+  },
+  {
+   "name": "bear-drags",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "He crawls: elbows, knees, the belly of the load scrapes over the paving.",
+   "zh": "第三段：爬一步",
+   "count": 2
+  },
+  {
+   "name": "bear-dips",
+   "seconds": 1.1,
+   "often": "very often",
+   "what": "Before the blow, a charge: one shoulder goes down, the crates on his back all slide a little to that side (0.2 to 0.7 s, one after the other), and he throws himself forward; he arrives exactly at the end of the file.",
+   "zh": "一边肩膀沉下去"
+  },
+  {
+   "name": "bear-rams",
+   "seconds": 1.2,
+   "often": "very often",
+   "what": "He arrives with his shoulder: a whole houseful of weight stops at once, and the mountain follows. Loudest within the first 0.03 s. About -15 LUFS.",
+   "zh": "肩膀撞到"
+  },
+  {
+   "name": "bear-stubs",
+   "seconds": 2.0,
+   "often": "now and then",
+   "what": "In his charge he stumbles over a block of lead that he lost himself: the foot stops, the mountain goes on, everything slides forward, he can just hold it, and stands bent, with both hands full. For the player: now.",
+   "zh": "绊在铅块上"
+  },
+  {
+   "name": "bear-twists",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "Before the blow: he turns away, one rope after the other round the mountain tightens (six, higher and higher), and then it all comes round; the sweep comes exactly at the end of the file.",
+   "zh": "整座山往反方向拧"
+  },
+  {
+   "name": "bear-sways",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "The mountain comes round in half a circle: crates, bundles, chair legs, all together, a wind with things in it. Loudest at 0.12 s.",
+   "zh": "背上的山甩过来"
+  },
+  {
+   "name": "bear-sheds",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "One block of lead comes loose at the very top (at once, a rope lets go), slides (to 0.45 s), and then there is no sound at all while it falls.",
+   "zh": "山上滑下来一块"
+  },
+  {
+   "name": "bear-lump",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "A block of lead as big as a table lands and stays: dead, dense. Loudest within the first 0.02 s. About -16 LUFS.",
+   "zh": "铅块落地"
+  },
+  {
+   "name": "bear-kneels",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "Before the blow: one knee comes up, the mountain tips backwards over him and groans in all its joints, stands on the edge at 0.9 s, and then he goes down on that knee; it lands exactly at the end of the file.",
+   "zh": "抬起膝盖要跪"
+  },
+  {
+   "name": "bear-knee",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "The knee hits the ground with all that is on it: the paving takes it, and the shock runs outwards through the stones, one hears it pass. Loudest within the first 0.03 s. About -14 LUFS.",
+   "zh": "跪下来"
+  },
+  {
+   "name": "bear-hand",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "Before the blow: a hand as wide as a door rises, ropes and sleeve drawn along; it hangs at 0.8 s; it comes down exactly at the end of the file. Lighter and higher than his other warnings.",
+   "zh": "一只手举过头"
+  },
+  {
+   "name": "bear-presses",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The flat hand on the paving: broad, soft and enormous. Loudest within the first 0.02 s.",
+   "zh": "手拍下来"
+  },
+  {
+   "name": "bear-leans",
+   "seconds": 0.95,
+   "often": "often",
+   "what": "Before the blow, for somebody behind him: he bends forward, the load rises behind, everything tips the other way (0.6 s), and he sits down; he lands exactly at the end of the file. It goes away from the ear and comes back.",
+   "zh": "先往前弯，要往后坐"
+  },
+  {
+   "name": "bear-sits",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "He sits down with everything. Loudest within the first 0.03 s: broad, wooden, many things at once.",
+   "zh": "坐下来"
+  },
+  {
+   "name": "bear-offers",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "The heart of the fight. Everything else holds still. He opens his hand and stretches it slowly towards the player, a rope goes slack: give it to me. NOT a threat: warm, careful, almost a question; yet one must hear it clearly for its entire length, it closes at the end.",
+   "zh": "伸手来接"
+  },
+  {
+   "name": "bear-takes",
+   "seconds": 1.5,
+   "often": "now and then",
+   "what": "He has got it: the player's whole load goes out of his arms, he is so light that he staggers; and over there, at 0.9 s, the mountain sinks by one step under it.",
+   "zh": "接到了"
+  },
+  {
+   "name": "bear-hoists",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "He lays what he was given with the rest on his back, and takes his time over it: finds a place, shifts two things, ties the rope over it.",
+   "zh": "往背上放"
+  },
+  {
+   "name": "bear-empty",
+   "seconds": 2.4,
+   "often": "rare, important",
+   "what": "The player carries nothing: the hand closes on nothing. He looks into his palm. Cloth, a rope that swings, and then really nothing. Nobody has ever come to him with empty hands.",
+   "zh": "接了个空，看手心"
+  },
+  {
+   "name": "bear-stoops",
+   "seconds": 3.0,
+   "often": "now and then",
+   "what": "The player has laid his weights on the ground. He goes down to them slowly, with all that is on him, and picks them up, one by one, more careful than anybody.",
+   "zh": "弯腰捡地上的重量"
+  },
+  {
+   "name": "bear-sinks",
+   "seconds": 1.7,
+   "often": "rare, important",
+   "what": "Both hands go up and come down upon the ground (0.9 s, heavy); a crack runs away through the stone, from him past the player to the wall; it stops at 1.5 s, and it is still for a moment.",
+   "zh": "两只手砸在地上，地板要塌"
+  },
+  {
+   "name": "floor-goes",
+   "seconds": 3.0,
+   "often": "rare, important",
+   "what": "The entire street gives way at once: stones, beams, dust go down one storey (0 to 1.4 s, rushing past), and land in an older street (1.5 s): dull, wide, soft, nobody is hurt by it. Dust runs for a while.",
+   "zh": "整层地板塌下去"
+  },
+  {
+   "name": "bear-raises",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "Before the blow: this time BOTH hands, stone crumbs fall from them; higher, slower; held at 0.9 s; they land exactly at the end of the file.",
+   "zh": "两只手一起抬"
+  },
+  {
+   "name": "bear-quakes",
+   "seconds": 1.5,
+   "often": "often",
+   "what": "Both hands on the ground: the blow at once, and then ONE ring runs outwards through the paving, away from him, stone after stone, one hears it go past. Loudest within the first 0.03 s. About -14 LUFS.",
+   "zh": "两只手砸地，一圈传出去",
+   "count": 2
+  },
+  {
+   "name": "bear-looks",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "Before the blow: he lifts his head a little, elbows are set (0.4 s, 0.7 s), the load creeps up behind him, and he throws himself forward; he arrives exactly at the end of the file.",
+   "zh": "头抬起来要爬过来"
+  },
+  {
+   "name": "bear-crushes",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "He lies upon the place where the player stood, and after him comes everything he carries. Loudest within the first 0.05 s.",
+   "zh": "整个压过来"
+  },
+  {
+   "name": "bear-spares",
+   "seconds": 2.6,
+   "often": "rare, important",
+   "what": "The hand was raised over the player, who stands beside a thing one can still recognise. It comes down at once (0 s), but beside him, softly, on purpose. Then he turns his head to that thing (1.0 s): cloth, a rope. One finger touches it (1.9 s).",
+   "zh": "手偏开了"
+  },
+  {
+   "name": "bear-shifts",
+   "seconds": 2.0,
+   "often": "now and then",
+   "what": "He stands still, and in the mountain on his back something finds another place: wood, a bowl, a rope, lead.",
+   "zh": "背上的东西互相挤",
+   "count": 4
+  },
+  {
+   "name": "bear-falls",
+   "seconds": 7.0,
+   "often": "rare, important",
+   "what": "The end. The ropes go, one after the other (0 to 0.9 s), and the mountain slides down behind him, for a long time, more and more, all these things, until the last one lies (4.2 s). He straightens his back for the first time. For two seconds there is NO sound at all. Then he sits down (6.4 s), lightly.",
+   "zh": "替众人背的倒下"
+  },
+  {
+   "name": "scale-greater",
+   "seconds": 9.0,
+   "often": "rare, important",
+   "what": "After it: the great scale of the world moves, for the first time in centuries by a whole step. Beams as long as streets turn, very slowly; chains take over load and give it up; far away windows and doors answer; it comes to rest. Not a catastrophe: relief of enormous size.",
+   "zh": "大秤第一次大动"
+  },
+  {
+   "name": "air-old",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "The oldest street, buried under all others: utterly still, warm, thick, dust in it, the weight of five streets overhead.",
+   "zh": "最底下那条街的空气",
+   "loop": true
+  }
+ ]
+}

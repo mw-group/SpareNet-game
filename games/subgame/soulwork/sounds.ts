@@ -1,5 +1,5 @@
 // Written by sound/install.mjs: run it again instead of changing this file.
-// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py, sound/door.py, sound/ui.py, sound/guide.py, sound/cast.py, sound/low.py, sound/street.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json, soulwork-door.json, soulwork-ui.json, soulwork-guide.json, soulwork-cast.json, soulwork-low.json, soulwork-street.json.
+// The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py, sound/door.py, sound/ui.py, sound/guide.py, sound/cast.py, sound/low.py, sound/street.py, sound/bear.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json, soulwork-door.json, soulwork-ui.json, soulwork-guide.json, soulwork-cast.json, soulwork-low.json, soulwork-street.json, soulwork-bear.json.
 import type { Ctx } from '../../../engine/api/core';
 
 export const SOUNDS: Record<string, string> = {
@@ -216,6 +216,7 @@ export const SOUNDS: Record<string, string> = {
   grind: 'sfx/grind.wav',
   'under-grabs': 'sfx/under-grabs.wav',
   'hung-slaps': 'sfx/hung-slaps.wav',
+  'air-old': 'sfx/air-old.wav',
   'block-heavy1': 'sfx/block-heavy1.mp3',
   'block-heavy2': 'sfx/block-heavy2.mp3',
   'guard-break': 'sfx/guard-break.mp3',
@@ -616,6 +617,44 @@ export const SOUNDS: Record<string, string> = {
   'hung-near1': 'sfx/hung-near1.mp3',
   'hung-near2': 'sfx/hung-near2.mp3',
   'hung-dies': 'sfx/hung-dies.mp3',
+  'bear-walks1': 'sfx/bear-walks1.mp3',
+  'bear-walks2': 'sfx/bear-walks2.mp3',
+  'bear-props1': 'sfx/bear-props1.mp3',
+  'bear-props2': 'sfx/bear-props2.mp3',
+  'bear-drags1': 'sfx/bear-drags1.mp3',
+  'bear-drags2': 'sfx/bear-drags2.mp3',
+  'bear-dips': 'sfx/bear-dips.mp3',
+  'bear-rams': 'sfx/bear-rams.mp3',
+  'bear-stubs': 'sfx/bear-stubs.mp3',
+  'bear-twists': 'sfx/bear-twists.mp3',
+  'bear-sways': 'sfx/bear-sways.mp3',
+  'bear-sheds': 'sfx/bear-sheds.mp3',
+  'bear-lump': 'sfx/bear-lump.mp3',
+  'bear-kneels': 'sfx/bear-kneels.mp3',
+  'bear-knee': 'sfx/bear-knee.mp3',
+  'bear-hand': 'sfx/bear-hand.mp3',
+  'bear-presses': 'sfx/bear-presses.mp3',
+  'bear-leans': 'sfx/bear-leans.mp3',
+  'bear-sits': 'sfx/bear-sits.mp3',
+  'bear-offers': 'sfx/bear-offers.mp3',
+  'bear-takes': 'sfx/bear-takes.mp3',
+  'bear-hoists': 'sfx/bear-hoists.mp3',
+  'bear-empty': 'sfx/bear-empty.mp3',
+  'bear-stoops': 'sfx/bear-stoops.mp3',
+  'bear-sinks': 'sfx/bear-sinks.mp3',
+  'floor-goes': 'sfx/floor-goes.mp3',
+  'bear-raises': 'sfx/bear-raises.mp3',
+  'bear-quakes1': 'sfx/bear-quakes1.mp3',
+  'bear-quakes2': 'sfx/bear-quakes2.mp3',
+  'bear-looks': 'sfx/bear-looks.mp3',
+  'bear-crushes': 'sfx/bear-crushes.mp3',
+  'bear-spares': 'sfx/bear-spares.mp3',
+  'bear-shifts1': 'sfx/bear-shifts1.mp3',
+  'bear-shifts2': 'sfx/bear-shifts2.mp3',
+  'bear-shifts3': 'sfx/bear-shifts3.mp3',
+  'bear-shifts4': 'sfx/bear-shifts4.mp3',
+  'bear-falls': 'sfx/bear-falls.mp3',
+  'scale-greater': 'sfx/scale-greater.mp3',
 };
 export const MUSIC: Record<string, string> = {
   title: 'sfx/title.mp3',
@@ -627,10 +666,14 @@ export const MUSIC: Record<string, string> = {
   house2: 'sfx/house2.mp3',
   ruler1: 'sfx/ruler1.mp3',
   ruler2: 'sfx/ruler2.mp3',
+  bear1: 'sfx/bear1.mp3',
+  bear2: 'sfx/bear2.mp3',
+  bear3: 'sfx/bear3.mp3',
+  'bear-end': 'sfx/bear-end.mp3',
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */
-const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'stamp-windup': 2, 'shove-windup': 2, 'rake-windup': 3, 'gust': 3, 'gust-doors': 2, 'step-junk': 4, 'beat': 3, 'shut-near': 2, 'shut-walks': 3, 'catch-near': 2, 'rummage': 4, 'rummage-runs': 3, 'rummage-lands': 4, 'count-': 6, 'tread-': 6, 'house-walks': 3, 'house-stamps': 2, 'ring-swings': 2, 'above': 4, 'below': 2, 'props-creak': 3, 'lean-near': 2, 'carve-near': 2, 'carve-strikes': 2, 'call-near': 2, 'call-': 4, 'ruler-steps': 2, 'ruler-falls': 2, 'ruler-sweeps': 2, 'ruler-counts': 2, 'anchor-rope': 2, 'drop-far': 3, 'rule-swing': 3, 'hit-rule': 4, 'plumb-swing': 3, 'hit-plumb': 4, 'ui-page': 3, 'ui-move': 4, 'ui-slip': 2, 'guide-cord': 3, 'guide-turns': 2, 'guide-lifts': 2, 'strike-lifts': 2, 'strike-high': 2, 'strike-low': 2, 'strike-dies': 2, 'ladle-walks': 3, 'ladle-near': 2, 'mis-gathers': 2, 'mis-steps-low': 2, 'mis-steps-high': 2, 'mis-steps-long': 2, 'mis-near': 2, 'trim-opens': 2, 'trim-cuts': 3, 'trim-circles': 3, 'trim-near': 2, 'lead-drips': 4, 'lead-step': 3, 'lead-cracks': 2, 'press-far': 3, 'below-lives': 3, 'pave-walks': 2, 'turn-walks': 3, 'turn-near': 2, 'sunk-moves': 3, 'home-stops': 3, 'home-again': 2, 'street-far': 2, 'door-scale': 2, 'window-shuts': 2, 'weigh-lands-pan': 2, 'weigh-walks': 3, 'weigh-near': 2, 'under-near': 3, 'hung-slides': 3, 'hung-near': 2 };
+const SEVERAL: Record<string, number> = { 'swing': 4, 'swing-heavy': 3, 'hit': 5, 'hit-heavy': 3, 'hit-bone': 3, 'hit-stone': 3, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 5, 'step-earth': 5, 'step-wood': 4, 'step-water': 4, 'step-iron': 4, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 3, 'gate-slam': 2, 'gate-swipe': 2, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'stamp-windup': 2, 'shove-windup': 2, 'rake-windup': 3, 'gust': 3, 'gust-doors': 2, 'step-junk': 4, 'beat': 3, 'shut-near': 2, 'shut-walks': 3, 'catch-near': 2, 'rummage': 4, 'rummage-runs': 3, 'rummage-lands': 4, 'count-': 6, 'tread-': 6, 'house-walks': 3, 'house-stamps': 2, 'ring-swings': 2, 'above': 4, 'below': 2, 'props-creak': 3, 'lean-near': 2, 'carve-near': 2, 'carve-strikes': 2, 'call-near': 2, 'call-': 4, 'ruler-steps': 2, 'ruler-falls': 2, 'ruler-sweeps': 2, 'ruler-counts': 2, 'anchor-rope': 2, 'drop-far': 3, 'rule-swing': 3, 'hit-rule': 4, 'plumb-swing': 3, 'hit-plumb': 4, 'ui-page': 3, 'ui-move': 4, 'ui-slip': 2, 'guide-cord': 3, 'guide-turns': 2, 'guide-lifts': 2, 'strike-lifts': 2, 'strike-high': 2, 'strike-low': 2, 'strike-dies': 2, 'ladle-walks': 3, 'ladle-near': 2, 'mis-gathers': 2, 'mis-steps-low': 2, 'mis-steps-high': 2, 'mis-steps-long': 2, 'mis-near': 2, 'trim-opens': 2, 'trim-cuts': 3, 'trim-circles': 3, 'trim-near': 2, 'lead-drips': 4, 'lead-step': 3, 'lead-cracks': 2, 'press-far': 3, 'below-lives': 3, 'pave-walks': 2, 'turn-walks': 3, 'turn-near': 2, 'sunk-moves': 3, 'home-stops': 3, 'home-again': 2, 'street-far': 2, 'door-scale': 2, 'window-shuts': 2, 'weigh-lands-pan': 2, 'weigh-walks': 3, 'weigh-near': 2, 'under-near': 3, 'hung-slides': 3, 'hung-near': 2, 'bear-walks': 2, 'bear-props': 2, 'bear-drags': 2, 'bear-quakes': 2, 'bear-shifts': 4 };
 const last: Record<string, number> = {};
 let calls = 0;
 /** Plays an effect; of one with variants never the same twice in a row. */

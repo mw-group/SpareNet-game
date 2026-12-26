@@ -24,9 +24,7 @@ const keep = (name, q, seconds) => { if (folder) writeFileSync(`${folder}/${name
 
 /** What was heard in any of the fights. */
 const all = new Set();
-/** Foes that can be fought already and whose sounds are still being made. */
-const YET = new Set(['allbearer']); console.log('  without sounds yet: ' + [...YET].join(', '));
-for (const [kind, s] of Object.entries(SORTS)) if (!YET.has(kind)) {
+for (const [kind, s] of Object.entries(SORTS)) {
   const own = voices(kind), files = (n) => Object.keys(SOUNDS).filter((f) => f === n || f.replace(/\d+$/, '') === n), later = new Set(Object.keys(VOICES).flatMap(voices));
   for (const n of VOICES[kind] ?? []) ok(files(n).length, `${kind}: no file ${n}`);
   for (const [m, mv] of Object.entries(s.moves)) { const says = saysOf(kind, m); ok(says, `${kind} ${m}: nothing is heard before it`); for (const [n, before, , rate = 1] of says ?? []) { ok(files(n).length && files(n).every((f) => own.includes(f) || !later.has(f)), `${kind} ${m}: ${n} is not fetched with it`); ok(before === 9 || mv.hit - before / rate >= -0.02, `${kind} ${m}: ${n} would begin before the move`); } }
@@ -57,9 +55,9 @@ function fight(name, kinds, who, seed, weapon, style) {
 for (const [name, ...of] of [['one-tethered', ['tethered'], 'usual', 5, 'sword', 'roll'], ['leadback', ['leadback'], 'usual', 9, 'sword', 'guard'], ['maul-tethered', ['tethered'], 'usual', 5, 'maul', 'roll'], ['pole-tethered', ['tethered'], 'usual', 5, 'pole', 'guard'], ['hook-and-tethered', ['hookarm', 'tethered'], 'skilled', 4, 'sword', 'guard']]) fight(name, ...of);
 for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s * 31, 'sword', 'roll')) break;
 for (const [name, kinds, style] of [['shutin', ['shutin'], 'roll'], ['catcher', ['catcher'], 'roll'], ['rummagers', ['rummager', 'rummager', 'rummager'], 'roll'], ['leaner', ['leaner'], 'roll'], ['recarver', ['recarver'], 'roll'], ['caller', ['caller', 'tethered'], 'roll'], ['strikers', ['striker', 'striker'], 'roll'], ['ladler', ['ladler'], 'roll'], ['miscast', ['miscast'], 'roll'], ['trimmer', ['trimmer'], 'guard'], ['weighers', ['weigher', 'weigher'], 'roll'], ['underfloor', ['underfloor'], 'roll'], ['hungout', ['hungout'], 'roll'], ['paving', ['paving'], 'roll'], ['turntaker', ['turntaker'], 'roll'], ['sunk', ['sunk'], 'roll'], ['foundry', ['ladler', 'miscast', 'trimmer'], 'roll']]) for (const seed of [5, 77]) fight(`${name}-${seed}`, kinds, 'skilled', seed, 'sword', style);
-for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if (fight(`${kind}-${s}`, [kind], 'skilled', s * 31, 'sword', 'roll')) break;
+for (const kind of ['household', 'straightener', 'allbearer']) for (let s = 1; s < 9; s++) if (fight(`${kind}-${s}`, [kind], 'skilled', s * 31, 'sword', 'roll')) break;
 // Every move of every foe once, begun by order: each of its sounds comes at its time, also those that hardly ever happen in a fight
-for (const [kind, sort] of Object.entries(SORTS)) if (!YET.has(kind)) for (const move of Object.keys(sort.moves)) {
+for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys(sort.moves)) {
   const field = new Yard(G.build(P.deeds('sword', {})), SORTS, [], 7, 12), q = listener([kind]), f = field.call(kind, { x: 0, y: 0, z: 9 }, 180), ear = new Ear(q.ctx, Object.assign(field, { areas: [], deeds: P.deeds('sword', {}), boss: null, lifts: new Map() })), go = (o = {}) => new Map([[f.id, { vx: 0, vz: 0, face: 180, turn: 0, ...o }]]);
   field.hero.x = -11; field.hero.z = 0; f.stance = 'idle'; let begun = -1; const times = [];
   for (let i = 0; i < 7 * 60; i++) { field.step(still(), go(i === 30 ? { begin: move, pace: 1 } : {})); q.at(field.now); for (const n of field.take()) { ear.tell(n); if (n.t === 'windup' && n.who === f && n.move === move) begun = field.now; } if (f.stop > 0) f.stop = 0; ear.update(DT, false); if (f.stance !== 'act' && begun > 0) break; }
@@ -166,6 +164,21 @@ for (const [kind, sort] of Object.entries(SORTS)) if (!YET.has(kind)) for (const
   for (let i = 0; i < 240; i++) await step(99.9, 90); ok(plain('hand-out').length === 1, 'the hand comes out: ' + plain('hand-out').length); w.deeds.done.push('sold-shop-a-tin', 'shop-a-1'); for (let i = 0; i < 240; i++) await step(99.9, 90); ok(plain('hand-takes').length === 1 && plain('hand-gives').length === 1 && plain('house-sinks').length === 1, 'bought, and the house sinks'); for (let i = 0; i < 60; i++) await step(90, 90); ok(plain('window-shuts').length === 1, 'the window shuts');
   w.deeds.done.push('shop-a-3'); ear.tell({ t: 'rested', rest: 's-rest' }); for (let i = 0; i < 400; i++) await step(90); ok(plain('house-lighter').length === 1, 'the house rises'); ok(!plain('far-chain').length && !plain('far-rope').length, 'nothing of the first area');
   console.log(`  the street: ${stops} houses stopped, ${again} went on, at most ${most} at once`); keep('street', q, t);
+}
+{ // The real street: every point of it has its air, the houses stop, the grinder stops for him, the bell and the horn are heard
+  const land = areas.find((a) => a.id === 'street'); if (land) {
+    const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(land.foes.map((f) => f.kind)), ear = new Ear(q.ctx, w); let t = 0; w.here = 'street'; w.all = []; w.foes = []; const seen = {}, plain = (n) => q.log.filter((l) => l.n?.replace(/\d+$/, '') === n).length;
+    const at = async ([x, y, z], s) => { for (let i = 0; i < s * 60; i++) { h.x = x; h.y = y; h.z = z; h.way = 'ground'; h.stance = 'idle'; t += DT; q.at(t); ear.update(DT, false); await null; await null; } (seen[ear.air] ??= new Set()).add(`${x} ${y} ${z}`); };
+    for (const p of [...land.rests, ...land.foes, ...land.items, ...land.signs]) await at(p.at, 5); const man = land.people.find((p) => p.who === 'grinder'); if (man) { const [x, y, z] = man.at; await at([x, y, z + 7], 6); const on = q.loops.find((l) => l.n === 'grind' && l.to === null)?.volume ?? 0; ok(on > 0.15, 'the grinder: ' + on); await at([x, y, z + 1.5], 2); ok(plain('grind-stop') >= 1 && !q.loops.some((l) => l.n === 'grind' && l.to === null), 'he stops'); }
+    ok(plain('bell-morning') >= 1, 'the bell'); ok(plain('horn') === 1, 'the horn once: ' + plain('horn')); ok(plain('door-scale') === 1, 'the pan at the door'); ok(plain('home-stops') >= 1, 'houses stop: ' + plain('home-stops')); ok(ear.air && ['air-street', 'air-under', 'air-well', 'air-turn'].every((n) => seen[n]), 'airs of the street: ' + Object.keys(seen));
+    console.log(`  the real street: ${Object.entries(seen).map(([n, of]) => n + ' at ' + of.size).join(', ')}; bell ${plain('bell-morning')}, carts ${plain('street-far')}, houses stopped ${plain('home-stops')}`); keep('street-real', q, t);
+  }
+}
+{ // The great scale moves when he sits down after one of the two has fallen, once each; the tune of the one who bore for all is heard once and ends
+  const land = areas.find((a) => a.id === 'low'), { foeBody } = await import('../fight/index.ts'), w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(['allbearer']), ear = new Ear(q.ctx, w); let t = 0; w.here = 'low'; w.all = []; w.foes = []; const start = land.rests[0].at;
+  const run = async (s) => { for (let i = 0; i < s * 60; i++) { [h.x, h.y, h.z] = start; h.way = 'ground'; h.stance = 'idle'; t += DT; q.at(t); ear.update(DT, false); await null; await null; } }, had = (n) => q.log.filter((l) => l.n === n).length, rest = async () => { ear.tell({ t: 'rested', rest: land.rests[0].id }); await run(6); };
+  await rest(); ok(!had('scale-moves') && !had('scale-greater'), 'the scale stands'); w.deeds.done.push('gate-swallower'); await rest(); await rest(); ok(had('scale-moves') === 1 && !had('scale-greater'), 'one step, once');
+  const boss = foeBody('allbearer', SORTS.allbearer); boss.id = 990; ear.tell({ t: 'won', room: 'x', boss }); w.deeds.done.push('low-bearer'); await run(30); const songs = q.log.filter((l) => 'music' in l).map((l) => l.music ?? 'none'); ok(songs.at(-2) === 'bear-end' && songs.at(-1) === 'none', 'his tune once and to its end: ' + songs.slice(-3)); ok(!had('scale-greater'), 'not before he rests'); await rest(); await rest(); ok(had('scale-greater') === 1, 'the great step, once');
 }
 // From one land into the next, on the real ground and both ways: the air never breaks off and never leaps, though the files come late
 for (const [from, to] of [['gate', 'field'], ['gate', 'pillar'], ['field', 'pillar']]) for (const back of [false, true]) {
