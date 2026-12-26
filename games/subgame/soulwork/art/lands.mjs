@@ -1,6 +1,6 @@
 // One concept picture for each further land, in the same hand as concepts/ink-a.jpg, drawn by the installed Codex CLI with its built-in image tool
 // (the owner's subscription, no API):
-//   node games/subgame/soulwork/art/lands.mjs <field|pillar|street|foundry|lowpan|high|chain> [--again "what to do better"]
+//   node games/subgame/soulwork/art/lands.mjs <field|pillar|street|foundry|lowpan|high|chain|mud|beam> [--again "what to do better"]
 // Codex works only in art-tool/build/soulwork-concepts/<land>/ and leaves a.png and b.png there. The chosen one goes to concepts/ by hand.
 import { spawn } from 'node:child_process';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync } from 'node:fs';
@@ -150,8 +150,43 @@ shell of skin and metal. No eyes, smooth skin where they were; the mouth closed,
 THE TWO PICTURES stand in different places. a.png: on the outer gallery of a link: the hero from behind on iron plates with felt pieces ahead, the chain rising steeply in front and falling away on the left down to the small city of lights, the joint with the quilt overhead, the listener nine metres ahead,
 half in the iron wall on the right. b.png: inside a link, in the living room in its lower curve: the curved iron ground with boards, felt and bare plates, the joint coming through the roof in the middle, bed of boards and flower pot, the great oval opening behind it with the next link seen from its edge
 and the empty sky, the listener grown into the wall at the far end.`,
+  mud: `THE MUD BED, far below everything, the place where the dead would have gone. Whoever is born has a shallow hollow here in the soft ground, just the shape in which that person would lie down; it grows a little deeper with every year of the life above. Then the city
+took the weight away, and nobody sinks down here any more. The hollows wait; grass has grown in them and has laid itself down again. Nobody tells the player. He expects something terrible and comes to THE QUIETEST AND SOFTEST PIECE OF GROUND IN THE WORLD.
+IT IS A MEADOW. Think of the beds that deer leave in long grass. NOT a burial ground: no graves, no mounds in rows, no crosses, no stones with signs, no bones, no pits, no bodies, no dead trees, no swamp, no skulls, nothing horrible, no gloom.
+INK FOR THIS LAND: WET, RUN OUT, EDGES DISSOLVED. Mud brown and warm grey washes that bleed into one another; NO BLACK anywhere in the land, its darkest tone is only the colour of wet earth. Close, still, bright at a short distance: after thirty metres everything melts into the paper.
+THE ONLY GREEN OF THE WHOLE GAME is here: a breath of soft green on nothing but the tips of the grass, a little stronger round the hollows; never a green lawn.
+- Ground: wide, soft, gently rolling, damp brown earth and long pale grass lying in different directions; no straight line, no wall, no step, no path, no fence, no sign: the only land where nobody ever made a rule.
+- THE ONE THING TO REMEMBER: the hollows, as in the grass where an animal slept: round, shallow, soft, ankle deep, lined with grass that lies in a circle. Only five or six in the whole picture, FAR APART, each of another size and turned another way, never in a line. One sees how somebody would lie in
+  them: on the side, curled up, arms spread wide. Near the hero one very wide hollow and close beside it a tiny, hardly visible one.
+- One hollow farther off is no longer empty: the earth has closed over it as a low round soft swelling, and one small fresh green shoot stands on it. It looks well and at rest.
+- Beside the first hollow a small heap of dull lead scraps, half sunk already, grass growing out of its middle.
+- Shallow still water in one place, pale as the paper, without reflections.
+- OVERHEAD IS NO SKY BUT ROOTS: far above, very pale, the underside of the world, from which a few long thin roots hang down into the haze; and in the distance one immense root: the stone foot of the pillar, coming down out of the haze and standing in the mud, thick as a tower, hardly darker than the paper.
+- The SCALE LAMP is the same as always, only grass has grown up round its foot and its stone.
+THE MONSTER: THE UNSETTLED, somebody who dug the way down here to sleep a little and is too light to stay lying. As big as the hero, thin, grey-white, covered with dried mud that comes off in flakes; both hands broad and flat like shovels from digging; hair full of earth. It has just sat up in a hollow that is not its
+own and is much too large for it, seen half from behind, the head turned a little to us but the face in shadow and hair. Tired, not wild. No blood, no wounds, no weapon, no rot, no open mouth.
+THE TWO PICTURES stand in different places. a.png: the meadow as described: the wide hollow and the tiny one close to the hero, the unsettled sitting ten metres ahead, the swelling with the green shoot farther to the left, the foot of the pillar in the far haze. b.png: by the shallow water, looking the other way: the hero at its edge, two
+hollows whose head ends touch with a narrow furrow between them, one deep, one shallow; a loose round of small hollows about an empty place, with one gap in the round; the unsettled farther off beyond the water; roots hanging from above.`,
+  beam: `THE BEAM, the last place. One balance carries the world; now it has come level, and one can walk on its beam. Beneath the beam, at the top of the pillar, lies one room to which for hundreds of years the reports from below were pushed under the door: every day a sheet that says "as before". Nobody ever opened one. The room was
+never made to be lived in. Nobody tells the player. So there are two pictures of TWO DIFFERENT PLACES, and they are opposites.
+INK FOR a.png: ONE SINGLE STROKE. White paper, and straight across it one broad stroke of dense black ink: the beam. Nothing else is dark but the hero. It is the emptiest picture of the whole game and the calmest: no wind, no birds, no storm, no rays.
+- The beam: old black iron bands over dark timber, four big steps wide, quite flat and level, its upper side worn a little paler, plain edges without any railing; it runs from under the hero's feet straight into the depth, growing thinner, until it ends as a fine line in the haze.
+- In its middle, forty metres ahead, stands the axle's upper pan: one very large round shallow scale pan of iron, polished by age, empty, a low rim round it, resting level on the beam. On it, small, sits ONE GROWN-UP FIGURE OF PALE INK with its back to us, upright, still, the same size and outline as the hero, without a face and without a
+  weapon, its edges running out into the paper like a wash. That is the only other being in this picture: no other monster, and it is not frightening.
+- To the left, far away and very pale, the white city in its pan on thin ropes; to the right, just as far, exactly AS HIGH and as large, the leaden city in its pan on chains with a few tiny dull lights. The two are level with each other: this must be seen at a glance.
+- Deep below through the pale haze, small, faint, each known again: a plain with scattered furniture, a street winding round the pillar, a small customs yard. No clouds as a floor.
+- THERE IS NO SCALE LAMP in a.png: the beam carries nothing at all. The only colour is a hardly visible warm tone in the hero's cord. This overrides what is said above about the lamp.
+INK FOR b.png: THE OPPOSITE: hundreds of pale horizontal layers, warm paper white to light grey, with thin quiet lines of shade between them.
+- The paper room: a high plain square room of pale stone. Sheets of old paper lie on one another from the floor up to the ceiling along all its walls, in great uneven banks like layers of rock, bulging and leaning gently, only their EDGES are seen, none of them ever unfolded; a narrow way leads between them through the room. No table, no chair, no
+  bed, no window, no shelf, no books: nobody ever meant to live here. No writing on any sheet, no letters, no seals.
+- At the front lies the door sill: a stone slab with two smooth hollows, worn by the knees of those who came here every day; a thick wad of sheets is stuck fast under the open door.
+- At the far end an opening to the axle house: the end of a huge plain round iron axle in its bearing, dark, and beyond it a bright gate of bare paper sky.
+- The SCALE LAMP stands outside the door, at the right in front, as always.
+THE MONSTER of b.png: THE COPYIST, who wrote every report once more before it went up. A head taller than the hero, deeply bent, in a long narrow grey coat stiff with dried ink; both forearms end in one long wet writing brush each instead of hands; in place of a head it carries a thick wad of blank sheets, bound at the neck with thread, the top
+leaf just turning. It stands ten metres ahead on the narrow way between the banks of paper, one brush lowered, a few wet black strokes on the floor before it. Its outline is clear against the bright gate behind. Sad and dutiful. No blood, no face, no letters.
+In a.png and b.png the hero is the darkest thing in the picture, with the beam.`,
 };
-if (!LAND[name]) { console.error('Usage: node lands.mjs <field|pillar|street|foundry|lowpan|high|chain> [--again "..."]'); process.exit(2); }
+if (!LAND[name]) { console.error('Usage: node lands.mjs <field|pillar|street|foundry|lowpan|high|chain|mud|beam> [--again "..."]'); process.exit(2); }
 
 const here = dirname(fileURLToPath(import.meta.url)), dir = join(here, '../../art-tool/build/soulwork-concepts', name);
 mkdirSync(dir, { recursive: true });
