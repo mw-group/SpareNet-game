@@ -598,6 +598,12 @@ function dial(out: Dressed): void {
   };
   for (let i = -10; i <= 10; i++) { const five = (i - NOUGHT) % 5 === 0, [wide, high] = i === NOUGHT ? [0.62, 4.6] : five ? [0.36, 2.3] : [0.24, 1.3]; if (i < 10) cut(i * 3 + 1.5, ROUND, ROUND * 3 / DEG + 0.02, 0.26, 0); cut(i * 3, ROUND - 0.1, wide, high, 0.012); }
 }
+/** Each storey of the pillar was marked by its masons with rows of dark stones, one row more than the storey below. They took them for level: against the courses of the wall one sees how far each storey leans. */
+function rows(a: Area, kit: Kit, out: Dressed): void {
+  [41.6, 57, 77.6, 90.6].forEach((y, k) => { const lean = Math.tan((k + 1) / DEG); for (let i = 0; i <= k; i++) for (const [x, z, yaw] of [[0, 19.988, 180], [0, -19.988, 0], [-19.988, 0, 90], [19.988, 0, 270]]) {
+    const at = y + i * 0.8 + x * lean; out.faces.push({ x, z, pic: 'oldstone', part: { kind: 'glb', name: 'p-face-1111', at: [x, at, z], turn: [0, yaw, x ? 0 : yaw ? k + 1 : -k - 1], scale: [39.9, 0.42, 1], color: dimmed('#736e65', 0.45 + 0.55 * tone(a, kit, x, at, z)) } });
+  } });
+}
 /** The joints between the courses of oldstone.jpg, metres above a multiple of its five. */
 const COURSES = [0.2, 0.86, 1.17, 2.07, 2.7, 3.09, 3.63, 3.98, 4.79];
 /** Where masonry goes over into rock in one plane, whole stones of it reach over the rock, in some courses far and in some hardly: as if it had been built up against it. */
@@ -622,7 +628,7 @@ function teeth(out: Dressed): void {
 function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(a, f, kit.tints?.lead ? '' : '-w', out);
   if (a.id === 'street') ceilings(a, out);
-  if (a.id === 'pillar') dial(out);
+  if (a.id === 'pillar') { dial(out); rows(a, kit, out); }
   if (kit.tints?.felt) felts(a, out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const sides: Side[] = [];
