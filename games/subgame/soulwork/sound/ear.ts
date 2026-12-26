@@ -113,6 +113,8 @@ const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'w
 const AIR: Record<string, number> = { 'air-pit': 0.55, 'air-gate': 0.5, 'air-hall': 0.55, 'air-cliff': 0.6, 'air-field': 0.5, 'air-heap-top': 0.6, 'air-heap-in': 0.5, 'air-below-pan': 0.5, 'air-shaft': 0.55, 'air-stairs': 0.45 };
 /** The pieces of a great fight; it goes from one to the next and never back to the first. All of one fight have the same bars. */
 const SONGS: Record<string, string[]> = { swallower: ['boss1', 'boss2', 'boss3'], household: ['house1', 'house2'], straightener: ['ruler1', 'ruler2'] }, GREAT = new Set(Object.values(SONGS).flat());
+/** How loud they are: quiet enough that every warning stands above them. */
+const BATTLE = 0.42;
 /** What a foe is heard with while it knows of nobody: name, the shortest wait, how much longer it may be, how far it is heard. */
 const NEAR: Record<string, [name: string, least: number, more: number, far?: number]> = { shutin: ['shut-near', 6, 6, 14], catcher: ['catch-near', 5, 4, 18], rummager: ['rummage', 1, 1, 34], leaner: ['lean-near', 3, 3], recarver: ['carve-near', 3, 2.5, 40], caller: ['call-near', 4, 3] };
 /** Feet of their own: name, metres from one step to the next. */
@@ -227,7 +229,7 @@ export class Ear {
       case 'beat': this.play('beat' + Math.max(1, Math.min(3, n.row)), null, 0.8); break;
       case 'shattered': this.play('shattered'); break;
       case 'burst': this.play('burst'); break;
-      case 'room': { const own = SONGS[n.boss.sort] ?? SONGS.swallower, rest = own.slice(1); this.play('mist'); this.voiceT = 2; this.second = false; this.music(own[0], 1.2, 0.55); for (const q of rest) this.idle.set(q, 0); void this.ctx.load(rest); break; }
+      case 'room': { const own = SONGS[n.boss.sort] ?? SONGS.swallower, rest = own.slice(1); this.play('mist'); this.voiceT = 2; this.second = false; this.music(own[0], 1.2, BATTLE); for (const q of rest) this.idle.set(q, 0); void this.ctx.load(rest); break; }
       // The Household counts itself once more, to the empty place; nothing may cover that.
       case 'won': this.music('', 2.5); this.after(n.boss.sort === 'household' ? 11 : 7.5, 'scale-moves'); break;
       default: break;
@@ -252,7 +254,7 @@ export class Ear {
     if (!still) {
       if (this.resting) { this.resting = false; this.music('', 3); }
       for (const d of this.due) if (d.b.move !== d.move || d.b.stance !== 'act') { d.at = -1; if (d.name === 'call-1') this.play('call-cut', d.b); }
-      else if (d.b.t >= d.at) { this.play(d.name, d.b === h ? null : d.b, d.volume, d.rate, d.name === 'call-1' ? 60 : 26); d.at = -1; if (d.name === 'call-1') for (const [k, wait] of [[2, 0.9], [3, 1.6], [4, 2.3]]) this.after(wait, `call-${k}`, this.loud(d.b, 60)); }
+      else if (d.b.t >= d.at) { this.play(d.name, d.b === h ? null : d.b, d.volume, d.rate, d.name === 'call-1' || d.b === w.boss ? 60 : 26); d.at = -1; if (d.name === 'call-1') for (const [k, wait] of [[2, 0.9], [3, 1.6], [4, 2.3]]) this.after(wait, `call-${k}`, this.loud(d.b, 60)); }
       this.due = this.due.filter((d) => d.at >= 0);
       // The swallow comes 0.45 s after the stopper, and the life with it.
       const sips = h.stance === 'act' && h.move === 'drink'; if (sips && !this.sip && h.t >= 0.17) { this.sip = true; this.play('drink'); } else if (!sips) this.sip = false;
@@ -283,7 +285,7 @@ export class Ear {
   private counts(dt: number): void {
     const f = this.w.foes.find((q) => q.sort === 'household'), c = this.count; if (!f || f.stance !== 'idle' || GREAT.has(this.song)) { c.id = -1; return; }
     if (c.id !== f.id) { c.id = f.id; c.t = 0; } const [first, gap, round] = KNOCK, was = c.t; c.t += dt;
-    for (let k = 0; k < 7; k++) { const at = first + gap * k; if (was < at && c.t >= at) this.play(k < 6 ? `count-${k + 1}` : 'count-missing', f, 1, 1, 40); }
+    for (let k = 0; k < 7; k++) { const at = first + gap * k; if (was < at && c.t >= at) this.play(k < 6 ? `count-${k + 1}` : 'count-missing', f, 1, 1, 60); }
     if (c.t >= round) c.t -= round;
   }
   /** The one that cannot stop is heard for as long as it runs. */
@@ -329,8 +331,8 @@ export class Ear {
   /** The music of the great fight gets lighter as he does; in between he mumbles. */
   private fight(dt: number): void {
     const b = this.w.boss; if (!b || b.stance === 'dead' || !GREAT.has(this.song)) return; const own = SONGS[b.sort];
-    if (own && b.sort !== 'swallower') { this.music(own[this.second ? 1 : 0], 2.5, 0.55); return; }
-    const left = b.hp / b.hpMax; this.music(b.lift > 0.3 || left < 0.45 ? 'boss3' : left < 0.68 ? 'boss2' : 'boss1', 1.2, 0.55);
+    if (own && b.sort !== 'swallower') { this.music(own[this.second ? 1 : 0], 2.5, BATTLE); return; }
+    const left = b.hp / b.hpMax; this.music(b.lift > 0.3 || left < 0.45 ? 'boss3' : left < 0.68 ? 'boss2' : 'boss1', 1.2, BATTLE);
     if ((this.voiceT -= dt) <= 0) { this.voiceT = 7 + Math.random() * 6; if (b.stance === 'idle') this.play('gate-voice', b, 0.9, b.lift > 0.3 ? 1.12 : 1); }
   }
   private lifts(dt: number): void {
@@ -393,6 +395,8 @@ export class Ear {
     const { ground: g, hero: h } = this.w, eye = { x: h.x, y: h.y + 1.6, z: h.z };
     const own = this.spot((a) => a.startsWith('air-')); if (own) return own.air;
     const field = this.w.here === 'field', roof = g.ray(eye, { x: h.x, y: h.y + 16, z: h.z }) < 1;
+    // Under any other roof it is a porch, near and dry; inside the heap there is furniture above.
+    if (field && roof && !this.buried()) return 'air-stairs';
     if (field) return roof ? 'air-heap-in' : g.under?.(h.x, h.z, h.y + 0.1)?.floor.look === 'junk' ? 'air-heap-top' : 'air-field';
     if (this.w.here === 'pillar') return roof ? 'air-stairs' : 'air-shaft';
     if (roof) return 'air-hall';
@@ -402,6 +406,14 @@ export class Ear {
       if (r * 18 > 6) { const y = g.floorAt(h.x + x * 6, h.z + z * 6, h.y); if (y === null || h.y - y > 12) open++; }
     }
     return shut === 8 ? 'air-pit' : open >= 2 ? 'air-cliff' : 'air-gate';
+  }
+  /** Is there furniture above his head, or the boards that were laid over it? */
+  private buried(): boolean {
+    const h = this.w.hero;
+    return this.w.areas.some((a) => a.floors.some((f) => {
+      if (f.look !== 'junk' && f.look !== 'planks' || Math.min(...f.p.map((c) => c[2])) < h.y + 1.2) return false;
+      let left = 0, right = 0; f.p.forEach(([x, z], i) => { const [X, Z] = f.p[(i + 1) % f.p.length], side = (X - x) * (h.z - z) - (Z - z) * (h.x - x); if (side > 0) left++; else if (side < 0) right++; }); return !left || !right;
+    }));
   }
   private place(dt: number): void {
     if ((this.airT -= dt) <= 0) {
