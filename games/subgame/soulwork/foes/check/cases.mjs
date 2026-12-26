@@ -83,4 +83,21 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   const c = two(); c.ring.hero.x = 0; c.ring.hero.z = 1.5; c.run(1, well); c.ring.foes[1].hp = 0; c.ring.foes[1].stance = 'dead'; const spot = { ...c.ring.foes[1] }; c.ring.hero.z = -5; c.run(8, well);
   const f = c.ring.foes[0], n = c.ring.news.filter((q) => q.t === 'windup' && q.move === 'alone').length, far = Math.hypot(f.x - spot.x, f.z - spot.z); f.hp -= 5; c.run(6, well); say('strikers: the last one strikes at the empty place, and turns when it is touched', n >= 4 && far < 2.4 && c.seen.at(-1).move !== 'alone', `${n} times, ${far.toFixed(1)} m from it, then ${c.seen.slice(-3).map((q) => q.move).join(' ')}`);
 }
+// The ladler: pours, carries the empty ladle home, fills it, comes again. Caught empty it has only the bottom of the ladle.
+{
+  const { ring, pack, run, seen } = make([{ sort: 'ladler', x: 0, z: 9 }]); ring.hero.x = 0; ring.hero.z = 3; let empty = 0; run(16, (r) => { well(r); r.hero.z = 3; r.hero.x = 0; if (pack.phase(1) === 1) empty++; });
+  const row = seen.map((q) => q.move).join(' '); say('ladler: pours, goes and fills, pours', /pour fill pour fill/.test(row) && empty > 60, row);
+}
+// The miscast: every time it has fallen apart it is another shape, and all three come.
+{
+  const { ring, pack, run } = make([{ sort: 'miscast', x: 0, z: 5 }]); const f = ring.foes[0], row = [0]; ring.hero.z = 1; run(1, well);
+  for (let i = 0; i < 6; i++) { f.stance = 'open'; f.move = 'open'; f.t = 0; run(3.4, well); row.push(pack.phase(f.id)); }
+  say('miscast: another shape every time', row.every((q, i) => !i || q !== row[i - 1]) && new Set(row).size === 3 && f.tall === foes.miscast.phases[row.at(-1)].tall, row.join(' '));
+}
+// The trimmer: two cuts and the shield is down; whoever keeps his hands to himself has peace for a good while; a crumb of lead brings it to its knees.
+{
+  const a = make([{ sort: 'trimmer', x: 0, z: 4 }]); a.ring.hero.z = 1; a.run(8, (r) => { r.hero.hp = r.hero.hpMax = 9999; }, (r) => ({ ...NO, target: r.foes[0], guard: true })); say('trimmer: opens a raised shield with two cuts', a.ring.news.some((n) => n.t === 'guard-broken') && a.seen[0].move === 'clip' && a.seen[1]?.move === 'clip2', a.seen.map((q) => q.move).join(' '));
+  const b = make([{ sort: 'trimmer', x: 0, z: 4 }]); b.ring.hero.z = 1; b.run(12, well); say('trimmer: walks round one who does nothing', b.seen.length <= 3, `${b.seen.length} in 12 s`);
+  const c = make([{ sort: 'trimmer', x: 0, z: 4 }]); c.ring.hero.z = 1; c.run(2, well); c.pack.hear({ x: 4, y: 0, z: 6 }); c.run(4, well); const t = c.seen.find((q) => q.move === 'tidy'); say('trimmer: a crumb of lead must be picked up', !!t, t ? `after ${(t.at - 2).toFixed(1)} s` : c.seen.map((q) => q.move).join(' '));
+}
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

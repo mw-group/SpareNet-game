@@ -64,6 +64,8 @@ interface Mind {
   stuck: number; was: { x: number; z: number };
   /** One of two: the number of the other, 0 for none; what it is to begin with it; out of the beat; where the other fell, and its own life then. */
   mate: number; cue: string; jam: boolean; lost: { x: number; z: number; hp: number } | null;
+  /** It lies apart and will come together in another shape; when it picked something up last. */
+  apart: boolean; tidied: number;
 }
 /** How far a falling piece of lead is heard, and how long one stands over it. */
 const DROP = 8, LOOK = 3;
@@ -110,7 +112,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99 };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -145,6 +147,7 @@ export class Pack {
       if (this.sorts[f.sort].blind) continue;
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(n.at.x - f.x, n.at.z - f.z);
       if (s.hangs && n.who === f) m.cut = true;
+      if (m.awake && s.tidies && d < s.tidies.far && Math.abs(n.at.y - f.y) < 1.5 && this.now > m.tidied + s.tidies.cool) { m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 }; continue; }
       if (m.awake || s.boss) continue;
       if (n.who === f) { m.awake = true; m.lure = null; field?.tell({ t: 'notice', who: f }); }
       else if (d < DROP && Math.abs(n.at.y - f.y) < 3) m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 };
@@ -153,7 +156,7 @@ export class Pack {
       if (this.sorts[f.sort].blind) continue;
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(hero.x - f.x, hero.z - f.z);
       if (m.awake) {
-        m.lure = null;
+        if (!s.tidies) m.lure = null;
         // It gives up when he is gone, far from where it stood, or on another storey for good.
         if (hero.stance === 'dead' || (!s.boss && d > s.sight * 2)) { m.awake = false; m.startle = 0; field?.tell({ t: 'lost', who: f }); }
         continue;
@@ -182,6 +185,8 @@ export class Pack {
     }
     if (m.phase && s.phases[m.phase].tall) f.tall = s.phases[m.phase].tall as number;
     if (m.phase && s.phases[m.phase].radius) f.r = (s.phases[m.phase].radius as number) - m.shed * (s.phases[m.phase].less ?? 0);
+    if (s.shapes) this.shape(f, m, s);
+    if (s.dips && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.dips.pour) m.phase = 1; else if (f.move === s.dips.fill) m.phase = 0; }
     m.hp = f.hp;
     // What hangs on a rope hangs on when it is dead.
     if (f.stance === 'dead') { if (!s.hangs || m.phase) o.lift = 0; return o; }
@@ -229,6 +234,7 @@ export class Pack {
     }
     if (m.mend && m.phase > 0) { m.mend = false; this.begin(o, f, m, s, s.mends as string, 1); return o; }
     if (m.looks) { m.looks = false; const c = s.counts?.[m.looked]; if (c) { m.looked++; this.begin(o, f, m, s, c, 1); return o; } }
+    if (s.tidies && m.lure && this.tidies(dt, f, m, s, s.tidies, o, up)) return o;
     if (s.pair && this.beats(dt, f, m, s, s.pair, hero, up, o)) return o;
     if (s.gathers && m.phase === 0 && this.gathers(f, m, s, s.gathers, o, field)) return o;
     if (s.steals && STEALS && this.steals(f, m, s, hero, o, field)) return o;
@@ -239,6 +245,7 @@ export class Pack {
       const pick = this.choose(f, m, s, hero, up, field);
       if (pick) { m.cool.set(pick.do, pick.cool); this.begin(o, f, m, s, pick.do, this.pace(p.pace, m.phase, s, share)); return o; }
     }
+    if (s.dips && this.dips(f, m, s, s.dips, hero, o, field)) return o;
     if (s.digs && m.phase === 0) this.digs(dt, f, m, s, hero, up, o, field); else if (!ear || ear.ago < 1.5) this.place(dt, f, m, s, hero, up, o);
     else if (Math.hypot(ear.x - f.x, ear.z - f.z) > 1.2) walk(o, o.face, s.phases[m.phase].speed * 0.6);
     return o;
@@ -251,6 +258,28 @@ export class Pack {
     if (m.said) return;
     m.said = true; const keys = field?.place(f)?.calls;
     for (const b of alive) if (b !== f && (keys ? keys.includes(b.key) : b.y - f.y > 2 && b.y - f.y < 9 && Math.hypot(b.x - f.x, b.z - f.z) < 16)) this.called.set(b.id, { until: this.now + 40, x: f.x, z: f.z });
+  }
+  /** Fallen apart it lies there; as soon as it comes together it is one of the other shapes. */
+  private shape(f: Body, m: Mind, s: Sort): void {
+    if (f.stance === 'open') m.apart = true;
+    else if (m.apart && (f.stance === 'idle' || (f.stance === 'down' && f.move === 'rise'))) { m.apart = false; m.phase = (m.phase + (this.rnd() < 0.5 ? 1 : 2)) % s.phases.length; m.cool.clear(); m.last = ''; m.wait = 0.7; }
+    const p = s.phases[m.phase]; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r;
+  }
+  /** What fell there must not lie there. Its back is turned to everybody. */
+  private tidies(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['tidies']>, o: Order, up: Body[]): boolean {
+    const l = m.lure as NonNullable<Mind['lure']>, d = Math.hypot(l.x - f.x, l.z - f.z); l.t += dt; l.there += dt;
+    if (l.t > 4 || up.some((b) => b !== f && b.move === q.do && Math.hypot(b.x - l.x, b.z - l.z) < 1)) { m.lure = null; return false; }
+    if (l.t < 0.25) { o.face = bearing(f, l); return true; }
+    if (d > 0.7) { o.face = bearing(f, l); walk(o, o.face, s.phases[m.phase].speed * 1.15); return true; }
+    m.lure = null; m.tidied = this.now; this.begin(o, f, m, s, q.do, 1); return true;
+  }
+  /** Empty it goes back to its pool and sees nothing else; full it does not go far from it. */
+  private dips(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['dips']>, hero: HeroBody, o: Order, field?: Field): boolean {
+    const p = field?.place(f)?.patrol?.[0], pool = p ? { x: p[0], z: p[2] } : m.home, d = Math.hypot(pool.x - f.x, pool.z - f.z);
+    if (m.phase === 1) { if (d < 0.8) { this.begin(o, f, m, s, q.fill, 1); m.wait = 0.5; } else { o.face = bearing(f, pool); walk(o, o.face, s.phases[1].speed); } return true; }
+    if (d < q.far) return false;
+    const to = Math.hypot(hero.x - pool.x, hero.z - pool.z); if (to < d) return false;
+    walk(o, bearing(f, pool), s.phases[0].speed); return true;
   }
   /** Finds the other one, once; whoever notices tells it. A blow turned aside throws both out of the beat. */
   private pairs(f: Body, alive: Body[], field?: Field): void {
@@ -414,6 +443,7 @@ export class Pack {
     const list = s.choices.filter((c) => (c.phase ?? m.phase) === m.phase && (m.cool.get(c.do) ?? 0) <= 0 && gap >= c.gap[0] && gap <= c.gap[1]
       && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35)
       && (c.seen === undefined || off <= c.seen) && (c.flank === undefined || turned * c.flank > 0)
+      && (!c.when || c.when === (hero.guard ? 'guard' : hero.busy === 'swing' ? 'swing' : 'still'))
       && (!c.waits || hero.stance !== 'hurt') && (!c.open || !field || field.ground.ray(eye(f), eye(hero)) >= 1));
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;

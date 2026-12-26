@@ -508,7 +508,105 @@ const striker: Figure = {
   },
 };
 
-export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker };
+/** The lead in the ladle lies level however the ladle is held; empty there is none. */
+const la = (t: number, p: Record<string, Put> = {}, full = true): Key => k(t, { body: r(20), head: r(26), ladle: r(-74), splash: no, ...(full ? {} : { lead: no }), ...p });
+const ladler: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 0.84, 0], size: [0.5, 0.72, 0.32], mid: [0, 0.34, 0], look: 'cloth' },
+    { id: 'head', on: 'body', at: [0, 0.72, 0.06], size: [0.22, 0.28, 0.24], mid: [0, 0.1, 0.02], look: 'skin' },
+    // Both arms have grown together into one long handle.
+    { id: 'ladle', on: 'body', at: [0, 0.5, 0.12], size: [0.2, 0.6, 0.18], mid: [0, -0.28, 0], look: 'skin' }, { id: 'stem', on: 'ladle', at: [0, -0.56, 0], size: [0.09, 1.1, 0.09], mid: [0, -0.5, 0], look: 'iron' },
+    { id: 'bowl', on: 'stem', at: [0, -1.08, 0], size: [0.46, 0.46, 0.26], mid: [0, -0.18, 0], look: 'iron' }, { id: 'lead', on: 'bowl', at: [0, -0.18, 0.1], size: [0.38, 0.38, 0.12], look: 'face' },
+    { id: 'legL', on: 'all', at: [-0.14, 0.84, 0], size: [0.18, 0.82, 0.2], mid: [0, -0.42, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.14, 0.84, 0], size: [0.18, 0.82, 0.2], mid: [0, -0.42, 0], look: 'cloth' },
+    { id: 'splash', at: [0, 0.04, 0], size: [1.2, 0.04, 6], mid: [0, 0, 3], look: 'face' },
+  ],
+  stand: ['holds', 'hollow'], walk: ['shuffle', 'hurries'], loops: { holds: 3, hollow: 2, shuffle: 1.6, hurries: 1 },
+  poses: {
+    holds: [la(0), la(1.5, { body: r(23), ladle: r(-77) }), la(3)],
+    // Empty it is carried over the shoulder, upside down.
+    hollow: [la(0, { body: r(24), ladle: r(-168, 0, 10) }, false), la(1, { body: r(28), ladle: r(-172, 0, 10) }, false), la(2, { body: r(24), ladle: r(-168, 0, 10) }, false)],
+    shuffle: [la(0, { legL: r(16), legR: r(-16) }), la(0.8, { legL: r(-16), legR: r(16) }), la(1.6, { legL: r(16), legR: r(-16) })],
+    hurries: [la(0, { body: r(30), ladle: r(-166, 0, 12), legL: r(28), legR: r(-28) }, false), la(0.5, { body: r(30), ladle: r(-166, 0, 4), legL: r(-28), legR: r(28) }, false), la(1, { body: r(30), ladle: r(-166, 0, 12), legL: r(28), legR: r(-28) }, false)],
+    // Far back beside the hip, then one long low draw forward; the strip lies there from the feet outwards.
+    pour: [la(0), la(0.6, { all: r(0, 34), body: r(4, 36), head: r(20, -50), ladle: r(56, 0, 10), legL: r(-20), legR: r(18) }), la(1.02, { all: r(0, 42), body: r(2, 42), head: r(20, -60), ladle: r(66, 0, 12), legL: r(-24), legR: r(20) }), la(1.1, { body: r(26), ladle: r(-76), legL: r(-30), legR: r(26), splash: { s: [1, 1, 0.3] } }), la(1.22, { body: r(30, -10), ladle: r(-98), legL: r(-32), legR: r(28), splash: {} }, false), la(2.2, { body: r(32, -10), ladle: r(-80), legL: r(-26), legR: r(22), splash: {} }, false), la(2.7, { body: r(28), ladle: r(-86), splash: {} }, false)],
+    scoop: [la(0), la(0.45, { body: r(-14), head: r(20), ladle: r(-176), lead: no, legL: r(-16), legR: r(18) }), la(0.7, { body: r(-18), head: r(24), ladle: r(-186), lead: no, legL: r(-18), legR: r(20) }), la(0.8, { body: r(38), ladle: r(-86), lead: no, legL: r(-32), legR: r(28) }), la(1.4, { body: r(38), ladle: r(-84), lead: no, legL: r(-32), legR: r(28) }), la(1.9)],
+    // Kneels at the edge and waits until it is quite level.
+    fill: [la(0, { body: r(30), ladle: r(-90) }, false), la(0.5, { all: m(0, -0.36, 0), body: r(52), head: r(30), ladle: r(-106), legL: r(-80), legR: r(40) }, false), la(1.2, { all: m(0, -0.36, 0), body: r(54), head: r(34), ladle: r(-108), legL: r(-80), legR: r(40) }), la(1.7)],
+    hurt: [la(0, { body: r(-16, 14), ladle: r(-50) }), la(0.6)],
+    open: [la(0, { body: r(-26), ladle: r(-60, 0, 30) }, false), la(0.5, { all: m(0, -0.36, 0), body: r(44), head: r(30), ladle: r(-108), legL: r(-80), legR: r(46) }, false), la(1.9, { all: m(0, -0.36, 0), body: r(42), head: r(30), ladle: r(-106), legL: r(-80), legR: r(46) }, false), la(2.2, {}, false)],
+    dead: [la(0, {}, false), la(0.9, { all: m(0, 0.18, 0.2, [84, 0, 0]), body: r(4), ladle: r(-168) }, false), la(3, { all: m(0, 0.16, 0.2, [87, 0, 0]), body: r(2), ladle: r(-172) }, false)],
+  },
+};
+
+/** The same bones three times: low on four props, tall on two, long with its ribs spread. */
+const lo = (t: number, p: Record<string, Put> = {}): Key => k(t, { core: m(0, -0.5, 0, [74, 0, 0]), armL: r(-74, 0, -14), armR: r(-74, 0, 14), foreL: { r: [20, 0, 0], s: [1, 0.5, 1] }, foreR: { r: [20, 0, 0], s: [1, 0.5, 1] }, legL: { r: [-30, 0, -10], s: [1, 0.62, 1] }, legR: { r: [-30, 0, 10], s: [1, 0.62, 1] }, spout: r(-60), ...p });
+const ta = (t: number, p: Record<string, Put> = {}): Key => k(t, { core: m(0, 0.72, 0, [8, 0, 0]), armL: r(-10, 0, -6), armR: r(-10, 0, 6), foreL: r(-14), foreR: r(-14), legL: { r: [0, 0, -4], m: [0, 0.72, 0], s: [1, 1.76, 1] }, legR: { r: [0, 0, 4], m: [0, 0.72, 0], s: [1, 1.76, 1] }, ...p });
+const lg = (t: number, p: Record<string, Put> = {}): Key => k(t, { core: r(14), armL: { r: [-20, 0, -62], s: [1, 1.2, 1] }, armR: { r: [-20, 0, 62], s: [1, 1.2, 1] }, foreL: { r: [-10, 0, 40], s: [1, 1.6, 1] }, foreR: { r: [-10, 0, -40], s: [1, 1.6, 1] }, ...p });
+/** Fallen apart: the pieces lie round about, what it was lies bright between them. */
+const heap = (t: number, out: number): Key => k(t, { core: m(0, -0.86, 0, [80, 0, 0]), barT: m(0.3 * out, 0.1, 0, [0, 0, 40 * out]), barB: m(-0.4 * out, -0.2, 0, [0, 0, -30 * out]), barL: m(-0.5 * out, 0, 0, [0, 0, 60 * out]), barR: m(0.6 * out, 0.1, 0, [0, 0, -50 * out]), armL: m(-0.5 * out, 0, 0, [-80, 0, -80]), armR: m(0.5 * out, 0, 0, [-80, 0, 80]), foreL: r(0, 0, 50), foreR: r(0, 0, -50), legL: m(-0.2 * out, -0.9, 0.2, [-88, 40 * out, 0]), legR: m(0.2 * out, -0.9, 0.2, [-88, -40 * out, 0]), spout: m(0, 0, 0.5 * out), seed: { s: [1 + 0.5 * out, 1 + 0.5 * out, 1 + 0.9 * out] } });
+const miscast: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'lead' },
+    { id: 'core', on: 'all', at: [0, 1.0, 0], look: 'lead' },
+    // The shoulders are a window frame, the hands the ribs of an umbrella, the back is the spout of a kettle.
+    { id: 'barT', on: 'core', at: [0, 0.56, 0], size: [0.86, 0.13, 0.15], look: 'lead' }, { id: 'barB', on: 'core', at: [0, 0, 0], size: [0.74, 0.13, 0.15], look: 'lead' }, { id: 'barL', on: 'core', at: [-0.36, 0.28, 0], size: [0.13, 0.52, 0.13], look: 'lead' }, { id: 'barR', on: 'core', at: [0.36, 0.28, 0], size: [0.13, 0.52, 0.13], look: 'lead' },
+    { id: 'seed', on: 'core', at: [0, 0.28, 0], size: [0.2, 0.2, 0.12], look: 'face' }, { id: 'spout', on: 'core', at: [0.1, 0.5, -0.1], size: [0.13, 0.13, 0.5], mid: [0, 0.06, -0.24], look: 'stone' },
+    { id: 'armL', on: 'core', at: [-0.46, 0.54, 0], size: [0.08, 0.7, 0.08], mid: [0, -0.34, 0], look: 'iron' }, { id: 'armR', on: 'core', at: [0.46, 0.54, 0], size: [0.08, 0.7, 0.08], mid: [0, -0.34, 0], look: 'iron' },
+    { id: 'foreL', on: 'armL', at: [0, -0.68, 0], size: [0.06, 0.8, 0.06], mid: [0, -0.4, 0], look: 'iron' }, { id: 'foreR', on: 'armR', at: [0, -0.68, 0], size: [0.06, 0.8, 0.06], mid: [0, -0.4, 0], look: 'iron' },
+    { id: 'legL', on: 'all', at: [-0.24, 0.98, 0], size: [0.13, 0.96, 0.13], mid: [0, -0.48, 0], look: 'lead' }, { id: 'legR', on: 'all', at: [0.24, 0.98, 0], size: [0.13, 0.96, 0.13], mid: [0, -0.48, 0], look: 'lead' },
+  ],
+  stand: ['crouches', 'towers', 'spreads'], walk: ['creeps', 'stalks', 'sways'], loops: { crouches: 2, towers: 3, spreads: 2.6, creeps: 0.8, stalks: 1.6, sways: 1.2 },
+  poses: {
+    crouches: [lo(0), lo(1, { core: m(0, -0.46, 0, [70, 0, 4]) }), lo(2)], towers: [ta(0), ta(1.5, { core: m(0, 0.68, 0, [12, 8, 0]) }), ta(3)], spreads: [lg(0), lg(1.3, { core: r(18, 10) }), lg(2.6)],
+    creeps: [lo(0, { armL: r(-100, 0, -14), armR: r(-50, 0, 14) }), lo(0.4, { armL: r(-50, 0, -14), armR: r(-100, 0, 14) }), lo(0.8, { armL: r(-100, 0, -14), armR: r(-50, 0, 14) })],
+    stalks: [ta(0, { legL: { r: [16, 0, -4], m: [0, 0.72, 0], s: [1, 1.76, 1] }, legR: { r: [-16, 0, 4], m: [0, 0.72, 0], s: [1, 1.76, 1] } }), ta(0.8, { legL: { r: [-16, 0, -4], m: [0, 0.72, 0], s: [1, 1.76, 1] }, legR: { r: [16, 0, 4], m: [0, 0.72, 0], s: [1, 1.76, 1] } }), ta(1.6, { legL: { r: [16, 0, -4], m: [0, 0.72, 0], s: [1, 1.76, 1] }, legR: { r: [-16, 0, 4], m: [0, 0.72, 0], s: [1, 1.76, 1] } })],
+    sways: [lg(0, { core: r(14, 14), legL: r(22), legR: r(-22) }), lg(0.6, { core: r(14, -14), legL: r(-22), legR: r(22) }), lg(1.2, { core: r(14, 14), legL: r(22), legR: r(-22) })],
+    // Flat on the ground and drawn back, quite still; then all of it at once.
+    pounce: [lo(0), lo(0.45, { all: m(0, -0.12, -0.3), core: m(0, -0.56, -0.2, [82, 0, 0]), armL: r(-20, 0, -30), armR: r(-20, 0, 30) }), lo(0.7, { all: m(0, -0.14, -0.4), core: m(0, -0.58, -0.24, [84, 0, 0]), armL: r(-10, 0, -34), armR: r(-10, 0, 34) }), lo(0.85, { all: m(0, 0.36, 0.1), core: m(0, -0.3, 0.2, [64, 0, 0]), armL: r(-150, 0, -10), armR: r(-150, 0, 10) }), lo(1.1, { all: m(0, -0.1, 0.2), core: m(0, -0.5, 0.2, [84, 0, 0]), armL: r(-150, 0, -10), armR: r(-150, 0, 10) }), lo(1.8, { all: m(0, -0.14, 0.1), core: m(0, -0.56, 0.1, [88, 0, 0]), armL: r(-130, 0, -40), armR: r(-130, 0, 40) }), lo(2.2)],
+    snap: [lo(0), lo(0.38, { core: m(0, -0.4, -0.2, [50, 0, 0]), armL: r(-110, 0, -60), armR: r(-110, 0, 60) }), lo(0.5, { core: m(0, -0.44, 0.3, [70, 0, 0]), armL: r(-150, 0, 16), armR: r(-150, 0, -16) }), lo(0.8, { core: m(0, -0.44, 0.3, [70, 0, 0]), armL: r(-150, 0, 16), armR: r(-150, 0, -16) }), lo(1.2)],
+    // Stretches up once more, tips a little back, then its whole length comes down.
+    topple: [ta(0), ta(0.6, { core: m(0, 0.78, -0.1, [-8, 0, 0]), armL: r(-170, 0, -10), armR: r(-170, 0, 10) }), ta(1.12, { all: r(-7), core: m(0, 0.8, -0.1, [-14, 0, 0]), armL: r(-178, 0, -8), armR: r(-178, 0, 8) }), ta(1.25, { all: r(66), core: m(0, 0.7, 0, [20, 0, 0]), armL: r(-170, 0, -8), armR: r(-170, 0, 8) }), ta(1.4, { all: m(0, 0.1, 0, [82, 0, 0]), core: m(0, 0.7, 0, [6, 0, 0]), armL: r(-176, 0, -8), armR: r(-176, 0, 8) }), ta(2.4, { all: m(0, 0.1, 0, [82, 0, 0]), core: m(0, 0.7, 0, [6, 0, 0]), armL: r(-176, 0, -30), armR: r(-176, 0, 30) }), ta(3)],
+    stamp: [ta(0), ta(0.5, { core: m(0, 0.8, 0, [0, 0, 8]), legL: { r: [-70, 0, -4], m: [0, 0.72, 0], s: [1, 1.2, 1] } }), ta(0.8, { core: m(0, 0.84, 0, [0, 0, 10]), legL: { r: [-80, 0, -4], m: [0, 0.72, 0], s: [1, 1.2, 1] } }), ta(0.9, { core: m(0, 0.5, 0, [20, 0, 0]), armL: r(-20, 0, -70), armR: r(-20, 0, 70) }), ta(1.4, { core: m(0, 0.5, 0, [20, 0, 0]), armL: r(-20, 0, -60), armR: r(-20, 0, 60) }), ta(1.9)],
+    // Both ribs wound up on one side, one long turn.
+    sweep: [lg(0), lg(0.55, { core: r(8, 70), armR: { r: [-60, 40, 60], s: [1, 1.3, 1] }, foreR: { r: [0, 0, 0], s: [1, 2, 1] } }), lg(0.84, { core: r(6, 84), armR: { r: [-60, 44, 64], s: [1, 1.3, 1] }, foreR: { r: [0, 0, 0], s: [1, 2, 1] } }), lg(0.96, { core: r(14, 60), armR: { r: [-84, 20, 0], s: [1, 1.5, 1] }, foreR: { m: [0, -0.34, 0], s: [1, 3.2, 1] } }), lg(1.25, { core: r(14, -110), armR: { r: [-84, 10, 0], s: [1, 1.5, 1] }, foreR: { m: [0, -0.34, 0], s: [1, 3.2, 1] } }), lg(1.7, { core: r(16, -100), armR: { r: [-50, 0, 20], s: [1, 1.3, 1] }, foreR: { r: [0, 0, 0], s: [1, 2, 1] } }), lg(2.3)],
+    lash: [lg(0), lg(0.5, { core: r(-4, -20), armL: { r: [-150, 0, -10], s: [1, 1.2, 1] }, foreL: { r: [-60, 0, 0], s: [1, 1.4, 1] } }), lg(0.7, { core: r(-8, -24), armL: { r: [-160, 0, -10], s: [1, 1.2, 1] }, foreL: { r: [-70, 0, 0], s: [1, 1.4, 1] } }), lg(0.76, { core: r(20, 14), armL: { r: [-104, 14, 0], s: [1, 1.7, 1] }, foreL: { m: [0, -0.48, 0], s: [1, 3.3, 1] } }), lg(0.95, { core: r(20, 14), armL: { r: [-104, 14, 0], s: [1, 1.7, 1] }, foreL: { m: [0, -0.48, 0], s: [1, 3.3, 1] } }), lg(1.7)],
+    hurt: [lg(0, { core: r(-20, 20) }), lg(0.6)],
+    open: [k(0, { core: r(-20) }), heap(0.35, 1), heap(1.8, 1), heap(2.3, 0.3)],
+    // The pieces lie there; what was bright goes out last.
+    dead: [k(0, { core: r(-20) }), heap(0.4, 1), heap(1.6, 1.3), { ...heap(3.4, 1.3), p: { ...heap(3.4, 1.3).p, seed: no } }],
+  },
+};
+
+const tr = (t: number, p: Record<string, Put> = {}): Key => k(t, { body: r(28), head: r(-10), armR: r(-70, -8, 0), armL: r(-70, 8, 0), cutR: r(0, 0, 16), cutL: r(0, 0, -16), legL: r(-24), legR: r(20), ...p });
+/** Both hands open wide at one side of what they mean to cut, then closed on it. */
+const cut = (hit: number, free: number): Key[] => [tr(0), tr(hit * 0.62, { body: r(6), head: r(6), armR: r(-96, 40, 0), armL: r(-96, -40, 0), cutR: r(0, 0, 52), cutL: r(0, 0, -52) }), tr(hit - 0.1, { body: r(4), head: r(6), armR: r(-96, 46, 0), armL: r(-96, -46, 0), cutR: r(0, 0, 58), cutL: r(0, 0, -58) }), tr(hit, { body: r(40), armR: r(-112, -10, 0), armL: r(-112, 10, 0), cutR: r(0), cutL: r(0), legL: r(-44), legR: r(36) }), tr(hit + 0.4, { body: r(40), armR: r(-110, -10, 0), armL: r(-110, 10, 0), cutR: r(0), cutL: r(0), legL: r(-44), legR: r(36) }), tr(free)];
+const trimmer: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 0.6, 0], size: [0.28, 0.5, 0.22], mid: [0, 0.23, 0], look: 'cloth' },
+    // Nothing on it stands out: no nose, no ears.
+    { id: 'head', on: 'body', at: [0, 0.48, 0.02], size: [0.2, 0.22, 0.2], mid: [0, 0.1, 0], look: 'skin' },
+    { id: 'armL', on: 'body', at: [-0.17, 0.42, 0.04], size: [0.08, 0.36, 0.08], mid: [0, -0.16, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.17, 0.42, 0.04], size: [0.08, 0.36, 0.08], mid: [0, -0.16, 0], look: 'skin' },
+    // Each hand is a pair of blades.
+    { id: 'cutL', on: 'armL', at: [0, -0.34, 0], size: [0.05, 0.62, 0.12], mid: [0, -0.3, 0], look: 'iron' }, { id: 'edgeL', on: 'armL', at: [0, -0.34, 0.03], size: [0.04, 0.6, 0.1], mid: [0, -0.3, 0], look: 'iron' },
+    { id: 'cutR', on: 'armR', at: [0, -0.34, 0], size: [0.05, 0.62, 0.12], mid: [0, -0.3, 0], look: 'iron' }, { id: 'edgeR', on: 'armR', at: [0, -0.34, 0.03], size: [0.04, 0.6, 0.1], mid: [0, -0.3, 0], look: 'iron' },
+    { id: 'legL', on: 'all', at: [-0.09, 0.6, 0], size: [0.11, 0.58, 0.13], mid: [0, -0.3, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.09, 0.6, 0], size: [0.11, 0.58, 0.13], mid: [0, -0.3, 0], look: 'cloth' },
+  ],
+  stand: ['snips'], walk: ['scurries'], loops: { snips: 1.6, scurries: 0.5 },
+  poses: {
+    snips: [tr(0), tr(0.4, { cutR: r(0, 0, 30), cutL: r(0, 0, -4) }), tr(0.8), tr(1.2, { cutR: r(0, 0, 4), cutL: r(0, 0, -30) }), tr(1.6)],
+    scurries: [tr(0, { legL: r(-44), legR: r(36) }), tr(0.25, { all: m(0, 0.05, 0), legL: r(36), legR: r(-44) }), tr(0.5, { legL: r(-44), legR: r(36) })],
+    clip: cut(0.62, 1.5), clip2: cut(0.45, 1.7), snip: cut(0.66, 1.8),
+    // Down on its knees, every crumb, one after the other.
+    tidy: [tr(0), ...[0.4, 0.8, 1.2, 1.6, 2.0].map((t, i) => tr(t, { all: m(0, -0.3, 0), body: r(60, i % 2 ? 16 : -16), head: r(20), armR: r(i % 2 ? -106 : -126), armL: r(i % 2 ? -126 : -106), cutR: r(0, 0, i % 2 ? 20 : 0), cutL: r(0, 0, i % 2 ? 0 : -20), legL: r(-86), legR: r(-70) })), tr(2.6)],
+    hurt: [tr(0, { body: r(-20, 20), armR: r(-40, 0, 50), armL: r(-40, 0, -50) }), tr(0.6)],
+    open: [tr(0, { body: r(-30), armR: r(-40, 0, 60), armL: r(-40, 0, -60) }), tr(0.4, { all: m(0, -0.3, 0), body: r(-10), head: r(20), armR: r(-44, 0, 40), armL: r(-44, 0, -40), legL: r(-86), legR: r(-80) }), tr(1.9, { all: m(0, -0.3, 0), body: r(-6), head: r(24), armR: r(-44, 0, 40), armL: r(-44, 0, -40), legL: r(-86), legR: r(-80) }), tr(2.2)],
+    dead: [tr(0), tr(0.7, { all: m(0, 0.12, 0, [0, 0, 80]), body: r(50), legL: r(-90), legR: r(-90) }), tr(3, { all: m(0, 0.12, 0, [0, 0, 84]), body: r(60), legL: r(-100), legR: r(-100) })],
+  },
+};
+
+export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer };
 
 const NONE: Required<Put> = { r: [0, 0, 0], m: [0, 0, 0], s: [1, 1, 1] };
 /** How every part is put at this moment of a pose. Between two keys it eases in and out; loops go round. */

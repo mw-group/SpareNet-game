@@ -351,7 +351,7 @@ const straightener: Sort = {
 const hammer = (id: string, hit: number, free: number, more: Partial<Move> = {}): Move =>
   move(id, hit, hit + 0.12, free, 2.3, 28, 24, { parry: true, wild: true, step: 0.8, from: hit - 0.26, to: hit, turn: 210, lock: hit - 0.24, soft: hit + 0.15, taken: 1.15, ...more });
 const striker: Sort = {
-  id: 'striker', hp: 80, radius: 0.45, poise: 60, tall: 1.8, firm: 1, mass: 0.6, taken: 0.6, weight: 4, sight: 11, view: 80, hears: 3.5, turn: 260, wary: true,
+  id: 'striker', hp: 100, radius: 0.45, poise: 65, tall: 1.8, firm: 1, mass: 0.6, taken: 0.6, weight: 5, sight: 11, view: 80, hears: 3.5, turn: 260, wary: true,
   pair: { first: 'first', second: 'second', ring: 'ring', amiss: 'amiss', alone: 'alone', keep: [1.1, 1.9], apart: 92 },
   // The two phases are the first and the second of them.
   phases: [phase(1, 2.3, [1.1, 1.9], [0.7, 1.4]), phase(-1, 2.3, [1.1, 1.9], [0.7, 1.4])],
@@ -367,5 +367,73 @@ const striker: Sort = {
   links: [{ after: 'first', at: 1.2, when: 'any', do: 'again', chance: 1 }, { after: 'second', at: 1.85, when: 'any', do: 'again', chance: 1 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker };
+/** 舀铅的. Looks only into its ladle. Its answer: out of the strip to the side, and after it while it carries the empty ladle back to its pool. */
+const ladler: Sort = {
+  id: 'ladler', hp: 80, radius: 0.45, poise: 50, tall: 1.8, firm: 1, mass: 0.8, taken: 0.7, weight: 4, sight: 12, view: 70, hears: 3, turn: 190, back: true,
+  dips: { pour: 'pour', fill: 'fill', far: 8 },
+  phases: [phase(1, 1.5, [3, 4.8], [0.6, 1.4]), phase(-1, 2.1, [1, 3], [0.3, 0.8])],
+  moves: table([
+    // The ladle goes far back, the lead hangs over its rim; then it lies along the ground, white.
+    move('pour', 1.1, 1.22, 2.7, 6, 0, 14, { ...line(0, 0, 6), turn: 190, lock: 0.82, push: 10, force: 1, soft: 1.2, taken: 1, pours: { long: 6, wide: 1.2, secs: 8 } }),
+    move('scoop', 0.8, 0.92, 1.9, 2.2, 30, 32, { parry: true, step: 0.5, from: 0.6, to: 0.8, turn: 200, lock: 0.56, soft: 0.95, taken: 1 }),
+    move('fill', 1.3, 1.3, 1.7, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1 }),
+  ]),
+  choices: [
+    { do: 'pour', gap: [1, 5.2], side: [0, 25], weight: 3, cool: 1, phase: 0, thirst: 2, seen: 60, open: true },
+    { do: 'scoop', gap: [0, 1.5], side: [0, 70], weight: 3, cool: 2, phase: 0 },
+    { do: 'scoop', gap: [0, 1.4], side: [0, 100], weight: 1, cool: 2.4, phase: 1 },
+  ],
+  links: [],
+};
+
+/** 不成形的. Things that would not become square, crept together. Low it leaps, tall it falls on him, long it sweeps. Blows only shake it apart;
+ *  what it is lies bright in the middle for two seconds. Then it is something else. Its answer: look what it is now. */
+const miscast: Sort = {
+  id: 'miscast', hp: 200, radius: 0.5, poise: 78, tall: 1.0, firm: 2, mass: 0.5, taken: 0.35, weight: 8, sight: 12, view: 90, hears: 3.5, turn: 220, wary: true, open: 2.3, shapes: true,
+  phases: [
+    phase(1, 2.9, [1.6, 3.4], [0.6, 1.3], { tall: 1.0, radius: 0.55 }),
+    phase(-1, 1.5, [0.8, 2.0], [0.6, 1.3], { tall: 2.8, radius: 0.45 }),
+    phase(-1, 1.9, [1.8, 3.0], [0.6, 1.3], { tall: 1.5, radius: 0.5 }),
+  ],
+  moves: table([
+    move('pounce', 0.85, 1.1, 2.2, 1.3, 60, 28, { parry: true, step: 3.8, from: 0.72, to: 1.08, turn: 260, lock: 0.66, soft: 1.12, taken: 0.55 }),
+    move('snap', 0.5, 0.62, 1.2, 1.7, 45, 18, { parry: true, step: 0.4, from: 0.36, to: 0.5, soft: 0.65, taken: 0.5 }),
+    move('topple', 1.25, 1.38, 3.0, 3.3, 18, 40, { turn: 110, lock: 0.98, shove: 1.6, soft: 1.4, taken: 0.6 }),
+    move('stamp', 0.9, 1.02, 1.9, 2.1, 180, 24, { shape: 'burst', turn: 0, lock: 0, soft: 1.05, taken: 0.5 }),
+    // Longer than one thinks; close to its feet there is nothing.
+    move('sweep', 0.95, 1.25, 2.3, 3.9, 0, 28, { shape: 'sweep', path: [100, -100], inner: 1.0, parry: true, turn: 150, lock: 0.66, soft: 1.28, taken: 0.55 }),
+    move('lash', 0.75, 0.9, 1.7, 4.3, 0, 22, { shape: 'thrust', wide: 0.25, parry: true, turn: 200, lock: 0.52, soft: 0.95, taken: 0.5 }),
+  ]),
+  choices: [
+    { do: 'pounce', gap: [1.2, 4.4], weight: 3, cool: 1.6, phase: 0, thirst: 3 }, { do: 'snap', gap: [0, 1.3], side: [0, 70], weight: 2, cool: 1.4, phase: 0 },
+    { do: 'topple', gap: [0, 2.6], side: [0, 20], weight: 3, cool: 2, phase: 1, thirst: 2 }, { do: 'stamp', gap: [0, 1.3], side: [0, 180], weight: 2.4, cool: 2.4, phase: 1 },
+    { do: 'sweep', gap: [0.7, 3.2], side: [0, 70], weight: 3, cool: 1.8, phase: 2 }, { do: 'lash', gap: [1.6, 3.9], weight: 2, cool: 2, phase: 2 }, { do: 'snap', gap: [0, 0.8], side: [0, 90], weight: 2, cool: 2, phase: 2 },
+  ],
+  links: [],
+};
+
+/** 修边的. Whatever sticks out it cuts off: a shield held up, an arm that strikes. Whoever keeps his hands to himself it only walks round. Its answer: strike
+ *  at the air, let it come, step aside; or throw a crumb of lead, and it has to pick it up. */
+const trimmer: Sort = {
+  id: 'trimmer', hp: 70, radius: 0.34, poise: 45, tall: 1.3, firm: 1, mass: 1.4, taken: 0.8, weight: 3, sight: 11, view: 85, hears: 4, turn: 420, wary: false,
+  tidies: { do: 'tidy', far: 10, cool: 6 },
+  phases: [phase(1, 3.6, [2.1, 2.9], [0.2, 0.5])],
+  moves: table([
+    // At the shield, twice; behind the lid he has no breath left after the second.
+    move('clip', 0.62, 0.72, 1.5, 1.8, 40, 20, { parry: true, guard: 105, step: 1.8, from: 0.36, to: 0.62, turn: 320, lock: 0.44, soft: 0.75, taken: 1, trims: true }),
+    move('clip2', 0.45, 0.55, 1.7, 1.8, 40, 20, { parry: true, guard: 105, step: 0.7, from: 0.25, to: 0.45, turn: 320, lock: 0.26, soft: 0.6, taken: 1.1, trims: true }),
+    // At the arm that struck: it is there when the arm comes back.
+    move('snip', 0.66, 0.76, 1.8, 1.9, 34, 26, { parry: true, step: 2, from: 0.36, to: 0.66, turn: 320, lock: 0.44, soft: 0.8, taken: 1.15, trims: true }),
+    move('tidy', 2.0, 2.0, 2.6, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.4 }),
+  ]),
+  choices: [
+    { do: 'clip', gap: [0, 3], side: [0, 60], weight: 4, cool: 1.4, when: 'guard' },
+    { do: 'snip', gap: [0, 3.1], side: [0, 60], weight: 4, cool: 1.8, when: 'swing' },
+    // It cannot wait for ever.
+    { do: 'snip', gap: [0, 3], side: [0, 40], weight: 1, cool: 8, when: 'still', thirst: 5 },
+  ],
+  links: [{ after: 'clip', at: 0.78, when: 'guarded', do: 'clip2', chance: 1 }],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer };
 export default foes;

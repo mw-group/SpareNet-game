@@ -19,6 +19,10 @@ export interface Move extends Blow {
   calls?: boolean;
   /** Between these moments its shell stands open: `plate` does not count. */
   bare?: readonly [from: number, to: number];
+  /** At `hit` a strip of cold lead stays before it: metres, and seconds until it is gone. Whoever stands on it is one grade heavier. */
+  pours?: { long: number; wide: number; secs: number };
+  /** Cuts off the lead that has set on his legs. */
+  trims?: boolean;
   /** Reaches its own comrades as well; whom it grabs among them is hurt and thrown down. */
   wild?: boolean;
 }
@@ -53,6 +57,8 @@ export interface Choice {
   seen?: number;
   /** Only with nothing between it and him: what is thrown does not go through walls. */
   open?: boolean;
+  /** Only while he holds something up, while he strikes, or while he does neither. */
+  when?: 'guard' | 'swing' | 'still';
   /** Not while he still reels from the blow before. */
   waits?: boolean;
 }
@@ -117,6 +123,13 @@ export interface Sort extends Kind {
    *  same moment, both go on by their links; `ring` they do together. One turned aside gets the other's hammer on its back, and both do `amiss`.
    *  The phase says which of the two it is. The last one does `alone` at the place where the other stood, until it is touched. */
   pair?: { first: string; second: string; ring: string; amiss: string; alone: string; keep: [number, number]; apart: number };
+  /** Its second phase is with an empty ladle: `pour` empties it, `fill` at its pool (the first point of its round, else its place) fills it again.
+   *  It does not go farther from the pool than `far`. */
+  dips?: { pour: string; fill: string; far: number };
+  /** Every phase is another shape. Its balance gone it falls apart; it comes together again as one of the others. */
+  shapes?: boolean;
+  /** Cannot leave lying what falls down within `far`: it runs there and picks it up. Then not again for `cool` seconds. */
+  tidies?: { do: string; far: number; cool: number };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

@@ -16,6 +16,9 @@ export class Ring {
   constructor(sorts: Record<string, Sort>, place: { sort: string; x: number; z: number }[], rnd: () => number, weapon = 'sword', size = 13) {
     this.sorts = sorts;
     let d = { weight: 0, drop: null, ...freshGear() } as unknown as Deeds;
+    // LV=12 UP=2: as one who comes out of the first three areas (docs/NUMBERS.md, section 12).
+    const lv = +(process.env.LV ?? 0), likes = ['bone', 'arm', 'breath']; for (let i = 0; i < lv; i++) d.stats[likes[i % 3]]++;
+    if (process.env.UP) d.up = { [weapon]: +process.env.UP };
     d = wear(wear(d, 'right', weapon), 'left', 'lid');
     const cut = (x: number, z: number): { x: number; z: number } => { const n = Math.hypot(x, z - 5); return n > size ? { x: x / n * size, z: 5 + (z - 5) / n * size } : { x, z }; };
     const hero = heroBody(build(d));

@@ -16,6 +16,7 @@ const SETS = {
   shutin: ['shutin'], catcher: ['catcher'], rummager: ['rummager'], 'rummagers': ['rummager', 'rummager', 'rummager'], 'catch+rum': ['catcher', 'rummager', 'rummager'], 'shut+catch': ['shutin', 'catcher'],
   household: ['household'],
   leaner: ['leaner'], recarver: ['recarver'], 'lean+carve': ['leaner', 'recarver'], pillar: ['leaner', 'recarver', 'caller'], straightener: ['straightener'],
+  ladler: ['ladler'], miscast: ['miscast'], trimmer: ['trimmer'], 'trimmers3': ['trimmer', 'trimmer', 'trimmer'], foundry: ['ladler', 'miscast', 'trimmer'], lastroom: ['striker', 'striker', 'striker', 'striker', 'ladler'],
   strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
