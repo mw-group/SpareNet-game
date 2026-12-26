@@ -9,13 +9,13 @@ import { registerHooks } from 'node:module';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const { fighter, rnd } = await import('./check-play.mjs');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
-const { Eye } = await import('../camera.ts');
+const { Eye } = await import('../camera.ts'), { asOf } = await import('../borders.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 // HIGH=1: he would rather not go down into the dark under the heap.
 // AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
 // START=88,8,52,90 puts him there for as long as no lamp is lit: for an area whose neighbour is not built yet. An area without a boss ends when nothing is left to see; NOBOSS=1 does so in any.
 // AREA=gate,field,pillar plays them one after another in this order, in one save: nothing is given to him on the way.
-const ROUTE = (process.env.AREA ?? 'gate').split(','), AREA = ROUTE[0], known = await get('areas'), AREAS = ROUTE.map((id, i) => { const a = known.find((q) => q.id === id); return a && !i && process.env.START ? { ...a, start: process.env.START.split(',').map(Number) } : a; }).filter(Boolean), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
+const ROUTE = (process.env.AREA ?? 'gate').split(','), AREA = ROUTE[0], known = (await get('areas')).map((a) => asOf(a, { step: +(process.env.STEP ?? 1), done: [] })), AREAS = ROUTE.map((id, i) => { const a = known.find((q) => q.id === id); return a && !i && process.env.START ? { ...a, start: process.env.START.split(',').map(Number) } : a; }).filter(Boolean), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
 const G = 0.5, R = 0.35, HZ = 60, every = (k) => AREAS.flatMap((a) => a[k] ?? []);
 /** How many of the areas he has been sent to by now; what lies in the later ones he passes by, but for lamps and doors. */
@@ -56,7 +56,7 @@ function guide(w) {
     const jumps = new Map(), k = (n) => `${n[0]},${n[1]},${Math.round(n[2] * 2)}`;
     for (const l of every('links')) for (const [a, b, low] of [[l.low, l.high, true], [l.high, l.low, false]]) {
       if (l.first && !w.did(l.id) && (l.first === 'low') !== low) continue;
-      if (l.needs && !low && w.parts.grade(w.deeds, 0) < l.needs) continue;
+      if (l.needs && (w.parts.grade(w.deeds, 0) < l.needs) !== low) continue;
       const p = near(a), q = near(b); if (p && q) jumps.set(k(p), { link: l, low, at: q, cost: 6 + Math.abs(l.high[1] - l.low[1]) });
     }
     const ends = new Map(); for (const g of goals) { const n = near(g.at, 4); if (n) ends.set(k(n), g); }
@@ -156,7 +156,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       if (hole && (by === 'from above' || by === 'fall')) { (out.holes ??= {})[hole] = (out.holes[hole] ?? 0) + 1; if (out.holes[hole] >= 2) { out.seen.add(hole); say('gives up', hole); } } hole = ''; build = gear.build(w.deeds); plan = null; home = false; by = ''; dress(); } }
     else {
       out.grades[h.load] += 1 / HZ;
-      const up = w.foes.filter((b) => b.stance !== 'dead' && b.way !== 'fall' && Math.abs(b.y - h.y) < 1.8 && Math.hypot(b.x - h.x, b.z - h.z) < (w.room ? 30 : 9) && (w.parts.awake(b) || Math.hypot(b.x - h.x, b.z - h.z) < 4.5) && w.ground.ray({ x: h.x, y: h.y + 1.2, z: h.z }, { x: b.x, y: b.y + 1.2, z: b.z }) >= 0.99);
+      const up = w.foes.filter((b) => b.stance !== 'dead' && b.way !== 'fall' && Math.abs(b.y - h.y) < 1.8 && Math.hypot(b.x - h.x, b.z - h.z) < (w.room ? 30 : 9) && (w.parts.awake(b) || Math.hypot(b.x - h.x, b.z - h.z) < 4.5) && !(T.foes[b.sort].under && b.stance === 'idle') && w.ground.ray({ x: h.x, y: h.y + 1.2, z: h.z }, { x: b.x, y: b.y + 1.2, z: b.z }) >= 0.99);
       let wish;
       if (up.length && h.way === 'ground') {
         if (w.now - lastFight > 60) out.quiet.push([Math.round(lastFight), Math.round(w.now - lastFight), AREAS[sent - 1].id, ...pos(h).map(Math.round)]); lastFight = w.now; out.many = up.length; out.fights = out.fights ?? {}; out.fights[up.length] = (out.fights[up.length] ?? 0) + 1 / HZ; wish = mind({ field: w, h, up, build, lumps: lead.filter((l) => !w.did(l.id)) });
