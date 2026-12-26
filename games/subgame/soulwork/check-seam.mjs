@@ -22,17 +22,32 @@ for (const a of areas) for (const s of a.seams ?? []) {
   const alone = calm(open(base({ area: a.id, restArea: a.id, at: [mid[0], s.y0, mid[1], 0] }))), under = (g, k) => g.ground.floorAt(mid[0] + n[0] * k, mid[1] + n[1] * k, s.y0 + 0.6), here = (k) => Math.abs((under(alone, k) ?? -99) - s.y0) < 1, side = here(2) && !here(-2) ? 1 : -1;
   ok(here(side * 2), `${name}: no floor before the seam`);
   const go = { x: -side * n[0], z: -side * n[1] }, from = [mid[0] + side * n[0] * 3, s.y0, mid[1] + side * n[1] * 3];
+  const joined = (a.joins ?? []).some((j) => j.to === b.id); // Then he goes on elsewhere.
   { // Nothing there yet: nobody gets through and nobody falls.
     for (const off of [0, 0.4, -0.4]) for (const more of [{ run: true }, { roll: true }, {}]) { const w = calm(open(base({ area: a.id, restArea: a.id, at: [from[0] - n[1] * off * len, from[1], from[2] + n[0] * off * len, 0] }))); w.areas.length && ok(!w.has(b.id), name + ': alone');
       run(w, 4, (_, i) => ({ ...go, ...more, roll: !!more.roll && i % 50 === 0 })); const past = ((w.hero.x - mid[0]) * n[0] + (w.hero.z - mid[1]) * n[1]) * side; ok(past > 0 && w.hero.way === 'ground', `${name}: went through a shut seam, ${past.toFixed(2)} ${w.hero.way} at ${n1([w.hero.x, w.hero.y, w.hero.z])}`);
       // It arrives while he leans on it.
-      w.add([b]); calm(w); run(w, 1.2, () => go); const on = ((w.hero.x - mid[0]) * n[0] + (w.hero.z - mid[1]) * n[1]) * side; ok(on < -0.5 && w.hero.way === 'ground', `${name}: stuck when the other side arrived, ${on.toFixed(2)} ${w.hero.way} at ${n1([w.hero.x, w.hero.y, w.hero.z])}`); }
+      w.add([b]); calm(w); run(w, 1.2, () => go); const on = ((w.hero.x - mid[0]) * n[0] + (w.hero.z - mid[1]) * n[1]) * side; ok((joined ? w.here === b.id : on < -0.5) && w.hero.way === 'ground', `${name}: stuck when the other side arrived, ${on.toFixed(2)} ${w.hero.way} at ${n1([w.hero.x, w.hero.y, w.hero.z])}`); }
   }
   for (const restArea of ['', a.id, b.id, ...areas.map((q) => q.id).filter((q) => q !== a.id && q !== b.id)]) for (const pace of [{}, { run: true }]) {
     const w = calm(open(base({ area: a.id, restArea, at: [...from, 0] }))); w.add([b]); calm(w);
     for (let i = 0; i < 24; i++) { run(w, 0.1, () => ({ ...go, ...pace })); const d = w.keep(); back(d, d.at ?? [w.hero.x, w.hero.y, w.hero.z], `${name}, wakes in ${restArea || 'none'}`); }
   }
 }
+// Which areas are there: never more than three, always the one behind the way he is nearest to, and no two ways so close together that the wrong one stays.
+const ways = (a, id) => [...(a.seams ?? []).filter((s) => s.to === id).map((s) => [(s.a[0] + s.b[0]) / 2, s.y0, (s.a[1] + s.b[1]) / 2]), ...(a.joins ?? []).filter((j) => j.to === id).map((j) => [(j.a[0] + j.b[0]) / 2, j.y0, (j.a[1] + j.b[1]) / 2]), ...a.doors.filter((d) => d.to === id).map((d) => d.at), ...a.links.filter((l) => l.to === id).flatMap((l) => [l.low, l.high])];
+for (const a of areas) { const other = a.sees ? a.next.filter((id) => !a.sees.includes(id)) : []; for (const id of a.next) ok(ways(a, id).length, `${a.id}: nothing says where the way to ${id} is`); for (const id of a.sees ?? []) ok(a.next.includes(id), `${a.id} sees ${id}, which is not next to it`);
+  for (const p of other) for (const q of other) if (p < q) for (const u of ways(a, p)) for (const v of ways(a, q)) ok(Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]) > 30, `${a.id}: the ways to ${p} and ${q} are too close together at ${n1(u)}`); }
+
+// Porches: both ends know each other and have just the same ground, a shut seam waits in the middle, and whoever steps through goes on in the other one, there and back.
+for (const a of areas) for (const j of a.joins ?? []) { const b = areas.find((q) => q.id === j.to), o = b?.joins?.find((q) => q.id === j.at), name = `porch ${j.id}`; ok(!b || o, `${name}: ${j.at} is not in ${j.to}`); if (!o) continue;
+  const len = (q) => Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), L = len(j); ok(o.to === a.id && o.at === j.id && Math.abs(len(o) - L) < 0.01, `${name}: its other end does not fit`); ok((a.seams ?? []).some((s) => s.to === j.to && Math.hypot(s.a[0] + s.b[0] - j.a[0] - j.b[0], s.a[1] + s.b[1] - j.a[1] - j.b[1]) < 0.4), `${name}: no seam in the middle holds him while ${j.to} is not there`);
+  const spot = (q, along, off) => { const u = [(q.b[0] - q.a[0]) / L, (q.b[1] - q.a[1]) / L]; return [q.a[0] + u[0] * along - u[1] * off, q.a[1] + u[1] * along + u[0] * off]; }, w = calm(open(base({ area: a.id, restArea: a.id, at: [j.a[0], j.y0, j.a[1], 0] }))); w.add([b]); calm(w);
+  for (let off = -4; off <= 4; off += 0.5) for (let k = 0.25; k < L; k += 0.5) { const p = spot(j, k, off), q = spot(o, k, off), h = w.ground.floorAt(p[0], p[1], j.y0 + 0.6), g = w.ground.floorAt(q[0], q[1], o.y0 + 0.6), at = `${n1(p)} against ${n1(q)}`; ok((h === null) === (g === null) && (h === null || Math.abs(h - j.y0 - g + o.y0) < 0.02), `${name}: other ground at ${at}`); ok(w.ground.blocked(p[0], p[1], j.y0, 0.35) === w.ground.blocked(q[0], q[1], o.y0, 0.35), `${name}: other walls at ${at}`); }
+  for (const way of [1, -1]) for (const more of [{}, { run: true }, { roll: true }]) { const s = spot(j, L / 2, -2 * way), e = spot(j, L / 2, 2 * way), t = spot(o, L / 2, 0); w.walk.put(w.hero, s[0], j.y0, s[1], 0); w.look(); if (w.here !== a.id) continue; let passed = 0, dir = { x: (e[0] - s[0]) / 4, z: (e[1] - s[1]) / 4 };
+    for (let i = 0; i < 180 && !passed; i++) { w.step({ ...still(), ...dir, ...more, roll: !!more.roll && i % 40 === 0 }); passed = w.take().filter((n) => n.t === 'passed').length; } ok(passed === 1 && Math.hypot(w.hero.x - t[0], w.hero.z - t[1]) < 1 && Math.abs(w.hero.y - o.y0) < 0.1 && w.here === b.id, `${name}: stepped through and is in ${w.here} at ${n1([w.hero.x, w.hero.y, w.hero.z])}`);
+    run(w, 0.5); ok(w.here === b.id && w.hero.way === 'ground', `${name}: does not stay there`); const d = w.keep(); ok(d.area === b.id && d.at, `${name}: saved in ${d.area}`); } }
+
 if (process.argv[2]) { // An older land.
   const old = (await import(pathToFileURL(process.argv[2]).href)).default; let spots = 0;
   for (const a of old) { const w = calm(new World(parts({ gear: tables[0], blows: tables[1], foes: tables[2] }), old, base({ area: a.id })));

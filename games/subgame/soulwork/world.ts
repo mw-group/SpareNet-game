@@ -7,6 +7,7 @@
 import type { Folk } from './talk';
 import type { Area, Body, Deeds, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
 import { DEG, STEP } from './types';
+import { through } from './borders';
 import { long, pace, Walk } from './walk';
 
 /** What the other parts hand in: main.ts and the checks put them together, see parts.ts. */
@@ -41,6 +42,8 @@ export interface Parts {
   foeStep(field: Field, foe: Body, order: Order, dt: number): void;
   land(field: Field, dt: number): void;
   fallen(field: Field, body: Body, deep: number): void;
+  /** The hero goes on elsewhere, with everything he is doing turned round. */
+  turnBy(body: Body, turn: number, way: (x: number, z: number) => [number, number]): void;
   /** Moves on what was thrown; foes near where it comes down hear it. */
   fly(field: Field, dt: number): void;
   /** What is in the air. */
@@ -74,6 +77,8 @@ const heightOf = (f: Floor): [number, number] => { const y = f.p.map((c) => c[2]
 
 /** So long the hero must be in another area before one that is no longer next to him is let go: he may turn round at the seam. */
 const LINGER = 8;
+/** How many areas are there beside the one he is in; from how many metres before its way in one is fetched, how many more it stays, and how much nearer another has to be to take its place: so nobody who walks to and fro has them fetched each time. */
+const BESIDE = 2, FETCH = 60, KEEP = 20, NEARER = 8;
 
 export class World implements Field {
   now = 0;
@@ -132,6 +137,12 @@ export class World implements Field {
   place(foe: Body): FoePlace | null { return this.places.get(foe.id) ?? null; }
 
   // ───────── The areas ─────────
+  /** Through the middle of a porch he goes on in the other one, which lies elsewhere and looks just the same (docs/SCALE.md). What lies about or flies stays behind. */
+  private passes(was: Spot): void {
+    const h = this.hero; if (h.way !== 'ground' || h.stance === 'dead') return; const p = through(this.areas, this.here, was, h); if (!p) return;
+    Object.assign(h, p.at(h)); h.from = h.y; this.parts.turnBy(h, p.turn, p.way); this.walk.safe = this.walk.safe.map((q) => p.at(q));
+    this.near = null; this.held = null; this.tell({ t: 'passed', to: p.to, turn: p.turn }); this.look();
+  }
   /** More of the world is there: the ground is laid anew, its foes take their places. */
   add(areas: Area[]): void {
     const more = areas.filter((a) => !this.areas.some((o) => o.id === a.id)); if (!more.length) return;
@@ -164,12 +175,22 @@ export class World implements Field {
   private left = new Set<string>();
   private leaves(): void { for (const a of this.areas) for (const p of a.people) if (!this.left.has(p.who) && this.folk?.gone(p.who, this.deeds)) { this.left.add(p.who); this.ground.open('left-' + p.who); } }
   has(id: string): boolean { return this.areas.some((a) => a.id === id); }
-  /** Ids of areas that should be fetched now; for a dead hero first the one he will wake in. */
-  wanted(): string[] { const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; return [...(this.dead && r ? [r] : []), ...(a?.next ?? [])].filter((id) => !this.has(id)); }
+  /** Ids of areas that should be fetched now; for a dead hero first the one he will wake in. While there are as many as there is room for, one has to go first. */
+  wanted(): string[] { const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; return [...(this.dead && r ? [r] : []), ...(a && this.areas.length <= BESIDE ? this.about(a) : [])].filter((id) => !this.has(id)); }
+  /** The neighbours that have to be there: those one sees, and as many of the others as there is room for, the nearest first. */
+  private about(a: Area): string[] {
+    if (!a.sees) return a.next; const sees = a.sees, far = (id: string, less: number): number => this.wayTo(a, id) - (this.has(id) ? less : 0);
+    return [...sees, ...a.next.filter((id) => !sees.includes(id) && far(id, KEEP) < FETCH).sort((p, q) => far(p, NEARER) - far(q, NEARER)).slice(0, Math.max(1, BESIDE - sees.length))];
+  }
+  /** Metres to the nearest way that leads from this area into that one; 0 if the map does not say where it is. */
+  private wayTo(a: Area, id: string): number {
+    const h = this.hero, at = [...(a.seams ?? []).filter((s) => s.to === id).map((s) => [(s.a[0] + s.b[0]) / 2, s.y0, (s.a[1] + s.b[1]) / 2]), ...(a.joins ?? []).filter((j) => j.to === id).map((j) => [(j.a[0] + j.b[0]) / 2, j.y0, (j.a[1] + j.b[1]) / 2]), ...a.doors.filter((d) => d.to === id).map((d) => d.at), ...a.links.filter((l) => l.to === id).flatMap((l) => [l.low, l.high])];
+    return at.length ? Math.min(...at.map(([x, y, z]) => Math.hypot(x - h.x, y - h.y, z - h.z))) : 0;
+  }
   /** Ids of areas that may go: neither here nor next to here, and nobody in them has to do with the hero. `now`: without lingering. */
   stale(now = false): string[] {
     const a = this.areas.find((q) => q.id === this.here); if (!a || (!now && (this.hereT < LINGER || this.dead || this.room || this.hero.way !== 'ground'))) return [];
-    return this.areas.filter((q) => q !== a && !a.next.includes(q.id) && (now || !this.foes.some((f) => f.stance !== 'dead' && this.parts.awake(f) && q.foes.includes(this.places.get(f.id)!)))).map((q) => q.id);
+    const about = this.about(a); return this.areas.filter((q) => q !== a && !about.includes(q.id) && (now || !this.foes.some((f) => f.stance !== 'dead' && this.parts.awake(f) && q.foes.includes(this.places.get(f.id)!)))).map((q) => q.id);
   }
   /** Seconds since the hero came into this area. */
   private hereT = 0;
@@ -231,7 +252,7 @@ export class World implements Field {
     // Struck on the ladder one lets go.
     if (h.way === 'climb' && (h.stance === 'hurt' || h.stance === 'down')) this.walk.drop(h);
     const up = this.climbs(wish);
-    if (h.stop <= 0) this.walk.step(h, dt, up, wish.run);
+    const was = { x: h.x, y: h.y, z: h.z }; if (h.stop <= 0) { this.walk.step(h, dt, up, wish.run); this.passes(was); }
     for (const f of this.foes) if (f.stop <= 0) this.walk.step(f, dt);
     this.keepIn(); this.boards(dt);
     this.parts.land(this, dt); this.parts.fly(this, dt); if (this.over.length) for (const q of this.parts.above(this, this.over, dt)) this.tell({ t: 'crashed', ...q });

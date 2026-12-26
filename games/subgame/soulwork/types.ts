@@ -9,14 +9,16 @@ export interface Spot { x: number; y: number; z: number }
 // ───────── The land (written by 06 in content/areas, see map/ground.ts) ─────────
 
 /** A convex, flat slab: its corners in order, each [x, z, y]. Slanted is allowed, bent is not (use two). `thick` is measured downwards. */
-export interface Floor { p: [number, number, number][]; look: string; thick?: number;
+/** Only while this holds, see borders.ts: steps of the great scale (0 to 3), any of them, and marks in the deeds, all of them, or with a `!` before it not. */
+interface Timed { when?: (number | string)[] }
+export interface Floor extends Timed { p: [number, number, number][]; look: string; thick?: number;
   /** A bridge or board: gives way under a hero more laden than this (0 to 3). */
   bears?: number;
   /** Is there only once this door is open: a wall that fell over and lies as a slope. */
   door?: string }
 /** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open; 'left-<who>' opens when that person has gone for good. */
-export interface Wall { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
-interface Placed { id: string; at: [number, number, number]; yaw?: number }
+export interface Wall extends Timed { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
+interface Placed extends Timed { id: string; at: [number, number, number]; yaw?: number }
 /** `guide`: where the lamplighter stands beside it, x, y, z, and where she looks (docs/GUIDE.md). */
 export interface Rest extends Placed { guide?: [x: number, y: number, z: number, yaw: number] }
 export interface FoePlace extends Placed {
@@ -35,9 +37,9 @@ export interface FoePlace extends Placed {
 export interface ItemPlace extends Placed { item: string; count?: number; /** Lies in something that is opened. */ chest?: boolean }
 export interface PersonPlace extends Placed { who: string; /** Stands here only while this stage of its story is reached. */ stage?: string }
 /** `side`: the point of the side it can be opened from; without it from both. `key`: an item one must carry. */
-export interface Door { id: string; at: [number, number, number]; yaw: number; wide: number; side?: [number, number, number]; key?: string; /** The area behind it: it opens only once that is there. */ to?: string }
+export interface Door extends Timed { id: string; at: [number, number, number]; yaw: number; wide: number; side?: [number, number, number]; key?: string; /** The area behind it: it opens only once that is there. */ to?: string }
 /** A ladder or a lift between two places. `first`: the end at which it must be set going once ('low' or 'high'); without it, it works at once. */
-export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
+export interface Link extends Timed { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
   /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
   needs?: number;
   /** The first time it goes down by itself, and who let it go stays where he is. After that it is a lift like others. */
@@ -56,10 +58,14 @@ export interface Area {
   id: string;
   /** Areas that must be there while the hero is in this one: whatever is seen or stepped into from here. */
   next: string[];
+  /** Neighbours that can be seen from in here, and are there all the time. Without it all are. Of the others only the one is there whose way in is nearest: a graphics card has no room for four. */
+  sees?: string[];
   /** Whose painted parts it is built from (KITS in models.ts), if not its own. */
   kit?: string;
   /** Across every open way into another area: nobody passes while that one is not there yet. */
   seams?: { to: string; a: [number, number]; b: [number, number]; y0: number; y1: number }[];
+  /** Lines across the middle of a porch: whoever steps over one goes on in the porch `at` of the area `to`, which has just the same shape and may lie anywhere (docs/SCALE.md, part two). `a` and `b` are the same two corners in both. */
+  joins?: { id: string; to: string; at: string; a: [number, number]; b: [number, number]; y0: number; when?: (number | string)[] }[];
   /** Where a new journey begins, in the first area. */
   start?: [x: number, y: number, z: number, face: number];
   floors: Floor[]; walls: Wall[];
@@ -72,8 +78,8 @@ export interface Area {
   /** Air of its own at a place: its name in sound/ear.ts, the middle and how far it reaches. */
   airs?: { air: string; at: [number, number, number]; r: number }[];
   /** Only for the eye, never in the way: model, place, turn, size. */
-  props: { model: string; at: [number, number, number]; yaw?: number; scale?: number }[];
-  lamps: { at: [number, number, number]; color?: string; radius: number }[];
+  props: { when?: (number | string)[]; model: string; at: [number, number, number]; yaw?: number; scale?: number }[];
+  lamps: { when?: (number | string)[]; at: [number, number, number]; color?: string; radius: number }[];
   sights: { from: [number, number, number]; to: [number, number, number]; what: string }[];
 }
 
@@ -223,6 +229,8 @@ export type News =
   | { t: 'shed'; who: Body; count: number }
   | { t: 'room' | 'won'; room: string; boss: Body }
   | { t: 'area'; id: string }
+  /** He has gone through the middle of a porch and is in the other one now: every heading, that of the eye as well, turns by so many degrees, and nobody is kept in view any more. */
+  | { t: 'passed'; to: string; turn: number }
   | { t: 'woke' };
 
 /** What every part may see and do. world.ts makes it; the parts get it handed in and keep nothing of it. */

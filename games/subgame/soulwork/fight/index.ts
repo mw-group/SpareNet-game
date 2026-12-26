@@ -64,6 +64,11 @@ export function refresh(b: Body): void {
 }
 export const isHero = (b: Body): b is HeroBody => b.sort === 'hero';
 
+/** He stands somewhere else now, turned round: what he is doing goes on in the new direction. `way` turns a direction on the ground. */
+export function turnBy(b: Body, turn: number, way: (x: number, z: number) => [number, number]): void {
+  const m = mind(b); b.face += turn; b.target = null; [b.vx, b.vz] = way(b.vx, b.vz); [m.dx, m.dz] = way(m.dx, m.dz); [m.sx, m.sz] = way(m.sx, m.sz); [m.gx, m.gz] = way(m.gx, m.gz);
+}
+
 // ───────── Beginning and ending ─────────
 
 function stance(b: Body, s: Body['stance'], move = ''): void { b.stance = s; b.t = 0; b.move = move; }
