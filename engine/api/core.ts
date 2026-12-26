@@ -137,9 +137,14 @@ export interface Ctx {
    */
   load(names: string[]): Promise<void>;
   /**
-   * Let loaded files go again, to keep a long game small: names of assets.images, assets.models and assets.data only.
+   * Let loaded files go again, to keep a long game small: names of assets.images, assets.models, assets.data,
+   * assets.sounds and assets.music.
    * Nothing on screen may still use them (on the 3D stage, remove the things; the stage then drops what it
-   * had prepared from the file, and throws if one still stands). `ctx.load([name])` brings a file back.
+   * had prepared from the file, and throws if one still stands). A sound must not be running: music, a
+   * repeating sound (audio.loop) or a song (audio.track) that is still heard makes this throw, so stop it first;
+   * a short sound from audio.play that is still sounding plays to its end.
+   * `ctx.load([name])` brings a file back. After a release audio.play stays silent until then; audio.music,
+   * audio.loop and audio.track fetch their file again by themselves.
    */
   release(names: string[]): void;
   /** Start a type module for the current scene. Games call the module's own entry function instead (platformer(ctx), grid(ctx, ...)). */

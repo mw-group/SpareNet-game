@@ -661,11 +661,14 @@ export class Runtime {
   /** ctx.load: every asset of these names, whatever its kind. */
   private release(names: string[]): void {
     for (const name of names) {
-      const keys = ['models:' + name, 'images:' + name, 'data:' + name].filter((key) => this.loaders.has(key));
-      if (keys.length === 0) { console.error(`[mw] release: the game lists no picture, model or data named "${name}" (other kinds stay loaded)`); continue; }
+      const keys = ['models:' + name, 'images:' + name, 'data:' + name, 'sounds:' + name, 'music:' + name].filter((key) => this.loaders.has(key));
+      if (keys.length === 0) { console.error(`[mw] release: the game lists no picture, model, data, sound or music named "${name}" (other kinds stay loaded)`); continue; }
       for (const key of keys) {
         if (this.fetching.has(key)) { console.error(`[mw] release: "${name}" is still on its way; let it arrive first`); continue; }
         if (!this.fetched.has(key)) continue;
+        // A sound that is still heard as music, as a repeating sound or as a song is in use, like a model that still stands.
+        const sound = this.clips[key];
+        if (sound && ((this.music.clip === sound && this.music.playing) || this.loops.uses(sound.nativeUrl))) throw new Error(`[mw] release: "${name}" is still playing; stop it first`);
         for (const tell of this.releasing) tell(name);
         this.fetched.delete(key);
         this.unloaders.get(key)?.();
@@ -735,6 +738,18 @@ export class Runtime {
           this.clips[kind + ':' + name] = err ? null : clip;
           next(!err);
         });
+      });
+    }
+    for (const kind of ['sounds', 'music'] as const) {
+      for (const [name, file] of Object.entries(a[kind] ?? {})) this.unloaders.set(kind + ':' + name, () => {
+        const key = kind + ':' + name, clip = this.clips[key];
+        delete this.clips[key];
+        if (clip) {
+          if (this.music.clip === clip) { this.music.stop(); this.music.clip = null; }
+          // Repeating sounds and songs keep their own decoded copy.
+          this.loops.drop(clip.nativeUrl);
+        }
+        resources.release(bare(file), AudioClip);
       });
     }
     const lang = typeof navigator !== 'undefined' ? navigator.language.slice(0, 2) : 'en';

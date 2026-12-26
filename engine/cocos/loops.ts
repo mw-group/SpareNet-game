@@ -179,6 +179,8 @@ export class Loops {
   private songOut: GainNode | null = null;
   private buffers = new Map<string, Promise<AudioBuffer | null>>();
   private live = new Set<Voice>();
+  /** Which sound file each running voice or song plays, so that a file in use is not let go (ctx.release). */
+  private using = new Map<Voice | Song, string>();
   private level = 1;
   private songLevel = 1;
   private held = false;
@@ -194,7 +196,7 @@ export class Loops {
     const v = new Voice(this, opts?.volume ?? 1, opts?.rate ?? 1);
     this.live.add(v);
     const out = this.out;
-    void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u) : null)).then((b) => { if (b) v.begin(ac, out, b); else v.stop(); });
+    void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u, v) : null)).then((b) => { if (b) v.begin(ac, out, b); else v.stop(); });
     return v;
   }
 
@@ -206,15 +208,21 @@ export class Loops {
     const s = new Song(this, opts?.volume ?? 1, opts?.from ?? 0, !!opts?.trim);
     this.songs.add(s);
     const out = this.songOut;
-    void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u) : null)).then((b) => { if (b) s.begin(ac, out, b); else s.stop(); });
+    void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u, s) : null)).then((b) => { if (b) s.begin(ac, out, b); else s.stop(); });
     return s;
   }
   private songs = new Set<Song>();
-  forgetSong(s: Song) { this.songs.delete(s); }
+  forgetSong(s: Song) { this.songs.delete(s); this.using.delete(s); }
   /** True while the game is paused. */
   get holding() { return this.held; }
 
-  forget(v: Voice) { this.live.delete(v); }
+  forget(v: Voice) { this.live.delete(v); this.using.delete(v); }
+
+  /** True while a repeating sound or a song from this file is running or about to begin. */
+  uses(url: string): boolean { for (const u of this.using.values()) if (u === url) return true; return false; }
+
+  /** Lets the decoded sound of this file go. The next voice or song that wants it fetches and decodes it again. */
+  drop(url: string) { this.buffers.delete(url); }
 
   stopAll() { for (const v of [...this.live]) v.stop(0.05); for (const s of [...this.songs]) s.stop(0.05); }
 
@@ -254,7 +262,9 @@ export class Loops {
     return ac;
   }
 
-  private buffer(ac: AudioContext, url: string): Promise<AudioBuffer | null> {
+  private buffer(ac: AudioContext, url: string, by: Voice | Song): Promise<AudioBuffer | null> {
+    // A voice or song the game stopped before its file arrived is no longer on the lists and holds nothing.
+    if (this.live.has(by as Voice) || this.songs.has(by as Song)) this.using.set(by, url);
     let b = this.buffers.get(url);
     if (!b) {
       b = fetch(url).then((r) => r.arrayBuffer()).then((bytes) => ac.decodeAudioData(bytes))
