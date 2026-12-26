@@ -1,6 +1,6 @@
 # Writes the briefs of the blows of the pillar's foes, made on their accepted rigs: python3 soulwork-pillarfoes.py leaner recarver caller straightener (only those whose models are there).
 # Times and steps follow soulwork/content/foes.ts, what must be seen follows soulwork/docs/FOES.md, third area.
-import os, runpy
+import json, os, runpy
 here = os.path.dirname(os.path.abspath(__file__))
 field = runpy.run_path(os.path.join(here, 'soulwork-fieldfoes.py'))
 foe, STAB, IDLE = (field[k] for k in ('foe', 'STAB', 'IDLE'))
@@ -66,3 +66,6 @@ foe('sw-moves-straightener2', 'the Straightener, second part: the body', 'sw-str
   14 rise, 1.40 s, from the last pose of open up into idle; 15 up-rise, the same into idle2.
   16 die, 6.00 s: stands once more upright, sets the ruler on the floor beside him, looks from it to the needle and to the plumb bob (0.0-2.2); his lips say something short; then he lets go. He does not fall, he folds: joint by joint, neat, without a sound, till he lies on the floor as a narrow straight stroke (2.4-4.6). The ruler stands alone, leans, falls, and lies exactly beside him (4.4-5.2).""",
   'One of him, 4.4 m tall, 1 to 14 metres away, seen from below by a man of 1.8 m.', "Very old, very exact, stiff in every joint but never weak. When he gives way it is folding, not collapsing. In 'stand' and 'die' take the time that is given: these are the two moments in which one understands him.", 26000)
+
+pillar = runpy.run_path(os.path.join(here, 'soulwork-pillar.py'))
+for n in ('leaner', 'recarver', 'caller', 'straightener', 'straightener2'): pillar['_note']('sw-moves-' + n, pillar['ONCE'])

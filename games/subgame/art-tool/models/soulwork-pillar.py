@@ -64,3 +64,17 @@ In the right hand THE LONG RULE: 6.4 m long, 0.24 m wide, 6 cm thick, lead grey,
   'walk2' the same upright at 2.0 m/s in 1.7 s.
 - The skin must survive this: the ruler lifted straight up over the head with both arms and brought down level before him; the trunk turned 100 degrees to each side with the ruler level at the height of a man's breast; the whole body bent over to its left side by 30 degrees; one knee on the floor, trunk forward 45 degrees; lying on the belly.""",
   ', and below it: from the front on a black, a middle grey and a pale ground with a man of 1.8 m as a grey outline beside him, slanting and upright; the face large; the hard poses; 10 moments of the walk', BODY)
+
+# The machine: every start of Blender uses up something of the graphics system that only a restart gives back.
+ONCE = """
+BLENDER IS SCARCE HERE: start it as seldom as you can, at most about ten times in the whole run. Put the building, all checks, all film strips, all angles and the export of one round into ONE start; look at many poses joined in one picture; never start it for a single view or a single number. Read finished .glb files with plain python or node instead. If Blender crashes at its start, try once more after a minute, then stop and say so."""
+DULL = """
+CLOTH IS DULL. The last figures came out with long, hard, white, speckled streaks down backs, sleeves, trousers and boots, as if they were wet leather or metal. Not so: old, dry, matt cloth in broad calm strokes, big quiet dark and middle patches; the pale rim is thin (1.5 to 3 cm), broken, and lies ONLY along the outer upper edges, never down the middle of a surface, never on both sides of a seam. Look at it from 45, 90, 135 and 180 degrees as well: the sides and the back get the same care as the front."""
+def _note(name, *texts):
+  p = os.path.join(here, name + '.json')
+  if not os.path.exists(p): return
+  d = json.load(open(p))
+  for t in texts:
+    if t not in d['keep']: d['keep'] += t
+  json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
+for n in ('sw-leaner', 'sw-recarver', 'sw-caller', 'sw-straightener'): _note(n, ONCE, DULL)
