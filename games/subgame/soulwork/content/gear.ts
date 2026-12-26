@@ -9,8 +9,10 @@ const tables: GearTables = {
     /** Seconds without effort before stamina comes back, and how much comes back in a second. */
     rest: 0.5, regen: 42,
   },
-  // The one with the bowls puts what she is given into the broth: fish and jam make it more, leek and tomato make it better. Marks: content/people.ts.
-  gifts: { 'bowls-fish': { drinks: 1 }, 'bowls-leek': { heal: 5 }, 'bowls-tomato': { heal: 5 }, 'bowls-jam': { drinks: 1 } },
+  // Only she who tends the lamps can better the flask: one thing, one step. Ten of each lie in the ten areas, one of each in every area.
+  flask: { most: 10, more: { drinks: 1, item: 'flask-more' }, better: { heal: 5, item: 'flask-better' } },
+  // Games begun before that: what the one with the bowls put into the broth counts as a step. Marks: content/people.ts.
+  gifts: { 'bowls-fish': 'more', 'bowls-jam': 'more', 'bowls-leek': 'better', 'bowls-tomato': 'better' },
   // Share of what he can bear, up to which the grade holds. What a grade does to a roll, to breath and to blows: content/blows.ts, grades.
   tiers: [{ id: 'light', upTo: 0.3 }, { id: 'even', upTo: 0.7 }, { id: 'heavy', upTo: 1 }, { id: 'pressed', upTo: 99 }],
   // Per point: the first number up to `bend` points, the second beyond.

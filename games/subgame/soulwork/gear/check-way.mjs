@@ -111,12 +111,13 @@ function witness(w) {
 const NOTICE = { masher: 0.5, first: 1, usual: 1.6, skilled: 2.5 };
 const unfair = (d) => (d.by === 'fall' || d.by === 'from above' || !d.sight ? '' : d.sight.wall ? 'through a wall' : d.sight.seen < Math.min(0.5, d.sight.long * 0.8) ? `not in the picture (${d.sight.no})` : d.sight.free < 0.25 ? 'still reeling from the last blow' : '');
 
-/** Out of the first area he comes with five levels, a stranger to such games with ten; the weapon once made better, the lid, the coat, two rivets left and the bowls full. */
+/** Out of the first area he comes with five levels, a stranger to such games with ten; the weapon once made better, the lid, the coat, two rivets left; FLASK=1,1 are the steps of the flask, more sips and better ones. */
+const FLASK = (process.env.FLASK ?? '1,1').split(',').map(Number);
 function begins(who, weapon) {
   const g = gear.freshGear(); if (AREA === 'gate') return g;
   const n = +(process.env.LEVELS ?? (who === 'first' ? 10 : 5)), l = LIKES[weapon], stats = { ...g.stats }; for (let i = 0; i < n; i++) stats[l[i % l.length]]++;
   const wear = (process.env.WEAR ?? 'coat') + '-', cloth = Object.fromEntries(Object.keys(T.gear.clothes).filter((k) => k.startsWith(wear)).map((k) => [k, 1]));
-  return { ...g, stats, up: { [weapon]: +(process.env.UP ?? 1) }, bag: { ...g.bag, ...cloth, [weapon]: 1, lid: 1, rivet: 2 }, done: ['bowls-fish'], weight: +(process.env.WEIGHT ?? 0) };
+  return { ...g, stats, up: { [weapon]: +(process.env.UP ?? 1) }, bag: { ...g.bag, ...cloth, [weapon]: 1, lid: 1, rivet: 2 }, flask: { more: FLASK[0], better: FLASK[1] }, weight: +(process.env.WEIGHT ?? 0) };
 }
 export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log = false } = {}) {
   sent = 1; const w = new World(parts(T), AREAS, { ...fresh(''), ...begins(who, weapon) }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero;

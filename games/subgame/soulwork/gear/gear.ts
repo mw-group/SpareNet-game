@@ -34,6 +34,11 @@ export interface Weapon {
 export type Cut = 'lead' | 'hollow';
 /** `up` with the way each weapon was cut. Old saves have none. */
 export type Cuts = Deeds & { cuts?: Record<string, Cut> };
+/** The two ways the flask gets better: more sips, or more life from each. */
+export type Better = 'more' | 'better';
+export type Flask = Record<Better, number>;
+/** `null`: she has not given it to him yet. Missing: a game begun before that, he has had it all along. */
+export type Flasked = Deeds & { flask?: Flask | null };
 /** What the gear does besides the numbers of the fight. */
 export interface Worn extends Build {
   /** Share of the harm that is left of a fall, and of what is thrown or drops from above. */
@@ -52,8 +57,10 @@ export interface Worn extends Build {
 export interface Cloth { slot: Slot; weight: number; less: number; trait?: string; /** What stays outside besides, by the grade of load. */ laden?: Record<Load, number> }
 export interface GearTables {
   hero: { hp: number; stamina: number; bear: number; drinks: number; heal: number; rest: number; regen: number };
-  /** What stays with the hero once a mark is in `deeds.done`: more sips, more life from each. */
-  gifts: Record<string, { drinks?: number; heal?: number }>;
+  /** The flask: both ways to better it go up to `most`; what one step gives, and the thing that has to be handed over for it. */
+  flask: { most: number; more: { drinks: number; item: string }; better: { heal: number; item: string } };
+  /** Marks in `deeds.done` of games begun before the flask was hers to better: each counts as one step. */
+  gifts: Record<string, Better>;
   tiers: Tier[];
   stats: Record<string, { of: 'hp' | 'stamina' | 'bear' | 'arm' | 'hand'; each: [number, number]; bend: number }>;
   level: { first: number; more: number };
@@ -91,7 +98,26 @@ export function gain(stat: string, n: number): number {
   return Math.min(n, s.bend) * s.each[0] + Math.max(0, n - s.bend) * s.each[1];
 }
 const sum = (d: Deeds, of: string): number => Object.keys(T.stats).reduce((all, k) => all + (T.stats[k].of === of ? gain(k, d.stats[k] ?? 0) : 0), 0);
-const gift = (d: Deeds, of: 'drinks' | 'heal'): number => (d.done ?? []).reduce((n, mark) => n + (T.gifts[mark]?.[of] ?? 0), 0);
+
+/** How far the flask has come, or null while he has none. Of an old game the marks in `done` say it. */
+export function flask(d: Flasked): Flask | null {
+  if (d.flask !== undefined) return d.flask;
+  const n = (of: Better): number => (d.done ?? []).filter((mark) => T.gifts[mark] === of).length;
+  return { more: n('more'), better: n('better') };
+}
+/** How often he can drink and what each sip gives, at these steps. */
+export const flaskHolds = (f: Flask | null): { drinks: number; heal: number } => f ? { drinks: T.hero.drinks + f.more * T.flask.more.drinks, heal: T.hero.heal + f.better * T.flask.better.heal } : { drinks: 0, heal: 0 };
+/** She hands it to him. Whoever has one keeps it as it is. */
+export const givenFlask = (d: Flasked): Flasked => ({ ...d, flask: flask(d) ?? { more: 0, better: 0 } });
+/** How many of the things for this step he carries that she would still take. */
+export function mayBetter(d: Flasked, of: Better): number { const f = flask(d); return f ? Math.min(d.bag[T.flask[of].item] ?? 0, T.flask.most - f[of]) : 0; }
+/** He gives her one: one step, for good. Null when he has none, or the flask can hold no more. Filling it is up to the fight. */
+export function better(d: Flasked, of: Better): Flasked | null {
+  const f = flask(d), item = T.flask[of].item;
+  if (!f || mayBetter(d, of) <= 0) return null;
+  const bag = { ...d.bag, [item]: d.bag[item] - 1 }; if (!bag[item]) delete bag[item];
+  return { ...d, bag, flask: { ...f, [of]: f[of] + 1 } };
+}
 
 const cutOf = (d: Cuts | undefined, item: string): { weight: number; poise: number; pace: number } | null => { const c = d?.cuts?.[item]; return c ? T.improve.cuts[c] : null; };
 /** With the deeds it is the weight of his own piece, lead-filled or hollow. */
@@ -157,7 +183,7 @@ export function build(d: Deeds, hot = false): Worn {
     load, absorb: Math.min(0.5, less), moves,
     // Without a shield the weapon itself is held up.
     shield: B.shields[w?.both ? 'blade' : worn.left ?? 'blade'] ?? null,
-    drinks: h.drinks + gift(d, 'drinks'), heal: h.heal + gift(d, 'heal'),
+    ...flaskHolds(flask(d)),
     sip: traits.has('sure-drink'), slick: traits.has('no-hook'),
     ghost: load === 'light' && traits.has('empty-pan') && d.weight === 0 ? T.traits['empty-pan'] : 0,
     firm: traits.has('rooted') ? T.traits.rooted : 0,

@@ -54,7 +54,17 @@ want(twice.lost === 30 && twice.deeds.drop.weight === 10, 'a second heap takes t
 const tagged = G.leave({ ...dress(once, 'luggage-tag'), weight: 10 }, 10, [5, 0, 0]);
 want(tagged.lost === 0 && tagged.deeds.drop.weight === 40 && !tagged.deeds.worn.ring1, 'the luggage tag joins both heaps once, then it is gone');
 want(G.build(deeds()).drinks === 4 && G.build(deeds({ done: ['bowls-fish', 'bowls-leek'] })).drinks === 5 && G.build(deeds({ done: ['bowls-leek'] })).heal === 50, 'the fish is one more sip, the leek makes every sip better');
-want(G.build(deeds({ done: ['bowls-fish', 'bowls-leek', 'bowls-tomato', 'bowls-jam'] })).drinks === 6 && G.build(deeds({ done: ['bowls-tomato'] })).heal === 50, 'jam and tomato of the second area do the same once more');
+want(G.build(deeds({ done: ['bowls-fish', 'bowls-leek', 'bowls-tomato', 'bowls-jam'] })).drinks === 6 && G.build(deeds({ done: ['bowls-tomato'] })).heal === 50, 'in a game begun before, jam and tomato of the second area do the same once more');
+// The flask: none until she gives it, then one thing one step, up to ten of each.
+{
+  const none = deeds({ flask: null }), f = T.flask, bag = { [f.more.item]: 12, [f.better.item]: 1 };
+  want(G.build(none).drinks === 0 && G.flask(none) === null && G.better({ ...none, bag }, 'more') === null, 'before she gives it there is no flask, nothing to drink and nothing to better');
+  let d = G.givenFlask({ ...none, bag }); want(G.build(d).drinks === 4 && G.build(d).heal === 45 && G.givenFlask(deeds({ flask: { more: 3, better: 2 } })).flask.more === 3, 'she gives it full of four; one he has already stays as it is');
+  let n = 0; for (let q; (q = G.better(d, 'more')); n++) d = q; want(n === 10 && G.build(d).drinks === 14 && d.bag[f.more.item] === 2 && G.mayBetter(d, 'more') === 0, 'ten steps make fourteen sips, and the eleventh is not taken');
+  d = G.better(d, 'better'); want(G.build(d).heal === 50 && !(f.better.item in d.bag) && G.better(d, 'better') === null, 'one thing, one step, five more life; with none in the bag nothing happens');
+  want(G.flaskHolds({ more: 10, better: 10 }).heal === 95, 'at ten a sip gives 95');
+  const old = deeds({ done: ['bowls-fish', 'bowls-leek', 'bowls-jam'] }); want(JSON.stringify(G.givenFlask(old).flask) === '{"more":2,"better":1}' && G.build({ ...old, flask: { more: 0, better: 0 } }).drinks === 4, 'an old game keeps its steps; once the flask is counted the marks say nothing more');
+}
 for (const [id, c] of Object.entries(T.clothes)) if (c.trait && T.traits[c.trait] === undefined && !['sure-drink', 'no-hook'].includes(c.trait)) want(false, `${id}: no number for ${c.trait}`);
 // Second batch.
 const bearer = (weight) => G.build(dress(deeds({ weight, stats: { ...G.freshGear().stats, shoulder: 4 } }), 'sword', ...set('bearer'))).absorb;
