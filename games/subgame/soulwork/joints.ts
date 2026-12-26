@@ -1,0 +1,165 @@
+// Where walls meet the ground and each other (type module)
+//
+// A flat wall that ends in a straight line on a flat floor looks cut out of paper. For every wall that dress.ts draws as faces
+// this puts there: ground that is darker towards the wall, earth blown against it, a few small stones; whole stones round the
+// corners, long and short by turns, their joints at the height of the painted ones; and one stone across each doorway.
+// Everything follows from the map: nothing here is placed by hand, nothing can be walked into.
+// The pieces and the numbers of COURSES come from art/joints.py.
+
+import type { Part } from '../../../engine/api/stage3d';
+import type { Area, Floor, Wall } from './types';
+
+/** One side of a wall as it was drawn. */
+export interface Side { w: Wall; main: boolean; /** Its two ends, seen from above. */ ends: [[number, number], [number, number]]; n: [number, number]; yaw: number; y0: number; y1: number; pic: string; wild: boolean }
+export interface Piece { x: number; z: number; pic: string; part: Part; side: 'near'; /** Drawn together with the floors of this look. */ look?: string; /** The picture is used as a sheet: the piece has its own place on it. */ sheet?: boolean }
+export interface Tools { over(f: Floor, x: number, z: number): boolean; ground(f: Floor, x: number, z: number): number; apart(w: Wall, x: number, z: number): number; /** The colour that gives a face looking this way its light. */ lit(nx: number, nz: number, k: number): string; groundOf(area: string, look: string): string; under(x: number, y: number, z: number): boolean }
+
+/** Courses of masonry.jpg: from which height to which, in the four metres that repeat; where the upright joints are; how long the long and the short stone are. */
+const COURSES: { y: [number, number]; cut: number[]; l: number; s: number }[] = [
+  {y: [-0.2969, 0.3125], cut: [0.922, 1.75, 3.0, 3.984], l: 0.97, s: 0.66},
+  {y: [0.3125, 0.9688], cut: [0.844, 1.797, 2.453, 3.422], l: 0.97, s: 0.66},
+  {y: [0.9688, 1.375], cut: [0.578, 1.219, 1.422, 2.156, 3.625], l: 0.73, s: 0.64},
+  {y: [1.375, 2.125], cut: [0.844, 1.422, 2.562, 3.281], l: 1.14, s: 0.58},
+  {y: [2.125, 2.5625], cut: [0.578, 1.766, 2.453, 2.828, 3.812], l: 0.98, s: 0.69},
+  {y: [2.5625, 2.9531], cut: [0.766, 1.25, 1.828, 2.062, 2.641, 3.281], l: 0.64, s: 0.58},
+  {y: [2.9531, 3.7031], cut: [0.594, 1.625, 2.359, 3.594], l: 1.03, s: 0.73},
+];
+/** Stones are set round corners so far above the floor; higher up nobody sees the edge from near. */
+const HIGH = 3.1;
+/** On these floors no earth gathers and no shade is laid. */
+const BARE = new Set(['unseen', 'rail', 'roof', 'steps', 'lead', 'slide', 'pan', 'beam', 'crate', 'junk']);
+const WOOD = new Set(['planks', 'wood', 'table']);
+const DEG = 180 / Math.PI;
+const dice = (...k: number[]): number => { const v = Math.sin(k.reduce((s, q, i) => s + q * [12.9898, 78.233, 37.719, 9.151][i], 0)) * 43758.5453; return v - Math.floor(v); };
+
+export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
+  const out: Piece[] = [], sheet = sides.some((s) => s.pic === 'masonry') ? 'masonry' : sides.some((s) => s.pic === 'oldstone') ? 'oldstone' : '';
+  const solid = a.walls.filter((q) => !q.door && q.look !== 'rail' && q.look !== 'unseen');
+  const inWall = (x: number, y: number, z: number): boolean => solid.some((q) => y > q.y0 && y < q.y1 && t.apart(q, x, z) < q.t / 2 - 0.01 && inside(q, x, z));
+  const stone = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], color: string): void => { out.push({ x, z, pic: sheet, sheet: true, side: 'near', part: { kind: 'glb', name: 'p-' + name, at: [x, y, z], turn: [0, yaw, 0], scale, color } }); };
+  /** The level floor on which one stands here beside a wall that goes from y0 to y1. */
+  const floorAt = (x: number, z: number, y0: number, y1: number): { y: number; look: string } | null => {
+    let best: { y: number; look: string } | null = null;
+    for (const f of a.floors) if (!f.door && !f.layer && f.bears === undefined && t.over(f, x, z)) { const y = t.ground(f, x, z); if (y > y0 - 0.4 && y < y1 - 0.4 && (!best || y > best.y)) best = { y, look: f.p.every((q) => Math.abs(q[2] - y) < 0.02) ? f.look : 'unseen' }; }
+    return best && !BARE.has(best.look) ? best : null;
+  };
+  const shade = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], look: string): void => { out.push({ x, z, pic: t.groundOf(a.id, look), look, side: 'near', part: { kind: 'glb', name: 'p-' + name, at: [x, y, z], turn: [0, yaw, 0], scale } }); };
+
+  /** Stones and earth at the foot of a wall, unless something stands there or the floor ends there. */
+  const fall = (name: string, x: number, f: { y: number; look: string }, z: number, yaw: number, k: number, mid: [number, number]): void => {
+    const g = floorAt(...mid, f.y - 0.3, f.y + 2); if (!g || Math.abs(g.y - f.y) > 0.02 || inWall(mid[0], f.y + 0.2, mid[1]) || a.props.some((q) => Math.abs(q.at[1] - f.y) < 1 && Math.hypot(q.at[0] - mid[0], q.at[2] - mid[1]) < 1.3) || a.walls.some((q) => (q.door || q.look === 'crate' || q.look === 'rail') && q.y0 < f.y + 1 && q.y1 > f.y && t.apart(q, ...mid) < q.t / 2 + 0.7)) return;
+    stone(name, x, f.y, z, yaw, [k, k, k], '#bdbdbd');
+  };
+  // ───── The ground along the walls ─────
+  /** The pillar has its triangles used up by what hangs in it. */
+  const few = a.id === 'pillar';
+  for (const s of sides) {
+    const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / 4.2)), part = long / n;
+    for (let i = 0; i < n; i++) {
+      const u = (i + 0.5) * part, x = ax + ux * u, z = az + uz * u, at = (q: number, v: number): [number, number] => [x + ux * q + nx * v, z + uz * q + nz * v], mid = at(0, 0.3), f = floorAt(...mid, s.y0 - 0.6, s.y1); if (!f || inWall(mid[0], f.y + 0.3, mid[1])) continue;
+      const seed = dice(x, z, f.y), same = (q: number, v: number): boolean => { const p = at(q, v), g = floorAt(...p, s.y0 - 0.6, s.y1); return !!g && g.look === f.look && Math.abs(g.y - f.y) < 0.02; };
+      const e = part / 2 - 0.05, wide = [-e, 0, e].every((q) => same(q, 1.16)) ? 0.76 : same(-e, 0.3) && same(e, 0.3) ? 0.24 : 0; if (!wide) continue;
+      // A wall that stands on the edge of a slab hangs a little over the lower ground: the shade begins under it.
+      const hangs = f.y < s.y0 - 0.4, u0 = hangs ? -s.w.t / 2 : 0, [sx, sz] = at(0, u0);
+      shade('shade-' + (few || part < 2 ? 'ab' : 'de')[seed < 0.5 ? 0 : 1], sx, f.y + 0.012 + 0.004 * (Math.abs(nx) > 0.5 ? 1 : 0), sz, s.yaw, [part + 0.004, 1, wide - u0], f.look);
+      // Every few metres something has come down from the wall: less of it out on the plain and where one walks on wood.
+      if (!sheet || long < 1.2 || hangs || dice(x, z, 1) > (few ? 0.42 : a.id === 'field' ? 0.45 : WOOD.has(f.look) ? 0.35 : 0.92)) continue;
+      const small = part < 2.2 || dice(x, z, 2) < 0.3 || WOOD.has(f.look), k = 0.85 + 0.4 * dice(x, z, 3), room = part / 2 - k * (small ? 0.65 : 1), at0 = room > 0 ? (dice(x, z, 4) - 0.5) * 2 * room : 0, p = at(at0, 0); if (room < -0.3) continue;
+      fall(small ? 'fall-c' : dice(x, z, 5) < 0.5 ? 'fall-a' : 'fall-b', p[0], f, p[1], s.yaw, k, at(at0, 0.45 * k));
+    }
+  }
+
+  const square = sides.filter((s) => s.pic === 'masonry' && Math.abs(s.n[0] * s.n[1]) < 1e-3);
+  // ───── Doorways ─────
+  // Nobody wants to see a square hole: a cracked stone carries the wall above, broken ones stick out under its ends and at the foot, and a piece is gone from the edge half way up.
+  // The painted joints run on over all of them, so their stones are as large as those of the wall.
+  const jambs: { x: number; z: number; r: number; y1: number }[] = [];
+  const chip = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], color: string): void => { out.push({ x, z, pic: sheet, side: 'near', part: { kind: 'glb', name: 'p-chip-' + name, at: [x, y, z], turn: [0, yaw, 0], scale, color } }); };
+  for (const w of new Set(square.filter((s) => s.main).map((s) => s.w))) {
+    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; if (long < 0.9 || long > 5 || w.y1 - w.y0 < 0.3) continue;
+    const hold = (c: [number, number], k: number): boolean => solid.some((q) => q !== w && t.apart(q, c[0] + dx / long * k, c[1] + dz / long * k) < q.t / 2 && q.y0 < w.y0 - 1);
+    const feet = a.floors.filter((g) => t.over(g, x, z) && g.look !== 'unseen' && g.look !== 'roof').map((g) => t.ground(g, x, z)).filter((y) => y < w.y0 - 1.6 && y > w.y0 - 9); if (!feet.length || !hold(w.a, -0.15) || !hold(w.b, 0.15)) continue;
+    const foot = Math.max(...feet), deep = (w.t + 0.24) / 1.32, leaf = a.walls.some((q) => !!q.door && t.apart(q, x, z) < 0.6 && q.y0 < w.y0 - 0.5 && q.y1 > foot + 0.5), n: [number, number] = [dz / long, -dx / long];
+    if (w.y1 - w.y0 > 0.6) chip('lintel', x, w.y0, z, Math.atan2(-dz, dx) * DEG, [long / 3 * 0.8, 1, deep], t.lit(n[0], n[1], 0.94));
+    for (const [c, k, q] of [[w.a, 1, 0], [w.b, -1, 1]] as const) {
+      jambs.push({ x: c[0], z: c[1], r: w.t / 2 + 0.12, y1: w.y0 }); const d: [number, number] = [dx / long * k, dz / long * k], yaw = Math.atan2(d[1], -d[0]) * DEG, tone = t.lit(d[0], d[1], 0.94), big = dice(x + q, z, foot);
+      if (!leaf && long > 1.5) { const e = 0.6 + 0.3 * big; chip('corbel', c[0] + d[0] * 0.02, w.y0 - 0.05, c[1] + d[1] * 0.02, yaw, [e, e * (0.9 + 0.2 * dice(x, z, q)), deep], tone); }
+      if (!leaf && foot >= w.y0 - 5) { const e = 0.7 + 0.35 * (1 - big); chip('toe', c[0] + d[0] * 0.07, foot, c[1] + d[1] * 0.07, yaw, [e, e, deep], tone); }
+      const v = dice(z, x, q) < 0.5 ? 1 : -1, o: [number, number] = [n[0] * v, n[1] * v], turnd = Math.abs(-o[1] - d[0]) + Math.abs(o[0] - d[1]) < 0.01 ? o : d, e = 1.1 + 0.6 * dice(x, q, z);
+      chip('edge', c[0] + o[0] * w.t / 2, foot + 0.75 + (w.y0 - foot - 2.2) * dice(q, x, z), c[1] + o[1] * w.t / 2, Math.atan2(turnd[0], turnd[1]) * DEG, [e, e, e], t.lit(o[0], o[1], 0.97));
+    }
+  }
+
+  // ───── Corners ─────
+  const dot = (p: [number, number], q: [number, number]): number => p[0] * q[0] + p[1] * q[1];
+  /** The way from the corner along a side, and how long the side is. */
+  const away = (s: Side, x: number, z: number): { d: [number, number]; long: number } | null => { const [p, q] = s.ends, k = Math.hypot(p[0] - x, p[1] - z) < Math.hypot(q[0] - x, q[1] - z) ? [p, q] : [q, p], long = Math.hypot(k[1][0] - k[0][0], k[1][1] - k[0][1]); return { d: [(k[1][0] - k[0][0]) / long, (k[1][1] - k[0][1]) / long], long }; };
+  const turned = (n: [number, number]): number => Math.atan2(n[0], n[1]) * DEG;
+  /** Every course of the painted wall between two heights. */
+  const courses = (y0: number, y1: number, each: (c: number, y0: number, y1: number, row: number) => void): void => { for (let k = Math.floor(y0 / 4) - 1; k * 4 < y1; k++) COURSES.forEach((c, i) => { const p = c.y[0] + k * 4, q = Math.min(c.y[1] + k * 4, y1); if (c.y[1] + k * 4 > y0 + 0.02 && q - p > 0.18) each(i, p, q, k * 7 + i); }); };
+  /** One stone on a side, from the corner outwards; it ends where the painting has a joint, so that no stone beside it is cut. */
+  const lay = (x: number, z: number, n: [number, number], d: [number, number], room: number, c: number, y0: number, y1: number, want: number, proud: number, inset: number, color: string): void => {
+    const row = COURSES[c], along = Math.abs(d[0]) > 0.5, at = along ? x : z, way = along ? d[0] : d[1]; let long = want, best = 9;
+    for (let j = Math.floor(at / 4) - 1; j <= Math.floor(at / 4) + 1; j++) for (const q of row.cut) { const k = (q + j * 4 - at) * way; if (k > want * 0.6 && k < want * 1.5 && Math.abs(k - want) < best) { best = Math.abs(k - want); long = k + 0.015; } }
+    long = Math.min(long, room); if (long < inset + 0.12) return;
+    const kind = Math.abs(long - row.l) < Math.abs(long - row.s) ? 'l' : 's', yaw = turned(n), right = d[0] * n[1] - d[1] * n[0] > 0;
+    stone(`stone-${c}${kind}-${right ? 'r' : 'l'}`, x + n[0] * proud + d[0] * (inset - proud), y0 + 0.006, z + n[1] * proud + d[1] * (inset - proud), yaw, [long - inset + proud, y1 - y0 - 0.012, proud + 0.01], color);
+  };
+  const near = new Map<string, Side[]>(), key = (x: number, z: number): string => `${Math.round(x)},${Math.round(z)}`;
+  for (const s of square) for (const [x, z] of s.ends) { const k = key(x, z); let g = near.get(k); if (!g) near.set(k, g = []); g.push(s); }
+  const around = (x: number, z: number): Side[] => { const r = new Set<Side>(); for (const i of [-0.5, 0.5]) for (const j of [-0.5, 0.5]) for (const s of near.get(key(x + i, z + j)) ?? []) r.add(s); return [...r]; };
+  const done = new Set<string>();
+  for (const s of square) for (const [x, z] of s.ends) for (const o of around(x, z)) {
+    if (o === s || Math.abs(dot(s.n, o.n)) > 0.1 || !o.ends.some((e) => Math.hypot(e[0] - x, e[1] - z) < 0.06)) continue;
+    const id = `${x.toFixed(1)},${z.toFixed(1)},${s.n},${o.n}`, twin = `${x.toFixed(1)},${z.toFixed(1)},${o.n},${s.n}`; if (done.has(id) || done.has(twin)) continue;
+    const p = away(s, x, z)!, q = away(o, x, z)!; if (dot(p.d, o.n) > -0.9 || dot(q.d, s.n) > -0.9) continue; done.add(id);
+    const f = floorAt(x + (s.n[0] + o.n[0]) * 0.35, z + (s.n[1] + o.n[1]) * 0.35, Math.min(s.y0, o.y0) - 1, Math.max(s.y1, o.y1)) ?? [s, o].map((v) => { const w = away(v, x, z)!.d; return floorAt(x + v.n[0] * 0.4 + w[0] * 0.3, z + v.n[1] * 0.4 + w[1] * 0.3, v.y0, v.y1); }).find((v) => v) ?? null; if (!f) continue;
+    // The ground goes darker round the corner too.
+    const yaw = turned(s.n), right = o.n[0] * s.n[1] - o.n[1] * s.n[0] > 0, c = floorAt(x + (s.n[0] + o.n[0]) * 0.5, z + (s.n[1] + o.n[1]) * 0.5, s.y0, s.y1); if (c && !inWall(x + (s.n[0] + o.n[0]) * 0.08, c.y + 0.2, z + (s.n[1] + o.n[1]) * 0.08) && [s, o].every((v) => !inWall(x + v.n[0] * 0.08 + away(v, x, z)!.d[0] * 0.15, c.y + 0.2, z + v.n[1] * 0.08 + away(v, x, z)!.d[1] * 0.15))) shade('shade-c', x, c.y + 0.014, z, right ? yaw : turned(o.n), [0.74, 1, 0.74], c.look);
+    if (jambs.some((j) => Math.hypot(j.x - x, j.z - z) < j.r && f.y < j.y1 - 1)) continue;
+    const top = Math.min(s.y1, o.y1, f.y + HIGH), place = s.main && !o.main ? o : !s.main && o.main ? s : null, seed = place ? place.ends[0][0] + place.ends[1][0] + (place.ends[0][1] + place.ends[1][1]) * 3 : x + z * 3;
+    courses(Math.max(f.y, s.y0, o.y0), top, (n, y0, y1, row) => {
+      const my = (y0 + y1) / 2, open = [s, o].every((v, i) => { const d = i ? q.d : p.d; return [y0 + 0.04, my, y1 - 0.04].every((y) => y < v.y1 && y > v.y0 - 0.3 && !inWall(x + v.n[0] * 0.08 + d[0] * 0.1, y, z + v.n[1] * 0.08 + d[1] * 0.1)); }) && !inWall(x + (s.n[0] + o.n[0]) * 0.08, my, z + (s.n[1] + o.n[1]) * 0.08); if (!open) return;
+      const proud = 0.026 + 0.022 * dice(seed, row), inset = proud * 2, low = my - f.y < 0.25 ? 0.72 : my - f.y < 0.7 ? 0.88 : 1, dim = (t.under(x + s.n[0] * 0.8, my, z + s.n[1] * 0.8) ? 0.9 : 1) * low;
+      for (const [v, d, room, turn] of [[s, p.d, p.long, 0], [o, q.d, q.long, 1]] as const) {
+        const tone = t.lit(v.n[0], v.n[1], dim * (0.93 + 0.12 * dice(seed, row, turn)));
+        // Across the end of a wall lies one stone, from edge to edge.
+        if (!v.main && room < 1.3) { if (v.ends[0][0] === x && v.ends[0][1] === z || !both(v)) { const m = [(v.ends[0][0] + v.ends[1][0]) / 2, (v.ends[0][1] + v.ends[1][1]) / 2]; stone(`stone-${n}l-b`, m[0] + v.n[0] * proud, y0 + 0.006, m[1] + v.n[1] * proud, turned(v.n), [room + 2 * proud - 2 * inset, y1 - y0 - 0.012, proud + 0.01], tone); } }
+        else lay(x, z, v.n, d, room < 1.9 ? room / 2 : room, n, y0, y1, ((row + turn) % 2 + 2) % 2 ? 0.95 : 0.46, proud, inset, tone);
+      }
+      stone('arris-' + 'abc'[Math.floor(dice(seed, row, 5) * 3)], x + (s.n[0] + o.n[0]) * proud, y0 + 0.006, z + (s.n[1] + o.n[1]) * proud, right ? yaw : turned(o.n), [proud, y1 - y0 - 0.012, proud], t.lit((s.n[0] + o.n[0]) * 0.7071, (s.n[1] + o.n[1]) * 0.7071, dim));
+    });
+  }
+  function both(v: Side): boolean { return v.ends.every(([x, z]) => around(x, z).some((o) => o !== v && Math.abs(dot(v.n, o.n)) < 0.1 && o.ends.some((e) => Math.hypot(e[0] - x, e[1] - z) < 0.06))); }
+
+  // In an inner corner the stones of the two walls reach over each other by turns.
+  for (let i = 0; i < square.length; i++) for (let j = i + 1; j < square.length; j++) {
+    const s = square[i], o = square[j]; if (!s.main || !o.main || Math.abs(dot(s.n, o.n)) > 0.1 || s.y0 > o.y1 || o.y0 > s.y1) continue;
+    const [x, z] = Math.abs(s.n[0]) > 0.5 ? [s.ends[0][0], o.ends[0][1]] : [o.ends[0][0], s.ends[0][1]], reach = (v: Side, d: [number, number]): number => { const k = v.ends.map((e) => (e[0] - x) * d[0] + (e[1] - z) * d[1]); return Math.min(...k) < 0.05 ? Math.max(...k) : 0; }, p = reach(s, o.n), q = reach(o, s.n); if (p < 0.4 || q < 0.4) continue;
+    const mx = x + (s.n[0] + o.n[0]) * 0.3, mz = z + (s.n[1] + o.n[1]) * 0.3, f = floorAt(mx, mz, Math.max(s.y0, o.y0) - 0.5, Math.min(s.y1, o.y1)); if (!f) continue;
+    if (dice(x, z, 11) < (few || a.id === 'field' ? 0.5 : 0.85)) { const right = o.n[0] * s.n[1] - o.n[1] * s.n[0] > 0, k = 0.85 + 0.35 * dice(x, z, 12); fall('fall-k', x, f, z, right ? turned(s.n) : turned(o.n), k, [x + (s.n[0] + o.n[0]) * 0.4 * k, z + (s.n[1] + o.n[1]) * 0.4 * k]); }
+    courses(Math.max(f.y, s.y0, o.y0), Math.min(s.y1, o.y1, f.y + HIGH), (n, y0, y1, row) => {
+      const my = (y0 + y1) / 2; if (inWall(x + (s.n[0] + o.n[0]) * 0.1, my, z + (s.n[1] + o.n[1]) * 0.1)) return;
+      const first = (row % 2 + 2) % 2 === 0, v = first ? s : o, d = first ? o.n : s.n, low = my - f.y < 0.25 ? 0.62 : 0.74;
+      lay(x, z, v.n, d, (first ? p : q) / 2, n, y0, y1, 0.5 + 0.4 * dice(x, z, row), 0.02 + 0.014 * dice(x, z, row, 2), -0.02, t.lit(v.n[0], v.n[1], low));
+    });
+  }
+
+
+  // ───── Where a cliff ends ─────
+  // Its end is a flat face with two straight edges, and where two cliffs meet there is a narrow one across the corner: rock sticks out there, one piece on the other, each as high as chance will have it.
+  for (const s of sides) if (s.pic === 'crag' && !s.main) {
+    const [p, q] = s.ends, wide = Math.hypot(q[0] - p[0], q[1] - p[1]), wx = s.w.b[0] - s.w.a[0], wz = s.w.b[1] - s.w.a[1], end = Math.abs(s.n[0] * wx + s.n[1] * wz) / Math.hypot(wx, wz) > 0.99, m: [number, number] = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (wide < 0.3) continue;
+    const f = [0.6, 1.4, 2.6].map((k) => floorAt(m[0] + s.n[0] * k, m[1] + s.n[1] * k, s.y0 - 0.5, s.y1)).find((v) => v); if (!f) continue;
+    const [x, z] = m; let y = Math.max(s.y0, f.y - 0.3) - 0.4 * dice(x, z, 1);
+    for (let k = 0; k < 3 && y < Math.min(s.y1 - 1.2, f.y + 8); k++) {
+      const high = Math.min(s.y1 - y, 2 + 2.2 * dice(x, z, k, 2)), far = 0.8 + 0.45 * dice(x, z, k, 3); if (!inWall(x + s.n[0] * 0.15, y + high / 2, z + s.n[1] * 0.15)) out.push({ x, z, pic: s.pic, side: 'near', part: { kind: 'glb', name: 'p-knag-' + 'ab'[(k + (dice(x, z) < 0.5 ? 1 : 0)) % 2], at: [x, y, z], turn: [0, turned(s.n), 0], scale: [end ? wide * 0.495 : far, high, far], color: t.lit(s.n[0], s.n[1], 0.9) } });
+      y += high * (0.7 + 0.28 * dice(x, z, k, 4));
+    }
+    if (Math.abs(f.y - Math.max(s.y0, f.y)) < 0.5) fall(dice(m[0], m[1], 6) < 0.5 ? 'fall-a' : 'fall-b', m[0], f, m[1], turned(s.n), 1.15, [m[0] + s.n[0] * 0.5, m[1] + s.n[1] * 0.5]);
+  }
+  return out;
+}
+
+/** Whether a point lies between the two ends of a wall. */
+function inside(q: Wall, x: number, z: number): boolean { const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], u = ((x - q.a[0]) * dx + (z - q.a[1]) * dz) / (dx * dx + dz * dz || 1); return u > -0.001 && u < 1.001; }
