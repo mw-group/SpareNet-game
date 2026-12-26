@@ -36,6 +36,8 @@ export interface Choice {
   phase?: number;
   /** Counts this many times as much when the hero drinks. */
   thirst?: number;
+  /** While the hero fights somebody else, only from within this many degrees of that one, as he sees them: it must be in the picture. */
+  seen?: number;
 }
 
 export interface Phase {

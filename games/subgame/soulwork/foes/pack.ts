@@ -11,6 +11,9 @@ export const APART = 0.75;
 /** With this many awake, two may be at it at once. */
 export const MANY = 3;
 
+/** Metres within which another foe keeps the hero busy. */
+const BUSY = 7;
+
 /** Metres from a boss's own place: towards the pit, to the sides (the way in); nearer to it than `near` he is fought all the same. */
 const EDGE = { ahead: 4, side: 20, near: 3.5 };
 
@@ -203,6 +206,14 @@ export class Pack {
     return up.every((b) => b === f || this.now > (this.minds.get(b.id) as Mind).bites + 0.3 || Math.abs((this.minds.get(b.id) as Mind).bites - this.now - inSeconds) >= APART);
   }
 
+  /** Degrees this one stands off the one the hero has to deal with, the nearest of the others; 0 when nobody else is near.
+   *  The picture turns to that one. The hero's own face is no help: he rolls and walks away from what he looks at. */
+  private aside(f: Body, hero: HeroBody, up: Body[]): number {
+    let near: Body | null = null, least = BUSY;
+    for (const b of up) { const d = Math.hypot(hero.x - b.x, hero.z - b.z); if (b !== f && d < least) { near = b; least = d; } }
+    return near ? angle(bearing(hero, f) - bearing(hero, near)) : 0;
+  }
+
   private choose(f: Body, m: Mind, s: Sort, hero: HeroBody, up: Body[]): Choice | null {
     if (Math.abs(hero.y - f.y) > 1.5 || hero.stance === 'down' || hero.stance === 'dead') return null;
     const small = up.filter((b) => !this.sorts[b.sort].boss);
@@ -212,9 +223,10 @@ export class Pack {
       // Whoever stands behind the hero's back lets the others go first, for a while.
       if (small.length > 1 && Math.abs(angle(bearing(hero, f) - hero.face)) > 100 && m.wait > -2) return null;
     }
-    const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - s.radius - 0.35, side = Math.abs(angle(bearing(f, hero) - f.face));
+    const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - s.radius - 0.35, side = Math.abs(angle(bearing(f, hero) - f.face)), off = Math.abs(this.aside(f, hero, up));
     const list = s.choices.filter((c) => (c.phase ?? m.phase) === m.phase && (m.cool.get(c.do) ?? 0) <= 0 && gap >= c.gap[0] && gap <= c.gap[1]
-      && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35));
+      && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35)
+      && (c.seen === undefined || off <= c.seen));
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
     const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do].hit));
@@ -244,7 +256,11 @@ export class Pack {
     if (m.roundFor <= 0) { m.round = -m.round; m.roundFor = 1.6 + this.rnd() * 2.4; }
     let x = 0, z = 0;
     const add = (face: number, k: number): void => { x += Math.sin(face / DEG) * k; z += Math.cos(face / DEG) * k; };
-    if (gap > far) add(to, 1); else if (gap < near && m.ran < 1.4) { add(to + 180, 0.8); m.ran += dt; } else add(to + 90 * m.round, 0.45);
+    if (gap > far) add(to, 1); else if (gap < near && m.ran < 1.4) { add(to + 180, 0.8); m.ran += dt; } else {
+      // One whose blow must be seen walks round to the side where the fight is, before it thinks of striking.
+      const off = this.aside(f, hero, up), seek = s.choices.find((c) => c.seen !== undefined)?.seen;
+      if (seek !== undefined && Math.abs(off) > seek * 0.75) { m.round = off > 0 ? 1 : -1; add(to + 90 * m.round, 1); } else add(to + 90 * m.round, 0.45);
+    }
     for (const b of up) {
       if (b === f) continue;
       const q = Math.hypot(b.x - f.x, b.z - f.z), room = 1.6 + s.radius;

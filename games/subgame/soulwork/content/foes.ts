@@ -70,7 +70,7 @@ const hooker: Sort = {
   ]),
   answer: { after: 1, do: 'rake' },
   choices: [
-    { do: 'cast', gap: [2.4, 6.6], weight: 2, cool: 3.4, thirst: 4 },
+    { do: 'cast', gap: [2.4, 6.6], weight: 2, cool: 3.4, thirst: 4, seen: 50 },
     { do: 'rake', gap: [0, 2.6], weight: 2, cool: 1.4 },
   ],
   links: [
