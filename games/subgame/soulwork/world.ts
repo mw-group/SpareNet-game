@@ -109,6 +109,7 @@ export class World implements Field {
     // The land may have been built anew since then: where nothing is under him any more he wakes at his lamp.
     if (deeds.at && !this.areaAt(deeds.at[0], deeds.at[1], deeds.at[2], 1)) deeds.at = null;
     if (deeds.at) { this.walk.put(this.hero, ...deeds.at); if (deeds.hp > 0) this.hero.hp = Math.min(deeds.hp, this.hero.hpMax); if (deeds.drinks >= 0) this.hero.drinks = deeds.drinks; } else this.toRest();
+    this.settle(this.areas);
     this.look();
   }
 
@@ -136,6 +137,11 @@ export class World implements Field {
     const more = areas.filter((a) => !this.areas.some((o) => o.id === a.id)); if (!more.length) return;
     this.areas.push(...more); for (const a of more) a.floors.forEach((f, i) => { if (this.broken.has(a.id + ':' + i)) this.gone.add(f); }); this.lay();
     for (const a of more) { this.raise(a); for (const l of a.links) if (l.kind === 'lift' && !this.lifts.has(l.id)) this.lifts.set(l.id, l.first === 'high' || l.needs !== undefined ? 1 : 0); }
+    this.settle(more);
+  }
+  /** Lifts that were let go once wait at the end that is nearer to the hero: after a rest, after waking, and in an area that comes. */
+  private settle(areas: Area[]): void {
+    for (const a of areas) for (const l of a.links) if (l.kind === 'lift' && l.needs === undefined && this.walk.ride?.link !== l && (!l.first || this.did(l.id))) { this.called.delete(l.id); this.lifts.set(l.id, Math.abs(this.hero.y - l.low[1]) < Math.abs(this.hero.y - l.high[1]) ? 0 : 1); }
   }
   private lay(): void {
     this.ground = this.parts.ground(this.areas); for (const id of this.deeds.done) this.ground.open(id); this.left.clear();
@@ -279,7 +285,7 @@ export class World implements Field {
   }
   /** Seconds since the hero died, 0 while alive. The picture decides when to wake him. */
   get dead(): number { return this.hero.stance === 'dead' ? Math.max(this.deadT, 1e-6) : 0; }
-  wake(): void { this.deadT = 0; this.folk?.rested(); this.raiseAll(); this.toRest(); this.parts.refit(this, this.deeds, true); this.look(); this.tell({ t: 'woke' }); }
+  wake(): void { this.deadT = 0; this.folk?.rested(); this.raiseAll(); this.toRest(); this.settle(this.areas); this.parts.refit(this, this.deeds, true); this.look(); this.tell({ t: 'woke' }); }
   private toRest(): void {
     const all = this.areas.flatMap((a) => a.rests), start = this.areas.find((a) => a.start)?.start; let r = all.find((q) => q.id === this.deeds.rest);
     if (!r && start) { this.walk.put(this.hero, ...start); return; }
@@ -290,7 +296,7 @@ export class World implements Field {
     const d = this.deeds, first = !d.lit.includes(id); d.rest = id; d.restArea = this.areas.find((a) => a.rests.some((q) => q.id === id))?.id ?? ''; if (first) { d.lit.push(id); this.tell({ t: 'lit', rest: id }); return; }
     const h = this.hero, r = this.areas.flatMap((a) => a.rests).find((q) => q.id === id)!;
     h.face = Math.atan2(r.at[0] - h.x, r.at[2] - h.z) * DEG; h.way = 'still'; h.wayT = 0; h.vx = h.vz = 0;
-    this.folk?.rested(); this.raiseAll(); this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
+    this.folk?.rested(); this.raiseAll(); this.settle(this.areas); this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
   }
   /** Up from the rest point, away from the door, the talk is over. */
   free(): void { const h = this.hero; if (h.way === 'still') { h.way = 'ground'; h.wayT = 0; } }

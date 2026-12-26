@@ -40,6 +40,15 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
     while (h.way === 'lift' && s < 40) { run(w, 0.1); s += 0.1; } ok(Math.abs(h.y - l.low[1]) < 0.6 && s > 8 && s < 13.5, `rides ${l.id} down: ${h.y.toFixed(1)} after ${s.toFixed(1)} s`); c.links[k] = l;
   }
 }
+{ // Lifts let go once wait below after a rest, one never let go stays above
+  const c = areas.find((a) => a.id === 'pillar'), low = c?.links.filter((l) => l.kind === 'lift' && l.first === 'high') ?? [];
+  if (low.length > 1) { const w = begin(); w.add([c]); const r = c.rests[0]; w.all = []; w.deeds.done.push(low[0].id); w.deeds.lit.push(r.id); teleport(w, [r.at[0] + 1.2, r.at[1], r.at[2]]); w.all = []; run(w, 1 / 60, () => ({ use: true })); ok(w.hero.way === 'still' && w.lifts.get(low[0].id) === 0 && w.lifts.get(low[1].id) === 1, `lifts after a rest: ${w.hero.way} ${w.lifts.get(low[0].id)} ${w.lifts.get(low[1].id)}`); }
+}
+{ // The lines foes draw lie on the ground, sloping or in steps
+  const { lay } = await import('./lines.ts'), at = (f) => lay({ floorAt: (x, z) => f(z) }, 0, f(0), 0, 0, 9.5, 0.4), over = (f, q) => { for (let k = 0; k <= 9.5; k += 0.2) { const d = q.y + q.rise * k - f(k); if (d < 0.02 || d > 0.45) return false; } return true; };
+  for (const [name, f] of [['flat', () => 3], ['a slope', (z) => 3 + z * 0.08], ['stairs', (z) => 3 + Math.floor(z / 0.4) * 0.17], ['down stairs', (z) => 3 - Math.floor(z / 0.4) * 0.17]]) { const q = at(f); ok(over(f, q), `a line on ${name}: ${JSON.stringify(q)}`); }
+  const w = begin(); if (areas[2]) { w.add([areas[2]]); const g = w.ground, y = g.floorAt(-9, 17.5, 83.3); for (let a = 0; a < 360; a += 30) { const q = lay(g, -9, y, 17.5, a, 6, 0.4); let bad = 0; for (let k = 0; k <= 6; k += 0.3) { const f = g.floorAt(-9 + Math.sin(a / DEG) * k, 17.5 + Math.cos(a / DEG) * k, y + 1); if (f !== null && Math.abs(f - y) < 1.2 && q.y + q.rise * k < f + 0.005) bad++; } ok(!bad, `a line at 83 m towards ${a}: ${bad} places under the floor`); } }
+}
 { // Taking a sword, dying with weight, coming back for it
   const w = begin(), h = w.hero, i = areas[0].items.find((q) => q.item === 'sword'); w.all = []; teleport(w, i.at); ok(w.near?.what === 'item', 'sees the sword'); run(w, 1 / 60, () => ({ use: true })); ok(w.deeds.bag.sword === 1, 'has the sword');
   w.deeds = gear.wear(w.deeds, 'right', 'sword'); w.changed(); w.weight = 30; news.length = 0; run(w, 0.5); const at = [h.x, h.y, h.z];
