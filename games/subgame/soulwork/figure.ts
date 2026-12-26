@@ -19,6 +19,11 @@ export const MARKS: Record<string, [hit: number, miss: number, long: number]> = 
   'pole-light1': [0.32, 0.44, 0.88], 'pole-light2': [0.26, 0.38, 0.92], 'pole-poke': [0.36, 0.48, 0.94], 'pole-heavy': [0.56, 0.86, 1.42], 'pole-run-hit': [0.3, 0.56, 1.1], 'pole-roll-hit': [0.24, 0.36, 0.86], 'pole-fall-hit': [0.02, 0.1, 1],
   'axe-light1': [0.38, 0.5, 1.02], 'axe-light2': [0.36, 0.48, 1.04], 'axe-light3': [0.52, 0.62, 1.28], 'axe-heavy': [0.66, 0.76, 1.46], 'axe-run-hit': [0.36, 0.48, 1.1], 'axe-roll-hit': [0.26, 0.38, 0.9], 'axe-fall-hit': [0.02, 0.1, 1],
 };
+/** In these he lies still for a moment and is up again within two pictures. Second of the roll, second of the clip: he gets up over some more of them, and the whole takes as long as before. */
+const EVEN: Record<string, readonly (readonly [number, number])[]> = {
+  'roll-light': [[0, 0], [0.383, 0.39], [0.467, 0.437], [0.55, 0.55]], roll: [[0, 0], [0.383, 0.383], [0.467, 0.45], [0.62, 0.62]], 'roll-heavy': [[0, 0], [0.45, 0.45], [0.467, 0.53], [0.583, 0.6], [0.78, 0.78]],
+};
+const evened = (clip: string, t: number): number => { const q = EVEN[clip]; if (!q) return t; const i = q.findIndex((e) => t < e[0]); if (i < 1) return t; const [a, c] = q[i - 1], [b, d] = q[i]; return c + (t - a) / (b - a) * (d - c); };
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2 };
 /** How long the clips are that are seen through once while nothing else is done; `land` is left a little early. */
@@ -222,7 +227,7 @@ export class Figure {
     if (b.way === 'still' && this.sit >= 0) return this.sit < SIT ? { name: 'sit-down', at: this.sit } : { name: 'rest', speed: 1 };
     if (b.way === 'still' && b.move !== 'caught') return { name: 'ready', speed: 1 };
     if (b.stance === 'act') {
-      if (busy === 'roll') return { name: b.move === 'backstep' ? 'backstep' : b.load >= 2 ? 'roll-heavy' : b.load ? 'roll' : 'roll-light', at: b.t };
+      if (busy === 'roll') { const name = b.move === 'backstep' ? 'backstep' : b.load >= 2 ? 'roll-heavy' : b.load ? 'roll' : 'roll-light'; return { name, at: evened(name, b.t) }; }
       return { name: b.move, at: this.along(b.move, b.t, cut) };
     }
     if (b.stance === 'open') return { name: 'guard-broken', at: b.t };
@@ -294,8 +299,16 @@ export class Figure {
     return Math.min(m[2], m[1] + (t - cut.miss) * Math.min(1, (m[2] - m[1]) / Math.max(0.01, cut.free - cut.miss)));
   }
 
+  private from: readonly [number, number] | null = null; private fromT = 0; private lost = 0; private blocked = 0;
+  /** How fast he really gets on, metres a second. One who runs against a wall gets nowhere, and his legs do not run on. Looked at over a tenth of a second: the rules go in steps of their own. */
+  private gets(b: Body, v: number, dt: number): number {
+    if (this.shape.foe) return v; if (b.way !== 'ground' || b.stance !== 'idle' || v < 0.3) { this.from = null; this.blocked = 0; }
+    else if (!this.from) { this.from = [b.x, b.z]; this.fromT = 0; }
+    else if ((this.fromT += dt) >= 0.1) { const real = Math.hypot(b.x - this.from[0], b.z - this.from[1]) / this.fromT; this.blocked = real < v * 0.6 ? 1 - real / v : 0; this.from = [b.x, b.z]; this.fromT = 0; }
+    this.lost += (this.blocked - this.lost) * (1 - Math.exp(-12 * dt)); return v * (1 - this.lost);
+  }
   update(dt: number, cut: Cut | null, busy = '', mood: Mood = CALM): void {
-    const b = this.body; if (!b) return; const v = Math.hypot(b.vx, b.vz), go = b.stop <= 0, rolls = busy === 'roll' && b.stance === 'act';
+    const b = this.body; if (!b) return; const go = b.stop <= 0, v = this.gets(b, Math.hypot(b.vx, b.vz), go ? dt : 0), rolls = busy === 'roll' && b.stance === 'act';
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
     this.prone = Math.max(0, Math.min(1, this.prone + (b.lying ? dt : -dt) / 0.3));
     const along = go ? this.gait(b, v, dt) : 1;
@@ -319,7 +332,7 @@ export class Figure {
     const from = this.man.clip, at = this.man.time, foe = !!this.shape.foe;
     // Who takes long strides gets into them more slowly while it turns: at full length on the spot they look like the start of a blow.
     // Into a blow it goes at once, as its times ask; out of one, and to what is only seen, it takes its time.
-    const fade = b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? (foe && this.ran ? 0.15 : 0.09) : foe && (this.once || b.stance === 'dead' || b.stance === 'open') ? 0.14 : 0.05) : this.pivot > 0 ? (foe ? Math.max(0.6, Math.min(2, this.shape.foe!.pace[foot] * 0.55)) : 0.6) : still ? 0.3 : foe && !this.ran ? 0.28 : 0.18;
+    const fade = b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? (foe && this.ran ? 0.15 : 0.09) : foe && (this.once || b.stance === 'dead' || b.stance === 'open') ? 0.14 : rolls ? 0.08 : 0.05) : this.pivot > 0 ? (foe ? Math.max(0.6, Math.min(2, this.shape.foe!.pace[foot] * 0.55)) : 0.6) : still ? 0.3 : foe && !this.ran ? 0.28 : 0.18;
     this.man.play(clip, { loop: !timed, fade, restart: anew, flow: !timed }); if (!timed && clip !== from) this.enter(b, w.name, from, at, still); this.ran = !timed;
     const pace = w.speed ?? 1; this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(QUICK.includes(w.name) ? 2 : 1.7, Math.abs(pace))) * (pace < 0 ? -1 : 1);
     if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
