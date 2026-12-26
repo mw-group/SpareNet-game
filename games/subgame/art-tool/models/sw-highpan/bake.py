@@ -165,5 +165,5 @@ def bake(body,trim):
 
 if __name__=='__main__':
     from PIL import Image
-    def read(s):return np.array(Image.open('art/'+s+'.png'),np.float32)
+    def read(s):return np.array(Image.open('art/'+s+'.jpg'),np.float32)
     Image.fromarray(bake(read('body'),read('trim'))).save('tmp/atlas.jpg',quality=96,subsampling=0)

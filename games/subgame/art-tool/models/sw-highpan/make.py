@@ -156,7 +156,7 @@ def review():
 if 'sheet' not in opts and 'proof' not in opts:
     clean()
     if 'fast' not in opts:
-        save_pixels(atlas,bake.bake(read_pixels('art/body.png'),read_pixels('art/trim.png')))
+        save_pixels(atlas,bake.bake(read_pixels('art/body.jpg'),read_pixels('art/trim.jpg')))
     for level in range(2): send(level)
 if 'export' not in opts:
     if 'sheet' not in opts: review()
