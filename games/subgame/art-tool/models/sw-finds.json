@@ -1,0 +1,51 @@
+{
+ "game": "soulwork",
+ "thin": "3 cm",
+ "gap": "1 cm",
+ "what": "Six small things that lie on the ground and can be picked up, in a dark, melancholy action adventure seen from behind the hero.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice: a real 3D world that seems painted with brush and black ink on old paper. refs/sheet.jpg shows accepted things of the same place.\nTHE JOB: a player who runs past at ten metres must see that something lies there, and at four metres what it is. The ground is a middle grey stone floor, or dark planks: so every thing has BOTH a pale plane and a dark one, and a clear simple outline. The game adds a very small warm light above it: paint no glow, no colour except one short cinnabar cord where the texture has it. They are one tenth larger than real.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/parts.jpg, 1024 x 1024, a trim sheet of accepted paintings. Paint nothing, make no new picture, use no image tool. Every face takes its colour from a fitting place of this picture (sackcloth, the paper sheet, planks, iron band with studs, rope, dark metal), turned, mirrored and shifted as needed, never across the border of two trims, 100 to 300 pixels per metre, never stretched more than 1.5 times. Embed exactly these bytes of the JPEG in every .glb (not saved anew: patch the file after the export if the exporter encodes it again) and prove it with a checksum. The engine lights every face by its direction, so shape counts: clear planes, not little facets.\nTIME: other people wait for this computer. No call of Blender may take longer than 2 minutes. No concept painting is needed. Be quick: build, look, improve twice, deliver.",
+ "size": "The player, 1.8 m tall, sees them from above and behind, from 3 to 30 metres away, always from a camera about 2 m above the ground. Everything must stay calm when the camera moves: no thin lines that turn into dancing pixels.",
+ "keep": "- Origin in the middle of the thing on the ground, Blender's axes, Z up, front is -Y. Nothing goes below height -0.02; undersides nobody can see are left out.\n- They look good from every side, because they are placed at any angle.\n- One material named 'set', every mesh named 'hard'. No transparency: cloth and paper are single sheets seen from both sides, or thin closed forms.\n- sheet.png shows besides the single parts one picture 1600 wide: all six in a row, 1.5 m apart, on a middle grey floor and once on dark planks, seen from a camera 2 m high from 4 m and from 12 m, with a dark plain figure of a man 1.8 m high beside them. Each has to be found at once from 12 m.",
+ "models": [
+  {
+   "name": "sw-find",
+   "triangles": 150,
+   "what": "THE COMMON FIND, used wherever nothing else fits: a small bundle of pale sackcloth, tied crosswise with thick cord, about 0.55 wide, 0.45 deep and 0.35 high, lying a little crooked, with a worn paper tag (0.18 x 0.12) on a short cord that hangs over its front and shows its pale side. Not a round sack: the same place has sacks as freight, this one is a neat wrapped parcel somebody cared for.",
+   "far": "the same outline with at most 24 triangles, closed, painted from the same places."
+  },
+  {
+   "name": "sw-find-sword",
+   "triangles": 120,
+   "what": "A clerk's straight sword lying on the ground: 1.15 long along X, plain narrow blade, small straight cross guard, cord-wound grip, the point rests on a small stone, so that the blade slopes and is seen from the side (point at height 0.03, guard at 0.16); a strip of pale cloth is wound round the blade near the guard. Blade at least 7 cm broad, thicker than a real one, so that it stays visible.",
+   "far": "the same outline with at most 24 triangles, closed, painted from the same places."
+  },
+  {
+   "name": "sw-find-lid",
+   "triangles": 110,
+   "what": "The square lid of a crate, used as a shield: 0.8 x 0.8 x 0.07 of four planks with an iron rim at two edges and a rope handle, leaning at about 55 degrees against a broken piece of beam, so that its face is seen from afar; pale worn face, dark rim.",
+   "far": "the same outline with at most 24 triangles, closed, painted from the same places."
+  },
+  {
+   "name": "sw-find-scrap",
+   "triangles": 140,
+   "what": "Lead scraps on a torn piece of pale cloth: the cloth about 0.6 x 0.5, flat but wavy (up to 0.04 high), on it five or six cut-off lumps and strips of lead, 6 to 16 cm, one bent strip stands up to height 0.16. Dark lumps with worn pale edges on the light cloth.",
+   "far": "the same outline with at most 20 triangles, closed, painted from the same places."
+  },
+  {
+   "name": "sw-find-paper",
+   "triangles": 70,
+   "what": "A few sheets of paper held down by a lead weight: three pale sheets about 0.42 x 0.3, fanned out, corners curling up to 0.08, on them one small dark weight (0.1 x 0.1 x 0.12) with a ring. Grey illegible strokes are allowed only where the texture already has them.",
+   "far": "the same outline with at most 14 triangles, closed, painted from the same places."
+  },
+  {
+   "name": "sw-find-stud",
+   "triangles": 130,
+   "what": "A large scale stud: a nail of old brass-dark metal, 0.36 long, with a broad domed round head (0.2 across), stuck upright in a small piece of broken beam (0.45 x 0.2 x 0.16), leaning by 15 degrees; the head has a worn pale edge.",
+   "far": "the same outline with at most 24 triangles, closed, painted from the same places."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/parts.jpg",
+  "art-tool/models/sw-gate-3/sheet.jpg"
+ ]
+}
