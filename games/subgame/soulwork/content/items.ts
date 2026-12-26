@@ -135,7 +135,7 @@ const items: Record<string, Item> = {
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Wooden soles with the size burnt into them, and beside it their weight, to the ounce.\nIt had to be taken off every reading.',
-      '木の底に大きさと、その重さが焼きつけてある。\n量るたびに、差し引くためだ。',
+      '木の底に、大きさと、靴の重さが焼きつけてある。\n量るたびに、差し引くためだ。',
       '木头鞋底上烙着尺码，旁边烙着鞋的重量。\n每次称东西，都要把它减掉。',
     ] },
   'plate-head': {
@@ -350,7 +350,7 @@ const items: Record<string, Item> = {
     use: ['You can see through it. The first blow after a rest shatters the glass outward. The bare frame can only turn blows aside.', '構えたまま前が見える。休んだあと最初の一撃で硝子が外へ砕ける。枠だけになると、弾くことしかできない。', '举着也看得见前面。休息后头一次挨打，玻璃会向外碎开。剩下窗框，只能用来弹开。'],
     text: [
       'The pane is misted over, all but one round patch at the height of a forehead.',
-      '硝子は曇っている。額の高さに、丸く曇っていないところがある。',
+      '硝子は曇っている。額の高さに、丸く、そこだけ澄んだところがある。',
       '玻璃上蒙着一层雾，只有额头那么高的地方，圆圆的一块是清楚的。',
     ] },
 
@@ -510,7 +510,7 @@ const items: Record<string, Item> = {
     name: ['A Letter, Not Sent', '出されなかった手紙', '没有寄出的信'],
     text: [
       '"Your lamp arrived. Not even cracked. It is quite all right down here."\n"Do not think of me too much. They check in the mornings."',
-      '「ランプが届きました。ひびもありません。こちらは、ちっとも悪くないです」\n「あまり思い出さないこと。朝には、見回りが来ます」',
+      '「ランプが届きました。ひびもありません。こちらは、そう悪くありません」\n「あまり思い出さないこと。朝には、見回りが来ます」',
       '“你的灯到了，一点都没有裂。下面挺好的。”\n“不要太想我。他们早上会来查。”',
     ] },
 
@@ -630,7 +630,7 @@ const items: Record<string, Item> = {
     name: ['Double Cuffs', '二重の袖口', '双层袖口'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
-      'The left cuff is heavier than the right.\nOne learns to swing that arm a little less.',
+      'The left cuff is heavier than the right.\nYou learn to swing that arm a little less.',
       '左の袖口が、右より重い。\nそのうち、左の腕をあまり振らずに歩くようになる。',
       '左边的袖口比右边沉。\n穿久了，走路时左手就摆得少一点。',
     ] },
@@ -638,7 +638,7 @@ const items: Record<string, Item> = {
     name: ['Lined Trousers', '綿入れのズボン', '夹裤'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
-      'The knees are patched three deep.\nOne has to kneel to get at what is under the floor.',
+      'The knees are patched three deep.\nYou have to kneel to get at what is under the floor.',
       '膝に、つぎが三枚重ねてある。\n床下のものは、膝をつかないと取れない。',
       '膝盖补了三层。\n地板底下的东西，要跪着才拿得到。',
     ] },
@@ -660,7 +660,7 @@ const items: Record<string, Item> = {
   'hem-notes': {
     name: ['How to Sew a Hem', '裾の縫い方', '衣摆的缝法'],
     text: [
-      '"No more than an ounce or two at a time, or you will walk aslant."\n"If anybody asks, you feel the cold."',
+      '"No more than an ounce or two at a time, or you will walk with a lean."\n"If anybody asks, you feel the cold."',
       '「一度に十匁まで。それより多いと、歩くとき傾く」\n「訊かれたら、寒がりだと言うこと」',
       '“一次不要超过一两，不然走路会偏。”\n“有人问，就说怕冷。”',
     ] },
@@ -685,7 +685,7 @@ const items: Record<string, Item> = {
     name: ['Sprue Spike', '湯口の釘', '浇口钉'],
     use: ['Thrown. Each one costs you a little weight and slows the foe. A foe holds five; more glance off. Fetch them once it is down.', '投げる。重みを少し使い、刺さった相手は遅くなる。一体に五本まで、あとは弾かれる。倒せば拾える。', '投出去用。每支花一点重量，钉中的变慢。一只最多钉五支，再投会弹开。打倒后捡得回来。'],
     text: [
-      'What stays in the channel when a mould is full. One breaks it off and throws it back in the pool.\nSomebody ground this one to a point, and took a long time over it.',
+      'What stays in the channel when a mould is full. It gets broken off and thrown back in the pool.\nSomebody ground this one to a point, and took a long time over it.',
       '鋳型が満ちたあと、注ぎ口に残る切れ端。折って、池に戻す決まりだ。\nこの一本は、誰かが尖らせてある。ずいぶん時間をかけて。',
       '铅灌满以后留在浇口里的一截，掰下来要扔回池子。\n这一支有人磨尖了。看得出，磨了很久。',
     ] },
@@ -701,7 +701,7 @@ const items: Record<string, Item> = {
     name: ['Caster\'s Hood', '鋳方の頭巾', '铸工的兜帽'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
-      'Oilcloth, with a slit for the eyes.\nThrough it one sees the mould. One does not see the shelves.',
+      'Oilcloth, with a slit for the eyes.\nThrough it you see the mould. You do not see the shelves.',
       '油をひいた布。目のところに、細い隙間がある。\nそこから、鋳型は見える。棚は見えない。',
       '油布做的，眼睛那里留一道缝。\n从缝里看得见模子，看不见架子。',
     ] },

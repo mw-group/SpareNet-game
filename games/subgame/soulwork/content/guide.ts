@@ -23,7 +23,7 @@ const flask: Words[] = [
     ['Drink when it hurts. Until then, keep it.', '痛くなったら、飲んで。それまでは、とっておいて。', '疼了再喝。不疼，先留着。'],
   ];
 /** What he brings for the flask: once, whatever it is, then to each kind its first line once and the others by turns, and the last when no more goes in. */
-const took: Words = ['I am not always here. And still you carried it.', 'いつもいるとは限らないのに。持っていてくれたの。', '我不一定在的。你还一直带着。'];
+const took: Words = ['I am not always here, and still you kept it for me.', 'いつもいるとは限らないのに。持っていてくれたの。', '我不一定在的。你还一直带着。'];
 const takes: Record<'more' | 'better', { first: Words; then: Words[]; last: Words }> = {
   more: {
     first: ['Hold the flask. One knot, one mouthful more.', '瓶を持っていて。結び目ひとつで、ひと口ふえる。', '瓶子拿着。打一个结，多一口。'],
@@ -91,7 +91,7 @@ const talks: Talk[] = [
   { id: 'guide-by-tethered', by: 'tethered', lines: [
     ['The tethered. They swing the stone, and the stone takes them along.', '石をつないだ者ね。石を振ると、体のほうがついていくの。', '是拴脚的吧。他们抡的是石头，跟着走的是人。'],
     ['Wait for it to drop. It lies there a good while before they can lift it.', '落ちるのを待って。持ち上げるまで、ずいぶんかかる。', '等石头落地。要好一会儿，他们才提得起来。'],
-    ['Then once, or twice. Not a third time.', 'そのあいだに一度か、二度。三度目は、欲ばり。', '趁那时候砍一下，两下。第三下就贪了。'],
+    ['Strike once then, or twice. Not a third time.', 'そのあいだに一度か、二度。三度目は、欲ばり。', '趁那时候砍一下，两下。第三下就贪了。'],
   ] },
   { id: 'guide-by-bearer', by: 'leadback', lines: [
     ['There is lead all over that back. You could strike it until evening.', 'あの背中は、ぜんぶ鉛。夕方まで斬っても、だめ。', '背铅的，后背全是铅。砍到天黑也没有用。'],
@@ -116,12 +116,12 @@ const talks: Talk[] = [
   { id: 'guide-by-rummager', by: 'rummager', lines: [
     ['That one never meant to hit you. It throws things behind it, and there you stood.', 'あなたを狙ったんじゃないの。後ろへ放った先に、あなたがいた。', '翻东西的不是要打你。它往后扔，你正好站在后面。'],
     ['Strike the bundle on its back.', '背中の包みを、狙って。', '打它背上那包。'],
-    ['When that bursts it sits down and sorts everything anew. It has no time for you then.', '包みが破けると、座りこんで、はじめから選り分ける。あなたどころじゃなくなる。', '包一散，它就坐下来从头拣，顾不上你了。'],
+    ['When that bursts, it sits down and sorts it all again. It has no time for you.', '包みが破けると、座りこんで、はじめから選り分ける。あなたどころじゃなくなる。', '包一散，它就坐下来从头拣，顾不上你了。'],
   ] },
   { id: 'guide-by-leaner', by: 'leaner', lines: [
     ['The one who pushes cannot stop.', '肩で押してくる人は、自分では止まれないの。', '顶着的，自己停不下来。'],
     ['Wait until he comes. Then step aside, and let him have the wall.', '走りだすのを待って、よけて。あとは、壁に譲ってあげて。', '等他冲起来，你再让开，让他去顶墙。'],
-    ['Carry much, and he will find you hard to move. So will the stairs.', '重くしていれば、押されにくい。そのかわり、階段がつらい。', '身上沉一点，他就推不动你。可是上楼梯也累。'],
+    ['Carry a lot, and he can hardly move you. But then there are the stairs.', '重くしていれば、押されにくい。そのかわり、階段がつらい。', '身上沉一点，他就推不动你。可是上楼梯也累。'],
   ] },
   { id: 'guide-by-recarver', by: 'recarver', lines: [
     ['He draws first. Then he strikes.', 'あの人は、先に線を引く。それから打つの。', '他先画线，再下凿子。'],
@@ -136,7 +136,7 @@ const talks: Talk[] = [
   ] },
   { id: 'guide-by-underfloor', by: 'underfloor', lines: [
     ['Under the boards they see nothing. They hear the boards.', '床の下からは、見えないの。板の音を聞いている。', '地板底下看不见你。它听的是板子。'],
-    ['Tread light, and nobody is at home.', '軽く歩けば、留守のまま。', '走轻一点，就当家里没有人。'],
+    ['Tread lightly, and nobody is at home.', '軽く歩けば、留守のまま。', '走轻一点，就当家里没有人。'],
     ['When the hand has missed, it lies there a while. Strike the hand.', '手は、つかみそこねると、しばらく板の上にある。そこを。', '手抓空了，会在板上趴一会儿。砍那只手。'],
   ] },
   { id: 'guide-by-hungout', by: 'hungout', lines: [
@@ -233,7 +233,7 @@ const talks: Talk[] = [
   // The lamps.
   { id: 'guide-board', at: 'gate-lamp2', lines: [
     ['That board is there for those who leave.', 'あの立て札は、出ていく人のために立っている。', '那块牌子，是写给出城的人看的。'],
-    ['The paint is as new. Not one fingermark.', '塗りは新しいまま。指の跡ひとつ、ないの。', '漆还是新的，一个指印都没有。'],
+    ['The paint is like new. Not one fingermark.', '塗りは新しいまま。指の跡ひとつ、ないの。', '漆还是新的，一个指印都没有。'],
     ['I dust it now and then. Somebody ought to look at it.', 'ほこりは、わたしが払っている。誰かが見てあげないと。', '灰是我掸的。总得有人看它一眼。'],
   ] },
   { id: 'guide-porch', at: 'field-porch', lines: [
@@ -253,8 +253,8 @@ const talks: Talk[] = [
     ['Go up behind them, softly, and they will not call at all.', '後ろから、そっと上がれば、呼ばれもしない。', '轻轻地从背后上去，他们连这一句也不喊。'],
   ] },
   { id: 'guide-street', area: 'street', lines: [
-    ['On this street they stop talking when one comes near.', 'この通りでは、近づくと、みんな黙るの。', '这条街上，人一走近，就都不说话了。'],
-    ['One goes away, and they go on.', '離れると、また話しだす。', '你走开，他们又说。'],
+    ['On this street they stop talking when I come near.', 'この通りでは、近づくと、みんな黙るの。', '这条街上，人一走近，就都不说话了。'],
+    ['I walk away, and they go on.', '離れると、また話しだす。', '你走开，他们又说。'],
     ['I listened. It was about supper.', '聞いていたの。晩のおかずの話だった。', '我听了一会儿。说的是晚上吃什么。'],
   ] },
   { id: 'guide-fog', area: 'street', lamps: 7, lines: [
@@ -270,7 +270,7 @@ const talks: Talk[] = [
   { id: 'guide-white', area: 'foundry', lines: [
     ['This white is cold.', 'ここの白は、冷たいの。', '这里的白，是凉的。'],
     ['I held my hand over it, and could not find my hand.', '手をかざしてみた。どれが手か、わからなくなった。', '我把手伸到上面，找不到手在哪里了。'],
-    ['Then it dripped. So that was the pool.', 'ぽたりと落ちた。だから、そちらが池。', '后来滴了一声。那边是池子。'],
+    ['Then it dripped. So that was the pool.', 'ぽたりと落ちた。それで、そっちが池だとわかったの。', '后来滴了一声。那边是池子。'],
   ] },
   { id: 'guide-windows', area: 'low', lines: [
     ['What shines under your feet is windows.', '足もとで光っているのは、窓。', '脚底下亮着的，是窗。'],
@@ -327,7 +327,7 @@ const talks: Talk[] = [
   { id: 'guide-soup', carries: true, lines: [
     ['Keep still. Something on you is making a sound.', '動かないで。あなたの中で、何か鳴っている。', '别动。你身上有一点在响。'],
     ['Somebody is worried about the soup on the stove.', '誰かが、鍋の汁を気にしている。', '有人惦记着锅里的汤。'],
-    ['The fire must have gone out long ago. And still.', '火は、とっくに消えたはず。それでも、まだ。', '火大概早就灭了。还在惦记。'],
+    ['The fire must have gone out long ago. Even so.', '火は、とっくに消えたはず。それでも、まだ。', '火大概早就灭了。还在惦记。'],
   ] },
   { id: 'guide-hair', lines: [
     ['My hair keeps going up. I press it down, and up it goes.', '髪が、すぐ上へ行くの。押さえても、また上がる。', '头发老往上跑。按下去，又上来。'],
@@ -350,12 +350,12 @@ const talks: Talk[] = [
     ['Lie down, if you like. I will wake you if the wind turns.', '横になってもいいのよ。風が変わったら、起こすから。', '想躺就躺一会儿。风向变了，我叫你。'],
   ] },
   { id: 'guide-knock', carries: true, lines: [
-    ['Hush. Somebody on you is listening for a knock.', 'しっ。あなたの中に、戸を叩く音を待っている人がいる。', '嘘。你身上有人在等敲门。'],
+    ['Hush. One of those you carry is listening for a knock.', 'しっ。あなたの中に、戸を叩く音を待っている人がいる。', '嘘。你身上有人在等敲门。'],
     ['I knocked on the lamp post just now.', 'いま、灯の柱を叩いてみたの。', '我刚才敲了敲灯柱。'],
-    ['It grew a little lighter. Or I only thought so.', '少し、軽くなった。気のせいかもしれない。', '它轻了一点。也许是我听错了。'],
+    ['It grew a little lighter. Perhaps I imagined it.', '少し、軽くなった。気のせいかもしれない。', '它轻了一点。也许是我听错了。'],
   ] },
   { id: 'guide-unsaid', carries: true, lines: [
-    ['There is one here with something never said, all their life.', '言えなかった一言がある。一生ぶん。', '有个人，有句话一辈子没说出口。'],
+    ['Somebody here had one thing to say, and never said it.', '言えなかった一言がある。一生ぶん。', '有个人，有句话一辈子没说出口。'],
     ['It sits on your left shoulder. That one hangs lower.', '左の肩に乗っている。そちらが、少し下がっているもの。', '就压在你左边肩上。你左肩低一点。'],
     ['What it was, I cannot hear. It was never said.', '何の言葉かは、聞こえない。言わなかったから。', '是什么话，我听不出来。没有说出口的，听不见。'],
   ] },
@@ -365,7 +365,7 @@ const talks: Talk[] = [
     ['You ducked just now, coming here. There is no tree.', 'さっき、頭を下げて来たでしょう。ここに、木はないのに。', '你刚才走过来，低了一下头。这里没有树。'],
   ] },
   { id: 'guide-sorry', carries: true, lines: [
-    ['There is a sorry on you. It came too late.', 'あなたの中に、ごめんなさい、がひとつ。間に合わなかったの。', '你身上有一声对不起。说晚了。'],
+    ['You are carrying a sorry. It came too late.', 'あなたの中に、ごめんなさい、がひとつ。間に合わなかったの。', '你身上有一声对不起。说晚了。'],
     ['Beside it lies one that was waiting to hear it.', 'その隣に、それを待っていたのがいる。', '旁边还有一份，是在等这一声的。'],
     ['So close together, and neither knows.', 'あんなに近くにいて、どちらも知らない。', '挨得这么近，谁都不知道。'],
   ] },

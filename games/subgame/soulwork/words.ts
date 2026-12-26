@@ -10,9 +10,9 @@ export const WORDS: Record<string, Line> = {
   begin: ['Begin', 'はじめる', '开始'], anew: ['Begin anew', 'はじめから', '重新开始'], goOn: ['Continue', 'つづきから', '继续'], how: ['Controls', '操作', '操作说明'],
   sure: ['Begin anew? The old journey will be lost.', '最初から始めますか。今までの旅は消えます。', '重新开始？原来的进度会消失。'], yes: ['Yes', 'はい', '是'], no: ['No', 'いいえ', '否'],
   // Pause
-  pause: ['Pause', '一時停止', '暂停'], resume: ['Go on', '戻る', '继续'], worn: ['Equipment', '装備', '装备'], bag: ['Belongings', '持ち物', '物品'], put: ['Set weight down', '重みを下ろす', '放下重量'], toTitle: ['Leave to the title', 'タイトルへ', '回到标题'], back: ['Back', '戻る', '返回'],
+  pause: ['Pause', '一時停止', '暂停'], resume: ['Go on', '戻る', '继续'], worn: ['Equipment', '装備', '装备'], bag: ['Belongings', '持ち物', '物品'], put: ['Set weight down', '重みを下ろす', '放下重量'], toTitle: ['Return to the title', 'タイトルへ', '回到标题'], back: ['Back', '戻る', '返回'],
   putAll: ['All of it (#)', 'ぜんぶ（#）', '全部（#）'], putHalf: ['Half of it (#)', '半分（#）', '一半（#）'], nothing: ['You carry no weight.', '重みは持っていない。', '身上没有重量。'],
-  loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], cries: ['Words of the foes', '敵のことば', '怪物的话'], shown: ['Shown', '表示', '显示'], hidden: ['Hidden', '非表示', '不显示'], saved: ['The journey is kept.', '旅は記録されています。', '进度已经保存。'],
+  loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], cries: ['Words of the foes', '敵のことば', '怪物的话'], shown: ['Shown', '表示', '显示'], hidden: ['Hidden', '非表示', '不显示'], saved: ['Your journey is saved.', '旅は記録されています。', '进度已经保存。'],
   // On the papers
   'cat-all': ['All', 'すべて', '全部'], 'cat-arms': ['Arms', '武器', '武器'], 'cat-shields': ['Shields', '盾', '盾'], 'cat-clothes': ['Clothes', '衣', '衣'], 'cat-charms': ['Charms', '下げ物', '挂件'], 'cat-things': ['Things', '品物', '杂物'], 'cat-papers': ['Papers', '紙', '纸'],
   weighs: ['Weight #', '重さ #', '重量 #'], hold: ['Hold', '持つ', '拿上'], putOn: ['Put on', '着る', '穿上'], hang: ['Hang on', '下げる', '挂上'], putOff: ['Take off', 'はずす', '取下'], change: ['Change', '替える', '换'], choose: ['Choose', '選ぶ', '选'], nail: ['Drive in', '打つ', '钉上'],
@@ -35,17 +35,17 @@ export const WORDS: Record<string, Line> = {
   // What is told
   lit: ['The lamp burns', '灯がともった', '秤灯亮了'], locked: ['Locked.', '鍵がかかっている。', '锁着。'], 'other-side': ['It does not open from this side.', 'こちら側からは開かない。', '从这一边打不开。'], 'too-light': ['Nothing moves. You are too light.', '動かない。軽すぎるようだ。', '没有动静。你太轻了。'], 'too-heavy': ['Nothing moves. You are too heavy.', '動かない。重すぎるようだ。', '没有动静。你太重了。'],
   key: ['Needs: #', '必要なもの：#', '需要：#'],
-  'carried-off': ['Your weight is being carried off', '重みを背負って行かれた', '你的重量被背走了'],
+  'carried-off': ['Your weight is being carried off', '重みを背負っていかれた', '你的重量被背走了'],
   died: ['Back to nought', '零に戻る', '归零'], won: ['The scale moves', '秤が動く', '大秤动了'], lost: ['# lost for good', '重み # は消えた', '# 斤重量消失了'], regained: ['Weight regained', '重みを取り戻した', '重量捡回来了'], laid: ['# set down', '重み # を下ろした', '放下了 # 斤'], got: ['Taken: #', '# を手に入れた', '得到：#'],
   // When all the great ones of these three areas are down. The three small lines stand each by itself: a line may be left out.
   end: ['The road ahead has not been laid yet.', 'この先の道は、まだ敷かれていない。', '前面的路，还没有铺好。'],
   endTime: ['Time on the road: # h @ min', '旅した時間　#時間@分', '走了 # 小时 @ 分'], endFalls: ['Times fallen: #', '倒れた回数　#', '倒下 # 次'], endWeight: ['Weight you carry now: #', 'いま抱えている重み　#', '现在身上 # 斤'], endOn: ['Press to go on', '押して続ける', '按一下继续'],
   // Learning
-  'try-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
+  'try-lay': ['Loaded like this, you roll short and tire fast. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   // The same once more, after he took up what he lost.
   'buy': ['Buy', '買う', '买'], 'short': ['# short', 'あと #', '还差 #'],
   'just-lay': ['# to set weight down', '# で重みを置く', '# 放下重量'],
-  'now-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
+  'now-lay': ['Loaded like this, you roll short and tire fast. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   'try-toss': ['# to throw lead: they go and look where it falls', '# で鉛くずを投げる。落ちた所へ敵が見に行く', '# 扔碎铅，敌人会走去看'],
   'try-move': ['# to walk', '# で歩く', '# 走动'], 'try-look': ['# to look round', '# で見まわす', '# 看四周'], 'try-light': ['# to strike', '# で攻撃', '# 攻击'], 'try-heavy': ['# to strike hard', '# で強攻撃', '# 重击'], 'try-guard': ['# to guard, pressed at the last moment it throws the blow back', '# で防御。当たる瞬間に押せば弾き返す', '# 防御，挨打的一瞬间按下可以弹开'], 'try-roll': ['Tap # to roll, hold it to run', '# を短く押して転がる、押し続けて走る', '轻按 # 躲开，按住就是跑'], 'try-lock': ['# to fix your eyes on one', '# で狙いを定める', '# 盯住一个敌人'], 'try-drink': ['# to drink from the flask', '# で瓶の露を飲む', '# 喝瓶子里的'],
   click: ['Click to go on', 'クリックで続ける', '点一下继续'],

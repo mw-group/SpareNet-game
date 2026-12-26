@@ -116,7 +116,7 @@ const people: Record<string, Person> = {
       { id: 'keeper-returned', after: ['keeper-first'], holds: 'slip-returned',
         lines: [
           ['That is not one of our receipts.', 'それは、当方の預かり証ではございません。', '这不是我们的收条。'],
-          ['It is a return. We take things in. We never send them back.', '返品票でございます。当方は、お返しはいたしません。', '这是退回单。我们只收，从来不退。'],
+          ['It is a return. We take things in. We never send them back.', '返品票でございます。当方からお返しすることは、ございません。', '这是退回单。我们只收，从来不退。'],
         ],
         again: [['Mind the step.', '段差に、お気をつけください。', '慢走，当心台阶。']] },
       { id: 'keeper-recall', after: ['keeper-first'], holds: 'recall-slip',
@@ -278,7 +278,7 @@ const people: Record<string, Person> = {
       { id: 'ahead-first',
         lines: [
           ['First time? Keep to the left in there.', 'はじめてですか。中では、左へ。', '头一回来？进去以后靠左。'],
-          ['On the left it hurts, but not for as long.', '左のほうが、痛いのが短くてすみます。', '左边疼得短一点。'],
+          ['On the left it hurts, but not for as long.', '左なら、痛いのが短くてすみます。', '左边疼得短一点。'],
           ['If it gets too much, back away towards the pit.', 'つらくなったら、穴のほうへ下がるといい。', '撑不住了，就往坑那边退。'],
         ],
         again: 'all' },
@@ -294,13 +294,13 @@ const people: Record<string, Person> = {
           ['Let me see. "Received: all of it." What a dreadful hand.', '見せてみな。「受領。すべて」。ひどい字だ。', '我看看。“收到：全部。”这字真难看。'],
           ['That calls for a story. A white house. A chair by the window.', 'ひとつ話してやろう。白い家だ。窓ぎわに、椅子がある。', '给你讲一个。白房子，窗边放着一把椅子。'],
           ['Second door on the right. The key is on top of the frame.', '右の、二つめの扉。鍵は、鴨居の上だ。', '右边第二扇门。钥匙在门框上头。'],
-          ['I have never been there, mind.', '行ったことは、ないけどな。', '那地方我可没去过。'],
+          ['I\'ve never been there, mind.', '行ったことは、ないけどな。', '那地方我可没去过。'],
         ],
         again: [['Now the fourth on the left, that is worth a look.', '見るなら、左の四つめだな。', '要看就看左边第四扇。']] },
       { id: 'boaster-household', after: ['boaster-first', 'field-household'],
         lines: [
-          ['You saw that table? I have sat at it.', 'あの食卓を見たのか。おれは着いたことがある。', '那张桌子，你看见了？我坐过。'],
-          ['All right. I have seen it laid.', 'まあ、その、支度してあるのを見た。', '行吧，我见过它摆好的样子。'],
+          ['You saw that table? I\'ve sat at it.', 'あの食卓を見たのか。おれは着いたことがある。', '那张桌子，你看见了？我坐过。'],
+          ['All right. I\'ve seen it laid.', 'まあ、その、支度してあるのを見た。', '行吧，我见过它摆好的样子。'],
         ] },
       { id: 'boaster-tower', after: ['boaster-first', 'pillar-straightener'],
         lines: [
@@ -312,7 +312,7 @@ const people: Record<string, Person> = {
           ['The one with the rope asked me the way. Left, I said.', '縄の人に道を訊かれた。左だ、と言ってやった。', '拉绳子的那位来问路。我说，往左。'],
           ['Went right. No manners.', '右へ行ったよ。失礼な話だ。', '人家往右走了。真没礼貌。'],
         ],
-        again: [['Got there, too.', 'しかも、着いた。', '还走到了。']] },
+        again: [['Got there, too.', 'しかも、着いたんだとさ。', '还走到了。']] },
       { id: 'boaster-marks', after: ['boaster-first', 'field-gable'],
         lines: [
           ['That house with the pencil marks? Went by it again today.', '背丈のしるしがある家か。今日も前を通ったよ。', '画着身高的那一家？今天又路过了。'],
@@ -323,7 +323,7 @@ const people: Record<string, Person> = {
       { id: 'boaster-street', after: ['boaster-first', 'measurer-street-first'],
         lines: [
           ['Morning Scale Street? I have a house there. Ten steps down.', '朝秤通り？　家があるよ。十段下がってる。', '早秤街？我有间屋子。低下去十级。'],
-          ['All right. I have swept a floor there.', 'まあ、その、床を掃いたことがある。', '行吧，我去帮人扫过地。'],
+          ['All right. I\'ve swept a floor there.', 'まあ、その、床を掃いたことがある。', '行吧，我去帮人扫过地。'],
         ] },
       { id: 'boaster-first',
         lines: [
@@ -347,7 +347,7 @@ const people: Record<string, Person> = {
         again: 'all' },
       { id: 'ahead-field-first',
         lines: [
-          ['First time? Mine too. I have never been here.', 'はじめてですか。わたしもです。ここは来たことがない。', '头一回来？我也是。这里我没来过。'],
+          ['First time? Mine too. I have never been here.', 'はじめてですか。わたしもです。ここは、来たことがなくて。', '头一回来？我也是。这里我没来过。'],
           ['Mind the fourth plank. It gives.', '四枚めの板に気をつけて。抜けます。', '当心第四块板，会塌。'],
           ['Somebody has been counting here. Poor soul.', '誰か、ここで数えていたようです。気の毒に。', '有人在这里数过数。怪可怜的。'],
         ],
@@ -421,17 +421,17 @@ const people: Record<string, Person> = {
     talks: [
       { id: 'grinder-gift', after: ['up-4'], gives: 'rivet', many: 2,
         lines: [
-          ['Four times over. I have not seen many.', '四度、研いである。そう何本も見ていない。', '四遍。磨到这么多遍的，我没见过几把。'],
+          ['Ground four times over. I haven\'t seen many.', '四度、研いである。そう何本も見ていない。', '四遍。磨到这么多遍的，我没见过几把。'],
           ['This box of filings. I was saving it for myself.', 'この箱の粉。自分で使うつもりで、貯めてた。', '这一匣铁末，本来是给自己攒的。'],
           ['It came off blades. Let it go back to one.', '刃から落ちたものだ。刃に返すよ。', '刀上磨下来的，还给刀。'],
-          ['My doorstep has gone up two steps. I shall have to jump.', '敷居が、二段も上がった。跳ばなきゃ出られない。', '门槛高了两级。出门得跳了。'],
+          ['My doorstep has gone up two steps. I\'ll have to jump.', '敷居が、二段も上がった。跳ばなきゃ出られない。', '门槛高了两级。出门得跳了。'],
         ],
-        again: [['Do not stand there. Grind.', '突っ立ってないで。研ぎな。', '别站着。磨。']] },
+        again: [['Don\'t stand there. Grind.', '突っ立ってないで。研ぎな。', '别站着。磨。']] },
       { id: 'grinder-chain', after: ['grinder-first', 'pair-first'],
         lines: [
           ['A chain. You want it cut?', '鎖か。切りたいのかい。', '链子。你要断开？'],
           ['Did they both say so?', '二人とも、そう言ったのかい。', '他们两个都开口了？'],
-          ['I am asking a third time. Then I grind.', '三度めだよ。これを訊いたら、研ぐ。', '我问第三遍。问完就磨。'],
+          ['I\'m asking a third time. Then I grind.', '三度めだよ。これを訊いたら、研ぐ。', '我问第三遍。问完就磨。'],
           ['One stroke will do it now. Point to the wall.', 'これなら、一太刀だ。切っ先は、壁へ。', '现在一下就断。刀尖朝墙。'],
         ],
         again: [['I did not ask why.', 'わけは、訊かなかったよ。', '为什么，我没问。']] },
@@ -439,7 +439,7 @@ const people: Record<string, Person> = {
         lines: [
           ['Three times over. Good.', '三度めだね。よし。', '第三遍了。行。'],
           ['I mean the stone. Not you.', '砥石のことだよ。あんたじゃない。', '我说石头，没说你。'],
-          ['The rest you do yourself. I will stand here and scold.', 'あとは自分でやりな。横で叱ってやる。', '剩下的你自己来。我在边上骂。'],
+          ['The rest you do yourself. I\'ll stand here and scold.', 'あとは自分でやりな。横で叱ってやる。', '剩下的你自己来。我在边上骂。'],
         ],
         again: [['Crooked.', '曲がってる。', '歪了。'], ['Again.', 'もう一度。', '重来。']] },
       { id: 'grinder-shop', after: ['grinder-first', 'shop-b-3'],
@@ -454,7 +454,7 @@ const people: Record<string, Person> = {
           ['Two nicks. It has been cutting lead.', '刃こぼれが二つ。鉛を斬ったね。', '缺了两处。砍过铅。'],
           ['The filings stay here. I take nothing else.', '鉄の粉は置いていきな。ほかは要らない。', '铁末归我。别的不收。'],
         ],
-        again: [['I do not praise. None I praised came back.', 'ほめないよ。ほめた刃は、どれも帰ってこなかった。', '别想我夸。我夸过的刀，都没回来。']] },
+        again: [['I don\'t praise. None I praised came back.', 'ほめないよ。ほめた刃は、どれも帰ってこなかった。', '别想我夸。我夸过的刀，都没回来。']] },
     ],
   },
 
@@ -531,7 +531,7 @@ const people: Record<string, Person> = {
         lines: [
           ['First time? I believe there used to be a ship here.', 'はじめてですか。ここには、船があったような気がします。', '头一回来？从前这里好像有条船。'],
           ['I thought I would wait a little.', '少し、待ってみようかと。', '我想着，等一等看。'],
-          ['Mind your step. There was no rail last time either.', '足もとに気をつけて。前に来たときも、手すりはなかった。', '当心脚下。上回来，这里也没有栏杆。'],
+          ['Mind your step. There was no rail last time either.', '足もとに気をつけて。前に来たときも、手すりはありませんでした。', '当心脚下。上回来，这里也没有栏杆。'],
         ],
         again: 'all' },
     ],
@@ -582,9 +582,9 @@ const people: Record<string, Person> = {
         lines: [
           ['We agreed. Odd days he is the prisoner. Even days, I am.', '決めたんだ。奇数の日はあいつが囚人、偶数の日はおれ。', '说好的，单日他是犯人，双日我是。'],
           ['And what is the date today?', 'で、今日は何日だ。', '那今天几号？'],
-          ['That is what we are quarrelling about.', 'だから、もめてる。', '所以才吵。'],
+          ['That\'s what we\'re quarrelling about.', 'だから、もめてる。', '所以才吵。'],
         ],
-        again: [['I have got you.', 'つかまえてるからな。', '我拉着你呢。'], ['No. I have got you.', 'いや、つかまえてるのは、こっちだ。', '是我拉着你。']] },
+        again: [['I\'ve got you.', 'つかまえてるからな。', '我拉着你呢。'], ['No. I\'ve got you.', 'いや、つかまえてるのは、こっちだ。', '是我拉着你。']] },
     ],
   },
   // The same two, back on the floor, up and down Morning Scale Street.
