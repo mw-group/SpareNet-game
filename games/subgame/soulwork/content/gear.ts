@@ -73,11 +73,42 @@ const tables: GearTables = {
       blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], light3: [1.35, 1.6, 1.2], heavy: [1.7, 2.4, 1.8], 'run-hit': [1.25, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.4, 1.4] },
       far: { light: 1.35, even: 1, heavy: 0.8, pressed: 0.7 },
     },
+    // Second batch, docs/NUMBERS.md 12: nothing of it has been fought with yet. Their moves are still to come in content/blows.ts.
+    // The strong blow pours out what is in it; one ladleful.
+    ladle: {
+      weight: 10, damage: 23, poise: 14, stamina: 19, arm: 0.5, hand: 0.5, kill: 3.4, backstab: 2.7,
+      blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], light3: [1.35, 1.6, 1.2], heavy: [0.5, 1, 1.4], 'run-hit': [1.3, 1.5, 1.2], 'roll-hit': [0.95, 1, 0.95], 'fall-hit': [3, 4.6, 1.1] },
+      pool: { wide: 2, stays: 8, slow: 0.35 },
+    },
+    // Thrown, each for one of the weight he carries. Five stick in a foe, a sixth springs off and does nothing.
+    'casting-spike': {
+      weight: 0, damage: 16, poise: 8, stamina: 13, arm: 0.2, hand: 0.8, kill: 5.4, backstab: 4.8,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], heavy: [0.875, 0.75, 1.2], 'run-hit': [1.2, 1.3, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.8, 3, 1.4] },
+      thrown: { price: 1, most: 5, slow: 0.04, boss: 0.02 },
+    },
+    // Every blow that lands takes one of what the foe would have left, never more than that.
+    'hand-scale': {
+      weight: 3, damage: 15, poise: 8, stamina: 13, arm: 0.3, hand: 0.7, kill: 5.6, backstab: 5,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], light3: [1.3, 1.5, 1.1], heavy: [1.6, 2.4, 1.7], 'run-hit': [1.2, 1.4, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [3, 3.6, 1.4] },
+      takes: 1,
+    },
+    // Cold as written; hot for a while after a rest.
+    'smoothing-iron': {
+      weight: 9, damage: 22, poise: 12, stamina: 18, arm: 0.7, hand: 0.3, kill: 3.6, backstab: 2.9,
+      blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], heavy: [1.6, 2, 1.5], 'run-hit': [1.25, 1.4, 1.2], 'roll-hit': [1, 1, 0.95], 'fall-hit': [2.8, 3.8, 1.1] },
+      hot: { stays: 150, damage: 1.5, poise: 2.15 },
+    },
+    // The strong blow leaves it standing in the ground.
+    'prop-post': {
+      weight: 18, damage: 42, poise: 30, stamina: 33, arm: 0.9, hand: 0.1, kill: 2.3, backstab: 1.7,
+      blows: { light1: [1, 1, 1], light2: [1.05, 1.05, 1], heavy: [1.2, 1.5, 1.25], 'run-hit': [1.15, 1.3, 1.1], 'roll-hit': [0.9, 0.8, 0.95], 'fall-hit': [2.2, 2.5, 0.95] },
+      stands: { stays: 20, blows: 3 },
+    },
   },
   /** Nothing in the left hand: the right one is helped. */
   bothHands: { poise: 1.25 },
   // What they do stands in content/blows.ts, shields.
-  shields: { lid: { weight: 3 }, door: { weight: 12 }, umbrella: { weight: 1 }, casement: { weight: 4 }, dial: { weight: 2 } },
+  shields: { lid: { weight: 3 }, door: { weight: 12 }, umbrella: { weight: 1 }, casement: { weight: 4 }, dial: { weight: 2 }, 'half-mold': { weight: 5 }, 'paving-shield': { weight: 14 } },
   // `less`: share of a blow that stays outside. The trait sits on the body piece.
   clothes: {
     'rags-body': { slot: 'body', weight: 1, less: 0, trait: 'quick-breath' },
@@ -93,10 +124,17 @@ const tables: GearTables = {
     'mover-arms': { slot: 'arms', weight: 1, less: 0.02 }, 'mover-legs': { slot: 'legs', weight: 1, less: 0.02 },
     'robe-head': { slot: 'head', weight: 1, less: 0.01 }, 'robe-body': { slot: 'body', weight: 2, less: 0.04, trait: 'quick-hands' },
     'robe-arms': { slot: 'arms', weight: 0, less: 0.01 }, 'robe-legs': { slot: 'legs', weight: 1, less: 0.02 },
+    'lined-head': { slot: 'head', weight: 1, less: 0.02 }, 'lined-body': { slot: 'body', weight: 5, less: 0.05, trait: 'sewn-in' },
+    'lined-arms': { slot: 'arms', weight: 1, less: 0.01 }, 'lined-legs': { slot: 'legs', weight: 1, less: 0.02 },
+    'caster-head': { slot: 'head', weight: 2, less: 0.03 }, 'caster-body': { slot: 'body', weight: 4, less: 0.06, trait: 'oiled' },
+    'caster-arms': { slot: 'arms', weight: 1, less: 0.02 }, 'caster-legs': { slot: 'legs', weight: 2, less: 0.03 },
+    // The body piece takes more off the blow the heavier he goes: 8, 14, 22, 28 in a hundred for the whole set.
+    'bearer-head': { slot: 'head', weight: 2, less: 0.02 }, 'bearer-body': { slot: 'body', weight: 8, less: 0.02, laden: { light: 0, even: 0.06, heavy: 0.14, pressed: 0.2 } },
+    'bearer-arms': { slot: 'arms', weight: 2, less: 0.02 }, 'bearer-legs': { slot: 'legs', weight: 2, less: 0.02 },
     'plate-arms': { slot: 'arms', weight: 3, less: 0.05 }, 'plate-legs': { slot: 'legs', weight: 5, less: 0.06 },
   },
-  traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1, 'soft-step': 0.5, 'soft-fall': 0.4, padded: 0.35, thimble: 1.5, doorbell: 9, 'quick-hands': 0.5 },
-  charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 }, doorbell: { weight: 0 }, thimble: { weight: 0 } },
+  traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1, 'soft-step': 0.5, 'soft-fall': 0.4, padded: 0.35, thimble: 1.5, doorbell: 9, 'quick-hands': 0.5, 'sewn-in': 10, oiled: 1 },
+  charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 }, doorbell: { weight: 0 }, thimble: { weight: 0 }, 'clothes-peg': { weight: 0 }, 'carry-strap': { weight: 0 } },
   shop: { lid: { price: 15, count: 1 }, 'coat-body': { price: 18, count: 1 }, 'coat-head': { price: 6, count: 1 }, 'coat-arms': { price: 6, count: 1 }, 'coat-legs': { price: 6, count: 1 }, rivet: { price: 40, count: 1 }, crumb: { price: 1, count: 99 } },
   /** Weight in one piece of lead that falls out of a boss. */
   lump: 5,

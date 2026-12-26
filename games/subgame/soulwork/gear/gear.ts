@@ -18,6 +18,16 @@ export interface Weapon {
   early?: number;
   /** How far its blows reach by the grade of load, against 1. */
   far?: Record<Load, number>;
+  /** What its strong blow pours out: how wide, for how many seconds, how much slower it makes a foe. */
+  pool?: { wide: number; stays: number; slow: number };
+  /** Its strong blow throws one, for `price` of the weight he carries. `most` stick in one foe, one more does nothing. */
+  thrown?: { price: number; most: number; slow: number; boss: number };
+  /** Weight a blow that lands takes from what the foe would have left. */
+  takes?: number;
+  /** For `stays` seconds after a rest its blows are so much stronger. */
+  hot?: { stays: number; damage: number; poise: number };
+  /** Its strong blow leaves it standing for so long, or until it has been struck so often. */
+  stands?: { stays: number; blows: number };
 }
 /** From the third step on a weapon can be filled with lead or hollowed out: that changes how it is used, not how strong it is. */
 export type Cut = 'lead' | 'hollow';
@@ -35,8 +45,10 @@ export interface Worn extends Build {
   yields?: boolean;
   /** A weapon that keeps its own time: struck too early, a blow does only this share. */
   early?: number;
+  /** Cold lead does not cling to him; no blow sends him over an edge; pressed down he still rolls, though not far. */
+  oiled?: boolean; pegged?: boolean; strapped?: boolean;
 }
-export interface Cloth { slot: Slot; weight: number; less: number; trait?: string }
+export interface Cloth { slot: Slot; weight: number; less: number; trait?: string; /** What stays outside besides, by the grade of load. */ laden?: Record<Load, number> }
 export interface GearTables {
   hero: { hp: number; stamina: number; bear: number; drinks: number; heal: number; rest: number; regen: number };
   /** What stays with the hero once a mark is in `deeds.done`: more sips, more life from each. */
@@ -107,22 +119,22 @@ export const tier = (d: Deeds): Tier => tierAt(burden(d));
  * The hero for the fight. The numbers in `moves` are final: level, improvement, burden and carried weight are all in them,
  * and the burden is also in `back`. The fight takes only roll, running and firmness from the grade.
  */
-export function build(d: Deeds): Worn {
+export function build(d: Deeds, hot = false): Worn {
   const h = T.hero, worn = d.worn, load = tier(d).id, grade = B.common.grades[load];
   const id = worn.right ?? '', w = T.weapons[id] as Weapon | undefined;
   const traits = new Set<string>();
   let less = 0;
   for (const it of Object.values(worn)) {
     const c = T.clothes[it];
-    if (c) { less += c.less; if (c.trait) traits.add(c.trait); }
+    if (c) { less += c.less + (c.laden?.[load] ?? 0); if (c.trait) traits.add(c.trait); }
     if (T.charms[it]) traits.add(it);
   }
   const moves: Record<string, Move> = {};
   if (w) {
     const cut = cutOf(d, id);
-    const power = w.damage * (1 + w.arm * sum(d, 'arm') + w.hand * sum(d, 'hand')) * (1 + T.improve.damage * (d.up[id] ?? 0));
+    const power = w.damage * (1 + w.arm * sum(d, 'arm') + w.hand * sum(d, 'hand')) * (1 + T.improve.damage * (d.up[id] ?? 0)) * (hot ? w.hot?.damage ?? 1 : 1);
     const fed = w.fed ? 1 + Math.min(w.fed.most, Math.floor(d.weight / w.fed.per) * w.fed.more) : 1;
-    const push = w.poise * (cut?.poise ?? 1) * grade.push * fed * (!w.both && !worn.left ? T.bothHands.poise : 1);
+    const push = w.poise * (cut?.poise ?? 1) * grade.push * fed * (hot ? w.hot?.poise ?? 1 : 1) * (!w.both && !worn.left ? T.bothHands.poise : 1);
     // Openings are the business of the hand, whatever the weapon.
     const deft = power * (1 + 0.5 * sum(d, 'hand'));
     for (const [name, plain] of Object.entries(B.arms[id] ?? {})) {
@@ -148,6 +160,7 @@ export function build(d: Deeds): Worn {
     firm: traits.has('rooted') ? T.traits.rooted : 0,
     falls: traits.has('soft-fall') ? T.traits['soft-fall'] : 1, pads: traits.has('padded') ? T.traits.padded : 1,
     sting: traits.has('thimble') ? T.traits.thimble : 1, hands: traits.has('quick-hands') ? T.traits['quick-hands'] : 1, yields: traits.has('quick-hands'), ...(w?.early ? { early: w.early } : {}),
+    ...(traits.has('oiled') ? { oiled: true } : {}), ...(traits.has('clothes-peg') ? { pegged: true } : {}), ...(traits.has('carry-strap') ? { strapped: true } : {}),
   };
 }
 
@@ -155,6 +168,9 @@ export function build(d: Deeds): Worn {
 
 /** How far the foes hear him, against 1: sorts say how far they hear, this is multiplied with it. */
 export const loudness = (d: Deeds): number => (Object.values(d.worn).some((id) => T.clothes[id]?.trait === 'soft-step') ? T.traits['soft-step'] : 1);
+
+/** What is sewn into his hem stays with him when he falls: so much of the weight he carries. */
+export const keeps = (d: Deeds): number => Math.min(d.weight, Object.values(d.worn).some((id) => T.clothes[id]?.trait === 'sewn-in') ? T.traits['sewn-in'] : 0);
 
 /** Points spent so far. */
 export const level = (d: Deeds): number => Object.values(d.stats).reduce((a, b) => a + b, 0);
