@@ -40,9 +40,13 @@ export function laid(d: Deeds, weight: number, price: number): void { if (weight
 export const floats = (d: Deeds): number => 0.1 * Math.max(0, 1 - Math.max(0, d.lit.length - 1) / 9);
 /** Whether she can stand at this lamp: where it burns, and at the very first one before that. */
 export const waits = (a: Area, r: Rest, d: Deeds): boolean => MADE && (d.lit.includes(r.id) || (!!a.start && r === a.rests[0]));
+/** Metres. */
+const CLEAR = 0.3;
 /** Where she stands and looks: beside the lamp, off the way he comes, if the map does not say it. */
 export function stand(r: Rest): [x: number, y: number, z: number, yaw: number] {
-  if (r.guide) return r.guide; const yaw = r.yaw ?? 0, a = (yaw + 90) / 57.29578; return [r.at[0] + Math.sin(a) * 1.5, r.at[1], r.at[2] + Math.cos(a) * 1.5, yaw];
+  // A little farther from the post than the map says, so that the hem of her dress is clear of the stone at its foot.
+  if (r.guide) { const [x, y, z, yaw] = r.guide, dx = x - r.at[0], dz = z - r.at[2], l = Math.hypot(dx, dz) || 1; return [x + dx / l * CLEAR, y, z + dz / l * CLEAR, yaw]; }
+  const yaw = r.yaw ?? 0, a = (yaw + 90) / 57.29578; return [r.at[0] + Math.sin(a) * 1.5, r.at[1], r.at[2] + Math.cos(a) * 1.5, yaw];
 }
 
 export class Guide {
