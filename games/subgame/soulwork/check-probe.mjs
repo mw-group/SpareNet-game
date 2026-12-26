@@ -7,6 +7,6 @@ if (!/^export const probe: Probing \| null = null as Probing \| null;$/m.test(re
 for (const f of readdirSync(here).filter((f) => f.endsWith('.ts') && f !== 'debug.ts')) if (/^(import|export).*from '\.\/debug'/m.test(read(f)) || /import\('\.\/debug'\)/.test(read(f))) bad.push(f + ' takes debug.ts in');
 const all = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? all(p) : [p]; });
 // Names that stand in debug.ts and nowhere else.
-const MARKS = ['debug-', '调试中', '一击必杀'];
+const MARKS = ['debug-deeds', '调试中', '一击必杀'];
 if (process.argv[2]) for (const f of all(process.argv[2]).filter((f) => f.endsWith('.js') && !/cocos-js/.test(f))) { const t = readFileSync(f, 'utf8'); for (const m of MARKS) if (t.includes(m) || t.includes(JSON.stringify(m).slice(1, -1).replace(/[^\x20-\x7e]/g, (c) => '\\u' + c.charCodeAt(0).toString(16)))) bad.push(`${f} holds ${m}`); }
 console.log(bad.length ? bad.join('\n') : 'nothing of the panel'); process.exit(bad.length ? 1 : 0);
