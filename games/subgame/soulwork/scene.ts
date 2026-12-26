@@ -16,7 +16,7 @@ import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
 import { Figure, JUNK } from './figure';
 import { bands, dimmed, dress, LIGHT, shadeOf, tone, type Dressed } from './dress';
-import { ALWAYS, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
+import { ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
@@ -103,11 +103,13 @@ const kitOf = (a: Area): string => a.kit ?? a.id;
 /** The painted parts of an area, laid out once. */
 const LAID = new WeakMap<Area, Dressed>();
 function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) LAID.set(a, d = dress(a, kit)); return d; }
+/** The floors that may be carved: stairs have painted steps, and what lies under other things is not seen. */
+const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge']);
 /** The files an area is made of, besides those that always stay. */
-export function needs(a: Area): string[] {
+export function needs(a: Area, flat = false): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-lowdoor'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) part('p-holes'); }
-  for (const n of landOf(a.id)) out.add(n);
+  for (const n of landOf(a.id)) out.add(n); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
   return [...out].filter((n) => !ALWAYS.includes(n));
@@ -147,7 +149,7 @@ export class Scene {
   readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
-    this.world = world; this.cut = cut; this.ctx = ctx;
+    this.world = world; this.cut = cut; this.ctx = ctx; this.flat = ctx.input?.device === 'touch';
     const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, tint: '#cfccc6', light: LIGHT });
     s.model('lamp', [{ kind: 'cylinder', radius: 0.06, height: 1.7, at: [0, 0.85, 0], color: '#3a3632' }, { kind: 'cylinder', radius: 0.4, top: 0.3, height: 0.12, at: [0, 0.06, 0], color: '#3f3c3a' }, { kind: 'cylinder', radius: 0.05, top: 0.3, height: 0.16, at: [0, 1.74, 0], color: '#4a443c' }]);
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
@@ -183,7 +185,7 @@ export class Scene {
   /** Fetches the files of an area and builds it, a little in every frame, so that the play does not stand still. */
   async bring(a: Area): Promise<boolean> {
     if (this.built.has(a.id)) return true; const breath = (): Promise<void> => this.ctx.time.wait(0.01);
-    await this.ctx.load([...needs(a), ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); let from = Date.now();
+    await this.ctx.load([...needs(a, this.flat), ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); let from = Date.now();
     // A file that did not come is only missed here: then nothing of the area stays, and it is fetched again later.
     try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { await breath(); if (!this.over) { this.drop(a.id); this.ctx.release(COPIED); } return false; }
     this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
@@ -220,7 +222,7 @@ export class Scene {
 
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
-    const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
+    const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a, this.flat), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
     const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
     // What some foes throw is painted on a picture that goes when all is built.
@@ -228,9 +230,9 @@ export class Scene {
     // Only what a lamp reaches is cut into small pieces for its light.
     const lit = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
-    const put = (x: number, z: number, p: Part, look = ''): void => {
+    const put = (x: number, z: number, p: Part, look = '', floor = false): void => {
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
+      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${floor && !this.flat && kit && CARVED[pic] && SLABS.has(look) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
     for (const f of a.floors) if (f.bears !== undefined || f.door) {
@@ -242,7 +244,7 @@ export class Scene {
       const pic = kit ? groundOf(a.id, f.look) : ''; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: tileOf(pic) } : {}); const it = s.add(name, { visible: !f.door }); if (!f.door) this.boards.push({ it, floor: f }); else this.leans(a, f, it, name); yield; }
     for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (f0.bears === undefined && !f0.door && f0.look !== 'unseen' && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
-      const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look); };
+      const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, !low?.lower.has(f0)); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       // Where light falls down a shaft, only the upper edge of a slab takes it.
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - EDGE]) }); }
@@ -286,7 +288,7 @@ export class Scene {
       for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, fewer(g.parts), g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
     }
     for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : parts, pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic) } : {}); s.add(name, { parent: shell }); yield; }
-    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { ...(lit.has(k) ? { cut: 3, lamps } : {}), ...(pic ? { image: pic, tile: tileOf(pic) } : {}) }); s.add(name); yield; }
+    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { ...(lit.has(k) ? { cut: 3, lamps } : {}), ...(pic ? { image: pic, tile: tileOf(pic) } : {}), ...(k.includes(':carved') ? { relief: CARVED[pic] } : {}) }); s.add(name); yield; }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
       if (!own.models.includes('scale-lamp-' + a.id)) s.model('scale-lamp-' + a.id, [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: sheetOf(kitOf(a), 'p-lamp'), fit: 'file', twoSided: true }); stage.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'clear' });
@@ -345,6 +347,8 @@ export class Scene {
     }
   }
   /** How high a jump has carried the body as it is drawn. */
+  /** On a phone the ground stays flat: walking into it costs too much for every point of the picture. */
+  private flat = false;
   private aim: Puppet | BoxFoe | Figure | Family | null = null;
   high(b: Body): number { const p = this.bodies.get(b.id); return p instanceof Figure ? p.above : b.lift + (p instanceof BoxFoe ? p.high : 0); }
   nudge(b: Body, to: number, by: number, back?: number): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.nudge(to, by, back); else p?.nudge(to, by); }

@@ -43,7 +43,7 @@ function weigh(name) {
   weights.set(name, n); return n;
 }
 /** What stays, what the areas need, and whoever may be met or seen from here. */
-const land = [...new Set([...ALWAYS, ...areas.flatMap(needs)])];
+const land = [...new Set([...ALWAYS, ...areas.flatMap((q) => needs(q))])];
 const who = areas.flatMap((a) => { const at = (q) => ({ x: q.at[0], y: q.at[1], z: q.at[2] }); return [...a.foes.map((f) => ({ files: filesOf(f.kind), at: at(f) })), ...a.people.map((p) => ({ files: folkOf(p.who), at: at(p), folk: true }))]; });
 const card = (hero) => { const l = [...new Set([...land, 'held-maul', 'held-lid', 'held-pillow', ...who.filter((q) => wanted(q, hero)).flatMap((q) => q.files)])]; return { mb: l.reduce((n, q) => n + weigh(q), PAGES + LEFT), l }; };
 

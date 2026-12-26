@@ -341,7 +341,7 @@ export function playScene(): SceneDef {
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), areas: Area[] = [];
       for (const i of need) areas.push(await c.get<Area>('areas', i));
       // What an earlier play has left behind goes first.
-      const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap(needs), ...first(areas, world.hero, deeds.worn)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
+      const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, ctx.input.device === 'touch')), ...first(areas, world.hero, deeds.worn)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
       play = new Play(ctx, world, texts, known, folk, guide); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },

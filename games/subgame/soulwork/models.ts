@@ -1,6 +1,7 @@
 // Which bodies come from files. A sort that is not here is still made of blocks (puppet.ts, boxfoe.ts).
 // The files are joined by art/join.mjs: one body with all its clips. They are fetched when the play begins, not with the title.
 
+import type { ModelLook } from '../../../engine/api/stage3d';
 import type { Kit } from './dress';
 import { PICTURES } from './far';
 
@@ -10,7 +11,7 @@ export const MODELS: Record<string, string> = {
   ...Object.fromEntries('find find-far find-pole find-pole-far find-sword find-sword-far find-lid find-lid-far find-scrap find-scrap-far find-paper find-paper-far find-stud find-stud-far buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder holes holes-far rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far heap heap-far heap-top heap-top-far chairs chairs-far chair chair-far leaf leaf-far gable gable-far mattress mattress-far table table-far mat mat-far mirror mirror-far deck deck-far rope rope-far knot knot-far plot plot-far crate-open crate-open-far marks marks-far line line-far wardrobe wardrobe-far wardrobe-shut wardrobe-shut-far heap-b heap-b-far crest-a crest-a-far crest-b crest-b-far bracing bracing-far parapet parapet-far bed bed-far clock clock-far shaft shaft-far shaft-b shaft-b-far slit slit-far needle needle-far needle-tip needle-tip-far hollow hollow-far prop prop-far splinters splinters-far lamp-hang lamp-hang-far frame frame-far cord cord-far nought nought-far nought-new nought-new-far table-level table-level-far highpan highpan-far corner corner-far pillar pillar-far door door-far lowdoor lowdoor-far leaf-names leaf-names-far wardrobe-open wardrobe-open-far doormat path path-b feet slivers bricks keepsakes powder'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
-export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', drop: 'sheets/drop.jpg', traces: 'sheets/traces.jpg', shaft: 'sheets/shaft.jpg', highpan: 'sheets/highpan.jpg', wardrobe: 'sheets/shutin.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', plain: 'sheets/plain.jpg', ledge: 'sheets/ledge.jpg', runs: 'sheets/runs.jpg', 'runs-old': 'sheets/runs-old.jpg', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg',
+export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', drop: 'sheets/drop.jpg', traces: 'sheets/traces.jpg', shaft: 'sheets/shaft.jpg', highpan: 'sheets/highpan.jpg', wardrobe: 'sheets/shutin.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', plain: 'sheets/plain.jpg', ledge: 'sheets/ledge.jpg', runs: 'sheets/runs.jpg', 'runs-old': 'sheets/runs-old.jpg', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg', 'stone-h': 'sheets/stone-h.png', 'rock-h': 'sheets/rock-h.png', 'ledge-h': 'sheets/ledge-h.png',
   ...Object.fromEntries(PICTURES.map((n) => [n, `far/${n.slice(4)}.png`])) };
 /** Pictures of which the stage keeps a copy of its own that can repeat, with small versions for the distance: once everything is built the first copy can go. */
 export const COPIED = Object.keys(IMAGES).filter((n) => n !== 'lit' && n !== 'halo' && !n.startsWith('far-'));
@@ -128,5 +129,7 @@ const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain', 
 export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
 /** The pictures that only this area lies on. */
 export const landOf = (area: string): string[] => [...new Set(Object.values(LAND[area] ?? {}))];
+/** Floors of stone and rock that look carved near by: how high each point lies, six centimetres from the joints up to the slabs. Walls, boards and earth stay flat. The numbers stand here in full, so that a change in the engine does not change this ground. */
+export const CARVED: Record<string, ModelLook['relief']> = Object.fromEntries(['stone', 'rock', 'ledge'].map((n) => [n, { height: n + '-h', depth: 0.06, reach: 14, steps: 16, shade: 0.3 }]));
 /** How many metres wide a picture is laid. */
 export const tileOf = (pic: string): number => (pic === 'plain' ? 6 : pic.startsWith('runs') ? 20 : 4);
