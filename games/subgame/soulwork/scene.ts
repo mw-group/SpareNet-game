@@ -263,7 +263,9 @@ export class Scene {
       else if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
     // Blocks under a stair and beams under a gallery are as dark as the slabs they carry, and reach a hair into each other, so that no light comes through between them.
-    for (const [i, q] of a.walls.entries()) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) for (const o of bands(kit, low?.body.get(q) ?? q)) { const stone = kit?.tones && o.look === 'ledge'; put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(stone ? { ...longer(o, 0.06 + (i % 3) * 0.003), t: o.t + 0.04 } : o), stone ? 'under' : o.look); }
+    // The posts under one flight stand side by side: all of them in one plane, or the narrow side of each shows as a bright thread. Those of another flight lie in another plane.
+    const flight = (q: Wall): number => (Math.round(Math.min(...(Math.abs(q.a[0] - q.b[0]) > Math.abs(q.a[1] - q.b[1]) ? [q.a[0], q.b[0]] : [q.a[1], q.b[1]]))) % 3 + 3) % 3;
+    for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) for (const o of bands(kit, low?.body.get(q) ?? q)) { const stone = kit?.tones && o.look === 'ledge'; put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(stone ? { ...longer(o, 0.06 + flight(q) * 0.003), t: o.t } : o), stone ? 'under' : o.look); }
     if (!kit?.ladder) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.2, l.low[1] + y, l.low[2] - n * u + c * 0.2];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
@@ -322,7 +324,9 @@ export class Scene {
       const name = `d-${a.id}-${own.models.length}`; const wide = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), high = q.y1 - q.y0, turn = Math.atan2(q.a[1] - q.b[1], q.b[0] - q.a[0]) * DEG;
       // Two leaves, one hung at each side.
       const leaf = (at: [number, number], ry: number): Part => ({ kind: 'glb', name: 'p-door', at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 2, high / 3, 1], bright: true });
-      const half = (at: [number, number], ry: number, which: string): Part => ({ kind: 'glb', name: which, at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 6, (high + 0.35) / 6, 1] });
+      // The gate to the lead stands a hand's breadth open, where it can be pushed: he may have tried it before.
+      const it = a.doors.find((d) => d.id === q.door), ajar = it?.to === 'foundry' && !it.side ? 7 : 0;
+      const half = (at: [number, number], ry: number, which: string): Part => ({ kind: 'glb', name: which, at: [at[0], q.y0, at[1]], turn: [0, ry + (which === 'p-gateleaf' ? ajar : -ajar), 0], scale: [wide / 6, (high + 0.35) / 6, 1] });
       if (kit && MODELS['p-gateleaf'] && wide > 3.9 && high > 3.9) s.model(name, [half(q.a, turn + 180, 'p-gateleaf'), half(q.b, turn + 180, 'p-gateleaf-b')], { image: 'parts', fit: 'file' });
       else if (kit && MODELS['p-lowdoor'] && q.door === 'gate-pitdoor') s.model(name, [{ kind: 'glb', name: 'p-lowdoor', at: [(q.a[0] + q.b[0]) / 2, q.y0, (q.a[1] + q.b[1]) / 2], turn: [0, 270, 0], scale: [wide / 2, high / 1.95, 1] }], { image: sheetOf(kitOf(a), 'p-lowdoor'), fit: 'file' });
       else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file', twoSided: true }); else s.model(name, [upright(q, kit ? '#ffffff' : undefined)], kit ? { image: 'planks', tile: tileOf('planks') } : {}); this.doors.push({ it: s.add(name), id: q.door });
