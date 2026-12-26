@@ -66,7 +66,10 @@ const at = (f, [x, y, z], far = 1.2) => {
 
 const links = all('links'), doors = all('doors'), opened = new Set(), going = new Set(), log = [];
 /** The ways that are not walked. `laden`: whether one weighs enough for the hoists that ask for it. */
-const ways = (laden) => links.filter((l) => going.has(l.id)).flatMap((l) => [[l.low, l.high], ...(l.needs && !laden ? [] : [[l.high, l.low]])]);
+const ways = (laden) => [...links.filter((l) => going.has(l.id)).flatMap((l) => [[l.low, l.high], ...(l.needs && !laden ? [] : [[l.high, l.low]])]), ...berths, ...sinks];
+/** From the middle of a berth to the middle of the one it leads to, and down through floors that break under a great one. */
+const middle = (j) => [(j.a[0] + j.b[0]) / 2, j.y0, (j.a[1] + j.b[1]) / 2], berths = all('joins').flatMap((j) => { const to = all('joins').find((q) => q.id === j.at); return to ? [[middle(j), middle(to)]] : []; });
+const sinks = AREAS.some((a) => a.id === 'low') ? [[[300, -106, 6], [300, -111, 6]], [[300, -111, 6], [300, -116, 6]]] : [];
 /** Where the thing that opens a door is had: it lies there, or who holds it stands there. */
 const keys = (item) => [...all('items').filter((i) => i.item === item).map((i) => i.at), ...all('rooms').filter((r) => r.gives === item).flatMap((r) => all('foes').filter((q) => q.kind === r.boss).map((q) => q.at))];
 let f = flood(starts, ways(true));
@@ -144,6 +147,8 @@ const hung = (q) => q.p.some(([ax, az, ay], e) => { const [bx, bz, by] = q.p[(e 
   for (const { i, j, y } of f.seen.values()) { const k = `${Math.round(i * G / EVERY)},${Math.round(j * G / EVERY)},${Math.round(y / 2)}`; if (!took.has(k)) { took.add(k); eyes.push({ x: i * G, y: y + 1.9, z: j * G }); } }
   // SPOTS=file keeps the eyes for whoever wants to look through them.
   if (process.env.SPOTS) writeFileSync(process.env.SPOTS, JSON.stringify(eyes));
+  /** Other areas are drawn only where `sees` names them. */
+  const home = new Map(AREAS.flatMap((a) => a.floors.map((f) => [f, a]))), sees = (o, q) => { const a = home.get(land.under(o.x, o.z, o.y - 1.8)?.floor), b = home.get(q); return !a || a === b || !(a.sees ?? b.sees) || !!a.sees?.includes(b.id); };
   for (const q of all('floors')) {
     if (!HEAVY.includes(q.look) || q.bears !== undefined || q.door || hung(q)) continue;
     const thick = q.thick ?? 0.4, mx = q.p.reduce((n, p) => n + p[0], 0) / q.p.length, mz = q.p.reduce((n, p) => n + p[1], 0) / q.p.length;
@@ -152,7 +157,7 @@ const hung = (q) => q.p.some(([ax, az, ay], e) => { const [bx, bz, by] = q.p[(e 
       for (let i = 0; i < n; i++) {
         const u = (i + 0.5) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u, y = ay + (by - ay) * u, more = y - Math.min(ay, by), g = land.floorAt(x + nx * 0.7, z + nz * 0.7, y + 0.1);
         if (g !== null && g > y - thick - 0.3) continue;
-        const near = eyes.filter((o) => Math.hypot(o.x - x, o.z - z) < 50 && (o.x - x) * nx + (o.z - z) * nz > -1); let tries = 0;
+        const near = eyes.filter((o) => sees(o, q) && Math.hypot(o.x - x, o.z - z) < 50 && (o.x - x) * nx + (o.z - z) * nz > -1); let tries = 0;
         for (let h = y - thick - 0.3; h > (g ?? y - DEEP) + 0.3 && tries < 5; h -= 1) {
           if (wallAt(x, z, h, 2.2, more)) continue;
           tries++; const spot = { x: x + nx * 0.25, y: h, z: z + nz * 0.25 };

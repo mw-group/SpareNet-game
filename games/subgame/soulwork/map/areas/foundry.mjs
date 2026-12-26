@@ -10,7 +10,7 @@
 //   y -50   the pool at the bottom of the well, and a ladder out of it
 import { area } from '../build.mjs';
 
-const t = area('foundry', ['pillar']);
+const t = area('foundry', ['pillar', 'low']);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sight } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, SHAFT = { look: 'shaft', t: 1 };
 /** Cold lead one wades through: a hand below the floor round it. */
@@ -105,7 +105,7 @@ slope(44, -22, 47, -6, -60, -52, 'n', 'steps', THICK); pad(44, -26, 47, -22, -60
 wall(47, -26, 47, -6.6, -60, 10.8, ROCK); wall(44, -23, 44, -6.6, -60, 10.8, ROCK); wall(22, -26, 47, -26, -60, 2.8, ROCK); wall(22, -23, 44, -23, -60, 2.8, ROCK);
 slope(43.4, -22, 47.6, -6.6, -57.2, -49.5, 'n', 'roof'); pad(22, -26.6, 47.6, -22, -57.2, 'roof');
 t.data.sees = [];
-t.data.seams = [{ to: 'street', a: [78, 50], b: [78, 54], y0: 11.2, y1: 13.8 }, { to: 'pillar', a: [33.4, -2], b: [33.4, 2], y0: 24, y1: 28 }, { to: 'deep', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
+t.data.seams = [{ to: 'street', a: [78, 50], b: [78, 54], y0: 11.2, y1: 13.8 }, { to: 'pillar', a: [33.4, -2], b: [33.4, 2], y0: 24, y1: 28 }, { to: 'low', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
 
 // ───── What one is to see.
 sight([99, 9.7, 52], [125, 9, 45], 'the ladler across the well, from the first gallery');
@@ -113,7 +113,7 @@ sight([97, -6.3, 62.5], [97, -15, 51], 'the lead-bearer below, through the raili
 sight([99.4, -14.3, 58], [118, -23.6, 65], 'the way down round the well, from beside the lamp');
 sight([148, -22.3, 14], [36, 9, -200], 'the cliff of the weighing gate, from the lookout');
 sight([149.4, -22.3, 16], [206, -36, 36], 'the end of the quay, from the lookout');
-sight([207.4, -38.3, 36], [260, -110, 30], 'down to where the low pan lies');
+sight([207.4, -38.3, 36], [236, -74, 8], 'down to where the low pan lies');
 
 // ───── Who is here (docs/FOUNDRY.md, part five). Only the lead-bearer walks the road: he goes on into the pillar.
 // A ladler kneels at its basin, the first point of its round, and never goes far from it. The two strikers stand face to face over their block.
@@ -123,16 +123,16 @@ foe('trimmer-1', 'trimmer', 124, -8, 76, 270); foe('teth-1', 'tethered', 102, -8
 foe('lead-1', 'leadback', 97, -16, 58, 180); foe('trimmer-2', 'trimmer', 116, -16, 39, 270);
 foe('miscast-1', 'miscast', 92, -32, 54, 60);
 block(108.6, 29.6, 111.4, 32.6, -24, 0.8, 'counter'); ladler('ladler-2', 107.6, -24, 31, 90); foe('teth-2', 'tethered', 147, -24, 16, 300);
-foe('trimmer-3', 'trimmer', 104, -34, 33, 270); foe('trimmer-4', 'trimmer', 119, -36, 33, 270); foe('trimmer-5', 'trimmer', 136, -40, 27, 270);
-block(158, 26.4, 162, 29.6, -40, 0.8, 'counter'); ladler('ladler-3', 157, -40, 28, 90); foe('miscast-2', 'miscast', 144, -40, 29, 60);
-foe('strike-1', 'striker', 151.6, -40, 38.1, 0, { pose: 'work' }); foe('strike-2', 'striker', 151.6, -40, 41.1, 180, { pose: 'work' });
+foe('trimmer-3', 'trimmer', 104, -34, 33, 270); foe('trimmer-4', 'trimmer', 118, -36, 33, 270); foe('trimmer-5', 'trimmer', 122, -36, 26.4, 270); foe('miscast-2', 'miscast', 136, -40, 30, 270);
+block(153, 25.4, 157, 28.2, -40, 0.8, 'counter'); ladler('ladler-3', 155, -40, 29.2, 180);
+for (const [n, x, z] of [[1, 148, 32], [3, 157, 40]]) { block(x - 0.6, z - 0.6, x + 0.6, z + 0.6, -40, 0.9, 'counter'); foe(`strike-${n}`, 'striker', x, -40, z - 1.5, 0, { pose: 'work' }); foe(`strike-${n + 1}`, 'striker', x, -40, z + 1.5, 180, { pose: 'work' }); }
 foe('road-1', 'leadback', 74, -52, 28.5, 90, { patrol: [[74, -52, 28.5], [104, -52, 28.5]] });
 
 // ───── The same six things on every storey, always in the same order; on the second and the fourth nothing is said about them.
 const { sign } = t;
 for (const [x0, z0, x1, z1, y] of [[84, 58.6, 92, 59.4, 8], [130.6, 56, 131.4, 62, 8], [112, 78.6, 120, 79.4, -8], [83, 40.6, 91, 41.4, -16], [84.6, 44, 85.4, 52, -32], [148, 46.6, 156, 47.4, -40]]) block(x0, z0, x1, z1, y, 2, 'shelf');
 sign('look-shelf1', 88, 8, 57.8, 0); sign('look-gap', 129.8, 8, 59, 90); sign('look-shelf3', 87, -16, 42.2, 180); sign('look-shelf5', 152, -40, 45.8, 0);
-sign('look-makeup', 110, -8, 72.2, 0); block(151, 39, 152.2, 40.2, -40, 0.9, 'counter'); sign('look-block', 150.2, -40, 39.6, 90); sign('look-back', 162.6, -40, 45.4, 90); sign('look-grooves', 190, -40, 35, 90);
+sign('look-makeup', 110, -8, 72.2, 0); sign('look-block', 146.4, -40, 32, 90); sign('look-back', 162.6, -40, 45.4, 90); sign('look-grooves', 190, -40, 35, 90);
 sign('board-square', 95.2, 8, 46, 270); sign('board-chain', 104, -8, 63.2, 180); sign('board-dots', 113, -36, 27.8, 0); sign('board-pier', 162.8, -40, 29.6, 90);
 
 t.soffits();

@@ -1,0 +1,139 @@
+// The Low Pan, with the foot of the pillar that leads to it (docs/LOWPAN.md). The pan is written down where it hangs at the first step of the
+// scale, its floor at y -120, and never moves: what changes is where its one berth leads to (docs/SCALE.md, part two).
+//
+//   y  -60  x -14.. 14  the foot of the pillar, and half a berth in its east door
+//   y  -75  x 205..238  the berth and the mooring gate: first lamp. The middle of the pan is seen over the roofs
+//   y  -78 > -81        the fifth street, north; in it the sinking floor
+//   y  -79 > -81        over the eaves, for the light; or y -90, the fourth street, for whoever sinks
+//   y  -90 > -98        east: under the props
+//   y  -98              south and west: the wellhead, second lamp, a ladder up to the first
+//   y  -98 > -106       down to the middle
+//   y -106, -111, -116  x 286..314  the place of the Bearer: three round floors, one under the other
+import { readFileSync } from 'node:fs';
+import { area } from '../build.mjs';
+
+const t = area('low', ['foundry']);
+const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight } = t;
+const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;
+t.data.sees = [];
+
+/** Half and half of one passage: here a door, a bend, the line across the middle, a bend, there a door. The same twice, dx, dy, dz apart. */
+function berth(dx, dy, dz, open) {
+  const X = (x) => x + dx, Y = -60 + dy, Z = (z) => z + dz, H = 3.4, w = (a, b, c, d) => wall(X(a), Z(b), X(c), Z(d), Y, H, { look: 'berth', t: 0.6 });
+  pad(X(14), Z(-14), X(20), Z(-11), Y, 'planks', THICK); pad(X(17), Z(-11), X(20), Z(-4), Y, 'planks', THICK); pad(X(17), Z(-4), X(30), Z(-1), Y, 'planks', THICK);
+  w(14, -14.3, 20.3, -14.3); w(14, -10.7, 16.7, -10.7); w(16.7, -10.7, 16.7, -0.7); w(20.3, -14.3, 20.3, -4.3); w(20.3, -4.3, 30, -4.3); w(16.7, -0.7, 30, -0.7);
+  if (open === 'e') w(14, -14.3, 14, -10.7); else w(30, -4.3, 30, -0.7);
+  pad(X(13.8), Z(-14.6), X(20.6), Z(-0.4), Y + H, 'roof'); pad(X(20.6), Z(-4.6), X(30.2), Z(-0.4), Y + H, 'roof');
+}
+/** The two ends of the line across the middle of a berth. */
+const line = (dx, dy, dz) => ({ a: [17 + dx, -7.5 + dz], b: [20 + dx, -7.5 + dz], y0: -60 + dy });
+const HERE = [0, 0, 0], THERE = [188, -15, 2.5];
+
+// ───── 1. The foot of the pillar. The oldest stone, rubbed bright at the height of a shoulder.
+pad(-14, -34, 14, -6, -60, 'stone', THICK); pad(14, -26, 22, -23, -60, 'stone', THICK);
+t.walls(-14, -34, 14, -6, -60, 12, { look: 'shaft', t: 1.2, gaps: { e: [[-26, -23, 2.8], [-14, -11, 3.4]] } }); pad(-14.6, -34.6, 14.6, -5.4, -48, 'roof', THICK);
+wall(14.6, -26, 22, -26, -60, 2.8, ROCK); wall(14.6, -23, 22, -23, -60, 2.8, ROCK); pad(14.6, -26.6, 22, -22.4, -57.2, 'roof');
+for (const [x, z] of [[-7, -27], [7, -27], [-7, -13], [7, -13]]) block(x - 1.2, z - 1.2, x + 1.2, z + 1.2, -60, 12, 'pillar');
+// The dead wall: it will be opened from the mud, one day.
+block(-13.4, -22, -12.8, -18, -60, 3.6, 'door'); sign('look-root', -11.6, -60, -20, 270);
+foe('foot-1', 'leadback', 0, -60, -20, 90, { patrol: [[0, -60, -20], [10, -60, -20]] });
+berth(...HERE, 'w');
+
+// ───── 2. The mooring gate. The lamp stands where one sees all of it: lights, and every one of them in the ground.
+berth(...THERE, 'e');
+pad(218, -14, 238, 14, -75, 'stone', THICK); wall(218, -14, 218, 14, -75, 7, { look: HOUSE, t: 1, gaps: [[12.5, 15.5, 3.4]] });
+low(218, -14, 229.6, -14, -75); low(232.4, -14, 238, -14, -75); low(238, -14, 238, 14, -75); wall(218, 14, 226, 14, -75, 4, { look: HOUSE }); low(236, 14, 238, 14, -75);
+cliff(218, -13.4, 238, -13.4, BED, -75); cliff(237.4, -14, 237.4, 14, BED, -75); cliff(218.6, -14, 218.6, 14, BED, -75);
+t.rest('mooring', 224, -75, -7, 60, [222.4, -75, -6.8, 60]); sign('board-mooring', 219.4, -75, 4, 270);
+
+// ───── 3. The fifth street, laid on the roofs of the fourth: half doors, signs at one's knees, windows in the ground.
+pad(226, 14, 236, 30, -75, 'stone', THICK); slope(226, 30, 236, 42, -78, -75, 's', 'steps', THICK); pad(226, 42, 244, 60, -78, 'stone', THICK); slope(244, 48, 256, 60, -81, -78, 'w', 'steps', THICK);
+wall(226, 14, 226, 60, -78, 8, { look: HOUSE, t: 1 }); wall(226, 60, 292, 60, -81, 9, { look: HOUSE, t: 1 }); wall(236, 14, 236, 42, -78, 4.1, { look: HOUSE, t: 1 }); wall(236, 42, 244, 42, -78, 1.1, { look: 'low', t: 0.4 }); wall(244, 42, 244, 48, -78, 1.1, { look: 'low', t: 0.4 }); wall(244, 48, 262, 48, -81, 4.1, { look: HOUSE, t: 1 });
+for (const [a, b, c, d, y] of [[226.6, 14, 226.6, 60, -76], [226, 59.4, 262, 59.4, -79], [235.4, 14, 235.4, 42, -76], [236, 42.6, 244, 42.6, -78], [243.4, 42, 243.4, 48, -78], [244, 48.6, 262, 48.6, -79]]) cliff(a, b, c, d, BED, y);
+sign('look-halfdoor', 234.8, -75, 22, 90); sign('board-roof', 227.2, -75, 20, 270); sign('look-pane', 235, -78, 50, 0); item('rivet-1', 'rivet', 242.6, -78, 43.4);
+foe('pave-1', 'paving', 252, -80, 54, 270); foe('pave-2', 'paving', 262, -81, 51, 270);
+// The sinking floor: three metres square, in the middle of the way. Whoever is heavy goes down with it to the fourth street.
+pad(256, 48, 271, 60, -81, 'stone', THICK); pad(271, 48, 275, 52, -81, 'stone', THICK); pad(271, 56, 275, 60, -81, 'stone', THICK); pad(275, 48, 292, 60, -81, 'ledge', THICK);
+pad(271, 52, 275, 56, -81, 'planks', { thick: 0.3 }); t.lift('sink-1', [273, -90, 54], [273, -81, 54], 90, { needs: 2 });
+low(262, 48, 292, 48, -81); low(292, 48, 292, 54, -81); low(292, 58, 292, 60, -81);
+
+// ───── 4. For the light: from roof to roof, boards between, the whole pan in sight.
+pad(292, 54, 302, 58, -81, 'planks', { thick: 0.3 }); slope(302, 54, 308, 58, -81, -79, 'e', 'planks', { thick: 0.3 }); pad(308, 53, 322, 59, -79, 'planks', { thick: 0.3 }); slope(322, 54, 328, 58, -81, -79, 'w', 'planks', { thick: 0.3 }); pad(328, 54, 334, 58, -81, 'planks', { thick: 0.3 }); slope(334, 54, 350, 58, -90, -81, 'w', 'steps', THICK);
+rail(292, 54, 302, 54, -81, -81); rail(308, 53, 322, 53, -79, -79); rail(308, 59, 322, 59, -79, -79); rail(334, 54, 350, 54, -81, -90); rail(334, 58, 350, 58, -81, -90);
+for (let i = 0; i < 7; i++) block(334 + i * 2, 54.4, 336 + i * 2, 57.6, -90, 7.4 - i * 1.125, 'ledge');
+foe('turn-1', 'turntaker', 316, -79, 56, 270); item('crumbs-1', 'crumb', 320.6, -79, 53.8, { count: 6 });
+// For the heavy: the fourth street. Doors on both sides, the fifth street for a sky.
+for (const [a, b, c, d] of [[262, 48, 298, 62], [298, 54, 308, 62], [308, 48, 316, 62], [316, 48, 328, 55], [328, 48, 350, 62]]) pad(a, b, c, d, -90, 'stone', THICK); pad(298, 48, 308, 54, -90.25, 'lead', THICK); pad(316, 55, 328, 62, -90.25, 'lead', THICK); wall(262, 48, 262, 62, -90, 8, { look: HOUSE, t: 1 }); wall(262, 62, 350, 62, -90, 18, { look: HOUSE, t: 1 }); wall(262, 47.4, 292, 47.4, -90, 8, { look: HOUSE, t: 1 }); wall(292, 47.4, 346, 47.4, -90, 5, { look: HOUSE, t: 1 });
+for (const [x, z] of [[276, 49], [288, 49], [276, 60.4], [288, 60.4]]) block(x, z, x + 0.8, z + 0.8, -90, 8, 'pillar');
+for (const x of [298, 310, 320, 331]) for (const z of [53.4, 58.4]) block(x, z, x + 0.5, z + 0.5, -90, x === 310 || x === 320 ? 10.6 : 8.6, 'beam');
+foe('sunk-1', 'sunk', 303, -90.25, 51, 270); foe('sunk-2', 'sunk', 322, -90.25, 58.6, 270); item('crumbs-2', 'crumb', 264, -90, 60, { count: 6 });
+cliff(262, 61.4, 350, 61.4, BED, -90);
+
+// ───── 5. Under the props: a roof on posts, on it a street, on that a roof. South along the east side, always a little lower.
+pad(350, 30, 364, 62, -90, 'stone', THICK); slope(350, 18, 364, 30, -94, -90, 'n', 'steps', THICK); pad(350, -2, 364, 18, -94, 'stone', THICK); slope(350, -14, 364, -2, -98, -94, 'n', 'steps', THICK); pad(350, -60, 364, -14, -98, 'stone', THICK);
+wall(364, -60, 364, 62, -98, 16, { look: HOUSE, t: 1 }); wall(350, 62, 364, 62, -90, 8, { look: HOUSE, t: 1 }); wall(350, 30, 350, 48, -98, 16, { look: HOUSE, t: 1 }); wall(350, -46, 350, 30, -98, 16, { look: HOUSE, t: 1 }); pad(349.4, -60.6, 364.6, 48, -82, 'roof', THICK);
+for (const z of [40, 24, 12, 4, -20, -30, -40, -50]) for (const x of [353.4, 360]) { const y = z > 30 ? -90 : z > 18 ? -94 : z > -2 ? -94 : -98; block(x, z, x + 0.6, z + 0.6, y, -83 - y, 'beam'); }
+for (const [z0, z1, y] of [[-46, -18, -88.4], [2, 16, -87.4]]) pad(350.5, z0, 363.5, z1, y, 'planks', THICK);
+cliff(363.4, -60, 363.4, 62, BED, -98); cliff(350.6, -46, 350.6, 46, BED, -98); cliff(350.6, 46, 350.6, 62, BED, -90); sign('board-props', 351.4, -90, 34, 270); sign('look-layers', 354.8, -94, 8, 90);
+foe('pave-3', 'paving', 357, -94, 10, 0); foe('turn-2', 'turntaker', 357, -98, -34, 0); item('crumbs-3', 'crumb', 362.4, -98, -58.6, { count: 5 }); item('rivet-2', 'rivet', 351.6, -98, -58.8);
+
+// ───── 6. West again along the south side, and the wellhead: dry ground, lead on three sides of it.
+pad(262, -60, 350, -46, -98, 'stone', THICK); wall(262, -60, 350, -60, -98, 9, { look: HOUSE, t: 1 }); wall(288, -46, 350, -46, -98, 5, { look: HOUSE, t: 1 }); cliff(222, -59.4, 350, -59.4, BED, -98); cliff(262, -46.6, 350, -46.6, BED, -98);
+block(318, -56, 324, -52, -98, 3, HOUSE); block(296, -60, 302, -54, -98, 4, HOUSE);
+foe('turn-3', 'turntaker', 308, -98, -50, 90); foe('pave-4', 'paving', 330, -98, -49, 90);
+const pool = (x0, z0, x1, z1) => pad(x0, z0, x1, z1, -98.25, 'lead', THICK);
+pad(222, -44, 262, -14, -98, 'stone', THICK); pool(222, -60, 262, -52); pad(240, -52, 262, -44, -98, 'stone', THICK); pool(222, -52, 240, -44);
+wall(222, -60, 222, -14, -98, 5, { look: HOUSE, t: 1 }); wall(222, -60, 262, -60, -98, 5, { look: HOUSE, t: 1 }); wall(238, -14, 262, -14, -98, 5, { look: HOUSE, t: 1 }); wall(262, -30, 262, -14, -98, 1.1, { look: 'low', t: 0.4 }); cliff(222.6, -60, 222.6, -14, BED, -98); cliff(222, -14.6, 254, -14.6, BED, -98); cliff(259, -14.6, 262, -14.6, BED, -98); cliff(254, -14.6, 259, -14.6, -112.6, -98); cliff(261.4, -30, 261.4, -14, BED, -98);
+t.rest('wellhead', 246, -98, -24, 120, [246.2, -98, -22.4, 130]);
+t.ladder('up', [231, -98, -14.4], [231, -75, -12.4], 0, { first: 'low' });
+foe('sunk-3', 'sunk', 252, -98.25, -56, 0); foe('sunk-4', 'sunk', 232, -98.25, -56, 0); foe('sunk-5', 'sunk', 228, -98.25, -47, 0); sign('look-swept', 250, -98, -40, 90);
+
+// ───── 7. Everything slides towards the middle. The bearers walk here one by one, set down what they carry, and turn round. They do not fight.
+pad(262, -46, 270, -30, -98, 'stone', THICK); slope(270, -44, 288, -32, -104, -98, 'w', 'steps', THICK); pad(288, -44, 312, -32, -104, 'stone', THICK); slope(295, -32, 305, -20, -106, -104, 's', 'steps', THICK); pad(295, -20, 305, -13.4, -106, 'stone', THICK);
+low(270, -30, 262, -30, -98); wall(270, -46, 288, -46, -104, 11, { look: HOUSE, t: 1 }); wall(288, -45, 312, -45, -104, 7, { look: HOUSE, t: 1 }); wall(312, -45, 312, -32, -104, 5, { look: HOUSE, t: 1 }); rail(270, -44.2, 288, -44.2, -98, -104, 'low'); rail(270, -31.8, 288, -31.8, -98, -104, 'low'); low(270, -46, 270, -44.2, -98); low(270, -31.8, 270, -30, -98);
+low(288, -32, 295, -32, -104); low(305, -32, 312, -32, -104); rail(294.8, -32, 294.8, -20, -104, -106, 'low'); rail(305.2, -32, 305.2, -20, -104, -106, 'low'); wall(294.8, -20, 294.8, -13.6, -106, 4, ROCK); wall(305.2, -20, 305.2, -13.6, -106, 4, ROCK);
+for (const [a, b, c, d, y] of [[262, -30.6, 270, -30.6, -98], [270, -32.6, 288, -32.6, -104], [288, -32.6, 295, -32.6, -104], [305, -32.6, 312, -32.6, -104], [269.4, -46, 269.4, -30, -98], [270, -43.4, 288, -43.4, -104], [288, -43.4, 312, -43.4, -104], [295.6, -20, 295.6, -14.6, -106], [304.4, -20, 304.4, -14.6, -106], [295.6, -32, 295.6, -20, -106], [304.4, -32, 304.4, -20, -106]]) cliff(a, b, c, d, BED, y);
+sign('board-load', 306.6, -104, -34, 60); sign('look-nolist', 311, -104, -39, 90);
+
+// ───── 8. The middle. Three round floors; the two upper ones are gone once he has broken through them.
+const round = (r, n = 16) => Array.from({ length: n }, (_, i) => { const a = (i + 0.5) / n * 2 * Math.PI; return [300 + Math.sin(a) * r / Math.cos(Math.PI / n), Math.cos(a) * r / Math.cos(Math.PI / n)]; });
+/** A wall round the middle; between two sides nothing is built where `open` says so. */
+const ring = (r, y, high, open = () => false) => round(r).forEach(([x, z], i, all) => { const [X, Z] = all[(i + 1) % 16]; if (!open((x + X) / 2, (z + Z) / 2)) wall(x, z, X, Z, y, high, { ...ROCK, t: 1 }); });
+const disc = (r, y, look, more) => t.floor(round(r).map(([x, z]) => [x, z, y]), look, { thick: 1, ...more });
+/** What stays of a floor when its middle has gone: a rim from r to R. */
+const rim = (r, R, y) => round(r).forEach(([x, z], i, all) => { const [X, Z] = all[(i + 1) % 16], o = round(R), [a, b] = o[i], [c, d] = o[(i + 1) % 16]; t.floor([[x, z, y], [X, Z, y], [c, d, y], [a, b, y]], 'stone', THICK); });
+disc(11, -106, 'stone', { layer: 1 }); rim(11, 14.3, -106); disc(9, -111, 'stone', { layer: 2 }); rim(9, 11.3, -111); disc(9.3, -116, 'lead');
+ring(14.5, -106, 5, (x, z) => z < -14 && Math.abs(x - 300) < 1);
+// Down to the bed all round, but for the passage out of the lowest.
+const west = (x, z) => x < 291 && Math.abs(z) < 1;
+for (const [r, y] of [[14.5, -106], [11.5, -107.1], [9.5, -112.1]]) { ring(r, BED, y - BED, west); ring(r, -112.4, y + 112.4, (x, z) => !west(x, z)); }
+// What is left over at the entrance, beside the opening of one side of the ring.
+for (const [a, b] of [[295, 297.2], [302.8, 305]]) wall(a, -14.1, b, -14.1, -106, 4, ROCK);
+// `things`: what can still be told apart in the lowest floor. Until he can move, somebody else stands in for him.
+const BOSS = /^\s+id: 'allbearer'|allbearer[:,]/m.test(readFileSync(new URL('../../content/foes.ts', import.meta.url), 'utf8')) ? 'allbearer' : 'straightener';
+foe('bearer', BOSS, 300, -106, 4, 180, { room: 'low-middle', things: [[296, 5], [304.6, 4], [306.6, -1.6], [303, -5.8], [296.6, -5], [293.6, 1.6], [300.6, 7.2]] });
+t.room('middle', BOSS, round(13.6), -122, -98, [{ a: [297, -14.6], b: [303, -14.6], y0: -106, y1: -101 }], { gives: 'shoe-tag' });
+// The way out, at the bottom: a door that yields to who has the tag, a passage, a hoist beside the second lamp.
+pad(258, -1.5, 290.8, 1.5, -116, 'ledge', THICK); pad(255, -26, 258, 1.5, -116, 'ledge', THICK);
+wall(258, 1.5, 290, 1.5, -116, 3, ROCK); wall(258, -1.5, 290, -1.5, -116, 3, ROCK); wall(254.4, 1.5, 258, 1.5, -116, 3, ROCK); wall(255, -26, 255, 1.5, -116, 3, ROCK); wall(258, -26, 258, -1.5, -116, 3, ROCK); wall(255, -26, 258, -26, -116, 3, ROCK);
+pad(258, -2.1, 290, 2.1, -113, 'roof'); pad(254.4, -21.6, 258.6, 2.1, -113, 'roof');
+t.door('bottom', 288, -0.95, 288, 0.95, -116, 2.9, [289.6, -116, 0], { key: 'shoe-tag' });
+wall(255, -26, 255, -21.6, -113, 14.4, ROCK); wall(258, -26, 258, -21.6, -113, 14.4, ROCK); wall(255, -26, 258, -26, -113, 14.4, ROCK); wall(255, -21.6, 258, -21.6, -113, 14.4, ROCK);
+t.lift('out', [256.5, -116, -23.6], [256.5, -98, -23.6], 0, { first: 'low' });
+sign('look-oldcast', 293, -116, 5, 0); sign('look-firstlead', 306, -116, -4, 90);
+// The bed of the pan, for whoever looks over a railing.
+for (const [x0, z0, x1, z1] of [[222, -84, 262, 84], [262, 16, 380, 84], [262, -84, 380, -16], [316, -16, 380, 16]]) pad(x0, z0, x1, z1, BED, 'lead', THICK);
+// The houses between the ways: low enough that the middle is seen from the first lamp.
+for (const [x0, z0, x1, z1, top] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -95], [320, -28, 344, 16, -90], [240, -8, 258, 12, -86], [262, -26, 284, 14, -101]]) { const y = x0 < 270 && z0 < 0 ? -112.6 : BED; block(x0, z0, x1, z1, y, top - y, HOUSE); }
+
+t.data.seams = [{ to: 'foundry', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
+t.data.joins = [{ id: 'deep-berth', to: 'low', at: 'low-berth-1', ...line(...HERE), when: [1] }, { id: 'low-berth-1', to: 'low', at: 'deep-berth', ...line(...THERE), when: [1] }];
+
+// ───── What one is to see.
+sight([237.4, -73.3, 0], [300, -101, 0], 'the middle, from before the first lamp');
+sight([261.4, -96.3, -28], [300, -100.4, 0], 'his back, from the wellhead');
+sight([314, -77.3, 53.6], [300, -101, 4], 'the middle, from the eaves');
+sight([273, -88.3, 50], [312, -88.4, 52], 'along the fourth street');
+
+t.soffits();
+export default t.data;
