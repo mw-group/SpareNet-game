@@ -47,6 +47,8 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
 }
 // ───── 2. Round the rim. At the corner the wall ends, and there the high city hangs in the open sky.
 sign('board-ramp', -18.8, 0, -124.4, 0);
+// Somebody has carried a chair up here and tipped it back: from it one has the whole balance before one, pillar, beam and high town. What was in his pocket still lies there.
+block(-18.25, -126.35, -17.55, -125.65, 0, 0.8, 'chair'); prop('p-chair', -17.9, 0, -126, 325); item('crumbs-6', 'crumb', -18.9, 0, -126.9, { count: 3 }); sight([-17, 1.7, -124.8], [-105, 118, -1], 'the beam, from beside the chair');
 block(-13, -128, -9.6, -125, 0, 2); foe('rim-1', 'tethered', -11.4, 0, -130, 330);
 // ───── First lamp. The basket hangs above it from the first minute.
 pad(-20, -152, 22, -122.5, 0, 'stone', THICK); low(-20, -160, -20, -122.5, 0); block(-19, -146, -15.4, -141, 0, 1.6); block(14, -132, 18, -129, 0, 2.2);
@@ -133,7 +135,7 @@ item('apron', 'apron-body', 4, 8, -192.4); item('zero-sheet', 'zero-sheet', -0.8
 // ───── 6. The cliff. Out of the dark, and everything below lies open.
 pad(16.4, -212, 32, -198, 8, 'rock', THICK); wall(16.4, -212, 32, -212, 8, 7, ROCK); low(32, -212, 32, -207.6, 8); low(32, -202, 32, -198, 8); pad(32, -207, 36, -202.6, 8, 'planks', { thick: 0.3 }); low(30, -198, 32, -198, 8); cliff(31.2, -212, 31.2, -198, -60, 8);
 foe('cliff-1', 'tethered', 27, 8, -200, 200);
-sign('board-cliff', 24, 8, -199, 180); sign('look-view', 34.6, 8, -206.4, 90);
+sign('board-cliff', 24, 8, -199, 180);
 slope(25, -198, 30, -182, 8, 16, 'n', 'steps', THICK); wall(25, -198, 25, -182, 8, 13, ROCK); wall(16.4, -198, 25, -198, 8, 13, ROCK); rail(30, -198, 30, -182, 8, 16, 'low'); cliff(29.2, -198, 29.2, -182, -60, 8);
 pad(22, -182, 34, -168, 16, 'rock', THICK); wall(22, -182, 22, -168, 16, 7, ROCK); low(22, -182, 25, -182, 16); low(30, -182, 34, -182, 16); low(34, -178, 34, -168, 16); cliff(33.2, -182, 33.2, -168, -60, 16);
 foe('cliff-2', 'tethered', 25, 16, -171, 160); foe('cliff-3', 'tethered', 32, 16, -170, 200); 
@@ -171,6 +173,8 @@ slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120,
 foe('steps-1', 'tethered', 28, 24, -116, 180);
 pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -116, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -120, 35.4, -120, 24); low(36.6, -120, 38.6, -120, 24); low(16, -120, 26.4, -120, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
 cliff(35.2, -116.8, 35.2, -82, -60, 24);
+// Over this low wall one has both at once: the white town up in the north-west, the dark one far down in the south-east, and the beam between them.
+sign('look-view', 35.1, 24, -112, 90); sight([34.4, 25.7, -112], [-400, 70, -172], 'the high town, from before the gate'); sight([35.4, 25.7, -112], [80, 6.4, -30], 'towards the low town, from the same place');
 person('ahead', 'ahead', 32, 24, -86, 230); t.body(32, 24, -86, 230, 0.8, -0.23, 1, 1, { door: 'left-ahead' }); // the sword beside them lies flat and stops nobody
 item('rivet-4', 'rivet', 34.6, 24, -84); item('crumbs-3', 'crumb', 17.6, 24, -118.4, { count: 8 }); item('crumbs-4', 'crumb', 24, 16, -138, { count: 5 }); item('crumbs-5', 'crumb', -18.6, 0, -99, { count: 5 });
 

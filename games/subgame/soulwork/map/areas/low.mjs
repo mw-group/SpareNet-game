@@ -12,7 +12,7 @@
 import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 
-const t = area('low', ['foundry']);
+const t = area('low', ['foundry', 'chain']);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, prop } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;
 t.data.sees = [];
@@ -156,6 +156,17 @@ for (const [z0, z1, y] of [[2, 16, -91], [-46, -18, -94.6], [-46, -18, -91.4]]) 
 for (let i = 0; i < 46; i++) {
   const a = i * 2.39996, far = 1.25 + Math.sqrt(i / 46) * 2.6, x = 250 + Math.sin(a) * far, z = -40 + Math.cos(a) * far, wide = 0.1 + ((i * 7) % 5) * 0.045, n = 3 + (i % 3);
   t.floor(Array.from({ length: n }, (_, k) => { const b = a + k / n * 2 * Math.PI; return [x + Math.sin(b) * wide, z + Math.cos(b) * wide * (0.6 + (i % 4) * 0.15), -97.985 + (i % 5) * 0.004]; }), 'lead', { thick: 0.04 });
+}
+
+// ───── The chain that holds the pan (docs/CHAIN.md). Once nobody down here carries everything any more, a basket goes up along it, out of the
+// middle and through the open air to a landing at the lowest link, and through the same porch as elsewhere into the chain itself.
+{
+  const from = [t.data.floors.length, t.data.walls.length], when = [2, 3];
+  pad(310.4, -3, 322, 3, -72, 'planks', { thick: 0.4 }); low(310.4, -3.1, 322, -3.1, -72); low(310.4, 3.1, 322, 3.1, -72); low(310.3, -3, 310.3, 3, -72); wall(322, -3.2, 322, -1.8, -72, 3.4, ROCK); wall(322, 1.8, 322, 3.2, -72, 3.4, ROCK);
+  for (const q of [...t.data.floors.slice(from[0]), ...t.data.walls.slice(from[1])]) q.when = when;
+  berth(t, 308, -12, 12.5, 'w', when); t.lift('chainbasket', [312, -116, 0], [312, -72, 0], 90, { when });
+  t.data.seams.push({ to: 'chain', ...line(308, -12, 12.5), y1: -68.6, when });
+  t.data.joins.push({ id: 'low-porch', to: 'chain', at: 'chain-porch', ...line(308, -12, 12.5), when });
 }
 
 t.soffits();

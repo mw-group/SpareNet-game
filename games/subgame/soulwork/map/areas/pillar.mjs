@@ -199,6 +199,8 @@ for (const [a, b, c, d] of flights) {
 t.item('flask-more', 'flask-more', 2, 42, -4); t.item('flask-better', 'flask-better', 11.4, 96, 19.2);
 
 t.soffits(); pad(-33.9, -4.4, -28.1, 4.4, 25.9, 'ledge', { thick: 0.3 }); slope(-33.9, -4.4, -28.1, 4.4, 29.65, 31.8, 'w', 'roof', { thick: 0.25 });
+// And one more line with a weight wherever one first sets foot on a storey: before the props, on the south side above them, and by the callers.
+frame(15, 20, -13.4, 46, T2); frame(-20, -15, 14.2, 54, T2); frame(15, 20, -13.4, 69, T3);
 // Everything that stands on a tilted floor is set down on it.
 {
   const land = new Land([t.data]), down = (at, more = 0) => { const y = land.floorAt(at[0], at[2], at[1] + 1.2); if (y !== null) at[1] = Math.round((y + more) * 1000) / 1000; };

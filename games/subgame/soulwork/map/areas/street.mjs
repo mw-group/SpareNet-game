@@ -14,7 +14,7 @@
 import { area } from '../build.mjs';
 import gear from '../../content/gear.ts';
 
-const t = area('street', ['pillar', 'foundry']);
+const t = area('street', ['pillar', 'foundry', 'high', 'chain']);
 const { pad, slope, wall, low, rail, block, item, sign, sight } = t;
 t.data.sees = []; t.data.airs = [];
 const ROAD = { thick: 0.8 }, HOUSE = { look: 'house', t: 0.8 }, SHAFT = { look: 'shaft', t: 0.4 }, ROCK = { look: 'cliff', t: 0.6 };
@@ -68,7 +68,7 @@ risen(-44, 32, -40.4, 38, 92, 6, [[-1, 0], 34.2, 35.8]);
 house(-44, 38, -40.4, 40, 92, 6); house(-44, 24, -40.4, 32, 91.4, 6, 'e'); house(-44, 12, -40.4, 24, 92, 5, 'f'); sign('look-doorscale', -45, 92, 26, 90); block(-44.4, 26.6, -44, 27.4, 92, 1.1, 'counter');
 risen(-44, 6, -40.4, 12, 92, 5, [[-1, 0], 8.2, 9.8]); house(-44, 2, -40.4, 6, 92, 5);
 // The window over the plain, in a bay that stands out over the edge.
-low(-50, 20, -50, 38, 92); road(-54, 12, -50, 20, 92); wall(-54, 12, -54, 20, 92, 3.6, { ...HOUSE, gaps: [[2.5, 5.5]] }); low(-54, 14.5, -54, 17.5, 92); wall(-54, 12, -50, 12, 92, 3.6, HOUSE); wall(-54, 20, -50, 20, 92, 3.6, HOUSE); pad(-54.4, 11.6, -50, 20.4, 95.6, 'roof');
+low(-50, 20, -50, 38, 92); road(-54, 12, -50, 20, 92); wall(-54, 12, -54, 20, 92, 3.6, { ...HOUSE, gaps: [[2.5, 5.5]] }); low(-54, 14.5, -54, 17.5, 92); t.data.walls.at(-1).when = [0, 1]; wall(-54, 12, -50, 12, 92, 3.6, HOUSE); wall(-54, 20, -50, 20, 92, 3.6, HOUSE); pad(-54.4, 11.6, -50, 20.4, 95.6, 'roof');
 sign('look-window', -53, 92, 18.8, 270); low(-50, -2, -50, 12, 92); item('crumbs-1', 'crumb', -53, 92, 13.2, { count: 6 });
 
 // ───── 3. Under the houses. The street has fallen away; what holds the houses comes down past one, and overhead people live.
@@ -127,7 +127,8 @@ road(26, 44, 36, 54, 44); wall(26, 44, 26, 54, 44, 5, HOUSE); wall(26, 44, 36, 4
 slope(36, 50, 78, 54, 11.2, 44, 'w', 'slide', { thick: 0.8 });
 const N = 6; for (let i = 0; i < N; i++) { const a = 36 + 42 * i / N, b = 36 + 42 * (i + 1) / N, y = 44 - 32.8 * (i + 1) / N; for (const z of [49.8, 54.2]) wall(a, z, b === 78 ? 77.4 : b, z, y - 0.6, 9.2, { ...ROCK, t: 0.4 }); }
 slope(36, 49.4, 77.4, 54.6, 14.9, 47.2, 'w', 'roof');
-t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }];
+t.data.ways = [{ to: 'chain', at: [40, 56, 3.4], when: [2, 3] }]; // The rope comes down from the broken link: it is written down there.
+t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }, { to: 'high', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, when: [2, 3] }];
 
 // ───── Behind the lit windows. The last one speaks only once the great one in the low pan is down, and is the first on the way back into the street.
 lit('lighter', -23, 97.6, 43.8); lit('steps', -41.5, 93.6, 43.8); lit('coat', -43.8, 93.4, 28); lit('same', -43.8, 93.6, 16); lit('sum', -32, 75.6, -44.2); lit('paint', -8, 69.6, -44.2); lit('horn', 41, 59.6, -23.8);
@@ -139,7 +140,7 @@ t.person('measurer', 'measurer-street', -22, 96, 47.4, 120); t.body(-22, 96, 47.
 
 // ───── What one is to see.
 sight([49.4, 63.7, -42], [215, -75, 0], 'all of the low pan, from the windy corner');
-sight([-53.6, 93.7, 16], [-150, 4, -40], 'the plain with the furniture, from the window');
+sight([-53.6, 93.7, 16], [-150, 4, -40], 'the plain with the furniture, from the window'); t.data.sights.at(-1).when = [0, 1];
 sight([-47, 93.7, 42], [-47, 93, 0], 'along the street of sunk thresholds');
 sight([-37.4, 75.6, -26], [-41, 95, -31], 'the patch of sky over the yard');
 

@@ -11,11 +11,20 @@
 //   x -198 .. -24, z -114 .. -110 the path, straight east, at last down to y -10 and to the low door of the pit
 import { area } from '../build.mjs';
 
-const t = area('field', ['gate', 'pillar']);
+const t = area('field', ['gate', 'pillar', 'high']);
 const { pad, slope, wall, walls, low, block, foe, item, person, prop, sight, sign } = t;
 const THICK = { thick: 1 }, EARTH = { look: 'earth', t: 0.8 }, falls = t.data.falls = [];
-/** Rows of tipped chairs: they stop the feet and not the eye. */
-const chairs = (x0, z0, x1, z1) => wall(x0, z0, x1, z1, 0, 1.1, { look: 'chairs', t: 0.9 });
+/** The same numbers every time, or the map would be another one after each run. */
+let dice = 7; const roll = () => (dice = dice * 16807 % 2147483647) / 2147483647, r2 = (v) => Math.round(v * 100) / 100;
+/** A chair wherever somebody left it: it looks where it looks, and about half of them have fallen over, to one side or the other. */
+const seats = [], seat = (x, z, y = 0, least = 0.95) => { if (seats.some((q) => q[2] === y && Math.hypot(q[0] - x, q[1] - z) < least)) return false; seats.push([x, z, y]); const down = roll() < 0.5 ? (roll() < 0.5 ? 90 : -90) : 0; prop('p-chair', r2(x), down ? y + 0.31 : y, r2(z), Math.floor(roll() * 360), 1, down); return true; };
+/** Tipped chairs pushed together: they stop the feet and not the eye. No two alike, and no row: here three in a heap, there one that rolled away. */
+const tangle = (x0, z0, x1, z1, y = 0, wide = 0.75) => { const l = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / l, uz = (z1 - z0) / l; for (let u = 0.3; u < l - 0.2; u += 0.45 + roll() * 0.75) { const v = (roll() - 0.5) * 2 * wide; seat(x0 + ux * u - uz * v, z0 + uz * u + ux * v, y, 0.7); } };
+/** `out`: to which side the plain goes on, and more of them stand about there, fewer the farther one looks. */
+const chairs = (x0, z0, x1, z1, out = 0) => {
+  wall(x0, z0, x1, z1, 0, 1.1, { look: 'unseen', t: 0.9 }); tangle(x0, z0, x1, z1);
+  if (out) for (let x = Math.min(x0, x1) + 1, end = Math.max(x0, x1); x < end; x += 0.8 + roll() * 2.6) seat(x, z0 + out * (1.6 + roll() * roll() * 13), 0, 1.3);
+};
 /** Furniture heaped up solid, from y0 to y1. */
 /** Something long and thin that lies on the plain, from point to point: a cord, a trodden path. A path is so wide that its pieces have to go on
  *  a little round the bends; each second one lies a hair higher. */
@@ -37,16 +46,16 @@ wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); 
 pad(-52.6, -6.4, -45.6, 6.4, 5.4, 'roof'); block(-56.9, 4.9, -55.9, 5.9, 0, 4.2, 'pillar'); block(-56.9, -5.9, -55.9, -4.9, 0, 1.1, 'pillar'); for (const z of [-5.4, 5.4]) block(-52.4, z - 0.5, -51.4, z + 0.5, 0, 5.4, 'pillar');
 block(-60, -4.8, -57.9, -3.7, 0.08, 0.6, 'wardrobe'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6, gaps: [[4, 8, 4.4]] });
 t.rest('porch', -50, 0.06, 3, 270, [-48.9, 0.06, 1.95, 290]);
-// The plain of the chairs. Each looks the same way, to the edge of the high pan, and is tipped back as one tips a chair to look up.
-for (const [x, z] of [[-62, 9], [-65, 13], [-69, 8], [-63, 19], [-72, 16], [-76, 21], [-67, 24], [-79, 12], [-74, 3], [-61, -9], [-66, -14], [-71, -19], [-62, -22], [-77, -26], [-69, -28], [-58, -28], [-80, 1], [-55, 17], [-53, 25], [-55, -16]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, 231); }
+// The plain of the chairs. Each is tipped back as one tips a chair to look up, and each its own way: whoever sat there came and went alone.
+for (const [x, z] of [[-62, 9], [-65, 13], [-69, 8], [-63, 19], [-72, 16], [-76, 21], [-67, 24], [-79, 12], [-74, 3], [-61, -9], [-66, -14], [-71, -19], [-62, -22], [-77, -26], [-69, -28], [-58, -28], [-80, 1], [-55, 17], [-53, 25], [-55, -16]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, 0, 0.8, 'chair'); seat(x, z); }
 person('boaster', 'boaster', -72, 0, -7, 80); t.body(-72, 0, -7, 80, 0.7, -0.4, 0.3, 1.3);
 sign('look-chairs', -59, 0, 4.5, 270); sign('board-shadow', -64, 0, 2, 90);
-chairs(-46, 30, -84, 30); chairs(-46, -34, -88, -34);
+chairs(-46, 30, -84, 30, 1); chairs(-46, -34, -88, -34, -1);
 // The first thing that falls does so where nobody can stand, and everybody looks.
 drop('first', -80, 38, 2.4, { first: true });
 
 // ───── 2. The doors. Each stands by itself. One can go round every one of them, and nobody who lives here does.
-chairs(-84, 30, -84, 46); chairs(-84, 46, -160, 46);
+chairs(-84, 30, -84, 46); chairs(-84, 46, -160, 46, 1);
 {
   const leaf = (x, z, yaw, wide = 1.1) => { const c = Math.cos(yaw / 57.29578) * wide / 2, s = Math.sin(yaw / 57.29578) * wide / 2; wall(x - c, z + s, x + c, z - s, 0, 2.3, { t: 0.16, look: 'leaf' }); };
   // In rows as in a street: the way runs west between them, and they face it from both sides, a little askew.
@@ -117,7 +126,7 @@ board(-114.5, -23.2, -113.1, -19, 0); stand(-116, -26, -111.4, -23.2); item('cru
 // The far side of the boards, and from there the top.
 pad(-107.6, -20, -104, -12, 3, 'junk', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });
 slope(-108, -12, -104, -4, 3, 7, 'n', 'steps', { thick: 1.2 }); for (let i = 0; i < 4; i++) heap(-108.4, -12 + i * 2, -104, -10 + i * 2, -1, 2.45 + i); pad(-109, -4, -99, 1.4, 7, 'junk', { thick: 0.6 });
-low(-109, 1.4, -99, 1.4, 7, { look: 'chairs' }); wall(-109, -4, -109, 1.4, 7, 2.6, { look: 'heap', t: 0.8 }); low(-99, -4, -99, 1.4, 7, { look: 'chairs' }); low(-104, -4, -99, -4, 7, { look: 'chairs' }); low(-108, -12, -108, -4, 3, { look: 'heap' });
+low(-109, 1.4, -99, 1.4, 7, { look: 'unseen' }); tangle(-108.6, 1.4, -99.2, 1.4, 7, 0.25); wall(-109, -4, -109, 1.4, 7, 2.6, { look: 'heap', t: 0.8 }); low(-99, -4, -99, 1.4, 7, { look: 'unseen' }); tangle(-99, -3.6, -99, 1, 7, 0.25); low(-104, -4, -99, -4, 7, { look: 'unseen' }); tangle(-103.8, -4, -99.4, -4, 7, 0.25); low(-108, -12, -108, -4, 3, { look: 'heap' });
 pad(-101.4, -1.6, -99.6, 0.6, 7.45, 'junk', { thick: 0.6 }); item('star', 'beam-star', -100.4, 7.45, -0.4);
 person('ahead', 'ahead-field', -107.4, 7, 0, 140); t.body(-107.4, 7, 0, 140, 0.8, -0.23, 1, 1, { door: 'left-ahead-field' }); item('notches', 'notch-board', -105.6, 7, 0.6);
 // Who looks up hears the boards. The others do not look up.
@@ -168,6 +177,9 @@ wall(-163.6, -57.2, -163.6, -56, 0, 2.3, { t: 0.12, look: 'unseen' }); prop('p-l
 foe('household', 'household', -190, 0, -62, 90, { room: 'field-knot', carry: [-178, 0, -62] });
 t.room('knot', 'household', [[-205, -81], [-169, -81], [-169, -43], [-205, -43]], -1, 16, [{ a: [-168, -66], b: [-168, -58], y0: 0, y1: 5 }, { a: [-190, -82], b: [-184, -82], y0: 0, y1: 5 }]);
 drop('fall-7', -180, -50, 2.2); drop('fall-8', -181, -74, 2.2); drop('fall-9', -196, -49, 2.2);
+
+// The basket that goes up beside the rope: once the pan has come down so far, and only for whoever is light.
+t.lift('highbasket', [-197.6, 0, -65], [-197.6, 126, -65], 90, { to: 'high', when: [2, 3], needs: 2, floats: true });
 
 // ───── 8. Home. Nobody, and nothing to pick up.
 chairs(-198, -84, -198, -114); chairs(-198, -84, -190, -84); chairs(-184, -84, -176, -84); chairs(-176, -84, -176, -109);

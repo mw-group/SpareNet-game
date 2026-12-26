@@ -64,8 +64,8 @@ wall(95.4, 61.5, 98.6, 61.5, -32, 14.8, { ...ROCK, t: 1 }); t.ladder('floor-ladd
 
 // ───── 5. Out on the cliff: boards on brackets, wind, the quay on the left below and the weighing gate across the void.
 pad(126, 60, 142, 63, -24, 'stone', THICK); wall(126.5, 60, 142, 60, -24, 3.4, ROCK); wall(126.5, 63, 145.4, 63, -24, 3.4, ROCK); pad(126.5, 59.4, 142, 63.6, -20.6, 'roof', THICK);
-pad(142, 24, 145, 63, -24, 'planks', { thick: 0.5 }); wall(142, 23, 142, 60, -30, 20, ROCK); wall(142, 60, 142, 63, -20.6, 10.6, ROCK); low(145, 24, 145, 62.4, -24);
-pad(140, 12, 150, 24, -24, 'planks', { thick: 0.5 }); low(145, 24, 150, 24, -24); low(150, 12, 150, 24, -24); low(140, 12, 150, 12, -24); low(140, 12, 140, 20, -24);
+cliff(126.5, 60.4, 142, 60.4, -34, -24); pad(142, 24, 145, 63, -24, 'planks', { thick: 0.5 }); wall(142, 23, 142, 60, -30, 20, ROCK); wall(142, 60, 142, 63, -20.6, 10.6, ROCK); low(145, 24, 145, 62.4, -24);
+pad(140, 12, 150, 24, -24, 'planks', { thick: 0.5 }); rail(145.2, 24, 150, 24, -24, -24); rail(150, 12, 150, 24, -24, -24); low(140, 12, 150, 12, -24); low(140, 12, 140, 20, -24);
 pad(104, 20, 140, 23, -24, 'planks', { thick: 0.5 }); low(104, 20, 140, 20, -24); low(112, 23, 140, 23, -24); low(140, 23, 142, 23, -24);
 pad(104, 23, 112, 36, -24, 'stone', { thick: 0.5 }); low(104, 20, 104, 36, -24); low(112, 23, 112, 36, -24);
 for (const z of [30, 40, 50]) block(142.4, z, 145, z + 0.5, -26, 1.5, 'beam'); for (const x of [118, 126, 134]) block(x, 20, x + 0.5, 23.4, -26, 1.5, 'beam');
@@ -74,7 +74,7 @@ t.ladder('lamp-ladder', [106, -24, 35.2], [106, -16, 37.4], 0, { first: 'low' })
 
 // ───── 6. The cutting tables. Open to the south between piers; not a crumb on the floor.
 pad(84, 24, 100, 36, -32, 'stone', THICK); slope(100, 24, 108, 36, -36, -32, 'w', 'steps', THICK); pad(108, 24, 124, 36, -36, 'stone', THICK); slope(124, 24, 132, 36, -40, -36, 'w', 'steps', THICK); pad(132, 24, 140, 36, -40, 'stone', THICK);
-wall(84, 24, 84, 36, -32, 7, ROCK); wall(126, 36, 140, 36, -40, 15, ROCK); pad(83.4, 23.4, 140.6, 36, -24.6, 'roof');
+wall(84, 24, 84, 36, -32, 7, ROCK); wall(126, 36, 140, 36, -40, 15, ROCK); cliff(132, 35.6, 140, 35.6, -52, -40); pad(83.4, 23.4, 140.6, 36, -24.6, 'roof');
 low(84, 24, 100, 24, -32); rail(100, 24, 108, 24, -32, -36, 'low'); low(108, 24, 124, 24, -36); rail(124, 24, 132, 24, -36, -40, 'low'); low(132, 24, 140, 24, -40);
 for (const [x, y] of [[88, -32], [98, -32], [110, -36], [122, -36], [134, -40]]) block(x, 23.6, x + 1, 24.6, y, -24.8 - y, 'pillar');
 cliff(84, 24.7, 100, 24.7, -90, -32); cliff(100, 24.7, 108, 24.7, -90, -36); cliff(108, 24.7, 124, 24.7, -90, -36); cliff(124, 24.7, 132, 24.7, -90, -40); cliff(132, 24.7, 164, 24.7, -90, -40); cliff(84.6, 24, 84.6, 36, -48.8, -32);
@@ -123,7 +123,7 @@ sight([99, 9.7, 52], [125, 9, 45], 'the ladler across the well, from the first g
 sight([97, -6.3, 62.5], [97, -15, 51], 'the storey of the lamp, through the railing of the second');
 sight([99.4, -14.3, 58], [118, -23.6, 65], 'the way down round the well, from beside the lamp');
 sight([148, -22.3, 14], [36, 9, -200], 'the cliff of the weighing gate, from the lookout');
-sight([149.4, -22.3, 16], [206, -36, 36], 'the end of the quay, from the lookout');
+sight([149.4, -22.3, 18], [206, -36, 36], 'the end of the quay, from the lookout');
 sight([207.4, -38.3, 36], [236, -74, 8], 'down to where the low pan lies'); t.data.sights.at(-1).when = [0, 1];
 
 // ───── Who is here (docs/FOUNDRY.md, part five). Only the lead-bearer walks the road: he goes on into the pillar.

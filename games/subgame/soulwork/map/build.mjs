@@ -82,7 +82,7 @@ export function area(id, next = []) {
     room(n, boss, p, y0, y1, mist, more = {}) { a.rooms.push({ id: name(n), boss, p, y0, y1, mist, ...more }); },
     /** Something to read or to look at: its key in content/places.ts. */
     sign(key, x, y, z, yaw = 0) { a.signs.push({ id: key, at: [x, y, z], yaw }); },
-    prop(model, x, y, z, yaw = 0, scale = 1) { a.props.push({ model, at: [x, y, z], yaw, scale }); },
+    prop(model, x, y, z, yaw = 0, scale = 1, lean = 0) { a.props.push({ model, at: [x, y, z], yaw, scale, ...(lean && { lean }) }); },
     sight(from, to, what) { a.sights.push({ from, to, what }); },
   };
   return t;

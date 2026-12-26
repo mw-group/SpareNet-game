@@ -10,7 +10,7 @@ const { Land } = await import('./ground.ts');
 // AREAS=file looks at another file than the one of the game (map/make-areas.mjs with OUT).
 const { default: WHOLE } = await import(process.env.AREAS ?? '../content/areas.ts'), { asOf } = await import('../borders.ts');
 /** The world as it stands at one step of the scale (STEP), with these marks in the save (MARKS=shop-a-1,shop-a-2). */
-const AREAS = WHOLE.map((a) => asOf(a, { step: Number(process.env.STEP ?? 1), done: (process.env.MARKS ?? '').split(',').filter(Boolean) }));
+const AREAS = WHOLE.filter((a) => !a.when || a.when.includes(Number(process.env.STEP ?? 1))).map((a) => asOf(a, { step: Number(process.env.STEP ?? 1), done: (process.env.MARKS ?? '').split(',').filter(Boolean) }));
 /** Doors that are opened only from an area that is not made. */
 const SHUT = AREAS.some((a) => a.id === 'foundry') ? [] : ['pillar-eastdoor'];
 const { default: ITEMS } = await import('../content/items.ts').catch(() => ({ default: null }));
@@ -20,9 +20,9 @@ const R = 0.35, G = 0.5, SAFE = 4, EVERY = Number(process.env.EYES ?? 3.5);
 let bad = 0;
 const fault = (s) => { bad++; console.log('BAD ', s); };
 const all = (key) => AREAS.flatMap((a) => a[key] ?? []);
-const land = new Land(AREAS), start = AREAS.find((a) => a.start).start.slice(0, 3);
+const land = new Land(AREAS), start = AREAS.find((a) => a.start)?.start.slice(0, 3);
 /** An area whose way in is not built yet is entered at its first lamp. */
-const WAITING = { field: 'pillar' }, starts = [start, ...AREAS.filter((a) => WAITING[a.id] && !AREAS.some((b) => b.id === WAITING[a.id])).map((a) => [a.rests[0].at[0], a.rests[0].at[1], a.rests[0].at[2] + 1])];
+const WAITING = { field: 'pillar', high: 'field' }, starts = [...(start ? [start] : [[AREAS[0].rests[0].at[0], AREAS[0].rests[0].at[1], AREAS[0].rests[0].at[2] + 1]]), ...AREAS.filter((a) => start && WAITING[a.id] && !AREAS.some((b) => b.id === WAITING[a.id])).map((a) => [a.rests[0].at[0], a.rests[0].at[1], a.rests[0].at[2] + 1])];
 const key = (i, j, y) => `${i},${j},${Math.round(y * 2)}`;
 
 /** Everything reachable from the given points with the doors as they stand. Keeps from where each place can be left. */
@@ -68,7 +68,7 @@ const at = (f, [x, y, z], far = 1.2) => {
 
 const links = all('links'), doors = all('doors'), opened = new Set(), going = new Set(), log = [];
 /** The ways that are not walked. `laden`: whether one weighs enough for the hoists that ask for it. */
-const ways = (laden) => [...links.filter((l) => going.has(l.id)).flatMap((l) => [[l.low, l.high], ...(l.needs && !laden ? [] : [[l.high, l.low]])]), ...berths, ...sinks];
+const ways = (laden) => [...links.filter((l) => going.has(l.id)).flatMap((l) => [[l.low, l.high], ...(l.needs && !l.floats && !laden ? [] : [[l.high, l.low]])]), ...berths, ...sinks];
 /** From the middle of a berth to the middle of the one it leads to, and down through floors that break under a great one. */
 const middle = (j) => [(j.a[0] + j.b[0]) / 2, j.y0, (j.a[1] + j.b[1]) / 2], berths = all('joins').flatMap((j) => { const to = all('joins').find((q) => q.id === j.at); return to ? [[middle(j), middle(to)]] : []; });
 const sinks = AREAS.some((a) => a.id === 'low') ? [[[300, -106, 6], [300, -111, 6]], [[300, -111, 6], [300, -116, 6]]] : [];
@@ -204,7 +204,7 @@ for (const [name, g] of [['at first', first], ['with everything open', f], ['wit
   const light = ways(false), home = new Set(), queue = [];
   const jumps = new Map();
   for (const [a, b] of light) { const p = g.near(a), q = g.near(b); if (p && q) { const k = key(...q); jumps.set(k, [...(jumps.get(k) ?? []), key(...p)]); } }
-  const heavy = new Set(links.filter((l) => l.needs).map((l) => { const p = g.near(l.high), q = g.near(l.low); return p && q ? key(...p) + '>' + key(...q) : ''; }));
+  const heavy = new Set(links.filter((l) => l.needs && !l.floats).map((l) => { const p = g.near(l.high), q = g.near(l.low); return p && q ? key(...p) + '>' + key(...q) : ''; }));
   for (const r of all('rests')) { const n = g.near([r.at[0], r.at[1], r.at[2] + 0.8]) ?? g.near(r.at); if (n && g.seen.has(key(...n))) { home.add(key(...n)); queue.push(key(...n)); } }
   while (queue.length) { const k = queue.pop(); for (const b of g.seen.get(k)?.back ?? []) if (!home.has(b) && !heavy.has(b + '>' + k)) { home.add(b); queue.push(b); } }
   const lost = [...g.seen.entries()].filter(([k]) => !home.has(k));
@@ -215,16 +215,18 @@ for (const [name, g] of [['at first', first], ['with everything open', f], ['wit
 // What is said to be seen.
 for (const s of all('sights')) {
   if (s.when && !s.when.includes(Number(process.env.STEP ?? 1))) continue;
+  // A picture of what hangs there afar gives way once the thing itself does.
+  if (AREAS.some((a) => a.when) && land.ray({ x: s.from[0], y: s.from[1], z: s.from[2] }, { x: s.to[0], y: s.to[1], z: s.to[2] }) > 0.7 && /high city/.test(s.what)) continue;
   const k = land.ray({ x: s.from[0], y: s.from[1], z: s.from[2] }, { x: s.to[0], y: s.to[1], z: s.to[2] });
   if (k < 0.97) fault(`not seen (${(k * 100).toFixed(0)} % of the way): ${s.what}`);
 }
 
 // How long the way is, on foot and without a fight; how far the last lamp lies behind the great one.
 const metres = (g, p) => Math.round(at(g, p, 2) ?? -1), boss = all('foes').find((q) => q.kind === 'swallower');
-console.log('from the pit, metres:', ['gate-lamp', 'gate-lamp2'].map((id) => `${id} ${metres(f, all('rests').find((r) => r.id === id).at)}`).join(', '));
-const long = (() => { const l = new Set(going); going.delete('gate-basket'); going.delete('gate-footholes'); const g = flood(starts, ways(true)); for (const x of l) going.add(x); return metres(g, boss.at); })();
+console.log('from the pit, metres:', ['gate-lamp', 'gate-lamp2'].map((id) => `${id} ${metres(f, all('rests').find((r) => r.id === id)?.at ?? starts[0])}`).join(', '));
+const long = (() => { const l = new Set(going); going.delete('gate-basket'); going.delete('gate-footholes'); const g = flood(starts, ways(true)); for (const x of l) going.add(x); return boss ? metres(g, boss.at) : 0; })();
 const lamp = all('rests')[0].at, back = flood([[lamp[0], lamp[1], lamp[2] + 1]], ways(true));
-console.log(`to the swallower ${long} m the long way; from the first lamp by the basket ${metres(back, boss.at)} m (climbing and riding not counted)`);
+console.log(`to the swallower ${long} m the long way; from the first lamp by the basket ${boss ? metres(back, boss.at) : 0} m (climbing and riding not counted)`);
 const kinds = {}; for (const q of all('foes')) kinds[q.kind] = (kinds[q.kind] ?? 0) + 1;
 console.log('foes', JSON.stringify(kinds), ' weight lying about', all('items').filter((i) => i.item === 'crumb').reduce((n, i) => n + (i.count ?? 1), 0));
 
