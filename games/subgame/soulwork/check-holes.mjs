@@ -52,7 +52,7 @@ class Soup {
 function drawn(a) {
   const models = new Map(), near = new Soup(), far = new Soup(), thing = (name, def = {}) => { const t = { name, ...def, visible: def.visible ?? true, scale() {}, remove() {} }; if (name && models.has(name)) shown.push(t); return t; }, shown = [];
   const stage = { add: thing, model: (name, parts, look) => models.set(name, { parts, two: !!look?.twoSided }), card() {}, drop() {} };
-  const me = Object.assign(Object.create(Scene.prototype), { stage, built: new Map(), world: { did: () => false, areas: [a] }, boards: [], doors: [], items: [], lamps: [], mists: [], lifts: [], pools: [], swaps: [], topples: [], people: [], ropes: [], loose: [], pan: null });
+  const me = Object.assign(Object.create(Scene.prototype), { stage, built: new Map(), world: { did: () => false, areas: [a] }, boards: [], doors: [], items: [], lamps: [], mists: [], lifts: [], pools: [], swaps: [], topples: [], people: [], ropes: [], loose: [], going: [], pan: null });
   for (const _ of me.raise(a)) void _;
   const swaps = new Map([...me.swaps.flatMap((s) => [[s.near, 'near'], [s.far, 'far']]), ...me.loose.map((l) => [l.it, 'near'])]), wide = new Set(me.swaps.map((s) => s.wide?.it));
   for (const t of shown) {

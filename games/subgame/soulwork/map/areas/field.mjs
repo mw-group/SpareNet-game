@@ -42,7 +42,7 @@ pad(-230, 0, -45, 75, 0, 'earth', THICK); pad(-230, -28, -146, 0, 0, 'earth', TH
 pad(-230, -114, -70, -110, 0, 'earth', THICK); pad(-230, -160, -34, -114, 0, 'earth', THICK); pad(-45, -110, -34, -28, 0, 'earth', THICK);
 
 // ───── 1. Under the west gate. A roof, a lamp, and nobody on any of the chairs.
-wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); pad(-57, -6, -46, 6, 0.06, 'stone', { thick: 0.3 }); // Half of the roof is left: a wardrobe came down on the rest. So the first thing one sees from the lamp is where it came from.
+wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); for (const z of [-36, 34]) wall(-45, z, -34.6, z, 0, 25.96, { look: 'cliff', t: 1.2 }); /* and its ends, back to the tower */ pad(-57, -6, -46, 6, 0.06, 'stone', { thick: 0.3 }); // Half of the roof is left: a wardrobe came down on the rest. So the first thing one sees from the lamp is where it came from.
 pad(-52.6, -6.4, -45.6, 6.4, 5.4, 'roof'); block(-56.9, 4.9, -55.9, 5.9, 0, 4.2, 'pillar'); block(-56.9, -5.9, -55.9, -4.9, 0, 1.1, 'pillar'); for (const z of [-5.4, 5.4]) block(-52.4, z - 0.5, -51.4, z + 0.5, 0, 5.4, 'pillar');
 block(-60, -4.8, -57.9, -3.7, 0.08, 0.6, 'wardrobe'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6, gaps: [[4, 8, 4.4]] });
 t.rest('porch', -50, 0.06, 3, 270, [-48.9, 0.06, 1.95, 290]);
@@ -233,7 +233,9 @@ block(-24.35, -115.4, -23.4, -113.25, -11.4, 11.6, 'earth-back'); block(-24.35, 
 // The feet are led to the middle a step before the rock: nobody stands where it will be once the pit is there.
 wall(-26.6, -109.9, -24.1, -110.6, -10, 3.4, { t: 0.3, look: 'unseen' }); wall(-26.6, -114.1, -24.1, -113.4, -10, 3.4, { t: 0.3, look: 'unseen' });
 // The rock under the weighing gate, from this side: it has split off in pillars of all heights, and the foot of it stands out into the plain.
-for (const [x0, z0, x1, z1, high] of [[-30.5, -99.4, -24.9, -91, 15], [-28.2, -91.3, -24.8, -82, 19.6], [-31.6, -82.4, -24.9, -74, 11.5], [-28.8, -74.3, -24.8, -65, 17.2], [-33.4, -66, -29.5, -56, 13.2], [-31.7, -56.4, -29.4, -44, 17.6], [-34.2, -44.5, -29.5, -34.6, 9.8]]) block(x0, z0, x1, z1, -0.6, high + 0.6, 'earth');
+for (const [x0, z0, x1, z1, high] of [[-30.5, -99.4, -24.9, -91, 15], [-28.2, -91.3, -24.8, -82, 19.6], [-31.6, -82.4, -24.9, -74, 11.5], [-28.8, -74.3, -24.8, -65, 17.2], [-33.4, -66, -29.5, -56, 13.2], [-31.7, -56.4, -29.4, -44, 17.6], [-34.2, -44.5, -29.5, -34.6, 9.8],
+  // On either side of the low door at the end of the ditch.
+  [-31.4, -107.8, -24.9, -99.1, 6.2], [-30.8, -124.6, -24.9, -116.2, 12.6], [-28.4, -121.4, -24.8, -117.4, 15.3], [-29.6, -133, -24.9, -124.2, 8.2], [-28, -139.4, -24.9, -132.6, 5.1]]) block(x0, z0, x1, z1, -0.6, high + 0.6, 'earth');
 t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -6 }, { to: 'pillar', a: [-46, -2], b: [-46, 2], y0: 0, y1: 4.4 }];
 
 // ───── What one is to see.
