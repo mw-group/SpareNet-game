@@ -1,10 +1,11 @@
 // Puts the motions of several .glb files into one figure that has the same bones:
-//   node games/subgame/art-tool/clips.mjs <figure.glb> <out.glb> <motions.glb ...>
+//   node games/subgame/art-tool/clips.mjs [--loose 2] <figure.glb> <out.glb> <motions.glb ...>
+// --loose 2 lets a track lie twice as far from its keys (0.16 degrees, 0.6 mm): fewer keys, a smaller file. Measure the feet afterwards.
 // Motions of the figure itself stay unless a later file has one of the same name. Keys that say nothing new are left out.
 // Refuses to work when a bone is missing or stands in another place at rest: the motion would look wrong.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const [figure, out, ...more] = process.argv.slice(2);
+const args = process.argv.slice(2), at = args.indexOf('--loose'), LOOSE = at < 0 ? 1 : Number(args.splice(at, 2)[1]), [figure, out, ...more] = args;
 if (!more.length) { console.error('Usage: node clips.mjs <figure.glb> <out.glb> <motions.glb ...>'); process.exit(2); }
 
 const WIDE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
@@ -25,7 +26,7 @@ const rest = (node, path) => node[path] ?? REST[path];
 function thin(times, values, w, path) {
   const v = values.slice();
   if (w === 4) for (let i = 1; i < times.length; i++) { let d = 0; for (let k = 0; k < 4; k++) d += v[i * 4 + k] * v[i * 4 - 4 + k]; if (d < 0) for (let k = 0; k < 4; k++) v[i * 4 + k] *= -1; }
-  const near = path === 'rotation' ? 0.0007 : path === 'scale' ? 0.001 : 0.0003, keep = [0];
+  const near = LOOSE * (path === 'rotation' ? 0.0007 : path === 'scale' ? 0.001 : 0.0003), keep = [0];
   const fits = (a, b) => {
     for (let i = a + 1; i < b; i++) { const q = (times[i] - times[a]) / (times[b] - times[a]); for (let k = 0; k < w; k++) if (Math.abs(v[a * w + k] + (v[b * w + k] - v[a * w + k]) * q - v[i * w + k]) > near) return false; }
     return true;

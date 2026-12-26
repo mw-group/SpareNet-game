@@ -24,6 +24,8 @@ const EVEN: Record<string, readonly (readonly [number, number])[]> = {
   'roll-light': [[0, 0], [0.383, 0.39], [0.467, 0.437], [0.55, 0.55]], roll: [[0, 0], [0.383, 0.383], [0.467, 0.45], [0.62, 0.62]], 'roll-heavy': [[0, 0], [0.45, 0.45], [0.467, 0.53], [0.583, 0.6], [0.78, 0.78]],
 };
 const evened = (clip: string, t: number): number => { const q = EVEN[clip]; if (!q) return t; const i = q.findIndex((e) => t < e[0]); if (i < 1) return t; const [a, c] = q[i - 1], [b, d] = q[i]; return c + (t - a) / (b - a) * (d - c); };
+/** The roll of every load, how long its clip is, and how long the rules let it take (content/blows.ts, grades): with far too much on him it is shorter than its clip, and has to be over in time. With something long in his hands there is one clip for every load. */
+const ROLLS = ['roll-light', 'roll', 'roll-heavy'], LONG: Record<string, number> = { 'roll-light': 0.55, roll: 0.62, 'roll-heavy': 0.78 }, GRADES = [0.55, 0.62, 0.78, 0.6];
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2, jogL: 4.7, jogR: 4.7, 'jog-back': 4.7 };
 /** How long the clips are that are seen through once while nothing else is done; `land` is left a little early. */
@@ -49,7 +51,7 @@ export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-cloc
 /** Whose clips a weapon has where it has none of its own: those of its kind (docs/ARMS.md). A sword's are without a name before them. */
 const KIN: Record<string, string> = { rule: 'great', 'minute-hand': 'great', hook: 'axe', pendulum: 'maul', plumb: 'maul', 'smoothing-iron': 'maul', 'hand-scale': 'maul', 'push-board': 'maul', 'rope-spool': 'maul', 'coat-stand': 'pole', 'prop-post': 'pole', ladle: 'pole' };
 /** What is small and hangs in one hand is carried like the sword, however it strikes. */
-const SMALL = Object.fromEntries(['idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'jogL', 'jogR', 'jog-back', 'guard', 'guard-walk', 'toss'].map((n) => [n, n]));
+const SMALL = Object.fromEntries(['idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'jogL', 'jogR', 'jog-back', 'guard', 'guard-walk', 'toss', 'roll', 'roll-light', 'roll-heavy'].map((n) => [n, n]));
 /** Blows that go another way than those of their kind, and the clip that goes theirs. */
 const LENT: Record<string, Record<string, string>> = {
   plumb: SMALL,
@@ -214,6 +216,7 @@ export class Figure {
     c = this.held.right + '-' + name; if (this.man.clips.includes(c)) { this.known.set(name, c); return c; }
     // Then that of its kind. A blow with times of its own is drawn out to them or pressed together, see along().
     c = LENT[this.held.right]?.[name] ?? KIN[this.held.right] + '-' + name; if (this.man.clips.includes(c)) { this.known.set(name, c); return c; }
+    if (name.startsWith('roll-') && !LENT[this.held.right]?.[name]) { c = (KIN[this.held.right] ?? this.held.right) + '-roll'; if (this.man.clips.includes(c)) { this.known.set(name, c); return c; } }
     c = name; for (let i = 0; i < 6 && !this.man.clips.includes(c); i++) c = ELSE[c] ?? 'ready';
     if (!this.man.clips.includes(c)) c = this.man.clips[0]; this.known.set(name, c); return c;
   }
@@ -230,7 +233,10 @@ export class Figure {
     if (b.way === 'still' && this.sit >= 0) return this.sit < SIT ? { name: 'sit-down', at: this.sit } : { name: 'rest', speed: 1 };
     if (b.way === 'still' && b.move !== 'caught') return { name: 'ready', speed: 1 };
     if (b.stance === 'act') {
-      if (busy === 'roll') { const name = b.move === 'backstep' ? 'backstep' : b.load >= 2 ? 'roll-heavy' : b.load ? 'roll' : 'roll-light'; return { name, at: evened(name, b.t) }; }
+      if (busy === 'roll') {
+        if (b.move === 'backstep') return { name: 'backstep', at: b.t };
+        const name = ROLLS[Math.min(2, b.load)], clip = this.clip(name).endsWith('-roll') ? 'roll' : name; return { name, at: evened(clip, b.t / GRADES[b.load] * LONG[clip]) };
+      }
       return { name: b.move, at: this.along(b.move, b.t, cut) };
     }
     if (b.stance === 'open') return { name: 'guard-broken', at: b.t };
