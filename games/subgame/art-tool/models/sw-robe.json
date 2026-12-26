@@ -1,0 +1,31 @@
+{
+  "game": "soulwork",
+  "what": "CLOTHES FOR THE HERO of refs/sw-hero.glb, in four pieces: the things of one who sat day and night below a great needle, read it, and wrote down what he was told to. The person who wears them is THE SAME HERO: same body, same height, same face, same hair.\n'robe-head': a soft plain cowl over the head, falling on the shoulders, dark, sewn A LITTLE CROOKED: its middle seam runs 8 degrees aslant over the crown; inside it the hero's face and a few strands of his hair, unchanged.\n'robe-body': a long light robe, warm middle grey, clearly LIGHTER than the hero's old mantle, high closed collar, straight folds, a flat pale sash; down to the middle of the shin, slit at both sides so that one can run in it. The BACK is what one sees all the time: between shoulder blades and seat it is rubbed shiny and WHITE with the chalk of a wall, a large pale patch with the soft print of a leaning back, two dark folds running through it. That is the sign of it.\n'robe-arms': long narrow cuffs over the forearms, buttoned; the RIGHT one is black with ink from the wrist to the elbow, the left one clean and pale; bare hands.\n'robe-legs': plain dark trousers, narrow, and low cloth shoes; under the LEFT heel a sole built up of thin layers of cork, 3 cm, light, each layer visible from behind (paint and shape only: the foot bones stay where they are, the shoe reaches no deeper than y = 0).\n\nONE FAMILY. refs/style-sw-hero.jpg, style-sw-leadback.jpg and style-sw-swallower.jpg show the three figures of this game that are finished and loved: same brush, same values, same amount of detail,\nsame kind of faces. The new one must stand beside them as if the same hand had made it in the same week.\nIT ALSO STANDS IN FRONT OF BLACK. The world has large patches of deep wet ink close by. So the broken paper white rim along head, shoulders, arms, hips and shins is not decoration: on a black ground\nthe whole figure must be recognised by it alone, on a pale ground by its dark patches. Prove both in the sheet.\n\nTHE LOOK. refs/ink-a.jpg is the chosen picture of this game and binding: a dark, melancholy world painted with brush and ink on old paper, and yet a\nreal 3D world. (Where the general text below says bright and friendly, this picture counts instead.) Broad wet and dry brush strokes that follow the form,\ndeep ink black in the folds, warm greys, paper white where light falls from above left, edges that break up into dry brush. NO colour except where it is\nnamed here. No clean gradients, no cartoon outline round everything, no plastic. The strokes must be large enough to be read at 5 metres on a phone;\nfine hatching turns into noise there.\nREADABLE IN GREY: walls, floor and mist of the world are grey too, so the figure must stand out at one glance. (1) A clear silhouette of its own. (2) Along\nthe upper and outer edges (head, shoulders, back, forearms, thighs) a broken rim of paper white, 1.5 to 3 cm wide, as if light came from behind and above, painted into the texture.\n(3) The hand or weapon that strikes is much darker or much lighter than the body. (4) Large calm patches of three values: dark, middle, light;\nsquint at your render on a middle grey ground, on a dark ground and on a pale one: it must read on all three.\nReal bodies and real proportions, not chibi, no large heads or hands where it is not said. The design is original: no known creature or hero of another game or film. No blood, no gore.",
+  "size": "The player sees him from behind and above at 4 to 6 metres for hours: the back view matters most, then the front in the menu at 2 metres.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 5800,
+  "keep": "- SKELETON: exactly the armature 'sw-human' of refs/sw-hero.glb with all its bones, names, parents and rest pose, cape1, cape2, skirtF and skirtB included, so that the motions of that file also play on this figure. (The figure may be shorter or bent through its motions, not through other bones.) Loose cloth hangs on the four cloth bones.\n- ONLY THESE FOUR MESHES, with exactly these names, skinned to that skeleton: 'robe-head' (1300 triangles), 'robe-body' (2600, trunk and arms down to 5 cm above the elbow), 'robe-arms' (900, from there to the fists), 'robe-legs' (1000, from the waist down). They stand in for 'head', 'body', 'hands', 'legs' of refs/sw-hero.glb ONE BY ONE: every one of them must also fit together with the old neighbours, so the seams lie in the same places with the same overlap (upper piece 3 cm over the lower, at least 1 cm away from it).\n  No hole and no skin poking through in any mixture of old and new pieces. Start from the hero's own meshes and scripts. The fists are his, in the same shape, so that weapons fit.\n- The robe hangs on cape1, cape2 (back), skirtF, skirtB, blended with the thighs.\n- At most 4 weights per corner. Test with ready, run, roll, heavy, climb and sit of refs/sw-hero.glb and repair what collapses or where a leg comes through the cloth. NO MOTIONS go into the new file.\n- One texture of 768 x 768 of its own (not 1024: the file of the hero must stay small); the back gets a generous share. Where two layers lie over each other at a seam they never share a plane.",
+  "sheet": ", and below it: the hero in all four pieces from behind at the distance of the game on a black, a middle grey and a pale ground; six moments of the motions; each piece alone on the old hero; the four pieces side by side",
+  "refs": [
+    "soulwork/art/concepts/ink-a.jpg",
+    "art-tool/models/style-sw-hero.jpg",
+    "art-tool/models/style-sw-leadback.jpg",
+    "art-tool/models/style-sw-swallower.jpg",
+    "art-tool/build/sw-third/sw-hero.glb",
+    "art-tool/models/sw-hero/audit.py",
+    "art-tool/models/sw-hero/bind.py",
+    "art-tool/models/sw-hero/checks.py",
+    "art-tool/models/sw-hero/detail.py",
+    "art-tool/models/sw-hero/gear.py",
+    "art-tool/models/sw-hero/make.py",
+    "art-tool/models/sw-hero/mantle.py",
+    "art-tool/models/sw-hero/paint.py",
+    "art-tool/models/sw-hero/presentation.py",
+    "art-tool/models/sw-hero/props.py",
+    "art-tool/models/sw-hero/report.py",
+    "art-tool/models/sw-hero/sculpt.py",
+    "art-tool/models/sw-hero/show.py",
+    "art-tool/models/sw-hero/verify.py"
+  ]
+}
