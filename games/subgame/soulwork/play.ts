@@ -11,6 +11,7 @@ import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
 import { due, ending } from './ending';
 import { flatGround, needs, Scene } from './scene';
+import { asOf, differs, nowOf, type Now } from './borders';
 import { ALWAYS, LATER } from './models';
 import { first } from './near';
 import { fell, Guide, laid, lucky, present, roll, stand, turned, waits, type GuideWords } from './guide';
@@ -74,7 +75,8 @@ export class Play {
     for (const a of w.areas) for (const r of a.rests) if (waits(a, r, w.deeds)) { const [x, y, z] = stand(r); if (Math.hypot(h.x - x, h.z - z) < 5 && Math.abs(h.y - y) < 1.5) { this.aside(this.guide.meet(w.deeds)); return; } }
   }
 
-  constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[], folk: Folk, guide: Guide) {
+  constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[], folk: Folk, guide: Guide, raw: Area[], now: Now) {
+    for (const a of raw) this.raw.set(a.id, a); this.now = now;
     this.folk = world.folk = folk; this.guide = guide;
     this.ear = new Ear(ctx, world);
     this.ctx = ctx; this.world = world; this.t = t; this.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
@@ -223,12 +225,27 @@ export class Play {
     this.tending = true;
     try {
       const a = await this.ctx.content.get<Area>('areas', i, { quiet: true }).catch(() => null); if (!a) { this.later = 4; return false; }
-      if (this.ready && !(await this.scene.bring(a))) { this.later = 4; return false; } if (this.ready) this.world.add([a]); return true;
+      this.raw.set(id, a); const as = asOf(a, this.now); if (this.ready && !(await this.scene.bring(as))) { this.later = 4; return false; } if (this.ready) this.world.add([as]); return true;
     } finally { this.tending = false; }
+  }
+  /** The areas as they were fetched, and what decided how they look now. */
+  private raw = new Map<string, Area>(); private now: Now;
+  /** What has to look otherwise since he last rested goes, and its names come back. */
+  private shifts(slow: boolean): string[] {
+    const was = this.now, now = this.now = nowOf(this.world.deeds); this.scene.turn(now.step, slow);
+    return this.world.areas.map((a) => a.id).filter((id) => { const a = this.raw.get(id); return !!a && differs(a, was, now); });
+  }
+  /** He sits down, and the world stands still: in the dark the areas are built as they are from now on. */
+  private async settle(then: () => void): Promise<void> {
+    while (this.tending) await this.ctx.time.wait(0.05); const ids = this.ready ? this.shifts(true) : []; if (!ids.length) { if (this.ready) then(); return; }
+    this.waking = true; this.lidTo = 1; await this.ctx.time.wait(0.8);
+    for (const id of ids) { if (this.ready) this.part(id); while (this.ready && !this.world.has(id)) if (!(await this.bring(id))) await this.ctx.time.wait(2); }
+    if (!this.ready) return; this.lidTo = 0; this.waking = false; then();
   }
   private async wake(): Promise<void> {
     if (this.waking) return; this.waking = true; this.lidTo = 1; await this.ctx.time.wait(0.8);
-    const w = this.world, home = w.deeds.restArea || this.known[0].id;
+    const w = this.world, home = w.deeds.restArea || this.known[0].id; while (this.tending) await this.ctx.time.wait(0.05); if (!this.ready) return;
+    for (const id of this.shifts(false)) this.part(id);
     while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
     if (!this.ready) return;
     this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
@@ -299,7 +316,7 @@ export class Play {
       case 'lit': u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); lucky(w.deeds); this.save(); break;
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
       case 'woke': s.shows('wake'); this.aside(this.guide.woke(w.deeds)); this.save(); break;
-      case 'rested': s.seat(); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); } break;
+      case 'rested': s.seat(); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); }); } break;
       case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
@@ -338,11 +355,11 @@ export function playScene(): SceneDef {
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
       const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear() };
       // The one he stands in and the one he would wake in.
-      const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), areas: Area[] = [];
-      for (const i of need) areas.push(await c.get<Area>('areas', i));
+      const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
+      for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));
       // What an earlier play has left behind goes first.
       const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, flatGround(ctx))), ...first(areas, world.hero, deeds.worn)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
-      play = new Play(ctx, world, texts, known, folk, guide); play.start();
+      play = new Play(ctx, world, texts, known, folk, guide, raw, now); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },
     leave() { play?.stop(); play = null; },

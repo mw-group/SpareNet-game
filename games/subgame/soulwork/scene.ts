@@ -4,6 +4,7 @@
 import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Lamp, type ModelLook, type Paint, type Part, type Stage3D, type Thing, type ThingDef } from '../../../engine/api/stage3d';
 import type { Look } from './camera';
+import { stepOf } from './borders';
 import { BoxFoe } from './boxfoe';
 import { Family, FAMILY } from './family';
 import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
@@ -175,7 +176,7 @@ export class Scene {
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
-    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, world.deeds.bag['bare-weight'] ? 1 : 0);
+    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, stepOf(world.deeds));
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
     ctx.release(COPIED);
   }
@@ -482,9 +483,11 @@ export class Scene {
     const side = f.r + 1, nx = (f.z - look.eye.z) / d * side, nz = -(f.x - look.eye.x) / d * side;
     return c.hid = [-1, 0, 1].every((k) => [0.4, f.tall + 0.5].every((y) => this.world.ground.ray(look.eye, { x: f.x + nx * k, y: f.y + f.lift + y, z: f.z + nz * k }) < 1));
   }
+  /** The great scale far off comes to this step: slowly, once he stands up again, or at once. */
+  turn(step: number, slow: boolean): void { this.far.turn(step, slow); }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
     const w = this.world, s = this.stage; this.time += dt;
-    s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
+    s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss(); this.rain();
     // Of the other areas only ground and rock, except close to the way that leads there.
