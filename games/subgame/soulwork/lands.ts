@@ -16,11 +16,20 @@ const dome = (x: number, y: number, z: number, r: number, steps: number, gold = 
   if (gold) l.push({ look: 'gold', color: '#c2a061', round: [r * 1.045, r * 1.045, 0.24], at: [X + x, Y + y + drum - 0.2, z] });
   return l;
 };
-/** Where they walked overhead: a grey path under a ceiling, one stretch after the other, each a hair lower than the one before. Points: x, z, height of the ceiling. */
-const trodden = (l: [x: number, z: number, y: number][], wide = 0.95): Blocks => l.slice(1).map(([x1, z1, y1], i) => {
-  const [x0, z0, y0] = l[i], long = Math.hypot(x1 - x0, z1 - z0), up = y1 - y0, whole = Math.hypot(long, up) + wide * 0.5, turn = Math.atan2(-(z1 - z0), x1 - x0) * 57.29578;
-  return { look: 'worn', size: [whole, 0.03, wide] as V, at: [X + (x0 + x1) / 2, Y + (y0 + y1) / 2 - 0.012 - (i % 3) * 0.004, (z0 + z1) / 2] as V, turn: [0, turn, Math.atan2(up, long) * 57.29578] as V };
-});
+/** Where they walked overhead, under a ceiling: dark and frayed at its sides, rubbed pale in the middle, here wide and there narrow, and round the corners as one walks them. Points: x, z, height of the ceiling. */
+const trodden = (l: [x: number, z: number, y: number][], wide = 1.5): Blocks => {
+  const chance = (n: number): number => { const v = Math.sin(n * 12.9898 + l[0][0] * 3.1) * 43758.5453; return v - Math.floor(v); }, mix = (a: V, b: V, k: number): V => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k], far = (a: V, b: V): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  // Nobody walks a corner to its point.
+  const bent: V[] = l.flatMap((p, i): V[] => { if (!i || i === l.length - 1) return [p]; const cut = (q: V): V => mix(p, q, Math.min(0.4, 1.3 / far(p, q))), a = cut(l[i - 1]), b = cut(l[i + 1]); return [a, mix(mix(a, b, 0.5), p, 0.45), b]; });
+  const way: V[] = [bent[0]]; for (let i = 1; i < bent.length; i++) { const n = Math.max(1, Math.round(far(bent[i - 1], bent[i]) / 1.3)); for (let k = 1; k <= n; k++) way.push(mix(bent[i - 1], bent[i], k / n)); }
+  const out = way.map((_, i): [number, number] => { const a = way[Math.max(0, i - 1)], b = way[Math.min(way.length - 1, i + 1)], d = far(a, b) || 1; return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d]; });
+  return [['tread-0', 1.2, 0.006], ['tread-1', 0.85, 0.01], ['tread-2', 0.42, 0.014]].flatMap(([look, k, low], n) => way.slice(1).map((q, i): Blocks[number] => {
+    const p = way[i], mid: V = mix(p, q, 0.5), long = far(p, q) || 1, yaw = Math.atan2(-(q[1] - p[1]), q[0] - p[0]), lean = Math.atan2(q[2] - p[2], long), half = (j: number, side: number): number => wide / 2 * (k as number) * (0.6 + 0.8 * chance(j * 2.3 + side * 5 + n * 31)) * (0.86 + 0.14 * Math.sin(j * 0.7));
+    // Seen in its own plane: along the way, and across it.
+    const at = (c: V, j: number, side: number): [number, number] => { const x = c[0] + out[j][0] * half(j, side) * side - mid[0], z = c[1] + out[j][1] * half(j, side) * side - mid[1]; return [(x * Math.cos(yaw) - z * Math.sin(yaw)) / Math.cos(lean), x * Math.sin(yaw) + z * Math.cos(yaw)]; };
+    return { look: look as string, plate: [[at(p, i, 1), at(q, i + 1, 1), at(q, i + 1, -1), at(p, i, -1)], 0.012], at: [X + mid[0], Y + mid[2] - (low as number), mid[1]], turn: [90, yaw * 57.29578, lean * 57.29578] };
+  }));
+};
 /** A doorway made for people who walk on the ceiling: the sill is on top. */
 const upside = (x: number, z: number, y: number, wide: number, alongX: boolean): Blocks => { const a = wide / 2 + 0.3, d = 0.62; return [alongX ? box('worn', x - a, y - 0.2, z - d, x + a, y - 0.01, z + d) : box('worn', x - d, y - 0.2, z - a, x + d, y - 0.01, z + a)]; };
 export const WHITE: Blocks = [
@@ -39,8 +48,6 @@ export const WHITE: Blocks = [
 const CX = 300, UP = 23.8, OUT = 18.75, W = 6;
 /** On which side the stairs are (map/areas/chain.mjs). */
 const SIDE = [0, 1, 1, -1, -1, 1, 1, -1];
-/** What somebody has put between the iron of one link and the next, from below: rags, work clothes, coats, a quilt, a new dress, paper. In the last one there is nothing. */
-const CLOTHS = ['#8d8778', '#5f6a72', '#6d5a4c', '#a39a86', '#d8cfc8', '#d8d2c2'];
 /** From x0, y0, where it stands upright, to x1, y1, where it lies level. */
 const arc = (x0: number, y0: number, x1: number, y1: number, n = 6): [number, number][] => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI / 2; return [x0 + (x1 - x0) * (1 - Math.cos(a)), y0 + (y1 - y0) * Math.sin(a)]; });
 /** A bed with nothing soft left on it: two boards at its ends, two along its sides, and bare slats. From x0, z0 to x1, z1, on the floor y; its long side is the longer one. */
@@ -56,10 +63,10 @@ export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
   if (k < 7) l.push(bow(UP + 11.92, UP + 15.4));
   // Ribs along the walls of the home and under its ceiling: the bar was bent hot, and drawn together with bands.
   for (const a of [7.4, 11.4, 15.4]) { const u = -SIDE[k] * a; for (const b of [-5.88, 5.88]) l.push({ look: 'bright', size: k % 2 ? [0.42, 5.3, 0.24] : [0.24, 5.3, 0.42], at: at(u, 2.66, b) }); l.push({ look: 'bright', size: k % 2 ? [0.42, 0.24, 11.6] : [11.6, 0.24, 0.42], at: at(u, 5.27, 0) }); }
-  // Where the link below comes through the roof: its iron, bright from rubbing, and what is stuffed in beside it.
+  // Where the link below comes through the roof: its iron, bright from rubbing, and what is stuffed in beside it: rags, work clothes, coats, a quilt, a new dress, paper (their colours are in models.ts). In the last one there is nothing.
   if (k > 1) {
     l.push({ look: 'bright', size: [11.3, 0.36, 11.3], at: at(0, 5.4, 0) });
-    if (k < 7) for (const q of [-1, 1]) for (let i = 0; i < 5; i++) { const n = (i * 7 + k * 3 + (q > 0 ? 2 : 0)) % 5; l.push({ look: 'cloth', color: CLOTHS[k - 2], size: [1.05 - n * 0.08, 0.34 + n * 0.09, 0.09], at: at(q * 5.72, 5.3 - n * 0.04, -4.6 + i * 2.25 + n * 0.1), turn: [0, (k % 2 ? 90 : 0), (n - 2) * 3] }); }
+    if (k < 7) for (const q of [-1, 1]) for (let i = 0; i < 5; i++) { const n = (i * 7 + k * 3 + (q > 0 ? 2 : 0)) % 5; const w = 0.52 - n * 0.04, h = 0.3 + n * 0.11; l.push({ look: `rag-${k - 2}`, plate: [[[-w, 0.14], [w, 0.17], [w * 0.92, -h * 0.55], [w * 0.4, -h * (0.8 + n * 0.05)], [-w * 0.1, -h * 0.62], [-w * 0.55, -h], [-w * 1.04, -h * 0.5]], 0.05], at: at(q * 5.72, 5.3 - n * 0.04, -4.6 + i * 2.25 + n * 0.1), turn: [0, (k % 2 ? 90 : 0), (n - 2) * 3] }); }
   }
   return l;
 }).concat(bare(312.9, -5.7, 314.9, -4.7, 5), bare(294.3, 12.9, 295.3, 14.9, 28.8), bare(294.4, 15.6, 298, 17.8, 76.4), bare(282.2, 2.6, 284.2, 3.6, 100.2));

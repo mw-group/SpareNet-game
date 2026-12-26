@@ -197,11 +197,11 @@ const course = (look: string, x0: number, z0: number, x1: number, z1: number, y:
 const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175, treads: 0.25,
   // The one rope that stays taut: out from under the winch, along the floor, over a worn roller and down.
   blocks: [...WHITE, { look: 'rope', color: '#5f574b', size: [33.4, 0.09, 0.09], at: [-251.65, 100.06, 0] }, { look: 'beam', size: [0.3, 0.3, 6], at: [-234.98, 99.86, 0] }],
-  tints: { roof: '#e2e0da', worn: '#8f897f', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
+  tints: { roof: '#e2e0da', worn: '#8f897f', 'tread-0': '#d6d0c5', 'tread-1': '#b4ac9f', 'tread-2': '#f6f1e8', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
   things: { wardrobe: FIELD.things!.wardrobe, bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The chain: nothing but iron, and boards where somebody lives. */
 const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: LINKS,
-  tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#8d8272', straw: '#eed8ac' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
+  tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#8d8272', straw: '#eed8ac', 'rag-0': '#b5ab95', 'rag-1': '#8f8b82', 'rag-2': '#96826c', 'rag-3': '#cbbfa6', 'rag-4': '#ece2d6', 'rag-5': '#f4eede' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The Mud Bed: brown and wet, never black. Only the tips of the grass are green. */
 const MUD: Kit = { ...GATE, walls: {}, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, blocks: ROOTS,
   even: { looks: ['grass', 'bank'], share: 0.6 }, banks: { look: 'earth', t: 1.6, steps: [[2.5, 1.1, 'grass'], [7, 4.2, 'bank-1'], [14, 7.4, 'bank-2'], [26, 9.4, 'bank-3']] },
@@ -234,8 +234,8 @@ export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('far
 /** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', junk: 'planks', table: 'planks', beam: 'planks', plaster: 'stone', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks', berth: 'planks', shaft: 'rock' };
 const LAND: Record<string, Record<string, string>> = { street: { house: 'plaster', wall: 'plaster', street: 'slabs', tiles: 'slabs', tread: 'slabs', roof: 'slates', shaft: 'oldstone', sheet: 'plaster', rope: 'planks', hangstep: 'planks', window: 'planks', shelf: 'planks', slide: 'slabs' }, field: { earth: 'plain', path: 'plain' }, pillar: { ledge: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' }, foundry: { stone: 'ledge', ledge: 'ledge', steps: 'ledge', lead: 'whitelead', slide: 'whitelead', roof: 'oldstone' }, low: { pigs: 'low-paving', stone: 'low-paving', roof: 'low-paving', steps: 'low-paving', ledge: 'low-paving', lead: 'whitelead', house: 'masonry', pillar: 'oldstone', cliff: 'oldstone', berth: 'planks', shaft: 'oldstone' },
-  high: { low: 'white', house: 'white', wall: 'white', shaft: 'white', cliff: 'white', roof: 'white', dome: 'white', stone: 'whitestone', ledge: 'whitestone', steps: 'whitestone', pillar: 'whitestone', worn: 'whitestone' },
-  chain: { low: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', roof: 'iron', house: 'iron', wall: 'iron', felt: 'earth', straw: 'earth' },
+  high: { low: 'white', house: 'white', wall: 'white', shaft: 'white', cliff: 'white', roof: 'white', dome: 'white', stone: 'whitestone', ledge: 'whitestone', steps: 'whitestone', pillar: 'whitestone', worn: 'whitestone', tread: 'whitestone' },
+  chain: { low: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', roof: 'iron', house: 'iron', wall: 'iron', felt: 'earth', straw: 'earth', rag: 'earth' },
   mud: { grass: 'plain', mud: 'earth', earth: 'earth', bank: 'plain', water: 'plain', root: 'earth', beam: 'earth', blade: 'earth', shaft: 'oldstone', cliff: 'crag', stone: 'stone', lead: 'whitelead' },
   beam: { shaft: 'oldstone', roof: 'oldstone', planks: 'planks', stone: 'stone', steps: 'stone', paper: 'plain', page: 'plain', beam: 'planks', pan: 'iron', iron: 'iron', ironstairs: 'iron', low: 'iron', bright: 'iron', worn: 'whitestone' } };
 /** The picture for a look in an area, if there is one. */
@@ -245,7 +245,7 @@ export const landOf = (area: string): string[] => [...new Set(Object.values(LAND
 /** Floors of stone and rock that look carved near by: how high each point lies, six centimetres from the joints up to the slabs. Walls, boards and earth stay flat. The numbers stand here in full, so that a change in the engine does not change this ground. */
 export const CARVED: Record<string, ModelLook['relief']> = Object.fromEntries(['stone', 'rock', 'ledge', 'masonry', 'crag', 'oldstone', 'whitelead', 'slabs'].map((n) => [n, { height: n + '-h', depth: 0.06, reach: 14, steps: 16, shade: /^(masonry|oldstone)$/.test(n) ? 0.55 : n === 'crag' ? 0.4 : 0.3 }]));
 /** How many metres wide a picture is laid. */
-const TILE: Record<string, number | [number, number]> = { plain: 6, whitelead: 8, crag: 10, oldstone: 5, runs: 20, 'runs-old': 20, well: 20, iron: 6, 'low-paving': [5, 6.5], };
+const TILE: Record<string, number | [number, number]> = { white: 6, plain: 6, whitelead: 8, crag: 10, oldstone: 5, runs: 20, 'runs-old': 20, well: 20, iron: 6, 'low-paving': [5, 6.5], };
 export const tileOf = (pic: string): number | [number, number] => TILE[pic] ?? 4;
 
 

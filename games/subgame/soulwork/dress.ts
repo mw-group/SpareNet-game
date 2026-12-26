@@ -235,7 +235,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     for (const w of row) out.gone.add(w);
   }
 
-  yield* flats(a, kit, out, under);
+  yield* flats(a, kit, out, under); if (a.id === 'chain') irons(out);
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -606,6 +606,17 @@ function dial(out: Dressed): void {
   };
   for (let i = -10; i <= 10; i++) { const five = (i - NOUGHT) % 5 === 0, [wide, high] = i === NOUGHT ? [0.62, 4.6] : five ? [0.36, 2.3] : [0.24, 1.3]; if (i < 10) cut(i * 3 + 1.5, ROUND, ROUND * 3 / DEG + 0.02, 0.26, 0); cut(i * 3, ROUND - 0.1, wide, high, 0.012); }
 }
+/** On the wall that one sees first when one comes in: a nought as tall as a man, struck out. Beside it an older one, half of it cut away again. */
+function nought(a: Area, kit: Kit, out: Dressed): void {
+  const X = 19.984, die = (n: number): number => { const v = Math.sin(n * 91.7) * 43758.5453; return v - Math.floor(v); };
+  /** A cut from one point of the wall to another, z and y. */
+  const cut = (z0: number, y0: number, z1: number, y1: number, wide: number, off: number, color: string): void => { out.faces.push({ x: X, z: (z0 + z1) / 2, pic: 'oldstone', part: { kind: 'glb', name: 'p-face-1111', at: [X - off, y0, z0], turn: [0, 270, Math.atan2(y1 - y0, z1 - z0) * DEG - 90], scale: [wide, Math.hypot(z1 - z0, y1 - y0) + wide * 0.3, 1], color: dimmed(color, 0.5 + 0.5 * tone(a, kit, X, y0, z0)) } }); };
+  const ring = (z: number, y: number, w: number, h: number, thick: number, color: string, keeps: (i: number) => boolean): void => { const p = (i: number): [number, number] => { const t = i / 14 * Math.PI * 2, k = 1 + 0.06 * Math.sin(3 * t + 1); return [z + Math.sin(t) * w * k, y + Math.cos(t) * h * k]; }; for (let i = 0; i < 14; i++) if (keeps(i)) cut(...p(i), ...p(i + 1), thick * (0.75 + 0.5 * die(i + z)), 0.002 * (i % 2), color); };
+  ring(-8.6, 25.72, 0.62, 0.94, 0.2, '#23201c', () => true); cut(-9.55, 24.72, -7.7, 26.86, 0.15, 0.006, '#1b1916');
+  ring(-6.1, 25.5, 0.5, 0.78, 0.15, '#3a362f', (i) => i > 6 && i < 13);
+  // Where it was cut away the stone is fresh.
+  for (let i = 0; i < 11; i++) { const z = -6.15 + die(i + 3) * 0.75, y = 24.75 + i * 0.145, l = 0.3 + 0.25 * die(i + 9), t = 0.5 + die(i + 20) * 0.5; cut(z, y, z + l * Math.cos(t), y + l * Math.sin(t), 0.09 + 0.07 * die(i + 40), 0.002 * (i % 3), '#e6dfd2'); }
+}
 /** Each storey of the pillar was marked by its masons with rows of dark stones, one row more than the storey below. They took them for level: against the courses of the wall one sees how far each storey leans. */
 function rows(a: Area, kit: Kit, out: Dressed): void {
   [41.6, 57, 77.6, 90.6].forEach((y, k) => { const lean = Math.tan((k + 1) / DEG); for (let i = 0; i <= k; i++) for (const [x, z, yaw] of [[0, 19.988, 180], [0, -19.988, 0], [-19.988, 0, 90], [19.988, 0, 270]]) {
@@ -633,6 +644,21 @@ function teeth(out: Dressed): void {
   }
 }
 
+/** Each link of the chain has its own iron, from below: oily, eaten by rust, mended with boards, rubbed bright at the height of the shoulders, grey, rust under boards, and one that nobody has lived in yet. */
+const LINK = ['#aba498', '#ecc4aa', '#dedad2', '#9a958d', '#bcc4c2', '#d8b39c', '#ffffff'];
+function irons(out: Dressed): void {
+  const more: Dressed['faces'] = [], die = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+  for (const q of out.faces) {
+    const p = q.part; if (q.pic !== 'iron' || !('at' in p) || !p.at || !p.color) continue; const [x, y, z] = p.at, k = Math.max(0, Math.min(6, Math.floor((y - 2.8) / 23.8))), was = p.color;
+    p.color = '#' + [1, 3, 5].map((i) => Math.round(parseInt(was.slice(i, i + 2), 16) * parseInt(LINK[k].slice(i, i + 2), 16) / 255).toString(16).padStart(2, '0')).join('') + was.slice(7);
+    if (q.side === 'far' || p.kind !== 'glb' || !p.name.startsWith('p-face-') || p.turn?.[0] || p.turn?.[2]) continue;
+    const [wide, high] = p.scale as [number, number, number], yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), foot = (y - 5) % 23.8, on = (u: number, up: number, w: number, h: number, off: number, roll: number, pic: string, color: string): void => { const X = x + c * u + s * off, Z = z - s * u + c * off; more.push({ x: X, z: Z, pic, side: 'near', part: { kind: 'glb', name: 'p-face-1111', at: [X, y + up, Z], turn: [0, yaw, roll], scale: [w, h, 1], color } }); };
+    if (k === 3 && foot < 0.3 && wide > 0.8) on(0, 1 - foot, wide, 0.55, 0.006, 0, 'iron', dimmed(was, 0.86));
+    if (wide < 2.4 || high < 2.5 || foot > 2) continue;
+    if (k === 2 || k === 5) { const n = Math.max(1, Math.floor(wide / 5)); for (let i = 0; i < n; i++) { const u = (i + 0.3 + 0.4 * die(x + z + i)) / n * wide - wide / 2, up = 0.8 - foot + die(z - x + i) * 1.4; for (let b = 0; b < 3; b++) if (Math.abs(u) < wide / 2 - 0.9) on(u + (die(i * 3 + b) - 0.5) * 0.2, up + b * 0.27, 1.3 + die(i + b * 7) * 0.4, 0.25, 0.012 + b * 0.003, (die(b + x) - 0.5) * 7, 'planks', dimmed(was, 0.85 + 0.2 * die(b + i))); } }
+  }
+  out.faces.push(...more);
+}
 /** Open ground that goes up at its sides (Kit.banks): every corner of the walls there gets a row of points outwards, no two rows alike, and the skin between them is drawn. */
 function banks(a: Area, of: NonNullable<Kit['banks']>, out: Dressed): void {
   const land = a.floors.filter((f) => f.p.length === 3 && !f.when && (f.thick ?? 0) === 1), points = land.flatMap((f) => f.p);
@@ -658,7 +684,7 @@ function banks(a: Area, of: NonNullable<Kit['banks']>, out: Dressed): void {
 function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(a, f, kit.tints?.lead ? '' : '-w', out);
   if (a.id === 'street') ceilings(a, out);
-  if (a.id === 'pillar') { dial(out); rows(a, kit, out); }
+  if (a.id === 'pillar') { nought(a, kit, out); dial(out); rows(a, kit, out); }
   if (kit.tints?.felt) felts(a, out);
   if (kit.banks) banks(a, kit.banks, out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
