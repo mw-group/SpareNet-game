@@ -49,6 +49,8 @@ const SEAM = 32;
 const NIGH = new Set(['p-roof-hang', 'p-roof-weight']);
 /** A way that lies higher or lower than this shows nothing of the land behind it but the sill: metres beyond that count threefold. */
 const LEVEL = 6;
+/** Lower than this one is under the ground, and what lies above and below it do not see each other. */
+const BURIED = -190;
 /** A wall that falls over and becomes a slope: seconds it takes. */
 const TOPPLE = 1.1;
 /** The same for the painted parts, which are light. */
@@ -95,6 +97,11 @@ export function slab(f: Floor): Part {
   const h = Math.hypot(up[0], up[2]), u: V = h < 1e-6 ? [1, 0, 0] : [up[2] / h, 0, -up[0] / h], v = cross(up, u), thick = (f.thick ?? 0.4) * up[1];
   const points = f.p.map(([x, z, y]): [number, number] => { const d: V = [x - mid[0], y - mid[1], z - mid[2]]; return [d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * v[0] + d[1] * v[1] + d[2] * v[2]]; });
   return { kind: 'plate', points, depth: thick, at: [mid[0] - up[0] * thick / 2, mid[1] - up[1] * thick / 2, mid[2] - up[2] * thick / 2], turn: [Math.atan2(-up[1], v[1]) * DEG, Math.atan2(-u[2], u[0]) * DEG, 0], color: hue(FLOORS, f.look, '#a5a097') };
+}
+/** How much more or less paint a slope gets, so that only the rest of the `share` of its light and shade is left: soft ground is not folded like paper. */
+function evened(f: Floor, share: number): number {
+  const [a, b, c] = f.p, n = cross([b[0] - a[0], b[2] - a[2], b[1] - a[1]], [c[0] - a[0], c[2] - a[2], c[1] - a[1]]), l = Math.hypot(...n) * (Math.sign(n[1]) || 1), [x, y, z] = LIGHT.dir, d = Math.hypot(x, y, z);
+  const lit = (u: number, v: number, w: number): number => LIGHT.ambient * (1 + 0.18 * v) + LIGHT.sun * Math.max(0, -(u * x + v * y + w * z) / d); return (lit(0, 1, 0) / lit(n[0] / l, n[1] / l, n[2] / l)) ** share;
 }
 /** The same wall a little thicker, and longer at both ends, so that its faces lie in no plane of its neighbours. */
 function longer(w: Wall, by: number): Wall {
@@ -308,7 +315,7 @@ export class Scene {
     const bare = kit ? roofed(a) : new Set<Floor>();
     for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (!bare.has(f0) && f0.bears === undefined && !f0.door && !f0.layer && f0.look !== 'unseen' && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
-      const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); };
+      const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); if (kit?.even?.looks.includes(q.look.split('-')[0])) p.color = dimmed(p.color ?? '#ffffff', evened(q, kit.even.share)); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       // Where light falls down a shaft, only the upper edge of a slab takes it.
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); const n = f.p.length, mx = f.p.reduce((q, c) => q + c[0], 0) / n, mz = f.p.reduce((q, c) => q + c[1], 0) / n, wide = 1.006; lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [mx + (x - mx) * wide, mz + (z - mz) * wide, y - EDGE]) }); }
@@ -598,7 +605,7 @@ export class Scene {
   turn(step: number, slow: boolean): void { this.far.turn(step, slow); }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
     const w = this.world, s = this.stage; this.time += dt; if (this.going.length) this.sweep(this.going[0], 4);
-    s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
+    s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field', buried = look.eye.y < BURIED; this.far.alone(open || buried); this.far.buried(buried); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss(); this.rain(); this.leads.update(w, dt, this.step > 0);
     // A hot iron smokes a little, beside his right thigh.
@@ -609,7 +616,7 @@ export class Scene {
     const ways = [...this.built.values()].flatMap((b) => (b.area.seams ?? []).filter((q) => this.built.has(q.to)).map((q) => ({ of: b.area.id, q })));
     for (const [id, b] of this.built) {
       const near = id === home || ways.some(({ of, q }) => (of === id || q.to === id) && Math.hypot((q.a[0] + q.b[0]) / 2 - look.eye.x, Math.max(0, Math.abs(q.y0 + 1 - look.eye.y) - LEVEL) * 3, (q.a[1] + q.b[1]) / 2 - look.eye.z) < (q.near ?? SEAM) + (b.fine.visible ? 2 : -2));
-      on(b.fine, near && !!b.whole); on(b.shell, !near && !inside && (!hall || id === hall.sees) && !!b.whole);
+      on(b.fine, near && !!b.whole); on(b.shell, !near && !inside && buried === (id === 'mud') && (!hall || id === hall.sees) && !!b.whole);
     }
     // Far off the pool of light draws in and is gone, so that it costs nothing.
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }

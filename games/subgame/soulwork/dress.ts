@@ -69,6 +69,10 @@ export interface Kit {
   wide?: number;
   /** A light so far off that it falls on everything alike, for blocks painted with one of these pictures: it keeps those in the shade from going black. */
   glow?: { pics: string[]; at: [number, number, number]; radius: number; power: number; color: string };
+  /** Floors of these looks lose so much of the light and shade that their slopes would have. */
+  even?: { looks: string[]; share: number };
+  /** Walls of this look and thickness are the edge of open ground: in place of them the ground itself goes on and up, each step so far out and so high, in its own look. */
+  banks?: { look: string; t: number; steps: [out: number, up: number, look: string][] };
   /** Painted parts farther off than this are not drawn: for a land that lies in two places. */
   hides?: number;
   /** Stairs are laid of whole slabs that are about this much higher each, instead of the painted piece `steps`. */
@@ -629,11 +633,34 @@ function teeth(out: Dressed): void {
   }
 }
 
+/** Open ground that goes up at its sides (Kit.banks): every corner of the walls there gets a row of points outwards, no two rows alike, and the skin between them is drawn. */
+function banks(a: Area, of: NonNullable<Kit['banks']>, out: Dressed): void {
+  const land = a.floors.filter((f) => f.p.length === 3 && !f.when && (f.thick ?? 0) === 1), points = land.flatMap((f) => f.p);
+  const near = (x: number, z: number): [number, number, number] | null => { let best: [number, number, number] | null = null, d = 1.2; for (const p of points) { const q = Math.hypot(p[0] - x, p[1] - z); if (q < d) { d = q; best = p; } } return best; };
+  const sides = a.walls.filter((w) => w.look === of.look && w.t === of.t).map((w) => ({ w, a: near(...w.a), b: near(...w.b) })).filter((q): q is { w: Wall; a: [number, number, number]; b: [number, number, number] } => !!q.a && !!q.b && q.a !== q.b);
+  const key = (p: [number, number, number]): string => `${p[0]},${p[1]}`, ways = new Map<string, [number, number]>(), edge = new Map<string, [number, number, number]>();
+  for (const q of sides) {
+    const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], l = Math.hypot(dx, dz), mx = (q.a[0] + q.b[0]) / 2, mz = (q.a[1] + q.b[1]) / 2, s = land.some((f) => over(f, mx - dz / l * 0.5, mz + dx / l * 0.5)) ? -1 : 1;
+    for (const p of [q.a, q.b]) { const n = ways.get(key(p)) ?? [0, 0]; ways.set(key(p), [n[0] - dz / l * s, n[1] + dx / l * s]); edge.set(key(p), p); }
+  }
+  const rim = [...edge.values()], rows = new Map<string, [number, number, number][]>();
+  for (const [k, p] of edge) {
+    const n = ways.get(k)!, l = Math.hypot(...n) || 1, die = (i: number): number => { const v = Math.sin(p[0] * 12.9898 + p[1] * 78.233 + i * 37.7) * 43758.5453; return v - Math.floor(v); }; let last = 0;
+    // On the inner side of a bend they stay so close that they do not lie on the ground across.
+    let high = 0; rows.set(k, [p, ...of.steps.map(([d, up], i): [number, number, number] => { const before = last; for (let m = d * (0.85 + 0.3 * die(i)); m > Math.max(last, 0.4); m *= 0.8) { const x = p[0] + n[0] / l * m, z = p[1] + n[1] / l * m; if (rim.every((q) => Math.hypot(q[0] - x, q[1] - z) > m * 0.8) && !land.some((f) => over(f, x, z))) { last = m; break; } } high = last > before ? Math.max(high, Math.min(up * (0.8 + 0.4 * die(i + 9)), high + (last - before) * 0.75)) : high; return [p[0] + n[0] / l * last, p[1] + n[1] / l * last, p[2] + high]; })]);
+  }
+  for (const q of sides) {
+    out.gone.add(q.w); const l = rows.get(key(q.a))!, r = rows.get(key(q.b))!;
+    of.steps.forEach(([, , look], i) => { for (const p of [[l[i], r[i], r[i + 1]], [l[i], r[i + 1], l[i + 1]]]) { const size = Math.hypot((p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0])); if (size > 0.05) out.more.push({ p, look, thick: 0.1 }); } });
+  }
+}
+
 function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): Generator<void> {
   if (wallpics(a)?.gloom) for (const f of a.floors) if (f.look === 'lead') cooled(a, f, kit.tints?.lead ? '' : '-w', out);
   if (a.id === 'street') ceilings(a, out);
   if (a.id === 'pillar') { dial(out); rows(a, kit, out); }
   if (kit.tints?.felt) felts(a, out);
+  if (kit.banks) banks(a, kit.banks, out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const sides: Side[] = [];
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };

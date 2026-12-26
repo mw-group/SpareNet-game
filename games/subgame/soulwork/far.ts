@@ -65,6 +65,8 @@ export class Far {
   }
   /** Only the hills: the scale itself hangs above. */
   alone(on: boolean): void { if (this.root.visible === on) this.root.visible = !on; }
+  /** Under the ground there is no land far off and no cloud either. */
+  buried(on: boolean): void { if (this.sky.visible === on) this.sky.visible = this.hills.visible = !on; }
   /** The painted beam hangs so near before the eye that it would lie on what stands here: on the street round the pillar. */
   private through(eye: { x: number; y: number; z: number }): boolean {
     const b = this.beam, a = b.ry / DEG, dx = eye.x - b.x, dy = eye.y - b.y, dz = eye.z - b.z, along = dx * Math.cos(a) - dz * Math.sin(a), off = dx * Math.sin(a) + dz * Math.cos(a);
