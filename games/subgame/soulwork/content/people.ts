@@ -262,7 +262,7 @@ const people: Record<string, Person> = {
   // ───────── The Pillar, halfway up ─────────
   // The measurer again, met here first: at the lamp, her rope lies from the worn hollow in the floor to the tip of the needle.
   measurer: {
-    until: 'pillar-street', away: ['pillar-westgate', 'field-household'],
+    away: ['pillar-westgate', 'field-household'],
     talks: [
       { id: 'measurer-back', after: ['measurer-first', 'measurer-field-first', 'field-household'],
         lines: [

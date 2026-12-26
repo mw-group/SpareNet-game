@@ -40,7 +40,7 @@ export const people: Record<string, Person> = {
     ],
   },
 
-  // The measurer, on the street: the rope goes once round it. Numbers and directions. The pillar's `measurer` gets `until: 'pillar-street'`.
+  // The measurer, on the street: the rope goes once round it. Numbers and directions. The pillar's `measurer` gets `until: 'pillar-street'` on the day this moves into content, not before: that door is already in old saves, and nobody would stand on the street yet.
   'measurer-street': {
     away: ['pillar-westgate', 'field-household'],
     talks: [
