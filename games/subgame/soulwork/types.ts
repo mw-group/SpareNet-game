@@ -4,7 +4,7 @@
 // Metres, seconds, degrees. x east, y up, z north; 0 looks north (+z), 90 looks east (+x). One set of coordinates for the whole world.
 // The rules run in fixed steps of STEP seconds and know nothing of pictures, so every check can play them alone.
 
-import type { Pool } from './fight/types';
+import type { Lump, Pool } from './fight/types';
 
 export interface Spot { x: number; y: number; z: number }
 
@@ -75,6 +75,8 @@ export interface Area {
   doors: Door[]; links: Link[]; rooms: Room[];
   /** Boards and things that say something when looked at: the id is the one in content/places.ts. */
   signs?: Placed[];
+  /** Sills a hand sells over, at the height of the hand (street.ts), and lit windows people are heard behind, by the name of what they say. */
+  shops?: Placed[]; windows?: Placed[];
   /** Where things fall from above: the middle of the spot on the ground and how far its shadow reaches. `first`: falls at once when one comes here, where nobody stands. */
   falls?: { id: string; at: [number, number, number]; r: number; first?: boolean }[];
   /** Air of its own at a place: its name in sound/ear.ts, the middle and how far it reaches. */
@@ -140,6 +142,8 @@ export interface Body {
   mired?: 0 | 1 | 2;
   /** Under the ground: no blow finds it and it is in nobody's way. The weight it has taken off the hero and carries. */
   hidden?: boolean; holds?: number;
+  /** So many times as large as it is written: its blows reach so much further and do so much more. Without it 1. */
+  grown?: number;
   /** Balance left before it staggers. */
   poise: number; poiseMax: number;
   /** How laden it is, by the four marks of the beam (docs/NUMBERS.md): 0 light, 1 steady, 2 heavy, 3 pressed down (over the limit). Rolls, falls, lifts and bridges go by it. */
@@ -197,6 +201,12 @@ export interface Order {
   take?: boolean;
   /** From now on until the next one: what counts instead of the `taken` and the `plate` of its sort (null: none), and whether it is under the ground, where nobody touches it. */
   shell?: { taken?: number; plate?: { back: number; taken: number; front?: number } | null; hidden?: boolean };
+  /** From the next blow on, until the next one: every length of its blows and their damage so many times as much. */
+  grown?: number;
+  /** A block of lead comes down there: a shadow for `secs`, then it strikes whoever has not rolled away and stays in his way. At most three; the oldest goes first. */
+  lump?: { x: number; z: number; r: number; secs: number; damage: number; push: number };
+  /** The one with this id is gone; -1: all of them. */
+  breaks?: number;
 }
 
 // ───────── What happens ─────────
@@ -276,6 +286,8 @@ export interface Field {
   falls?: readonly { x: number; z: number; r: number; at: number }[];
   /** Strips of cold lead that lie about. */
   pools?: readonly Pool[];
+  /** Blocks of lead a foe has thrown down, or that are on their way. */
+  lumps?: readonly Lump[];
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
   /** The boss's room whose mist is shut. */

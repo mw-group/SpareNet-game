@@ -1,5 +1,6 @@
 // What the hero carries and what it makes of him: burden, levels, the strength of every blow, prices. No pictures, no clock.
 // All numbers come from content/gear.ts and content/blows.ts, handed in once with learn(). Owner: thread 05.
+import type { Shops } from '../street';
 import type { Deeds } from '../types';
 import type { Build, Common, Load, Move, Shield } from '../fight/types';
 
@@ -64,6 +65,8 @@ export interface GearTables {
   traits: Record<string, number>;
   charms: Record<string, { weight: number }>;
   shop: Record<string, { price: number; count: number }>;
+  /** The three windows of Morning Scale Street, see street.ts. */
+  shops?: Shops;
   lump: number;
   loot: { chance: number; sure: number };
   start: { stats: Record<string, number>; bag: Record<string, number>; worn: Record<string, string> };

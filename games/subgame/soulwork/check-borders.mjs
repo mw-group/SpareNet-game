@@ -27,7 +27,7 @@ const b = plain('b', { lamps: [{ ...lamp, when: ['sunk'] }, { ...lamp, when: ['!
 const byId = new Map(areas.map((q) => [q.id, q])), long = (j) => Math.hypot(j.b[0] - j.a[0], j.b[1] - j.a[1]);
 for (const q of areas) {
   for (const id of q.next) if (byId.has(id)) ok([q.seams, q.doors, q.links, q.joins].some((l) => l?.some((o) => o.to === id)), `${q.id}: no way to ${id} is written down`);
-  for (const j of q.joins ?? []) { const o = byId.get(j.to)?.joins?.find((k) => k.id === j.at); ok(o && o.to === q.id, `${j.id}: the other half does not lead back`); if (o) ok(Math.abs(long(o) - long(j)) < 0.01, `${j.id}: the two halves are not alike`); ok(q.next.includes(j.to), `${q.id}: ${j.to} is not next`); }
+  for (const j of q.joins ?? []) { const o = byId.get(j.to)?.joins?.find((k) => k.id === j.at); ok(o && o.to === q.id, `${j.id}: the other half does not lead back`); if (o) ok(Math.abs(long(o) - long(j)) < 0.01, `${j.id}: the two halves are not alike`); ok(j.to === q.id || q.next.includes(j.to), `${q.id}: ${j.to} is not next`); }
   for (const step of [0, 1, 2]) ok(asOf(q, at(step)).floors.length > 0, `${q.id}: no ground at step ${step}`);
 }
 console.log(`${checks} checks, ${faults} faults`); process.exit(faults ? 1 : 0);

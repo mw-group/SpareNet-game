@@ -13,6 +13,7 @@ import { due, ending } from './ending';
 import { flatGround, needs, Scene } from './scene';
 import { asOf, differs, nowOf, type Now } from './borders';
 import { ALWAYS, LATER } from './models';
+import { held as offered, pay, sill, Voices } from './street';
 import { first } from './near';
 import { fell, Guide, laid, lucky, present, roll, stand, turned, waits, type GuideWords } from './guide';
 import { Ear, VOICED } from './sound/ear';
@@ -154,20 +155,38 @@ export class Play {
   }
   /** The round buttons: throwing only while there is something to throw. */
   private buttons(): string[] { return this.world.deeds.bag.crumb || this.world.deeds.bag.pillow ? [...BUTTONS, 'toss'] : BUTTONS; }
+  private dived = 0;
   private lock(): void {
     if (this.target) { this.target = null; return; }
-    const w = this.world, h = w.hero, up = w.foes.filter((f) => w.parts.awake(f));
-    this.target = aim(h, w.foes, w.ground, this.eye.yaw) ?? closest(h, up, w.ground);
+    const w = this.world, h = w.hero, up = w.foes.filter((f) => w.parts.awake(f) && !f.hidden);
+    this.target = aim(h, w.foes.filter((f) => !f.hidden), w.ground, this.eye.yaw) ?? closest(h, up, w.ground);
     if (this.target) { hear(this.ctx, 'lock'); this.hud.learned('try-lock'); }
   }
   private keepLock(dt: number): void {
     const w = this.world, h = w.hero, o = this.target; if (!o) return;
-    if (o.stance === 'dead') { if (o.t > 0.5) { const up = w.foes.filter((f) => w.parts.awake(f)); this.target = aim(h, up, w.ground, this.eye.yaw) ?? closest(h, up, w.ground); } return; }
+    if (o.stance === 'dead') { if (o.t > 0.5) { const up = w.foes.filter((f) => w.parts.awake(f) && !f.hidden); this.target = aim(h, up, w.ground, this.eye.yaw) ?? closest(h, up, w.ground); } return; }
+    // One that dives is kept for a second: it may only have changed its place.
+    this.dived = o.hidden ? this.dived + dt : 0; if (this.dived > 1) { this.target = null; this.dived = 0; return; }
     const seen = w.ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: o.x, y: o.y + o.tall * 0.7, z: o.z }) >= 1; this.blind = seen ? 0 : this.blind + dt;
     if (this.blind > 2.5 || Math.hypot(o.x - h.x, o.z - h.z) > 22 || !w.foes.includes(o)) { this.target = null; this.blind = 0; return; }
     // A quick push to the side goes over to the next one.
     this.flickT -= dt; this.flick = this.flick * Math.exp(-9 * dt) + this.ctx.input.look.x;
-    if (this.flickT <= 0 && Math.abs(this.flick) > 16) { const n = aim(h, w.foes, w.ground, this.eye.yaw, o, Math.sign(this.flick)); this.flick = 0; this.flickT = 0.45; if (n) { this.target = n; hear(this.ctx, 'lock'); } }
+    if (this.flickT <= 0 && Math.abs(this.flick) > 16) { const n = aim(h, w.foes.filter((f) => !f.hidden), w.ground, this.eye.yaw, o, Math.sign(this.flick)); this.flick = 0; this.flickT = 0.45; if (n) { this.target = n; hear(this.ctx, 'lock'); } }
+  }
+
+  /** The window he stands before, and how often he has come to it. */
+  private shop = ''; private came = new Map<string, number>(); voices = new Voices();
+  private trade(): void {
+    const w = this.world, h = w.hero, shops = gear.tables().shops ?? {}, calm = h.way === 'ground' && h.stance !== 'dead' && !this.talk && !w.near, id = calm ? sill(w.areas, h, this.shop) : '';
+    if (id !== this.shop) { if (id) this.came.set(id, (this.came.get(id) ?? -1) + 1); this.shop = id; }
+    const g = id ? offered(shops, id, w.deeds, this.came.get(id)!) : null, t = g && this.t.items[g.item]; if (!g) { this.hud.offer(null); return; }
+    this.hud.offer({ id: g.item, name: menu.named(this.s, this.t, g.item) + (g.count ? ' × ' + g.count : ''), use: t?.use ? this.s.pick(t.use) : '', price: g.price, can: w.deeds.weight >= g.price });
+    if (!this.wish.use && !w.wantUse) return; this.wish.use = w.wantUse = false;
+    if (!pay(shops, id, g, w.deeds)) { this.hud.refuse(); return; } w.changed(); this.tell({ t: 'found', item: g.item, count: g.count ?? 1 }); this.save();
+  }
+  private overhear(dt: number): void {
+    const w = this.world, v = this.talk || w.foes.some((f) => w.parts.awake(f)) ? null : this.voices.update(dt, w.areas, w.hero, w.deeds), p = v && this.scene.stage.toScreen(...v.at);
+    this.hud.voice(v?.id ?? '', v ? this.s.pick(v.words) : '', p);
   }
 
   /** What falls alone down a shaft the first time: meanwhile the world stands still, and the eye looks down after it from under the upper floor. */
@@ -193,7 +212,7 @@ export class Play {
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {
-      if (this.talk) { this.hears(); if (this.scene.speaker !== 'guide') this.side(dt); } else this.hands(dt); this.left = Math.min(0.1, this.left + dt);
+      if (this.talk) { this.hears(); if (this.scene.speaker !== 'guide') this.side(dt); } else { this.hands(dt); this.trade(); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();
       if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
