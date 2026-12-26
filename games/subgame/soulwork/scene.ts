@@ -223,8 +223,8 @@ export class Scene {
     while (this.going.length) { this.sweep(this.going[0], 4); await breath(); if (this.over) return false; }
     this.coming = needs(a, this.flat); await this.ctx.load([...this.coming, ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); from = Date.now();
     // A file that did not come is only missed here: then nothing of the area stays, and it is fetched again later.
-    try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { await breath(); if (!this.over) { this.drop(a.id); this.ctx.release(COPIED); } return false; }
-    this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
+    try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { this.coming = []; await breath(); if (!this.over) { this.drop(a.id); this.ctx.release(COPIED); } return false; }
+    this.coming = []; this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
   }
   /** Takes an area away that the world has let go, with every file no other area uses. */
   drop(id: string): void {
@@ -244,7 +244,7 @@ export class Scene {
   }
   /** Areas that have been taken away and whose models still have to go: a few in every frame, for each one costs a look over the whole stage. The files go after the last of them. */
   private going: Built[] = [];
-  /** Files that have been sent for by an area that is not built yet. */
+  /** Files that have been sent for by an area that is not built yet. Empty again once it stands: from then on the area itself holds them, and lets them go with it. */
   private coming: string[] = [];
   private sweep(b: Built, most: number): void {
     for (const m of b.models.splice(0, most)) if (![...this.built.values()].some((q) => q.models.includes(m))) this.stage.drop(m); if (b.models.length) return; this.going.splice(this.going.indexOf(b), 1);
