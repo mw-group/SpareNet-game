@@ -56,7 +56,7 @@ t.rest('well', 85, -16, 49, 90, [83.4, -16, 49.3, 80]);
 slope(120, 42, 126, 58, -24, -16, 's', 'steps', THICK); pad(120, 58, 126, 68, -24, 'ledge', THICK); slope(104, 62, 120, 68, -32, -24, 'e', 'steps', THICK); pad(100, 62, 104, 68, -32, 'ledge', THICK);
 rail(120, 42, 120, 58, -16, -24, 'low'); low(120, 58, 120, 62, -24); rail(120, 62, 104, 62, -24, -32, 'low'); low(100, 62, 104, 62, -32);
 // The wide floor right under the lamp: here the first of the miscast is to stand alone.
-pad(84, 36, 100, 68, -32, 'stone', THICK); wall(84, 36, 84, 68, -32, 15, ROCK); wall(84, 68, 93.5, 68, -32, 15, ROCK); wall(84, 36, 93.5, 36, -32, 15, { ...ROCK, gaps: [[2, 9.5, 5]] }); low(100, 36, 100, 62, -32, { gaps: [[11.1, 12.9]] }); pad(83.4, 35.4, 94, 68.6, -17, 'roof', { thick: 0.5 });
+pad(84, 36, 100, 68, -32, 'stone', THICK); wall(84, 36, 84, 68, -32, 15, ROCK); wall(84, 68, 94, 68, -32, 15, ROCK); wall(84, 36, 94, 36, -32, 15, { ...ROCK, gaps: [[2, 9.5, 5]] }); low(100, 36, 100, 62, -32, { gaps: [[11.1, 12.9]] }); pad(83.4, 35.4, 94, 68.6, -17, 'roof', { thick: 0.5 });
  block(84.6, 60, 88, 67.4, -32, 2.2, 'ledge'); item('ladle', 'ladle', 85.4, -32, 38); item('half-mold', 'half-mold', 86, -32, 57.6);
 
 // From here straight up to the lamp, once it has been let down.
