@@ -60,7 +60,7 @@ export interface Kit {
 export interface Single { name: string; size: [number, number, number]; from?: [number, number]; tall?: boolean; thin?: boolean; turn?: number; walls?: boolean }
 const made = (name: string | undefined): name is string => !!name && !!MODELS[name];
 
-export interface Dressed { parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
+export interface Dressed { parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
 
 /** Parts are stretched by no more than this, so that the brush strokes keep their size. */
 const LEAST = 0.48, MOST = 1.5;
@@ -88,6 +88,8 @@ function level(f: Floor, x: number, z: number): number {
   const b = box(f)!, at = (px: number, pz: number): number => f.p.find((p) => p[0] === px && p[1] === pz)![2], y = at(b.x0, b.z0); return y + (at(b.x1, b.z0) - y) * (x - b.x0) / (b.x1 - b.x0) + (at(b.x0, b.z1) - y) * (z - b.z0) / (b.z1 - b.z0);
 }
 
+/** So much of its four metres a piece reaches up into the next one: between two that only touch, the sky shines through as a thin line. */
+const LAP = 0.005;
 /** The same for any floor; what is no rectangle is taken as flat. */
 const ground = (f: Floor, x: number, z: number): number => (box(f) ? level(f, x, z) : f.p.reduce((n, c) => n + c[2], 0) / f.p.length);
 
@@ -126,7 +128,7 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 }
 
 export function dress(a: Area, kit: Kit): Dressed {
-  const out: Dressed = { parts: [], gone: new Set(), lower: new Map(), body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
+  const out: Dressed = { parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
   const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean = 0, below = under(x, y, z)): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: UNDER } : {}) } }); };
@@ -138,7 +140,8 @@ export function dress(a: Area, kit: Kit): Dressed {
       const [tile, thick] = kit.plate ?? [4, 0.06], nx = times(b.x1 - b.x0, tile), nz = times(b.z1 - b.z0, tile); if (!nx || !nz) continue; const wx = (b.x1 - b.x0) / nx, wz = (b.z1 - b.z0) / nz;
       // Turned by halves only: a quarter turn would swap the two stretches.
       for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) put(kit.road, b.x0 + (i + 0.5) * wx, y, b.z0 + (k + 0.5) * wz, ((i * 7 + k * 5) % 3) % 2 * 180, [wx / tile, 1, wz / tile]);
-      out.lower.set(f, thick);
+      // A little less than the plate is thick, or one would look in between the two at the edge.
+      out.lower.set(f, thick > 0.1 ? thick - 0.08 : thick);
     } else if (kit.steps && f.look === 'steps' && Math.min(Math.abs(ex), Math.abs(ez)) < 0.4 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
       // In a house that leans the stairs lean a little to one side as well.
       const long = Math.abs(ex) > Math.abs(ez), along = long ? b.x1 - b.x0 : b.z1 - b.z0, across = long ? b.z1 - b.z0 : b.x1 - b.x0, up = long ? ex : ez, tilt = long ? ez : ex, n = times(along, 4), m = times(across, 4); if (!n || !m) continue;
@@ -149,7 +152,10 @@ export function dress(a: Area, kit: Kit): Dressed {
         put(kit.steps, b.x0 + (long ? u : v), low + step * rise + tilt * v / across, b.z0 + (long ? v : u), turn, [across / m / 4, rise / 2, along / n / 4], undefined, lean);
       }
       // The stone that carries them would look out between the steps.
-      out.lower.set(f, 0.3); const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; for (const q of a.floors) if (q !== f && q.look === 'ledge' && over(q, x, z) && Math.abs(ground(q, x, z) - level(f, x, z)) < 0.12) out.lower.set(q, 0.34);
+      out.lower.set(f, 0.3);
+      // A strip of stone on both sides shuts what is open between it and the steps.
+      for (const e of long ? [b.z0, b.z1] : [b.x0, b.x1]) { const q = (u: number, d: number): [number, number, number] => { const [x, z] = long ? [u, e + d] : [e + d, u]; return [x, z, level(f, Math.max(b.x0, Math.min(b.x1, x)), Math.max(b.z0, Math.min(b.z1, z))) - 0.14]; }, [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1]; out.more.push({ ...f, p: [q(u0, -0.05), q(u1, -0.05), q(u1, 0.05), q(u0, 0.05)], thick: 0.36 }); }
+      const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; for (const q of a.floors) if (q !== f && q.look === 'ledge' && over(q, x, z) && Math.abs(ground(q, x, z) - level(f, x, z)) < 0.12) out.lower.set(q, 0.34);
     }
   }
 
@@ -241,7 +247,7 @@ export function dress(a: Area, kit: Kit): Dressed {
         // One simple piece of rock stands for three.
         const deep = s.front && q + 3 <= m && simple(q) && simple(q + 1) && simple(q + 2) ? 3 : 1, name = q === m ? s.top : s.mid[(i + q) % s.mid.length];
         // Pieces side by side reach a finger into each other, one a little thicker, or the sky would shine through as a thin line.
-        put(simple(q) ? plain(q === m ? name : s.mid[0] ?? name) : name, px + nx * off, w.y0 + q * 4 * k, pz + nz * off, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k * deep, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? (dim ? DIM : shadeOf(fx, fz, pale)) : undefined, 0, (sheltered && under(px + nx * off, w.y0 + q * 4 * k, pz + nz * off)) || ceiled(a, w)); q += deep;
+        put(simple(q) ? plain(q === m ? name : s.mid[0] ?? name) : name, px + nx * off, w.y0 + q * 4 * k, pz + nz * off, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k * deep + (q + deep < m + (cap ? 1 : 0) ? LAP : 0), s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? (dim ? DIM : shadeOf(fx, fz, pale)) : undefined, 0, (sheltered && under(px + nx * off, w.y0 + q * 4 * k, pz + nz * off)) || ceiled(a, w)); q += deep;
       }
     }
     // The low wall is open at its ends: where it meets nothing, a thin piece across shuts it.
@@ -271,7 +277,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     // In the shade or not, but the whole of it: a pier that is dark below and bright above looks patched.
     const shaded = under(p.x, p.y0, p.z) && (m < 2 || under(p.x, p.y1 - 4, p.z));
     for (let k = 0; k < m;) {
-      const simple = (q: number): boolean => m - q > 3 || !close(p.x, p.y0 + (q + 0.5) * high / m, p.z, 0, 0), deep = k + 3 <= m && simple(k) && simple(k + 1) && simple(k + 2) ? 3 : 1; put(simple(k) ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4 * deep, wide], dim, 0, shaded); k += deep;
+      const simple = (q: number): boolean => m - q > 3 || !close(p.x, p.y0 + (q + 0.5) * high / m, p.z, 0, 0), deep = k + 3 <= m && simple(k) && simple(k + 1) && simple(k + 2) ? 3 : 1; put(simple(k) ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide + (k % 2) * 0.012, high / m / 4 * deep + (k + deep < m ? LAP : 0), wide + (k % 2) * 0.012], dim, 0, shaded); k += deep;
     }
   }
   // Heaps of crates: as many as fit side by side, behind and on each other.
@@ -317,7 +323,7 @@ function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y
   const piled = (w: Wall): boolean => w.look === 'heap' || (!!kit.heap?.also?.includes(w.look) && w.y0 > -0.5 && w.y1 - w.y0 > 3), heaps = a.walls.filter(piled);
   /** Whether anybody comes close enough to see more than the simple form. */
   const paths = a.floors.filter((f) => f.look !== 'unseen').map((f) => { const q = (i: number): number[] => f.p.map((c) => c[i]); return { x0: Math.min(...q(0)), x1: Math.max(...q(0)), z0: Math.min(...q(1)), z1: Math.max(...q(1)), y0: Math.min(...q(2)), y1: Math.max(...q(2)) }; });
-  const nigh = (x: number, y: number, z: number, nx = 0, nz = 0): boolean => paths.some((f) => y > f.y0 - 3 && y < f.y1 + 4.5 && Math.hypot(Math.max(f.x0 - x, 0, x - f.x1), Math.max(f.z0 - z, 0, z - f.z1)) < 6 && (!(nx || nz) || (nx > 0 ? f.x1 - x : x - f.x0) * Math.abs(nx) + (nz > 0 ? f.z1 - z : z - f.z0) * Math.abs(nz) > 0.4));
+  const nigh = (x: number, y: number, z: number, nx = 0, nz = 0): boolean => paths.some((f) => y > f.y0 - 3 && y < f.y1 + 2.4 && Math.hypot(Math.max(f.x0 - x, 0, x - f.x1), Math.max(f.z0 - z, 0, z - f.z1)) < 6 && (!(nx || nz) || (nx > 0 ? f.x1 - x : x - f.x0) * Math.abs(nx) + (nz > 0 ? f.z1 - z : z - f.z0) * Math.abs(nz) > 0.4));
   for (const w of a.walls) {
     if (w.door || out.gone.has(w) || out.body.has(w)) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, ux = dx / long, uz = dz / long, nx = -uz, nz = ux, turn = Math.atan2(-dz, dx) * DEG, all = w.y1 - w.y0, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
     const pole = kit.pole; if (pole && w.look === pole.look && made(pole.mid) && made(pole.tip)) { const n = Math.round((all - pole.foot) / pole.high), k = (all - pole.foot) / n / pole.high, c = pole.bright ? '#ffffff' : undefined; const s = pole.wide ?? 1; put(pole.tip, x, w.y0, z, 0, [s, 1, s], pole.tint ?? c); for (let i = 0; i < n; i++) put(i > 5 ? plain(pole.mid) : pole.mid, x, w.y0 + pole.foot + i * pole.high * k, z, 0, [s, k, s], c); out.gone.add(w); continue; }

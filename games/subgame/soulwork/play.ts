@@ -9,6 +9,7 @@ import { AMBER, H, L, INK, PAPER, RED, Screen, W } from './kit';
 import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
+import { due, ending } from './ending';
 import { needs, Scene } from './scene';
 import { ALWAYS, LATER } from './models';
 import { Ear, VOICED } from './sound/ear';
@@ -152,6 +153,9 @@ export class Play {
     if (q.t >= SINK + REST) { this.scene.plumb('', 0); this.sinks = null; this.view = null; }
   }
   private view: Look | null = null;
+  /** He has just taken up what he lost when he died. */
+  private took = false; private again = false;
+  private lighter(): void { if (this.again) { this.again = false; this.hud.learned('now-lay'); } }
 
   update(dt: number): void {
     if (!this.ready) return;
@@ -171,7 +175,9 @@ export class Play {
     this.ear.update(dt, this.open);
     this.scene.update(this.open || this.sinks ? 0 : dt, this.view ?? this.eye.look, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
     this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
-    if (this.hud.graded(grade) && grade >= 2) this.hud.teach('try-lay');
+    if (this.hud.graded(grade)) { if (grade >= 2) this.hud.teach('try-lay'); else this.lighter(); }
+    // Whoever takes up what he lost and is laden by it is told once more that weight can be laid down.
+    if (this.took) { this.took = false; if (grade >= 2 && this.hud.lessons.includes('try-lay')) { this.again = true; this.hud.teach('now-lay'); } }
     this.hud.update(dt, w.boss && w.boss.stance !== 'dead' ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk && !this.view);
     this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
   }
@@ -260,12 +266,12 @@ export class Play {
       case 'weight': u.weighed(); s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;
       case 'dropped': u.weighed(); break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
-      case 'picked-up': u.weighed(); u.say(say('regained'), AMBER, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
-      case 'laid-down': u.weighed(); u.learned('try-lay'); u.tell(say('laid', n.count)); this.save(); break;
+      case 'picked-up': this.took = true; u.weighed(); u.say(say('regained'), AMBER, 2.4); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
+      case 'laid-down': u.weighed(); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
       case 'lit': u.say(say('lit'), AMBER, 2.6); this.save(); break;
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
       case 'woke': s.shows('wake'); break;
-      case 'rested': s.seat(); this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
+      case 'rested': s.seat(); this.target = null; this.halt(); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); } break;
       case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
