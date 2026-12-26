@@ -33,7 +33,7 @@ export class Hud {
     this.life = new Life(p, 'red', 16 * u, 11 * u, 226 * u, 20 * u); this.breath = new Life(p, 'grey', 16 * u, 33 * u, 190 * u, 11 * u); this.yard = new Yard(p, 14 * u, 43 * u, 236 * u);
     const z = 26 * u, x = 254 * u; this.flask = p.pic('h-flask', x, 9 * u, z, z); this.scrap = p.pic('h-crumb', x, 40 * u, z, z); this.pillow = p.pic('h-pillow', x, 40 * u, z, z); p.pic('stone', x + 2 * u, 71 * u, 22 * u, 22 * u); this.counted(); p.all();
     const mid = touch ? -26 : 0, note = (text: string, y: number, size: number, more = 0, turn = 0.4): Slip => { const q = new Slip(s, mid, y, 200, size * 2 + 6, turn, L.hud, [0, -16, 1]), b = q.word(0, 0, text, size, INK, { at: 1 }), w = Math.min(900, b.w + 64 + more); q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h); q.mid(26, 0, w - 52, q.h - 5, text, size); return q; };
-    this.hint = new Note((t) => { const q = note(t, touch ? -304 : -318, touch ? 30 : 22, 10); q.zone(-20, -14, q.w + 40, q.h + 28, () => { w.wantUse = true; }); return q; });
+    this.hint = new Note((t) => { const q = note(t, this.hintY, touch ? 30 : 22, 10); q.zone(-20, -14, q.w + 40, q.h + 28, () => { w.wantUse = true; }); return q; });
     this.told = new Note((t) => note(t, this.low, touch ? 28 : 22, 0, -0.5));
     this.lesson = new Note((t) => { const size = touch ? 27 : 20, q = new Slip(s, 0, 0, 200, size * 2 + 6, 0.5, L.hud, [30, 0, 1]), b = q.word(0, 0, t, size, INK, { at: 1 }), most = touch ? 660 : 600, w = Math.min(most, b.w + 58), two = b.w + 58 > most; q.drop(b); q.w = w; if (two) q.h = size * 3.6; q.x = e.r - 96 - w / 2; q.y = e.t - 20 - q.h / 2; q.pic('slip', 0, 0, w, q.h); if (two) { const m = q.fit(w / 2, 0, w - 50, q.h - 10, t, size, INK, { at: 1 }); m.y = q.h / 2 - 3; q.lay(m); } else q.mid(24, 0, w - 48, q.h - 5, t, size); return q; });
     this.mood = new Note((t) => { const size = touch ? 27 : 20, q = new Slip(s, 0, p.y - H / 2 - size - 10, 200, size * 2, 0.6, L.hud, [-20, 0, 1]), b = q.word(0, 0, t, size, INK, { at: 1 }), w = b.w + 44; q.drop(b); q.w = w; q.x = p.x - W / 2 + 12 + w / 2; q.pic('tab', 0, 0, w, q.h); q.mid(14, 0, w - 28, q.h - 4, t, size); return q; });
@@ -41,7 +41,9 @@ export class Hud {
   }
   private count(i: number, y: number, n: number, on = true): void { const t = on ? String(n) : ''; if (t === this.shown[i]) return; this.shown[i] = t; this.p.drop(...this.digits[i]); this.digits[i] = on ? this.p.number(283 * this.u, y * this.u, n, (t.length > 3 ? 15 : 18) * this.u) : []; }
   /** Above the hint, or above the slip of a boss. */
-  private get low(): number { const tops = this.s.open ? [] : [this.sale?.slip, this.by].flatMap((o) => (o?.alive ? [o.y + o.h / 2] : [])); if (tops.length) return Math.max(...tops) + 40; return this.s.touch ? -226 : this.boss ? -226 : -258; }
+  private get low(): number { const tops = this.s.open ? [] : [this.sale?.slip, this.by].flatMap((o) => (o?.alive ? [o.y + o.h / 2] : [])); if (tops.length) return Math.max(...tops) + 40; return this.boss ? this.hintY + 64 : this.s.touch ? -226 : -258; }
+  /** Where the slip that says what the hand can do lies: at the lower edge, or above the slip of a boss, so that it never covers his name and life. */
+  private get hintY(): number { const b = this.boss?.slip; return b ? b.y + b.h / 2 + (this.s.touch ? 48 : 38) : this.s.touch ? -304 : -318; }
   tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
@@ -91,7 +93,7 @@ export class Hud {
   private beside(text: string, fresh: boolean): void {
     const s = this.s, e = s.edge, touch = s.touch, open = (this.byOpen = s.open), l = e.l + 664, most = open ? Math.min(560, e.r - 20 - l) : touch ? 800 : 640, size = touch ? 31 : 24; this.by?.go(); this.by = null;
     const q = new Slip(s, 0, 0, most, 100, 0.5, open ? L.sheet + 5 : L.hud, [0, -14, 0.6]), one = q.word(0, 0, text, size, INK, { at: 1, head: true }), rows = Math.ceil(one.w / (most - 80)), w = (q.w = Math.min(most, rows > 1 ? (one.w / rows) * 1.18 + 84 : one.w + 84)); q.drop(one);
-    const b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 72, head: true }), h = (q.h = b.h + (touch ? 34 : 30)); b.y = h / 2 - 3; q.x = open ? (l + e.r - 20) / 2 : touch ? -26 : 0; q.y = open ? e.b + 30 + h / 2 : (this.told.said ? this.low + 44 : this.sale?.slip.alive ? this.sale.y + this.sale.slip.h / 2 + 14 : e.b + (this.boss ? 116 : 76)) + h / 2;
+    const b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 72, head: true }), h = (q.h = b.h + (touch ? 34 : 30)); b.y = h / 2 - 3; q.x = open ? (l + e.r - 20) / 2 : touch ? -26 : 0; q.y = open ? e.b + 30 + h / 2 : (this.told.said ? this.low + 44 : this.sale?.slip.alive ? this.sale.y + this.sale.slip.h / 2 + 14 : e.b + (this.boss ? (this.hint.said ? 176 : 116) : 76)) + h / 2;
     q.pic('slip', 0, 0, w, h); this.by = fresh ? q.come(0, 0.25) : q; q.all();
   }
   private sale: { slip: Slip; said: string; y: number } | null = null;
@@ -142,7 +144,7 @@ export class Hud {
     this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); { const has = !!flaskOf(w.deeds); this.count(0, 10, h.drinks, has); this.flask.off = !has; this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); } this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
-    const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
+    const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
     const t = this.tries[0]; this.lesson.set(t && playing && !boss ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }
