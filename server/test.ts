@@ -1086,7 +1086,7 @@ test('the call server: passes say exactly what is allowed, and only rooms of our
   assert.deepEqual([voice.iss, voice.sub, voice.name, voice.video.room, voice.video.roomJoin], ['APIkey', 'u1', 'Uno', 'game_AAAAAA11', true]);
   assert.deepEqual(voice.video.canPublishSources, ['microphone']);
   assert.ok(voice.exp - voice.nbf <= 310);
-  assert.deepEqual(read(await calls.pass({ room: 'game_AAAAAA11', identity: 'u1', name: 'Uno', camera: true })).video.canPublishSources, ['microphone', 'camera']);
+  assert.deepEqual(read(await calls.pass({ room: 'game_AAAAAA11', identity: 'u1', name: 'Uno', camera: true })).video.canPublishSources, ['microphone', 'camera', 'screen_share']);
   // The signature is the standard one: HMAC-SHA256 over head and body with the secret.
   const token = await sign('k', 's3cret', { sub: 'x' }, 60, 1_800_000_000_000);
   const { createHmac } = await import('node:crypto');
