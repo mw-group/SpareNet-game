@@ -405,6 +405,8 @@ export class World implements Field {
   }
   /** Where the lamplighter is to be spoken to; null while she is away (lamplighter.ts). */
   guest: readonly number[] | null = null;
+  /** What she is doing, by the name of the movement: for the ear. */
+  guestDoes?: string;
   /** Whether this person stands at this place now. */
   there(p: PersonPlace): boolean { return (!p.stage || (this.deeds.people[p.who] ?? '') === p.stage) && !this.folk?.gone(p.who, this.deeds); }
   private find<T extends { id: string }>(of: (a: Area) => T[], id: string): T { for (const a of this.areas) { const q = of(a).find((o) => o.id === id); if (q) return q; } throw new Error(id); }

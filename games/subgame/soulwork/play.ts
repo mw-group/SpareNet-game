@@ -382,7 +382,7 @@ export function playScene(): SceneDef {
       play = null; const c = ctx.content, old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null);
       const all = parts({ gear: await c.get<gear.GearTables>('gear'), blows: await c.get<gear.BlowTables>('blows'), foes: await c.get<Tables['foes']>('foes') });
       const texts = { items: await c.get<menu.Texts['items']>('items'), places: await c.get<menu.Texts['places']>('places') };
-      const folk = new Folk(await c.get<People>('people')), guide = new Guide(await c.get<GuideWords>('guide'));
+      const people = await c.get<People>('people'), folk = new Folk(people), guide = new Guide(await c.get<GuideWords>('guide'));
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
       const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear() };
       // The one he stands in and the one he would wake in.
@@ -390,7 +390,7 @@ export function playScene(): SceneDef {
       for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));
       // What an earlier play has left behind goes first.
       const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, flatGround(ctx))), ...first(areas, world.hero, deeds.worn)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
-      play = new Play(ctx, world, texts, known, folk, guide, raw, now); play.start();
+      play = new Play(ctx, world, texts, known, folk, guide, raw, now); play.voices = new Voices(people.voices, people.later); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },
     leave() { play?.stop(); play = null; },

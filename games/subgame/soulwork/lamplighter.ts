@@ -98,6 +98,7 @@ export class Lamplighter {
     if (by && !this.met && base === 'look' && !this.left) { this.once = 'up'; this.left = ONCE.up.long; } this.met = by;
     if (base === 'idle' && !down && (this.breath -= dt) <= 0) { this.breath = BREATH[0] + Math.random() * (BREATH[1] - BREATH[0]); this.once = 'cord'; this.left = ONCE.cord.long; }
     this.left = Math.max(0, this.left - dt); if (this.left && ((base !== 'look' && ONCE[this.once].like === 'look' && this.once !== 'nod') || (base !== 'idle' && ONCE[this.once].like === 'idle') || (down && this.once !== 'nod'))) this.left = 0;
+    w.guestDoes = this.left ? this.once : base;
     for (const it of [this.man, this.afar]) if (it) {
       const simple = base.replace(/\d$/, ''), names = [...(this.left ? [this.once] : []), ...(down ? ['ground-' + simple] : []), base, simple, POSE[simple], 'idle'], name = names.find((n) => it.clips.includes(n)); if (!name) continue;
       // Else she would come out of the spread arms in which the file keeps her.

@@ -1,10 +1,13 @@
 // Where two areas meet: node games/subgame/soulwork/check-seam.mjs [an older content/areas.ts]
 // Walks over every seam both ways, leaves the game at every step of it and comes back; leans on a seam whose other side is
 // not there yet; with an older land, comes back from everywhere in it with an old save.
+// The land is another one at every step of the great scale (borders.ts): all of them are walked side by side; STEP=1 walks only that one.
+import { spawn } from 'node:child_process';
+if (!process.env.STEP) { const runs = [0, 1, 2, 3].map((step) => new Promise((done) => { const p = spawn(process.execPath, process.argv.slice(1), { env: { ...process.env, STEP: String(step) }, stdio: ['ignore', 'pipe', 'inherit'] }); let out = ''; p.stdout.on('data', (d) => { out += d; }); p.on('close', (code) => { console.log(`step ${step}: ${out.trim()}`); done(code); }); })); process.exit((await Promise.all(runs)).some(Boolean) ? 1 : 0); }
 import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node:url';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const { parts } = await import('./parts.ts'), { World, fresh, still } = await import('./world.ts'), gear = await import('./gear/gear.ts');
-const get = async (n) => (await import(`./content/${n}.ts`)).default, areas = await get('areas'), tables = [await get('gear'), await get('blows'), await get('foes')];
+const get = async (n) => (await import(`./content/${n}.ts`)).default, { asOf } = await import('./borders.ts'), now = { step: Number(process.env.STEP), done: [] }, areas = (await get('areas')).map((a) => asOf(a, now)), tables = [await get('gear'), await get('blows'), await get('foes')];
 let sent = 0, faults = 0, checks = 0; const ok = (v, what) => { checks++; if (!v) { faults++; if (faults < 40) console.log('FAULT', what); } };
 const doors = areas.flatMap((a) => a.doors.map((d) => d.id)), n1 = (l) => l.map((v) => (+v).toFixed(1)).join(' ');
 /** The same choice as in play.ts: the area he stands in and the one he would wake in. */
