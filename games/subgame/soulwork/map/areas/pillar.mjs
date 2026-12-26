@@ -46,7 +46,7 @@ for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -2
 block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle'); block(-0.7, -0.7, 0.7, 0.7, 26.5, 2.5, 'unseen'); block(-1.02, -1.02, 1.02, 1.02, 29, 84.8, 'unseen');
 // What they put under it, on the side to which everything leans.
 // Wide at the foot, a single beam at the top. The file shows its x the other way round, so 315 is north-east.
-prop('p-bracing', 0, 24, 0, 315); for (const [y, high, far, t] of [[24, 4, 9, 6.4], [28, 5, 6.2, 4.6], [33, 5, 3.8, 2.6]]) { const k = Math.SQRT1_2; wall(0.8 * k, 0.8 * k, far * k, far * k, y, high, { t, look: 'unseen' }); }
+prop('p-bracing', 0.18, 24, 0.18, 315); for (const [y, high, far, t] of [[24, 4, 9.25, 6.4], [28, 5, 6.45, 4.6], [33, 5, 4.05, 2.6]]) { const k = Math.SQRT1_2; wall(1.05 * k, 1.05 * k, far * k, far * k, y, high, { t, look: 'unseen' }); }
 sign('look-hollow', -1.7, 24, 0, 270); sign('board-needle', 4.6, 24, -6.6, 180);
 t.rest('foot', -4.2, 24, 2.6, 120);
 pad(-1.55, -0.06, -0.1, 0.06, 24.03, 'cord', { thick: 0.05 }); // her cord, from the hollow to the tip: one step
