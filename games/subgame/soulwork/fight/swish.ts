@@ -58,6 +58,8 @@ export class Swish {
   private trace(b: Body, e: Edge & { hit: number; miss: number }, old: number): void {
     const chop = e.shape === 'thrust' && (e.wide ?? 0) > CHOP, from = chop ? e.hit - FALLS : e.hit, to = chop ? e.hit + 0.02 : e.miss; if (b.t < from || old > to) return;
     const long = Math.max(0.01, to - from), k0 = Math.max(0, Math.min(1, (old - from) / long)), k1 = Math.min(1, (b.t - from) / long); if (k1 <= k0 && k1 > 0) return;
+    // A blow along a line on the ground does not go from side to side: the line itself shows where it falls.
+    if (e.shape === 'sweep' && e.path && e.path[0] === e.path[1]) return;
     // The very big ones fall, spit and swallow; only what they swing with a hand leaves a stroke.
     if (e.shape === 'burst' || (b.tall > 3 && e.shape !== 'sweep' && !b.move.startsWith('slap'))) return;
     if (e.shape === 'thrust' && !chop) { if (e.reach > 5) return; this.put('point', b, e, 0, length(e, k1)); return; }

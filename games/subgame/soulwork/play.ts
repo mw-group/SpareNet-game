@@ -5,7 +5,7 @@ import { aim, closest, Eye, type Look } from './camera';
 import * as gear from './gear/gear';
 import { Hud } from './hud';
 import { H, L, PAPER, Screen, W } from './kit';
-import { wanted } from './slips';
+import { UI_LATER } from './slips';
 import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import type { Cut } from './puppet';
@@ -115,9 +115,10 @@ export class Play {
     const b = this.world.deeds.bag, h = this.world.hero, g = this.world.ground, a = h.face / DEG; if (!b.pillow) return b.crumb ? 'crumb' : '';
     if (!b.crumb) return 'pillow'; if (this.target) return 'crumb';
     const at = (d: number, up: number): Spot => ({ x: h.x + Math.sin(a) * d, y: h.y + up, z: h.z + Math.cos(a) * d }); if ([0.5, 1].some((up) => g.ray(at(0, up), at(2, up), 0.1) < 1)) return 'crumb';
-    // What sticks out on the way down catches it, and there one cannot lie.
-    if ([1.4, 2.4].some((d) => g.ray(at(d, 0.2), at(d, -SOFT[h.load]), 0.05) < 1)) return 'crumb';
-    return [1.4, 2.4].some((d) => { const p = at(d, 0), y = g.floorAt(p.x, p.z, p.y); return y !== null && h.y - y > SOFT[h.load]; }) ? 'pillow' : 'crumb';
+    // What sticks out on the way down catches it, and there one cannot lie: so all the way to the floor has to be open, wherever it may come down.
+    let deep = false;
+    for (const d of [1.4, 1.9, 2.4]) { const p = at(d, 1.4), y = g.floorAt(p.x, p.z, h.y + 0.2), low = y !== null && h.y - y > SOFT[h.load]; deep ||= low; if (g.ray(p, { ...p, y: low ? y + 0.3 : h.y - SOFT[h.load] }, 0.3) < 1) return 'crumb'; }
+    return deep ? 'pillow' : 'crumb';
   }
   /** The round buttons: throwing only while there is something to throw. */
   private buttons(): string[] { return this.world.deeds.bag.crumb || this.world.deeds.bag.pillow ? [...BUTTONS, 'toss'] : BUTTONS; }
@@ -311,7 +312,7 @@ export function playScene(): SceneDef {
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), areas: Area[] = [];
       for (const i of need) areas.push(await c.get<Area>('areas', i));
       // What an earlier play has left behind goes first.
-      const files = [...ALWAYS, ...areas.flatMap(needs)]; ctx.release([...LATER, ...VOICED].filter((n) => !files.includes(n))); const l = ctx.platform.lang.slice(0, 2); await ctx.load([...files, ...wanted(l === 'ja' || l === 'zh' ? l : 'en')]);
+      const files = [...ALWAYS, ...areas.flatMap(needs)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
       play = new Play(ctx, new World(all, areas, deeds), texts, known, folk); play.start();
     },
     update(_ctx, dt) { play?.update(dt); },
