@@ -90,7 +90,7 @@ export const MAX_OF_CLASS: Record<ImageClass, number> = { game: 8, ui: 6, fx: 4 
 /** What every request of a class ends with, whatever the art director wrote: the classes are drawn to different rules. */
 const CLASS_RULE: Record<ImageClass, string> = {
   game: '',
-  ui: ' Interface element: flat and clean, crisp edges, readable at a small size, evenly lit, no scenery, no text.',
+  ui: ' Interface element: crisp edges, readable at a small size, evenly lit, no scenery, no text.',
   fx: ' Particle texture: one single soft shape, centred, bright, on a fully transparent background, no outline, no scenery, no text.',
 };
 /** The longest answer each step may give, in tokens (thinking included). It bounds what one call can cost. */
