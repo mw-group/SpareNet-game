@@ -82,8 +82,8 @@ const tables: GearTables = {
     },
     // Thrown, each for one of the weight he carries. Five stick in a foe, a sixth springs off and does nothing.
     'casting-spike': {
-      weight: 0, damage: 16, poise: 8, stamina: 13, arm: 0.2, hand: 0.8, kill: 5.4, backstab: 4.8,
-      blows: { light1: [1, 1, 1], light2: [1, 1, 1], heavy: [0.875, 0.75, 1.2], 'run-hit': [1.2, 1.3, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.8, 3, 1.4] },
+      weight: 0, damage: 19, poise: 11, stamina: 13, arm: 0.2, hand: 0.8, kill: 4.5, backstab: 4,
+      blows: { light1: [1, 1, 1], light2: [1, 1, 1], heavy: [0.55, 0.55, 1.2], 'run-hit': [1.2, 1.3, 1.2], 'roll-hit': [1, 1, 0.9], 'fall-hit': [2.8, 3, 1.4] },
       thrown: { price: 1, most: 5, slow: 0.04, boss: 0.02 },
     },
     // Every blow that lands takes one of what the foe would have left, never more than that.

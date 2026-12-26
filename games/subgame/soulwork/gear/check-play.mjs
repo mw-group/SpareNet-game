@@ -114,6 +114,12 @@ export function fighter(who, style, r) {
         else { if (r() < 0.004) side = -side; go(to + 1.6 * side, 0.4); }
       }
     }
+    // What is thrown: from afar as long as they hold in the foe and he has any weight; close by only the quick stabs. STYLE=far keeps away and never does anything else.
+    if (build.thrown) {
+      w.heavy = false; const ok = field.weight >= build.thrown.price && (style === 'far' || F.stuckIn(t) < build.thrown.most);
+      if (!danger && able && !w.roll && ok && gap > 2.2) { w.x = w.z = 0; w.light = false; w.heavy = true; }
+      else if (style === 'far' && !w.roll) { w.light = false; if (!danger) go(to + (gap < 5 ? Math.PI : 1.6 * side), 0.9); }
+    }
     // A weapon with its own beat: he waits for it, as well as he can.
     const own = h.stance === 'act' ? build.moves[h.move] : null;
     if (own?.beat && w.light && who !== 'masher') { if (h.t < beat.t) beat.err = (r() * 2 - 1) * p.late * 1.6; beat.t = h.t; if (h.t < (own.next ?? own.free) + beat.err) w.light = false; }
@@ -124,7 +130,7 @@ export function fighter(who, style, r) {
 export function play(kinds, who, seed, d, { picks = true, seconds = 480, style = 'roll' } = {}) {
   const r = rnd(seed), boss = kinds.some((k) => SORTS[k].boss);
   let build = G.build(d), stale = false;
-  const lumps = [], field = new Yard(build, SORTS, [], seed + 7, boss ? 12 : 9), h = field.hero;
+  const lumps = [], field = new Yard(build, SORTS, [], seed + 7, boss ? 12 : 9), h = field.hero; field.weight = d.weight;
   kinds.forEach((k, i) => field.call(k, { x: (i - (kinds.length - 1) / 2) * 2.2, y: 0, z: (boss ? 7 : 6) + (k === 'hookarm' ? 2 : 0) }, 180));
   const pack = new Pack(SORTS, rnd(seed + 11)), mind = fighter(who, style, r), out = { rolls: 0, taken: 0, blows: 0, opened: 0, hits: {}, spent: 0 };
   let was = '';
@@ -136,7 +142,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
     const orders = pack.step(DT, h, field.foes, field);
     const w = mind({ field, h, up, build, lumps: picks ? lumps : [] });
     for (const b of field.foes) for (let i = 0; i < (orders.get(b.id)?.drop ?? 0); i++) { const a = r() * 6.28; lumps.push({ x: b.x + Math.sin(a) * 2.4, z: b.z + Math.cos(a) * 2.4, n: gear.lump, gone: false }); }
-    field.step(w, orders);
+    field.step(w, orders); F.fly(field, DT);
     for (const l of lumps) if (!l.gone && picks && Math.hypot(l.x - h.x, l.z - h.z) < 0.9) { l.gone = true; d = { ...d, weight: d.weight + l.n }; stale = true; }
     if (stale && h.stance === 'idle') { build = G.build(d); field.weight = d.weight; F.refit(h, build); stale = false; }
     if (h.busy === 'roll' && was !== 'roll') out.rolls++;
