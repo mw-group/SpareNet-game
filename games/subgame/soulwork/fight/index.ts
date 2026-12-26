@@ -520,6 +520,7 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   if (o.ends && b.stance !== 'dead') { b.hp = 0; suffer(b, 'dead', ''); spill(f, b); f.tell({ t: 'died', who: b, by: null }); return; }
   if (o.lift !== undefined) b.lift += Math.max(-3 * dt, Math.min(3 * dt, o.lift - b.lift));
   const heal = (o as Order & { heal?: number }).heal; if (heal && b.stance !== 'dead') b.hp = Math.min(b.hpMax, b.hp + heal);
+  if (o.halts && b.stance === 'act') free(b);
   if (b.stop > 0) { b.stop -= dt; return; }
   const step = b.stance === 'act' ? dt * b.pace : dt, wild = b.stance === 'act' && !m.pair ? m.mv?.heedless : undefined; m.calm += dt; b.target = f.hero; b.loose = (!!wild && b.t >= wild[0] && b.t <= wild[1]) || (m.straight && m.left > 0);
   if (m.calm > (s.calm ?? C.calm) && b.stance !== 'open') { b.poise = Math.min(b.poiseMax, b.poise + b.poiseMax * C.whole * dt); m.row = 0; }
@@ -695,7 +696,7 @@ function slides(f: Field, h: HeroBody, dt: number): void {
 /** Its own ink is dry at once. */
 export function dries(f: Field, b: Body): void { const m = mind(f.hero); m.pools = m.pools.filter((p) => p.what !== 'ink' || p.by !== b.id); }
 /** The blows of the weapon in his hand. It lies there with nothing left but its last point of life, and waits for him to come. */
-export const blowsOf = (h: HeroBody): Readonly<Record<string, Move>> => mind(h).moves, lain = (b: Body): boolean => !!b.hidden && b.stance === 'act' && !!mind(b).sort?.last;
+export const blowsOf = (h: HeroBody): Readonly<Record<string, Move>> => mind(h).moves, lain = (b: Body): boolean => !!b.hidden && b.stance !== 'dead' && !!mind(b).sort?.last;
 /** The strips dry; what has set on his legs cracks after a while. */
 function mire(f: Field, dt: number): void {
   const h = f.hero, m = mind(h); if (m.pools.length) { for (const p of m.pools) p.left -= dt; m.pools = m.pools.filter((p) => p.left > 0); }

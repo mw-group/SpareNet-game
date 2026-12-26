@@ -520,7 +520,10 @@ export class Pack {
     const d = Math.hypot(him.x - f.x, him.z - f.z), gap = d - f.r - 0.35, g = q.grades[w.load];
     if (!w.over && f.hp <= 1 && him.stance !== 'dead') w.over = true;
     if (w.over) {
-      const back = Math.hypot(m.home.x - f.x, m.home.z - f.z); o.aim = f.face; if (o.begin) return true; if (f.stance === 'act' && (f.move === q.waits || f.t < s.moves[f.move].hit)) return true;
+      const back = Math.hypot(m.home.x - f.x, m.home.z - f.z); o.aim = f.face; if (o.begin) return true;
+      // The blow it was in the middle of comes to nothing.
+      if (f.stance === 'act' && f.move !== q.waits && f.move !== q.down) { o.halts = true; return true; }
+      if (f.stance === 'act' && (f.move === q.waits || f.t < s.moves[f.move].hit)) return true;
       if (f.stance === 'act' && f.move === q.down) { this.begin(o, f, m, s, q.waits, 1); return true; } if (f.stance !== 'idle') return true;
       if (back > 0.25) { o.face = bearing(f, m.home); o.turn = 160; walk(o, o.face, Math.min(1.3, back * 2)); } else { o.face = m.home.face; o.turn = 120; if (Math.abs(angle(m.home.face - f.face)) < 6) this.begin(o, f, m, s, q.down, 1); }
       return true;
@@ -545,9 +548,10 @@ export class Pack {
     }
     if (m.wait <= 0 && him.stance !== 'down' && Math.abs(him.y - f.y) < 1.5 && Math.abs(angle(o.face - f.face)) < 30) {
       const all = Object.values(w.used).reduce((a, b) => a + b, 0) || 1, may = (k: Kin): number => (this.now >= w.from[k] ? 1 : 0) * (1 + 3 * w.used[k] / all), long = (id: string): number => { const b = field?.blows?.[id]?.reach ? field.blows[id] : s.moves[id]; return b.reach + Math.max(0, b.step ?? 0) * 0.8 - 0.3; };
+      // Never from so far that it would fall short of one who only stands there (a reach is counted from its middle, `gap` from its side).
       const list: [string, number, number][] = [
-        ['light1', gap < long('light1') ? 1 + may('light') : 0, 0.62], ['heavy', gap < long('heavy') + 0.4 ? 0.4 + may('heavy') : 0, 0.95],
-        [q.kinds.far[0], gap > 1.8 && gap < long('run-hit') + 0.6 ? may('far') + (him.busy === 'drink' ? 2 : 0) : 0, 0.62], [q.kinds.near[0], gap < 1 ? may('near') : 0, 0.55], [q.kinds.parry[0], gap < 2.4 && (m.cool.get('ward') ?? 0) <= 0 ? may('parry') : 0, 1],
+        ['light1', gap < long('light1') ? 1 + may('light') : 0, 0.62], ['heavy', gap < long('heavy') - 0.2 ? 0.4 + may('heavy') : 0, 0.95],
+        [q.kinds.far[0], gap > 1.8 && gap < long('run-hit') + 0.2 ? may('far') + (him.busy === 'drink' ? 2 : 0) : 0, 0.62], [q.kinds.near[0], gap < 1 ? may('near') : 0, 0.55], [q.kinds.parry[0], gap < 2.4 && (m.cool.get('ward') ?? 0) <= 0 ? may('parry') : 0, 1],
       ];
       let r = this.rnd() * list.reduce((n, l) => n + l[1], 0);
       for (const [id, k, secs] of list) { if (!k) continue; r -= k; if (r <= 0) { if (id === q.kinds.parry[0]) m.cool.set('ward', 6); this.borrow(o, f, m, s, q, id, secs, field); return true; } }

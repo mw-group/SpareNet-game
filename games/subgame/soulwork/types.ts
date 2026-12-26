@@ -245,6 +245,8 @@ export interface Order {
   dries?: true;
   /** Struck down it stands up once more, whole. It leaves its weight only the first time. */
   again?: true;
+  /** It lets go of the blow it is in the middle of: that one hurts nobody any more. */
+  halts?: true;
   /** It has come to an end by itself, as if struck down. */
   ends?: true;
   /** In this step it breaks through the floors of its room that are marked so; everybody comes down one storey, and nobody is hurt by it. */

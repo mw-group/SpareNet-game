@@ -537,7 +537,7 @@ export class World implements Field {
       if (k < best) { best = k; this.near = { what, id, at: [at[0], at[1], at[2]], name }; }
     };
     const d = this.deeds; if (d.drop && !this.bearer) see('weight', 'weight', d.drop.at, 1.5);
-    const calm = !this.room; for (const f of this.foes) if (this.parts.lain?.(f)) see('raise', String(f.id), [f.x, f.y, f.z], f.r + 1.4);
+    const calm = !this.room; for (const f of this.foes) if (f.move === 'waits' && this.parts.lain?.(f)) see('raise', String(f.id), [f.x, f.y, f.z], f.r + 1.4);
     for (const a of this.areas) {
       if (calm) for (const r of a.rests) see(d.lit.includes(r.id) ? 'rest' : 'light', r.id, r.at, 2);
       for (const i of a.items) if (!this.did(i.id)) see(i.chest ? 'chest' : 'item', i.id, i.at, 1.7, i.item);
