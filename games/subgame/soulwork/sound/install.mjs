@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), tool = join(here, '../../art-tool'), sfx = join(here, '../assets/sfx');
-const sets = [['soulwork', 'fight'], ['soulwork-world', 'world'], ['soulwork-field', 'field'], ['soulwork-kin', 'kin'], ['soulwork-pillar', 'pillar'], ['soulwork-small', 'small'], ['soulwork-door', 'door'], ['soulwork-ui', 'ui'], ['soulwork-guide', 'guide'], ['soulwork-cast', 'cast']], build = (g) => join(tool, 'build/codex-sound', g);
+const sets = [['soulwork', 'fight'], ['soulwork-world', 'world'], ['soulwork-field', 'field'], ['soulwork-kin', 'kin'], ['soulwork-pillar', 'pillar'], ['soulwork-small', 'small'], ['soulwork-door', 'door'], ['soulwork-ui', 'ui'], ['soulwork-guide', 'guide'], ['soulwork-cast', 'cast'], ['soulwork-low', 'low']], build = (g) => join(tool, 'build/codex-sound', g);
 const all = 'soulwork-all', brief = join(tool, 'sound/briefs', all + '.json'), out = join(build(all), 'out');
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { encoding: 'utf8' }); if (r.status) throw new Error(cmd + ' failed: ' + (r.stderr || r.error)); return r.stdout; };
 

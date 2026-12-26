@@ -1,0 +1,355 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for two regions far down. THE COLD FOUNDRY: a black shaft of stone, five storeys round one well, half in the cliff; the weights taken from people are cast here into bars. There is no fire: the lead is liquid and cold, white, quiet as milk. THE LOW PAN: the city sinks a little every year, and on top of the roofs new streets were built; here one walks over three buried streets whose lamps still burn below the paving. Everything presses downwards.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "Cold, heavy, patient, very still. Lead has no ring: dead, dense, short; iron rings a little; wood and stone take the strain slowly. Never a hiss, never steam, never fire, no splashing water. No comic sounds, no blood, no voices, no breath, no cough.",
+ "music": [],
+ "note": "No music in this order. The warnings of the foes (\"before the blow\") stand above 300 Hz at about -24 dB from their first 0.1 s and carry their movement clearly on top of it (accents of 6 to 9 dB, swelling by 7 to 9 dB towards the blow, loudest at the very end, then cut off: the blow is a file of its own). A level carpet is a fault. Loops: no beginning, no end, nothing in them that one recognises when it comes round again, and audible on a phone: at least a third of their strength above 300 Hz.",
+ "effects": [
+  {
+   "name": "air-foundry",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "COLD FOUNDRY. The air of the well: very deep, black, hard, still. One hears that it goes down five storeys although nothing sounds: no wind at all, only the cold standing between stone walls. About -34 LUFS.",
+   "zh": "坊里的空气",
+   "loop": true
+  },
+  {
+   "name": "air-outside",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "COLD FOUNDRY. Out of the stone on a broken quay: below there is nothing. A wide, high, thin, slow air that comes from below, not from the side.",
+   "zh": "断码头外面",
+   "loop": true
+  },
+  {
+   "name": "air-leadway",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "COLD FOUNDRY. A low narrow road cut through rock, the stone touches the hair: close, dull, dry, everything stops at arm's length.",
+   "zh": "运铅道",
+   "loop": true
+  },
+  {
+   "name": "lead-drips",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. The clock of the region, one drop every ten to twenty seconds: one heavy drop of cold lead falls into something like milk; it does not splash, the surface closes over it, and only the well answers a little. Soft but unmistakable.",
+   "zh": "一滴铅",
+   "count": 4
+  },
+  {
+   "name": "lead-runs",
+   "seconds": 8,
+   "often": "loops for minutes",
+   "what": "COLD FOUNDRY. A slope of cold lead creeps down out of a chute: one skin pushes the next, dense, slow, no water.",
+   "zh": "铅坡慢慢往下流",
+   "loop": true
+  },
+  {
+   "name": "lead-step",
+   "seconds": 0.45,
+   "often": "very often",
+   "what": "COLD FOUNDRY. He wades through cold lead up to the ankle: the foot goes in without a splash and has to be pulled out again, thick, heavy. The two halves of a step: in, and out.",
+   "zh": "踩在铅里",
+   "count": 3
+  },
+  {
+   "name": "lead-clings",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. The lead has set on his legs: something tightens round them from the outside, cold, close to his ear. For the player: you are heavier now.",
+   "zh": "腿上凝了一层"
+  },
+  {
+   "name": "lead-cracks",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. After a while, or after a roll: the crust of lead on his legs splits along one fine line, falls off in two slabs and lies there; then he is light. A relief, dry and brittle.",
+   "zh": "腿上的铅裂掉",
+   "count": 2
+  },
+  {
+   "name": "bucket-pull",
+   "seconds": 3,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. A chain is pulled and a ladle as big as a cart tilts overhead: iron links go click by click, exactly one every 0.5 s from 0.0 to 2.5 s, each a little lower and heavier than the last, and under them the big iron vessel leans, more and more; at 3.0 s it pours (its own file). The player counts and gets out of the way, or lures somebody under it.",
+   "zh": "拉链子，大勺慢慢倾"
+  },
+  {
+   "name": "bucket-pours",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. A cartload of cold lead comes down in one piece: no hiss, only weight; it is dumb as soon as it lies. Loudest within the first 0.05 s, about -15 LUFS, with a body between 300 and 900 Hz.",
+   "zh": "一整勺倒下来"
+  },
+  {
+   "name": "bucket-sets",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. Whoever stood under it turns to a statue: from the feet upwards it tightens and sets, quicker and quicker, and the last little sound is locked in with him.",
+   "zh": "底下的凝成铅像"
+  },
+  {
+   "name": "cast-breaks",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. The lead statue breaks: two cracks, then the shell falls off in pieces, and whatever was inside still moves. Loudest within the first 0.05 s.",
+   "zh": "铅像裂开"
+  },
+  {
+   "name": "shelf-1",
+   "seconds": 3.2,
+   "often": "rare, important",
+   "what": "COLD FOUNDRY. First storey. On the shelf stand six things of lead that would not become square: a window, a dog, a kettle, an umbrella, a chair, a bend of a road. As one comes near, they sound for a moment like a room one knows: a latch, a lid, a rib, a chair leg, each once and quietly, in this order, and yet all of lead. Tender.",
+   "zh": "第一层的架子"
+  },
+  {
+   "name": "shelf-3",
+   "seconds": 3.2,
+   "often": "rare, important",
+   "what": "COLD FOUNDRY. Third storey: the same six in the same order and rhythm, cast again and again, worn round; of each only half is left, one guesses them.",
+   "zh": "第三层的架子"
+  },
+  {
+   "name": "shelf-5",
+   "seconds": 3.2,
+   "often": "rare, important",
+   "what": "COLD FOUNDRY. Fifth storey: the same rhythm, six times the same: six square bars. Each a small dull equal knock. They have forgotten.",
+   "zh": "第五层的架子"
+  },
+  {
+   "name": "coins-swept",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "COLD FOUNDRY. Crumbs of lead on the ground are swept up, all in one stroke, not a single one stays.",
+   "zh": "碎铅被扫走"
+  },
+  {
+   "name": "air-press",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "LOW PAN. The air over the buried streets: low, wide, thick; now and then, far down, a beam or a rope takes on a little more weight, so slow that it is hardly a sound. Nothing here is light. About -33 LUFS.",
+   "zh": "低盘的空气",
+   "loop": true
+  },
+  {
+   "name": "air-porch",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "LOW PAN. A long covered porch of old wood, one like the other, no end: dry, near, still, the boards of the roof under load.",
+   "zh": "门廊里",
+   "loop": true
+  },
+  {
+   "name": "press-far",
+   "seconds": 3,
+   "often": "now and then",
+   "what": "LOW PAN. Somewhere below a beam takes the strain: one very low, very long, slow complaint of wood that ends without breaking.",
+   "zh": "梁吃力",
+   "count": 3
+  },
+  {
+   "name": "below-lives",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "LOW PAN. Under the paving somebody still lives: through a stone slab one hears a bowl set down on a table, a chair pushed back, a lamp turned a little higher (three files, one thing each). Muffled, warm, near; no voice.",
+   "zh": "脚下有人过日子",
+   "count": 3
+  },
+  {
+   "name": "street-sinks",
+   "seconds": 2.6,
+   "often": "now and then",
+   "what": "LOW PAN. A stretch of street gives way under a heavy person and goes down half a metre, evenly, level, with everything upon it; it stops softly. The picture does not shake: one hears dust in the joints and stone sliding on stone.",
+   "zh": "一段街沉下去一点"
+  },
+  {
+   "name": "pave-trembles",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. Before the blow: the slab you stand on or near moves twice (at 0.0 and at 0.4 s), stone on stone, dust runs out of the joints. The player must hear from the first moment that it is under HIS feet.",
+   "zh": "石板抖两下"
+  },
+  {
+   "name": "pave-heaves",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. It gets up with the whole slab on its back and throws off whoever stood there. Loudest within the first 0.1 s; grit runs off it.",
+   "zh": "顶着石板站起来"
+  },
+  {
+   "name": "pave-pinned",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. The player is heavy and stands on it: it pushes three times, each time less, and gives in. The slab settles. The player has won something by being heavy.",
+   "zh": "被你压住，起不来"
+  },
+  {
+   "name": "pave-raises",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. Before the blow: it lifts the slab over its head, slow, grinding, a hold at 0.9 s, and brings it down; the blow comes exactly at the end of the file.",
+   "zh": "石板举过头"
+  },
+  {
+   "name": "pave-slams",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. The entire slab comes down flat, air is pressed out beneath it, and it lies. Loudest within the first 0.02 s. About -15 LUFS, body between 300 and 900 Hz.",
+   "zh": "石板拍下来"
+  },
+  {
+   "name": "pave-turns",
+   "seconds": 0.75,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. Before the blow: it turns, the edge of the slab goes round with a grinding rush that quickens; the blow comes exactly at the end.",
+   "zh": "转身用石板边扫"
+  },
+  {
+   "name": "pave-edge",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. The edge of the slab grazes past or hits: hard, narrow, stone. Loudest within the first 0.02 s.",
+   "zh": "石板边扫到"
+  },
+  {
+   "name": "pave-lies",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. It lies down again; the slab slides into its place with a small exact sound, and there is nothing but road.",
+   "zh": "趴回去，又是一块路"
+  },
+  {
+   "name": "pave-walks",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. One step: a bent body, and the slab shifts on its back.",
+   "zh": "背着石板走",
+   "count": 2
+  },
+  {
+   "name": "pave-dies",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "LOW PAN. THE PAVING ONE. Lay down under the road for a moment, once, so that the others could pass; it is still there, a slab on its back, fingers looking out at the sides. It goes down slowly, the slab comes to rest on top, and it is level.",
+   "zh": "垫着的倒下"
+  },
+  {
+   "name": "turn-hitches",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. Before the blow: he hitches the other up on his back (a small jolt at 0.1 s, cloth, a strap), leans in and runs with his shoulder; the blow comes exactly at the end of the file.",
+   "zh": "把背上的人往上颠一下"
+  },
+  {
+   "name": "turn-bumps",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. Two people's weight in one shoulder: dull, broad, and right after it the one on the back follows. Loudest within the first 0.02 s.",
+   "zh": "肩膀撞上来"
+  },
+  {
+   "name": "turn-lifts",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. Before the blow: he begins to turn on the spot, the feet of the one on his back rise from the ground, cloth fills, a circle that quickens; the sweep comes exactly at the end of the file.",
+   "zh": "背上的脚飘起来"
+  },
+  {
+   "name": "turn-sweeps",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. The feet of the one on the back come round in one wide circle: a broad heavy swish with two dull shoes in it. Loudest at 0.1 s.",
+   "zh": "转一圈甩过来"
+  },
+  {
+   "name": "turn-changes",
+   "seconds": 3,
+   "often": "now and then",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. Now it is the other's turn. He kneels (0 to 0.5 s), the one on his back sets both feet on the ground (1.0 s), walks round him, three small steps, kneels, takes him up (2.3 s), and stands up with him at 3.0 s. Careful, practised, tender. For the player it is the opening.",
+   "zh": "换人背"
+  },
+  {
+   "name": "turn-sags",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. Before the blow: heavier now, he bends forward, and then all lets itself fall backwards; it lands exactly at the end of the file.",
+   "zh": "整个往后倒"
+  },
+  {
+   "name": "turn-lands",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. Both of them fall on their back at once: dull, broad, final. Loudest within the first 0.02 s.",
+   "zh": "往后压下来"
+  },
+  {
+   "name": "turn-walks",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. One step with another on the back: a heavy careful foot, and a dangling one that brushes the ground.",
+   "zh": "背着人走",
+   "count": 3
+  },
+  {
+   "name": "turn-near",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. Nobody is there. He sets the other right on his back, and the other draws the shawl round both.",
+   "zh": "没看见你的时候",
+   "count": 2
+  },
+  {
+   "name": "turn-dies",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "LOW PAN. THE TURNTAKERS. Two old ones; one carries the other on his back, by turns, and they have never quarrelled about whose turn it is. He goes down on his knees first, so that the other does not fall hard; then both lie, side by side.",
+   "zh": "轮着背的倒下"
+  },
+  {
+   "name": "sunk-moves",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "LOW PAN. THE SUNK ONES. Two hands in the cold lead that has come up over the street. They pull light ones down; a heavy one pulls them out. It moves below the skin of lead: a slow ripple comes nearer, thick, no water. Audible from six metres.",
+   "zh": "铅面下一道波纹",
+   "count": 3
+  },
+  {
+   "name": "sunk-rises",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "LOW PAN. THE SUNK ONES. Two hands in the cold lead that has come up over the street. They pull light ones down; a heavy one pulls them out. Before the blow: beside his feet the skin of lead stretches and ten fingertips come through, one after the other, quicker and quicker; the hands close exactly at the end of the file.",
+   "zh": "指尖先立出来"
+  },
+  {
+   "name": "sunk-grabs",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "LOW PAN. THE SUNK ONES. Two hands in the cold lead that has come up over the street. They pull light ones down; a heavy one pulls them out. Two cold wet-heavy hands close round an ankle: firm, no pain, they simply do not let go. Loudest within the first 0.03 s.",
+   "zh": "抓住脚踝"
+  },
+  {
+   "name": "sunk-pulls",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "LOW PAN. THE SUNK ONES. Two hands in the cold lead that has come up over the street. They pull light ones down; a heavy one pulls them out. He is drawn down to the knee, the lead closes round the leg.",
+   "zh": "往下拉"
+  },
+  {
+   "name": "sunk-hauled",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "LOW PAN. THE SUNK ONES. Two hands in the cold lead that has come up over the street. They pull light ones down; a heavy one pulls them out. The player is too heavy for it: he pulls his foot out, and it comes along, long, dripping thickly, and falls on its side on the stone (0.9 s). It lies there and does not know what to do up here.",
+   "zh": "反被你带出来"
+  },
+  {
+   "name": "sunk-dies",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "LOW PAN. THE SUNK ONES. Two hands in the cold lead that has come up over the street. They pull light ones down; a heavy one pulls them out. The hands open; the lead closes over them, level.",
+   "zh": "陷着的沉下去"
+  }
+ ]
+}
