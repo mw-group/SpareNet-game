@@ -27,14 +27,15 @@ function faces(f, pose, t, lift) {
   for (const q of f.ropes ?? []) { const a = add(world[q.from].o, app(world[q.from].r, q.a)), b = add(world[q.to].o, app(world[q.to].r, q.b)); out.push({ rope: [a, b] }); }
   return out;
 }
-const out = process.argv[2];
+const out = process.argv[2], only = process.argv[3];
 for (const [id, f] of Object.entries(BOXES)) {
-  const s = GREY[id], big = id === 'swallower', U = big ? 30 : 62, W = big ? 230 : 210, HH = big ? 260 : 240, rows = [], yaw = 38 * D, tip = 14 * D;
+  if (only && id !== only) continue;
+  const s = GREY[id], big = !!s.big, U = big ? 30 : 62, W = big ? 230 : 210, HH = big ? 260 : 240, rows = [], yaw = 38 * D, tip = 14 * D;
   let y = 0;
   for (const pose of Object.keys(f.poses)) {
     const mv = s.moves[pose], end = mv ? mv.free : f.loops[pose] ?? f.poses[pose].at(-1).t;
     const times = mv ? [0, mv.hit * 0.4, mv.lock, mv.hit - 0.03, mv.hit, (mv.hit + mv.miss) / 2, mv.miss, (mv.miss + mv.free) / 2] : [0, 0.25, 0.5, 0.75].map((q) => q * end);
-    const light = big && /float|swoop|drop|slap|billow|dead|open2/.test(pose), lift = big ? (light ? 1.1 : 0) : s.phases[0].lift;
+    const light = id === 'swallower' && /float|swoop|drop|slap|billow|dead|open2/.test(pose), lift = big ? (light ? 1.1 : 0) : s.phases[0].lift;
     times.forEach((t, i) => {
       const cx = 90 + i * W + W / 2, gy = y + HH - 34;
       const eye = (p) => { const x = p[0] * Math.cos(yaw) - p[2] * Math.sin(yaw), z = p[0] * Math.sin(yaw) + p[2] * Math.cos(yaw); return [cx - x * U, gy - (p[1] * Math.cos(tip) - z * Math.sin(tip)) * U, z * Math.cos(tip) + p[1] * Math.sin(tip)]; };

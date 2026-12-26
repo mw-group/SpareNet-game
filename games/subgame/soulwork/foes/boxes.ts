@@ -179,7 +179,164 @@ const swallower: Figure = {
   },
 };
 
-export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower };
+// ───────── The second area ─────────
+
+// Doors: the left one opens with -y, the right one with +y. The hands lie inside, drawn together, until they come out.
+const inside: Record<string, Put> = { armL: { r: [-90, 0, 0], s: [1, 0.2, 1] }, armR: { r: [-90, 0, 0], s: [1, 0.2, 1] }, palmL: { s: [0, 0, 0] }, palmR: { s: [0, 0, 0] } };
+const w = (t: number, p: Record<string, Put> = {}, open: [number, number] = [0, 14]): Key => k(t, { ...inside, doorL: r(0, -open[0]), doorR: r(0, open[1]), ...p });
+/** Both hands this far out of the dark, and this far apart. */
+const hands = (out: number, wide: number, turn = 0): Record<string, Put> => ({ armL: { r: [-90, -wide, 0], s: [1, out, 1] }, armR: { r: [-90, wide, 0], s: [1, out, 1] }, palmL: { m: [0, -out, 0], r: [turn, 0, 0] }, palmR: { m: [0, -out, 0], r: [turn, 0, 0] } });
+const shutin: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'case', on: 'all', at: [0, 0.12, 0], look: 'cloth' },
+    { id: 'back', on: 'case', at: [0, 0.98, -0.32], size: [1.12, 1.9, 0.07], look: 'cloth' }, { id: 'sideL', on: 'case', at: [-0.56, 0.98, 0], size: [0.07, 1.9, 0.6], look: 'cloth' }, { id: 'sideR', on: 'case', at: [0.56, 0.98, 0], size: [0.07, 1.9, 0.6], look: 'cloth' },
+    { id: 'top', on: 'case', at: [0, 1.96, 0], size: [1.3, 0.1, 0.78], look: 'cloth' }, { id: 'base', on: 'case', at: [0, 0.02, 0], size: [1.24, 0.12, 0.72], look: 'cloth' },
+    { id: 'dark', on: 'case', at: [0, 0.98, -0.1], size: [1.0, 1.8, 0.3], look: 'lead' }, { id: 'face', on: 'case', at: [0, 1.42, 0.08], size: [0.24, 0.32, 0.08], look: 'face' },
+    { id: 'doorL', on: 'case', at: [-0.55, 0.08, 0.34], size: [0.52, 1.8, 0.05], mid: [0.27, 0.9, 0], look: 'cloth' }, { id: 'doorR', on: 'case', at: [0.55, 0.08, 0.34], size: [0.52, 1.8, 0.05], mid: [-0.27, 0.9, 0], look: 'cloth' },
+    { id: 'armL', on: 'case', at: [-0.24, 1.1, 0.05], size: [0.11, 1, 0.11], mid: [0, -0.5, 0], look: 'skin' }, { id: 'armR', on: 'case', at: [0.24, 1.1, 0.05], size: [0.11, 1, 0.11], mid: [0, -0.5, 0], look: 'skin' },
+    { id: 'palmL', on: 'armL', at: [0, 0, 0], size: [0.24, 0.3, 0.12], look: 'skin' }, { id: 'palmR', on: 'armR', at: [0, 0, 0], size: [0.24, 0.3, 0.12], look: 'skin' },
+    { id: 'legL', on: 'all', at: [-0.36, 0.14, 0], size: [0.18, 0.16, 0.3], mid: [0, -0.07, 0], look: 'skin' }, { id: 'legR', on: 'all', at: [0.36, 0.14, 0], size: [0.18, 0.16, 0.3], mid: [0, -0.07, 0], look: 'skin' },
+  ],
+  stand: ['stands'], walk: ['shuffle'], loops: { stands: 3, shuffle: 1.2, wait: 5 },
+  poses: {
+    wait: [w(0), w(2.4, {}, [0, 20]), w(5)],
+    stands: [w(0, {}, [0, 18]), w(1.5, { case: r(0, 0, 1.5) }, [0, 26]), w(3, {}, [0, 18])],
+    shuffle: [w(0, { case: r(0, 9, 5), legL: m(0, 0, 0.12), legR: m(0, 0.1, -0.1) }), w(0.6, { case: r(0, -9, -5), legL: m(0, 0.1, -0.1), legR: m(0, 0, 0.12) }), w(1.2, { case: r(0, 9, 5), legL: m(0, 0, 0.12), legR: m(0, 0.1, -0.1) })],
+    gulp: [w(0), w(0.35, { case: r(-4) }, [70, 74]), w(0.85, { case: r(-8), ...hands(0.55, 24) }, [122, 122]), w(1.02, { case: r(-9), ...hands(0.6, 26) }, [128, 128]), w(1.15, { case: r(7), ...hands(1.9, 12) }, [116, 116]), w(1.32, { case: r(8), ...hands(2.0, 4) }, [110, 110]), w(1.7, { case: r(2), ...hands(0.8, 2) }, [80, 80]), w(2.25, { ...hands(0.4, 2) }, [70, 70]), w(2.6)],
+    slam: [w(0), w(0.42, { case: r(0, 26) }, [0, 40]), w(0.55, { case: r(0, 30) }, [0, 46]), w(0.64, { case: r(4, -8) }, [0, 120]), w(0.8, { case: r(5, -34) }, [0, 158]), w(1.2, { case: r(2, -20) }, [0, 140]), w(1.5)],
+    tip: [w(0), w(0.6, { all: m(0, 0.1, -0.1, [-16, 0, 0]) }, [0, 0]), w(1.05, { all: m(0, 0.14, -0.16, [-22, 0, 0]) }, [0, 0]), w(1.3, { all: m(0, 0.36, 0.3, [84, 0, 0]) }, [0, 0]), w(1.9, { all: m(0, 0.36, 0.3, [84, 0, 0]), legL: r(-30), legR: r(20) }, [30, 30]), w(2.6, { all: m(0, 0.3, 0.2, [60, 0, 0]), legL: r(20), legR: r(-30) }, [40, 40]), w(3.1)],
+    fall: [w(0), w(0.35, { all: r(16) }, [0, 0]), w(0.65, { all: m(0, 0.36, 0.3, [86, 0, 0]) }, [0, 0]), w(1.6, { all: m(0, 0.36, 0.3, [84, 5, 0]), legL: r(-40), legR: r(30) }, [20, 20]), w(2.6, { all: m(0, 0.36, 0.3, [84, -5, 0]), legL: r(30), legR: r(-40) }, [26, 26]), w(3.3, { all: m(0, 0.3, 0.2, [56, 0, 0]), ...hands(0.5, 20) }, [90, 90]), w(4)],
+    whirl: [w(0), w(0.5, { case: r(0, 50) }, [20, 20]), w(0.68, { case: r(0, 62) }, [24, 24]), w(0.75, { case: r(0, 30) }, [96, 96]), w(1.0, { case: r(0, -300) }, [110, 110]), w(1.3, { case: r(0, -360) }, [70, 70]), w(1.9, { case: r(0, -360) })],
+    hurt: [w(0, { case: r(-14, 10) }, [30, 60]), w(0.6)],
+    open: [w(0, { case: r(-20, 0, 6) }, [120, 130]), w(0.4, { case: r(6), ...hands(0.5, 10, 20) }, [140, 140]), w(1.8, { case: r(8), ...hands(0.5, 10, 20) }, [134, 134]), w(2.2)],
+    dead: [w(0, { case: r(-8) }, [100, 100]), w(0.8, { all: m(0, 0.36, 0, [-86, 0, 0]) }, [140, 140]), w(3, { all: m(0, 0.36, 0, [-88, 0, 0]) }, [160, 160])],
+  },
+};
+
+const both = (x: number, wide: number, fore = 0): Record<string, Put> => ({ armL: r(x, 0, -wide), armR: r(x, 0, wide), foreL: r(fore), foreR: r(fore) });
+const catcher: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 1.0, 0], size: [0.46, 0.8, 0.28], mid: [0, 0.4, 0], look: 'cloth' },
+    // The head lies folded back between the shoulders: it has looked up for too long.
+    { id: 'head', on: 'body', at: [0, 0.8, -0.1], size: [0.26, 0.42, 0.26], mid: [0, 0.2, 0], look: 'face' },
+    { id: 'armL', on: 'body', at: [-0.32, 0.7, 0], size: [0.15, 1.0, 0.15], mid: [0, -0.48, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.32, 0.7, 0], size: [0.15, 1.0, 0.15], mid: [0, -0.48, 0], look: 'skin' },
+    { id: 'foreL', on: 'armL', at: [0, -0.98, 0], size: [0.13, 1.0, 0.13], mid: [0, -0.48, 0], look: 'skin' }, { id: 'foreR', on: 'armR', at: [0, -0.98, 0], size: [0.13, 1.0, 0.13], mid: [0, -0.48, 0], look: 'skin' },
+    { id: 'palmL', on: 'foreL', at: [0, -1.05, 0], size: [0.36, 0.36, 0.1], look: 'skin' }, { id: 'palmR', on: 'foreR', at: [0, -1.05, 0], size: [0.36, 0.36, 0.1], look: 'skin' },
+    { id: 'legL', on: 'all', at: [-0.14, 1.0, 0], size: [0.18, 0.96, 0.2], mid: [0, -0.5, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.14, 1.0, 0], size: [0.18, 0.96, 0.2], mid: [0, -0.5, 0], look: 'cloth' },
+  ],
+  stand: ['listen'], walk: ['walk'], loops: { listen: 3.6, walk: 1.4 },
+  poses: {
+    listen: [k(0, { body: r(10), head: r(-86), ...both(-26, 16, -30) }), k(1.8, { body: r(8, 8), head: r(-90, 14), ...both(-32, 20, -36) }), k(3.6, { body: r(10), head: r(-86), ...both(-26, 16, -30) })],
+    walk: [k(0, { body: r(14, 6), head: r(-88), ...both(-40, 14, -30), legL: r(24), legR: r(-24) }), k(0.7, { body: r(14, -6), head: r(-88), ...both(-40, 14, -30), legL: r(-24), legR: r(24) }), k(1.4, { body: r(14, 6), head: r(-88), ...both(-40, 14, -30), legL: r(24), legR: r(-24) })],
+    catch: [k(0, { body: r(10), head: r(-86), ...both(-26, 16, -30) }), k(0.55, { all: m(0, -0.12, -0.15), body: r(-14), head: r(-60), ...both(-30, 96, -8), legL: r(-26), legR: r(18) }), k(0.82, { all: m(0, -0.2, -0.2), body: r(-18), head: r(-56), ...both(-36, 104, -8), legL: r(-32), legR: r(22) }),
+      k(1.0, { body: r(40), head: r(-70), ...both(-110, 40, -4), legL: r(-40), legR: r(40) }), k(1.2, { all: m(0, -0.3, 0), body: r(56), head: r(-70), ...both(-124, -8, -20), legL: r(-50), legR: r(46) }), k(2.0, { body: r(20), head: r(-80), ...both(-60, 0, -70) })],
+    crush: [k(0, { all: m(0, -0.3, 0), body: r(50), head: r(-50), ...both(-110, -10, -50), legL: r(-50), legR: r(46) }), k(0.5, { body: r(16), head: r(10), ...both(-78, -14, -78) }), k(1.3, { body: r(20, 8), head: r(24), ...both(-78, -18, -84) }), k(1.9, { body: r(10), head: r(-86), ...both(-26, 16, -30) })],
+    // It looks for once: at its two empty hands.
+    missed: [k(0, { all: m(0, -0.3, 0), body: r(56), head: r(-60), ...both(-124, -8, -20), legL: r(-50), legR: r(46) }), k(0.6, { body: r(8), head: r(24), ...both(-40, 6, -96) }), k(1.7, { body: r(12), head: r(34), ...both(-44, 4, -104) }), k(2.5, { body: r(10), head: r(20), ...both(-40, 6, -96) }), k(3, { body: r(10), head: r(-86), ...both(-26, 16, -30) })],
+    sweep: [k(0, { body: r(10), head: r(-86) }), k(0.45, { body: r(6, 70), head: r(-80), armR: r(-70, 40, 20), foreR: r(-6), armL: r(-40, 0, -30), legL: r(-16), legR: r(16) }), k(0.62, { body: r(6, 80), head: r(-80), armR: r(-74, 46, 20), foreR: r(-6), armL: r(-40, 0, -30), legL: r(-20), legR: r(18) }), k(0.74, { body: r(12, 50), head: r(-80), armR: r(-88, 20, 0), foreR: r(0) }), k(0.98, { body: r(14, -80), head: r(-80), armR: r(-88, -20, 0), foreR: r(-4) }), k(1.3, { body: r(12, -70), head: r(-84), armR: r(-70), foreR: r(-20) }), k(1.7, { body: r(10), head: r(-86), ...both(-26, 16, -30) })],
+    hurt: [k(0, { body: r(-24, 14), head: r(-70), ...both(-40, 40, -20) }), k(0.6, { body: r(10), head: r(-86), ...both(-26, 16, -30) })],
+    open: [k(0, { body: r(-30), head: r(-80), ...both(-20, 80, -10) }), k(0.4, { all: m(0, -0.4, 0), body: r(34), head: r(-40), ...both(-40, 20, -30), legL: r(-80), legR: r(30) }), k(1.8, { all: m(0, -0.4, 0), body: r(30), head: r(-40), ...both(-36, 20, -30), legL: r(-80), legR: r(30) }), k(2.2, { body: r(10), head: r(-86) })],
+    dead: [k(0, { body: r(-10), head: r(-80), ...both(-90, 20, -20) }), k(0.9, { all: m(0, 0.14, 0, [-84, 0, 0]), head: r(-10), ...both(-24, 76, -10) }), k(3, { all: m(0, 0.12, 0, [-88, 0, 0]), head: r(0), ...both(-6, 88, -4) })],
+  },
+};
+
+const gone: Put = { s: [0, 0, 0] };
+/** The thing leaves its hand over the shoulder at 0.5 and comes down `far` behind it at 0.9. */
+const throws = (far: number): Key[] => {
+  const arc = (q: number): Put => m(0, 1.3 + 4.6 * q * (1 - q) + (0.12 - 1.3) * q, -0.4 - (far - 0.4) * q, [q * 400, 0, q * 200]);
+  return [k(0, { body: r(56), armL: r(-70), armR: r(-70), thing: gone }), k(0.3, { body: r(66), armL: r(-84), armR: r(-84), thing: { m: [0, 0.2, 0.55], s: [0.6, 0.6, 0.6] } }), k(0.5, { body: r(-6), armL: r(-190, 0, -10), armR: r(-190, 0, 10), thing: arc(0) }), k(0.6, { body: r(-14), armL: r(-200, 0, -16), armR: r(-200, 0, 16), thing: arc(0.25) }), k(0.7, { body: r(-14), armL: r(-190, 0, -16), armR: r(-190, 0, 16), thing: arc(0.5) }), k(0.8, { body: r(4), armL: r(-120), armR: r(-120), thing: arc(0.75) }), k(0.9, { body: r(20), armL: r(-90), armR: r(-90), thing: arc(1) }), k(1.3, { body: r(50), armL: r(-70), armR: r(-70), thing: arc(1) }), k(1.34, { body: r(52), armL: r(-70), armR: r(-70), thing: { ...arc(1), s: [0, 0, 0] } }), k(1.5, { body: r(56), armL: r(-70), armR: r(-70), thing: gone })];
+};
+const rm = (t: number, p: Record<string, Put> = {}): Key => k(t, { thing: gone, ...p });
+const rummager: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 0.46, 0], size: [0.34, 0.5, 0.26], mid: [0, 0.22, 0], look: 'cloth' },
+    { id: 'head', on: 'body', at: [0, 0.48, 0.06], size: [0.22, 0.22, 0.24], mid: [0, 0.08, 0.04], look: 'skin' },
+    { id: 'pack', on: 'body', at: [0, 0.3, -0.16], size: [0.74, 0.7, 0.62], mid: [0, 0.1, -0.3], look: 'stone' },
+    { id: 'armL', on: 'body', at: [-0.2, 0.4, 0.04], size: [0.1, 0.56, 0.1], mid: [0, -0.27, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.2, 0.4, 0.04], size: [0.1, 0.56, 0.1], mid: [0, -0.27, 0], look: 'skin' },
+    { id: 'legL', on: 'all', at: [-0.1, 0.46, 0], size: [0.13, 0.44, 0.15], mid: [0, -0.23, 0], look: 'skin' }, { id: 'legR', on: 'all', at: [0.1, 0.46, 0], size: [0.13, 0.44, 0.15], mid: [0, -0.23, 0], look: 'skin' },
+    { id: 'thing', on: 'all', at: [0, 0, 0], size: [0.4, 0.3, 0.34], look: 'iron' },
+  ],
+  stand: ['rummage', 'laden'], walk: ['run', 'heavy'], loops: { rummage: 1.4, run: 0.6, laden: 2, heavy: 1.4 },
+  poses: {
+    rummage: [rm(0, { body: r(60), armL: r(-90), armR: r(-50) }), rm(0.7, { body: r(56, 8), armL: r(-50), armR: r(-90) }), rm(1.4, { body: r(60), armL: r(-90), armR: r(-50) })],
+    run: [rm(0, { body: r(28, 0, 6), armL: r(20), armR: r(-60), legL: r(-50), legR: r(40) }), rm(0.3, { all: m(0, 0.08, 0), body: r(28, 0, -6), armL: r(-60), armR: r(20), legL: r(40), legR: r(-50) }), rm(0.6, { body: r(28, 0, 6), armL: r(20), armR: r(-60), legL: r(-50), legR: r(40) })],
+    laden: [rm(0, { body: r(44), pack: { s: [1.25, 1.25, 1.25] }, armL: r(-30), armR: r(-30) }), rm(1, { body: r(48), pack: { s: [1.25, 1.22, 1.25] }, armL: r(-36), armR: r(-36) }), rm(2, { body: r(44), pack: { s: [1.25, 1.25, 1.25] }, armL: r(-30), armR: r(-30) })],
+    heavy: [rm(0, { body: r(46, 0, 8), pack: { s: [1.25, 1.25, 1.25] }, legL: r(-26), legR: r(22) }), rm(0.7, { body: r(46, 0, -8), pack: { s: [1.25, 1.25, 1.25] }, legL: r(22), legR: r(-26) }), rm(1.4, { body: r(46, 0, 8), pack: { s: [1.25, 1.25, 1.25] }, legL: r(-26), legR: r(22) })],
+    throw3: throws(3), throw5: throws(5), throw7: throws(7),
+    swing: [rm(0, { body: r(30) }), rm(0.42, { all: r(0, -80), body: r(4), pack: m(0, 0.1, -0.1), armL: r(-60, 0, -40), armR: r(-60, 0, 40) }), rm(0.56, { all: r(0, -92), body: r(2), pack: m(0, 0.1, -0.1) }), rm(0.64, { all: r(0, -40), body: r(8), pack: m(0, 0.05, -0.9) }), rm(0.84, { all: r(0, 270), body: r(8), pack: m(0, 0.05, -0.9) }), rm(1.1, { all: r(0, 340), body: r(20) }), rm(1.6, { all: r(0, 360), body: r(30) })],
+    swing2: [rm(0, { body: r(44), pack: { s: [1.25, 1.25, 1.25] } }), rm(0.55, { all: r(0, -90), body: r(10), pack: { m: [0, 0.1, -0.1], s: [1.25, 1.25, 1.25] } }), rm(0.78, { all: r(0, -110), body: r(4), pack: { m: [0, 0.1, -0.1], s: [1.25, 1.25, 1.25] } }), rm(0.87, { all: r(0, -60), body: r(8), pack: { m: [0, 0.05, -1.2], s: [1.25, 1.25, 1.25] } }), rm(1.12, { all: r(0, 270), body: r(8), pack: { m: [0, 0.05, -1.2], s: [1.25, 1.25, 1.25] } }), rm(1.5, { all: r(0, 350), body: r(40), pack: { s: [1.25, 1.25, 1.25] } }), rm(2.2, { all: r(0, 360), body: r(44), pack: { s: [1.25, 1.25, 1.25] } })],
+    scatter: [rm(0, { body: r(20), pack: { s: [1.3, 0.8, 1.3] } }), rm(0.4, { all: m(0, -0.3, 0), body: r(14), legL: r(-86), legR: r(-86), pack: { m: [0, -0.3, 0.1], s: [1.7, 0.3, 1.9] } }), rm(1.4, { all: m(0, -0.3, 0), body: r(34, 30), legL: r(-86), legR: r(-86), armL: r(-60), armR: r(-30), pack: { m: [0, -0.3, 0.1], s: [1.6, 0.34, 1.8] } }), rm(2.4, { all: m(0, -0.3, 0), body: r(34, -30), legL: r(-86), legR: r(-86), armL: r(-30), armR: r(-60), pack: { m: [0, -0.2, 0], s: [1.2, 0.7, 1.3] } }), rm(3)],
+    hurt: [rm(0, { body: r(-20, 20), armL: r(-60, 0, -50), armR: r(-60, 0, 50) }), rm(0.6, { body: r(30) })],
+    open: [rm(0, { body: r(-30) }), rm(0.4, { all: m(0, -0.3, 0), body: r(-14), legL: r(-86), legR: r(-86), armL: r(-20, 0, -40), armR: r(-20, 0, 40) }), rm(1.9, { all: m(0, -0.3, 0), body: r(-10), legL: r(-86), legR: r(-86), armL: r(-20, 0, -40), armR: r(-20, 0, 40) }), rm(2.2)],
+    dead: [rm(0, { body: r(20) }), rm(0.7, { all: m(0, 0.1, 0.2, [84, 0, 0]), pack: { m: [0, 0.1, -0.1], s: [1.2, 1, 0.7] } }), rm(3, { all: m(0, 0.1, 0.2, [86, 0, 0]), pack: { m: [0, 0.1, -0.1], s: [1.3, 1, 0.5] } })],
+  },
+};
+
+// Six of them round the table; the second, fourth and sixth are the ones that are lost (lump4 to lump6; lump1 to lump3 are the legs).
+const KIN: [id: string, at: number][] = [['kin1', 0], ['lump4', 60], ['kin2', 120], ['lump5', 180], ['kin3', 240], ['lump6', 300]];
+const HOUSE = ['floor', 'wallL', 'wallR', 'wallB', 'postL', 'postR', 'lintel', 'roofL', 'roofR', 'dark', 'doorL', 'doorR', 'handL', 'handR', 'lump1', 'lump2', 'lump3', 'legBL', 'legBR', 'legMR'];
+/** The house: nobody is seen but their hands. `lean` turns the whole of it. */
+const h1 = (t: number, p: Record<string, Put> = {}, door = 0): Key => k(t, { table: gone, ...Object.fromEntries(KIN.map(([id]) => [id, gone])), handL: gone, handR: gone, doorL: r(0, -door), doorR: r(0, door), ...p });
+/** The family: `out` metres further from the table, leaning so far, turned round it so far. */
+const h2 = (t: number, out = 0, lean = 0, turn = 0, p: Record<string, Put> = {}, up: number[] = []): Key => k(t, { ...Object.fromEntries(HOUSE.map((id) => [id, gone])), ...Object.fromEntries(KIN.map(([id, at], i) => { const a = (at + turn) * Math.PI / 180; return [id, { r: [lean, at + turn, 0], m: [Math.sin(a) * out, up[i] ?? 0, Math.cos(a) * out] } as Put]; })), ...p });
+const household: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'house', on: 'all', at: [0, 1.4, 0], look: 'cloth' },
+    { id: 'floor', on: 'house', at: [0, 0, 0], size: [5.2, 0.24, 4.4], look: 'cloth' }, { id: 'wallB', on: 'house', at: [0, 1.3, -2.1], size: [5, 2.4, 0.2], look: 'cloth' }, { id: 'wallL', on: 'house', at: [-2.5, 1.3, 0], size: [0.2, 2.4, 4.1], look: 'cloth' }, { id: 'wallR', on: 'house', at: [2.5, 1.3, 0], size: [0.2, 2.4, 4.1], look: 'cloth' },
+    { id: 'postL', on: 'house', at: [-1.65, 1.3, 2.1], size: [1.6, 2.4, 0.2], look: 'cloth' }, { id: 'postR', on: 'house', at: [1.65, 1.3, 2.1], size: [1.6, 2.4, 0.2], look: 'cloth' }, { id: 'lintel', on: 'house', at: [0, 2.34, 2.1], size: [1.7, 0.34, 0.2], look: 'cloth' },
+    { id: 'roofL', on: 'house', at: [-1.4, 3.1, 0], size: [3.2, 0.16, 4.9], look: 'stone' }, { id: 'roofR', on: 'house', at: [1.4, 3.1, 0], size: [3.2, 0.16, 4.9], look: 'stone' }, { id: 'dark', on: 'house', at: [0, 1.2, 1.2], size: [1.6, 2.2, 0.2], look: 'lead' },
+    { id: 'doorL', on: 'house', at: [-0.84, 0.14, 2.22], size: [0.8, 2.0, 0.08], mid: [0.41, 1, 0], look: 'iron' }, { id: 'doorR', on: 'house', at: [0.84, 0.14, 2.22], size: [0.8, 2.0, 0.08], mid: [-0.41, 1, 0], look: 'iron' },
+    { id: 'handL', on: 'house', at: [-0.4, 1.1, 1.4], size: [0.24, 0.24, 1], mid: [0, 0, 0.5], look: 'skin' }, { id: 'handR', on: 'house', at: [0.4, 0.8, 1.4], size: [0.24, 0.24, 1], mid: [0, 0, 0.5], look: 'skin' },
+    { id: 'lump1', on: 'house', at: [-2.1, -0.1, 1.8], size: [0.5, 1.3, 0.5], mid: [0, -0.62, 0], look: 'skin' }, { id: 'lump2', on: 'house', at: [2.1, -0.1, 1.8], size: [0.5, 1.3, 0.5], mid: [0, -0.62, 0], look: 'skin' }, { id: 'lump3', on: 'house', at: [-2.2, -0.1, 0], size: [0.5, 1.3, 0.5], mid: [0, -0.62, 0], look: 'skin' },
+    { id: 'legMR', on: 'house', at: [2.2, -0.1, 0], size: [0.5, 1.3, 0.5], mid: [0, -0.62, 0], look: 'skin' }, { id: 'legBL', on: 'house', at: [-2.1, -0.1, -1.8], size: [0.5, 1.3, 0.5], mid: [0, -0.62, 0], look: 'skin' }, { id: 'legBR', on: 'house', at: [2.1, -0.1, -1.8], size: [0.5, 1.3, 0.5], mid: [0, -0.62, 0], look: 'skin' },
+    { id: 'table', on: 'all', at: [0, 0.8, 0], size: [1.5, 0.12, 1.5], look: 'cloth' },
+    ...KIN.map(([id]): Part => ({ id, on: 'all', at: [0, 0, 0], size: [0.5, 1.7, 0.34], mid: [0, 0.86, 1.45], look: 'skin' })),
+    ...KIN.filter(([id]) => id.startsWith('kin')).flatMap(([id]): Part[] => [{ id: id + 'h', on: id, at: [0, 1.75, 1.5], size: [0.28, 0.32, 0.28], mid: [0, 0.14, 0], look: 'face' }, { id: id + 'a', on: id, at: [0, 1.3, 1.5], size: [0.16, 0.16, 1], mid: [0, 0, 0.5], look: 'skin' }]),
+  ],
+  stand: ['stands', 'round'], walk: ['walks', 'dance'], loops: { stands: 3, walks: 1.6, round: 4, dance: 1.2, count: 6 },
+  poses: {},
+};
+const roofs: Record<string, Put> = { roofL: r(0, 0, 24), roofR: r(0, 0, -24) };
+const kinless: Record<string, Put> = Object.fromEntries(KIN.filter(([id]) => id.startsWith('kin')).flatMap(([id]) => [[id + 'h', gone], [id + 'a', gone]]));
+const h = (t: number, p: Record<string, Put> = {}, door = 0): Key => h1(t, { ...roofs, ...kinless, ...p }, door);
+/** Their arms: this long, and raised so far. */
+const reach = (long: number, up = 0): Record<string, Put> => Object.fromEntries(KIN.filter(([id]) => id.startsWith('kin')).map(([id]) => [id + 'a', { r: [-up, 0, 0], s: [1, 1, long] } as Put]));
+const out1 = (long: number): Record<string, Put> => ({ handL: { r: [6, 6, 0], s: [1, 1, long] }, handR: { r: [6, -6, 0], s: [1, 1, long] } });
+/** One foot after the other: who lifts it now. */
+const foot = (n: number): number[] => KIN.map((_, i) => (i === n ? 0.32 : 0));
+household.poses = {
+  count: [h(0), h(3, { house: m(0, -0.05, 0) }, 6), h(6)],
+  stands: [h(0), h(1.5, { house: m(0, -0.08, 0, [1, 0, 1]) }), h(3)],
+  walks: [h(0, { house: r(0, 0, 4), lump1: r(-20), legBR: r(-20), legMR: r(16), lump2: r(20), legBL: r(20), lump3: r(-14) }), h(0.8, { house: r(0, 0, -4), lump1: r(20), legBR: r(20), legMR: r(-16), lump2: r(-20), legBL: r(-20), lump3: r(14) }), h(1.6, { house: r(0, 0, 4), lump1: r(-20), legBR: r(-20), legMR: r(16), lump2: r(20), legBL: r(20), lump3: r(-14) })],
+  lurch: [h(0), h(0.7, { house: m(0, 0.1, -0.7, [-15, 0, 8]) }), h(1.05, { house: m(0, 0.15, -0.9, [-19, 0, 12]) }), h(1.28, { house: m(0, 0, 0.3, [14, 0, -4]), lump1: r(-40), lump2: r(-40) }), h(1.6, { house: m(0, -0.5, 0.6, [24, 0, -6]), lump1: r(-60), lump2: r(-60), legBL: r(40), legBR: r(40) }), h(2.4, { house: m(0, -0.5, 0.4, [18, 0, -4]), lump1: r(-50), lump2: r(-50) }), h(3.1)],
+  kick: [h(0), h(0.6, { house: m(0, 0.25, 0, [0, 0, -9]), lump1: r(0, 0, 0), legMR: r(0, 0, 20), lump3: m(0, 0.7, 0, [0, 0, -40]), lump2: r(0, 0, 14) }), h(0.8, { house: m(0, 0.3, 0, [0, 0, -11]), lump3: m(0, 0.8, 0, [0, 0, -46]), lump1: m(0, 0.7, 0, [0, 0, -40]) }), h(0.92, { house: m(0, -0.2, 0, [0, 0, 4]), lump1: r(0, 0, -30), lump2: r(0, 0, 30), lump3: r(0, 0, -30), legMR: r(0, 0, 30) }), h(1.8)],
+  kick2: [h(0), h(0.5, { house: m(0, 0.3, 0, [0, 0, 11]), legMR: m(0, 0.8, 0, [0, 0, 46]), lump2: m(0, 0.7, 0, [0, 0, 40]) }), h(0.7, { house: m(0, 0.34, 0, [0, 0, 13]), legMR: m(0, 0.85, 0, [0, 0, 50]), lump2: m(0, 0.75, 0, [0, 0, 44]) }), h(0.82, { house: m(0, -0.2, 0, [0, 0, -4]), lump1: r(0, 0, -30), lump2: r(0, 0, 30), lump3: r(0, 0, -30), legMR: r(0, 0, 30) }), h(2.2)],
+  grab: [h(0), h(0.6, { house: m(0, 0, -0.2, [-6, 0, 0]), ...out1(0.9) }, 96), h(1.05, { house: m(0, 0, -0.3, [-9, 0, 0]), ...out1(1.2) }, 112), h(1.3, { house: m(0, -0.5, 0.3, [13, 0, 0]), ...out1(3.1) }, 116), h(1.46, { house: m(0, -0.5, 0.3, [14, 0, 0]), ...out1(3.3) }, 116), h(2.1, { house: m(0, -0.2, 0, [5, 0, 0]), ...out1(1.0) }, 90), h(2.8)],
+  sit: [h(0), h(0.8, { house: m(0, 0.6, 0), lump1: { s: [1, 1.4, 1] }, lump2: { s: [1, 1.4, 1] }, lump3: { s: [1, 1.4, 1] }, legMR: { s: [1, 1.4, 1] }, legBL: { s: [1, 1.4, 1] }, legBR: { s: [1, 1.4, 1] } }), h(1.36, { house: m(0, 0.8, 0), lump1: { s: [1, 1.55, 1] }, lump2: { s: [1, 1.55, 1] }, lump3: { s: [1, 1.55, 1] }, legMR: { s: [1, 1.55, 1] }, legBL: { s: [1, 1.55, 1] }, legBR: { s: [1, 1.55, 1] } }),
+    h(1.5, { house: m(0, -1.2, 0), lump1: r(0, 0, -80), lump2: r(0, 0, 80), lump3: r(0, 0, -80), legMR: r(0, 0, 80), legBL: r(0, 0, -80), legBR: r(0, 0, 80) }), h(2.9, { house: m(0, -1.2, 0), lump1: r(0, 0, -80), lump2: r(0, 0, 80), lump3: r(0, 0, -80), legMR: r(0, 0, 80), legBL: r(0, 0, -80), legBR: r(0, 0, 80) }, 14), h(3.7)],
+  catch: [h(0, { house: m(0, 0.2, 0, [-8, 0, 0]) }), h(0.5, { house: m(0, -0.3, 0) }), h(1.4, { house: m(0, -0.1, 0, [0, 0, 4]) }), h(2)],
+  // The front goes down, the sill lies on the ground, the door stands open towards him.
+  open: [h(0, { house: r(-8, 0, 5) }), h(0.45, { house: m(0, -0.72, 0.2, [16, 0, 0]), lump1: r(-70), lump2: r(-70) }, 104), h(2.7, { house: m(0, -0.72, 0.2, [16, 0, 0]), lump1: r(-70), lump2: r(-70) }, 110), h(3.2)],
+  collapse: [h(0), h(0.9, { house: m(0, -0.9, 0, [6, 0, 12]), lump1: r(0, 0, -80), lump3: r(0, 0, -80), legBL: r(0, 0, -80) }), h(1.7, { house: m(0, -1.25, 0), roofL: m(-1.6, -1.6, 0, [0, 0, 80]), roofR: m(1.6, -1.6, 0, [0, 0, -80]), wallL: m(-0.9, -1.2, 0, [0, 0, 84]), wallR: m(0.9, -1.2, 0, [0, 0, -84]), wallB: m(0, -1.2, -0.9, [-84, 0, 0]), postL: m(0, -1.2, 0.9, [84, 0, 0]), postR: m(0, -1.2, 0.9, [84, 0, 0]), lintel: gone }, 100), h2(2.1, -0.6, 0, 0, reach(0.3)), h2(3.2, 0, 0, 60, reach(0.4)), h2(3.8, 0, 0, 60, reach(0.4))],
+  round: [h2(0, 0, 0, 0, reach(0.4)), h2(2, 0.05, 2, 30, reach(0.45)), h2(4, 0, 0, 60, reach(0.4))],
+  dance: [h2(0, 0, 4, 0, reach(0.5), foot(0)), h2(0.6, 0.05, 6, 30, reach(0.5), foot(3)), h2(1.2, 0, 4, 60, reach(0.5), foot(5))],
+  // Drawn close to the table, turned back; then all of them fly out, arms and all, once round.
+  ring: [h2(0, 0, 0, 0, reach(0.4)), h2(0.6, -0.35, -8, 50, reach(0.2, 20)), h2(0.88, -0.4, -10, 62, reach(0.2, 20)), h2(0.97, 0.5, 14, 40, reach(1.9)), h2(1.6, 0.6, 16, -320, reach(2.0)), h2(1.9, 0.2, 6, -360, reach(0.9)), h2(2.2, 0, 0, -360, reach(0.4))],
+  ringback: [h2(0, 0.3, 8, 0, reach(1.0)), h2(0.5, -0.3, -8, -50, reach(0.2, 20)), h2(0.72, -0.35, -10, -60, reach(0.2, 20)), h2(0.82, 0.5, 14, -40, reach(1.9)), h2(1.35, 0.6, 16, 320, reach(2.0)), h2(1.7, 0.2, 6, 360, reach(0.9)), h2(2.3, 0, 0, 360, reach(0.4))],
+  close: [h2(0, 0, 0, 0, reach(0.4)), h2(0.5, 0.3, -14, 0, reach(0.8, 70)), h2(1.0, 0.35, -18, 0, reach(0.9, 80)), h2(1.15, 0.7, 34, 0, reach(1.0, -10)), h2(1.9, 0.6, 30, 0, reach(0.9, -10)), h2(2.7, 0, 0, 0, reach(0.4))],
+  fling: [h2(0, 0, 0, 0, reach(0.4)), h2(0.45, 0, -4, 70, reach(0.6, 10)), h2(0.62, 0, -4, 84, { ...reach(0.6, 10), kin1a: { s: [1, 1, 2.2] } }), h2(0.82, 0.2, 6, 76, { ...reach(0.5), kin1a: { s: [1.4, 1.4, 4] } }), h2(1.02, 0.2, 6, -80, { ...reach(0.5), kin1a: { s: [1.4, 1.4, 4] } }), h2(1.5, 0, 0, -50, { ...reach(0.5), kin1a: { s: [1, 1, 1.4] } }), h2(1.9, 0, 0, -60, reach(0.4))],
+  count2: [h2(0, 0, 0, 0, reach(0.3)), ...KIN.flatMap((_, i) => [h2(0.35 * (i + 1) - 0.17, 0, 0, 0, reach(0.3), foot(i)), h2(0.35 * (i + 1), 0, 0, 0, reach(0.3))]), h2(2.4, -0.2, -6, 0, reach(0.2)), h2(2.86, -0.3, -10, 0, reach(0.2, 10)), h2(3.0, 0.5, 14, 0, reach(2.3)), h2(3.2, 0.5, 14, 0, reach(2.4)), h2(4.0, 0.1, 4, 0, reach(0.8)), h2(4.6, 0, 0, 0, reach(0.4))],
+  relink: [h2(0, 0.3, -16, 0, reach(0.8, 40)), h2(0.8, 0.1, -6, 14, reach(0.9, 10)), h2(1.5, -0.1, 4, 6, reach(0.5)), h2(2, 0, 0, 0, reach(0.4))],
+  open2: [h2(0, 0.3, -20, 0, reach(0.8, 50)), h2(0.5, 0.5, 40, 0, reach(0.4, -30)), h2(2.8, 0.5, 38, 0, reach(0.4, -30)), h2(3.2, 0, 0, 0, reach(0.4))],
+  // They sit down on the ground, one after the other, still hand in hand. The table stays.
+  dead: [h2(0, 0.2, -10, 0, reach(0.6)), h2(1.4, 0.1, 6, 0, reach(0.3), KIN.map((_, i) => (i < 3 ? -0.7 : 0))), h2(2.6, 0, 8, 0, reach(0.2), KIN.map(() => -0.8)), h2(4, 0, 10, 0, reach(0.1), KIN.map(() => -1.7))],
+};
+
+export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household };
 
 const NONE: Required<Put> = { r: [0, 0, 0], m: [0, 0, 0], s: [1, 1, 1] };
 /** How every part is put at this moment of a pose. Between two keys it eases in and out; loops go round. */

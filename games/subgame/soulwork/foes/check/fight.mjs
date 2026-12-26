@@ -13,10 +13,12 @@ const SETS = {
   tethered: ['tethered'], leadback: ['leadback'], hookarm: ['hookarm'],
   'two tethered': ['tethered', 'tethered'], 'lead+hook': ['leadback', 'hookarm'], 'three mixed': ['tethered', 'leadback', 'hookarm'], 'four': ['tethered', 'tethered', 'leadback', 'hookarm'],
   swallower: ['swallower'],
+  shutin: ['shutin'], catcher: ['catcher'], rummager: ['rummager'], 'rummagers': ['rummager', 'rummager', 'rummager'], 'catch+rum': ['catcher', 'rummager', 'rummager'], 'shut+catch': ['shutin', 'catcher'],
+  household: ['household'],
 };
 
 export function play(set, who, seed, watch) {
-  const r = rnd(seed), p = WHO[who], boss = set[0] === 'swallower';
+  const r = rnd(seed), p = WHO[who], boss = !!GREY[set[0]].boss;
   const f = new Ring(GREY, set.map((sort, i) => ({ sort, x: (i - (set.length - 1) / 2) * 2.2, z: (boss ? 7 : 6) + (sort === 'hookarm' ? 2 : 0) })), rnd(seed + 11), arm);
   const knowsStone = r() < p.knows + 0.1;
   const pack = new Pack(GREY, rnd(seed + 7));
@@ -27,33 +29,38 @@ export function play(set, who, seed, watch) {
     const orders = pack.step(DT, h, f.foes, f.field);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
     // The one it fights: whoever lies open, then the nearest.
-    const soft = (b) => { const m = f.move(b); return b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > long && b.t > m.miss); };
+    // A wardrobe is struck into while its doors stand open and there is time to be gone again.
+    const shut = (b) => GREY[b.sort].plate?.front && b.stance !== 'open', opened = (b) => { const m = f.move(b); return !!m?.bare && b.t > m.bare[0] - 0.2 && b.t < m.bare[1] - 0.35 && (b.t > m.miss || m.hit - b.t > 0.55); };
+    const soft = (b) => { const m = f.move(b); if (shut(b)) return opened(b); if (GREY[b.sort].digs) return !(m?.shape === 'burst' && !m.at && b.t < m.miss); return b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > long && b.t > m.miss); };
     up.sort((a, b) => dist(a) - (soft(a) ? 2.5 : 0) - dist(b) + (soft(b) ? 2.5 : 0));
     const t = up[0], w = { ...NO, target: up[0] }, d = dist(t), a = bearing(h, t) / DEG;
     const go = (ang, k = 1) => { w.x = Math.sin(ang) * k; w.z = Math.cos(ang) * k; };
+    // An edge that goes round reaches him some time after it is let loose; a thing thrown comes down away from the thrower.
+    const round = (b, m) => { if (m.shape !== 'sweep' || GREY[b.sort].id === 'swallower') return 0; const [a, c] = m.path, q = angle(bearing(b, h) - b.face); for (let i = 0; i <= 20; i++) { const k = i / 20, e = a + (c - a) * k * k * (3 - 2 * k); if ((c > a ? e + 8 >= q : e - 8 <= q)) return k * (m.miss - m.hit); } return 0; };
+    const spot = (b, m) => { const s = Math.sin(b.face / DEG), c = Math.cos(b.face / DEG); return { x: b.x + s * m.at[1] + c * m.at[0], z: b.z + c * m.at[1] - s * m.at[0] }; };
     // What is coming, and what this one makes of it.
     let danger = null;
     for (const b of up) {
       const m = f.move(b); if (!m || !m.damage || b.t > m.miss) continue;
       const key = b.id + ':' + Math.round((f.now - b.t / b.pace) * 30) + m.id;
       if (!plans.has(key)) plans.set(key, { read: r() < p.read, err: (r() * 2 - 1) * p.late, greed: r() < p.greed, know: r() < p.knows });
-      const plan = plans.get(key), left = (m.hit - b.t) / b.pace + (m.shape === 'thrust' ? Math.max(0, ((dist(b) + b.r) / m.reach - 0.45) / 0.9) * (m.miss - m.hit) : 0);
-      const range = dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
+      const plan = plans.get(key), left = (m.hit - b.t) / b.pace + (m.shape === 'thrust' ? Math.max(0, ((dist(b) + b.r) / m.reach - 0.45) / 0.9) * (m.miss - m.hit) : round(b, m));
+      const range = m.at ? Math.hypot(spot(b, m).x - h.x, spot(b, m).z - h.z) < m.reach + 0.9 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan };
     }
     const safe = !danger || danger.left > 0.95;
     if (danger && danger.plan.read && who !== 'masher') {
-      const { b, m, left, plan } = danger, to = bearing(h, b) / DEG;
-      if (m.parry && plan.know && dist(b) < 9) { if (left < 0.13 + plan.err && left > -0.05) { w.guard = true; w.guardPress = !held; } else if (dist(b) > 1) go(to, 0.3); }
+      const { b, m, left, plan } = danger, to = bearing(h, m.at ? spot(b, m) : b) / DEG;
+      if (m.parry && !m.at && plan.know && dist(b) < 9) { if (left < 0.13 + plan.err && left > -0.05) { w.guard = true; w.guardPress = !held; } else if (dist(b) > 1) go(to, 0.3); }
       else if (left < 0.16 + plan.err && left > -0.12) { w.roll = true; const out = m.shape === 'burst'; go(to + (out ? Math.PI : m.inner && dist(b) < 4 ? 0.2 : (r() < 0.5 ? 1 : -1) * 1.75)); }
       else if (left > 0.35 && m.shape === 'burst') go(to + Math.PI);
     } else {
       const m = f.move(t), left = m ? (m.hit - t.t) / t.pace : 9, rest = m ? (m.free - t.t) / t.pace : 0;
       // The back of lead: whoever knows does not stand there.
-      const plate = GREY[t.sort].plate && t.stance !== 'open' && !(m && m.open) && Math.abs(angle(bearing(t, h) - t.face)) > 100;
+      const plate = GREY[t.sort].plate?.back && t.stance !== 'open' && !(m && m.open) && Math.abs(angle(bearing(t, h) - t.face)) > 100;
       if (who === 'masher') { if (d > 1.3) go(a); else if (h.stamina > 5) w.light = true; }
       else {
-        const window = soft(t) || (t.stance === 'idle' && r() < 0.03) ;
+        const window = soft(t) || (t.stance === 'idle' && r() < 0.03 && !(shut(t) && who !== 'first'));
         // Two cuts and away: whoever knows it leaves the stone alone after that.
         if (t.stance !== 'act') cuts = 0;
         const stop = t.sort === 'tethered' && m?.id === 'stonefall' && t.t > m.miss && knowsStone && (cuts >= 2 || t.t > 2);
@@ -63,7 +70,7 @@ export function play(set, who, seed, watch) {
         else if (d > (window ? 1.3 : who === 'first' ? 1.6 : 2.0)) go(a, window ? 1 : 0.8);
         else if (window && !plate && h.stamina > 24) { w.light = true; if (h.busy === 'free') cuts++; }
         else if (plate) go(a + 1.7);
-        else if (left < 9 && left > 0.2 && danger?.plan.greed && h.stamina > 24) w.light = true;
+        else if (left < 9 && left > 0.2 && danger?.plan.greed && h.stamina > 24 && !shut(t)) w.light = true;
         else go(a + 1.6, 0.4);
       }
     }

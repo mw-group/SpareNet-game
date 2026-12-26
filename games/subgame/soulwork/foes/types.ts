@@ -11,6 +11,10 @@ export interface Move extends Blow {
   aloft?: readonly [from: number, to: number];
   /** Whom it grabs is carried to the side of the room he came in by, and set down there. */
   carry?: boolean;
+  /** Between these moments its shell stands open: `plate` does not count. */
+  bare?: readonly [from: number, to: number];
+  /** Reaches its own comrades as well; whom it grabs among them is hurt and thrown down. */
+  wild?: boolean;
 }
 
 /** What comes after a move, decided when `at` is reached. The first that fits is taken. */
@@ -53,6 +57,8 @@ export interface Phase {
   enter?: string;
   /** Metres its feet are above the ground. */
   lift: number;
+  /** Its size from now on, and how much less for every piece that is gone (`sheds`). */
+  radius?: number; less?: number;
 }
 
 export interface Sort extends Kind {
@@ -76,6 +82,22 @@ export interface Sort extends Kind {
   moves: Record<string, Move>;
   /** Struck so many times without having answered, it does this at once. */
   answer?: { after: number; do: string };
+  /** Struck from behind while it stands or walks it falls on its face; not again for so many seconds. */
+  fells?: { do: string; cool: number };
+  /** Does not see. It goes where it last heard him, and whoever comes down from above near it is caught in the air. */
+  blind?: { catch: string; near: number };
+  /** Keeps its back to him and has work of its own at the points of its round: when he comes near it goes to another. */
+  digs?: boolean;
+  /** Carries off the weight he left; its second phase is how it is then. */
+  steals?: boolean;
+  /** Runs to whatever comes down from above and builds it in: life it gets back, a share of all. */
+  gathers?: { do: string; heal: number; speed: number };
+  /** Every time its balance is gone a leg breaks; with the last one the next phase begins. A laden hero who strikes into the open door breaks through at once. */
+  legs?: number;
+  /** After a piece fell off it. */
+  mends?: string;
+  /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */
+  edge?: { ahead: number; side: number; near: number };
   choices: Choice[];
   links: Link[];
 }
