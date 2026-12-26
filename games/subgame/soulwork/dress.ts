@@ -32,7 +32,7 @@ export interface Kit {
   /** Walls that are painted only on the side one is on, `wide` and `high` metres a piece; around `mid` (x, z) one stands inside. Those farther out than `out` are looked at from outside, in pieces `big` times as large. `laid`: inside it is one smooth wall with a picture laid on it, up to the height `old` an older one. */
   skin?: Record<string, { mid: string[]; wide: number; high: number; at: [number, number]; out: number; big: number; laid?: boolean; old?: number }>;
   /** Heaps of furniture (look `heap`): a face 4 wide and 3 high, open behind, and what lies on its upper edge, 1.2 deep and high. `also`: walls of these looks that stand on the ground and are as high as a heap. `other`: a second face, one in four; `crests`: what sticks out of the upper edge here and there. */
-  heap?: { face: string; top: string; also?: string[]; other?: string; crests?: string[] };
+  heap?: { face: string; top: string; also?: string[]; other?: string[]; crests?: string[] };
   /** Within `r` of a foe of that kind this part stands for the look, one a little turned against the next. */
   near?: { look: string; name: string; foe: string; r: number }[];
   /** How light it is at which height, inside (kit.skin): the light comes from above. */
@@ -258,7 +258,8 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
   for (const w of a.walls) { yield;
     if (out.gone.has(w) || out.body.has(w) || (kit.walls[w.look]?.bare && w.y1 - w.y0 < 2)) continue;
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
-    const n = times(long, 4); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
+    // The end of a parapet, however short, is a stone like the rest of it: its picture is laid by metres.
+    const n = times(long, 4) || (w.look === 'low' && long > 0.4 ? 1 : 0); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
     const pale = kit.pale?.some((p) => Math.hypot(p[0] - (w.a[0] + w.b[0]) / 2, p[1] - (w.a[1] + w.b[1]) / 2) < 2) ? 1.35 : 1, dim = kit.dim?.some((p) => Math.hypot(p[0] - (w.a[0] + w.b[0]) / 2, p[1] - (w.a[1] + w.b[1]) / 2) < 1);
     // What has only a front looks to where there is ground at its foot; its back, seen from afar at most, is the simple form. Holding up the ground there, it needs none.
     let ways = [0], cap = s.mid.length === 0 || (!s.bare && !roofed(w)), open = false, holds = false; const nx = -dz / long, nz = dx / long;
@@ -350,6 +351,8 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     out.gone.add(w);
   }
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1], undefined, p.lean ?? 0); }
+  // No two clocks tell the same time.
+  let clocks = 0; for (const { part } of out.parts) { const p = part as { name: string }; if (p.name === 'p-clock') { const c = ' bcdefghi'[clocks++ % 9]; if (c !== ' ' && made('p-clock-' + c)) p.name = 'p-clock-' + c; } }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !p.turn[2] && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }
   if (kit.houses && made(kit.houses.post)) { const q = yield* houses(a, kit.houses, (name, x, y, z, turn, scale) => { if (made(name)) put(name, x, y, z, turn, scale); }); for (const w of q.gone) out.gone.add(w); out.more.push(...q.more); }
   unglued(out.parts);
@@ -371,7 +374,7 @@ const FLUSH = [[0, -66.6], [-27.8, 26.8]];
 function unglued(parts: Dressed['parts']): void {
   const done = new Map<string, { at: number[]; k: number }[]>();
   for (const { part } of parts) {
-    const p = part as { name: string; at: [number, number, number]; scale: [number, number, number] }, n = p.name.replace(/-far$/, ''), reach = REACH[n];
+    const p = part as { name: string; at: [number, number, number]; scale: [number, number, number] }, n = p.name.replace(/-far$/, '').replace(/^p-heap-[bm]$/, 'p-heap'), reach = REACH[n];
     if (n === 'p-hoist' || n === 'p-knot' || n === 'p-hollow') p.at = [p.at[0], p.at[1] + 0.015, p.at[2]]; else if (n === 'p-arch') p.scale = [p.scale[0], p.scale[1], p.scale[2] * 1.03];
     if (!reach) continue;
     const before = done.get(n) ?? [], [x, y, z] = p.at, used = new Set(before.filter((q) => Math.abs(q.at[0] - x) < reach && Math.abs(q.at[2] - z) < reach && Math.abs(q.at[1] - y) < 12 && (n !== 'p-corner' || q.at[0] !== x || q.at[2] !== z)).map((q) => q.k));
@@ -431,11 +434,14 @@ function* furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, 
       // Under a floor it ends straight; in the open its upper edge is furniture that lies as it fell.
       const open = !a.floors.some((f) => over(f, x, z) && f.p.every((c) => c[2] > w.y1 - 0.8)) && all > 2, cap = open && !heaps.some((o) => o !== w && o.y1 > w.y1 + 1 && Math.abs(o.y0 - w.y1) < 1.2 && apart(o, x, z) < o.t / 2 + 0.1 && ((x - o.a[0]) * (x - o.b[0]) + (z - o.a[1]) * (z - o.b[1])) < 0) ? Math.min(1, all / 4) : 0, high = all - cap * 1.2, m = Math.max(1, Math.round(high / 3)), deep = 0.7;
       const inside = (px: number, py: number, pz: number): boolean => heaps.some((o) => o !== w && o.y0 < py && o.y1 > py + 0.5 && apart(o, px, pz) < o.t / 2 && ((px - o.a[0]) * (px - o.b[0]) + (pz - o.a[1]) * (pz - o.b[1])) < 0);
+      const piles = [kit.heap.face, ...(kit.heap.other ?? []).filter(made)];
       for (const [side, size, off, ax, az, ox, oz] of [[0, long, w.t / 2, ux, uz, nx, nz], [180, long, w.t / 2, ux, uz, -nx, -nz], [90, w.t, long / 2, nx, nz, ux, uz], [-90, w.t, long / 2, nx, nz, -ux, -uz]] as const) {
         if (size < 0.5) continue; const wide = size + 0.36, n = Math.max(1, Math.round(wide / 4)), over = (wide + 0.7) / wide;
         for (let i = 0; i < n; i++) {
           const u = ((i + 0.5) / n - 0.5) * wide, px = x + ax * u + ox * off, pz = z + az * u + oz * off;
-          for (let k = 0; k < m; k++) { const y = w.y0 + k * high / m; if ([-0.35, 0, 0.35].some((e) => !inside(px + ox * 0.4 + ax * e * wide / n, y + high / m / 2, pz + oz * 0.4 + az * e * wide / n))) { const face = made(kit.heap.other) && (i * 7 + k * 5 + Math.round(x * 3 + z)) % 4 === 2 ? kit.heap.other! : kit.heap.face; put(nigh(px, y, pz, ox, oz) ? face : plain(face), px, y, pz, turn + side, [wide / n / 4 * (((i + k) % 2) || side % 180 ? 1 : 1.004), high / m / 3, deep]); } }
+          // Neither beside nor above a piece lies the same one the same way up, and the rows are not level from one to the next.
+          const seed = Math.abs(Math.round(x * 3 + z)) + Math.round(side / 90) + 1, row = (k: number): number => w.y0 + (k + (k > 0 && k < m ? ((i + seed) % 2 ? 0.14 : -0.14) : 0)) * high / m;
+          for (let k = 0; k < m; k++) { const y = row(k), y1 = row(k + 1), way = (i * 2 + k * 5 + seed) % (piles.length * 2); if ([-0.35, 0, 0.35].some((e) => !inside(px + ox * 0.4 + ax * e * wide / n, y + high / m / 2, pz + oz * 0.4 + az * e * wide / n))) { const face = piles[way % piles.length], over = way >= piles.length; put(nigh(px, y, pz, ox, oz) ? face : plain(face), px, over ? y1 : y, pz, turn + side, [wide / n / 4 * (((i + k) % 2) || side % 180 ? 1 : 1.004), (y1 - y) / 3, deep], undefined, over ? 180 : 0); } }
           if (cap) for (let q = 0, r = side % 180 ? 1 : Math.max(1, Math.round(w.t / 2 / 1.2)); q < r; q++) { const inn = side % 180 ? 0 : w.t / 2 / r, back = q * inn; put(q || !nigh(px, w.y1, pz, ox, oz) ? plain(kit.heap.top) : kit.heap.top, px + ax * u * (over - 1) - ox * back, w.y0 + high - (0.12 + ((i * 5 + q * 3) % 4) * 0.05) * cap, pz + az * u * (over - 1) - oz * back, turn + side, [wide * over / n / 4, cap, side % 180 ? 0.7 : Math.max(0.3, inn / 1.2)]); }
         }
       }
@@ -447,8 +453,8 @@ function* furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, 
     }
 
     const list = [kit.things?.[w.look] ?? []].flat().filter((o) => made(o.name)); if (!list.length) continue;
-    // A flat thing that stands on its end.
-    const flat = list.find((o) => o.size[1] < o.size[0] * 0.4); if (flat && all > w.t * 3 && !list.some((o) => o.walls && all > o.size[1] * 0.8 && long > o.size[0] * 0.8)) { const [fw, fh, fd] = flat.size, up = turn + 90; put(flat.name, x + Math.cos(up / DEG) * w.t / 2, w.y0 + all / 2, z - Math.sin(up / DEG) * w.t / 2, up, [all / fw, w.t / fh, long / fd], undefined, 90); out.gone.add(w); continue; }
+    // A flat thing that stands on its end shows its underside.
+    const flat = list.find((o) => o.size[1] < o.size[0] * 0.4); if (flat && all > w.t * 3 && !list.some((o) => o.walls && all > o.size[1] * 0.8 && long > o.size[0] * 0.8)) { const [fw, fh, fd] = flat.size, up = turn - 90; put(flat.name, x + Math.cos(up / DEG) * w.t / 2, w.y0 + all / 2, z - Math.sin(up / DEG) * w.t / 2, up, [all / fw, w.t / fh, long / fd], undefined, 90); out.gone.add(w); continue; }
     const far = (o: Single): number => Math.abs(Math.log(Math.max(long, w.t) / Math.max(o.size[0], o.size[2]))), q = list.find((o) => o.walls && all > o.size[1] * 0.8 && long > o.size[0] * 0.8) ?? list.filter((o) => !o.walls).reduce((m, o) => (far(o) < far(m) ? o : m));
     const [sw, sh, sd] = q.size, fits = (k: number, least = 0.4): boolean => k >= least && k <= 2.6;
     // What lies: a tall thing in a low, long block.
@@ -480,7 +486,14 @@ function lays(a: Area, out: Dressed): void {
 /** Lead that has gone cold: at the foot of the walls it stopped in a bent, uneven edge, and its skin has a few shallow folds. Where it ran on into more lead there is no edge, and over a kerb it hangs down. `tone`: '-w' for the parts of a white pool. */
 function cooled(a: Area, f: Floor, tone: string, out: Dressed): void {
   const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), y = f.p[0][2], x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), wx = x1 - x0, wz = z1 - z0;
-  if (f.p.length !== 4 || (f.thick ?? 0.4) < 0.5 || f.p.some((q) => q[2] !== y) || Math.min(wx, wz) < 2) return;
+  if (f.p.length !== 4 || (f.thick ?? 0.4) < 0.5 || Math.min(wx, wz) < 2) return;
+  // Down a slope it came in folds, and at the foot it ran on over the ground.
+  if (f.p.some((q) => q[2] !== y)) {
+    const low = Math.min(...f.p.map((q) => q[2])), high = Math.max(...f.p.map((q) => q[2])), foot = f.p.filter((q) => q[2] === low); if (foot.length !== 2 || high - low > 3) return;
+    const x = (foot[0][0] + foot[1][0]) / 2, z = (foot[0][1] + foot[1][1]) / 2, dx = x - (x0 + x1) / 2, dz = z - (z0 + z1) / 2, run = Math.hypot(dx, dz) * 2, yaw = Math.atan2(dx, dz) * DEG, wide = Math.hypot(foot[0][0] - foot[1][0], foot[0][1] - foot[1][1]), tilt = Math.atan2(high - low, run) * DEG;
+    const lay = (name: string, back: number, side: number, up: number, k: number, lean = 0): void => { const s = back / run, px = x - dx * 2 * s + dz / run * 2 * side, pz = z - dz * 2 * s - dx / run * 2 * side; out.faces.push({ x: px, z: pz, pic: 'whitelead', side: 'near', part: { kind: 'glb', name: name + tone, at: [px, low + (high - low) * s + up, pz], turn: [lean, yaw, 0], scale: [k, 1, lean ? k : 1], color: tone ? '#ffffff' : '#cecece' } }); };
+    lay('p-spill', 0, 0, 0.004, wide / 6); lay('p-fold-a', run * 0.32, wide * 0.08, 0.014, wide / 8, tilt); lay('p-fold-b', run * 0.7, -wide * 0.1, 0.014, wide / 8, tilt); return;
+  }
   // The big pool is seen from high above: the same, six times as large. The walls round it stand half a metre in it.
   const big = Math.max(wx, wz) > 50, size = big ? 6 : Math.min(wx, wz) > 20 ? 2 : 1, back = big ? 0.5 : 0, lay = (name: string, x: number, z: number, yaw: number, high: number, long: number, wide = size): void => { out.faces.push({ x, z, pic: 'whitelead', side: 'near', part: { kind: 'glb', name, at: [x, y + high, z], turn: [0, yaw, 0], scale: [long, size, wide], color: tone ? '#ffffff' : '#cecece' } }); };
   const runs = (x: number, z: number): Floor | undefined => a.floors.find((g) => g !== f && g.look === 'lead' && Math.abs(g.p[0][2] - y) < 0.3 && over(g, x, z));
@@ -648,15 +661,23 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     // Its upper side. Rock ends in a broken edge where nothing stands on it and nobody walks beside it; a built wall has a course of flat stones.
     const lies = (v: number): boolean => a.floors.some((f) => { const x = mx + nx * h * v, z = mz + nz * h * v; return f.look !== 'unseen' && over(f, x, z) && ground(f, x, z) >= w.y1 - 0.3 && ground(f, x, z) < w.y1 + 0.8; }) || flat.some((q) => q !== w && q.y0 < w.y1 + 0.95 && q.y1 > w.y1 + 0.5 && within(q, mx + nx * h * v, mz + nz * h * v));
     // Where a floor, or a wall that goes on above, lies on its middle but not out to its edge, a plain face; down in the gloom too.
-    if (!lies(0) && rock === 'crag') {
+    const bald = !lies(0);
+    if (rock === 'crag') {
       const above = flat.some((q) => q !== w && q.y0 > w.y1 - 0.6 && q.y0 < w.y1 + 1.6 && [0.1, 0.5, 0.9].some((k) => apart(q, w.a[0] + dx * k, w.a[1] + dz * k) < q.t / 2 + h)) || a.walls.some((q) => q !== w && !flat.includes(q) && q.look !== 'unseen' && q.y0 > w.y1 - 0.6 && q.y0 < w.y1 + 1.6 && [0.1, 0.5, 0.9].some((k) => apart(q, w.a[0] + dx * k, w.a[1] + dz * k) < 1)), walked = a.floors.some((f) => f.look !== 'unseen' && [0.1, 0.35, 0.65, 0.9].some((k) => [-1, 1].some((v) => { const x = w.a[0] + dx * k + nx * (h + 0.6) * v, z = w.a[1] + dz * k + nz * (h + 0.6) * v; return over(f, x, z) && Math.abs(ground(f, x, z) - w.y1) < 1.2; })));
-      out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'glb', name: 'p-face-1111', at: [mx + nx * h, w.y1 - 0.004, mz + nz * h], turn: [-90, turn, 0], scale: [bare + ea + eb, w.t, 1], color: '#e4e4e4' } });
-      if (!above && !walked && bare > 1.5) for (const j of [0, 1]) {
+      if (bald) out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'glb', name: 'p-face-1111', at: [mx + nx * h, w.y1 - 0.004, mz + nz * h], turn: [-90, turn, 0], scale: [bare + ea + eb, w.t, 1], color: '#e4e4e4' } });
+      // Tall rock that stands against the sky has peaks and gaps, and its free ends are broken too. In the first area that is only drawn for those who look back at it.
+      if (!above && all > 6 && bare > 1.5 && (a.id === 'gate' || a.id === 'field' && bald && !walked)) {
+        const side = a.id === 'gate' ? 'far' as const : undefined, high = Math.min(4, all * 0.13), n = Math.max(1, Math.round(bare / 6.5)), lay = (x: number, y: number, z: number, roll: number, long: number, tall: number, k: number): void => { out.faces.push({ x, z, pic: rock, ...(side ? { side } : {}), part: { kind: 'glb', name: k % 2 ? 'p-ridge-a' : 'p-ridge-b', at: [x, y, z], turn: [0, turn + (roll ? 0 : k % 3 ? 0 : 180), roll], scale: [long / 4, tall, h], color: hex(0.86 * deep(y)) } }); }, seed = Math.abs(Math.round(mx * 3 + mz));
+        for (let i = 0; i < n; i++) { const u = (i + 0.5) / n; lay(w.a[0] + dx * u, w.y1, w.a[1] + dz * u, 0, bare / n, high * [1, 0.55, 0.8][(i + seed) % 3], i + seed); }
+        for (const [c, roll] of [[w.a, 90], [w.b, -90]] as const) if (!a.walls.some((q) => q !== w && q.look !== 'unseen' && q.y1 > w.y1 - all * 0.6 && q.y0 < w.y1 - 2 && apart(q, c[0], c[1]) < q.t / 2 + 0.5)) { const m = Math.max(1, Math.round(all / 9)); for (let i = 0; i < m; i++) lay(c[0], w.y0 + (i + 0.5) / m * all, c[1], roll, all / m, i ? [3.4, 1.8, 2.6][(i + seed) % 3] : 0.8, i + seed); }
+      }
+      if (bald && !above && !walked && bare > 1.5) for (const j of [0, 1]) {
         const k = j ? -1 : 1, sun = -(nx * k * LIGHT.dir[0] + nz * k * LIGHT.dir[2]) / Math.hypot(...LIGHT.dir), light = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)), long = reach[j], n = Math.max(1, Math.round(long / 4.6)), from = -bare / 2 - own.a[j] + trim[0][j];
         for (let i = 0; i < n; i++) { const u = from + (i + 0.5) * long / n, x = (w.a[0] + w.b[0]) / 2 + ux * u + nx * h * k, z = (w.a[1] + w.b[1]) / 2 + uz * u + nz * h * k, v = Math.sin((x + z * 3) * 12.9898) * 43758.5453, die = v - Math.floor(v); out.faces.push({ x, z, pic: rock, side: 'near', part: { kind: 'glb', name: 'p-brow-' + (die < 0.5 ? 'a' : 'b'), at: [x, w.y1 - 0.01, z], turn: [0, turn + j * 180, 0], scale: [long / n, Math.min(1.1, all * 0.12) * (0.65 + 0.7 * die), h], color: hex(Math.max(SHADED, Math.min(1, light * 1.02)) * deep(w.y1) / light) } }); }
       }
-    } else {
-    if (gloom || lies(0)) { if (![-0.9, 0, 0.9].every(lies)) out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'glb', name: 'p-face-1111', at: [mx + nx * h, w.y1 + 0.004, mz + nz * h], turn: [-90, turn, 0], scale: [bare + ea + eb, w.t, 1], color: hex(0.9 * deep(w.y1)) } }); }
+    }
+    if (rock !== 'crag' || !bald) {
+    if (gloom || !bald) { if (![-0.9, 0, 0.9].every(lies)) out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'glb', name: 'p-face-1111', at: [mx + nx * h, w.y1 + 0.004, mz + nz * h], turn: [-90, turn, 0], scale: [bare + ea + eb, w.t, 1], color: hex(0.9 * deep(w.y1)) } }); }
     else out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'box', size: [bare + ea + eb + 0.06, 0.22, w.t + 0.08], at: [mx, w.y1 - 0.08, mz], turn: [0, turn, 0], color: '#e4e4e4' } });
     }
     out.gone.add(w);

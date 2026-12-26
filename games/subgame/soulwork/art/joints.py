@@ -141,6 +141,14 @@ m.save('cloth', True)
 # The bell, from its rim up, and the horn: it lies, its mouth towards +X.
 m = Mesh(); round_(m, [(0.98, 0, 0.75), (0.86, 0.3, 0.95), (0.62, 1.1, 0.85), (0.42, 1.7, 0.7), (0.14, 1.94, 1), (0.1, 2.66, 0.6)], BRONZE); m.save('bell', True)
 m = Mesh(); round_(m, [(1.42, 0, 1), (0.98, 0.32, 0.6), (0.52, 0.94, 0.8), (0.26, 1.84, 0.7), (0.2, 2.54, 0.5)], BRONZE); m.p = [np.array([p[1], p[0], p[2]]) for p in m.p]; m.n = [np.array([n[1], n[0], n[2]]) for n in m.n]; m.i = [m.i[k + j] for k in range(0, len(m.i), 3) for j in (0, 2, 1)]; m.save('horn', True)
+# ───── The crest of a cliff seen from afar, 4 m along X, 1 high, as thick as Z -1 to 1: peaks and gaps, no level line ─────
+def ridge(name, line):
+    m = Mesh()
+    for (x0, y0, z0), (x1, y1, z1) in zip(line, line[1:]):
+        for d in (1, -1): m.poly([(x0, -0.1, d), (x1, -0.1, d), (x1, y1, z1), (x0, y0, z0)], (0, 0.4, d), [0.82, 0.82, 1, 0.9])
+    m.save(name)
+ridge('ridge-a', [(-2.05, 0.12, 0), (-1.5, 0.62, 0.3), (-0.9, 0.5, -0.2), (-0.35, 1, 0.1), (0.5, 0.34, 0.35), (1.1, 0.56, -0.3), (2.05, 0.1, 0)])
+ridge('ridge-b', [(-2.05, 0.1, 0), (-1.2, 0.3, -0.3), (-0.5, 0.24, 0.2), (0.3, 0.7, -0.1), (0.9, 0.88, 0.25), (1.45, 0.36, 0.1), (2.05, 0.12, 0)])
 # ───── Lead that ran to the foot of a wall and stopped: 4 m along X, the wall at Z 0. EVEN is the light at which it is as grey as the pool; where the pool is white (names in -w) that is 1 ─────
 EVEN = 0.6
 def white(m, name): m.c = [[{0.2: 0.3, 0.72: 0.66}.get(c[0], min(1, 1 - (EVEN - c[0]) * 2.4))] * 3 + [1] for c in m.c]; m.save(name + '-w')
@@ -155,6 +163,8 @@ shore('shore-c', (0.05, 0.22, 0.1, 0.3, 0.02), (0.06, 0.04, 0.075, 0.035, 0.08),
 m = Mesh(); grid(m, [-2, -1.1, 0.2, 1, 2], [[(0, 0, 0.22), (b, a, 0.85), (-0.012, c, EVEN)] for a, b, c in ((0.2, 0.05, 1.3), (0.08, 0.08, 1.8), (0.4, 0.04, 1.1), (0.12, 0.07, 1.6), (0.2, 0.05, 1.3))], UP, UP); m.save('shore-big')
 # Where it ran over a kerb it hangs down in front of it.
 m = Mesh(); grid(m, [-2, -1.2, -0.3, 0.8, 2], [[(0.262, 0, EVEN), (0.2, a, 0.9), (0.05, a + 0.08 + b * 0.3, 0.5), (-0.012, b, EVEN)] for a, b in ((0.1, 0.5), (0.2, 0.85), (0.07, 0.4), (0.24, 1), (0.1, 0.5))], UP, UP); m.save('shore-k')
+# At the foot of a slope 6 m wide it ran on over the ground (towards +Z) in tongues, thickest at its edge.
+m = Mesh(); grid(m, [-3.05, -2.4, -1.5, -0.6, 0.2, 1.1, 2, 2.7, 3.05], [[(0.02, -0.15, EVEN), (0.03, a * 0.55, EVEN), (b, a - 0.16, 0.93), (b * 0.8, a - 0.05, 0.72), (-0.03, a, 0.2)] for a, b in ((0.35, 0.05), (0.9, 0.07), (1.5, 0.08), (1.05, 0.06), (1.25, 0.07), (2.1, 0.09), (1.6, 0.08), (0.8, 0.06), (0.3, 0.05))], UP, UP); m.save('spill'); white(m, 'spill')
 # Shallow folds in its skin, bent the way it ran (towards +Z): each a line of points, how wide it is there.
 def folds(name, *lines):
     m = Mesh()
