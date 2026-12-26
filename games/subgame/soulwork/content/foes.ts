@@ -398,7 +398,7 @@ const miscast: Sort = {
   moves: table([
     move('pounce', 0.85, 1.1, 2.2, 1.3, 60, 28, { parry: true, step: 3.8, from: 0.72, to: 1.08, turn: 260, lock: 0.66, soft: 1.12, taken: 0.55 }),
     move('snap', 0.5, 0.62, 1.2, 1.7, 45, 18, { parry: true, step: 0.4, from: 0.36, to: 0.5, soft: 0.65, taken: 0.5 }),
-    move('topple', 1.25, 1.38, 3.0, 3.3, 18, 40, { turn: 110, lock: 0.98, shove: 1.6, soft: 1.4, taken: 0.6 }),
+    move('topple', 1.25, 1.32, 3.0, 3.3, 18, 40, { turn: 110, lock: 0.98, shove: 1.6, soft: 1.4, taken: 0.6 }),
     move('stamp', 0.9, 1.02, 1.9, 2.1, 180, 24, { shape: 'burst', turn: 0, lock: 0, soft: 1.05, taken: 0.5 }),
     // Longer than one thinks; close to its feet there is nothing.
     move('sweep', 0.95, 1.25, 2.3, 3.9, 0, 28, { shape: 'sweep', path: [100, -100], inner: 1.0, parry: true, turn: 150, lock: 0.66, soft: 1.28, taken: 0.55 }),
@@ -435,5 +435,61 @@ const trimmer: Sort = {
   links: [{ after: 'clip', at: 0.78, when: 'guarded', do: 'clip2', chance: 1 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer };
+// ───────── The sixth area: the low pan ─────────
+
+/** 垫着的. Lay down under the road for a moment, once. Its answer: be heavy and stand still, then it cannot get up; or be gone before it does. */
+const paving: Sort = {
+  id: 'paving', hp: 120, radius: 0.6, poise: 80, tall: 1.9, firm: 2, mass: 0.2, taken: 0.8, weight: 5, sight: 3, view: 180, hears: 0.5, turn: 130, wary: true,
+  paves: { tremble: 'tremble', heave: 'heave', pinned: 'pinned', shell: 'shell', heavy: 2 }, plate: { back: 100, taken: 0.08 },
+  phases: [phase(1, 0, [0, 1], [0.1, 0.3], { tall: 0.25, radius: 0.05 }), phase(-1, 1.5, [0.8, 2], [0.8, 1.6], { tall: 1.9, radius: 0.6 })],
+  moves: table([
+    // The stone shakes twice, dust comes out of the joints. It never bites by itself.
+    move('tremble', 0.75, 0.75, 1.2, 0, 0, 0, { turn: 0, lock: 0 }),
+    move('heave', 0.12, 0.24, 1.7, 1.2, 180, 26, { shape: 'burst', turn: 0, lock: 0, shove: 2.2, soft: 0.3, taken: 1.1 }),
+    move('pinned', 0.1, 0.1, 3.1, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.3, open: true }),
+    move('slab', 1.2, 1.34, 3.0, 3, 24, 40, { step: 0.6, from: 0.95, to: 1.2, turn: 110, lock: 0.92, shove: 1.6, soft: 1.36, taken: 1.25 }),
+    move('edge', 0.75, 0.9, 1.6, 1.8, 70, 24, { parry: true, turn: 160, lock: 0.5, soft: 0.95, taken: 1 }),
+    move('shell', 0.6, 0.6, 0.9, 0, 0, 0, { turn: 0, lock: 0 }),
+  ]),
+  choices: [{ do: 'slab', gap: [0.3, 2.6], side: [0, 25], weight: 3, cool: 2, phase: 1, thirst: 2 }, { do: 'edge', gap: [0, 1.2], side: [0, 80], weight: 2.4, cool: 1.8, phase: 1 }],
+  links: [{ after: 'tremble', at: 0.78, when: 'near', do: 'pinned', chance: 1, load: [2, 3] }, { after: 'tremble', at: 0.8, when: 'always', do: 'heave', chance: 1 }],
+};
+
+/** 轮着背的. One carries the other, by turns. Its answer: when they change over, whoever strikes at once has only one of them to fight. */
+const turntaker: Sort = {
+  id: 'turntaker', hp: 165, radius: 0.5, poise: 65, tall: 2.2, firm: 1, mass: 0.5, taken: 0.75, weight: 6, sight: 11, view: 75, hears: 3, turn: 180, wary: true,
+  phases: [phase(1, 2.1, [0.8, 2.2], [0.7, 1.5]), phase(0.42, 1.6, [0.6, 1.8], [0.7, 1.4], { pace: [0.88, 0.88], enter: 'kneel' })],
+  moves: table([
+    move('bump', 0.8, 0.95, 2.0, 1.4, 50, 28, { parry: true, step: 1.8, from: 0.58, to: 0.88, turn: 190, lock: 0.55, soft: 0.98, taken: 1 }),
+    move('swing', 0.9, 1.15, 2.6, 2.7, 0, 32, { shape: 'sweep', path: [170, -190], turn: 0, lock: 0, soft: 1.18, taken: 1.1 }),
+    move('bump2', 0.8, 0.95, 2.0, 1.4, 50, 28, { parry: true, step: 1.8, from: 0.58, to: 0.88, turn: 190, lock: 0.55, soft: 0.98, taken: 1 }),
+    move('swing2', 0.9, 1.15, 2.6, 2.7, 0, 32, { shape: 'sweep', path: [170, -190], turn: 0, lock: 0, soft: 1.18, taken: 1.1 }),
+    // Both lie on the ground nearly at the same height, then the other one gets up under him.
+    move('kneel', 3.0, 3.0, 3.6, 0, 0, 0, { turn: 0, lock: 0, soft: 0.2, taken: 1.3, open: true }),
+    // Heavier now: it lets itself fall backwards.
+    move('sag', 0.9, 1.02, 2.8, 1.5, 0, 36, { shape: 'burst', at: [0, -1.1], turn: 0, lock: 0, soft: 1.05, taken: 1.25 }),
+  ]),
+  choices: [
+    { do: 'bump', gap: [0.4, 2.9], side: [0, 40], weight: 3, cool: 1.4, phase: 0, thirst: 2 }, { do: 'swing', gap: [0, 1.9], side: [0, 180], weight: 2.2, cool: 2.4, phase: 0 },
+    { do: 'bump2', gap: [0.4, 2.9], side: [0, 40], weight: 3, cool: 1.4, phase: 1, thirst: 2 }, { do: 'swing2', gap: [0, 1.9], side: [0, 180], weight: 2.2, cool: 2.4, phase: 1 },
+    { do: 'sag', gap: [0, 1.4], side: [110, 180], weight: 6, cool: 2.4, phase: 1 },
+  ],
+  links: [],
+};
+
+/** 陷着的. Two hands in the lead that comes over the ground. Light ones it draws down; a heavy one draws it out. */
+const sunk: Sort = {
+  id: 'sunk', hp: 50, radius: 0.3, poise: 30, tall: 0.5, firm: 0, mass: 0, taken: 1, weight: 3, sight: 7, view: 180, hears: 7, turn: 400, wary: true,
+  under: { do: 'reach' },
+  phases: [phase(1, 2.5, [0, 0.4], [0.5, 1.1])],
+  moves: table([
+    move('reach', 0.6, 0.76, 2.4, 0.85, 180, 4, { shape: 'burst', grab: true, hold: 1.1, turn: 0, lock: 0, soft: 0.6, taken: 1.2 }),
+    move('pull', 0.5, 0.6, 1.8, 1.3, 180, 30, { shape: 'burst', turn: 0, lock: 0, soft: 0.65, taken: 1.2 }),
+    move('hauled', 0.3, 0.3, 3.4, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.4, open: true }),
+  ]),
+  choices: [],
+  links: [{ after: 'reach', at: 0.82, when: 'hit', do: 'hauled', chance: 1, load: [2, 3] }, { after: 'reach', at: 0.82, when: 'hit', do: 'pull', chance: 1 }],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk };
 export default foes;

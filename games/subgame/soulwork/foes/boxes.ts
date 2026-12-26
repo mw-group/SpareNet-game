@@ -606,7 +606,104 @@ const trimmer: Figure = {
   },
 };
 
-export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer };
+// ───────── The low pan ─────────
+
+/** Down on its face with the stone on its back: only the stone is above the ground, a finger higher than its neighbours. */
+const under = (t: number, up = 0, tilt = 0): Key => k(t, { all: m(0, -1.13 + up, -0.44, [0, 0, tilt]), body: r(89), head: r(20), armL: r(-150), armR: r(-150), legL: r(86), legR: r(86) });
+const pv = (t: number, p: Record<string, Put> = {}): Key => k(t, { body: r(30), head: r(-6), armL: r(-150, 0, 16), armR: r(-150, 0, -16), legL: r(-14), legR: r(12), ...p });
+const paving: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 0.86, 0], size: [0.54, 0.76, 0.3], mid: [0, 0.36, 0], look: 'cloth' },
+    { id: 'slab', on: 'body', at: [0, 0.44, -0.24], size: [1.24, 1.24, 0.15], look: 'stone' },
+    { id: 'head', on: 'body', at: [0, 0.76, 0.06], size: [0.24, 0.26, 0.24], mid: [0, 0.08, 0.04], look: 'skin' },
+    { id: 'armL', on: 'body', at: [-0.34, 0.6, 0], size: [0.15, 0.74, 0.15], mid: [0, -0.35, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.34, 0.6, 0], size: [0.15, 0.74, 0.15], mid: [0, -0.35, 0], look: 'skin' },
+    { id: 'legL', on: 'all', at: [-0.16, 0.86, 0], size: [0.2, 0.84, 0.22], mid: [0, -0.43, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.16, 0.86, 0], size: [0.2, 0.84, 0.22], mid: [0, -0.43, 0], look: 'cloth' },
+  ],
+  stand: ['lies', 'stoops'], walk: ['lies', 'trudge'], loops: { lies: 2, stoops: 3, trudge: 1.6 },
+  poses: {
+    lies: [under(0), under(2)],
+    stoops: [pv(0), pv(1.5, { body: r(34), head: r(-10) }), pv(3)],
+    trudge: [pv(0, { legL: r(22), legR: r(-22) }), pv(0.8, { legL: r(-22), legR: r(22) }), pv(1.6, { legL: r(22), legR: r(-22) })],
+    // It lifts a hand's breadth and settles, twice.
+    tremble: [under(0), under(0.2, 0.09, 3), under(0.36, 0.02), under(0.58, 0.13, -4), under(0.75, 0.05), under(1.2, 0.05)],
+    heave: [under(0, 0.1), pv(0.14, { all: m(0, -0.2, 0), body: r(50), legL: r(-50), legR: r(40) }), pv(0.3, { body: r(6), head: r(10) }), pv(1.2, { body: r(12), head: r(6) }), pv(1.7)],
+    // Too heavy: the stone comes up a little on one side, the hands look out, and that is all.
+    pinned: [under(0, 0.05), k(0.3, { ...under(0, 0.16, 5).p, armL: r(-176, 0, -60), armR: r(-176, 0, 60) }), k(1.4, { ...under(0, 0.12, 3).p, armL: r(-176, 0, -70), armR: r(-176, 0, 70) }), k(2.8, { ...under(0, 0.14, 4).p, armL: r(-176, 0, -60), armR: r(-176, 0, 60) }), under(3.1)],
+    // It takes hold of the stone over its head and brings all of it down.
+    slab: [pv(0), pv(0.6, { body: r(-6), head: r(10), armL: r(-184, 0, 20), armR: r(-184, 0, -20), slab: m(0, 0.9, 0.1) }), pv(1.0, { body: r(-14), head: r(14), armL: r(-190, 0, 20), armR: r(-190, 0, -20), slab: m(0, 1.0, 0) }), pv(1.2, { all: m(0, -0.34, 0.1), body: r(84), armL: r(-168, 0, 14), armR: r(-168, 0, -14), slab: m(0, 1.0, 0.34, [16, 0, 0]), legL: r(-66), legR: r(50) }), pv(2.4, { all: m(0, -0.34, 0.1), body: r(84), armL: r(-168, 0, 14), armR: r(-168, 0, -14), slab: m(0, 1.0, 0.34, [16, 0, 0]), legL: r(-66), legR: r(50) }), pv(3)],
+    edge: [pv(0), pv(0.5, { all: r(0, -40), body: r(26, -30), slab: r(0, 0, 0) }), pv(0.75, { all: r(0, 70), body: r(34, 30) }), pv(0.9, { all: r(0, 100), body: r(34, 30) }), pv(1.6)],
+    shell: [pv(0), pv(0.3, { all: m(0, -0.5, -0.2), body: r(70), legL: r(-70), legR: r(60) }), under(0.6), under(0.9)],
+    hurt: [pv(0, { body: r(6, 14) }), pv(0.6)],
+    open: [pv(0, { body: r(-10) }), pv(0.5, { all: m(0, -0.36, 0), body: r(20), head: r(20), armL: r(-40, 0, -20), armR: r(-40, 0, 20), legL: r(-80), legR: r(46) }), pv(1.9, { all: m(0, -0.36, 0), body: r(20), head: r(20), armL: r(-40, 0, -20), armR: r(-40, 0, 20), legL: r(-80), legR: r(46) }), pv(2.2)],
+    dead: [pv(0), under(0.7, 0.2), under(1.2), under(3)],
+  },
+};
+
+type Limbs = { body?: Put; head?: Put; armL?: Put; armR?: Put; legL?: Put; legR?: Put; root?: Put };
+const one = (id: 'a' | 'b', q: Limbs): Record<string, Put> => Object.fromEntries(Object.entries(q).map(([n, v]) => [n === 'root' ? id : id + '-' + n, v as Put]));
+/** Who carries, and who hangs on the back with the eyes shut. */
+const below: Limbs = { body: r(34), head: r(-20), armL: r(-10, 0, -16), armR: r(-10, 0, 16), legL: r(-12), legR: r(12) }, onto: Limbs = { root: m(0, 0.66, -0.36), body: r(22), head: r(40), armL: r(-74, 0, 14), armR: r(-74, 0, -14), legL: r(-66, 0, -18), legR: r(-66, 0, 18) };
+/** `turned`: the other one carries by now. */
+const tt = (t: number, turned: boolean, low: Limbs = {}, high: Limbs = {}, all: Put = {}): Key => k(t, { all, ...one(turned ? 'b' : 'a', { ...below, ...low }), ...one(turned ? 'a' : 'b', { ...onto, ...high }) });
+const person = (id: 'a' | 'b', look: Part['look']): Part[] => [
+  { id, on: 'all', at: [0, 0, 0], look }, { id: id + '-body', on: id, at: [0, 0.8, 0], size: [0.4, 0.62, 0.24], mid: [0, 0.3, 0], look }, { id: id + '-head', on: id + '-body', at: [0, 0.62, 0.03], size: [0.2, 0.24, 0.22], mid: [0, 0.1, 0.02], look: 'skin' },
+  { id: id + '-armL', on: id + '-body', at: [-0.25, 0.54, 0], size: [0.11, 0.62, 0.11], mid: [0, -0.3, 0], look: 'skin' }, { id: id + '-armR', on: id + '-body', at: [0.25, 0.54, 0], size: [0.11, 0.62, 0.11], mid: [0, -0.3, 0], look: 'skin' },
+  { id: id + '-legL', on: id, at: [-0.12, 0.8, 0], size: [0.15, 0.78, 0.17], mid: [0, -0.4, 0], look }, { id: id + '-legR', on: id, at: [0.12, 0.8, 0], size: [0.15, 0.78, 0.17], mid: [0, -0.4, 0], look }];
+const bothOf = (turned: boolean): Record<string, Key[]> => ({
+  carries: [tt(0, turned), tt(1.5, turned, { body: r(38) }, { head: r(44) }), tt(3, turned)],
+  walks: [tt(0, turned, { legL: r(24), legR: r(-24) }), tt(0.7, turned, { legL: r(-24), legR: r(24) }), tt(1.4, turned, { legL: r(24), legR: r(-24) })],
+  // Hitches the other one up first, then the shoulder.
+  bump: [tt(0, turned), tt(0.3, turned, { body: r(20) }, { root: m(0, 0.9, -0.34) }), tt(0.55, turned, { body: r(10, 40), legL: r(30), legR: r(-26) }, { root: m(0, 0.68, -0.4) }), tt(0.8, turned, { body: r(48, -30), legL: r(-40), legR: r(34) }, { root: m(0, 0.6, -0.3), legL: r(-20), legR: r(-20) }), tt(1.2, turned, { body: r(48, -30), legL: r(-40), legR: r(34) }, { root: m(0, 0.6, -0.3) }), tt(2, turned)],
+  // The legs of the one on the back float up; then both go round.
+  swing: [tt(0, turned), tt(0.55, turned, { body: r(28) }, { root: m(0, 0.7, -0.4), legL: r(30, 0, -10), legR: r(30, 0, 10) }, r(0, -30)), tt(0.86, turned, { body: r(26) }, { root: m(0, 0.72, -0.44), legL: r(56, 0, -8), legR: r(56, 0, 8) }, r(0, -44)), tt(1.15, turned, { body: r(30) }, { root: m(0, 0.7, -0.6), body: r(60), legL: r(30), legR: r(30) }, r(0, 320)), tt(1.8, turned, {}, {}, r(0, 356)), tt(2.6, turned, {}, {}, r(0, 360))],
+  sag: [tt(0, turned), tt(0.6, turned, { body: r(56) }, { root: m(0, 0.6, -0.2) }), tt(0.9, turned, { body: r(-10), legL: r(-60), legR: r(-60) }, { root: m(0, 0.1, -0.5), body: r(-30) }, m(0, 0.1, -0.3, [-66, 0, 0])), tt(2, turned, { body: r(-6), legL: r(-60), legR: r(-60) }, { root: m(0, 0.1, -0.5), body: r(-30) }, m(0, 0.1, -0.3, [-64, 0, 0])), tt(2.8, turned)],
+  hurt: [tt(0, turned, { body: r(8, 14) }), tt(0.6, turned)],
+  open: [tt(0, turned, { body: r(10) }), tt(0.5, turned, { body: r(50), legL: r(-80), legR: r(60) }, { root: m(0, 0.4, -0.3) }, m(0, -0.34, 0)), tt(1.9, turned, { body: r(48), legL: r(-80), legR: r(60) }, { root: m(0, 0.4, -0.3) }, m(0, -0.34, 0)), tt(2.2, turned)],
+});
+const first2 = bothOf(false), then2 = bothOf(true);
+const turntaker: Figure = {
+  parts: [{ id: 'all', at: [0, 0, 0], look: 'cloth' }, ...person('a', 'cloth'), ...person('b', 'stone')],
+  stand: ['carries', 'carries2'], walk: ['walks', 'walks2'], loops: { carries: 3, carries2: 3, walks: 1.4, walks2: 1.8 },
+  poses: {
+    ...first2, carries2: then2.carries, walks2: then2.walks.map((q) => ({ ...q, t: q.t * 1.8 / 1.4 })), open2: then2.open,
+    bump2: then2.bump, swing2: then2.swing, sag: then2.sag,
+    // Down on the knees; the one on the back stands on the ground for the first time, goes round, and takes the other one up.
+    kneel: [tt(0, false, { body: r(50), legL: r(-80), legR: r(60) }, { root: m(0, 0.3, -0.4) }, m(0, -0.34, 0)),
+      k(1.0, { ...one('a', { ...below, root: m(0, -0.36, 0.3), body: r(56), legL: r(-84), legR: r(70) }), ...one('b', { root: m(-0.1, 0, -0.5), body: r(10), head: r(30), armL: r(-20), armR: r(-20) }) }),
+      k(1.9, { ...one('a', { ...below, root: m(0, -0.36, -0.2), body: r(60), legL: r(-84), legR: r(70) }), ...one('b', { root: m(0, -0.3, 0.4), body: r(40), head: r(10), armL: r(10), armR: r(10), legL: r(-76), legR: r(50) }) }),
+      tt(2.9, true, { body: r(46), legL: r(-60), legR: r(40) }, { root: m(0, 0.5, -0.36) }, m(0, -0.2, 0)), tt(3.6, true)],
+    dead: [tt(0, true), tt(0.9, true, { body: r(20), legL: r(-80), legR: r(-20) }, { root: m(0, 0.2, -0.4) }, m(0, -0.3, 0)), k(1.8, { ...one('b', { root: m(-0.4, 0.14, 0, [0, 0, 86]), body: r(20) }), ...one('a', { root: m(0.5, 0.14, 0, [0, 0, 84]), body: r(26) }) }), k(3, { ...one('b', { root: m(-0.4, 0.12, 0, [0, 0, 88]), body: r(24) }), ...one('a', { root: m(0.5, 0.12, 0, [0, 0, 87]), body: r(30) }) })],
+  },
+};
+
+/** Below the surface nothing is seen of it but a low wave. */
+const sk = (t: number, p: Record<string, Put> = {}): Key => k(t, { all: m(0, -1.4, 0), ...p });
+const sunk: Figure = {
+  parts: [
+    { id: 'wave', at: [0, 0.03, 0], size: [0.8, 0.07, 0.5], look: 'face' }, { id: 'wake', at: [0, 0.02, -0.5], size: [0.5, 0.05, 0.5], look: 'face' },
+    { id: 'all', at: [0, 0, 0], look: 'skin' },
+    { id: 'body', on: 'all', at: [0, 0.1, 0], size: [0.4, 0.8, 0.24], mid: [0, 0.4, 0], look: 'cloth' }, { id: 'head', on: 'body', at: [0, 0.82, 0], size: [0.22, 0.26, 0.24], mid: [0, 0.12, 0], look: 'skin' },
+    { id: 'armL', on: 'body', at: [-0.27, 0.72, 0], size: [0.12, 0.9, 0.12], mid: [0, -0.44, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.27, 0.72, 0], size: [0.12, 0.9, 0.12], mid: [0, -0.44, 0], look: 'skin' },
+    { id: 'palmL', on: 'armL', at: [0, -0.92, 0], size: [0.2, 0.2, 0.1], look: 'skin' }, { id: 'palmR', on: 'armR', at: [0, -0.92, 0], size: [0.2, 0.2, 0.1], look: 'skin' },
+  ],
+  stand: ['still'], walk: ['ripples'], loops: { still: 3, ripples: 0.9 },
+  poses: {
+    still: [sk(0, { wave: { s: [0.6, 0.5, 0.6] }, wake: no }), sk(1.5, { wave: { s: [0.8, 0.5, 0.8] }, wake: no }), sk(3, { wave: { s: [0.6, 0.5, 0.6] }, wake: no })],
+    ripples: [sk(0), sk(0.45, { wave: { s: [1.2, 1.3, 1] }, wake: { s: [1.4, 1, 1.2] } }), sk(0.9)],
+    // The wave stops at his feet; the finger tips stand in it before they close.
+    reach: [sk(0), sk(0.3, { wave: { s: [1.4, 1.4, 1.4] }, wake: no, all: m(0, -1.6, 0), armL: r(-180, 0, -10), armR: r(-180, 0, 10) }), sk(0.55, { wave: { s: [1.4, 1.4, 1.4] }, wake: no, all: m(0, -1.5, 0), armL: r(-180, 0, -14), armR: r(-180, 0, 14) }), sk(0.64, { wake: no, all: m(0, -1.0, 0), armL: r(-176, 0, 12), armR: r(-176, 0, -12) }), sk(2.05, { wake: no, all: m(0, -1.02, 0), armL: r(-150, 0, -20), armR: r(-150, 0, 20) }), sk(2.4)],
+    pull: [sk(0, { wake: no, all: m(0, -1.0, 0), armL: r(-176, 0, 12), armR: r(-176, 0, -12) }), sk(0.3, { wake: no, all: m(0, -0.86, 0), armL: r(-172, 0, 12), armR: r(-172, 0, -12) }), sk(0.5, { wake: no, all: m(0, -1.4, 0), armL: r(-176, 0, 10), armR: r(-176, 0, -10), wave: { s: [1.6, 1.4, 1.6] } }), sk(1.3, { wake: no, all: m(0, -1.2, 0), armL: r(-170, 0, -10), armR: r(-170, 0, 10) }), sk(1.8)],
+    // He is too heavy: all of it comes out and lies there.
+    hauled: [sk(0, { wake: no, all: m(0, -1.0, 0), armL: r(-176, 0, 12), armR: r(-176, 0, -12) }), k(0.35, { wake: no, all: m(0, 0.1, -0.5, [50, 0, 0]), armL: r(-170), armR: r(-170) }), k(0.7, { wake: no, wave: no, all: m(0, 0.06, -0.5, [86, 0, 0]), head: r(-30), armL: r(-170, 0, -20), armR: r(-170, 0, 20) }), k(2.8, { wake: no, wave: no, all: m(0, 0.06, -0.5, [86, 0, 0]), head: r(-10), armL: r(-160, 0, -40), armR: r(-160, 0, 40) }), sk(3.4)],
+    hurt: [sk(0, { wake: no, all: m(0, -1.1, 0), armL: r(-176, 0, -40), armR: r(-176, 0, 40) }), sk(0.6)],
+    open: [k(0, { wake: no, all: m(0, -0.4, -0.3, [40, 0, 0]), armL: r(-150), armR: r(-150) }), k(0.4, { wake: no, wave: no, all: m(0, 0.06, -0.5, [86, 0, 0]), head: r(-20), armL: r(-150, 0, -40), armR: r(-150, 0, 40) }), k(1.8, { wake: no, wave: no, all: m(0, 0.06, -0.5, [86, 0, 0]), armL: r(-150, 0, -40), armR: r(-150, 0, 40) }), sk(2.2)],
+    // Both hands stay above the lead, open, and go under last.
+    dead: [k(0, { wake: no, all: m(0, -0.9, 0), armL: r(-170, 0, -20), armR: r(-170, 0, 20) }), k(1.4, { wake: no, all: m(0, -1.2, 0), armL: r(-176, 0, -16), armR: r(-176, 0, 16) }), k(3, { wake: no, wave: no, all: m(0, -2, 0), armL: r(-180), armR: r(-180) })],
+  },
+};
+
+export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk };
 
 const NONE: Required<Put> = { r: [0, 0, 0], m: [0, 0, 0], s: [1, 1, 1] };
 /** How every part is put at this moment of a pose. Between two keys it eases in and out; loops go round. */

@@ -74,6 +74,9 @@ const THUD = 12, SILENCE = 5;
 /** Whether those that carry things off may take the weight he left. */
 export const STEALS = false;
 
+/** How heavy he goes, 0 to 3: his own load and the lead on his legs. The same rule as in fight/. */
+const laden = (h: HeroBody): number => Math.min(3, h.load + (h.mired === 2 || (h.mired === 1 && h.load < 2) ? 1 : 0));
+
 export class Pack {
   now = 0;
   private dt = 1 / 60;
@@ -186,6 +189,9 @@ export class Pack {
     if (m.phase && s.phases[m.phase].tall) f.tall = s.phases[m.phase].tall as number;
     if (m.phase && s.phases[m.phase].radius) f.r = (s.phases[m.phase].radius as number) - m.shed * (s.phases[m.phase].less ?? 0);
     if (s.shapes) this.shape(f, m, s);
+    if (s.paves) { const lies = m.phase === 0 && f.move !== s.paves.heave; o.shell = lies ? { taken: 0.05, plate: f.move === s.paves.pinned ? null : { back: 180, front: 180, taken: 0.05 } } : {}; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r; }
+    if (s.under) o.shell = { hidden: f.stance === 'idle' || (f.stance === 'act' && f.t < s.moves[f.move].hit && f.move === s.under.do) };
+    if (s.paves && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.paves.heave) m.phase = 1; else if (f.move === s.paves.shell) { m.phase = 0; m.wait = Math.max(m.wait, 1.4); } }
     if (s.dips && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.dips.pour) m.phase = 1; else if (f.move === s.dips.fill) m.phase = 0; }
     m.hp = f.hp;
     // What hangs on a rope hangs on when it is dead.
@@ -215,6 +221,7 @@ export class Pack {
       if (m.lure) { this.look(dt, f, m, s, p.speed * 0.6, o, field); return o; }
       const told = this.called.get(f.id);
       if (told && told.until > this.now) { o.face = field?.place(f)?.watch ?? bearing(f, told); o.turn = s.turn * 0.5; return o; }
+      if (s.paves && m.phase && Math.hypot(m.home.x - f.x, m.home.z - f.z) < 0.5) { this.begin(o, f, m, s, s.paves.shell, 1); return o; }
       const round = field?.place(f)?.patrol, p0 = round?.length ? round[m.leg % round.length] : null;
       const goal = p0 ? { x: p0[0], z: p0[2] } : m.home, back = Math.hypot(goal.x - f.x, goal.z - f.z);
       if (p0 && back <= 0.4) m.leg++;
@@ -245,6 +252,8 @@ export class Pack {
       const pick = this.choose(f, m, s, hero, up, field);
       if (pick) { m.cool.set(pick.do, pick.cool); this.begin(o, f, m, s, pick.do, this.pace(p.pace, m.phase, s, share)); return o; }
     }
+    if (s.paves && this.paves(dt, f, m, s, s.paves, hero, o)) return o;
+    if (s.under) { this.creeps(f, m, s, s.under, hero, o, field); return o; }
     if (s.dips && this.dips(f, m, s, s.dips, hero, o, field)) return o;
     if (s.digs && m.phase === 0) this.digs(dt, f, m, s, hero, up, o, field); else if (!ear || ear.ago < 1.5) this.place(dt, f, m, s, hero, up, o);
     else if (Math.hypot(ear.x - f.x, ear.z - f.z) > 1.2) walk(o, o.face, s.phases[m.phase].speed * 0.6);
@@ -258,6 +267,20 @@ export class Pack {
     if (m.said) return;
     m.said = true; const keys = field?.place(f)?.calls;
     for (const b of alive) if (b !== f && (keys ? keys.includes(b.key) : b.y - f.y > 2 && b.y - f.y < 9 && Math.hypot(b.x - f.x, b.z - f.z) < 16)) this.called.set(b.id, { until: this.now + 40, x: f.x, z: f.z });
+  }
+  /** A stone of the road until somebody stands on it. */
+  private paves(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['paves']>, hero: HeroBody, o: Order): boolean {
+    const d = Math.hypot(hero.x - f.x, hero.z - f.z);
+    if (m.phase === 0) { o.face = f.face; m.ran = d < 3 ? m.ran + dt : 0; if (m.wait <= 0 && (d < 0.95 || m.ran > 2.6)) { m.ran = 0; this.begin(o, f, m, s, q.tremble, 1); } return true; }
+    m.away = d > 4.5 ? m.away + dt : 0; if (m.away > 1.6) { m.away = 0; this.begin(o, f, m, s, q.shell, 1); return true; }
+    return false;
+  }
+  /** Below the surface, straight at him, as far as the lead goes. */
+  private creeps(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['under']>, hero: HeroBody, o: Order, field?: Field): void {
+    const d = Math.hypot(hero.x - f.x, hero.z - f.z), to = bearing(f, hero), x = f.x + Math.sin(to / DEG) * 0.5, z = f.z + Math.cos(to / DEG) * 0.5, look = field?.ground.under?.(x, z, f.y + 0.1)?.floor.look;
+    if (Math.abs(hero.y - f.y) > 0.8 || hero.way === 'fall' || hero.stance === 'down') return;
+    if (d < 0.75 && m.wait <= 0) { this.begin(o, f, m, s, q.do, 1); return; }
+    if (d > 0.5 && (look === undefined || look === 'lead')) walk(o, to, s.phases[0].speed * Math.min(1, d));
   }
   /** Fallen apart it lies there; as soon as it comes together it is one of the other shapes. */
   private shape(f: Body, m: Mind, s: Sort): void {
@@ -394,12 +417,13 @@ export class Pack {
     m.stuck = f.t > (mv.from ?? 0) + 0.1 && f.t < (mv.to ?? mv.hit) && on < due * this.dt * 0.35 && Math.hypot(hero.x - f.x, hero.z - f.z) - f.r - 0.35 > 0.25 ? m.stuck + this.dt : 0; m.was = { x: f.x, z: f.z };
     const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - f.r;
     for (const l of s.links) {
+      if (l.load && (laden(hero) < l.load[0] || laden(hero) > l.load[1])) continue;
       if (l.after !== f.move || f.t < l.at || (l.phase !== undefined && l.phase !== m.phase)) continue;
       const next = s.moves[l.do];
-      const fits = l.when === 'blocked' ? m.stuck > 0.06 : l.when === 'any' ? gap < next.reach + 1.5
+      const fits = l.when === 'blocked' ? m.stuck > 0.06 : l.when === 'always' ? true : l.when === 'any' ? gap < next.reach + 1.5
         : l.when === 'missed' ? f.landed === '' || f.landed === 'dodged'
         : l.when === 'greedy' ? m.struck >= (l.struck ?? 2)
-        : l.when === 'near' ? gap < next.reach - f.r
+        : l.when === 'near' ? gap < Math.max(0.6, next.reach - f.r)
         : f.landed === l.when;
       if (!fits) continue;
       m.linked = f.move;

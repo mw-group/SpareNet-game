@@ -100,4 +100,22 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   const b = make([{ sort: 'trimmer', x: 0, z: 4 }]); b.ring.hero.z = 1; b.run(12, well); say('trimmer: walks round one who does nothing', b.seen.length <= 3, `${b.seen.length} in 12 s`);
   const c = make([{ sort: 'trimmer', x: 0, z: 4 }]); c.ring.hero.z = 1; c.run(2, well); c.pack.hear({ x: 4, y: 0, z: 6 }); c.run(4, well); const t = c.seen.find((q) => q.move === 'tidy'); say('trimmer: a crumb of lead must be picked up', !!t, t ? `after ${(t.at - 2).toFixed(1)} s` : c.seen.map((q) => q.move).join(' '));
 }
+// The stone in the road: whoever is light is thrown off, whoever is heavy keeps it down; lying there nothing hurts it, and left alone it is a stone again.
+{
+  const on = (load) => { const q = make([{ sort: 'paving', x: 0, z: 4 }]); q.ring.hero.z = 4; q.ring.hero.x = 0.2; q.run(2.2, (r) => { well(r); r.hero.load = load; }); return q; };
+  const a = on(0), b = on(3), moves = (q) => q.seen.map((e) => e.move).join(' '); say('paving: throws off a light one, stays under a heavy one', moves(a).startsWith('tremble heave') && moves(b) === 'tremble pinned' && a.ring.news.some((n) => n.t === 'hit') && !b.ring.news.some((n) => n.t === 'hit'), `${moves(a)} / ${moves(b)}`);
+  const c = make([{ sort: 'paving', x: 0, z: 4 }]); c.ring.hero.z = 2.6; c.run(1.5, well, (r) => ({ ...NO, target: r.foes[0], light: r.foes[0].stance === 'idle' })); say('paving: the lying stone turns blades', c.ring.foes[0].hp > 110 && c.ring.news.some((n) => n.t === 'bounced' || n.t === 'clang'), `${c.ring.foes[0].hp.toFixed(0)} of 120`);
+  a.ring.hero.z = -7; a.run(12, (r) => { well(r); r.hero.z = -7; r.hero.x = 0; }); say('paving: left alone it is a stone again', a.seen.at(-1).move === 'shell' && a.pack.phase(1) === 0 && a.ring.foes[0].tall < 0.4, moves(a));
+}
+// The two who carry each other: struck while they change over, there is hardly a second half.
+{
+  const { ring, pack, run, seen } = make([{ sort: 'turntaker', x: 0, z: 4 }]); ring.hero.z = 1; run(1, well); ring.foes[0].hp = 60; run(3, well); const k = seen.find((q) => q.move === 'kneel'); run(9, well);
+  say('turntaker: changes over once, then the other one carries', !!k && pack.phase(1) === 1 && seen.filter((q) => q.move === 'kneel').length === 1 && /2$|sag/.test(seen.at(-1).move), seen.map((q) => q.move).join(' '));
+}
+// The sunk one: never leaves the lead; it draws a light one down, a heavy one draws it out.
+{
+  const at = (load, edge) => { const q = make([{ sort: 'sunk', x: 0, z: 6 }]); q.ring.hero.z = 1; q.ring.field.ground.under = (x, z) => ({ y: 0, floor: { look: z > edge ? 'lead' : 'stone' } }); let near = 9, seenAt = 0; q.run(8, (r) => { well(r); r.hero.load = load; if (r.hero.stance === 'idle') { r.hero.x = 0; r.hero.z = 1; } near = Math.min(near, r.foes[0].z); if (!r.foes[0].hidden) seenAt++; }); return { ...q, near, seenAt }; };
+  const a = at(0, -9), b = at(3, -9), c = at(0, 3), has = (q, m) => q.seen.some((e) => e.move === m); say('sunk: draws a light one down, a heavy one draws it out', has(a, 'pull') && !has(a, 'hauled') && has(b, 'hauled') && !has(b, 'pull'), `${a.seen.map((q) => q.move).join(' ')} / ${b.seen.map((q) => q.move).join(' ')}`);
+  say('sunk: stays in the lead and below it', c.near > 2.9 && !c.seen.length && c.seenAt < 5, `${c.near.toFixed(1)} m, the lead ends at 3`);
+}
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

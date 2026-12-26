@@ -31,8 +31,10 @@ export interface Move extends Blow {
 export interface Link {
   after: string; do: string; at: number;
   /** blocked: it runs and does not get on, and it is not the hero who stands in its way. */
-  when: 'blocked' | 'any' | 'missed' | 'hit' | 'guarded' | 'greedy' | 'near';
+  when: 'blocked' | 'always' | 'any' | 'missed' | 'hit' | 'guarded' | 'greedy' | 'near';
   chance: number;
+  /** Only when he is at least, or at most, so laden (0 to 3). */
+  load?: [least: number, most: number];
   /** greedy: so many blows since its move began. */
   struck?: number;
   /** Only in this phase. */
@@ -130,6 +132,11 @@ export interface Sort extends Kind {
   shapes?: boolean;
   /** Cannot leave lying what falls down within `far`: it runs there and picks it up. Then not again for `cool` seconds. */
   tidies?: { do: string; far: number; cool: number };
+  /** Its first phase is a stone of the road. Whoever steps on it, or stays near for a while, feels `tremble`; a light one is thrown off by `heave`, under one
+   *  at least `heavy` laden it does not get up and does `pinned`. Standing it does `shell` when he keeps away, and is a stone again. */
+  paves?: { tremble: string; heave: string; pinned: string; shell: string; heavy: number };
+  /** It is under the lead and comes along below its surface, as far as that goes, until it is at his feet. */
+  under?: { do: string };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

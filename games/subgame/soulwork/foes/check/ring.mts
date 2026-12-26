@@ -9,16 +9,18 @@ import type { Move, Sort } from '../types';
 
 prepare(blows.common); learn(gear as never, blows as never);
 export const NO: Wish = { x: 0, z: 0, run: false, light: false, heavy: false, heavyHold: false, guardPress: false, guard: false, roll: false, drink: false, use: false, target: null };
+/** LV, UP and W: his level, how often his weapon was made better, and the weight he carries. */
+const ENV = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env;
 export type Told = News & { at2: number };
 
 export class Ring {
   field: Field; news: Told[] = []; sorts: Record<string, Sort>;
   constructor(sorts: Record<string, Sort>, place: { sort: string; x: number; z: number }[], rnd: () => number, weapon = 'sword', size = 13) {
     this.sorts = sorts;
-    let d = { weight: 0, drop: null, ...freshGear() } as unknown as Deeds;
+    let d = { weight: +(ENV.W ?? 0), drop: null, ...freshGear() } as unknown as Deeds;
     // LV=12 UP=2: as one who comes out of the first three areas (docs/NUMBERS.md, section 12).
-    const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env, lv = +(env.LV ?? 0), likes = ['bone', 'arm', 'breath']; for (let i = 0; i < lv; i++) d.stats[likes[i % 3]]++;
-    if (env.UP) d.up = { [weapon]: +env.UP };
+    const lv = +(ENV.LV ?? 0), likes = ['bone', 'arm', 'breath']; for (let i = 0; i < lv; i++) d.stats[likes[i % 3]]++;
+    if (ENV.UP) d.up = { [weapon]: +ENV.UP };
     d = wear(wear(d, 'right', weapon), 'left', 'lid');
     const cut = (x: number, z: number): { x: number; z: number } => { const n = Math.hypot(x, z - 5); return n > size ? { x: x / n * size, z: 5 + (z - 5) / n * size } : { x, z }; };
     const hero = heroBody(build(d));

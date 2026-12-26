@@ -17,6 +17,7 @@ const SETS = {
   household: ['household'],
   leaner: ['leaner'], recarver: ['recarver'], 'lean+carve': ['leaner', 'recarver'], pillar: ['leaner', 'recarver', 'caller'], straightener: ['straightener'],
   ladler: ['ladler'], miscast: ['miscast'], trimmer: ['trimmer'], 'trimmers3': ['trimmer', 'trimmer', 'trimmer'], foundry: ['ladler', 'miscast', 'trimmer'], lastroom: ['striker', 'striker', 'striker', 'striker', 'ladler'],
+  paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
   strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
@@ -77,6 +78,9 @@ export function play(set, who, seed, watch) {
         if (h.hp < h.hpMax * 0.5 && h.drinks > 0 && safe && (d > 3.4 || (rest > 1.5 && t.t > (m?.miss ?? 9)))) w.drink = true;
         else if (h.hp < h.hpMax * 0.35 && h.drinks > 0 && d < 3.6 && !soft(t)) go(a + Math.PI);
         else if (stop) go(a + Math.PI);
+        // Under the lead: he lets it come. On the stone that trembles: whoever is heavy stays on it.
+        else if (t.hidden) { if (d > 4) go(a); }
+        else if (m?.id === 'tremble' && h.load >= 2 && who !== 'first') { if (d > 0.3) go(a); }
         else if (d > (window ? 1.3 : who === 'first' ? 1.6 : 2.0)) go(a, window ? 1 : 0.8);
         else if (window && !plate && h.stamina > 24) { w.light = true; if (h.busy === 'free') cuts++; }
         else if (plate) go(a + 1.7);
