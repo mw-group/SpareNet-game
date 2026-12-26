@@ -43,6 +43,7 @@ for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -2
 block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle');
 sign('look-hollow', -1.7, 24, 0, 270); sign('board-needle', 4.6, 24, -6.6, 180);
 t.rest('foot', -4.2, 24, 2.6, 120);
+pad(-1.55, -0.06, -0.1, 0.06, 24.03, 'cord', { thick: 0.05 }); // her cord, from the hollow to the tip: one step
 person('measurer', 'measurer', 1.2, 24, -1.7, 320); t.body(1.2, 24, -1.7, 320, 0.7, -0.3, 0.3, 1.2, { door: 'left-measurer' });
 
 // ───── From the city gate: a passage with a bend.
@@ -89,7 +90,10 @@ flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -4, 42.02); edge(
 item('dial', 'dial', 3.4, 42, 5.6); item('crumbs-2', 'crumb', 2, 42, -12.6, { count: 5 });
 foe('lean-1', 'leaner', 16, 46, 2.4, 270); foe('lean-2', 'leaner', 11.6, 46, 9.6, 90); foe('carve-2', 'recarver', 19.3, 47.5, -9, 270);
 t.data.airs = [{ air: 'props', at: [4, 46, -4], r: 8 }];
-sign('look-props', 6.4, 46, -8.6, 270); sign('look-feet', 9.4, 46, -3, 270); sign('look-rail', 5.8, 46, 5.8, 270); item('orders', 'prop-orders', 18.6, 46, 12.6);
+sign('look-props', 6.4, 46, -8.6, 270); sign('look-feet', 9.4, 46, -3, 270);
+// Two rows of them stood here and pushed, for so long that the boards have worn under their feet. The toes point to the needle.
+for (const x of [6.6, 8.2]) for (let i = 0; i < 6; i++) for (const s of [-0.16, 0.16]) flat(x + s * 0.6, -6.4 + i * 1.05 + s - 0.06, x + s * 0.6 + 0.32, -6.4 + i * 1.05 + s + 0.06, 46.015, T2, 'worn', { thick: 0.03 });
+ sign('look-rail', 5.8, 46, 5.8, 270); item('orders', 'prop-orders', 18.6, 46, 12.6);
 alongX(15, -1, 15, 20, 46, T2, 54, T2); edge(15, 15, -1, 15, 46.5, 54);
 flat(-20, 15, -1, 20, 54, T2); edge(-1, 15, -15, 15, 53.97, 53.48); flat(-20, 10, -15, 15, 54, T2); alongZ(10, -6, -20, -15, 54, 62, T2); flat(-20, -15, -15, -6, 62, T2); edge(-15, 15, -15, 10, 53.48); edge(-15, 10, -15, -6, 53.48, 61.48); edge(-15, -6, -15, -15, 61.48);
 foe('lean-3', 'leaner', -12, 54, 17.5, 90); foe('carve-3', 'recarver', -19.3, 55.5, 12.4, 90); item('crumbs-3', 'crumb', -18.8, 54, 18.8, { count: 5 }); item('rivet-2', 'rivet', -18.8, 62, -13.4);
@@ -110,6 +114,8 @@ item('crumbs-4', 'crumb', 18.8, 76, 3.4, { count: 6 }); item('rivet-3', 'rivet',
 flat(-20, -15, -15, 15, 84, T4); edge(-15, 15, -15, 1.4, 82.95); edge(-15, -1.4, -15, -15, 82.95); flat(-33.6, -10, -20, 10, 84, T4, 'wood');
 wall(-33, -10.2, -21.2, -10.2, 80.8, 9.6); wall(-33, 10.2, -21.2, 10.2, 80.8, 9.6); pad(-33, -10.4, -21.2, 10.4, 90.4, 'roof');
 block(-27.4, -1.4, -24.6, 0.6, 81.8, 1, 'table'); block(-23.6, 7, -21.6, 9.6, 82.2, 0.8, 'bed'); block(-27, 7, -25, 9.6, 82, 0.8, 'bed'); block(-30.4, 7, -28.4, 9.6, 81.8, 0.8, 'bed'); block(-32.4, -9.6, -30.4, -8.8, 81.8, 1.1, 'counter');
+// The lamp over the table hangs from the roof. Nobody had to put anything under that.
+block(-26.03, -0.43, -25.97, -0.37, 84.5, 5.9, 'rope'); block(-26.18, -0.58, -25.82, -0.22, 84.1, 0.45, 'lead');
 sign('look-wedges', -26, 84, -2.2, 180); sign('look-corner', -31.8, 84, 9, 45);
 item('robe-head', 'robe-head', -22.6, 84, 6.2); item('robe-body', 'robe-body', -26, 84, 6.2); item('robe-arms', 'robe-arms', -29.4, 84, 6.2); item('robe-legs', 'robe-legs', -23, 84, -8.6); item('line', 'plumb', -31.4, 84, -8); item('crumbs-5', 'crumb', -28, 84, -8.8, { count: 4 });
 flat(-20, -20, -12, -15, 84, T4); edge(-15, -15, -12, -15, 82.95, 83.16);
@@ -139,6 +145,8 @@ const frame = (x0, x1, z, y, k) => {
   flat(x0, z - 0.25, x1, z + 0.25, y + 3.6, k, 'beam', { thick: 0.35 }); const x = x0 + 0.62;
   block(x - 0.03, z - 0.03, x + 0.03, z + 0.03, y + k * x + 0.9, 2.4, 'rope'); block(x - 0.11, z - 0.11, x + 0.11, z + 0.11, y + k * x + 0.6, 0.34, 'lead');
 };
+// The first is upright: without it there is nothing to hold the others against. It stands before the lowest step.
+for (const z of [15, 19.65]) block(11.2, z, 11.6, z + 0.35, 23.9, 3.7, 'beam'); pad(11.15, 15, 11.65, 20, 27.6, 'beam', { thick: 0.35 }); block(11.37, 15.59, 11.43, 15.65, 24.9, 2.4, 'rope'); block(11.29, 15.51, 11.51, 15.73, 24.6, 0.34, 'lead');
 frame(-20, -15, 11.6, 34, T1); frame(-20, -15, -10.4, 62, T2); frame(15, 20, 11.6, 76, T3); frame(-20, -15, 12.4, 84, T4);
 // The noughts: cut into the wall beside the way, each struck out and the next one cut beside it, from the first step to the top.
 const NOUGHTS = [[8, 19.98, 25, -18, 19.98, 34, 180], [-19.98, 17, 34, -19.98, -18, 40, 90], [-17, -19.98, 40, 18, -19.98, 46, 0], [19.98, -17, 46, 19.98, 18, 46, 270], [13, 19.98, 47, -18, 19.98, 54, 180], [-19.98, 8, 55, -19.98, -18, 62, 90], [-17, -19.98, 62, 18, -19.98, 69, 0], [19.98, -14, 70, 19.98, 18, 76, 270], [12, 19.98, 76, -18, 19.98, 84, 180], [-19.98, 17, 83, -19.98, 11, 83, 90], [-17, -19.98, 84, 10, -19.98, 95, 0]];
