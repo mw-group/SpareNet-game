@@ -11,8 +11,8 @@ const AT = 1.1, UP = 3.2, AWAY = 14;
 const SEEN = 44, FLOORS = 40, GROUP = 24;
 /** Whose fall lets go of which ropes. */
 const LETS: [done: string, ropes: string][] = [['high-gatherer', 'high-other-']];
-/** Degrees and seconds of one swing of a rope that hangs, and how much of it lies on the ground. */
-const SWING = 2.2, BEAT = 5.3, SPARE = 2;
+/** Degrees and seconds of one swing of a rope that hangs. */
+const SWING = 2.2, BEAT = 5.3;
 const PAINT = '#4b453d', THICK = 0.035;
 
 interface One { id: string; x: number; y: number; z: number; high: number; up: Thing | null; rest: Thing | null; gone: number; lies: number }
@@ -23,7 +23,8 @@ export class Cords {
   constructor(stage: Stage3D) {
     this.stage = stage;
     // A few turns, let fall: what is too much of it when nothing holds it up any more.
-    const turns = Array.from({ length: 9 }, (_, i) => { const a = i * 1.05, r = 0.16 + i * 0.028, b = a + 1.05, q = r + 0.028, x = Math.cos(a) * r, z = Math.sin(a) * r, u = Math.cos(b) * q, v = Math.sin(b) * q; return { kind: 'box' as const, size: [Math.hypot(u - x, v - z) + THICK, THICK * 1.6, THICK * 1.6] as [number, number, number], at: [(x + u) / 2, THICK * 0.8 + (i > 5 ? 0.03 : 0), (z + v) / 2] as [number, number, number], turn: [0, -Math.atan2(v - z, u - x) * 180 / Math.PI, 0] as [number, number, number], color: PAINT }; });
+    const point = (i: number): [number, number, number] => { const a = i * 0.4, r = 0.17 + i * 0.0085 + 0.035 * Math.sin(i * 0.31 + 1); return [Math.cos(a) * r + 0.07 * Math.sin(i * 0.17), THICK * 0.7 + 0.05 * Math.max(0, Math.sin(i * 0.45)) ** 2, Math.sin(a) * r * 0.86]; };
+    const turns = Array.from({ length: 42 }, (_, i) => { const a = point(i), b = point(i + 1), long = Math.hypot(b[0] - a[0], b[2] - a[2]); return { kind: 'box' as const, size: [long + THICK * 0.6, THICK * 1.3, THICK * 1.3] as [number, number, number], at: a.map((v, k) => (v + b[k]) / 2) as [number, number, number], turn: [0, -Math.atan2(b[2] - a[2], b[0] - a[0]) * 180 / Math.PI, 0] as [number, number, number], color: PAINT }; });
     stage.model('cord-heap', turns); stage.model('cord-end', [{ kind: 'cylinder', radius: THICK, height: AT, at: [AT / 2, THICK, 0], turn: [0, 0, 90], color: PAINT }]);
   }
   private meet(w: World): void {
@@ -53,7 +54,7 @@ export class Cords {
           if (s === 0) { up.y = q.y; up.rx = up.rz = 0; up.scale(1, q.high, 1); } else { const k = this.time / BEAT * Math.PI * 2 + i * 1.7; up.y = q.y + q.high; up.rx = 180 + Math.sin(k) * SWING; up.rz = Math.sin(k * 0.71 + i) * SWING * 0.7; up.scale(1, q.high - 0.04, 1); }
         }
         if (s && !q.rest) q.rest = this.stage.add('cord-end', { x: q.x, y: q.y, z: q.z, ry: i * 77 });
-        if (s && q.rest && q.lies !== s) { q.lies = s; q.rest.model(s === 2 ? 'cord-heap' : 'cord-end'); q.rest.scale(s === 2 ? SPARE : 1); }
+        if (s && q.rest && q.lies !== s) { q.lies = s; q.rest.model(s === 2 ? 'cord-heap' : 'cord-end'); }
         on(q.rest, here && s > 0);
       });
     }
