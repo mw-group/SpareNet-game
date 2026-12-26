@@ -67,6 +67,8 @@ interface Mind {
   /** It lies apart and will come together in another shape; when it picked something up last. */
   apart: boolean; tidied: number;
   /** So much heavier than it came, what it held a step ago, heaps it has fetched, floors that are gone; the one blow it turned aside; this move has let go of its lump. */
+  /** 0 he has not been weighed yet, 1 he had something, 2 he had nothing and may pass; the heap it has weighed. */
+  weighed: number; heap?: string;
   grade: number; held: number; fetched: number; sunk: number; spared: boolean; let: boolean;
 }
 /** How far a falling piece of lead is heard, and how long one stands over it. */
@@ -117,7 +119,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0 };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -163,10 +165,11 @@ export class Pack {
       if (m.awake) {
         if (!s.tidies) m.lure = null;
         // It gives up when he is gone, far from where it stood, or on another storey for good.
-        if (hero.stance === 'dead' || (!s.boss && d > s.sight * 2)) { m.awake = false; m.startle = 0; field?.tell({ t: 'lost', who: f }); }
+        if (hero.stance === 'dead' || (!s.boss && d > s.sight * 2)) { m.awake = false; m.startle = 0; m.weighed = 0; field?.tell({ t: 'lost', who: f }); }
         continue;
       }
       if (hero.stance === 'dead' || Math.abs(hero.y - f.y) > 3) continue;
+      if (s.under?.wakes && laden(hero) < s.under.wakes) continue;
       const room = s.stays ? field?.place(f)?.room : undefined; if (room && field?.room?.id !== room) continue;
       const told = (this.called.get(f.id)?.until ?? 0) > this.now ? 1.5 : 1;
       const seen = d < s.sight * told && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
@@ -192,8 +195,10 @@ export class Pack {
     if (m.phase && s.phases[m.phase].radius) f.r = (s.phases[m.phase].radius as number) - m.shed * (s.phases[m.phase].less ?? 0);
     if (s.shapes) this.shape(f, m, s);
     if (s.paves) { const lies = m.phase === 0 && f.move !== s.paves.heave; o.shell = lies ? { taken: 0.05, plate: f.move === s.paves.pinned ? null : { back: 180, front: 180, taken: 0.05 } } : {}; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r; }
+    if (s.weighs) { const n = Math.round((f.holds ?? 0) / 5); m.grade = n; if (n) o.pace = f.pace > 0 ? 1 - s.weighs.slower * Math.min(3, n) : 1; if (m.struck && m.weighed === 2) m.weighed = 1; if (m.struck && !m.weighed) m.weighed = 1; }
     if (s.bears) this.bears(f, m, s, s.bears, hero, o, field);
     if (s.under) o.shell = { hidden: f.stance === 'idle' || (f.stance === 'act' && f.t < s.moves[f.move].hit && f.move === s.under.do) };
+    if (s.weighs && f.stance === 'act' && f.move === s.weighs.weigh && !m.weighed && f.t >= s.moves[f.move].hit) m.weighed = field && field.weight <= 0 ? 2 : 1;
     if (s.paves && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.paves.heave) m.phase = 1; else if (f.move === s.paves.shell) { m.phase = 0; m.wait = Math.max(m.wait, 1.4); } }
     if (s.dips && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.dips.pour) m.phase = 1; else if (f.move === s.dips.fill) m.phase = 0; }
     m.hp = f.hp;
@@ -251,6 +256,7 @@ export class Pack {
     if (s.steals && STEALS && this.steals(f, m, s, hero, o, field)) return o;
     m.wait -= dt * (hero.busy === 'drink' ? 3 : 1);
     if (s.bears && this.fetches(f, m, s, s.bears, o, field)) return o;
+    if (s.weighs && this.weighs(f, m, s, s.weighs, hero, o, field)) return o;
     // Struck again and again it answers at once, if nobody else's blow is on its way.
     if (s.answer && m.struck >= s.answer.after && !(m.last === s.answer.do && m.again > 0) && this.clear(f, up, s.moves[s.answer.do])) { this.begin(o, f, m, s, s.answer.do, this.pace(p.pace, m.phase, s, share)); return o; }
     if (m.wait <= 0) {
@@ -259,6 +265,7 @@ export class Pack {
       if (pick) { m.cool.set(pick.do, pick.cool); this.begin(o, f, m, s, pick.do, this.pace(p.pace, m.phase, s, share)); return o; }
     }
     if (s.paves && this.paves(dt, f, m, s, s.paves, hero, o)) return o;
+    if (s.line) { this.slides(f, m, s, hero, o, field); return o; }
     if (s.under) { this.creeps(f, m, s, s.under, hero, o, field); return o; }
     if (s.dips && this.dips(f, m, s, s.dips, hero, o, field)) return o;
     if (s.digs && m.phase === 0) this.digs(dt, f, m, s, hero, up, o, field); else if (!ear || ear.ago < 1.5) this.place(dt, f, m, s, hero, up, o);
@@ -273,6 +280,28 @@ export class Pack {
     if (m.said) return;
     m.said = true; const keys = field?.place(f)?.calls;
     for (const b of alive) if (b !== f && (keys ? keys.includes(b.key) : b.y - f.y > 2 && b.y - f.y < 9 && Math.hypot(b.x - f.x, b.z - f.z) < 16)) this.called.set(b.id, { until: this.now + 40, x: f.x, z: f.z });
+  }
+  /** First the pan at his feet. */
+  private weighs(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['weighs']>, hero: HeroBody, o: Order, field?: Field): boolean {
+    const h = field?.heap, key = h ? h.x.toFixed(1) + ' ' + h.z.toFixed(1) : '', d = Math.hypot(hero.x - f.x, hero.z - f.z), v = s.phases[0].speed;
+    if (h && m.heap !== key && Math.abs(h.y - f.y) < 1.5 && Math.hypot(h.x - f.x, h.z - f.z) < 9) {
+      const far = Math.hypot(h.x - f.x, h.z - f.z); o.face = bearing(f, h);
+      if (far > f.r + 0.7) walk(o, o.face, v); else { m.heap = key; this.begin(o, f, m, s, q.bend, 1); }
+      return true;
+    }
+    if (m.weighed === 1) return false;
+    if (m.weighed === 0) { if (d < f.r + 1.9) { if (m.wait <= 0) this.begin(o, f, m, s, q.weigh, 1); } else walk(o, o.face, v * 0.8); return true; }
+    // He may pass; it goes on with its round.
+    const round = field?.place(f)?.patrol, p = round?.length ? round[m.leg % round.length] : null, goal = p ? { x: p[0], z: p[2] } : m.home, back = Math.hypot(goal.x - f.x, goal.z - f.z);
+    if (back <= 0.4) { if (p) m.leg++; o.face = m.home.face; o.turn = 60; } else { o.face = bearing(f, goal); o.turn = 90; walk(o, o.face, v * 0.6); }
+    return true;
+  }
+  /** Along its line to the point nearest to him, slowly, as washing goes. */
+  private slides(f: Body, m: Mind, s: Sort, hero: HeroBody, o: Order, field?: Field): void {
+    const round = field?.place(f)?.patrol, a = round?.[0], b = round?.[1]; if (!a || !b) return;
+    const dx = b[0] - a[0], dz = b[2] - a[2], n = dx * dx + dz * dz || 1, at = (p: { x: number; z: number }): number => Math.max(0, Math.min(1, ((p.x - a[0]) * dx + (p.z - a[2]) * dz) / n));
+    const to = at(hero), x = a[0] + dx * to - f.x, z = a[2] + dz * to - f.z, d = Math.hypot(x, z); if (d < 0.05) return;
+    const v = Math.min(s.phases[m.phase].speed, d * 2); o.vx = x / d * v; o.vz = z / d * v;
   }
   /** What it has on its back makes it heavier; what slides off it, what it runs into, and the ground that does not bear it. */
   private bears(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['bears']>, hero: HeroBody, o: Order, field?: Field): void {
@@ -311,7 +340,7 @@ export class Pack {
     const d = Math.hypot(hero.x - f.x, hero.z - f.z), to = bearing(f, hero), x = f.x + Math.sin(to / DEG) * 0.5, z = f.z + Math.cos(to / DEG) * 0.5, look = field?.ground.under?.(x, z, f.y + 0.1)?.floor.look;
     if (Math.abs(hero.y - f.y) > 0.8 || hero.way === 'fall' || hero.stance === 'down') return;
     if (d < 0.75 && m.wait <= 0) { this.begin(o, f, m, s, q.do, 1); return; }
-    if (d > 0.5 && (look === undefined || look === 'lead')) walk(o, to, s.phases[0].speed * Math.min(1, d));
+    if (d > 0.5 && (look === undefined || look === q.look)) walk(o, to, s.phases[0].speed * Math.min(1, d));
   }
   /** Fallen apart it lies there; as soon as it comes together it is one of the other shapes. */
   private shape(f: Body, m: Mind, s: Sort): void {
@@ -448,6 +477,7 @@ export class Pack {
     m.stuck = f.t > (mv.from ?? 0) + 0.1 && f.t < (mv.to ?? mv.hit) && on < due * this.dt * 0.35 && Math.hypot(hero.x - f.x, hero.z - f.z) - f.r - 0.35 > 0.25 ? m.stuck + this.dt : 0; m.was = { x: f.x, z: f.z };
     const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - f.r;
     for (const l of s.links) {
+      if (l.passes !== undefined && l.passes !== (m.weighed === 2)) continue;
       if (l.load && (laden(hero) < l.load[0] || laden(hero) > l.load[1])) continue;
       if (l.after !== f.move || f.t < l.at || (l.phase !== undefined && l.phase !== m.phase)) continue;
       const next = s.moves[l.do];

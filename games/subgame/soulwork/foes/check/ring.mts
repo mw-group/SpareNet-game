@@ -27,7 +27,9 @@ export class Ring {
     this.field = {
       now: 0, hero, foes: place.map((p, i) => Object.assign(foeBody(p.sort, sorts[p.sort]), { id: i + 1, key: `${p.sort}-${i}`, x: p.x, z: p.z, face: 180 })),
       ground: { floorAt: () => 0, blocked: () => false, move: (x, z, _y, dx, dz) => cut(x + dx, z + dz), ray: () => 1, open: () => {}, mist: () => {} },
-      rnd, tell: (n) => { this.news.push({ ...n, at2: this.field.now }); }, weight: d.weight, call: () => { throw new Error('nobody to call'); }, place: () => null,
+      rnd, tell: (n) => { this.news.push({ ...n, at2: this.field.now }); }, weight: d.weight, call: () => { throw new Error('nobody to call'); }, 
+      // The washing hangs on a line that runs across the yard.
+      place: (f: Body) => (sorts[f.sort]?.line ? { patrol: [[-6, 0, 6], [6, 0, 6]] } : null),
     } as Field;
   }
   get now(): number { return this.field.now; }

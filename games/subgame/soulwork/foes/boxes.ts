@@ -606,6 +606,83 @@ const trimmer: Figure = {
   },
 };
 
+// ───────── The street of the morning weighing ─────────
+
+const wg = (t: number, p: Record<string, Put> = {}): Key => k(t, { body: r(34), head: r(-16), armL: r(-60, 0, -10), armR: r(-52, 0, 8), beam: r(-34), legL: r(-10), legR: r(8), ...p });
+const FRONT: Record<string, Put> = { body: r(20), beam: r(16), head: r(0), armR: r(-40, 0, 8) }, FELL: Record<string, Put> = { all: m(0, -0.12, 0), body: r(52), beam: r(-24), head: r(-26), armR: r(-70, 0, 8), legL: r(-30), legR: r(26) };
+const weigher: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 1.16, 0], size: [0.44, 1.1, 0.28], mid: [0, 0.52, 0], look: 'cloth' },
+    // Pans one above the other, as a backbone.
+    { id: 'pan1', on: 'body', at: [0, 0.2, -0.22], size: [0.5, 0.06, 0.24], look: 'iron' }, { id: 'pan2', on: 'body', at: [0, 0.46, -0.24], size: [0.6, 0.06, 0.28], look: 'iron' }, { id: 'pan3', on: 'body', at: [0, 0.72, -0.24], size: [0.54, 0.06, 0.26], look: 'iron' },
+    { id: 'head', on: 'body', at: [0, 1.08, 0.06], size: [0.24, 0.3, 0.26], mid: [0, 0.12, 0.04], look: 'face' },
+    // The beam over its shoulders: a pan before it, the weight behind.
+    { id: 'beam', on: 'body', at: [0.0, 1.0, -0.16], size: [0.08, 0.08, 3.5], look: 'stone' },
+    { id: 'dish', on: 'beam', at: [0, -0.16, 1.7], size: [0.6, 0.08, 0.6], look: 'iron' }, { id: 'poise', on: 'beam', at: [0, -0.16, -1.66], size: [0.34, 0.4, 0.34], look: 'lead' },
+    { id: 'armL', on: 'body', at: [-0.3, 0.96, 0], size: [0.12, 1.0, 0.12], mid: [0, -0.48, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.3, 0.96, 0], size: [0.12, 1.0, 0.12], mid: [0, -0.48, 0], look: 'skin' },
+    { id: 'hook', on: 'armR', at: [0, -1.02, 0.06], size: [0.07, 0.3, 0.16], look: 'iron' },
+    { id: 'legL', on: 'all', at: [-0.13, 1.16, 0], size: [0.16, 1.14, 0.18], mid: [0, -0.58, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.13, 1.16, 0], size: [0.16, 1.14, 0.18], mid: [0, -0.58, 0], look: 'cloth' },
+  ],
+  stand: ['waits'], walk: ['rounds'], loops: { waits: 4, rounds: 1.5 },
+  poses: {
+    waits: [wg(0), wg(2, { beam: r(-32, 0, 3) }), wg(4)], rounds: [wg(0, { legL: r(24), legR: r(-24) }), wg(0.75, { legL: r(-24), legR: r(24), beam: r(-32) }), wg(1.5, { legL: r(24), legR: r(-24) })],
+    // Bends until the pan lies before his feet, and looks at the needle.
+    weigh: [wg(0), wg(0.7, { body: r(56), beam: r(-28), head: r(-30), legL: r(-16) }), wg(1.6, { body: r(58), beam: r(-30), head: r(-34, 14), legL: r(-16) }), wg(2.2)],
+    nod: [wg(0), wg(0.35, { head: r(14) }), wg(0.7, { head: r(-12) }), wg(1.4)],
+    bend: [wg(0), wg(0.7, { all: m(0, -0.2, 0), body: r(74), beam: r(-52), head: r(6), armL: r(-84), armR: r(-84), legL: r(-40), legR: r(24) }), wg(2.8, { all: m(0, -0.2, 0), body: r(76), beam: r(-54), head: r(10), armL: r(-86), armR: r(-86), legL: r(-40), legR: r(24) }), wg(3.4)],
+    dip: [wg(0), wg(0.5, { ...FRONT, body: r(8), beam: r(16) }), wg(0.76, { ...FRONT, body: r(6), beam: r(20) }), wg(0.9, FELL), wg(1.6, FELL), wg(2.1)],
+    tail: [wg(0), wg(0.5, { body: r(50), beam: r(-30), head: r(-20) }), wg(0.76, { body: r(40), beam: r(-60), head: r(-10) }), wg(0.9, { all: m(0, -0.1, -0.1), body: r(4), beam: r(-66), head: r(0), legL: r(-20), legR: r(20) }), wg(1.6, { all: m(0, -0.1, -0.1), body: r(4), beam: r(-66), head: r(0), legL: r(-20), legR: r(20) }), wg(2.1)],
+    round: [wg(0), wg(0.4, { all: r(0, 40), body: r(24), beam: r(-24) }), wg(0.76, { all: r(0, 56), body: r(20), beam: r(-20) }), wg(1.05, { all: r(0, -170), body: r(24), beam: r(-20), legL: r(-24), legR: r(24) }), wg(1.5, { all: r(0, -330), body: r(28), beam: r(-26) }), wg(2.3, { all: r(0, -360) })],
+    kick: [wg(0), wg(0.45, { body: r(6), legR: r(34), beam: r(-6) }), wg(0.6, { body: r(-6), legR: r(-78), beam: r(6) }), wg(0.85, { body: r(-4), legR: r(-70), beam: r(4) }), wg(1.4)],
+    hurt: [wg(0, { body: r(16, 14), beam: r(-16, 0, 8) }), wg(0.6)],
+    open: [wg(0, { body: r(6) }), wg(0.5, { all: m(0, -0.5, 0), body: r(60), beam: r(-60, 0, 14), legL: r(-86), legR: r(50), armL: r(-60), armR: r(-60) }), wg(1.9, { all: m(0, -0.5, 0), body: r(58), beam: r(-58, 0, 14), legL: r(-86), legR: r(50), armL: r(-60), armR: r(-60) }), wg(2.2)],
+    dead: [wg(0), wg(0.8, { all: m(0, -0.6, 0), body: r(50), beam: r(-50), legL: r(-90), legR: r(20) }), wg(1.6, { all: m(0, -0.98, 0.1), body: r(84), beam: r(-84, 24, 0), head: r(10), armL: r(-170), armR: r(-170), legL: r(84), legR: r(80) }), wg(3, { all: m(0, -1.0, 0.1), body: r(86), beam: r(-86, 24, 0), head: r(10), armL: r(-172), armR: r(-172), legL: r(86), legR: r(82) })],
+  },
+};
+
+/** Between the boards nothing is seen of it but the tips of its fingers. */
+const uf = (t: number, p: Record<string, Put> = {}): Key => k(t, { all: m(0, -1.3, 0), ...p });
+const HANDS: Record<string, Put> = { all: m(0, -0.94, 0), armL: r(-176, 0, -16), armR: r(-178, 0, 10), board: m(0, 0.24, -0.3, [-46, 0, 0]) };
+const underfloor: Figure = {
+  parts: [
+    { id: 'board', at: [0, 0.02, 0], size: [0.34, 0.06, 1.3], look: 'cloth' }, { id: 'all', at: [0, 0, 0], look: 'skin' },
+    { id: 'body', on: 'all', at: [0, 0.1, 0], size: [0.5, 0.84, 0.1], mid: [0, 0.4, 0], look: 'cloth' }, { id: 'head', on: 'body', at: [0, 0.86, 0], size: [0.24, 0.24, 0.12], mid: [0, 0.1, 0], look: 'face' },
+    { id: 'armL', on: 'body', at: [-0.24, 0.7, 0], size: [0.09, 1.0, 0.09], mid: [0, -0.48, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.24, 0.7, 0], size: [0.09, 1.0, 0.09], mid: [0, -0.48, 0], look: 'skin' },
+    { id: 'palmL', on: 'armL', at: [0, -1.04, 0], size: [0.18, 0.2, 0.06], look: 'skin' }, { id: 'palmR', on: 'armR', at: [0, -1.04, 0], size: [0.18, 0.2, 0.06], look: 'skin' },
+  ],
+  stand: ['listens'], walk: ['drags'], loops: { listens: 4, drags: 1.2 },
+  poses: {
+    listens: [uf(0), uf(2, { board: m(0, 0.015, 0) }), uf(4)], drags: [uf(0), uf(0.6, { board: m(0, 0.03, 0, [2, 0, 0]) }), uf(1.2)],
+    clutch: [uf(0), uf(0.3, { board: m(0, 0.06, 0, [-6, 0, 0]) }), uf(0.6, { board: m(0, 0.12, -0.1, [-16, 0, 0]), all: m(0, -1.24, 0), armL: r(-178, 0, -8), armR: r(-178, 0, 8) }), uf(0.75, HANDS), uf(1.1, { ...HANDS, armL: r(-150, 0, -30), armR: r(-120, 0, 30) }), uf(2.3, { ...HANDS, armL: r(-140, 0, -34), armR: r(-116, 0, 34) }), uf(2.7)],
+    hurt: [uf(0, { ...HANDS, armL: r(-176, 0, -40), armR: r(-176, 0, 40) }), uf(0.6)],
+    // Long and flat it is pulled out over the boards.
+    open: [uf(0, HANDS), k(0.5, { board: m(0, 0.24, -0.5, [-60, 0, 0]), all: m(0, 0.02, -0.3, [87, 0, 0]), armL: r(-170, 0, -20), armR: r(-170, 0, 20) }), k(1.8, { board: m(0, 0.24, -0.5, [-60, 0, 0]), all: m(0, 0.02, -0.3, [87, 0, 0]), armL: r(-166, 0, -24), armR: r(-166, 0, 24) }), uf(2.2)],
+    dead: [uf(0, HANDS), uf(1.2, { ...HANDS, armL: r(-130, 0, -30), armR: r(-110, 0, 30), board: m(0, 0.1, -0.2, [-20, 0, 0]) }), uf(3, { all: m(0, -1.02, 0), armL: r(-108, 0, -30), armR: r(-100, 0, 30), board: m(0, 0.08, -0.2, [-10, 0, 0]) })],
+  },
+};
+
+/** Flat as a shirt. The feet hang a hand's breadth above the ground; it moves as slowly as the sheets beside it. */
+const hg = (t: number, p: Record<string, Put> = {}): Key => k(t, { armL: r(0, 0, -14), armR: r(0, 0, 14), ...p });
+const hungout: Figure = {
+  parts: [
+    { id: 'all', at: [0, 2.3, 0], look: 'cloth' }, { id: 'pegL', on: 'all', at: [-0.24, 0.04, 0], size: [0.05, 0.18, 0.08], look: 'stone' }, { id: 'pegR', on: 'all', at: [0.24, 0.04, 0], size: [0.05, 0.18, 0.08], look: 'stone' },
+    { id: 'body', on: 'all', at: [0, 0, 0], size: [0.62, 0.86, 0.05], mid: [0, -0.46, 0], look: 'cloth' }, { id: 'head', on: 'body', at: [0, -0.06, 0.06], size: [0.24, 0.28, 0.04], mid: [0, -0.1, 0.02], look: 'face' },
+    { id: 'armL', on: 'body', at: [-0.36, -0.08, 0], size: [0.15, 0.9, 0.04], mid: [0, -0.44, 0], look: 'cloth' }, { id: 'armR', on: 'body', at: [0.36, -0.08, 0], size: [0.15, 0.9, 0.04], mid: [0, -0.44, 0], look: 'cloth' },
+    { id: 'low', on: 'body', at: [0, -0.92, 0], size: [0.56, 0.98, 0.045], mid: [0, -0.48, 0], look: 'cloth' },
+  ],
+  stand: ['hangs'], walk: ['hangs'], loops: { hangs: 5 },
+  poses: {
+    hangs: [hg(0, { low: r(-3) }), hg(2.5, { body: r(3), low: r(5), armL: r(4, 0, -14), armR: r(-4, 0, 14) }), hg(5, { low: r(-3) })],
+    drop: [hg(0), hg(0.55, { body: r(-34), low: r(-40), armL: r(-60, 0, -50), armR: r(-60, 0, 50) }), hg(0.8, { all: m(0, 0.16, 0), body: r(-54), low: r(-30), armL: r(-80, 0, -70), armR: r(-80, 0, 70) }), hg(0.9, { all: m(0, -0.3, 0.2), body: r(-20), low: r(20), armL: r(-80, 0, -20), armR: r(-80, 0, 20) }), hg(1.1, { all: m(0, -0.5, 0.2), body: r(-10), low: r(16), armL: r(-90, 0, 10), armR: r(-90, 0, -10) }), hg(2.2, { all: m(0, -0.4, 0.1), body: r(-6), low: r(8), armL: r(-40, 0, 0), armR: r(-40, 0, 0) }), hg(2.7)],
+    slap: [hg(0), hg(0.5, { all: r(0, 40), armR: r(60, 0, 50) }), hg(0.65, { all: r(0, -20), body: r(-8), armR: r(-80, 0, 20) }), hg(0.8, { all: r(0, -46), body: r(-8), armR: r(-90, 0, -10) }), hg(1.5)],
+    hurt: [hg(0, { body: r(24), low: r(14) }), hg(0.6)],
+    open: [hg(0, { body: r(30) }), hg(0.6, { body: r(10, 0, 20), low: r(6), pegL: no }), hg(1.8, { body: r(6, 0, 24), low: r(4), pegL: no }), hg(2.2)],
+    // The line is cut. It comes down slowly and lies as somebody's washing lies.
+    dead: [hg(0), hg(1.2, { all: m(0, -0.8, 0.1, [-16, 0, 6]), low: r(-20), armL: r(-20, 0, -50), armR: r(-20, 0, 50) }), hg(2.4, { all: m(0, -1.7, 0.4, [-50, 10, 0]), low: r(-30), armL: r(-20, 0, -60), armR: r(-20, 0, 60) }), hg(3.4, { all: m(0, -2.24, 0.8, [-88, 14, 0]), low: r(-1), armL: r(0, 0, -70), armR: r(0, 0, 60) }), hg(4, { all: m(0, -2.25, 0.8, [-89, 14, 0]), armL: r(0, 0, -70), armR: r(0, 0, 60) })],
+  },
+};
+
 // ───────── The low pan ─────────
 
 /** Down on its face with the stone on its back: only the stone is above the ground, a finger higher than its neighbours. */
@@ -772,7 +849,7 @@ const allbearer: Figure = {
   },
 };
 
-export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk, allbearer };
+export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer };
 
 const NONE: Required<Put> = { r: [0, 0, 0], m: [0, 0, 0], s: [1, 1, 1] };
 /** How every part is put at this moment of a pose. Between two keys it eases in and out; loops go round. */

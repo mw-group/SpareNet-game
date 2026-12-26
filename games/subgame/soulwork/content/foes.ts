@@ -435,6 +435,60 @@ const trimmer: Sort = {
   links: [{ after: 'clip', at: 0.78, when: 'guarded', do: 'clip2', chance: 1 }],
 };
 
+// ───────── The fourth area: the street of the morning weighing ─────────
+
+/** 收早秤的. Goes from door to door and has never handed anything in. It weighs first. Its answers: carry nothing and it nods; lay it down and it bends over the heap;
+ *  and whichever end of its beam goes up, the other one comes down. */
+const TAKES = { weight: 5, every: 3, most: 3 };
+const weigher: Sort = {
+  id: 'weigher', hp: 130, radius: 0.5, poise: 75, tall: 2.5, firm: 1, mass: 0.45, taken: 0.8, weight: 6, sight: 11, view: 75, hears: 3.5, turn: 170, wary: true,
+  weighs: { weigh: 'weigh', nod: 'nod', bend: 'bend', slower: 0.08 },
+  phases: [phase(1, 2.0, [1, 2.2], [0.8, 1.7])],
+  moves: table([
+    // The pan comes to rest before his feet, and the needle takes its time.
+    move('weigh', 1.6, 1.6, 2.2, 0, 0, 0, { turn: 90, lock: 0.8 }),
+    move('nod', 0.7, 0.7, 1.4, 0, 0, 0, { turn: 0, lock: 0 }),
+    move('bend', 1.6, 1.6, 3.4, 0, 0, 0, { turn: 0, lock: 0, taken: 1.3 }),
+    // The back end goes up, the front one falls.
+    move('dip', 0.9, 1.02, 2.1, 2.5, 0, 26, { shape: 'thrust', wide: 0.4, parry: true, takes: TAKES, step: 0.5, from: 0.6, to: 0.9, turn: 170, lock: 0.7, soft: 1.05, taken: 1 }),
+    // The front end goes up, and it is the back one that falls.
+    move('tail', 0.9, 1.02, 2.1, 1.3, 0, 26, { shape: 'burst', at: [0, -1.6], takes: TAKES, turn: 0, lock: 0, soft: 1.05, taken: 1 }),
+    move('round', 0.8, 1.05, 2.3, 2.8, 0, 24, { shape: 'sweep', path: [150, -170], takes: TAKES, turn: 60, lock: 0.5, soft: 1.1, taken: 1 }),
+    move('kick', 0.6, 0.7, 1.4, 1.3, 50, 14, { parry: true, takes: TAKES, turn: 200, lock: 0.42, shove: 1.8, soft: 0.75, taken: 0.9 }),
+  ]),
+  choices: [
+    { do: 'dip', gap: [0.5, 2.3], side: [0, 30], weight: 3, cool: 1.4, thirst: 2 }, { do: 'round', gap: [0.2, 2.2], side: [0, 110], weight: 2, cool: 2.8 },
+    { do: 'kick', gap: [0, 0.8], side: [0, 50], weight: 2, cool: 2.4 }, { do: 'tail', gap: [0, 1.7], side: [130, 180], weight: 5, cool: 2 },
+  ],
+  links: [{ after: 'weigh', at: 1.62, when: 'always', do: 'nod', chance: 1, passes: true }],
+};
+
+/** 压在底下的. Nailed itself and its things in under the boards. Its answers: tread light, and it does not hear; or let the hand miss, and strike the hand. */
+const underfloor: Sort = {
+  id: 'underfloor', hp: 45, radius: 0.35, poise: 25, tall: 0.5, firm: 0, mass: 0, taken: 1, weight: 3, sight: 5, view: 180, hears: 5, turn: 400, wary: true,
+  under: { do: 'clutch', look: 'planks', wakes: 1 },
+  phases: [phase(1, 1.9, [0, 0.4], [1.4, 2.4])],
+  moves: table([
+    // A board lifts by a finger's breadth, then by a hand's.
+    move('clutch', 0.75, 0.9, 2.7, 0.8, 180, 8, { shape: 'burst', grab: true, hold: 1.0, turn: 0, lock: 0, soft: 0.8, taken: 1.3 }),
+  ]),
+  choices: [], links: [],
+};
+
+/** 晾着的. Weighed until nothing was left; at home they pegged it to the line so that it should not blow away. Its answer: stand where no line runs. */
+const hungout: Sort = {
+  id: 'hungout', hp: 30, radius: 0.35, poise: 20, tall: 2.2, firm: 0, mass: 0, taken: 1, weight: 2, sight: 7, view: 180, hears: 3, turn: 30, wary: true,
+  line: { above: 2.4 },
+  phases: [phase(1, 1.1, [0, 9], [0.7, 1.6])],
+  moves: table([
+    // It fills from below, as if the wind went into it, and comes down over him.
+    move('drop', 0.9, 1.05, 2.7, 1.15, 180, 16, { shape: 'burst', grab: true, hold: 1.1, turn: 0, lock: 0, soft: 1.1, taken: 1.3 }),
+    move('slap', 0.65, 0.78, 1.5, 1.7, 70, 12, { parry: true, turn: 300, lock: 0.5, soft: 0.8, taken: 1.1 }),
+  ]),
+  choices: [{ do: 'drop', gap: [0, 0.75], side: [0, 180], weight: 2.4, cool: 3 }, { do: 'slap', gap: [0, 1.2], side: [0, 180], weight: 2, cool: 1.6 }],
+  links: [],
+};
+
 // ───────── The sixth area: the low pan ─────────
 
 /** 垫着的. Lay down under the road for a moment, once. Its answer: be heavy and stand still, then it cannot get up; or be gone before it does. */
@@ -480,7 +534,7 @@ const turntaker: Sort = {
 /** 陷着的. Two hands in the lead that comes over the ground. Light ones it draws down; a heavy one draws it out. */
 const sunk: Sort = {
   id: 'sunk', hp: 50, radius: 0.3, poise: 30, tall: 0.5, firm: 0, mass: 0, taken: 1, weight: 3, sight: 7, view: 180, hears: 7, turn: 400, wary: true,
-  under: { do: 'reach' },
+  under: { do: 'reach', look: 'lead' },
   phases: [phase(1, 2.5, [0, 0.4], [0.5, 1.1])],
   moves: table([
     move('reach', 0.6, 0.76, 2.4, 0.85, 180, 4, { shape: 'burst', grab: true, hold: 1.1, turn: 0, lock: 0, soft: 0.6, taken: 1.2 }),
@@ -497,34 +551,34 @@ const sunk: Sort = {
 const allbearer: Sort = {
   id: 'allbearer', hp: 1900, radius: 1.15, poise: 200, calm: 8, tall: 3.6, firm: 3, mass: 0.05, big: true, wary: true, taken: 0.75, weight: 100, sight: 20, view: 180, hears: 20, turn: 60, boss: true,
   stays: true, open: 3, edge: { ahead: 60, side: 60, near: 4 },
-  bears: { offer: 'offer', empty: 'empty', gaze: 'gaze', stoop: 'stoop', most: 3, more: 0.06, grown: [1, 1.2, 1.2], shed: 'shed', lump: { r: 0.8, secs: 1, damage: 34, push: 40 }, rush: 'shoulder', stub: 'stub', press: 'press', spare: 'spare' },
+  bears: { offer: 'offer', empty: 'empty', gaze: 'gaze', stoop: 'stoop', most: 3, more: 0.06, grown: [1, 1.2, 1.2], shed: 'shed', lump: { r: 0.8, secs: 1, damage: 42, push: 40 }, rush: 'shoulder', stub: 'stub', press: 'press', spare: 'spare' },
   phases: [
     phase(1, 1.9, [0.6, 2.4], [0.4, 1.1], { pace: [1, 1] }), phase(0.65, 1.6, [0.6, 2.2], [0.35, 0.9], { pace: [0.92, 0.92], enter: 'sink', tall: 3.2 }),
     phase(0.3, 1.1, [0.4, 2], [0.3, 0.8], { pace: [0.84, 0.84], enter: 'sink', tall: 2.4 }),
   ],
   moves: table([
     // One shoulder goes down, and then all of him.
-    move('shoulder', 1.1, 1.42, 2.9, 1.25, 0, 38, { shape: 'burst', at: [0, 0.8], step: 6, from: 1.0, to: 1.45, turn: 110, lock: 0.9, shove: 1.6, soft: 1.52, taken: 1.1 }),
+    move('shoulder', 1.1, 1.42, 2.9, 1.25, 0, 48, { shape: 'burst', at: [0, 0.8], step: 6, from: 1.0, to: 1.45, turn: 110, lock: 0.9, shove: 1.6, soft: 1.52, taken: 1.1 }),
     move('stub', 0.1, 0.1, 2.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0.1, taken: 1.35 }),
     // He turns away, and what he has on his back comes round. Whoever stands at his legs is under it.
-    move('sway', 1.2, 1.45, 2.8, 4.4, 0, 38, { shape: 'sweep', path: [100, -100], inner: 2.1, turn: 80, lock: 0.8, shove: 1.8, soft: 1.5, taken: 1.15 }),
+    move('sway', 1.2, 1.45, 2.8, 4.4, 0, 48, { shape: 'sweep', path: [100, -100], inner: 2.1, turn: 80, lock: 0.8, shove: 1.8, soft: 1.5, taken: 1.15 }),
     move('shed', 0.7, 0.7, 1.7, 0, 0, 0, { turn: 60, lock: 0.7 }),
-    move('knee', 1.3, 1.42, 3.9, 3.4, 180, 40, { shape: 'burst', turn: 0, lock: 0, shove: 1.8, soft: 1.45, taken: 1.35 }),
-    move('press', 1.1, 1.22, 2.5, 1.3, 0, 39, { shape: 'burst', at: [0.2, 2.5], turn: 90, lock: 0.92, step: 0.5, from: 0.8, to: 1.1, soft: 1.25, taken: 1.1 }),
+    move('knee', 1.3, 1.42, 3.9, 3.4, 180, 50, { shape: 'burst', turn: 0, lock: 0, shove: 1.8, soft: 1.45, taken: 1.35 }),
+    move('press', 1.1, 1.22, 2.5, 1.3, 0, 49, { shape: 'burst', at: [0.2, 2.5], turn: 90, lock: 0.92, step: 0.5, from: 0.8, to: 1.1, soft: 1.25, taken: 1.1 }),
     move('spare', 1.1, 1.1, 4.2, 0, 0, 0, { turn: 90, lock: 0.92, step: 0.5, from: 0.8, to: 1.1, soft: 1.3, taken: 1.2 }),
     // Whoever stands behind him is sat upon.
-    move('sit', 0.95, 1.08, 2.5, 1.9, 0, 37, { shape: 'burst', at: [0, -1.5], turn: 0, lock: 0, soft: 1.1, taken: 1.2 }),
+    move('sit', 0.95, 1.08, 2.5, 1.9, 0, 46, { shape: 'burst', at: [0, -1.5], turn: 0, lock: 0, soft: 1.1, taken: 1.2 }),
     // Give it to me. Nothing keeps the hand off, and it hardly hurts; one step to the side is enough.
     move('offer', 1.6, 1.85, 3.1, 3.1, 0, 3, { arc: 26, grab: true, hold: 0.5, takes: { weight: 99999 }, step: 1.4, from: 0.5, to: 1.6, turn: 50, lock: 1.3, soft: 1.9, taken: 1.1 }),
     // He lays it with the rest, and takes his time over it.
     move('hoist', 0.4, 0.4, 3.0, 0, 0, 0, { turn: 0, lock: 0, taken: 1.35 }),
     move('empty', 1.6, 1.6, 1.8, 0, 0, 0, { step: 1.4, from: 0.5, to: 1.6, turn: 50, lock: 1.3 }),
-    move('gaze', 0.1, 0.1, 2.5, 0, 0, 0, { turn: 0, lock: 0, taken: 1.4 }),
+    move('gaze', 0.1, 0.1, 2.5, 0, 0, 0, { turn: 0, lock: 0, taken: 1.15 }),
     move('stoop', 0.5, 0.5, 3.0, 0, 0, 0, { turn: 0, lock: 0, taken: 1.3 }),
     // Both hands on the ground, and the ground does not hold.
     move('sink', 1.7, 1.7, 2.7, 0, 0, 0, { turn: 0, lock: 0, taken: 0.15 }),
-    move('quake', 1.2, 1.4, 3.9, 6, 180, 35, { shape: 'burst', turn: 0, lock: 0, shove: 1.4, soft: 2.2, taken: 1.2, more: [{ shape: 'burst', reach: 6, hit: 2.0, miss: 2.2 }] }),
-    move('crawl', 1.4, 1.74, 3.9, 1.3, 0, 40, { shape: 'burst', at: [0, 0.9], step: 5, from: 1.3, to: 1.8, turn: 90, lock: 1.15, shove: 1.8, soft: 1.82, taken: 1.3 }),
+    move('quake', 1.2, 1.4, 3.9, 6, 180, 44, { shape: 'burst', turn: 0, lock: 0, shove: 1.4, soft: 2.2, taken: 1.2, more: [{ shape: 'burst', reach: 6, hit: 2.0, miss: 2.2 }] }),
+    move('crawl', 1.4, 1.74, 3.9, 1.3, 0, 50, { shape: 'burst', at: [0, 0.9], step: 5, from: 1.3, to: 1.8, turn: 90, lock: 1.15, shove: 1.8, soft: 1.82, taken: 1.3 }),
   ]),
   choices: [
     { do: 'shoulder', gap: [1.6, 8], side: [0, 40], weight: 3, cool: 4, phase: 0, thirst: 2 }, { do: 'shoulder', gap: [1.8, 8], side: [0, 40], weight: 2.4, cool: 5, phase: 1, thirst: 2 },
@@ -538,5 +592,5 @@ const allbearer: Sort = {
   links: [{ after: 'offer', at: 1.95, when: 'hit', do: 'hoist', chance: 1 }, { after: 'empty', at: 1.62, when: 'always', do: 'gaze', chance: 1 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk, allbearer };
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer };
 export default foes;

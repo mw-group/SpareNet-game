@@ -17,7 +17,7 @@ const SETS = {
   household: ['household'],
   leaner: ['leaner'], recarver: ['recarver'], 'lean+carve': ['leaner', 'recarver'], pillar: ['leaner', 'recarver', 'caller'], straightener: ['straightener'],
   ladler: ['ladler'], miscast: ['miscast'], trimmer: ['trimmer'], 'trimmers3': ['trimmer', 'trimmer', 'trimmer'], foundry: ['ladler', 'miscast', 'trimmer'], lastroom: ['striker', 'striker', 'striker', 'striker', 'ladler'],
-  allbearer: ['allbearer'], paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
+  weigher: ['weigher'], weighers: ['weigher', 'weigher'], hungout: ['hungout'], underfloor: ['underfloor'], street: ['weigher', 'hungout', 'underfloor'], allbearer: ['allbearer'], paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
   strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
@@ -60,7 +60,7 @@ export function play(set, who, seed, watch) {
       if (lane && b.t < m.miss) { if (Math.cos(q) > 0 && Math.abs(Math.sin(q)) * wide < m.reach + 0.7 && Math.cos(q) * wide < m.step + m.at[1] + m.reach + 0.4) { const till = m.hit - b.t + Math.max(0, (Math.cos(q) * wide - m.at[1] - m.reach) / m.step * (m.to - m.from) - (m.hit - m.from)); if (!danger || till / b.pace < danger.left) danger = { b, m, left: till / b.pace, plan }; } continue; }
       const range = m.line ? true : m.at ? Math.hypot(spot(b, m).x - h.x, spot(b, m).z - h.z) < m.reach + 0.9 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
       // Whoever knows the one who bears for all lets him have it.
-      const lets = m.takes && plan.know && h.load > 0; if (lets) continue;
+      const lets = m.takes && m.grab && plan.know && h.load > 0; if (lets) continue;
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan };
     }
     const safe = !danger || danger.left > 0.95;

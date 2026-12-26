@@ -128,4 +128,17 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   let sinks = []; const d = go(14, (r) => { const b = r.foes[0]; if (r.now > 1 && r.now < 1.05) b.hp = 1200; if (r.now > 8 && r.now < 8.05) b.hp = 500; if (sinks.at(-1) !== r.size) sinks.push(r.size); }); say('allbearer: goes through the floor twice', d.seen.filter((q) => q.move === 'sink').length === 2 && sinks.join(' ').endsWith('11 9'), sinks.join(' '));
   const e = go(60, near, (q) => { q.ring.foes[0].hp = 400; }, [[0, 0], [3, 0], [-3, 0], [0, 4], [3, 4], [-3, 4], [0, 8], [3, 8], [-3, 8], [0, -4], [6, 4], [-6, 4]]), z = e.seen.filter((q) => q.move === 'spare').length; say('allbearer: once, late, a blow goes past', z === 1, `${z}`);
 }
+// The morning weigher: weighs first; who has nothing gets a nod and may pass, until he strikes; what lies about it goes and weighs; every third blow takes five.
+{
+  const go = (weight, secs, keep, wish) => { const q = make([{ sort: 'weigher', x: 0, z: 5 }]); q.ring.hero.z = 0; q.ring.field.weight = weight; q.run(secs, (r) => { well(r); keep?.(r, q); }, wish); return q; }, row = (q) => q.seen.map((e) => e.move).join(' ');
+  const a = go(0, 12), b = go(20, 50), c = go(0, 9, (r) => { if (r.now > 7 && r.now < 7.02) r.foes[0].hp -= 5; }), d = go(20, 7, (r, q) => { r.field.weight = 0; r.field.heap = { x: 3, y: 0, z: 7 }; });
+  say('weigher: nods to one who carries nothing', row(a) === 'weigh nod', row(a)); say('weigher: takes from one who does, five at a time and fifteen at most', row(b).startsWith('weigh ') && !row(b).includes('nod') && b.ring.foes[0].holds === 15 && b.ring.field.weight === 5 && b.ring.foes[0].pace < 0.8, `${b.ring.foes[0].holds}, pace ${b.ring.foes[0].pace.toFixed(2)}`);
+  say('weigher: struck after the nod it fights', /^weigh nod (dip|kick|round|tail)/.test(row(c)), row(c)); say('weigher: bends over the heap first', row(d).startsWith('bend'), row(d));
+}
+// The one under the boards does not hear light steps; the washing keeps to its line.
+{
+  const go = (load) => { const q = make([{ sort: 'underfloor', x: 0, z: 4 }]); q.run(9, (r) => { well(r); r.hero.load = load; if (r.hero.stance === 'idle') { r.hero.x = 0; r.hero.z = 2; } }); return q.seen.length; }, a = go(0), b = go(1); say('underfloor: hears heavy steps only', a === 0 && b > 0, `${a} and ${b}`);
+  const q = make([{ sort: 'hungout', x: 0, z: 6 }]); let off = 0; q.ring.hero.z = 5.2; q.run(20, (r) => { well(r); r.hero.x = 4; r.hero.z = 5; off = Math.max(off, Math.abs(r.foes[0].z - 6)); }); say('hungout: keeps to its line and comes along it', off < 0.3 && q.ring.foes[0].x > 3 && q.seen.length > 1, `${off.toFixed(2)} m off, ${q.seen.map((e) => e.move).join(' ')}`);
+  const far = make([{ sort: 'hungout', x: 0, z: 6 }]); far.ring.hero.x = 0; far.run(15, (r) => { well(r); r.hero.x = 0; r.hero.z = 2.5; }); say('hungout: cannot reach one between the lines', !far.seen.length, far.seen.map((e) => e.move).join(' '));
+}
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

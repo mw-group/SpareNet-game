@@ -35,6 +35,8 @@ export interface Link {
   chance: number;
   /** Only when he is at least, or at most, so laden (0 to 3). */
   load?: [least: number, most: number];
+  /** Only when it has weighed him and he may pass, or may not. */
+  passes?: boolean;
   /** greedy: so many blows since its move began. */
   struck?: number;
   /** Only in this phase. */
@@ -135,8 +137,13 @@ export interface Sort extends Kind {
   /** Its first phase is a stone of the road. Whoever steps on it, or stays near for a while, feels `tremble`; a light one is thrown off by `heave`, under one
    *  at least `heavy` laden it does not get up and does `pinned`. Standing it does `shell` when he keeps away, and is a stone again. */
   paves?: { tremble: string; heave: string; pinned: string; shell: string; heavy: number };
-  /** It is under the lead and comes along below its surface, as far as that goes, until it is at his feet. */
-  under?: { do: string };
+  /** It is under the ground and comes along below it, as far as floors of this look go, until it is at his feet. `wakes`: it hears only who is at least so laden. */
+  under?: { do: string; look: string; wakes?: number };
+  /** Weighs him before anything else. Who carries nothing gets a nod and is let past, until he strikes. Weight that lies about it goes to and weighs, its back to him.
+   *  For every time it has taken something off him it is `slower`. */
+  weighs?: { weigh: string; nod: string; bend: string; slower: number };
+  /** Cannot leave the line it hangs on: from the first to the second point of its round. */
+  line?: { above: number };
   /** It takes everybody's weight on its back. `offer` holds out a hand for his, `empty` is the same hand when he has none and goes on with `gaze`; what lies on
    *  the ground it picks up with `stoop`, at most `most` times. Each time it is `more` heavier, twice at the most: every blow reaches farther and does more.
    *  `grown`: the same by its phases. `shed` lets a lump come down on his place; run into one with `rush` it does `stub`. Entering a phase, at the `hit` of that
