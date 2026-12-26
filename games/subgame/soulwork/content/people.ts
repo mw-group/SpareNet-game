@@ -205,8 +205,8 @@ const people: Record<string, Person> = {
       { id: 'scribe-neighbours', after: ['scribe-first'], holds: 'neighbours', teaches: ['weigher', 'underfloor', 'hungout'],
         lines: [
           ['"We are so glad for them." You mean, "When is it our turn?"', '「ほんとうに、おめでたい」。「うちの番は、いつ」、ですね。', '“真替他们高兴。”是想说，“什么时候轮到我家。”'],
-          ['The one who goes from door to door says, "Heavier than yesterday."', '戸ごとに回る者は、「昨日より、重い」。', '挨家称的那些说，“比昨天重。”'],
-          ['Under the floor it is, "It\'s mine." On the line, "Peg me tighter."', '床下では「わたしのだ」。綱の上では「もっと、きつく留めて」。', '地板下是，“是我的。”绳上是，“夹紧一点。”'],
+          ['The one who goes from door to door only says, "Heavier."', '戸ごとに回る者は、「昨日より、重い」。', '挨家称的那些说，“比昨天重。”'],
+          ['Under the floor it is, "It\'s mine." On the line, "Peg me tighter."', '床下では「わたしのだ」。綱の上では「きつく留めて」。', '地板下是，“是我的。”绳上是，“夹紧一点。”'],
         ] },
       { id: 'scribe-seventeen', after: ['scribe-first'], holds: 'seventeen', teaches: ['ladler', 'miscast', 'trimmer', 'striker'],
         lines: [
@@ -530,7 +530,7 @@ const voices: Record<string, Words[]> = {
   steps: [['"Next door has another step."', '「隣、また一段ふえたよ」', '“隔壁又添了一级。”'], ['"Do not stare."', '「じろじろ見るんじゃない」', '“别盯着看。”']],
   sum: [['"Three hundred and six. Three hundred and seven."', '「三百六。三百七」', '“三百零六。三百零七。”'], ['"Supper."', '「ごはんだよ」', '“吃饭了。”'], ['"One. Two."', '「一。二」', '“一。二。”']],
   paint: [['"When we have enough, what colour for the door?"', '「足りたら、戸は何色にする」', '“攒够了，门漆什么颜色？”'], ['"The same as everybody."', '「みんなと同じでいい」', '“和大家一样。”']],
-  horn: [['"There goes the horn again."', '「また喇叭が言ってる」', '“喇叭又在说了。”'], ['"Somebody will go."', '「誰かが行くさ」', '“总有人去的。”']],
+  horn: [['"There goes the horn again."', '「また、ラッパが言ってる」', '“喇叭又在说了。”'], ['"Somebody will go."', '「誰かが行くさ」', '“总有人去的。”']],
   lighter: [['"We are all a little lighter today."', '「今日は、みんな少し軽いね」', '“今天，大家都轻了一点。”'], ['"Who took it?"', '「誰が、取ったんだ」', '“谁拿走的？”']],
 };
 /** Windows that are dark until this mark is set. */

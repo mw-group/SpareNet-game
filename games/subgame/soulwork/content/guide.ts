@@ -170,7 +170,7 @@ const talks: Talk[] = [
     ['It cannot leave the lead. Stone is safe.', '鉛の外へは出られない。石の上なら、平気。', '它离不开铅。站在石头上就没事。'],
   ] },
   { id: 'guide-pressed', pressed: true, lines: [
-    ['You are bending the lamp cord.', '灯の綱が、しなっている。', '灯绳都让你压弯了。'],
+    ['You are bending the lamp cord.', '灯の紐が、たわんでいる。', '灯绳都让你压弯了。'],
     ['You take one step, and the floor answers twice.', 'あなたが一歩あるくと、床が二度鳴るの。', '你走一步，地上响两声。'],
     ['Take it in, or set it down. But do not walk out like this.', '身に沈めるか、置くかして。そのまま行かないで。', '沉进身体，或者放下来。别这样走出去。'],
   ] },
@@ -186,7 +186,7 @@ const talks: Talk[] = [
   ] },
   // The lamps.
   { id: 'guide-board', at: 'gate-lamp2', lines: [
-    ['That board is there for those who leave.', 'あの札は、出ていく人のために立っている。', '那块牌子，是写给出城的人看的。'],
+    ['That board is there for those who leave.', 'あの立て札は、出ていく人のために立っている。', '那块牌子，是写给出城的人看的。'],
     ['The paint is as new. Not one fingermark.', '塗りは新しいまま。指の跡ひとつ、ないの。', '漆还是新的，一个指印都没有。'],
     ['I dust it now and then. Somebody ought to look at it.', 'ほこりは、わたしが払っている。誰かが見てあげないと。', '灰是我掸的。总得有人看它一眼。'],
   ] },
