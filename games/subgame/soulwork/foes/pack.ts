@@ -3,11 +3,13 @@
 // them can be answered. A boss waits for nobody.
 
 import type { Body, Field, HeroBody, Order } from '../types';
-import type { Choice, Sort } from './types';
+import type { Choice, Move, Sort } from './types';
 
 const DEG = 180 / Math.PI;
 /** Seconds that must lie between two blows of different foes. */
 export const APART = 0.75;
+/** When the last edge of a blow bites. */
+const lastHit = (m: Move): number => Math.max(m.hit, ...(m.more ?? []).map((e) => e.hit));
 /** With this many awake, two may be at it at once. */
 export const MANY = 3;
 
@@ -28,6 +30,8 @@ interface Mind {
   linked: string;
   /** When its blow bites, on the pack's clock. */
   bites: number;
+  /** And the last of its edges, for a blow with several. */
+  lastBite: number;
   /** How many lumps of lead have fallen out of it. */
   shed: number;
   /** Seconds since its comrades woke it; it needs a moment. */
@@ -103,7 +107,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z } };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z } };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -220,7 +224,7 @@ export class Pack {
     if (s.steals && STEALS && this.steals(f, m, s, hero, o, field)) return o;
     m.wait -= dt * (hero.busy === 'drink' ? 3 : 1);
     // Struck again and again it answers at once, if nobody else's blow is on its way.
-    if (s.answer && m.struck >= s.answer.after && !(m.last === s.answer.do && m.again > 0) && this.clear(f, up, s.moves[s.answer.do].hit)) { this.begin(o, f, m, s, s.answer.do, this.pace(p.pace, m.phase, s, share)); return o; }
+    if (s.answer && m.struck >= s.answer.after && !(m.last === s.answer.do && m.again > 0) && this.clear(f, up, s.moves[s.answer.do])) { this.begin(o, f, m, s, s.answer.do, this.pace(p.pace, m.phase, s, share)); return o; }
     if (m.wait <= 0) {
       const pick = this.choose(f, m, s, hero, up);
       if (pick) { m.cool.set(pick.do, pick.cool); this.begin(o, f, m, s, pick.do, this.pace(p.pace, m.phase, s, share)); return o; }
@@ -282,7 +286,7 @@ export class Pack {
     const p = s.phases[m.phase];
     o.begin = id; o.pace = pace; m.linked = ''; m.struck = 0; m.ran = 0;
     m.again = m.last === id ? m.again + 1 : 0; m.last = id;
-    m.bites = this.now + s.moves[id].hit / pace;
+    m.bites = this.now + s.moves[id].hit / pace; m.lastBite = this.now + lastHit(s.moves[id]) / pace;
     m.wait = p.wait[0] + this.rnd() * (p.wait[1] - p.wait[0]);
   }
 
@@ -305,15 +309,20 @@ export class Pack {
       m.linked = f.move;
       const pace = this.pace(range, m.phase, s, share);
       // A blow that would bite together with a comrade's is left out.
-      if (next.damage > 0 && !s.boss && !this.clear(f, up, next.hit / pace)) return;
+      if (next.damage > 0 && !s.boss && !this.clear(f, up, next, pace)) return;
       if (this.rnd() < l.chance) this.begin(o, f, m, s, l.do, pace);
       return;
     }
   }
 
   /** No blow of anybody else bites near that moment. */
-  private clear(f: Body, up: Body[], inSeconds: number): boolean {
-    return up.every((b) => b === f || this.now > (this.minds.get(b.id) as Mind).bites + 0.3 || Math.abs((this.minds.get(b.id) as Mind).bites - this.now - inSeconds) >= APART);
+  private clear(f: Body, up: Body[], move: Move, pace = 1): boolean {
+    const first = move.hit / pace, last = lastHit(move) / pace;
+    return up.every((b) => {
+      if (b === f) return true;
+      const other = this.minds.get(b.id) as Mind;
+      return this.now > other.lastBite + 0.3 || -(other.lastBite - this.now - first) >= APART || other.bites - this.now - last >= APART;
+    });
   }
 
   /** Degrees this one stands off the one the hero has to deal with, the nearest of the others; 0 when nobody else is near.
@@ -328,7 +337,7 @@ export class Pack {
     if (Math.abs(hero.y - f.y) > 1.5 || hero.stance === 'down' || hero.stance === 'dead') return null;
     const small = up.filter((b) => !this.sorts[b.sort].boss);
     if (!s.boss) {
-      const at = small.filter((b) => b !== f && this.now < (this.minds.get(b.id) as Mind).bites + 0.2).length;
+      const at = small.filter((b) => b !== f && this.now < (this.minds.get(b.id) as Mind).lastBite + 0.2).length;
       if (at >= (small.length >= MANY ? 2 : 1)) return null;
       if (s.digs && small.some((b) => b !== f && this.sorts[b.sort].digs && this.now < (this.minds.get(b.id) as Mind).bites + 0.5)) return null;
       // Whoever stands behind the hero's back lets the others go first, for a while.
@@ -340,7 +349,7 @@ export class Pack {
       && (c.seen === undefined || off <= c.seen) && (c.flank === undefined || turned * c.flank > 0));
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
-    const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do].hit));
+    const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do]));
     const w = (c: Choice): number => c.weight * (hero.busy === 'drink' ? c.thirst ?? 1 : 1);
     let r = this.rnd() * open.reduce((n, c) => n + w(c), 0);
     for (const c of open) { r -= w(c); if (r <= 0) return c; }

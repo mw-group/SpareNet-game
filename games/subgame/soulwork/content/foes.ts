@@ -278,7 +278,7 @@ const leaner: Sort = {
 
 /** 改零的. Draws first, strikes afterwards, always on the line. Its answer: look at the line and not at it; or throw something at its rope. */
 const recarver: Sort = {
-  id: 'recarver', hp: 45, radius: 0.42, poise: 40, tall: 1.7, firm: 1, mass: 0.8, taken: 0.4, weight: 3, sight: 11, view: 85, hears: 3, turn: 200, wary: true, hangs: true,
+  id: 'recarver', hp: 60, radius: 0.42, poise: 40, tall: 1.7, firm: 1, mass: 0.8, taken: 0.4, weight: 3, sight: 11, view: 85, hears: 3, turn: 200, wary: true, hangs: true,
   phases: [phase(1, 0, [0, 99], [0.9, 1.8], { lift: 1.5 }), phase(0.45, 2, [1.8, 3.2], [0.8, 1.6], { enter: 'drop' })],
   moves: table([
     move('chisel', 1.4, 1.5, 2.7, 6, 0, 30, { ...line(0, 0, 6), turn: 200, lock: 0.8, soft: 1.5, taken: 1.1 }),
@@ -308,7 +308,7 @@ const caller: Sort = {
 
 /** 扶正的. It stands straight and as crooked as the needle; it bends everything to be like itself. Its answer: stand between the lines, and on the side to which it cannot reach. Half way it stands up straight, and the side is another. */
 const straightener: Sort = {
-  id: 'straightener', hp: 1500, radius: 1.0, poise: 190, calm: 8, tall: 4.4, firm: 3, mass: 0.05, big: true, wary: true, taken: 0.75, weight: 60, sight: 18, view: 180, hears: 18, turn: 48, boss: true,
+  id: 'straightener', hp: 1700, radius: 1.0, poise: 190, calm: 8, tall: 4.4, firm: 3, mass: 0.05, big: true, wary: true, taken: 0.75, weight: 60, sight: 18, view: 180, hears: 18, turn: 48, boss: true,
   open: 3, edge: { ahead: 60, side: 60, near: 4 }, counts: ['look1', 'look2', 'look3'],
   phases: [
     phase(1, 1.7, [0.6, 2.2], [0.5, 1.2], { pace: [1, 1.12] }),
@@ -316,15 +316,15 @@ const straightener: Sort = {
   ],
   moves: table([
     // It draws, waits, and the whole ruler falls along the line.
-    move('rule', 1.5, 1.6, 2.8, 9.5, 0, 42, { ...line(0, 0, 9.5), turn: 110, lock: 0.92, soft: 1.65, taken: 1.1 }),
-    move('rule2', 1.6, 1.7, 3.6, 9.5, 0, 40, { ...line(0, 0, 9.5), turn: 110, lock: 0.95, soft: 2.15, taken: 1.15, more: [{ ...line(2.4, -30, 9.5), hit: 2.05, miss: 2.15 }] }),
-    move('rule3', 1.7, 1.8, 4.3, 9.5, 0, 40, { ...line(0, 0, 9.5), turn: 110, lock: 0.95, soft: 2.7, taken: 1.25, more: [{ ...line(-2.4, 30, 9.5), hit: 2.15, miss: 2.25 }, { ...line(2.4, -30, 9.5), hit: 2.6, miss: 2.7 }] }),
+    move('rule', 1.5, 1.6, 2.8, 9.5, 0, 48, { ...line(0, 0, 9.5), turn: 110, lock: 0.92, soft: 1.65, taken: 1.1 }),
+    move('rule2', 1.6, 1.7, 3.6, 9.5, 0, 46, { ...line(0, 0, 9.5), turn: 110, lock: 0.95, soft: 2.15, taken: 1.15, more: [{ ...line(2.4, -30, 9.5), hit: 2.05, miss: 2.15 }] }),
+    move('rule3', 1.7, 1.8, 4.3, 9.5, 0, 46, { ...line(0, 0, 9.5), turn: 110, lock: 0.95, soft: 2.7, taken: 1.25, more: [{ ...line(-2.4, 30, 9.5), hit: 2.15, miss: 2.25 }, { ...line(2.4, -30, 9.5), hit: 2.6, miss: 2.7 }] }),
     // Leaning to its left it does not reach there: the ruler comes from the right and stops half way.
-    move('level', 1.0, 1.32, 2.3, 5.4, 0, 36, { shape: 'sweep', path: [105, -28], turn: 90, lock: 0.7, soft: 1.35, taken: 1.15 }),
-    move('level2', 1.0, 1.32, 2.3, 5.4, 0, 36, { shape: 'sweep', path: [-105, 28], turn: 90, lock: 0.7, soft: 1.35, taken: 1.15 }),
-    move('plumb', 0.8, 0.98, 1.9, 6.4, 0, 32, { shape: 'thrust', wide: 0.35, parry: true, turn: 120, lock: 0.58, soft: 1.0, taken: 1.1 }),
-    move('brace', 0.9, 1.05, 2.6, 2.7, 0, 38, { shape: 'burst', at: [-0.9, 0.3], turn: 0, lock: 0, soft: 1.05, taken: 1.15 }),
-    move('brace2', 0.9, 1.05, 2.6, 2.7, 0, 38, { shape: 'burst', at: [0.9, 0.3], turn: 0, lock: 0, soft: 1.05, taken: 1.15 }),
+    move('level', 1.0, 1.32, 2.3, 5.4, 0, 41, { shape: 'sweep', path: [105, -28], turn: 90, lock: 0.7, soft: 1.35, taken: 1.15 }),
+    move('level2', 1.0, 1.32, 2.3, 5.4, 0, 41, { shape: 'sweep', path: [-105, 28], turn: 90, lock: 0.7, soft: 1.35, taken: 1.15 }),
+    move('plumb', 0.8, 0.98, 1.9, 6.4, 0, 37, { shape: 'thrust', wide: 0.35, parry: true, turn: 120, lock: 0.58, soft: 1.0, taken: 1.1 }),
+    move('brace', 0.9, 1.05, 2.6, 2.7, 0, 44, { shape: 'burst', at: [-0.9, 0.3], turn: 0, lock: 0, soft: 1.05, taken: 1.15 }),
+    move('brace2', 0.9, 1.05, 2.6, 2.7, 0, 44, { shape: 'burst', at: [0.9, 0.3], turn: 0, lock: 0, soft: 1.05, taken: 1.15 }),
     // The plumb line hangs before its eyes, and for the first time it stands really straight.
     move('stand', 3.0, 3.0, 3.4, 0, 0, 0, { turn: 40, lock: 3, soft: 0, taken: 0.1 }),
     // A number changed. It looks at the needle and says it over.
