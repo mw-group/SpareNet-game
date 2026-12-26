@@ -228,12 +228,12 @@ const scraper: Record<string, Move> = {
 
 /** The great swords, held in both hands: slow, and nobody within three metres is passed by. The third is a long thrust. Times and steps are the animations' (docs/ARMS.md) and stay. */
 const great: Record<string, Move> = {
-  light1: m('light1', 0.56, 0.76, 1.5, 34, 24, 27, { shape: 'sweep', path: [110, -100], inner: 0.4, reach: 2.9, step: 0.9, from: 0.32, to: 0.66, next: 1.08, roll: 1.04, block: 1.12, force: 2, turn: 220, lock: 0.44, stop: 0.11, shove: 1, hard: 2, then: { light: 'light2', heavy: 'heavy' } }),
-  light2: m('light2', 0.52, 0.72, 1.52, 35, 25, 27, { shape: 'sweep', path: [-110, 100], inner: 0.4, reach: 2.9, step: 0.9, from: 0.28, to: 0.62, next: 1.1, roll: 1.06, block: 1.14, force: 2, turn: 220, lock: 0.4, stop: 0.11, shove: 1, hard: 2, then: { light: 'light3', heavy: 'heavy' } }),
-  light3: m('light3', 0.64, 0.76, 1.62, 42, 34, 30, { shape: 'thrust', wide: 0.26, inner: 0.3, reach: 3.4, step: 1.2, from: 0.36, to: 0.68, next: 1.18, roll: 1.16, block: 1.22, force: 3, turn: 180, lock: 0.52, stop: 0.14, shove: 1.1, hard: 2, then: { light: 'light1', heavy: 'heavy' } }),
+  light1: m('light1', 0.56, 0.76, 1.5, 34, 24, 27, { shape: 'sweep', path: [110, -100], inner: 0.4, reach: 2.9, step: 0.9, from: 0.32, to: 0.66, next: 1.08, roll: 1.04, block: 1.12, force: 2, turn: 220, lock: 0.44, armour: [0.28, 0.78, 1], stop: 0.11, shove: 1, hard: 2, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.52, 0.72, 1.52, 35, 25, 27, { shape: 'sweep', path: [-110, 100], inner: 0.4, reach: 2.9, step: 0.9, from: 0.28, to: 0.62, next: 1.1, roll: 1.06, block: 1.14, force: 2, turn: 220, lock: 0.4, armour: [0.26, 0.74, 1], stop: 0.11, shove: 1, hard: 2, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.64, 0.76, 1.62, 42, 34, 30, { shape: 'thrust', wide: 0.26, inner: 0.3, reach: 3.4, step: 1.2, from: 0.36, to: 0.68, next: 1.18, roll: 1.16, block: 1.22, force: 3, turn: 180, lock: 0.52, armour: [0.32, 0.78, 1], stop: 0.14, shove: 1.1, hard: 2, then: { light: 'light1', heavy: 'heavy' } }),
   // Held upright, an eye along it, then all of him comes down with it.
-  heavy: m('heavy', 0.92, 1.04, 1.95, 54, 46, 37, { shape: 'thrust', wide: 0.42, reach: 3, step: 0.8, from: 0.64, to: 0.94, roll: 1.5, block: 1.56, force: 3, turn: 150, lock: 0.74, armour: [0.4, 1.04, 1], charge: { at: 0.52, most: 0.8, times: 1.4 }, stop: 0.17, shove: 1.3, through: true, then: { light: 'light1' } }),
-  'run-hit': m('run-hit', 0.5, 0.7, 1.48, 40, 28, 31, { shape: 'sweep', path: [90, -80], inner: 0.3, reach: 2.9, step: 2.4, from: 0, to: 0.6, roll: 1.14, force: 2, turn: 80, stop: 0.12, shove: 1.3, hard: 2 }),
+  heavy: m('heavy', 0.92, 1.04, 1.95, 54, 46, 37, { shape: 'thrust', wide: 0.42, reach: 3, step: 0.8, from: 0.64, to: 0.94, roll: 1.5, block: 1.56, force: 3, turn: 150, lock: 0.74, armour: [0.46, 1.06, 2], charge: { at: 0.52, most: 0.8, times: 1.4 }, stop: 0.17, shove: 1.3, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.5, 0.7, 1.48, 40, 28, 31, { shape: 'sweep', path: [90, -80], inner: 0.3, reach: 2.9, step: 2.4, from: 0, to: 0.6, roll: 1.14, force: 2, turn: 80, armour: [0.25, 0.72, 1], stop: 0.12, shove: 1.3, hard: 2 }),
   'roll-hit': m('roll-hit', 0.4, 0.58, 1.26, 30, 19, 25, { shape: 'sweep', path: [-100, 80], band: [0, 1], inner: 0.3, reach: 2.7, step: 0.6, from: 0.1, to: 0.46, next: 0.94, roll: 0.92, force: 2, turn: 200, stop: 0.09, shove: 0.8, hard: 2, then: { light: 'light1' } }),
   'fall-hit': m('fall-hit', 0.02, 0.12, 1.25, 84, 72, 27, { shape: 'burst', reach: 2, force: 3, parry: false, roll: 1, stop: 0.15, shove: 1.1 }),
   kill: m('kill', 0.6, 0.6, 1.6, 90, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.16 }), backstab: m('backstab', 0.55, 0.55, 1.5, 68, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.16 }),
@@ -252,6 +252,9 @@ const axe: Record<string, Move> = {
   'fall-hit': m('fall-hit', 0.02, 0.1, 1, 62, 50, 21, { shape: 'burst', reach: 1.6, force: 3, parry: false, roll: 0.8, stop: 0.14, shove: 0.7 }),
   kill: m('kill', 0.6, 0.6, 1.6, 91, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }), backstab: m('backstab', 0.55, 0.55, 1.5, 74, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.15 }),
 };
+
+/** The rope shears, made into one short blade: the straight sword's blows, and still every one of them goes through a rope. */
+const knife: Record<string, Move> = Object.fromEntries(Object.entries(sword).map(([id, q]) => [id, { ...q, cuts: true }]));
 
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
@@ -276,5 +279,5 @@ const paving: Shield = { keeps: 1, steady: 0.65, hard: 3, parry: null, turns: 0,
 /** A quilt: what is blunt sinks into it, a point does not even notice it. Held up it swallows every sound of his, on iron too. */
 const quilt: Shield = { keeps: 0.9, steady: 0.5, hard: 0, parry: null, turns: 0, soft: true, hush: true };
 
-const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper, 'minute-hand': minute, axe, great }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
+const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand, rule, plumb, ladle, 'casting-spike': spike, 'hand-scale': scale, 'smoothing-iron': iron, 'prop-post': prop, 'push-board': board, 'rope-spool': spool, 'rust-knife': scraper, 'minute-hand': minute, axe, great, knife }, shields: { lid, door, blade, umbrella, casement, dial, 'half-mold': mold, 'paving-shield': paving, quilt } };
 export default blows;
