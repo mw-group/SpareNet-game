@@ -1,0 +1,48 @@
+{
+  "game": "soulwork",
+  "what": "Four things to hold in a slow, melancholy sword game, and one to throw, for a hero of 1.80 m. None was made as a weapon: each was somebody's favourite thing at home.\n\nONE FAMILY. refs/style-sw-hero.jpg, style-sw-leadback.jpg and style-sw-swallower.jpg show the three figures of this game that are finished and loved: same brush, same values, same amount of detail,\nsame kind of faces. The new ones must stand beside them as if the same hand had made it in the same week.\nIT ALSO STANDS IN FRONT OF BLACK. The world has large patches of deep wet ink close by. So the broken paper white rim along every long edge is not decoration: on a black ground\nthe whole thing must be recognised by it alone, on a pale ground by its dark patches. Prove both in the sheet.\n\nTHE LOOK. refs/ink-a.jpg is the chosen picture of this game and binding: a dark, melancholy world painted with brush and ink on old paper, and yet a\nreal 3D world. (Where the general text below says bright and friendly, this picture counts instead.) Broad wet and dry brush strokes that follow the form,\ndeep ink black in the folds, warm greys, paper white where light falls from above left, edges that break up into dry brush. NO colour except where it is\nnamed here. No clean gradients, no cartoon outline round everything, no plastic. The strokes must be large enough to be read at 5 metres on a phone;\nfine hatching turns into noise there.\nREADABLE IN GREY: walls, floor and mist of the world are grey too, so the figure must stand out at one glance. (1) A clear silhouette of its own. (2) Along\nthe upper and outer edges (head, shoulders, back, forearms, thighs) a broken rim of paper white, 1.5 to 3 cm wide, as if light came from behind and above, painted into the texture.\n(3) The hand or weapon that strikes is much darker or much lighter than the body. (4) Large calm patches of three values: dark, middle, light;\nsquint at your render on a middle grey ground, on a dark ground and on a pale one: it must read on all three.\nReal bodies and real proportions, not chibi, no large heads or hands where it is not said. The design is original: no known creature or hero of another game or film. No blood, no gore.",
+  "size": "Seen in the hands of the hero from 4 to 6 metres, and alone and large in the menu.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 700,
+  "keep": "- Each is a file of its own, no skeleton, meshes named as written, a texture of its own of 512 x 512. The sentences above about the origin on the floor, one common texture and the outer size of an old file do not count here.\n- FOR THE RIGHT HAND (pendulum, coat stand): ORIGIN IN THE MIDDLE OF THE FIST'S GRIP, the thing points up along +Y of the glb (Blender's +Z), its broad side to +Z of the glb (Blender's -Y), exactly like refs/sw-maul.glb and refs/sw-pole.glb: the hero carries them, walks and runs in the motions made for those two, so the lengths above and below the fist count. Round and 3.4 to 4.2 cm thick where the hand is.\n- FOR THE LEFT HAND (umbrella, casement): origin and directions exactly like refs/sw-lid.glb, the hero's shield.\n- Dark handle, light end: what strikes or stops must be seen at any distance on black and on pale ground.",
+  "sheet": ", each beside the sword of refs/sw-sword.glb in the same scale and in the fist of refs/sw-hero.glb (pendulum in the first pose of maul-ready, coat stand of pole-ready, umbrella and casement of maul-guard), on a black, a middle grey and a pale ground",
+  "refs": [
+    "soulwork/art/concepts/ink-a.jpg",
+    "art-tool/models/style-sw-hero.jpg",
+    "art-tool/models/style-sw-leadback.jpg",
+    "art-tool/models/style-sw-swallower.jpg",
+    "art-tool/build/sw-third/sw-hero.glb",
+    "art-tool/models/sw-hero/out/sw-sword.glb",
+    "art-tool/models/sw-hero/out/sw-lid.glb",
+    "art-tool/models/sw-arms/out/sw-maul.glb",
+    "art-tool/models/sw-arms/out/sw-pole.glb"
+  ],
+  "models": [
+    {
+      "name": "sw-pendulum",
+      "triangles": 600,
+      "what": "The pendulum of a tall clock that ran slow. From 0.25 m below the origin to 1.45 m above it: a flat dark wooden rod with a thin pale metal strip down its middle, wrapped with cloth where the hand is, a small bent hook at the lower end by which it once hung (it is held upside down, so the disc is on top), and at the upper end the DISC: a heavy lens of polished metal, 0.40 m across, 0.09 m thick in the middle,\nsharp at the edge, paper white with one curved dark reflection and a ring of fine scratches; below it the small nut with which one set the time. The EDGE of the disc looks forward and strikes."
+    },
+    {
+      "name": "sw-coatstand",
+      "triangles": 700,
+      "what": "A coat stand used as a long weapon. From 0.60 m below the origin to 1.70 m above it: a turned pole of dark wood, 4 cm, with two rounder rings; at the lower end the broken stumps of three feet; at the top FIVE bent wooden hooks in a crown, 0.42 m across, curved outwards and up like a flower, and one short iron knob in the middle. On four of the hooks the varnish is worn off and the wood almost white, the fifth is\ndark like new, above it a small pale painted name (strokes, not readable). It must look as if it could catch a blade between the hooks and turn it."
+    },
+    {
+      "name": "sw-umbrella",
+      "triangles": 650,
+      "what": "An old black umbrella with a bent wooden handle, never once wet. TWO MESHES in the same place, only one of them shown: 'closed', rolled up, 0.92 m long, tied with its strap, carried along the forearm, tip forward and down; 'open', the canopy as a shallow eight sided dome 1.05 m across, held before the forearm like a shield, top forwards, ribs and stick seen from behind. Cloth ink black with pale worn folds\nalong the eight ribs and two neat darns, the tip pale metal, worn short from walks."
+    },
+    {
+      "name": "sw-casement",
+      "triangles": 450,
+      "what": "One wing of a window, held like a shield by the bar across its middle. 0.62 m wide, 0.90 m high, 5 cm thick: a frame of pale painted wood with a cross bar, hinges on one side, a small latch on the other. THREE MESHES: 'frame'; 'glass': the panes as one thin piece, a mist of pale dry strokes on EMPTY ground (alpha that is either there or not, no half values), so that one looks through it, with one clear round spot at the height of a forehead;\n'shards': the few pointed remains in the frame, shown instead of 'glass' once it has broken."
+    },
+    {
+      "name": "sw-pillow",
+      "triangles": 160,
+      "what": "A feather pillow, to be thrown. 0.55 x 0.38 x 0.16 m, ORIGIN IN ITS MIDDLE, lying flat. Soft, pressed in the middle by a head, pale, washed thin, the embroidered flowers only to be guessed as raised strokes in one corner, one little feather coming out of a seam."
+    }
+  ]
+}
