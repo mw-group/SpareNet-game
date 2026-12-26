@@ -50,7 +50,7 @@ export function title(s: Screen, has: boolean, go: (fresh: boolean) => void): vo
   const rows: Row[] = []; if (has) rows.push({ label: s.say('goOn'), fn: () => go(false) });
   rows.push({ label: s.say(has ? 'anew' : 'begin'), fn: () => { if (!has) go(true); else ask(s, s.say('sure'), () => go(true)); } }, { label: s.say('how'), fn: () => controls(s) });
   const e = s.edge, back = new Slip(s, 0, 0, 2800, 1700, 0, 10, [0, 0, 0]); back.pic('blank', 0, 0, 2800, 1700); const w = Math.max(1280, e.r - e.l + 80), f = back.own('far-hills', 1400 - w / 2, 850 + 360 - w * 0.125, w, w * 0.125, 1); f.o = 0.9; back.all();
-  const sheet = new Rows(s, rows, null, { w: 420, y: -118, veil: 0, bare: true, sound: '' }), t = s.ctx.world.spawn({ x: 0, y: 150, image: `word-${s.lang}-title`, layer: 40 }), k = Math.min(1, 900 / t.width) * 0.86; t.scaleX = t.scaleY = k; void sheet;
+  const sheet = new Rows(s, rows, null, { w: 420, y: s.touch ? -98 : -118, high: s.touch ? 70 : 58, veil: 0, bare: true, sound: '' }), t = s.ctx.world.spawn({ x: 0, y: 150, image: `word-${s.lang}-title`, layer: 40 }), k = Math.min(1, 900 / t.width) * 0.86; t.scaleX = t.scaleY = k; void sheet;
 }
 export function ask(s: Screen, text: string, yes: () => void): void {
   const w = 620, sheet: Rows = new Rows(s, [{ label: s.say('no'), fn: () => sheet.close() }, { label: s.say('yes'), fn: () => { sheet.close(''); yes(); } }], () => sheet.close(), { w, topH: 126, top: (p) => { const b = p.fit(w / 2, 34, w - 80, 80, text, s.touch ? 30 : 25, INK, { at: 1 }); b.y = 70; p.lay(b); }, veil: 0.45 });
@@ -69,7 +69,7 @@ export function pause(s: Screen, w: World, t: Texts, on: Doings): void {
     { label: s.say('put'), dead: !w.deeds.weight ? s.say('nothing') : w.hero.way !== 'ground' ? s.say('notHere') : undefined, fn: () => lay(s, w, (done) => { if (done) { sheet.close(''); on.changed('weight-left'); on.resume(); } }) },
     { label: s.say('how'), fn: () => controls(s) }, { label: s.say('cries'), note: s.say(on.cries(false) ? 'shown' : 'hidden'), fn: () => { on.cries(true); s.hear('ui-move'); sheet.fill(rows()); } }, { label: s.say('toTitle'), fn: () => { s.shutAll(); on.leave(); } },
   ];
-  const sheet: Rows = new Rows(s, rows(), back, { w: W, high: s.touch ? 71 : 58, topH: 88, top: head(s, s.say('pause'), W), footH: s.touch ? 38 : 34, foot: (p, y) => { p.fit(W / 2, y, W - 50, 34, s.say('saved'), s.touch ? 23 : 18, FAINT, { at: 1 }); } });
+  const sheet: Rows = new Rows(s, rows(), back, { w: W, high: s.touch ? 71 : 58, topH: 88, top: head(s, s.say('pause'), W), footH: s.touch ? 38 : 34, foot: (p, y) => { p.fit(W / 2, y, W - 50, 34, s.say('saved'), s.touch ? 23 : 18, FAINT, { at: 1 }); } }); void sheet.hold('ui-ledger'); void s.take('ui-things');
 }
 
 /** All or half of what one carries, and what the steelyard would show then. */
@@ -90,12 +90,12 @@ class Rest extends Leaf {
   constructor(s: Screen, w: World, t: Texts, on: Doings) {
     super(s, () => { this.close(); on.resume(); }, 0.12); this.w = w; this.on = on; const l = s.edge.l + 40, top = 360 - 14, rope = this.slip(l + 315, top - 14, 640, 24, 0, [0, 20, 0]); rope.pic('rope', 0, 0, 640, 25);
     TAGS.forEach((k, i) => {
-      const p = this.slip(l + 60 + i * 124, top - 62, 112, 122, [-1, 1.4, -0.8, 1, -1.6][i], [0, 22, 3]); this.tags.push([p, p.pic('tag-dim', 0, 0, 112, 122), p.pic('tag', 0, 0, 112, 122)]); const m = p.fit(56, 58, 96, 58, s.say(k), s.lang === 'en' ? (s.touch ? 23 : 19) : s.touch ? 25 : 21, INK, { at: 1 }); m.y = 82; p.lay(m);
+      const p = this.slip(l + 60 + i * 124, top - 62, 112, 122, [-1, 1.4, -0.8, 1, -1.6][i], [0, 22, 3]); this.tags.push([p, p.pic('tag-dim', 0, 0, 112, 122), p.pic('tag', 0, 0, 112, 122)]); const word = s.say(k), size = s.lang === 'en' ? (s.touch ? 23 : 19) : s.touch ? 25 : 21, m = s.lang !== 'en' && word.length < 6 ? p.mid(6, 58, 100, 48, word, size) : p.fit(56, 58, 96, 58, word, size, INK, { at: 1 }); m.y = 82; p.lay(m);
       const act = [(): void => this.mark(TAGS.length + this.row), (): void => { new Ledger(s, w, t, on, 'smith', () => undefined); }, (): void => { new Ledger(s, w, t, on, 'worn', () => undefined); }, (): void => { new Ledger(s, w, t, on, 'cat-all', () => undefined); }, (): void => { this.close(); on.resume(); }][i];
       this.place(p, 0, 0, 112, 122, act, { on: (v) => { p.y = top - 62 - (v ? 7 : 0); p.all(); if (v) this.about(-1); } });
     });
     const x = l + 300, y = 360 - 152 - 276, sh = this.slip(x, y, 600, 552, -0.5); sh.card(0, 0, 600, 552); this.over = this.slip(x, y, 600, 552, -0.5); this.p = this.slip(x, y, 600, 552, -0.5); this.foot = this.slip(x, y, 600, 552, -0.5); this.way(x + 340, y + 222, () => { this.close(); on.resume(); });
-    this.draw(); this.mark(TAGS.length, true); this.come();
+    this.draw(); this.mark(TAGS.length, true); this.come(); void this.hold('ui-ledger'); void s.take('ui-things');
   }
   private tags: [Slip, Bit, Bit][] = [];
   /** The tag of what lies open is the light one. */
@@ -115,16 +115,16 @@ class Rest extends Leaf {
   /** What a point more would be, where the game can say it in a number. */
   private gain(i: number): string {
     const s = this.s, d = this.w.deeds, k = STATS[i], more: Deeds = { ...d, stats: { ...d.stats, [k]: (d.stats[k] ?? 0) + 1 } }, a = gear.build(d), b = gear.build(more), of = (q: typeof a, e: Deeds): number => (k === 'bone' ? q.hp : k === 'breath' ? q.stamina : k === 'shoulder' ? gear.bears(e) : q.moves.light1?.damage ?? 0), u = Math.round(of(a, d)), v = Math.round(of(b, more));
-    return i < 3 && u !== v ? `${s.say(k + 'T')}  ${u} → ${v}` : s.say(k + 'T');
+    return i < 3 && u !== v ? `${s.say(k + 'T')}${s.lang === 'en' ? '\n' : '  '}${u} → ${v}` : s.say(k + 'T');
   }
   private about(i: number): void {
     const s = this.s, p = this.foot, o = this.over, d = this.w.deeds, touch = s.touch; p.clear(); o.clear(); this.seal = null; this.tells.forEach((b, n) => { b.off = n === i; this.p.lay(b); });
-    const price = gear.levelPrice(d), can = d.weight >= price, share = (n: number): number => (gear.wornWeight(d) + n) / gear.bears(d), y = new Yard(p, 34, 474, 226, true);
+    const price = gear.levelPrice(d), can = d.weight >= price, share = (n: number): number => (gear.wornWeight(d) + n) / gear.bears(d), y = new Yard(p, 34, 484, 226, true);
     if (i < 0) { y.set(share(d.weight)); p.fit(40, 424, 330, 48, s.say('carry', d.weight), touch ? 27 : 22); return; }
     o.pic('mark', 14, 28 + i * 74 - 5, 572, 72); const b = p.fit(564, 28 + i * 74, s.lang === 'en' ? 250 : 270, 62, this.gain(i), touch ? 25 : 20, INK, { at: 2 }); b.y = 28 + i * 74 + 31; p.lay(b);
     y.set(share(can ? d.weight - price : d.weight), share(d.weight));
     // What it takes, and where that goes.
-    if (can) { p.fit(40, 420, 390, 34, s.say('after', d.weight, d.weight - price), touch ? 27 : 22); p.fit(40, touch ? 453 : 450, 390, 34, s.say('into', price, s.say(STATS[i]).toLowerCase()), touch ? 23 : 18, DARK); }
+    if (can) { p.fit(40, 415, 390, 34, s.say('after', d.weight, d.weight - price), touch ? 27 : 22); p.fit(40, 446, 390, 34, s.say('into', price, s.say(STATS[i]).toLowerCase()), touch ? 23 : 18, DARK); }
     else p.fit(40, 424, 390, 60, s.say('price', price, d.weight), touch ? 27 : 22, DARK);
     this.seal = p.pic('seal', 452, 426, 112, 112, can ? 0.32 : 0.12, 7); p.fit(442, touch ? 494 : 492, 168, 44, touch ? s.say('sealIt') : `${s.key('use')}　${s.say('sealIt')}`, touch ? 28 : 21, can ? INK : PALE, { at: 2 }); if (can) p.zone(276, 416, 300, 130, () => this.sink(i));
   }
@@ -132,7 +132,7 @@ class Rest extends Leaf {
     const s = this.s, was = this.w.deeds, d = gear.raise(was, STATS[i]); if (!d) { s.hear('ui-move'); return; }
     this.w.deeds = d; this.w.changed(); this.on.changed(''); s.hear('ui-seal'); s.run(0.01, () => s.hear('grow'), 0.4);
     // The lead leaves the steelyard and goes to where the new stroke stands.
-    const n = was.stats[STATS[i]] ?? 0, step = n > 9 ? 9 : 13, to = { x: (s.lang === 'en' ? 196 : 104) + n * step + Math.floor(n / 5) * 7 + 4, y: 28 + i * 74 + 30 }, from = { x: 34 + 226 * (0.22 + 0.72 * Math.min(1.06, (gear.wornWeight(was) + was.weight) / gear.bears(was))), y: 512 };
+    const n = was.stats[STATS[i]] ?? 0, step = n > 9 ? 9 : 13, to = { x: (s.lang === 'en' ? 196 : 104) + n * step + Math.floor(n / 5) * 7 + 4, y: 28 + i * 74 + 30 }, from = { x: 34 + 226 * (0.22 + 0.72 * Math.min(1.06, (gear.wornWeight(was) + was.weight) / gear.bears(was))), y: 522 };
     this.draw(); this.mark(TAGS.length + i, true); const p = this.foot, bit = p.pic('stone', 0, 0, 26, 26, 1, 0, 1), seal = p.pic('seal', 452, 426, 112, 112, 0.95, 7, 1);
     s.run(0.42, (k) => { if (!p.bits.includes(bit)) return; const e = k * k * (3 - 2 * k); bit.x = from.x + (to.x - from.x) * e; bit.y = from.y + (to.y - from.y) * e - Math.sin(e * 3.14) * 40; bit.o = Math.min(1, (1 - k) * 4); p.lay(bit); });
     s.run(0.12, (k) => { if (!p.bits.includes(seal)) return; seal.a.scaleX = seal.a.scaleY = 1.22 - 0.22 * k; seal.o = 0.3 + 0.65 * k; p.lay(seal); }); s.run(0.6, (k) => { if (!p.bits.includes(seal)) return; seal.o = 0.95 * (1 - k); p.lay(seal); }, 1.1);

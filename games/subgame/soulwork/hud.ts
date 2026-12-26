@@ -2,7 +2,7 @@
 // what the hand can do, places entered, dying. Quiet, at the edges, nothing that blinks. All that is painted here is one draw, each piece of text one more.
 
 import { FAINT, INK, L, type Screen } from './kit';
-import { Slip, Stroke, Yard, type Bit } from './slips';
+import { large, Slip, Stroke, Yard, type Bit } from './slips';
 import type { Body } from './types';
 import type { World } from './world';
 
@@ -30,7 +30,7 @@ export class Hud {
     this.s = s; this.w = w; this.known = new Set(known); const touch = s.touch, u = this.u = touch ? 1.32 : 1, e = s.edge, W = 332 * u, H = 112 * u;
     const p = this.p = new Slip(s, e.l + (touch ? 18 : 22) + W / 2, e.t - (touch ? 14 : 18) - H / 2, W, H, -0.7, L.hud); p.pic('slip', 0, 0, W, H);
     this.life = new Life(p, 'red', 16 * u, 11 * u, 226 * u, 20 * u); this.breath = new Life(p, 'grey', 16 * u, 33 * u, 190 * u, 11 * u); this.yard = new Yard(p, 14 * u, 43 * u, 236 * u);
-    const z = 26 * u, x = 254 * u; this.flask = p.thing('flask', x, 9 * u, z); this.scrap = p.thing('crumb', x, 40 * u, z); this.pillow = p.thing('pillow', x, 40 * u, z); p.pic('stone', x + 2 * u, 71 * u, 22 * u, 22 * u); this.counted(); p.all();
+    const z = 26 * u, x = 254 * u; this.flask = p.pic('h-flask', x, 9 * u, z, z); this.scrap = p.pic('h-crumb', x, 40 * u, z, z); this.pillow = p.pic('h-pillow', x, 40 * u, z, z); p.pic('stone', x + 2 * u, 71 * u, 22 * u, 22 * u); this.counted(); p.all();
     const mid = touch ? -26 : 0, note = (text: string, y: number, size: number, more = 0, turn = 0.4): Slip => { const q = new Slip(s, mid, y, 200, size * 2 + 6, turn, L.hud, [0, -16, 1]), b = q.word(0, 0, text, size, INK, { at: 1 }), w = Math.min(900, b.w + 64 + more); q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h); q.mid(26, 0, w - 52, q.h - 5, text, size); return q; };
     this.hint = new Note((t) => { const q = note(t, touch ? -304 : -318, touch ? 30 : 22, 10); q.zone(-20, -14, q.w + 40, q.h + 28, () => { w.wantUse = true; }); return q; });
     this.told = new Note((t) => note(t, this.low, touch ? 28 : 22, 0, -0.5));
@@ -43,8 +43,9 @@ export class Hud {
   private get low(): number { return this.s.touch ? -226 : this.boss ? -226 : -258; }
   tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
   /** Something was picked up: its picture and its name. */
-  got(id: string, text: string): void {
-    const s = this.s, z = s.touch ? 74 : 60, size = s.touch ? 30 : 24, q = new Slip(s, 0, this.low + 6, 200, z + 14, -0.8, L.hud, [0, -30, 2]), b = q.word(0, 0, text, size, INK, { at: 1 }), w = b.w + z + 80; q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h); q.thing(id, 22, 5, z); q.mid(z + 34, 0, w - z - 58, q.h - 4, text, size);
+  got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
+  private found(id: string, text: string, file: string): void {
+    const s = this.s, z = s.touch ? 74 : 60, size = s.touch ? 30 : 24, q = new Slip(s, 0, this.low + 6, 200, z + 14, -0.8, L.hud, [0, -30, 2]), b = q.word(0, 0, text, size, INK, { at: 1 }), w = b.w + z + 80; q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h); q.big(id, 22, 5, z); q.gone = () => s.give(file); q.mid(z + 34, 0, w - z - 58, q.h - 4, text, size);
     this.told.set(''); this.told.slip = q.come(); this.told.said = text + id; this.saidT = 3.2; s.hear('ui-slip');
   }
   /** Lead scrap or a pillow went out of the bag. */
@@ -62,9 +63,10 @@ export class Hud {
   get lessons(): string[] { return [...this.known]; }
 
   /** Large handwriting, slowly there and slowly gone. */
-  big(word: string, long = 3, y = 40, veil = 0): void {
-    const s = this.s, q = new Slip(s, 0, y, 10, 10, 0, L.big); if (veil) q.pic('dark', -1400, -900, 2800, 1800, veil, 0, -1); const a = s.ctx.world.spawn({ x: 0, y, image: `word-${s.lang}-${word}`, layer: L.big }); a.scaleX = a.scaleY = Math.min(0.5, 640 / a.width); const v = q.bits[0]?.a;
-    a.alpha = 0; if (v) v.alpha = 0; s.run(long, (k) => { const o = Math.max(0, Math.min(1, k * long * 1.6, (1 - k) * long * 1.3)); a.alpha = o; if (v) v.alpha = o * veil; if (k >= 1) { a.kill(); q.clear(); } });
+  big(word: string, long = 3, y = 40, veil = 0): void { const f = `word-${this.s.lang}-${word}`; void this.s.take(f).then(() => this.write(f, long, y, veil)); }
+  private write(file: string, long: number, y: number, veil: number): void {
+    const s = this.s, touch = s.touch; if (touch) y = Math.min(y, 128); const q = new Slip(s, 0, y, 10, 10, 0, L.big); if (veil) q.pic('dark', -1400, -900, 2800, 1800, veil, 0, -1); const a = s.ctx.world.spawn({ x: 0, y, image: file, layer: L.big }); a.scaleX = a.scaleY = Math.min(0.5, 590 / a.width) * (touch ? 0.8 : 1); const v = q.bits[0]?.a;
+    a.alpha = 0; if (v) v.alpha = 0; s.run(long, (k) => { const o = Math.max(0, Math.min(1, k * long * 1.6, (1 - k) * long * 1.3)); a.alpha = o; if (v) v.alpha = o * veil; if (k >= 1) { a.kill(); q.clear(); s.give(file); } });
   }
   enter(id: string, name: string): void { if (HAND[id]) this.big(HAND[id], 4.2, 190); else this.tell(name, 4); }
 

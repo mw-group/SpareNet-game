@@ -62,7 +62,9 @@ export class Play {
 
   // ───────── Sheets ─────────
   private halt(): void { this.open = true; this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
-  private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.world.free(); this.save(); };
+  private go = (): void => { this.open = false; this.ctx.platform.mayLeave(false); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.wish = still(); this.rollFor = 0; this.held = true; this.world.free(); this.save(); };
+  /** The button that has closed a sheet is still down: on a gamepad the one for going back is the one for rolling. */
+  private held = false;
   private changed = (sound = 'gear'): void => { if (sound) hear(this.ctx, sound); for (const n of this.world.take()) this.tell(n); };
   private doings(): menu.Doings { return { resume: this.go, changed: this.changed, cries: (turn) => { const { save } = this.ctx; if (turn) save.set('cries', !save.get('cries', true)); return save.get('cries', true); }, leave: () => { this.save(); this.ctx.platform.mayLeave(false); this.ctx.goto('title'); } }; }
   pause(): void { if (this.open || !this.ready || this.world.dead) return; this.halt(); this.save(); this.ctx.platform.mayLeave(true); menu.pause(this.s, this.world, this.t, this.doings()); }
@@ -99,7 +101,7 @@ export class Play {
     // A gamepad has no button left for throwing: it is the one for laying down while the guard is up.
     const both = input.device === 'pad' && input.down('guard') && input.pressed('lay');
     const toss = this.tosses(); this.hud.tossing(toss); if ((both || input.pressed('toss')) && toss) { w.toss = toss; w.aim = toss === 'crumb' ? this.ahead() : null; }
-    if (input.down('roll')) this.rollFor += dt; else { if (this.rollFor > 0 && this.rollFor <= TAP) w.roll = true; this.rollFor = 0; }
+    this.held &&= input.down('roll'); if (input.down('roll') && !this.held) this.rollFor += dt; else { if (this.rollFor > 0 && this.rollFor <= TAP) w.roll = true; this.rollFor = 0; }
     w.run = this.rollFor > TAP && l > 0.3;
     if (input.pressed('lock')) this.lock();
     this.keepLock(dt); w.target = this.target;

@@ -1,3 +1,4 @@
+// For the pictures the game itself loads: python3 cut.py <build/soulwork-paint> <build/soulwork-ui/cut>, then python3 atlas.py <that folder> <assets/ui> <ui-atlas.ts>.
 // Makes the design pictures of the interface and the page that shows them (dist/_souls/ui.html), with Chrome without a window:
 //   node --experimental-strip-types games/subgame/soulwork/art/ui/make.mjs [--again]     --again takes the pictures of the game anew
 // Needs the four pictures orders painted (art/paint.mjs ui-strokes, ui-paper, ui-things, ui-words) and the trial build art-tool/build/p10/look-soul/look-pillar.tgz.
@@ -8,7 +9,7 @@ import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openPage, wait } from '../../../art-tool/play/chrome.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url)), tool = join(here, '../../../art-tool/build'), work = join(tool, 'soulwork-ui'), game = join(work, 'game'), dist = join(here, '../../../../../dist/_souls');
+const here = dirname(fileURLToPath(import.meta.url)), tool = join(here, '../../../art-tool/build'), work = join(tool, 'soulwork-ui'), game = join(here, '../../../../../.work/soulwork-ui-game'), dist = join(here, '../../../../../dist/_souls');
 for (const d of [game, join(work, 'cut'), join(work, 'bg'), join(dist, 'ui')]) mkdirSync(d, { recursive: true });
 const shot = async (p, to, quality) => { const r = await p.cdp('Page.captureScreenshot', { format: 'jpeg', quality }); writeFileSync(to, Buffer.from(r.data, 'base64')); };
 const size = (p, width, height, deviceScaleFactor) => p.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: false });

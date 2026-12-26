@@ -11,7 +11,7 @@ import { defineGame } from '../../../engine/api/core';
 import { Screen } from './kit';
 import { title } from './menu';
 import { IMAGES, LATER, MODELS } from './models';
-import { UI_LATER, UI_NOW, wanted } from './slips';
+import { UI_LATER, UI_NOW } from './slips';
 import { SHEETS } from './ui-atlas';
 import { BUTTONS, playScene } from './play';
 import { LATER_HEARD } from './sound/ear';
@@ -22,7 +22,7 @@ let page: Screen | null = null;
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape' },
-  assets: { models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, later: [...LATER, ...LATER_HEARD, ...Object.keys(UI_LATER)], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
+  assets: { models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, later: [...LATER, ...LATER_HEARD, ...Object.keys(UI_LATER), 'ui-things'], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
@@ -44,7 +44,7 @@ export default defineGame({
     title: {
       controls: 'none',
       async enter(ctx) {
-        page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const s = new Screen(ctx); await ctx.load(['far-hills', ...wanted(s.lang)]);
+        page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const s = new Screen(ctx); ctx.release(Object.keys(UI_LATER)); await ctx.load(['far-hills', `word-${s.lang}-title`]);
         title(s, !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s;
       },
       update(_ctx, dt) { page?.update(dt); },

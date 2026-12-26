@@ -2,9 +2,9 @@
 // What is worn bears a seal. The same book lies open when a weapon is reinforced.
 
 import * as gear from './gear/gear';
-import { FAINT, INK, type Screen } from './kit';
+import { FAINT, INK, L, type Screen } from './kit';
 import { gradeOf, named, type Doings, type Texts } from './menu';
-import { Leaf, Yard, type Slip } from './slips';
+import { large, Leaf, Yard, type Bit, type Slip } from './slips';
 import type { Deeds } from './types';
 import type { World } from './world';
 
@@ -22,10 +22,11 @@ export class Ledger extends Leaf {
     super(s, () => { if (this.slot && this.kind !== 'worn') this.open('worn', SLOTS.indexOf(this.slot)); else { this.close(); back(); } }); this.w = w; this.t = t; this.did = did; this.kind = kind; const touch = s.touch, x = kind === 'smith' ? 0 : 14;
     this.cols = touch ? 4 : 5; this.rows = touch ? 4 : 5;
     if (kind !== 'smith') KINDS.forEach((k, i) => {
-      const h = touch ? 62 : 52, p = this.slip(x - W / 2 - 38, H / 2 - 66 - h / 2 - i * (h + (touch ? 10 : 14)), 116, h, 0, [60, 0, 0]); this.tabs.push(p);
+      const h = touch ? 62 : 52, p = this.slip(x - W / 2 - 38, H / 2 - 66 - h / 2 - i * (h + (touch ? 10 : 14)), 116, h, 0, [60, 0, 0]); p.layer = L.sheet - 0.8; this.tabs.push(p);
       this.place(p, -8, -4, 116, h + 8, () => this.open(k), { on: (on) => { p.x = x - W / 2 - (this.kind === k ? 48 : on ? 44 : 38); p.all(); } });
     });
-    this.slip(x, 0, W, H).own('ui-ledger', -W * 24 / 1475, -H * 24 / 985, W * (1 + 48 / 1475), H * (1 + 48 / 985));
+    // The book and the pictures of the things may still be on their way: then they come when they are there.
+    const book = this.slip(x, 0, W, H), bind = (): void => { if (book.alive) book.own('ui-ledger', -W * 24 / 1475, -H * 24 / 985, W * (1 + 48 / 1475), H * (1 + 48 / 985), -0.5); }, there = s.has('ui-ledger') && s.has('ui-things'); if (there) bind(); void Promise.all([this.hold('ui-ledger'), s.take('ui-things')]).then(() => { if (there || !book.alive) return; bind(); this.open(this.kind, this.at - Math.max(0, this.places.findIndex((p) => p.loose))); });
     this.grid = this.slip(x, 0, W, H); this.side = this.slip(x, 0, W, H); this.way(x + W / 2 + 46, H / 2 - 92); this.labels(); this.open(kind); this.come();
   }
   private labels(): void { this.tabs.forEach((p, i) => { const on = KINDS[i] === this.kind, z = p.bits.filter((b) => b.a.layer !== p.layer + 3); p.drop(...z); p.pic(on ? 'tab' : 'tab-dim', 0, 0, 128, p.h); p.mid(8, 0, 88, p.h - 4, this.s.say(KINDS[i]), this.s.touch ? 25 : 19); p.x = -W / 2 + 14 - (on ? 48 : 38); p.all(); }); }
@@ -41,14 +42,14 @@ export class Ledger extends Leaf {
   }
   private draw(): void {
     const s = this.s, g = this.grid, d = this.w.deeds, touch = s.touch, x0 = 50, y0 = touch ? 92 : 98, per = this.cols * this.rows, pages = Math.max(1, Math.ceil(this.list.length / per)), worn = this.kind === 'worn'; this.loosen(); g.clear();
-    g.word(56, 38, s.say(this.kind === 'smith' ? 'mend' : this.slot && !worn ? this.slot : worn ? 'worn' : 'bag'), touch ? 32 : 28, INK, { head: true });
-    if (this.kind === 'smith') { const st = gear.tables().improve.item; g.thing(st, 372, 32, 44); g.number(424, 42, d.bag[st] ?? 0, 25); }
+    const smith = this.kind === 'smith', b = g.fit(56, 38, smith ? 204 : 380, 44, s.say(smith ? 'mend' : this.slot && !worn ? this.slot : worn ? 'worn' : 'bag'), touch ? 32 : 28, INK, { head: true }); b.y = 58; g.lay(b);
+    if (this.kind === 'smith') { const st = gear.tables().improve.item; g.thing(st, 372, 32, 44); g.number(424, 42, d.bag[st] ?? 0, 25); g.pic('stone', 268, 38, 34, 34); g.number(306, 42, d.weight, 25); }
     if (pages > 1) { const w = touch ? 170 : 130, h = touch ? 56 : 40, l = 470 - w, t = 34; g.pic('tab', l, t, w, h); g.mid(l, t, w, h - 4, `${s.say('nextPage')}  ${this.page + 1} / ${pages}`, touch ? 23 : 17); g.zone(l, t - 10, w, h + 20, () => { this.page = (this.page + 1) % pages; s.hear('ui-page'); this.open(this.kind, 0); }); }
     const cols = worn ? 4 : this.cols, cw = 424 / cols, ch = worn ? (touch ? 270 : 262) : (touch ? 142 : 108), z = Math.min(cw - 10, worn ? 100 : touch ? 98 : 74);
     this.list.slice(worn ? 0 : this.page * per, worn ? 8 : (this.page + 1) * per).forEach(({ id, slot }, i) => {
       const l = x0 + (i % cols) * cw, t = y0 + Math.floor(i / cols) * ch, ix = l + (cw - z) / 2, iy = t + (worn ? 50 : 4);
-      if (slot) g.mid(l, t + 4, cw, 34, s.say(slot), touch ? 24 : 18, FAINT);
-      if (id) { g.thing(id, ix, iy, z); if (d.bag[id] > 1) g.number(l + cw - 2, iy + z - (touch ? 22 : 18), d.bag[id], touch ? 24 : 18, true); if (d.up[id]) { g.pic('n+', ix - 4, iy + z - 22, 14, 28); g.number(ix + 6, iy + z - 22, d.up[id], 20); } if (!worn && gear.wears(d, id)) g.pic('worn', l + cw - (touch ? 40 : 32), t - 4, touch ? 36 : 30, touch ? 36 : 30, 1, -9); }
+      if (slot) g.mid(l + 5, t + 4, cw - 10, 34, s.say(slot), touch ? 24 : 18, FAINT);
+      if (id && s.has('ui-things')) { g.thing(id, ix, iy, z); if (d.bag[id] > 1) g.number(l + cw - 2, iy + z - (touch ? 22 : 18), d.bag[id], touch ? 24 : 18, true); if (d.up[id]) { g.pic('n+', ix + 4, iy + z - 22, 14, 28); g.number(ix + 14, iy + z - 22, d.up[id], 20); } if (!worn && gear.wears(d, id)) g.pic('worn', l + cw - (touch ? 40 : 32), t - 4, touch ? 36 : 30, touch ? 36 : 30, 1, -9); }
       else g.pic('ring', ix + z * 0.2, iy + z * 0.2, z * 0.6, z * 0.6, 0.28);
       const under = g.pic('brush', l + 4, iy + z + (worn ? 6 : 1), cw - 8, touch ? 16 : 12); under.off = true; g.lay(under);
       this.place(g, l, t, cw, worn ? 170 : ch - 4, () => this.choose(id, slot), { loose: true, slow: true, on: (on) => { under.off = !on; g.lay(under); if (on) this.about(id || null, slot); } });
@@ -75,12 +76,12 @@ export class Ledger extends Leaf {
   // ───────── The right page ─────────
   
   private about(id: string | null, slot?: gear.Slot): void {
-    const s = this.s, p = this.side, d = this.w.deeds, touch = s.touch, x = W / 2 + 46, w = W / 2 - 104; p.clear(); this.big = id ?? '';
+    const s = this.s, p = this.side, d = this.w.deeds, touch = s.touch, x = W / 2 + 46, w = W / 2 - 104; p.clear(); this.drop(); this.big = id ?? '';
     if (!id) { if (slot) { p.word(x, 58, s.say(slot), touch ? 34 : 32, INK, { head: true }); p.word(x, 112, s.say('none'), touch ? 26 : 20, FAINT); this.button(x, w, s.say('change')); } return; }
     const i = this.t.items[id], z = touch ? 150 : 166, own = gear.slotOf(id), cut = (d as gear.Cuts).cuts?.[id];
-    const pic = p.thing(id, x + w - z + 6, 36, z); this.sharp(id, pic, z);
-    p.fit(x, touch ? 46 : 58, w - z - 4, 84, named(s, this.t, id) + (d.up[id] ? ` +${d.up[id]}` : ''), touch ? 34 : 32, INK, { head: true });
-    p.fit(x, touch ? 136 : 146, w - z - 4, 58, [own ? s.say(own) : '', own ? s.say('weighs', gear.weightOf(id, d)) : '', cut ? s.say(cut === 'lead' ? 'isLead' : 'isHollow') : ''].filter(Boolean).join('　'), touch ? 25 : 19, FAINT);
+    this.sharp(id, s.has('ui-things') ? p.thing(id, x + w - z + 6, 36, z) : null, z);
+    p.fit(x, touch ? 46 : 58, w - z - 4, 84, named(s, this.t, id), touch ? 34 : 32, INK, { head: true });
+    p.fit(x, touch ? 136 : 146, w - z - 4, 58, [own ? s.say(own) : '', d.up[id] ? `+${d.up[id]}` : '', own ? s.say('weighs', gear.weightOf(id, d)) : '', cut ? s.say(cut === 'lead' ? 'isLead' : 'isHollow') : ''].filter(Boolean).join('　'), touch ? 25 : 19, FAINT);
     if (this.kind === 'smith') { this.price(id, x, w); return; }
     const use = i?.use ? p.fit(x, touch ? 202 : 218, w, touch ? 126 : 108, s.pick(i.use), touch ? 27 : 20) : null, y = use ? Math.max(use.y + use.h / 2 + 14, touch ? 290 : 312) : touch ? 214 : 226;
     p.pic('line', x, y, w, 4, 0.5); if (i) p.fit(x, y + 14, w, (own ? (touch ? 482 : 484) : 600) - y - 16, s.pick(i.text), touch ? 25 : 19, DARK, {});
@@ -89,9 +90,13 @@ export class Ledger extends Leaf {
     p.fit(x, touch ? 574 : 584, 256, 42, a === b ? s.say('b' + a) : `${s.say('b' + a)} → ${s.say('b' + b)}`, touch ? 26 : 20, a === b ? DARK : INK); this.button(x, w, q.word);
   }
   /** The picture in the common file is small: the large one is fetched and laid over it. */
-  private sharp(id: string, small: { off?: boolean; a: { visible: boolean } }, z: number): void {
-    const p = this.side, name = 'big-' + id, l = W / 2 + 46 + W / 2 - 104 - z + 6; void this.s.ctx.load([name]).then(() => { if (this.big !== id || !p.alive || !p.bits.includes(small as never)) return; const b = p.own(name, l, 36, z, z); small.off = true; p.lay(small as never); p.lay(b); }).catch(() => undefined);
+  private sharp(id: string, small: Bit | null, z: number): void {
+    const p = this.side, name = large(id), l = W / 2 + 46 + W / 2 - 104 - z + 6; this.showing = name; const turn = ++this.turns; void this.s.take(name).then(() => { if (this.turns !== turn || !p.alive) return; p.big(id, l, 36, z); if (small) { small.off = true; p.lay(small); } }).catch(() => undefined);
   }
+  /** Which large picture is held, and how many have been asked for. */
+  private showing = ''; private turns = 0;
+  private drop(): void { this.turns++; if (this.showing) this.s.give(this.showing); this.showing = ''; }
+  kill(): void { this.drop(); super.kill(); }
   private button(x: number, w: number, text: string, dead = false): void {
     const s = this.s, p = this.side, touch = s.touch, bw = touch ? 150 : 128, bh = touch ? 74 : 56, l = x + w - bw + 12, t = touch ? 556 : 566; p.pic(dead ? 'tab-dim' : 'tab', l, t, bw, bh, dead ? 0.7 : 1); p.mid(l + 8, t, bw - 16, bh - 6, touch ? text : `${s.key('use')}　${text}`, touch ? 29 : 20, dead ? PALE : INK); p.zone(l - 6, t - 8, bw + 12, bh + 16, () => this.press());
   }
@@ -101,10 +106,10 @@ export class Ledger extends Leaf {
   private price(id: string, x: number, w: number): void {
     const s = this.s, p = this.side, d = this.w.deeds, touch = s.touch, most = gear.tables().improve.max, n = d.up[id] ?? 0, stud = gear.tables().improve.item, z = touch ? 46 : 40;
     for (let i = 0; i < most; i++) { p.thing(stud, x + i * (z + 6), 206, z, i < n ? 1 : 0.2); }
-    const rows = this.acts(id), h = touch ? 74 : 62;
+    const rows = this.acts(id), h = 62;
     rows.forEach((r, i) => { const y = 268 + i * h, c = r.dead ? PALE : INK; if (i === this.row && this.deep) p.pic('mark', x - 14, y - 4, w + 26, h - 4); const b = p.fit(x, y + 10, r.note ? w * 0.52 : w, h - 14, r.label, touch ? 28 : 23, c); b.y = y + h / 2 - 5; p.lay(b); if (r.note) { const q = p.fit(x + w, y + 10, w * 0.46, h - 14, r.note, touch ? 23 : 18, r.dead ? PALE : FAINT, { at: 2 }); q.y = y + h / 2 - 5; p.lay(q); } p.zone(x - 14, y - 4, w + 26, h - 2, () => { if (this.deep && this.row === i) { if (!s.touch) this.press(); } else { this.deep = true; this.row = i; s.hear('ui-move', 0.7); this.about(id); } }); });
-    const tell = rows[this.deep ? this.row : 0]?.tell; if (tell) p.fit(x, 268 + rows.length * h + 8, w, 64, tell, touch ? 23 : 18, DARK);
-    this.button(x, w, s.say(this.deep ? 'nail' : 'choose'), this.deep && rows[this.row]?.dead); p.fit(x, touch ? 574 : 584, 250, 50, s.say('carry', d.weight), touch ? 25 : 19, DARK);
+    const tell = rows[this.deep ? this.row : 0]?.tell; if (tell) p.fit(x, 268 + rows.length * h + 8, w - (touch ? 158 : 136), 112, tell, touch ? 23 : 18, DARK);
+    this.button(x, w, s.say(this.deep ? 'nail' : 'choose'), this.deep && rows[this.row]?.dead);
   }
   /** Whether the hand is on the right page, and on which line of it. */
   private deep = false; private row = 0;

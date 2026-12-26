@@ -1,9 +1,10 @@
 // Papers of the customs gate: slips, tags on a rope, the ledger, strokes of ink, seals and the small steelyard. Everything flat is laid on one of these.
 // All small pictures lie in one file (art/ui/atlas.py makes it), so that all that is painted is one draw; each piece of text is one more.
+// The things of the bag have a file of their own, fetched with the first sheet; the large pictures are there only while they are shown (Screen.take).
 
 import type { Actor, TextDef } from '../../../engine/api/core';
 import { INK, L, type Lying, type Screen } from './kit';
-import { FILLS, SPOTS, THINGS } from './ui-atlas';
+import { BIG, FILLS, SPOTS, THINGS } from './ui-atlas';
 
 /** Pictures with a file of their own; the large ones are fetched when they are first shown. */
 export const UI_NOW: Record<string, string> = { 'ui-card': 'ui/card.png', 'ui-pad': 'ui/pad.png', 'ui-pad-big': 'ui/pad-big.png', 'ui-stick': 'ui/stick.png', 'ui-knob': 'ui/knob.png' };
@@ -12,8 +13,8 @@ export const UI_LATER: Record<string, string> = {
   'ui-ledger': 'ui/ledger.png', ...Object.fromEntries(THINGS.map((t) => [`big-${t}`, `ui/big/${t}.png`])),
   ...Object.fromEntries(['en', 'ja', 'zh'].flatMap((l) => WORDS.map((w) => [`word-${l}-${w}`, `ui/words/${l}-${w}.png`]))),
 };
-/** The large handwriting of one language and what the first sheet needs. */
-export const wanted = (lang: string): string[] => ['ui-ledger', ...WORDS.map((w) => `word-${lang}-${w}`)];
+/** The large picture of a thing. */
+export const large = (id: string): string => 'big-' + (THINGS.includes(id) ? id : 'blank-slips');
 
 /** A picture or words on a slip: where its middle lies from the upper left corner of the slip, y downwards. */
 export interface Bit { a: Actor; x: number; y: number; w: number; h: number; turn: number; o: number; off?: boolean }
@@ -34,6 +35,8 @@ export class Slip {
   }
   /** A thing as a small picture; what has none yet is a bundle of slips. */
   thing(id: string, l: number, t: number, z: number, o = 1): Bit { return this.pic(SPOTS['t-' + id] ? 't-' + id : 't-blank-slips', l, t, z, z, o); }
+  /** The large picture of a thing; it has to be there. */
+  big(id: string, l: number, t: number, z: number): Bit { return this.own(large(id), l - z * (BIG - 1) / 2, t, z * BIG, z); }
   /** A picture with a file of its own. */
   own(name: string, l: number, t: number, w: number, h: number, up = 0): Bit { return this.put(this.s.ctx.world.spawn({ x: 0, y: 0, image: name, size: { width: w, height: h }, layer: this.layer + up }), l + w / 2, t + h / 2, w, h, 0, 1); }
   /** A sheet of any size whose corners keep theirs. */
@@ -47,11 +50,16 @@ export class Slip {
   }
   /** The same, made smaller until it is no higher than `h` and no line is wider than `w`. */
   fit(x: number, t: number, w: number, h: number, text: string, size: number, color = INK, m: Words = {}): Bit {
-    for (let z = size; ; z -= 1) { const b = this.word(x, t, text, z, color, { ...m, w }); if (b.h <= h + 2 || z <= size * 0.62) return b; this.drop(b); }
+    for (let z = this.whole(text, size, w, m); ; z -= 1) { const b = this.word(x, t, text, z, color, { ...m, w }); if (b.h <= h + 2 || z <= size * 0.62) return b; this.drop(b); }
+  }
+  /** The size at which the longest word still fits into one line: none is ever broken. */
+  private whole(text: string, size: number, w: number, m: Words): number {
+    const long = text.split(/[\s　]+/).filter((q) => /^[!-~]+$/.test(q)).sort((a, b) => b.length - a.length)[0]; if (!long || long.length * size * 0.7 < w) return size;
+    const b = this.word(0, 0, long, size, INK, { head: m.head }), k = b.w; this.drop(b); return k > w ? size * w / k * 0.98 : size;
   }
   /** One line in the middle of a field. */
   mid(l: number, t: number, w: number, h: number, text: string, size: number, color = INK, m: Words = {}): Bit {
-    let b = this.word(l + w / 2, t, text, size, color, { ...m, at: 1 }); if (b.w > w) { const z = Math.max(size * 0.7, size * w / b.w); this.drop(b); b = this.word(l + w / 2, t, text, z, color, { ...m, at: 1, ...(b.w * z / size > w + 1 ? { w } : {}) }); }
+    let b = this.word(l + w / 2, t, text, size, color, { ...m, at: 1 }); if (b.w > w) { const z = /[\s　]/.test(text) ? Math.min(this.whole(text, size, w, m), Math.max(size * 0.7, size * w / b.w)) : size * w / b.w; this.drop(b); b = this.word(l + w / 2, t, text, z, color, { ...m, at: 1, ...(b.w * z / size > w + 1 ? { w } : {}) }); }
     b.y = t + h / 2; this.lay(b); return b;
   }
   /** Digits out of the common file: they cost no draw of their own. */
@@ -76,7 +84,9 @@ export class Slip {
   /** Laid down quickly: a hand's breadth of way and a small turn, then it lies still. */
   come(wait = 0, span = 0.17): this { this.k = 0; this.all(); this.s.run(span, (k) => { if (this.alive) { this.k = k; this.all(); } }, wait); return this; }
   /** Taken away; nothing on it can be pressed any more. */
-  go(span = 0.11): void { if (!this.alive) return; this.alive = false; if (!this.seen) { this.clear(); return; } this.s.run(span, (k) => { this.k = 1 - k; this.all(); if (k >= 1) this.clear(); }); }
+  go(span = 0.11): void { if (!this.alive) return; this.alive = false; if (!this.seen) { this.clear(); return; } this.s.run(span, (k) => { this.k = 1 - k; this.all(); if (k >= 1) { this.clear(); this.gone?.(); } }); }
+  /** Told when it has been taken away. */
+  gone: (() => void) | null = null;
 }
 
 /** A stroke that has dried out from the right. */
@@ -148,6 +158,9 @@ export class Leaf implements Lying {
   }
   /** The shoulder buttons of a gamepad: the next tab. */
   protected turnTo(_by: number): void { /* a sheet without tabs */ }
-  kill(): void { this.alive = false; for (const p of this.slips) p.go(); }
+  private holds: string[] = [];
+  /** A large picture is kept as long as this sheet lies there. */
+  hold(name: string): Promise<void> { this.holds.push(name); return this.s.take(name); }
+  kill(): void { this.alive = false; for (const p of this.slips) p.go(); for (const n of this.holds) this.s.give(n); this.holds = []; }
   close(sound = 'ui-close'): void { if (!this.alive) return; if (sound) this.s.hear(sound); this.s.shut(this); }
 }

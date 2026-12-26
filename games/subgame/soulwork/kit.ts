@@ -37,6 +37,14 @@ export class Screen {
   text(x: number, y: number, text: string, size: number, color: string, layer: number, more: Partial<TextDef> = {}): Actor { return this.ctx.world.spawn({ x, y, layer, text: { text, size, color, font: this.body, align: 'center', ...more } }); }
   run(span: number, fn: (k: number) => void, wait = 0): void { this.anims.push({ t: 0, wait, span, fn }); }
 
+  private files = new Map<string, { users: number; here: boolean }>();
+  /** Fetches a large picture of the interface and holds it until `give`; the graphics card is small on phones. */
+  async take(name: string): Promise<void> { let f = this.files.get(name); if (!f) this.files.set(name, (f = { users: 0, here: false })); f.users++; if (!f.here) { await this.ctx.load([name]); f.here = true; if (f.users <= 0) this.free(name); } }
+  /** Nobody looks at it any more; it goes a moment later, when what showed it is gone for certain. */
+  give(name: string): void { const f = this.files.get(name); if (f && --f.users <= 0 && f.here) this.free(name); }
+  private free(name: string): void { void this.ctx.time.wait(0.5).then(() => { const f = this.files.get(name); if (f && f.users <= 0 && f.here) { this.files.delete(name); this.ctx.release([name]); } }); }
+  has(name: string): boolean { return !!this.files.get(name)?.here; }
+
   get open(): boolean { return this.sheets.length > 0; }
   sheet(s: Lying): void { this.sheets[this.sheets.length - 1]?.show(false); this.sheets.push(s); }
   shut(s: Lying): void { const top = this.sheets[this.sheets.length - 1] === s; this.sheets = this.sheets.filter((q) => q !== s); s.kill(); if (top) this.sheets[this.sheets.length - 1]?.show(true); }
