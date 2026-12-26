@@ -42,6 +42,9 @@ const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', ru
 /** Sets of clothes that are parts of the hero's file, and what each place shows without them. */
 const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
 
+/** Houses and weights: nothing in them moves like a body. */
+const CHESTLESS = new Set(['household', 'plumb']);
+
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 export class Figure {
@@ -63,6 +66,13 @@ export class Figure {
   private get hung(): boolean { return !!this.shape.foe?.hangs && this.phase <= 0; }
   /** It lies on the ground. */
   get flat(): boolean { const b = this.body, f = this.shape.foe?.flat, t = b ? f?.[b.stance === 'open' ? 'open' : b.move] : undefined; return !!b && b.stance !== 'idle' && t !== undefined && b.t >= t; }
+
+  private dot: Thing | null = null;
+  /** The red dot of the one he has his eye on. It sits in the chest and goes wherever that goes. False: this one has no chest. */
+  marked(v: boolean): boolean {
+    if (CHESTLESS.has(this.shape.model)) return false; if (v && !this.dot) this.dot = this.stage.add('mark', { parent: this.man.joint('chest'), scale: 1 / this.size });
+    if (this.dot && this.dot.visible !== v) this.dot.visible = v; return true;
+  }
 
   constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
     const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);

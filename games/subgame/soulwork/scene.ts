@@ -297,7 +297,7 @@ export class Scene {
       const half = (at: [number, number], ry: number, which: string): Part => ({ kind: 'glb', name: which, at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 6, (high + 0.35) / 6, 1] });
       if (kit && MODELS['p-gateleaf'] && wide > 3.9 && high > 3.9) s.model(name, [half(q.a, turn + 180, 'p-gateleaf'), half(q.b, turn + 180, 'p-gateleaf-b')], { image: 'parts', fit: 'file' });
       else if (kit && MODELS['p-lowdoor'] && q.door === 'gate-pitdoor') s.model(name, [{ kind: 'glb', name: 'p-lowdoor', at: [(q.a[0] + q.b[0]) / 2, q.y0, (q.a[1] + q.b[1]) / 2], turn: [0, 270, 0], scale: [wide / 2, high / 1.95, 1] }], { image: sheetOf(kitOf(a), 'p-lowdoor'), fit: 'file' });
-      else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file' }); else s.model(name, [upright(q, kit ? '#ffffff' : undefined)], kit ? { image: 'planks', tile: tileOf('planks') } : {}); this.doors.push({ it: s.add(name), id: q.door });
+      else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file', twoSided: true }); else s.model(name, [upright(q, kit ? '#ffffff' : undefined)], kit ? { image: 'planks', tile: tileOf('planks') } : {}); this.doors.push({ it: s.add(name), id: q.door });
     }
     for (const i of a.items) {
       const at = { x: i.at[0], y: i.at[1], z: i.at[2] }, name = FINDS[i.item] ?? 'find', held = name.startsWith('held-'); if (i.chest) { this.items.push({ it: s.add('chest', { ...at, ry: i.yaw ?? 0 }), id: i.id }); continue; }
