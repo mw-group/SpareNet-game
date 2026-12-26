@@ -14,6 +14,8 @@ const WHITE: V = [-400, 0, -172], LEAD: V = [190, 0, 170], TALL = 125, WIDE = 10
 const TURNS = 6;
 /** The share, and how far off the hills stand. */
 const SHARE = 0.42, HILLS = 138, ROUND = 6;
+/** Metres that are kept free between the eye and the painted beam. */
+const CLEAR = 14;
 /** Degrees a second by which the clouds go round. */
 const DRIFT = 0.12;
 /** The pictures it needs, in assets/far. */
@@ -44,9 +46,14 @@ export class Far {
   }
   /** Only the hills: the scale itself hangs above. */
   alone(on: boolean): void { if (this.root.visible === on) this.root.visible = !on; }
+  /** The painted beam hangs so near before the eye that it would lie on what stands here: on the street round the pillar. */
+  private through(eye: { x: number; y: number; z: number }): boolean {
+    const b = this.beam, a = b.ry / DEG, dx = eye.x - b.x, dy = eye.y - b.y, dz = eye.z - b.z, along = dx * Math.cos(a) - dz * Math.sin(a), off = dx * Math.sin(a) + dz * Math.cos(a);
+    return Math.abs(off) * SHARE < CLEAR && Math.abs(along) < this.long / 2 && Math.abs(dy - along * Math.tan(b.rz / DEG)) < this.long / 18 + CLEAR;
+  }
   /** `there`: the real pillar stands before the eye, and the painted one is left out. `within`: the eye is inside it, and the beam would go right through its walls. */
   update(eye: { x: number; y: number; z: number }, there: boolean, within = false): void {
-    if (this.pillar.visible === there) this.pillar.visible = !there; if (this.beam.visible === within) this.beam.visible = !within;
+    if (this.pillar.visible === there) this.pillar.visible = !there; const beam = !within && !this.through(eye); if (this.beam.visible !== beam) this.beam.visible = beam;
     const k = 1 - SHARE; this.root.x = eye.x * k; this.root.y = eye.y * k; this.root.z = eye.z * k; this.sky.x = eye.x; this.sky.y = eye.y; this.sky.z = eye.z; this.hills.x = eye.x; this.hills.y = eye.y * 0.8; this.hills.z = eye.z;
   }
 }
