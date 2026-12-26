@@ -651,13 +651,13 @@ const gatherer: Sort = {
     // One arm winds up behind him, the loop goes round in the air; then it flies, holds, and the arm turns.
     move('noose', 1.25, 1.3, 4.0, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 90, lock: 1.1, soft: 1.4, taken: 1.05, lob: { what: 'noose', speed: 13, r: 0.4 }, ropes: { long: 24, stays: 8, hauls: { after: 0.5, speed: 9 } } }),
     // Whoever he has drawn in is held under his arm; it comes down late enough to be gone.
-    move('press', 0.95, 1.02, 2.9, 1.3, 0, 78, { shape: 'burst', at: [0, 2.9], turn: 110, lock: 0.74, shove: 1.5, soft: 1.15, taken: 1.15 }),
-    move('spool', 1.15, 1.42, 3.0, 4.7, 0, 72, { shape: 'sweep', path: [115, -115], turn: 60, lock: 0.7, shove: 1.6, soft: 1.45, taken: 1.15 }),
-    move('spool2', 1.15, 1.42, 3.0, 4.7, 0, 72, { shape: 'sweep', path: [-115, 115], turn: 60, lock: 0.7, shove: 1.6, soft: 1.45, taken: 1.15 }),
+    move('press', 0.95, 1.02, 2.9, 1.3, 0, 82, { shape: 'burst', at: [0, 2.9], turn: 110, lock: 0.74, shove: 1.5, soft: 1.15, taken: 1.15 }),
+    move('spool', 1.15, 1.42, 3.0, 4.7, 0, 76, { shape: 'sweep', path: [115, -115], turn: 60, lock: 0.7, shove: 1.6, soft: 1.45, taken: 1.15 }),
+    move('spool2', 1.15, 1.42, 3.0, 4.7, 0, 76, { shape: 'sweep', path: [-115, 115], turn: 60, lock: 0.7, shove: 1.6, soft: 1.45, taken: 1.15 }),
     // A rope's end, straight down over the whole place.
-    move('lash', 1.2, 1.26, 2.5, 13, 0, 68, { shape: 'thrust', wide: 0.55, inner: 2, turn: 80, lock: 0.95, soft: 1.35, taken: 1.05 }),
+    move('lash', 1.2, 1.26, 2.5, 13, 0, 71, { shape: 'thrust', wide: 0.55, inner: 2, turn: 80, lock: 0.95, soft: 1.35, taken: 1.05 }),
     // All of him turns once: whoever stood in his back is thrown off.
-    move('unwind', 1.25, 1.45, 3.0, 3.6, 180, 75, { shape: 'burst', turn: 0, lock: 0, shove: 2.2, soft: 1.5, taken: 1.25 }),
+    move('unwind', 1.25, 1.45, 3.0, 3.6, 180, 79, { shape: 'burst', turn: 0, lock: 0, shove: 2.2, soft: 1.5, taken: 1.25 }),
     move('snapped', 0.3, 0.3, 2.9, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.35 }),
     // Somebody flies away. He has nothing left for the one who stands before him.
     move('grasp', 0.5, 0.5, 2.6, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.25 }),
