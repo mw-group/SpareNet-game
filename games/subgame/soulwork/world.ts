@@ -6,7 +6,7 @@
 
 import type { Post, Rope } from './fight/types';
 import type { Folk } from './talk';
-import type { Area, Body, Cord, Deeds, Dust, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
+import type { Area, Body, Cord, Deeds, Dust, Field, Floor, FoePlace, Ground, HeroBody, Iron, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
 import { DEG, STEP } from './types';
 import { through } from './borders';
 import { dusty, plateAt, sheets } from './iron';
@@ -157,7 +157,7 @@ export class World implements Field {
   tell(n: News): void {
     this.news.push(n);
     if (n.t === 'died' && n.who !== this.hero) this.killed(n.who);
-    if (n.t === 'cord-cut') this.snips(n.id);
+    if (n.t === 'cord-cut') this.snips(n.id); if (n.t === 'chain-hit') this.bites(n.id, n.force, n.at);
     if ((n.t === 'step' || n.t === 'roll' || n.t === 'landed') && n.who === this.hero && this.iron.size) this.rang(n.t);
     if (n.t === 'fell' && n.who.loose) this.went.set(n.who.id, { ...(this.walk.brink ?? n.who) });
     if (n.t === 'landed') { if (n.who === this.hero && this.now < this.spared) this.spared = 0; else this.parts.fallen(this, n.who, n.deep); }
@@ -171,11 +171,11 @@ export class World implements Field {
     const loud = what === 'step' ? 1 : what === 'roll' ? 2 : 3; this.rung = { x: h.x, y: h.y, z: h.z, plate, now: this.now, loud }; this.news.push({ t: 'rang', at: { x: h.x, y: h.y, z: h.z }, loud });
   }
   /** Ropes from the ground up, and those cut since he last woke or rested in the room of a boss that stands. */
-  private strung: { cord: Cord; room: Room | null }[] = []; private snipped = new Set<string>(); private inRoom: Cord[] = []; private roomOf: Room | null = null;
+  private strung: { cord: Cord; room: Room | null; iron?: Iron }[] = []; private snipped = new Set<string>(); private inRoom: Cord[] = []; private roomOf: Room | null = null;
   get cords(): readonly Cord[] { if (!this.strung.length) return NONE; if (this.roomOf !== this.room) { this.roomOf = this.room; this.inRoom = this.pick(); } return this.inRoom; }
   private pick(): Cord[] { return this.strung.filter((q) => !this.room || q.room?.id === this.room.id).map((q) => q.cord); }
   private string(): void {
-    this.strung = this.areas.flatMap((a) => (a.ropes ?? []).map((c) => { const [x, y, z] = c.at; return { cord: { id: c.id, x, y, z, cut: this.did(c.id) || this.snipped.has(c.id) }, room: a.rooms.find((r) => y > r.y0 - 0.5 && y < r.y1 && within(r.p, x, z)) ?? null }; }));
+    this.strung = this.areas.flatMap((a) => (a.ropes ?? []).map((c) => { const [x, y, z] = c.at; return { ...(c.iron ? { iron: c.iron } : {}), cord: { id: c.id, x, y, z, cut: this.did(c.id) || this.snipped.has(c.id) || (!!c.iron && this.did(c.iron.slips)), ...(c.iron ? { iron: true } : {}) }, room: a.rooms.find((r) => y > r.y0 - 0.5 && y < r.y1 && within(r.p, x, z)) ?? null }; }));
     this.roomOf = this.room; this.inRoom = this.pick(); this.rings = this.areas.flatMap((a) => (a.rings ?? []).map(([x, y, z]) => ({ x, y, z })));
   }
   rings: readonly Spot[] = [];
@@ -183,6 +183,21 @@ export class World implements Field {
   get rope(): Readonly<Rope> | null { return this.parts.rope(this.hero); }
   /** One in a boss's room is there again with him, until he is dead. */
   private snips(id: string): void { const q = this.strung.find((c) => c.cord.id === id); if (!q) return; if (q.room) this.snipped.add(id); else { this.mark(id); this.ground.open(id); } }
+  // ───────── A chain (types.ts, `Iron`) ─────────
+  /** How many strong blows it has had, and how far its edge is down, 0 to 1, for the picture. */
+  private bitten = new Map<string, number>(); readonly tips = new Map<string, number>();
+  private parted(q: { cord: Cord }, t: 'chain-cut' | 'chain-freed', mark: string, at: Spot): void { q.cord.cut = true; this.tips.delete(q.cord.id); this.mark(mark); this.ground.open(mark); this.news.push({ t, id: q.cord.id, at }); }
+  private bites(id: string, force: number, at: Spot): void {
+    const q = this.strung.find((c) => c.cord.id === id), i = q?.iron; if (!q || !i || q.cord.cut) return; const ground = this.did(i.ground), bit = ground || force >= 3, n = (this.bitten.get(id) ?? 0) + (bit ? 1 : 0);
+    this.bitten.set(id, n); if (ground || n >= i.blows) this.parted(q, 'chain-cut', id, at); else this.news.push({ t: 'chain-held', id, bit, at });
+  }
+  private presses(dt: number): void {
+    const h = this.hero; for (const q of this.strung) {
+      const i = q.iron; if (!i || q.cord.cut) continue; const id = q.cord.id, was = this.tips.get(id) ?? 0, on = h.way === 'ground' && h.stance !== 'dead' && h.load >= i.needs && Math.abs(h.y - i.at[1]) < 0.6 && flat(h, i.at[0], i.at[2]) <= i.r;
+      const now = Math.min(1, Math.max(0, was + (on ? dt : -dt) / i.secs)); if (now === was) continue; this.tips.set(id, now); const at = { x: i.at[0], y: i.at[1], z: i.at[2] };
+      if (now === 1) this.parted(q, 'chain-freed', i.slips, at); else if (was === 0) this.tell({ t: 'chain-tips', id, at });
+    }
+  }
   take(): News[] { const n = this.news; this.news = []; return n; }
   get weight(): number { return this.deeds.weight; }
   set weight(w: number) { this.deeds.weight = Math.max(0, Math.round(w)); this.parts.refit(this, this.deeds, false); }
@@ -357,7 +372,7 @@ export class World implements Field {
     const up = this.climbs(wish);
     const was = { x: h.x, y: h.y, z: h.z }; if (h.stop <= 0) { this.walk.step(h, dt, up, wish.run); this.passes(was); }
     for (const f of this.foes) if (f.stop <= 0) this.walk.step(f, dt);
-    this.keepIn(); this.boards(dt);
+    this.keepIn(); this.boards(dt); this.presses(dt);
     if (this.dusts.length) this.dusts = dusty(this.dusts, dt); this.parts.land(this, dt); this.parts.fly(this, dt); if (this.over.length) for (const q of this.parts.above(this, this.over, dt)) this.tell({ t: 'crashed', ...q });
     this.liftsMove(dt);
     if (h.stance === 'dead') { this.near = null; if (this.deadT === 0) this.lose(); this.deadT += dt; return; }

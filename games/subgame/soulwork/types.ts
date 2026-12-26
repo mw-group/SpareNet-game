@@ -10,6 +10,9 @@ export interface Spot { x: number; y: number; z: number }
 
 // ───────── The land (written by 06 in content/areas, see map/ground.ts) ─────────
 
+/** A rope that is a chain. With the mark `ground` any blade parts it at one blow; else it takes `blows` of the strongest kind. Or nobody cuts it: who stands at `at`, no
+ *  farther off than `r`, with a load of at least `needs`, for `secs` seconds, presses the edge down, and it slips off where it is caught. That leaves the mark `slips`; one of the two happens, never both. */
+export interface Iron { ground: string; blows: number; slips: string; at: [number, number, number]; r: number; needs: number; secs: number }
 /** A convex, flat slab: its corners in order, each [x, z, y]. Slanted is allowed, bent is not (use two). `thick` is measured downwards. */
 /** Only while this holds, see borders.ts: steps of the great scale (0 to 3), any of them, and marks in the deeds, all of them, or with a `!` before it not. */
 interface Timed { when?: (number | string)[] }
@@ -82,7 +85,7 @@ export interface Area {
   /** `one`: a slide that is only gone down. true: from here, false: here one arrives. */
   seams?: ({ to: string; a: [number, number]; b: [number, number]; y0: number; y1: number; one?: boolean; /** Metres from it at which the other area is shown whole, where the way has bends and one sees nothing of it before; else SEAM in scene.ts. */ near?: number; when?: (number | string)[] } & Timed)[];
   /** Iron rings in the ground, for who throws ropes; and the ropes that stand up from some of them, somebody floating at the other end, `high` metres up: a blow cuts them. In a boss's room they are there again with him; anywhere else a cut one stays cut, and its id opens what it held shut, like a door's. */
-  rings?: [number, number, number][]; ropes?: { id: string; at: [number, number, number]; high: number }[];
+  rings?: [number, number, number][]; ropes?: { id: string; at: [number, number, number]; high: number; iron?: Iron }[];
   /** Lines across the middle of a porch: whoever steps over one goes on in the porch `at` of the area `to`, which has just the same shape and may lie anywhere (docs/SCALE.md, part two). `a` and `b` are the same two corners in both. */
   joins?: { id: string; to: string; at: string; a: [number, number]; b: [number, number]; y0: number; when?: (number | string)[] }[];
   /** Where a new journey begins, in the first area. */
@@ -322,6 +325,12 @@ export type News =
   | { t: 'dazed'; who: Body; at: Spot }
   /** Somebody else's rope was cut through; its upper part goes up. */
   | { t: 'cord-cut'; id: string; at: Spot }
+  /** A blow met a chain (`Iron`), `force` as in Move; it held, thinner by one blow if `bit`; it is cut. */
+  | { t: 'chain-hit'; id: string; force: number; at: Spot }
+  | { t: 'chain-held'; id: string; bit: boolean; at: Spot }
+  | { t: 'chain-cut' | 'chain-freed'; id: string; at: Spot }
+  /** He stands heavy where it is caught: the edge begins to give. */
+  | { t: 'chain-tips'; id: string; at: Spot }
   /** His foot, or all of him, rang on a sheet of iron: 1 a step while running, 2 a roll, 3 a landing. */
   | { t: 'rang'; at: Spot; loud: 1 | 2 | 3 }
   /** The ladle is full again. */
@@ -345,7 +354,7 @@ export type News =
 export interface Dust { id: number; x: number; y: number; z: number; r: number; secs: number; left: number }
 
 /** Somebody's rope from a ring in the ground straight up. The object stays the same while it is there: `cut` turns true. */
-export interface Cord { id: string; x: number; y: number; z: number; cut: boolean }
+export interface Cord { id: string; x: number; y: number; z: number; cut: boolean; iron?: boolean }
 
 /** What every part may see and do. world.ts makes it; the parts get it handed in and keep nothing of it. */
 export interface Field {

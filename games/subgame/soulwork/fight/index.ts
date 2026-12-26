@@ -733,7 +733,10 @@ function edge(f: Field, b: Body, mv: Move, e: Edge & { hit: number; miss: number
     if (at) { m.touched.add('wall'); f.tell({ t: 'clang', who: b, at }); suffer(b, 'hurt', 'clang'); return; }
   }
   const P = mind(f.hero).post; if (P && !P.down && !isHero(b) && !m.touched.has('post') && touches(b, e, { ...P, tall: 2, hidden: false } as unknown as Body, k0, k1)) { m.touched.add('post'); struck(f); }
-  if (b === f.hero) for (const c of f.cords ?? []) if (!c.cut && touches(b, e, { ...c, r: 0.05, tall: 3, lift: 0, hidden: false } as unknown as Body, k0, k1) && f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: b.x + (c.x - b.x) * 0.8, y: b.y + 1.1, z: b.z + (c.z - b.z) * 0.8 }) === 1) { c.cut = true; f.tell({ t: 'cord-cut', id: c.id, at: { x: c.x, y: c.y + 1.1, z: c.z } }); }
+  if (b === f.hero) for (const c of f.cords ?? []) if (!c.cut && !m.touched.has('cord/' + c.id) && touches(b, e, { ...c, r: 0.05, tall: 3, lift: 0, hidden: false } as unknown as Body, k0, k1) && f.ground.ray({ x: b.x, y: b.y + 1.1, z: b.z }, { x: b.x + (c.x - b.x) * 0.8, y: b.y + 1.1, z: b.z + (c.z - b.z) * 0.8 }) === 1) {
+    // What becomes of a chain the world decides.
+    const at = { x: c.x, y: c.y + 1.1, z: c.z }; m.touched.add('cord/' + c.id); if (c.iron) f.tell({ t: 'chain-hit', id: c.id, force: mv.force ?? 1, at }); else { c.cut = true; f.tell({ t: 'cord-cut', id: c.id, at }); }
+  }
   for (const o of others) {
     if (mv.iron && !(f.plate && runsIn((q) => f.plate!(q), b, o))) continue;
     if (o.hidden || o.stance === 'dead' || o.stance === 'down' || m.touched.has(`${o.id}/${n}`) || !touches(b, e, o, k0, k1)) continue;
