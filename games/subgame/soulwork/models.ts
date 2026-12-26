@@ -173,7 +173,7 @@ export const SHUT: Record<string, { x0: number; z0: number; x1: number; z1: numb
 export const shutIn = (area: string, x: number, z: number): boolean => { const q = SHUT[area]; return !!q && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1; };
 /** From where an area is seen when one is not in it: corners of the ground of its neighbours. Faces of rock and earth that show themselves to none of them are not drawn from afar. */
 const FROM: Record<string, [x: number, z: number][]> = { gate: [[-230, -160], [-34, -160], [-24, -114], [-24, -110], [-45, 75], [-230, 75]] };
-export const turnedAway = (area: string, name: string, x: number, z: number, yaw: number): boolean => !!FROM[area] && /^p-(cliff|earth)(-b)?-far$/.test(name) && FROM[area].every((q) => (q[0] - x) * Math.sin(yaw * Math.PI / 180) + (q[1] - z) * Math.cos(yaw * Math.PI / 180) < 0);
+export const turnedAway = (area: string, name: string, x: number, z: number, yaw: number): boolean => !!FROM[area] && /^p-((cliff|earth)(-b)?-far$|face-)/.test(name) && FROM[area].every((q) => (q[0] - x) * Math.sin(yaw * Math.PI / 180) + (q[1] - z) * Math.cos(yaw * Math.PI / 180) < 0);
 export const sheetOf = (area: string, part: string): string => OTHER[part] ?? SHEETS[area];
 /** How things look that lie about, by their name in content/items.ts; all others are a small bundle. Names with held- are the weapons themselves. */
 export const FINDS: Record<string, string> = { sword: 'find-sword', lid: 'find-lid', maul: 'held-maul', pole: 'find-pole', crumb: 'find-scrap', rivet: 'find-stud', 'slip-baker': 'find-paper', 'slip-last': 'find-paper', 'bearer-terms': 'find-paper', 'weigher-rules': 'find-paper', 'zero-sheet': 'find-paper' };

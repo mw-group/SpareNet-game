@@ -292,7 +292,7 @@ export class Scene {
     for (const q of [...(low?.faces ?? []), ...(rock ? holes.map((h) => ({ ...h, pic: rock, side: 'near' as const })) : [])]) {
       if (q.side === 'far') { afar(q.pic, q.part); continue; }
       const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = (near ? CELL * 2 : CELL * 4) * (WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
-      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z)) afar(q.pic, q.part);
+      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z) && !(q.part.kind === 'glb' && turnedAway(a.id, q.part.name, q.part.at![0], q.part.at![2], q.part.turn?.[1] ?? 0))) afar(q.pic, q.part);
     }
     if (low) {
       const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (a.id === 'field' ? 3 : 2) : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
