@@ -566,7 +566,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
 
   /** When a player's own picture was last changed, or null without one. Pages put it in the picture's address, so a new picture shows at once. */
   const avatarOf = async (userId: string) => ((await db.get(`select updated_at from game_avatars where user_id = ?`, userId))?.updated_at as string | undefined) ?? null;
-  const AVATAR = `(select a.updated_at from game_avatars a where a.user_id = u.id) as avatar`;
+  // A player's picture and whether the player is a subscriber (the crown on the picture), for every list of players.
+  // `now` is a time this server made itself, so it can stand in the statement.
+  const AVATAR = `(select a.updated_at from game_avatars a where a.user_id = u.id) as avatar,
+    exists (select 1 from game_plus p where p.user_id = u.id and p.status in ('active', 'trialing') and p.until > '${now}') as plus`;
   /** Why this caller may not play a rated game: null when they may. */
   const gateOf = (rating: unknown): 'sign_in' | 'age_missing' | 'too_young' | null => {
     if (!rating || rating === 'all') return null;
@@ -811,7 +814,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       ? await db.all(`select u.id, u.name, r.state, r.at from game_call_rings r join game_users u on u.id = r.to_id where r.from_id = ? and r.code = ? and r.at > ? order by r.id`, user.id, code, new Date(Date.parse(now) - 120_000).toISOString())
       : [];
     return json({
-      rings: rings.map((r) => ({ id: r.id, code: r.code, game: { id: r.game_id, title: inLang(r, lang).title }, from: { id: r.from_id, name: r.name, avatar: r.avatar ?? null } })),
+      rings: rings.map((r) => ({ id: r.id, code: r.code, game: { id: r.game_id, title: inLang(r, lang).title }, from: { id: r.from_id, name: r.name, avatar: r.avatar ?? null, plus: !!r.plus } })),
       // A ring nobody answered in time is told as 'missed'.
       calling: calling.map((r) => ({ id: r.id, name: r.name, state: r.state === 'ringing' && String(r.at) <= fresh ? 'missed' : r.state })),
     });
@@ -936,10 +939,10 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       const u = signedIn();
       const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from game_scores s join game_users u on u.id = s.user_id
         where s.game_id = ? and s.board = ? and (s.user_id = ? or s.user_id in (${FRIEND_IDS})) order by s.score desc, s.at asc limit 50`, u.id, m[1], board, u.id, u.id, u.id, u.id);
-      return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
+      return json({ rank: rows.map((r) => ({ ...r, me: !!r.me, plus: !!r.plus })) });
     }
     const rows = await db.all(`select u.id as user, u.name, ${AVATAR}, s.score, s.at, s.user_id = ? as me from game_scores s join game_users u on u.id = s.user_id where s.game_id = ? and s.board = ? order by s.score desc, s.at asc limit 50`, user?.id ?? '', m[1], board);
-    return json({ rank: rows.map((r) => ({ ...r, me: !!r.me })) });
+    return json({ rank: rows.map((r) => ({ ...r, me: !!r.me, plus: !!r.plus })) });
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/play$/))) {
     await openTo(m[1]);
@@ -985,7 +988,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // Everyone sees what was reviewed; the writer also sees their own comments that wait or were turned down.
     const rows = await db.all(`select c.id, u.id as user, u.name, ${AVATAR}, c.body, c.status, c.at, c.user_id = ? as mine from game_comments c join game_users u on u.id = c.user_id
       where c.game_id = ? and (c.status = 'shown' or c.user_id = ?) order by c.id desc limit 100`, user?.id ?? '', m[1], user?.id ?? '');
-    return json({ comments: rows.map((c) => ({ ...c, mine: !!c.mine })) });
+    return json({ comments: rows.map((c) => ({ ...c, mine: !!c.mine, plus: !!c.plus })) });
   }
   if ((m = match('POST', /^\/api\/games\/([a-z0-9-]+)\/comments$/))) {
     const u = signedIn();
@@ -1032,7 +1035,8 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       where (f.from_id = ? or f.to_id = ?) and f.accepted_at is not null and u.banned_at is null order by u.name`, u.id, u.id, u.id);
     const incoming = await db.all(`select u.id, u.name, ${AVATAR}, f.at from game_friends f join game_users u on u.id = f.from_id where f.to_id = ? and f.accepted_at is null and u.banned_at is null order by f.at desc`, u.id);
     const outgoing = await db.all(`select u.id, u.name, ${AVATAR}, f.at from game_friends f join game_users u on u.id = f.to_id where f.from_id = ? and f.accepted_at is null order by f.at desc`, u.id);
-    return json({ code, friends, incoming, outgoing });
+    const crowned = (rows: typeof friends) => rows.map((r) => ({ ...r, plus: !!r.plus }));
+    return json({ code, friends: crowned(friends), incoming: crowned(incoming), outgoing: crowned(outgoing) });
   }
   if (is('POST', '/api/friends')) {
     const u = signedIn();

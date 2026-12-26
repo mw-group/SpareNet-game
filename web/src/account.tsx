@@ -241,7 +241,7 @@ export function AccountMenu() {
   return (
     <div ref={box} className="relative shrink-0">
       <button type="button" onClick={() => setOpen(!open)} aria-label={t('account.account')} title={me.name} aria-haspopup="menu" aria-expanded={open}
-        className="flex h-10 w-10 items-center justify-center rounded-full transition hover:brightness-110"><Avatar id={me.id} name={me.name} avatar={me.avatar} size={40} /></button>
+        className="flex h-10 w-10 items-center justify-center rounded-full transition hover:brightness-110"><Avatar id={me.id} name={me.name} avatar={me.avatar} plus={me.plus} size={40} /></button>
       {open && (
         <div role="menu" className="absolute right-0 top-full z-40 mt-1 w-60 rounded-xl border border-line bg-panel p-1 shadow-[0_16px_48px_rgba(0,0,0,.45)]">
           <div className="border-b border-line px-3 py-2"><div className="flex items-center gap-1.5"><span className="truncate font-medium">{me.name}</span>{me.plus && <PlusMark />}</div><div className="truncate text-[13px] text-dim">{me.email}</div></div>

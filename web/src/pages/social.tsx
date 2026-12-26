@@ -17,7 +17,7 @@ const tabClass = (on: boolean) => cx('rounded-full px-3 py-1 text-[13px] font-me
 
 // ───────── Leaderboard of one game ─────────
 
-interface RankRow { user: string; name: string; avatar: string | null; score: number; me: boolean }
+interface RankRow { user: string; name: string; avatar: string | null; plus?: boolean; score: number; me: boolean }
 
 export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
   const t = useT();
@@ -47,7 +47,7 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
           {rows.slice(0, 10).map((x, i) => (
             <li key={x.name + i} className={cx('flex items-center gap-3 rounded-xl px-2 py-1.5', x.me && 'bg-pri-s')}>
               <Place n={i + 1} size={32} />
-              <PlayerLink id={x.user} className="shrink-0"><Avatar id={x.user} name={x.name} avatar={x.avatar} size={26} /></PlayerLink>
+              <PlayerLink id={x.user} className="shrink-0"><Avatar id={x.user} name={x.name} avatar={x.avatar} plus={x.plus} size={26} /></PlayerLink>
               <span className="flex-1 truncate"><PlayerLink id={x.user} className="hover:underline">{x.name}</PlayerLink>{x.me && <span className="ml-1.5 text-[13px] text-dim">{t('social.you')}</span>}</span>
               <span className="num text-dim">{x.score.toLocaleString()}</span>
             </li>
@@ -67,7 +67,7 @@ export function RankCard({ gameId, turn }: { gameId: string; turn: number }) {
 
 // ───────── Comments under a game ─────────
 
-interface Comment { id: number; user: string; avatar: string | null; name: string; body: string; status: 'pending' | 'shown' | 'hidden'; at: string; mine: boolean }
+interface Comment { id: number; user: string; avatar: string | null; plus?: boolean; name: string; body: string; status: 'pending' | 'shown' | 'hidden'; at: string; mine: boolean }
 const MAX = 500;
 
 export function Comments({ gameId, open }: { gameId: string; open: boolean }) {
@@ -120,7 +120,7 @@ export function Comments({ gameId, open }: { gameId: string; open: boolean }) {
       <ul className="mt-4 space-y-3">
         {rows.map((c) => (
           <li key={c.id} className="flex gap-3" data-comment={c.status}>
-            <PlayerLink id={c.user} className="shrink-0"><Avatar id={c.user} name={c.name} avatar={c.avatar} size={36} /></PlayerLink>
+            <PlayerLink id={c.user} className="shrink-0"><Avatar id={c.user} name={c.name} avatar={c.avatar} plus={c.plus} size={36} /></PlayerLink>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]">
                 <PlayerLink id={c.user} className="font-medium hover:underline">{c.name}</PlayerLink>
@@ -147,13 +147,13 @@ export function Comments({ gameId, open }: { gameId: string; open: boolean }) {
 
 // ───────── Friends ─────────
 
-interface Person { id: string; name: string; avatar?: string | null; at?: string; since?: string }
+interface Person { id: string; name: string; avatar?: string | null; plus?: boolean; at?: string; since?: string }
 interface FriendsData { code: string; friends: Person[]; incoming: Person[]; outgoing: Person[] }
 
 function PersonRow({ p, note, children }: { p: Person; note?: string; children: React.ReactNode }) {
   return (
     <li className="flex items-center gap-3 px-4 py-2.5">
-      <PlayerLink id={p.id} className="shrink-0"><Avatar id={p.id} name={p.name} avatar={p.avatar} size={36} /></PlayerLink>
+      <PlayerLink id={p.id} className="shrink-0"><Avatar id={p.id} name={p.name} avatar={p.avatar} plus={p.plus} size={36} /></PlayerLink>
       <span className="min-w-0 flex-1"><PlayerLink id={p.id} className="block truncate font-medium hover:underline">{p.name}</PlayerLink>{note && <span className="block truncate text-[13px] text-dim">{note}</span>}</span>
       {children}
     </li>

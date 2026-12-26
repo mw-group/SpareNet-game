@@ -131,7 +131,7 @@ export function inviteLink(gameId: string, code: string, gameRoom?: string | nul
   return `${location.origin}/g/${gameId}?call=${code}${gameRoom ? '&room=' + gameRoom : ''}`;
 }
 
-interface Friend { id: string; name: string; avatar?: string | null }
+interface Friend { id: string; name: string; avatar?: string | null; plus?: boolean }
 
 /**
  * Friends are ticked and called: the call begins (or the one that is on is used) and each of them gets a ringing
@@ -180,7 +180,7 @@ function DialDialog({ call, gameId, gameRoom, ticked, onClose }: { call: Call; g
                   <li key={f.id}>
                     <button type="button" role="checkbox" aria-checked={on} disabled={!on && picked.length >= seats} onClick={() => toggle(f.id)} data-dial-friend={f.id}
                       className={cx('flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 text-left transition disabled:cursor-default disabled:opacity-40', on ? 'border-pri bg-pri-s' : 'border-transparent hover:bg-soft')}>
-                      <Avatar id={f.id} name={f.name} avatar={f.avatar} size={36} />
+                      <Avatar id={f.id} name={f.name} avatar={f.avatar} plus={f.plus} size={36} />
                       <span className="min-w-0 flex-1 truncate font-medium">{f.name}</span>
                       <span className={cx('flex h-5 w-5 shrink-0 items-center justify-center rounded-md border', on ? 'border-pri bg-pri text-pri-ink' : 'border-line')}>{on && <Check size={14} />}</span>
                     </button>
@@ -367,7 +367,8 @@ export function PlusDialog({ onClose }: { onClose: () => void }) {
 
 /**
  * A subscriber coming back from the payment page carries `plus=<page id>` in the address: the server is asked
- * what came of it, the member is told, and the address is tidied so that a reload does not ask again.
+ * what came of it, `done` is called when the subscription stands (a failed payment is said in a toast), and the
+ * address is tidied so that a reload does not ask again.
  */
 export function usePlusReturn(done?: () => void) {
   const t = useT();
@@ -381,7 +382,7 @@ export function usePlusReturn(done?: () => void) {
     at.searchParams.delete('plus');
     history.replaceState(history.state, '', at.pathname + at.search + at.hash);
     api<{ ok: boolean }>('/plus/confirm', { session })
-      .then((r) => { toast(r.ok ? t('plus.thanks') : t('plus.notPaid'), !r.ok); if (r.ok) done?.(); })
+      .then((r) => { if (r.ok) done?.(); else toast(t('plus.notPaid'), true); })
       .catch((e) => toast(errorText(e, t), true));
   }, [me]);
 }

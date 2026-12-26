@@ -92,7 +92,7 @@ export function ProfilePage() {
       </PageHead>
       <Card className="p-5">
         <div className="flex flex-wrap items-center gap-4">
-          <Avatar id={me.id} name={me.name} avatar={me.avatar} size={96} />
+          <Avatar id={me.id} name={me.name} avatar={me.avatar} plus={me.plus} size={96} />
           <div className="min-w-0">
             <div className="flex flex-wrap gap-2">
               <Button disabled={busy} onClick={() => file.current?.click()}><Camera size={17} />{t('profile.uploadAPicture')}</Button>
@@ -128,7 +128,7 @@ export function ProfilePage() {
   );
 }
 
-interface PublicPlayer { id: string; name: string; bio: string; creator: boolean; joined: string; avatar: string | null }
+interface PublicPlayer { id: string; name: string; bio: string; creator: boolean; joined: string; avatar: string | null; plus?: boolean }
 
 export function PlayerPage({ id }: { id: string }) {
   const t = useT();
@@ -139,7 +139,7 @@ export function PlayerPage({ id }: { id: string }) {
   return (
     <div className="mx-auto max-w-5xl">
       <Card className="flex flex-wrap items-center gap-5 p-5">
-        <Avatar id={player.id} name={player.name} avatar={player.avatar} size={96} />
+        <Avatar id={player.id} name={player.name} avatar={player.avatar} plus={player.plus} size={96} />
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-2xl font-semibold tracking-tight" data-player-name>{player.name}</h1>
           <div className="mt-1 text-[14px] text-dim">{player.creator ? t('common.creator') : t('common.player')} · {t('profile.hereSince', { joined: day(player.joined) })}</div>

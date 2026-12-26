@@ -5,7 +5,7 @@
 import { create } from 'zustand';
 
 /** A friend is calling this member. */
-export interface Ring { id: number; code: string; game: { id: string; title: string }; from: { id: string; name: string; avatar: string | null } }
+export interface Ring { id: number; code: string; game: { id: string; title: string }; from: { id: string; name: string; avatar: string | null; plus?: boolean } }
 /** A friend this member is calling, and what came of it. */
 export interface Calling { id: string; name: string; state: 'ringing' | 'accepted' | 'declined' | 'ended' | 'missed' }
 
@@ -16,6 +16,8 @@ interface People {
   adding: boolean;
   /** The subscription window is open. */
   plus: boolean;
+  /** The congratulation after joining the subscription is showing. */
+  party: boolean;
   /** The game whose page is open, and the code of the call this page is in. */
   playing: string;
   call: string;
@@ -30,7 +32,7 @@ interface People {
 }
 
 export const usePeople = create<People>()(() => ({
-  player: null, adding: false, plus: false, playing: '', call: '', canDial: false, dial: null, rings: [], calling: [], accepted: null,
+  player: null, adding: false, plus: false, party: false, playing: '', call: '', canDial: false, dial: null, rings: [], calling: [], accepted: null,
 }));
 
 export const openPlayer = (id: string) => usePeople.setState({ player: id });

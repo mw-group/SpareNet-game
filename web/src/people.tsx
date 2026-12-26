@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { api, errorText, refreshAll, useApi } from './api';
 import { Avatar } from './avatar';
 import { PlusDialog, usePlusReturn } from './call';
+import { PlusParty } from './party';
 import { day } from './data';
 import { useT } from './i18n';
 import { navigate } from './router';
@@ -123,7 +124,7 @@ function PlayerDialog({ id, onClose }: { id: string; onClose: () => void }) {
       {!p || !card.data ? <div className="py-8 text-center text-dim">{card.error ? errorText(card.error, t) : t('common.loading')}</div> : (
         <div data-player-card={p.id} data-friend={p.friend} data-plus={p.plus ? 'yes' : 'no'}>
           <div className="flex items-center gap-4">
-            <Avatar id={p.id} name={p.name} avatar={p.avatar} size={72} />
+            <Avatar id={p.id} name={p.name} avatar={p.avatar} plus={p.plus} size={72} />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="truncate text-lg font-semibold">{p.name}</span>
@@ -206,7 +207,7 @@ function RingCard() {
     <div role="alertdialog" aria-label={t('call.incoming', { name: ring.from.name })} data-ring={ring.id} data-ring-game={ring.game.id}
       className="fixed right-4 top-20 z-[70] w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-pri/50 bg-panel p-4 shadow-[0_16px_48px_rgba(0,0,0,.5)]">
       <div className="flex items-center gap-3">
-        <Avatar id={ring.from.id} name={ring.from.name} avatar={ring.from.avatar} size={44} />
+        <Avatar id={ring.from.id} name={ring.from.name} avatar={ring.from.avatar} plus={ring.from.plus} size={44} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 font-semibold"><Phone size={15} className="shrink-0 animate-pulse text-pri" /><span className="truncate">{t('call.incoming', { name: ring.from.name })}</span></div>
           <div className="truncate text-[14px] text-dim">{t('call.incomingText', { game: ring.game.title })}</div>
@@ -253,13 +254,15 @@ export function PeopleHost() {
   const plus = usePeople((s) => s.plus);
   // A company account has no friends and takes no calls.
   usePulse(me && me.role !== 'admin' ? me.id : null);
-  usePlusReturn(() => void reload());
+  const party = usePeople((s) => s.party);
+  usePlusReturn(() => { usePeople.setState({ plus: false, party: true }); void reload(); });
   return (
     <>
       {player && <PlayerDialog id={player} onClose={() => usePeople.setState({ player: null })} />}
       {adding && me && <AddFriendDialog onClose={() => usePeople.setState({ adding: false })} />}
       {plus && <PlusDialog onClose={() => usePeople.setState({ plus: false })} />}
       {me && <RingCard />}
+      {party && <PlusParty onClose={() => usePeople.setState({ party: false })} />}
     </>
   );
 }
