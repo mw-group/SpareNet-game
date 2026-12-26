@@ -250,7 +250,8 @@ export class Scene {
     if (a.foes.some((f) => FIGURES[f.kind]?.foe?.tosses)) for (const [part] of JUNK) if (MODELS[part]) s.model('junk-' + part, [{ kind: 'glb', name: part }], { image: sheetOf('field', part), fit: 'file' });
     // Only what a lamp reaches is cut into small pieces for its light.
     const lit = new Set<string>(), fills = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
-    const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
+    // Seen from another area, a part of its own is always its simple form.
+    const seen = new Map<string, Part[]>(), afar = (pic: string, ...l: Part[]): void => { const p = l.map((q) => (q.kind === 'glb' && !q.name.endsWith('-far') && MODELS[q.name + '-far'] ? { ...q, name: q.name + '-far' } : q)), c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
     const put = (x: number, z: number, p: Part, look = '', floor = false, only = ''): void => {
       // The boards over the lamp on the plain stay grey: its light would turn so dark a ceiling brown.
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
