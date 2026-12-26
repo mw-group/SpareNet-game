@@ -28,6 +28,8 @@ import { fresh, still, World } from './world';
 export const BUTTONS = ['move', 'use', 'drink', 'roll', 'light', 'guard', 'heavy', 'lock'];
 /** Held longer than this, the roll button means running. */
 const TAP = 0.2;
+/** Where he comes to himself the lamp stands at his back, just where the eye would be: it begins so many degrees to the side. */
+const ASIDE = 35;
 /** Seconds the plumb falls (its sound in sound/ear.ts is made for that), and how long one looks at it lying there. */
 const SINK = 4, REST = 1.2;
 /** Metres the eye stands beside its way. */
@@ -82,7 +84,7 @@ export class Play {
     this.ear = new Ear(ctx, world);
     this.ctx = ctx; this.world = world; this.t = t; this.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
-    this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero);
+    this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? ASIDE : 0);
   }
   stop(): void { this.ready = false; this.ear.stop(); this.scene.stop(); }
   start(): void { this.ready = true; const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
@@ -270,7 +272,7 @@ export class Play {
     for (const id of this.shifts(false)) this.part(id);
     while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
     if (!this.ready) return;
-    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false; this.scene.guide.does('raise');
+    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero, ASIDE); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false; this.scene.guide.does('raise');
   }
 
   // ───────── First steps ─────────
