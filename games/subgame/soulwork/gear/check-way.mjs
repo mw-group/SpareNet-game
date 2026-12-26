@@ -11,9 +11,11 @@ const { fighter, rnd } = await import('./check-play.mjs');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
 const { Eye } = await import('../camera.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
-const AREAS = await get('areas'), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
+// AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
+const AREA = process.env.AREA ?? 'gate', AREAS = (await get('areas')).filter((a) => a.id === AREA), T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 
 const G = 0.5, R = 0.35, HZ = 60, all = (k) => AREAS.flatMap((a) => a[k] ?? []);
+if (!AREAS.length) throw new Error(`no area ${AREA} yet`);
 const far = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]) + Math.abs(a[1] - b[1]) * 2, pos = (b) => [b.x, b.y, b.z];
 
 /** The shortest walk over a grid half a metre wide, ladders and lifts included. */
@@ -96,8 +98,15 @@ function witness(w) {
 /** Why a death was not his own fault, or ''. Half a second is what a slow hand needs to see a blow and roll; the second blow of a row is shorter and must be seen nearly whole. */
 const unfair = (d) => (d.by === 'fall' || !d.sight ? '' : d.sight.wall ? 'through a wall' : d.sight.seen < Math.min(0.5, d.sight.long * 0.8) ? `not in the picture (${d.sight.no})` : d.sight.free < 0.25 ? 'still reeling from the last blow' : '');
 
+/** Out of the first area he comes with five levels, a stranger to such games with ten; the weapon once made better, the lid, the coat, two rivets left and the bowls full. */
+function begins(who, weapon) {
+  const g = gear.freshGear(); if (AREA === 'gate') return g;
+  const n = +(process.env.LEVELS ?? (who === 'first' ? 10 : 5)), l = LIKES[weapon], stats = { ...g.stats }; for (let i = 0; i < n; i++) stats[l[i % l.length]]++;
+  const wear = (process.env.WEAR ?? 'coat') + '-', cloth = Object.fromEntries(Object.keys(T.gear.clothes).filter((k) => k.startsWith(wear)).map((k) => [k, 1]));
+  return { ...g, stats, up: { [weapon]: +(process.env.UP ?? 1) }, bag: { ...g.bag, ...cloth, [weapon]: 1, lid: 1, rivet: 2 }, done: ['bowls-fish'] };
+}
 export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log = false } = {}) {
-  const w = new World(parts(T), [AREAS[0]], { ...fresh(''), ...gear.freshGear() }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero;
+  const w = new World(parts(T), AREAS, { ...fresh(''), ...begins(who, weapon) }, seed), r = rnd(seed), way = guide(w), mind = fighter(who, style, r), h = w.hero;
   const out = { won: false, deaths: [], levels: 0, falls: 0, drinks: 0, quiet: [], grades: [0, 0, 0, 0], times: {}, lost: 0, bossTries: 0, seen: new Set(), stuck: [] };
   const lead = [], clock = () => `${Math.floor(w.now / 60)}:${String(Math.floor(w.now % 60)).padStart(2, '0')}`;
   const say = (...s) => { if (log) console.log(clock().padStart(6), `hp ${Math.round(h.hp)}/${h.hpMax} drinks ${h.drinks} weight ${w.deeds.weight} grade ${h.load}`.padEnd(48), ...s); };
@@ -213,9 +222,9 @@ if (process.argv[1].endsWith('check-way.mjs')) {
     const g = [0, 1, 2, 3].map((k) => l.reduce((n, x) => n + x.grades[k], 0)), sum = g.reduce((a, b) => a + b, 0);
     console.log(`\n${who} with ${weapon}: ${l.filter((x) => x.won).length}/${runs} reach the end, middle ${m(mid((x) => x.s))} min, deaths ${mid((x) => x.deaths.length)}, boss tries ${mid((x) => x.bossTries)}, boss first met at ${m(mid((x) => x.bossFrom))} min after ${mid((x) => x.bossDeaths)} deaths with ${mid((x) => x.bossLevels)} levels, weapon +${mid((x) => x.bossUp)}`);
     console.log('  grades light/even/heavy/pressed %:', g.map((v) => Math.round(v / sum * 100)).join(' / '), ' lost for good', mid((x) => x.lost));
-    console.log('  first found at min:', ['gate-lamp', 'sword', 'hook', 'lid', 'maul', 'pole', 'coat-body', 'apron-body', 'shears', 'gate-lamp2'].map((k) => `${k} ${m(mid((x) => x.times[k]))}`).join(', '));
+    console.log('  first found at min:', (AREA === 'gate' ? ['gate-lamp', 'sword', 'hook', 'lid', 'maul', 'pole', 'coat-body', 'apron-body', 'shears', 'gate-lamp2'] : [...all('rests').map((q) => q.id), 'umbrella', 'coat-stand', 'beam-star', 'pendulum', 'mover-body', 'gown-body']).map((k) => `${k} ${m(mid((x) => x.times[k]))}`).join(', '));
     console.log('  deaths by:', count(l.flatMap((x) => x.deaths.map((d) => d.by))));
-    console.log('  foes at once when he died:', count(l.flatMap((x) => x.deaths.filter((d) => !d.by.startsWith('swallower') && d.by !== 'fall').map((d) => d.many + ' foes'))), ' minutes of fight against 1/2/3/4:', [1, 2, 3, 4].map((k) => (l.reduce((n, x) => n + (x.fights?.[k] ?? 0), 0) / 60 / l.length).toFixed(1)).join(' / '));
+    console.log('  foes at once when he died:', count(l.flatMap((x) => x.deaths.filter((d) => !T.foes[d.by.split('.')[0]]?.boss && d.by !== 'fall').map((d) => d.many + ' foes'))), ' minutes of fight against 1/2/3/4:', [1, 2, 3, 4].map((k) => (l.reduce((n, x) => n + (x.fights?.[k] ?? 0), 0) / 60 / l.length).toFixed(1)).join(' / '));
     const dead = l.flatMap((x) => x.deaths).filter((d) => d.sight), hits = l.flatMap((x) => x.hits ?? []);
     console.log(`  not his fault: ${dead.filter(unfair).length} of ${dead.length} deaths, ${hits.filter(unfair).length} of ${hits.length} blows. Deaths:`, count(dead.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)), ' Blows:', count(hits.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)));
     const tight = (d) => d.sight.room < 1.3 && !d.by.startsWith('fall');

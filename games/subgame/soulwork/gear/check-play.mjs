@@ -46,7 +46,9 @@ export function fighter(who, style, r) {
   return ({ field, h, up, build, lumps }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
-    const soft = (b) => { const m = mv(b); return b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > 0.55 && b.t > m.miss); };
+    // Behind closed doors nothing touches it: only while they stand open.
+    const shut = (b) => { const s = SORTS[b.sort], m = mv(b); return !!s.plate?.front && !['open', 'down', 'hurt'].includes(b.stance) && Math.abs(angle(bearing(b, h) - b.face)) < s.plate.front && !(m?.bare && b.t >= m.bare[0] && b.t < m.bare[1]); };
+    const soft = (b) => { const m = mv(b); return !shut(b) && (b.stance === 'open' || b.stance === 'hurt' || (m && m.free - b.t > 0.55 && b.t > m.miss)); };
     up.sort((a, b) => dist(a) - (soft(a) ? 2.5 : 0) - dist(b) + (soft(b) ? 2.5 : 0));
     const t = up[0], w = { ...still(), target: t };
     const go = (a, k = 1) => { w.x = Math.sin(a) * k; w.z = Math.cos(a) * k; };
@@ -88,7 +90,7 @@ export function fighter(who, style, r) {
       const lump = lumps.find((l) => !l.gone && Math.hypot(l.x - h.x, l.z - h.z) < 6);
       if (who === 'masher') { if (gap > reach) go(to); else if (h.stamina > 5) w.light = true; }
       else {
-        const calm = !danger || danger.left > 1.1, open = soft(t) || (t.stance === 'idle' && r() < 0.03);
+        const calm = !danger || danger.left > 1.1, open = soft(t) || (t.stance === 'idle' && r() < 0.03 && !(shut(t) && p.knows > r()));
         const leave = t.sort === 'tethered' && m && m.id === 'stonefall' && t.t > 1.85 && p.knows > r() * 0.9;
         if (h.hp < h.hpMax * 0.5 && h.drinks > 0 && calm && (gap > 3.4 || (rest > 1.5 && m && t.t > m.miss))) w.drink = true;
         else if (h.hp < h.hpMax * 0.35 && h.drinks > 0 && gap < 3.6 && !soft(t)) go(to + Math.PI);
@@ -99,6 +101,8 @@ export function fighter(who, style, r) {
         else if (open && !plate && breath) { if (rest > build.moves.heavy.free + 0.3 && h.stamina > (build.moves.heavy.cost ?? 30) + 10 && t.stance !== 'open') w.heavy = true; else w.light = true; }
         // Whoever stands there and has noticed nothing, or cannot be walked round, is struck on the lead: it wakes him.
         else if (plate) { if (++round % 260 > 200) w.light = true; else go(to + 1.7); }
+        // The door swings open for a blow: whoever knows that strikes in once and is gone before it bites.
+        else if (m?.bare && s.plate?.front && left > first.hit + 0.35 && left < 9 && !shut(t) && danger?.plan.know && breath) { if (gap > reach) go(to); else w.light = true; }
         else if (left < 9 && left > 0.2 && danger?.plan.greed && breath) w.light = true;
         else { if (r() < 0.004) side = -side; go(to + 1.6 * side, 0.4); }
       }
