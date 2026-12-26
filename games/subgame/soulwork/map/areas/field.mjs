@@ -13,13 +13,17 @@ import { area } from '../build.mjs';
 
 const t = area('field', ['gate', 'pillar']);
 const { pad, slope, wall, walls, low, block, foe, item, person, prop, sight, sign } = t;
-const THICK = { thick: 1 }, HEAP = { look: 'heap', t: 2 }, EARTH = { look: 'earth', t: 0.8 }, falls = t.data.falls = [];
+const THICK = { thick: 1 }, EARTH = { look: 'earth', t: 0.8 }, falls = t.data.falls = [];
 /** Rows of tipped chairs: they stop the feet and not the eye. */
 const chairs = (x0, z0, x1, z1) => wall(x0, z0, x1, z1, 0, 1.1, { look: 'chairs', t: 0.9 });
 /** Furniture heaped up solid, from y0 to y1. */
 /** Something long and thin that lies on the plain, from point to point: a cord, a trodden path. */
 const line = (points, wide, look, y = 0.03) => points.slice(1).forEach(([x1, z1], i) => { const [x0, z0] = points[i], l = Math.hypot(x1 - x0, z1 - z0), u = (z1 - z0) / l * wide / 2, v = (x0 - x1) / l * wide / 2; t.floor([[x0 + u, z0 + v, y], [x1 + u, z1 + v, y], [x1 - u, z1 - v, y], [x0 - u, z0 - v, y]], look, { thick: 0.05 }); });
 const heap = (x0, z0, x1, z1, y0, y1) => block(x0, z0, x1, z1, y0, y1 - y0, 'heap');
+/** A heap whose upper edge goes up and down: from end to end in pieces, each of its own height. `cuts`: where one ends and the next begins. */
+const ragged = (x0, z0, x1, z1, y0, cuts, tops) => tops.forEach((y1, i) => heap(i ? cuts[i - 1] : x0, z0, cuts[i] ?? x1, z1, y0, y1));
+/** The same for a bank of it: pieces of twelve metres or so, between 0.85 and 1.35 of the height. */
+const bank = (x0, z0, x1, z1, y0, high, t = 2) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 12)), of = [1.1, 0.88, 1.28, 0.96, 1.18, 0.85, 1.35, 1.02], s = Math.abs(Math.round(x0 + z0 * 3)), at = (a, b, i) => Math.round((a + (b - a) * i / n) * 100) / 100; for (let i = 0; i < n; i++) wall(at(x0, x1, i), at(z0, z1, i), at(x0, x1, i + 1), at(z0, z1, i + 1), y0, Math.round(high * of[(s + i) % 8] * 100) / 100, { look: 'heap', t }); };
 /** Something that falls: where it lands, how wide its shadow gets. */
 const drop = (n, x, z, r, more = {}) => falls.push({ id: 'field-' + n, at: [x, 0, z], r, ...more });
 
@@ -28,8 +32,9 @@ pad(-230, 0, -45, 75, 0, 'earth', THICK); pad(-230, -28, -146, 0, 0, 'earth', TH
 pad(-230, -114, -70, -110, 0, 'earth', THICK); pad(-230, -160, -34, -114, 0, 'earth', THICK); pad(-45, -110, -34, -28, 0, 'earth', THICK);
 
 // ───── 1. Under the west gate. A roof, a lamp, and nobody on any of the chairs.
-wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); pad(-57, -6, -46, 6, 0.06, 'stone', { thick: 0.3 }); pad(-57.4, -6.4, -45.6, 6.4, 5.4, 'roof');
-for (const z of [-5.4, 5.4]) block(-56.9, z - 0.5, -55.9, z + 0.5, 0, 5.4, 'pillar'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6, gaps: [[4, 8, 4.4]] });
+wall(-45, -36, -45, 34, 0, 26, { look: 'cliff', t: 2, gaps: [[34, 38, 4.4]] }); pad(-57, -6, -46, 6, 0.06, 'stone', { thick: 0.3 }); // Half of the roof is left: a wardrobe came down on the rest. So the first thing one sees from the lamp is where it came from.
+pad(-52.6, -6.4, -45.6, 6.4, 5.4, 'roof'); block(-56.9, 4.9, -55.9, 5.9, 0, 4.2, 'pillar'); block(-56.9, -5.9, -55.9, -4.9, 0, 1.1, 'pillar'); for (const z of [-5.4, 5.4]) block(-52.4, z - 0.5, -51.4, z + 0.5, 0, 5.4, 'pillar');
+block(-60, -4.8, -57.9, -3.7, 0.08, 0.6, 'wardrobe'); wall(-46.2, -6, -46.2, 6, 0, 5.4, { t: 0.6, gaps: [[4, 8, 4.4]] });
 t.rest('porch', -50, 0.06, 3, 270);
 // The plain of the chairs. Each looks the same way, to the edge of the high pan, and is tipped back as one tips a chair to look up.
 for (const [x, z] of [[-62, 9], [-65, 13], [-69, 8], [-63, 19], [-72, 16], [-76, 21], [-67, 24], [-79, 12], [-74, 3], [-61, -9], [-66, -14], [-71, -19], [-62, -22], [-77, -26], [-69, -28], [-58, -28], [-80, 1], [-55, 17], [-53, 25], [-55, -16]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, 231); }
@@ -84,17 +89,17 @@ chairs(-160, 46, -160, -34);
 
 // ───── 4. The heap. Light, one goes over it by the boards; heavy, one learns what is under them.
 // Its sides.
-heap(-146, -4, -125, 2, -1, 8); heap(-143.4, -3.4, -127.4, 1.4, 8, 11.4); heap(-140, -2.8, -131, 0.8, 11.4, 14.2); heap(-125, -4, -120, 2, -1, 2.6); heap(-120, -4, -113.4, 2, -1, 7.4); heap(-113.4, -4, -110.6, 2, 2.4, 7.4); heap(-110.6, -4, -109, 2, -1, 6.4); heap(-125, 0.4, -120, 2, 2.6, 6.2);
-heap(-109, -4, -99, 2, -1, 6.7); heap(-104, -12, -90, -4, -1, 6.2); heap(-99, -4, -88, 2, 0, 5.6);
-heap(-146, -36, -126, -20, -1, 5.8); heap(-126, -36, -107, -28, -1, 3.8); heap(-107, -36, -97, -28, -1, 4.2);
-heap(-146, -15, -134, -12, -1, 4.6); heap(-146, -6, -134, -4, -1, 5.2); heap(-146, -20, -136, -15, 2.4, 6.4);
+ragged(-146, -4, -125, 2, -1, [-143.4, -127.4], [6.8, 8, 9.2]); ragged(-143.4, -3.4, -127.4, 1.4, 8, [-140, -131], [10.1, 11.4, 12.6]); ragged(-140, -2.8, -131, 0.8, 11.4, [-136.6], [13.3, 15.4]); heap(-125, -4, -120, 2, -1, 2.6); heap(-120, -4, -113.4, 2, -1, 8.4); heap(-113.4, -4, -110.6, 2, 2.4, 6.8); heap(-110.6, -4, -109, 2, -1, 6.4); heap(-125, 0.4, -120, 2, 2.6, 6.2);
+heap(-109, -4, -99, 2, -1, 6.7); ragged(-104, -12, -90, -4, -1, [-99.4, -94.6], [6.2, 7.6, 5.5]); ragged(-99, -4, -88, 2, 0, [-93.6], [6.4, 4.6]);
+ragged(-146, -36, -126, -20, -1, [-139.4, -132.6], [6.7, 5, 7.4]); ragged(-126, -36, -107, -28, -1, [-119.4, -113], [4.7, 3.4, 4]); ragged(-107, -36, -97, -28, -1, [-102], [4.4, 4.2]);
+heap(-146, -15, -134, -12, -1, 4.6); heap(-146, -6, -134, -4, -1, 5.2); ragged(-146, -20, -136, -15, 2.4, [-141.4], [7.1, 5.7]);
 // The foot of the heap, where the ways part: up over it, or in under it.
 person('measurer', 'measurer-field', -150, 0, -3, 300); t.body(-150, 0, -3, 300, 0.7, -0.3, 0.3, 1.7, { door: 'left-measurer-field' });
 // Her cord, once round the heap: both ends lie at her feet. In the south the heap has grown over it since; the gable will come down on it.
 line([[-149.4, -3.8], [-147.6, 4], [-85, 4], [-85, -38], [-150.6, -38], [-150.6, -4]], 0.12, 'cord');
 slope(-146, -12, -140, -6, 0, 3, 'e', 'steps', { thick: 0.8 }); pad(-140, -12, -134, -6, 3, 'junk', { thick: 0.6 }); wall(-134.2, -12, -134.2, -6, -1, 3.4, { look: 'heap', t: 0.6 });
 slope(-146, -20, -136, -15, -1, 0, 'w', 'earth', THICK);
-wall(-160, -35, -146, -35, 0, 5, HEAP);
+bank(-160, -35, -146, -35, 0, 5);
 // Round the corner, away from the way: three of them have found a new place to look.
 foe('rum-10', 'rummager', -156, 0, -28, 90); foe('rum-11', 'rummager', -153, 0, -30.4, 0); foe('rum-12', 'rummager', -157.6, 0, -31, 45); item('rivet-2', 'rivet', -158.4, 0, -32.8); item('crumbs-4', 'crumb', -148.4, 0, -32.6, { count: 5 });
 foe('shut-4', 'shutin', -158.8, 0, -17, 91); block(-158.5, -13.45, -157.9, -12.35, 0, 2.1, 'wardrobe'); block(-158.7, -21.75, -158.1, -20.65, 0, 2.1, 'wardrobe'); block(-158.9, -15.6, -158.3, -14.5, 0, 2.1, 'wardrobe'); block(-158.9, -19.6, -158.3, -18.5, 0, 2.1, 'wardrobe');
@@ -128,7 +133,7 @@ slope(-106, -28, -96, -24, -1, 4, 'e', 'steps', { thick: 0.8 }); heap(-104, -24,
 
 // ───── 5. The gable. The only wall of a house on the whole plain, with a window in it, and nothing behind.
 slope(-104, -20, -102, -12, 3, 4, 'e', 'steps', { thick: 0.8 }); pad(-102, -22, -96, -12, 4, 'junk', THICK); pad(-96, -28, -90, -12, 4, 'junk', THICK); pad(-90, -21.2, -89.4, -12.8, 4, 'junk', { thick: 0.9 }); // up to the leaf of the gable: nobody may step in between
-wall(-89.4, -36, -89.4, -21.2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -21.2, -89.4, -12.8, -1, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -36, -89.4, -21.2, 3.6, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -4, 3.6, 4, { look: 'heap', t: 1.2 });
+wall(-89.4, -36, -89.4, -21.2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -21.2, -89.4, -12.8, -1, 4, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, 2, -1, 4.6, { look: 'heap', t: 1.2 }); wall(-89.4, -36, -89.4, -29, 3.6, 3, { look: 'heap', t: 1.2 }); wall(-89.4, -29, -89.4, -21.2, 3.6, 5, { look: 'heap', t: 1.2 }); wall(-89.4, -12.8, -89.4, -8.4, 3.6, 4.4, { look: 'heap', t: 1.2 }); wall(-89.4, -8.4, -89.4, -4, 3.6, 3, { look: 'heap', t: 1.2 });
 t.door('gable', -89.4, -21.2, -89.4, -12.8, 3.6, 9.4, [-91, 4, -17]); t.data.walls.at(-1).y0 = 3;
 slope(-90, -21, -81, -13, 0, 4, 'w', 'plaster', { thick: 0.4, door: 'field-gable' });
 foe('shut-3', 'shutin', -90.9, 4, -25.4, 271); block(-91.3, -27.65, -90.7, -26.55, 4, 2.1, 'wardrobe'); block(-91.0, -24.35, -90.4, -23.25, 4, 2.1, 'wardrobe'); block(-95.8, -23.45, -95.2, -22.35, 4, 2.1, 'wardrobe'); block(-98.75, -21.8, -97.65, -21.2, 4, 2.1, 'wardrobe'); item('crumbs-3', 'crumb', -100.8, 4, -20.8, { count: 5 });
@@ -136,8 +141,8 @@ foe('shut-3', 'shutin', -90.9, 4, -25.4, 271); block(-91.3, -27.65, -90.7, -26.5
 slope(-96, -36, -90, -28, 0, 4, 'n', 'steps', { thick: 0.8 }); wall(-96.4, -36.4, -96.4, -28, 0, 4.2, { look: 'heap', t: 0.8 });
 
 // ───── 6. Where things fall. Flat, and nothing to hide behind.
-wall(-164, -36.6, -96.4, -36.6, 0, 3.4, { look: 'heap', t: 1.6 }); wall(-90, -86, -90, -36, 0, 4.4, HEAP); wall(-166, -85, -90, -85, 0, 4, { look: 'earth', t: 1.6 });
-wall(-165, -86, -165, -66, 0, 4, HEAP); wall(-165, -58, -165, -36, 0, 4, HEAP);
+bank(-164, -36.6, -96.4, -36.6, 0, 2.75, 1.6); bank(-90, -86, -90, -36, 0, 4.4); wall(-166, -85, -90, -85, 0, 4, { look: 'earth', t: 1.6 });
+bank(-165, -86, -165, -66, 0, 4); bank(-165, -58, -165, -36, 0, 4);
 for (const [x, z] of [[-108, -58], [-127, -70], [-145, -52]]) { block(x - 2.6, z - 2, x + 2.6, z + 2, 0, 0.9, 'bed'); }
 // What came down long ago and has not been carried off: taller than a man, so that one never sees the whole place at once, and has something
 // to stand behind. None of it lies where things fall now.
@@ -154,7 +159,7 @@ item('mover-head', 'mover-head', -99.4, 0, -82.9); item('mover-body', 'mover-bod
 
 // ───── 7. The rope that holds the city down, and those who sit on its knot.
 wall(-168, -66, -165, -66, 0, 4, EARTH); wall(-168, -58, -165, -58, 0, 4, EARTH);
-wall(-168, -82, -168, -66, 0, 3.4, HEAP); wall(-168, -58, -168, -42, 0, 3.4, HEAP); wall(-206, -42, -168, -42, 0, 3.4, HEAP); wall(-206, -82, -206, -42, 0, 3.4, HEAP); wall(-206, -82, -190, -82, 0, 3.4, HEAP); wall(-184, -82, -168, -82, 0, 3.4, HEAP);
+bank(-168, -82, -168, -66, 0, 3.6); bank(-168, -58, -168, -42, 0, 3.6); bank(-206, -42, -168, -42, 0, 3.6); bank(-206, -82, -206, -42, 0, 3.6); bank(-206, -82, -190, -82, 0, 3.6); bank(-184, -82, -168, -82, 0, 3.6);
 // The rim of the pan hangs 26 m above its underside: the rope goes up to that.
 block(-205, -64.4, -200.2, -59.6, 0, 95, 'rope'); prop('p-highpan', -290, 70, -183); sign('look-rope', -199.4, 0, -58.4, 90);
 // Their door, with the names on it, leans before the way in.
@@ -186,7 +191,7 @@ t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -
 
 // ───── What one is to see.
 sight([-52, 1.8, 0], [-89.4, 9, -17], 'the gable on the heap, from the lamp');
-sight([-60, 1.8, 0], [-175, 70, -92], 'the edge of the high pan, one step out from under the roof');
+sight([-50, 1.8, 2.4], [-280, 70, -175], 'the underside of the high pan, from the lamp'); sight([-47, 3.2, 3], [-280, 70, -175], 'the same, from behind whoever stands there');
 sight([-86, 1.7, 27], [-136, 7.8, 1.9], 'the heap over the doors');
 sight([-104, 8.8, -1], [-190, 5, -62], 'the house on the knot, from the top');
 sight([-104, 8.8, -1], [-215, 70, -110], 'the pan from the top');
@@ -197,5 +202,8 @@ sight([-174, 1.7, -112], [-72, 1, -112], 'the path, straight to its end');
 
 // What the ground does not tell the ear (sound/README.md).
 t.data.airs = [...[-121, -130, -139].flatMap((x) => [[x, 36], [x, 15]]).map(([x, z]) => ({ air: 'home', at: [x, 0.05, z], r: 6 })), { air: 'home', at: [-151.5, 0.05, 26], r: 9 }, { air: 'doors', at: [-98, 0, 26], r: 17 }, { air: 'air-below-pan', at: [-190, 0, -62], r: 24 }];
+
+// What is left of the porch roof, under the wardrobe. Floors are only ever added behind the others.
+pad(-60.6, -5.8, -57.3, -2.7, 0.08, 'planks', { thick: 0.08 });
 
 export default t.data;

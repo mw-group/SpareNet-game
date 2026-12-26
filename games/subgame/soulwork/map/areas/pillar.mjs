@@ -43,10 +43,10 @@ wall(-34, -34, -34, 34, 26, 56.3, { ...SHAFT, t: 2 }); wall(-34, -34, -34, 34, 8
 for (const [a, b, c, d] of [[-35, -35, 35, -20.6], [-35, 20.6, 35, 35], [-35, -20.6, -20.6, 20.6], [20.6, -20.6, 35, 20.6]]) pad(a, b, c, d, 104.4, 'roof');
 // The needle, and the place where it ought to end.
 // It ends in a point: only from two metres up is it as thick as it looks.
-block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle'); block(-0.75, -0.75, 0.75, 0.75, 26.5, 87.3, 'unseen');
+block(-0.35, -0.35, 0.35, 0.35, 24.5, 89.3, 'needle'); block(-0.7, -0.7, 0.7, 0.7, 26.5, 2.5, 'unseen'); block(-1.02, -1.02, 1.02, 1.02, 29, 84.8, 'unseen');
 // What they put under it, on the side to which everything leans.
-// Wide at the foot, a single beam at the top.
-prop('p-bracing', 0, 24, 0, 135); for (const [y, high, far, t] of [[24, 4, 9, 6.4], [28, 5, 6.2, 4.6], [33, 5, 3.8, 2.6]]) { const k = Math.SQRT1_2; wall(0.8 * k, 0.8 * k, far * k, far * k, y, high, { t, look: 'unseen' }); }
+// Wide at the foot, a single beam at the top. The file shows its x the other way round, so 315 is north-east.
+prop('p-bracing', 0, 24, 0, 315); for (const [y, high, far, t] of [[24, 4, 9, 6.4], [28, 5, 6.2, 4.6], [33, 5, 3.8, 2.6]]) { const k = Math.SQRT1_2; wall(0.8 * k, 0.8 * k, far * k, far * k, y, high, { t, look: 'unseen' }); }
 sign('look-hollow', -1.7, 24, 0, 270); sign('board-needle', 4.6, 24, -6.6, 180);
 t.rest('foot', -4.2, 24, 2.6, 120);
 pad(-1.55, -0.06, -0.1, 0.06, 24.03, 'cord', { thick: 0.05 }); // her cord, from the hollow to the tip: one step
@@ -90,11 +90,11 @@ item('rivet-1', 'rivet', -18.8, 34, 18.8);
 flat(9, -20, 20, -15, 46, T2); flat(5, -15, 20, 14, 46, T2, 'wood'); flat(15, 14, 20, 20, 46, T2);
 edge(9, -15, 5, -15, 46.3, 46.2); edge(5, -15, 5, 0, 46.17); edge(5, 5, 5, 14, 46.17); edge(5, 14, 15, 14, 46.17, 46.52);
 for (const z of [-12, -10.2, -8.6, -6.8, -5, -3.2, 7, 8.8, 10.6, 12.4]) { const k = 5.2 / Math.hypot(5.2, z * 0.5); t.wall(4.8, z, 4.8 - 2.8 * k, z - z * 0.25, 46.6, 0.35, { t: 0.3, look: 'beam' }); }
-for (const z of [-0.6, 1.8, 4]) t.wall(1.9, z * 0.4, 0.8, z * 0.15, 46.6, 0.35, { t: 0.3, look: 'beam' });
+for (const z of [-0.6, 1.8, 4]) t.wall(2.2, z * 0.4, 1.1, z * 0.15, 46.6, 0.35, { t: 0.3, look: 'beam' });
 // Where the railing ends: whoever pushes on lands on the ring below, and so may one who jumps after him. A step leads back to the stairs.
-flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -2, 42.02);
+flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -5, 42.02);
 // Broken props have piled up on its rim, right below the gap: whoever is pushed over flies against them and not past.
-wall(0.9, -2, 0.9, 7, 41.8, 3.6, { t: 0.4, look: 'beam' }); edge(0.9, 7, 5.2, 7, 42.02); block(4.6, -14.6, 5.4, 7, 41, 0.6, 'ledge');
+wall(0.9, -5, 0.9, 7, 41.8, 3.6, { t: 0.4, look: 'beam' }); edge(0.9, 7, 5.2, 7, 42.02); block(4.6, -14.6, 5.4, 7, 41, 0.6, 'ledge');
 item('dial', 'dial', 3.4, 42, 5.6); item('crumbs-2', 'crumb', 2, 42, -12.6, { count: 5 });
 foe('lean-1', 'leaner', 16, 46, 2.4, 270); foe('lean-2', 'leaner', 11.6, 46, 9.6, 90); foe('carve-2', 'recarver', 19.3, 47.5, -9, 270);
 t.data.airs = [{ air: 'props', at: [4, 46, -4], r: 8 }];
@@ -138,12 +138,12 @@ for (const [n, z, y] of [['basket-low', -12.3, 62 - 15 * T2], ['basket-high', -7
 }
 
 // ───── The top. The needle in the middle, light from the windows, and a new nought with the dust still under it.
-pad(-20, -15, 20, -1.8, 96, 'tiles', THICK); pad(-20, 1.8, 20, 20, 96, 'tiles', THICK); pad(-20, -1.8, -2.9, 1.8, 96, 'tiles', THICK); pad(1.3, -1.8, 20, 1.8, 96, 'tiles', THICK);
+pad(-20, -15, 20, -1.8, 96, 'tiles', THICK); pad(-20, 1.8, 20, 20, 96, 'tiles', THICK); pad(-20, -1.8, -2.9, 1.8, 96, 'tiles', THICK); pad(1.6, -1.8, 20, 1.8, 96, 'tiles', THICK);
 wall(-20, -15, 14, -15, 96, 4.4, { t: 0.6 });
 for (const [a, b, c, d] of [[-20, 12, -12, 20], [12, 20, 20, 12], [-20, -7, -12, -15]]) wall(a, b, c, d, 96, 18, SHAFT);
-low(-2.9, -1.8, 1.3, -1.8, 96); low(-2.9, 1.8, 1.3, 1.8, 96); low(1.3, -1.8, 1.3, 1.8, 96); low(-2.9, -1.8, -2.9, -0.9, 96); low(-2.9, 0.9, -2.9, 1.8, 96);
+low(-2.9, -1.8, 1.6, -1.8, 96); low(-2.9, 1.8, 1.6, 1.8, 96); low(1.6, -1.8, 1.6, 1.8, 96); low(-2.9, -1.8, -2.9, -0.9, 96); low(-2.9, 0.9, -2.9, 1.8, 96);
 // The plate by the plumb hangs in the hole; the hollow it falls into is the one beside the lamp, and nothing is in between.
-pad(-2.9, -0.9, -0.85, 0.9, 96, 'planks', { thick: 0.2 }); t.rail(-2.9, -0.9, -0.85, -0.9, 96, 96); t.rail(-2.9, 0.9, -0.85, 0.9, 96, 96); t.rail(-0.85, -0.9, -0.85, 0.9, 96, 96);
+pad(-2.9, -0.9, -1.12, 0.9, 96, 'planks', { thick: 0.2 }); t.rail(-2.9, -0.9, -1.12, -0.9, 96, 96); t.rail(-2.9, 0.9, -1.12, 0.9, 96, 96); t.rail(-1.12, -0.9, -1.12, 0.9, 96, 96);
 t.door('hatch', -2.9, -0.9, -2.9, 0.9, 96, 1.1, [-4.2, 96, 0], { key: 'rule' });
 t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high', alone: true, falls: [0.35, 1.15] });
 foe('straightener', 'straightener', -6, 96, 9, 150, { room: 'pillar-top' });
@@ -169,7 +169,7 @@ const NOUGHTS = [[8, 19.98, 25, -18, 19.98, 34, 180], [-19.98, 17, 34, -19.98, -
 prop('p-nought-new', 9.6, 97.7, 19.98, 180);
 
 // ───── What one is to see.
-sight([-3, 25.7, 3], [0.3, 60, 0.8], 'the needle, going up into the light');
+sight([-3, 25.7, 3], [-1.3, 60, 1.3], 'the needle, going up into the light');
 sight([-15.3, 41.6, -10.2], [-4.2, 25.6, 2.6], 'the lamp, from the first gallery');
 sight([-15.3, 63.2, -7.7], [-4.2, 25.6, 2.6], 'the lamp, before the stairs of the callers');
 sight([-15.3, 84.9, 0], [-4.2, 25.6, 2.6], 'the lamp, from before the keepers\' room');
