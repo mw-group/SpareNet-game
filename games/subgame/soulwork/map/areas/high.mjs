@@ -21,7 +21,8 @@ const tied = (n, x, y, z, high) => { t.data.rings.push([x, y, z]); t.data.ropes.
 /** The wall of a house under a roof that rises from y0 to y1 along x: a piece to every metre of it, from `base` up to just under its edge. */
 const under = (x0, x1, z, base, y0, y1, thick = 0.4) => { const n = Math.max(1, Math.round(Math.abs(y1 - y0))); for (let i = 0; i < n; i++) { const a = y0 + (y1 - y0) * i / n, b = y0 + (y1 - y0) * (i + 1) / n; wall(x0 + (x1 - x0) * i / n, z, x0 + (x1 - x0) * (i + 1) / n, z, base, Math.min(a, b) - 0.15 - base, { look: 'house', t: thick }); } };
 /** A mat with a rope at each corner: whoever is light it carries up, whoever is not it leaves where he stands. */
-const mat = (n, x, z, y0, y1) => { pad(x - 1.2, z - 1.2, x + 1.2, z + 1.2, y1, 'planks', { thick: 0.2 }); lift(n, [x, y0, z], [x, y1, z], 0, { needs: 2, self: true, floats: true }); };
+/** A board that comes up beside a floor: it lies a little higher than the stone, or both would show at once. */
+const mat = (n, x, z, y0, top) => { const y1 = top + 0.04; pad(x - 1.2, z - 1.2, x + 1.2, z + 1.2, y1, 'planks', { thick: 0.2 }); lift(n, [x, y0, z], [x, y1, z], 0, { needs: 2, self: true, floats: true }); };
 
 // ───── 1. The winch house. One comes up in the dark among coils of rope; the door opens, and everything is white.
 pad(60, -78, 78, -56, 26, 'stone', THICK); wall(60, -78, 78, -78, 26, 6, HOUSE); wall(78, -78, 78, -56, 26, 6, HOUSE); wall(60, -56, 78, -56, 26, 6, HOUSE);
@@ -32,7 +33,7 @@ t.rest('winch', 64, 26, -72.4, 60, [62.6, 26, -71.6, 60]); door('way', 60, -75.3
 
 // ───── 2. The rim. Outside of it there is nothing. Where the railing stops, the ground is worn in lines that all lead outwards.
 pad(-52, -76, 60, -71, 26, 'stone', THICK); pad(28, -80, 38, -76, 26, 'stone', THICK); cliff(-52, -75.4, 60, -75.4, -1.4, 26); cliff(28, -79.4, 38, -79.4, 12, 26); cliff(28.6, -80, 28.6, -76, 12, 26); cliff(37.4, -80, 37.4, -76, 12, 26); cliff(-51.4, -76, -51.4, -54, -1.4, 26);
-const GAPS = [16, -8, -31]; low(-52, -76, 28, -76, 26, { gaps: GAPS.map((x) => [x + 51.2, x + 52.8]) }); low(38, -76, 60, -76, 26); low(28, -80, 38, -80, 26); low(28, -80, 28, -76, 26); low(38, -80, 38, -76, 26); low(-52, -76, -52, -54, 26);
+const GAPS = [16, -8, -31]; low(-52, -76, 28, -76, 26, { gaps: GAPS.map((x) => [x + 51.2, x + 52.8]) }); low(38, -76, 60, -76, 26); low(28, -80, 38, -80, 26); low(28, -80, 28, -76, 26); low(38, -80, 38, -76, 26); low(-52, -76, -52, -71, 26); low(-52, -58, -52, -54, 26);
 for (const x of GAPS) for (const d of [-0.5, 0, 0.45]) pad(x + d - 0.05, -75.9, x + d + 0.05, -73.7 - d, 26.015, 'worn', { thick: 0.03 });
 sign('look-firstday', 35.4, 26, -78.8, 180); sign('board-weekly', 11, 26, -71.9, 180); item('crumbs-1', 'crumb', 29.4, 26, -79, { count: 5 }); for (const x of [14.4, -9.8]) block(x - 0.1, -76.3, x + 0.1, -76.1, 26, 1.7, 'wood');
 // An empty cupboard on its way to the edge. Two of them see to it that nothing stays.
@@ -41,7 +42,7 @@ block(-46, -71, 44, -66.4, 0, 32.6, 'house'); wall(44, -71, 60, -71, 26, 5, HOUS
 
 // ───── 3. The street that still has cupboards. Below a passage with a ceiling, above it the roofs, and the wind.
 pad(-52, -71, -46, -58, 26, 'stone', THICK); wall(-52, -58, -46, -58, 26, 6, HOUSE); wall(-52, -71, -46, -71, 26, 5.4, { ...HOUSE, gaps: [[1.6, 4.4, 3]] }); pad(-52, -70.6, -46, -58, 32, 'stone', SLAB);
-wall(-52, -71, -52, -58, 27.1, 4.4, THIN); mat('mat-1', -49, -60.6, 26, 32); sign('board-floor', -47, 26, -68.6, 270);
+wall(-52, -71, -52, -58, 26, 5.5, THIN); mat('mat-1', -49, -60.6, 26, 32); sign('board-floor', -47, 26, -68.6, 270);
 pad(-46, -66, -30, -58, 26, 'stone', THICK); slope(-30, -66, -22, -58, 26, 30, 'e', 'steps', THICK); pad(-22, -66, -2, -58, 30, 'stone', THICK); slope(-2, -66, 6, -58, 30, 34, 'e', 'steps', THICK);
 wall(-46, -58, -22, -58, 26, 9.8, HOUSE); wall(-22, -58, 6, -58, 30, 9.8, HOUSE); cliff(-46, -58.4, 6, -58.4, -1.4, 26);
 // The roofs over it: the same way, four steps higher, and nothing on either side but a line for the washing.
