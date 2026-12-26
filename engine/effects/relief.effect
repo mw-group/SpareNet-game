@@ -132,6 +132,10 @@ CCProgram relief-fs %{
   }
 
   #if USE_BUMP
+    // How deep inside a torch's reach this dot is: 1 at the torch, 0 from its reach on.
+    float reachOf (vec4 at) {
+      return at.w <= 0.0 ? 0.0 : clamp(1.0 - length(at.xyz - v_world) / at.w, 0.0, 1.0);
+    }
     // The light of the stage on a face that looks this way: the same reckoning as when a model is built.
     float daylight (vec3 n) {
       return bump.w * (1.0 + 0.18 * n.y) + bumpSun.w * max(0.0, dot(n, bumpSun.xyz));
@@ -188,6 +192,12 @@ CCProgram relief-fs %{
       // Which way the land looks at the found point, from the height picture alone: three dots of it give the two
       // slopes. The corner's light was reckoned for the flat face; it is changed by as much as the land turns away
       // from that. No gleam is added: the face stays dull, like ink on paper.
+      // Where asked, only as far as torches reach: beyond them the dot is painted the old way and the height
+      // picture is not read again. The change fades in over the outer half of the reach, so no edge shows.
+      float lampsOnly = bumpDot.z;
+      float within = 1.0;
+      if (lampsOnly > 0.5) within = smoothstep(0.0, 0.5, max(max(reachOf(torchAt0), reachOf(torchAt1)), max(reachOf(torchAt2), reachOf(torchAt3))));
+      if (within > 0.0) {
       float h0 = fragTextureGrad(heightMap, uv, gx, gy).r;
       float hu = fragTextureGrad(heightMap, uv + vec2(bumpDot.x, 0.0), gx, gy).r;
       float hv = fragTextureGrad(heightMap, uv + vec2(0.0, bumpDot.y), gx, gy).r;
@@ -200,16 +210,17 @@ CCProgram relief-fs %{
         float t = turn * bump.y, whole = floor(t);
         turn = (whole + smoothstep(0.3, 0.7, t - whole)) / bump.y;
       }
-      o.rgb *= clamp(turn, 0.35, 1.9);
+      o.rgb *= mix(1.0, clamp(turn, 0.35, 1.9), within);
       if (bump.z > 0.0) {
         // Shadows painted into the picture fight with the light reckoned here: the picture's broad light and
         // dark is evened out towards its own mean, the fine lines stay.
         vec3 broad = SRGBToLinear(fragTextureGrad(mainTexture, uv, gx * 24.0, gy * 24.0).rgb);
         vec3 mean = SRGBToLinear(fragTextureGrad(mainTexture, uv, gx * 2048.0, gy * 2048.0).rgb);
         float even = dot(mean, vec3(0.3333)) / max(dot(broad, vec3(0.3333)), 0.02);
-        o.rgb *= mix(1.0, clamp(even, 0.6, 1.8), bump.z * far2);
+        o.rgb *= mix(1.0, clamp(even, 0.6, 1.8), bump.z * far2 * within);
       }
       n = land;
+      }
     #endif
     o.rgb *= 1.0 + torch(torchAt0, torchColor0, n) + torch(torchAt1, torchColor1, n) + torch(torchAt2, torchColor2, n) + torch(torchAt3, torchColor3, n);
     CC_APPLY_FOG(o);

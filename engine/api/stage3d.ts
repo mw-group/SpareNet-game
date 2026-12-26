@@ -140,8 +140,9 @@ export interface ModelLook {
      * looks there (taken from `height`, no further picture), so dents and joints catch the sun and the torches.
      * `strength` exaggerates the slopes (default 1), `bands` lays the light in that many flat tones (0: smooth),
      * `soften` takes out the picture's own broad light and dark, 0 to 1. No gleam, no shadows.
+     * `lamps: true` does all this only where a torch reaches (the stage needs `torches`); the rest is painted as without `bump`.
      */
-    bump?: { strength?: number; bands?: number; soften?: number };
+    bump?: { strength?: number; bands?: number; soften?: number; lamps?: boolean };
   };
   lamps?: Lamp[];
   /**

@@ -796,7 +796,7 @@ class StageImpl implements Stage3D {
   /** The material of a carved face; models with the same pictures and numbers share it. Its name stands in for the picture. */
   private reliefPaint(image: string, texture: Texture2D, r: NonNullable<ModelLook['relief']>, tile: number, twoSided: boolean): string {
     const depth = r.depth ?? 0.05, reach = r.reach ?? 12, steps = Math.max(0, Math.min(32, Math.round(r.steps ?? 16))), shade = Math.max(0, Math.min(1, r.shade ?? 0));
-    const b = r.bump, bumpKey = b ? `:b${b.strength ?? 1},${b.bands ?? 0},${b.soften ?? 0}` : '';
+    const b = r.bump, bumpKey = b ? `:b${b.strength ?? 1},${b.bands ?? 0},${b.soften ?? 0}${b.lamps ? ',l' : ''}` : '';
     const picture = `relief:${image}:${r.height}:${tile}:${depth}:${reach}:${steps}:${shade}${bumpKey}${twoSided ? ':2' : ''}`;
     if (this.paints['solid|' + picture]) return picture;
     if (!this.rt.effects.relief) throw new Error("stage3d: relief needs effects: ['relief'] in the game's assets");
@@ -812,7 +812,7 @@ class StageImpl implements Stage3D {
       const d = this.light.dir;
       m.setProperty('bump', new Vec4(b.strength ?? 1, Math.max(0, Math.round(b.bands ?? 0)), Math.max(0, Math.min(1, b.soften ?? 0)), this.light.ambient));
       m.setProperty('bumpSun', new Vec4(-d[0], -d[1], d[2], this.light.sun));
-      m.setProperty('bumpDot', new Vec4(1 / height.width, 1 / height.height, 0, 0));
+      m.setProperty('bumpDot', new Vec4(1 / height.width, 1 / height.height, b.lamps ? 1 : 0, 0));
     }
     // The depth is told in repeats of the picture, which is how far the walk moves across it.
     m.setProperty('relief', new Vec4(depth / tile, reach, steps, shade));

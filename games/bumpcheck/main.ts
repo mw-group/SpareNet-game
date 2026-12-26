@@ -21,7 +21,7 @@ import { stage3d, type Part, type Stage3D, type Thing, type Torch } from '../../
 
 const INK = '#1d1b19', WHITE = '#ffffff', WARM = '#f0a040';
 const SOFTEN = [0, 0.5, 1], STRENGTH = [1, 2, 4], BANDS = [0, 3, 5];
-const MODES = ['A 现在的样子', 'B 法线光照（太阳）', 'C 法线光照加两盏灯'];
+const MODES = ['A 现在的样子', 'B 法线光照（太阳）', 'C 法线光照加两盏灯（全画面都算）', 'D 两盏灯，只在灯照得到的地方算法线', 'E 两盏灯，不算法线（对照）'];
 // The game code knows no browser types, so the page is reached through the global object.
 const page = globalThis as unknown as { console?: { log(line: string): void }; __bump?: unknown };
 const say = (what: string): void => page.console?.log('[check] ' + what);
@@ -72,9 +72,9 @@ const state = { mode: 0, soften: 1, strength: 1, bands: 1, t: 0, auto: true, wor
 let now: { stage: Stage3D; hero: Thing; carried: Torch | null; drag: { x: number; y: number } | null } | null = null;
 
 function build(ctx: Ctx): void {
-  const paper = '#fffcf4', lamps = state.mode === 2;
+  const paper = '#fffcf4', lamps = state.mode >= 2;
   const stage = stage3d(ctx, { sky: { top: paper, horizon: paper, bottom: paper }, fog: { color: paper, near: 26, far: 330 }, tint: '#cfccc6', light: { dir: [0.8, -0.55, 0.3], sun: 0.8, ambient: 0.46 }, torches: lamps });
-  const bump = state.mode === 0 ? undefined : { strength: STRENGTH[state.strength], bands: BANDS[state.bands], soften: SOFTEN[state.soften] };
+  const bump = state.mode === 0 || state.mode === 4 ? undefined : { strength: STRENGTH[state.strength], bands: BANDS[state.bands], soften: SOFTEN[state.soften], lamps: state.mode === 3 };
   // The numbers of the game: floor and walls 6 cm deep, 16 steps, flat again from 14 m on.
   stage.model('ground', GROUND, { image: 'stone', tile: 4, relief: { height: 'stoneHeight', depth: 0.06, reach: 14, steps: 16, shade: 0.3, bump } });
   stage.model('walls', WALLS, { image: 'masonry', tile: 4, relief: { height: 'masonryHeight', depth: 0.06, reach: 14, steps: 16, shade: 0.55, bump } });
@@ -85,8 +85,8 @@ function build(ctx: Ctx): void {
   if (lamps) {
     stage.model('wick', [{ kind: 'sphere', radius: 0.05, at: [0, 0, 0], color: '#ffe2b0' }], 'shine');
     stage.add('wick', LAMP);
-    stage.torch({ at: LAMP, radius: 6, color: WARM, power: 9 });
-    carried = stage.torch({ at: { x: 0, y: 1.2, z: 0 }, radius: 3.5, color: '#fff1d8', power: 3 });
+    stage.torch({ at: LAMP, radius: 9, color: WARM, power: 0.9 });
+    carried = stage.torch({ at: { x: 0, y: 1.2, z: 0 }, radius: 3.5, color: WARM, power: 0.6 });
   }
   now = { stage, hero, carried, drag: null };
   ctx.ui.text({ anchor: 'bottom', dy: 14, text: 'E 三档   F 画死的阴影压淡   R 凹凸受光强弱   B 明暗分层   G 满屏墙（最坏情况）   空格 停/走（停下后 WASD）   拖动转视角', size: 20, color: INK, align: 'center' });
@@ -123,7 +123,7 @@ export default defineGame({
       update(ctx, dt) {
         const v = now!;
         const next = (key: 'mode' | 'soften' | 'strength' | 'bands', n: number): void => { state[key] = (state[key] + 1) % n; ctx.goto('yard'); };
-        if (ctx.input.pressed('mode')) { next('mode', 3); return; }
+        if (ctx.input.pressed('mode')) { next('mode', MODES.length); return; }
         if (ctx.input.pressed('soften')) { next('soften', SOFTEN.length); return; }
         if (ctx.input.pressed('strength')) { next('strength', STRENGTH.length); return; }
         if (ctx.input.pressed('bands')) { next('bands', BANDS.length); return; }
