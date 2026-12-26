@@ -1417,7 +1417,7 @@ const areas: Area[] = [
     ],
     doors: [
       {"id":"pillar-eastdoor","at":[20.6,24,0],"yaw":90,"wide":4,"side":[24,24,0]},
-      {"id":"pillar-westgate","at":[-40,0.06,0],"yaw":90,"wide":4.8},
+      {"id":"pillar-westgate","at":[-40,0.06,0],"yaw":90,"wide":4.8,"to":"field"},
       {"id":"pillar-hatch","at":[-2.9,96,0],"yaw":90,"wide":1.8,"side":[-4.2,96,0],"key":"rule"},
       {"id":"pillar-stairs","at":[0,96,20.6],"yaw":0,"wide":6,"side":[0,96,18.6],"key":"rule"},
     ],

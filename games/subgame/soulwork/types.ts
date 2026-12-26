@@ -41,6 +41,8 @@ export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, numbe
   needs?: number;
   /** The first time it goes down by itself, and who let it go stays where he is. After that it is a lift like others. */
   alone?: true;
+  /** Where the plumb of the first use falls in the open beside it, x and z. */
+  falls?: [number, number];
   /** The area at its other end: it goes only once that is there. */
   to?: string;
   /** A ladder that is none: `holes` cut into the rock, close together below, farther and farther apart above. */

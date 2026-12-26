@@ -2,7 +2,7 @@
 
 import { skin } from '../../../engine/api/skin';
 import type { Ctx, SceneDef } from '../../../engine/api/core';
-import { aim, closest, Eye } from './camera';
+import { aim, closest, Eye, type Look } from './camera';
 import * as gear from './gear/gear';
 import { Hud } from './hud';
 import { AMBER, H, L, INK, PAPER, RED, Screen, W } from './kit';
@@ -15,13 +15,20 @@ import { Ear, VOICED } from './sound/ear';
 import { chips, drives, feel, gives } from './fight/weight';
 import { hear } from './sounds';
 import { Folk, type People } from './talk';
-import { DEG, STEP, type Area, type Body, type Deeds, type News, type Spot, type Wish } from './types';
+import { DEG, STEP, type Area, type Body, type Deeds, type Link, type News, type Spot, type Wish } from './types';
 import { fresh, still, World } from './world';
 
 /** What a finger finds on the screen. */
 export const BUTTONS = ['move', 'use', 'drink', 'roll', 'light', 'guard', 'heavy', 'lock'];
 /** Held longer than this, the roll button means running. */
 const TAP = 0.2;
+/** Seconds the plumb falls (its sound in sound/ear.ts is made for that), and how long one looks at it lying there. */
+const SINK = 4, REST = 1;
+/** From one look to another: the eye on a straight line, the direction by the shortest way. */
+function between(a: Look, b: Look, k: number): Look {
+  const m = (p: number, q: number): number => p + (q - p) * k, way = (l: Look): number[] => { const x = l.at.x - l.eye.x, y = l.at.y - l.eye.y, z = l.at.z - l.eye.z, n = Math.hypot(x, y, z); return [x / n, y / n, z / n]; }, p = way(a), q = way(b), eye = { x: m(a.eye.x, b.eye.x), y: m(a.eye.y, b.eye.y), z: m(a.eye.z, b.eye.z) };
+  return { eye, at: { x: eye.x + m(p[0], q[0]) * 4, y: eye.y + m(p[1], q[1]) * 4, z: eye.z + m(p[2], q[2]) * 4 }, fov: m(a.fov, b.fov) };
+}
 /** What is known of an area before it is fetched. */
 interface Known { id: string; next: string[]; rests: string[] }
 
@@ -89,7 +96,7 @@ export class Play {
     w.guardPress ||= input.pressed('guard'); w.guard = input.down('guard'); w.drink ||= input.pressed('drink'); w.use ||= input.pressed('use');
     // A gamepad has no button left for throwing: it is the one for laying down while the guard is up.
     const both = input.device === 'pad' && input.down('guard') && input.pressed('lay');
-    if ((both || input.pressed('toss')) && this.world.deeds.bag.crumb) { w.toss = 'crumb'; w.aim = this.ahead(); }
+    const toss = this.tosses(); this.hud.tossing(toss); if ((both || input.pressed('toss')) && toss) { w.toss = toss; w.aim = toss === 'crumb' ? this.ahead() : null; }
     if (input.down('roll')) this.rollFor += dt; else { if (this.rollFor > 0 && this.rollFor <= TAP) w.roll = true; this.rollFor = 0; }
     w.run = this.rollFor > TAP && l > 0.3;
     if (input.pressed('lock')) this.lock();
@@ -101,8 +108,14 @@ export class Play {
   }
   /** Where the eye looks at the ground, no nearer than a few steps: there one throws who has nobody in view. */
   private ahead(): Spot { const h = this.world.hero, a = this.eye.yaw / DEG, far = Math.max(4, Math.min(14, 11 - this.eye.pitch * 0.3)); return { x: h.x + Math.sin(a) * far, y: h.y, z: h.z + Math.cos(a) * far }; }
+  /** What he would throw now. At an edge with a floor far enough below it is the pillow, which he means to land on; else lead scrap. Nobody has to choose, and the bag beside the drinks shows it. */
+  private tosses(): 'crumb' | 'pillow' | '' {
+    const b = this.world.deeds.bag, h = this.world.hero, g = this.world.ground, a = h.face / DEG; if (!b.pillow) return b.crumb ? 'crumb' : '';
+    if (!b.crumb) return 'pillow'; if (this.target) return 'crumb';
+    const deep = [1.4, 2.4].some((d) => { const y = g.floorAt(h.x + Math.sin(a) * d, h.z + Math.cos(a) * d, h.y); return y !== null && h.y - y > 2.5; }); return deep ? 'pillow' : 'crumb';
+  }
   /** The round buttons: throwing only while there is something to throw. */
-  private buttons(): string[] { return this.world.deeds.bag.crumb ? [...BUTTONS, 'toss'] : BUTTONS; }
+  private buttons(): string[] { return this.world.deeds.bag.crumb || this.world.deeds.bag.pillow ? [...BUTTONS, 'toss'] : BUTTONS; }
   private lock(): void {
     if (this.target) { this.target = null; return; }
     const w = this.world, h = w.hero, up = w.foes.filter((f) => w.parts.awake(f));
@@ -119,10 +132,27 @@ export class Play {
     if (this.flickT <= 0 && Math.abs(this.flick) > 16) { const n = aim(h, w.foes, w.ground, this.eye.yaw, o, Math.sign(this.flick)); this.flick = 0; this.flickT = 0.45; if (n) { this.target = n; hear(this.ctx, 'lock'); } }
   }
 
+  /** What falls alone down a shaft the first time: meanwhile the world stands still, and the eye looks down after it along the rope. */
+  private sinks: { link: Link; t: number; from: Look } | null = null;
+  private sink(dt: number): void {
+    const q = this.sinks!, { input } = this.ctx, y = q.link.high[1], [x, z] = q.link.falls ?? [q.link.high[0], q.link.high[2]], low = q.link.low[1]; q.t += dt;
+    if (q.t > 0.4 && q.t < SINK + REST && ['use', 'roll', 'light', 'menu'].some((k) => input.pressed(k))) q.t = SINK + REST;
+    if (input.captured) this.caught = true;
+    const soft = (k: number): number => { const v = Math.max(0, Math.min(1, k)); return v * v * (3 - 2 * v); }, end = q.t - SINK - REST;
+    // It falls as things fall, and is down at the moment that is heard.
+    this.scene.plumb(q.link.id, 1 - Math.min(1, q.t / SINK) ** 2); this.eye.update(dt, this.world.hero, this.world.ground, null, { x: 0, y: 0 }, false);
+    // Straight down is no direction for an eye: it stands a hand's breadth beside the rope and never turns about it.
+    const a = q.link.yaw / DEG, own = this.eye.look, over: Look = { eye: { x: x - Math.sin(a) * 0.55, y: y + 1.2, z: z - Math.cos(a) * 0.55 }, at: { x: x + Math.sin(a) * 0.1, y: low, z: z + Math.cos(a) * 0.1 }, fov: 50 };
+    this.view = end < 0 ? between(q.from, over, soft(q.t / 0.7)) : between(over, own, soft(end / 0.8));
+    if (end > 0.8) { this.scene.plumb('', 0); this.sinks = null; this.view = null; }
+  }
+  private view: Look | null = null;
+
   update(dt: number): void {
     if (!this.ready) return;
     const w = this.world, h = w.hero;
-    if (!this.open) {
+    if (this.sinks && !this.open) this.sink(dt);
+    else if (!this.open) {
       if (this.talk) { this.hears(); this.aside(dt); } else this.hands(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt);
@@ -132,12 +162,12 @@ export class Play {
     if ((this.later -= dt) <= 0 && !this.tending && !this.waking) void this.tend();
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     const f = feel(w.deeds.worn.right); this.eye.near = h.stance === 'act' && (h.move === 'kill' || h.move === 'backstab') && h.t < 0.95 ? f.end.near : 0;
-    this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
+    if (!this.view) this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
     this.ear.update(dt, this.open);
-    this.scene.update(this.open ? 0 : dt, this.eye.look, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
+    this.scene.update(this.open || this.sinks ? 0 : dt, this.view ?? this.eye.look, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
     this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
     if (this.hud.graded(grade) && grade >= 2) this.hud.teach('try-lay');
-    this.hud.update(dt, w.boss && w.boss.stance !== 'dead' ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk);
+    this.hud.update(dt, w.boss && w.boss.stance !== 'dead' ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk && !this.view);
     this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
   }
   // ───────── The land comes and goes ─────────
@@ -154,7 +184,7 @@ export class Play {
     this.tending = true;
     try {
       const a = await this.ctx.content.get<Area>('areas', i).catch(() => null); if (!a) { this.later = 4; return false; }
-      if (this.ready) await this.scene.bring(a); if (this.ready) this.world.add([a]); return true;
+      if (this.ready && !(await this.scene.bring(a))) { this.later = 4; return false; } if (this.ready) this.world.add([a]); return true;
     } finally { this.tending = false; }
   }
   private async wake(): Promise<void> {
@@ -208,7 +238,7 @@ export class Play {
         break;
       case 'guarded': s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
       case 'guard-broken': break;
-      case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (!w.deeds.bag.crumb) this.ctx.input.controls(this.buttons()); break;
+      case 'thrown': w.spent(n.what); u.learned('try-toss'); u.counted(); if (this.buttons().length === BUTTONS.length) this.ctx.input.controls(this.buttons()); break;
       case 'lead-fell': s.burst('chip', n.at, 5, 1.8, 0.4); break;
       case 'crashed': s.burst('chip', n.at, 11, 5, 0.9, 2.2); s.burst('dust', n.at, 5, 3, 0.9, 2.4); break;
       case 'carried-off': u.tell(say('carried-off'), 3); break;
@@ -231,7 +261,7 @@ export class Play {
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
       case 'woke': s.shows('wake'); break;
       case 'rested': s.seat(); this.target = null; this.halt(); this.save(); menu.rest(this.s, w, this.t, this.doings()); break;
-      case 'opened': if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
+      case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0, from: this.eye.look }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;
@@ -241,7 +271,7 @@ export class Play {
       case 'burst': s.burst('dust', n.at, 5, 1.8, 0.9, 1.3); break;
       case 'found': {
         s.shows('take');
-        if (n.item === 'crumb') { u.teach('try-toss'); u.counted(); this.ctx.input.controls(this.buttons()); }
+        if (n.item === 'crumb' || n.item === 'pillow') { if (n.item === 'crumb') u.teach('try-toss'); u.counted(); this.ctx.input.controls(this.buttons()); }
         u.tell(say('got', name(n.item)) + (n.count > 1 ? ' × ' + n.count : ''), 3.4);
         // An empty hand takes it at once.
         const slot = gear.slotOf(n.item), both = gear.tables().weapons[w.deeds.worn.right ?? '']?.both;

@@ -62,7 +62,7 @@ wall(-28, -3, -21, -3, 24, 6); wall(-23, 3, -21, 3, 24, 6); wall(-28, -3, -28, 3
 wall(-36.2, 2.4, -36.2, 27, -1, 18); wall(-30.8, -3, -30.8, 27, -1, 18); wall(-36.2, -3, -30.8, -3, 0, 6); wall(-36.2, -3, -36.2, -2.4, 0, 6); wall(-45, 2.6, -36.2, 2.6, 0, 4.4); wall(-45, -2.6, -36.2, -2.6, 0, 4.4);
 pad(-28.4, -3.2, -21, 3.2, 30, 'roof'); pad(-28.4, 3.2, -22.6, 27, 30, 'roof'); pad(-36.4, 27, -22.6, 33.4, 17, 'roof'); pad(-36.4, 2.6, -30.6, 27, 17, 'roof'); pad(-36.4, -3.2, -30.6, 2.6, 6, 'roof'); pad(-45, -2.8, -36.4, 2.8, 4.4, 'roof');
 // Pushed open from either side. Whoever has gone through it finds her out on the plain.
-t.door('westgate', -40, -2.4, -40, 2.4, 0.06, 4.3);
+t.door('westgate', -40, -2.4, -40, 2.4, 0.06, 4.3, undefined, { to: 'field' });
 foe('lead-1', 'leadback', -33.4, 12, 30, 90, { patrol: [[-33.4, 12, 30], [-25.6, 12, 30]] });
 sign('board-west', -21.8, 24, 2.2, 200); item('crumbs-1', 'crumb', -35, 0.06, -2, { count: 4 });
 for (const [x, z, y] of [[-24, 31.6, 12], [-34.8, 1.4, 0.06], [-32.2, -2, 0.06]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, y, 0.8, 'chair'); prop('p-chair', x, y, z, 30); }
@@ -139,7 +139,7 @@ low(-2.9, -1.8, 1.3, -1.8, 96); low(-2.9, 1.8, 1.3, 1.8, 96); low(1.3, -1.8, 1.3
 // The plate by the plumb hangs in the hole; the hollow it falls into is the one beside the lamp, and nothing is in between.
 pad(-2.9, -0.9, -0.7, 0.9, 96, 'planks', { thick: 0.2 }); t.rail(-2.9, -0.9, -0.7, -0.9, 96, 96); t.rail(-2.9, 0.9, -0.7, 0.9, 96, 96); t.rail(-0.7, -0.9, -0.7, 0.9, 96, 96);
 t.door('hatch', -2.9, -0.9, -2.9, 0.9, 96, 1.1, [-4.2, 96, 0], { key: 'rule' });
-t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high', alone: true });
+t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high', alone: true, falls: [0.35, 1.15] });
 foe('straightener', 'straightener', -6, 96, 9, 150, { room: 'pillar-top' });
 t.room('top', 'straightener', [[-19.4, -14.4], [19.4, -14.4], [19.4, 19.4], [-19.4, 19.4]], 95, 114, [{ a: [14, -15], b: [20, -15], y0: 96, y1: 101 }], { gives: 'rule' });
 sign('look-newest', 9.6, 96, 17.4, 200);

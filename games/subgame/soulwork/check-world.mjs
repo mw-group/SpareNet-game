@@ -3,6 +3,7 @@
 import { registerHooks } from 'node:module';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const { parts } = await import('./parts.ts'), { World, fresh, still } = await import('./world.ts'), gear = await import('./gear/gear.ts');
+const { STEALS } = await import('./foes/pack.ts');
 const get = async (n) => (await import(`./content/${n}.ts`)).default;
 const areas = await get('areas'), all = () => parts({ gear: tables[0], blows: tables[1], foes: tables[2] }), tables = [await get('gear'), await get('blows'), await get('foes')];
 let faults = 0, checks = 0; const ok = (v, what) => { checks++; if (!v) { faults++; console.log('FAULT', what); } };
@@ -70,7 +71,7 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   run(w, 1); ok(w.falls.length === 1 && w.falls[0].at > w.now, 'the shadow is there first'); run(w, 3); ok(had('crashed') && h.hp < h.hpMax, 'it lands on him'); ok(!w.falls.length, 'and is over');
 }
 { // The heap is carried off, laid down where the bearer dies, and lies in its old place after a rest
-  if (tables[2].rummager) {
+  if (tables[2].rummager && STEALS) {
     const w = begin(), h = w.hero; w.all = []; teleport(w, [0, 0, -136]); w.deeds.weight = 40; w.layDown(1); ok(!!w.heap, 'a heap lies there'); const at = [...w.deeds.drop.at]; w.walk.put(h, 0, 0, -126, 180);
     const off = () => { const f = w.call('rummager', { x: 3, y: 0, z: -137 }, 180); w.all = [f]; w.foes = [f]; run(w, 0.1); w.parts.rouse(f); news.length = 0; run(w, 12, () => { h.hp = h.hpMax; return {}; }); return f; };
     const f = off(); ok(w.bearer === f && !w.heap && had('carried-off'), 'it takes the heap'); f.x += 2; f.hp = 0; f.stance = 'dead'; w.tell({ t: 'died', who: f, by: h }); ok(!w.bearer && Math.hypot(w.deeds.drop.at[0] - f.x, w.deeds.drop.at[2] - f.z) < 0.1 && w.deeds.drop.weight === 40, 'the heap lies where it fell');

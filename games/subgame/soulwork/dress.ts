@@ -11,20 +11,48 @@ export interface Kit {
   road?: string; steps?: string; pier?: string; pillar?: string; rail?: string; counter?: string; pan?: string; ladder?: string;
   /** Looks of floors that the road stands for. */
   roads: string[];
+  /** The road's piece is so many metres wide, else 4, and so thick. */
+  plate?: [wide: number, thick: number];
   /** The walls by their look: storeys of 4 m that take turns, the uppermost with its cap, `high` metres; `front`: it has no back, and its face lies so far before its middle line, its hollows `back` behind that; `deep` else its thickness. `tall`: may be stretched so far upwards. */
   walls: Record<string, { mid: string[]; top: string; high: number; front?: number; back?: number; deep: number; pier?: boolean; tall?: number }>;
   /** What stands for a heap of crates (look `crate`): 2.6 wide, 1.5 high, 1.6 deep. */
   crates?: string;
   /** Rock walls with their middle here are a third lighter in the shade: one walks close along them, dark clothes before dark rock. */
   pale?: [x: number, z: number][];
+  /** And these stand at the end of a deep cut, where the sun does not come. */
+  dim?: [x: number, z: number][];
+  /** Single things that stand for one block of the map, or for a few side by side, by its look. */
+  things?: Record<string, Single | Single[]>;
+  /** Which way such a thing looks, near x, z: the map only knows its block. */
+  turned?: [x: number, z: number, yaw: number][];
+  /** Walls that are painted only on the side one is on, `wide` and `high` metres a piece; around `mid` (x, z) one stands inside. Those farther out than `out` are looked at from outside, in pieces `big` times as large. */
+  skin?: Record<string, { mid: string[]; wide: number; high: number; at: [number, number]; out: number; big: number }>;
+  /** Heaps of furniture (look `heap`): a face 4 wide and 3 high, open behind, and what lies on its upper edge, 1.2 deep and high. */
+  heap?: { face: string; top: string };
+  /** Something thin and very high (a block of that look), in pieces of `high` metres on its lower end, which is `foot` high. */
+  pole?: { look: string; mid: string; tip: string; high: number; foot: number; bright?: boolean };
+  /** A cord on the ground (floors of that look), in pieces of 4 m. */
+  cord?: { look: string; name: string };
+  /** One part for several blocks: these looks, walls and floors, within `r` of x, z are left out. */
+  stands?: { name: string; at: [number, number, number]; yaw: number; looks: string[]; r: number }[];
+  /** The wall that falls over (Floor.door), stood on its foot. */
+  gable?: string;
+  /** A door frame, 5 wide and 3.6 high, for a lintel (floor of look `beam`) and its two jambs. */
+  frame?: string;
+  /** A lamp on 2.2 m of rope. */
+  hangs?: string;
+  /** Parts that stand where the map has nothing: name, x, y, z, turn. */
+  set?: [string, number, number, number, number][];
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
   only?: [number, number, number, number];
 }
+/** `size`: wide, high, deep. `from`: where its origin lies in that box, from 0 to 1 across and up, else in the middle at the bottom. `tall`: it keeps its height. `thin`: it keeps its width and depth. `turn`: its long side runs the other way. `walls`: only for blocks of about its height and at least its width. */
+export interface Single { name: string; size: [number, number, number]; from?: [number, number]; tall?: boolean; thin?: boolean; turn?: number; walls?: boolean }
 const made = (name: string | undefined): name is string => !!name && !!MODELS[name];
 
-export interface Dressed { parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number> }
+export interface Dressed { parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
 
 /** Parts are stretched by no more than this, so that the brush strokes keep their size. */
 const LEAST = 0.48, MOST = 1.5;
@@ -65,7 +93,7 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 }
 
 export function dress(a: Area, kit: Kit): Dressed {
-  const out: Dressed = { parts: [], gone: new Set(), lower: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
+  const out: Dressed = { parts: [], gone: new Set(), lower: new Map(), body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
   const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean = 0, below = under(x, y, z)): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: UNDER } : {}) } }); };
@@ -74,10 +102,10 @@ export function dress(a: Area, kit: Kit): Dressed {
     const b = f.bears === undefined ? box(f) : null; if (!b || !inside((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)) continue;
     const at = (x: number, z: number): number => f.p.find((p) => p[0] === x && p[1] === z)![2], y = at(b.x0, b.z0), ex = at(b.x1, b.z0) - y, ez = at(b.x0, b.z1) - y;
     if (kit.road && kit.roads.includes(f.look) && !ex && !ez) {
-      const nx = times(b.x1 - b.x0, 4), nz = times(b.z1 - b.z0, 4); if (!nx || !nz) continue; const wx = (b.x1 - b.x0) / nx, wz = (b.z1 - b.z0) / nz;
+      const [tile, thick] = kit.plate ?? [4, 0.06], nx = times(b.x1 - b.x0, tile), nz = times(b.z1 - b.z0, tile); if (!nx || !nz) continue; const wx = (b.x1 - b.x0) / nx, wz = (b.z1 - b.z0) / nz;
       // Turned by halves only: a quarter turn would swap the two stretches.
-      for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) put(kit.road, b.x0 + (i + 0.5) * wx, y, b.z0 + (k + 0.5) * wz, ((i * 7 + k * 5) % 3) % 2 * 180, [wx / 4, 1, wz / 4]);
-      out.lower.set(f, 0.06);
+      for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) put(kit.road, b.x0 + (i + 0.5) * wx, y, b.z0 + (k + 0.5) * wz, ((i * 7 + k * 5) % 3) % 2 * 180, [wx / tile, 1, wz / tile]);
+      out.lower.set(f, thick);
     } else if (kit.steps && f.look === 'steps' && !!ex !== !!ez) {
       const along = ex ? b.x1 - b.x0 : b.z1 - b.z0, across = ex ? b.z1 - b.z0 : b.x1 - b.x0, up = ex || ez, n = times(along, 4), m = times(across, 4); if (!n || !m) continue;
       const rise = Math.abs(up) / n; if (rise / 2 < LEAST || rise / 2 > MOST) continue;
@@ -90,6 +118,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     }
   }
 
+  furnish(a, kit, out, put, under);
   // The painted plate is walked on 0.32 m above its origin.
   if (made(kit.pan)) for (const f of a.floors) { const b = f.look === 'pan' ? box(f) : null; if (b) { put(kit.pan, (b.x0 + b.x1) / 2, f.p[0][2] - 0.32, (b.z0 + b.z1) / 2, 0, [(b.x1 - b.x0) / 8, 1, (b.z1 - b.z0) / 8]); out.gone.add(f); } }
   // Ladders go on a little above the edge.
@@ -150,7 +179,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     if (out.gone.has(w)) continue;
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
     const n = times(long, 4); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
-    const pale = kit.pale?.some((p) => Math.hypot(p[0] - (w.a[0] + w.b[0]) / 2, p[1] - (w.a[1] + w.b[1]) / 2) < 2) ? 1.35 : 1;
+    const pale = kit.pale?.some((p) => Math.hypot(p[0] - (w.a[0] + w.b[0]) / 2, p[1] - (w.a[1] + w.b[1]) / 2) < 2) ? 1.35 : 1, dim = kit.dim?.some((p) => Math.hypot(p[0] - (w.a[0] + w.b[0]) / 2, p[1] - (w.a[1] + w.b[1]) / 2) < 1);
     // What has only a front looks to where there is ground at its foot; its back, seen from afar at most, is the simple form. Holding up the ground there, it needs none.
     let ways = [0], cap = s.mid.length === 0 || !roofed(w), open = false, holds = false; const nx = -dz / long, nz = dx / long;
     if (s.front) { const p = beside(w, 1), q = beside(w, -1), first = p >= q ? 0 : 180; open = Math.abs(p - q) < 1 || Math.max(p, q) <= 0; holds = Math.min(p, q) < 0; ways = holds && !open ? [first] : [first, 180 - first]; if (holds) cap = false; }
@@ -172,7 +201,7 @@ export function dress(a: Area, kit: Kit): Dressed {
         // One simple piece of rock stands for three.
         const deep = s.front && q + 3 <= m && simple(q) && simple(q + 1) && simple(q + 2) ? 3 : 1, name = q === m ? s.top : s.mid[(i + q) % s.mid.length];
         // Pieces side by side reach a finger into each other, one a little thicker, or the sky would shine through as a thin line.
-        put(simple(q) ? plain(q === m ? name : s.mid[0] ?? name) : name, px + nx * off, w.y0 + q * 4 * k, pz + nz * off, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k * deep, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? shadeOf(fx, fz, pale) : undefined); q += deep;
+        put(simple(q) ? plain(q === m ? name : s.mid[0] ?? name) : name, px + nx * off, w.y0 + q * 4 * k, pz + nz * off, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k * deep, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? (dim ? DIM : shadeOf(fx, fz, pale)) : undefined); q += deep;
       }
     }
     // The low wall is open at its ends: where it meets nothing, a thin piece across shuts it.
@@ -216,4 +245,79 @@ export function dress(a: Area, kit: Kit): Dressed {
   }
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model]) put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]); }
   return out;
+}
+
+type Put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean?: number, below?: boolean) => void;
+/** Furniture, the walls of a shaft, and what else stands for a block of its own. */
+function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y: number, z: number) => boolean): void {
+  const angle = (p: number, q: number): number => Math.abs(((p - q) % 360 + 540) % 360 - 180);
+  for (const [name, x, y, z, turn] of kit.set ?? []) if (made(name)) put(name, x, y, z, turn, [1, 1, 1]);
+  for (const s of kit.stands ?? []) if (made(s.name)) {
+    put(s.name, ...s.at, s.yaw, [1, 1, 1]); const near = (x: number, z: number): boolean => Math.hypot(x - s.at[0], z - s.at[2]) < s.r;
+    for (const w of a.walls) if (!w.door && s.looks.includes(w.look) && near((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) out.gone.add(w);
+    for (const f of a.floors) if (s.looks.includes(f.look) && near(f.p.reduce((n, c) => n + c[0], 0) / f.p.length, f.p.reduce((n, c) => n + c[1], 0) / f.p.length)) out.gone.add(f);
+  }
+  if (kit.cord && made(kit.cord.name)) for (const f of a.floors) if (f.look === kit.cord.look && f.p.length === 4) {
+    const m = (i: number, k: number): [number, number] => [(f.p[i][0] + f.p[k][0]) / 2, (f.p[i][1] + f.p[k][1]) / 2], e = Math.hypot(f.p[0][0] - f.p[1][0], f.p[0][1] - f.p[1][1]) > Math.hypot(f.p[1][0] - f.p[2][0], f.p[1][1] - f.p[2][1]), [p, q] = e ? [m(0, 3), m(1, 2)] : [m(0, 1), m(2, 3)], long = Math.hypot(q[0] - p[0], q[1] - p[1]), n = times(long, 4); if (!n) continue;
+    for (let i = 0; i < n; i++) put(kit.cord.name, p[0] + (q[0] - p[0]) * (i + 0.5) / n, f.p[0][2] - (f.thick ?? 0.05), p[1] + (q[1] - p[1]) * (i + 0.5) / n, Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * DEG, [long / n / 4, 0.6, 0.6]); out.gone.add(f);
+  }
+  // What hangs from a roof hangs straight: a rope and the weight below it are one lamp.
+  if (made(kit.hangs)) for (const w of a.walls) if (w.look === 'rope' && w.y1 - w.y0 > 4 && w.y1 - w.y0 < 8) {
+    const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2, l = a.walls.find((o) => o.look === 'lead' && !o.door && Math.hypot((o.a[0] + o.b[0]) / 2 - x, (o.a[1] + o.b[1]) / 2 - z) < 0.2 && Math.abs(o.y1 - w.y0) < 0.2); if (!l) continue;
+    put(kit.hangs, x, l.y0, z, 0, [1, 1, 1]); out.gone.add(l); out.body.set(w, { ...w, y0: l.y0 + 2.18 });
+  }
+  // A frame leans as the floor does that it was built on.
+  if (made(kit.frame)) for (const f of a.floors) {
+    const b = f.look === 'beam' ? box(f) : null; if (!b) continue; const wide = Math.max(b.x1 - b.x0, b.z1 - b.z0), flat = b.x1 - b.x0 > b.z1 - b.z0; if (Math.abs(wide - 5) > 0.3) continue;
+    const y = level(f, (b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2), up = flat ? level(f, b.x1, b.z0) - level(f, b.x0, b.z0) : 0, x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; put(kit.frame, x, y - 3.65, z, flat ? 0 : 90, [wide / 5, 1, 1], undefined, Math.atan2(up, wide) * DEG); out.gone.add(f);
+    for (const w of a.walls) if (w.look === 'beam' && w.y1 - w.y0 > 3 && w.y1 - w.y0 < 4 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) < 1 && w.a[0] > b.x0 - 0.3 && w.a[0] < b.x1 + 0.3 && w.a[1] > b.z0 - 0.3 && w.a[1] < b.z1 + 0.3 && Math.abs(w.y1 - y) < 1) out.gone.add(w);
+  }
+  const heaps = a.walls.filter((w) => w.look === 'heap');
+  for (const w of a.walls) {
+    if (w.door || out.gone.has(w) || out.body.has(w)) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, ux = dx / long, uz = dz / long, nx = -uz, nz = ux, turn = Math.atan2(-dz, dx) * DEG, all = w.y1 - w.y0, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
+    const pole = kit.pole; if (pole && w.look === pole.look && made(pole.mid) && made(pole.tip)) { const n = Math.round((all - pole.foot) / pole.high), k = (all - pole.foot) / n / pole.high, c = pole.bright ? '#ffffff' : undefined; put(pole.tip, x, w.y0, z, 0, [1, 1, 1], c); for (let i = 0; i < n; i++) put(i > 5 ? plain(pole.mid) : pole.mid, x, w.y0 + pole.foot + i * pole.high * k, z, 0, [1, k, 1], c); out.gone.add(w); continue; }
+
+    const skin = kit.skin?.[w.look]; if (skin && skin.mid.every(made)) {
+      const outer = Math.hypot(x - skin.at[0], z - skin.at[1]) > skin.out, side = ((skin.at[0] - x) * nx + (skin.at[1] - z) * nz > 0) !== outer ? 1 : -1, size = outer ? skin.big : 1, n = Math.max(1, Math.round(long / skin.wide / size)), m = Math.max(1, Math.round(all / skin.high / size)); if (long / n / skin.wide / size < 0.25) continue;
+      const off = w.t / 2 * side, back = 0.05;
+      for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) {
+        // Turned over by a number that has nothing to do with rows, so that no pattern shows. The hollow of the second one is pressed flat.
+        const u = (i + 0.5) / n, pick = (i * 7 + k * 11 + Math.round(x + z)) % 9 === 4 && !outer ? 1 : 0, name = skin.mid[pick] ?? skin.mid[0];
+        put(name, w.a[0] + dx * u + nx * off, w.y0 + k * all / m, w.a[1] + dz * u + nz * off, turn + (side > 0 ? 0 : 180), [long / n / skin.wide, all / m / skin.high, pick ? 0.16 : 1], undefined, 0, false);
+      }
+      out.body.set(w, { ...w, a: [w.a[0] - nx * back / 2 * side, w.a[1] - nz * back / 2 * side], b: [w.b[0] - nx * back / 2 * side, w.b[1] - nz * back / 2 * side], t: w.t - back }); continue;
+    }
+
+    if (w.look === 'heap' && kit.heap && made(kit.heap.face) && made(kit.heap.top)) {
+      // Under a floor it ends straight; in the open its upper edge is furniture that lies as it fell.
+      const open = !a.floors.some((f) => over(f, x, z) && f.p.every((c) => c[2] > w.y1 - 0.8)) && all > 2, cap = open ? Math.min(1, all / 4) : 0, high = all - cap * 1.2, m = Math.max(1, Math.round(high / 3)), deep = 0.7;
+      const inside = (px: number, py: number, pz: number): boolean => heaps.some((o) => o !== w && o.y0 < py && o.y1 > py + 0.5 && apart(o, px, pz) < o.t / 2 && ((px - o.a[0]) * (px - o.b[0]) + (pz - o.a[1]) * (pz - o.b[1])) < 0);
+      for (const [side, size, off, ax, az, ox, oz] of [[0, long, w.t / 2, ux, uz, nx, nz], [180, long, w.t / 2, ux, uz, -nx, -nz], [90, w.t, long / 2, nx, nz, ux, uz], [-90, w.t, long / 2, nx, nz, -ux, -uz]] as const) {
+        if (size < 0.5) continue; const wide = size + 0.36, n = Math.max(1, Math.round(wide / 4));
+        for (let i = 0; i < n; i++) {
+          const u = ((i + 0.5) / n - 0.5) * wide, px = x + ax * u + ox * off, pz = z + az * u + oz * off;
+          for (let k = 0; k < m; k++) { const y = w.y0 + k * high / m; if (!inside(px + ox * 0.4, y + high / m / 2, pz + oz * 0.4)) put(kit.heap.face, px, y, pz, turn + side, [wide / n / 4 * (((i + k) % 2) || side % 180 ? 1 : 1.004), high / m / 3, deep]); }
+          if (cap) for (let q = 0, r = side % 180 ? 1 : Math.max(1, Math.round(w.t / 2 / 1.2)); q < r; q++) { const inn = side % 180 ? 0 : w.t / 2 / r, back = q * inn; put(q ? plain(kit.heap.top) : kit.heap.top, px - ox * back, w.y0 + high - (0.02 + ((i * 5 + q * 3) % 4) * 0.05) * cap, pz - oz * back, turn + side, [wide / n / 4, cap, side % 180 ? 0.7 : Math.max(0.3, inn / 1.2)]); }
+        }
+      }
+      out.body.set(w, { ...w, y1: w.y0 + high - 0.04, t: Math.max(0.1, w.t - 0.06), a: [w.a[0] + ux * 0.03, w.a[1] + uz * 0.03], b: [w.b[0] - ux * 0.03, w.b[1] - uz * 0.03] }); continue;
+    }
+
+    const list = [kit.things?.[w.look] ?? []].flat().filter((o) => made(o.name)); if (!list.length) continue;
+    // A flat thing that stands on its end.
+    const flat = list.find((o) => o.size[1] < o.size[0] * 0.4); if (flat && all > w.t * 3) { const [fw, fh, fd] = flat.size, up = turn + 90; put(flat.name, x + Math.cos(up / DEG) * w.t / 2, w.y0 + all / 2, z - Math.sin(up / DEG) * w.t / 2, up, [all / fw, w.t / fh, long / fd], undefined, 90); out.gone.add(w); continue; }
+    const far = (o: Single): number => Math.abs(Math.log(Math.max(long, w.t) / Math.max(o.size[0], o.size[2]))), q = list.find((o) => o.walls && all > o.size[1] * 0.8 && long > o.size[0] * 0.8) ?? list.filter((o) => !o.walls).reduce((m, o) => (far(o) < far(m) ? o : m));
+    const [sw, sh, sd] = q.size, fits = (k: number, least = 0.4): boolean => k >= least && k <= 2.6;
+    // What lies: a tall thing in a low, long block.
+    if (sh > sw * 1.4 && !q.thin && all < long * 0.7) { if (fits(all / sw) && fits(long / sh) && fits(w.t / sd)) { put(q.name, x + ux * long / 2, w.y0 + all / 2, z + uz * long / 2, turn, [all / sw, long / sh, w.t / sd], undefined, 90); out.gone.add(w); } continue; }
+    const strain = (l: number, t: number): number => Math.abs(Math.log(l / Math.max(1, Math.round(l / sw)) / sw)) + Math.abs(Math.log(t / sd)), cross = !q.thin && strain(w.t, long) < strain(long, w.t), l = cross ? w.t : long, t = cross ? long : w.t;
+    const n = q.thin || all / sh > 1.5 ? 1 : Math.max(1, Math.round(l / sw)), kx = q.thin ? 1 : l / n / sw, ky = q.tall && all < sh ? 1 : all / sh, kz = q.thin ? 1 : t / sd; if (!fits(kx) || !fits(ky) || !fits(kz, 0.2)) continue;
+    const base = turn + (cross ? 90 : 0) + (q.turn ?? 0), want = (kit.turned ?? []).find((c) => Math.hypot(c[0] - x, c[1] - z) < 1.2)?.[2], face = want !== undefined && angle(base, want) > 90 ? base + 180 : base, c = Math.cos(face / DEG), g = Math.sin(face / DEG), [fx, fy] = q.from ?? [0.5, 0];
+    for (let i = 0; i < n; i++) { const u = ((i + fx) / n - 0.5) * l; put(q.name, x + c * u, w.y0 + fy * all, z - g * u, face, [kx, ky, kz], undefined, 0, under(x, w.y0, z)); }
+    out.gone.add(w);
+  }
+  // The cord has its weight already.
+  if ([kit.things?.rope ?? []].flat().some((o) => made(o.name))) for (const w of a.walls) if (w.look === 'lead' && !w.door && a.walls.some((o) => o.look === 'rope' && out.gone.has(o) && apart(o, (w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2) < 0.2 && Math.abs(o.y0 - w.y1) < 0.2)) out.gone.add(w);
+  // Where the map has the thing itself beside its block, one of the two is enough.
+  for (const p of a.props) for (const w of a.walls) if (w.look === p.model.slice(2) && Math.hypot((w.a[0] + w.b[0]) / 2 - p.at[0], (w.a[1] + w.b[1]) / 2 - p.at[2]) < 0.3) { out.gone.add(w); if (MODELS[p.model]) out.parts = out.parts.filter((o) => !((o.part as { name: string }).name === p.model && Math.hypot(o.x - p.at[0], o.z - p.at[2]) < 0.3)); }
 }

@@ -27,6 +27,8 @@ export class Eye {
   /** At once behind the hero. */
   behind(h: Body): void { this.yaw = h.face; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.locked = 0; this.mx = this.my = this.mz = 0; this.bend = this.steep = this.wayO = this.wayP = this.tight = this.slow = this.near = this.drawn = 0; }
 
+  /** Seconds that he still counts as on a lift: the point the eye hangs on comes after him. */
+  private ride = 0;
   private rise = 0; private top = { x: 0, y: 0, z: 0 }; private dir: [number, number, number] = [0, 0, 1]; private wide = FOV; private slow = 0;
   /** Going round a wall: how far the eye stands to the side of its own direction and above it, and where it is bound for. `yaw` stays as it is, so that "ahead" does not turn under his hand. */
   private bend = 0; private steep = 0; private wayO = 0; private wayP = 0; private tight = 0; private stay = 0;
@@ -97,8 +99,15 @@ export class Eye {
     const from = { x: head.x + cx, y: head.y, z: head.z + cz };
     const to = { x: from.x - Math.sin(b) * Math.cos(p) * this.far, y: from.y + Math.sin(p) * this.far, z: from.z - Math.cos(b) * Math.cos(p) * this.far };
     const clear = ground.ray(from, to, skin) * this.far;
-    // In at once, out slowly: a pillar that passes must not pump the picture.
-    this.room = clear < this.room ? Math.max(clear, soft(this.room, clear, 30, dt)) : soft(this.room, clear, 3.2, dt); if (this.room > clear) this.room = clear;
+    // On a lift the galleries go by above and below: it draws in before the next one comes and stays there until that is past, softly both ways.
+    this.ride = h.way === 'lift' ? 0.6 : this.ride - dt; if (this.ride > 0) {
+      // The boards at which it stops he goes right through, and their railing is all round him: they do not count, and so it is measured level.
+      const at = (d: number): number => { const m = ground.ray({ ...from, y: from.y + d }, { ...to, y: from.y + d }, skin) * this.far; return m < 0.95 ? this.far : m; }, now = at(0);
+      let next = now; for (let d = 1; d <= 8; d++) next = Math.min(next, at(d), at(-d)); this.room = soft(this.room, next, 3, dt); if (this.room > now) this.room = now;
+    } else {
+      // In at once, out slowly: a pillar that passes must not pump the picture.
+      this.room = clear < this.room ? Math.max(clear, soft(this.room, clear, 30, dt)) : soft(this.room, clear, 3.2, dt); if (this.room > clear) this.room = clear;
+    }
     this.drawn = soft(this.drawn, this.near * Math.max(0, Math.min(1, this.room - 2.4)), this.near ? 4 : 2, dt);
     const q = this.room * (1 - this.drawn) / this.far, eye = { x: from.x + (to.x - from.x) * q, y: from.y + (to.y - from.y) * q, z: from.z + (to.z - from.z) * q };
     // Pressed against a wall it looks over the hero's shoulder from a little higher, as far as the ceiling allows.

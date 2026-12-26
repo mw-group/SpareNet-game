@@ -210,7 +210,7 @@ export class Ear {
       case 'lit': this.play('lamp-lit'); break;
       case 'rested': this.after(this.now.has('lamp-lit') ? 1.6 : 0, 'rest', 0.9); this.resting = true; this.music('lamp', 2.5, 0.5); break;
       case 'woke': this.play('wake'); this.walks.clear(); this.aware.clear(); break;
-      case 'opened': { if (n.id === 'plumb') { this.play('plumb-falls'); break; }
+      case 'opened': { if (n.id === 'pillar-plumb') { this.play('plumb-falls'); break; }
         // A wall that turns over and lies as a slope lands after a little more than a second.
         if (w.areas.some((a) => a.floors.some((f) => f.door === n.id))) { this.play('drop-loose'); this.after(1.1, 'drop-wardrobe'); break; }
         const d = w.areas.flatMap((a) => a.doors).find((q) => q.id === n.id); this.play(d && !d.side ? 'door' : 'bar'); if (d?.side) this.after(0.9, 'door', 0.8); break; }
