@@ -176,7 +176,7 @@ t.ladder('underladder', [36, 9, -120.3], [36, 24, -118.9], 0, { first: 'low' });
 // ───── 7. Up to the gate. From here on it is quiet.
 slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -119.4, 10, 15, ROCK); wall(20, -136, 26, -136, 15.5, 9.3, ROCK); low(30, -136, 34, -136, 16); rail(30, -136, 30, -120, 16, 24, 'low'); cliff(29.2, -136, 29.2, -120, -60, 16);
 foe('steps-1', 'tethered', 28, 24, -116, 180);
-pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -116, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -119.78, 35.4, -119.78, 24); low(36.6, -119.78, 38.6, -119.78, 24); low(16, -119.78, 26.4, -119.78, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
+pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -116, 36, -113, 24); /* before the board it is only knee high, so that one sees down over it; what stops the feet goes on */ wall(36, -113, 36, -108, 24, 0.42, { t: 0.4, look: 'low' }); wall(36, -113, 36, -108, 24, 1.1, { t: 0.4, look: 'unseen' }); low(36, -96, 36, -82, 24); low(30, -119.78, 35.4, -119.78, 24); low(36.6, -119.78, 38.6, -119.78, 24); low(16, -119.78, 26.4, -119.78, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
 cliff(35.2, -116.8, 35.2, -82, -60, 24);
 // Over this low wall one has both at once: the white town up in the north-west, the dark one far down in the south-east, and the beam between them.
 sign('look-view', 35.1, 24, -112, 90); sight([34.4, 25.7, -112], [-400, 70, -172], 'the high town, from before the gate'); sight([35.4, 25.7, -112], [80, 6.4, -30], 'towards the low town, from the same place');
