@@ -23,15 +23,15 @@ const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
 /** What to show instead while a clip is not made yet. */
 const ELSE: Record<string, string> = {
   light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', take: 'ready', push: 'ready', wake: 'ready', dragged: 'caught', 'sit-down': 'rest', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
-  'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', land: 'ready', rest: 'ready', climb: 'fall',
+  'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', glide: 'guard', land: 'ready', rest: 'ready', climb: 'fall',
   idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', guard: 'ready', 'guard-walk': 'walk',
 };
 /** Hands that hold something the file has itself: the item and the name of its mesh. */
 const OWN: Record<string, string> = { sword: 'sword' };
 
 /** How a shield sits on the left hand, as turns in degrees: before a raised arm, along the leg on a hanging one, upright on a bent one. */
-const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45];
-const BEARING: Record<string, number[]> = { guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
+const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-45, 0, 0];
+const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
@@ -89,7 +89,8 @@ export class Figure {
   /** Which clip, and at which of its moments; without one it runs by itself at `speed`. */
   private which(b: Body, cut: Cut | null, busy: string, v: number): { name: string; at?: number; speed?: number } {
     if (b.stance === 'dead') return { name: 'die', at: b.t };
-    if (b.way === 'fall') return { name: 'fall', speed: 1 };
+    // Under an umbrella he hangs still.
+    if (b.way === 'fall') return b.guard ? { name: 'glide', speed: 0.5 } : { name: 'fall', speed: 1 };
     // Hands and feet go with the rungs, up and down.
     if (b.way === 'climb' && b.over !== undefined && this.man.clips.includes('climb-off')) return { name: 'climb-off', at: b.over };
     if (b.way === 'climb') return { name: 'climb', at: (((b.y / RISE) % 1) + 1) % 1 * ROUND };
