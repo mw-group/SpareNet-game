@@ -3,7 +3,7 @@
 // Part axes in the game: y up, the front looks to +z; x is turned over against the file.
 
 import type { Part } from '../../../engine/api/stage3d';
-import { MODELS } from './models';
+import { CHIPS, MODELS, WALLPICS } from './models';
 import { DEG, type Area, type Floor, type Wall } from './types';
 
 export interface Kit {
@@ -72,7 +72,7 @@ export interface Kit {
 export interface Single { name: string; size: [number, number, number]; from?: [number, number]; tall?: boolean; thin?: boolean; turn?: number; walls?: boolean }
 const made = (name: string | undefined): name is string => !!name && !!MODELS[name];
 
-export interface Dressed { parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
+export interface Dressed { /** Flat faces of walls and parts on which a picture that repeats is laid. */ faces: { x: number; z: number; part: Part; pic: string; /** Only drawn while one is in this area, or only while one is not. */ side?: 'near' | 'far' }[]; parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
 
 /** Parts are stretched by no more than this, so that the brush strokes keep their size. */
 const LEAST = 0.48, MOST = 1.5;
@@ -141,7 +141,7 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 }
 
 export function dress(a: Area, kit: Kit): Dressed {
-  const out: Dressed = { parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
+  const out: Dressed = { faces: [], parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
   const lit = new Set(kit.own?.names.flatMap((n) => [n, n + '-far']));
@@ -202,6 +202,7 @@ export function dress(a: Area, kit: Kit): Dressed {
     for (const w of row) out.gone.add(w);
   }
 
+  flats(a, kit, out, under);
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -311,7 +312,8 @@ export function dress(a: Area, kit: Kit): Dressed {
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]); }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }
   unglued(out.parts);
-  if (kit.tones) for (const { x, z, part } of out.parts) { const p = part as { at: [number, number, number]; color?: string }, t = tone(a, kit, x, p.at[1] + 1.5, z); if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
+  lays(a, out); chipped(a, out);
+  if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q; if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
   return out;
 }
 
@@ -415,4 +417,76 @@ function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y
   if ([kit.things?.rope ?? []].flat().some((o) => made(o.name))) for (const w of a.walls) if (w.look === 'lead' && !w.door && a.walls.some((o) => o.look === 'rope' && out.gone.has(o) && apart(o, (w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2) < 0.2 && Math.abs(o.y0 - w.y1) < 0.2)) out.gone.add(w);
   // Where the map has the thing itself beside its block, one of the two is enough.
   for (const p of a.props) for (const w of a.walls) if (w.look === p.model.slice(2) && Math.hypot((w.a[0] + w.b[0]) / 2 - p.at[0], (w.a[1] + w.b[1]) / 2 - p.at[2]) < 0.3) { out.gone.add(w); if (MODELS[p.model]) out.parts = out.parts.filter((o) => !((o.part as { name: string }).name === p.model && Math.hypot(o.x - p.at[0], o.z - p.at[2]) < 0.3)); }
+}
+
+
+const wallpics = (a: Area) => WALLPICS[a.kit ?? a.id];
+const hex = (v: number): string => { const h = Math.round(255 * Math.max(0, Math.min(1, v))).toString(16).padStart(2, '0'); return `#${h}${h}${h}`; };
+/** How light a face stands to the sun: the shaded side is no darker than this share of the lit one. */
+const SHADED = 0.6;
+/** A weak light from the side the sun does not reach: there the painting is still seen. */
+export const FILL = { at: [LIGHT.dir[0] * 1e4, LIGHT.dir[1] * 1e4, LIGHT.dir[2] * 1e4] as [number, number, number], color: '#ffffff', radius: 1e7, power: 0.25 };
+/** Parts that keep their shape and take the new picture. */
+function lays(a: Area, out: Dressed): void {
+  const pics = wallpics(a)?.parts; if (!pics) return;
+  out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } out.faces.push({ ...o, pic }); } return !pic; });
+}
+/** Broken stones where the walls end in a straight line. */
+const chipped = (a: Area, out: Dressed): void => { if (a.id === 'gate') for (const q of CHIPS) out.faces.push({ x: q.at[0], z: q.at[2], pic: 'masonry', part: { ...q, color: '#e0e0e0' } }); };
+/** A wall as flat faces: dark at its foot, in its corners and under what covers it, lighter in between. */
+function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): void {
+  const pics = wallpics(a)?.looks; if (!pics) return;
+  const lamps = [...a.rests.map((r) => r.at), ...a.lamps.map((l) => l.at)];
+  for (const w of a.walls) {
+    const pic = pics[w.look]; if (!pic || w.door || out.gone.has(w) || out.body.has(w) || kit.skin?.[w.look]) continue;
+    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], bare = Math.hypot(dx, dz); if (bare < 0.05) continue;
+    const ux = dx / bare, uz = dz / bare;
+    // At a corner each wall goes on to the outer side of the other one, else a notch stays open there.
+    const reach = (p: [number, number]): number => Math.max(0, ...a.walls.filter((q) => q !== w && !q.door && !out.body.has(q) && pics[q.look] && q.y0 < w.y0 + 1 && q.y1 > w.y1 - 1 && [q.a, q.b].some((c) => Math.hypot(c[0] - p[0], c[1] - p[1]) < 0.3) && Math.abs((q.b[0] - q.a[0]) * uz - (q.b[1] - q.a[1]) * ux) > 0.9 * Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1])).map((q) => q.t / 2));
+    const ea = reach(w.a), eb = reach(w.b), long = bare + ea + eb, all = w.y1 - w.y0, turn = Math.atan2(-dz, dx) * DEG;
+    const face = (cx: number, cz: number, ox: number, oz: number, size: number, yaw: number, main: boolean): void => {
+      // The floors that touch this side, and what lies over it.
+      const feet = new Set<number>(); let roof = false;
+      for (let u = 0.4; u < size || u === 0.4; u += 1.2) {
+        const k = Math.min(u, size - 0.1) - size / 2, x = cx + (main ? ux : -oz) * k + ox * 0.5, z = cz + (main ? uz : ox) * k + oz * 0.5;
+        for (const f of a.floors) if (f.look !== 'unseen' && f.look !== 'rail' && over(f, x, z)) { const y = ground(f, x, z); if (y > w.y0 - 0.4 && y < w.y1 - 0.4) feet.add(Math.round(y * 2) / 2); else if (y >= w.y1 - 0.4 && y < w.y1 + 1.5) roof = true; }
+      }
+      // Heights with their light: 0 dark, 1 light.
+      const rows: [number, number][] = [[w.y0, [...feet].some((y) => Math.abs(y - w.y0) < 0.6) ? 0 : 1], [w.y1, roof ? 0 : 1]], add = (y: number, l: number): void => { if (y > w.y0 + 0.3 && y < w.y1 - 0.3 && !rows.some((r) => Math.abs(r[0] - y) < 0.3)) rows.push([y, l]); };
+      const some = [...feet].sort((p, q) => p - q).slice(0, feet.size > 3 ? 1 : 3);  // beside stairs only the lowest foot counts
+      for (const y of some) add(y, 0); for (const y of some) { add(y + 1.7, 1); if (y > w.y0 + 2.5) add(y - 1.4, 1); } if (roof) add(w.y1 - 1.4, 1); if (rows[0][1] === 0 && all > 2.2) add(w.y0 + 1.7, 1);
+      const cols: [number, number][] = [[-size / 2, 1], [size / 2, 1]], put = (u: number, l: number): void => { if (Math.abs(u) < size / 2 - 0.2 && !cols.some((r) => Math.abs(r[0] - u) < 0.2)) cols.push([u, l]); };
+      if (main) for (const i of [0, 1]) {
+        const e = i ? size / 2 : -size / 2, x = cx + ux * e + ox * 0.7, z = cz + uz * e + oz * 0.7;
+        if (a.walls.some((q) => q !== w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.look !== 'low' && q.y0 < w.y0 + 1.5 && q.y1 > w.y0 + 1.5 && apart(q, x, z) < q.t / 2 + 0.35 && Math.abs((q.b[0] - q.a[0]) * uz - (q.b[1] - q.a[1]) * ux) > 0.4 * Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]))) { cols[i][1] = 0; put(e + (i ? -1 : 1) * Math.min(1.5, size / 2), 1); }
+      }
+      // The light of a lamp is worked out at the corners of the faces.
+      const my = (w.y0 + w.y1) / 2; for (const l of lamps) { const u = (l[0] - cx) * ux + (l[2] - cz) * uz, off = Math.abs((l[0] - cx) * ox + (l[2] - cz) * oz); if (main && off < 9 && Math.abs(u) < size / 2 + 9 && Math.abs(l[1] - my) < all / 2 + 9) { for (let q = -8; q <= 8; q += 2) put(u + q, 1); for (let q = -4; q <= 6; q += 2) add(l[1] + q, 1); } }
+      rows.sort((p, q) => p[0] - q[0]); if (all > 1 && rows.every((q) => !q[1])) rows.splice(1, 0, [(w.y0 + w.y1) / 2, 1]); cols.sort((p, q) => p[0] - q[0]);
+      const [lx, ly, lz] = LIGHT.dir, sun = -(ox * lx + oz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)), want = Math.max(SHADED, Math.min(1, k * 1.02));
+      // Rock is repeated too: what the eye reads from afar are upright clefts at unequal distances, a tone of its own between two of them, and light and dark in patches of many metres.
+      const dice = (n: number): number => { const v = Math.sin(cx * 12.9898 + cz * 78.233 + yaw * 3.7 + n * 37.719) * 43758.5453; return v - Math.floor(v); }, clefts: number[] = [], wild = main && pic === 'crag' && size > 8 && all > 6;
+      if (wild) {
+        for (let u = -size / 2 + 3 + dice(1) * 5, n = 2; u < size / 2 - 2.5; u += 5.5 + dice(n++) * 8) { const e = 0.5 + dice(n + 50) * 1.3; clefts.push(u); for (let c = cols.length - 1; c >= 0; c--) if (Math.abs(cols[c][0] - u) < e + 0.2 && Math.abs(cols[c][0]) < size / 2 - 0.01) cols.splice(c, 1); cols.push([u - e, 1], [u, 0], [u + e * 0.7, 1]); }
+        for (let y = w.y0 + 4.5 + dice(90) * 3, n = 91; y < w.y1 - 2; y += 4.5 + dice(n++) * 4) add(y, 1);
+        rows.sort((p, q) => p[0] - q[0]); cols.sort((p, q) => p[0] - q[0]);
+      }
+      if (wild) out.faces.push({ x: cx, z: cz, pic, side: 'far', part: { kind: 'glb', name: 'p-face-1111', at: [cx, w.y0, cz], turn: [0, yaw, 0], scale: [size, all, 1], color: hex(want * 0.86 / k) } });
+      const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !(wild && i > 0 && dice(200 + c * 13 + i * 7) < 0.3) ? 1 : 0);
+      for (let i = 0; i + 1 < rows.length; i++) {
+        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = under(cx + ox * 0.8, Math.max(w.y0, y0), cz + oz * 0.8) ? 0.86 : 1, color = hex(want * dark / k);
+        for (let c = 0; c + 1 < cols.length; c++) {
+          const u0 = cols[c][0], u1 = cols[c + 1][0], m = (u0 + u1) / 2, x = cx + (main ? ux : 0) * m, z = cz + (main ? uz : 0) * m;
+          const [L, R] = yaw === turn || !main ? [c, c + 1] : [c + 1, c], own = wild ? dimmed(color, 0.86 + 0.14 * dice(300 + clefts.filter((q) => q < m).length)) : color;
+          out.faces.push({ x, z, pic, ...(wild ? { side: 'near' as const } : {}), part: { kind: 'glb', name: 'p-face-' + light(L, i) + light(R, i) + light(R, i + 1) + light(L, i + 1), at: [x, y0, z], turn: [0, yaw, 0], scale: [u1 - u0, y1 - y0, 1], color: own } });
+        }
+      }
+    };
+    const nx = -uz, nz = ux, mx = (w.a[0] + w.b[0] + ux * (eb - ea)) / 2, mz = (w.a[1] + w.b[1] + uz * (eb - ea)) / 2, h = w.t / 2;
+    face(mx + nx * h, mz + nz * h, nx, nz, long, turn, true); face(mx - nx * h, mz - nz * h, -nx, -nz, long, turn + 180, true);
+    for (const [p, d] of [[w.a, -1], [w.b, 1]] as const) if (!a.walls.some((q) => q !== w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.look !== 'low' && q.y0 < w.y0 + 0.5 && q.y1 > w.y1 - 0.5 && apart(q, p[0] + ux * d * 0.05, p[1] + uz * d * 0.05) < q.t / 2)) face(p[0], p[1], ux * d, uz * d, w.t, turn + d * 90, false);
+    // Its upper side, and a stone that lies over the edge.
+    if (!a.floors.some((f) => f.look !== 'unseen' && over(f, mx, mz) && ground(f, mx, mz) >= w.y1 - 0.3 && ground(f, mx, mz) < w.y1 + 0.8)) out.faces.push({ x: mx, z: mz, pic, part: { kind: 'box', size: [long + 0.06, 0.22, w.t + 0.08], at: [mx, w.y1 - 0.08, mz], turn: [0, turn, 0], color: '#e4e4e4' } });
+    out.gone.add(w);
+  }
 }
