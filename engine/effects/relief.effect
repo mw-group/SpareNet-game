@@ -15,7 +15,7 @@ CCEffect %{
         mainTexture: { value: grey }
         heightMap:   { value: white }
         mainColor:   { value: [1, 1, 1, 1], linear: true, editor: { type: color } }
-        # depth in picture repeats, reach in units, most steps, how much the deep parts darken
+        # depth in picture repeats, reach in units, most steps, how much the sides and the deep parts darken
         relief:      { value: [0.0125, 12, 16, 0] }
 }%
 
@@ -116,8 +116,12 @@ CCProgram relief-fs %{
     }
     vec4 o = mainColor;
     o.rgb *= SRGBToLinear(v_color.rgb);
-    vec4 picture = fragTextureGrad(mainTexture, uv, gx, gy);
-    o.rgb *= SRGBToLinear(picture.rgb) * (1.0 - relief.w * deep * strength);
+    // The sides of a dip show a strip of the picture only a few dots wide, pulled long: that reads as fur. There the
+    // picture is taken from its smaller, smoother copies and darkened, so a side is one even stroke.
+    float side = smoothstep(0.03, 0.22, deep) * strength;
+    vec3 picture = fragTextureGrad(mainTexture, uv, gx, gy).rgb;
+    if (side > 0.0) picture = mix(picture, fragTextureGrad(mainTexture, uv, gx * 6.0, gy * 6.0).rgb, side);
+    o.rgb *= SRGBToLinear(picture) * (1.0 - relief.w * side);
     CC_APPLY_FOG(o);
     return CCFragOutput(o);
   }
