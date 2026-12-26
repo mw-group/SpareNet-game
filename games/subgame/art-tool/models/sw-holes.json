@@ -1,0 +1,22 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "One part for the cliffs of a dark, melancholy action adventure seen from behind the hero: FOOT HOLES cut into the rock by hand, up which one climbs.\nTHE LOOK IS CHOSEN: refs/ink-a.jpg is the owner's choice: a real 3D world that seems painted with brush and black ink on old paper. refs/sheet.jpg shows the accepted walls, cliffs and earth of the same place; the new part lies directly on those cliffs.\nTHE JOB: from 15 metres a player must see \"here one can climb\"; near by he sees that somebody cut these holes with a poor tool, long ago, one after the other. No ladder, no iron, no rope.\nTHE TEXTURE EXISTS ALREADY AND IS NOT CHANGED: refs/walls.jpg. Paint nothing, make no new picture, use no image tool. The rock takes its colour from the same places as the cliffs of refs/sheet.jpg (pale calm washes), the inside of the holes from its darkest places, the lower lip of every hole from a pale one, worn by hands and feet. Turned, mirrored and shifted as needed, never across the border of two paintings, never stretched more than 1.5 times. Embed exactly these bytes of the JPEG in every .glb and prove it with a checksum. The engine lights every face by its direction: clear planes, not little facets.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from them.\nTIME: other people wait for this computer. No call of Blender may take longer than 2 minutes. No concept painting is needed. Be quick: build, look, improve twice, deliver.",
+ "size": "The player, 1.8 m tall, climbs on it with his body 0.4 m in front of it and sees it from 0.5 to 60 metres away. Everything must stay calm when the camera moves.",
+ "keep": "- Blender's axes: X to the right, Z up, front is -Y.\n- It stacks upwards without end: the border line at height 0 and the one at height 1.8 are the same line, open there, no face; the tone runs over the border. Ten in a stack: no joint and no obvious repeat is seen.\n- No faces behind. Nothing in one plane with y 0 (there a flat rock may be).\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the part from the front, from the side and from below a stack of six on a cliff made of refs/sw-cliff.glb pieces, seen from 3 m and from 15 m, with a dark plain figure of a man 1.8 m high beside it.",
+ "models": [
+  {
+   "name": "sw-holes",
+   "triangles": 110,
+   "what": "A strip of rock face, x about -0.42..0.42 with an irregular outline left and right, height 0..1.8, its front between y -0.12 and y -0.04, slightly uneven in three or four broad planes. At the left and right edge the strip bends back and runs into the depth to y 0.45, so that it always grows out of the cliff behind it and never floats. In it four hollows, really sunk in, taking turns left and right (centres x -0.17 and x 0.17) at the heights 0.225, 0.675, 1.125 and 1.575: each about 0.26 wide, 0.19 high and 0.15 deep, with a flat worn floor that slopes down a little inwards, a roughly arched top, no two alike. The hollows are dark, their lower lips pale and rounded.",
+   "far": "at most 44 triangles: the flat front with the four hollows as four flat dark many-cornered shapes CUT INTO the front plane (their edges are edges of the front, nothing lies on top of anything), each with one pale narrow strip as lower lip; front and shapes take the same places of the texture as the near one, no enlarged brush strokes; the same outline and the same average brightness as the near one, so that the left-right rhythm is still seen at 25 metres."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/walls.jpg",
+  "art-tool/models/sw-walls/sheet.jpg",
+  "art-tool/models/sw-walls/out/sw-cliff.glb"
+ ]
+}
