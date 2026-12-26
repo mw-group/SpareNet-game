@@ -160,7 +160,7 @@ const people: Record<string, Person> = {
       { id: 'ahead-first',
         lines: [
           ['First time? Keep to the left in there.', 'はじめてですか。中では、左へ。', '头一回来？进去以后靠左。'],
-          ['On the left it hurts for less long.', '左のほうが、痛いのが短くてすみます。', '左边疼得短一点。'],
+          ['On the left it hurts, but not for as long.', '左のほうが、痛いのが短くてすみます。', '左边疼得短一点。'],
           ['If it gets too much, back away towards the pit.', 'つらくなったら、穴のほうへ下がるといい。', '撑不住了，就往坑那边退。'],
         ],
         again: 'all' },
