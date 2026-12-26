@@ -471,9 +471,9 @@ const items: Record<string, Item> = {
     name: ['Plum Jam', 'すもものジャム', '李子酱'],
     use: ['Someone will know what to do with it.', '使い方を知っている人がいるはずだ。', '总有人知道怎么用。'],
     text: [
-      '"For when you are back." The seal has not been broken.\nThe year on the label has been corrected six times.',
-      '「帰ってきたら」と札にある。封は切られていない。\n年は、六回書き直してある。',
-      '标签上写着：“等你回来再开。”封口没有动过。\n年份改了六次。',
+      '"For when you are back." The cord round the lid has never been untied.\nThe year on the label has been corrected six times.',
+      '「帰ってきたら」と札にある。蓋の紐は、一度もほどかれていない。\n年は、六回書き直してある。',
+      '标签上写着：“等你回来再开。”盖上的绳子没有解开过。\n年份改了六次。',
     ] },
   tomato: {
     name: ['Windowsill Tomato', '窓辺のトマト', '窗台上的番茄'],
@@ -635,7 +635,7 @@ const items: Record<string, Item> = {
       '左边的袖口比右边沉。\n穿久了，走路时左手就摆得少一点。',
     ] },
   'lined-legs': {
-    name: ['Lined Trousers', '綿入れの袴', '夹裤'],
+    name: ['Lined Trousers', '綿入れのズボン', '夹裤'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
       'The knees are patched three deep.\nOne has to kneel to get at what is under the floor.',

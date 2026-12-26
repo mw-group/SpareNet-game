@@ -135,11 +135,6 @@ const places: Record<string, { name?: Words; text?: Words }> = {
     '扉の向こうで、店を並べる音がする。人が住んでいる。\n今日は、まだ開けていないだけだ。',
     '门里面有人在摆摊，听得见推车声、敲锅声。里面住着人。\n只是今天还没有开门。',
   ] },
-  'look-stairs': { text: [
-    'Behind the door, stalls are being set up. People live in there.\nThey have not opened yet today.',
-    '扉の向こうで、店を並べる音がする。人が住んでいる。\n今日は、まだ開けていないだけだ。',
-    '门里面有人在摆摊，听得见说话。里面住着人。\n只是今天还没有开门。',
-  ] },
   'look-corner': { text: ['Buttons, a pencil, three marbles. They have all ended up in the same corner.', '釦、鉛筆、ビー玉が三つ。みな、同じ隅に寄っている。', '扣子、铅笔、三颗玻璃珠，都在同一个墙角里。'] },
   'look-wedges': { text: ['A chip of wood under the bowl. Bricks under two legs of the bed.', '椀の下に、木の切れ端。寝台の脚の二本には、煉瓦。', '碗底垫着木片，床有两只脚垫着砖。'] },
 
@@ -157,7 +152,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-lasts': { text: ['Wooden lasts in a row, from the length of a palm to that of a grown man\'s foot.\nOn every pair the big toe bends inwards in the same way.', '靴の木型が並んでいる。手のひらほどのものから、大人の足ほどのものまで。\nどの一足も、親指の曲がり方が同じだ。', '一排木头鞋楦，从巴掌长，到大人的脚那么长。\n每一双的大脚趾，都往里弯得一模一样。'] },
   'look-rings': { text: ['Seven rings, worn into the table by seven bowls.\nOne is twice as deep as the others.', '机に、椀の跡が七つ。\nひとつだけ、ほかの倍も深い。', '桌面上磨出了七个碗印。\n有一个，比别的深一倍。'] },
   'look-doorscale': { text: ['Every door has its scale.\nThere is nothing on this one. The needle sits a hair to one side.', 'どの戸口にも、秤がある。\nこの秤には、何も載っていない。針は、髪一本ぶん寄っている。', '家家门口都有一杆小秤。\n这一杆上什么也没有，针偏着一根头发。'] },
-  'look-horn': { text: ['A brass horn, as large as a door. Every morning it says the same thing.\n"Will someone go and set the scale level."', '戸ほどもある、真鍮の喇叭。毎朝、同じことを言う。\n「誰か、秤を水平にしに行ってください」', '一只铜喇叭，有一扇门那么大。每天早上说同一句话。\n“谁去把秤放平。”'] },
+  'look-horn': { text: ['A brass horn, as large as a door. Every morning it says the same thing.\n"Will someone go and set the scale level."', '戸ほどもある、真鍮のラッパ。毎朝、同じことを言う。\n「誰か、秤を水平にしに行ってください」', '一只铜喇叭，有一扇门那么大。每天早上说同一句话。\n“谁去把秤放平。”'] },
   'look-takeall': { text: ['"Take it all."\nA stone holds the paper down. It has been washed.', '「ぜんぶ、持っていって」\n紙の上に、石がひとつ。洗ってある。', '“都拿去吧。”\n纸上压着一块石头，是洗过的。'] },
   'look-landgate': { text: ['A gate as wide as the street, with a threshold and a bell.\nOutside there is nothing to stand on.', '通りと同じ幅の門。敷居も、呼び鈴もある。\n外には、立つところがない。', '一扇和街一样宽的大门，有门槛，也有门铃。\n外面没有地方可以站。'] },
   'look-cable': { text: ['A rope as thick as an arm comes in through the roof.\nThe floor below it is strewn with straw, as if for somebody to land on.', '腕ほどの太さの綱が、屋根から入ってきている。\nその下に、藁が敷いてある。誰かが降りてくるかのように。', '一根胳膊粗的绳子，从屋顶上穿进来。\n底下铺着稻草，像是等着谁落下来。'] },
