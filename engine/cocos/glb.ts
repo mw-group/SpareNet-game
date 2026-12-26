@@ -40,7 +40,7 @@ export interface GlbPrim {
 export interface GlbMesh { name: string; prims: GlbPrim[] }
 
 /** How a material is drawn. The same words as the 3D stage's Paint. */
-export type GlbPaint = 'solid' | 'shine' | 'clear' | 'glow' | 'cut';
+export type GlbPaint = 'solid' | 'shine' | 'clear' | 'glow' | 'cut' | 'veil' | 'veilnear';
 export interface GlbMaterial {
   name: string;
   /** Base colour as the screen shows it, with alpha. */
@@ -87,9 +87,12 @@ function toScreenColor(v: number): number {
   return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
 }
 
-/** The paint a material asks for with the end of its name: wax_shine, flame_glow, leaf_cut, glass_clear. */
+/**
+ * The paint a material asks for with the end of its name: wax_shine, flame_glow, leaf_cut, glass_clear, and ghost_veil
+ * or ghost_veilnear for see-through of which only the outermost layer shows (the stage needs the effect 'lit' for these).
+ */
 function paintOf(name: string, alphaMode: string | undefined): GlbPaint {
-  const m = /_(shine|glow|cut|clear)$/.exec(name);
+  const m = /_(shine|glow|cut|clear|veil|veilnear)$/.exec(name);
   if (m) return m[1] as GlbPaint;
   return alphaMode === 'BLEND' ? 'clear' : alphaMode === 'MASK' ? 'cut' : 'solid';
 }

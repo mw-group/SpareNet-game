@@ -52,6 +52,41 @@ CCEffect %{
           blendSrcAlpha: src_alpha
           blendDstAlpha: one
       properties: *props
+  # A thing grown faint: of all that is painted this way only the outermost layer is seen, with no part shining through another.
+  # First every such thing writes how far it is and no colour; then the colour is blended on where it is the nearest.
+  # Both come after everything else that is see-through, so the first pass hides nothing that was to be seen behind it.
+  - name: veil
+    passes:
+    - vert: lit-vs:vert
+      frag: lit-fs:frag
+      priority: 200
+      rasterizerState: { cullMode: back }
+      depthStencilState:
+        depthTest: true
+        depthWrite: true
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: zero
+          blendDst: one
+          blendSrcAlpha: zero
+          blendDstAlpha: one
+          blendColorMask: none
+      properties: *props
+    - vert: lit-vs:vert
+      frag: lit-fs:frag
+      priority: 201
+      depthStencilState:
+        depthTest: true
+        depthWrite: false
+        depthFunc: less_equal
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      properties: *props
 }%
 
 CCProgram lit-vs %{
@@ -104,6 +139,7 @@ CCProgram lit-vs %{
 
 CCProgram lit-fs %{
   precision highp float;
+  #include <builtin/uniforms/cc-global>
   #include <legacy/output-standard>
   #include <legacy/fog-fs>
 
@@ -175,6 +211,11 @@ CCProgram lit-fs %{
       n = normalize(v_normal);
     #endif
     o.rgb *= 1.0 + torch(torchAt0, torchColor0, n) + torch(torchAt1, torchColor1, n) + torch(torchAt2, torchColor2, n) + torch(torchAt3, torchColor3, n);
+
+    // What is right before the eye gets fainter still: all of it from 0.8 m on, three tenths of it at 0.4 m and nearer.
+    #if USE_NEAR
+      o.a *= mix(0.3, 1.0, clamp((distance(cc_cameraPos.xyz, v_world) - 0.4) / 0.4, 0.0, 1.0));
+    #endif
 
     CC_APPLY_FOG(o);
     return CCFragOutput(o);

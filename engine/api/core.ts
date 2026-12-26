@@ -74,7 +74,10 @@ export interface AssetList {
    * (it begins as soon as it is there).
    */
   later?: string[];
-  /** Ways of painting that only few games need: 'ground' for ModelLook.ground, 'relief' for ModelLook.relief. The build adds what is named here. */
+  /**
+   * Ways of painting that only few games need: 'ground' for ModelLook.ground, 'relief' for ModelLook.relief, 'lit' for torches
+   * and for model files with materials called *_veil or *_veilnear. The build adds what is named here.
+   */
   effects?: ('ground' | 'relief' | 'lit')[];
 }
 

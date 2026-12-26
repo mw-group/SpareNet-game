@@ -27,6 +27,8 @@ const SKY = [1 << 12, 1 << 13];
 /** One viewer: where it stands, how it looks, and the camera that draws its picture. */
 interface Eye { node: Node; camera: CcCamera; sky: Node; at: V3; to: V3; roll: number; shakeBy: number; shakeLeft: number }
 const TECHNIQUE: Record<Paint, number> = { solid: 0, shine: 0, clear: 1, glow: 2, cut: 0 };
+/** The technique of lit.effect for what a model file calls _veil and _veilnear. */
+const VEIL = 3;
 const RAD = Math.PI / 180;
 
 type P3 = [number, number, number];
@@ -849,7 +851,25 @@ class StageImpl implements Stage3D {
   }
 
   /** One material per way of painting and picture; every model that shares both shares it. */
-  private material(paint: Paint, picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba, facing?: boolean): Material {
+  private material(asked: Paint | 'veil' | 'veilnear', picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba, facing?: boolean): Material {
+    // Faint with only the outermost layer showing needs two passes, which only our own effect has; a game without it gets plain see-through.
+    const veil = (asked === 'veil' || asked === 'veilnear') && !!this.rt.effects.lit;
+    const paint: Paint = asked === 'veil' || asked === 'veilnear' ? 'clear' : asked;
+    if (veil) {
+      const key = asked + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '') + (this.torching && facing ? '|n' : '');
+      let m = this.paints[key];
+      if (!m) {
+        if (factor) this.factors[key] = factor;
+        m = this.paints[key] = new Material();
+        // The first pass always leaves the back faces out; two-sided is for the colour only.
+        const states = twoSided ? [{}, { rasterizerState: { cullMode: gfx.CullMode.NONE } }] : undefined;
+        m.initialize({ effectAsset: this.rt.effects.lit, technique: VEIL, defines: { USE_VERTEX_COLOR: true, USE_TEXTURE: !!texture, USE_FACING: this.torching && !!facing, USE_NEAR: asked === 'veilnear' }, states });
+        if (texture) m.setProperty('mainTexture', texture);
+        m.setProperty('mainColor', ccColor(times(this.now.tint, factor)));
+        this.torchesChanged = true;
+      }
+      return m;
+    }
     // What gives light itself is not lit by torches.
     const lit = this.torching && paint !== 'shine' && paint !== 'glow';
     const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '') + (lit && facing ? '|n' : '');
