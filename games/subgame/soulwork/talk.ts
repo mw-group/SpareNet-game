@@ -5,7 +5,7 @@ import type { Deeds } from './types';
 
 type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
-interface Person { until?: string; talks: Talk[] }
+interface Person { until?: string; /** Not here from the first of these marks to the second. */ away?: [string, string]; talks: Talk[] }
 /** content/people.ts. */
 export interface People { people: Record<string, Person>; cries: Record<string, { before: string; text: Words }> }
 
@@ -13,7 +13,9 @@ export class Folk {
   private all: People; /** How many of the lines for afterwards were said since the hero last rested. */ private said = new Map<string, number>();
   constructor(all: People) { this.all = all; }
   /** Not here any more. */
-  gone(who: string, d: Deeds): boolean { const u = this.all.people[who]?.until; return !!u && d.done.includes(u); }
+  gone(who: string, d: Deeds): boolean {
+    const p = this.all.people[who], has = (m: string): boolean => d.done.includes(m); return !!p && ((!!p.until && has(p.until)) || (!!p.away && has(p.away[0]) && !has(p.away[1])));
+  }
   private next(who: string, d: Deeds): Talk | undefined {
     return this.all.people[who]?.talks.find((t) => !d.done.includes(t.id) && (t.after ?? []).every((m) => d.done.includes(m)) && (!t.holds || (d.bag[t.holds] ?? 0) > 0));
   }
