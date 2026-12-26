@@ -33,6 +33,8 @@ export interface Kit {
   near?: { look: string; name: string; foe: string; r: number }[];
   /** How light it is at which height, inside (kit.skin): the light comes from above. */
   tones?: [y: number, light: number][];
+  /** A way through the wall that is lighter than its height says: from corner to corner, then the light of its floor and of its walls. */
+  porch?: { from: [number, number, number]; to: [number, number, number]; floor: number; wall: number };
   /** Something thin and very high (a block of that look), in pieces of `high` metres on its lower end, which is `foot` high. */
   pole?: { look: string; mid: string; tip: string; high: number; foot: number; bright?: boolean; wide?: number ; /** The tip is painted lighter than the rest and gets this colour. */ tint?: string };
   /** The chair, which is tipped back on two stones, does that only in here (x0, z0, x1, z1). Elsewhere it stands level, the stones in the ground. */
@@ -93,21 +95,22 @@ const LAP = 0.005;
 /** The same for any floor; what is no rectangle is taken as flat. */
 const ground = (f: Floor, x: number, z: number): number => (box(f) ? level(f, x, z) : f.p.reduce((n, c) => n + c[2], 0) / f.p.length);
 
-/** A colour with so much of its light, 0 to 1. */
-export const dimmed = (color: string, k: number): string => '#' + [1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * Math.min(1, k)).toString(16).padStart(2, '0')).join('') + color.slice(7);
+/** A colour with so much of its light. */
+export const dimmed = (color: string, k: number): string => '#' + [1, 3, 5].map((i) => Math.min(255, Math.round(parseInt(color.slice(i, i + 2), 16) * k)).toString(16).padStart(2, '0')).join('') + color.slice(7);
 /** A smooth wall inside in bands, from one height of Kit.tones to the next: each fades from its lower light to its upper one. The lowest of it is older. */
 export function bands(kit: Kit | undefined, w: Wall): Wall[] {
   const s = kit?.skin?.[w.look]; if (!s?.laid || Math.hypot((w.a[0] + w.b[0]) / 2 - s.at[0], (w.a[1] + w.b[1]) / 2 - s.at[1]) > s.out) return [w];
   const l = kit!.tones ?? [], cuts = [w.y0, w.y1, ...(s.old ? [s.old] : [])]; for (const [y] of l) cuts.push(y);
   const at = [...new Set(cuts)].filter((y) => y >= w.y0 && y <= w.y1).sort((p, q) => p - q);
   // A second, thin one stands close behind: where two pieces meet, no light comes through the hairline between them.
-  const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, out = Math.sign(((w.a[0] + w.b[0]) / 2 - s.at[0]) * -dz + ((w.a[1] + w.b[1]) / 2 - s.at[1]) * dx) || 1, x = -dz / long * out * (w.t / 2 + 0.06), z = dx / long * out * (w.t / 2 + 0.06), e = 0.1 / long;
+  const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, out = Math.sign(((w.a[0] + w.b[0]) / 2 - s.at[0]) * -dz + ((w.a[1] + w.b[1]) / 2 - s.at[1]) * dx) || 1, off = w.t / 2 + (long > 10 ? 0.06 : 0.08), x = -dz / long * out * off, z = dx / long * out * off, e = 0.1 / long;
   const behind: Wall = { ...w, a: [w.a[0] + x - dx * e, w.a[1] + z - dz * e], b: [w.b[0] + x + dx * e, w.b[1] + z + dz * e], t: 0.08 };
   return [behind, ...at.slice(1).map((y, i) => ({ ...w, y0: at[i], y1: y, look: s.old && y <= s.old ? w.look + '-old' : w.look }))];
 }
 /** How light it is there (Kit.tones); round a lamp it stays as light as the lamp makes it. */
 export function tone(a: Area, kit: Kit, x: number, y: number, z: number): number {
   const l = kit.tones, s = kit.skin && Object.values(kit.skin)[0]; if (!l || !s || Math.hypot(x - s.at[0], z - s.at[1]) > s.out) return 1;
+  const q = kit.porch; if (q && x > q.from[0] && x < q.to[0] && y > q.from[1] && y < q.to[1] && z > q.from[2] && z < q.to[2]) return Math.min(z - q.from[2], q.to[2] - z) < 1 ? q.wall : q.floor;
   let k = l[0][1]; for (let i = 1; i < l.length; i++) if (y > l[i - 1][0]) k = l[i - 1][1] + (l[i][1] - l[i - 1][1]) * Math.min(1, (y - l[i - 1][0]) / (l[i][0] - l[i - 1][0]));
   const lamps = [...a.rests.map((r) => ({ at: r.at, radius: 9 })), ...a.lamps], near = lamps.reduce((m, q) => Math.max(m, 1 - Math.hypot(q.at[0] - x, q.at[1] - y, q.at[2] - z) / q.radius), 0); return k + (1 - k) * Math.min(1, near * 1.5);
 }
@@ -291,8 +294,29 @@ export function dress(a: Area, kit: Kit): Dressed {
   }
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1]); }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }
-  if (kit.tones) for (const { x, z, part } of out.parts) { const p = part as { at: [number, number, number]; color?: string }, t = tone(a, kit, x, p.at[1] + 1.5, z); if (t < 1) p.color = dimmed(p.color ?? '#ffffff', t); }
+  unglued(out.parts);
+  if (kit.tones) for (const { x, z, part } of out.parts) { const p = part as { at: [number, number, number]; color?: string }, t = tone(a, kit, x, p.at[1] + 1.5, z); if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
   return out;
+}
+
+/** How near pieces of one kind can run into each other. */
+const REACH: Record<string, number> = { 'p-heap-top': 4.6, 'p-heap': 4.6, 'p-low': 4.2, 'p-parapet': 4.2, 'p-corner': 1.2 };
+/** Where the face of a pier lies in the plane of the wall beside it. */
+const FLUSH = [[0, -66.6], [-27.8, 26.8]];
+/** Two faces in one plane flicker while one walks. Of pieces that run into each other every one stands a few millimetres off the others. */
+function unglued(parts: Dressed['parts']): void {
+  const done = new Map<string, { at: number[]; k: number }[]>();
+  for (const { part } of parts) {
+    const p = part as { name: string; at: [number, number, number]; scale: [number, number, number] }, n = p.name.replace(/-far$/, ''), reach = REACH[n];
+    if (n === 'p-hoist' || n === 'p-knot' || n === 'p-hollow') p.at = [p.at[0], p.at[1] + 0.015, p.at[2]]; else if (n === 'p-arch') p.scale = [p.scale[0], p.scale[1], p.scale[2] * 1.03];
+    if (!reach) continue;
+    const before = done.get(n) ?? [], [x, y, z] = p.at, used = new Set(before.filter((q) => Math.abs(q.at[0] - x) < reach && Math.abs(q.at[2] - z) < reach && Math.abs(q.at[1] - y) < 12 && (n !== 'p-corner' || q.at[0] !== x || q.at[2] !== z)).map((q) => q.k));
+    let k = n === 'p-corner' && FLUSH.some(([u, v]) => Math.hypot(u - x, v - z) < 1.2) || n === 'p-parapet' ? 1 : 0; while (used.has(k)) k++;
+    before.push({ at: [x, y, z], k }); done.set(n, before); if (!k) continue;
+    if (n === 'p-corner') p.scale = [p.scale[0] * (1 + k * 0.02), p.scale[1], p.scale[2] * (1 + k * 0.02)];
+    else if (n === 'p-low' || n === 'p-parapet') { p.at = [x, y + k * 0.007, z]; p.scale = [p.scale[0], p.scale[1], p.scale[2] * (1 + k * 0.02)]; }
+    else p.at = [x + k * 0.007, y - k * 0.007, z + k * 0.007];
+  }
 }
 
 type Put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean?: number, below?: boolean) => void;

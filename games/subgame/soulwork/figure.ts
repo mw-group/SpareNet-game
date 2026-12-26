@@ -132,6 +132,8 @@ export class Figure {
   /** Whether the file has a clip for each of these moves, in one of its phases. */
   can(moves: string[]): boolean { const has = this.man.clips, heads = ['', ...(this.shape.foe?.phases ?? []).map((p) => p.prefix)]; const q = this.shape.foe; return moves.every((m) => q?.never?.includes(m) || heads.some((h) => has.includes(h + (q?.as?.[m] ?? m)))); }
 
+  /** The move it has just been in. */
+  private cut = '';
   /** It lay on the ground before it died. */
   private lain = false;
   private bears = [...BENT]; private plate: Thing | null = null;
@@ -173,13 +175,14 @@ export class Figure {
   private beast(b: Body, m: Mood, v: number): { name: string; at?: number; speed?: number } {
     const q = this.shape.foe!, list = q.phases; let n = Math.min(m.phase, (list?.length ?? 1) - 1); const a = list?.[n]?.after;
     if (a && b.stance === 'act' && b.move === a[0] && b.t < a[1]) n--;
-    if (list && n !== this.phase) { this.phase = n; list.forEach((p, i) => this.man.show(p.show, i === n)); }
+    if (list && n !== this.phase) { this.phase = n; list.forEach((p, i) => { if (p.show) this.man.show(p.show, i === n); }); }
     const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c + (s?.suffix ?? ''); return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
     // One that lay already when it died does not stand up first to fall: what flies away is lifted off the ground slowly, the rest goes on from the end of its fall.
     if (b.stance === 'dead') return { name: own('die'), at: b.t + (this.lain && !q.rises ? 1 : 0) }; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
     const h = this.holds && b.stance === 'act' ? q.held?.[b.move] : undefined; if (h && b.t >= h[0] && b.t < h[1]) return { name: own(b.move + '-hold'), at: b.t - h[0] };
-    if (b.stance === 'act') return { name: own(q.as?.[b.move] ?? b.move), at: b.t };
+    if (b.stance === 'act') { this.cut = b.move; return { name: own(q.as?.[b.move] ?? b.move), at: b.t }; }
     if (b.stance === 'open') return { name: own('open'), at: b.t };
+    const c = q.broken?.[this.cut]; if (c && b.stance === 'hurt' && (!c[1] || b.move === c[1])) return { name: own(c[0]), at: b.t }; if (b.stance === 'idle') this.cut = '';
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
     if (v <= 0.3) return { name: s?.idle ?? q.stands ?? (m.awake ? own('idle') : [m.pose, q.ear, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
     const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
