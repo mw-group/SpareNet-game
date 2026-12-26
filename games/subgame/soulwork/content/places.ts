@@ -133,7 +133,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-stairs': { text: [
     'Behind the door, stalls are being set up. People live in there.\nThey have not opened yet today.',
     '扉の向こうで、店を並べる音がする。人が住んでいる。\n今日は、まだ開けていないだけだ。',
-    '门里面有人在摆摊，听得见说话。里面住着人。\n只是今天还没有开门。',
+    '门里面有人在摆摊，听得见推车声、敲锅声。里面住着人。\n只是今天还没有开门。',
   ] },
   'look-corner': { text: ['Buttons, a pencil, three marbles. They have all ended up in the same corner.', '釦、鉛筆、ビー玉が三つ。みな、同じ隅に寄っている。', '扣子、铅笔、三颗玻璃珠，都在同一个墙角里。'] },
   'look-wedges': { text: ['A chip of wood under the bowl. Bricks under two legs of the bed.', '椀の下に、木の切れ端。寝台の脚の二本には、煉瓦。', '碗底垫着木片，床有两只脚垫着砖。'] },
