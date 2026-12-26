@@ -492,8 +492,10 @@ export class Scene {
     this.toss(); this.rain();
     // Of the other areas only ground and rock, except close to the way that leads there.
     const den = Object.keys(SHUT).find((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)), hall = den && SHUT[den], home = den ?? w.here, inside = !!hall && (look.eye.y < hall.window[0] || look.eye.y > hall.window[1]) && !(hall.gap && through(look, hall.gap));
+    // A way between two areas may be written down in either of them.
+    const ways = [...this.built.values()].flatMap((b) => (b.area.seams ?? []).filter((q) => this.built.has(q.to)).map((q) => ({ of: b.area.id, q })));
     for (const [id, b] of this.built) {
-      const near = id === home || (b.area.seams ?? []).some((q) => this.built.has(q.to) && Math.hypot((q.a[0] + q.b[0]) / 2 - look.eye.x, q.y0 + 1 - look.eye.y, (q.a[1] + q.b[1]) / 2 - look.eye.z) < SEAM + (b.fine.visible ? 2 : -2));
+      const near = id === home || ways.some(({ of, q }) => (of === id || q.to === id) && Math.hypot((q.a[0] + q.b[0]) / 2 - look.eye.x, q.y0 + 1 - look.eye.y, (q.a[1] + q.b[1]) / 2 - look.eye.z) < SEAM + (b.fine.visible ? 2 : -2));
       on(b.fine, near && !!b.whole); on(b.shell, !near && !inside && (!hall || id === hall.sees) && !!b.whole);
     }
     // Far off the pool of light draws in and is gone, so that it costs nothing.

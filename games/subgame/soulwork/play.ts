@@ -250,7 +250,7 @@ export class Play {
     for (const id of this.shifts(false)) this.part(id);
     while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
     if (!this.ready) return;
-    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
+    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false; this.scene.guide.does('raise');
   }
 
   // ───────── First steps ─────────
@@ -272,6 +272,7 @@ export class Play {
       case 'drank': u.learned('try-drink'); s.burst('lead', chest(h), 6, 1, 0.5, 0.6); break;
       case 'windup': { const c = this.ctx.save.get('cries', true) && n.who !== h ? this.folk.cry(n.who.sort, n.move, w.deeds) : null; if (c) this.cries.push({ who: n.who, at: Math.max(0, (cutOf(n.who)?.hit ?? 0.5) - 0.5), text: this.s.pick(c) }); break; }
       case 'swing': {
+        { const p = this.scene.guide.place, h = w.hero; if (n.who === h && p && Math.hypot(p.x - h.x, p.z - h.z) < 2.6 && Math.abs(p.y - h.y) < 1.5 && Math.cos(Math.atan2(p.x - h.x, p.z - h.z) - h.face / DEG) > 0.35) this.scene.guide.does('sway'); }
         const c = cutOf(n.who), force = c?.force ?? 1, ring = c?.shape === 'burst';
         if (n.who === h) { u.learned('try-move'); u.learned('try-look'); ++this.swings; u.learned('try-light'); if (n.move === 'heavy') u.learned('try-heavy'); else if (this.swings === 6) u.teach('try-heavy'); }
         if (ring || force >= 3) s.burst('dust', feet(n.who, ring ? 0 : (c?.reach ?? 1) * 0.8), 7, 1.6, 0.6, 1.3);
@@ -315,10 +316,11 @@ export class Play {
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
       case 'picked-up': this.took = true; u.tell(say('regained'), 2.6); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
       case 'laid-down': laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
+      case 'passed': this.eye.pass(n.from, n.at, n.turn); this.target = null; break;
       case 'lit': u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); lucky(w.deeds); this.save(); break;
       case 'caught': s.drag(n.by.sort === 'hookarm'); break;
       case 'woke': s.shows('wake'); this.aside(this.guide.woke(w.deeds)); this.save(); break;
-      case 'rested': s.seat(); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); }); } break;
+      case 'rested': s.seat(); s.guide.does('nod'); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { if (due(w.deeds)) ending(this.s, w.deeds, () => { this.save(); rest(); }); else rest(); }); } break;
       case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;

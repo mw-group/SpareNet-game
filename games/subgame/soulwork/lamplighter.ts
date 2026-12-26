@@ -21,11 +21,19 @@ const GLOW = 0.13;
 const SIMPLE = 12;
 /** What she does as long as a movement of its own has not come: the poses of the first model. */
 const POSE: Record<string, string> = { idle: 'lamp', look: 'you', talk: 'you', farewell: 'you' };
+/** Movements that run once, how long, and with which of the ones above they begin. */
+const ONCE: Record<string, { long: number; like: 'idle' | 'look' }> = { up: { long: 1.2, like: 'look' }, raise: { long: 2.4, like: 'look' }, nod: { long: 1.8, like: 'look' }, cord: { long: 2.4, like: 'idle' }, sway: { long: 2.6, like: 'look' } };
+/** What she does while she talks, one phrase after the other, and how long. */
+const TALKS: [string, number][] = [['talk', 8], ['talk2', 9], ['talk3', 9]];
+/** Seconds between two breaths of air that lift her to the end of her cord. */
+const BREATH = [22, 50];
 /** Seconds she looks after him when he goes. */
 const FAREWELL = 2.6;
 
 export class Lamplighter {
   private stage: Stage3D; private near: Near; private root: Thing; private man: Thing | null = null; private afar: Thing | null = null; private plain: Thing; private shade: Thing; private cord: Thing[]; private at: Rest | null = null; private up = -1; /** Which way she is turned, in degrees. */ private way = 0; private time = 0;
+  /** What runs once just now and for how much longer; who has only just come and takes his first pose at once. */
+  private once = ''; private left = 0; private fresh = new Set<Thing>(); private breath = 30; private turn = 0; private turnT = 0; private met = false;
   private after = 0; private spoke = false; private passing = 0;
   constructor(stage: Stage3D, near: Near) {
     this.stage = stage; this.near = near; this.root = stage.add(null, { visible: false });
@@ -44,6 +52,10 @@ export class Lamplighter {
   private spot(): Spot { const [x, y, z] = stand(this.at!); return { x, y, z }; }
   /** She says something in passing, for so long. */
   says(seconds: number): void { this.passing = seconds; }
+  /** One movement that runs once: she lifts her lamp to see who has come back, nods, or a blow goes by that cannot touch her. */
+  does(name: 'raise' | 'nod' | 'sway'): void { if (this.root.visible && !(this.once === name && this.left > 0.4)) { this.once = name; this.left = ONCE[name].long; } }
+  /** Where she stands, while she is seen. */
+  get place(): Spot | null { return this.root.visible && this.here ? { x: this.root.x, y: this.root.y, z: this.root.z } : null; }
   /** The lamp she is at. */
   get lamp(): Rest | null { return this.at; }
 
@@ -79,10 +91,20 @@ export class Lamplighter {
     // Until her file has come there is nobody, and nobody to talk to.
     if (MODELS.guide && !this.man && !this.afar) { on(this.root, false); on(this.shade, false); for (const c of this.cord) on(c, false); w.guest = null; return; }
     this.passing = Math.max(0, this.passing - dt); this.after = Math.max(0, this.after - dt); if (this.spoke && !speaking) this.after = FAREWELL; this.spoke = speaking;
-    if (!this.here) return; const clip = speaking || this.passing ? 'talk' : this.after ? 'farewell' : Math.hypot(h.x - x, h.z - z) < 5 && Math.abs(h.y - y) < 2 ? 'look' : 'idle';
-    for (const it of [this.man, this.afar]) if (it) { const name = [clip, POSE[clip], 'idle'].find((n) => it.clips.includes(n)); if (name) it.play(name, { loop: clip !== 'farewell', fade: 0.4 }); }
+    if (!this.here) return; const by = Math.hypot(h.x - x, h.z - z) < 5 && Math.abs(h.y - y) < 2, down = to <= 0.001;
+    if (speaking || this.passing) { if ((this.turnT -= dt) <= 0) { this.turn = (this.turn + 1) % TALKS.length; this.turnT = TALKS[this.turn][1]; } } else { this.turn = TALKS.length - 1; this.turnT = 0; }
+    const base = speaking || this.passing ? TALKS[this.turn][0] : this.after ? 'farewell' : by ? 'look' : 'idle';
+    // She raises her head when he comes; now and then a breath of air lifts her while she waits. Standing on the ground nothing of this moves her.
+    if (by && !this.met && base === 'look' && !this.left) { this.once = 'up'; this.left = ONCE.up.long; } this.met = by;
+    if (base === 'idle' && !down && (this.breath -= dt) <= 0) { this.breath = BREATH[0] + Math.random() * (BREATH[1] - BREATH[0]); this.once = 'cord'; this.left = ONCE.cord.long; }
+    this.left = Math.max(0, this.left - dt); if (this.left && ((base !== 'look' && ONCE[this.once].like === 'look' && this.once !== 'nod') || (base !== 'idle' && ONCE[this.once].like === 'idle') || (down && this.once !== 'nod'))) this.left = 0;
+    for (const it of [this.man, this.afar]) if (it) {
+      const simple = base.replace(/\d$/, ''), names = [...(this.left ? [this.once] : []), ...(down ? ['ground-' + simple] : []), base, simple, POSE[simple], 'idle'], name = names.find((n) => it.clips.includes(n)); if (!name) continue;
+      // Else she would come out of the spread arms in which the file keeps her.
+      it.play(name, { loop: !ONCE[name] && name !== 'farewell', fade: this.fresh.delete(it) ? 0 : 0.4 });
+    }
   }
   /** The light round the small lamp in her hands. */
-  private lit(it: Thing): Thing { this.stage.add('glow', { parent: it.joint('flame'), scale: GLOW }); return it; }
+  private lit(it: Thing): Thing { this.fresh.add(it); this.stage.add('glow', { parent: it.joint('flame'), scale: GLOW }); return it; }
   private tie(it: Thing, a: Spot, b: Spot): void { const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, flat = Math.hypot(dx, dz); it.x = a.x; it.y = a.y; it.z = a.z; it.ry = Math.atan2(dx, dz) * DEG; it.rx = -Math.atan2(dy, flat) * DEG; it.scale(1, 1, Math.hypot(flat, dy)); }
 }
