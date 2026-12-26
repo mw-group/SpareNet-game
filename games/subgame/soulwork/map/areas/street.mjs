@@ -12,11 +12,16 @@
 //          y 56       z -24 > 0    the bell; the gate that opens on nothing; the house of the rope
 //          y 44       z  26 > 54   the great scale before the slide, y 44 > 11
 import { area } from '../build.mjs';
+import { berth, line } from './berth.mjs';
 import gear from '../../content/gear.ts';
 
-const t = area('street', ['pillar', 'foundry', 'high', 'chain']);
+/** BEAM=1: with the top of the pillar (beam.mjs), to which the long stairs lead once the scale stands level. */
+const BEAM = !!process.env.BEAM;
+const t = area('street', ['pillar', 'foundry', 'high', 'chain', 'low', ...(BEAM ? ['beam'] : [])]);
 const { pad, slope, wall, low, rail, block, item, sign, sight } = t;
 t.data.sees = []; t.data.airs = [];
+/** How far the berth here stands from the one at the foot of the pillar. */
+const GATE = [36.8, 116, 4.5];
 const ROAD = { thick: 0.8 }, HOUSE = { look: 'house', t: 0.8 }, SHAFT = { look: 'shaft', t: 0.4 }, ROCK = { look: 'cliff', t: 0.6 };
 const foe = t.foe;
 const road = (x0, z0, x1, z1, y) => pad(x0, z0, x1, z1, y, 'street', ROAD), steps = (x0, z0, x1, z1, y0, y1, to) => slope(x0, z0, x1, z1, y0, y1, to, 'tread', ROAD), boards = (x0, z0, x1, z1, y, thick = 0.3) => pad(x0, z0, x1, z1, y, 'planks', { thick });
@@ -57,7 +62,7 @@ const shop = (n, x0, z0, x1, z1, y, high, face) => {
 const lit = (id, x, y, z) => (t.data.windows ??= []).push({ id, at: [x, y, z] });
 
 // ───── The pillar, which all of it hangs on: only its outside.
-wall(-35.3, 35.3, 35.3, 35.3, 20, 76, SHAFT); wall(-35.3, 35.3, 35.3, 35.3, 96, 30, { ...SHAFT, gaps: [[23.3, 26.3, 4]] }); wall(-35.3, -35.3, 35.3, -35.3, 32, 94, SHAFT); wall(-35.3, -35.3, -35.3, 35.3, 20, 61.6, SHAFT); wall(-35.3, -35.3, -35.3, 35.3, 81.6, 44.4, { ...SHAFT, gaps: [[30.5, 40.1, 5.8]] }); wall(35.3, -35.3, 35.3, 35.3, 30, 96, SHAFT);
+wall(-35.3, 35.3, 35.3, 35.3, 20, 76, SHAFT); if (BEAM) { wall(-35.3, 35.3, 35.3, 35.3, 96, 16, { ...SHAFT, gaps: [[23.3, 26.3, 4]] }); wall(-35.3, 35.3, 35.3, 35.3, 112, 14, { ...SHAFT, gaps: [[58.5, 61.3, 3.4]] }); } else wall(-35.3, 35.3, 35.3, 35.3, 96, 30, { ...SHAFT, gaps: [[23.3, 26.3, 4]] }); wall(-35.3, -35.3, 35.3, -35.3, 32, 94, SHAFT); wall(-35.3, -35.3, -35.3, 35.3, 20, 61.6, SHAFT); wall(-35.3, -35.3, -35.3, 35.3, 81.6, 44.4, { ...SHAFT, gaps: [[30.5, 40.1, 5.8]] }); wall(35.3, -35.3, 35.3, 35.3, 30, 96, SHAFT);
 
 // ───── 1. The gatehouse: through the wall of the pillar with two bends, and out into the mist.
 pad(-3, 20.75, 3, 26, 96, 'tiles', ROAD); pad(-12, 23, -3, 26, 96, 'tiles', ROAD); pad(-12, 26, -9, 35.6, 96, 'tiles', ROAD);
@@ -65,7 +70,14 @@ wall(3, 21.2, 3, 26, 96, 4); wall(-9, 26, 3, 26, 96, 4); wall(-12, 23, -3, 23, 9
 road(-20, 35.6, 2, 50, 96); low(-20, 50, 2, 50, 96); low(1.8, 35.6, 1.8, 38, 96); t.rest('gatehouse', -14, 96, 45, 200, [-15.6, 96, 45.2, 160]);
 block(-4.6, 37, -3.4, 38, 96, 1.2, 'counter'); sign('board-daily', -4, 96, 39, 0);
 // The long stairs go on: up to a skylight that is locked.
-steps(2, 44, 18, 50, 96, 104, 'e'); road(18, 44, 26, 50, 104); rail(2, 50, 18, 50, 96, 104, 'low'); low(18, 50, 26, 50, 104); low(26, 44, 26, 50, 104); row(2, 38, 26, 44, 96, 14, 'a', [[2, 6.4, 0, -3.2], [6.7, 11, 0, 0.2], [11.3, 16.2, 0, -1.7], [16.5, 26, 0, 0.9]]); block(20, 44.1, 23, 45, 104, 3.4, 'door');
+steps(2, 44, 18, 50, 96, 104, 'e'); road(18, 44, 26, 50, 104); rail(2, 50, 18, 50, 96, 104, 'low'); low(18, 50, 26, 50, 104); low(26, 44, 26, 50, 104); row(2, 38, 26, 44, 96, 14, 'a', [[2, 6.4, 0, -3.2], [6.7, 11, 0, 0.2], [11.3, 16.2, 0, -1.7], ...(BEAM ? [] : [[16.5, 26, 0, 0.9]])]); block(...(BEAM ? [22.8, 44.1, 25.8] : [20, 44.1, 23]), 45, 104, 3.4, 'door');
+if (BEAM) {
+  // The locked skylight: from the third step of the scale on its door stands open to who tries it. Inside a bare room and a ladder up into the pillar.
+  t.data.walls.at(-1).when = [0, 1, 2]; t.door('attic', 23, 43.6, 25.6, 43.6, 104, 3.2, null, { when: [3] }); t.data.walls.at(-1).when = [3];
+  block(16.5, 38, 27.4, 44, 95.2, 8.1, 'house'); block(16.5, 38, 21.8, 44, 103.3, 7.6, 'house'); pad(21.8, 36.3, 27.4, 44, 104, 'planks', { thick: 0.6 });
+  wall(22, 36.2, 22, 44, 104, 13.6, { look: 'house', t: 0.5 }); wall(27.2, 36.2, 27.2, 44, 104, 13.6, { look: 'house', t: 0.5 }); wall(21.8, 43.6, 27.4, 43.6, 104, 13.6, { look: 'house', t: 0.8, gaps: [[1.2, 3.8, 3.2]] });
+  wall(21.8, 36.15, 27.4, 36.15, 103.4, 7.95, { look: 'house', t: 0.5 }); pad(21.6, 35.7, 27.6, 44.2, 117.8, 'roof', { thick: 0.4 }); t.ladder('skylight', [24.6, 104, 36.85], [24.6, 112, 35.2], 180);
+}
 // The first shop: one small window, breast-high.
 shop('a', -20, 35.6, -16.4, 41, 96, 6, [[1, 0], 37.6, 39.4]);
 
@@ -124,7 +136,10 @@ t.rest('corner', 41.4, 62, -47, 60, [39.8, 62, -46.8, 50]); sign('board-hems', 4
 
 // ───── 7. The bell. Under it the floor is polished by feet; two weighers wait there.
 steps(44, -36, 50, -24, 56, 62, 's'); road(36, -24, 50, 0, 56); rail(50, -36, 50, -24, 62, 56, 'low'); house(38, -32, 44, -24, 58, 8, 'a', 3);
-low(50, -24, 50, -12, 56); wall(50, -12, 50, -4, 56, 5, HOUSE); block(50.1, -11, 50.6, -5, 56, 4, 'door'); sign('look-landgate', 48.6, 56, -8, 90); low(50, -4, 50, 0, 56); wall(36, -24, 38, -24, 56, 5, HOUSE); wall(36, -24, 36, 2, 56, 7, HOUSE);
+low(50, -24, 50, -12, 56); wall(50, -12, 50, -4, 56, 5, HOUSE); block(50.1, -11, 50.6, -5, 56, 4, 'door'); sign('look-landgate', 48.6, 56, -8, 90);
+// Once the scale stands level the low pan lies before it: the third berth (berth.mjs).
+for (const q of [...t.data.walls.slice(-2), t.data.signs.at(-1)]) q.when = [0, 1, 2]; { const n = t.data.walls.length; wall(50, -12, 50, -4, 56, 5, { ...HOUSE, gaps: [[2.5, 5.5, 3.4]] }); for (const q of t.data.walls.slice(n)) q.when = [3]; }
+pad(50, -9.5, 50.8, -6.5, 56, 'planks', { thick: 1 }); t.data.floors.at(-1).when = [3]; berth(t, ...GATE, 'w', [3]); low(50, -4, 50, 0, 56); wall(36, -24, 38, -24, 56, 5, HOUSE); wall(36, -24, 36, 2, 56, 7, HOUSE);
 for (const [x, z] of [[39, -15], [39, -10]]) block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 56, 5, 'beam'); block(38.7, -15.3, 39.3, -9.7, 61, 0.5, 'beam'); block(38.2, -13.4, 39.8, -11.6, 58.4, 2, 'bell'); sign('board-bell', 40.8, 56, -16.6, 270); block(36.6, -5, 38.6, -2, 56, 3, 'horn'); sign('look-horn', 39.8, 56, -3.5, 270);
 foe('weigh-2', 'weigher', 42, 56, -8, 180, { patrol: [[42, 56, -8], [42, 56, -18]] }); foe('weigh-3', 'weigher', 46, 56, -14, 180, { patrol: [[46, 56, -14], [46, 56, -4]] }); item('hand-scale', 'hand-scale', 37.2, 56, -21); item('crumbs-4', 'crumb', 48.8, 56, -2, { count: 6 });
 // The house of the rope, for one day.
@@ -139,7 +154,7 @@ slope(36, 50, 78, 54, 11.2, 44, 'w', 'slide', { thick: 0.8 });
 const N = 6; for (let i = 0; i < N; i++) { const a = 36 + 42 * i / N, b = 36 + 42 * (i + 1) / N, y = 44 - 32.8 * (i + 1) / N; for (const z of [49.8, 54.2]) wall(a, z, b === 78 ? 77.4 : b, z, y - 0.6, 9.2, { ...ROCK, t: 0.4 }); }
 slope(36, 49.4, 77.4, 54.6, 14.9, 47.2, 'w', 'roof');
 t.data.ways = [{ to: 'chain', at: [40, 56, 3.4], when: [2, 3] }]; // The rope comes down from the broken link: it is written down there.
-t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100, near: 18 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }, { to: 'high', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, when: [2, 3] }];
+t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100, near: 18 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }, { to: 'high', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, when: [2, 3] }, ...(BEAM ? [{ to: 'beam', a: [23.2, 34.6], b: [26, 34.6], y0: 112, y1: 115.3, when: [3] }] : [])];
 
 // ───── Behind the lit windows. The last one speaks only once the great one in the low pan is down, and is the first on the way back into the street.
 lit('lighter', -23, 97.6, 43.8); lit('steps', -41.5, 93.6, 43.8); lit('coat', -43.8, 93.4, 28); lit('same', -43.8, 93.6, 16); lit('sum', -32, 75.6, -44.2); lit('paint', -8, 69.6, -44.2); lit('horn', 41, 59.6, -23.8);
@@ -159,5 +174,6 @@ sight([-37.4, 75.6, -26], [-41, 95, -31], 'the patch of sky over the yard');
 // What the flask can become (docs/GUIDE.md, part eight): of either thing one in every area. An end of rope, and salt where somebody sat.
 t.item('flask-more', 'flask-more', 24.6, 104, 49); t.item('flask-better', 'flask-better', -37.5, 90.5, 41.4);
 
+t.data.joins = [{ id: 'street-berth', to: 'low', at: 'low-berth-3', ...line(...GATE), when: [3] }];
 t.soffits();
 export default t.data;

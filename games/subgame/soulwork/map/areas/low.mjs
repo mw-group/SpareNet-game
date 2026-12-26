@@ -14,7 +14,7 @@ import { berth, line } from './berth.mjs';
 
 /** MUD=1: with the Mud Bed (mud.mjs), from where the dead wall is opened. */
 const MUD = !!process.env.MUD;
-const t = area('low', MUD ? ['foundry', 'chain', 'mud'] : ['foundry', 'chain']);
+const t = area('low', ['foundry', 'chain', 'street', ...(MUD ? ['mud'] : [])]);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, prop } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;
 t.data.sees = [];
@@ -124,7 +124,7 @@ for (const [x0, z0, x1, z1] of [[222, -84, 262, 84], [262, 16, 380, 84], [262, -
 for (const [x0, z0, x1, z1, top] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -95], [320, -28, 344, 16, -90], [240, -8, 258, 12, -86], [262, -26, 284, 14, -101]]) { const y = x0 < 270 && z0 < 0 ? -112.6 : BED; block(x0, z0, x1, z1, y, top - y, HOUSE); }
 
 t.data.seams = [{ to: 'foundry', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
-t.data.joins = [{ id: 'deep-berth', to: 'low', at: 'low-berth-1', ...line(...HERE), when: [1] }, { id: 'low-berth-1', to: 'low', at: 'deep-berth', ...line(...THERE), when: [1] },
+t.data.joins = [{ id: 'low-berth-3', to: 'street', at: 'street-berth', ...line(...THERE), when: [3] }, { id: 'deep-berth', to: 'low', at: 'low-berth-1', ...line(...HERE), when: [1] }, { id: 'low-berth-1', to: 'low', at: 'deep-berth', ...line(...THERE), when: [1] },
   { id: 'low-berth-2', to: 'foundry', at: 'foundry-berth', ...line(...THERE), when: [2] }];
 t.data.seams.push({ to: 'foundry', ...line(...THERE), y1: -71.6, when: [2] });
 
