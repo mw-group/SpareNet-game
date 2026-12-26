@@ -113,7 +113,7 @@ wall(47, -26, 47, -6.6, -60, 10.8, ROCK); wall(44, -23, 44, -6.6, -60, 10.8, ROC
 slope(43.4, -22, 47.6, -6.6, -57.2, -49.5, 'n', 'roof'); pad(22, -26.6, 47.6, -22, -57.2, 'roof');
 t.data.sees = [];
 t.data.joins = [{ id: 'foundry-berth', to: 'low', at: 'low-berth-2', ...line(...QUAY), when: [2] }];
-t.data.seams = [{ to: 'low', ...line(...QUAY), y1: -36.6, when: [2] }, { to: 'street', a: [78, 50], b: [78, 54], y0: 11.2, y1: 13.8, one: false }, { to: 'pillar', a: [33.4, -2], b: [33.4, 2], y0: 24, y1: 28 }, { to: 'low', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
+t.data.seams = [{ to: 'low', ...line(...QUAY), y1: -36.6, when: [2] }, { to: 'street', a: [78, 50], b: [78, 54], y0: 11.2, y1: 13.8, one: false }, { to: 'pillar', a: [33.4, -2], b: [33.4, 2], y0: 24, y1: 28 }, { to: 'pillar', a: [21.4, -2], b: [21.4, 2], y0: 24, y1: 28 }, { to: 'low', a: [22, -26], b: [22, -23], y0: -60, y1: -57.2 }];
 
 // Sits where the groove breaks off and waits for a boat.
 t.person('ahead', 'ahead-foundry', 206.2, -40, 32.4, 90); t.body(206.2, -40, 32.4, 90, 0.8, -0.23, 1, 1);
