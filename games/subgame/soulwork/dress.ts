@@ -86,7 +86,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   // The painted plate is walked on 0.32 m above its origin.
   if (made(kit.pan)) for (const f of a.floors) { const b = f.look === 'pan' ? box(f) : null; if (b) { put(kit.pan, (b.x0 + b.x1) / 2, f.p[0][2] - 0.32, (b.z0 + b.z1) / 2, 0, [(b.x1 - b.x0) / 8, 1, (b.z1 - b.z0) / 8]); out.gone.add(f); } }
   // Ladders go on a little above the edge.
-  if (made(kit.ladder)) for (const l of a.links) if (l.kind === 'ladder') {
+  if (made(kit.ladder)) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
     const high = l.high[1] - l.low[1] + 0.9, n = Math.max(1, Math.round(high / 1.8)), y = l.yaw / DEG;
     for (let i = 0; i < n; i++) put(kit.ladder, l.low[0] + Math.sin(y) * 0.2, l.low[1] + i * high / n, l.low[2] + Math.cos(y) * 0.2, l.yaw, [1, high / n / 1.8, 1]);
   }

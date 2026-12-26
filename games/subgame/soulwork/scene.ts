@@ -161,7 +161,13 @@ export class Scene {
       if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
     for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q), q.look);
-    if (!kit?.ladder) for (const l of a.links) if (l.kind === 'ladder') {
+    // Holes cut into a strip of smoothed rock, left and right in turn: close together below, farther and farther apart above.
+    for (const l of a.links) if (l.look === 'holes') {
+      const high = l.high[1] - l.low[1] - 0.12, c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number, d: number): V => [l.low[0] + c * u + n * d, l.low[1] + y, l.low[2] - n * u + c * d];
+      put(l.low[0], l.low[2], { kind: 'box', size: [0.84, high, 0.5], at: at(0, high / 2, 0.5), turn: [0, l.yaw, 0], color: '#6d6963' });
+      for (let y = 0.35, k = 0; y < high - 0.15; y += 0.36 + 0.3 * y / high, k++) { const u = k % 2 ? 0.17 : -0.17; put(l.low[0], l.low[2], { kind: 'box', size: [0.24, 0.15, 0.04], at: at(u, y, 0.245), turn: [0, l.yaw, 0], color: '#171614' }); put(l.low[0], l.low[2], { kind: 'box', size: [0.28, 0.035, 0.07], at: at(u, y - 0.09, 0.24), turn: [0, l.yaw, 0], color: '#96918a' }); }
+    }
+    if (!kit?.ladder) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.2, l.low[1] + y, l.low[2] - n * u + c * 0.2];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
       for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#6a6055' });
