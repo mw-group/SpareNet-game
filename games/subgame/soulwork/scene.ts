@@ -367,8 +367,8 @@ export class Scene {
   // ───────── Every frame ─────────
   /** A foe whose file has not a clip for every blow yet stays made of blocks: they show the warning before it. */
   private made = new Map<string, boolean>();
-  private make(sort: string, tall: number): Puppet | BoxFoe | Figure | Family {
-    const f = FIGURES[sort];
+  private make(sort: string, tall: number, other = false): Puppet | BoxFoe | Figure | Family {
+    const own = FIGURES[sort], f = other && own?.twin ? { ...own, model: own.twin } : own;
     if (sort === 'household' && FAMILY.every((n) => MODELS[n])) return new Family(this.stage, sort);
     if (f && this.made.get(sort) !== false) { const p = new Figure(this.stage, sort, f, tall); if (!f.foe || p.can(this.world.parts.moves(sort))) return p; this.made.set(sort, false); p.remove(); }
     return BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall);
@@ -465,7 +465,7 @@ export class Scene {
   drag(on: boolean): void { if (this.hero instanceof Figure) this.hero.dragged = on; }
   private puppet(b: Body): Puppet | BoxFoe | Figure | Family {
     let p = this.bodies.get(b.id);
-    if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort); p = i >= 0 ? this.spare.splice(i, 1)[0] : this.make(b.sort, b.tall); p.wear(b); p.visible = true; this.bodies.set(b.id, p); this.sizes.delete(b.id); if (p instanceof Figure) p.grow(1); else if (p instanceof BoxFoe) p.root.scale(1); }
+    if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort && (!FIGURES[b.sort]?.twin || !(q instanceof Figure) || q.other === (b.id % 2 > 0))); p = i >= 0 ? this.spare.splice(i, 1)[0] : this.make(b.sort, b.tall, b.id % 2 > 0); p.wear(b); p.visible = true; this.bodies.set(b.id, p); this.sizes.delete(b.id); if (p instanceof Figure) p.grow(1); else if (p instanceof BoxFoe) p.root.scale(1); }
     return p;
   }
   /** Farther off, whoever stands wholly behind walls is neither posed nor drawn. A rim around him is asked for, so that he is there before he comes into view. */

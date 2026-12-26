@@ -17,7 +17,7 @@ export const MARKS: Record<string, [hit: number, miss: number, long: number]> = 
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2 };
 /** How long the clips are that are seen through once while nothing else is done; `land` is left a little early. */
-const ONCE: Record<string, number> = { land: 0.65, take: 0.9, push: 1.8, wake: 2.6, notice: 0.9, shed: 1.1 };
+const ONCE: Record<string, number> = { land: 0.65, take: 0.9, push: 1.8, wake: 2.6, notice: 0.9, shed: 1.1, 'form-low': 0.9, 'form-tall': 0.9, 'form-long': 0.9 };
 /** Seconds it takes to sit down, seconds and metres of one round of climbing. */
 const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
 /** What to show instead while a clip is not made yet. */
@@ -58,6 +58,8 @@ export class Figure {
   dragged = false;
   /** Its blow has got somebody and holds him. */
   holds = false;
+  /** It is the mirrored one of two. */
+  get other(): boolean { return this.shape.model === this.shape.twin; }
   /** Nothing gives it away yet. */
   get still(): boolean { return !!this.shape.foe?.hides && !this.woke && !!this.body && this.body.stance === 'idle'; }
   /** How high it is drawn above the ground it belongs to. */
@@ -150,6 +152,8 @@ export class Figure {
 
   /** The move it has just been in. */
   private cut = '';
+  /** It has become another one, and still has to come up as that. */
+  private forms = false;
   /** It lay on the ground before it died. */
   private lain = false;
   private bears = [...BENT]; private plate: Thing | null = null;
@@ -193,7 +197,7 @@ export class Figure {
   private beast(b: Body, m: Mood, v: number): { name: string; at?: number; speed?: number } {
     const q = this.shape.foe!, list = q.phases; let n = Math.min(m.phase, (list?.length ?? 1) - 1); const a = list?.[n]?.after;
     if (a && b.stance === 'act' && b.move === a[0] && b.t < a[1]) n--;
-    if (list && n !== this.phase) { this.phase = n; list.forEach((p, i) => { if (p.show) this.man.show(p.show, i === n); }); }
+    if (list && n !== this.phase) { this.forms = this.phase >= 0 && this.man.clips.includes('form' + (list[n].suffix ?? '')); this.phase = n; list.forEach((p, i) => { if (p.show) this.man.show(p.show, i === n); }); }
     const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c + (s?.suffix ?? ''); return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
     // One that lay already when it died does not stand up first to fall: what flies away is lifted off the ground slowly, the rest goes on from the end of its fall.
     if (b.stance === 'dead') return { name: own('die'), at: b.t + (this.lain && !q.rises ? 1 : 0) }; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
@@ -230,9 +234,10 @@ export class Figure {
     if (this.junk.length) this.tossing(b); const rent = this.shape.foe?.swaps, on = !!rent && b.stance === 'act' && b.move === rent.move && b.t < rent.until; if (rent && on !== this.tear) this.torn(on);
     if (b.way !== 'still') this.sit = -1; else if (this.sit >= 0) this.sit += dt;
     let w = this.shape.foe ? this.beast(b, mood, v) : this.which(b, cut, busy, v);
-    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || v > 1 || (this.onceT += dt) > ((this.once === 'notice' && this.shape.foe?.notice) || ONCE[this.once]))) this.once = '';
+    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || (v > 1 && !this.once.startsWith('form')) || (this.onceT += dt) > ((this.once === 'notice' && this.shape.foe?.notice) || ONCE[this.once]))) this.once = '';
     // Whom it sees it turns up its head to, unless it strikes at once.
     if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle') this.show('notice'); else if (this.shed >= 0 && mood.shed > this.shed && !mood.phase) this.show('shed'); this.woke = mood.awake; this.shed = mood.shed; }
+    if (this.forms && b.stance === 'idle') { this.forms = false; this.show('form' + (this.shape.foe?.phases?.[this.phase]?.suffix ?? '')); }
     if (this.once) w = { name: this.once, at: this.onceT };
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     this.man.play(clip, { loop: !timed, fade: b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? 0.09 : 0.05) : 0.16, restart: anew, flow: !timed });
