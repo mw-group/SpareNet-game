@@ -77,7 +77,7 @@ const shears: Record<string, Move> = {
   light2: m('light2', 0.2, 0.28, 0.82, 22, 7, 17, { shape: 'sweep', path: [-80, 60], reach: 1.95, step: 0.7, from: 0.04, to: 0.38, next: 0.54, roll: 0.5, hard: 1, stop: 0.03, shove: 0.2, more: [{ shape: 'sweep', path: [80, -60], reach: 1.95, hit: 0.34, miss: 0.42, share: 0.6 }], then: { light: 'light3', heavy: 'heavy' } }),
   light3: m('light3', 0.3, 0.42, 1, 26, 8, 19, { shape: 'sweep', path: [200, -160], reach: 2.05, step: 0.6, from: 0.08, to: 0.36, next: 0.74, roll: 0.7, hard: 1, stop: 0.06, shove: 0.5, then: { light: 'light1', heavy: 'heavy' } }),
   // Both blades close like shears.
-  heavy: m('heavy', 0.5, 0.6, 1.2, 35, 11, 27, { shape: 'thrust', wide: 0.5, reach: 2.2, step: 1.6, from: 0.24, to: 0.54, next: 0.88, roll: 0.86, force: 2, counter: 1.4, stop: 0.09, shove: 0.5, through: true, then: { light: 'light1' } }),
+  heavy: m('heavy', 0.5, 0.6, 1.2, 35, 11, 27, { shape: 'thrust', wide: 0.42, reach: 2.2, step: 1.6, from: 0.24, to: 0.54, next: 0.88, roll: 0.86, force: 2, counter: 1.4, stop: 0.09, shove: 0.5, through: true, then: { light: 'light1' } }),
   'run-hit': m('run-hit', 0.24, 0.4, 0.9, 26, 10, 20, { shape: 'sweep', path: [100, -100], reach: 2, step: 2.4, from: 0, to: 0.36, next: 0.6, roll: 0.6, hard: 1, then: { light: 'light2' } }),
   'roll-hit': m('roll-hit', 0.12, 0.3, 0.7, 22, 7, 15, { shape: 'sweep', path: [120, -120], reach: 2, step: 1.3, from: 0, to: 0.28, next: 0.44, roll: 0.42, hard: 1, then: { light: 'light1' } }),
   'fall-hit': m('fall-hit', 0.02, 0.1, 0.9, 55, 21, 25, { shape: 'burst', reach: 1.5, force: 3, parry: false, roll: 0.7, stop: 0.12, shove: 0.7 }),
