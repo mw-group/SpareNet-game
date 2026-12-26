@@ -168,7 +168,7 @@ slope(26, -136, 30, -120, 16, 24, 'n', 'steps', THICK); wall(26, -136, 26, -120,
 foe('steps-1', 'tethered', 28, 24, -116, 180);
 pad(16, -120, 36, -82, 24, 'stone', THICK); low(36, -120, 36, -108, 24); low(36, -96, 36, -82, 24); low(30, -120, 34, -120, 24); low(16, -120, 26, -120, 24); low(16, -120, 16, -98, 24); wall(16, -82, 36, -82, 24, 1.1, { t: 0.4, look: 'low' });
 cliff(35.2, -120, 35.2, -82, -60, 24); cliff(16.6, -119.6, 16.6, -98, 0, 24);
-person('ahead', 'ahead', 32, 24, -86, 230); t.body(32, 24, -86, 230, 0.8, -0.23, 1, 1); // the sword beside them lies flat and stops nobody
+person('ahead', 'ahead', 32, 24, -86, 230); t.body(32, 24, -86, 230, 0.8, -0.23, 1, 1, { door: 'left-ahead' }); // the sword beside them lies flat and stops nobody
 item('rivet-4', 'rivet', 34.6, 24, -84); item('crumbs-3', 'crumb', 17.6, 24, -118.4, { count: 8 }); item('crumbs-4', 'crumb', 24, 16, -138, { count: 5 }); item('crumbs-5', 'crumb', -18.6, 0, -99, { count: 5 });
 
 // ───── 8. The yard of the swallower. South: the pit, and the stool. North: the city.
