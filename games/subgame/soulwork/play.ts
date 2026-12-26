@@ -85,7 +85,9 @@ export class Play {
   }
   stop(): void { this.ready = false; this.ear.stop(); this.scene.stop(); }
   start(): void { this.ready = true; const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
-  save(): void { this.ctx.save.set('deeds', this.world.keep()); }
+  save(): void { this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
+  /** What people talk about later: the first weapon that is improved so far. Saves from before get it as soon as they are kept again. */
+  private marks(): void { const d = this.world.deeds, most = Math.max(0, ...Object.values(d.up)); for (const n of [3, 4]) if (most >= n && !d.done.includes('up-' + n)) d.done.push('up-' + n); }
 
   // ───────── Sheets ─────────
   private halt(): void { this.open = true; this.hud.aside([]); this.hud.quiet(); this.ctx.input.controls('none'); this.ctx.input.capture(false); this.caught = false; }
