@@ -13,6 +13,8 @@ export interface Move extends Blow {
   carry?: boolean;
   /** Between these moments it minds no edge: it goes over it, if there is one. */
   heedless?: readonly [from: number, to: number];
+  /** How far it shoves him depends on what he carries: the heavier, the less. */
+  heft?: boolean;
   /** Calls to the storey above at `hit`. */
   calls?: boolean;
   /** Between these moments its shell stands open: `plate` does not count. */

@@ -261,15 +261,15 @@ const leaner: Sort = {
   phases: [phase(1, 1.3, [1.2, 3.0], [0.4, 1.1])],
   moves: table([
     // The shoulder goes down, one foot far back; then it runs until something stops it.
-    move('lean', 1.1, 2.7, 4.3, 1.25, 50, 34, { step: 9, from: 1.05, to: 2.7, turn: 170, lock: 0.95, shove: 3, heedless: [1.05, 2.9], soft: 2.75, taken: 1.3 }),
+    move('lean', 1.1, 2.7, 4.3, 1.25, 50, 34, { step: 9, from: 1.05, to: 2.7, turn: 170, lock: 0.95, shove: 3, heedless: [1.05, 2.9], heft: true, soft: 2.75, taken: 1.3 }),
     // The wall was there: it slides down along it.
     move('slump', 0.3, 0.3, 2.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.6, open: true }),
-    move('press', 0.7, 0.9, 1.7, 1.6, 60, 20, { step: 0.8, from: 0.5, to: 0.8, shove: 2.4, soft: 0.95, taken: 1.1 }),
+    move('press', 0.7, 0.9, 1.7, 1.6, 60, 20, { step: 0.8, from: 0.5, to: 0.8, shove: 2.4, heft: true, soft: 0.95, taken: 1.1 }),
     move('turn', 0.62, 0.8, 1.8, 1.8, 180, 22, { shape: 'burst', turn: 0, lock: 0, soft: 0.85, taken: 1.1 }),
   ]),
   answer: { after: 2, do: 'press' },
   choices: [
-    { do: 'lean', gap: [0.6, 8], side: [0, 14], weight: 3, cool: 2.4, thirst: 3 },
+    { do: 'lean', gap: [0.6, 8], side: [0, 14], weight: 3, cool: 2.4, thirst: 3, seen: 60 },
     { do: 'press', gap: [0, 1.5], side: [0, 60], weight: 2, cool: 1.8 },
     { do: 'turn', gap: [0, 1.4], side: [80, 180], weight: 4, cool: 2 },
   ],
@@ -288,8 +288,8 @@ const recarver: Sort = {
     move('peck', 0.95, 1.05, 2.1, 2.9, 0, 24, { ...line(0, 0, 2.9), turn: 200, lock: 0.45, soft: 1.05, taken: 1.2 }),
   ]),
   choices: [
-    { do: 'chisel', gap: [0, 5], weight: 2, cool: 1.4, phase: 0 },
-    { do: 'cross', gap: [1.4, 4.6], weight: 1.6, cool: 3, phase: 0 },
+    { do: 'chisel', gap: [0, 5], weight: 2, cool: 1.4, phase: 0, seen: 60 },
+    { do: 'cross', gap: [1.4, 4.6], weight: 1.6, cool: 3, phase: 0, seen: 60 },
     { do: 'peck', gap: [0, 2.2], weight: 1, cool: 1.2, phase: 1 },
   ],
   links: [],
