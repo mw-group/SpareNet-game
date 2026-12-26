@@ -201,9 +201,14 @@ export function dress(a: Area, kit: Kit): Dressed {
   const top0 = kit.walls.low; if (top0 && made(top0.top)) for (const first of lows) {
     if (lows.some((o) => next(o) === first)) continue; const row = [first]; for (let w = next(first); w && !row.includes(w); w = next(w)) row.push(w); if (row.length < 2) continue;
     const last = row[row.length - 1], up = last.y0 > first.y0, h0 = up ? first.y0 + 0.2 : first.y1 - 1, h1 = up ? last.y1 - 1 : last.y0 + 0.2, x = (first.a[0] + last.b[0]) / 2, z = (first.a[1] + last.b[1]) / 2; if (!inside(x, z)) continue;
-    // Its foot stands in the steps, and both its ends in the walls it meets.
-    const dx = last.b[0] - first.a[0], dz = last.b[1] - first.a[1], long = Math.hypot(dx, dz), l = Math.hypot(long, h1 - h0) + 0.3, n = Math.max(1, Math.round(l / 4)), turn = Math.atan2(-dz, dx) * DEG, lean = Math.atan2(h1 - h0, long) * DEG, k = l / Math.hypot(long, h1 - h0);
-    for (let i = 0; i < n; i++) { const u = 0.5 + ((i + 0.5) / n - 0.5) * k; put(top0.top, first.a[0] + dx * u, h0 + (h1 - h0) * u - 0.45, first.a[1] + dz * u, turn, [l / n / 4 + 0.005, 1.36, Math.max(0.8, first.t / top0.deep) + (i % 2) * 0.012], undefined, lean); const q = out.parts[out.parts.length - 1].part as Blunt; if (!i) blunt.push([q, -1]); if (i === n - 1) blunt.push([q, 1]); }
+    // Its foot stands in the steps, its head in the wall it meets; leaning, its lower end has to stop short of that of the walls in the map.
+    const dx = last.b[0] - first.a[0], dz = last.b[1] - first.a[1], long = Math.hypot(dx, dz), hyp = Math.hypot(long, h1 - h0), short = Math.max(0, (1.5 * Math.abs(h1 - h0) - 0.1 * hyp) / long), l = hyp + 0.15 - short, mid = 0.5 + Math.sign(h1 - h0) * (0.15 + short) / 2 / hyp, n = Math.max(1, Math.round(l / 4)), turn = Math.atan2(-dz, dx) * DEG, lean = Math.atan2(h1 - h0, long) * DEG, k = l / Math.hypot(long, h1 - h0);
+    for (let i = 0; i < n; i++) { const u = mid + ((i + 0.5) / n - 0.5) * k; put(i % 2 ? plain(top0.top) : top0.top, first.a[0] + dx * u, h0 + (h1 - h0) * u - 0.45, first.a[1] + dz * u, turn, [l / n / 4 + 0.005, 1.36, Math.max(0.8, first.t / top0.deep) + (i % 2) * 0.012], undefined, lean); const q = out.parts[out.parts.length - 1].part as Blunt; if (!i) blunt.push([q, -1]); if (i === n - 1) blunt.push([q, 1]); }
+    // A post stands where it meets the level wall at its foot and at its head: else a wedge of sky stays open between the two.
+    for (const i of [0, 1]) {
+      const c = i ? last.b : first.a, o = i ? -0.16 : 0.16, thick = Math.max(0.8, first.t / top0.deep) * 1.14;
+      put(plain(top0.top), c[0] + dx / long * o, i ? h1 : h0, c[1] + dz / long * o, turn, [0.72 / 4, 1.08, thick]); const q = out.parts[out.parts.length - 1].part as Blunt; blunt.push([q, -1], [q, 1]);
+    }
     for (const w of row) out.gone.add(w);
   }
 
@@ -294,6 +299,8 @@ export function dress(a: Area, kit: Kit): Dressed {
   if (made(kit.pillar)) for (const w of a.walls) {
     const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (w.look !== 'pillar' || Math.abs(long - w.t) > 0.3) continue; const m = Math.max(1, Math.round((w.y1 - w.y0) / 4)), k = (w.y1 - w.y0) / m;
     for (let q = 0; q < m; q++) put(kit.pillar, (w.a[0] + w.b[0]) / 2, w.y0 + q * k, (w.a[1] + w.b[1]) / 2, 0, [w.t / 0.9, k / 4, w.t / 0.9]); out.gone.add(w);
+    // One that is broken off is open above.
+    const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2, wide = w.t * 0.97 / 1.4; if (made('p-low') && !a.floors.some((f) => f.look !== 'unseen' && over(f, x, z) && ground(f, x, z) > w.y1 - 0.5 && ground(f, x, z) < w.y1 + 1.5)) put(plain('p-low'), x, w.y1 - 0.03, z - 0.4 * wide, 0, [w.t * 0.97 / 4, wide, 0.02], undefined, 0, false, 90);
   }
   // A little higher and thicker than its walls, so that no two faces lie in one plane.
   if (made(kit.pier)) for (const p of piers.values()) {
@@ -327,7 +334,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   // Only now is it settled how thick each piece is: a thin one across, leaning with it, shuts the open end.
   for (const [p, d] of blunt) {
     const yaw = p.turn[1] / DEG, lean = p.turn[2] / DEG, l = (p.scale[0] * 2 + 0.003) * d, at: [number, number, number] = [p.at[0] + Math.cos(yaw) * Math.cos(lean) * l, p.at[1] + Math.sin(lean) * l, p.at[2] - Math.sin(yaw) * Math.cos(lean) * l];
-    out.parts.push({ x: at[0], z: at[2], part: { kind: 'glb', name: plain(p.name), at, turn: [-p.turn[2], p.turn[1] + 90, 0], scale: [p.scale[2] * 0.5 / 4 * 1.01, p.scale[1] * 1.002, 0.002], ...(p.color ? { color: p.color } : {}) } });
+    const cap: Part = { kind: 'glb', name: plain(p.name), at, turn: [-p.turn[2], p.turn[1] + 90, 0], scale: [p.scale[2] * 0.5 / 4 * 1.01, p.scale[1] * 1.002, 0.002], ...(p.color ? { color: p.color } : {}) }; shuts.set(cap, d); out.parts.push({ x: at[0], z: at[2], part: cap });
   }
   lays(a, out); chipped(a, out);
   if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q; if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
@@ -446,7 +453,7 @@ export const FILL = { at: [LIGHT.dir[0] * 1e4, LIGHT.dir[1] * 1e4, LIGHT.dir[2] 
 /** Parts that keep their shape and take the new picture. */
 function lays(a: Area, out: Dressed): void {
   const pics = wallpics(a)?.parts; if (!pics) return;
-  out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } if (wallpics(a).gloom) q.color = dimmed(q.color ?? '#ffffff', 0.56); out.faces.push({ ...o, pic }); } return !pic; });
+  out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } if (wallpics(a).gloom) q.color = dimmed(q.color ?? '#ffffff', 0.56); out.faces.push({ ...o, pic, part: asFace(o.part) }); } return !pic; });
 }
 /** Broken stones where the walls end in a straight line. */
 const chipped = (a: Area, out: Dressed): void => { if (a.id === 'gate') for (const q of CHIPS) out.faces.push({ x: q.at[0], z: q.at[2], pic: 'masonry', part: { ...q, color: '#e0e0e0' } }); };
@@ -491,6 +498,15 @@ export function endsOf(walls: Wall[]): Map<Wall, Ends> {
   });
   return out;
 }
+/** The pieces that shut an open end, and which way they look (1: the way they are turned). */
+const shuts = new WeakMap<Part, number>();
+/** Such a piece as one face, dark at its foot; anything else as it is. Low walls are 1.4 high, 0.3 of it below their foot. */
+function asFace(part: Part): Part {
+  const d = shuts.get(part); if (!d || part.kind !== 'glb') return part;
+  const [x, y, z] = part.at!, [tilt, yaw] = part.turn!, s = part.scale as [number, number, number], low = -0.3 * s[1], t = tilt / DEG, f = yaw / DEG;
+  return { ...part, name: 'p-face-0011', at: [x + low * Math.sin(t) * Math.sin(f), y + low * Math.cos(t), z + low * Math.sin(t) * Math.cos(f)], turn: [tilt * d, yaw + (d > 0 ? 0 : 180), 0], scale: [s[0] * 4, s[1] * 1.4, 1] };
+}
+
 /** Whether a point lies in a wall as one looks down on it: not beyond its ends. */
 function within(w: Wall, x: number, z: number): boolean {
   const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz) || 1, u = ((x - w.a[0]) * dx + (z - w.a[1]) * dz) / l; return u >= 0 && u <= l && Math.abs((x - w.a[0]) * dz - (z - w.a[1]) * dx) / l < w.t / 2;
