@@ -109,3 +109,60 @@ export const SPOKEN: Blocks = [
   ...[60, 180, 300].map((q) => piece('#3c3732', [0.016, 1.21, 0.016], [14.4 + Math.sin(q / 57.3) * 0.172, 3.43, -224.8 + Math.cos(q / 57.3) * 0.172], [Math.cos(q / 57.3) * -16.5, 0, Math.sin(q / 57.3) * 16.5])),
   piece('#d0ccc3', [0.36, 0.045, 0.27], [14.4, 2.824, -224.8], [0, 18, 0]), piece('#dcd9d1', [0.33, 0.035, 0.25], [14.4, 2.865, -224.8], [0, 21, 0]),
 ];
+
+// ───── The top of the pillar and the beam (map/areas/beam.mjs)
+/** Corner k is the room at the height 112 + 14 k; the stairs from it to the next are 4.4 - 0.3 k wide. */
+const ROOMS = [[28, 28], [-28, 28], [-28, -28], [28, -28]], ON = 254;
+/** What it is made of up there: old timber at first, then iron, and near the top iron that nobody has touched yet. */
+const made = (k: number): string => (k < 4 ? 'beam' : k < 7 ? 'iron' : 'bright');
+const PAGES = ['#d3cec3', '#c4bdaf', '#dcd8cf', '#b8b0a2'];
+/** A number from 0 to 1 that is always the same for the same n. */
+const some = (n: number): number => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
+/** Bundles of reports, one on the other up to `high`, each pushed in a little differently. From x0, z0 to x1, z1; `across`: so wide is one bundle about. */
+const bundles = (x0: number, z0: number, x1: number, z1: number, y: number, high: number, across = 1.5, thick = 0.36): Blocks => {
+  const l: Blocks = [], a = Math.max(1, Math.round((x1 - x0) / across)), b = Math.max(1, Math.round((z1 - z0) / across)), n = Math.round(high / thick), w = (x1 - x0) / a, d = (z1 - z0) / b, h = high / n;
+  // What stands in the middle of a heap nobody sees.
+  for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) if (i === 0 || j === 0 || i === a - 1 || j === b - 1) for (let k = 0; k < n; k++) {
+    const q = x0 * 7 + z0 * 3 + i * 31 + j * 17 + k * 5.3, s = some(q), t = some(q + 1), u = some(q + 2);
+    l.push({ look: 'cloth', color: PAGES[Math.floor(u * 4)], size: [w * (1.02 + s * 0.05), h * 0.94, d * (1.02 + t * 0.05)], at: [x0 + w * (i + 0.5) + (t - 0.5) * 0.08, y + h * (k + 0.48), z0 + d * (j + 0.5) + (s - 0.5) * 0.08], turn: [0, (u - 0.5) * 5, 0] });
+  }
+  return l;
+};
+export const BEAMS: Blocks = [
+  ...Array.from({ length: 10 }, (_, k): Blocks => {
+    const [x, z] = ROOMS[k % 4], y = 112 + 14 * k, look = made(k), l: Blocks = [], e = k < 4 ? 0.42 : 0.3;
+    // Posts in the corners and three ties under the roof, stouter below than above.
+    for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) l.push({ look, size: [e, 5.9, e], at: [x + a * 5.12, y + 2.9, z + b * 5.12] });
+    for (const c of [-3.2, 0, 3.2]) l.push({ look, size: k % 2 ? [e, e, 10.8] : [10.8, e, e], at: k % 2 ? [x + c, y + 5.82 - e / 2, z] : [x, y + 5.82 - e / 2, z + c] });
+    // In the lowest rooms the roof has been propped again and again.
+    if (k < 4) for (const [a, b] of [[-1, 1], [1, -1]]) l.push({ look: 'wood', size: [0.2, 2.3, 0.2], at: k % 2 ? [x + a * 3.2, y + 4.75, z + b * 4.62] : [x + b * 4.62, y + 4.75, z + a * 3.2], turn: k % 2 ? [b * 40, 0, 0] : [0, 0, -b * 40] });
+    // Where everybody walked: narrower each time, and in the last rooms there is none.
+    if (k < 8) { const w = 1.5 - k * 0.15, from = [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1]][k ? (k - 1) % 4 + 1 : 0], to = [[-1, 0], [0, -1], [1, 0], [0, 1]][k % 4]; for (const [i, [a, b]] of [from, to].entries()) if (a || b) l.push({ look: 'worn', size: a ? [5.5, 0.012, w] : [w, 0.012, 5.5], at: [x + a * 2.75, y + 0.004 + i * 0.005, z + b * 2.75] }); }
+    // Sheets that did not get any farther: more in every room.
+    for (let i = 0; i < [0, 0, 0, 1, 2, 4, 7, 13, 22, 30][k]; i++) { const s = some(k * 100 + i), t = some(k * 100 + i + 0.5), u = some(k * 100 + i + 0.25); l.push({ look: 'cloth', color: PAGES[i % 4], size: [0.21, 0.004, 0.3], at: [x + (s - 0.5) * 9.6, y + 0.016 + (i % 6) * 0.005, z + (t - 0.5) * 9.6], turn: [0, u * 360, 0] }); }
+    if (k === 9) return l;
+    // The stairs: a hand rail on both sides, and a rafter every five metres.
+    const w = (4.4 - 0.3 * k) / 2, along = k % 2 === 0, s = k % 4 < 2 ? -1 : 1, lean = Math.atan2(14, 45) * 57.29578;
+    for (const q of [-1, 1]) l.push({ look: k < 3 ? 'wood' : look, size: along ? [47.12, 0.09, 0.1] : [0.1, 0.09, 47.12], at: along ? [0, y + 8, z + q * (w - 0.06)] : [x + q * (w - 0.06), y + 8, 0], turn: along ? [0, 0, s * lean] : [-s * lean, 0, 0] });
+    for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9, a = s * (-22.5 + 45 * u), h = y + 14 * u + 4.0; l.push({ look, size: along ? [e, e, w * 2 + 0.1] : [w * 2 + 0.1, e, e], at: along ? [a, h, z] : [x, h, a] }); }
+    return l;
+  }).flat(),
+  // Before the last door: hundreds of years of knees.
+  { look: 'worn', plate: [oval(0.75, 0.5), 0.012], at: [-28, 238.006, 23.62], turn: [90, 0, 0] }, ...[-0.2, 0.2].map((x) => flat('#4d463e', oval(0.11, 0.17), 0.012, [-28 + x, 238.012, 23.66])),
+  // What was pushed under it, and what waits before it. As the heaps in the map.
+  ...([[-5.2, 6.4, -1.5, 13], [-5.2, 13.2, -2.2, 21.6], [1.4, 6.4, 5.2, 11], [2.3, 11.2, 5.2, 16.6], [1.6, 16.8, 5.2, 21.6]] as const).flatMap(([a, b, c, d]) => bundles(-28 + a, b, -28 + c, d, 238, 4.85)),
+  ...bundles(-25.4, 31.4, -23.2, 33, 238, 1.5, 0.8, 0.25), ...bundles(30.8, 30.8, 33.2, 33.2, 224, 2.6, 0.8, 0.29),
+  ...([[-23.6, -32.4, 196, 1.1], [32.4, -23.8, 210, 1.7], [23.6, -32.4, 210, 1.2], [23.6, 32.2, 224, 2.2]] as const).flatMap(([x, z, y, h]) => bundles(x - 0.8, z - 0.8, x + 0.8, z + 0.8, y, h, 0.8, 0.27)),
+  // The axle house: ribs of iron.
+  ...[-71.5, -67.5, -63.5].flatMap((x): Blocks => [{ look: 'bright', size: [0.3, 0.3, 11.8], at: [x, ON + 4.68, -3] }, { look: 'bright', size: [0.26, 4.9, 0.3], at: [x, ON + 2.4, -8.7] }, { look: 'bright', size: [0.26, 4.9, 0.3], at: [x, ON + 2.4, 2.7] }]),
+  // The beam: timber in iron bands, with a strip along each edge. All of it beside and under the way: on top there is nothing.
+  ...[[-300, -73], [-62, -11], [11, 300]].flatMap(([a, b]): Blocks => {
+    const l: Blocks = [], n = Math.round((b - a) / 20), long = (b - a) / n;
+    for (let i = 0; i < n; i++) for (const q of [-1, 1]) for (const [h, t] of [[-0.24, 0.36], [-3.8, 0.5]]) l.push({ look: 'iron', size: [long, t, 0.16], at: [a + long * (i + 0.5), ON + h, q * 2.05] });
+    const m = Math.round((b - a) / 10), step = (b - a) / m;
+    for (let i = 0; i < m; i++) { const x = a + step * (i + 0.5); l.push({ look: 'iron', size: [0.7, 4.05, 4.36], at: [x, ON - 2.08, 0] }); if (Math.abs(x) < 130) for (const q of [-1, 1]) for (const h of [-0.9, -2, -3.1]) l.push({ look: 'bright', size: [0.2, 0.2, 0.1], at: [x, ON + h, q * 2.2], turn: [0, 0, 45] }); }
+    return l;
+  }),
+  // Under the pan: eight ribs from the axle to its rim.
+  ...Array.from({ length: 8 }, (_, i): Blocks[number] => { const a = (i + 0.5) * Math.PI / 4; return { look: 'iron', size: [8.6, 0.34, 0.3], at: [Math.cos(a) * 6.6, ON - 0.74, -Math.sin(a) * 6.6], turn: [0, a * 57.29578, 0] }; }),
+];

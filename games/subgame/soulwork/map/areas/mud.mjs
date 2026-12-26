@@ -67,7 +67,7 @@ const hollow = (s, a, b, yaw, dx = 0, dz = 0, more = {}) => {
 /** The rim of a deep one: bent grass that rises round it, so that it holds something. */
 const rim = (s, a, b, yaw, dx, dz, high) => { const x = s.x + dx, z = s.z + dz, l = [[1.02, high], [1.42, 0.02]].map(([k, up]) => round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)])); for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; t.floor([l[1][i], l[1][j], l[0][j]], 'grass', { thick: 0.04 }); t.floor([l[1][i], l[0][j], l[0][i]], 'grass', { thick: 0.04 }); } };
 /** A tuft: a few blades that lean apart. One walks through it. */
-const tuft = (x, z, high = 0.3) => { const y = top(x, z); for (let i = 0; i < 5; i++) { const a = i * 2.4 + x, r = 0.07 + (i % 3) * 0.05, X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r; block(r3(X - 0.02), r3(Z - 0.03), r3(X + 0.02), r3(Z + 0.03), r3(y - 0.02), r3(high * (0.6 + (i % 3) * 0.2)), 'grass'); } };
+const tuft = (x, z, high = 0.3) => { const y = top(x, z); for (let i = 0; i < 5; i++) { const a = i * 2.4 + x, r = 0.07 + (i % 3) * 0.05, X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r; block(r3(X - 0.02), r3(Z - 0.03), r3(X + 0.02), r3(Z + 0.03), r3(y - 0.02), r3(high * (0.6 + (i % 3) * 0.2)), 'blade'); } };
 /** The hollow of somebody who has been beaten: full, and grown over. Till then it lies there empty. */
 const mound = (mark, x, z, a, b, yaw, high = 0.85, [lx, lz] = [0, 0]) => {
   const s = snug(x, z), at = hollow(s, a, b, yaw, 0, 0, { when: ['!' + mark] }), ring = round(s.x, s.z, a * 1.25, b * 1.25, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) - 0.1)]), crest = round(s.x, s.z, a * 0.5, b * 0.5, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, s.x, s.z) + high + (X - s.x) * lx + (Z - s.z) * lz)]);
@@ -138,6 +138,20 @@ foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('re
   pad(x + W - 0.4, z - W, x + W + 0.4, z, T, 'earth', { thick: 1 }); berth(t, dx, T + 60, dz, 'w'); t.data.joins.push({ id: 'mud-pitporch', to: 'gate', at: 'gate-mudporch', ...line(dx, T + 60, dz) });
   // Round the passage the clay goes on: from outside it is one lump.
   const a = x + W + 0.4, b = a + 17.4, c = dz - 15.4, d = dz + 0.6; for (const [p, q, u, v] of [[a, c, b, c], [a, d, b, d], [b, c, b, d]]) wall(p, q, u, v, y - 8, 40, CLAY); wall(a, z + W, a, d, y - 8, 40, CLAY);
+}
+// ───── 8. Grass that stands where nobody has lain for long: thin near the hollows, thicker at the foot of the banks, never in a row.
+{
+  const free = [...t.data.foes, ...t.data.rests, ...t.data.items, ...t.data.signs].map((q) => q.at), some = (n) => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
+  for (let i = 0; i < 34; i++) {
+    const k = 3 + Math.floor(some(i) * (net.length - 6)), side = i % 3 ? (i % 2 ? 0.05 + some(i + 0.3) * 0.12 : 0.83 + some(i + 0.3) * 0.12) : 0.2 + some(i + 0.3) * 0.6, a = net[k][0], b = net[k][SIDES], x = r3(a[0] + (b[0] - a[0]) * side), z = r3(a[1] + (b[1] - a[1]) * side);
+    if (!under(x, z) || free.some((q) => Math.hypot(q[0] - x, q[2] - z) < 3) || WET.some((w) => Math.hypot(w[0] - x, w[1] - z) < w[2] + 0.5) || Math.hypot(x, z) < 17 || Math.hypot(x - 10.5, z + 114) < 6) continue;
+    const s = some(i + 0.7); tuft(x, z, 0.24 + s * 0.2); if (s > 0.4) tuft(r3(x + 0.45), r3(z + 0.3 - s), 0.2 + s * 0.12);
+  }
+  // Those who came too early dug for themselves. Beside each of their hollows lies what they took out, and nothing has grown on it.
+  for (const [n, a, d] of [['rest-1', 1.1, 1.75], ['rest-2', 2.4, 1.7], ['rest-3', 4.3, 1.7], ['rest-4', 5.6, 1.7]]) {
+    const at = t.data.foes.find((q) => q.id === 'mud-' + n).at, x = at[0] + Math.sin(a) * d, z = at[2] + Math.cos(a) * d, l = round(x, z, 0.5, 0.75, a * 57).map(([X, Z]) => [X, Z, r3(top(X, Z) + 0.01)]), c = [r3(x + 0.08), r3(z - 0.05), r3(top(x, z) + 0.24)];
+    for (let i = 0; i < 8; i++) t.floor([l[i], l[(i + 1) % 8], c], 'mud', { thick: 0.04 });
+  }
 }
 sight([6, top(6, -174) + 1.7, -174], [-6, -208.6, -206], 'where one came down, from the brow');
 t.data.ways = [{ to: 'gate', at: [-4, 2.3, -208] }];

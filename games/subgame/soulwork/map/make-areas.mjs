@@ -26,7 +26,7 @@ if (DETOUR) { loadingSlide(foundry); foundry.seams = foundry.seams.filter((s) =>
 // An opening towards an area that is left out is a wall.
 for (const a of AREAS) {
   for (const s of a.seams ?? []) if (!AREAS.some((b) => b.id === s.to)) a.walls.push({ a: s.a, b: s.b, y0: s.y0, y1: s.y1, t: 0.6, look: 'wall', ...(s.when && { when: s.when }) });
-  a.seams = a.seams?.filter((s) => AREAS.some((b) => b.id === s.to)); a.next = a.next.filter((id) => AREAS.some((b) => b.id === id)); a.links = a.links.filter((l) => !l.to || AREAS.some((b) => b.id === l.to));
+  if (a.seams) a.seams = a.seams?.filter((s) => AREAS.some((b) => b.id === s.to)); a.next = a.next.filter((id) => AREAS.some((b) => b.id === id)); a.links = a.links.filter((l) => !l.to || AREAS.some((b) => b.id === l.to));
 }
 
 const lines = AREAS.map((a) => {
