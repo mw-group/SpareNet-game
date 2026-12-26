@@ -111,7 +111,7 @@ const kitOf = (a: Area): string => a.kit ?? a.id;
 const LAID = new WeakMap<Area, Dressed>();
 function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) LAID.set(a, d = dress(a, kit)); return d; }
 /** The floors that may be carved: stairs have painted steps, and what lies under other things is not seen. */
-const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge']);
+const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge', 'lead']);
 /** Whether no ground is carved: on a phone, and where the address says ?flat=1, for a machine that finds it heavy. */
 export const flatGround = (ctx: Ctx): boolean => ctx.input?.device === 'touch' || /[?&]flat=1(&|$)/.test((globalThis as { location?: { search: string } }).location?.search ?? '');
 /** The files an area is made of, besides those that always stay. */
@@ -120,7 +120,7 @@ export function needs(a: Area, flat = false): string[] {
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-lowdoor'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) { if (WALLPICS[kitOf(a)]) out.add('p-holes'); else part('p-holes'); } }
   for (const n of landOf(a.id)) out.add(n); for (const q of KITS[kitOf(a)]?.prints ?? []) out.add(q.image); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') out.add(q.part.name); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
-  if (WALLPICS[kitOf(a)]) for (const n of Object.values(WALLPICS[kitOf(a)].looks)) { out.add(n); if (!flat) out.add(n + '-h'); }
+  if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat) out.add(n + '-h'); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
   return [...out].filter((n) => !ALWAYS.includes(n) );
@@ -277,7 +277,7 @@ export class Scene {
     }
     for (const q of [...(low?.faces ?? []), ...(rock ? holes.map((h) => ({ ...h, pic: rock, side: 'near' as const })) : [])]) {
       if (q.side === 'far') { afar(q.pic, q.part); continue; }
-      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = near ? CELL * 2 : CELL * 4, k = `${q.pic}:${own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
+      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = (near ? CELL * 2 : CELL * 4) * (WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z)) afar(q.pic, q.part);
     }
     if (low) {

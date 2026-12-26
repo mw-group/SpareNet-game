@@ -429,22 +429,26 @@ export const FILL = { at: [LIGHT.dir[0] * 1e4, LIGHT.dir[1] * 1e4, LIGHT.dir[2] 
 /** Parts that keep their shape and take the new picture. */
 function lays(a: Area, out: Dressed): void {
   const pics = wallpics(a)?.parts; if (!pics) return;
-  out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } out.faces.push({ ...o, pic }); } return !pic; });
+  out.parts = out.parts.filter((o) => { const p = o.part as { name: string }, pic = pics[p.name.replace(/^p-/, '').replace(/-far$/, '')]; if (pic) { const q = p as { color?: string; bright?: boolean }; if (q.color) { const v = parseInt(q.color.slice(1, 3), 16) / 255; q.color = hex(q.bright ? 0.56 + 0.44 * Math.max(0, (v - 0.36) / 0.64) : Math.max(v, 0.84)); } if (wallpics(a).gloom) q.color = dimmed(q.color ?? '#ffffff', 0.56); out.faces.push({ ...o, pic }); } return !pic; });
 }
 /** Broken stones where the walls end in a straight line. */
 const chipped = (a: Area, out: Dressed): void => { if (a.id === 'gate') for (const q of CHIPS) out.faces.push({ x: q.at[0], z: q.at[2], pic: 'masonry', part: { ...q, color: '#e0e0e0' } }); };
 /** A wall as flat faces: dark at its foot, in its corners and under what covers it, lighter in between. */
 function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z: number) => boolean): void {
-  const pics = wallpics(a)?.looks; if (!pics) return;
+  const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
+  const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
   const lamps = [...a.rests.map((r) => r.at), ...a.lamps.map((l) => l.at)];
   for (const w of a.walls) {
-    const pic = pics[w.look]; if (!pic || w.door || out.gone.has(w) || out.body.has(w) || kit.skin?.[w.look]) continue;
+    const rock = pics[w.look] ?? (gloom && w.look === 'low' && w.y1 - w.y0 < 0.6 ? 'masonry' : undefined); if (!rock || w.door || out.gone.has(w) || out.body.has(w) || kit.skin?.[w.look]) continue;
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], bare = Math.hypot(dx, dz); if (bare < 0.05) continue;
     const ux = dx / bare, uz = dz / bare;
     // At a corner each wall goes on to the outer side of the other one, else a notch stays open there.
     const reach = (p: [number, number]): number => Math.max(0, ...a.walls.filter((q) => q !== w && !q.door && !out.body.has(q) && pics[q.look] && q.y0 < w.y0 + 1 && q.y1 > w.y1 - 1 && [q.a, q.b].some((c) => Math.hypot(c[0] - p[0], c[1] - p[1]) < 0.3) && Math.abs((q.b[0] - q.a[0]) * uz - (q.b[1] - q.a[1]) * ux) > 0.9 * Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1])).map((q) => q.t / 2));
-    const ea = reach(w.a), eb = reach(w.b), long = bare + ea + eb, all = w.y1 - w.y0, turn = Math.atan2(-dz, dx) * DEG;
+    // Where it goes on in the same line behind a crack, it closes that crack.
+    const crack = (p: [number, number], d: number): number => { let k = 0; a.walls.forEach((q, i) => { if (q === w || q.door || out.body.has(q) || !pics[q.look] || i < a.walls.indexOf(w) || q.y0 > w.y1 - 1 || q.y1 < w.y0 + 1) return; for (const c of [q.a, q.b]) { const u = ((c[0] - p[0]) * ux + (c[1] - p[1]) * uz) * d, v = Math.abs((c[0] - p[0]) * uz - (c[1] - p[1]) * ux); if (u > 0.05 && u < 0.7 && v < 0.3) k = Math.max(k, u); } }); return k; };
+    const ea = Math.max(reach(w.a), crack(w.a, -1)), eb = Math.max(reach(w.b), crack(w.b, 1)), long = bare + ea + eb, all = w.y1 - w.y0, turn = Math.atan2(-dz, dx) * DEG;
     const face = (cx: number, cz: number, ox: number, oz: number, size: number, yaw: number, main: boolean): void => {
+      const pic = hewn && w.look === 'cliff' && a.floors.some((f) => f.look === 'roof' && over(f, cx + ox * 0.6, cz + oz * 0.6) && ground(f, cx + ox * 0.6, cz + oz * 0.6) > w.y0 + 1.5 && ground(f, cx + ox * 0.6, cz + oz * 0.6) < w.y1 + 2) ? hewn : rock;
       // The floors that touch this side, and what lies over it.
       const feet = new Set<number>(); let roof = false;
       for (let u = 0.4; u < size || u === 0.4; u += 1.2) {
@@ -462,6 +466,7 @@ function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z:
       }
       // The light of a lamp is worked out at the corners of the faces.
       const my = (w.y0 + w.y1) / 2; for (const l of lamps) { const u = (l[0] - cx) * ux + (l[2] - cz) * uz, off = Math.abs((l[0] - cx) * ox + (l[2] - cz) * oz); if (main && off < 9 && Math.abs(u) < size / 2 + 9 && Math.abs(l[1] - my) < all / 2 + 9) { for (let q = -8; q <= 8; q += 2) put(u + q, 1); for (let q = -4; q <= 6; q += 2) add(l[1] + q, 1); } }
+      const worn = !!rubbed && main && pic === hewn && w.y0 === rubbed[4] && cx > rubbed[0] && cx < rubbed[2] && cz > rubbed[1] && cz < rubbed[3]; if (worn) rows.splice(0, rows.length, [w.y0, 0], [w.y0 + 1.1, 0], [w.y0 + 1.42, 1], [w.y0 + 1.74, 0], [w.y1, 0]);
       rows.sort((p, q) => p[0] - q[0]); if (all > 1 && rows.every((q) => !q[1])) rows.splice(1, 0, [(w.y0 + w.y1) / 2, 1]); cols.sort((p, q) => p[0] - q[0]);
       const [lx, ly, lz] = LIGHT.dir, sun = -(ox * lx + oz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)), want = Math.max(SHADED, Math.min(1, k * 1.02));
       // Rock is repeated too: what the eye reads from afar are upright clefts at unequal distances, a tone of its own between two of them, and light and dark in patches of many metres.
@@ -471,10 +476,10 @@ function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z:
         for (let y = w.y0 + 4.5 + dice(90) * 3, n = 91; y < w.y1 - 2; y += 4.5 + dice(n++) * 4) add(y, 1);
         rows.sort((p, q) => p[0] - q[0]); cols.sort((p, q) => p[0] - q[0]);
       }
-      if (wild) out.faces.push({ x: cx, z: cz, pic, side: 'far', part: { kind: 'glb', name: 'p-face-1111', at: [cx, w.y0, cz], turn: [0, yaw, 0], scale: [size, all, 1], color: hex(want * 0.86 / k) } });
+      if (wild) out.faces.push({ x: cx, z: cz, pic, side: 'far', part: { kind: 'glb', name: 'p-face-1111', at: [cx, w.y0, cz], turn: [0, yaw, 0], scale: [size, all, 1], color: hex(want * 0.86 * deep((w.y0 + w.y1) / 2) / k) } });
       const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !(wild && i > 0 && dice(200 + c * 13 + i * 7) < 0.3) ? 1 : 0);
       for (let i = 0; i + 1 < rows.length; i++) {
-        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = under(cx + ox * 0.8, Math.max(w.y0, y0), cz + oz * 0.8) ? 0.86 : 1, color = hex(want * dark / k);
+        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = under(cx + ox * 0.8, Math.max(w.y0, y0), cz + oz * 0.8) ? 0.86 : 1, color = hex(want * dark * deep((y0 + y1) / 2) * (worn ? 1.35 : 1) / k);
         for (let c = 0; c + 1 < cols.length; c++) {
           const u0 = cols[c][0], u1 = cols[c + 1][0], m = (u0 + u1) / 2, x = cx + (main ? ux : 0) * m, z = cz + (main ? uz : 0) * m;
           const [L, R] = yaw === turn || !main ? [c, c + 1] : [c + 1, c], own = wild ? dimmed(color, 0.86 + 0.14 * dice(300 + clefts.filter((q) => q < m).length)) : color;
@@ -484,9 +489,9 @@ function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z:
     };
     const nx = -uz, nz = ux, mx = (w.a[0] + w.b[0] + ux * (eb - ea)) / 2, mz = (w.a[1] + w.b[1] + uz * (eb - ea)) / 2, h = w.t / 2;
     face(mx + nx * h, mz + nz * h, nx, nz, long, turn, true); face(mx - nx * h, mz - nz * h, -nx, -nz, long, turn + 180, true);
-    for (const [p, d] of [[w.a, -1], [w.b, 1]] as const) if (!a.walls.some((q) => q !== w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.look !== 'low' && q.y0 < w.y0 + 0.5 && q.y1 > w.y1 - 0.5 && apart(q, p[0] + ux * d * 0.05, p[1] + uz * d * 0.05) < q.t / 2)) face(p[0], p[1], ux * d, uz * d, w.t, turn + d * 90, false);
+    for (const [p, d] of [[w.a, -1], [w.b, 1]] as const) if (!a.walls.some((q) => q !== w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.look !== 'low' && !(gloom && q.t < w.t - 0.02 && Math.abs((q.b[0] - q.a[0]) * uz - (q.b[1] - q.a[1]) * ux) < 0.01) && q.y0 < w.y0 + 0.5 && q.y1 > w.y1 - 0.5 && apart(q, p[0] + ux * d * 0.05, p[1] + uz * d * 0.05) < q.t / 2)) face(p[0], p[1], ux * d, uz * d, w.t, turn + d * 90, false);
     // Its upper side, and a stone that lies over the edge.
-    if (!a.floors.some((f) => f.look !== 'unseen' && over(f, mx, mz) && ground(f, mx, mz) >= w.y1 - 0.3 && ground(f, mx, mz) < w.y1 + 0.8)) out.faces.push({ x: mx, z: mz, pic, part: { kind: 'box', size: [long + 0.06, 0.22, w.t + 0.08], at: [mx, w.y1 - 0.08, mz], turn: [0, turn, 0], color: '#e4e4e4' } });
+    if (!a.floors.some((f) => f.look !== 'unseen' && over(f, mx, mz) && ground(f, mx, mz) >= w.y1 - 0.3 && ground(f, mx, mz) < w.y1 + 0.8)) out.faces.push({ x: mx, z: mz, pic: rock, part: { kind: 'box', size: [long + 0.06, 0.22, w.t + 0.08], at: [mx, w.y1 - 0.08, mz], turn: [0, turn, 0], color: '#e4e4e4' } });
     out.gone.add(w);
   }
 }
