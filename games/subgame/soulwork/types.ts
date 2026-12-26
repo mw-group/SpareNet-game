@@ -28,6 +28,8 @@ export interface FoePlace extends Placed {
   once?: boolean;
   /** How it waits for the hero: 'sleep', 'hang', 'kneel'... a clip of its own, see the foe's sheet. */
   pose?: string;
+  /** Whom its call reaches (their keys); without it everybody near by on the storey above. `watch`: where one that was called looks, the head of the stairs. */
+  calls?: string[]; watch?: number;
 }
 export interface ItemPlace extends Placed { item: string; count?: number; /** Lies in something that is opened. */ chest?: boolean }
 export interface PersonPlace extends Placed { who: string; /** Stands here only while this stage of its story is reached. */ stage?: string }

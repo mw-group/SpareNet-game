@@ -52,6 +52,12 @@ interface Mind {
   laden: boolean;
   /** A laden one struck into its open door and broke through the floor. */
   through: boolean;
+  /** Something thrown cut it down from where it hung. */
+  cut: boolean;
+  /** A number changed and it must look; how often it has. Its call is out. */
+  looks?: boolean; looked: number; said?: boolean;
+  /** Seconds it has run against something, and where it was a step ago. */
+  stuck: number; was: { x: number; z: number };
 }
 /** How far a falling piece of lead is heard, and how long one stands over it. */
 const DROP = 8, LOOK = 3;
@@ -62,6 +68,7 @@ export const STEALS = true;
 
 export class Pack {
   now = 0;
+  private dt = 1 / 60;
   private minds = new Map<number, Mind>();
   private sorts: Record<string, Sort>;
   private rnd: () => number;
@@ -69,7 +76,7 @@ export class Pack {
   constructor(sorts: Record<string, Sort>, rnd: () => number) { this.sorts = sorts; this.rnd = rnd; }
 
   /** Everybody forgets everything: the hero rested or died. */
-  reset(): void { this.minds.clear(); this.fell = []; this.now = 0; }
+  reset(): void { this.minds.clear(); this.fell = []; this.called.clear(); this.weighed = -1; this.now = 0; }
   /** These are no longer in the world. */
   forget(ids: number[]): void { for (const id of ids) this.minds.delete(id); }
   awake(id: number): boolean { return this.minds.get(id)?.awake ?? false; }
@@ -82,19 +89,27 @@ export class Pack {
   wake(id: number): void { const m = this.minds.get(id); if (m) m.awake = true; }
 
   step(dt: number, hero: HeroBody, foes: Body[], field?: Field): Map<number, Order> {
-    this.now += dt;
+    this.now += dt; this.dt = dt; let looks = false;
+    if (field) { const w = field.weight, was = this.weighed; if (was < 0) this.weighed = w; else if (Math.abs(w - was) > Math.max(2, Math.max(was, w) * 0.25)) { this.weighed = w; looks = true; } }
     const orders = new Map<number, Order>();
     for (const f of foes) if (!this.minds.has(f.id)) this.minds.set(f.id, this.mind(f));
     const alive = foes.filter((f) => f.stance !== 'dead');
     this.senses(dt, hero, alive, field);
     const up = alive.filter((f) => (this.minds.get(f.id) as Mind).awake);
+    if (looks) for (const f of up) (this.minds.get(f.id) as Mind).looks = true;
     for (const f of foes) orders.set(f.id, this.one(dt, f, hero, up, field));
+    for (const f of alive) this.calls(f, alive, field);
     return orders;
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z } };
   }
+
+  /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
+  private called = new Map<number, { until: number; x: number; z: number }>();
+  /** The weight he carried when somebody looked at the needle last. */
+  private weighed = -1;
 
   /** The height from which the hero is falling just now. */
   private high: number | null = null;
@@ -120,6 +135,7 @@ export class Pack {
     for (const n of thuds) for (const f of alive) {
       if (this.sorts[f.sort].blind) continue;
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(n.at.x - f.x, n.at.z - f.z);
+      if (s.hangs && n.who === f) m.cut = true;
       if (m.awake || s.boss) continue;
       if (n.who === f) { m.awake = true; m.lure = null; field?.tell({ t: 'notice', who: f }); }
       else if (d < DROP && Math.abs(n.at.y - f.y) < 3) m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 };
@@ -134,8 +150,9 @@ export class Pack {
         continue;
       }
       if (hero.stance === 'dead' || Math.abs(hero.y - f.y) > 3) continue;
-      const seen = d < s.sight && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
-      const woken = f.stance === 'hurt' || d < s.hears * (field?.loud ?? 1) * noise;
+      const told = (this.called.get(f.id)?.until ?? 0) > this.now ? 1.5 : 1;
+      const seen = d < s.sight * told && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
+      const woken = f.stance === 'hurt' || d < s.hears * told * (field?.loud ?? 1) * noise;
       if (woken || (seen && (!field || field.ground.ray(eye(f), eye(hero)) >= 1))) { m.awake = true; field?.tell({ t: 'notice', who: f }); continue; }
       // A comrade that fights nearby is heard, a moment later.
       if (alive.some((o) => o !== f && (this.minds.get(o.id) as Mind).awake && !this.sorts[o.sort].boss && Math.hypot(o.x - f.x, o.z - f.z) < 6)) { m.startle += dt; if (m.startle > 0.8) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }
@@ -170,13 +187,15 @@ export class Pack {
     // Whoever goes back to where he came from is let go: it stands there, and after a while it takes back what it lost.
     if (m.awake && s.boss && f.stance === 'idle' && field?.place(f)?.room && this.leaves(f, m, s, hero)) {
       m.away += dt; o.face = bearing(f, hero); o.turn = s.turn;
-      if (m.away > 4 && f.hp < s.hp) { o.heal = s.hp * 0.06 * dt; while (m.shed > 0 && share > (s.sheds as number[])[m.shed - 1] + 0.02) m.shed--; if (m.phase > 0 && share > s.phases[m.phase].below + 0.05) m.phase--; }
+      if (m.away > 4 && f.hp < s.hp) { o.heal = s.hp * 0.12 * dt; while (m.shed > 0 && share > (s.sheds as number[])[m.shed - 1] + 0.02) m.shed--; if (m.phase > 0 && share > s.phases[m.phase].below + 0.05) m.phase--; }
       return o;
     }
     m.away = 0;
 
     if (!m.awake) {
       if (m.lure) { this.look(dt, f, m, s, p.speed * 0.6, o, field); return o; }
+      const told = this.called.get(f.id);
+      if (told && told.until > this.now) { o.face = field?.place(f)?.watch ?? bearing(f, told); o.turn = s.turn * 0.5; return o; }
       const round = field?.place(f)?.patrol, p0 = round?.length ? round[m.leg % round.length] : null;
       const goal = p0 ? { x: p0[0], z: p0[2] } : m.home, back = Math.hypot(goal.x - f.x, goal.z - f.z);
       if (p0 && back <= 0.4) m.leg++;
@@ -188,13 +207,14 @@ export class Pack {
     o.face = bearing(f, hero); o.turn = s.turn;
     for (const [k, v] of m.cool) m.cool.set(k, v - dt);
     // A new phase begins as soon as it stands free.
-    if (m.phase + 1 < s.phases.length && (share <= s.phases[m.phase + 1].below || (s.legs && m.phase === 0 && (m.broken >= s.legs || m.through)))) {
+    if (m.phase + 1 < s.phases.length && (share <= s.phases[m.phase + 1].below || m.cut || (s.legs && m.phase === 0 && (m.broken >= s.legs || m.through)))) {
       m.phase++; m.cool.clear(); m.wait = 0.4;
       const enter = s.phases[m.phase].enter;
       if (enter) this.begin(o, f, m, s, enter, 1);
       return o;
     }
     if (m.mend && m.phase > 0) { m.mend = false; this.begin(o, f, m, s, s.mends as string, 1); return o; }
+    if (m.looks) { m.looks = false; const c = s.counts?.[m.looked]; if (c) { m.looked++; this.begin(o, f, m, s, c, 1); return o; } }
     if (s.gathers && m.phase === 0 && this.gathers(f, m, s, s.gathers, o, field)) return o;
     if (s.steals && STEALS && this.steals(f, m, s, hero, o, field)) return o;
     m.wait -= dt * (hero.busy === 'drink' ? 3 : 1);
@@ -209,6 +229,14 @@ export class Pack {
     return o;
   }
 
+  /** The call is out: those above turn round, see and hear further, and stand so for a while. They do not come down. */
+  private calls(f: Body, alive: Body[], field?: Field): void {
+    const mv = f.stance === 'act' ? this.sorts[f.sort].moves[f.move] : null, m = this.minds.get(f.id) as Mind;
+    if (!mv?.calls || f.t < mv.hit) { m.said = false; return; }
+    if (m.said) return;
+    m.said = true; const keys = field?.place(f)?.calls;
+    for (const b of alive) if (b !== f && (keys ? keys.includes(b.key) : b.y - f.y > 2 && b.y - f.y < 9 && Math.hypot(b.x - f.x, b.z - f.z) < 16)) this.called.set(b.id, { until: this.now + 40, x: f.x, z: f.z });
+  }
   /** Something comes down: it leaves everything and runs there, its back to whoever stands behind it. */
   private gathers(f: Body, m: Mind, s: Sort, g: NonNullable<Sort['gathers']>, o: Order, field?: Field): boolean {
     let best: { x: number; z: number; at: number } | null = null;
@@ -260,11 +288,14 @@ export class Pack {
   /** In the middle of a move: does another one follow? */
   private follow(f: Body, m: Mind, s: Sort, range: [number, number], share: number, hero: HeroBody, o: Order, up: Body[]): void {
     if (m.linked === f.move) return;
+    // How long it has been running without getting on.
+    const mv = s.moves[f.move], due = ((mv.step ?? 0) / Math.max(0.01, (mv.to ?? mv.hit) - (mv.from ?? 0))) * f.pace, on = Math.hypot(f.x - m.was.x, f.z - m.was.z);
+    m.stuck = f.t > (mv.from ?? 0) + 0.1 && f.t < (mv.to ?? mv.hit) && on < due * this.dt * 0.35 && Math.hypot(hero.x - f.x, hero.z - f.z) - f.r - 0.35 > 0.25 ? m.stuck + this.dt : 0; m.was = { x: f.x, z: f.z };
     const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - f.r;
     for (const l of s.links) {
       if (l.after !== f.move || f.t < l.at || (l.phase !== undefined && l.phase !== m.phase)) continue;
       const next = s.moves[l.do];
-      const fits = l.when === 'any' ? gap < next.reach + 1.5
+      const fits = l.when === 'blocked' ? m.stuck > 0.06 : l.when === 'any' ? gap < next.reach + 1.5
         : l.when === 'missed' ? f.landed === '' || f.landed === 'dodged'
         : l.when === 'greedy' ? m.struck >= (l.struck ?? 2)
         : l.when === 'near' ? gap < next.reach - f.r
@@ -302,10 +333,10 @@ export class Pack {
       // Whoever stands behind the hero's back lets the others go first, for a while.
       if (!s.digs && small.length > 1 && Math.abs(angle(bearing(hero, f) - hero.face)) > 100 && m.wait > -2) return null;
     }
-    const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - f.r - 0.35, side = Math.abs(angle(bearing(f, hero) - f.face)), off = Math.abs(this.aside(f, hero, up));
+    const gap = Math.hypot(hero.x - f.x, hero.z - f.z) - f.r - 0.35, turned = angle(bearing(f, hero) - f.face), side = Math.abs(turned), off = Math.abs(this.aside(f, hero, up));
     const list = s.choices.filter((c) => (c.phase ?? m.phase) === m.phase && (m.cool.get(c.do) ?? 0) <= 0 && gap >= c.gap[0] && gap <= c.gap[1]
       && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35)
-      && (c.seen === undefined || off <= c.seen));
+      && (c.seen === undefined || off <= c.seen) && (c.flank === undefined || turned * c.flank > 0));
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
     const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do].hit));

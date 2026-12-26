@@ -15,6 +15,7 @@ const SETS = {
   swallower: ['swallower'],
   shutin: ['shutin'], catcher: ['catcher'], rummager: ['rummager'], 'rummagers': ['rummager', 'rummager', 'rummager'], 'catch+rum': ['catcher', 'rummager', 'rummager'], 'shut+catch': ['shutin', 'catcher'],
   household: ['household'],
+  leaner: ['leaner'], recarver: ['recarver'], 'lean+carve': ['leaner', 'recarver'], pillar: ['leaner', 'recarver', 'caller'], straightener: ['straightener'],
 };
 
 export function play(set, who, seed, watch) {
@@ -38,19 +39,26 @@ export function play(set, who, seed, watch) {
     // An edge that goes round reaches him some time after it is let loose; a thing thrown comes down away from the thrower.
     const round = (b, m) => { if (m.shape !== 'sweep' || GREY[b.sort].id === 'swallower') return 0; const [a, c] = m.path, q = angle(bearing(b, h) - b.face); for (let i = 0; i <= 20; i++) { const k = i / 20, e = a + (c - a) * k * k * (3 - 2 * k); if ((c > a ? e + 8 >= q : e - 8 <= q)) return k * (m.miss - m.hit); } return 0; };
     const spot = (b, m) => { const s = Math.sin(b.face / DEG), c = Math.cos(b.face / DEG); return { x: b.x + s * m.at[1] + c * m.at[0], z: b.z + c * m.at[1] - s * m.at[0] }; };
+    // A line on the ground does not turn: he sees whether he stands on it, and when the next one comes down.
+    const lined = (b, e) => { const o = spot(b, { at: e.at ?? [0, 0] }), q = angle(bearing(o, h) - b.face - e.path[0]) / DEG, far = Math.hypot(h.x - o.x, h.z - o.z); return Math.cos(q) > -0.1 && far < e.reach + 0.5 && Math.abs(Math.sin(q)) * far < h.r + 0.45; };
     // What is coming, and what this one makes of it.
     let danger = null;
     for (const b of up) {
-      const m = f.move(b); if (!m || !m.damage || b.t > m.miss) continue;
+      let m = f.move(b); if (!m || !m.damage) continue;
+      if (m.path && m.path[0] === m.path[1]) { const next = [m, ...(m.more ?? [])].find((e) => b.t < e.miss && lined(b, e)); if (!next) continue; m = { ...m, ...next, line: true, id: m.id + next.hit }; }
+      if (b.t > m.miss) continue;
       const key = b.id + ':' + Math.round((f.now - b.t / b.pace) * 30) + m.id;
       if (!plans.has(key)) plans.set(key, { read: r() < p.read, err: (r() * 2 - 1) * p.late, greed: r() < p.greed, know: r() < p.knows });
       const plan = plans.get(key), left = (m.hit - b.t) / b.pace + (m.shape === 'thrust' ? Math.max(0, ((dist(b) + b.r) / m.reach - 0.45) / 0.9) * (m.miss - m.hit) : round(b, m));
-      const range = m.at ? Math.hypot(spot(b, m).x - h.x, spot(b, m).z - h.z) < m.reach + 0.9 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
+      const range = m.line ? true : m.at ? Math.hypot(spot(b, m).x - h.x, spot(b, m).z - h.z) < m.reach + 0.9 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan };
     }
     const safe = !danger || danger.left > 0.95;
     if (danger && danger.plan.read && who !== 'masher') {
       const { b, m, left, plan } = danger, to = bearing(h, m.at ? spot(b, m) : b) / DEG;
+      // Off the line, to the side on which he stands already.
+      if (m.line) { const o = spot(b, { at: m.at }), q = angle(bearing(o, h) - b.face - m.path[0]), out = (b.face + m.path[0] + (q > 0 ? 90 : -90)) / DEG; if (left > 0.3) go(out); else if (left < 0.16 + plan.err && left > -0.12) { w.roll = true; go(out); } }
+      else
       if (m.parry && !m.at && plan.know && dist(b) < 9) { if (left < 0.13 + plan.err && left > -0.05) { w.guard = true; w.guardPress = !held; } else if (dist(b) > 1) go(to, 0.3); }
       else if (left < 0.16 + plan.err && left > -0.12) { w.roll = true; const out = m.shape === 'burst'; go(to + (out ? Math.PI : m.inner && dist(b) < 4 ? 0.2 : (r() < 0.5 ? 1 : -1) * 1.75)); }
       else if (left > 0.35 && m.shape === 'burst') go(to + Math.PI);

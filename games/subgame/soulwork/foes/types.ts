@@ -11,6 +11,10 @@ export interface Move extends Blow {
   aloft?: readonly [from: number, to: number];
   /** Whom it grabs is carried to the side of the room he came in by, and set down there. */
   carry?: boolean;
+  /** Between these moments it minds no edge: it goes over it, if there is one. */
+  heedless?: readonly [from: number, to: number];
+  /** Calls to the storey above at `hit`. */
+  calls?: boolean;
   /** Between these moments its shell stands open: `plate` does not count. */
   bare?: readonly [from: number, to: number];
   /** Reaches its own comrades as well; whom it grabs among them is hurt and thrown down. */
@@ -20,7 +24,8 @@ export interface Move extends Blow {
 /** What comes after a move, decided when `at` is reached. The first that fits is taken. */
 export interface Link {
   after: string; do: string; at: number;
-  when: 'any' | 'missed' | 'hit' | 'guarded' | 'greedy' | 'near';
+  /** blocked: it runs and does not get on, and it is not the hero who stands in its way. */
+  when: 'blocked' | 'any' | 'missed' | 'hit' | 'guarded' | 'greedy' | 'near';
   chance: number;
   /** greedy: so many blows since its move began. */
   struck?: number;
@@ -34,6 +39,8 @@ export interface Choice {
   gap: [number, number];
   /** Degrees off its nose at which the hero must stand; missing: ahead. */
   side?: [number, number];
+  /** Only when he stands to its right (1) or to its left (-1). */
+  flank?: 1 | -1;
   weight: number;
   /** Seconds until it may come again. */
   cool: number;
@@ -94,6 +101,10 @@ export interface Sort extends Kind {
   gathers?: { do: string; heal: number; speed: number };
   /** Every time its balance is gone a leg breaks; with the last one the next phase begins. A laden hero who strikes into the open door breaks through at once. */
   legs?: number;
+  /** Hangs until something thrown hits it; its second phase is on the ground. */
+  hangs?: boolean;
+  /** Cannot bear that a number changes: when the weight he carries does so by a quarter it stops and looks, each time shorter, and after the last no more. */
+  counts?: string[];
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

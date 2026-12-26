@@ -5,7 +5,7 @@ registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.tes
 const { Ring, NO } = await import('./ring.mts'), { Pack } = await import('../pack.ts'), foes = (await import('../../content/foes.ts')).default;
 const GAPS = [0.05, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8, 3.4, 4, 5];
 let bad = 0; // The catcher is not here: whoever stands still is not heard, and that is its way round.
-for (const [sort, phase] of [['tethered', 0], ['leadback', 0], ['hookarm', 0], ['swallower', 0], ['swallower', 1], ['shutin', 0], ['household', 0], ['household', 1]]) {
+for (const [sort, phase] of [['tethered', 0], ['leadback', 0], ['hookarm', 0], ['swallower', 0], ['swallower', 1], ['shutin', 0], ['household', 0], ['household', 1], ['leaner', 0], ['recarver', 0], ['straightener', 0], ['straightener', 1]]) {
   const s = foes[sort], far = s.phases[phase].keep[1], gaps = GAPS.filter((g) => g <= far);
   console.log(`\n${sort} phase ${phase}  keeps ${s.phases[phase].keep.join('-')}\n${''.padEnd(7)}${gaps.map((g) => String(g).padStart(9)).join('')}`);
   for (const v of [0, 2.2, 4.4, 6.6]) {

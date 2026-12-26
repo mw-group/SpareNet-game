@@ -1,4 +1,4 @@
-// The particular habits of the foes of the second area, each tried in the real fight without a picture.
+// The particular habits of the foes of the second and the third area, each tried in the real fight without a picture.
 // node foes/check/cases.mjs : prints one line for each, "no" where it does not do what docs/FOES.md says.
 import { registerHooks } from 'node:module';
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\/(.*\/)?[\w-]+$/.test(name) ? name + '.ts' : name, from) });
@@ -47,5 +47,30 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
 {
   const { ring, run, seen } = make([{ sort: 'shutin', x: 0, z: 5 }]); ring.hero.x = 0; ring.hero.z = 0; run(10, well); say('wardrobe: still while nobody comes near', !seen.length && Math.hypot(ring.foes[0].x, ring.foes[0].z - 5) < 0.05);
   ring.hero.z = 2; run(6, well); say('wardrobe: opens when one stands before it', seen.length > 0, seen.map((q) => q.move).join(' '));
+}
+// The leaner: with a wall in its way it slides down, with nothing there it runs its nine metres.
+{
+  const go = (wall) => { const { ring, run, seen } = make([{ sort: 'leaner', x: 0, z: 9 }]); ring.hero.x = 0; ring.hero.z = 5; const mv = ring.field.ground.move; if (wall) ring.field.ground.move = (x, z, y, dx, dz, r) => (z + dz < 4 ? { x: x + dx, z: 4 } : mv(x, z, y, dx, dz, r)); ring.hero.r = 0.35;
+    let from = null, far = 0; run(5, (r) => { well(r); const f = r.foes[0]; if (f.stance === 'act' && f.move === 'lean' && f.t > 0.96) { from ??= { x: f.x, z: f.z }; r.hero.x = 6; far = Math.max(far, Math.hypot(f.x - from.x, f.z - from.z)); } }); return { seen: seen.map((q) => q.move), far }; };
+  const a = go(true), b = go(false); say('leaner: slides down at a wall', a.seen.includes('slump'), a.seen.join(' ')); say('leaner: runs past whoever steps aside', b.seen[0] === 'lean' && !b.seen.includes('slump') && b.far > 7, `${b.far.toFixed(1)} m`);
+}
+// The recarver: out of reach on its rope it goes on; hit by a thrown thing it falls and stays on the ground.
+{
+  const { ring, pack, run, seen } = make([{ sort: 'recarver', x: 0, z: 5 }]); ring.hero.x = 0; ring.hero.z = 1; run(5, well); const up = ring.foes[0].lift; pack.hear({ x: 0, y: 1, z: 5 }, ring.foes[0]); run(6, well);
+  say('recarver: cut down it lies there', seen.some((q) => q.move === 'drop') && up > 1.4 && ring.foes[0].lift < 0.05, `${up.toFixed(1)} m up, then ${ring.foes[0].lift.toFixed(1)}: ${seen.map((q) => q.move).join(' ')}`);
+}
+// The caller: those a storey above turn round; whoever interrupts its breath hears nothing; from behind it does not notice.
+{
+  const go = (cut) => { const { ring, pack, run, seen } = make([{ sort: 'caller', x: 0, z: 5 }, { sort: 'leaner', x: 4, z: 9 }]); const [c, l] = ring.foes; l.y = 5; l.face = 0; ring.hero.x = 0; ring.hero.z = 0;
+    run(6, (r) => { well(r); l.y = 5; if (cut && c.stance === 'act' && c.t > 0.8) { c.stance = 'hurt'; c.move = 'hurt'; c.t = 0; } }); return { turned: Math.abs(((l.face - bearing(l, c) + 540) % 360) - 180) < 5 && !pack.awake(l.id), n: seen.filter((q) => q.id === l.id).length }; };
+  const a = go(false), b = go(true); say('caller: the one above turns to the stairs and stays there', a.turned && !a.n); say('caller: interrupted, nobody hears it', !b.turned);
+  const { ring, run, seen } = make([{ sort: 'caller', x: 0, z: 5 }]); ring.hero.x = 0; ring.hero.z = 8.5; run(8, well); say('caller: does not notice one behind it', !seen.length);
+}
+// The straightener looks when the weight changes, three times and shorter each time, and after half its life it stands up and strikes from the other side.
+{
+  const { ring, run, seen } = make([{ sort: 'straightener', x: 0, z: 6 }]); ring.hero.x = 0; ring.hero.z = 1; ring.field.weight = 40; run(4, well);
+  for (const w of [10, 40, 10, 40]) { ring.field.weight = w; run(9, well); }
+  say('straightener: looks three times', seen.filter((q) => /^look/.test(q.move)).map((q) => q.move).join(' ') === 'look1 look2 look3', seen.filter((q) => /^look/.test(q.move)).map((q) => `${q.move} at ${q.at.toFixed(1)}`).join(', '));
+  ring.foes[0].hp = 700; ring.hero.z = ring.foes[0].z - 3; ring.hero.x = ring.foes[0].x; run(12, well); const n = seen.findIndex((q) => q.move === 'stand'); say('straightener: stands up, then the other side', n >= 0 && seen[n + 1]?.move === 'level2', seen.slice(n, n + 3).map((q) => q.move).join(' '));
 }
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

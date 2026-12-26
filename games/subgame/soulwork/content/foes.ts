@@ -156,7 +156,7 @@ const shutin: Sort = {
 
 /** 接人的. Waits with its arms open for somebody of its own. It sees nothing. Its answer: be heard where you are not, and strike while it looks at its empty hands. */
 const catcher: Sort = {
-  id: 'catcher', hp: 85, radius: 0.5, poise: 70, tall: 2.1, firm: 1, mass: 0.6, taken: 0.6, weight: 4, sight: 0, view: 0, hears: 5, turn: 210,
+  id: 'catcher', hp: 110, radius: 0.5, poise: 70, tall: 2.1, firm: 1, mass: 0.6, taken: 0.6, weight: 4, sight: 0, view: 0, hears: 5, turn: 210,
   blind: { catch: 'catch', near: 4.5 },
   phases: [phase(1, 2.0, [0.2, 1.6], [0.7, 1.4])],
   moves: table([
@@ -204,7 +204,7 @@ const rummager: Sort = {
 
 /** 一家子. Those for whom nobody came became one house. It counts: six sit there, and one place is empty. Break its legs; then they stand round the table, hand in hand. */
 const household: Sort = {
-  id: 'household', hp: 1250, radius: 2.3, poise: 170, calm: 8, tall: 5.2, firm: 3, mass: 0, big: true, wary: true, taken: 0.8, weight: 80, sight: 18, view: 180, hears: 18, turn: 70, boss: true,
+  id: 'household', hp: 1400, radius: 2.3, poise: 170, calm: 8, tall: 5.2, firm: 3, mass: 0, big: true, wary: true, taken: 0.8, weight: 80, sight: 18, view: 180, hears: 18, turn: 70, boss: true,
   open: 3.2, legs: 3, sheds: [0.42, 0.28, 0.14], mends: 'relink', edge: { ahead: 60, side: 60, near: 4 },
   gathers: { do: 'catch', heal: 0.05, speed: 3.6 },
   phases: [
@@ -214,23 +214,23 @@ const household: Sort = {
   moves: table([
     // ── The house ──
     // It leans to one side until it nearly falls, and that is how it runs.
-    move('lurch', 1.25, 1.6, 3.1, 3.7, 42, 40, { step: 5, from: 1.05, to: 1.6, turn: 75, lock: 0.95, soft: 1.65, taken: 1.25 }),
-    move('kick', 0.9, 1.05, 1.8, 3.6, 180, 28, { shape: 'burst', turn: 0, lock: 0 }),
+    move('lurch', 1.25, 1.6, 3.1, 3.7, 42, 44, { step: 5, from: 1.05, to: 1.6, turn: 75, lock: 0.95, soft: 1.65, taken: 1.25 }),
+    move('kick', 0.9, 1.05, 1.8, 3.6, 180, 31, { shape: 'burst', turn: 0, lock: 0 }),
     // The other side stamps too, a moment later than one expects.
-    move('kick2', 0.8, 0.95, 2.2, 3.6, 180, 28, { shape: 'burst', turn: 0, lock: 0, soft: 1.0, taken: 1.2 }),
+    move('kick2', 0.8, 0.95, 2.2, 3.6, 180, 31, { shape: 'burst', turn: 0, lock: 0, soft: 1.0, taken: 1.2 }),
     // The door opens, the arms of all of them come out.
-    move('grab', 1.3, 1.46, 2.8, 4.6, 26, 34, { grab: true, hold: 1.2, turn: 80, lock: 1.02, soft: 1.5, taken: 1.25 }),
-    move('sit', 1.5, 1.64, 3.7, 4.2, 180, 46, { shape: 'burst', turn: 0, lock: 0, guard: 60, soft: 1.7, taken: 1.35 }),
+    move('grab', 1.3, 1.46, 2.8, 4.6, 26, 37, { grab: true, hold: 1.2, turn: 80, lock: 1.02, soft: 1.5, taken: 1.25 }),
+    move('sit', 1.5, 1.64, 3.7, 4.2, 180, 51, { shape: 'burst', turn: 0, lock: 0, guard: 60, soft: 1.7, taken: 1.35 }),
     move('catch', 0.4, 0.4, 2.0, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.3 }),
     move('collapse', 3.2, 3.2, 3.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 0.2 }),
     // ── The family ──
-    move('ring', 0.95, 1.6, 2.2, 4.3, 180, 30, { shape: 'sweep', path: [185, -185], turn: 0, lock: 0, soft: 1.65, taken: 1.15 }),
-    move('ringback', 0.8, 1.35, 2.3, 4.3, 180, 30, { shape: 'sweep', path: [-185, 185], turn: 0, lock: 0, soft: 1.4, taken: 1.2 }),
+    move('ring', 0.95, 1.6, 2.2, 4.3, 180, 33, { shape: 'sweep', path: [185, -185], turn: 0, lock: 0, soft: 1.65, taken: 1.15 }),
+    move('ringback', 0.8, 1.35, 2.3, 4.3, 180, 33, { shape: 'sweep', path: [-185, 185], turn: 0, lock: 0, soft: 1.4, taken: 1.2 }),
     // They run up to him and all lean in.
-    move('close', 1.15, 1.3, 2.7, 3.3, 180, 38, { shape: 'burst', step: 4, from: 0.6, to: 1.1, turn: 160, lock: 0.75, soft: 1.35, taken: 1.3 }),
-    move('fling', 0.8, 1.02, 1.9, 5.6, 80, 26, { shape: 'sweep', path: [80, -80], parry: true, turn: 140, lock: 0.52, soft: 1.05, taken: 1.15 }),
+    move('close', 1.15, 1.3, 2.7, 3.3, 180, 42, { shape: 'burst', step: 4, from: 0.6, to: 1.1, turn: 160, lock: 0.75, soft: 1.35, taken: 1.3 }),
+    move('fling', 0.8, 1.02, 1.9, 5.6, 80, 29, { shape: 'sweep', path: [80, -80], parry: true, turn: 140, lock: 0.52, soft: 1.05, taken: 1.15 }),
     // Six feet stamp on the boards one after another, 0.35 s apart. Where the seventh is missing it is still for 0.9 s; then they reach for him.
-    move('count2', 3.0, 3.16, 4.6, 4.7, 180, 34, { shape: 'burst', grab: true, hold: 1.2, turn: 0, lock: 0, soft: 3.2, taken: 1.4 }),
+    move('count2', 3.0, 3.16, 4.6, 4.7, 180, 37, { shape: 'burst', grab: true, hold: 1.2, turn: 0, lock: 0, soft: 3.2, taken: 1.4 }),
     // A hand is gone; they look for the next one.
     move('relink', 1.0, 1.0, 2.0, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.2 }),
   ]),
@@ -250,5 +250,99 @@ const household: Sort = {
   ],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household };
+// ───────── The third area: inside the pillar ─────────
+
+/** A line on the ground: an edge that does not turn. It starts `side` metres to the right of the body and runs `yaw` degrees off its nose. */
+const line = (side: number, yaw: number, reach: number): Pick<Move, 'shape' | 'path' | 'at' | 'reach'> => ({ shape: 'sweep', path: [yaw, yaw], at: [side, 0], reach });
+
+/** 顶着的. Shoves with its shoulder and cannot stop. Its answer: let it pass. */
+const leaner: Sort = {
+  id: 'leaner', hp: 110, radius: 0.5, poise: 65, tall: 1.8, firm: 2, mass: 0.4, taken: 0.6, weight: 4, sight: 11, view: 75, hears: 3, turn: 150, wary: true,
+  phases: [phase(1, 1.3, [1.2, 3.0], [0.4, 1.1])],
+  moves: table([
+    // The shoulder goes down, one foot far back; then it runs until something stops it.
+    move('lean', 1.1, 2.7, 4.3, 1.25, 50, 34, { step: 9, from: 1.05, to: 2.7, turn: 170, lock: 0.95, shove: 3, heedless: [1.05, 2.9], soft: 2.75, taken: 1.3 }),
+    // The wall was there: it slides down along it.
+    move('slump', 0.3, 0.3, 2.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.6, open: true }),
+    move('press', 0.7, 0.9, 1.7, 1.6, 60, 20, { step: 0.8, from: 0.5, to: 0.8, shove: 2.4, soft: 0.95, taken: 1.1 }),
+    move('turn', 0.62, 0.8, 1.8, 1.8, 180, 22, { shape: 'burst', turn: 0, lock: 0, soft: 0.85, taken: 1.1 }),
+  ]),
+  answer: { after: 2, do: 'press' },
+  choices: [
+    { do: 'lean', gap: [0.6, 8], side: [0, 14], weight: 3, cool: 2.4, thirst: 3 },
+    { do: 'press', gap: [0, 1.5], side: [0, 60], weight: 2, cool: 1.8 },
+    { do: 'turn', gap: [0, 1.4], side: [80, 180], weight: 4, cool: 2 },
+  ],
+  links: [{ after: 'lean', at: 1.15, when: 'blocked', do: 'slump', chance: 1 }],
+};
+
+/** 改零的. Draws first, strikes afterwards, always on the line. Its answer: look at the line and not at it; or throw something at its rope. */
+const recarver: Sort = {
+  id: 'recarver', hp: 45, radius: 0.42, poise: 40, tall: 1.7, firm: 1, mass: 0.8, taken: 0.4, weight: 3, sight: 11, view: 85, hears: 3, turn: 200, wary: true, hangs: true,
+  phases: [phase(1, 0, [0, 99], [0.9, 1.8], { lift: 1.5 }), phase(0.45, 2, [1.8, 3.2], [0.8, 1.6], { enter: 'drop' })],
+  moves: table([
+    move('chisel', 1.4, 1.5, 2.7, 6, 0, 30, { ...line(0, 0, 6), turn: 200, lock: 0.8, soft: 1.5, taken: 1.1 }),
+    // The second line crosses the first one a moment later.
+    move('cross', 1.4, 1.5, 3.7, 6, 0, 30, { ...line(0, 0, 6), turn: 200, lock: 0.8, soft: 1.9, taken: 1.2, more: [{ ...line(1.9, -28, 6.4), hit: 1.8, miss: 1.9 }] }),
+    move('drop', 0.4, 0.4, 3.0, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.3, open: true }),
+    move('peck', 0.95, 1.05, 2.1, 2.9, 0, 24, { ...line(0, 0, 2.9), turn: 200, lock: 0.45, soft: 1.05, taken: 1.2 }),
+  ]),
+  choices: [
+    { do: 'chisel', gap: [0, 5], weight: 2, cool: 1.4, phase: 0 },
+    { do: 'cross', gap: [1.4, 4.6], weight: 1.6, cool: 3, phase: 0 },
+    { do: 'peck', gap: [0, 2.2], weight: 1, cool: 1.2, phase: 1 },
+  ],
+  links: [],
+};
+
+/** 报数的. Harms nobody; it says it on, and those above turn round. Its answer: from behind, or while it draws breath. */
+const caller: Sort = {
+  id: 'caller', hp: 30, radius: 0.4, poise: 25, tall: 1.5, firm: 0, mass: 0.6, weight: 2, sight: 13, view: 70, hears: 2.5, turn: 60,
+  phases: [phase(1, 0, [0, 99], [0.2, 0.5])],
+  moves: table([
+    move('call', 1.6, 2.6, 4.6, 0, 0, 0, { turn: 60, lock: 1.5, calls: true, soft: 0, taken: 1.2 }),
+  ]),
+  choices: [{ do: 'call', gap: [0, 14], side: [0, 100], weight: 1, cool: 14 }],
+  links: [],
+};
+
+/** 扶正的. It stands straight and as crooked as the needle; it bends everything to be like itself. Its answer: stand between the lines, and on the side to which it cannot reach. Half way it stands up straight, and the side is another. */
+const straightener: Sort = {
+  id: 'straightener', hp: 1500, radius: 1.0, poise: 190, calm: 8, tall: 4.4, firm: 3, mass: 0.05, big: true, wary: true, taken: 0.75, weight: 60, sight: 18, view: 180, hears: 18, turn: 48, boss: true,
+  open: 3, edge: { ahead: 60, side: 60, near: 4 }, counts: ['look1', 'look2', 'look3'],
+  phases: [
+    phase(1, 1.7, [0.6, 2.2], [0.5, 1.2], { pace: [1, 1.12] }),
+    phase(0.5, 2.0, [0.6, 2.2], [0.4, 1.0], { pace: [1.04, 1.22], enter: 'stand' }),
+  ],
+  moves: table([
+    // It draws, waits, and the whole ruler falls along the line.
+    move('rule', 1.5, 1.6, 2.8, 9.5, 0, 42, { ...line(0, 0, 9.5), turn: 110, lock: 0.92, soft: 1.65, taken: 1.1 }),
+    move('rule2', 1.6, 1.7, 3.6, 9.5, 0, 40, { ...line(0, 0, 9.5), turn: 110, lock: 0.95, soft: 2.15, taken: 1.15, more: [{ ...line(2.4, -30, 9.5), hit: 2.05, miss: 2.15 }] }),
+    move('rule3', 1.7, 1.8, 4.3, 9.5, 0, 40, { ...line(0, 0, 9.5), turn: 110, lock: 0.95, soft: 2.7, taken: 1.25, more: [{ ...line(-2.4, 30, 9.5), hit: 2.15, miss: 2.25 }, { ...line(2.4, -30, 9.5), hit: 2.6, miss: 2.7 }] }),
+    // Leaning to its left it does not reach there: the ruler comes from the right and stops half way.
+    move('level', 1.0, 1.32, 2.3, 5.4, 0, 36, { shape: 'sweep', path: [105, -28], turn: 90, lock: 0.7, soft: 1.35, taken: 1.15 }),
+    move('level2', 1.0, 1.32, 2.3, 5.4, 0, 36, { shape: 'sweep', path: [-105, 28], turn: 90, lock: 0.7, soft: 1.35, taken: 1.15 }),
+    move('plumb', 0.8, 0.98, 1.9, 6.4, 0, 32, { shape: 'thrust', wide: 0.35, parry: true, turn: 120, lock: 0.58, soft: 1.0, taken: 1.1 }),
+    move('brace', 0.9, 1.05, 2.6, 2.7, 0, 38, { shape: 'burst', at: [-0.9, 0.3], turn: 0, lock: 0, soft: 1.05, taken: 1.15 }),
+    move('brace2', 0.9, 1.05, 2.6, 2.7, 0, 38, { shape: 'burst', at: [0.9, 0.3], turn: 0, lock: 0, soft: 1.05, taken: 1.15 }),
+    // The plumb line hangs before its eyes, and for the first time it stands really straight.
+    move('stand', 3.0, 3.0, 3.4, 0, 0, 0, { turn: 40, lock: 3, soft: 0, taken: 0.1 }),
+    // A number changed. It looks at the needle and says it over.
+    move('look1', 4.0, 4.0, 4.1, 0, 0, 0, { turn: 0, lock: 0 }), move('look2', 2.5, 2.5, 2.6, 0, 0, 0, { turn: 0, lock: 0 }), move('look3', 1.2, 1.2, 1.3, 0, 0, 0, { turn: 0, lock: 0 }),
+  ]),
+  choices: [
+    { do: 'rule', gap: [0.6, 8], side: [0, 60], weight: 2.4, cool: 2.4, phase: 0, thirst: 2 },
+    { do: 'rule2', gap: [1.2, 8], side: [0, 60], weight: 1.6, cool: 6 , phase: 0 },
+    { do: 'rule2', gap: [0.6, 8], side: [0, 60], weight: 2, cool: 4, phase: 1, thirst: 2 },
+    { do: 'rule3', gap: [1.2, 8], side: [0, 60], weight: 2, cool: 6, phase: 1 },
+    { do: 'level', gap: [0, 4], side: [0, 165], weight: 2.6, cool: 2.4, phase: 0 },
+    { do: 'level2', gap: [0, 4], side: [0, 165], weight: 2.6, cool: 2.4, phase: 1 },
+    { do: 'plumb', gap: [0.4, 4.8], side: [0, 45], weight: 1.6, cool: 4 },
+    { do: 'brace', gap: [0, 1.4], side: [25, 180], flank: -1, weight: 4, cool: 3.4, phase: 0 },
+    { do: 'brace2', gap: [0, 1.4], side: [25, 180], flank: 1, weight: 4, cool: 3.4, phase: 1 },
+  ],
+  links: [{ after: 'stand', at: 3.05, when: 'any', do: 'level2', chance: 1 }],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener };
 export default foes;
