@@ -30,7 +30,7 @@ export function prepare(common: Common): void { C = common; }
 const mind = (b: Body): Mind => b.fight as Mind;
 const fresh = (build: Build | null, sort: Sort | null, moves: Record<string, Move>, grade: Grade): Mind => ({
   build, sort, moves, mv: null, grade, held: 0, times: 1, touched: new Set(), up: 0, off: 9, fresh: true, want: '', wantT: 0, holding: false,
-  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0, tied: null, daze: 0, wall: 0, into: null, deep: 0, since: 9,
+  dx: 0, dz: 0, sx: 0, sz: 0, left: 0, straight: false, gx: 0, gz: 0, calm: 9, rest: 9, runT: 0, rolledT: 9, winded: false, plunge: false, bitten: false, pair: null, door: null, row: 0, toss: '', aim: null, shots: [], shot: 1, tap: -1, swing: 0, keen: 0, cracked: false, pads: [], pools: [], lumps: [], post: null, rope: null, coat: 0, poured: false, print: '', shell: null, landed: 0, took: 0, out: 0, nails: [], stuck: 0, tied: null, lift: null, daze: 0, wall: 0, into: null, deep: 0, since: 9,
 });
 const body = (sort: string, r: number, tall: number, hp: number, poise: number): Body => ({
   id: 0, sort, key: '', x: 0, y: 0, z: 0, face: 0, r, tall, stance: 'idle', t: 0, way: 'ground', wayT: 0, move: '', landed: '', vx: 0, vz: 0, vy: 0, from: 0,
@@ -297,7 +297,7 @@ function away(f: Field, w: { x: number; z: number }, back: boolean): void {
 /** Nothing touches him now. */
 function safe(h: HeroBody): boolean {
   const m = mind(h);
-  if (h.stance === 'down' || h.move === 'kill' || h.move === 'backstab') return true;
+  if (h.stance === 'down' || h.move === 'kill' || h.move === 'backstab' || m.lift) return true;
   if (h.stance !== 'act') return false;
   return h.move === 'roll' ? h.t < m.grade.safe + (m.build?.ghost ?? 0) : h.move === 'backstep' ? h.t < C.backstep.safe : false;
 }
@@ -668,7 +668,7 @@ const STRAP = (g: Grade): Partial<Grade> => ({ metres: g.metres * 0.7, time: g.t
 
 /** Who has hit whom in this step. After everybody has moved. */
 export function land(f: Field, dt: number): void {
-  drops(f, dt);
+  hoisted(f.hero, dt, f); drops(f, dt);
   if (f.hero.stance !== 'dead') edges(f, f.hero, f.foes, dt);
   for (const b of f.foes) if (b.stance === 'act') edges(f, b, m0(b)?.wild ? [f.hero, ...f.foes.filter((o) => o !== b)] : [f.hero], dt * b.pace);
 }
@@ -797,16 +797,25 @@ function turnedAside(f: Field, b: Body, mv: Move, h: HeroBody, turns: number, at
 }
 function grabbed(f: Field, b: Body, mv: Move, h: HeroBody, at: { x: number; y: number; z: number }): void {
   b.landed = 'hit'; f.tell({ t: 'caught', who: h, by: b, at }); if (mv.takes) takes(f, b, mv, at);
-  if (harm(f, h, b, mv.damage * (1 - (mind(h).build as Build).absorb), true, at)) return;
+  if (mv.damage && harm(f, h, b, mv.damage * (1 - (mind(h).build as Build).absorb), true, at)) return;
   suffer(h, 'hurt', 'caught');
-  const to = mv.carry ? (f.place(b) as { carry?: [number, number, number] } | null)?.carry : null;
+  const to = mv.carry || (mv.hoists && h.load <= 1) ? (f.place(b) as { carry?: [number, number, number] } | null)?.carry : null;
+  if (to && mv.hoists) { mind(h).lift = { from: [h.x, h.y, h.z], to, t: 0 }; mind(h).pair = b; mind(b).pair = h; h.way = 'still'; h.wayT = 0; h.vx = h.vz = 0; return; }
   if (to) { mind(b).door = { x: to[0], z: to[2] }; mind(h).pair = b; mind(b).pair = h; mind(b).held = 0; return; }
   mind(h).held = (mv.hold ?? 0) * (mind(h).build?.wrings ?? 1); push(h, b.x + Math.sin(b.face / DEG) * (b.r + 0.6) - h.x, b.z + Math.cos(b.face / DEG) * (b.r + 0.6) - h.z, 0.8);
 }
 
+/** He hangs in it: first up, then across, through whatever is there. Nothing reaches him, and he arrives even if nobody pulls any more. */
+const HOIST = 2.6, RISES = 0.62;
+function hoisted(h: HeroBody, dt: number, f: Field): void {
+  const m = mind(h), q = m.lift; if (!q) return; q.t += dt; const ease = (k: number): number => { const v = Math.max(0, Math.min(1, k)); return v * v * (3 - 2 * v); }, up = ease(q.t / HOIST / RISES), over = ease((q.t / HOIST - RISES) / (1 - RISES));
+  h.stance = 'hurt'; h.move = 'caught'; h.t = Math.min(q.t, 0.5); h.stop = 0; h.x = q.from[0] + (q.to[0] - q.from[0]) * over; h.y = q.from[1] + (q.to[1] - q.from[1]) * up; h.z = q.from[2] + (q.to[2] - q.from[2]) * over; if (q.t < HOIST) return;
+  h.y = f.ground.floorAt(h.x, h.z, q.to[1] + 0.5) ?? q.to[1]; h.way = 'ground'; h.wayT = 0; h.from = h.y; m.lift = null; m.left = 0; free(h);
+}
 /** It walks with him in its hands to the place the land gives for it, and sets him down there. */
 function carries(f: Field, b: Body, mv: Move, dt: number): void {
-  const m = mind(b), h = f.hero, to = m.door as { x: number; z: number }, arm = b.r + 0.55; m.held += dt;
+  const m = mind(b), h = f.hero; if (mv.hoists) { if (mind(h).pair !== b) { m.pair = null; b.t = Math.max(b.t, mv.miss); } return; }
+  const to = m.door as { x: number; z: number }, arm = b.r + 0.55; m.held += dt;
   const there = flat(b, to) < arm + 0.4 || m.held > 6;
   if (h.stance !== 'hurt' || h.move !== 'caught') { m.pair = null; b.t = Math.max(b.t, mv.miss); return; }
   if (m.held > 0.4 && !there) { face(b, bearing(b, to), 160, dt); ahead(b, 3.4); }

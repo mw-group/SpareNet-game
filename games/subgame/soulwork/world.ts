@@ -6,10 +6,10 @@
 
 import type { Post, Rope } from './fight/types';
 import type { Folk } from './talk';
-import type { Area, Body, Cord, Deeds, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
+import type { Area, Body, Cord, Deeds, Dust, Field, Floor, FoePlace, Ground, HeroBody, Link, News, Order, PersonPlace, Room, Spot, Wish } from './types';
 import { DEG, STEP } from './types';
 import { through } from './borders';
-import { plateAt, sheets } from './iron';
+import { dusty, plateAt, sheets } from './iron';
 import { long, pace, Walk } from './walk';
 
 /** What the other parts hand in: main.ts and the checks put them together, see parts.ts. */
@@ -159,6 +159,7 @@ export class World implements Field {
     if (n.t === 'fell' && n.who.loose) this.went.set(n.who.id, { ...(this.walk.brink ?? n.who) });
     if (n.t === 'landed') { if (n.who === this.hero && this.now < this.spared) this.spared = 0; else this.parts.fallen(this, n.who, n.deep); }
   }
+  dusts: Dust[] = [];
   /** The sheets of iron there are now, and where he was last loud on one. */
   private iron = new Map<Floor, number>(); rung: Field['rung'] = null;
   plate(at: Spot): number | null { return plateAt(this.iron, this.ground, at); }
@@ -274,7 +275,7 @@ export class World implements Field {
   private raiseAll(): void {
     for (const f of this.all) this.repaid(f);
     this.all = []; this.foes = []; this.places.clear(); this.felled.clear(); this.broken.clear(); this.parts.forget(); this.parts.clear(); this.bearer = null; this.leaveRoom();
-    this.rung = null; if (this.snipped.size) { this.snipped.clear(); this.string(); } if (this.gone.size) { this.gone.clear(); this.lay(); }
+    this.rung = null; this.dusts = []; if (this.snipped.size) { this.snipped.clear(); this.string(); } if (this.gone.size) { this.gone.clear(); this.lay(); }
     for (const a of this.areas) this.raise(a);
   }
   private leaveRoom(): void { if (this.room) this.ground.mist(this.room.id, false); this.room = null; this.boss = null; }
@@ -297,7 +298,7 @@ export class World implements Field {
     for (const f of this.foes) { const d = Math.hypot(f.x - h.x, f.y - h.y, f.z - h.z); if (d < near && f.stance !== 'dead' && f.way !== 'fall' && this.ground.ray(eye, { x: f.x, y: f.y + 1, z: f.z }) < 1) { best = f; near = d; } }
     if (best) { this.heardT = this.now; this.tell({ t: 'overheard', at: { x: best.x, y: best.y + 1, z: best.z }, far: near }); }
   }
-  private quietT = 0; private heardT = 0;
+  private quietT = 0; private heardT = -9;
   private look(): void {
     const h = this.hero; this.leaves(); this.listens(); for (const f of this.all) if (f.holds && h.stance !== 'dead' && !this.parts.awake(f)) this.repaid(f);
     this.foes = this.all.filter((f) => f.way === 'fall' || (flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY));
@@ -332,6 +333,7 @@ export class World implements Field {
       f.vx = f.vz = 0; if (!o) continue; this.parts.foeStep(this, f, o, dt); if (o.take && this.heap && f.stance !== 'dead') this.takes(f); if (o.drop) this.tell({ t: 'shed', who: f, count: o.drop });
       if (o.sinks) this.sinks(f, o.sinks);
       if (o.sweeps) this.sweeps(f, o.sweeps);
+      if (o.dust) this.dusts = dusty(this.dusts, 0, [{ y: f.y, ...o.dust }]);
     }
     // Struck on the ladder one lets go.
     if (h.way === 'climb' && (h.stance === 'hurt' || h.stance === 'down')) this.walk.drop(h);
@@ -339,7 +341,7 @@ export class World implements Field {
     const was = { x: h.x, y: h.y, z: h.z }; if (h.stop <= 0) { this.walk.step(h, dt, up, wish.run); this.passes(was); }
     for (const f of this.foes) if (f.stop <= 0) this.walk.step(f, dt);
     this.keepIn(); this.boards(dt);
-    this.parts.land(this, dt); this.parts.fly(this, dt); if (this.over.length) for (const q of this.parts.above(this, this.over, dt)) this.tell({ t: 'crashed', ...q });
+    if (this.dusts.length) this.dusts = dusty(this.dusts, dt); this.parts.land(this, dt); this.parts.fly(this, dt); if (this.over.length) for (const q of this.parts.above(this, this.over, dt)) this.tell({ t: 'crashed', ...q });
     this.liftsMove(dt);
     if (h.stance === 'dead') { this.near = null; if (this.deadT === 0) this.lose(); this.deadT += dt; return; }
     this.reach(); if (wish.use || this.wantUse) this.use(); this.wantUse = false;

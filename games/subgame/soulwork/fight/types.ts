@@ -76,6 +76,8 @@ export interface Move extends Edge {
   aloft?: readonly [from: number, to: number];
   /** Whom it grabs is carried to `carry` of its place in the area and set down there; without one, at its feet. */
   carry?: boolean;
+  /** It stays where it is and lifts him straight up and over to that place, unhurt; he stands there afterwards. Whoever carries more than the second grade is only held. */
+  hoists?: boolean;
   /** Between these moments its plate does not count: it has to open up to strike. */
   bare?: readonly [from: number, to: number];
   /** It strikes whoever is in the way, its own kind as well. Taking hold of one of those only hurts and throws it down. */
@@ -298,6 +300,8 @@ export interface Mind {
   pair: Body | null;
   /** A foe: where it is carrying the hero to. */
   door: { x: number; z: number } | null;
+  /** The hero: lifted from there to there, for so long already. */
+  lift: { from: readonly [number, number, number]; to: readonly [number, number, number]; t: number } | null;
   /** What he throws and where to; what is in the air; the number of the next one. */
   toss: string; aim: { x: number; y: number; z: number } | null; shots: Shot[]; shot: number;
   /** When in this blow the next one was asked for, -1 not yet; how many in a row went with the beat. */

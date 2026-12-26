@@ -95,7 +95,7 @@ export interface Area {
   /** Air of its own at a place: its name in sound/ear.ts, the middle and how far it reaches. */
   airs?: { air: string; at: [number, number, number]; r: number }[];
   /** Only for the eye, never in the way: model, place, turn, size. */
-  props: { when?: (number | string)[]; model: string; at: [number, number, number]; yaw?: number; scale?: number }[];
+  props: { when?: (number | string)[]; model: string; at: [number, number, number]; yaw?: number; scale?: number; /** Fallen over sideways, in degrees. */ lean?: number }[];
   lamps: { when?: (number | string)[]; at: [number, number, number]; color?: string; radius: number }[];
   sights: { from: [number, number, number]; to: [number, number, number]; what: string; /** Only at these steps of the scale. */ when?: number[] }[];
 }
@@ -228,6 +228,8 @@ export interface Order {
   breaks?: number;
   /** It pushes the heap the hero left before it: here it lies after this step. Never over an edge, and never far at once. */
   sweeps?: { x: number; z: number };
+  /** A cloud of rust hangs there from now on: it hurts nobody, but nobody sees through it. */
+  dust?: { x: number; z: number; r: number; secs: number };
   /** It has come to an end by itself, as if struck down. */
   ends?: true;
   /** In this step it breaks through the floors of its room that are marked so; everybody comes down one storey, and nobody is hurt by it. */
@@ -315,6 +317,9 @@ export type News =
   | { t: 'passed'; to: string; turn: number; from: Spot; at: Spot }
   | { t: 'woke' };
 
+/** A cloud of rust in the air. */
+export interface Dust { id: number; x: number; y: number; z: number; r: number; secs: number; left: number }
+
 /** Somebody's rope from a ring in the ground straight up. The object stays the same while it is there: `cut` turns true. */
 export interface Cord { id: string; x: number; y: number; z: number; cut: boolean }
 
@@ -346,6 +351,8 @@ export interface Field {
   rings?: readonly Spot[];
   /** Ropes of others that go up from the ground: while a room is shut only those in it. */
   cords?: readonly Cord[];
+  /** Clouds of rust: `left` seconds of `secs` are still to come. */
+  dusts?: readonly Dust[];
   /** Where he was last loud on iron, on which sheet, and at what `now`. Whoever listens there hears it. */
   rung?: { x: number; y: number; z: number; plate: number; now: number; loud: 1 | 2 | 3 } | null;
   /** The sheet of iron under a place, by its number; null where it is soft or anything else. */

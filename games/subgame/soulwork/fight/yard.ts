@@ -1,7 +1,8 @@
 // An empty yard to try the fight in, with walls where one wants them: for the checks and for the grey room. Not part of the game.
 
-import type { Body, Cord, Field, Ground, HeroBody, News, Order, Spot, Wish } from '../types';
+import type { Body, Cord, Dust, Field, Ground, HeroBody, News, Order, Spot, Wish } from '../types';
 import { STEP } from '../types';
+import { dusty } from '../iron';
 import { Walk } from '../walk';
 import { fallen, foeBody, foeStep, heroBody, heroFalls, heroStep, isHero, land, lumps, pools, post, rope } from './index';
 import type { Build, Sort } from './types';
@@ -30,7 +31,7 @@ export class Yard implements Field {
   get pools(): ReturnType<typeof pools> { return pools(this.hero); }
   get lumps(): ReturnType<typeof lumps> { return lumps(this.hero); }
   get rope(): ReturnType<typeof rope> { return rope(this.hero); }
-  rings: Spot[] = []; cords: Cord[] = [];
+  rings: Spot[] = []; cords: Cord[] = []; dusts: Dust[] = [];
   /** Which sheet of iron is where; without it there is none. */
   sheet: ((x: number, z: number) => number | null) | null = null;
   plate(at: Spot): number | null { return this.sheet?.(at.x, at.z) ?? null; }
@@ -40,6 +41,7 @@ export class Yard implements Field {
   step(wish: Wish, orders: Map<number, Order>, dt = STEP): void {
     this.now += dt; const h = this.hero;
     if (h.way === 'ground') { h.vx = h.vz = 0; heroStep(this, wish, dt); } else if (h.way === 'fall') heroFalls(this, wish);
+    if (this.dusts.length) this.dusts = dusty(this.dusts, dt); for (const f of this.foes) { const o = orders.get(f.id)?.dust; if (o) this.dusts = dusty(this.dusts, 0, [{ y: f.y, ...o }]); }
     for (const f of this.foes) { f.vx = f.vz = 0; foeStep(this, f, orders.get(f.id) ?? { vx: 0, vz: 0, face: f.face, turn: 0 }, dt); }
     for (const b of [h, ...this.foes]) if (b.stop <= 0) this.walk.step(b, dt);
     land(this, dt);

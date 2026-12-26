@@ -186,7 +186,7 @@ export class Figure {
     if (b.way === 'climb' && b.over !== undefined && this.man.clips.includes('climb-off')) return { name: 'climb-off', at: b.over };
     if (b.way === 'climb') return { name: 'climb', at: (((b.y / RISE) % 1) + 1) % 1 * ROUND };
     if (b.way === 'still' && this.sit >= 0) return this.sit < SIT ? { name: 'sit-down', at: this.sit } : { name: 'rest', speed: 1 };
-    if (b.way === 'still') return { name: 'ready', speed: 1 };
+    if (b.way === 'still' && b.move !== 'caught') return { name: 'ready', speed: 1 };
     if (b.stance === 'act') {
       if (busy === 'roll') return { name: b.move === 'backstep' ? 'backstep' : b.load >= 2 ? 'roll-heavy' : b.load ? 'roll' : 'roll-light', at: b.t };
       return { name: b.move, at: this.along(b.move, b.t, cut) };

@@ -1,6 +1,6 @@
 // Sheets of iron: what sounds on one of them is heard all over it, and stops where the ground is soft. No picture, no sound.
 
-import type { Area, Floor, Ground, Spot } from './types';
+import type { Area, Dust, Floor, Ground, Spot } from './types';
 
 /** Floors whose look begins with this ring. */
 const IRON = 'iron';
@@ -46,4 +46,10 @@ export function carries(plate: (at: Spot) => number | null, a: Spot, b: Spot): b
   const p = plate(a); if (p === null || plate(b) !== p) return false;
   const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / EVERY); for (let i = 1; i < n; i++) if (plate({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n, z: a.z + (b.z - a.z) * i / n }) !== p) return false;
   return true;
+}
+
+/** Clouds of rust, at most six of them: the oldest goes first. */
+const CLOUDS = 6; let clouds = 0;
+export function dusty(all: readonly Dust[], dt: number, more: readonly { x: number; y: number; z: number; r: number; secs: number }[] = []): Dust[] {
+  const left = all.filter((d) => (d.left -= dt) > 0); for (const q of more) left.push({ id: ++clouds, ...q, left: q.secs }); return left.slice(-CLOUDS);
 }
