@@ -7,9 +7,10 @@
 import type { Ctx, Loop } from '../../../../engine/api/core';
 import { hear, MUSIC, SOUNDS } from '../sounds';
 import type { Area, Body, Deeds, Field, News, Spot } from '../types';
+import { floats } from '../guide';
 
 /** What of the world is looked at. World in world.ts has all of it. */
-export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; lifts: Map<string, number>; /** The area the hero is in. */ here?: string }
+export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; /** Where the lamplighter floats, if she is there. */ guest?: readonly number[] | null; lifts: Map<string, number>; /** The area the hero is in. */ here?: string }
 /** A place inside an area that sounds of its own: an air, 'doors' (they knock when a gust passes) or 'home' (a room without walls). */
 export interface Air { air: string; at: [number, number, number]; r: number }
 interface Mv { hit: number; reach: number; force?: number }
@@ -98,7 +99,7 @@ export const VOICES: Record<string, string[]> = {
 /** The files of a kind of foe, with all their variants. */
 export function voices(kind: string): string[] { const of = VOICES[kind] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); }
 /** The long ones, by far the biggest: each is fetched when it begins and let go RESTS seconds after it was last heard. */
-const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower' || n === 'clocks' || n === 'street-behind')], RESTS = 10;
+const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower' || n === 'clocks' || n === 'street-behind' || n === 'guide-cloth' || n === 'guide-flame')], RESTS = 10;
 /** What is only heard in one area: fetched when the area comes, let go when it goes. */
 const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-in', 'home-out', 'drop-loose', 'drop-fall', 'drop-wardrobe', 'drop-bed', 'drop-chairs', 'drop-mattress', 'drop-clock', 'junk-breaks', 'step-junk', 'bolt-soft', 'anchor-rope', 'home-cup', 'home-chair', 'home-page', 'drop-far'],
   pillar: ['above', 'below', 'props-creak', 'plumb-falls', 'bowl-wood'] };
@@ -127,6 +128,8 @@ const KNOCK = [0.5, 0.6, 6];
 const ROPE = 24, CLOCKS = 16, BOWL = 3.2, BELL = 9;
 /** The gate at the top of the pillar that nobody opens today: people live behind it. Heard from so near, and only once its keeper is no more. */
 const STREET = { at: [0, 96, 20.6], near: 9, full: 2, after: 'pillar-straightener' };
+/** The lamplighter: how near one hears her dress, her small lamp, her cord; how near she turns to him (lamplighter.ts); the seconds between two pulls at the cord. */
+const GUIDE = { cloth: 8, flame: 5, cord: 7, turns: 5, waits: [16, 26] };
 /** Those that hide until somebody comes near. */
 const HIDE = new Set(['shutin', 'catcher', 'tethered', 'leaner', 'recarver']);
 /** The path to the small door, one person wide: everything draws back from it, and one treads softly. */
@@ -159,10 +162,11 @@ export class Ear {
   /** The song of the title ends here. */
   constructor(ctx: Ctx, w: Heard) { this.ctx = ctx; this.w = w; ctx.audio.music(null); }
 
+  private linen: Loop | null = null; private wick: Loop | null = null; private guideV = [0, 0]; private pull = 8; private turnT = 0; private facing = false; private lowers = 0;
   private street: Loop | null = null; private streetV = 0;
   private over = false;
   /** Everything running ends: the scene is left. */
-  stop(): void { this.over = true; for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street]) l?.stop(0.4); for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
+  stop(): void { this.over = true; for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick]) l?.stop(0.4); for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
 
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
@@ -214,7 +218,7 @@ export class Ear {
       case 'dropped': this.after(1.5, 'weight-left', 0.8); break;
       case 'laid-down': this.play('weight-left'); break;
       case 'picked-up': this.play('weight-back'); break;
-      case 'lit': this.play('lamp-lit'); break;
+      case 'lit': this.play('lamp-lit'); if (w.deeds.lit.length > 1) this.lowers = 3; break;
       case 'rested': this.after(this.now.has('lamp-lit') ? 1.6 : 0, 'rest', 0.9); this.resting = true; this.music('lamp', 2.5, 0.5); break;
       case 'woke': this.play('wake'); this.walks.clear(); this.aware.clear(); break;
       case 'opened': { if (n.id === 'pillar-plumb') { this.play('plumb-falls'); break; }
@@ -305,6 +309,7 @@ export class Ear {
     const hangs = h.way === 'fall' && h.guard && w.deeds.worn.left === 'umbrella'; if (hangs && !this.cloth) { this.play('umbrella-opens', null, 0.4); this.cloth = this.ctx.audio.loop('umbrella-falls', { volume: 0.7 }); } else if (!hangs && this.cloth) { this.cloth.stop(0.12); this.cloth = null; }
     const ticks = this.got.has('field') ? Math.max(0, 1 - sign('look-clocks') / CLOCKS) ** 1.2 * 0.8 : 0;
     if (ticks > 0.02) { if (!this.clock) { this.idle.set('clocks', 0); this.clock = this.ctx.audio.loop('clocks', { volume: 0 }); } this.clock.volume = ticks; } else if (this.clock) { this.clock.stop(0.3); this.clock = null; }
+    this.lamplighter(dt);
     const [sx, sy, sz] = STREET.at, far = w.here === 'pillar' && w.deeds.done.includes(STREET.after) && !GREAT.has(this.song) && Math.abs(h.y - sy) < 4 ? Math.hypot(h.x - sx, h.z - sz) : Infinity, lives = Math.max(0, Math.min(1, (STREET.near - far) / (STREET.near - STREET.full))) ** 1.5 * 0.9;
     if (lives > 0 && !this.street) { this.idle.set('street-behind', 0); this.street = this.ctx.audio.loop('street-behind', { volume: 0 }); this.streetV = 0; }
     if (this.street) { this.streetV += (lives - this.streetV) * Math.min(1, dt * 1.5); this.street.volume = this.streetV; if (!lives && this.streetV < 0.01) { this.street.stop(0.3); this.street = null; } }
@@ -319,6 +324,19 @@ export class Ear {
       if (home) for (const [i, name] of ['home-cup', 'home-chair', 'home-page'].entries()) { const key = `${name} ${home.at.join(' ')}`; if (this.stays > 6 + i * 9 && !this.rung.has(key)) { this.rung.add(key); this.play(name, null, 0.7); } }
     }
     if (this.got.has('pillar') && !this.rung.has('bowl') && sign('look-wedges') < BOWL) { this.rung.add('bowl'); this.play('bowl-wood', null, 0.8); }
+  }
+  /** The lamplighter, when she is there: nothing but cloth, a small flame and a cord, and all of it grows and goes slowly. */
+  private lamplighter(dt: number): void {
+    const w = this.w, h = w.hero, g = w.guest; if (!g && !this.linen) { this.facing = false; this.lowers = Math.max(0, this.lowers - dt); return; }
+    const far = g && Math.abs(g[1] - h.y) < 4 && !GREAT.has(this.song) ? Math.hypot(g[0] - h.x, g[2] - h.z) : Infinity, up = floats(w.deeds), near = (m: number): number => Math.max(0, 1 - far / m);
+    const to = [near(GUIDE.cloth) ** 1.2, near(GUIDE.flame) ** 1.2]; if (to[0] > 0 && !this.linen) { for (const n of ['guide-cloth', 'guide-flame']) this.idle.set(n, 0); this.linen = this.ctx.audio.loop('guide-cloth', { volume: 0 }); this.wick = this.ctx.audio.loop('guide-flame', { volume: 0 }); this.guideV = [0, 0]; }
+    if (this.linen && this.wick) { for (const i of [0, 1]) this.guideV[i] += (to[i] - this.guideV[i]) * Math.min(1, dt * 1.2); this.linen.volume = this.guideV[0]; this.wick.volume = this.guideV[1]; if (!to[0] && this.guideV[0] < 0.01) { this.linen.stop(0.3); this.wick.stop(0.3); this.linen = this.wick = null; } }
+    // The wind pulls at her as long as she floats.
+    if (far < GUIDE.cord && (this.pull -= dt) <= 0) { this.pull = GUIDE.waits[0] + Math.random() * GUIDE.waits[1]; if (up > 0.02) this.play('guide-cord', null, near(GUIDE.cord) ** 0.7 * (0.5 + up * 5)); }
+    // Her sleeve follows as she turns to him.
+    this.turnT -= dt; const looks = far < GUIDE.turns; if (looks && !this.facing && this.turnT <= 0) { this.turnT = 12; this.play('guide-turns', null, 0.8); } this.facing = looks;
+    // One lamp more has been lit, and she comes down a little; with the last one she touches the ground.
+    if (this.lowers > 0 && (this.lowers -= dt) <= 0 && far < GUIDE.cloth) this.play(up > 0 ? 'guide-slack' : 'guide-toe', null, 0.9);
   }
   /** The two long tones of the pillar: at its foot they are one. */
   private tones(dt: number): void {
@@ -357,7 +375,7 @@ export class Ear {
   /** Lets the long ones go that nobody hears any more. */
   private rests(dt: number): void {
     if ((this.idleT += dt) < 1) return;
-    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? 'lift' : '', ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...this.old.map((o) => o.name)]);
+    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? 'lift' : '', ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...this.old.map((o) => o.name)]);
     // All pieces of a great fight stay to its end.
     for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song)))) this.idle.set(n, 0);
     for (const [n, t] of this.idle) if (t < RESTS) this.idle.set(n, t + this.idleT); else { this.idle.delete(n); this.ctx.release([n]); }

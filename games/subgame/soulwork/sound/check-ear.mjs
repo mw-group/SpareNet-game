@@ -124,6 +124,14 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
   ok(await at(18.8, 6) === 0, 'no street while the keeper stands'); w.deeds.done.push('pillar-straightener');
   const near = await at(18.8, 6), half = await at(15, 6), far = await at(8, 8); ok(near > 0.8, 'the street behind the gate: ' + near); ok(half > 0.1 && half < near / 2, 'softer farther off: ' + half); ok(far === 0, 'not heard from afar: ' + far); console.log(`  the gate: ${near.toFixed(2)} close by, ${half.toFixed(2)} at five and a half metres, ${far} at twelve`);
 }
+{ // The lamplighter: comes and goes softly, is never heard when she is not there
+  const land = areas.find((a) => a.id === 'gate'), w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(land.foes.map((f) => f.kind)), ear = new Ear(q.ctx, w); let t = 0, leap = 0, was = 0; w.here = 'gate'; w.all = []; w.foes = []; const [x, y, z] = land.start;
+  const cloth = () => q.loops.find((l) => l.n === 'guide-cloth' && l.to === null)?.volume ?? 0, had = (n) => q.log.filter((l) => l.n?.replace(/\d+$/, '') === n).length;
+  const at = async (far, s, there = true) => { for (let i = 0; i < s * 60; i++) { h.x = x + far; h.y = y; h.z = z; h.way = 'ground'; h.stance = 'idle'; w.guest = there ? [x, y, z] : null; t += DT; q.at(t); ear.update(DT, false); await null; await null; const v = cloth(); leap = Math.max(leap, Math.abs(v - was)); was = v; } return cloth(); };
+  ok(await at(2, 8, false) === 0 && !had('guide-turns'), 'nothing of the lamplighter while she is away'); ok(await at(2, 90) > 0.5, 'her dress'); ok(had('guide-turns') === 1, 'she turns once: ' + had('guide-turns')); ok(had('guide-cord') >= 2 && had('guide-cord') <= 6, 'the cord: ' + had('guide-cord'));
+  const lamp = async (id) => { w.deeds.lit.push(id); ear.tell({ t: 'lit', id }); await at(2, 5); }; await lamp('a'); await at(2, 5); ok(!had('guide-slack'), 'the first lamp leaves her up'); await lamp('b'); ok(had('guide-slack') === 1, 'one lamp more and the cord goes slack'); for (let i = 0; i < 9; i++) w.deeds.lit.push('c' + i); await lamp('last'); ok(had('guide-toe') === 1, 'her toe'); 
+  ok(await at(2, 8, false) === 0, 'gone with her'); ok(leap < 0.03, 'not at once: ' + leap); console.log(`  the lamplighter: cord ${had('guide-cord')} times in a minute and a half, at most ${leap.toFixed(3)} a frame`);
+}
 // From one land into the next, on the real ground and both ways: the air never breaks off and never leaps, though the files come late
 for (const [from, to] of [['gate', 'field'], ['gate', 'pillar'], ['field', 'pillar']]) for (const back of [false, true]) {
   const all3 = areas.filter((a) => a.id === from || a.id === to), seam = all3[0].seams.find((q) => q.to === to) ?? all3[1].seams.find((q) => q.to === from), X = (seam.a[0] + seam.b[0]) / 2, Z = (seam.a[1] + seam.b[1]) / 2, along = Math.abs(seam.a[0] - seam.b[0]) < 0.1;
