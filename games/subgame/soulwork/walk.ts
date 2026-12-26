@@ -14,14 +14,15 @@ export const ABYSS = 28;
 const BREAKS = 1.5;
 /** So far below the top the climb over it begins. */
 const OVER = 0.9;
-const RUNGS = 1.7, SLIDE = 4.2, LIFT = 2.4;
+const RUNGS = 1.7, SLIDE = 4.2, LIFT = 2.4, SINKS = 1.2;
 
 /** What a body does that hangs on a ladder or stands on a lift. */
 export interface Ride { link: Link; up: boolean; /** 0 at the foot, 1 at the top. */ k: number }
 
 export const long = (l: Link): number => Math.hypot(l.high[0] - l.low[0], l.high[1] - l.low[1], l.high[2] - l.low[2]);
 /** Metres a second of a lift: a long one goes faster, so that nobody stands on it for more than some twelve seconds. */
-export const pace = (l: Link): number => Math.max(LIFT, long(l) / 10.5);
+/** One that sinks by itself takes its time. */
+export const pace = (l: Link): number => l.self ? SINKS : Math.max(LIFT, long(l) / 10.5);
 
 export class Walk {
   /** The last places where the hero stood safely, newest first. What he loses lies there. */

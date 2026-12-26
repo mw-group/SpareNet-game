@@ -16,6 +16,8 @@ interface Timed { when?: (number | string)[] }
 export interface Floor extends Timed { p: [number, number, number][]; look: string; thick?: number;
   /** A bridge or board: gives way under a hero more laden than this (0 to 3). */
   bears?: number;
+  /** In the room of a boss that breaks through: the first or the second floor that goes (Order.sinks). */
+  layer?: 1 | 2;
   /** Is there only once this door is open: a wall that fell over and lies as a slope. */
   door?: string }
 /** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open; 'left-<who>' opens when that person has gone for good. */
@@ -35,6 +37,8 @@ export interface FoePlace extends Placed {
   pose?: string;
   /** Whom its call reaches (their keys); without it everybody near by on the storey above. `watch`: where one that was called looks, the head of the stairs. */
   calls?: string[]; watch?: number;
+  /** Things that lie in its room, x and z: it takes care not to step on them. */
+  things?: [number, number][];
 }
 export interface ItemPlace extends Placed { item: string; count?: number; /** Lies in something that is opened. */ chest?: boolean }
 export interface PersonPlace extends Placed { who: string; /** Stands here only while this stage of its story is reached. */ stage?: string }
@@ -44,6 +48,8 @@ export interface Door extends Timed { id: string; at: [number, number, number]; 
 export interface Link extends Timed { id: string; kind: 'ladder' | 'lift'; low: [number, number, number]; high: [number, number, number]; yaw: number; first?: 'low' | 'high';
   /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
   needs?: number;
+  /** With `needs`: nobody lets it go. It sinks by itself under whoever stands on it and is laden enough, and lifts him up again once he is not; empty it goes back up when he has left. */
+  self?: true;
   /** The first time it goes down by itself, and who let it go stays where he is. After that it is a lift like others. */
   alone?: true;
   /** Where the plumb of the first use falls in the open beside it, x and z. */
@@ -207,6 +213,8 @@ export interface Order {
   lump?: { x: number; z: number; r: number; secs: number; damage: number; push: number };
   /** The one with this id is gone; -1: all of them. */
   breaks?: number;
+  /** In this step it breaks through the floors of its room that are marked so; everybody comes down one storey, and nobody is hurt by it. */
+  sinks?: 1 | 2;
 }
 
 // ───────── What happens ─────────
@@ -228,6 +236,8 @@ export type News =
   /** Somebody took the hero's heap on their back; it lies on the ground again. */
   | { t: 'carried-off' | 'set-down'; who: Body }
   | { t: 'fell' | 'landed'; who: Body; deep: number }
+  /** The floor of the room has given way. */
+  | { t: 'sunk-in'; room: string; layer: 1 | 2 }
   /** Weight taken from the dead; left where the hero fell; taken up again; lost for good; laid down by hand. */
   | { t: 'weight' | 'dropped' | 'picked-up' | 'lost-weight' | 'laid-down'; count: number }
   | { t: 'rested' | 'lit'; rest: string }

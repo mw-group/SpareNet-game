@@ -104,6 +104,9 @@ export interface Move extends Edge {
 /** Cold lead on the ground: a strip that begins at x, z and runs `long` metres towards `face`. `own`: he poured it himself. `left` of `secs` until it is gone. */
 export interface Pool { id: number; x: number; y: number; z: number; face: number; long: number; wide: number; secs: number; left: number; own: boolean }
 
+/** A block of lead that comes down and stays. `left` of `secs` until it is there; `down`: it lies there and is in the way. `by`: whose it is. */
+export interface Lump { id: number; x: number; y: number; z: number; r: number; secs: number; left: number; down: boolean; damage: number; push: number; by: Body }
+
 export interface Shield {
   /** Share of the damage it keeps away, share of the stamina loss it keeps away. */
   keeps: number; steady: number;
@@ -219,7 +222,9 @@ export interface Shot { id: number; what: string; x: number; y: number; z: numbe
   /** A weapon he has thrown, with this move. */
   nail?: Move }
 /** Something heavy comes down from above. `small`: a guard that covers the head keeps it off. */
-export interface Falling { r: number; damage: number; push: number; small?: boolean }
+export interface Falling { r: number; damage: number; push: number; small?: boolean;
+  /** A roll goes under it; whom it does not touch. */
+  rolled?: boolean; not?: Body }
 /** Where it came down, and whom it struck. */
 export interface Drop { what: string; at: { x: number; y: number; z: number }; who: Body | null }
 
@@ -257,6 +262,8 @@ export interface Mind {
   keen: number; cracked: boolean; pads: { x: number; y: number; z: number }[];
   /** The hero: cold lead that lies about, and seconds until what has set on his legs cracks. */
   pools: Pool[]; coat: number;
+  /** The hero: blocks of lead that lie about. */
+  lumps: Lump[];
   /** The ladle is empty; which blow his shield has the print of; what he has thrown and not fetched yet, and where it lies. A foe: how many are in it. */
   poured: boolean; print: string;
   /** A foe: what counts instead of its sort's shell; how many blows that take have landed, how often they took. */

@@ -52,7 +52,14 @@ export interface Parts {
   pads(): readonly { x: number; y: number; z: number }[];
   /** Strips of cold lead that lie about. */
   pools(hero: HeroBody): NonNullable<Field['pools']>;
+  lumps(hero: HeroBody): NonNullable<Field['lumps']>;
   /** Takes back what a foe has taken off the hero; the weight of what he has thrown and not fetched. */
+  /** Too large to be thrown about, or hurt by a fall. */
+  large?(foe: Body): boolean;
+  /** Takes one heap after the other and keeps them all. */
+  gathers?(foe: Body): boolean;
+  /** What lay on a floor that is gone lies on the next one. */
+  sunk?(field: Field): void;
   repay(foe: Body): number; owed(hero: HeroBody): number;
   /** Spikes that lie about, how many hold in a foe, whether there is something in his ladle: for the picture. */
   nails(hero: HeroBody): readonly { x: number; y: number; z: number; count: number }[]; stuckIn(foe: Body): number; ladleful(hero: HeroBody): boolean;
@@ -130,7 +137,7 @@ export class World implements Field {
     this.news.push(n);
     if (n.t === 'died' && n.who !== this.hero) this.killed(n.who);
     if (n.t === 'fell' && n.who.loose) this.went.set(n.who.id, { ...(this.walk.brink ?? n.who) });
-    if (n.t === 'landed') this.parts.fallen(this, n.who, n.deep);
+    if (n.t === 'landed') { if (n.who === this.hero && this.now < this.spared) this.spared = 0; else this.parts.fallen(this, n.who, n.deep); }
   }
   take(): News[] { const n = this.news; this.news = []; return n; }
   get weight(): number { return this.deeds.weight; }
@@ -140,6 +147,7 @@ export class World implements Field {
     this.all.push(b); return b;
   }
   get pools(): NonNullable<Field['pools']> { return this.parts.pools(this.hero); }
+  get lumps(): NonNullable<Field['lumps']> { return this.parts.lumps(this.hero); }
   get loud(): number { return this.parts.loud(this.deeds); }
   place(foe: Body): FoePlace | null { return this.places.get(foe.id) ?? null; }
 
@@ -162,6 +170,7 @@ export class World implements Field {
     for (const a of areas) for (const l of a.links) if (l.kind === 'lift' && l.needs === undefined && this.walk.ride?.link !== l && (!l.first || this.did(l.id))) { this.called.delete(l.id); this.lifts.set(l.id, Math.abs(this.hero.y - l.low[1]) < Math.abs(this.hero.y - l.high[1]) ? 0 : 1); }
   }
   private lay(): void {
+    for (const a of this.areas) for (const f of a.floors) if (f.layer && this.did(this.through(a, f.layer))) this.gone.add(f);
     this.ground = this.parts.ground(this.areas); for (const id of this.deeds.done) this.ground.open(id); this.left.clear();
     this.over = this.areas.flatMap((a) => a.falls ?? []); if (this.room) this.ground.mist(this.room.id, true); for (const f of this.gone) this.ground.fall?.(f);
   }
@@ -257,7 +266,14 @@ export class World implements Field {
     if (this.boss && this.boss.stance !== 'dead' && h.stance !== 'dead' && !this.parts.awake(this.boss)) this.parts.rouse(this.boss);
     h.vx = h.vy === 0 && h.way === 'ground' ? 0 : h.vx; if (h.way === 'ground') h.vz = 0;
     if (h.way === 'ground') this.parts.heroStep(this, wish, dt); else { if (h.way === 'fall') this.parts.heroFalls(this, wish); this.waits(h, dt); }
-    for (const f of this.foes) { if (f.way !== 'ground') { this.waits(f, dt); continue; } f.vx = f.vz = 0; const o = orders.get(f.id); if (!o) continue; this.parts.foeStep(this, f, o, dt); if (o.take && this.heap && f.stance !== 'dead') { this.bearer = f; this.tell({ t: 'carried-off', who: f }); } if (o.drop) this.tell({ t: 'shed', who: f, count: o.drop }); }
+    for (const f of this.foes) {
+      const o = orders.get(f.id);
+      // A large one goes on with what it does while the floor falls away under it; only where it falls to is no longer its own affair.
+      if (f.way === 'fall' && o && this.parts.large?.(f)) { const { vx, vz } = f; this.parts.foeStep(this, f, o, dt); f.vx = vx; f.vz = vz; if (o.sinks) this.sinks(f, o.sinks); continue; }
+      if (f.way !== 'ground') { this.waits(f, dt); continue; }
+      f.vx = f.vz = 0; if (!o) continue; this.parts.foeStep(this, f, o, dt); if (o.take && this.heap && f.stance !== 'dead') this.takes(f); if (o.drop) this.tell({ t: 'shed', who: f, count: o.drop });
+      if (o.sinks) this.sinks(f, o.sinks);
+    }
     // Struck on the ladder one lets go.
     if (h.way === 'climb' && (h.stance === 'hurt' || h.stance === 'down')) this.walk.drop(h);
     const up = this.climbs(wish);
@@ -296,6 +312,23 @@ export class World implements Field {
     b.x += (mx - b.x) / d * 0.08; b.z += (mz - b.z) / d * 0.08;
   }
 
+  /** The hero's heap goes on its back; one that gathers keeps it with all it has taken off him. */
+  private takes(b: Body): void {
+    const d = this.deeds; if (this.parts.gathers?.(b) && d.drop) { b.holds = (b.holds ?? 0) + d.drop.weight; d.drop = null; } else this.bearer = b;
+    this.tell({ t: 'carried-off', who: b });
+  }
+  /** Until then no landing hurts him: the floor went away under him, he did not fall off anything. */
+  private spared = 0;
+  /** A boss has broken through the floor of its room. What lies on it comes down as well. */
+  private sinks(b: Body, layer: 1 | 2): void {
+    const room = this.place(b)?.room, a = this.areas.find((q) => q.rooms.some((r) => r.id === room)); if (!room || !a) return;
+    let any = false; a.floors.forEach((f, i) => { if (f.layer !== layer || this.gone.has(f)) return; any = true; this.gone.add(f); this.broken.add(a.id + ':' + i); this.ground.fall?.(f); }); if (!any) return;
+    this.spared = this.now + 3; this.walk.safe = []; this.parts.sunk?.(this); this.tell({ t: 'sunk-in', room, layer });
+    const d = this.deeds.drop; if (d) d.at[1] = Math.min(d.at[1], this.ground.floorAt(d.at[0], d.at[2], d.at[1] + 0.3) ?? d.at[1]);
+  }
+  /** Which floors stay broken: those of a boss that is dead. */
+  private through(a: Area, layer: number): string { return `${a.id}-sunk-${layer}`; }
+
   /** Who rushed over an edge, and from where: what it carried stays up there. */
   private went = new Map<number, Spot>();
   /** What it had taken off him is his again. */
@@ -305,6 +338,7 @@ export class World implements Field {
     if (this.bearer === b) { const d = this.deeds.drop, w = this.went.get(b.id); this.bearer = null; if (d) { if (w) d.at = [w.x, w.y, w.z]; else if (b.way === 'ground') d.at = [b.x, b.y, b.z]; this.tell({ t: 'set-down', who: b }); } }
     this.repaid(b); const w = this.parts.worth(b.sort); if (w) { this.weight += w; this.news.push({ t: 'weight', count: w }); }
     const p = this.place(b); if (p?.room || p?.once) this.mark(p.id); else if (p) this.felled.add(p.id);
+    if (p?.room) for (const a of this.areas) if (a.rooms.some((r) => r.id === p.room)) for (const f of a.floors) if (f.layer && this.gone.has(f)) this.mark(this.through(a, f.layer));
     if (p?.room && this.room?.id === p.room) { const g = this.room.gives; if (g && !this.deeds.bag[g]) { this.deeds.bag[g] = 1; this.news.push({ t: 'found', item: g, count: 1 }); } this.news.push({ t: 'won', room: p.room, boss: b }); this.leaveRoom(); }
   }
 
@@ -312,7 +346,7 @@ export class World implements Field {
   /** What the hero carried stays where he last stood safely. An older heap is gone. */
   private lose(): void {
     for (const f of this.all) if (f.holds) this.deeds.weight += this.parts.repay(f);
-    const n = this.deeds.weight, at = this.walk.safe[this.walk.safe.length - 1] ?? this.hero;
+    const n = this.deeds.weight, at = { ...(this.walk.safe[this.walk.safe.length - 1] ?? this.hero) }; if (!this.walk.safe.length) at.y = this.ground.floorAt(at.x, at.z, at.y + 0.3) ?? at.y;
     if (n > 0) { const l = this.parts.leave(this.deeds, n, [at.x, at.y, at.z]); this.deeds = l.deeds; this.bearer = null; if (l.lost) this.news.push({ t: 'lost-weight', count: l.lost }); this.news.push({ t: 'dropped', count: n }); }
     this.deeds.deaths++; this.deeds.at = null;
   }
@@ -366,7 +400,7 @@ export class World implements Field {
       if (calm && this.guest) see('talk', 'guide', this.guest, 1.9, 'guide');
       if (calm) for (const p of a.people) if (this.there(p) && !this.folk?.silent(p.who, d)) see('talk', p.id, p.at, 2.2, p.who);
       for (const q of a.signs ?? []) see('read', q.id, q.at, 1.8);
-      for (const l of a.links) if (!l.door || this.did(l.door)) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
+      for (const l of a.links) if (!l.self && (!l.door || this.did(l.door))) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
     }
   }
   /** Where the lamplighter is to be spoken to; null while she is away (lamplighter.ts). */
@@ -404,7 +438,23 @@ export class World implements Field {
   private waitsFor(to: string | undefined, near: Near): boolean { if (!to || this.has(to)) return false; if (this.held?.near.id !== near.id) this.tell({ t: 'slow', id: near.id }); this.held = { near, to, x: this.hero.x, z: this.hero.z }; return true; }
   /** How laden the hero is on a lift, with the heap that lies on it. */
   private pressing(l: Link): number { const p = this.deeds.drop, on = p && !this.bearer && flat({ x: l.high[0], z: l.high[2] }, p.at[0], p.at[2]) < 2; return this.parts.grade(this.deeds, on ? p.weight : 0); }
+  /** Those nobody has to let go: they feel who stands on them. */
+  private stood = 0;
+  private feels(dt: number): void {
+    const h = this.hero, d = this.deeds; let on = false;
+    for (const a of this.areas) for (const l of a.links) if (l.self && l.needs !== undefined) {
+      const at = this.lifts.get(l.id) ?? 1, spot = (k: number): Spot => ({ x: l.low[0] + (l.high[0] - l.low[0]) * k, y: l.low[1] + (l.high[1] - l.low[1]) * k, z: l.low[2] + (l.high[2] - l.low[2]) * k }), p = spot(at);
+      const q = d.drop, heap = !!q && !this.bearer && Math.hypot(q.at[0] - p.x, q.at[2] - p.z) < 1.6 && Math.abs(q.at[1] - p.y) < 0.6, riding = this.walk.ride?.link === l;
+      if (riding) { const r = this.walk.ride!; if (heap) q!.at = [q!.at[0], q!.at[1] + spot(r.k).y - p.y, q!.at[2]]; continue; }
+      if (h.way === 'ground' && h.stance === 'idle' && flat(h, p.x, p.z) < 1.2 && Math.abs(h.y - p.y) < 0.5 && (at < 0.02 || at > 0.98)) {
+        const down = this.parts.grade(d, heap ? q!.weight : 0) >= l.needs; if (down !== (at > 0.5) || (l.to && !this.has(l.to))) continue;
+        on = true; if ((this.stood += dt) > 0.6) { this.stood = 0; this.called.delete(l.id); this.tell({ t: 'moved', id: l.id }); this.walk.mount(h, l); this.near = null; }
+      } else if (at < 0.98 && !heap && !this.called.has(l.id) && (flat(h, p.x, p.z) > 6 || Math.abs(h.y - p.y) > 3)) this.called.set(l.id, 1);
+    }
+    if (!on) this.stood = 0;
+  }
   private liftsMove(dt: number): void {
+    this.feels(dt);
     const r = this.walk.ride; if (r && r.link.kind === 'lift') this.lifts.set(r.link.id, r.k);
     for (const [id, to] of this.called) {
       const l = this.find((a) => a.links, id), at = this.lifts.get(id) ?? 0, step = pace(l) * dt / long(l), next = Math.abs(to - at) <= step ? to : at + Math.sign(to - at) * step;

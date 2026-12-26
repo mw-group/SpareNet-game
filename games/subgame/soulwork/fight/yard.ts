@@ -3,7 +3,7 @@
 import type { Body, Field, Ground, HeroBody, News, Order, Spot, Wish } from '../types';
 import { STEP } from '../types';
 import { Walk } from '../walk';
-import { fallen, foeBody, foeStep, heroBody, heroFalls, heroStep, isHero, land, pools } from './index';
+import { fallen, foeBody, foeStep, heroBody, heroFalls, heroStep, isHero, land, lumps, pools } from './index';
 import type { Build, Sort } from './types';
 
 export interface Box { x: number; z: number; w: number; d: number }
@@ -28,6 +28,7 @@ export class Yard implements Field {
   take(): News[] { const n = this.news; this.news = []; return n; }
   call(sort: string, at: Spot, face: number): Body { const b = foeBody(sort, this.sorts[sort]); b.id = this.ids++; b.x = at.x; b.y = at.y; b.z = at.z; b.face = face; this.foes.push(b); return b; }
   get pools(): ReturnType<typeof pools> { return pools(this.hero); }
+  get lumps(): ReturnType<typeof lumps> { return lumps(this.hero); }
   place(): null { return null; }
 
   step(wish: Wish, orders: Map<number, Order>, dt = STEP): void {
