@@ -105,6 +105,8 @@ const LAID = new WeakMap<Area, Dressed>();
 function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) LAID.set(a, d = dress(a, kit)); return d; }
 /** The floors that may be carved: stairs have painted steps, and what lies under other things is not seen. */
 const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge']);
+/** Whether no ground is carved: on a phone, and where the address says ?flat=1, for a machine that finds it heavy. */
+export const flatGround = (ctx: Ctx): boolean => ctx.input?.device === 'touch' || /[?&]flat=1(&|$)/.test((globalThis as { location?: { search: string } }).location?.search ?? '');
 /** The files an area is made of, besides those that always stay. */
 export function needs(a: Area, flat = false): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
@@ -135,8 +137,8 @@ interface Built {
 
 interface Shown { it: Thing; id: string }
 interface Item extends Shown { near?: Thing; far?: Thing; /** Has still to be turned to the open side. */ turn?: boolean }
-/** Narrow things that stand near each other, one draw; while one of them hides him, the others are shown without it. `without`: the same with some left out, made when first needed. */
-interface Loose { it: Thing; swap: Swap | null; image: string; twoSided: boolean; pieces: { x: number; z: number; y0: number; y1: number; r: number; part: Part; /** Seconds it stays away yet. */ off: number }[]; name: string; without: Map<string, Thing | null>; own: Built }
+/** Narrow things that stand near each other, one draw; while one of them hides him, the others are shown without it. `each`: every piece by itself, made with the area, because its picture is let go afterwards. */
+interface Loose { it: Thing; swap: Swap | null; pieces: { x: number; z: number; y0: number; y1: number; r: number; part: Part; /** Seconds it stays away yet. */ off: number }[]; each: Thing[]; own: Built }
 interface Spark { it: Thing; t: number; long: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; size: number; grow: number }
 
 /** The most of each kind in the air at once. */
@@ -149,7 +151,7 @@ export class Scene {
   readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
-    this.world = world; this.cut = cut; this.ctx = ctx; this.flat = ctx.input?.device === 'touch';
+    this.world = world; this.cut = cut; this.ctx = ctx; this.flat = flatGround(ctx);
     const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, tint: '#cfccc6', light: LIGHT });
     s.model('lamp', [{ kind: 'cylinder', radius: 0.06, height: 1.7, at: [0, 0.85, 0], color: '#3a3632' }, { kind: 'cylinder', radius: 0.4, top: 0.3, height: 0.12, at: [0, 0.06, 0], color: '#3f3c3a' }, { kind: 'cylinder', radius: 0.05, top: 0.3, height: 0.16, at: [0, 1.74, 0], color: '#4a443c' }]);
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
@@ -231,8 +233,9 @@ export class Scene {
     const lit = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
     const put = (x: number, z: number, p: Part, look = '', floor = false): void => {
+      // The boards over the lamp on the plain stay grey: its light would turn so dark a ceiling brown.
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${floor && !this.flat && kit && CARVED[pic] && SLABS.has(look) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
+      const pic = kit ? groundOf(a.id, look) : '', near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${floor && !this.flat && kit && CARVED[pic] && SLABS.has(look) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
     for (const f of a.floors) if (f.bears !== undefined || f.door) {
@@ -265,7 +268,7 @@ export class Scene {
       for (const p of low.parts) { const y = (p.part as { at: V }).at[1], q = thin.find((o) => Math.hypot((o.a[0] + o.b[0]) / 2 - p.x, (o.a[1] + o.b[1]) / 2 - p.z) < 0.6 && y > o.y0 - 0.3 && y < o.y1); if (q) alone.set(p.part, { x: p.x, z: p.z, y0: q.y0, y1: q.y1, r: Math.max(q.t, Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1])) / 2 + 0.05, part: p.part, off: 0 }); }
       const apart = (k: string, parts: Part[], swap: Swap | null, image: string, twoSided: boolean): void => {
         const groups = new Map<string, Loose['pieces']>(); for (const p of parts) { const q = alone.get(p); if (!q) continue; const c = `${Math.floor(q.x / HANDFUL)},${Math.floor(q.z / HANDFUL)}`; let g = groups.get(c); if (!g) groups.set(c, g = []); g.push(q); }
-        for (const [c, pieces] of groups) { const name = `l-${a.id}-${k}-${c}`; s.model(name, pieces.map((q) => q.part), { image, fit: 'file', twoSided }); this.loose.push({ it: s.add(name), swap, image, twoSided, pieces, name, without: new Map(), own }); }
+        for (const [c, pieces] of groups) { const name = `l-${a.id}-${k}-${c}`; s.model(name, pieces.map((q) => q.part), { image, fit: 'file', twoSided }); const each = pieces.length < 2 ? [] : pieces.map((q, i) => { s.model(`${name}-${i}`, [q.part], { image, fit: 'file', twoSided }); return s.add(`${name}-${i}`, { visible: false }); }); this.loose.push({ it: s.add(name), swap, pieces, each, own }); }
       };
       // Holes cut into the rock, a piece for every 1.8 metres: close together below, farther and farther apart above.
       for (const q of kit?.blocks ?? []) put(q.at[0], q.at[2], { kind: 'box', size: q.size, at: [...q.at], turn: q.turn ?? [0, 0, 0], color: '#ffffff' }, q.look);
@@ -467,12 +470,8 @@ export class Scene {
     for (const g of this.loose) {
       const there = !g.swap?.plain; let gone = false;
       if (there && g.own.fine.visible) for (const q of g.pieces) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); if (d < 9 && ((d < q.r + 0.35 && look.eye.y > q.y0 - 0.3 && look.eye.y < q.y1 + 0.3) || this.before(look, target, q.x, q.z, q.y0, q.y1, q.r + (q.off > 0 ? 0.15 : 0)))) q.off = 0.3; else q.off -= dt; if (q.off > 0) gone = true; }
-      const k = !there ? '-' : gone ? g.pieces.flatMap((q, i) => (q.off > 0 ? [i] : [])).join() : '';
-      if (k !== '' && k !== '-' && !g.without.has(k)) {
-        const left = g.pieces.filter((q) => q.off <= 0).map((q) => q.part), name = `${g.name}-${k}`; if (left.length) { this.stage.model(name, left, { image: g.image, fit: 'file', twoSided: g.twoSided }); g.own.models.push(name); }
-        const it = left.length ? this.stage.add(name, { parent: g.own.fine }) : null; if (it) g.own.things.add(it); g.without.set(k, it);
-      }
-      if (g.it.visible !== (k === '')) g.it.visible = k === ''; for (const [n, it] of g.without) if (it && it.visible !== (n === k)) it.visible = n === k;
+      const whole = there && !gone; if (g.it.visible !== whole) g.it.visible = whole;
+      g.each.forEach((it, i) => { const on = there && gone && g.pieces[i].off <= 0; if (it.visible !== on) it.visible = on; });
     }
   }
   /** Whether it belongs to an area of which only the rock is shown. */
