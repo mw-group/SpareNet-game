@@ -118,7 +118,8 @@ foe('knot-4', 'knotter', 10, 38, 10.4, 270); foe('knot-5', 'knotter', -10, 17, 1
 // ───── Round behind the wall, down to him; and beside it a basket that goes straight up to the lamp, once it has been let go from here.
 pad(-24, -12, -12, -8, 8, 'stone', THICK); slope(-24, -8, -19, 6, 0, 8, 's', 'steps', THICK); pad(-24, 6, -15, 14, 0, 'stone', THICK);
 wall(-24, -12, -12.8, -12, 6, 6, HOUSE); wall(-24, -12, -24, 14, 0, 12, HOUSE); wall(-19, -8, -12.8, -8, 7, 5, HOUSE); wall(-19, -8, -19, 6, -0.5, 12.5, THIN); wall(-24, 14, -15.4, 14, 0, 12, HOUSE); wall(-19, 6, -15.4, 6, 0, 6, THIN); wall(-15.6, 9.6, -15.6, 14, 0, 6, HOUSE);
-pad(-24.4, -12.4, -12.8, 5.6, 12.2, 'roof'); pad(-24.4, 5.6, -19.6, 14.4, 12.2, 'roof'); for (const [a, b, c, d] of [[-19.4, 9.6, -19.4, 14.2], [-19.4, 14, -12.8, 14], [-19.4, 9.8, -12.8, 9.8]]) wall(a, b, c, d, 12.2, 36.6, SHAFT); lift('basket', [-17.6, 0, 11.8], [-17.6, 50, 11.8], 90, { first: 'low' }); item('own-line', 'own-line', -21.6, 8, -8.8);
+pad(-24.4, -12.4, -12.8, 5.6, 12.2, 'roof'); pad(-24.4, 5.6, -19.6, 14.4, 12.2, 'roof'); for (const [a, b, c, d] of [[-19.4, 9.6, -19.4, 14.2], [-19.4, 14, -12.8, 14], [-19.4, 9.8, -12.8, 9.8]]) wall(a, b, c, d, 12.2, 36.6, SHAFT); lift('basket', [-17.6, 0, 11.8], [-17.6, 50, 11.8], 90, { first: 'low' }); /* Three studs, each at the end of a way one need not go (docs/NUMBERS.md 18). */ item('rivet-1', 'rivet', 39.5, 40, -22); item('rivet-2', 'rivet', -43, 48, -22); item('rivet-3', 'rivet', 31.5, 0, -0.5);
+item('own-line', 'own-line', -21.6, 8, -8.8);
 
 // ───── 8. The middle. He sits on the winch and has grown into it.
 pad(-15, -15, 15, 15, 0, 'stone', THICK); const OCT = [[-15, -10], [-10, -15], [10, -15], [15, -10], [15, 10], [10, 15], [-10, 15], [-15, 10]];
