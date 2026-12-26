@@ -127,9 +127,9 @@ board(-122.4, -7.4, -121, -4, 0); pad(-125, -4, -120, 0.4, 3, 'junk', { thick: 0
 board(-114.5, -23.2, -113.1, -19, 0); stand(-116, -26, -111.4, -23.2); item('crumbs-1', 'crumb', -112.2, 3, -25.2, { count: 6 });
 // Where the way goes close by a face of the heap, single things stick out of it, wedged in as they fell: they break its straight edge.
 for (const [what, x, y, z, yaw, lean] of [
-  ['wardrobe', -132.7, 4.4, -4, 172, 74], ['chair', -130.6, 6.3, -4.1, 200, 105], ['chair', -129.2, 4.2, -4.05, 150, -62], ['chair', -127.9, 5.6, -4.1, 215, 160], ['wardrobe', -126.4, 6.3, -3.95, 190, -16],
+  ['wardrobe', -132.7, 4.4, -4.4, 172, 74], ['chair', -130.6, 6.3, -4.5, 200, 105], ['chair', -129.2, 4.2, -4.45, 150, -62], ['chair', -127.9, 5.6, -4.5, 215, 160], ['wardrobe', -126.4, 6.3, -4.35, 190, -16],
   ['chair', -138.4, 4.6, -5.95, 165, 98], ['chair', -135.3, 4.8, -5.9, 205, -40], ['chair', -136.8, 4.1, -12.1, 20, 75],
-  ['chair', -107.2, 5.2, -4.1, 160, -100], ['chair', -105.3, 6, -4.05, 210, 35], ['wardrobe', -116.4, 5.2, -4, 184, 63], ['chair', -118.6, 6.6, -4.1, 145, 120],
+  ['chair', -107.2, 5.2, -4.1, 160, -100], ['chair', -105.3, 6, -4.05, 210, 35], ['wardrobe', -116.4, 5.2, -4.4, 184, 63], ['chair', -118.6, 6.6, -4.5, 145, 120],
 ]) prop('p-' + what, x, y, z, yaw, 1, lean);
 // The far side of the boards, and from there the top.
 pad(-107.6, -20, -104, -12, 3, 'junk', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });

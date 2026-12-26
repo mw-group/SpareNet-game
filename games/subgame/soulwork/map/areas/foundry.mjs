@@ -57,7 +57,7 @@ slope(120, 42, 126, 58, -24, -16, 's', 'steps', THICK); pad(120, 58, 126, 68, -2
 rail(120, 42, 120, 58, -16, -24, 'low'); low(120, 58, 120, 62, -24); rail(120, 62, 104, 62, -24, -32, 'low'); low(100, 62, 104, 62, -32);
 // The wide floor right under the lamp: here the first of the miscast is to stand alone.
 pad(84, 36, 100, 68, -32, 'stone', THICK); wall(84, 36, 84, 68, -32, 15, ROCK); wall(84, 68, 94, 68, -32, 15, ROCK); wall(84, 36, 94, 36, -32, 15, { ...ROCK, gaps: [[2, 9.5, 5]] }); low(100, 36, 100, 62, -32, { gaps: [[11.1, 12.9]] }); pad(83.4, 35.4, 94, 68.6, -17, 'roof', { thick: 0.5 });
- block(84.6, 60, 88, 67.4, -32, 2.2, 'ledge'); item('ladle', 'ladle', 85.4, -32, 38); item('half-mold', 'half-mold', 86, -32, 57.6);
+ item('ladle', 'ladle', 85.4, -32, 38); item('half-mold', 'half-mold', 86, -32, 57.6);
 
 // From here straight up to the lamp, once it has been let down.
 wall(95.4, 61.5, 98.6, 61.5, -32, 14.8, { ...ROCK, t: 1 }); t.ladder('floor-ladder', [97, -32, 62.3], [97, -16, 60.4], 180, { first: 'low' });
@@ -149,5 +149,16 @@ sign('board-square', 95.2, 8, 46, 270); sign('board-chain', 104, -8, 63.2, 180);
 // What the flask can become (docs/GUIDE.md, part eight): of either thing one in every area. An end of rope, and salt where somebody sat.
 t.item('flask-more', 'flask-more', 149, -24, 13); t.item('flask-better', 'flask-better', 48.6, -52, -4.6);
 
+// ───── What they work with, where it was put down last: along the walls and at the feet of the piers, never two alike side by side. The middle stays free.
+/** A thing with its body: half its width and half its depth as it stands. */
+const put = (what, x, y, z, yaw, w, d, high) => { t.prop('p-' + what, x, y, z, yaw); block(x - w, z - d, x + w, z + d, y, high, 'unseen'); };
+/** Pigs of lead somebody took off his back here: three or four, the last one on top of the others. */
+const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [-0.06, 0.45, 0.04, 64], [0.2, 0, -0.44, 80]].slice(turn % 2, 4).forEach(([u, h, v, yaw]) => t.prop('p-burden', x + u, y + h, z + v, yaw + turn * 37)); block(x - 0.5, z - 0.5, x + 0.5, z + 0.5, y, 0.8, 'unseen'); };
+put('molds', 86.9, -32, 64.9, 96, 2.1, 2.1, 1.2); put('ladle', 90.9, -32, 65.9, 30, 1.2, 1.2, 2); pigs(96.4, -32, 60.4, 1); pigs(85.2, -32, 55.2, 2);
+put('trim', 102.4, -8, 78.4, 8, 1.1, 0.9, 1); put('block', 96.8, -8, 78.6, 24, 0.6, 0.6, 0.9); put('ladle', 108.6, -8, 70.1, 215, 1.3, 1.3, 2); pigs(111, -8, 69.4, 3); pigs(131, -8, 73.4, 4);
+put('trim', 81.8, -16, 55, 86, 0.9, 1.1, 1); pigs(92.4, -16, 41.4, 5);
+put('ladle', 113.6, -36, 34.2, 160, 1.3, 1.2, 2); pigs(119.4, -36, 34.8, 6); put('trim', 135.4, -40, 34.3, 176, 1.1, 0.9, 1); pigs(138.7, -40, 34.8, 7);
+put('molds', 142.9, -40, 38.4, 183, 2.1, 2.1, 1.2); put('ladle', 151.6, -40, 26.2, 340, 1.2, 1.3, 2); pigs(162.6, -40, 26, 8); pigs(146.6, -40, 46.8, 9);
+put('trim', 86.2, 8, 45.8, 172, 1.1, 0.9, 1); pigs(80.2, 8, 58.6, 10); pigs(131, 8, 38, 11);
 t.soffits();
 export default t.data;
