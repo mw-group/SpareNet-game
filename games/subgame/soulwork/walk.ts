@@ -21,8 +21,8 @@ export interface Ride { link: Link; up: boolean; /** 0 at the foot, 1 at the top
 
 export const long = (l: Link): number => Math.hypot(l.high[0] - l.low[0], l.high[1] - l.low[1], l.high[2] - l.low[2]);
 /** Metres a second of a lift: a long one goes faster, so that nobody stands on it for more than some twelve seconds. */
-/** One that sinks by itself takes its time. */
-export const pace = (l: Link): number => l.self ? SINKS : Math.max(LIFT, long(l) / 10.5);
+/** One that sinks by itself takes its time, but never more than three quarters of a minute. */
+export const pace = (l: Link): number => l.self ? Math.max(SINKS, long(l) / 45) : Math.max(LIFT, long(l) / 10.5);
 
 export class Walk {
   /** The last places where the hero stood safely, newest first. What he loses lies there. */

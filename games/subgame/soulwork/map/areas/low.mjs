@@ -12,7 +12,9 @@
 import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 
-const t = area('low', ['foundry', 'chain']);
+/** MUD=1: with the Mud Bed (mud.mjs), from where the dead wall is opened. */
+const MUD = !!process.env.MUD;
+const t = area('low', MUD ? ['foundry', 'chain', 'mud'] : ['foundry', 'chain']);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, prop } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;
 t.data.sees = [];
@@ -21,11 +23,11 @@ const HERE = [0, 0, 0], THERE = [188, -15, 2.5];
 
 // ───── 1. The foot of the pillar. The oldest stone, rubbed bright at the height of a shoulder.
 pad(-14, -34, 14, -6, -60, 'stone', THICK); pad(14, -26, 22, -23, -60, 'stone', THICK);
-t.walls(-14, -34, 14, -6, -60, 12, { look: 'shaft', t: 1.2, gaps: { e: [[-26, -23, 2.8], [-14, -11, 3.4]] } }); pad(-14.6, -34.6, 14.6, -5.4, -48, 'roof', THICK);
+t.walls(-14, -34, 14, -6, -60, 12, { look: 'shaft', t: 1.2, gaps: { e: [[-26, -23, 2.8], [-14, -11, 3.4]], ...(MUD && { w: [[-21.5, -18.5, 3.4]] }) } }); pad(-14.6, -34.6, 14.6, -5.4, -48, 'roof', THICK);
 wall(14.6, -26, 22, -26, -60, 2.8, ROCK); wall(14.6, -23, 22, -23, -60, 2.8, ROCK); pad(14.6, -26.6, 22, -22.4, -57.2, 'roof');
 for (const [x, z] of [[-7, -27], [7, -27], [-7, -13], [7, -13]]) block(x - 1.2, z - 1.2, x + 1.2, z + 1.2, -60, 12, 'pillar');
 // The dead wall: it will be opened from the mud, one day.
-block(-13.4, -22, -12.8, -18, -60, 3.6, 'stone'); sign('look-root', -11.6, -60, -20, 270);
+if (MUD) t.door('root', -13.1, -21.5, -13.1, -18.5, -60, 3.4, [-15.4, -60, -20]); else block(-13.4, -22, -12.8, -18, -60, 3.6, 'stone'); sign('look-root', -11.6, -60, -20, 270); if (MUD) t.data.signs.at(-1).when = ['!low-root'];
 foe('foot-1', 'leadback', 0, -60, -20, 90, { patrol: [[0, -60, -20], [10, -60, -20]] });
 berth(t, ...HERE, 'w');
 
@@ -169,5 +171,6 @@ for (let i = 0; i < 46; i++) {
   t.data.joins.push({ id: 'low-porch', to: 'chain', at: 'chain-porch', ...line(308, -12, 12.5), when });
 }
 
+if (MUD) { pad(-14.6, -21.5, -14, -18.5, -60, 'stone', { thick: 1 }); berth(t, -44.6, 0, -17.5, 'e'); t.data.joins.push({ id: 'low-rootporch', to: 'mud', at: 'mud-rootporch', ...line(-44.6, 0, -17.5) }); }
 t.soffits();
 export default t.data;

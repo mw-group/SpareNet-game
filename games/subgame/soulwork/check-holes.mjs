@@ -107,8 +107,8 @@ const within = (f) => { const m = [0, 1].map((i) => f.p.reduce((n, p) => n + p[i
 const CLOSED = new Set(['wall', 'cliff', 'earth', 'rock', 'heap', 'shaft', 'pillar', 'counter', 'plaster', 'roof']), DEEP = 0.6;
 
 // ───── The eyes: every place one can go to (map/check-map.mjs writes them down).
-const spots = `${tmpdir()}/soulwork-eyes-${process.pid}.json`; try { execFileSync(process.execPath, [HERE + 'map/check-map.mjs'], { env: { ...process.env, SPOTS: spots, EYES: String(GRID) }, stdio: 'ignore' }); } catch { /* It says itself what is wrong with the map. */ }
-const eyes = JSON.parse(readFileSync(spots, 'utf8')), only = process.argv.slice(2), land = new Land(areas), solid = new Land(areas.map((a) => ({ ...a, seams: [], rooms: [], floors: a.floors.filter((f) => f.bears === undefined && f.look !== 'beam').map(within), walls: a.walls.filter((w) => CLOSED.has(w.look.split('-')[0]) && w.y1 - w.y0 > 1.2 && w.t > 0.2).map(lean) })));
+const spots = `${tmpdir()}/soulwork-eyes-${process.pid}.json`; if (!process.env.VIEW) try { execFileSync(process.execPath, [HERE + 'map/check-map.mjs'], { env: { ...process.env, SPOTS: spots, EYES: String(GRID) }, stdio: 'ignore' }); } catch { /* It says itself what is wrong with the map. */ }
+const eyes = process.env.VIEW ? [] : JSON.parse(readFileSync(spots, 'utf8')), only = process.argv.slice(2), land = new Land(areas), solid = new Land(areas.map((a) => ({ ...a, seams: [], rooms: [], floors: a.floors.filter((f) => f.bears === undefined && f.look !== 'beam').map(within), walls: a.walls.filter((w) => CLOSED.has(w.look.split('-')[0]) && w.y1 - w.y0 > 1.2 && w.t > 0.2).map(lean) })));
 const made = areas.map(drawn), near = new Tree(made.map((m) => m.near)), far = new Tree(made.map((m) => m.far));
 const at = (x, y, z) => areas.find((a) => a.floors.some((f) => { const xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]); return x >= Math.min(...xs) && x <= Math.max(...xs) && z >= Math.min(...zs) && z <= Math.max(...zs) && Math.abs(f.p[0][2] - y) < 12; }))?.id ?? '';
 const hit = [0, 0, 0, 0, 0];

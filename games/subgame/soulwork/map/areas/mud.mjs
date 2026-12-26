@@ -1,0 +1,139 @@
+// The Mud Bed, ninth area (docs/MUD.md): straight under the weighing hall and the pillar, y -205 .. -235. Soft open ground, no walls, no
+// steps, no boards. Nobody has to come here. Everybody has a hollow in it, and those the hero has beaten lie in theirs.
+//
+//   -4, -208   under the great pan: down out of the brick, the clay, the roots, onto grass. The first hollow
+//   -112, -238 the only lamp
+//   -140, -170 hollows that belong to somebody; one that is not at rest in one that is not its own
+//   -125, -80  the shallow water, the planted, the spade
+//   -90, 0     knolls, and behind each of them one mound at the most
+//   0, 0       the foot of the pillar, and in it a door to the dead wall in the lower pillar
+//   -4, -112   the broad hollow and the one beside it; the shaft up to the pit. From the brow behind it one looks down on where one began
+import { area } from '../build.mjs';
+import { berth, line } from './berth.mjs';
+
+const t = area('mud', ['gate', 'low']);
+const { pad, wall, block, foe, item, sign, sight, ladder } = t;
+t.data.sees = []; t.data.airs = [];
+const r3 = (v) => Math.round(v * 1000) / 1000, EARTH = { look: 'earth', t: 1.6 };
+
+// ───── The ground: a band along a line that bends, a net of three-cornered slabs, higher towards its sides. x, z, half its width, height.
+const WAY = [[9, -180, 11, -210], [-4, -208, 20, -210.6], [-36, -240, 26, -212], [-84, -256, 30, -214.5], [-124, -226, 31, -218], [-140, -172, 29, -221], [-126, -118, 28, -226], [-134, -66, 28, -228], [-112, -14, 26, -225], [-62, 10, 25, -221], [-4, 2, 27, -216], [16, -44, 21, -212], [0, -84, 20, -209], [-4, -112, 20, -207.4], [-4, -140, 16, -206.6], [2, -166, 12, -206.4], [8, -177.5, 10, -206.6]];
+/** Knolls on it, so that one sees one mound at a time: x, z, how far, how high. */
+const KNOLLS = [[-122, -34, 15, 3.4], [-96, 8, 14, 3], [-72, -8, 13, 2.8], [-44, 22, 13, 2.6], [-112, -176, 14, 1.6], [-150, -196, 13, 1.8], [-60, -238, 16, 1.6], [6, -96, 11, 1.4]];
+/** Quite level round these: whoever is planted needs it, and so does a lamp. x, z, how far. */
+const LEVEL = [[-112, -238, 9], [-118, -104, 9], [-142, -80, 9], [-118, -58, 9], [-4, -208, 11]];
+/** Where the great pan comes to rest: map/areas/gate.mjs has the same number. */
+const DOWN = -210.4;
+const POOL = -228.15, STEP = 11, SIDES = 4;
+const spline = (p, q, r, s, k) => p.map((_, i) => 0.5 * (2 * q[i] + (r[i] - p[i]) * k + (2 * p[i] - 5 * q[i] + 4 * r[i] - s[i]) * k * k + (3 * q[i] - p[i] - 3 * r[i] + s[i]) * k * k * k));
+const line0 = [];
+for (let i = 0; i + 1 < WAY.length; i++) { const n = Math.max(1, Math.round(Math.hypot(WAY[i + 1][0] - WAY[i][0], WAY[i + 1][1] - WAY[i][1]) / STEP)); for (let j = 0; j < n; j++) line0.push(spline(WAY[Math.max(0, i - 1)], WAY[i], WAY[i + 1], WAY[Math.min(WAY.length - 1, i + 2)], j / n)); }
+line0.push(WAY.at(-1));
+const middle = (x, z) => line0.reduce((a, q) => { const d = Math.hypot(q[0] - x, q[1] - z); return d < a[0] ? [d, q[3]] : a; }, [1e9, 0])[1];
+const net = line0.map(([x, z, wide], i) => {
+  const [px, pz] = line0[Math.max(0, i - 1)], [qx, qz] = line0[Math.min(line0.length - 1, i + 1)], l = Math.hypot(qx - px, qz - pz), ux = (qz - pz) / l, uz = -(qx - px) / l;
+  return Array.from({ length: SIDES + 1 }, (_, j) => {
+    const v = j / SIDES * 2 - 1, w = wide * (1 + 0.09 * Math.sin(i * 1.7 + j)), X = r3(x + ux * v * w), Z = r3(z + uz * v * w);
+    // On the inner side of a bend the sections lie close together: there the height is that of all of them.
+    let sum = 0, all = 0; for (let k = Math.max(0, i - 4); k <= Math.min(line0.length - 1, i + 4); k++) { const g = Math.exp(-((line0[k][0] - X) ** 2 + (line0[k][1] - Z) ** 2) / 260) + 1e-9; sum += line0[k][3] * g; all += g; }
+    let h = sum / all + 0.35 * Math.sin(X * 0.13 + Z * 0.05) + 0.3 * Math.sin(Z * 0.17 - X * 0.07) + 1.9 * Math.abs(v) ** 3;
+    for (const [kx, kz, r, up] of KNOLLS) h += up * Math.exp(-(((X - kx) ** 2 + (Z - kz) ** 2) / (r * r)) * 1.6);
+    for (const [kx, kz, r] of LEVEL) { const d = Math.hypot(X - kx, Z - kz) / r; if (d < 1.6) { const k = Math.min(1, Math.max(0, (1.6 - d) / 0.7)); h += (middle(kx, kz) - h) * k; } }
+    return [X, Z, r3(h)];
+  });
+});
+const tris = [];
+for (let i = 0; i + 1 < net.length; i++) for (let j = 0; j < SIDES; j++) {
+  const a = net[i][j], b = net[i][j + 1], c = net[i + 1][j + 1], d = net[i + 1][j]; tris.push(...((i + j) % 2 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]]));
+}
+const cross = ([ax, az], [bx, bz], x, z) => (bx - ax) * (z - az) - (bz - az) * (x - ax), turn = Math.sign(cross(tris[0][0], tris[0][1], ...tris[0][2]));
+for (const q of tris) { if (Math.sign(cross(q[0], q[1], ...q[2])) !== turn) throw new Error('the band folds over itself near ' + q[0]); const y = (q[0][2] + q[1][2] + q[2][2]) / 3; t.floor(q, y < POOL + 1.2 ? 'mud' : 'grass', { thick: 1 }); }
+const under = (x, z) => tris.find((q) => [0, 1, 2].every((i) => cross(q[i], q[(i + 1) % 3], x, z) * turn >= -1e-6));
+const plane = (q, x, z) => { const [a, b, c] = q, n = cross(a, b, ...c), u = cross(b, c, x, z) / n, v = cross(c, a, x, z) / n; return a[2] * u + b[2] * v + c[2] * (1 - u - v); };
+/** How high the ground is there, water and all. */
+const top = (x, z) => { const q = under(x, z); if (!q) throw new Error(`no ground at ${x}, ${z}`); return r3(Math.max(plane(q, x, z), WET.some((w) => Math.hypot(w[0] - x, w[1] - z) < w[2] * 0.92) ? POOL : -1e9)); };
+const P = (x, z) => [x, top(x, z), z];
+/** The middle of the largest round that lies in one slab, near x and z: a hollow is drawn on it and does not bend. */
+const snug = (x, z) => {
+  const of = (q) => { const l = [0, 1, 2].map((i) => Math.hypot(q[(i + 1) % 3][0] - q[(i + 2) % 3][0], q[(i + 1) % 3][1] - q[(i + 2) % 3][1])), s = l[0] + l[1] + l[2]; return [0, 1].map((k) => (q[0][k] * l[0] + q[1][k] * l[1] + q[2][k] * l[2]) / s); };
+  return tris.map((q) => { const m = of(q); return { q, x: m[0], z: m[1], d: Math.hypot(m[0] - x, m[1] - z) }; }).reduce((a, b) => (b.d < a.d ? b : a));
+};
+const round = (x, z, a, b, yaw, n = 8) => Array.from({ length: n }, (_, i) => { const k = (i + 0.5) / n * Math.PI * 2, r = yaw / 57.29578, p = Math.sin(k) * a, q = Math.cos(k) * b; return [r3(x + p * Math.cos(r) + q * Math.sin(r)), r3(z - p * Math.sin(r) + q * Math.cos(r))]; });
+/** Pressed into the grass: `a` half as wide, `b` half as long, lying towards `yaw`. A wreath of bent grass, and in it the paler ground. */
+const hollow = (s, a, b, yaw, dx = 0, dz = 0, more = {}) => {
+  const x = s.x + dx, z = s.z + dz; for (const [k, up, look] of [[1.35, 0.03, 'grass'], [1, 0.05, 'mud']]) t.floor(round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)]), look, { thick: 0.04, ...more });
+  return [r3(x), r3(plane(s.q, x, z) + 0.05), r3(z)];
+};
+/** The hollow of somebody who has been beaten: full, and grown over. Till then it lies there empty. */
+const mound = (mark, x, z, a, b, yaw, high = 0.85) => {
+  const s = snug(x, z), at = hollow(s, a, b, yaw, 0, 0, { when: ['!' + mark] }), ring = round(s.x, s.z, a * 1.25, b * 1.25, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) - 0.1)]), crest = round(s.x, s.z, a * 0.5, b * 0.5, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, s.x, s.z) + high)]);
+  // Its flanks: each is halved, so that every slab is even.
+  for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; t.floor([ring[i], ring[j], crest[j]], 'grass', { thick: 0.3, when: [mark] }); t.floor([ring[i], crest[j], crest[i]], 'grass', { thick: 0.3, when: [mark] }); }
+  t.floor(crest, 'grass', { thick: 0.3, when: [mark] }); return at;
+};
+
+// ───── The water: so shallow that it hides nothing, and it shows nobody.
+const WET = [[-124, -92, 15], [-134, -72, 14], [-121, -62, 10]];
+for (const [i, [x, z, r]] of WET.entries()) t.floor(round(x, z, r, r, 20 * i).map(([X, Z]) => [X, Z, r3(POOL - i * 0.012)]), 'water', { thick: 0.1 });
+
+// ───── Its sides: banks of earth that go up into the white. At the brow the bank is low: there one can look down, and let go.
+for (const side of [0, SIDES]) for (let i = 0; i + 1 < net.length; i++) {
+  const a = net[i][side], b = net[i + 1][side], y = Math.min(a[2], b[2]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (b[0] - a[0]) / l * 0.3, v = (b[1] - a[1]) / l * 0.3;
+  t.data.walls.push({ a: [r3(a[0] - u), r3(a[1] - v)], b: [r3(b[0] + u), r3(b[1] + v)], y0: r3(y - 4), y1: r3(Math.max(a[2], b[2]) + 5.5 + 1.8 * Math.sin(i * 1.3 + side)), t: 1.6, look: 'earth' });
+}
+{ const a = net[0][0], b = net[0][SIDES], c = net.at(-1)[0], d = net.at(-1)[SIDES]; wall(a[0], a[1], b[0], b[1], -214, 214 - 206.75, EARTH); wall(c[0], c[1], d[0], d[1], -214, 214 - 206.75, { look: 'earth', t: 0.8 }); }
+
+// ───── 1. Out of the shaft under the great pan: brick, then clay, then roots, then nothing at all.
+t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { thick: 1.4 });
+{
+  const [x, z] = [-4, -208], R = 5.4; for (const [y0, y1, look] of [[-70, 0.9, 'shaft'], [-140, -70, 'earth'], [-201, -140, 'cliff']]) for (const [a, b, c, d] of [[-R, -R, R, -R], [-R, R, R, R], [-R, -R, -R, R], [R, -R, R, R]]) wall(x + a, z + b, x + c, z + d, y0, y1 - y0, { look, t: 0.8 });
+  for (const [a, b, w, y] of [[-7, -4, 0.7, -206], [6.6, 5, 0.5, -207.4], [2, -8, 0.4, -205]]) block(x + a - w, z + b - w, x + a + w, z + b + w, y, 40, 'beam');
+}
+const first = snug(-34, -236); sign('look-hollows', ...hollow(first, 0.8, 1.2, 40), 220); for (const [a, b, w] of [[1.3, 0.4, 0.12], [1.6, -0.3, 0.09], [1.0, 1.1, 0.07]]) { const [x, y, z] = P(first.x + a, first.z + b); block(x - w, z - w, x + w, z + w, y - 0.05, 0.13, 'lead'); }
+
+// ───── 2. The meadow, and the only lamp.
+t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });
+
+// ───── 3. Scattered, each lying its own way: whose they are one has to find out.
+sign('look-pairbed', ...hollow(snug(-126, -208), 0.62, 1.05, 100, -1.15, 0.1), 180); hollow(snug(-126, -208), 0.62, 1.05, 80, 1.15, -0.1);
+{ const s = snug(-155, -180); for (const k of [30, 95, 160, 225]) hollow(s, 0.4, 0.55, k, Math.sin(k / 57.3) * 1.75, Math.cos(k / 57.3) * 1.75); /* round a table that is not there; one place is left */ }
+sign('look-sweptbed', ...hollow(snug(-150, -150), 0.7, 1.1, 0), 90); hollow(snug(-126, -160), 0.6, 1.3, 47);
+{ const s = snug(-137, -186), at = hollow(s, 0.8, 1.25, 300); foe('rest-1', 'unsettled', ...at, 300); } item('green-leaf', 'green-leaf', ...P(-152, -148.4)); item('farewell', 'farewell', ...P(-116, -158));
+
+// ───── 4. The water. Three who went in as far as the waist. Before the last one the spade stands, just out of its use and within its reach.
+foe('plant-1', 'planted', ...P(-118, -104), 200); foe('plant-2', 'planted', ...P(-142, -80), 110); foe('plant-3', 'planted', ...P(-118, -58), 230); item('spade', 'spade', ...P(-120.2, -59.8));
+
+// ───── 5. The knolls. Whom he has beaten lies here, one behind each.
+mound('field-household', -132, -28, 1.7, 1.9, 20, 1.1); mound('pillar-straightener', -104, -12, 0.8, 2.1, 95); mound('low-bearer', -80, 6, 1.3, 1.6, 330, 1); mound('high-gatherer', -52, 4, 1.0, 1.7, 250);
+foe('rest-2', 'unsettled', ...hollow(snug(-92, -22), 0.7, 1.1, 140), 140); item('crumbs-2', 'crumb', ...P(-66, 26), { count: 8 });
+
+// ───── 6. The foot of the pillar, stone, let into the mud. The door gives from this side; behind it a passage with two bends.
+{
+  const y = -217, H = 60, R = 14; t.walls(-R, -R, R, R, y - 3, H, { look: 'shaft', t: 1.4, gaps: { w: [[-11.5, -8.5, 6.4]] } });
+  // The passage lies in its middle: floor at the height of the mud before the door.
+  const Y = r3(top(-15.6, -10) + 0.12), dx = -13.3 - 14, dz = 2.5; berth(t, dx, Y + 60, dz, 'w'); t.data.joins = [{ id: 'mud-rootporch', to: 'low', at: 'low-rootporch', ...line(dx, Y + 60, dz) }]; pad(-15.4, -11.9, -13.3, -8.1, Y, 'stone', { thick: 2 });
+  for (const [a, b, w, d] of [[-15.2, -2, 0.7, 2.2], [-15.6, 7, 0.8, 1.4], [6, -15.4, 1.8, 0.8], [15.4, 4, 0.8, 2.4], [-3, 15.4, 2, 0.8]]) block(a - w, b - d, a + w, b + d, -222, 16, 'rock');
+  sight([-34, top(-34, 0) + 1.7, 0], [-15.8, -195, 0], 'the foot of the pillar, from the knolls');
+}
+foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('rest-4', 'unsettled', ...hollow(snug(22, -24), 0.7, 1.1, 250), 250);
+
+// ───── 7. Under the pit. The broad one, and close beside it one that would not hold a cup of water.
+{
+  const s = snug(-14, -106), wide = mound('gate-swallower', -14, -106, 1.5, 1.5, 15, 0.9); t.data.signs.push({ id: 'look-wide', at: wide, yaw: 60, when: ['!gate-swallower'] }, { id: 'look-widefull', at: wide, yaw: 60, when: ['gate-swallower'] });
+  const n = snug(s.x + 3.4, s.z + 1.6); sign('look-yours', ...hollow(n, 0.35, 0.8, 15), 60); item('flask-better', 'flask-better', ...P(s.x - 2.6, s.z - 1));
+}
+{
+  // The shaft: a chimney of clay, open below. Foot holes, a ledge half way, foot holes, and through its wall a passage that comes out in the pit.
+  const x = 10.5, z = -114, y = top(x, z), L = r3(y + 12), T = r3(y + 24), W = 2.2, CLAY = { look: 'earth', t: 0.8 };
+  wall(x - W, z - W, x + W, z - W, y - 2, 36, CLAY); wall(x - W, z + W, x + W, z + W, y - 2, 36, CLAY); wall(x - W, z - W, x - W, z + W, y, 34, { ...CLAY, gaps: [[1, 3.6, 3.6]] });
+  wall(x + W, z - W, x + W, z + W, y - 2, 26, CLAY); wall(x + W, z - W, x + W, z + W, T, 10, { ...CLAY, gaps: [[0.4, 2.2, 3.2]] });
+  pad(x - W, z - W, x + W, z - 0.4, L, 'earth', { thick: 0.5 }); wall(x - W, z - 0.8, x + W, z - 0.8, y - 1, 12.6, CLAY); ladder('shaft-1', [x - 0.6, y, z + 0.1], [x - 0.6, L, z - 1.3], 180, { look: 'holes' }); item('flask-more', 'flask-more', x - 1.2, L, z - 1.6);
+  const dx = x + W + 0.4 - 14, dz = z - 1.1 + 12.5; ladder('shaft-2', [x + W - 0.9, L, z - 1.1], [x + W + 0.5, T, z - 1.1], 90, { look: 'holes' });
+  pad(x + W - 0.4, z - W, x + W + 0.4, z, T, 'earth', { thick: 1 }); berth(t, dx, T + 60, dz, 'w'); t.data.joins.push({ id: 'mud-pitporch', to: 'gate', at: 'gate-mudporch', ...line(dx, T + 60, dz) });
+  // Round the passage the clay goes on: from outside it is one lump.
+  const a = x + W + 0.4, b = a + 17.4, c = dz - 15.4, d = dz + 0.6; for (const [p, q, u, v] of [[a, c, b, c], [a, d, b, d], [b, c, b, d]]) wall(p, q, u, v, y - 8, 40, CLAY); wall(a, z + W, a, d, y - 8, 40, CLAY);
+}
+sight([6, top(6, -174) + 1.7, -174], [-6, -208.6, -206], 'where one came down, from the brow');
+t.data.ways = [{ to: 'gate', at: [-4, 2.3, -208] }];
+t.soffits();
+export default t.data;

@@ -9,8 +9,11 @@
 //   z -190 .. -226  y 2   weighing hall, gallery y 8                                    | x 16..32  y 8   first look down
 import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
+import { berth, line } from './berth.mjs';
 
-const t = area('gate', ['field', 'pillar']);
+/** MUD=1: with the Mud Bed (mud.mjs). The great pan hangs over its shaft, and out of the pit a hatch opens, from the inside, on the way up from there. */
+const MUD = !!process.env.MUD;
+const t = area('gate', MUD ? ['field', 'pillar', 'mud'] : ['field', 'pillar']);
 const { pad, slope, wall, walls, low, rail, cliff, block, foe, item, person, prop, sight, sign } = t;
 /** A part has a body only once it can be seen: until its file is there the place stays as it was. ALL=1 tries them all. */
 const made = (part) => !!process.env.ALL || existsSync(new URL(`../../assets/parts/${part}.glb`, import.meta.url));
@@ -25,7 +28,7 @@ const ROCK = { look: 'cliff', t: 0.8 }, THICK = { thick: 1 };
   ring.forEach(([x, z], i) => {
     const [X, Z] = ring[(i + 1) % 8], long = Math.hypot(X - x, Z - z);
     // Earth as deep as the pit goes, rock from the rim up.
-    wall(x, z, X, Z, y, i <= 2 ? 10 : 9.8, { ...ROCK, look: 'earth', gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 1.95]] : [] });
+    wall(x, z, X, Z, y, i <= 2 ? 10 : 9.8, { ...ROCK, look: 'earth', gaps: i === 5 ? [[long / 2 - 1, long / 2 + 1, 1.95]] : MUD && i === 7 ? [[6.45, 8.45, 1.95]] : [] });
     if (i <= 2) wall(x, z, X, Z, 0, 23.6, ROCK);
     if (i > 2) low(x, z, X, Z, 0, { gaps: i === 3 ? [[long / 2 - 0.9, long / 2 + 0.9]] : [] });
   });
@@ -104,7 +107,7 @@ t.door('cellardoor', -24, -205.5, -24, -203.5, 2, 3, [-26, 2, -204.4]);
 
 // ───── 4. The weighing hall. The great pan stands in the only light.
 // SCALE=1: the great pan hangs in a pit, four rods go up from its corners to a beam, and all round it one sees the dark below. Waits until it has been looked at.
-const HUNG = !!process.env.SCALE;
+const HUNG = MUD || !!process.env.SCALE;
 if (HUNG) pad(-24, -226, 16, -212.5, 2, 'tiles', THICK); else pad(-24, -226, 16, -190, 2, 'tiles', THICK);
 walls(-24, -226, 16, -190, 2, 12, { t: 0.8, gaps: { n: [[-6, -2, 5]], w: [[-205.5, -203.5, 3], [-216.5, -213.5, 3]], e: [[-206, -203, 9]] } });
 pad(-24.4, -226.4, 16.4, -213, 14.4, 'roof'); pad(-24.4, -203, 16.4, -189.6, 14.4, 'roof'); pad(-24.4, -213, -9, -203, 14.4, 'roof'); pad(1, -213, 16.4, -203, 14.4, 'roof');
@@ -282,10 +285,18 @@ pad(-24.75, -113.7, -24.02, -110.3, -6.55, 'roof', { thick: 0.2 });
 if (HUNG) {
   pad(-24, -203.5, 16, -190, 2, 'tiles', THICK); pad(-24, -212.5, -8.5, -203.5, 2, 'tiles', THICK); pad(0.5, -212.5, 16, -203.5, 2, 'tiles', THICK);
   // The feet do not go down into the slit.
-  pad(-8.6, -212.6, 0.6, -203.4, 1.98, 'unseen', { thick: 0.1 }); pad(-8.6, -212.6, 0.6, -203.4, 1.02, 'roof', { thick: 0.3 });
+  pad(-8.6, -212.6, 0.6, -203.4, 1.98, 'unseen', { thick: 0.1 }); if (!MUD) pad(-8.6, -212.6, 0.6, -203.4, 1.02, 'roof', { thick: 0.3 });
   for (const x of [-7.7, -0.3]) { for (const z of [-211.7, -204.3]) block(x - 0.07, z - 0.07, x + 0.07, z + 0.07, 2.3, 8.3, 'beam'); block(x - 0.14, -212, x + 0.14, -204, 10.6, 0.3, 'beam'); }
   block(-8.4, -208.3, 0.4, -207.7, 10.9, 0.55, 'beam'); block(-4.3, -213.2, -3.7, -202.8, 11.45, 0.6, 'beam');
   for (const z of [-213.2, -202.8]) block(-4.5, z - 0.3, -3.5, z + 0.3, 11.1, 3.3, 'beam');
+}
+if (MUD) {
+  // Down with whoever is laden enough: two hundred metres.
+  t.lift('scale', [-4, -210.4, -208], [-4, 2.3, -208], 90, { needs: 3, self: true, to: 'mud' }); t.data.ways = [...(t.data.ways ?? []), { to: 'mud', at: [-4, -210.4, -208] }];
+  // From below: a passage with two bends, and a hatch in the south side of the pit.
+  berth(t, -32.2, 50, -123.5, 'e'); t.data.joins = [{ id: 'gate-mudporch', to: 'mud', at: 'mud-pitporch', ...line(-32.2, 50, -123.5) }];
+  pad(-2.2, -127.5, 0.4, -122.5, -10, 'mud', THICK); wall(-2.2, -124.5, -2.2, -122.7, -10, 3.4, { look: 'earth' }); wall(0.4, -127.5, 0.4, -122.7, -10, 3.4, { look: 'earth' }); wall(-2.4, -127.7, 0.6, -127.7, -10, 3.4, { look: 'earth' });
+  pad(-2.4, -127.9, 0.8, -122.6, -6.6, 'roof'); t.door('mudhatch', -1.9, -122.9, 0.1, -122.9, -10, 1.95, [-0.9, -10, -124.4]);
 }
 t.soffits();
 

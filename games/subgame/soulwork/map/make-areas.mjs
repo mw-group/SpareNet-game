@@ -11,10 +11,12 @@ import foundry from './areas/foundry.mjs';
 import low from './areas/low.mjs';
 import high from './areas/high.mjs';
 import chain from './areas/chain.mjs';
+import mud from './areas/mud.mjs';
 import { loadingSlide } from './areas/loading-slide.mjs';
 
 const { ONLY, OUT } = process.env;
-export const AREAS = [gate, field, pillar, street, foundry, low, high, chain].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
+// MUD=1 adds the Mud Bed: not yet in the game, because the great pan is to be looked at first.
+export const AREAS = [gate, field, pillar, street, foundry, low, high, chain, ...(process.env.MUD ? [mud] : [])].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
 // The door to the street opens once there is a street; until then it can only be listened at.
 if (AREAS.includes(street)) pillar.signs = pillar.signs.filter((s) => s.id !== 'look-stairs'); else pillar.doors = pillar.doors.filter((d) => d.id !== 'pillar-street');
 // Without the street the foundry is entered through the pillar's east door, which then yields from the inside, and down a slide of its own.
