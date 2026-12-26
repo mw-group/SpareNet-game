@@ -9,7 +9,7 @@
 
 import {
   Camera as CcCamera, Color, FogInfo, ImageAsset, Mat4, Material, Mesh, MeshRenderer, Node, Quat, Rect, Skeleton, SkinnedMeshRenderer, SpriteFrame, Texture2D, Vec3,
-  director, gfx, isValid, utils, view, Vec4,
+  builtinResMgr, director, gfx, isValid, utils, view, Vec4, RenderTexture, Sprite, UITransform, game,
 } from 'cc';
 import type { Color as HexColor, Vec2 } from '../api/core';
 import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Torch, TorchDef, Vec3 as V3, View3D } from '../api/stage3d';
@@ -597,6 +597,7 @@ class StageImpl implements Stage3D {
     if (opts.torches && !rt.effects.lit) throw new Error("stage3d: torches need effects: ['lit'] in the game's assets");
     this.torching = !!opts.torches;
     this.torchNear = opts.torches === 'near';
+    this.dots = Math.max(0.3, Math.min(1, opts.dots ?? 1));
     this.root.layer = this.eye.layer = LAYER;
     scene.addChild(this.root);
     rt.releasing.add(this.onRelease);
@@ -1064,6 +1065,7 @@ class StageImpl implements Stage3D {
     cam.near = 0.02;
     cam.far = 20;
     cam.rect = this.camera.rect;
+    cam.targetTexture = this.camera.targetTexture;
     return hand;
   }
 
@@ -1097,8 +1099,16 @@ class StageImpl implements Stage3D {
     const k = Math.min(all.width / width, all.height / height) || 1;
     const w = Math.min(1, (width * k) / all.width), h = Math.min(1, (height * k) / all.height), x = (1 - w) / 2, y = (1 - h) / 2;
     const old = this.wasFrame;
-    if (!force && Math.abs(old.w - w) < 1e-4 && Math.abs(old.h - h) < 1e-4) { if (this.handCamera) this.handCamera.fov = this.camera.fov; return; }
+    const less = this.dots < 1 && this.how === 'none' && !!game.canvas;
+    const sw = less ? Math.max(2, Math.round(game.canvas!.width * w * this.dots)) : 0, sh = less ? Math.max(2, Math.round(game.canvas!.height * h * this.dots)) : 0;
+    if (!force && Math.abs(old.w - w) < 1e-4 && Math.abs(old.h - h) < 1e-4 && (this.small?.w ?? 0) === sw && (this.small?.h ?? 0) === sh) { if (this.handCamera) this.handCamera.fov = this.camera.fov; return; }
     this.wasFrame = { w, h };
+    this.paintSmall(sw, sh);
+    if (this.small) {
+      for (const c of [this.camera, this.handCamera]) if (c) { c.targetTexture = this.small.tex; c.rect = new Rect(0, 0, 1, 1); }
+      if (this.handCamera) this.handCamera.fov = this.camera.fov;
+      return;
+    }
     const second = this.eyes[1];
     if (this.how === 'columns') { this.camera.rect = new Rect(x, y, w / 2, h); second.camera.rect = new Rect(x + w / 2, y, w / 2, h); }
     // The picture's y runs upward, so the first viewer's upper half starts in the middle.
@@ -1107,6 +1117,37 @@ class StageImpl implements Stage3D {
     if (this.handCamera) { this.handCamera.rect = this.camera.rect; this.handCamera.fov = this.camera.fov; }
   }
   private wasFrame = { w: -1, h: -1 };
+  /** The share of the screen's dots the picture is painted with (opts.dots), and what it is painted into while that is less than all. */
+  private dots = 1;
+  private small: { tex: RenderTexture; frame: SpriteFrame; node: Node; plain: Material; w: number; h: number } | null = null;
+  /** Paints the picture into a smaller one of its own that a sprite behind the 2D world stretches over its place, or straight to the screen again. */
+  private paintSmall(w: number, h: number): void {
+    if (this.small && (this.small.w !== w || this.small.h !== h || !w)) {
+      for (const c of [this.camera, this.handCamera]) if (c) c.targetTexture = null;
+      this.small.node.destroy(); this.small.frame.destroy(); this.small.plain.destroy(); this.small.tex.destroy();
+      this.small = null;
+      this.flat.clearFlags = CcCamera.ClearFlag.DEPTH_ONLY;
+    }
+    if (!w || this.small) return;
+    const tex = new RenderTexture();
+    tex.reset({ width: w, height: h });
+    const node = new Node('stage-picture'), { width, height } = this.rt.def.screen;
+    node.layer = this.rt.world.layer;
+    this.rt.root.insertChild(node, 0);
+    node.addComponent(UITransform).setContentSize(width, height);
+    const sprite = node.addComponent(Sprite), frame = new SpriteFrame();
+    frame.texture = tex;
+    sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+    sprite.spriteFrame = frame;
+    // The picture is laid down as it is: what was see-through in it must not let the screen behind show.
+    const plain = new Material();
+    plain.copy(builtinResMgr.get<Material>('ui-sprite-material'));
+    plain.overridePipelineStates({ blendState: { targets: [{ blend: false }] } });
+    sprite.customMaterial = plain;
+    this.small = { tex, frame, node, plain, w, h };
+    // Nothing paints the whole screen first any more, so the 2D camera clears it as it did before there was a stage.
+    this.flat.clearFlags = this.flatClear;
+  }
 
   toScreen(x: number, y: number, z: number, n = 0): Vec2 | null {
     const e = (this.how !== 'none' && this.eyes[n]) || this.eyes[0], { width, height } = this.rt.def.screen;
@@ -1229,6 +1270,7 @@ class StageImpl implements Stage3D {
   dispose(): void {
     if (this.gone) return;
     this.gone = true;
+    this.paintSmall(0, 0);
     if (this.flat.isValid) this.flat.clearFlags = this.flatClear;
     const scene = director.getScene();
     if (scene) scene.globals.fog.enabled = false;

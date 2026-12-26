@@ -20,7 +20,7 @@ import { defineGame, type Ctx } from '../../engine/api/core';
 import { stage3d, type Part, type Stage3D, type Thing, type Torch } from '../../engine/api/stage3d';
 
 const INK = '#1d1b19', WHITE = '#ffffff', WARM = '#f0a040';
-const SOFTEN = [0, 0.5, 1], STRENGTH = [1, 2, 4], BANDS = [0, 3, 5];
+const DOTS = [1, 0.75, 0.5], SOFTEN = [0, 0.5, 1], STRENGTH = [1, 2, 4], BANDS = [0, 3, 5];
 const MODES = ['A 现在的样子', 'B 法线光照（太阳）', 'C 法线光照加两盏灯（全画面都算）', 'D 两盏灯，只在灯照得到的地方算法线', 'E 两盏灯，不算法线（对照）'];
 // The game code knows no browser types, so the page is reached through the global object.
 const page = globalThis as unknown as { console?: { log(line: string): void }; __bump?: unknown };
@@ -79,12 +79,12 @@ const POSES: View[] = [
 ];
 
 // What stays while the scene is built anew for another way of lighting.
-const state = { mode: 0, soften: 1, strength: 1, bands: 1, t: 0, auto: true, worst: false, near: false, turn: { yaw: 0, pitch: 0 }, free: null as View | null, fixed: null as View | null };
+const state = { mode: 0, soften: 1, strength: 1, bands: 1, t: 0, auto: true, worst: false, near: false, dots: 0, turn: { yaw: 0, pitch: 0 }, free: null as View | null, fixed: null as View | null };
 let now: { stage: Stage3D; hero: Thing; carried: Torch | null; drag: { x: number; y: number } | null } | null = null;
 
 function build(ctx: Ctx): void {
   const paper = '#fffcf4', lamps = state.mode >= 2;
-  const stage = stage3d(ctx, { sky: { top: paper, horizon: paper, bottom: paper }, fog: { color: paper, near: 26, far: 330 }, tint: '#cfccc6', light: { dir: [0.8, -0.55, 0.3], sun: 0.8, ambient: 0.46 }, torches: lamps && (state.near ? 'near' : true) });
+  const stage = stage3d(ctx, { sky: { top: paper, horizon: paper, bottom: paper }, fog: { color: paper, near: 26, far: 330 }, tint: '#cfccc6', light: { dir: [0.8, -0.55, 0.3], sun: 0.8, ambient: 0.46 }, torches: lamps && (state.near ? 'near' : true), dots: DOTS[state.dots] });
   const bump = state.mode === 0 || state.mode === 4 ? undefined : { strength: STRENGTH[state.strength], bands: BANDS[state.bands], soften: SOFTEN[state.soften], lamps: state.mode === 3 };
   // The numbers of the game: floor and walls 6 cm deep, 16 steps, flat again from 14 m on.
   pieces(GROUND).forEach((p, i) => { stage.model('ground' + i, [p], { image: 'stone', tile: 4, relief: { height: 'stoneHeight', depth: 0.06, reach: 14, steps: 16, shade: 0.3, bump } }); stage.add('ground' + i); });
@@ -99,9 +99,9 @@ function build(ctx: Ctx): void {
     carried = stage.torch({ at: { x: 0, y: 1.2, z: 0 }, radius: 3.5, color: WARM, power: 0.6 });
   }
   now = { stage, hero, carried, drag: null };
-  ctx.ui.text({ anchor: 'bottom', dy: 14, text: 'E 三档   F 画死的阴影压淡   R 凹凸受光强弱   B 明暗分层   G 满屏墙   L 灯只算照得到的块   空格 停/走（停下后 WASD）   拖动转视角', size: 20, color: INK, align: 'center' });
+  ctx.ui.text({ anchor: 'bottom', dy: 14, text: 'E 三档   F 画死的阴影压淡   R 凹凸受光强弱   B 明暗分层   G 满屏墙   L 灯只算照得到的块   P 少画像素   空格 停/走（停下后 WASD）   拖动转视角', size: 20, color: INK, align: 'center' });
   const label = ctx.ui.text({ anchor: 'top', dy: -14, text: '', size: 22, color: INK, align: 'center' });
-  label.set(`${MODES[state.mode]}` + (state.mode ? `   压淡 ${['关', '一半', '全部'][state.soften]}   受光 ${STRENGTH[state.strength]} 倍   分层 ${BANDS[state.bands] || '不分'}` : '') + (state.mode >= 2 ? `   灯只算照得到的块 ${state.near ? '开' : '关'}` : '') + (state.worst ? '   【满屏墙】' : ''));
+  label.set(`${MODES[state.mode]}` + (state.mode ? `   压淡 ${['关', '一半', '全部'][state.soften]}   受光 ${STRENGTH[state.strength]} 倍   分层 ${BANDS[state.bands] || '不分'}` : '') + (state.mode >= 2 ? `   灯只算照得到的块 ${state.near ? '开' : '关'}` : '') + (state.worst ? '   【满屏墙】' : '') + `   画的像素 ${DOTS[state.dots] * 100}%`);
   say(`mode ${state.mode} soften ${state.soften} strength ${state.strength} bands ${state.bands} worst ${state.worst}`);
 }
 
@@ -116,6 +116,7 @@ export default defineGame({
     bands: { kind: 'button', label: 'B', keys: ['KeyB'] },
     worst: { kind: 'button', label: 'G', keys: ['KeyG'] },
     near: { kind: 'button', label: 'L', keys: ['KeyL'] },
+    dots: { kind: 'button', label: 'P', keys: ['KeyP'] },
     walk: { kind: 'button', label: 'Walk', keys: ['Space'] },
   },
   start: 'yard',
@@ -138,6 +139,7 @@ export default defineGame({
         if (ctx.input.pressed('soften')) { next('soften', SOFTEN.length); return; }
         if (ctx.input.pressed('strength')) { next('strength', STRENGTH.length); return; }
         if (ctx.input.pressed('bands')) { next('bands', BANDS.length); return; }
+        if (ctx.input.pressed('dots')) { state.dots = (state.dots + 1) % DOTS.length; ctx.goto('yard'); return; }
         if (ctx.input.pressed('near')) { state.near = !state.near; ctx.goto('yard'); return; }
         if (ctx.input.pressed('worst')) { state.worst = !state.worst; ctx.goto('yard'); return; }
         if (ctx.input.pressed('walk')) { state.auto = !state.auto; state.free = state.auto ? null : behind(state.t); }

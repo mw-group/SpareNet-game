@@ -189,6 +189,12 @@ export interface Stage3DOptions extends Mood {
    * torches, which is cheaper where the land is built of many pieces; figures from files are always painted the torches' way.
    */
   torches?: boolean | 'near';
+  /**
+   * How many of the screen's dots the 3D picture is painted with along each side, 0.3 to 1 (default 1: all of them).
+   * Less is painted smaller and stretched over the same place, which spares the graphics card on screens with very
+   * many dots; texts, buttons and everything of the 2D world stay as sharp as ever. Not while the picture is split.
+   */
+  dots?: number;
 }
 
 /** A small light that falls on the surfaces near it. */
