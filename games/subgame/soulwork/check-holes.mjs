@@ -4,6 +4,7 @@
 //   back   the back of a face the game does not draw (a model that is two-sided has none): one looks into the thing
 //   fight  two drawn faces in one place, either of which may win: it flickers when one moves
 //   gap    past something solid: the land has a wall or a floor there and the picture has nothing
+// The high pan and the chain are there only from the second step of the great scale: STEP=2 check-holes.mjs high chain.
 // GRID=metres between eyes (4), TURN=degrees between rays (4), ALL=1 lists every place, OUT=file writes them all as JSON.
 // VIEW=file, a list of [name, x, y, z, yaw, pitch, zoom], draws what is seen from there into VIEW.png instead: backs are red, gaps blue; WHO=1 names the red ones.
 import { registerHooks } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { tmpdir } from 'node:os'; import { deflateSync, crc32 } from 'node:zlib';
@@ -52,7 +53,7 @@ class Soup {
 function drawn(a) {
   const models = new Map(), near = new Soup(), far = new Soup(), thing = (name, def = {}) => { const t = { name, ...def, visible: def.visible ?? true, scale() {}, remove() {} }; if (name && models.has(name)) shown.push(t); return t; }, shown = [];
   const stage = { add: thing, model: (name, parts, look) => models.set(name, { parts, two: !!look?.twoSided }), card() {}, drop() {} };
-  const me = Object.assign(Object.create(Scene.prototype), { stage, built: new Map(), world: { did: () => false, areas: [a] }, boards: [], doors: [], items: [], lamps: [], mists: [], lifts: [], pools: [], swaps: [], topples: [], people: [], ropes: [], loose: [], going: [], pan: null });
+  const me = Object.assign(Object.create(Scene.prototype), { stage, built: new Map(), world: { did: () => false, areas: [a] }, boards: [], doors: [], items: [], lamps: [], mists: [], lifts: [], pools: [], swaps: [], topples: [], people: [], ropes: [], loose: [], going: [], let: [], pan: null });
   for (const _ of me.raise(a)) void _;
   const swaps = new Map([...me.swaps.flatMap((s) => [[s.near, 'near'], [s.far, 'far']]), ...me.loose.map((l) => [l.it, 'near'])]), wide = new Set(me.swaps.map((s) => s.wide?.it));
   for (const t of shown) {

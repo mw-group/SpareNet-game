@@ -153,6 +153,7 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 /** Everything the painted parts make of an area. `dressing` does it a little at a time, so that a play that is running does not stand still. */
 export function dress(a: Area, kit: Kit): Dressed { const g = dressing(a, kit); for (;;) { const q = g.next(); if (q.done) return q.value; } }
 export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
+  const storeys = a.id === 'high' || a.id === 'chain' || a.id === 'beam';
   const out: Dressed = { faces: [], parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
@@ -218,11 +219,14 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     const last = row[row.length - 1], up = last.y0 > first.y0, h0 = up ? first.y0 + 0.2 : first.y1 - 1, h1 = up ? last.y1 - 1 : last.y0 + 0.2, x = (first.a[0] + last.b[0]) / 2, z = (first.a[1] + last.b[1]) / 2; if (!inside(x, z)) continue;
     // Its foot stands in the steps, its head in the wall it meets; leaning, its lower end has to stop short of that of the walls in the map.
     const dx = last.b[0] - first.a[0], dz = last.b[1] - first.a[1], long = Math.hypot(dx, dz), hyp = Math.hypot(long, h1 - h0), short = Math.max(0, (1.5 * Math.abs(h1 - h0) - 0.1 * hyp) / long), l = hyp + 0.15 - short, mid = 0.5 + Math.sign(h1 - h0) * (0.15 + short) / 2 / hyp, n = Math.max(1, Math.round(l / 4)), turn = Math.atan2(-dz, dx) * DEG, lean = Math.atan2(h1 - h0, long) * DEG, k = l / Math.hypot(long, h1 - h0);
-    for (let i = 0; i < n; i++) { const u = mid + ((i + 0.5) / n - 0.5) * k; put(i % 2 ? plain(top0.top) : top0.top, first.a[0] + dx * u, h0 + (h1 - h0) * u - 0.45, first.a[1] + dz * u, turn, [l / n / 4 + 0.005, 1.36, Math.max(0.8, first.t / top0.deep) + (i % 2) * 0.012], undefined, lean); const q = out.parts[out.parts.length - 1].part as Blunt; if (!i) blunt.push([q, -1]); if (i === n - 1) blunt.push([q, 1]); }
+    // Whoever walks under the stairs would look up into it.
+    const wide = Math.max(0.8, first.t / top0.deep) * top0.deep, sole = (x: number, y: number, z: number, l: number, k: number, lean: number): void => { if (storeys) put(plain(top0.top), x + dz / long * 0.4 * k, y, z - dx / long * 0.4 * k, turn, [l + 0.004, k * 1.02, 0.01], undefined, lean, true, 90); };
+    for (let i = 0; i < n; i++) { const u = mid + ((i + 0.5) / n - 0.5) * k; put(i % 2 ? plain(top0.top) : top0.top, first.a[0] + dx * u, h0 + (h1 - h0) * u - 0.45, first.a[1] + dz * u, turn, [l / n / 4 + 0.005, 1.36, Math.max(0.8, first.t / top0.deep) + (i % 2) * 0.012], undefined, lean); const q = out.parts[out.parts.length - 1].part as Blunt; if (!i) blunt.push([q, -1]); if (i === n - 1) blunt.push([q, 1]);
+      sole(first.a[0] + dx * u + dx / long * 0.408 * Math.sin(lean / DEG), h0 + (h1 - h0) * u - 0.45 - 0.408 * Math.cos(lean / DEG), first.a[1] + dz * u + dz / long * 0.408 * Math.sin(lean / DEG), l / n / 4, wide / 1.4, lean); }
     // A post stands where it meets the level wall at its foot and at its head: else a wedge of sky stays open between the two.
     for (const i of [0, 1]) {
       const c = i ? last.b : first.a, o = i ? -0.16 : 0.16, thick = Math.max(0.8, first.t / top0.deep) * 1.14;
-      put(plain(top0.top), c[0] + dx / long * o, i ? h1 : h0, c[1] + dz / long * o, turn, [0.72 / 4, 1.08, thick]); const q = out.parts[out.parts.length - 1].part as Blunt; blunt.push([q, -1], [q, 1]);
+      put(plain(top0.top), c[0] + dx / long * o, i ? h1 : h0, c[1] + dz / long * o, turn, [0.72 / 4, 1.08, thick]); const q = out.parts[out.parts.length - 1].part as Blunt; blunt.push([q, -1], [q, 1]); sole(c[0] + dx / long * o, (i ? h1 : h0) - 0.324, c[1] + dz / long * o, 0.72 / 4, thick * top0.deep / 1.4, 0);
     }
     for (const w of row) out.gone.add(w);
   }
@@ -291,10 +295,10 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
         put(simple(q) ? plain(q === m ? name : s.mid[0] ?? name) : name, px + nx * off, w.y0 + q * 4 * k, pz + nz * off, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k * deep + (q + deep < m + (cap ? 1 : 0) ? LAP : 0), s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? (dim ? DIM : shadeOf(fx, fz, pale)) : undefined, 0, (sheltered && under(px + nx * off, w.y0 + q * 4 * k, pz + nz * off)) || ceiled(a, w)); q += deep;
       }
     }
-    // It is open below: where one of its sides stands over an edge, one looks up into it.
+    // It is open below: where one of its sides stands over an edge, one looks up into it. Where one floor lies over the other, one walks under the walls beside the stairs.
     if (w.look === 'low' && s.top === 'p-low') {
       const wide = Math.max(0.8, w.t / s.deep) * s.deep, foot = (d: number): boolean => [0.1, 0.5, 0.9].every((u) => { const x = w.a[0] + (w.b[0] - w.a[0]) * u + nx * d, z = w.a[1] + (w.b[1] - w.a[1]) * u + nz * d; return a.floors.some((f) => f.look !== 'unseen' && over(f, x, z) && ground(f, x, z) > w.y0 - 0.3 && ground(f, x, z) < w.y0 + 1); });
-      if (!foot(wide / 2 + 0.1) || !foot(-wide / 2 - 0.1)) { const k = wide / 1.4, off = 0.4 * k; put(plain(s.top), ax + dx / 2 - nx * off, w.y0 - 0.3 * ck, az + dz / 2 - nz * off, turn, [long / 4, k, 0.01], undefined, 0, true, 90); }
+      if (storeys || !foot(wide / 2 + 0.1) || !foot(-wide / 2 - 0.1)) { const k = wide / 1.4, off = 0.4 * k; put(plain(s.top), ax + dx / 2 - nx * off, w.y0 - 0.3 * ck, az + dz / 2 - nz * off, turn, [long / 4, k, 0.01], undefined, 0, true, 90); }
       // And at its ends, unless one as high goes on there in the same line.
       for (const i of [0, 1]) {
         const c = i ? w.b : w.a; if (a.walls.some((q) => q !== w && !q.door && q.look === 'low' && !out.gone.has(q) && Math.abs(q.y0 - w.y0) < 0.02 && Math.abs(q.y1 - w.y1) < 0.02 && Math.abs((q.b[0] - q.a[0]) * uz - (q.b[1] - q.a[1]) * ux) < 0.1 * Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) && apart(q, c[0], c[1]) < 0.05)) continue;
@@ -556,7 +560,7 @@ const shuts = new WeakMap<Part, number>();
 function asFace(part: Part): Part {
   const d = shuts.get(part); if (!d || part.kind !== 'glb') return part;
   const [x, y, z] = part.at!, [tilt, yaw] = part.turn!, s = part.scale as [number, number, number], low = -0.3 * s[1], t = tilt / DEG, f = yaw / DEG;
-  return { ...part, name: 'p-face-0011', at: [x + low * Math.sin(t) * Math.sin(f), y + low * Math.cos(t), z + low * Math.sin(t) * Math.cos(f)], turn: [tilt * d, yaw + (d > 0 ? 0 : 180), 0], scale: [s[0] * 4, s[1] * 1.4, 1] };
+  return { ...part, name: 'p-face-0011', at: [x + low * Math.sin(t) * Math.sin(f), y + low * Math.cos(t), z + low * Math.sin(t) * Math.cos(f)], turn: [tilt * d, yaw + (d > 0 ? 0 : 180), part.turn![2] * d], scale: [s[0] * 4, s[1] * 1.4, 1] };
 }
 
 /** Whether a point lies in a wall as one looks down on it: not beyond its ends. */
