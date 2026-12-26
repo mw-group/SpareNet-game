@@ -185,8 +185,10 @@ export interface Stage3DOptions extends Mood {
   /**
    * Let this stage carry torches (see `torch`). It needs `effects: ['lit']` in the game's assets. Without it nothing
    * changes: a stage that does not ask is painted exactly as before, at the same cost.
+   * With `'near'` only the models a torch reaches are painted the torches' way and the others as on a stage without
+   * torches, which is cheaper where the land is built of many pieces; figures from files are always painted the torches' way.
    */
-  torches?: boolean;
+  torches?: boolean | 'near';
 }
 
 /** A small light that falls on the surfaces near it. */

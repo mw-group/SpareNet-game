@@ -43,6 +43,17 @@ const WALLS: Part[] = [
 ];
 const LAMP = { x: -6.7, y: 2.4, z: 7 };
 
+/** The land in pieces of about four metres, as the game builds it: a torch then reaches some pieces and not others. */
+function pieces(parts: Part[]): Part[] {
+  const out: Part[] = [];
+  for (const p of parts) {
+    if (p.kind !== 'box') { out.push(p); continue; }
+    const [w, h, d] = p.size, [x, y, z] = p.at ?? [0, 0, 0], nx = Math.max(1, Math.round(w / 4)), nz = Math.max(1, Math.round(d / 4));
+    for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) out.push({ ...p, size: [w / nx, h, d / nz], at: [x - w / 2 + (i + 0.5) * (w / nx), y, z - d / 2 + (k + 0.5) * (d / nz)] });
+  }
+  return out;
+}
+
 /** The hero's round: up the passage, round the yard and back. Where and which way after `t` seconds, at walking pace. */
 const ROUND: [number, number][] = [[0, -9], [0, 3], [-4, 6], [-4, 11], [4.5, 11.5], [5.2, 5], [0, 3]];
 function walker(t: number): { x: number; z: number; ry: number } {
@@ -68,17 +79,16 @@ const POSES: View[] = [
 ];
 
 // What stays while the scene is built anew for another way of lighting.
-const state = { mode: 0, soften: 1, strength: 1, bands: 1, t: 0, auto: true, worst: false, turn: { yaw: 0, pitch: 0 }, free: null as View | null, fixed: null as View | null };
+const state = { mode: 0, soften: 1, strength: 1, bands: 1, t: 0, auto: true, worst: false, near: false, turn: { yaw: 0, pitch: 0 }, free: null as View | null, fixed: null as View | null };
 let now: { stage: Stage3D; hero: Thing; carried: Torch | null; drag: { x: number; y: number } | null } | null = null;
 
 function build(ctx: Ctx): void {
   const paper = '#fffcf4', lamps = state.mode >= 2;
-  const stage = stage3d(ctx, { sky: { top: paper, horizon: paper, bottom: paper }, fog: { color: paper, near: 26, far: 330 }, tint: '#cfccc6', light: { dir: [0.8, -0.55, 0.3], sun: 0.8, ambient: 0.46 }, torches: lamps });
+  const stage = stage3d(ctx, { sky: { top: paper, horizon: paper, bottom: paper }, fog: { color: paper, near: 26, far: 330 }, tint: '#cfccc6', light: { dir: [0.8, -0.55, 0.3], sun: 0.8, ambient: 0.46 }, torches: lamps && (state.near ? 'near' : true) });
   const bump = state.mode === 0 || state.mode === 4 ? undefined : { strength: STRENGTH[state.strength], bands: BANDS[state.bands], soften: SOFTEN[state.soften], lamps: state.mode === 3 };
   // The numbers of the game: floor and walls 6 cm deep, 16 steps, flat again from 14 m on.
-  stage.model('ground', GROUND, { image: 'stone', tile: 4, relief: { height: 'stoneHeight', depth: 0.06, reach: 14, steps: 16, shade: 0.3, bump } });
-  stage.model('walls', WALLS, { image: 'masonry', tile: 4, relief: { height: 'masonryHeight', depth: 0.06, reach: 14, steps: 16, shade: 0.55, bump } });
-  stage.add('ground'); stage.add('walls');
+  pieces(GROUND).forEach((p, i) => { stage.model('ground' + i, [p], { image: 'stone', tile: 4, relief: { height: 'stoneHeight', depth: 0.06, reach: 14, steps: 16, shade: 0.3, bump } }); stage.add('ground' + i); });
+  pieces(WALLS).forEach((p, i) => { stage.model('walls' + i, [p], { image: 'masonry', tile: 4, relief: { height: 'masonryHeight', depth: 0.06, reach: 14, steps: 16, shade: 0.55, bump } }); stage.add('walls' + i); });
   const hero = stage.add('hero');
   hero.play('walk');
   let carried: Torch | null = null;
@@ -89,9 +99,9 @@ function build(ctx: Ctx): void {
     carried = stage.torch({ at: { x: 0, y: 1.2, z: 0 }, radius: 3.5, color: WARM, power: 0.6 });
   }
   now = { stage, hero, carried, drag: null };
-  ctx.ui.text({ anchor: 'bottom', dy: 14, text: 'E 三档   F 画死的阴影压淡   R 凹凸受光强弱   B 明暗分层   G 满屏墙（最坏情况）   空格 停/走（停下后 WASD）   拖动转视角', size: 20, color: INK, align: 'center' });
+  ctx.ui.text({ anchor: 'bottom', dy: 14, text: 'E 三档   F 画死的阴影压淡   R 凹凸受光强弱   B 明暗分层   G 满屏墙   L 灯只算照得到的块   空格 停/走（停下后 WASD）   拖动转视角', size: 20, color: INK, align: 'center' });
   const label = ctx.ui.text({ anchor: 'top', dy: -14, text: '', size: 22, color: INK, align: 'center' });
-  label.set(`${MODES[state.mode]}` + (state.mode ? `   压淡 ${['关', '一半', '全部'][state.soften]}   受光 ${STRENGTH[state.strength]} 倍   分层 ${BANDS[state.bands] || '不分'}` : '') + (state.worst ? '   【满屏墙】' : ''));
+  label.set(`${MODES[state.mode]}` + (state.mode ? `   压淡 ${['关', '一半', '全部'][state.soften]}   受光 ${STRENGTH[state.strength]} 倍   分层 ${BANDS[state.bands] || '不分'}` : '') + (state.mode >= 2 ? `   灯只算照得到的块 ${state.near ? '开' : '关'}` : '') + (state.worst ? '   【满屏墙】' : ''));
   say(`mode ${state.mode} soften ${state.soften} strength ${state.strength} bands ${state.bands} worst ${state.worst}`);
 }
 
@@ -105,6 +115,7 @@ export default defineGame({
     strength: { kind: 'button', label: 'R', keys: ['KeyR'] },
     bands: { kind: 'button', label: 'B', keys: ['KeyB'] },
     worst: { kind: 'button', label: 'G', keys: ['KeyG'] },
+    near: { kind: 'button', label: 'L', keys: ['KeyL'] },
     walk: { kind: 'button', label: 'Walk', keys: ['Space'] },
   },
   start: 'yard',
@@ -127,6 +138,7 @@ export default defineGame({
         if (ctx.input.pressed('soften')) { next('soften', SOFTEN.length); return; }
         if (ctx.input.pressed('strength')) { next('strength', STRENGTH.length); return; }
         if (ctx.input.pressed('bands')) { next('bands', BANDS.length); return; }
+        if (ctx.input.pressed('near')) { state.near = !state.near; ctx.goto('yard'); return; }
         if (ctx.input.pressed('worst')) { state.worst = !state.worst; ctx.goto('yard'); return; }
         if (ctx.input.pressed('walk')) { state.auto = !state.auto; state.free = state.auto ? null : behind(state.t); }
         if (state.auto) state.t += dt;

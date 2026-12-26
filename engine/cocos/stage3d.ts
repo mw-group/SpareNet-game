@@ -341,6 +341,8 @@ export class ThingImpl implements Thing {
     into[10] = this.node.active ? 1 : 0;
     into.length = 11;
   }
+  /** What paints this thing, if it is a built model. */
+  get shown(): MeshRenderer | null { return this.renderer; }
   private move(): void { this.node.setPosition(this.p.x, this.p.y, -this.p.z); }
   /** Take over where the node is now. For the physics layer, which moves the node itself. */
   readNode(): void {
@@ -570,6 +572,12 @@ class StageImpl implements Stage3D {
   private torching = false;
   private torches: ({ at: V3; radius: number; color: Rgba; power: number } | null)[] = [null, null, null, null];
   private torchesChanged = false;
+  /** Only models a torch reaches are painted the torches' way (opts.torches 'near'). */
+  private torchNear = false;
+  /** Renderers that are painted without torches just now. */
+  private dark = new WeakSet<MeshRenderer>();
+  /** Middle and reach of each model's mesh, in its own measures. */
+  private rounds = new Map<Mesh, { at: Vec3; far: number }>();
   private now: Looks;
   private fade: { from: Looks; to: Looks; t: number; seconds: number } | null = null;
   readonly view: View3D;
@@ -588,6 +596,7 @@ class StageImpl implements Stage3D {
     this.light = { dir: unit(opts.light?.dir ?? [0.4, -1, 0.6]), sun: opts.light?.sun ?? 0.55, ambient: opts.light?.ambient ?? 0.6 };
     if (opts.torches && !rt.effects.lit) throw new Error("stage3d: torches need effects: ['lit'] in the game's assets");
     this.torching = !!opts.torches;
+    this.torchNear = opts.torches === 'near';
     this.root.layer = this.eye.layer = LAYER;
     scene.addChild(this.root);
     rt.releasing.add(this.onRelease);
@@ -802,12 +811,16 @@ class StageImpl implements Stage3D {
     if (!this.rt.effects.relief) throw new Error("stage3d: relief needs effects: ['relief'] in the game's assets");
     const frame = this.rt.images[r.height];
     if (!frame) throw new Error(`stage3d: there is no image "${r.height}"`);
-    const m = (this.paints['solid|' + picture] = new Material());
-    m.initialize({ effectAsset: this.rt.effects.relief, defines: b ? { USE_BUMP: true } : undefined, states: twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined });
-    m.setProperty('mainTexture', texture);
     const height = (this.textures[r.height] ??= repeating(frame));
+    // With torches only where they reach, every carved paint has a twin that no torch is ever told to; light reckoned
+    // only under lamps has nothing to do there and is left out of it.
+    for (const twin of this.torchNear ? [false, true] : [false]) {
+    const bumped = !!b && !(twin && b.lamps);
+    const m = (this.paints['solid|' + picture + (twin ? '|dark' : '')] = new Material());
+    m.initialize({ effectAsset: this.rt.effects.relief, defines: bumped ? { USE_BUMP: true } : undefined, states: twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined });
+    m.setProperty('mainTexture', texture);
     m.setProperty('heightMap', height);
-    if (b) {
+    if (b && bumped) {
       // The stage's z runs the other way than the engine's; the light comes from where `dir` points away from.
       const d = this.light.dir;
       m.setProperty('bump', new Vec4(b.strength ?? 1, Math.max(0, Math.round(b.bands ?? 0)), Math.max(0, Math.min(1, b.soften ?? 0)), this.light.ambient));
@@ -817,6 +830,7 @@ class StageImpl implements Stage3D {
     // The depth is told in repeats of the picture, which is how far the walk moves across it.
     m.setProperty('relief', new Vec4(depth / tile, reach, steps, shade));
     m.setProperty('mainColor', ccColor(this.now.tint));
+    }
     this.torchesChanged = true;
     return picture;
   }
@@ -844,17 +858,19 @@ class StageImpl implements Stage3D {
       color.push(t ? new Vec4(t.color[0] ** 2.2 * t.power, t.color[1] ** 2.2 * t.power, t.color[2] ** 2.2 * t.power, 0) : new Vec4(0, 0, 0, 0));
     }
     for (const key of Object.keys(this.paints)) {
-      if (/^(shine|glow)/.test(key) || /^solid\|ground:/.test(key)) continue;
+      if (/^(shine|glow)/.test(key) || /^solid\|ground:/.test(key) || key.endsWith('|dark')) continue;
       const m = this.paints[key];
       for (let i = 0; i < 4; i++) { m.setProperty('torchAt' + i, at[i]); m.setProperty('torchColor' + i, color[i]); }
     }
   }
 
   /** One material per way of painting and picture; every model that shares both shares it. */
-  private material(asked: Paint | 'veil' | 'veilnear', picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba, facing?: boolean): Material {
+  private material(asked: Paint | 'veil' | 'veilnear', picture?: string, texture?: Texture2D, twoSided?: boolean, factor?: Rgba, facing?: boolean, dark?: boolean): Material {
     // Faint with only the outermost layer showing needs two passes, which only our own effect has; a game without it gets plain see-through.
     const veil = (asked === 'veil' || asked === 'veilnear') && !!this.rt.effects.lit;
     const paint: Paint = asked === 'veil' || asked === 'veilnear' ? 'clear' : asked;
+    // A carved face out of every torch's reach: its twin that is never told of torches.
+    if (dark && picture?.startsWith('relief:')) return this.paints['solid|' + picture + '|dark'] ?? this.paints['solid|' + picture];
     if (veil) {
       const key = asked + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '') + (this.torching && facing ? '|n' : '');
       let m = this.paints[key];
@@ -871,8 +887,8 @@ class StageImpl implements Stage3D {
       return m;
     }
     // What gives light itself is not lit by torches.
-    const lit = this.torching && paint !== 'shine' && paint !== 'glow';
-    const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '') + (lit && facing ? '|n' : '');
+    const lit = this.torching && !dark && paint !== 'shine' && paint !== 'glow';
+    const key = paint + '|' + (picture ?? '') + (factor ? '|' + factor.join(',') : '') + (twoSided ? '|2' : '') + (lit && facing ? '|n' : '') + (dark ? '|dark' : '');
     let m = this.paints[key];
     if (!m) {
       if (factor) this.factors[key] = factor;
@@ -989,6 +1005,29 @@ class StageImpl implements Stage3D {
     if (renderer.mesh === m.mesh) return;
     renderer.mesh = m.mesh;
     renderer.setSharedMaterial(this.material(m.paint, m.picture, m.texture, m.twoSided, undefined, m.facing), 0);
+    this.dark.delete(renderer);
+  }
+
+  /** With torches 'near': every built model is painted the torches' way only while one of them reaches it. */
+  private relight(): void {
+    const at = new Vec3();
+    for (const t of this.things.values()) {
+      const r = t.shown, mesh = r?.mesh, m = t.named ? this.models[t.named] : undefined;
+      if (!r || !mesh || !m || m.mesh !== mesh || !t.node.isValid || !t.node.activeInHierarchy) continue;
+      let round = this.rounds.get(mesh);
+      if (!round) {
+        const lo = mesh.struct.minPosition ?? Vec3.ZERO, hi = mesh.struct.maxPosition ?? Vec3.ZERO;
+        this.rounds.set(mesh, round = { at: new Vec3((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, (lo.z + hi.z) / 2), far: Vec3.distance(lo, hi) / 2 });
+      }
+      Vec3.transformMat4(at, round.at, t.node.worldMatrix);
+      const s = t.node.worldScale, far = round.far * Math.max(Math.abs(s.x), Math.abs(s.y), Math.abs(s.z));
+      let reached = false;
+      // The stage's z runs the other way than the engine's.
+      for (const torch of this.torches) if (torch && torch.radius > 0 && Math.hypot(at.x - torch.at.x, at.y - torch.at.y, at.z + torch.at.z) < far + torch.radius) { reached = true; break; }
+      if (reached !== this.dark.has(r)) continue;
+      r.setSharedMaterial(this.material(m.paint, m.picture, m.texture, m.twoSided, undefined, m.facing, !reached), 0);
+      if (reached) this.dark.delete(r); else this.dark.add(r);
+    }
   }
 
   add(model: string | null, def: ThingDef = {}): Thing {
@@ -1084,6 +1123,7 @@ class StageImpl implements Stage3D {
 
   update(dt: number): void {
     this.frame();
+    if (this.torchNear) this.relight();
     if (this.torching && this.torchesChanged) this.tellTorches();
     this.emptyTrash();
     // Things that went away with their parent drop out of the numbered list now and then, also while nobody watches.
