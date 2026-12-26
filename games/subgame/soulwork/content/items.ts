@@ -836,5 +836,131 @@ const items: Record<string, Item> = {
       '表にも裏にも同じ番号を彫った木の札。「靴、二十六足」\n厚い牛革の紐がついている。',
       '一块木牌，正反两面同一个号码。“鞋，二十六双。”\n系牌子的，是一条厚牛皮。',
     ] },
+
+  // ═════════ The seventh area, the High Pan: docs/HIGHPAN.md ═════════
+  'push-board': {
+    name: ['Morning Board', '朝の押し板', '早上的推板'],
+    use: ['Heavy and wide. Hardly hurts, but shoves far. Against a wall, the foe stands dazed for a good while.', '重くて幅が広い。ほとんど痛くないが、遠くまで押す。壁に当てれば、相手はしばらく動けない。', '又重又宽。几乎不疼，推得很远。推到墙上，对方要愣好一会儿。'],
+    text: [
+      'As wide as a door. The lower edge is bound in felt, so as not to wake anyone.\nThe grip has been wiped after every use.',
+      '戸と同じ幅の板。誰も起こさないように、下の縁に羊毛が張ってある。\n握りは、使うたびに拭いてある。',
+      '有一扇门那么宽。底边包着毡子，免得吵醒别人。\n把手每次用完都擦过。',
+    ] },
+  'rope-spool': {
+    name: ['Spool of Rope', '綱の糸巻き', '一轴绳子'],
+    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot go four metres for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手はしばらく遠くへ行けない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
+    text: [
+      'Two hundred metres, wound without one crossing.\nThe last arm\'s length has been tied and untied until it is soft.',
+      '二百メートル、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、やわらかい。',
+      '两百米，绕得一圈不乱。\n只有绳头那一臂长，系了又解，都软了。',
+    ] },
+  'plain-head': {
+    name: ['White Cap', '白い帽子', '白帽'],
+    use: ['Weighs almost nothing.', 'ほとんど重さがない。', '几乎没有重量。'],
+    text: [
+      'The strap goes under the chin and is pulled tight.\nIt is not there to keep the cap from falling off.',
+      '顎の下で、紐をきつく締める。\n帽子が落ちないように、ではない。',
+      '带子在下巴底下系紧。\n不是怕帽子掉下来。',
+    ] },
+  'plain-body': {
+    name: ['White Day-Gown', '白い普段着', '白常服'],
+    use: ['Weighs almost nothing. Carry no weight and stand still, and your breath comes back faster.', 'ほとんど重さがない。重みを何も持たずに立ち止まれば、息が早く戻る。', '几乎没有重量。身上一点重量都不带，站着不动，力气回得更快。'],
+    text: [
+      'There were pockets. Someone has sewn them shut, with very small stitches.\nRound the waist, the cloth is worn by a rope.',
+      '隠しがあったらしい。とても細かい針目で、縫い閉じてある。\n腰のまわりだけ、綱に擦れている。',
+      '本来有口袋，用很细的针脚缝死了。\n腰上一圈，是绳子磨的。',
+    ] },
+  'plain-arms': {
+    name: ['White Gloves', '白い手袋', '白手套'],
+    use: ['Weigh almost nothing.', 'ほとんど重さがない。', '几乎没有重量。'],
+    text: [
+      'The fingertips are grey with dust.\nIt is the kind that gathers on top of cupboards.',
+      '指先だけ、埃で灰色になっている。\n戸棚の上に積もる、あの埃だ。',
+      '指尖沾着灰。\n是积在柜子顶上的那种灰。',
+    ] },
+  'plain-legs': {
+    name: ['White Slippers', '白い上履き', '白软鞋'],
+    use: ['Weigh almost nothing.', 'ほとんど重さがない。', '几乎没有重量。'],
+    text: [
+      'The soles are as good as new.\nThe toes are scuffed, on the upper side.',
+      '底は、新品と変わらない。\n擦れているのは、つま先の、上の面だ。',
+      '鞋底和新的一样。\n磨坏的是鞋尖，朝上的那一面。',
+    ] },
+  'loose-end': {
+    name: ['Loose End', '綱の端', '线头'],
+    use: ['Roped, hooked or seized, you struggle free sooner.', '縛られても、鉤にかかっても、つかまれても、早く抜け出せる。', '被套住、钩住、抓住的时候，挣得更快。'],
+    text: [
+      'A hand\'s length of rope, frayed at one end.\nThe other end still has the shape of a knot in it.',
+      '手のひらほどの綱。片端は、ほつれている。\nもう片端には、結び目の形が残っている。',
+      '巴掌长的一截绳子，一头散开了。\n另一头，还留着打过结的形状。',
+    ] },
+  'house-rules': {
+    name: ['House Rules', '住まいの心得', '住户须知'],
+    text: [
+      '"Put one thing down each morning. You need not say what."\n"Windows are to be kept shut. Good morning."',
+      '「毎朝、ひとつ手放すこと。何かは、言わなくてよい」\n「窓は、閉めておくこと。おはようございます」',
+      '“每天早上放下一样东西。不必说是什么。”\n“窗要关好。早上好。”',
+    ] },
+  'own-line': {
+    name: ['The Morning List', '朝の名簿', '早上的单子'],
+    text: [
+      'Names, a page of them. The ink has run where a hand rested.\nThe last line is the same on every sheet. "Myself. Next week."',
+      '名前が一枚ぶん。手を置いたところだけ、墨がにじんでいる。\n最後の行は、どの紙も同じ。「自分。来週」',
+      '一整页名字。手按过的地方，墨洇开了。\n每一张的最后一行都一样。“我自己。下星期。”',
+    ] },
+  'recall-slip': {
+    name: ['Receipt', '受け取り証', '收条'],
+    text: [
+      '"Received: all of it."\n"The bearer says he suddenly feels like telling a story."',
+      '「受領。すべて」\n「本人いわく、急に、話がしたくなったとのこと」',
+      '“收到：全部。”\n“本人说，忽然很想讲个故事。”',
+    ] },
+
+  // ═════════ The eighth area, the Chain: docs/CHAIN.md ═════════
+  'rust-knife': {
+    name: ['Rust Scraper', '錆落としの刃', '刮锈刀'],
+    use: ['Short, wide and light. Keep at the same foe and each blow bites deeper, up to the fifth. Pause, and it starts over.', '短く、幅広で、軽い。同じ相手を続けて斬るほど、五度目まで深く入る。間を置くと、はじめから。', '又短又宽，很轻。接连砍同一个，一下比一下深，到第五下为止。停一停就从头来。'],
+    text: [
+      'It was twice as wide once. The rest has gone the same way as the rust.\nNo one asked where the iron went.',
+      'もとは、倍の幅があった。残りは、錆といっしょに減っていった。\n鉄がどこへ行ったのか、誰も尋ねなかった。',
+      '从前比现在宽一倍。少掉的，和锈一起刮没了。\n没有人问铁去了哪里。',
+    ] },
+  quilt: {
+    name: ['Folded Quilt', '畳んだ布団', '叠起来的棉被'],
+    use: ['For the left hand. Stops hammers and tremors, but no blade points. Held up, you make no noise, even on iron.', '左手に持つ。槌も揺れも受けとめるが、刃先は通す。構えていれば、鉄の上でも足音がしない。', '左手拿。挡得住砸和震，挡不住刀尖。举着走，踩在铁上也没有声音。'],
+    text: [
+      'Good for one more night. A ring has been pressed into the middle of it.\nThe corners are embroidered, each by a different hand.',
+      'あとひと晩は、もちそうだ。真ん中に、輪の跡がついている。\n四隅に刺繍。どの隅も、違う人の針だ。',
+      '大概还能垫一夜。中间压着一个圆印。\n四个角都绣了花，是四个人绣的。',
+    ] },
+  'ear-tube': {
+    name: ['Listening Tube', '聞き筒', '听铁筒'],
+    use: ['Stand still, and you hear what is behind the wall, and on which side.', '立ち止まると、壁の向こうに何かいるか、どちら側にいるかが聞こえる。', '站着不动，听得出墙后面有没有东西，在哪一边。'],
+    text: [
+      'One end is cold from the iron. The other is worn to the shape of an ear.\nIt was a left ear.',
+      '片端は、鉄で冷えている。もう片端は、耳の形にすり減っている。\n左の耳だ。',
+      '一头贴铁，冰凉。另一头磨成了耳朵的形状。\n是左耳。',
+    ] },
+  'night-notes': {
+    name: ['Notes on the Ceiling', '天井の貼り紙', '贴在天花板上的纸条'],
+    text: [
+      '"To upstairs. It was quiet last night. I do not know who you are. Thank you."\n"Not at all. We are out of pillows. Tonight, a blanket."',
+      '「上の方へ。ゆうべは静かでした。どなたか存じませんが、ありがとう」\n「いいえ。枕がなくなりました。今夜は、毛布です」',
+      '“楼上的：昨晚没有响。不知道您是谁，谢谢。”\n“不客气。枕头用完了，今晚垫毯子。”',
+    ] },
+  'check-book': {
+    name: ['Inspection Book', '点検簿', '检修簿'],
+    text: [
+      '"As before." One line a year, every line the same.\nThe last goes on a little. "As before. Somewhat thinner."',
+      '「変わりなし」。年に一行、どの行も同じ。\n最後の行だけ、続きがある。「変わりなし。少し、細くなった」',
+      '“照旧。”一年一行，行行一样。\n最后一行多了半句。“照旧。细了一点。”',
+    ] },
+  'first-creak': {
+    name: ['Page from a Diary', '日記の一枚', '一页日记'],
+    text: [
+      '"It never used to make a sound. Then one morning, once."\n"We all looked up."',
+      '「前は、鳴らなかった。ある朝、一度だけ、鳴った」\n「みんなで、上を見た」',
+      '“从前不响的。有一天早上，响了一声。”\n“我们都抬头看。”',
+    ] },
 };
 export default items;
