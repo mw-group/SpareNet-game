@@ -37,6 +37,12 @@
    "far": "one simple closed form of at most 60 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
   },
   {
+   "name": "sw-six-gap",
+   "triangles": 130,
+   "what": "What stands on a shorter shelf of 6 metres, as ONE part on height 0: six places with their middles at x -2.25, -1.35, -0.45, 0.45, 1.35, 2.25; on five of them the same square bar of lead as in sw-six-5 (0.5 x 0.4, 0.35 high, seventeen dents); the place at x 0.45 is EMPTY. Round the five bars lies old pale dust, flat soft patches at height 0.015 with an uneven edge; at the empty place and in front of it there is none: a clean dark rectangle in the dust, as if somebody had carried one away and came back to look.",
+   "far": "one simple closed form of at most 50 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
    "name": "sw-rack",
    "triangles": 96,
    "what": "The shelf they stand on: x -4..4, y -0.4..0.4, height 0..2: one long board of black stone, its upper side exactly at height 1.05, 0.14 thick, on three heavy stone brackets that stand on the ground; above it at height 1.86..2 a second narrow board as a cover, held by two posts at x -3.9 and 3.9 (nothing in front of the things). Back at y 0.4 stands against a wall: no back. The upper side of the board palely worn at six places. Closed all round otherwise.",
