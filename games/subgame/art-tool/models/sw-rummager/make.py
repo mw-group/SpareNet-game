@@ -1,4 +1,5 @@
-"""Run with node blender.mjs make.py. Optional modes: inspect, look."""
+"""Run with node blender.mjs make.py. Use -- look for a turnaround,
+-- look paint for the head and cloth close-ups, or -- inspect for mesh checks."""
 import bpy,bmesh,os,sys
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector, Matrix, Quaternion
@@ -69,7 +70,9 @@ if __name__=='__main__':
         import ink
         img=ink.draw(skins)
         import plate
-        if 'look' in sys.argv:plate.study(skins,img)
+        if 'look' in sys.argv:
+            if 'paint' in sys.argv:plate.paint_test(skins,img)
+            else:plate.study(skins,img)
         if 'test' in sys.argv:plate.preview(skins,img)
         if not any(q in sys.argv for q in ['look','test']):
             import publish

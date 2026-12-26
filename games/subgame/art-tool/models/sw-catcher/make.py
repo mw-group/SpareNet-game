@@ -75,8 +75,12 @@ def unwrap(me):
     print('uv overlap',len(hits),[(ds(i),ds(j)) for i,j in hits[:10]])
     np.savez('tmp/cage.npz',D=m.orig,P=[v.co[:] for v in me.vertices],N=[v.normal[:] for v in me.vertices],F=[p.vertices[:] for p in me.polygons],U=np.array(ps).reshape(-1,3,3)[:,:,:2],K=[a.value for a in me.attributes['section'].data])
 obj=build()
-quality(obj.data)
 if 'fast' not in args:unwrap(obj.data)
+import tresses
+# The painting was done before the hair was combed down. Keep the original
+# flattened pattern, vertex order, normals used for painting and triangulation.
+tresses.comb(obj.data)
+quality(obj.data)
 def texture(obj):
     import pigment
     def load(path):
@@ -84,7 +88,7 @@ def texture(obj):
         buf=np.empty(im.size[0]*im.size[1]*4,dtype=np.float32)
         im.pixels.foreach_get(buf)
         return buf.reshape(im.size[1],im.size[0],4)[::-1,:,:3]@np.array([.299,.587,.114])*255
-    c=pigment.bake(load)
+    c=pigment.bake(load,obj.data)
     image=bpy.data.images.new('Bleached linen',width=1024,height=1024,alpha=False)
     image.pixels.foreach_set(np.dstack((c/255,np.ones((1024,1024)))).astype('f').ravel())
     image.filepath_raw=os.path.abspath('tmp/wash.jpg');image.file_format='JPEG';image.save(quality=98)
@@ -121,6 +125,7 @@ def render(sc,name,target,eye,w,h,width,perspective=False):
     sc.render.resolution_x=w;sc.render.resolution_y=h;sc.render.resolution_percentage=100
     sc.render.filepath=os.path.abspath('tmp/'+name+'.png')
     bpy.ops.render.render(write_still=True)
+import proofs
 if 'check' not in args and 'fast' not in args:
     texture(obj)
     sc=studio()
@@ -128,8 +133,9 @@ if 'check' not in args and 'fast' not in args:
     render(sc,'side',(0,0,1),(5,0,1),540,1000,1.13)
     render(sc,'back',(0,0,1),(0,5,1),750,1000,1.57)
     render(sc,'three',(0,0,1),(-3.5,-5,2.5),750,1000,1.57)
+    if not args or 'review' in args:
+        proofs.orbit(sc,render)
     render(sc,'sky',(0,0,1.78),(0,-.001,7.78),650,650,.58)
-import proofs
 proofs.inspect(obj.data)
 if 'poses' in args or not args:proofs.gallery(obj.data,sc,render)
 if not args or 'export' in args:
@@ -159,5 +165,5 @@ if not args:
 - One embedded 1024 × 1024 JPEG for Base Color. The apron and hair share the body surface.
 - 32 bones, at most four weights per vertex. At 30 fps, idle lasts 120 frames and walk lasts 30. Peak planted-foot drift measured 2.21 mm at 2 m/s.
 
-The hair bends in two broad sections and looks stiff at the full neck bend. From directly overhead in the standing pose, the forearms hide part of each palm. The palms read best during the walk.
+The side repaint changes the thin rim visible from the front. The hair still bends stiffly when the neck turns the full 100°. From directly overhead at rest, the forearms hide part of each palm.
 ''')

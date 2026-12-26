@@ -8,12 +8,16 @@ def sample(a,x,y):
     u=x-i;v=y-j
     return ((1-u)*a[j,i]+u*a[j,i+1])*(1-v)+v*((1-u)*a[j+1,i]+u*a[j+1,i+1])
 def sat(v):return np.clip(v,0,1)
-def bake(load):
+def bake(load,mesh):
+    import flanks
+    actual=np.array([v.co[:] for v in mesh.vertices])
     concept=load('concept.png')
     study=load('study.png')
     d=np.load('tmp/cage.npz')
     points,normals,faces,uv,ids,org=[d[n] for n in ('P','N','F','U','K','D')]
     paper=np.full((1024,1024),-1.)
+    base=paper.copy()
+    protected=np.zeros_like(paper,dtype=bool)
     cache={}
     for tri,tuv,key in zip(faces,uv,ids):
         tag=m.tags[key]
@@ -28,10 +32,10 @@ def bake(load):
         if not np.any(ok):continue
         w=w[:,ok].T
         data=np.array([m.maps[tag].get(k,(0,0,0,0)) for k in f])
-        cache.setdefault(tag,[]).append(np.column_stack((i[ok],j[ok],w@points[tri],w@normals[tri],w@data)))
+        cache.setdefault(tag,[]).append(np.column_stack((i[ok],j[ok],w@points[tri],w@normals[tri],w@data,w@flanks.rails(tag,f),w@actual[tri])))
     ink=np.random.default_rng(387).standard_normal((512,512))
     for tag,chunks in cache.items():
-        i,j,x,y,z,nx,ny,nz,u,v,edge,lv=np.vstack(chunks).T
+        i,j,x,y,z,nx,ny,nz,u,v,edge,lv,q,*final=np.vstack(chunks).T
         ln=np.maximum(.00001,np.sqrt(nx*nx+ny*ny+nz*nz))
         nx/=ln;ny/=ln;nz/=ln
         X,Y,Z=x*1000,y*1000,z*1000
@@ -205,20 +209,44 @@ def bake(load):
                 rim*=.83+.17*sat(abs(ny)*1.4)
             if tag in ('boot','heel'):rim*=.85
             rim=np.maximum(rim,accent*.94)
+        ij=(j.astype(int),i.astype(int))
+        base[ij]=(c*(1-rim)+(250+brush*.44)*rim).clip(8,252)
+        if use_study or tag.startswith(('dorsal','tip')):
+            protected[ij]=True
+        if tag in ('bib','back','sleeve','tricep','boot','heel','mane','lining','templeR','templeL'):
+            c,rim=flanks.side(tag,c,rim,np.stack(final,axis=1),q,v,concept,ink)
         c=c*(1-rim)+(250+brush*.44)*rim
-        paper[j.astype(int),i.astype(int)]=c.clip(8,252)
+        paper[ij]=c.clip(8,252)
     # Extend padding simultaneously into all gutters before JPEG encoding
     print('coverage',np.mean(paper>=0))
-    for it in range(7):
-        old=paper.copy()
-        for a,b in [(1,0),(0,1),(-1,0),(0,-1),(1,1),(-1,-1),(1,-1),(-1,1)]:
-            mask=paper<0
-            pixel=np.roll(old,(a,b),axis=(0,1))
-            paper[mask]=pixel[mask]
-    paper[paper<0]=67
-    warm=np.sqrt(np.clip(paper/130,0,1))
-    return np.stack([paper+warm*4,paper+warm,paper-warm*4],axis=2).clip(0,255)
-if __name__=='__main__':
-    from PIL import Image
-    load=lambda f:np.asarray(Image.open(f).convert('L'),float)
-    Image.fromarray(bake(load)[::-1].astype('uint8')).save('tmp/wash.jpg',quality=98)
+    def pad(image):
+        for it in range(7):
+            old=image.copy()
+            for a,b in [(1,0),(0,1),(-1,0),(0,-1),(1,1),(-1,-1),(1,-1),(-1,1)]:
+                mask=image<0
+                pixel=np.roll(old,(a,b),axis=(0,1))
+                image[mask]=pixel[mask]
+        image[image<0]=67
+    # Retain the original gutters inside JPEG blocks shared with the
+    # face and hands. Changed neighbours can otherwise affect decoded
+    # pixels even if nothing inside the UV island has been touched.
+    blocks=protected.reshape(128,8,128,8).any(axis=(1,3))
+    reserve=blocks.repeat(8,axis=0).repeat(8,axis=1)&(paper<0)
+    pad(paper)
+    pad(base)
+    paper[reserve]=base[reserve]
+    def linen(tone):
+        warm=np.sqrt(np.clip(tone/130,0,1))
+        return np.stack([tone+warm*4,tone+warm,tone-warm*4],axis=2).clip(0,255)
+    # The JPEG's chroma samples cover twice the width of a luma block.
+    # In these blocks keep the original paper tint as well, letting
+    # adjacent side strokes vary only in grey value.
+    rgb=linen(paper)
+    ink=np.rint(linen(base))
+    shared=protected.reshape(64,16,64,16).any(axis=(1,3))
+    changed=shared.repeat(16,axis=0).repeat(16,axis=1)&(paper!=base)
+    lift=np.rint(paper[changed]-base[changed])
+    tint=ink[changed]
+    lift=lift.clip(-tint.min(1),255-tint.max(1))
+    rgb[changed]=tint+lift[:,None]
+    return rgb

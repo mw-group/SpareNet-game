@@ -62,3 +62,9 @@ def gallery(me,sc,render):
                 shoot(name+str(i),p,-9,10,510,650,vec(0,0,1),1.90)
                 shoot(name+'up'+str(i),p,0,89.99,510,360,vec(0,-.10,1),1.85,True)
     me.vertices.foreach_set('co',P.astype('f').ravel());me.update()
+
+def orbit(sc,render):
+    for a in (45,90,135,-45,-90,-135):
+        for d in (3,10):
+            centre=vec(0,0,.98)
+            render(sc,'orbit_%d_%d'%(a,d),centre,centre+rz(a)@(-Y)*d,960,1230,2.02*d/3,True)

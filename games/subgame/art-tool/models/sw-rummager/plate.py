@@ -153,3 +153,20 @@ def finished(m,play):
             fig(x,y+144,161,angle,3,play.pose(name,t),box=(154,189))
             if name=='rummage' and t==39:b(x-21,y+246,42,3,ink)
     B.render('out/sheet.png')
+
+def paint_test(m,img):
+    """Unlit inspection at print scale, including the back of the empty coat."""
+    B=Board(m,img,1800,1450)
+    for j,a in enumerate([0,-29,56,-90]):
+        x=j*450
+        B.block(x,0,450,380,(168,162,154))
+        B.figure(x+225,190,1490,a,3,parts=(0,1),focus=(0,-.377,.62),crop=(x,0,x+450,380))
+    for j,(a,c) in enumerate([(0,13),(-90,189),(145,100)]):
+        x=j*600
+        B.block(x,380,600,690,c)
+        B.figure(x+300,725,841,a,3,parts=(0,),box=(575,654))
+    for j,(a,c) in enumerate([(0,205),(38,8),(88,124),(180,230),(214,13),(331,190)]):
+        x=j*300
+        B.block(x,1070,300,380,c)
+        B.figure(x+150,1260,290,a,2,box=(297,355))
+    B.render('tmp/paint.png')

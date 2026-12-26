@@ -1,7 +1,7 @@
 """Typeset the proof sheet from unlit Workbench views. No relighting or painted retouching."""
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
-width,height=1600,2812
+width,height=1600,3474
 ink=(40,39,37);paper=(211,207,198);cream=(232,229,220);mid=(136,132,126);pale=(199,195,188)
 out=Image.new('RGB',(width,height),paper)
 draw=ImageDraw.Draw(out)
@@ -70,5 +70,19 @@ for name,y0,L in [('idle',1985,120),('walk',2366,30)]:
         view(name+'up'+str(i),x,y0+(309 if name=='idle' else 341),155,98 if name=='idle' else 175,False)
         label(x,y0+237,str(i*L//10).zfill(3),13,ink,1)
     label(800,y0+(364 if name=='idle' else 428),'FROM 6 M ABOVE',12,ink)
+heading(2812,'BOTH SIDES    /    3 M','UNLIT    /    45°   90°   135°')
+block(0,2854,1600,461,(193,189,181))
+block(0,3315,1600,159,(110,107,102))
+for i,angle in enumerate((45,90,135,-45,-90,-135)):
+    x=round((i+.5)*1600/6)
+    for d,y in [(3,3068),(10,3380)]:
+        pic=Image.open('tmp/orbit_%d_%d.png'%(angle,d))
+        box=pic.getbbox()
+        assert box[1]>0 and box[3]<pic.height
+        pic=pic.crop(box)
+        pic=pic.resize((round(pic.width*.355),round(pic.height*.355)),Image.Resampling.LANCZOS)
+        out.paste(pic,(x-pic.width//2,y-pic.height//2),pic)
+    label(x,3292,('LEFT' if angle>0 else 'RIGHT')+'   '+str(abs(angle))+'°')
+label(800,3456,'10 M',13,cream)
 out.save('out/sheet.png')
-out.resize((960,1687),Image.Resampling.LANCZOS).save('tmp/layout.png')
+out.resize((960,2084),Image.Resampling.LANCZOS).save('tmp/layout.png')
