@@ -214,6 +214,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
       if (n.t === 'rested') { raise(); say('rests, levels', out.levels); w.free(); plan = null; home = false; }
       if (n.t === 'opened') { say('opens', n.id); plan = null; } if (n.t === 'other-side' || n.t === 'locked' || n.t === 'too-light') { say(n.t, n.id); out.seen.add(n.id); plan = null; }
       if (n.t === 'moved') { given.add(n.id); }
+      if (n.t === 'carried-off') { out.stolen = (out.stolen ?? 0) + 1; say('his heap is carried off by', w.place(n.who)?.id ?? n.who.sort, 'he is', Math.round(far(pos(n.who), pos(h))), 'm away'); plan = null; } if (n.t === 'set-down') { out.back = (out.back ?? 0) + 1; say('his heap is set down'); plan = null; }
       if (n.t === 'died' && n.who !== h) { say('beats', n.who.sort, w.place(n.who)?.id ?? ''); }
       if (n.t === 'died' && n.who === h) say('DIES by', by, 'at', pos(h).map(Math.round).join(' '), sight ? `seen ${sight.seen.toFixed(2)} of ${sight.long.toFixed(2)} s, free ${sight.free.toFixed(2)}, last blow ${sight.since.toFixed(1)} s ago, ${sight.busy}${sight.wall ? ', THROUGH A WALL' : ''}` : '');
       if (n.t === 'landed' && n.who === h && n.deep > 3) { out.falls++; by = 'fall'; say('falls', n.deep.toFixed(1)); }
@@ -241,6 +242,7 @@ if (process.argv[1].endsWith('check-way.mjs')) {
     console.log(`  not his fault: ${dead.filter(unfair).length} of ${dead.length} deaths, ${hits.filter(unfair).length} of ${hits.length} blows. Deaths:`, count(dead.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)), ' Blows:', count(hits.filter(unfair).map((d) => `${unfair(d)}: ${d.by}`)));
     const tight = (d) => d.sight.room < 1.3 && !d.by.startsWith('fall');
     console.log(`  eye pressed against a wall (under 1.3 m from his head): ${dead.filter(tight).length} of ${dead.length} deaths, ${hits.filter(tight).length} of ${hits.length} blows. Deaths:`, count(dead.filter(tight).map((d) => d.by + ' at ' + d.at.join(' '))));
+    if (l.some((x) => x.stolen)) console.log('  heap carried off:', l.reduce((n, x) => n + (x.stolen ?? 0), 0), 'got back:', l.reduce((n, x) => n + (x.back ?? 0), 0));
     console.log('  what he was doing when he died:', count(dead.map((d) => d.sight.busy)));
     console.log('  deaths at:', count(l.flatMap((x) => x.deaths.map((d) => d.at.map((v) => Math.round(v / 6) * 6).join(' ')))));
     console.log('  over a minute without a fight:', JSON.stringify(l[0].quiet), ' stuck:', count(l.flatMap((x) => x.stuck.map((s) => s.slice(0, 70)))), ' never seen:', count(l.flatMap((x) => x.ready?.left ?? [])));
