@@ -73,6 +73,8 @@ interface Mind {
   mate: number; cue: string; jam: boolean; lost: { x: number; z: number; hp: number } | null;
   /** It lies apart and will come together in another shape; when it picked something up last. */
   apart: boolean; tidied: number;
+  /** Lying there as a stone it was struck so often, and what it had left then. */
+  poked: { n: number; hp: number };
   /** Seconds since it fell; blows since the page was dry. */
   lain: number; wrote: number;
   /** The one who is he himself: how heavy it goes, since when he goes otherwise; what he has done how often, and from when on it does so too; the blow it saw him begin; how often it has lifted its hands; it has gone back; how often running it has been struck out of what it did, when last, and whether it is just now; whether it goes back before the blow he is swinging (1) or not (2). */
@@ -141,7 +143,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, lain: 0, wrote: 0, self: null, seen: null, bag: 1, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0, up: -1, roofed: { x: f.x, z: f.z }, greeted: false, cords: 0, grasps: 0, mourns: 0, pulls: false, ends: false };
+    return { awake: false, poked: { n: 0, hp: f.hp }, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, forms: -99, laden: false, lain: 0, wrote: 0, self: null, seen: null, bag: 1, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false, weighed: 0, up: -1, roofed: { x: f.x, z: f.z }, greeted: false, cords: 0, grasps: 0, mourns: 0, pulls: false, ends: false };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -199,6 +201,7 @@ export class Pack {
     for (const f of alive) {
       if (this.sorts[f.sort].blind || this.sorts[f.sort].rings) continue;
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(hero.x - f.x, hero.z - f.z);
+      if (s.paves) { if (f.hp < m.poked.hp && m.phase === 0) m.poked.n++; m.poked.hp = f.hp; }
       if (m.awake) {
         if (!s.tidies) m.lure = null;
         // It gives up when he is gone, far from where it stood, or on another storey for good.
@@ -211,7 +214,7 @@ export class Pack {
       if (s.rests || !s.sight) { if (f.stance === 'hurt' || (s.rests && d < s.rests)) { m.awake = true; m.wait = 0.1; field?.tell({ t: 'notice', who: f }); } continue; }
       const told = (this.called.get(f.id)?.until ?? 0) > this.now ? 1.5 : 1;
       const seen = d < s.sight * told && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
-      const woken = f.stance === 'hurt' || d < s.hears * told * (field?.loud ?? 1) * noise;
+      const woken = f.stance === 'hurt' || m.poked.n >= 3 || d < s.hears * told * (field?.loud ?? 1) * noise;
       if (woken || (seen && (!field || field.ground.ray(eye(f), eye(hero)) >= 1))) { m.awake = true; field?.tell({ t: 'notice', who: f }); continue; }
       // A comrade that fights nearby is heard, a moment later.
       if (alive.some((o) => o !== f && (this.minds.get(o.id) as Mind).awake && !this.sorts[o.sort].boss && Math.hypot(o.x - f.x, o.z - f.z) < 6)) { m.startle += dt; if (m.startle > 0.8) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }
@@ -392,7 +395,8 @@ export class Pack {
   /** A stone of the road until somebody stands on it. */
   private paves(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['paves']>, hero: HeroBody, o: Order): boolean {
     const d = Math.hypot(hero.x - f.x, hero.z - f.z);
-    if (m.phase === 0) { o.face = f.face; m.ran = d < 3 ? m.ran + dt : 0; if (m.wait <= 0 && (d < 0.95 || m.ran > 2.6)) { m.ran = 0; this.begin(o, f, m, s, q.tremble, 1); } return true; }
+    // Poked three times from out of reach it is awake as well.
+    if (m.phase === 0) { o.face = f.face; m.ran = d < 3 ? m.ran + dt : 0; if (m.wait <= 0 && (d < 0.95 || m.ran > 2.6 || m.poked.n >= 3)) { m.poked.n = 0; m.ran = 0; this.begin(o, f, m, s, q.tremble, 1); } return true; }
     m.away = d > 4.5 ? m.away + dt : 0; if (m.away > 1.6) { m.away = 0; this.begin(o, f, m, s, q.shell, 1); return true; }
     return false;
   }
