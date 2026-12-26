@@ -119,6 +119,8 @@ const kitOf = (a: Area): string => a.kit ?? a.id;
 const LAID = new WeakMap<Area, Dressed>();
 /** What roofs are made of besides the painted parts. */
 const COVERS = new WeakMap<Area, ReturnType<typeof roofs>>();
+/** So many parts of an area seen from afar are built in one go. */
+const MANY = 1400;
 function* laying(a: Area): Generator<void, Dressed | null> {
   const kit = KITS[kitOf(a)]; if (!kit) return null; const old = LAID.get(a); if (old) return old;
   const d = yield* dressing(a, kit), tops = d.more.filter((f) => f.look === 'roof'), l = roofs(a, tops); d.more = d.more.filter((f) => !tops.includes(f)); COVERS.set(a, l); for (const q of l) if (q.part?.kind === 'glb' && MODELS[q.part.name]) d.parts.push({ x: q.x, z: q.z, part: q.part }); LAID.set(a, d); return d;
@@ -134,7 +136,7 @@ export function needs(a: Area, flat = false): string[] {
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-lowdoor'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) { if (WALLPICS[kitOf(a)]) out.add('p-holes'); else part('p-holes'); } }
   for (const n of landOf(a.id)) out.add(n); for (const q of KITS[kitOf(a)]?.prints ?? []) out.add(q.image); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
-  if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat) out.add(n + '-h'); }
+  if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
   return [...out].filter((n) => !ALWAYS.includes(n) );
@@ -217,7 +219,9 @@ export class Scene {
   async bring(a: Area): Promise<boolean> {
     if (this.built.has(a.id)) return true; const breath = (): Promise<void> => this.ctx.time.wait(0.01);
     let from = Date.now(); for (const _ of laying(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); }
-    await this.ctx.load([...needs(a, this.flat), ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); from = Date.now();
+    // The files of what lies behind go first, or for a moment there would be more on the card than it holds.
+    while (this.going.length) { this.sweep(this.going[0], 4); await breath(); if (this.over) return false; }
+    this.coming = needs(a, this.flat); await this.ctx.load([...this.coming, ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); from = Date.now();
     // A file that did not come is only missed here: then nothing of the area stays, and it is fetched again later.
     try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { await breath(); if (!this.over) { this.drop(a.id); this.ctx.release(COPIED); } return false; }
     this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
@@ -235,8 +239,15 @@ export class Scene {
     if (this.pan && b.things.has(this.pan.it)) this.pan = null;
     // What has come down from above hangs on no area, yet its model is this one's: a model still in use cannot go, and then nothing here would.
     if (b.models.includes('junk-falls')) { for (const q of this.falling) { q.dark.remove(); q.it.remove(); } this.falling = []; }
-    for (const t of b.things) t.remove(); for (const m of b.models) this.stage.drop(m);
-    const used = new Set([...this.built.values()].flatMap((q) => q.needs)), free = b.needs.filter((n) => !used.has(n) && !this.near.keeps(n)); if (free.length) this.ctx.release(free);
+    for (const t of b.things) t.remove(); this.going.push(b);
+  }
+  /** Areas that have been taken away and whose models still have to go: a few in every frame, for each one costs a look over the whole stage. The files go after the last of them. */
+  private going: Built[] = [];
+  /** Files that have been sent for by an area that is not built yet. */
+  private coming: string[] = [];
+  private sweep(b: Built, most: number): void {
+    for (const m of b.models.splice(0, most)) if (![...this.built.values()].some((q) => q.models.includes(m))) this.stage.drop(m); if (b.models.length) return; this.going.splice(this.going.indexOf(b), 1);
+    const used = new Set([...this.coming, ...[...this.built.values()].flatMap((q) => q.needs)]), free = b.needs.filter((n) => !used.has(n) && !this.near.keeps(n)); if (free.length) this.ctx.release(free);
   }
 
   /** This file goes: whoever is made of it is taken off the stage, and made anew when it is back. False if an area itself has need of it, as of a weapon that lies there. */
@@ -257,7 +268,7 @@ export class Scene {
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
     const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a, this.flat), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
-    const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
+    const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { for (const q of this.going) { const i = q.models.indexOf(name); if (i >= 0) { q.models.splice(i, 1); stage.drop(name); } } stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
     // What some foes throw is painted on a picture that goes when all is built.
     // What comes down from above in the plain: a wardrobe, held by its middle. It falls too fast for more than its simple form.
@@ -266,13 +277,16 @@ export class Scene {
     // Only what a lamp reaches is cut into small pieces for its light.
     // In a narrow street the fronts of the houses stand in the shade, and still one has to see what they are made of.
     const soft: typeof FILL | null = a.id === 'street' ? { at: [5e3, -3e3, 8e3], color: '#ffffff', radius: 1e7, power: 0.35 } : null;
+    // In the iron so much is cut up for the light of the lamps that a cell of it would take too long to build in one go.
+    // Floor lies there above floor, a hundred metres high: only those beside a lamp take its light.
+    const shaft = a.id === 'chain', lamplit = shaft ? CELL : CELL * 2;
     const lit = new Set<string>(), fills = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
     // Seen from another area, a part of its own is always its simple form.
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...l: Part[]): void => { const p = l.map((q) => (q.kind === 'glb' && !q.name.endsWith('-far') && MODELS[q.name + '-far'] ? { ...q, name: q.name + '-far' } : q)), c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
     const put = (x: number, z: number, p: Part, look = '', floor = false, only = ''): void => {
       // The boards over the lamp on the plain stay grey: its light would turn so dark a ceiling brown.
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const fresh = kit && (!floor || look === 'under') ? WALLPICS[kitOf(a)]?.looks[look] : undefined, pic = fresh ?? (kit ? groundOf(a.id, look) : ''), near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), small = p.kind === 'glb' && p.name.startsWith('p-shade-'), wide = small ? FOOTCELL : (near ? CELL * 2 : pic || a.id !== 'gate' || look === 'cloth' ? CELL * 4 : CELL) * (kit?.wide ?? 1), k = `${pic}:${small ? 'small' : ''}${(floor && kit && SLABS.has(look) || fresh) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = kit?.tints?.[look] ?? (fresh ? undefined : SHADE[look]) ?? '#ffffff'; if (fresh) fills.add(k); if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), soft = (v: number): number => (fresh ? 0.45 + 0.55 * v : v), t = soft(tone(a, kit, x, y + high, z)); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') && !fresh ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, soft(tone(a, kit, x, y - high, z))); }
+      const fresh = kit && (!floor || look === 'under') ? WALLPICS[kitOf(a)]?.looks[look] : undefined, pic = fresh ?? (kit ? groundOf(a.id, look) : ''), near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z) && !(shaft && p.kind === 'plate' && Math.abs(heightOf(p) - l.at[1]) > l.radius + 3)), small = p.kind === 'glb' && p.name.startsWith('p-shade-'), wide = small ? FOOTCELL : (near ? lamplit : pic || a.id !== 'gate' || look === 'cloth' ? CELL * 4 : CELL) * (kit?.wide ?? 1), k = `${pic}:${small ? 'small' : ''}${(floor && kit && SLABS.has(look) || fresh) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = kit?.tints?.[look] ?? (fresh ? undefined : SHADE[look]) ?? '#ffffff'; if (fresh) fills.add(k); if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), soft = (v: number): number => (fresh ? 0.45 + 0.55 * v : v), t = soft(tone(a, kit, x, y + high, z)); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') && !fresh ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, soft(tone(a, kit, x, y - high, z))); }
       if (only === 'far') { afar(pic, p); return; }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (only !== 'near' && !shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
@@ -312,7 +326,7 @@ export class Scene {
     for (const q of [...(low?.faces ?? []), ...(rock ? holes.map((h): Dressed['faces'][0] => ({ ...h, pic: rock, side: 'near' })) : [])]) {
       if (q.side === 'far') { afar(q.pic, q.part); continue; }
       if (q.look) { put(q.x, q.z, q.part, q.look, true, 'near'); continue; }
-      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = q.sheet ? FOOTCELL : (near ? CELL * 2 : CELL * 4) * (a.id === 'low' ? 8 : WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${q.sheet ? 'smallsheet' : own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
+      const near = lamps.some((l) => reaches(l, q.part, q.x, q.z)), wide = q.sheet ? FOOTCELL : (near ? lamplit : CELL * 4) * (a.id === 'low' ? 8 : WALLPICS[kitOf(a)]?.gloom ? 2 : 1), k = `${q.pic}:${q.sheet ? 'smallsheet' : own.needs.includes(q.pic + '-h') ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(q.x / wide)},${Math.floor(q.z / wide)}`;
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z) && !(q.part.kind === 'glb' && turnedAway(a.id, q.part.name, q.part.at![0], q.part.at![2], q.part.turn?.[1] ?? 0))) afar(q.pic, q.part);
     }
     if (low) {
@@ -321,10 +335,10 @@ export class Scene {
       // What the eye does not make way for (map/ground.ts, slim) is left out while it hides him, and so it is not one with the rest.
       const thin = a.walls.filter((q) => slim(q) && q.look !== 'rail' && q.y1 - q.y0 > 1.3 && q.y1 - q.y0 < 14), alone = new Map<Part, Loose['pieces'][0]>();
       for (const p of low.parts) { const y = (p.part as { at: V }).at[1], q = thin.find((o) => Math.hypot((o.a[0] + o.b[0]) / 2 - p.x, (o.a[1] + o.b[1]) / 2 - p.z) < 0.6 && y > o.y0 - 0.3 && y < o.y1); if (q) alone.set(p.part, { x: p.x, z: p.z, y0: q.y0, y1: q.y1, r: Math.max(q.t, Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1])) / 2 + 0.05, part: p.part, off: 0 }); }
-      const apart = (k: string, parts: Part[], swap: Swap | null, image: string, twoSided: boolean): void => {
+      const apart = function* (this: Scene, k: string, parts: Part[], swap: Swap | null, image: string, twoSided: boolean): Generator<void> {
         const groups = new Map<string, Loose['pieces']>(); for (const p of parts) { const q = alone.get(p); if (!q) continue; const c = `${Math.floor(q.x / HANDFUL)},${Math.floor(q.z / HANDFUL)}`; let g = groups.get(c); if (!g) groups.set(c, g = []); g.push(q); }
-        for (const [c, pieces] of groups) { const name = `l-${a.id}-${k}-${c}`; s.model(name, pieces.map((q) => q.part), { image, fit: 'file', twoSided }); const each = pieces.length < 2 ? [] : pieces.map((q, i) => { s.model(`${name}-${i}`, [q.part], { image, fit: 'file', twoSided }); return s.add(`${name}-${i}`, { visible: false }); }); this.loose.push({ it: s.add(name), swap, pieces, each, own }); }
-      };
+        for (const [c, pieces] of groups) { const name = `l-${a.id}-${k}-${c}`; s.model(name, pieces.map((q) => q.part), { image, fit: 'file', twoSided }); const each = pieces.length < 2 ? [] : pieces.map((q, i) => { s.model(`${name}-${i}`, [q.part], { image, fit: 'file', twoSided }); return s.add(`${name}-${i}`, { visible: false }); }); this.loose.push({ it: s.add(name), swap, pieces, each, own }); yield; }
+      }.bind(this);
       for (const q of kit?.blocks ?? []) put(q.at[0], q.at[2], { ...(q.round ? { kind: 'cylinder', radius: q.round[0], top: q.round[1], height: q.round[2], sides: 16 } : q.plate ? { kind: 'plate', points: q.plate[0], depth: q.plate[1] } : { kind: 'box', size: q.size ?? [1, 1, 1] }), at: [...q.at], turn: q.turn ?? [0, 0, 0], color: q.color ?? '#ffffff' }, q.look);
       if (!rock) for (const h of holes) lay(h.x, h.z, h.part);
       // Only what somebody has written up stands on a board. What is merely looked at has none: it would point at the answer.
@@ -333,21 +347,24 @@ export class Scene {
       for (const [k, parts] of drawn) {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
-        const rest = parts.filter((p) => !alone.has(p)); if (k.startsWith('parts:')) { if (rest.length) { s.model(`k-${a.id}-${k}`, rest, { image: 'parts', fit: 'file', twoSided: true }); s.add(`k-${a.id}-${k}`); } apart(k, parts, null, 'parts', true); yield; continue; }
+        const rest = parts.filter((p) => !alone.has(p)); if (k.startsWith('parts:')) { if (rest.length) { s.model(`k-${a.id}-${k}`, rest, { image: 'parts', fit: 'file', twoSided: true }); s.add(`k-${a.id}-${k}`); } yield; yield* apart(k, parts, null, 'parts', true); continue; }
         const name = `k-${a.id}-${k}`, plain = parts.filter((p) => p.kind !== 'glb' || !NIGH.has(p.name)).map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far', ...(p.name.startsWith('p-roof-') ? { color: dimmed(p.color ?? '#ffffff', 0.85) } : {}) } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic), ...(soft ? { lamps: [soft] } : {}) };
-        if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, to: a.id === 'street' && pic === 'drop' ? 60 : kit?.hides ?? Infinity, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : pic === 'cast' ? 1.5 : pic === 'lane' ? 0.5 : 1) }; this.swaps.push(swap); apart(k, parts, swap, pic, look.twoSided);
+        if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, to: a.id === 'street' && pic === 'drop' ? 60 : kit?.hides ?? Infinity, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : pic === 'cast' ? 1.5 : pic === 'lane' ? 0.5 : 1) }; this.swaps.push(swap); yield; yield* apart(k, parts, swap, pic, look.twoSided);
         const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) * sizeOf(pic) / WIDE / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...(a.id === 'street' ? plain.filter((p) => p.kind !== 'glb' || !/^p-(tie|post|roof-verge|roof-ridge)-far$/.test(p.name)) : plain)); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
       // Four cells that are all far off are drawn at once.
-      for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, fewer(g.parts), g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
+      for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`, few = fewer(g.parts); yield; s.model(name, few, g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
     }
     const glow = kit?.glow;
+    const deep = (p: Part): boolean => { const at = (p as { at?: V }).at; return !!at && (a.seams ?? []).every((q) => Math.hypot(at[0] - q.a[0], at[2] - q.a[1]) > 150); };
     // Of the high pan one sees the houses and domes from the street, not the low walls between them.
-    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : broad(a.id === 'high' ? parts.filter((p) => p.kind !== 'glb' || p.name !== 'p-low-far') : parts), pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic), ...(glow?.pics.includes(pic) ? { lamps: [glow] } : {}) } : {}); s.add(name, { parent: shell }); yield; }
+    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`, few = pic === 'walls' ? fewer(parts) : a.id === 'high' ? broad(parts.filter((p) => p.kind !== 'glb' || p.name !== 'p-low-far'), deep) : broad(parts); yield;
+      // A very large one is built in pieces, so that no picture waits for the whole of it.
+      const n = Math.ceil(few.length / MANY); for (let i = 0; i < n; i++) { const part = name + (i ? '-' + i : ''); s.model(part, few.slice(Math.floor(few.length * i / n), Math.floor(few.length * (i + 1) / n)), pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic), ...(glow?.pics.includes(pic) ? { lamps: [glow] } : {}) } : {}); s.add(part, { parent: shell }); yield; } }
     // Cells with hardly anything in them are one draw for the whole area and not one each: what goes into them costs less than asking for it.
     const heads = new Map<string, string[]>(); for (const [k, parts] of cells) if (parts.length <= FEW && !k.includes(':small')) { const h = k.replace(/-?\d+,-?\d+$/, ''); heads.set(h, [...(heads.get(h) ?? []), k]); }
     for (const [h, ks] of heads) if (ks.length > 1) { const all = ks.flatMap((k) => cells.get(k)!), one = h + 'few', bright = lit.has(ks[0]); for (const k of ks) { cells.delete(k); lit.delete(k); } cells.set(one, all); if (bright) lit.add(one); }
-    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0], far: (typeof FILL)[] = glow?.pics.includes(pic) ? [glow] : []; if (soft && !lit.has(k)) far.push(soft); else if (fills.has(k)) far.push(FILL); s.model(name, parts, { ...(lit.has(k) ? { cut: 4, lamps: [...(fills.has(k) ? lamps.map((l) => ({ ...l, power: (l.power ?? 1) * 0.55 })) : lamps), ...far] } : far.length ? { lamps: far } : {}), ...(k.includes('sheet') ? { image: pic, fit: 'file' as const } : pic ? { image: pic, tile: tileOf(pic) } : {}), ...(k.includes(':carved') ? { relief: CARVED[pic] } : {}) }); const thing = s.add(name); if (k.includes(':small')) { const [cx, cz] = k.replace(/^.*?(?=-?\d+,)/, '').split(',').map((q) => (Number(q) + 0.5) * FOOTCELL); this.swaps.push({ x: cx, z: cz, near: thing, far: s.add(null), plain: false, to: Infinity, from: FOOTNEAR }); } yield; }
+    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0], far: (typeof FILL)[] = glow?.pics.includes(pic) ? [glow] : []; if (soft && !lit.has(k)) far.push(soft); else if (fills.has(k)) far.push(FILL); s.model(name, parts, { ...(lit.has(k) ? { cut: shaft ? 6 : 4, lamps: [...(fills.has(k) ? lamps.map((l) => ({ ...l, power: (l.power ?? 1) * 0.55 })) : lamps), ...far] } : far.length ? { lamps: far } : {}), ...(k.includes('sheet') ? { image: pic, fit: 'file' as const } : pic ? { image: pic, tile: tileOf(pic) } : {}), ...(k.includes(':carved') ? { relief: CARVED[pic] } : {}) }); const thing = s.add(name); if (k.includes(':small')) { const [cx, cz] = k.replace(/^.*?(?=-?\d+,)/, '').split(',').map((q) => (Number(q) + 0.5) * FOOTCELL); this.swaps.push({ x: cx, z: cz, near: thing, far: s.add(null), plain: false, to: Infinity, from: FOOTNEAR }); } yield; }
     for (const q of kit?.prints ?? []) { stage.card('print-' + q.image, { image: q.image, height: q.size, width: q.size, origin: 'middle', paint: 'clear' }); s.add('print-' + q.image, { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw }); }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
@@ -560,7 +577,7 @@ export class Scene {
   /** The great scale far off comes to this step: slowly, once he stands up again, or at once. */
   turn(step: number, slow: boolean): void { this.far.turn(step, slow); }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
-    const w = this.world, s = this.stage; this.time += dt;
+    const w = this.world, s = this.stage; this.time += dt; if (this.going.length) this.sweep(this.going[0], 4);
     s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss(); this.rain(); this.leads.update(w, dt, this.step > 0);

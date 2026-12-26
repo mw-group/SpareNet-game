@@ -41,12 +41,16 @@ const EVEN: Record<string, boolean> = { 'p-face-1111': true, 'p-face-0000': true
 /** The darker corners of a wall are not seen from so far off; its dark foot is. */
 const EVENED: Record<string, string> = { 'p-face-0110': 'p-face-1111', 'p-face-1001': 'p-face-1111', 'p-face-0010': 'p-face-0011', 'p-face-0001': 'p-face-0011', 'p-face-0100': 'p-face-1100', 'p-face-1000': 'p-face-1100' };
 const grey = (p: Glb): number => parseInt((p.color ?? '#ffffff').slice(1, 3), 16);
-/** The same parts with faces of one wall that touch joined into one, first along the wall, then upward, and round things with fewer sides. The picture on them is laid by metres, so it does not move. */
-export function broad(parts: readonly Part[]): Part[] {
+/** Less than six metres across. */
+const small = (p: Part): boolean => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : p.kind === 'cylinder' ? Math.hypot(p.radius, p.height / 2) : Infinity) < 3;
+/** The same parts with faces of one wall that touch joined into one, first along the wall, then upward, and round things with fewer sides. The picture on them is laid by metres, so it does not move. `dim`: what is always seen through a hundred metres of mist and more. */
+export function broad(parts: readonly Part[], dim: (p: Part) => boolean = () => false): Part[] {
   const out: Part[] = []; let faces: Glb[] = [];
   for (const p0 of parts) {
-    const p = p0.kind === 'glb' && EVENED[p0.name] ? { ...p0, name: EVENED[p0.name] } : p0;
-    if (p.kind === 'cylinder' && (p.sides ?? 12) > 8 && p.radius < 12) out.push({ ...p, sides: 8 });
+    // Of what lies deep in the mist, small things are left out, and a wall is of one light from foot to top.
+    const deep = dim(p0); if (deep && small(p0)) continue;
+    const name = p0.kind === 'glb' ? EVENED[p0.name] ?? p0.name : '', p = p0.kind === 'glb' && name !== p0.name || deep && name.startsWith('p-face-') ? { ...p0, name: deep ? 'p-face-1111' : name } as Part : p0;
+    if (p.kind === 'cylinder' && (p.sides ?? 12) > 8 && p.radius < 12) out.push({ ...p, sides: deep ? 6 : 8 });
     else if (p.kind === 'glb' && p.at && EVEN[p.name] !== undefined && !(p.turn?.[0] || p.turn?.[2])) faces.push(p); else out.push(p);
   }
   for (const up of [false, true]) {

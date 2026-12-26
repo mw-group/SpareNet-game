@@ -32,15 +32,19 @@ const WOOD = new Set(['planks', 'wood', 'table']);
 const DEG = 180 / Math.PI;
 const dice = (...k: number[]): number => { const v = Math.sin(k.reduce((s, q, i) => s + q * [12.9898, 78.233, 37.719, 9.151][i], 0)) * 43758.5453; return v - Math.floor(v); };
 
-export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
+/** All of it for one area. Whoever builds between two pictures may stop at every yield. */
+export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece[]> {
   const out: Piece[] = [], sheet = sides.some((s) => s.pic === 'masonry') ? 'masonry' : sides.some((s) => s.pic === 'oldstone') ? 'oldstone' : '';
   const solid = a.walls.filter((q) => !q.door && q.look !== 'rail' && q.look !== 'unseen');
-  const inWall = (x: number, y: number, z: number): boolean => solid.some((q) => y > q.y0 && y < q.y1 && t.apart(q, x, z) < q.t / 2 - 0.01 && inside(q, x, z));
+  // It is asked thousands of times what lies at a spot: only what is near it is looked at closely.
+  const rim = (w: Wall): readonly [number, number, number, number] => [Math.min(w.a[0], w.b[0]) - w.t, Math.min(w.a[1], w.b[1]) - w.t, Math.max(w.a[0], w.b[0]) + w.t, Math.max(w.a[1], w.b[1]) + w.t], rims = new Map(solid.map((q) => [q, rim(q)]));
+  const grounds = a.floors.filter((f) => !f.door && !f.layer && f.bears === undefined).map((f) => { const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]); return { f, x0: Math.min(...xs) - 0.01, x1: Math.max(...xs) + 0.01, z0: Math.min(...zs) - 0.01, z1: Math.max(...zs) + 0.01 }; });
+  const inWall = (x: number, y: number, z: number): boolean => solid.some((q) => y > q.y0 && y < q.y1 && touches(rims.get(q)!, x, z) && t.apart(q, x, z) < q.t / 2 - 0.01 && inside(q, x, z));
   const stone = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], color: string): void => { out.push({ x, z, pic: sheet, sheet: true, side: 'near', part: { kind: 'glb', name: 'p-' + name, at: [x, y, z], turn: [0, yaw, 0], scale, color } }); };
   /** The level floor on which one stands here beside a wall that goes from y0 to y1. */
   const floorAt = (x: number, z: number, y0: number, y1: number): { y: number; look: string } | null => {
     let best: { y: number; look: string } | null = null;
-    for (const f of a.floors) if (!f.door && !f.layer && f.bears === undefined && t.over(f, x, z)) { const y = t.ground(f, x, z); if (y > y0 - 0.4 && y < y1 - 0.4 && (!best || y > best.y)) best = { y, look: f.p.every((q) => Math.abs(q[2] - y) < 0.02) ? f.look : 'unseen' }; }
+    for (const { f, x0, x1, z0, z1 } of grounds) if (x > x0 && x < x1 && z > z0 && z < z1 && t.over(f, x, z)) { const y = t.ground(f, x, z); if (y > y0 - 0.4 && y < y1 - 0.4 && (!best || y > best.y)) best = { y, look: f.p.every((q) => Math.abs(q[2] - y) < 0.02) ? f.look : 'unseen' }; }
     return best && !BARE.has(best.look) ? best : null;
   };
   const shade = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], look: string): void => { out.push({ x, z, pic: t.groundOf(a.id, look), look, side: 'near', part: { kind: 'glb', name: 'p-' + name, at: [x, y, z], turn: [0, yaw, 0], scale } }); };
@@ -55,7 +59,7 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
   const few = a.id === 'pillar';
   for (const s of sides) {
     const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / 4.2)), part = long / n, set: number[] = [];
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < n; i++) { yield;
       const u = (i + 0.5) * part, x = ax + ux * u, z = az + uz * u, at = (q: number, v: number): [number, number] => [x + ux * q + nx * v, z + uz * q + nz * v], mid = at(0, 0.3), f = floorAt(...mid, s.y0 - 0.6, s.y1); if (!f || inWall(mid[0], f.y + 0.3, mid[1])) continue;
       const seed = dice(x, z, f.y), same = (q: number, v: number): boolean => { const p = at(q, v), g = floorAt(...p, s.y0 - 0.6, s.y1); return !!g && g.look === f.look && Math.abs(g.y - f.y) < 0.02; };
       const e = part / 2 - 0.05, wide = [-e, 0, e].every((q) => same(q, 1.16)) ? 0.76 : same(-e, 0.3) && same(e, 0.3) ? 0.24 : 0; if (!wide) continue;
@@ -82,7 +86,7 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
   // The painted joints run on over all of them, so their stones are as large as those of the wall.
   const jambs: { x: number; z: number; r: number; y1: number }[] = [];
   const chip = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], color: string): void => { out.push({ x, z, pic: sheet, side: 'near', part: { kind: 'glb', name: 'p-chip-' + name, at: [x, y, z], turn: [0, yaw, 0], scale, color } }); };
-  for (const w of new Set(square.filter((s) => s.main).map((s) => s.w))) {
+  for (const w of new Set(square.filter((s) => s.main).map((s) => s.w))) { yield;
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; if (long < 0.9 || long > 5 || w.y1 - w.y0 < 0.3) continue;
     const hold = (c: [number, number], k: number): boolean => solid.some((q) => q !== w && t.apart(q, c[0] + dx / long * k, c[1] + dz / long * k) < q.t / 2 && q.y0 < w.y0 - 1);
     const feet = a.floors.filter((g) => t.over(g, x, z) && g.look !== 'unseen' && g.look !== 'roof').map((g) => t.ground(g, x, z)).filter((y) => y < w.y0 - 1.6 && y > w.y0 - 9); if (!feet.length || !hold(w.a, -0.15) || !hold(w.b, 0.15)) continue;
@@ -116,7 +120,7 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
   for (const s of square) for (const [x, z] of s.ends) { const k = key(x, z); let g = near.get(k); if (!g) near.set(k, g = []); g.push(s); }
   const around = (x: number, z: number): Side[] => { const r = new Set<Side>(); for (const i of [-0.5, 0.5]) for (const j of [-0.5, 0.5]) for (const s of near.get(key(x + i, z + j)) ?? []) r.add(s); return [...r]; };
   const done = new Set<string>();
-  for (const s of square) for (const [x, z] of s.ends) for (const o of around(x, z)) {
+  for (const s of square) for (const [x, z] of s.ends) for (const o of around(x, z)) { yield;
     if (o === s || Math.abs(dot(s.n, o.n)) > 0.1 || !o.ends.some((e) => Math.hypot(e[0] - x, e[1] - z) < 0.06)) continue;
     const id = `${x.toFixed(1)},${z.toFixed(1)},${s.n},${o.n}`, twin = `${x.toFixed(1)},${z.toFixed(1)},${o.n},${s.n}`; if (done.has(id) || done.has(twin)) continue;
     const p = away(s, x, z)!, q = away(o, x, z)!; if (dot(p.d, o.n) > -0.9 || dot(q.d, s.n) > -0.9) continue; done.add(id);
@@ -140,7 +144,7 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
   function both(v: Side): boolean { return v.ends.every(([x, z]) => around(x, z).some((o) => o !== v && Math.abs(dot(v.n, o.n)) < 0.1 && o.ends.some((e) => Math.hypot(e[0] - x, e[1] - z) < 0.06))); }
 
   // In an inner corner the stones of the two walls reach over each other by turns.
-  for (let i = 0; i < square.length; i++) for (let j = i + 1; j < square.length; j++) {
+  for (let i = 0; i < square.length; i++) { yield; for (let j = i + 1; j < square.length; j++) {
     const s = square[i], o = square[j]; if (!s.main || !o.main || Math.abs(dot(s.n, o.n)) > 0.1 || s.y0 > o.y1 || o.y0 > s.y1) continue;
     const [x, z] = Math.abs(s.n[0]) > 0.5 ? [s.ends[0][0], o.ends[0][1]] : [o.ends[0][0], s.ends[0][1]], reach = (v: Side, d: [number, number]): number => { const k = v.ends.map((e) => (e[0] - x) * d[0] + (e[1] - z) * d[1]); return Math.min(...k) < 0.05 ? Math.max(...k) : 0; }, p = reach(s, o.n), q = reach(o, s.n); if (p < 0.4 || q < 0.4) continue;
     const mx = x + (s.n[0] + o.n[0]) * 0.3, mz = z + (s.n[1] + o.n[1]) * 0.3, f = floorAt(mx, mz, Math.max(s.y0, o.y0) - 0.5, Math.min(s.y1, o.y1)); if (!f) continue;
@@ -150,12 +154,12 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
       const first = (row % 2 + 2) % 2 === 0, v = first ? s : o, d = first ? o.n : s.n, low = my - f.y < 0.25 ? 0.62 : 0.74;
       lay(x, z, v.n, d, (first ? p : q) / 2, n, y0, y1, 0.5 + 0.4 * dice(x, z, row), 0.02 + 0.014 * dice(x, z, row, 2), -0.02, t.lit(v.n[0], v.n[1], low));
     });
-  }
+  } }
 
 
   // ───── High walls of the city of lead ─────
   // Street was built upon street. In a high wall lies a course of flat stones where a floor once was; between two of them are windows somebody has walled up, and here and there the line of a roof that leaned on it.
-  if (a.id === 'low') for (const s of sides) {
+  if (a.id === 'low') for (const s of sides) { yield;
     const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, yaw = turned(s.n); if (!s.main || long < 3) continue;
     const at = (u: number, v: number): [number, number] => [ax + ux * u + nx * v, az + uz * u + nz * v], free = (u: number, y: number, r: number): boolean => { const [x, z] = at(u, 0.3); return !inWall(x, y, z) && !a.props.some((q) => Math.abs(q.at[1] + 1.2 - y) < 2.2 && Math.hypot(q.at[0] - x, q.at[2] - z) < r + 0.7); };
     const feet = [0.2, 0.5, 0.8].flatMap((k) => { const [x, z] = at(long * k, 0.8); return a.floors.filter((f) => !f.door && f.look !== 'unseen' && f.look !== 'roof' && f.bears === undefined && t.over(f, x, z)).map((f) => t.ground(f, x, z)); }).filter((y) => y < s.y1 - 3.4 && y > s.y0 - 2); if (!feet.length) continue;
@@ -177,7 +181,7 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
 
   // ───── Where a cliff ends ─────
   // Its end is a flat face with two straight edges, and where two cliffs meet there is a narrow one across the corner: rock sticks out there, one piece on the other, each as high as chance will have it.
-  for (const s of sides) if (s.pic === 'crag' && !s.main) {
+  for (const s of sides) if (s.pic === 'crag' && !s.main) { yield;
     const [p, q] = s.ends, wide = Math.hypot(q[0] - p[0], q[1] - p[1]), wx = s.w.b[0] - s.w.a[0], wz = s.w.b[1] - s.w.a[1], end = Math.abs(s.n[0] * wx + s.n[1] * wz) / Math.hypot(wx, wz) > 0.99, m: [number, number] = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (wide < 0.3) continue;
     const f = [0.6, 1.4, 2.6].map((k) => floorAt(m[0] + s.n[0] * k, m[1] + s.n[1] * k, s.y0 - 0.5, s.y1)).find((v) => v); if (!f) continue;
     const [x, z] = m; let y = Math.max(s.y0, f.y - 0.3) - 0.4 * dice(x, z, 1);
@@ -191,4 +195,5 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
 }
 
 /** Whether a point lies between the two ends of a wall. */
+const touches = (r: readonly [number, number, number, number], x: number, z: number): boolean => x > r[0] && x < r[2] && z > r[1] && z < r[3];
 function inside(q: Wall, x: number, z: number): boolean { const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], u = ((x - q.a[0]) * dx + (z - q.a[1]) * dz) / (dx * dx + dz * dz || 1); return u > -0.001 && u < 1.001; }

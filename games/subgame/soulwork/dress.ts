@@ -632,9 +632,10 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
       }
     };
     const nx = -uz, nz = ux, h = w.t / 2, eb = Math.max(...own.b), ea = Math.max(...own.a), mx = (w.a[0] + w.b[0] + ux * (eb - ea)) / 2, mz = (w.a[1] + w.b[1] + uz * (eb - ea)) / 2;
-    for (const j of [0, 1]) { const k = j ? -1 : 1, off = (own.b[j] - trim[1][j] - own.a[j] + trim[0][j]) / 2; face((w.a[0] + w.b[0]) / 2 + ux * off + nx * h * k, (w.a[1] + w.b[1]) / 2 + uz * off + nz * h * k, nx * k, nz * k, reach[j], turn + j * 180, true); }
+    for (const j of [0, 1]) { yield; const k = j ? -1 : 1, off = (own.b[j] - trim[1][j] - own.a[j] + trim[0][j]) / 2; face((w.a[0] + w.b[0]) / 2 + ux * off + nx * h * k, (w.a[1] + w.b[1]) / 2 + uz * off + nz * h * k, nx * k, nz * k, reach[j], turn + j * 180, true); }
     // Half of the turn round each outer corner belongs to this rock: from where it leaves the straight line to a dark cleft in the middle.
     for (const i of [0, 1]) for (const j of [0, 1]) { const to = own.bend[i][j]; if (!to) continue; const p = i ? w.b : w.a, d = i ? 1 : -1, k = j ? -1 : 1, e = (i ? own.b : own.a)[j], x = p[0] + nx * h * k + ux * d * e, z = p[1] + nz * h * k + uz * d * e, bx = to[0] - ux * d, bz = to[1] - uz * d, l = Math.hypot(bx, bz), c = -(bx * ux + bz * uz) * d / l, m = BEND * (1 / c - Math.sqrt(1 / (c * c) - 1)), px = x - ux * d * BEND, pz = z - uz * d * BEND, qx = x + bx / l * m, qz = z + bz / l * m, size = Math.hypot(qx - px, qz - pz); let ox = -(qz - pz) / size, oz = (qx - px) / size; if (ox * nx * k + oz * nz * k < 0) { ox = -ox; oz = -oz; } face((px + qx) / 2, (pz + qz) / 2, ox, oz, size, Math.atan2(ox, oz) * DEG, false, (qx - px) * -oz + (qz - pz) * ox > 0 ? 1 : 0); }
+    yield;
     // Its end is closed wherever one could see into it: what the walls beside it do not fill, over its whole height and width.
     for (const i of [0, 1]) {
       const p = i ? w.b : w.a, d = i ? 1 : -1, e = own.whole[i] ? (i ? own.b : own.a)[0] - 0.001 : 0, x = p[0] + ux * d * e, z = p[1] + uz * d * e, n = Math.max(2, Math.ceil(all)); let open = false; if (own.shut[i]) continue;
@@ -660,7 +661,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     }
     out.gone.add(w);
   }
-  const small = joints(a, sides, { over, ground, apart, groundOf, under, deep, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } });
+  const small = yield* joints(a, sides, { over, ground, apart, groundOf, under, deep, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } });
   // Hewn rock is not split: no loose slabs lean on its edges, and what lies at its foot is as dark as it is.
   if (hewn) for (const q of small) { if (q.part.kind === 'glb' && q.part.name.startsWith('p-knag')) continue; out.faces.push({ ...q, part: { ...q.part, color: dimmed(q.part.color ?? '#ffffff', 0.8 * deep(q.part.at![1])) } }); } else out.faces.push(...small);
 }

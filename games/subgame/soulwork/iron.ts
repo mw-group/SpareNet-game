@@ -24,7 +24,11 @@ function high(p: readonly P[], x: number, z: number): number {
   const [a, b, c] = p, ux = b[0] - a[0], uz = b[1] - a[1], uy = b[2] - a[2], vx = c[0] - a[0], vz = c[1] - a[1], vy = c[2] - a[2], d = ux * vz - uz * vx; if (!d) return a[2];
   const s = ((x - a[0]) * vz - (z - a[1]) * vx) / d, t = (ux * (z - a[1]) - uz * (x - a[0])) / d; return a[2] + uy * s + vy * t;
 }
+/** Between which heights and lines a floor lies: two that are far apart need no closer look. */
+const span = (f: Floor): number[] => [0, 1, 2].flatMap((i) => { const v = f.p.map((q) => q[i]); return [Math.min(...v), Math.max(...v)]; }), SPANS = new WeakMap<Floor, number[]>();
+const spanOf = (f: Floor): number[] => { let s = SPANS.get(f); if (!s) SPANS.set(f, s = span(f)); return s; };
 function touch(a: Floor, b: Floor): boolean {
+  const s = spanOf(a), o = spanOf(b); for (let i = 0; i < 6; i += 2) { const gap = i < 4 ? SEAM + 0.01 : STEP + 0.5; if (s[i] > o[i + 1] + gap || o[i] > s[i + 1] + gap) return false; }
   for (const [p, q] of [[a.p, b.p], [b.p, a.p]]) for (let i = 0; i < p.length; i++) {
     const s = p[i], e = p[(i + 1) % p.length], n = Math.max(1, Math.ceil(Math.hypot(e[0] - s[0], e[1] - s[1])));
     for (let k = 0; k < n; k++) { const x = s[0] + (e[0] - s[0]) * k / n, z = s[1] + (e[1] - s[1]) * k / n, y = s[2] + (e[2] - s[2]) * k / n; if (off(q, x, z) <= SEAM && Math.abs(high(q, x, z) - y) <= STEP) return true; }
