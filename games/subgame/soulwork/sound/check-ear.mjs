@@ -118,6 +118,19 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
   const sign = { id: 'look-wedges', at: [5, 24, 5] }; land.signs.push(sign); w.walk.put(h, 5, 24, 5, 0); await run(2); ok(had('bowl-wood').length === 1, 'the bowl turns once'); land.signs.pop();
   keep('pillar', q, t);
 }
+{ // What his own weapons say: every message has a sound that is there in every area, and a foe that pours is not heard twice
+  const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w), at = { x: h.x, y: h.y, z: h.z }, foe = {}; let t = 0;
+  const says = (n) => { const from = q.log.length; q.at(t += 1); ear.tell(n); ear.update(DT, false); return q.log.slice(from).filter((x) => x.n).map((x) => x.n.replace(/\d$/, '')); };
+  for (const [kind, want, more] of [['poured', 'ladle-pours'], ['filled', 'ladle-fills'], ['cast', 'swing'], ['stuck', 'hit-plumb', { count: 3 }], ['glanced', 'hit-iron'], ['fetched', 'gear', { count: 2 }], ['printed', 'hit-stone'], ['skimmed', 'scale-small', { count: 1 }], ['planted', 'land'], ['post-hit', 'block-heavy'], ['toppled', 'laden-topple'], ['pulled', 'bar']]) {
+    const got = says({ t: kind, who: h, at, ...more }); ok(got.includes(want), `${kind}: ${got}`); ok(!LATER_HEARD.some((n) => n.replace(/\d+$/, '') === want), want + ' is not always there');
+  }
+  ok(!says({ t: 'poured', who: foe, at }).includes('ladle-pours'), 'a foe that pours is heard twice'); keep('tools', q, t);
+}
+{ // The slab that sinks under whoever is heavy: heard from its first moment until it is down
+  const land = areas.find((a) => a.id === 'low'), l = land.links.find((x) => x.self), w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w); let t = 0, down = 0; w.all = []; w.foes = []; await q.ctx.load(['street-sinks']);
+  w.deeds.weight = 400; w.changed(); w.walk.put(h, ...l.high, 0); for (let i = 0; i < 60 * 14; i++) { w.step(still()); t += DT; q.at(t); for (const n of w.take()) ear.tell(n); ear.update(DT, false); await null; await null; if (!down && h.way === 'ground' && h.y < l.low[1] + 0.3) down = t; }
+  const first = q.log.find((x) => x.n === 'street-sinks')?.t, run = q.loops.find((x) => x.n === 'lift'), stop = q.log.find((x) => x.n === 'lift-stop')?.t; ok(first !== undefined && run && run.to !== null && down && Math.abs(stop - down) < 0.4, `the slab: starts ${first}, stops ${stop}, down ${down}`); console.log(`  the slab: ${first?.toFixed(1)} to ${stop?.toFixed(1)} s, down at ${down.toFixed(1)}`); keep('slab', q, t);
+}
 { // The gate that nobody opens: silent while its keeper stands, a street near by once it has fallen, gone again from afar
   const land = areas.find((a) => a.id === 'pillar'), w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(land.foes.map((f) => f.kind)), ear = new Ear(q.ctx, w); let t = 0; w.here = 'pillar'; w.all = []; w.foes = [];
   const street = () => q.loops.find((l) => l.n === 'street-behind' && l.to === null)?.volume ?? 0, at = async (z, s) => { for (let i = 0; i < s * 60; i++) { h.x = 0; h.y = 96; h.z = z; h.way = 'ground'; h.stance = 'idle'; t += DT; q.at(t); ear.update(DT, false); await null; await null; } return street(); };

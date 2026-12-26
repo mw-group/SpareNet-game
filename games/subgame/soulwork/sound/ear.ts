@@ -108,6 +108,12 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
   'coat-stand': { plain: ['hit', 0.9, 1.04], strong: ['hit', 1, 0.96], ring: 1.08, end: 1.03 },
   rule: { plain: ['hit-rule', 0.9, 1], strong: ['hit-rule', 1, 0.9], ring: 0.94, end: 0.96 },
   plumb: { plain: ['hit-plumb', 0.85, 1], strong: ['hit-plumb', 1, 0.92], ring: 1.02, end: 1.02 },
+  // An iron spoon, a small spike of lead, a thin pan, a flat iron, a timber.
+  ladle: { plain: ['hit-heavy', 0.7, 1.1], strong: ['hit-heavy', 0.9, 1], ring: 0.93, end: 0.98 },
+  'casting-spike': { plain: ['hit-plumb', 0.75, 1.18], strong: ['hit-plumb', 0.85, 1.08], ring: 1.1, end: 1.08 },
+  'hand-scale': { plain: ['hit', 0.75, 1.18], strong: ['hit', 0.95, 1.04], ring: 1.14, end: 1.08 },
+  'smoothing-iron': { plain: ['hit-heavy', 0.8, 1.06], strong: ['hit-heavy', 1, 0.92], ring: 0.96, end: 0.94 },
+  'prop-post': { plain: ['hit-heavy', 0.95, 0.88], strong: ['hit-heavy', 1, 0.8], ring: 0.88, end: 0.88 },
 };
 /** The air of a weapon that is not swung like the others: name, how long before the blow it is loudest. */
 const AIRY: Record<string, [name: string, before: number]> = { rule: ['rule-swing', 0.12], plumb: ['plumb-swing', 0.18] };
@@ -131,7 +137,8 @@ export const VOICES: Record<string, string[]> = {
   caller: ['call-near', 'call-breath', 'call-', 'call-cut', 'call-dies'],
   straightener: ['ruler-steps', 'ruler-line', 'ruler-hangs', 'ruler-falls', 'ruler-levels', 'ruler-sweeps', 'ruler-points', 'ruler-braces', 'ruler-presses', 'ruler-counts', 'ruler-straight', 'ruler-dies'],
   striker: ['strike-lifts', 'strike-falls-high', 'strike-falls-low', 'strike-high', 'strike-low', 'strike-both', 'strike-ring', 'strike-amiss', 'strike-alone', 'strike-dies'],
-  ladler: ['ladle-back', 'ladle-pours', 'ladle-over', 'ladle-strikes', 'ladle-fills', 'ladle-walks', 'ladle-near', 'ladle-dies'],
+  // Its pouring and filling are always there: he may carry a ladle himself.
+  ladler: ['ladle-back', 'ladle-over', 'ladle-strikes', 'ladle-walks', 'ladle-near', 'ladle-dies'],
   miscast: ['mis-low', 'mis-snaps', 'mis-high', 'mis-lifts', 'mis-long', 'mis-folds', 'mis-hit-low', 'mis-hit-high', 'mis-hit-long', 'mis-scatters', 'mis-heart', 'mis-gathers', 'mis-steps-low', 'mis-steps-high', 'mis-steps-long', 'mis-near', 'mis-dies'],
   weigher: ['weigh-puts', 'weigh-nods', 'weigh-bends', 'weigh-dips', 'weigh-tips', 'weigh-turns', 'weigh-draws', 'weigh-lands-pan', 'weigh-lands-weight', 'weigh-sweeps', 'weigh-takes', 'weigh-returns', 'weigh-walks', 'weigh-near', 'weigh-dies'],
   underfloor: ['under-lifts', 'under-grabs', 'under-misses', 'under-near', 'under-dies'],
@@ -276,6 +283,20 @@ export class Ear {
       case 'mired': if (n.who === h) this.play('lead-clings', null, 0.9); break;
       // Whoever cuts off all that sticks out has cut it off his leg.
       case 'cracked': if (n.who === h) this.play(w.foes.some((f) => f.sort === 'trimmer' && f.stance === 'act' && f.move !== 'tidy' && Math.hypot(f.x - h.x, f.z - h.z) < 3) ? 'trim-lead' : 'lead-cracks', null, 0.9); break;
+      // What his own weapons do. A foe that pours is heard by its move.
+      case 'poured': if (n.who === h) this.play('ladle-pours', n.at, 0.8); break;
+      case 'filled': this.play('ladle-fills', null, 0.55); break;
+      case 'cast': this.play('swing', null, 0.8, 1.2); break;
+      // Each one more sits a little higher: at the fifth it is full.
+      case 'stuck': this.play('hit-plumb', n.at, 0.7, 1 + 0.06 * n.count); break;
+      case 'glanced': this.play('hit-iron', n.at, 0.45, 1.25); break;
+      case 'fetched': this.play('gear', null, 0.7, 1.1); break;
+      case 'printed': this.play('hit-stone', n.at, 0.7, 0.85); break;
+      case 'skimmed': this.play('scale-small', null, 0.3, 1.25); break;
+      case 'planted': this.play('hit-stone', n.at, 0.9, 0.75); this.play('land', n.at, 0.9, 0.8); break;
+      case 'post-hit': this.play('block-heavy', n.at, 0.9, 0.85); break;
+      case 'toppled': this.play('laden-topple', n.at, 0.7, 1.25); break;
+      case 'pulled': this.play('bar', null, 0.5, 1.25); break;
       case 'clang': this.play('hit-stone', n.at ?? n.who); break;
       case 'bounced': this.play('hit-iron', n.at ?? n.who); break;
       case 'opened-up': if (n.who.sort === 'miscast') { this.play('mis-scatters', n.who); this.lies.push({ b: n.who, t: 0, heart: null }); } else if (n.who !== h) { this.play('opened', n.who); if (n.who.sort === 'household' && !this.second) this.play('house-leg', n.who); } break;
@@ -306,8 +327,8 @@ export class Ear {
       case 'locked': case 'other-side': this.play('door-shut'); break;
       case 'too-light': this.play('too-light'); break;
       case 'too-heavy': this.play('too-heavy'); break;
-      case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.self))) { this.play('street-sinks'); break; }
-        if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) this.liftAt = n.id; break;
+      case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.self))) { this.play('street-sinks'); this.liftAt = n.id; this.slab = true; break; }
+        if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) { this.liftAt = n.id; this.slab = false; } break;
       case 'found': this.after(this.now.has('house-ends') ? 9.2 : this.now.has('bear-falls') ? 24 : this.now.has('gate-dies') || this.now.has('ruler-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'crashed': this.play(w.boss?.sort === 'allbearer' || w.here === 'low' ? 'bear-lump' : this.what(n.at), n.at, 1, 1, 60); break;
       case 'sunk-in': this.play('floor-goes'); break;
@@ -521,10 +542,12 @@ export class Ear {
     const left = b.hp / b.hpMax; this.music(b.lift > 0.3 || left < 0.45 ? 'boss3' : left < 0.68 ? 'boss2' : 'boss1', 1.2, BATTLE);
     if ((this.voiceT -= dt) <= 0) { this.voiceT = 7 + Math.random() * 6; if (b.stance === 'idle') this.play('gate-voice', b, 0.9, b.lift > 0.3 ? 1.12 : 1); }
   }
+  /** What moves is a piece of the street: slower and lower than a lift. */
+  private slab = false;
   private lifts(dt: number): void {
     const id = this.liftAt; if (!id) return;
     const at = this.w.lifts.get(id) ?? 0, on = at > 0.001 && at < 0.999; this.liftT += dt;
-    if (on && !this.lift) { this.idle.set('lift', 0); this.lift = this.ctx.audio.loop('lift', { volume: 0.8 }); }
+    if (on && !this.lift) { this.idle.set('lift', 0); this.lift = this.ctx.audio.loop('lift', this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
     if (!on && (this.lift || this.liftT > 1)) { if (this.lift) this.play('lift-stop'); this.lift?.stop(0.15); this.lift = null; this.liftAt = ''; this.liftT = 0; }
   }
 
