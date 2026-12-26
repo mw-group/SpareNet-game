@@ -16,6 +16,7 @@ import { Lamplighter } from './lamplighter';
 import { Lead } from './lead';
 import type { Shot } from './fight/types';
 import { Lines } from './lines';
+import { Cords } from './cords';
 import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
@@ -178,7 +179,7 @@ export class Scene {
   private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   /** What is seen in his hands. */
   private step = 0; private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
+  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private cords: Cords; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx; this.flat = flatGround(ctx);
@@ -207,7 +208,7 @@ export class Scene {
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
-    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
+    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.cords = new Cords(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
     ctx.release(COPIED);
   }
@@ -652,7 +653,7 @@ export class Scene {
       if (p instanceof Family) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), mood); } else if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.bare(look, dt);
-    this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground);
+    this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground); this.cords.update(dt, w);
     const aim = target && this.bodies.get(target.id), sits = aim instanceof Figure && aim.marked(true); if (this.aim !== aim) { if (this.aim instanceof Figure) this.aim.marked(false); this.aim = aim ?? null; }
     on(this.lock, !!target && !sits); if (target && !sits) { this.lock.scale(this.ctx.input?.device === 'touch' ? 1.8 : 1); this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {
