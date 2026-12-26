@@ -3,7 +3,7 @@
 // what sounded when, and mix.py makes a file out of it that one can listen to.
 import { writeFileSync } from 'node:fs';
 const P = await import('../gear/check-play.mjs'), G = await import('../gear/gear.ts'), F = await import('../fight/index.ts');
-const { Yard } = await import('../fight/yard.ts'), { Pack } = await import('../foes/pack.ts'), { Ear, LATER_HEARD, VOICES, saysOf, voices } = await import(process.env.EAR ?? './ear.ts'), { SOUNDS, MUSIC } = await import('../sounds.ts');
+const { Yard } = await import('../fight/yard.ts'), { Pack } = await import('../foes/pack.ts'), { Ear, LATER_HEARD, VOICES, placed, saysOf, voices } = await import(process.env.EAR ?? './ear.ts'), { SOUNDS, MUSIC } = await import('../sounds.ts');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 const [areas, gears, blows, SORTS] = await Promise.all(['areas', 'gear', 'blows', 'foes'].map(get)), DT = 1 / 60, folder = process.argv[2];
@@ -12,7 +12,7 @@ let faults = 0, checks = 0; const ok = (v, what) => { checks++; if (!v) { faults
 /** Stands in for the engine: writes down what is played, and when. `gone` is what is not in memory: at first all that comes later,
  *  but not the voices of the foes that are there. A released sound stays silent; music and loops fetch themselves. */
 function listener(kinds = []) {
-  const log = [], loops = [], here = kinds.flatMap(voices), gone = new Set(LATER_HEARD.filter((n) => !here.includes(n))); let t = 0, song = null;
+  const log = [], loops = [], here = [...kinds.flatMap(voices), ...areas.filter((a) => a.foes.some((f) => kinds.includes(f.kind))).flatMap((a) => placed(a.id)), ...kinds.flatMap((k) => (['gatherer', 'knotter', 'inverted', 'sweeper'].includes(k) ? placed('high') : []))], gone = new Set(LATER_HEARD.filter((n) => !here.includes(n))); let t = 0, song = null;
   const ctx = { load: async (names) => { for (const n of names) gone.delete(n); }, release: (names) => { for (const n of names) { ok(n !== song && !loops.some((l) => l.n === n && l.to === null), 'let go while it is heard: ' + n); gone.add(n); } }, audio: {
     play: (n, o = {}) => { ok(SOUNDS[n], 'no sound ' + n); ok(!gone.has(n), 'played, but not in memory: ' + n); ok(!(o.volume > 1) && o.volume > 0, `volume of ${n}: ${o.volume}`); log.push({ t, n, v: o.volume ?? 1, r: o.rate ?? 1 }); },
     music: (n, o = {}) => { song = n; gone.delete(n); ok(n === null || MUSIC[n], 'no music ' + n); log.push({ t, music: n, v: o.volume ?? 1, fade: o.fade ?? 0 }); },
@@ -121,14 +121,15 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
 { // What his own weapons say: every message has a sound that is there in every area, and a foe that pours is not heard twice
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w), at = { x: h.x, y: h.y, z: h.z }, foe = {}; let t = 0;
   const says = (n) => { const from = q.log.length; q.at(t += 1); ear.tell(n); ear.update(DT, false); return q.log.slice(from).filter((x) => x.n).map((x) => x.n.replace(/\d$/, '')); };
+  const NEEDS = { filled: 'ladle', stuck: 'casting-spike', glanced: 'casting-spike', fetched: 'casting-spike', printed: 'half-mold', skimmed: 'hand-scale', planted: 'prop-post', 'post-hit': 'prop-post', toppled: 'prop-post', pulled: 'prop-post' };
   for (const [kind, want, more] of [['poured', 'ladle-pours'], ['filled', 'ladle-fills'], ['cast', 'swing'], ['stuck', 'spike-holds', { count: 3 }], ['glanced', 'spike-springs'], ['fetched', 'spikes-back', { count: 2 }], ['printed', 'mold-prints'], ['skimmed', 'pan-takes', { count: 1 }], ['planted', 'post-stands'], ['post-hit', 'post-struck'], ['toppled', 'post-falls'], ['pulled', 'post-out']]) {
-    const got = says({ t: kind, who: h, at, ...more }); ok(got.includes(want), `${kind}: ${got}`); ok(!LATER_HEARD.some((n) => n.replace(/\d+$/, '') === want), want + ' is not always there');
+    if (NEEDS[kind]) w.deeds.worn.right = NEEDS[kind]; ear.update(DT, false); const got = says({ t: kind, who: h, at, ...more }); ok(got.includes(want), `${kind}: ${got}`);
   }
   for (const [n, want] of [[{ t: 'flask-given' }, 'flask-passes'], [{ t: 'flask-raised', what: 'more', level: 3 }, 'flask-holds-more'], [{ t: 'flask-raised', what: 'better', level: 3 }, 'flask-does-more'], [{ t: 'travelled', from: 'a', to: 'b' }, 'way-goes'], [{ t: 'arrived', rest: 'b' }, 'way-comes']]) { const got = says(n); ok(got.length === 1 && got[0] === want, `${n.t}: ${got}`); }
   // Every weapon bites with its own voice, and a quilt takes a blow as a quilt.
   const was = { ...w.deeds.worn };
-  for (const id of Object.keys(gears.weapons)) { w.deeds.worn.right = id; for (const way of ['plain', 'strong']) { const got = [ear.bite[way][0]]; ok(Object.keys(SOUNDS).some((n) => n.replace(/\d+$/, '') === got[0]) && !LATER_HEARD.some((n) => n.replace(/\d+$/, '') === got[0]) && (id === 'sword' || ['maul', 'pole', 'pendulum', 'coat-stand', 'hook', 'shears'].includes(id) || !['hit', 'hit-heavy'].includes(got[0])), `${id} bites: ${got}`); } }
-  w.deeds.worn.left = 'quilt'; { const got = says({ t: 'guarded', who: h, by: foe, at }); ok(got.length === 1 && got[0] === 'quilt-takes', 'quilt: ' + got); } Object.assign(w.deeds.worn, was);
+  for (const id of Object.keys(gears.weapons)) { w.deeds.worn.right = id; ear.update(DT, false); for (const way of ['plain', 'strong']) { const got = [ear.bite[way][0]]; ok(Object.keys(SOUNDS).some((n) => n.replace(/\d+$/, '') === got[0]) && ![...q.gone].some((n) => n.replace(/\d+$/, '') === got[0]) && (id === 'sword' || ['maul', 'pole', 'pendulum', 'coat-stand', 'hook', 'shears'].includes(id) || !['hit', 'hit-heavy'].includes(got[0])), `${id} bites: ${got}`); } }
+  w.deeds.worn.left = 'quilt'; ear.update(DT, false); { const got = says({ t: 'guarded', who: h, by: foe, at }); ok(got.length === 1 && got[0] === 'quilt-takes', 'quilt: ' + got); } Object.assign(w.deeds.worn, was);
   ok(!says({ t: 'poured', who: foe, at }).includes('ladle-pours'), 'a foe that pours is heard twice'); keep('tools', q, t);
 }
 { // The slab that sinks under whoever is heavy: heard from its first moment until it is down

@@ -1,0 +1,50 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "What is struck. Not made by Codex: the program is sound/bite.py.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker.",
+ "mood": "Heavy, plain, near.",
+ "music": [],
+ "effects": [
+  {
+   "name": "on-stone",
+   "seconds": 0.62,
+   "often": "often",
+   "what": "See the program, sound/bite.py.",
+   "zh": "打在石头上",
+   "count": 3
+  },
+  {
+   "name": "on-wood",
+   "seconds": 0.55,
+   "often": "often",
+   "what": "See the program, sound/bite.py.",
+   "zh": "打在木头上",
+   "count": 3
+  },
+  {
+   "name": "on-lead",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "See the program, sound/bite.py.",
+   "zh": "打在铅上",
+   "count": 3
+  },
+  {
+   "name": "on-iron",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "See the program, sound/bite.py.",
+   "zh": "打在铁上",
+   "count": 3
+  },
+  {
+   "name": "on-soft",
+   "seconds": 0.42,
+   "often": "often",
+   "what": "See the program, sound/bite.py.",
+   "zh": "打在布和身体上",
+   "count": 3
+  }
+ ]
+}

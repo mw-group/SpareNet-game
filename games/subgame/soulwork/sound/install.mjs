@@ -10,12 +10,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), tool = join(here, '../../art-tool'), sfx = join(here, '../assets/sfx');
-const sets = [['soulwork', 'fight'], ['soulwork-world', 'world'], ['soulwork-field', 'field'], ['soulwork-kin', 'kin'], ['soulwork-pillar', 'pillar'], ['soulwork-small', 'small'], ['soulwork-door', 'door'], ['soulwork-ui', 'ui'], ['soulwork-guide', 'guide'], ['soulwork-cast', 'cast'], ['soulwork-low', 'low'], ['soulwork-street', 'street'], ['soulwork-bear', 'bear'], ['soulwork-high', 'high'], ['soulwork-chain', 'chain'], ['soulwork-tools', 'tools'], ['soulwork-shots', 'shots'], ['soulwork-last', 'last'], ['soulwork-five', 'five']], build = (g) => join(tool, 'build/codex-sound', g);
+const sets = [['soulwork', 'fight'], ['soulwork-world', 'world'], ['soulwork-field', 'field'], ['soulwork-kin', 'kin'], ['soulwork-pillar', 'pillar'], ['soulwork-small', 'small'], ['soulwork-door', 'door'], ['soulwork-ui', 'ui'], ['soulwork-guide', 'guide'], ['soulwork-cast', 'cast'], ['soulwork-low', 'low'], ['soulwork-street', 'street'], ['soulwork-bear', 'bear'], ['soulwork-high', 'high'], ['soulwork-chain', 'chain'], ['soulwork-tools', 'tools'], ['soulwork-shots', 'shots'], ['soulwork-last', 'last'], ['soulwork-five', 'five'], ['soulwork-bite', 'bite']], build = (g) => join(tool, 'build/codex-sound', g);
 const all = 'soulwork-all', brief = join(tool, 'sound/briefs', all + '.json'), out = join(build(all), 'out');
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { encoding: 'utf8' }); if (r.status) throw new Error(cmd + ' failed: ' + (r.stderr || r.error)); return r.stdout; };
 
 const orders = sets.map(([g]) => JSON.parse(readFileSync(join(tool, 'sound/briefs', g + '.json'), 'utf8')));
 const joined = { ...orders[1], music: orders.flatMap((o) => o.music ?? []), effects: orders.flatMap((o) => o.effects) };
+// Made for weapons and foes as they were at first; nothing plays them any more.
+const UNUSED = new Set(['hit-bone', 'hit-stone', 'rule-swing', 'hit-rule', 'coins-swept']); joined.effects = joined.effects.filter((e) => !UNUSED.has(e.name));
 const names = joined.effects.map((e) => e.name), twice = names.filter((n, i) => names.indexOf(n) !== i);
 if (twice.length) throw new Error('named twice: ' + twice.join(', '));
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
