@@ -64,7 +64,7 @@ const PAPERS = ['look-rail'], BOARDS = ['look-wanted'];
 /** Painted blocks that are darker than their picture. */
 /** The upper edge of a slab. The old wall is painted darker by so much; where the two meet it is made as light as the other. */
 const EDGE = 0.04, OLD = 1.2;
-const SHADE: Record<string, string> = { path: '#c6c0b4', 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', under: '#8f8c86', counter: '#b5afa4', rail: '#dedad2' };
+const SHADE: Record<string, string> = { path: '#c6c0b4', 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', under: '#8f8c86', counter: '#b5afa4', berth: '#9c968e', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms; what is painted on `cast` half as far again: chain and ladles hang in one open well and would be seen changing. */
 const PLAIN = 32;
 /** From here on a thing that lies about shows its simple form. */
@@ -314,7 +314,7 @@ export class Scene {
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z) && !(q.part.kind === 'glb' && turnedAway(a.id, q.part.name, q.part.at![0], q.part.at![2], q.part.turn?.[1] ?? 0))) afar(q.pic, q.part);
     }
     if (low) {
-      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (a.id === 'field' || a.id === 'high' ? 3 : 2) : a.id === 'high' ? WIDE * 2 : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
+      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (['field', 'high', 'chain'].includes(a.id) ? 3 : 2) : a.id === 'high' || a.id === 'chain' ? WIDE * 2 : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
       // What the eye does not make way for (map/ground.ts, slim) is left out while it hides him, and so it is not one with the rest.
       const thin = a.walls.filter((q) => slim(q) && q.look !== 'rail' && q.y1 - q.y0 > 1.3 && q.y1 - q.y0 < 14), alone = new Map<Part, Loose['pieces'][0]>();
