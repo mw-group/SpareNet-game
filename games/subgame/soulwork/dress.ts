@@ -557,10 +557,12 @@ function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z:
         for (let y = w.y0 + 4.5 + dice(90) * 3, n = 91; y < w.y1 - 2; y += 4.5 + dice(n++) * 4) add(y, 1);
         rows.sort((p, q) => p[0] - q[0]); cols.sort((p, q) => p[0] - q[0]);
       }
+      // The end of a wall of rock is too narrow for the picture's own clefts: it gets dark patches, and is no lighter than rock in the shade.
+      const stub = !main && pic === 'crag' && all > 2;
       if (wild) out.faces.push({ x: cx, z: cz, pic, side: 'far', part: { kind: 'glb', name: 'p-face-1111', at: [cx, w.y0, cz], turn: [0, yaw, 0], scale: [size, all, 1], color: hex(want * 0.86 * deep((w.y0 + w.y1) / 2) / k) } });
-      const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !(wild && i > 0 && dice(200 + c * 13 + i * 7) < 0.3) ? 1 : 0);
+      const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !((wild ? i > 0 : stub) && dice(200 + c * 13 + i * 7) < (stub ? 0.45 : 0.3)) ? 1 : 0);
       for (let i = 0; i + 1 < rows.length; i++) {
-        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = under(cx + ox * 0.8, Math.max(w.y0, y0), cz + oz * 0.8) ? 0.86 : 1, color = hex(want * dark * deep((y0 + y1) / 2) * (worn ? 1.35 : 1) / k);
+        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = under(cx + ox * 0.8, Math.max(w.y0, y0), cz + oz * 0.8) ? 0.86 : 1, color = hex((stub ? Math.min(want, 0.8) * 0.88 : want) * dark * deep((y0 + y1) / 2) * (worn ? 1.35 : 1) / k);
         for (let c = 0; c + 1 < cols.length; c++) {
           const u0 = cols[c][0], u1 = cols[c + 1][0], m = (u0 + u1) / 2, x = cx + (main ? ux : 0) * m, z = cz + (main ? uz : 0) * m;
           const [L, R] = yaw === turn || !main ? [c, c + 1] : [c + 1, c], own = wild ? dimmed(color, 0.86 + 0.14 * dice(300 + clefts.filter((q) => q < m).length)) : color;
