@@ -47,20 +47,6 @@
    "count": 2
   },
   {
-   "name": "guide-takes",
-   "seconds": 1.4,
-   "often": "every ten minutes",
-   "what": "She stretches out a hand and takes the weight the player gives her. First the wide sleeve slides back (0 to 0.5 s); at exactly 0.6 s it comes to rest in her open palm: small, dull, dense, the only thing about her that weighs anything, like a warm pebble laid in a hand; then her sleeve settles under it. Loudest at 0.6 s. About -27 LUFS.",
-   "zh": "伸手接重量"
-  },
-  {
-   "name": "guide-cannot",
-   "seconds": 0.9,
-   "often": "now and then",
-   "what": "It is not enough: her hand rests on the seal and cannot press it down. A fingertip and a sleeve on paper, the faintest push, and then nothing. No refusal, no error sound; gentle. About -31 LUFS.",
-   "zh": "按不下去"
-  },
-  {
    "name": "guide-lifts",
    "seconds": 1.1,
    "often": "after every death",
