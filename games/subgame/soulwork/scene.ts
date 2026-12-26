@@ -153,7 +153,7 @@ export class Scene {
   private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   /** What is seen in his hands. */
   private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private leads: Lead; private cut: (b: Body) => Cut | null;
+  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx; this.flat = flatGround(ctx);
@@ -506,6 +506,8 @@ export class Scene {
     s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss(); this.rain(); this.leads.update(w, dt);
+    // A hot iron smokes a little, beside his right thigh.
+    if (w.hot && this.arms.right === 'smoothing-iron' && w.hero.stance !== 'dead' && (this.steam -= dt) <= 0) { this.steam = 0.45; const h = w.hero, q = h.face / DEG; this.burst('dust', { x: h.x + Math.cos(q) * 0.35, y: h.y + 0.75, z: h.z - Math.sin(q) * 0.35 }, 1, 0.5, 1.1, 0.7); }
     // Of the other areas only ground and rock, except close to the way that leads there.
     const den = Object.keys(SHUT).find((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)), hall = den && SHUT[den], home = den ?? w.here, inside = !!hall && (look.eye.y < hall.window[0] || look.eye.y > hall.window[1]) && !(hall.gap && through(look, hall.gap));
     // A way between two areas may be written down in either of them.
