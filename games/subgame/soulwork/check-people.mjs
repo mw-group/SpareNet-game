@@ -9,7 +9,7 @@ import { Folk } from './talk.ts';
 const MOST = [80, 38, 24], CRY = [20, 10, 7], PRESSES = 4;
 const TOO_MUCH = [/legend|it is said|\btare\b|swaddl|orphan|foundling|\bchild|knows you|remember|protect|quest|you must|—|…/i, /伝説|言い伝え|孤児|赤子|子ども|子供|守って|—|…/, /传说|据说|相传|孤儿|婴儿|孩子|皮重|认识你|认得你|护着|任务|—|…/];
 // Areas and foes still being made: what is missing there is told, not counted as a fault.
-const LATER = /^(field|pillar|foundry|low|shop|up)-/, made = new Set(areas.map((a) => a.id));
+const LATER = /^(field|pillar|foundry|low|shop|up|high|chain|mud|beam)-/, made = new Set(areas.map((a) => a.id));
 let faults = 0, count = 0;
 const fault = (where, what) => { faults++; console.log(`${where}: ${what}`); };
 const later = (excused, where, what) => (excused ? console.log(`(${where}: ${what}, yet)`) : fault(where, what));
@@ -26,9 +26,10 @@ const marks = new Set([...talks, ...areas.flatMap((a) => [...a.items, ...a.doors
 if (new Set(talks).size !== talks.length) fault('talks', 'an id twice');
 for (const p of stand) if (!all.people[p.who]) fault(p.id, 'stands there with nothing to say');
 for (const [who, p] of Object.entries(all.people)) {
-  if (!stand.some((q) => q.who === who)) later(/street|foundry|grinder|claimer/.test(who), who, 'stands nowhere');
+  if (!stand.some((q) => q.who === who)) later(/street|foundry|grinder|claimer|pair|beam/.test(who), who, 'stands nowhere');
+  if (p.from && !marks.has(p.from)) later(LATER.test(p.from), who, `no such mark: ${p.from}`);
   for (const m of p.away ?? []) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
-  if (p.until && !marks.has(p.until)) later(LATER.test(p.until), who, `no such mark: ${p.until}`);
+  for (const m of [p.until ?? []].flat()) if (!marks.has(m)) later(LATER.test(m), who, `no such mark: ${m}`);
   for (const t of p.talks) {
     if (t.lines.length > PRESSES) fault(t.id, `${t.lines.length} lines, at most ${PRESSES}`);
     t.lines.forEach((w, i) => words(`${t.id} ${i + 1}`, w, MOST));
@@ -40,6 +41,7 @@ for (const [who, p] of Object.entries(all.people)) {
   }
 }
 for (const [id, v] of Object.entries(all.voices)) v.forEach((w, i) => words(`voice ${id} ${i + 1}`, w, MOST));
+for (const [id, w] of Object.entries(all.ends)) words(`end ${id}`, w, MOST);
 for (const id of Object.keys(all.later)) if (!all.voices[id]) fault(id, 'dark until later, and nothing to say');
 for (const w of areas.flatMap((a) => a.windows ?? [])) if (!all.voices[w.id]) fault(w.id, 'a window with nothing behind it');
 for (const [f, c] of Object.entries(all.cries)) {
@@ -48,23 +50,25 @@ for (const [f, c] of Object.entries(all.cries)) {
 }
 
 // ───── Walks through the areas in every order, by the rules of talk.ts: every line must be heard in some walk, and nobody may be in two areas one can walk between.
-const WAYS = [['pillar', 'street', 'pillar-street'], ['street', 'foundry', 'way-foundry'], ['foundry', 'low', 'way-low'], ['gate', 'pillar', 'gate-swallower'], ['pillar', 'field', 'pillar-westgate'], ['field', 'gate', 'gate-pitdoor']];
+const WAYS = [['pillar', 'street', 'pillar-street'], ['street', 'foundry', 'way-foundry'], ['foundry', 'low', 'way-low'], ['gate', 'pillar', 'gate-swallower'], ['street', 'high', 'high-way'], ['low', 'chain', 'chain-way'], ['gate', 'mud', 'mud-way'], ['pillar', 'beam', 'beam-out'], ['pillar', 'field', 'pillar-westgate'], ['field', 'gate', 'gate-pitdoor']];
 /** What must be had first. Everything else in an area can be done as soon as one is there. */
-const FIRST = { 'pillar-plumb': 'pillar-straightener' };
-const HOME = { grinder: 'street', 'measurer-street': 'street', 'ahead-foundry': 'foundry', claimer: 'low' }, home = (who) => HOME[who] ?? stand.find((p) => p.who === who)?.id.split('-')[0] ?? (who.endsWith('-field') ? 'field' : 'pillar');
-const DEEDS = { street: ['way-foundry', 'shop-a-3', 'shop-b-3', 'up-3', 'up-4'], foundry: ['way-low'], low: ['low-bearer'], gate: ['gate-swallower'], pillar: ['pillar-street', 'pillar-westgate', 'pillar-straightener', 'pillar-plumb'], field: ['gate-pitdoor', 'field-gable', 'field-household'] };
+const FIRST = { 'pillar-plumb': 'pillar-straightener', 'high-way': 'low-bearer', 'chain-way': 'low-bearer', 'beam-out': 'high-gatherer' };
+/** Only one of the two can be done. */
+const EITHER = { 'chain-cut': 'chain-pulled', 'chain-pulled': 'chain-cut' };
+const HOME = { grinder: 'street', 'measurer-street': 'street', 'ahead-foundry': 'foundry', claimer: 'low', pair: 'chain', 'pair-street': 'street', 'ahead-beam': 'beam' }, home = (who) => HOME[who] ?? stand.find((p) => p.who === who)?.id.split('-')[0] ?? (who.endsWith('-field') ? 'field' : 'pillar');
+const DEEDS = { street: ['way-foundry', 'shop-a-3', 'shop-b-3', 'up-3', 'up-4', 'high-way'], foundry: ['way-low'], low: ['low-bearer', 'chain-way'], high: ['high-gatherer'], chain: ['chain-cut', 'chain-pulled'], mud: ['mud-spade'], beam: [], gate: ['gate-swallower', 'mud-way'], pillar: ['beam-out', 'pillar-street', 'pillar-westgate', 'pillar-straightener', 'pillar-plumb'], field: ['gate-pitdoor', 'field-gable', 'field-household'] };
 const things = areas.flatMap((a) => a.items.map((i) => [a.id, i.id, i.item])), wanted = new Set(Object.values(all.people).flatMap((p) => p.talks.map((t) => t.holds)).filter(Boolean));
 for (const w of wanted) if (!lie.has(w)) things.push([w === 'shoe-tag' ? 'low' : 'pillar', `later-${w}`, w]);
 const heard = new Set(), twice = new Set(); let seed = 1; const rnd = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
 for (let walk = 0; walk < 3000; walk++) {
   const folk = new Folk(all), d = { done: [], bag: {} }, been = new Set(['gate']); let at = 'gate';
-  for (let step = 0; step < 420; step++) {
+  for (let step = 0; step < 700; step++) {
     const open = WAYS.filter(([, , m]) => d.done.includes(m)), next = open.flatMap(([a, b]) => (a === at ? [b] : b === at ? [a] : []));
     const here = new Set([at]); for (let k = 0; k < 6; k++) for (const [a, b] of open) { if (here.has(a)) here.add(b); if (here.has(b)) here.add(a); }
-    const seen = new Map(); for (const who of Object.keys(all.people)) if (here.has(home(who)) && !folk.gone(who, d)) { const one = who.replace(/-(field|street|foundry)$/, ''); if (who === 'measurer-street' && !d.done.includes('measurer-street-first')) continue; if (seen.has(one)) twice.add(`${one}: ${seen.get(one)} and ${home(who)}, after ${d.done.filter((m) => !talks.includes(m)).join(' ')}`); seen.set(one, home(who)); }
+    const seen = new Map(); for (const who of Object.keys(all.people)) if (here.has(home(who)) && !folk.gone(who, d)) { const one = who.replace(/-(field|street|foundry|beam)$/, ''); if (who === 'measurer-street' && !d.done.includes('measurer-street-first')) continue; if (seen.has(one)) twice.add(`${one}: ${seen.get(one)} and ${home(who)}, after ${d.done.filter((m) => !talks.includes(m)).join(' ')}`); seen.set(one, home(who)); }
     const acts = [
       ...next.map((a) => () => { at = a; been.add(a); }), () => folk.rested(),
-      ...DEEDS[at].filter((m) => !d.done.includes(m) && (!FIRST[m] || d.done.includes(FIRST[m]))).map((m) => () => d.done.push(m)),
+      ...DEEDS[at].filter((m) => !d.done.includes(m) && (!FIRST[m] || d.done.includes(FIRST[m])) && !d.done.includes(EITHER[m])).map((m) => () => d.done.push(m)),
       ...things.filter(([a, id, item]) => a === at && wanted.has(item) && !d.done.includes(id)).map(([, id, item]) => () => { d.done.push(id); d.bag[item] = (d.bag[item] ?? 0) + 1; }),
       ...Object.keys(all.people).filter((who) => home(who) === at && !folk.gone(who, d) && !folk.silent(who, d)).flatMap((who) => Array(3).fill(() => folk.speak(who, d).forEach((l) => heard.add(l)))),
     ];

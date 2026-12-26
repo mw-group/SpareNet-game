@@ -21,7 +21,7 @@ interface Talk {
   lines: Words[];
   again?: Words[] | 'all';
 }
-interface Person { /** Gone for good once this mark is set. */ until?: string; /** Somewhere else from the first mark until the second. */ away?: [string, string]; talks: Talk[] }
+interface Person { /** Not here before this mark is set. */ from?: string; /** Gone for good once this mark is set, or one of these. */ until?: string | string[]; /** Somewhere else from the first mark until the second. */ away?: [string, string]; talks: Talk[] }
 
 const people: Record<string, Person> = {
   // ───────── The Weighing Gate ─────────
@@ -35,6 +35,13 @@ const people: Record<string, Person> = {
           ['You came from up there. Did you see him?', '上から来たんだろう。見なかったかい。', '你从上面来的，看见他没有？'],
         ],
         again: [['Seven bowls. Same as ever.', '七つだよ。いつもどおり。', '七只。照旧。']] },
+      { id: 'bowls-mud', after: ['bowls-first', 'mud-spade'],
+        lines: [
+          ['Mud on your shoes.', '靴に、泥がついてる。', '鞋上是泥。'],
+          ['It is soft down there, I suppose.', '下は、柔らかいんだろうね。', '底下是软的吧。'],
+          ['Leave them on. A floor can be swept.', '脱がなくていい。床は、掃けば済む。', '别脱了。地脏了能扫。'],
+        ],
+        again: [['Eat.', 'お食べ。', '吃。']] },
       { id: 'bowls-keep', after: ['bowls-first', 'low-bearer'],
         lines: [
           ['Seven bowls. Some have not been touched for days.', '七つ。何日も、手つかずのもあるけどね。', '七只。有几只，好些天没动过了。'],
@@ -110,6 +117,12 @@ const people: Record<string, Person> = {
         lines: [
           ['That is not one of our receipts.', 'それは、当方の預かり証ではございません。', '这不是我们的收条。'],
           ['It is a return. We take things in. We never send them back.', '返品票でございます。当方は、お返しはいたしません。', '这是退回单。我们只收，从来不退。'],
+        ],
+        again: [['Mind the step.', '段差に、お気をつけください。', '慢走，当心台阶。']] },
+      { id: 'keeper-recall', after: ['keeper-first'], holds: 'recall-slip',
+        lines: [
+          ['A receipt. Not one of ours.', '預かり証でございますね。当方のものではございません。', '是收条。不是我们开的。'],
+          ['We have never taken all of it from anybody.', 'すべてをお預かりしたことは、一度もございません。', '我们从来没有收过谁的全部。'],
         ],
         again: [['Mind the step.', '段差に、お気をつけください。', '慢走，当心台阶。']] },
       { id: 'keeper-tag', after: ['keeper-first'], holds: 'luggage-tag',
@@ -202,6 +215,38 @@ const people: Record<string, Person> = {
           ['"Leave it with me."', '「ここに、置いていきな」。', '“先放我这儿。”'],
           ['It means that. Nothing else.', 'そのままの意味です。ほかには、何も。', '就是这个意思。没有别的。'],
         ] },
+      { id: 'scribe-copyist', after: ['scribe-first'], holds: 'last-report', teaches: ['copyist'],
+        lines: [
+          ['It writes, "As before."', '「変わりなし」と書いています。', '它写的是，“照旧。”'],
+          ['Twice it very nearly wrote something else.', '二度、べつのことを書きかけています。', '有两回，它差一点写了别的。'],
+          ['One of them writes an address. I posted it. Nobody has come for it.', 'ひとりは、宛先を書いています。出しておきました。受け取りは、まだ。', '有一只写的是地址。我替它寄了，没有人来取。'],
+        ] },
+      { id: 'scribe-farewell', after: ['scribe-first'], holds: 'farewell', teaches: ['unsettled', 'planted'],
+        lines: [
+          ['The thin ones say, "Let me lie down."', '薄いほうは、「少し、寝かせて」。', '薄的那些说，“让我躺一会儿。”'],
+          ['The others say, "Deeper."', 'もう一方は、「もう少し、深く」。', '另一种说，“再深一点。”'],
+          ['One may leave them be, I think.', 'そっとしておいて、いいと思います。', '我想，可以不去打扰。'],
+        ] },
+      { id: 'scribe-chain', after: ['scribe-first'], holds: 'night-notes', teaches: ['listener', 'linked', 'scraper'],
+        lines: [
+          ['The one with its ear to the iron says, "Not so loud."', '鉄に耳をあてた者は、「もう少し、静かに」。', '耳朵贴着铁的说，“小声点。”'],
+          ['Those who hold hands ask, "Can you reach?"', '手をつないだ者たちは、「届く？」と。', '手拉着手的那些问，“够得着吗？”'],
+          ['The one who scrapes says, "Thicker again."', '削る者は、「また、厚くなった」。', '刮个不停的说，“又厚了。”'],
+          ['All of them seem to be speaking to somebody upstairs.', 'みな、上の階の誰かに言っているようです。', '听着，都像在对楼上说话。'],
+        ] },
+      { id: 'scribe-names', after: ['scribe-first'], holds: 'own-line', teaches: ['gatherer'],
+        lines: [
+          ['A page of names. The last one is his own.', '名前ばかりの紙です。最後のひとつは、本人の。', '一整页名字。最后一个是他自己。'],
+          ['What he says is, "Hold on."', 'あの者が言うのは、「つかまって」。', '他说的是，“抓紧。”'],
+          ['To whom, it does not say.', '誰に、とは書いてありません。', '对谁说的，没有写。'],
+        ] },
+      { id: 'scribe-rules', after: ['scribe-first'], holds: 'house-rules', teaches: ['inverted', 'sweeper', 'knotter'],
+        lines: [
+          ['The one with the board says, "Good morning." Nothing else.', '板を押す者は、「おはようございます」。それだけです。', '拿推板的说，“早上好。”没有别的。'],
+          ['On the ceiling it is, "Don\'t look down."', '天井では、「下を、見ないで」。', '天花板上是，“别往下看。”'],
+          ['The one with the ropes says, "You won\'t get lost."', '綱の者は、「もう、なくさない」。', '打结的说，“不会丢了。”'],
+          ['Polite, all of them.', 'みな、礼儀正しい方です。', '都很有礼貌。'],
+        ] },
       { id: 'scribe-neighbours', after: ['scribe-first'], holds: 'neighbours', teaches: ['weigher', 'underfloor', 'hungout'],
         lines: [
           ['"We are so glad for them." You mean, "When is it our turn?"', '「ほんとうに、おめでたい」。「うちの番は、いつ」、ですね。', '“真替他们高兴。”是想说，“什么时候轮到我家。”'],
@@ -244,6 +289,14 @@ const people: Record<string, Person> = {
   // Has been everywhere. Numbers always right, sides always the wrong way round: they are remembered as seen from above. Sits on one of the chairs.
   boaster: {
     talks: [
+      { id: 'boaster-recall', after: ['boaster-first'], holds: 'recall-slip',
+        lines: [
+          ['Let me see. "Received: all of it." What a dreadful hand.', '見せてみな。「受領。すべて」。ひどい字だ。', '我看看。“收到：全部。”这字真难看。'],
+          ['That calls for a story. A white house. A chair by the window.', 'ひとつ話してやろう。白い家だ。窓ぎわに、椅子がある。', '给你讲一个。白房子，窗边放着一把椅子。'],
+          ['Second door on the right. The key is on top of the frame.', '右の、二つめの扉。鍵は、鴨居の上だ。', '右边第二扇门。钥匙在门框上头。'],
+          ['I have never been there, mind.', '行ったことは、ないけどな。', '那地方我可没去过。'],
+        ],
+        again: [['Now the fourth on the left, that is worth a look.', '見るなら、左の四つめだな。', '要看就看左边第四扇。']] },
       { id: 'boaster-household', after: ['boaster-first', 'field-household'],
         lines: [
           ['You saw that table? I have sat at it.', 'あの食卓を見たのか。おれは着いたことがある。', '那张桌子，你看见了？我坐过。'],
@@ -374,6 +427,14 @@ const people: Record<string, Person> = {
           ['My doorstep has gone up two steps. I shall have to jump.', '敷居が、二段も上がった。跳ばなきゃ出られない。', '门槛高了两级。出门得跳了。'],
         ],
         again: [['Do not stand there. Grind.', '突っ立ってないで。研ぎな。', '别站着。磨。']] },
+      { id: 'grinder-chain', after: ['grinder-first', 'pair-first'],
+        lines: [
+          ['A chain. You want it cut?', '鎖か。切りたいのかい。', '链子。你要断开？'],
+          ['Did they both say so?', '二人とも、そう言ったのかい。', '他们两个都开口了？'],
+          ['I am asking a third time. Then I grind.', '三度めだよ。これを訊いたら、研ぐ。', '我问第三遍。问完就磨。'],
+          ['One stroke will do it now. Point to the wall.', 'これなら、一太刀だ。切っ先は、壁へ。', '现在一下就断。刀尖朝墙。'],
+        ],
+        again: [['I did not ask why.', 'わけは、訊かなかったよ。', '为什么，我没问。']] },
       { id: 'grinder-three', after: ['grinder-first', 'up-3'],
         lines: [
           ['Three times over. Good.', '三度めだね。よし。', '第三遍了。行。'],
@@ -401,6 +462,13 @@ const people: Record<string, Person> = {
   'measurer-street': {
     away: ['pillar-westgate', 'field-household'],
     talks: [
+      { id: 'measurer-street-high', after: ['measurer-street-first', 'high-gatherer'],
+        lines: [
+          ['One pace over. That is all.', '一歩あまる。それだけ。', '多出一步。没有别的了。'],
+          ['Nine times round, looking for it.', 'それを探して、九回まわった。', '为了找它，绕了九圈。'],
+          ['It is not on this street.', 'この通りには、ない。', '不在这条街上。'],
+        ],
+        again: [['One.', '一歩。', '一步。']] },
       { id: 'measurer-street-low', after: ['measurer-street-first', 'low-bearer'],
         lines: [
           ['Seven paces over. Yesterday it was eleven.', '七歩あまる。きのうは、十一歩だった。', '多出七步。昨天是十一步。'],
@@ -435,7 +503,8 @@ const people: Record<string, Person> = {
   // ───────── The Cold Foundry ─────────
   // One step ahead, once more for the first time. Sits at the end of the broken pier, where the grooves stop, and looks at the empty place.
   'ahead-foundry': {
-    away: ['gate-swallower', 'field-household'],
+    // Whoever has walked out on the beam finds him there, or not at all.
+    until: 'beam-out', away: ['gate-swallower', 'field-household'],
     talks: [
       { id: 'ahead-foundry-ship', after: ['ahead-foundry-first', 'low-bearer'],
         lines: [
@@ -494,6 +563,57 @@ const people: Record<string, Person> = {
         again: [['Not this one.', 'これは、違う。', '这块不是。'], ['Not this one either.', 'これも、違う。', '这块也不是。']] },
     ],
   },
+
+  // ───────── The Chain ─────────
+  // Two on one chain, at the gap in the last link: the light one floats above, the heavy one hangs below. One figure, one talk; the lines go by turns, and the light one begins (`again` too).
+  // Neither knows which of them is the prisoner. The hero cuts the chain, or stands heavy on the iron until it slips and both are back on the floor, or walks past.
+  pair: {
+    until: ['chain-cut', 'chain-pulled'],
+    talks: [
+      { id: 'pair-paper', after: ['pair-first'], holds: 'escort-order',
+        lines: [
+          ['Is that the order? Whose name is on it?', 'それ、あの書状か。名前は、どっちだ。', '是那张文书？上面写的谁？'],
+          ['There is a hole where the name was.', '名前のとこ、穴があいてる。', '写名字的地方是个洞。'],
+          ['Then it will be me.', 'じゃあ、おれだな。', '那就是我。'],
+          ['No. Me.', 'いや、おれだ。', '不，是我。'],
+        ],
+        again: [['Call it an even day.', '今日は、偶数の日ってことにしよう。', '今天就算双日吧。'], ['Fine.', 'いいよ。', '行。']] },
+      { id: 'pair-first',
+        lines: [
+          ['We agreed. Odd days he is the prisoner. Even days, I am.', '決めたんだ。奇数の日はあいつが囚人、偶数の日はおれ。', '说好的，单日他是犯人，双日我是。'],
+          ['And what is the date today?', 'で、今日は何日だ。', '那今天几号？'],
+          ['That is what we are quarrelling about.', 'だから、もめてる。', '所以才吵。'],
+        ],
+        again: [['I have got you.', 'つかまえてるからな。', '我拉着你呢。'], ['No. I have got you.', 'いや、つかまえてるのは、こっちだ。', '是我拉着你。']] },
+    ],
+  },
+  // The same two, back on the floor, up and down Morning Scale Street.
+  'pair-street': {
+    from: 'chain-pulled',
+    talks: [
+      { id: 'pair-street-first',
+        lines: [
+          ['You walk too fast.', '速いよ。', '你走太快。'],
+          ['You walk too slowly.', 'そっちが、遅いんだ。', '是你走太慢。'],
+          ['What is the date today?', '今日は、何日だ。', '今天几号？'],
+          ['Odd, I believe.', '奇数、だったかな。', '好像是单日。'],
+        ],
+        again: [['Then it is your turn.', 'じゃあ、おまえの番だ。', '那该你了。'], ['I know.', 'わかってる。', '知道。']] },
+    ],
+  },
+
+  // ───────── The Beam ─────────
+  // One step ahead, for the last time: beside the empty pan, his case at his feet. Only if his ship was seen (docs/PEOPLE.md 14). What comes after this is in `ends`.
+  'ahead-beam': {
+    from: 'ahead-foundry-ship',
+    talks: [
+      { id: 'ahead-beam-first',
+        lines: [
+          ['My turn, I think. I have practised this one.', 'わたしの番ですね。これは、練習しました。', '该我了吧。这个我练过。'],
+        ],
+        again: 'all' },
+    ],
+  },
 };
 
 /** What each foe says, over and over, while it was alive and since. Shown half a second before the blow `before`, once it has been taught. */
@@ -521,9 +641,20 @@ const cries: Record<string, { before: string | string[]; text: Words }> = {
   turntaker: { before: 'kneel', text: ['My turn now.', 'こんどは、わたし。', '换我了。'] },
   sunk: { before: 'reach', text: ['Pull me up.', '引きあげて。', '拉我一把。'] },
   allbearer: { before: ['offer', 'empty'], text: ['Give it to me.', 'こちらへ。', '给我吧。'] },
+  // Areas eight to ten: `before` is filled in when their blows are there.
+  inverted: { before: 'drop', text: ["Don't look down.", '下を、見ないで。', '别往下看。'] },
+  sweeper: { before: 'bow', text: ['Good morning.', 'おはようございます。', '早上好。'] },
+  knotter: { before: 'noose', text: ["You won't get lost.", 'もう、なくさない。', '不会丢了。'] },
+  gatherer: { before: 'noose', text: ['Hold on.', 'つかまって。', '抓紧。'] },
+  listener: { before: '', text: ['Not so loud.', 'もう少し、静かに。', '小声点。'] },
+  linked: { before: '', text: ['Can you reach?', '届く？', '够得着吗？'] },
+  scraper: { before: '', text: ['Thicker again.', 'また、厚くなった。', '又厚了。'] },
+  unsettled: { before: '', text: ['Let me lie down.', '少し、寝かせて。', '让我躺一会儿。'] },
+  planted: { before: '', text: ['Deeper.', 'もう少し、深く。', '再深一点。'] },
+  copyist: { before: '', text: ['As before.', '変わりなし。', '照旧。'] },
 };
 
-/** Behind the windows of Morning Scale Street. Nobody is ever seen. One line after the other, over the window, from some way off; whoever comes nearer hears nothing any more (street.ts). */
+/** Behind the windows of Morning Scale Street; overhead in the High Pan, through the ceiling (`morning`, `chair`, `forgot`, each in one place only); and `address`, what the one copyist writes who never strikes. Nobody is ever seen. One line after the other, over the window, from some way off; whoever comes nearer hears nothing any more (street.ts). */
 const voices: Record<string, Words[]> = {
   coat: [['"Not that coat. One hears you walk in it."', '「その服はよしな。歩くと音がする」', '“别穿那件。走路有声音。”'], ['"It is the only warm one."', '「あったかいのは、これだけなんだ」', '“就这一件暖和。”']],
   same: [['"How much, yesterday?"', '「きのうは、いくつだった」', '“昨天称了多少？”'], ['"The same as the day before."', '「おとといと同じ」', '“和前天一样。”'], ['"Good."', '「よし」', '“好。”']],
@@ -532,8 +663,24 @@ const voices: Record<string, Words[]> = {
   paint: [['"When we have enough, what colour for the door?"', '「足りたら、戸は何色にする」', '“攒够了，门漆什么颜色？”'], ['"The same as everybody."', '「みんなと同じでいい」', '“和大家一样。”']],
   horn: [['"There goes the horn again."', '「また、ラッパが言ってる」', '“喇叭又在说了。”'], ['"Somebody will go."', '「誰かが行くさ」', '“总有人去的。”']],
   lighter: [['"We are all a little lighter today."', '「今日は、みんな少し軽いね」', '“今天，大家都轻了一点。”'], ['"Who took it?"', '「誰が、取ったんだ」', '“谁拿走的？”']],
+  morning: [['"Good morning."', '「おはようございます」', '“早上好。”'], ['"Good morning. Light again today."', '「おはようございます。今日も、軽いですね」', '“早上好。今天也很轻。”']],
+  chair: [['"Was there not a chair here?"', '「ここに、椅子がありませんでしたか」', '“这里原来是不是有把椅子？”'], ['"Kindly do not ask twice."', '「二度は、お尋ねにならないで」', '“请不要问第二遍。”']],
+  forgot: [['"Good morning."', '「おはようございます」', '“早上好。”'], ['"Now what was I going to say."', '「いま、何を言おうとしたのでしょう」', '“刚才我要说什么来着。”']],
+  address: [['"Morning Scale Street, seventh window. Leave the light on."', '「朝秤通り、七つめの窓。灯りは、つけておく」', '“早秤街，第七扇窗。灯留着。”']],
 };
 /** Windows that are dark until this mark is set. */
 const later: Record<string, string> = { lighter: 'low-bearer' };
 
-export default { people, cries, voices, later };
+/** The last words. `ask`: he stands on the scale and asks, and only here the hero answers; both answers lead to the same end. The rest is said by the one who sets the bowls, at her table, one line in each end. */
+const ends: Record<string, Words> = {
+  ask: ['This time, did the needle move?', '今度は、針、動きましたか。', '这回，指针歪了没有？'],
+  no: ['No.', 'いいえ。', '没有。'],
+  noThen: ['Good. Keep left on your way back.', 'よかった。帰りは、左寄りで。', '那就好。回去靠左走。'],
+  little: ['A little.', '少しだけ。', '歪了一点。'],
+  littleThen: ['I see. I can still stand on it.', 'そうですか。でも、立っていられます。', '是吗。那也站得住。'],
+  given: ['I can clear the bowls now.', '椀、もう下げていいね。', '碗，可以收了。'],
+  cut: ['Sit. There will be some tomorrow, too.', '座って。明日もあるよ。', '坐吧。明天也有。'],
+  stood: ['His can cool a little first.', 'あの人のは、少し冷ましておくよ。', '他那碗，先凉一凉。'],
+};
+
+export default { people, cries, voices, later, ends };

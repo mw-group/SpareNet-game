@@ -73,6 +73,16 @@ const talks: Talk[] = [
     ['One can stand crooked. You do.', '傾いたままでも、立てるのね。あなたを見ていて、そう思う。', '歪着也能站。我看你就是。'],
   ] },
   // How he died last.
+  { id: 'guide-allbearer', after: 'low-bearer', lines: [
+    ['The great scale went a long way. I held on to the lamp.', '大秤が、大きく動いた。灯に、しがみついていたの。', '大秤走了好大一段。我抱着灯，没松手。'],
+    ['What you brought was not one part. There were many.', 'あなたが持ってきたのは、ひとつじゃなかった。たくさん。', '你带来的不是一份，是很多份。'],
+    ['All neatly stacked. A careful person.', 'どれも、きちんと積んであった。ていねいな人ね。', '码得整整齐齐。是个仔细的人。'],
+  ] },
+  { id: 'guide-gatherer', after: 'high-gatherer', lines: [
+    ['It is level. My lamp hangs straight, for once.', '水平になった。灯が、はじめてまっすぐ下がってる。', '平了。我的灯头一回挂得直。'],
+    ['There was rope in what you brought. Every end was tied off.', 'あなたが持ってきたなかに、綱があった。端は、ぜんぶ留めてあった。', '你带来的里面有绳子。绳头全都系好了。'],
+    ['One person should not have to hold that many.', 'あんなに、ひとりで持つものじゃない。', '一个人，不该拉那么多根。'],
+  ] },
   { id: 'guide-by-fall', by: 'fall', lines: [
     ['You fell. I heard the wind change its tune.', '落ちたのね。風の音が、変わったもの。', '你是掉下去的。我听见风换了个声音。'],
     ['I like to look down from the edge too. But I have a cord, and you have none.', '端から下をのぞくのは、わたしも好き。でも、わたしには紐がある。あなたにはない。', '我也爱站在边上往下看。可我有绳子，你没有。'],
@@ -169,6 +179,42 @@ const talks: Talk[] = [
     ['If you are light, it pulls you down. If you are heavy, you pull it out.', '軽ければ、引きこまれる。重ければ、引きあげてしまう。', '你轻，它拉你下去。你重，它给你带出来。'],
     ['It cannot leave the lead. Stone is safe.', '鉛の外へは出られない。石の上なら、平気。', '它离不开铅。站在石头上就没事。'],
   ] },
+  { id: 'guide-by-inverted', by: 'inverted', lines: [
+    ['It is above you. Watch the floor: the shadow stops first.', '頭の上にいるの。床を見て。先に、影が止まるから。', '它在你头顶上。看地，影子会先停住。'],
+    ['Where there is no ceiling, it has nothing to hold on to.', '天井のない所では、つかまるものがない。', '没有天花板的地方，它抓不住东西。'],
+  ] },
+  { id: 'guide-by-sweeper', by: 'sweeper', lines: [
+    ['The board does not hurt. What lies behind you does.', '板は、痛くないの。こわいのは、あなたの後ろ。', '板子不疼。要当心的是你背后。'],
+    ['It has to pull the board back. That takes a while.', '押したあと、板を引き戻すのに時間がかかる。', '推完了，它要把板子收回来，慢得很。'],
+  ] },
+  { id: 'guide-by-knotter', by: 'knotter', lines: [
+    ['A slack rope cannot be cut. Walk until it is tight.', 'たるんだ綱は、切れない。張るまで歩いて。', '绳子松着砍不断。走到它绷直。'],
+    ['Then strike once, hard.', 'そこで、一度、強く。', '然后重重砍一下。'],
+  ] },
+  { id: 'guide-by-listener', by: 'listener', lines: [
+    ['It listens to iron. Keep to the felt.', '鉄の音を聞いているの。毛氈の上を歩いて。', '它听的是铁。走毡子上。'],
+    ['Come up to it quietly, and there is nothing it can do.', 'そっとそばまで行けば、もう何もできない。', '轻轻走到它跟前，它就没办法了。'],
+  ] },
+  { id: 'guide-by-linked', by: 'linked', lines: [
+    ['If you are light, it lifts you. If you are heavy, down it comes.', '軽ければ、引きあげられる。重ければ、引きずりおろしてしまう。', '你轻，它提你上去。你重，它被你拽下来。'],
+    ['Where it sets you down, look about you.', '下ろされた所で、まわりを見てみて。', '它把你放下的地方，四处看看。'],
+  ] },
+  { id: 'guide-by-scraper', by: 'scraper', lines: [
+    ['In the red dust, it cannot see you either.', '赤い粉の中では、向こうも、あなたが見えていない。', '红粉里面，它也看不见你。'],
+    ['The bag is on its back.', '粉の袋は、背中にある。', '粉袋子在它背上。'],
+  ] },
+  { id: 'guide-by-unsettled', by: 'unsettled', lines: [
+    ['It only wants something heavy on top of it.', '重いものに、乗っていてほしいだけなの。', '它只是想有个重的压着。'],
+    ['You can also let it sleep.', 'そのまま、寝かせておいてもいい。', '也可以让它睡。'],
+  ] },
+  { id: 'guide-by-planted', by: 'planted', lines: [
+    ['Set a little weight down in front of it.', '目の前に、重みを少し置いてあげて。', '在它面前放下一点重量。'],
+    ['It will keep still after that.', 'そうすれば、もう動かないから。', '它就不再动了。'],
+  ] },
+  { id: 'guide-by-copyist', by: 'copyist', lines: [
+    ['Wet ink is slippery. Wait until it is dry.', '濡れた墨は、すべるの。乾くまで待って。', '湿的墨会滑。等它干。'],
+    ['When a page is done, it stops to blow on it.', '一枚書き終えると、手を止めて、吹いて乾かす。', '写完一张，它会停下来吹一吹。'],
+  ] },
   { id: 'guide-pressed', pressed: true, lines: [
     ['You are bending the lamp cord.', '灯の紐が、たわんでいる。', '灯绳都让你压弯了。'],
     ['You take one step, and the floor answers twice.', 'あなたが一歩あるくと、床が二度鳴るの。', '你走一步，地上响两声。'],
@@ -235,6 +281,15 @@ const talks: Talk[] = [
     ['Some of this street sinks under those who carry much.', 'この通りは、重い人が乗ると、沈むところがある。', '这条街，有几处，重的人站上去会沉。'],
     ['There is another street below. It goes on just the same.', '下に、もう一本、通りがある。そちらからも行ける。', '底下还有一条街，一样走得通。'],
     ['I stood there a long while. I am still up here.', 'わたしも、長いこと立ってみた。まだ、上にいる。', '我也站上去过，站了很久。我还在上面。'],
+  ] },
+  { id: 'guide-high', area: 'high', lines: [
+    ['It is worn very bright, up there.', '上のほうが、よく光ってる。', '上面磨得很亮。'],
+  ] },
+  { id: 'guide-chain', area: 'chain', lines: [
+    ['Somebody has just changed the padding.', '誰か、詰めものを替えたばかりね。', '有人刚换过垫的。'],
+  ] },
+  { id: 'guide-mud', area: 'mud', lines: [
+    ['It is soft.', 'やわらかい。', '是软的。'],
   ] },
   { id: 'guide-receipts', area: 'gate', lamps: 2, lines: [
     ['Receipts all over the weighing hall, ankle deep.', '量りの間は、預かり証だらけ。くるぶしまである。', '称重厅里到处是收条，积到脚踝那么深。'],
