@@ -339,8 +339,8 @@ export function dress(a: Area, kit: Kit): Dressed {
   unglued(out.parts);
   // Only now is it settled how thick each piece is: a thin one across, leaning with it, shuts the open end.
   for (const [p, d] of blunt) {
-    const yaw = p.turn[1] / DEG, lean = p.turn[2] / DEG, l = (p.scale[0] * 2 + 0.003) * d, at: [number, number, number] = [p.at[0] + Math.cos(yaw) * Math.cos(lean) * l, p.at[1] + Math.sin(lean) * l, p.at[2] - Math.sin(yaw) * Math.cos(lean) * l];
-    const cap: Part = { kind: 'glb', name: plain(p.name), at, turn: [-p.turn[2], p.turn[1] + 90, 0], scale: [p.scale[2] * 0.5 / 4 * 1.01, p.scale[1] * 1.002, 0.002], ...(p.color ? { color: p.color } : {}) }; shuts.set(cap, d); out.parts.push({ x: at[0], z: at[2], part: cap });
+    const yaw = p.turn[1] / DEG, lean = p.turn[2] / DEG, l = (p.scale[0] * 2 + 0.0006) * d, at: [number, number, number] = [p.at[0] + Math.cos(yaw) * Math.cos(lean) * l, p.at[1] + Math.sin(lean) * l, p.at[2] - Math.sin(yaw) * Math.cos(lean) * l];
+    const cap: Part = { kind: 'glb', name: plain(p.name), at, turn: [-p.turn[2], p.turn[1] + 90, 0], scale: [p.scale[2] * 0.5 / 4 * 1.001, p.scale[1], 0.002], ...(p.color ? { color: p.color } : {}) }; shuts.set(cap, d); out.parts.push({ x: at[0], z: at[2], part: cap });
   }
   lays(a, out); chipped(a, out);
   if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q; if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
@@ -527,7 +527,7 @@ function flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z:
   /** Whether a point lies in one of the walls beside this one. */
   const filled = (w: Wall, x: number, y: number, z: number): boolean => flat.some((q) => { if (q === w || y < q.y0 - 0.01 || y > q.y1 + 0.01) return false; const e = ends.get(q); if (!e) return false; const l = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), dx = (q.b[0] - q.a[0]) / l, dz = (q.b[1] - q.a[1]) / l, u = (x - q.a[0]) * dx + (z - q.a[1]) * dz, v = (x - q.a[0]) * -dz + (z - q.a[1]) * dx, j = v > 0 ? 0 : 1; return Math.abs(v) < q.t / 2 + 0.005 && u > -e.a[j] - 0.005 && u < l + e.b[j] + 0.005; });
   for (const w of a.walls) {
-    const rock = pics[w.look] ?? (gloom && w.look === 'low' && w.y1 - w.y0 < 0.6 ? 'masonry' : undefined); if (!rock || w.door || out.gone.has(w) || out.body.has(w) || kit.skin?.[w.look]) continue;
+    const rock = pics[w.look] ?? (gloom && w.look === 'low' && w.y1 - w.y0 < 0.6 ? 'oldstone' : undefined); if (!rock || w.door || out.gone.has(w) || out.body.has(w) || kit.skin?.[w.look]) continue;
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], bare = Math.hypot(dx, dz); if (bare < 0.05) continue;
     const ux = dx / bare, uz = dz / bare;
     // At a corner each side goes on until it meets the side of the other wall, else a notch stays open there.

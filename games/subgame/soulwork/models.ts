@@ -204,7 +204,7 @@ export const CHIPS: { kind: 'glb'; name: string; at: [number, number, number]; t
 /** The new walls: which picture lies on a wall of that look, and on the parts that keep their shape. */
 const STONES = { corner: 'masonry', low: 'masonry', pillar: 'masonry', 'wall-top': 'masonry', 'cliff-top': 'crag', cliff: 'crag', 'cliff-b': 'crag', buttress: 'masonry', 'buttress-high': 'masonry', earth: 'crag' };
 export const WALLPICS: Record<string, { looks: Record<string, string>; parts: Record<string, string>; /** The picture for rock that somebody has hewn: where there is a roof over it. */ hewn?: string; /** How light the rock is, from one height to the next. */ gloom?: [y: number, light: number][]; /** A road too narrow for two: x0, z0, x1, z1 and the height of its floor. At the height of the shoulders its walls are rubbed pale. */ rubbed?: [number, number, number, number, number] }> = {
-  foundry: { looks: { shaft: 'crag', cliff: 'crag', pillar: 'oldstone', under: 'oldstone' }, parts: { low: 'masonry' }, hewn: 'oldstone', gloom: [[-50, 0.92], [-34, 0.8], [-8, 0.7], [24, 0.72], [60, 0.85]], rubbed: [45, 6, 128, 31, -52] },
+  foundry: { looks: { shaft: 'crag', cliff: 'crag', pillar: 'oldstone', under: 'oldstone' }, parts: { low: 'oldstone' }, hewn: 'oldstone', gloom: [[-50, 0.92], [-34, 0.8], [-8, 0.7], [24, 0.72], [60, 0.85]], rubbed: [45, 6, 128, 31, -52] },
   gate: { looks: { wall: 'masonry', cliff: 'crag', earth: 'crag' }, parts: STONES }, field: { looks: { wall: 'masonry', cliff: 'crag', earth: 'crag' }, parts: STONES },
   pillar: { looks: { wall: 'oldstone', cliff: 'oldstone', shaft: 'oldstone', 'shaft-old': 'oldstone', under: 'oldstone' }, parts: Object.fromEntries(Object.keys(STONES).map((n) => [n, 'oldstone'])) },
 };
