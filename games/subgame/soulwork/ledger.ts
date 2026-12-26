@@ -50,7 +50,7 @@ export class Ledger extends Leaf {
     this.list.slice(worn ? 0 : this.page * per, worn ? 8 : (this.page + 1) * per).forEach(({ id, slot }, i) => {
       const l = x0 + (i % cols) * cw, t = y0 + Math.floor(i / cols) * ch, ix = l + (cw - z) / 2, iy = t + (worn ? 50 : 4);
       if (slot) g.mid(l + 5, t + 4, cw - 10, 34, s.say(slot), touch ? 24 : 18, FAINT);
-      if (id && s.has('ui-things')) { g.thing(id, ix, iy, z); if (d.bag[id] > 1) g.number(l + cw - 2, iy + z - (touch ? 22 : 18), d.bag[id], touch ? 24 : 18, true); if (d.up[id]) { g.pic('n+', ix + 4, iy + z - 22, 14, 28); g.number(ix + 14, iy + z - 22, d.up[id], 20); } if (!worn && gear.wears(d, id)) g.pic('worn', l + cw - (touch ? 40 : 32), t - 4, touch ? 36 : 30, touch ? 36 : 30, 1, -9); }
+      if (id && s.has('ui-things')) { g.thing(id, ix, iy, z); if (d.bag[id] > 1) g.number(l + cw - 2, iy + z - (touch ? 22 : 18), d.bag[id], touch ? 24 : 18, true); if (d.up[id]) { g.pic('tab', ix - 14, iy + z - 17, 38, 25); g.pic('n+', ix - 9, iy + z - 18, 13, 26); g.number(ix + 3, iy + z - 17, d.up[id], 18); } if (!worn && gear.wears(d, id)) g.pic('worn', l + cw - (touch ? 40 : 32), t - 4, touch ? 36 : 30, touch ? 36 : 30, 1, -9); }
       else g.pic('ring', ix + z * 0.2, iy + z * 0.2, z * 0.6, z * 0.6, 0.28);
       const under = g.pic('brush', l + 4, iy + z + (worn ? 6 : 1), cw - 8, touch ? 16 : 12); under.off = true; g.lay(under);
       this.place(g, l, t, cw, worn ? 170 : ch - 4, () => this.choose(id, slot), { loose: true, slow: true, on: (on) => { under.off = !on; g.lay(under); if (on) this.about(id || null, slot); } });
@@ -98,12 +98,17 @@ export class Ledger extends Leaf {
   /** Four strokes of ink, long or short among all weapons there are; the thin line below each is the weapon he holds. */
   private against(id: string, x: number, t: number, w: number): void {
     const s = this.s, p = this.side, touch = s.touch, h = touch ? 37 : 39, now = this.w.deeds.worn.right, me = this.feel(id), it = now && now !== id ? this.feel(now) : null; if (!me) return;
-    const all = Object.keys(gear.tables().weapons).map((k) => this.feel(k)).filter((v) => !!v), l = x + (touch ? 104 : 88), long = w - (l - x);
+    const all = Object.keys(gear.tables().weapons).map((k) => this.feel(k)).filter((v) => !!v), l = x + (touch ? 104 : 88), off = it ? (touch ? 96 : 78) : 0, long = w - (l - x) - off;
     ['quick', 'far', 'hard', 'heavy'].forEach((k, i) => {
       const y = t + i * h, of = all.map((v) => v[i]), lo = Math.min(...of), hi = Math.max(...of), share = (v: number): number => 0.16 + 0.84 * (hi > lo ? (v - lo) / (hi - lo) : 1), b = p.fit(x, y, l - x - 8, h, s.say('w-' + k), touch ? 26 : 19, DARK);
-      b.y = y + h / 2; p.lay(b); new Stroke(p, 'grey', l, y + (it ? 5 : 10), long, 17).set(share(me[i])); if (it) p.pic('line', l, y + 26, long * share(it[i]), 5, 0.75);
+      b.y = y + h / 2; p.lay(b); new Stroke(p, 'grey', l, y + (it ? 5 : 10), long, 17).set(share(me[i])); if (it) { p.pic('line', l, y + 26, long * share(it[i]), 5, 0.75); const [text, same] = this.apart(i, me[i], it[i]), q = p.fit(x + w, y, off - 8, h, text, touch ? 25 : 19, same ? PALE : INK, { at: 2 }); q.y = y + h / 2; p.lay(q); }
     });
     if (it) p.fit(x + w, t + 4 * h - 2, w, 26, s.say('w-now', named(s, this.t, now!)), touch ? 21 : 16, FAINT, { at: 2 });
+  }
+  /** How much more or less than the one in his hand: how quick in hundredths, how far in metres, how hard and how heavy as they are. */
+  private apart(i: number, a: number, b: number): [text: string, same: boolean] {
+    const s = this.s, by = i === 0 ? Math.round((a / b - 1) * 100) : i === 1 ? Math.round((a - b) * 10) / 10 : Math.round(a - b), sign = s.say(by < 0 ? 'd-less' : 'd-more'), n = Math.abs(by);
+    return by === 0 ? [s.say('d-same'), true] : [i === 0 ? s.say('d-share', n, sign) : i === 1 ? s.say('d-metre', n.toFixed(1), sign) : sign + n, false];
   }
   /** The picture in the common file is small: the large one is fetched and laid over it. */
   private sharp(id: string, small: Bit | null, z: number): void {
@@ -124,16 +129,17 @@ export class Ledger extends Leaf {
     for (let i = 0; i < most; i++) { p.thing(stud, x + i * (z + 6), 214, z, i < n ? 1 : 0.2); }
     const rows = this.acts(id), h = rows.length > 4 ? (touch ? 50 : 47) : rows.length > 3 ? 54 : 62;
     rows.forEach((r, i) => { const y = 276 + i * h, c = r.dead ? PALE : INK; if (i === this.row && this.deep) p.pic('mark', x - 14, y - 4, w + 26, h - 4); const b = p.fit(x, y + 10, r.note ? w * (r.label.length < 4 ? 0.2 : 0.52) : w, h - 14, r.label, touch ? 28 : 23, c); b.y = y + h / 2 - 5; p.lay(b); if (r.note) { const q = p.fit(x + w, y + 10, w * (r.label.length < 4 ? 0.78 : 0.46), h - 14, r.note, touch ? 25 : 19, r.dead ? PALE : FAINT, { at: 2 }); q.y = y + h / 2 - 5; p.lay(q); } p.zone(x - 14, y - 4, w + 26, h - 2, () => { if (this.deep && this.row === i) { if (!s.touch) this.press(); } else { this.deep = true; this.row = i; s.hear('ui-move', 0.7); this.about(id); } }); });
-    const tell = rows[this.deep ? this.row : 0]?.tell; if (tell) { const all = tell.split('\n'), z = touch ? 25 : 19, one = z * 1.7; all.forEach((q, i) => p.fit(x, 276 + rows.length * h + 8 + i * one, w - (touch ? 158 : 136), all.length > 1 ? one : 112, q, z, DARK)); }
+    const tell = rows[this.deep ? this.row : 0]?.tell; if (tell) { const all = tell.split('\n'), z = touch ? 25 : 19, one = z * 1.7; all.forEach((q, i) => p.fit(x, 276 + rows.length * h + 8 + i * one, w - (rows.length > 3 ? (touch ? 158 : 136) : 0), all.length > 1 ? one : 112, q, z, DARK)); }
     this.button(x, w, s.say(this.deep ? rows[this.row]?.does ?? 'nail' : 'choose'), this.deep && rows[this.row]?.dead);
   }
   /** Whether the hand is on the right page, and on which line of it. */
   private deep = false; private row = 0;
   private acts(id: string): { label: string; note?: string; /** The word on the slip that does it. */ does?: string; dead: boolean; tell?: string; to: () => Deeds | null }[] {
-    const s = this.s, d = this.w.deeds, p = gear.improvePrice(d, id), n = (d.up[id] ?? 0) + 1, cost = p ? s.say('rivets', p.stuff, p.weight) : '', cut = gear.mayCut(d, id), un = cut || (d as gear.Cuts).cuts?.[id] ? s.say('cutUndo') : '';
-    return [{ label: p ? `+${n}` : s.say('full'), note: cost, dead: !gear.improve(d, id), tell: un, to: () => gear.improve(this.w.deeds, id) },
+    const s = this.s, d = this.w.deeds, p = gear.improvePrice(d, id), n = (d.up[id] ?? 0) + 1, cost = p ? s.say('rivets', p.stuff, p.weight) : '', cut = gear.mayCut(d, id), un = cut || (d as gear.Cuts).cuts?.[id] ? s.say('cutUndo') : '', I = gear.tables().improve,
+      short = p ? [p.stuff - (d.bag[I.item] ?? 0), p.weight - d.weight] : [0, 0], lack = [short[0] > 0 ? s.say('lackStud', short[0]) : '', short[1] > 0 ? s.say('lackWeight', short[1]) : ''].filter(Boolean).join('\n');
+    return [{ label: p ? `+${n}` : s.say('full'), note: cost, dead: !gear.improve(d, id), tell: lack || un, to: () => gear.improve(this.w.deeds, id) },
       ...(p && cut ? (['lead', 'hollow'] as const).map((c) => ({ label: s.say(c === 'lead' ? 'cutLead' : 'cutHollow', n), note: cost, dead: !gear.improve(d, id, c), tell: s.say(c === 'lead' ? 'cutLeadT' : 'cutHollowT'), to: () => gear.improve(this.w.deeds, id, c) })) : []),
-      ...this.trade(id), { label: s.say('undo'), dead: !gear.undo(d, id), tell: un, to: () => gear.undo(this.w.deeds, id) }];
+      ...this.trade(id), { label: s.say('undo'), note: s.say('weighing', '', I.undo), dead: !gear.undo(d, id), tell: un, to: () => gear.undo(this.w.deeds, id) }];
   }
   /** The work in the weapon he holds goes over to this one, and this one's to his; both are told as they would be then. */
   private trade(id: string): { label: string; does: string; dead: boolean; tell: string; to: () => Deeds | null }[] {
