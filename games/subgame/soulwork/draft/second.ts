@@ -1,7 +1,7 @@
 // What the people of the second three areas say (docs/PEOPLE.md twelve, docs/STREET.md): Morning Scale Street, the Cold Foundry, the Low Pan. Same rules as content/people.ts, into which it goes when the areas are there.
-// Marks still to be made: pillar-streetdoor (door), up-3 and up-4 (first weapon that far), street-shop-a, -b, -c (enough was paid there: the house is empty), low-bearer (the boss of the Low Pan). Things: shoe-tag, neighbours.
+// Marks still to be made: pillar-streetdoor (door), up-3 and up-4 (first weapon that far), shop-<name>-1, -2, -3 (paid there so far; at the last the house is empty; street-shop-a, -b below stand for the last mark of two shops until 06 has named them), low-bearer (the boss of the Low Pan). Things: shoe-tag, neighbours.
 type Words = [en: string, ja: string, zh: string];
-interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; /** Handed to the hero after the last line. */ gives?: string; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
+interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; /** Handed to the hero after the last line. */ gives?: string; /** How many of it, one if left out. */ many?: number; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
 interface Person { until?: string; away?: [string, string]; talks: Talk[] }
 
 export const people: Record<string, Person> = {
@@ -9,8 +9,9 @@ export const people: Record<string, Person> = {
   // Grinds, and forges nothing new. Speaks to the blade, in halves of sentences. The hands shake; that is seen, not said.
   grinder: {
     talks: [
-      { id: 'grinder-gift', after: ['grinder-three', 'up-4'], gives: 'rivet',
+      { id: 'grinder-gift', after: ['up-4'], gives: 'rivet', many: 2,
         lines: [
+          ['Four times over. I have not seen many.', '四度、研いである。そう何本も見ていない。', '四遍。磨到这么多遍的，我没见过几把。'],
           ['This box of filings. I was saving it for myself.', 'この箱の粉。自分で使うつもりで、貯めてた。', '这一匣铁末，本来是给自己攒的。'],
           ['It came off blades. Let it go back to one.', '刃から落ちたものだ。刃に返すよ。', '刀上磨下来的，还给刀。'],
           ['My doorstep has gone up two steps. I shall have to jump.', '敷居が、二段も上がった。跳ばなきゃ出られない。', '门槛高了两级。出门得跳了。'],
@@ -104,7 +105,7 @@ export const people: Record<string, Person> = {
         lines: [
           ['First time? I believe there used to be a ship here.', 'はじめてですか。ここには、船があったような気がします。', '头一回来？从前这里好像有条船。'],
           ['I thought I would wait a little.', '少し、待ってみようかと。', '我想着，等一等看。'],
-          ['Mind the grooves. They go on, and the floor does not.', '溝に気をつけて。床のほうが、先に終わります。', '当心那两道槽。槽没有完，地先完了。'],
+          ['Mind your step. There was no rail last time either.', '足もとに気をつけて。前に来たときも、手すりはなかった。', '当心脚下。上回来，这里也没有栏杆。'],
         ],
         again: 'all' },
     ],
@@ -116,12 +117,12 @@ export const people: Record<string, Person> = {
     talks: [
       { id: 'claimer-found', after: ['claimer-first', 'low-bearer'],
         lines: [
-          ['Here it is. This one, I think.', 'ありました。たぶん、これです。', '找到了。大概是这一块。'],
+          ['A window there. A kettle. Mine is this square one, I think.', 'そこに窓。やかんもある。わたしのは、たぶん、この四角いのです。', '那边有窗，有壶。我的，大概是方的这一块。'],
           ['I picked it up, and my legs knew it.', '持ちあげたら、足のほうがわかりました。', '一抱起来，腿就知道了。'],
           ['And if it is not mine, never mind. Somebody has to claim it.', '違っていても、いいんです。誰かが引き取らないと。', '不是我的也行。总得有人领。'],
         ],
         again: [['Heavy. Yes.', '重いですね。ええ。', '沉。是沉。']] },
-      { id: 'claimer-tag', after: ['claimer-first'], holds: 'shoe-tag',
+      { id: 'claimer-tag', after: ['claimer-found'], holds: 'shoe-tag',
         lines: [
           ['That tag is not mine. It says shoes.', 'その札は、わたしのじゃない。靴、と書いてある。', '那块牌子不是我的。写的是鞋。'],
           ['Twenty-six pairs. Who walks that much?', '二十六足。そんなに歩く人が、いますかね。', '二十六双。谁走得了那么多路。'],
@@ -146,7 +147,10 @@ export const voices: Record<string, Words[]> = {
   sum: [['"Three hundred and six. Three hundred and seven."', '「三百六。三百七」', '“三百零六。三百零七。”'], ['"Supper."', '「ごはんだよ」', '“吃饭了。”'], ['"One. Two."', '「一。二」', '“一。二。”']],
   paint: [['"When we have enough, what colour for the door?"', '「足りたら、戸は何色にする」', '“攒够了，门漆什么颜色？”'], ['"The same as everybody."', '「みんなと同じでいい」', '“和大家一样。”']],
   horn: [['"There goes the horn again."', '「また喇叭が言ってる」', '“喇叭又在说了。”'], ['"Somebody will go."', '「誰かが行くさ」', '“总有人去的。”']],
+  lighter: [['"We are all a little lighter today."', '「今日は、みんな少し軽いね」', '“今天，大家都轻了一点。”'], ['"Who took it?"', '「誰が、取ったんだ」', '“谁拿走的？”']],
 };
+/** Windows that are dark until something has been done. */
+export const later: Record<string, string> = { lighter: 'low-bearer' };
 
 /** For those of the first three areas, put before their `-first`. */
 export const more: Record<string, Talk[]> = {
@@ -174,24 +178,52 @@ export const more: Record<string, Talk[]> = {
           ['They all washed their bowls before they went.', 'みんな、椀を洗ってから行ったね。', '他们走以前，碗都洗干净了。'],
         ],
         again: [['Eat.', 'お食べ。', '吃。']] },
+      { id: 'bowls-shoes', after: ['bowls-first', 'keeper-shoes'],
+        lines: [
+          ['New shoes. Go round the wet part.', '新しい靴だね。濡れたところは、よけて。', '换鞋了。湿的地方绕一下。'],
+        ],
+        again: [['Eat.', 'お食べ。', '吃。']] },
   ],
   scribe: [
+      { id: 'scribe-shoes', after: ['scribe-first', 'keeper-shoes'],
+        lines: [
+          ['Twenty-six pairs, I hear, and not one note.', '靴が二十六足。書きつけは、一枚もなかったそうですね。', '听说二十六双鞋，一张字条也没有。'],
+          ['Where nothing is written, I cannot read.', '字のないものは、わたしには読めません。', '没有写字的，我读不出来。'],
+        ] },
+      { id: 'scribe-turns', after: ['scribe-first'], holds: 'turns', teaches: ['turntaker'],
+        lines: [
+          ['"Each of us one stretch." You mean, "Let me."', '「一人ひと区切りずつ」。「わたしが」、ですね。', '“一人一段。”是想说，“我来。”'],
+          ['The two on the road say, "My turn now."', '道にいる二人は、「こんどは、わたし」と。', '路上那两个说的是，“换我了。”'],
+          ['Only one of them says it.', '言っているのは、ひとりだけです。', '说话的，只有一个。'],
+        ] },
+      { id: 'scribe-fifth', after: ['scribe-first'], holds: 'fifth-street', teaches: ['paving', 'sunk'],
+        lines: [
+          ['"Residents of the Fourth." You mean, "We did not wait."', '「四番通りの皆さまは」。「待ちませんでした」、ですね。', '“第四条街的各位。”是想说，“我们没有等。”'],
+          ['The one lying in the road says, "Step here."', '道に伏せている者は、「こっちを踏んで」。', '趴在路上的说，“踩这边。”'],
+          ['By the dark windows it is, "Pull me up."', '灯の消えた窓のそばでは、「引きあげて」。', '灯灭了的窗子边上，是，“拉我一把。”'],
+        ] },
+      { id: 'scribe-put', after: ['scribe-first'], holds: 'put-it-here', teaches: ['allbearer'],
+        lines: [
+          ['"Leave it with me."', '「ここに、置いていきな」。', '“先放我这儿。”'],
+          ['It means that. Nothing else.', 'そのままの意味です。ほかには、何も。', '就是这个意思。没有别的。'],
+        ] },
       { id: 'scribe-neighbours', after: ['scribe-first'], holds: 'neighbours', teaches: ['weigher', 'underfloor', 'hungout'],
         lines: [
           ['"We are so glad for them." You mean, "When is it our turn?"', '「ほんとうに、おめでたい」。「うちの番は、いつ」、ですね。', '“真替他们高兴。”是想说，“什么时候轮到我家。”'],
           ['The one who goes from door to door says, "Heavier than yesterday."', '戸ごとに回る者は、「昨日より、重い」。', '挨家称的那些说，“比昨天重。”'],
           ['Under the floor it is, "It\'s mine." On the line, "Peg me tighter."', '床下では「わたしのだ」。綱の上では「もっと、きつく留めて」。', '地板下是，“是我的。”绳上是，“夹紧一点。”'],
         ] },
-    { id: 'scribe-seventeen', after: ['scribe-first'], holds: 'seventeen', teaches: ['ladler', 'miscast', 'trimmer'],
+    { id: 'scribe-seventeen', after: ['scribe-first'], holds: 'seventeen', teaches: ['ladler', 'miscast', 'trimmer', 'striker'],
       lines: [
         ['"Keep it." You mean, "I cannot do it again."', '「とっておけ」。「もう、できない」、ですね。', '“留着吧。”是想说，“我下不了手了。”'],
         ['At the pool they say, "Once more." And at the bench, "Too much."', '池のそばでは「もういちど」。台のほうでは「はみだしてる」。', '池子边上是，“再来一遍。”台子那边是，“多了。”'],
         ['And what was melted down says, "Not forgotten."', '溶かされたものは、「まだ、覚えてる」と。', '化掉的那些说，“还记得。”'],
+        ['The two with hammers only say, "Your turn."', '槌の二人は、「つぎ、そっち」。それだけです。', '拿锤的两个只说，“该你了。”'],
       ] },
   ],
 };
 
-/** What the foes of the street and the foundry say (docs/STREET.md, docs/FOUNDRY.md). `before`: 02 fills in the blow. */
+/** What the foes of the street and the foundry say (docs/STREET.md, FOUNDRY.md, LOWPAN.md, FOES2.md). `before`: 02 fills in the blow. */
 export const cries: Record<string, { before: string; text: Words }> = {
   weigher: { before: '', text: ['Heavier.', '昨日より、重い。', '比昨天重。'] },
   underfloor: { before: '', text: ["It's mine.", 'わたしのだ。', '是我的。'] },
@@ -199,6 +231,11 @@ export const cries: Record<string, { before: string; text: Words }> = {
   ladler: { before: '', text: ['Once more.', 'もういちど。', '再来一遍。'] },
   miscast: { before: '', text: ['Not forgotten.', 'まだ、覚えてる。', '还记得。'] },
   trimmer: { before: '', text: ['Too much.', 'はみだしてる。', '多了。'] },
+  striker: { before: '', text: ['Your turn.', 'つぎ、そっち。', '该你了。'] },
+  paving: { before: '', text: ['Step here.', 'こっちを踏んで。', '踩这边。'] },
+  turntaker: { before: '', text: ['My turn now.', 'こんどは、わたし。', '换我了。'] },
+  sunk: { before: '', text: ['Pull me up.', '引きあげて。', '拉我一把。'] },
+  allbearer: { before: 'offer', text: ['Give it to me.', 'こちらへ。', '给我吧。'] },
 };
 
 /** The lamplighter on the street and in the foundry, for content/guide.ts; `by` goes to the others of that kind. */
@@ -252,5 +289,35 @@ export const guide = [
     ['This white is cold.', 'ここの白は、冷たいの。', '这里的白，是凉的。'],
     ['I held my hand over it, and could not find my hand.', '手をかざしてみた。どれが手か、わからなくなった。', '我把手伸到上面，找不到手在哪里了。'],
     ['Then it dripped. So that was the pool.', 'ぽたりと落ちた。だから、そちらが池。', '后来滴了一声。那边是池子。'],
+  ] },
+  { id: 'guide-by-striker', by: 'striker', lines: [
+    ['Those two strike in turn, and never lose the beat. Listen.', 'あの二人は、かわるがわる打つ。拍子は乱れない。聞いて。', '那两个一人一下，拍子从来不乱。听。'],
+    ['Turn one hammer aside, and the other comes down on its back.', '片方の槌をはじけば、もう片方が、その背中に落ちる。', '弹开一把锤，另一把就落在它背上。'],
+    ['When one is gone, the other goes on. It is only keeping time.', 'ひとりになっても、打ちつづける。拍子を取っているだけ。', '少了一个，另一个还在打。它只是在数拍子。'],
+  ] },
+  { id: 'guide-by-paving', by: 'paving', lines: [
+    ['One slab in the road stands a finger higher. No dust in its cracks.', '道の石板が一枚、指一本ぶん高い。すきまに、ほこりがない。', '路上有块石板，高出一指，缝里没有灰。'],
+    ['It gets up when somebody light steps on it.', '軽い人が踏むと、起きあがるの。', '轻的人踩上去，它会站起来。'],
+    ['Carry enough, and it cannot. Then stay where you are.', '重ければ、起きられない。そのまま、踏んでいて。', '身上够重，它就起不来。踩着别动。'],
+  ] },
+  { id: 'guide-by-turntaker', by: 'turntaker', lines: [
+    ['There are two of them. Count both.', 'あれは、ふたり。両方、数えて。', '那是两个人。两个都要数。'],
+    ['When the lower one is done, it kneels, and they change.', '下のほうが力つきると、ひざをついて、入れかわる。', '底下的没力气了，就跪下来，两个人换。'],
+    ['After that it is slower, and heavier.', 'そのあとは、遅くて、重い。', '换过以后，走得慢，也更重。'],
+  ] },
+  { id: 'guide-by-sunk', by: 'sunk', lines: [
+    ['A ripple in the lead, coming your way: that is a hand.', '鉛に波が立って、こちらへ来たら、それは手。', '铅面上一道波纹朝你来，那是手。'],
+    ['If you are light, it pulls you down. If you are heavy, you pull it out.', '軽ければ、引きこまれる。重ければ、引きあげてしまう。', '你轻，它拉你下去。你重，它给你带出来。'],
+    ['It cannot leave the lead. Stone is safe.', '鉛の外へは出られない。石の上なら、平気。', '它离不开铅。站在石头上就没事。'],
+  ] },
+  { id: 'guide-windows', area: 'low', lines: [
+    ['What shines under your feet is windows.', '足もとで光っているのは、窓。', '脚底下亮着的，是窗。'],
+    ['When you walk over, they dim. Somebody has made room.', 'あなたが通ると、少し暗くなる。誰かが、よけてくれたの。', '你走过去，灯会暗一下。是有人让开了。'],
+    ['When I walk over, they stay as they are.', 'わたしが通っても、そのまま。', '我走过去，灯不暗。'],
+  ] },
+  { id: 'guide-sinking', area: 'low', lines: [
+    ['Some of this street sinks under those who carry much.', 'この通りは、重い人が乗ると、沈むところがある。', '这条街，有几处，重的人站上去会沉。'],
+    ['There is another street below. It goes on just the same.', '下に、もう一本、通りがある。そちらからも行ける。', '底下还有一条街，一样走得通。'],
+    ['I stood there a long while. I am still up here.', 'わたしも、長いこと立ってみた。まだ、上にいる。', '我也站上去过，站了很久。我还在上面。'],
   ] },
 ];

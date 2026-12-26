@@ -42,6 +42,7 @@ export const WORDS: Record<string, Line> = {
   // Learning
   'try-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   // The same once more, after he took up what he lost.
+  'buy': ['Buy', '買う', '买'], 'short': ['# short', 'あと #', '还差 #'],
   'just-lay': ['# to set weight down', '# で重みを置く', '# 放下重量'],
   'now-lay': ['Laden like this you roll short and tire soon. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   'try-toss': ['# to throw lead: they go and look where it falls', '# で鉛くずを投げる。落ちた所へ敵が見に行く', '# 扔碎铅，敌人会走去看'],

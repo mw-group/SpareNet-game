@@ -4,7 +4,7 @@
 import type { Deeds } from './types';
 
 type Words = [en: string, ja: string, zh: string];
-interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
+interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; /** Handed to the hero after it. */ gives?: string; /** How many of it, one if left out. */ many?: number; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
 interface Person { until?: string; /** Not here from the first of these marks to the second. */ away?: [string, string]; talks: Talk[] }
 /** content/people.ts. */
 export interface People { people: Record<string, Person>; cries: Record<string, { before: string; text: Words }> }
@@ -32,7 +32,7 @@ export class Folk {
   /** The lines of this talk. It counts as had, and what is asked for changes hands. */
   speak(who: string, d: Deeds): Words[] {
     const t = this.next(who, d);
-    if (t) { d.done.push(t.id); if (t.holds && t.takes) d.bag[t.holds]--; return t.lines; }
+    if (t) { d.done.push(t.id); if (t.holds && t.takes) d.bag[t.holds]--; if (t.gives) d.bag[t.gives] = (d.bag[t.gives] ?? 0) + (t.many ?? 1); return t.lines; }
     const lines = this.left(who, d), was = this.last(who, d); if (was && was.again !== 'all') this.said.set(was.id, (this.said.get(was.id) ?? 0) + 1); return lines;
   }
   rested(): void { this.said.clear(); }

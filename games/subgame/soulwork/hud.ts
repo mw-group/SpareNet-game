@@ -40,7 +40,7 @@ export class Hud {
   }
   private count(i: number, y: number, n: number, on = true): void { const t = on ? String(n) : ''; if (t === this.shown[i]) return; this.shown[i] = t; this.p.drop(...this.digits[i]); this.digits[i] = on ? this.p.number(283 * this.u, y * this.u, n, (t.length > 3 ? 15 : 18) * this.u) : []; }
   /** Above the hint, or above the slip of a boss. */
-  private get low(): number { const a = this.by; if (a?.alive && !this.s.open) return a.y + a.h / 2 + 40; return this.s.touch ? -226 : this.boss ? -226 : -258; }
+  private get low(): number { const tops = this.s.open ? [] : [this.sale?.slip, this.by].flatMap((o) => (o?.alive ? [o.y + o.h / 2] : [])); if (tops.length) return Math.max(...tops) + 40; return this.s.touch ? -226 : this.boss ? -226 : -258; }
   tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
@@ -58,7 +58,7 @@ export class Hud {
   graded(n: number): boolean { if (n === this.grade) return false; const first = this.grade < 0; this.grade = n; if (!first) this.gradeT = 3; return !first; }
   teach(what: string): void { if (!this.known.has(what) && !this.tries.includes(what)) this.tries.push(what); }
   /** A sheet lies over it: nothing asks to be read. */
-  quiet(): void { this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
+  quiet(): void { this.offer(null); this.voice('', '', null); this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
   learned(what: string): boolean { if (this.known.has(what)) return false; this.known.add(what); this.tries = this.tries.filter((t) => t !== what); return true; }
   get lessons(): string[] { return [...this.known]; }
 
@@ -90,8 +90,28 @@ export class Hud {
   private beside(text: string, fresh: boolean): void {
     const s = this.s, e = s.edge, touch = s.touch, open = (this.byOpen = s.open), l = e.l + 664, most = open ? Math.min(560, e.r - 20 - l) : touch ? 800 : 640, size = touch ? 31 : 24; this.by?.go(); this.by = null;
     const q = new Slip(s, 0, 0, most, 100, 0.5, open ? L.sheet + 5 : L.hud, [0, -14, 0.6]), one = q.word(0, 0, text, size, INK, { at: 1, head: true }), rows = Math.ceil(one.w / (most - 80)), w = (q.w = Math.min(most, rows > 1 ? (one.w / rows) * 1.18 + 84 : one.w + 84)); q.drop(one);
-    const b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 72, head: true }), h = (q.h = b.h + (touch ? 34 : 30)); b.y = h / 2 - 3; q.x = open ? (l + e.r - 20) / 2 : touch ? -26 : 0; q.y = open ? e.b + 30 + h / 2 : (this.told.said ? this.low + 44 : e.b + (this.boss ? 116 : 76)) + h / 2;
+    const b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 72, head: true }), h = (q.h = b.h + (touch ? 34 : 30)); b.y = h / 2 - 3; q.x = open ? (l + e.r - 20) / 2 : touch ? -26 : 0; q.y = open ? e.b + 30 + h / 2 : (this.told.said ? this.low + 44 : this.sale?.slip.alive ? this.sale.y + this.sale.slip.h / 2 + 14 : e.b + (this.boss ? 116 : 76)) + h / 2;
     q.pic('slip', 0, 0, w, h); this.by = fresh ? q.come(0, 0.25) : q; q.all();
+  }
+  private sale: { slip: Slip; said: string; y: number } | null = null;
+  /** What the hand in a window holds out, as long as the hero stands before it: picture, name, what it is for, its weight in return. May be asked every frame. A finger on the slip buys. */
+  offer(o: { id: string; name: string; use: string; price: number; can: boolean } | null): void {
+    const said = o ? [o.id, o.price, o.can, this.w.deeds.weight].join() : ''; if (said === (this.sale?.said ?? '')) return; const s = this.s, was = this.sale; this.sale = null; if (was) was.slip.go(); if (!o) return;
+    const touch = s.touch, W = touch ? 700 : 600, H = touch ? 150 : 122, z = H - 30, y = s.edge.b + 24 + H / 2, q = new Slip(s, touch ? -26 : 0, y, W, H, -0.3, L.hud, [0, -20, 0.8]), f = large(o.id), sale = { slip: q, said, y }; this.sale = sale; q.pic('slip', 0, 0, W, H);
+    const l = z + 44, r = W - (touch ? 158 : 134), ink = o.can ? INK : FAINT; q.fit(l, touch ? 16 : 14, r - l, touch ? 42 : 34, o.name, touch ? 31 : 25, INK, { head: true }); q.fit(l, touch ? 62 : 52, r - l, touch ? 76 : 60, o.use, touch ? 23 : 17, FAINT);
+    q.pic('line', r + 6, H / 2 - 2, W - r - 30, 4, 0.4); q.pic('stone', r + 14, touch ? 22 : 18, touch ? 38 : 32, touch ? 38 : 32, o.can ? 1 : 0.5); q.number(r + (touch ? 60 : 52), touch ? 22 : 18, o.price, touch ? 28 : 23);
+    q.mid(r + 6, H / 2 + 6, W - r - 26, H / 2 - 18, o.can ? (touch ? s.say('buy') : `${s.key('use')}　${s.say('buy')}`) : s.say('short', o.price - this.w.deeds.weight), touch ? 29 : 21, ink); q.zone(-10, -12, W + 20, H + 24, () => { this.w.wantUse = true; });
+    void s.take(f).then(() => { if (q.alive) { q.big(o.id, 20, 15, z); q.all(); } q.gone = () => s.give(f); if (!q.alive) { s.give(f); q.gone = null; } }); if (was) q.all(); else { q.come(); s.hear('ui-slip', 0.7); if (this.by && !s.open && this.lines[0]) this.beside(this.lines[0], false); }
+  }
+  /** He has asked for it and cannot pay: the slip is drawn back a little and held out again. */
+  refuse(): void { const o = this.sale; if (!o) return; this.s.hear('ui-move', 0.8); this.s.run(0.45, (k) => { if (!o.slip.alive) return; o.slip.y = o.y - Math.sin(k * Math.PI) * 9; o.slip.all(); }); }
+
+  private heard: { id: string; text: string; slip: Slip } | null = null;
+  /** Words from behind a window, one window at a time; `at` is where it is seen on the screen, or null when nothing is to be heard. May be asked every frame. */
+  voice(id: string, text: string, at: { x: number; y: number } | null): void {
+    const s = this.s, h = this.heard; if (h && (!at || h.id !== id || h.text !== text)) { h.slip.go(0.25); this.heard = null; } if (!at || !text) return;
+    if (!this.heard) { const size = s.touch ? 27 : 21, q = new Slip(s, 0, 0, 100, size * 2 + 4, 0.8, L.hud, [0, -8, 0]), b = q.word(0, 0, text, size, INK, { at: 1, head: true }), w = b.w + 52; q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h, 0.86); q.mid(18, 0, w - 36, q.h - 5, text, size, INK, { head: true }); this.heard = { id, text, slip: q.come(0, 0.3) }; }
+    const q = this.heard.slip, e = s.edge; q.x = Math.max(e.l + 20 + q.w / 2, Math.min(e.r - (s.touch ? 250 : 20) - q.w / 2, at.x)); q.y = Math.min(230, at.y); q.all();
   }
   private cries: { body: Body; it: Slip; t: number }[] = [];
   /** Words over the head of a foe, for as long as one needs to read three of them. */

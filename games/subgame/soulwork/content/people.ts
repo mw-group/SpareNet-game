@@ -12,6 +12,10 @@ interface Talk {
   after?: string[];
   /** A thing the hero must carry; `takes` hands one of it over. */
   holds?: string; takes?: boolean;
+  /** One of these is handed to the hero after the last line. */
+  gives?: string;
+  /** How many of it, one if left out. */
+  many?: number;
   /** Foes whose words can be read from now on (ids of foes.ts). */
   teaches?: string[];
   lines: Words[];
@@ -258,7 +262,7 @@ const people: Record<string, Person> = {
   // ───────── The Pillar, halfway up ─────────
   // The measurer again, met here first: at the lamp, her rope lies from the worn hollow in the floor to the tip of the needle.
   measurer: {
-    away: ['pillar-westgate', 'field-household'],
+    until: 'pillar-streetdoor', away: ['pillar-westgate', 'field-household'],
     talks: [
       { id: 'measurer-back', after: ['measurer-first', 'measurer-field-first', 'field-household'],
         lines: [
