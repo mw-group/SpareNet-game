@@ -17,7 +17,8 @@ export interface Floor { p: [number, number, number][]; look: string; thick?: nu
 /** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open; 'left-<who>' opens when that person has gone for good. */
 export interface Wall { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
 interface Placed { id: string; at: [number, number, number]; yaw?: number }
-export type Rest = Placed;
+/** `guide`: where the lamplighter stands beside it, x, y, z, and where she looks (docs/GUIDE.md). */
+export interface Rest extends Placed { guide?: [x: number, y: number, z: number, yaw: number] }
 export interface FoePlace extends Placed {
   kind: string; patrol?: [number, number, number][];
   /** The room of a boss, which it never leaves. Whatever has a room stays dead. */
