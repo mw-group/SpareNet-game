@@ -1,8 +1,22 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Firebase reads its settings from google-services.json beside this file. Without that file the app is
+// built without Firebase and runs the same.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
+// The key a release is signed with is kept outside the repository. NENDORY_ANDROID_KEY names the file that
+// describes it (storeFile, storePassword, keyAlias, keyPassword); unsaid, it is looked for in ~/keys.
+val keyFile = file(System.getenv("NENDORY_ANDROID_KEY") ?: "${System.getProperty("user.home")}/keys/nendory-android/key.properties")
+val keyFacts = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use { load(it) } }
 
 android {
     namespace = "group.metaware.nendory"
@@ -25,11 +39,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keyFile.exists()) {
+            create("release") {
+                storeFile = keyFile.parentFile.resolve(keyFacts.getProperty("storeFile"))
+                storePassword = keyFacts.getProperty("storePassword")
+                keyAlias = keyFacts.getProperty("keyAlias")
+                keyPassword = keyFacts.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the key file a release is signed with the debug key: it runs on a phone, but no store takes it.
+            signingConfig = signingConfigs.getByName(if (keyFile.exists()) "release" else "debug")
         }
     }
 }

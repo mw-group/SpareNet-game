@@ -11,6 +11,7 @@
 - `lib/theme.dart` 颜色和主题，`lib/widgets.dart` 各画面共用的部件
 - `lib/screens/` 首页、搜索、排行、游戏页、我的、游戏画面
 - `lib/links.dart` 游戏画面里的链接分流：游戏地址留在画面里，其它交给手机
+- `lib/notes.dart` Firebase：用量统计和崩溃报告
 - `lib/ads.dart` 广告（AdMob）：游戏之间的插屏广告和玩家自己选择看的激励广告
 
 游戏画面按游戏的横竖屏锁定方向、隐藏系统栏，左上角有关闭按钮。
@@ -36,6 +37,26 @@
 - 构建参数：`--dart-define=ADS=off` 关掉，`ADS=test` 强制测试广告，`ADS=live` 强制正式广告；`--dart-define=ADS_GAP=120` 两次广告的最短间隔（秒）。
 - 两个应用的 AdMob 编号写在 `android/app/src/main/AndroidManifest.xml` 和 `ios/Runner/Info.plist` 里，`tool/platform.dart` 重新生成平台目录时会补上。
 - 游戏要用带这个功能的引擎重新构建后才会向 App 要广告；旧的游戏包在 App 里不出广告。
+
+## Firebase
+
+项目 Nendory（`nendory-f7935`，develop 账号）。Android 的配置文件是 `android/app/google-services.json`；没有这个文件时照常编译，只是不带 Firebase。
+
+- 用量统计（Analytics）：现在记“打开游戏”（`game_open`，带游戏 id）。要记别的，在画面里调 `Scope.notesOf(context).event('名字', {...})`，不要放任何关于玩家本人的内容。
+- 崩溃报告（Crashlytics）：界面和后台的未处理错误都会上报。
+- 调试版不上报任何东西，正式版才上报。
+- 推送（Cloud Messaging）只装了组件，没有申请通知权限，服务器也没有发送的部分。
+- iOS 还没有登记，苹果那边的配置文件（GoogleService-Info.plist）没有，所以 iOS 上 Firebase 不启动。
+
+## Android 正式包
+
+```
+flutter build appbundle --release      # 得到 build/app/outputs/bundle/release/app-release.aab
+```
+
+签名用的上传密钥不在仓库里，在这台 Mac 的 `~/keys/nendory-android/`（`upload.jks` 和 `key.properties`）。换机器时把这个文件夹一起带走，或者用环境变量 `NENDORY_ANDROID_KEY` 指向 `key.properties`。没有它时正式包用调试密钥签名，商店不收。
+
+这台 Mac 上打包结束时 Flutter 会报“failed to strip debug symbols”并以失败退出，但 AAB 已经生成、已签名，里面也带了符号文件；原因是 Android SDK 缺 cmdline-tools，没有处理。
 
 ## 状态
 

@@ -20,6 +20,7 @@ class GameScreen extends StatelessWidget {
     final canPlay = g.playable && !g.gated;
     void play() {
       state.notePlayed(g.id);
+      Scope.notesOf(context).event('game_open', {'game': g.id});
       net.played(g.id);
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PlayScreen(game: g)));
     }
