@@ -36,7 +36,7 @@ const talks: Talk[] = [
   { id: 'guide-household', after: 'field-household', lines: [
     ['At night there used to be the sound of chairs over there.', '前は、夜になると椅子の音がしたの。', '从前夜里，那边总有椅子响。'],
     ['Not last night. I listened until it was light.', 'ゆうべは、しなかった。明るくなるまで、耳をすませていたのに。', '昨晚没有。我听到天亮。'],
-    ['What you brought from there is several people. They will not come apart.', 'そこから持ってきたのは、ひとりぶんじゃない。何人もいて、離れないの。', '你从那边带来的一份，里面有好几个人。分不开。'],
+    ['There are several people in what you brought from there. They will not come apart.', 'そこから持ってきたのは、ひとりぶんじゃない。何人もいて、離れないの。', '你从那边带来的一份，里面有好几个人。分不开。'],
     ['Leave them so. They like it crowded.', 'そのままにしてあげて。狭いのが、いいみたい。', '别去分。他们喜欢挤着。'],
   ] },
   { id: 'guide-straightener', after: 'pillar-straightener', lines: [
@@ -89,7 +89,7 @@ const talks: Talk[] = [
   { id: 'guide-by-recarver', by: 'recarver', lines: [
     ['He draws first. Then he strikes.', 'あの人は、先に線を引く。それから打つの。', '他先画线，再下凿子。'],
     ['Do not look at him. Look at the line.', '人を見ないで。線を見て。', '别看他，看线。'],
-    ['He hangs on a rope as I do. A bit of lead, well thrown, and he is down.', 'わたしと同じで、綱で下がっている。鉛くずをうまく当てれば、落ちる。', '他和我一样，吊在绳子上。扔一块碎铅，打中了他就掉下来。'],
+    ['He depends on a rope, as I do. A bit of lead, well thrown, and he is down.', 'わたしと同じで、綱だけが頼り。鉛くずをうまく当てれば、落ちる。', '他和我一样，全靠一根绳子。扔一块碎铅，打中了他就掉下来。'],
   ] },
   // What she sees of the weight on him.
   { id: 'guide-pressed', pressed: true, lines: [
@@ -108,16 +108,15 @@ const talks: Talk[] = [
     ['Only remember where. One heap looks much like another.', '場所だけは、覚えておいて。置いてしまえば、どれも似ているから。', '就是要记得在哪。放下来以后，看着都差不多。'],
   ] },
   // The lamps.
-  { id: 'guide-hall', at: 'gate-lamp2', lines: [
-    ['Receipts everywhere, ankle deep.', '預かり証ばかり。くるぶしまである。', '到处是收条，积到脚踝那么深。'],
-    ['I wanted to pick one up. When I bend down, my feet go up.', '一枚、拾おうとしたの。かがむと、足が上がってしまう。', '我想捡一张。一弯腰，脚就上去了。'],
-    ['So I have only read the ones that lie face up.', 'だから、表を向いているのしか、読んでいない。', '所以只看过正面朝上的那几张。'],
-    ['They all say thank you.', 'どれも、「ありがとうございました」で終わっている。', '每张最后都写着“多谢光临”。'],
+  { id: 'guide-board', at: 'gate-lamp2', lines: [
+    ['That board is there for those who leave.', 'あの札は、出ていく人のために立っている。', '那块牌子，是写给出城的人看的。'],
+    ['The paint is as new. Not one fingermark.', '塗りは新しいまま。指の跡ひとつ、ないの。', '漆还是新的，一个指印都没有。'],
+    ['I dust it now and then. Somebody ought to look at it.', 'ほこりは、わたしが払っている。誰かが見てあげないと。', '灰是我掸的。总得有人看它一眼。'],
   ] },
   { id: 'guide-porch', at: 'field-porch', lines: [
     ['The wind is strong here. Chairs fly. I have tied the cord twice.', 'ここは風が強い。椅子も飛ぶの。紐は二重に結んである。', '这里风大，椅子都会飞。我把绳子打了两个结。'],
     ['When it gets dark around you, walk on. Something is coming down.', 'まわりが暗くなったら、歩いて。何か落ちてくるから。', '身边忽然暗了，就快走开。有东西要落下来。'],
-    ['Yesterday it was a chair. The seat was still warm.', 'きのうは、椅子だった。座るところが、まだ温かかった。', '昨天落下来一把椅子。坐垫还是温的。'],
+    ['Yesterday it was a chair. The seat still had a hollow in it.', 'きのうは、椅子だった。座るところが、まだへこんでいた。', '昨天落下来一把椅子。坐垫上还有个窝。'],
   ] },
   { id: 'guide-table', at: 'field-table', lines: [
     ['The table is laid. One chair is drawn back a little.', '支度のできた食卓。椅子がひとつ、少し引いてある。', '桌子摆好了。有一把椅子，往外拉开了一点。'],
@@ -129,6 +128,12 @@ const talks: Talk[] = [
     ['They call "as before" up there, floor after floor.', '上では、「変わりなし」と呼んでいる。一階ずつ、上へ。', '上面有人喊“照旧”。一层一层，喊上去。'],
     ['I have never heard them call anything else.', 'ほかの言葉は、聞いたことがない。', '我没有听他们喊过别的。'],
     ['Go up behind them, softly, and they will not call at all.', '後ろから、そっと上がれば、呼ばれもしない。', '轻轻地从背后上去，他们连这一句也不喊。'],
+  ] },
+  { id: 'guide-receipts', area: 'gate', lamps: 2, lines: [
+    ['Receipts all over the weighing hall, ankle deep.', '量りの間は、預かり証だらけ。くるぶしまである。', '称重厅里到处是收条，积到脚踝那么深。'],
+    ['I wanted to pick one up. When I bend down, my feet go up.', '一枚、拾おうとしたの。かがむと、足が上がってしまう。', '我想捡一张。一弯腰，脚就上去了。'],
+    ['So I have only read the ones that lie face up.', 'だから、表を向いているのしか、読んでいない。', '所以只看过正面朝上的那几张。'],
+    ['They all say thank you.', 'どれも、「ありがとうございました」で終わっている。', '每张最后都写着“多谢光临”。'],
   ] },
   // Her feet: they come down with every lamp that burns.
   { id: 'guide-sand', lamps: 5, lines: [
