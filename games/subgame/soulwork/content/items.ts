@@ -16,11 +16,11 @@ const items: Record<string, Item> = {
     ] },
   hook: {
     name: ['Cargo Hook', '荷鉤', '货钩'],
-    use: ['Light and short. Heavy blow: drags the foe a step closer, and brings down what floats.', '軽くて短い。強攻撃で相手を一歩引き寄せ、浮いているものは引きずり下ろす。', '又轻又短。重击把对方拉近一步，飘着的会被拽下来。'],
+    use: ['One hand, short. Heavy blow: splits a guard, then the hook drags the foe closer. What floats comes down.', '片手で短い。強攻撃は盾を割り、背の鉤で相手を引き寄せる。浮いているものは引きずり下ろす。', '单手，短。重击劈开盾，再用斧背的钩把对方拽近一步，飘着的会被拽下来。'],
     text: [
-      'For swinging crates in off the crane.\nWhen someone grew too light and drifted off the ledge, the dockers hooked them back. In the early days they got there in time.',
-      '吊り荷をたぐり寄せるための手鉤。\n軽くなりすぎた者が崖から流されると、荷役がこれで引き戻した。はじめのうちは、間に合っていた。',
-      '用来把吊着的货箱拉到跟前。\n有人太轻，从崖边飘出去，吊货的就用它拽回来。起初都还来得及。',
+      'The hook draws a crate in, the blade cuts it loose.\nWhen someone grew too light and drifted off the ledge, the dockers hooked them back. In the early days they got there in time.',
+      '鉤で吊り荷をたぐり寄せ、刃で縄を切る。\n軽くなりすぎた者が崖から流されると、荷役がこれで引き戻した。はじめのうちは、間に合っていた。',
+      '钩子把吊着的货箱拉近，斧刃砍断捆绳。\n有人太轻，从崖边飘出去，吊货的就用它拽回来。起初都还来得及。',
     ] },
   pole: {
     name: ['Steelyard', '竿秤', '秤杆'],
@@ -40,11 +40,11 @@ const items: Record<string, Item> = {
     ] },
   shears: {
     name: ['Parted Shears', '割り鋏', '剪绳刀'],
-    use: ['One in each hand, so no shield. While you are light, strike straight out of a roll to cut through. Best from behind.', '両手に一本ずつ、盾は持てない。身が軽いとき、転がりざまに斬り抜ける。背後からの一撃が鋭い。', '一手一把，不能拿盾。身上轻的时候，滚完立刻出刀会穿过去。从背后最狠。'],
+    use: ['One hand, light, short. Cuts any rope at a stroke. While you are light, strike straight out of a roll to cut through.', '片手で軽く、短い。どんな縄も一太刀。身が軽いとき、転がりざまに斬り抜ける。', '单手，又轻又短。什么绳子都一刀割断。身上轻的时候，滚完立刻出刀会穿过去。'],
     text: [
-      'Two short blades that used to be one pair of shears.\nEvery tether along the cliff has a cut in it. Every cut stops halfway.',
-      '二本の短い刃。もとは一丁の大鋏だった。\n崖につながれた縄には、どれも切れ目がある。どれも、半分で止まっている。',
-      '两把短刀，原来是一把大剪子。\n崖边每根拴人的绳上都有刀口。每一道都只割了一半。',
+      'One half of a great pair of shears. The other half is not here.\nEvery tether along the cliff has a cut in it. Every cut stops halfway.',
+      '大きな鋏の、片方の刃。もう片方は見当たらない。\n崖につながれた縄には、どれも切れ目がある。どれも、半分で止まっている。',
+      '大剪子拆开的一半，另一半不在这里。\n崖边每根拴人的绳上都有刀口。每一道都只割了一半。',
     ] },
 
   // ───────── Shields ─────────
@@ -327,6 +327,14 @@ const items: Record<string, Item> = {
       '背の高い時計の振り子。遅れるので捨てられた。\n遅れるのは、夕方だけだった。',
       '一座立钟的摆。钟走得慢，被扔了。\n它只在傍晚走得慢。',
     ] },
+  'minute-hand': {
+    name: ['Minute Hand', '分針', '分针'],
+    use: ['Both hands. Slow to start, and sweeps wide. Heavy blow: straight down from overhead. Hold to charge.', '両手で持つ。出は遅いが、横に広く届く。強攻撃は頭の上からまっすぐ。長押しで溜める。', '双手，起手慢，一扫一大片。重击举过头顶直劈下去，按住可以蓄力。'],
+    text: [
+      'Taken off a tall clock. Cloth is wound round the thick end.\nThe tip is rubbed bright. Someone used to push it back.',
+      '背の高い時計から外した針。根元に布が巻いてある。\n針の先だけ、光っている。誰かがよく、戻していたらしい。',
+      '从大座钟上拆下来的，根上缠着布。\n只有针尖磨得发亮。有人常常把它往回拨。',
+    ] },
   'coat-stand': {
     name: ['Coat Stand', '外套掛け', '衣帽架'],
     use: ['Long, of middling weight. Heavy blow: catches a weapon between its hooks and wrenches it aside.', '長く、ほどほどの重さ。強攻撃で相手の得物を鉤に絡めとり、ねじり払う。', '很长，不轻不重。重击会用钩子卡住对方的兵器，拧到一边。'],
@@ -517,11 +525,11 @@ const items: Record<string, Item> = {
   // ═════════ The third area, the Pillar: docs/PILLAR.md ═════════
   rule: {
     name: ['Long Rule', '長尺', '长尺'],
-    use: ['Heavy. It only goes straight: a very long thrust, a very long downward blow. At home on narrow stairs.', '重い。まっすぐにしか使えない。突きも振り下ろしも、とても長い。狭い階段でこそ活きる。', '很重，只走直线。刺得远，竖劈也远，不会横扫。窄楼梯上最好用。'],
+    use: ['Both hands, heavy. Wide sweeps, then a long thrust. Heavy blow: raised straight, then all the way down. Hold to charge.', '両手で持つ。重い。横に広く薙ぎ、三手目は長い突き。強攻撃はまっすぐ振り下ろす。長押しで溜める。', '双手，很重。横着扫得宽，第三下刺得很远。重击举直了劈到地上，按住可以蓄力。'],
     text: [
-      'Marked along both edges.\nThe two sides do not agree.',
-      '両側の縁に、目盛りが刻んである。\n右と左が、合っていない。',
-      '两边都刻着刻度。\n两边对不上。',
+      'An iron rule as tall as a man, marked along both edges.\nThe two sides do not agree.',
+      '人の背丈ほどある鉄の物差し。両側の縁に、目盛りが刻んである。\n右と左が、合っていない。',
+      '一人高的铁尺，两边都刻着刻度。\n两边对不上。',
     ] },
   plumb: {
     name: ['Plumb Bob', '下げ振り', '铅坠'],
