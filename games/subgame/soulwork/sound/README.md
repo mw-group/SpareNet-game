@@ -91,3 +91,27 @@ ear.stop();                         // 离开场景
 | `rule-swing` `hit-rule` `plumb-swing` `hit-plumb` | 长尺和铅坠出手、打中 |
 | 音乐 `house1` `house2` `ruler1` `ruler2` | 一家子两段，扶正的两段 |
 | 音乐 `title` `lamp` `boss1` `boss2` `boss3` | 标题，坐在灯旁，大怪三段 |
+
+## 高盘和吊链（第三批，地图还没搭，先接好）
+
+程序是 `high.py`、`chain.py`，自己写的，没有用 Codex。片子的编号认 `highpan` 和 `chain`。
+
+**给 06：摆好这些地方，声音就自己响**
+
+| 写在哪 | 写什么 | 听见什么 |
+|---|---|---|
+| 区域的 `airs` | `air-court` 院子，`air-dome` 圆顶，`air-ropes` 绳井，`air-gap` 断口 | 那一处自己的空气。没写的地方：高盘有顶是空屋，没顶是街；吊链铁上是环，毡子和稻草上是垫满的屋 |
+| 区域的 `airs` | `morning` | 走进这个圈，天花板上一句“早上好”，每次回来都有。一家一个 |
+| 区域的 `airs` | `morning-light`、`morning-lost` | “今天也很轻”和“刚才我要说什么来着”，一辈子只响一次。`morning-lost` 全片只摆一个 |
+| 区域的 `airs` | `joint-padded`、`joint-bare` | 接头：垫着的闷，没有垫的尖 |
+| 告示 | `look-tautrope` | 收绳的倒下以后，14 米内听得见往下那一根，一直同一个音 |
+| 告示 | `look-thin` | 12 米内听得见两个人中间的链子 |
+| 地板的 `look` | `iron`、`felt`、`quilt`、`straw` | 脚步、落地、翻滚。吊链里的 `iron` 带着整环的回声 |
+| 自己动的升降台 | 高盘里就是浮席 | `mat-goes`、`mat-stops` |
+
+环越往上，风的音越高一点（一环 23.7 米，从区域的 `start` 算起）。
+
+**文件有了，规则还没有，出来的时候叫 08**：`wall-knock` 敲墙，`wall-answer` 回敲，都是一下一个文件，第二环比玩家多一下，第四环一样多，第六环没有；`crumb-rings` 扔铅渣；`tube-hears` 听筒；`cable-slide` 滑吊索；`robe-rises` 剪断别人的绳子；`load-swept` 重量被扫走；`two-parted` 链子砍断，`two-freed` 链子滑脱。曲子 `gap` 很安静，断口那里照设定只有风和链子，不放；想放在滑回早秤街那一段。
+
+**怪**：高盘的三种和收绳的，每一招的预备声都按 02 的时间做好接好了，最响处就是打到的那一刻；改了 `hit` 要跑 `check-ear.mjs`。吊链的三种只有脚步、在附近、倒下，招式还没有；已经有的零件：`listen-lifts` `listen-strikes` `rust-runs`（最响处正好在 0.8 秒的最后）`rust-leaps`，`linked-holds`，`scrape-cuts` `powder-flies` `sack-bursts`。绳子的消息都有声音，绷直是一声低音，拖人的时候绞盘一直转（`gather-hauls`）。
+收绳的曲子 `gather1`、`gather2` 小节一样，按他的 `phase` 换；倒下 2 秒后绳子松，8 秒后 `gather-end` 响一遍，剩一个低音。

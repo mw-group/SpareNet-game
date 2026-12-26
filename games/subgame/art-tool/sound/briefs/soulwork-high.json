@@ -1,0 +1,475 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "The High Pan: a white city that floats, everything in it tied to the floor from below, everybody on the ceiling. Not made by Codex: the program is sound/high.py, written by hand. All ropes rest on one tone, D.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker.",
+ "mood": "No voice, no word, no blood; the picture never shakes, so all weight is heard.",
+ "music": [
+  {
+   "name": "gather1",
+   "seconds": 45,
+   "zh": "收绳的 一",
+   "what": "80 to the minute, three in a bar, 20 bars: one pull on every first beat, a tune that climbs and is drawn back."
+  },
+  {
+   "name": "gather2",
+   "seconds": 45,
+   "zh": "收绳的 二",
+   "what": "The same bars; all ropes of the city sound, the pull comes twice in a bar."
+  },
+  {
+   "name": "gather-end",
+   "seconds": 18,
+   "zh": "收绳的 都松了",
+   "what": "Heard once: one pull after the other lets go, one low tone is left."
+  }
+ ],
+ "effects": [
+  {
+   "name": "air-float",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "Streets and rim: wind far away, a rope takes up its load, light feet.",
+   "zh": "街和盘沿",
+   "loop": true
+  },
+  {
+   "name": "air-rooms",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "In the fine empty rooms: almost nothing, feet overhead.",
+   "zh": "空屋里",
+   "loop": true
+  },
+  {
+   "name": "air-court",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "The open court: the wind blows up from below.",
+   "zh": "风往上吹的院子",
+   "loop": true
+  },
+  {
+   "name": "air-dome",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "Dozens of ropes, each with its own quiet tone.",
+   "zh": "圆顶底下",
+   "loop": true
+  },
+  {
+   "name": "air-ropes",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "The rope well, dark and thick.",
+   "zh": "绳井",
+   "loop": true
+  },
+  {
+   "name": "rope-down",
+   "seconds": 10.0,
+   "often": "loops for minutes",
+   "what": "The one rope that stays taut. Always the same tone.",
+   "zh": "往下绷着的那一根",
+   "loop": true
+  },
+  {
+   "name": "mat-goes",
+   "seconds": 4.0,
+   "often": "loops for minutes",
+   "what": "A mat rises on four cords.",
+   "zh": "浮席升上去",
+   "loop": true
+  },
+  {
+   "name": "above-walks",
+   "seconds": 3.6,
+   "often": "now and then",
+   "what": "Somebody walks on the ceiling.",
+   "zh": "头顶有人走路",
+   "count": 4
+  },
+  {
+   "name": "rope-hums",
+   "seconds": 3.4,
+   "often": "now and then",
+   "what": "A rope takes up its load: one low tone.",
+   "zh": "绳子绷一声",
+   "count": 3
+  },
+  {
+   "name": "morning",
+   "seconds": 1.7,
+   "often": "now and then",
+   "what": "The rise and fall of one sentence through a ceiling; near, middling, far.",
+   "zh": "早上好",
+   "count": 3
+  },
+  {
+   "name": "morning-light",
+   "seconds": 2.9,
+   "often": "now and then",
+   "what": "The same, and half a sentence more.",
+   "zh": "今天也很轻"
+  },
+  {
+   "name": "morning-lost",
+   "seconds": 3.0,
+   "often": "now and then",
+   "what": "It stops in the middle, hanging. Once in the whole game.",
+   "zh": "刚才我要说什么来着"
+  },
+  {
+   "name": "robe-rises",
+   "seconds": 6.0,
+   "often": "now and then",
+   "what": "A robe floats up and away.",
+   "zh": "白袍子升上去"
+  },
+  {
+   "name": "mat-stops",
+   "seconds": 1.1,
+   "often": "now and then",
+   "what": "Four corners arrive.",
+   "zh": "浮席到了"
+  },
+  {
+   "name": "load-swept",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "A load is pushed to the rim.",
+   "zh": "放下的重量被扫走"
+  },
+  {
+   "name": "noose-lands",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "A loop falls over him.",
+   "zh": "套住"
+  },
+  {
+   "name": "noose-tight",
+   "seconds": 1.7,
+   "often": "now and then",
+   "what": "The rope is taut: one low tone.",
+   "zh": "绷直"
+  },
+  {
+   "name": "knife-slides",
+   "seconds": 0.55,
+   "often": "now and then",
+   "what": "A blade slides off a slack rope.",
+   "zh": "刀滑过去"
+  },
+  {
+   "name": "noose-parts",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "It breaks, dully.",
+   "zh": "绳子断，闷的"
+  },
+  {
+   "name": "noose-slack",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "It goes slack by itself.",
+   "zh": "自己松了"
+  },
+  {
+   "name": "invert-walks",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "Hand and foot on a ceiling.",
+   "zh": "倒着走的走一步",
+   "count": 3
+  },
+  {
+   "name": "invert-near",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "Hair and cloth hang upward, nails look for a crack.",
+   "zh": "倒着走的在附近",
+   "count": 2
+  },
+  {
+   "name": "invert-holds",
+   "seconds": 1.4,
+   "often": "now and then",
+   "what": "It has him by the shoulders.",
+   "zh": "抓住肩"
+  },
+  {
+   "name": "invert-lies",
+   "seconds": 2.6,
+   "often": "now and then",
+   "what": "It comes down and lies still.",
+   "zh": "倒着走的倒下"
+  },
+  {
+   "name": "sweep-walks",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A tall one in an apron; a bell in its collar.",
+   "zh": "打扫的走路，铃",
+   "count": 3
+  },
+  {
+   "name": "sweep-morning",
+   "seconds": 2.0,
+   "often": "now and then",
+   "what": "Its good morning.",
+   "zh": "打扫的说早上好"
+  },
+  {
+   "name": "sweep-pushes",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "The board runs along the floor.",
+   "zh": "推板贴地过来"
+  },
+  {
+   "name": "sweep-shoves",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "It hits him and pushes.",
+   "zh": "推到人"
+  },
+  {
+   "name": "sweep-draws",
+   "seconds": 1.9,
+   "often": "now and then",
+   "what": "It draws the board back, slowly.",
+   "zh": "把板子收回来"
+  },
+  {
+   "name": "sweep-falls",
+   "seconds": 3.2,
+   "often": "now and then",
+   "what": "It falls, the bell rolls out.",
+   "zh": "打扫的倒下，铃滚出来"
+  },
+  {
+   "name": "knot-near",
+   "seconds": 2.0,
+   "often": "now and then",
+   "what": "Ten fingers tie knots.",
+   "zh": "打结的在打结",
+   "count": 2
+  },
+  {
+   "name": "knot-walks",
+   "seconds": 0.5,
+   "often": "now and then",
+   "what": "A squatting step.",
+   "zh": "打结的走一步",
+   "count": 2
+  },
+  {
+   "name": "knot-throws",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "The loop flies.",
+   "zh": "抛圈"
+  },
+  {
+   "name": "knot-falls",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "All its knots come undone.",
+   "zh": "打结的散开"
+  },
+  {
+   "name": "gather-near",
+   "seconds": 2.6,
+   "often": "now and then",
+   "what": "The winch he has grown into.",
+   "zh": "收绳的在动",
+   "count": 2
+  },
+  {
+   "name": "gather-throws",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "A rope is thrown.",
+   "zh": "甩绳"
+  },
+  {
+   "name": "gather-hauls",
+   "seconds": 2.0,
+   "often": "loops for minutes",
+   "what": "He hauls in, pawl after pawl.",
+   "zh": "往回收",
+   "loop": true
+  },
+  {
+   "name": "gather-lets",
+   "seconds": 1.2,
+   "often": "now and then",
+   "what": "He drops everything.",
+   "zh": "全丢下"
+  },
+  {
+   "name": "gather-reaches",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "Both hands go after the rope that floats away.",
+   "zh": "去抓飘走的绳子"
+  },
+  {
+   "name": "gather-all",
+   "seconds": 5.0,
+   "often": "now and then",
+   "what": "He takes all the ropes of the city into one hand.",
+   "zh": "把所有绳子收到一只手里"
+  },
+  {
+   "name": "gather-gives",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A blow lands in rope and wood.",
+   "zh": "打在他身上",
+   "count": 2
+  },
+  {
+   "name": "gather-ties",
+   "seconds": 1.05,
+   "often": "now and then",
+   "what": "An end is tied to a ring.",
+   "zh": "把绳头系到铁环上",
+   "count": 3
+  },
+  {
+   "name": "gather-rests",
+   "seconds": 3.4,
+   "often": "now and then",
+   "what": "His hands come down.",
+   "zh": "手垂下来"
+  },
+  {
+   "name": "ropes-slacken",
+   "seconds": 6.0,
+   "often": "now and then",
+   "what": "All ropes go slack; one does not.",
+   "zh": "绳子都松了，剩一根"
+  },
+  {
+   "name": "invert-drops",
+   "seconds": 0.95,
+   "often": "often",
+   "what": "Four nails let go, then its cloth falls. The blow comes exactly at the end of the file.",
+   "zh": "松开手倒挂下来"
+  },
+  {
+   "name": "invert-leaps",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "A long scrape, then air. The blow comes exactly at the end of the file.",
+   "zh": "从边上扑过来"
+  },
+  {
+   "name": "invert-clings",
+   "seconds": 1,
+   "often": "often",
+   "what": "It holds on to a door frame.",
+   "zh": "抱住门框"
+  },
+  {
+   "name": "invert-climbs",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "Back up, hand over hand.",
+   "zh": "爬回天花板"
+  },
+  {
+   "name": "sweep-sets",
+   "seconds": 1.05,
+   "often": "often",
+   "what": "The board is set down and begins to grate. The blow comes exactly at the end of the file.",
+   "zh": "推板放下"
+  },
+  {
+   "name": "sweep-handle",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "The handle turns in its hands. The blow comes exactly at the end of the file.",
+   "zh": "用把手短推"
+  },
+  {
+   "name": "knot-winds",
+   "seconds": 1,
+   "often": "often",
+   "what": "The loop goes round twice, then once more, quicker. The blow comes exactly at the end of the file.",
+   "zh": "抡圈"
+  },
+  {
+   "name": "knot-reaches",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Fingers spread. The blow comes exactly at the end of the file.",
+   "zh": "打结的伸手"
+  },
+  {
+   "name": "gather-winds",
+   "seconds": 1.25,
+   "often": "often",
+   "what": "His arm winds up, the loop goes round. The blow comes exactly at the end of the file.",
+   "zh": "收绳的抡圈"
+  },
+  {
+   "name": "gather-bends",
+   "seconds": 0.95,
+   "often": "often",
+   "what": "A long groan that sinks. The blow comes exactly at the end of the file.",
+   "zh": "俯下来压"
+  },
+  {
+   "name": "gather-reels",
+   "seconds": 1.15,
+   "often": "often",
+   "what": "The drum runs up, faster and higher. The blow comes exactly at the end of the file.",
+   "zh": "轴转起来横扫"
+  },
+  {
+   "name": "gather-draws",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "One rope sings higher and higher. The blow comes exactly at the end of the file.",
+   "zh": "绷紧一根抽下来"
+  },
+  {
+   "name": "gather-loosens",
+   "seconds": 1.25,
+   "often": "often",
+   "what": "A hundred slack turns. The blow comes exactly at the end of the file.",
+   "zh": "全身松开甩一圈"
+  },
+  {
+   "name": "gather-presses",
+   "seconds": 1,
+   "often": "often",
+   "what": "He lands on him.",
+   "zh": "压下来"
+  },
+  {
+   "name": "gather-spools",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The arm sweeps round.",
+   "zh": "横扫"
+  },
+  {
+   "name": "gather-lashes",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "The end strikes, dull.",
+   "zh": "抽到地上"
+  },
+  {
+   "name": "gather-unwinds",
+   "seconds": 1.3,
+   "often": "often",
+   "what": "All of him turns once.",
+   "zh": "甩一圈"
+  }
+ ]
+}

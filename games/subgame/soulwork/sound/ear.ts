@@ -11,7 +11,7 @@ import { floats } from '../guide';
 import { sill } from '../street';
 
 /** What of the world is looked at. World in world.ts has all of it. */
-export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; /** Where the lamplighter floats, if she is there. */ guest?: readonly number[] | null; /** The movement she makes just now (lamplighter.ts); without it her sounds come by their own clock. */ guestDoes?: string; parts?: { phase(b: Body): number }; lifts: Map<string, number>; /** The area the hero is in. */ here?: string }
+export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; /** Where the lamplighter floats, if she is there. */ guest?: readonly number[] | null; /** The movement she makes just now (lamplighter.ts); without it her sounds come by their own clock. */ guestDoes?: string; parts?: { phase(b: Body): number }; lifts: Map<string, number>; /** The rope he is caught in. */ rope?: { taut: boolean; hauls: unknown } | null; /** The area the hero is in. */ here?: string }
 /** A place inside an area that sounds of its own: an air, 'doors' (they knock when a gust passes) or 'home' (a room without walls). */
 export interface Air { air: string; at: [number, number, number]; r: number }
 interface Mv { hit: number; reach: number; force?: number }
@@ -93,6 +93,18 @@ export const OWN: Record<string, Record<string, [name: string, before: number, v
     offer: [['bear-offers', 1.6]], empty: [['bear-offers', 1.6]], hoist: [['bear-hoists', 9]], gaze: [['bear-empty', 9]], stoop: [['bear-stoops', 9]], sink: [['bear-sinks', 1.7]],
     quake: [['bear-raises', 1.2], ['bear-quakes', 0.02], ['bear-quakes', -0.78, 0.9]], crawl: [['bear-looks', 1.4], ['bear-crushes', -0.3]],
   },
+  inverted: { drop: [['invert-drops', 0.95]], leap: [['invert-leaps', 0.9]], cling: [['invert-clings', 9]], climb: [['invert-climbs', 9]] },
+  // Its push lasts almost a second, then the board has to come back.
+  sweeper: { bow: [['sweep-morning', 9]], sweep: [['sweep-sets', 1.05], ['sweep-pushes', 0], ['sweep-draws', -0.95]], nudge: [['sweep-handle', 0.7], ['swing', 0.07, 0.9]] },
+  knotter: { noose: [['knot-winds', 1.0], ['knot-throws', 0.02]], slap: [['knot-reaches', 0.6], ['swing', 0.07, 0.8]] },
+  gatherer: {
+    noose: [['gather-winds', 1.25], ['gather-throws', 0.02]], tether: [['gather-winds', 1.25, 1, 1.25], ['gather-throws', 0.02, 1, 1.12]], press: [['gather-bends', 0.95], ['gather-presses', 0.02]],
+    spool: [['gather-reels', 1.15], ['gather-spools', 0]], spool2: [['gather-reels', 1.15, 1, 1.06], ['gather-spools', 0, 1, 0.94]], lash: [['gather-draws', 1.2], ['gather-lashes', 0.02]], unwind: [['gather-loosens', 1.25], ['gather-unwinds', 0.02]],
+    // The rope he drew at is cut; or somebody else's is, and he forgets everything else.
+    snapped: [['gather-lets', 9]], grasp: [['gather-reaches', 9]], glance: [['gather-reaches', 9, 0.4, 1.3]], gather: [['gather-all', 9]],
+    // Six ends, one ring after the other.
+    ties: [6, 5, 4, 3, 2, 1].map((k): [string, number] => ['gather-ties', k]),
+  },
   sunk: { reach: [['sunk-rises', 0.6]], pull: [['sunk-pulls', 0.4]], hauled: [['sunk-hauled', 9]] },
   trimmer: { clip: [['trim-opens', 0.62], ['trim-cuts', 0.02]], clip2: [['trim-opens', 0.62, 1, 1.4], ['trim-cuts', 0.02]], snip: [['trim-opens', 0.62], ['trim-cuts', 0.02]], tidy: [['trim-sweeps', 9]] },
 };
@@ -121,7 +133,8 @@ const AIRY: Record<string, [name: string, before: number]> = { rule: ['rule-swin
 const MUTE = new Set(['kill', 'backstab']);
 const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-dies', hookarm: 'hook-dies', swallower: 'gate-dies',
   shutin: 'shut-dies', catcher: 'catch-dies', rummager: 'rummage-dies', household: 'house-ends', leaner: 'lean-dies', recarver: 'carve-dies', caller: 'call-dies', straightener: 'ruler-dies',
-  striker: 'strike-dies', ladler: 'ladle-dies', miscast: 'mis-dies', trimmer: 'trim-dies', paving: 'pave-dies', turntaker: 'turn-dies', sunk: 'sunk-dies', weigher: 'weigh-dies', underfloor: 'under-dies', hungout: 'hung-dies', allbearer: 'bear-falls' };
+  striker: 'strike-dies', ladler: 'ladle-dies', miscast: 'mis-dies', trimmer: 'trim-dies', paving: 'pave-dies', turntaker: 'turn-dies', sunk: 'sunk-dies', weigher: 'weigh-dies', underfloor: 'under-dies', hungout: 'hung-dies', allbearer: 'bear-falls',
+  inverted: 'invert-lies', sweeper: 'sweep-falls', knotter: 'knot-falls', gatherer: 'gather-rests', listener: 'listen-falls', linked: 'linked-parts', scraper: 'scrape-falls' };
 /** What only this kind of foe is heard with: its area fetches it and lets it go again. All other sounds are always there. */
 export const VOICES: Record<string, string[]> = {
   tethered: ['tied-near', 'tied-windup', 'tied-stone', 'tied-drag', 'tied-dies'],
@@ -146,37 +159,51 @@ export const VOICES: Record<string, string[]> = {
   paving: ['pave-trembles', 'pave-heaves', 'pave-pinned', 'pave-raises', 'pave-slams', 'pave-turns', 'pave-edge', 'pave-lies', 'pave-walks', 'pave-dies'],
   turntaker: ['turn-hitches', 'turn-bumps', 'turn-lifts', 'turn-sweeps', 'turn-changes', 'turn-sags', 'turn-lands', 'turn-walks', 'turn-near', 'turn-dies'],
   allbearer: ['bear-walks', 'bear-props', 'bear-drags', 'bear-dips', 'bear-rams', 'bear-stubs', 'bear-twists', 'bear-sways', 'bear-sheds', 'bear-lump', 'bear-kneels', 'bear-knee', 'bear-hand', 'bear-presses', 'bear-leans', 'bear-sits', 'bear-offers', 'bear-takes', 'bear-hoists', 'bear-empty', 'bear-stoops', 'bear-sinks', 'floor-goes', 'bear-raises', 'bear-quakes', 'bear-looks', 'bear-crushes', 'bear-spares', 'bear-shifts', 'bear-falls'],
+  inverted: ['invert-walks', 'invert-near', 'invert-holds', 'invert-lies', 'invert-drops', 'invert-leaps', 'invert-clings', 'invert-climbs'],
+  sweeper: ['sweep-walks', 'sweep-morning', 'sweep-pushes', 'sweep-shoves', 'sweep-draws', 'sweep-falls', 'sweep-sets', 'sweep-handle'],
+  knotter: ['knot-near', 'knot-walks', 'knot-winds', 'knot-throws', 'knot-reaches', 'knot-falls'],
+  gatherer: ['gather-near', 'gather-throws', 'gather-hauls', 'gather-lets', 'gather-reaches', 'gather-all', 'gather-gives', 'gather-ties', 'gather-rests', 'ropes-slacken', 'gather-winds', 'gather-bends', 'gather-reels', 'gather-draws', 'gather-loosens', 'gather-presses', 'gather-spools', 'gather-lashes', 'gather-unwinds'],
+  listener: ['listen-near', 'listen-lifts', 'listen-strikes', 'rust-runs', 'rust-leaps', 'listen-falls'],
+  linked: ['linked-sways', 'linked-holds', 'linked-parts'],
+  scraper: ['scrape-near', 'scrape-walks', 'scrape-cuts', 'powder-flies', 'sack-bursts', 'scrape-falls'],
   sunk: ['sunk-moves', 'sunk-rises', 'sunk-grabs', 'sunk-pulls', 'sunk-hauled', 'sunk-dies'],
   trimmer: ['trim-opens', 'trim-cuts', 'trim-shield', 'trim-circles', 'trim-lead', 'trim-sweeps', 'trim-near', 'trim-dies'],
 };
 /** The files of a kind of foe, with all their variants. */
 export function voices(kind: string): string[] { const of = VOICES[kind] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); }
 /** The long ones, by far the biggest: each is fetched when it begins and let go RESTS seconds after it was last heard. */
-const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower' || n === 'clocks' || n === 'street-behind' || n === 'guide-cloth' || n === 'guide-flame' || n === 'strike-far' || n === 'lead-runs' || n === 'grind' || /^home-[a-f]$/.test(n))], RESTS = 10;
+const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower' || n === 'clocks' || n === 'street-behind' || n === 'guide-cloth' || n === 'guide-flame' || n === 'strike-far' || n === 'lead-runs' || n === 'grind' || n === 'rope-down' || n === 'two-chain' || n === 'mat-goes' || n === 'gather-hauls' || n === 'cable-slide' || /^home-[a-f]$/.test(n))], RESTS = 10;
 /** What is only heard in one area: fetched when the area comes, let go when it goes. */
 const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-in', 'home-out', 'drop-loose', 'drop-fall', 'drop-wardrobe', 'drop-bed', 'drop-chairs', 'drop-mattress', 'drop-clock', 'junk-breaks', 'step-junk', 'bolt-soft', 'anchor-rope', 'home-cup', 'home-chair', 'home-page', 'drop-far'],
   pillar: ['above', 'below', 'props-creak', 'plumb-falls', 'bowl-wood'],
   foundry: ['lead-drips', 'shelf-1', 'shelf-3', 'shelf-5', 'bucket-pull', 'bucket-pours', 'bucket-sets', 'cast-breaks'],
   street: ['home-stops', 'home-again', 'street-far', 'bell-morning', 'horn', 'door-scale', 'house-sinks', 'house-lighter', 'hand-out', 'hand-takes', 'hand-gives', 'window-shuts', 'grind-stop', 'chute-slide'],
-  low: ['press-far', 'below-lives', 'street-sinks'] };
+  low: ['press-far', 'below-lives', 'street-sinks'],
+  highpan: ['above-walks', 'rope-hums', 'morning', 'morning-light', 'morning-lost', 'robe-rises', 'mat-stops', 'load-swept'],
+  chain: ['chain-bears', 'chain-drags', 'joint-padded', 'joint-bare', 'step-link', 'land-link', 'roll-link', 'wall-knock', 'wall-answer', 'crumb-rings', 'tube-hears', 'two-parted', 'two-freed'] };
 const local = (id: string): string[] => { const of = PLACES[id] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); };
 /** What is not fetched at the start of the game. */
 export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED, ...Object.keys(PLACES).flatMap(local)];
 /** What a thing that comes down sounds like: by the name of its place, else always the same one for the same place. */
 const DOWN = ['drop-wardrobe', 'drop-bed', 'drop-chairs'], WHISTLE = 1.2;
 /** Of what a floor is made; everything else is stone. */
-const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', junk: 'junk', pan: 'iron', rail: 'iron', iron: 'iron', water: 'water' };
+const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', junk: 'junk', pan: 'iron', rail: 'iron', iron: 'iron', water: 'water', felt: 'felt', quilt: 'felt', straw: 'straw' };
 /** How far a kind of place is heard, and how loud. */
-const AIR: Record<string, number> = { 'air-pit': 0.95, 'air-gate': 0.45, 'air-hall': 0.7, 'air-cliff': 0.36, 'air-field': 0.8, 'air-heap-top': 0.9, 'air-heap-in': 1, 'air-below-pan': 1, 'air-shaft': 0.55, 'air-stairs': 0.45, 'air-foundry': 0.62, 'air-outside': 0.65, 'air-leadway': 0.68, 'air-press': 0.6, 'air-porch': 0.65, 'air-old': 1, 'air-street': 0.65, 'air-under': 0.65, 'air-well': 0.65, 'air-turn': 0.65 };
+const AIR: Record<string, number> = { 'air-pit': 0.95, 'air-gate': 0.45, 'air-hall': 0.7, 'air-cliff': 0.36, 'air-field': 0.8, 'air-heap-top': 0.9, 'air-heap-in': 1, 'air-below-pan': 1, 'air-shaft': 0.55, 'air-stairs': 0.45, 'air-foundry': 0.62, 'air-outside': 0.65, 'air-leadway': 0.68, 'air-press': 0.6, 'air-porch': 0.65, 'air-old': 1, 'air-street': 0.65, 'air-under': 0.65, 'air-well': 0.65, 'air-turn': 0.65,
+  'air-float': 0.75, 'air-rooms': 0.85, 'air-court': 0.65, 'air-dome': 0.85, 'air-ropes': 0.85, 'air-link': 0.7, 'air-padded': 0.9, 'air-gap': 0.6 };
 /** The pieces of a great fight; it goes from one to the next and never back to the first. All of one fight have the same bars. */
-const SONGS: Record<string, string[]> = { swallower: ['boss1', 'boss2', 'boss3'], household: ['house1', 'house2'], straightener: ['ruler1', 'ruler2'], allbearer: ['bear1', 'bear2', 'bear3'] }, GREAT = new Set(Object.values(SONGS).flat());
+const SONGS: Record<string, string[]> = { swallower: ['boss1', 'boss2', 'boss3'], household: ['house1', 'house2'], straightener: ['ruler1', 'ruler2'], allbearer: ['bear1', 'bear2', 'bear3'], gatherer: ['gather1', 'gather2'] }, GREAT = new Set(Object.values(SONGS).flat());
+/** Some have one piece more, heard once when they are down: seconds until it begins, its length. */
+const ENDS: Record<string, [name: string, wait: number, long: number]> = { allbearer: ['bear-end', 7.6, 15.9], gatherer: ['gather-end', 8, 17.9] };
 /** How loud they are: quiet enough that every warning stands above them. */
 const BATTLE = 0.42;
 /** What a foe is heard with while it knows of nobody: name, the shortest wait, how much longer it may be, how far it is heard. */
-const NEAR: Record<string, [name: string, least: number, more: number, far?: number]> = { shutin: ['shut-near', 6, 6, 14], catcher: ['catch-near', 5, 4, 18], rummager: ['rummage', 1, 1, 34], leaner: ['lean-near', 3, 3], recarver: ['carve-near', 3, 2.5, 40], caller: ['call-near', 4, 3], ladler: ['ladle-near', 5, 4], miscast: ['mis-near', 5, 5], trimmer: ['trim-near', 3, 3], turntaker: ['turn-near', 5, 5], weigher: ['weigh-near', 6, 5], underfloor: ['under-near', 7, 7, 13], hungout: ['hung-near', 6, 7, 12] };
+const NEAR: Record<string, [name: string, least: number, more: number, far?: number]> = { shutin: ['shut-near', 6, 6, 14], catcher: ['catch-near', 5, 4, 18], rummager: ['rummage', 1, 1, 34], leaner: ['lean-near', 3, 3], recarver: ['carve-near', 3, 2.5, 40], caller: ['call-near', 4, 3], ladler: ['ladle-near', 5, 4], miscast: ['mis-near', 5, 5], trimmer: ['trim-near', 3, 3], turntaker: ['turn-near', 5, 5], weigher: ['weigh-near', 6, 5], underfloor: ['under-near', 7, 7, 13], hungout: ['hung-near', 6, 7, 12],
+  inverted: ['invert-near', 4, 4, 16], sweeper: ['sweep-morning', 9, 9, 30], knotter: ['knot-near', 3, 3], listener: ['listen-near', 5, 4], linked: ['linked-sways', 3.5, 3], scraper: ['scrape-near', 3, 2.5, 34] };
 /** Feet of their own: name, metres from one step to the next. */
 const FEET: Record<string, [name: string, far: number]> = { shutin: ['shut-walks', 0.55], rummager: ['rummage-runs', 0.9], household: ['house-walks', 1.3], straightener: ['ruler-steps', 1.5],
-  'ladler.1': ['ladle-walks', 0.95], 'miscast.0': ['mis-steps-low', 0.6], 'miscast.1': ['mis-steps-high', 1.1], 'miscast.2': ['mis-steps-long', 0.85], 'paving.1': ['pave-walks', 0.7], turntaker: ['turn-walks', 0.7], sunk: ['sunk-moves', 1.4], weigher: ['weigh-walks', 1], 'allbearer.0': ['bear-walks', 1.4], 'allbearer.1': ['bear-props', 1.2], 'allbearer.2': ['bear-drags', 1], hungout: ['hung-slides', 1] };
+  'ladler.1': ['ladle-walks', 0.95], 'miscast.0': ['mis-steps-low', 0.6], 'miscast.1': ['mis-steps-high', 1.1], 'miscast.2': ['mis-steps-long', 0.85], 'paving.1': ['pave-walks', 0.7], turntaker: ['turn-walks', 0.7], sunk: ['sunk-moves', 1.4], weigher: ['weigh-walks', 1], 'allbearer.0': ['bear-walks', 1.4], 'allbearer.1': ['bear-props', 1.2], 'allbearer.2': ['bear-drags', 1], hungout: ['hung-slides', 1],
+  inverted: ['invert-walks', 0.7], sweeper: ['sweep-walks', 0.95], knotter: ['knot-walks', 0.6], scraper: ['scrape-walks', 0.9] };
 /** The two hammers are heard from so far, as long as they strike only their lead. */
 const HAMMERS = 45;
 /** These say by themselves that they have seen him, or never say it. */
@@ -201,6 +228,14 @@ const SHELVES: [above: number, name: string][] = [[0, 'shelf-1'], [-20, 'shelf-3
 const HOMES = { near: 5.2, far: 6.8, waits: [0.4, 0.9], heard: 16, most: 3 }, STOPS: Record<string, number> = { a: 1, b: 2, c: 1, d: 1, e: 2, f: 3 };
 /** What else the street has: seconds between two strokes of the bell and two carts in the mist; how near the horn clears its throat, the pan at a door swings, the grinder is heard and stops for him. */
 const LANE = { bell: [80, 70], cart: [35, 40], horn: 9, scale: 3, grind: 12, stops: 3 };
+/** The High Pan and the Chain: seconds until the next one and how much longer it may be. A rope takes up its load, somebody walks overhead, the whole Chain bears, a chain is dragged one link ahead. */
+const HANGS = { rope: [14, 16], walks: [11, 13], bears: [26, 8], drags: [38, 34] };
+/** Signs with a tone that never stops: name, how near, and whose fall it waits for. */
+const HELD: Record<string, [name: string, near: number, after?: string]> = { 'look-tautrope': ['rope-down', 14, 'gatherer'], 'look-thin': ['two-chain', 12] };
+/** Places in the `airs` of these areas that say one thing when he comes in: `true` every time, `false` only once in all. */
+const SAID: Record<string, boolean> = { morning: true, 'morning-light': false, 'morning-lost': false, 'joint-padded': true, 'joint-bare': true };
+/** From link to link the wind sounds a little higher; a link rises so many metres. */
+const LINK = { high: 23.7, up: 0.035 };
 /** The path to the small door, one person wide: everything draws back from it, and one treads softly. */
 const PATH = { x: [-174, -72], z: [-114.5, -109.5] };
 /** How crooked the tower is, by height; its tone rises with it against that of the needle, which is always right. */
@@ -237,15 +272,16 @@ export class Ear {
   private at = ''; private paid = -1; private sunk = 0;
   private did = ''; private didT = 0;
   private stone: Loop | null = null; private stoneV = 0; private stoneT = 0; private bellT = 25; private cartT = 12;
-  private endT = 0; private scale: number;
+  private endT = 0; private end = ENDS.allbearer; private scale: number;
   private lived = new Map<string, { air: string; loop: Loop | null; v: number; wait: number; tried: boolean }>();
   private creep: Loop | null = null; private dripT = 5; private beamT = 12; private livesT = 20;
   private lies: { b: Body; t: number; heart: Loop | null }[] = []; private snips = 2; private beats: Loop | null = null; private beatsV = 0;
   private linen: Loop | null = null; private wick: Loop | null = null; private guideV = [0, 0]; private pull = 8; private turnT = 0; private facing = false; private lowers = 0;
   private street: Loop | null = null; private streetV = 0;
   private over = false;
+  private reel: Loop | null = null; private hold = new Map<string, Loop>(); private hangT = { rope: 6, walks: 5, bears: 12, drags: 22 };
   /** Everything running ends: the scene is left. */
-  stop(): void { this.over = true; for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart)]) l?.stop(0.4); for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
+  stop(): void { this.over = true; for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart), ...this.hold.values(), this.reel]) l?.stop(0.4); this.hold.clear(); this.reel = null; for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
 
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
@@ -257,18 +293,21 @@ export class Ear {
   private after(seconds: number, name: string, volume = 1): void { this.later.push({ in: seconds, name, volume }); }
   private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade }); }
   private get bite(): (typeof BITES)[string] { return BITES[this.w.deeds.worn.right ?? ''] ?? BITES.sword; }
-  private floor(b: Body): string { const u = this.w.ground.under?.(b.x, b.z, b.y + 0.1); return u ? UNDER[u.floor.look] ?? 'stone' : 'stone'; }
+  /** The iron of the Chain rings through the whole link. */
+  private floor(b: Body): string { const u = this.w.ground.under?.(b.x, b.z, b.y + 0.1), of = u ? UNDER[u.floor.look] ?? 'stone' : 'stone'; return of === 'iron' && this.w.here === 'chain' && this.got.has('chain') ? 'link' : of; }
 
   tell(n: News): void {
     const w = this.w, h = w.hero;
     switch (n.t) {
       case 'step': if (h.mired === 2) { this.play('lead-step', null, h.running ? 0.8 : 0.6); break; } this.play('step-' + this.floor(h), null, (h.running ? 0.6 : 0.38) * (this.hush ? 0.55 : 1)); if (h.load >= 2 && ++this.steps % 2) this.play('gear', null, h.running ? 0.5 : 0.35); break;
-      case 'roll': this.play(h.load >= 2 ? 'roll-heavy' : 'roll', null, 0.9); break;
+      case 'roll': { const on = this.floor(h); this.play(h.load >= 2 ? 'roll-heavy' : 'roll', null, on === 'felt' || on === 'straw' ? 0.6 : 0.9); if (on === 'link') this.play('roll-link', null, 0.7); break; }
       case 'tired': this.play('spent'); break;
       case 'empty': this.play('empty'); break;
       case 'spilled': this.play('empty', null, 0.8, 0.85); break;
       case 'windup': this.begins(n.who, n.move); break;
       case 'hit':
+        if (n.who === h && n.by?.sort === 'sweeper') { this.play('sweep-shoves'); break; }
+        if (n.who.sort === 'gatherer') this.play('gather-gives', n.at, 0.6);
         if (n.who === h) { this.play('hurt', null, n.heavy ? 1 : 0.85, n.heavy ? 0.92 : 1); break; }
         // What is thrown or falls has no weight of a weapon.
         if (n.by !== h || h.stance !== 'act' || !mvOf(h)) { this.play(n.heavy ? 'hit-heavy' : 'hit', n.at); break; }
@@ -277,7 +316,18 @@ export class Ear {
       case 'guard-broken': this.play('guard-break'); break;
       case 'parried': if (h.move === 'heavy' && h.stance === 'act' && w.deeds.worn.right === 'coat-stand') this.play('hooks-catch', n.at, 0.5); else this.play('parry', n.at, 1, this.bite.ring); break;
       case 'riposte': case 'backstab': this.play('riposte', n.at, 1, this.bite.end); break;
-      case 'caught': if (n.by.sort === 'hookarm') this.play('hook-caught'); else if (n.by.sort === 'sunk') this.play('sunk-grabs'); else if (n.by.sort === 'allbearer') this.play('bear-takes'); else if (n.by.sort === 'underfloor') { this.due = this.due.filter((d) => d.name !== 'under-misses'); this.play('under-grabs'); } break;
+      case 'caught': if (n.by.sort === 'hookarm') this.play('hook-caught'); else if (n.by.sort === 'sunk') this.play('sunk-grabs'); else if (n.by.sort === 'allbearer') this.play('bear-takes'); else if (n.by.sort === 'inverted') this.play('invert-holds'); else if (n.by.sort === 'linked') this.play('linked-holds'); else if (n.by.sort === 'underfloor') { this.due = this.due.filter((d) => d.name !== 'under-misses'); this.play('under-grabs'); } break;
+      // A rope lies on him; at its end it is taut and gives its one low tone; a knife slides off it while it is slack.
+      case 'roped': this.play('noose-lands', n.at); break;
+      case 'taut': this.play('noose-tight', n.at); break;
+      case 'rope-slid': this.play('knife-slides', n.at); break;
+      case 'rope-cut': this.play('noose-parts', n.at); break;
+      case 'rope-loose': this.play('noose-slack', n.at, 0.8); break;
+      case 'bound': this.play('noose-lands', n.at); break;
+      case 'unbound': this.play('noose-slack', n.at, 0.8); break;
+      case 'dazed': this.play('stagger', n.at, 1, 0.8); break;
+      // Somebody else's: the rope breaks as dully as his own, and the robe goes up.
+      case 'cord-cut': this.play('noose-parts', n.at); if (this.got.has('highpan')) this.after(0.35, 'robe-rises', this.loud(n.at)); break;
       case 'robbed': this.play('weigh-takes', null, 0.9); break;
       case 'repaid': this.after(0.5, 'weigh-returns'); break;
       case 'mired': if (n.who === h) this.play('lead-clings', null, 0.9); break;
@@ -308,10 +358,10 @@ export class Ear {
       case 'notice': this.aware.add(n.who.id); if (n.who.sort === 'catcher') this.play('catch-listens', n.who); else if (!SILENT.has(n.who.sort)) this.play('notice', n.who, 0.8, n.who.sort === 'tethered' ? 1.15 : n.who.sort === 'leadback' ? 0.8 : 1); break;
       case 'died':
         this.due = this.due.filter((d) => d.b !== n.who);
-        if (n.who === h) { this.due = []; this.play('death'); this.music('', 1.5); } else { const name = DIES[n.who.sort] ?? 'foe-down'; if (h.move === 'kill' || h.move === 'backstab') this.after(0.6 / this.bite.end, name, this.loud(n.who)); else this.play(name, n.who); }
+        if (n.who === h) { this.due = []; this.play('death'); this.music('', 1.5); } else { const name = DIES[n.who.sort] ?? 'foe-down'; if (h.move === 'kill' || h.move === 'backstab') this.after(0.6 / this.bite.end, name, this.loud(n.who)); else this.play(name, n.who); if (n.who.sort === 'gatherer') this.after(2, 'ropes-slacken'); }
         break;
       case 'fell': if (n.who.sort === 'leaner' && n.who.loose) this.play('lean-over', n.who); break;
-      case 'landed': if (n.deep < 30) this.play('land', n.who === h ? null : n.who, Math.min(1, 0.4 + n.deep * 0.12)); break;
+      case 'landed': if (n.deep < 30) this.play({ link: 'land-link', felt: 'land-felt', straw: 'land-felt' }[this.floor(n.who)] ?? 'land', n.who === h ? null : n.who, Math.min(1, 0.4 + n.deep * 0.12)); break;
       case 'weight': this.after(0.6, 'weight'); break;
       case 'dropped': this.after(1.5, 'weight-left', 0.8); break;
       case 'laid-down': this.play('weight-left'); break;
@@ -333,7 +383,7 @@ export class Ear {
       case 'locked': case 'other-side': this.play('door-shut'); break;
       case 'too-light': this.play('too-light'); break;
       case 'too-heavy': this.play('too-heavy'); break;
-      case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.self))) { this.play('street-sinks'); this.liftAt = n.id; this.slab = true; break; }
+      case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.self))) { if (w.here !== 'highpan') this.play('street-sinks'); this.liftAt = n.id; this.slab = true; break; }
         if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) { this.liftAt = n.id; this.slab = false; } break;
       case 'found': this.after(this.now.has('house-ends') ? 9.2 : this.now.has('bear-falls') ? 24 : this.now.has('gate-dies') || this.now.has('ruler-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'crashed': this.play(w.boss?.sort === 'allbearer' || w.here === 'low' ? 'bear-lump' : this.what(n.at), n.at, 1, 1, 60); break;
@@ -346,7 +396,7 @@ export class Ear {
       case 'burst': this.play('burst'); break;
       case 'room': { const own = SONGS[n.boss.sort] ?? SONGS.swallower, rest = own.slice(1); this.play('mist'); this.voiceT = 2; this.second = false; this.music(own[0], 1.2, BATTLE); for (const q of rest) this.idle.set(q, 0); void this.ctx.load(rest); break; }
       // The Household counts itself once more, to the empty place; nothing may cover that.
-      case 'won': this.music('', 2.5); if (n.boss.sort === 'allbearer') { this.endT = 7.6; void this.ctx.load(['bear-end']); this.idle.set('bear-end', 0); break; } if (n.boss.sort !== 'swallower') this.after(n.boss.sort === 'household' ? 11 : 7.5, 'scale-moves'); break;
+      case 'won': this.music('', 2.5); if (ENDS[n.boss.sort]) { const [name, wait] = this.end = ENDS[n.boss.sort]; this.endT = wait; void this.ctx.load([name]); this.idle.set(name, 0); break; } if (n.boss.sort !== 'swallower') this.after(n.boss.sort === 'household' ? 11 : 7.5, 'scale-moves'); break;
       default: break;
     }
   }
@@ -377,7 +427,7 @@ export class Ear {
       const u = h.way === 'ground' ? w.ground.under?.(h.x, h.z, h.y) : null, creaks = !!u && u.floor.bears !== undefined && h.load > u.floor.bears; if (creaks && !this.creaks) this.play('too-heavy'); this.creaks = creaks;
       // The mark of the beam he stands at; a load lost by dying needs no word more.
       if (h.load !== this.load) { if (this.load >= 0 && h.stance !== 'dead') this.after(0.9, h.load > this.load ? 'heavier' : 'lighter'); this.load = h.load; }
-      this.goes(dt); this.counts(dt); this.runs(); this.cast(dt); this.small(dt); this.fight(dt); this.lifts(dt); this.far(dt);
+      this.goes(dt); this.counts(dt); this.runs(); this.cast(dt); this.small(dt); this.fight(dt); this.lifts(dt); this.hangs(dt); this.far(dt);
     }
     this.place(dt); this.fetch(); this.tones(dt); this.inside(dt); this.above(); this.blows(dt, still); this.rests(dt);
     for (const [name, weak] of Object.entries(OVER)) if (this.now.has(name)) for (const q of weak) this.now.delete(q);
@@ -480,6 +530,28 @@ export class Ear {
       if ((this.livesT -= dt) <= 0) { this.livesT = 35 + Math.random() * 40; this.play('below-lives', null, 0.6); }
     }
   }
+  /** The High Pan and the Chain: what stays taut, what is said through a ceiling, what a joint does as he passes it, and what comes from overhead now and then. */
+  private hangs(dt: number): void {
+    const w = this.w, h = w.hero, id = w.here === 'highpan' || w.here === 'chain' ? w.here : '', of = id && this.got.has(id) ? w.areas.find((a) => a.id === id) : undefined, far = (at: readonly number[]): number => Math.hypot(at[0] - h.x, (at[1] - h.y) * 1.5, at[2] - h.z);
+    if (!of && !this.hold.size) return;
+    for (const [sign, [name, near, after]] of Object.entries(HELD)) {
+      const at = of?.signs?.find((q) => q.id === sign)?.at, there = at && (!after || w.deeds.done.some((d) => d.endsWith(after))), v = there ? Math.max(0, 1 - far(at) / near) ** 1.2 * 0.9 : 0, l = this.hold.get(sign);
+      if (v > 0.02) { if (l) l.volume += (v - l.volume) * Math.min(1, dt * 3); else { this.idle.set(name, 0); this.hold.set(sign, this.ctx.audio.loop(name, { volume: 0 })); } } else if (l) { l.stop(0.4); this.hold.delete(sign); }
+    }
+    if (!of || GREAT.has(this.song)) return;
+    for (const q of (of as { airs?: Air[] }).airs ?? []) {
+      const again = SAID[q.air]; if (again === undefined) continue; const key = `${q.air} ${q.at.join(' ')}`, d = far(q.at);
+      if (d < q.r && !this.rung.has(key)) { this.rung.add(key); this.play(q.air, null, 0.8); } else if (again && d > q.r + 5) this.rung.delete(key);
+    }
+    if (this.song || w.foes.some((f) => f.stance === 'act')) return; const t = this.hangT, wait = (n: keyof typeof HANGS): number => HANGS[n][0] + Math.random() * HANGS[n][1];
+    if (id === 'highpan') {
+      if ((t.rope -= dt) <= 0) { t.rope = wait('rope'); this.play('rope-hums', null, 0.7); }
+      if ((t.walks -= dt) <= 0) { t.walks = wait('walks'); if (this.air === 'air-rooms') this.play('above-walks', null, 0.8); }
+    } else {
+      if ((t.bears -= dt) <= 0) { t.bears = wait('bears'); this.play('chain-bears', null, 0.8); }
+      if ((t.drags -= dt) <= 0) { t.drags = wait('drags'); this.play('chain-drags', null, 0.6); }
+    }
+  }
   /** A shop is a window and a hand: it comes out to him, the weight sinks it, what he bought is pushed over the sill; the house goes down by a little, and goes up one night. */
   private sells(): void {
     const w = this.w, h = w.hero; if (w.here !== 'street' || !this.got.has('street')) { this.at = ''; this.paid = -1; return; }
@@ -541,26 +613,30 @@ export class Ear {
   /** The music of the great fight gets lighter as he does; in between he mumbles. */
   private fight(dt: number): void {
     // When he has straightened his back, his tune is heard whole, once.
-    if (this.endT > 0) { this.endT -= dt; if (this.song === '' && this.endT <= 0) { this.music('bear-end', 0.05, 0.6); this.endT = -15.9; } } else if (this.endT < 0 && (this.endT = Math.min(0, this.endT + dt)) === 0 && this.song === 'bear-end') this.music('', 0.1);
+    if (this.endT > 0) { this.endT -= dt; if (this.song === '' && this.endT <= 0) { this.music(this.end[0], 0.05, 0.6); this.endT = -this.end[2]; } } else if (this.endT < 0 && (this.endT = Math.min(0, this.endT + dt)) === 0 && this.song === this.end[0]) this.music('', 0.1);
+    // As long as he draws somebody in, his drum turns.
+    const line = this.w.rope, draws = !!line?.hauls && line.taut && this.w.hero.stance !== 'dead';
+    if (draws && !this.reel) { this.idle.set('gather-hauls', 0); this.reel = this.ctx.audio.loop('gather-hauls', { volume: 0.8 }); } else if (!draws && this.reel) { this.reel.stop(0.12); this.reel = null; }
     const b = this.w.boss; if (!b || b.stance === 'dead' || !GREAT.has(this.song)) return; const own = SONGS[b.sort];
-    if (own && b.sort === 'allbearer') { this.music(own[this.phase(b)] ?? own[2], 2.5, BATTLE); if ((this.voiceT -= dt) <= 0) { this.voiceT = 8 + Math.random() * 7; if (b.stance === 'idle') this.play('bear-shifts', b, 0.8, 1, 60); } return; }
+    if (own && ENDS[b.sort]) { this.music(own[this.phase(b)] ?? own[own.length - 1], 2.5, BATTLE); if ((this.voiceT -= dt) <= 0) { this.voiceT = 8 + Math.random() * 7; if (b.stance === 'idle') this.play(b.sort === 'gatherer' ? 'gather-near' : 'bear-shifts', b, 0.8, 1, 60); } return; }
     if (own && b.sort !== 'swallower') { this.music(own[this.second ? 1 : 0], 2.5, BATTLE); return; }
     const left = b.hp / b.hpMax; this.music(b.lift > 0.3 || left < 0.45 ? 'boss3' : left < 0.68 ? 'boss2' : 'boss1', 1.2, BATTLE);
     if ((this.voiceT -= dt) <= 0) { this.voiceT = 7 + Math.random() * 6; if (b.stance === 'idle') this.play('gate-voice', b, 0.9, b.lift > 0.3 ? 1.12 : 1); }
   }
   /** What moves is a piece of the street: slower and lower than a lift. */
-  private slab = false;
+  private slab = false; private liftOf = 'lift';
   private lifts(dt: number): void {
     const id = this.liftAt; if (!id) return;
     const at = this.w.lifts.get(id) ?? 0, on = at > 0.001 && at < 0.999; this.liftT += dt;
-    if (on && !this.lift) { this.idle.set('lift', 0); this.lift = this.ctx.audio.loop('lift', this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
-    if (!on && (this.lift || this.liftT > 1)) { if (this.lift) this.play('lift-stop'); this.lift?.stop(0.15); this.lift = null; this.liftAt = ''; this.liftT = 0; }
+    // On the High Pan it is a mat on four cords.
+    if (on && !this.lift) { const mat = this.slab && this.w.here === 'highpan'; this.liftOf = mat ? 'mat-goes' : 'lift'; this.idle.set(this.liftOf, 0); this.lift = this.ctx.audio.loop(this.liftOf, mat ? { volume: 0.7 } : this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
+    if (!on && (this.lift || this.liftT > 1)) { if (this.lift) this.play(this.liftOf === 'lift' ? 'lift-stop' : 'mat-stops'); this.lift?.stop(0.15); this.lift = null; this.liftAt = ''; this.liftT = 0; }
   }
 
   /** Lets the long ones go that nobody hears any more. */
   private rests(dt: number): void {
     if ((this.idleT += dt) < 1) return;
-    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? 'lift' : '', ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...(this.beats ? ['strike-far'] : []), ...(this.creep ? ['lead-runs'] : []), ...(this.stone ? ['grind'] : []), ...[...this.lived.values()].filter((q) => q.loop).map((q) => q.air), ...this.old.map((o) => o.name)]);
+    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? this.liftOf : '', ...[...this.hold.keys()].map((id) => HELD[id][0]), ...(this.reel ? ['gather-hauls'] : []), ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...(this.beats ? ['strike-far'] : []), ...(this.creep ? ['lead-runs'] : []), ...(this.stone ? ['grind'] : []), ...[...this.lived.values()].filter((q) => q.loop).map((q) => q.air), ...this.old.map((o) => o.name)]);
     // All pieces of a great fight stay to its end.
     for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song)))) this.idle.set(n, 0);
     for (const [n, t] of this.idle) if (t < RESTS) this.idle.set(n, t + this.idleT); else { this.idle.delete(n); this.ctx.release([n]); }
@@ -617,6 +693,9 @@ export class Ear {
     // A low road through the rock, the storeys round the well, or out on the cliff.
     if (this.w.here === 'foundry') return h.y < -44 && g.ray(eye, { x: h.x, y: h.y + 6, z: h.z }) < 1 ? 'air-leadway' : g.ray(eye, { x: h.x, y: h.y + 60, z: h.z }) < 1 ? 'air-foundry' : 'air-outside';
     if (this.w.here === 'street') return roof ? 'air-under' : 'air-street';
+    if (this.w.here === 'highpan') return roof ? 'air-rooms' : 'air-float';
+    // On felt and straw, under quilts, every sound ends where it is made.
+    if (this.w.here === 'chain') return ['felt', 'straw'].includes(this.floor(h)) ? 'air-padded' : 'air-link';
     if (this.w.here === 'low') return h.y < -114 ? 'air-old' : roof ? 'air-porch' : 'air-press';
     if (roof) return 'air-hall';
     let shut = 0, open = 0;
@@ -654,14 +733,14 @@ export class Ear {
     const quiet = this.song === '' ? 1 : this.song === 'lamp' ? 0.5 : 0.35, to = (AIR[this.air] ?? 0.5) * quiet * (this.home ? 0.2 : this.hush ? 0.45 : 1), q = this.turn;
     q.t = Math.min(q.long, q.t + dt); this.airV += (to - this.airV) * Math.min(1, dt * 0.9);
     // One rises as the other sinks, so that their sum stays as loud.
-    if (this.wind) this.wind.volume = this.airV * Math.sin(q.t / q.long * Math.PI / 2);
+    if (this.wind) { this.wind.volume = this.airV * Math.sin(q.t / q.long * Math.PI / 2); if (this.air === 'air-link') { const foot = this.w.areas.find((a) => a.id === 'chain')?.start?.[1] ?? 0, up = 1 + LINK.up * Math.max(0, Math.min(6, (this.w.hero.y - foot) / LINK.high)); this.wind.rate += (up - this.wind.rate) * Math.min(1, dt * 0.5); } }
     for (const o of this.old) { o.t += dt; if (o.t >= o.long) o.l.stop(0.1); else o.l.volume = o.v * Math.cos(o.t / o.long * Math.PI / 2); } this.old = this.old.filter((o) => o.t < o.long);
     let near = 0; for (const a of this.w.areas) for (const l of a.lamps) near = Math.max(near, this.loud({ x: l.at[0], y: l.at[1] - 1.7, z: l.at[2] }, 14));
     const v = near * 0.8; if (v > 0.02) { this.flame ??= this.ctx.audio.loop('lamp-near', { volume: 0 }); this.flame.volume = v; } else if (this.flame) { this.flame.stop(0.2); this.flame = null; }
   }
   /** Single sounds from far away, when nothing else happens. */
   private far(dt: number): void {
-    if (this.song || this.w.here === 'foundry' || this.w.here === 'low' || this.w.here === 'street' || this.w.foes.some((f) => f.stance === 'act')) return;
+    if (this.song || this.w.here === 'foundry' || this.w.here === 'low' || this.w.here === 'street' || this.w.here === 'highpan' || this.w.here === 'chain' || this.w.foes.some((f) => f.stance === 'act')) return;
     const one = (of: string[]): string => of[Math.floor(Math.random() * of.length)], inside = this.air === 'air-hall';
     if ((this.farT -= dt) <= 0) { this.farT = 55 + Math.random() * 65; this.got.has('field') && this.w.here === 'field' ? this.play('drop-far', null, 0.8) : this.play(inside ? 'far-chain' : one(['far-chain', 'far-chain', 'far-fall']), null, inside ? 0.4 : 0.75); }
     if (this.w.here !== 'gate' && this.w.here !== undefined) return;

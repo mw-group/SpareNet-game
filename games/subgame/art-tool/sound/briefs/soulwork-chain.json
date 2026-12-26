@@ -1,0 +1,286 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "The Chain: seven links, each as big as a house, on which a city hangs. Iron carries sound, felt and straw end it. Not made by Codex: the program is sound/chain.py, written by hand.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker.",
+ "mood": "No voice, no word, no blood; the picture never shakes, so all weight is heard.",
+ "music": [
+  {
+   "name": "gap",
+   "seconds": 53.333,
+   "zh": "两头",
+   "what": "Quiet: one voice above falls, one below climbs, they never meet."
+  }
+ ],
+ "effects": [
+  {
+   "name": "air-link",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "Inside a link, on iron; played higher from link to link.",
+   "zh": "环里，铁上",
+   "loop": true
+  },
+  {
+   "name": "air-padded",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "Among quilts, straw and felt.",
+   "zh": "垫满了的屋里",
+   "loop": true
+  },
+  {
+   "name": "air-gap",
+   "seconds": 14.0,
+   "often": "loops for minutes",
+   "what": "The seventh link, open.",
+   "zh": "断口，风",
+   "loop": true
+  },
+  {
+   "name": "two-chain",
+   "seconds": 8.0,
+   "often": "loops for minutes",
+   "what": "The small chain grinds on the rim.",
+   "zh": "两个人中间的链子",
+   "loop": true
+  },
+  {
+   "name": "cable-slide",
+   "seconds": 4.0,
+   "often": "loops for minutes",
+   "what": "Down the cable to the street.",
+   "zh": "顺着吊索滑下去",
+   "loop": true
+  },
+  {
+   "name": "chain-bears",
+   "seconds": 8.0,
+   "often": "now and then",
+   "what": "The whole Chain bears its load.",
+   "zh": "整条链子受力",
+   "count": 2
+  },
+  {
+   "name": "chain-drags",
+   "seconds": 5.0,
+   "often": "now and then",
+   "what": "A chain is dragged overhead, one link ahead.",
+   "zh": "头顶有人拖链子",
+   "count": 2
+  },
+  {
+   "name": "joint-padded",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "A joint with quilts in it: dull.",
+   "zh": "垫着的接头",
+   "count": 2
+  },
+  {
+   "name": "joint-bare",
+   "seconds": 2.6,
+   "often": "now and then",
+   "what": "A joint with nothing in it: shrill.",
+   "zh": "没有垫的接头",
+   "count": 2
+  },
+  {
+   "name": "step-link",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "A foot on iron; the link answers.",
+   "zh": "铁上的脚步",
+   "count": 4
+  },
+  {
+   "name": "step-felt",
+   "seconds": 0.24,
+   "often": "now and then",
+   "what": "A foot on felt; nothing follows.",
+   "zh": "毡子上的脚步",
+   "count": 4
+  },
+  {
+   "name": "step-straw",
+   "seconds": 0.34,
+   "often": "now and then",
+   "what": "A foot on straw.",
+   "zh": "稻草上的脚步",
+   "count": 4
+  },
+  {
+   "name": "land-link",
+   "seconds": 3.0,
+   "often": "now and then",
+   "what": "He lands on iron.",
+   "zh": "落在铁上"
+  },
+  {
+   "name": "roll-link",
+   "seconds": 2.0,
+   "often": "now and then",
+   "what": "He rolls on iron.",
+   "zh": "在铁上翻滚"
+  },
+  {
+   "name": "land-felt",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "He lands on something soft.",
+   "zh": "落在软的地方"
+  },
+  {
+   "name": "wall-knock",
+   "seconds": 1.5,
+   "often": "now and then",
+   "what": "He knocks on the wall, once.",
+   "zh": "敲墙，一下"
+  },
+  {
+   "name": "wall-answer",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "Somebody above knocks back, once.",
+   "zh": "楼上回敲，一下",
+   "count": 3
+  },
+  {
+   "name": "crumb-rings",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "A crumb of lead falls on iron.",
+   "zh": "铅渣扔在铁上"
+  },
+  {
+   "name": "tube-hears",
+   "seconds": 4.0,
+   "often": "now and then",
+   "what": "What the ear-tube brings.",
+   "zh": "听筒里"
+  },
+  {
+   "name": "listen-near",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "An ear on the wall.",
+   "zh": "听铁的在附近",
+   "count": 2
+  },
+  {
+   "name": "listen-lifts",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "It lifts its hand.",
+   "zh": "听铁的抬手"
+  },
+  {
+   "name": "listen-strikes",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "It strikes the iron.",
+   "zh": "听铁的敲下去"
+  },
+  {
+   "name": "rust-runs",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "A tremor runs to him; the blow comes exactly at the end of the file.",
+   "zh": "震动跑过来"
+  },
+  {
+   "name": "rust-leaps",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "The rust leaps.",
+   "zh": "锈粉炸开"
+  },
+  {
+   "name": "listen-falls",
+   "seconds": 2.8,
+   "often": "now and then",
+   "what": "It falls.",
+   "zh": "听铁的倒下"
+  },
+  {
+   "name": "linked-sways",
+   "seconds": 2.6,
+   "often": "now and then",
+   "what": "Three or four, hand in hand, sway.",
+   "zh": "手拉手的在晃",
+   "count": 3
+  },
+  {
+   "name": "linked-holds",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "They have him.",
+   "zh": "抓住他"
+  },
+  {
+   "name": "linked-parts",
+   "seconds": 2.6,
+   "often": "now and then",
+   "what": "The hands let go one after the other.",
+   "zh": "一个个松手"
+  },
+  {
+   "name": "scrape-near",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "Two irons scrape.",
+   "zh": "刮锈的在刮",
+   "count": 2
+  },
+  {
+   "name": "scrape-walks",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "It walks on iron with its sack.",
+   "zh": "刮锈的走路",
+   "count": 2
+  },
+  {
+   "name": "scrape-cuts",
+   "seconds": 0.9,
+   "often": "now and then",
+   "what": "It strikes.",
+   "zh": "刮锈的打"
+  },
+  {
+   "name": "powder-flies",
+   "seconds": 3.0,
+   "often": "now and then",
+   "what": "A cloud of red powder.",
+   "zh": "撒锈粉"
+  },
+  {
+   "name": "sack-bursts",
+   "seconds": 2.2,
+   "often": "now and then",
+   "what": "Its sack is burst.",
+   "zh": "袋子打破"
+  },
+  {
+   "name": "scrape-falls",
+   "seconds": 2.8,
+   "often": "now and then",
+   "what": "It falls.",
+   "zh": "刮锈的倒下"
+  },
+  {
+   "name": "two-parted",
+   "seconds": 9.0,
+   "often": "now and then",
+   "what": "The chain is cut; the rings run away below, further and further.",
+   "zh": "链子断，铁环响着远去"
+  },
+  {
+   "name": "two-freed",
+   "seconds": 3.4,
+   "often": "now and then",
+   "what": "It slips off, both are back on the floor.",
+   "zh": "链子滑脱，两个人回到地上"
+  }
+ ]
+}
