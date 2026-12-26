@@ -95,7 +95,8 @@ low(288, -32, 295, -32, -104); low(305, -32, 312, -32, -104); rail(294.8, -32, 2
 for (const [a, b, c, d, y] of [[262, -30.6, 270, -30.6, -98], [270, -32.6, 288, -32.6, -104], [288, -32.6, 295, -32.6, -104], [305, -32.6, 312, -32.6, -104], [269.4, -46, 269.4, -30, -98], [270, -43.4, 288, -43.4, -104], [288, -43.4, 312, -43.4, -104], [295.6, -20, 295.6, -15.2, -106], [304.4, -20, 304.4, -15.2, -106], [295.6, -32, 295.6, -20, -106], [304.4, -32, 304.4, -20, -106]]) cliff(a, b, c, d, BED, y);
 sign('board-load', 306.6, -104, -34, 60); sign('look-nolist', 311, -104, -39, 90);
 
-// Here stands who has come down to take back his own piece (content/people.ts, claimer), as soon as he has a body: person at 308.4, -104, -37.4, facing 300.
+// Here stands who has come down to take back his own piece (content/people.ts, claimer).
+t.person('claimer', 'claimer', 308.4, -104, -37.4, 300); t.body(308.4, -104, -37.4, 300, 0.7, -0.35, 0.7, 1.6);
 // They all look the same.
 for (const [x, z, w, d, h] of [[309.4, -36.6, 1.4, 1, 0.7], [309.6, -38.6, 1, 1.2, 0.9], [307.6, -35, 1.2, 0.9, 0.5], [306.6, -39.4, 0.9, 0.9, 0.6]]) block(x, z, x + w, z + d, -104, h, 'pigs');
 

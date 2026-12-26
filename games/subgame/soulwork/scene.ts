@@ -124,7 +124,7 @@ export function upright(w: Wall, color = hue(WALLS, w.look, '#7d7972')): Part {
 }
 
 /** How long what people do once takes, in seconds. */
-const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1.8, gives: 2.8 };
+const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1.8, gives: 2.8, lifts: 3 };
 const kitOf = (a: Area): string => a.kit ?? a.id;
 /** The painted parts of an area, laid out once. */
 const LAID = new WeakMap<Area, Dressed>();
@@ -420,7 +420,7 @@ export class Scene {
     }
     for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, bright: true, color: '#c8c5c0' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: (q.yaw ?? 0) + 60 }), at: [...q.at] as V }; }
     for (const p of a.people) {
-      const it = s.add(PEOPLE[p.who] ? null : 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p, given: !!PEOPLE[p.who]?.gift && this.world.did(PEOPLE[p.who].gift!.talk) });
+      const it = s.add(PEOPLE[p.who] ? null : 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p, given: [PEOPLE[p.who]?.gift?.talk, PEOPLE[p.who]?.bears?.heard].some((m) => !!m && this.world.did(m)) });
       if (lays) for (let i = 0; i < lays[1]; i++) s.add(lays[0], { parent: it, y: 0.02, z: lays[2] + 2 * i });
     }
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
@@ -513,12 +513,14 @@ export class Scene {
       const w = this.world, who = p.place.who; if (w.folk?.gone(who, w.deeds)) { if (this.seenOnce && !p.it.visible) w.unseen.add(who); } else if (w.unseen.has(who) && (!this.seenOnce || !this.inView(p.it, look))) w.unseen.delete(who);
       const it = p.it, of = PEOPLE[p.place.who], there = (this.world.there(p.place) && (!of || this.shown(p, look, dt))) || (it.visible && this.seenOnce && this.inView(it, look)); if (it.visible !== there) it.visible = there;
       if (of && !p.man && this.near.has([of.model])) p.man = this.stage.add(of.model, { parent: it }); const man = p.man; if (!there || !man?.clips.length) continue;
-      if (!p.clip && blade && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }
+      const far = Math.hypot(it.x - h.x, it.z - h.z), b = of?.bears; if (b && !p.given && !p.clip && w.did(b.after) && Math.abs(it.y - h.y) < 1.5 && (this.speaker === who || (far < 7 && this.inView(it, look)))) { p.given = true; p.clip = b.clip; p.t = 0; }
+      if (!p.clip && blade && !(b && p.given) && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }
       if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
       if (of?.now && !p.clip) { p.idle = this.speaker === p.place.who ? 0 : (p.idle ?? 0) + dt; if (p.idle > of.now[1]) { p.idle = 0; p.clip = of.now[0]; p.t = 0; } }
       if (p.clip && (p.t += dt) > (ONCE[p.clip] ?? 2.4)) p.clip = '';
-      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : 'stay') + (p.given ? '2' : ''), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: 0.25 });
+      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : b && p.given ? 'holds' : 'stay') + (p.given && !(b && this.speaker !== p.place.who) ? '2' : ''), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: 0.25 });
       const g = of?.gift; if (g) man.show(g.mesh, p.clip === g.clip && p.t > g.seen[0] && p.t < g.seen[1]);
+      if (b) { const up = !!p.given && (p.clip !== b.clip || p.t >= b.at); man.show(b.block, !up); man.show(b.load, up); }
     }
   }
   /** Not in the first moment of a play or after waking: nobody has seen them there yet. */
