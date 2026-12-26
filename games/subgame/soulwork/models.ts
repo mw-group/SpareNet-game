@@ -199,7 +199,7 @@ const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: []
   things: { wardrobe: FIELD.things!.wardrobe, bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The chain: nothing but iron, and boards where somebody lives. */
 const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: LINKS,
-  tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
+  tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#fff0dc', straw: '#eed8ac' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 export const KITS: Record<string, Kit> = { street: STREET, high: HIGH, chain: CHAIN,
   // The corner between the end of the shed's wall and the post before it is broken: in the shade it looked like a gap.
   gate: { ...GATE, blocks: [{ look: 'wall', size: [0.22, 3.6, 0.22], at: [11.105, 3.8, -187.755], turn: [0, 45, 0] },
@@ -226,7 +226,7 @@ export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('far
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', junk: 'planks', table: 'planks', beam: 'planks', plaster: 'stone', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks', berth: 'planks', shaft: 'rock' };
 const LAND: Record<string, Record<string, string>> = { street: { house: 'plaster', wall: 'plaster', street: 'slabs', tiles: 'slabs', tread: 'slabs', roof: 'slates', shaft: 'oldstone', sheet: 'plaster', rope: 'planks', hangstep: 'planks', window: 'planks', shelf: 'planks', slide: 'slabs' }, field: { earth: 'plain', path: 'plain' }, pillar: { ledge: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' }, foundry: { stone: 'ledge', ledge: 'ledge', steps: 'ledge', lead: 'whitelead', slide: 'whitelead', roof: 'oldstone' }, low: { pigs: 'low-paving', stone: 'low-paving', roof: 'low-paving', steps: 'low-paving', ledge: 'low-paving', lead: 'whitelead', house: 'masonry', pillar: 'oldstone', cliff: 'oldstone', berth: 'planks', shaft: 'oldstone' },
   high: { low: 'white', house: 'white', wall: 'white', shaft: 'white', cliff: 'white', roof: 'white', dome: 'white', stone: 'whitestone', ledge: 'whitestone', steps: 'whitestone', pillar: 'whitestone', worn: 'whitestone' },
-  chain: { low: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', roof: 'iron', house: 'iron', wall: 'iron' } };
+  chain: { low: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', roof: 'iron', house: 'iron', wall: 'iron', felt: 'earth', straw: 'earth' } };
 /** The picture for a look in an area, if there is one. */
 export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
 /** The pictures that only this area lies on. */

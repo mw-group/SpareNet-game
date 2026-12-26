@@ -28,13 +28,15 @@ const COURSES: { y: [number, number]; cut: number[]; l: number; s: number }[] = 
 const HIGH = 3.1;
 /** On these floors no earth gathers and no shade is laid. */
 const BARE = new Set(['unseen', 'rail', 'roof', 'steps', 'lead', 'slide', 'pan', 'beam', 'crate', 'junk']);
+/** How thick a low wall is drawn at least. */
+const LOW = 0.4;
 const WOOD = new Set(['planks', 'wood', 'table']);
 const DEG = 180 / Math.PI;
 const dice = (...k: number[]): number => { const v = Math.sin(k.reduce((s, q, i) => s + q * [12.9898, 78.233, 37.719, 9.151][i], 0)) * 43758.5453; return v - Math.floor(v); };
 
 /** All of it for one area. Whoever builds between two pictures may stop at every yield. */
 export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece[]> {
-  const out: Piece[] = [], sheet = sides.some((s) => s.pic === 'masonry') ? 'masonry' : sides.some((s) => s.pic === 'oldstone') ? 'oldstone' : '';
+  const out: Piece[] = [], sheet = sides.some((s) => s.pic === 'masonry') ? 'masonry' : sides.some((s) => s.pic === 'oldstone') ? 'oldstone' : a.id === 'high' ? 'white' : '';
   const solid = a.walls.filter((q) => !q.door && q.look !== 'rail' && q.look !== 'unseen');
   // It is asked thousands of times what lies at a spot: only what is near it is looked at closely.
   const rim = (w: Wall): readonly [number, number, number, number] => [Math.min(w.a[0], w.b[0]) - w.t, Math.min(w.a[1], w.b[1]) - w.t, Math.max(w.a[0], w.b[0]) + w.t, Math.max(w.a[1], w.b[1]) + w.t], rims = new Map(solid.map((q) => [q, rim(q)]));
@@ -52,12 +54,17 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
   /** Stones and earth at the foot of a wall, unless something stands there or the floor ends there. In the city of lead the foot of the walls is dark, and pale stones before it would seem to float. */
   const fall = (name: string, x: number, f: { y: number; look: string }, z: number, yaw: number, k: number, mid: [number, number]): boolean => {
     const g = floorAt(...mid, f.y - 0.3, f.y + 2), free = name === 'fall-c' ? 0.9 : 1.3; if (!g || Math.abs(g.y - f.y) > 0.02 || inWall(mid[0], f.y + 0.2, mid[1]) || a.props.some((q) => Math.abs(q.at[1] - f.y) < 1 && Math.hypot(q.at[0] - mid[0], q.at[2] - mid[1]) < free) || a.walls.some((q) => (q.door || q.look === 'crate' || q.look === 'rail') && q.y0 < f.y + 1 && q.y1 > f.y && t.apart(q, ...mid) < q.t / 2 + free - 0.6)) return false;
-    stone(name, x, f.y, z, yaw, [k, k, k], a.id === 'low' ? '#9f9f9f' : '#bdbdbd'); return true;
+    stone(name, x, f.y, z, yaw, [k, k, k], a.id === 'low' ? '#9f9f9f' : a.id === 'high' ? '#d6d3cc' : '#bdbdbd'); return true;
   };
   // ───── The ground along the walls ─────
   /** The pillar has its triangles used up by what hangs in it. */
   const few = a.id === 'pillar';
-  for (const s of sides) {
+  // In the white city and in the chain the low walls stand on bare floors too: they get the same dark ground on both sides.
+  const kerbs: Side[] = a.id !== 'high' && a.id !== 'chain' ? [] : a.walls.filter((w) => w.look === 'low' && !w.door).flatMap((w) => {
+    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz), h = Math.max(LOW, w.t) / 2; if (l < 1) return [];
+    return [1, -1].map((k): Side => { const n: [number, number] = [-dz / l * k, dx / l * k], at = (p: [number, number]): [number, number] => [p[0] + n[0] * h, p[1] + n[1] * h]; return { w, main: true, ends: [at(w.a), at(w.b)], n, yaw: Math.atan2(n[0], n[1]) * DEG, y0: w.y0, y1: w.y1, pic: '', wild: false }; });
+  });
+  for (const s of [...sides, ...kerbs]) {
     const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / 4.2)), part = long / n, set: number[] = [];
     for (let i = 0; i < n; i++) { yield;
       const u = (i + 0.5) * part, x = ax + ux * u, z = az + uz * u, at = (q: number, v: number): [number, number] => [x + ux * q + nx * v, z + uz * q + nz * v], mid = at(0, 0.3), f = floorAt(...mid, s.y0 - 0.6, s.y1); if (!f || inWall(mid[0], f.y + 0.3, mid[1])) continue;
@@ -67,14 +74,14 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
       const hangs = f.y < s.y0 - 0.4, u0 = hangs ? -s.w.t / 2 : 0, [sx, sz] = at(0, u0);
       shade('shade-' + (few || part < 2 ? 'ab' : 'de')[seed < 0.5 ? 0 : 1], sx, f.y + 0.012 + 0.004 * (Math.abs(nx) > 0.5 ? 1 : 0), sz, s.yaw, [part + 0.004, 1, wide - u0], f.look);
       // Every few metres something has come down from the wall: less of it out on the plain and where one walks on wood.
-      if (!sheet || long < 1.2 || hangs || dice(x, z, 1) > (few ? 0.42 : a.id === 'field' ? 0.45 : WOOD.has(f.look) ? 0.35 : 0.92)) continue;
+      if (!sheet || !s.pic || long < 1.2 || hangs || dice(x, z, 1) > (few ? 0.42 : a.id === 'field' ? 0.45 : a.id === 'high' ? 0.4 : WOOD.has(f.look) ? 0.35 : 0.92)) continue;
       const small = part < 2.2 || dice(x, z, 2) < 0.3 || WOOD.has(f.look), k = 0.85 + 0.4 * dice(x, z, 3), room = part / 2 - k * (small ? 0.65 : 1), at0 = room > 0 ? (dice(x, z, 4) - 0.5) * 2 * room : 0, p = at(at0, 0); if (room < -0.3) continue;
       if (fall(small ? 'fall-c' : dice(x, z, 5) < 0.5 ? 'fall-a' : 'fall-b', p[0], f, p[1], s.yaw, k, at(at0, 0.45 * k))) { set.push(u + at0); continue; }
       // Something stands there: a small heap beside it, so that no long stretch of wall stays bare.
       const slip = part / 2 - 0.6; if (slip > 0) for (const q of dice(x, z, 6) < 0.5 ? [-1, 1, 0] : [1, -1, 0]) { const o = at(q * slip, 0); if (fall('fall-c', o[0], f, o[1], s.yaw, 0.85, at(q * slip, 0.38))) { set.push(u + q * slip); break; } }
     }
     // Nowhere more than five metres without anything, where there is room for it; on the plain and in the pillar it may stay bare.
-    if (sheet && !few && a.id !== 'field' && long > 5) { const l = [0, ...set, long]; for (let i = 1; i < l.length; i++) if (l[i] - l[i - 1] > 5) for (let c = l[i - 1] + 2.5; c < l[i] - 1.5; c += 3.4) for (const q of [0, 0.8, -0.8]) {
+    if (sheet && s.pic && !few && a.id !== 'field' && a.id !== 'high' && long > 5) { const l = [0, ...set, long]; for (let i = 1; i < l.length; i++) if (l[i] - l[i - 1] > 5) for (let c = l[i - 1] + 2.5; c < l[i] - 1.5; c += 3.4) for (const q of [0, 0.8, -0.8]) {
       const u = c + q + 0.5 * dice(c, ax, az), x = ax + ux * u, z = az + uz * u, f = floorAt(x + nx * 0.3, z + nz * 0.3, s.y0 - 0.6, s.y1); if (u < 0.6 || u > long - 0.6 || !f || f.y < s.y0 - 0.4 || WOOD.has(f.look)) continue;
       if (fall('fall-c', x, f, z, s.yaw, 0.95 + 0.4 * dice(x, z, 7), [x + nx * 0.42, z + nz * 0.42])) break;
     } }
