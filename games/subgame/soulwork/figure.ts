@@ -56,7 +56,7 @@ const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], [
 /** Houses and weights: nothing in them moves like a body. */
 const CHESTLESS = new Set(['household', 'plumb']);
 /** Bodies whose middle has another name. */
-const CHEST: Record<string, string> = { miscast: 'core' };
+const CHEST: Record<string, string> = { miscast: 'core', turntaker: 'a-chest' };
 
 /** A foe's file has one walk, straight on. Going aside it turns its body so many degrees at most into the way it goes, a broad one less, and backwards the clip runs backwards. */
 const ASIDE = 50, BROAD = 20;
