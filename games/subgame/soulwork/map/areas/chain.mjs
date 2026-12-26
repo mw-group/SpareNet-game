@@ -110,7 +110,10 @@ const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(
   for (const [u, v] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) t.floor([[X + u * R, Z + v * r, y], [X + u * R, Z + v * R, y], [X + u * r, Z + v * R, y]], 'iron', IR);
   // A railing round it, all but where one sits down to talk to them.
   low(X - 1.95, Z - 1.95, X + 1.95, Z - 1.95, y); low(X - 1.95, Z + 1.95, X + 1.95, Z + 1.95, y); low(X - 1.95, Z - 1.95, X - 1.95, Z + 1.95, y); low(X + 1.95, Z - 1.95, X + 1.95, Z + 1.95, y, { gaps: [[1.35, 2.55]] });
-  low(267, -2.6, 281, -2.6, y); low(267, 6.6, 281.4, 6.6, y); for (const [x, z] of [[267.2, -2.4], [267.2, 6], [280.6, -2.4], [274, 6.3]]) block(x, z, x + 0.4, z + 0.3, y, 9, 'iron'); pad(266.6, -3, 281.2, 7, y + 9.4, 'roof', { thick: 0.4 }); wall(281.3, -2.6, 281.3, 2.6, y, 9, IRON); wall(281.2, 6.2, 281.2, 6.6, y, 9, IRON);
+  low(267, -2.6, 281, -2.6, y); low(267, 6.6, 281.4, 6.6, y); for (const [x, z] of [[267.2, -2.4], [267.2, 6], [280.6, -2.4]]) block(x, z, x + 0.4, z + 0.3, y, 9, 'iron');
+  // The fourth is worn as thin as a wrist where one stands before it, and bright.
+  for (const [w, h0, h1, look] of [[0.2, 0, 0.9, 'iron'], [0.12, 0.9, 1.15, 'iron'], [0.04, 1.15, 1.95, 'bright'], [0.12, 1.95, 2.2, 'iron'], [0.2, 2.2, 9, 'iron']]) block(272 - w, 6.45 - w * 0.75, 272 + w, 6.45 + w * 0.75, y + h0, h1 - h0, look);
+  pad(266.6, -3, 281.2, 7, y + 9.4, 'roof', { thick: 0.4 }); wall(281.3, -2.6, 281.3, 2.6, y, 9, IRON); wall(281.2, 6.2, 281.2, 6.6, y, 9, IRON);
   t.person('pair', 'pair', 276.4, y, 1.2, 270); sign('look-thin', 272, y, 5.6, 90); sight([280.4, top + 1.7, 4.4], [X, y + 3.5, Z], 'the one who floats, from the steps'); sight([276.1, y + 1.7, 2], [X - 0.4, y - 3, 2], 'the one below, from the edge');
   // The room of the inspectors, the hatch to the beam, and a chair that slides.
   pad(258, -2.5, 267, 6.5, y, 'wood', IR); wall(267, -2.5, 267, 6.5, y, 4, { ...IRON, gaps: [[0.4, 3, 3.2]] }); wall(258, 6.5, 267, 6.5, y, 4, IRON); wall(258, -2.5, 267, -2.5, y, 4, IRON); wall(258, -2.5, 258, 6.5, y, 4, { ...IRON, gaps: [[2.8, 6.2, 3.4]] }); low(258, 0.3, 258, 3.7, y); pad(257.6, -2.9, 266.7, 6.9, y + 4.3, 'roof', { thick: 0.3 });

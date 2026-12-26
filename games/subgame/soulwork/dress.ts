@@ -41,7 +41,7 @@ export interface Kit {
   /** The chair, which is tipped back on two stones, does that only in here (x0, z0, x1, z1). Elsewhere it stands level, the stones in the ground. */
   tips?: [number, number, number, number];
   /** Small blocks that the map does not have, painted like the ground of that look. `round`: not a box but a cone, how wide at its foot, how wide at its top, how high. A look without a picture has the colour given. */
-  blocks?: { look: string; size?: [number, number, number]; round?: [number, number, number]; color?: string; at: [number, number, number]; turn?: [number, number, number] }[];
+  blocks?: { look: string; size?: [number, number, number]; round?: [number, number, number]; /** Not a box but this outline, across and up, so thick. */ plate?: [outline: [number, number][], thick: number]; color?: string; at: [number, number, number]; turn?: [number, number, number] }[];
   /** A cord on the ground (floors of that look), in pieces of 4 m. */
   cord?: { look: string; name: string };
   /** The parts that are hung on what the map calls `house` (houses.ts). */
@@ -167,7 +167,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
       for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) put(kit.road, b.x0 + (i + 0.5) * wx, y, b.z0 + (k + 0.5) * wz, ((i * 7 + k * 5) % 3) % 2 * 180, [wx / tile, 1, wz / tile]);
       // A little less than the plate is thick, or one would look in between the two at the edge.
       out.lower.set(f, thick > 0.1 ? thick - 0.08 : thick);
-    } else if (kit.treads && f.look === 'steps' && Math.min(Math.abs(ex), Math.abs(ez)) < 0.01 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
+    } else if (kit.treads && (f.look === 'steps' || f.look === 'ironstairs') && Math.min(Math.abs(ex), Math.abs(ez)) < 0.01 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
       // Whole slabs, one behind the other, half a step above and below the slope one walks on. They are floors like the paving they lead to, so the same stones go on over them.
       const long = Math.abs(ex) > Math.abs(ez), up = long ? ex : ez, n = Math.max(2, Math.round(Math.abs(up) / kit.treads)), low = Math.min(y, y + up), [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1];
       for (let i = 0; i < n; i++) { const p = u0 + (u1 - u0) * i / n, q = u0 + (u1 - u0) * (i + 1) / n, h = low + (up > 0 ? i + 0.5 : n - i - 0.5) * Math.abs(up) / n; out.more.push({ ...f, thick: 0.6, p: long ? [[p, b.z0, h], [q, b.z0, h], [q, b.z1, h], [p, b.z1, h]] : [[b.x0, p, h], [b.x1, p, h], [b.x1, q, h], [b.x0, q, h]] }); }

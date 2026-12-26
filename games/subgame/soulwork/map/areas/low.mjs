@@ -95,8 +95,8 @@ low(288, -32, 295, -32, -104); low(305, -32, 312, -32, -104); rail(294.8, -32, 2
 for (const [a, b, c, d, y] of [[262, -30.6, 270, -30.6, -98], [270, -32.6, 288, -32.6, -104], [288, -32.6, 295, -32.6, -104], [305, -32.6, 312, -32.6, -104], [269.4, -46, 269.4, -30, -98], [270, -43.4, 288, -43.4, -104], [288, -43.4, 312, -43.4, -104], [295.6, -20, 295.6, -15.2, -106], [304.4, -20, 304.4, -15.2, -106], [295.6, -32, 295.6, -20, -106], [304.4, -32, 304.4, -20, -106]]) cliff(a, b, c, d, BED, y);
 sign('board-load', 306.6, -104, -34, 60); sign('look-nolist', 311, -104, -39, 90);
 
-// He has come down to take back his own piece. They all look the same.
-t.person('claimer', 'claimer', 308.4, -104, -37.4, 300); t.body(308.4, -104, -37.4, 300, 0.7, -0.3, 0.3, 1.6);
+// Here stands who has come down to take back his own piece (content/people.ts, claimer), as soon as he has a body: person at 308.4, -104, -37.4, facing 300.
+// They all look the same.
 for (const [x, z, w, d, h] of [[309.4, -36.6, 1.4, 1, 0.7], [309.6, -38.6, 1, 1.2, 0.9], [307.6, -35, 1.2, 0.9, 0.5], [306.6, -39.4, 0.9, 0.9, 0.6]]) block(x, z, x + w, z + d, -104, h, 'lead');
 
 // ───── 8. The middle. Three round floors, one straight under the other, no edge left of the two upper ones: whoever stands anywhere falls.
@@ -120,6 +120,8 @@ pad(258, -2.1, 285, 2.1, -113, 'roof'); pad(254.4, -21.6, 258.6, 2.1, -113, 'roo
 t.door('bottom', 283.6, -0.95, 283.6, 0.95, -116, 2.9, [286.2, -116, 0], { key: 'shoe-tag' });
 wall(255, -26, 255, -21.6, -113, 14.4, ROCK); wall(258, -26, 258, -21.6, -113, 14.4, ROCK); wall(255, -26, 258, -26, -113, 14.4, ROCK); wall(255, -21.6, 258, -21.6, -113, 14.4, ROCK);
 t.lift('out', [256.5, -116, -23.6], [256.5, -98, -23.6], 0, { first: 'low' });
+// Over the shaft the frame its rope runs over: two posts and a bar, as over any well.
+for (const x of [254.1, 258.6]) block(x, -23.75, x + 0.3, -23.45, -98, 4.75, 'beam'); block(253.8, -23.72, 259.2, -23.48, -93.5, 0.28, 'beam');
 sign('look-oldcast', 293, -116, 5, 0); sign('look-firstlead', 306, -116, -4, 90);
 // The bed of the pan, for whoever looks over a railing.
 for (const [x0, z0, x1, z1] of [[222, -84, 262, 84], [262, 16, 380, 84], [262, -84, 380, -16], [316, -16, 380, 16]]) pad(x0, z0, x1, z1, BED, 'lead', THICK);
@@ -175,7 +177,7 @@ for (const [x0, z0, x1, z1, y] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -
 const put = (what, x, y, z, yaw, w, d, high) => { prop('p-' + what, x, y, z, yaw); block(x - w, z - d, x + w, z + d, y, high, 'unseen'); };
 /** What has been set down, neatly: bars, two courses and one. `up`: how many such lie on each other. */
 const load = (x, y, z, yaw = 0, up = 1) => { // More than one: the lower ones have been set close and level, and only the last is a heap.
-  if (up > 1) { const [p, q] = yaw % 180 ? [0.62, 1] : [1, 0.62]; block(x - p, z - q, x + p, z + q, y, up - 1, 'lead'); } prop('p-load', x, y + up - 1, z, yaw); const w = yaw % 180 ? 0.62 : 1; block(x - w, z - (yaw % 180 ? 1 : 0.62), x + w, z + (yaw % 180 ? 1 : 0.62), y, up, 'unseen'); };
+  if (up > 1) { const [p, q] = yaw % 180 ? [0.62, 1] : [1, 0.62]; block(x - p, z - q, x + p, z + q, y, up - 1, 'pigs'); } prop('p-load', x, y + up - 1, z, yaw); const w = yaw % 180 ? 0.62 : 1; block(x - w, z - (yaw % 180 ? 1 : 0.62), x + w, z + (yaw % 180 ? 1 : 0.62), y, up, 'unseen'); };
 /** Pigs of lead somebody took off his back here. */
 const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [-0.06, 0.45, 0.04, 64], [0.2, 0, -0.44, 80]].slice(turn % 2, 4).forEach(([u, h, v, yaw]) => prop('p-burden', x + u, y + h, z + v, yaw + turn * 37)); block(x - 0.5, z - 0.5, x + 0.5, z + 0.5, y, 0.8, 'unseen'); };
 /** Doors and windows of the buried houses: [what, x, y, z, yaw]. */

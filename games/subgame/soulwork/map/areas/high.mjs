@@ -13,7 +13,7 @@
 import { area } from '../build.mjs';
 
 const t = area('high', ['field', 'street']);
-const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, door, ladder, lift } = t;
+const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, door, ladder, lift, prop } = t;
 const AT = [-270, 100, 0], THICK = { thick: 1 }, SLAB = { thick: 0.5 }, HOUSE = { look: 'house', t: 0.8 }, SHAFT = { look: 'shaft', t: 0.8 }, THIN = { look: 'house', t: 0.5 };
 t.data.when = [2, 3]; t.data.sees = []; t.data.rings = []; t.data.ropes = []; t.data.airs = [];
 /** An iron ring in the ground, and the rope that stands straight up from it: tied round somebody who floats, never hanging down. */
@@ -28,20 +28,20 @@ pad(60, -78, 78, -56, 26, 'stone', THICK); wall(60, -78, 78, -78, 26, 6, HOUSE);
 wall(60, -78, 60, -56, 26, 6, { ...HOUSE, gaps: [[2.6, 5.4, 3], [17, 19.4, 3]] }); pad(59.4, -78.6, 78.6, -55.4, 32, 'roof');
 cliff(60, -77.4, 78, -77.4, 0, 26); cliff(77.4, -78, 77.4, -56, 0, 26); cliff(60, -56.6, 78, -56.6, 0, 26);
 block(64, -67.4, 68.6, -62.6, 26, 1.6, 'counter'); for (const [x, z] of [[62.4, -76.4], [65, -76.6], [76, -58.4], [73.6, -57.8]]) block(x - 0.9, z - 0.9, x + 0.9, z + 0.9, 26, 1.3, 'crate');
-t.rest('winch', 64, 26, -72.4, 60, [62.6, 26, -71.6, 60]); door('way', 60, -75.3, 60, -72.7, 26, 2.95, [61.4, 26, -74]); sign('board-greet', 61, 26, -70.6, 270); item('house-rules', 'house-rules', 75.6, 26, -76);
+t.rest('winch', 64, 26, -72.4, 60, [62.6, 26, -71.6, 60]); door('way', 60, -75.3, 60, -72.7, 26, 2.95, [61.4, 26, -74]); sign('board-greet', 61, 26, -70.6, 90); item('house-rules', 'house-rules', 75.6, 26, -76);
 
 // ───── 2. The rim. Outside of it there is nothing. Where the railing stops, the ground is worn in lines that all lead outwards.
 pad(-52, -76, 60, -71, 26, 'stone', THICK); pad(28, -80, 38, -76, 26, 'stone', THICK); cliff(-52, -75.4, 60, -75.4, 0, 26); cliff(28, -79.4, 38, -79.4, 12, 26); cliff(28.6, -80, 28.6, -76, 12, 26); cliff(37.4, -80, 37.4, -76, 12, 26); cliff(-51.4, -76, -51.4, -54, 0, 26);
 const GAPS = [16, -8, -31]; low(-52, -76, 28, -76, 26, { gaps: GAPS.map((x) => [x + 51.2, x + 52.8]) }); low(38, -76, 60, -76, 26); low(28, -80, 38, -80, 26); low(28, -80, 28, -76, 26); low(38, -80, 38, -76, 26); low(-52, -76, -52, -54, 26);
 for (const x of GAPS) for (const d of [-0.5, 0, 0.45]) pad(x + d - 0.05, -75.9, x + d + 0.05, -73.7 - d, 26.015, 'lead', { thick: 0.03 });
-sign('look-firstday', 35.4, 26, -78.8, 180); sign('board-weekly', 11, 26, -71.9, 0); item('crumbs-1', 'crumb', 29.4, 26, -79, { count: 5 }); for (const x of [14.4, -9.8]) block(x - 0.1, -76.3, x + 0.1, -76.1, 26, 1.7, 'wood');
+sign('look-firstday', 35.4, 26, -78.8, 180); sign('board-weekly', 11, 26, -71.9, 180); item('crumbs-1', 'crumb', 29.4, 26, -79, { count: 5 }); for (const x of [14.4, -9.8]) block(x - 0.1, -76.3, x + 0.1, -76.1, 26, 1.7, 'wood');
 // An empty cupboard on its way to the edge. Two of them see to it that nothing stays.
 block(1.4, -74.6, 2.4, -73.4, 26, 1.9, 'wardrobe'); foe('sweep-1', 'sweeper', 6, 26, -73.4, 270, { patrol: [[6, 26, -73.4], [22, 26, -73.4]] }); foe('sweep-2', 'sweeper', -24, 26, -73.4, 90, { patrol: [[-24, 26, -73.4], [-40, 26, -73.4]] });
 block(-46, -71, 44, -66.4, 0, 32.6, 'house'); wall(44, -71, 60, -71, 26, 5, HOUSE);
 
 // ───── 3. The street that still has cupboards. Below a passage with a ceiling, above it the roofs, and the wind.
 pad(-52, -71, -46, -58, 26, 'stone', THICK); wall(-52, -58, -46, -58, 26, 6, HOUSE); wall(-52, -71, -46, -71, 26, 5.4, { ...HOUSE, gaps: [[1.6, 4.4, 3]] }); pad(-52, -70.6, -46, -58, 32, 'stone', SLAB);
-wall(-52, -71, -52, -58, 27.1, 4.4, THIN); mat('mat-1', -49, -60.6, 26, 32); sign('board-floor', -47, 26, -68.6, 90);
+wall(-52, -71, -52, -58, 27.1, 4.4, THIN); mat('mat-1', -49, -60.6, 26, 32); sign('board-floor', -47, 26, -68.6, 270);
 pad(-46, -66, -30, -58, 26, 'stone', THICK); slope(-30, -66, -22, -58, 26, 30, 'e', 'steps', THICK); pad(-22, -66, -2, -58, 30, 'stone', THICK); slope(-2, -66, 6, -58, 30, 34, 'e', 'steps', THICK);
 wall(-46, -58, -22, -58, 26, 9.8, HOUSE); wall(-22, -58, 6, -58, 30, 9.8, HOUSE); cliff(-46, -58.4, 6, -58.4, 0, 26);
 // The roofs over it: the same way, four steps higher, and nothing on either side but a line for the washing.
@@ -52,6 +52,9 @@ under(-30, -22, -66.2, 31, 32, 36); under(-22, -2, -66.2, 31, 36, 36); under(-2,
 // Rooms open on the passage: white oblongs where pictures hung, chairs nailed to the ceiling.
 block(-44, -66, -41.6, -65.2, 26, 2.2, 'wardrobe'); block(-37, -59.2, -34.6, -58.4, 26, 2.2, 'wardrobe'); block(-20, -66, -17.4, -65, 30, 0.7, 'bed'); block(-10.4, -59.4, -8, -58.4, 30, 2.2, 'wardrobe'); wall(-13, -66, -13, -61, 30, 5.5, { ...THIN, gaps: [[1.4, 3.8, 3]] });
 sign('look-ceiling', -40, 26, -62, 90); foe('up-1', 'inverted', -34, 26, -62, 270); foe('up-2', 'inverted', -6, 30, -62, 270); /* Where those hang who never came down again, the ceiling comes down to them: the old boards, trodden dark. */ pad(-38, -65.9, -30, -58.3, 29.8, 'planks', { thick: 0.2 }); pad(-12.6, -65.9, -2.4, -58.3, 33.8, 'planks', { thick: 0.2 }); item('plain-legs', 'plain-legs', -20.4, 30, -58.9); item('flask-better', 'flask-better', -11.8, 30, -65.2);
+// Nailed to the ceiling, feet up, as they were last used; and the rail they held on to.
+for (const [n, x, y, z, yaw] of [['chair', -43.6, 31.5, -60.2, 200], ['chair', -36.6, 31.5, -64.6, 20], ['table', -40.4, 31.5, -64.6, 90], ['chair', -19.4, 35.5, -59.8, 170], ['chair', -14.8, 35.5, -59.6, 215], ['bed', -5.6, 35.5, -60.2, 90], ['chair', 41, 46.6, -35.6, 300], ['chair', 26.6, 46.6, -22.8, 40]]) prop(`p-${n}`, x, y, z, yaw, 1, 180);
+for (const x of [-44, -40, -20, -16]) prop('p-rail', x, x < -30 ? 31.5 : 35.5, -61.1, 0, 1, 180);
 mat('mat-2', -16, -61, 30, 36); item('plain-head', 'plain-head', -4, 36, -65); item('crumbs-2', 'crumb', -50.8, 32, -69.4, { count: 4 }); for (const x of [-40, -8]) tied(`gown-${x}`, x, x < -20 ? 32 : 36, -64, 9);
 
 // ───── 4. The yard. Only ropes, going up into the white. The heavy go under the arcade, the light on top of it.
@@ -124,7 +127,7 @@ for (const [a, b, c, d] of [[-15.8, -15.8, 15.8, -8], [-15.8, 8, 15.8, 15.8], [-
 foe('gatherer', 'gatherer', 0, 0, 0, 270, { room: 'high-middle' }); for (const [i, [x, z]] of [[-9, -6], [-9.6, 1], [9, -7], [10.4, 3.4], [-3, 11], [4, -11]].entries()) tied(`other-${i + 1}`, x, 0, z, 6.6);
 t.room('middle', 'gatherer', [[-14.6, -9.8], [-9.8, -14.6], [9.8, -14.6], [14.6, -9.8], [14.6, 9.8], [9.8, 14.6], [-9.8, 14.6], [-14.6, 9.8]], -1, 7, [{ a: [-15.4, 6.4], b: [-15.4, 9.6], y0: 0, y1: 4 }, { a: [15.4, -1.6], b: [15.4, 1.6], y0: 0, y1: 4 }]);
 // One rope goes out from under him and on, through a hole in the floor of the city, down to those who hold it.
-pad(15, -3, 32, 3, 0, 'stone', THICK); wall(15.8, -3, 38, -3, 0, 5, SHAFT); wall(15.8, 3, 38, 3, 0, 5, SHAFT); wall(38, -3, 38, 3, 0, 5, SHAFT); pad(15.8, -3.4, 38.4, 3.4, 5, 'roof'); wall(32, -3, 32, 3, 0, 0.35, { look: 'beam', t: 0.3 }); cliff(31.4, -3, 31.4, 3, -3, 0, 0.8); sign('look-tautrope', 31, 0, 0, 90); block(34.9, -0.12, 35.15, 0.12, -100, 101, 'rope');
+pad(15, -3, 32, 3, 0, 'stone', THICK); wall(15.8, -3, 38, -3, 0, 5, SHAFT); wall(15.8, 3, 38, 3, 0, 5, SHAFT); wall(38, -3, 38, 3, 0, 5, SHAFT); pad(15.8, -3.4, 38.4, 3.4, 5, 'roof'); wall(32, -3, 32, 3, 0, 0.35, { look: 'beam', t: 0.3 }); cliff(31.4, -3, 31.4, 3, -3, 0, 0.8); sign('look-tautrope', 31, 0, 0, 90); t.data.signs.at(-1).when = ['high-gatherer']; block(34.9, -0.12, 35.15, 0.12, -100, 101, 'rope');
 
 // ───── The bottom of the pan, for whoever looks over a railing or up from the plain; and the white roofs between the ways.
 for (const [a, b, c, d] of [[-46, -74.8, 46, -60], [-64, -60, 64, -3.6], [-64, 3.6, 64, 60], [-46, 60, 46, 75], [-64, -3.6, 32, 3.6], [38, -3.6, 64, 3.6], [-78, -46, -64, 46], [64, -46, 78, 46]]) pad(a, b, c, d, -1.2, 'roof', { thick: 2 });

@@ -10,7 +10,7 @@ const CELL = 8, SPAN = 4096;
 interface Block { planes: [number, number, number, number][]; x0: number; x1: number; z0: number; z1: number; y0: number; y1: number; seen: number }
 interface Slab extends Block { of: Floor; /** Height of the top: a·x + b·z + c. */ a: number; b: number; c: number; thick: number; /** Lies there only once its door is open. */ gone: boolean }
 interface Upright extends Block { /** Middle, direction along, half length, half thickness. */ mx: number; mz: number; ux: number; uz: number; half: number; deep: number; door: string; room: string; gone: boolean; /** So narrow that one looks past it: the eye does not come nearer for it. */ slim: boolean }
-interface Cell { slabs: Slab[]; walls: Upright[] }
+interface Cell { slabs: Slab[]; walls: Upright[]; seen: number }
 
 const bounds = (p: readonly (readonly number[])[]) => ({
   x0: Math.min(...p.map((q) => q[0])), x1: Math.max(...p.map((q) => q[0])), z0: Math.min(...p.map((q) => q[1])), z1: Math.max(...p.map((q) => q[1])),
@@ -72,7 +72,7 @@ export class Land implements Ground {
       for (let i = Math.floor(b.x0 / CELL); i <= Math.floor(b.x1 / CELL); i++) for (let j = Math.floor(b.z0 / CELL); j <= Math.floor(b.z1 / CELL); j++) {
         const key = (i + SPAN) * SPAN * 2 + j + SPAN;
         let cell = this.cells.get(key);
-        if (!cell) this.cells.set(key, cell = { slabs: [], walls: [] });
+        if (!cell) this.cells.set(key, cell = { slabs: [], walls: [], seen: 0 });
         to(cell);
       }
     };
@@ -178,14 +178,17 @@ export class Land implements Ground {
   ray(a: Spot, b: Spot, r = 0, past = false): number {
     const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, parts = Math.max(1, Math.ceil(Math.hypot(dx, dz) / (CELL / 2)));
     const y0 = Math.min(a.y, b.y) - r, y1 = Math.max(a.y, b.y) + r;
+    const x0 = r ? -Infinity : Math.min(a.x, b.x), x1 = r ? Infinity : Math.max(a.x, b.x), z0 = r ? -Infinity : Math.min(a.z, b.z), z1 = r ? Infinity : Math.max(a.z, b.z);
     let best = 1;
     this.round++;
     const test = (s: Block): void => {
       if (s.seen === this.round) return;
       s.seen = this.round;
-      if (s.y0 > y1 || s.y1 < y0) return;
+      if (s.y0 > y1 || s.y1 < y0 || s.x0 > x1 || s.x1 < x0 || s.z0 > z1 || s.z1 < z0) return;
       let t0 = 0, t1 = best, inside = true;
-      for (const [nx, ny, nz, d] of s.planes) {
+      const { planes } = s;
+      for (let i = 0; i < planes.length; i++) {
+        const q = planes[i], nx = q[0], ny = q[1], nz = q[2], d = q[3];
         const from = nx * a.x + ny * a.y + nz * a.z - d - r, along = nx * dx + ny * dy + nz * dz;
         if (from > 0) inside = false;
         if (Math.abs(along) < 1e-9) { if (from > 0) return; continue; }
@@ -204,9 +207,11 @@ export class Land implements Ground {
       // The neighbours too: the line may cut a corner between two looks, and r reaches over.
       for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) {
         const cell = this.cells.get((i + u + SPAN) * SPAN * 2 + j + v + SPAN);
-        if (!cell) continue;
-        for (const s of cell.slabs) if (!s.gone) test(s);
-        for (const w of cell.walls) if (!w.gone && !(past && w.slim)) test(w);
+        // Half a cell on, most neighbours are the same ones again.
+        if (!cell || cell.seen === this.round) continue;
+        cell.seen = this.round; const { slabs, walls } = cell;
+        for (let n = 0; n < slabs.length; n++) if (!slabs[n].gone) test(slabs[n]);
+        for (let n = 0; n < walls.length; n++) { const w = walls[n]; if (!w.gone && !(past && w.slim)) test(w); }
       }
     }
     return best;

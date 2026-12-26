@@ -64,9 +64,13 @@ const hollow = (s, a, b, yaw, dx = 0, dz = 0, more = {}) => {
   const x = s.x + dx, z = s.z + dz; for (const [k, up, look] of [[1.35, 0.03, 'grass'], [1, 0.05, 'mud']]) t.floor(round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)]), look, { thick: 0.04, ...more });
   return [r3(x), r3(plane(s.q, x, z) + 0.05), r3(z)];
 };
+/** The rim of a deep one: bent grass that rises round it, so that it holds something. */
+const rim = (s, a, b, yaw, dx, dz, high) => { const x = s.x + dx, z = s.z + dz, l = [[1.02, high], [1.42, 0.02]].map(([k, up]) => round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)])); for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; t.floor([l[1][i], l[1][j], l[0][j]], 'grass', { thick: 0.04 }); t.floor([l[1][i], l[0][j], l[0][i]], 'grass', { thick: 0.04 }); } };
+/** A tuft: a few blades that lean apart. One walks through it. */
+const tuft = (x, z, high = 0.3) => { const y = top(x, z); for (let i = 0; i < 5; i++) { const a = i * 2.4 + x, r = 0.07 + (i % 3) * 0.05, X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r; block(r3(X - 0.02), r3(Z - 0.03), r3(X + 0.02), r3(Z + 0.03), r3(y - 0.02), r3(high * (0.6 + (i % 3) * 0.2)), 'grass'); } };
 /** The hollow of somebody who has been beaten: full, and grown over. Till then it lies there empty. */
-const mound = (mark, x, z, a, b, yaw, high = 0.85) => {
-  const s = snug(x, z), at = hollow(s, a, b, yaw, 0, 0, { when: ['!' + mark] }), ring = round(s.x, s.z, a * 1.25, b * 1.25, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) - 0.1)]), crest = round(s.x, s.z, a * 0.5, b * 0.5, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, s.x, s.z) + high)]);
+const mound = (mark, x, z, a, b, yaw, high = 0.85, [lx, lz] = [0, 0]) => {
+  const s = snug(x, z), at = hollow(s, a, b, yaw, 0, 0, { when: ['!' + mark] }), ring = round(s.x, s.z, a * 1.25, b * 1.25, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) - 0.1)]), crest = round(s.x, s.z, a * 0.5, b * 0.5, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, s.x, s.z) + high + (X - s.x) * lx + (Z - s.z) * lz)]);
   // Its flanks: each is halved, so that every slab is even.
   for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; t.floor([ring[i], ring[j], crest[j]], 'grass', { thick: 0.3, when: [mark] }); t.floor([ring[i], crest[j], crest[i]], 'grass', { thick: 0.3, when: [mark] }); }
   t.floor(crest, 'grass', { thick: 0.3, when: [mark] }); return at;
@@ -96,12 +100,14 @@ t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); item('crumbs
 
 // ───── 3. Scattered, each lying its own way: whose they are one has to find out.
 sign('look-pairbed', ...hollow(snug(-126, -208), 0.62, 1.05, 100, -1.15, 0.1), 180); hollow(snug(-126, -208), 0.62, 1.05, 80, 1.15, -0.1);
+// One of the two lay deeper; and between them runs a narrow furrow.
+{ const s = snug(-126, -208); rim(s, 0.62, 1.05, 100, -1.15, 0.1, 0.13); t.floor([[-0.06, -0.85], [0.07, -0.8], [0.05, 0.9], [-0.08, 0.85]].map(([a, b]) => [r3(s.x + a), r3(s.z + b), r3(plane(s.q, s.x + a, s.z + b) + 0.035)]), 'mud', { thick: 0.03 }); }
 { const s = snug(-155, -180); for (const k of [30, 95, 160, 225]) hollow(s, 0.4, 0.55, k, Math.sin(k / 57.3) * 1.75, Math.cos(k / 57.3) * 1.75); /* round a table that is not there; one place is left */ }
 sign('look-sweptbed', ...hollow(snug(-150, -150), 0.7, 1.1, 0), 90); hollow(snug(-126, -160), 0.6, 1.3, 47);
 { const s = snug(-137, -186), at = hollow(s, 0.8, 1.25, 300); foe('rest-1', 'unsettled', ...at, 300); } item('green-leaf', 'green-leaf', ...P(-152, -148.4)); item('farewell', 'farewell', ...P(-116, -158));
 
 // ───── 4. The water. Three who went in as far as the waist. Before the last one the spade stands, just out of its use and within its reach.
-foe('plant-1', 'planted', ...P(-118, -104), 200); foe('plant-2', 'planted', ...P(-142, -80), 110); foe('plant-3', 'planted', ...P(-118, -58), 230); item('spade', 'spade', ...P(-120.2, -59.8));
+foe('plant-1', 'planted', ...P(-118, -104), 200); foe('plant-2', 'planted', ...P(-142, -80), 110); foe('plant-3', 'planted', ...P(-118, -58), 230); item('spade', 'spade', ...P(-120.2, -59.8)); for (const [x, z, h] of [[-120.75, -59.5, 0.34], [-119.7, -59.3, 0.3], [-120.5, -60.4, 0.32], [-119.6, -60.2, 0.36], [-121.2, -60.1, 0.28]]) tuft(x, z, h);
 
 // ───── 5. The knolls. Whom he has beaten lies here, one behind each.
 mound('field-household', -132, -28, 1.7, 1.9, 20, 1.1); mound('pillar-straightener', -104, -12, 0.8, 2.1, 95); mound('low-bearer', -80, 6, 1.3, 1.6, 330, 1); mound('high-gatherer', -52, 4, 1.0, 1.7, 250);
@@ -119,7 +125,7 @@ foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('re
 
 // ───── 7. Under the pit. The broad one, and close beside it one that would not hold a cup of water.
 {
-  const s = snug(-14, -106), wide = mound('gate-swallower', -14, -106, 1.5, 1.5, 15, 0.9); t.data.signs.push({ id: 'look-wide', at: wide, yaw: 60, when: ['!gate-swallower'] }, { id: 'look-widefull', at: wide, yaw: 60, when: ['gate-swallower'] });
+  const s = snug(-14, -106), wide = mound('gate-swallower', -14, -106, 1.5, 1.5, 15, 0.9, /* higher towards the small one: it keeps the wind off */ [0.3, 0.14]); t.data.signs.push({ id: 'look-wide', at: wide, yaw: 60, when: ['!gate-swallower'] }, { id: 'look-widefull', at: wide, yaw: 60, when: ['gate-swallower'] });
   const n = snug(s.x + 3.4, s.z + 1.6); sign('look-yours', ...hollow(n, 0.35, 0.8, 15), 60); item('flask-better', 'flask-better', ...P(s.x - 2.6, s.z - 1));
 }
 {
