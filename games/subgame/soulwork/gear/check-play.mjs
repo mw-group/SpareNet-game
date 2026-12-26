@@ -143,7 +143,9 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
     const w = mind({ field, h, up, build, lumps: picks ? lumps : [] });
     for (const b of field.foes) for (let i = 0; i < (orders.get(b.id)?.drop ?? 0); i++) { const a = r() * 6.28; lumps.push({ x: b.x + Math.sin(a) * 2.4, z: b.z + Math.cos(a) * 2.4, n: gear.lump, gone: false }); }
     field.step(w, orders); F.fly(field, DT);
-    for (const l of lumps) if (!l.gone && picks && Math.hypot(l.x - h.x, l.z - h.z) < 0.9) { l.gone = true; d = { ...d, weight: d.weight + l.n }; stale = true; }
+    for (const l of lumps) if (!l.gone && picks && Math.hypot(l.x - h.x, l.z - h.z) < 0.9) { l.gone = true; d = { ...d, weight: d.weight + l.n }; stale = true; field.weight = d.weight; }
+    // What was taken off him, or thrown, he no longer carries.
+    if (field.weight !== d.weight) { d = { ...d, weight: field.weight }; stale = true; }
     if (stale && h.stance === 'idle') { build = G.build(d); field.weight = d.weight; F.refit(h, build); stale = false; }
     if (h.busy === 'roll' && was !== 'roll') out.rolls++;
     was = h.busy;

@@ -136,6 +136,12 @@ const tables: GearTables = {
   traits: { 'quick-breath': 0.35, 'empty-pan': 0.05, 'lead-tongue': 10, rooted: 1, 'soft-step': 0.5, 'soft-fall': 0.4, padded: 0.35, thimble: 1.5, doorbell: 9, 'quick-hands': 0.5, 'sewn-in': 10, oiled: 1 },
   charms: { 'empty-pan': { weight: 0 }, 'luggage-tag': { weight: 0 }, 'lead-tongue': { weight: 0 }, 'beam-star': { weight: 0 }, doorbell: { weight: 0 }, thimble: { weight: 0 }, 'clothes-peg': { weight: 0 }, 'carry-strap': { weight: 0 } },
   shop: { lid: { price: 15, count: 1 }, 'coat-body': { price: 18, count: 1 }, 'coat-head': { price: 6, count: 1 }, 'coat-arms': { price: 6, count: 1 }, 'coat-legs': { price: 6, count: 1 }, rivet: { price: 40, count: 1 }, crumb: { price: 1, count: 99 } },
+  // The three windows of the street (street.ts). Each thing is sold once; what is left stands in the street for nothing when they have gone.
+  shops: {
+    'shop-a': { step: 15, goods: [{ item: 'crumb', price: 12, count: 8 }, { item: 'lined-head', price: 14 }, { item: 'pillow', price: 14, count: 2 }, { item: 'lined-legs', price: 16 }] },
+    'shop-b': { step: 15, goods: [{ item: 'lined-arms', price: 14 }, { item: 'rivet', price: 40 }, { item: 'crumb', price: 12, count: 8 }] },
+    'shop-c': { step: 15, goods: [{ item: 'clothes-peg', price: 18 }, { item: 'crumb', price: 12, count: 8 }, { item: 'pillow', price: 18, count: 3 }] },
+  },
   /** Weight in one piece of lead that falls out of a boss. */
   lump: 5,
   /** What a common foe has in its hands: the chance each time, and the time at which it surely lets go. */
