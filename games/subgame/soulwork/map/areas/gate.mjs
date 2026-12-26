@@ -201,16 +201,16 @@ prop('p-scale', -19.4, 2, -172, 90); block(-20.2, -174.7, -18.6, -169.3, 2, 4.6,
 // In the yard of the swallower it stands in the corner with the crates: no way round it, so that nobody can lead him in circles.
 prop('p-scale', 14.5, 24, -75, 90); block(13.7, -77.7, 15.3, -72.3, 24, 4.6, 'unseen');
 
-// Structure on the long walls. In the hall: between its doors, and nets from the edge of the gallery.
-if (made('buttress')) {
-  for (const z of [-219, -193.5]) { prop('p-buttress', -23.6, 2, z, 90); block(-23.6, z - 1.2, -22, z + 1.2, 2, 7.6, 'unseen'); }
-  prop('p-buttress', -12, 2, -190.4, 180); block(-13.2, -192, -10.8, -190.4, 2, 7.6, 'unseen');
-  // In the yard of the swallower two of them hold the gate to the city.
-  for (const x of [-9.6, 1.6]) { prop('p-buttress', x, 24, -66.6, 180); block(x - 1.2, -68.2, x + 1.2, -66.6, 24, 7.6, 'unseen'); }
-  prop('p-buttress', -23.5, 24, -93, 90); block(-23.5, -94.2, -21.9, -91.8, 24, 7.6, 'unseen');
+// Structure on the long walls: high buttresses in the hall and beside the gate to the city, where the walls are high, a low one in the
+// yard of the swallower; a breach in the lit wall under the gallery; nets from its edge.
+if (made('buttress-high')) {
+  for (const z of [-219, -209.5, -193.5]) { prop('p-buttress-high', -23.6, 2, z, 90); block(-23.6, z - 1.4, -21.7, z + 1.4, 2, 11.8, 'unseen'); }
+  prop('p-buttress-high', -12, 2, -190.4, 180); block(-13.4, -192.3, -10.6, -190.4, 2, 11.8, 'unseen');
+  for (const x of [-9.6, 1.6]) { prop('p-buttress-high', x, 24, -66.6, 180); block(x - 1.4, -68.5, x + 1.4, -66.6, 24, 11.8, 'unseen'); }
 }
+if (made('buttress')) { prop('p-buttress', -23.5, 24, -93, 90); block(-23.5, -94.2, -21.9, -91.8, 24, 7.6, 'unseen'); }
 if (made('breach')) {
-  prop('p-breach', -23.6, 2, -209.5, 90); block(-23.6, -212.1, -22.3, -206.9, 2, 0.9, 'unseen');
+  prop('p-breach', 15.6, 2, -198.5, -90); block(14.3, -201.1, 15.6, -195.9, 2, 0.9, 'unseen');
   prop('p-breach', 8, 24, -66.6, 180); block(5.4, -67.9, 10.6, -66.6, 24, 0.9, 'unseen');
 }
 if (made('net')) {
