@@ -8,17 +8,23 @@ const MOVES = ['gate-swallower', 'low-bearer'];
 /** 0 to 2, and 3 once the last one is made. Only read when he rests, wakes or goes on with a journey: nothing changes under his feet. */
 export const stepOf = (d: Deeds): number => MOVES.reduce((n, id, i) => (d.done.includes(id) ? i + 1 : n), 0);
 
-type Timed = { when?: number[] };
+/** What decides how the areas look. It is taken when he rests, wakes or goes on with a journey, and holds until the next time. */
+export interface Now { step: number; done: string[] }
+export const nowOf = (d: Deeds): Now => ({ step: stepOf(d), done: [...d.done] });
+
+type When = NonNullable<Area['floors'][number]['when']>;
+type Timed = { when?: When };
 const LISTS = ['floors', 'walls', 'rests', 'foes', 'items', 'people', 'doors', 'links', 'signs', 'falls', 'airs', 'props', 'lamps', 'seams', 'joins'] as const;
-const there = (step: number) => (q: Timed): boolean => !q.when || q.when.includes(step);
-/** The area as it is at this step. The same object if nothing in it depends on the step. */
-export function asOf(a: Area, step: number): Area {
+/** One of the steps, if any are named, and every mark, or with a `!` before it none. */
+const there = (n: Now) => (q: Timed): boolean => { if (!q.when) return true; const steps = q.when.filter((w) => typeof w === 'number'); return (!steps.length || steps.includes(n.step)) && q.when.every((w) => typeof w === 'number' || (w[0] === '!' ? !n.done.includes(w.slice(1)) : n.done.includes(w))); };
+/** The area as it is now. The same object if everything in it is there. */
+export function asOf(a: Area, n: Now): Area {
   const now: Record<string, unknown> = {};
-  for (const k of LISTS) { const all = a[k] as Timed[] | undefined; if (all?.some((q) => !there(step)(q))) now[k] = all.filter(there(step)); }
+  for (const k of LISTS) { const all = a[k] as Timed[] | undefined; if (all?.some((q) => !there(n)(q))) now[k] = all.filter(there(n)); }
   return Object.keys(now).length ? { ...a, ...now } : a;
 }
-/** Whether it has to be built anew between two steps: another porch behind the same door is nothing one sees. */
-export const differs = (a: Area, one: number, two: number): boolean => LISTS.some((k) => k !== 'joins' && (a[k] as Timed[] | undefined)?.some((q) => there(one)(q) !== there(two)(q)));
+/** Whether it has to be built anew: another porch behind the same door is nothing one sees. */
+export const differs = (a: Area, one: Now, two: Now): boolean => LISTS.some((k) => k !== 'joins' && (a[k] as Timed[] | undefined)?.some((q) => there(one)(q) !== there(two)(q)));
 
 type Join = NonNullable<Area['joins']>[number];
 type Spot = { x: number; y: number; z: number };
