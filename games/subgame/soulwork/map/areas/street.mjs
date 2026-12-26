@@ -131,7 +131,8 @@ boards(32, -50, 37, -44, 62, 0.5); steps(32, -58, 37, -50, 58, 62, 'n'); wall(31
 boards(18, -78, 40, -58, 58, 0.5); house(18, -57.9, 31.2, -51, 58, 7, 'e', 0.5); house(14, -78, 18, -58, 58, 8, '', 0.5); wall(18, -78.4, 28, -78.4, 57.5, 5.5, HOUSE); low(28, -78, 40, -78, 58); low(40, -78, 40, -76, 58);
 for (const [n, z, x, a, b] of [[4, -63, 34, 26, 39], [5, -67, 24, 19, 33]]) { block(18.4, z + 0.05, 39.8, z + 0.09, 60.4, 0.04, 'rope'); foe(`hung-${n}`, 'hungout', x, 58, z, 0, { patrol: [[a, 58, z], [b, 58, z]] }); }
 for (const [x, z] of [[19.4, -63], [22, -63], [35, -67], [37.4, -67]]) block(x, z - 0.04, x + 2.2, z + 0.04, 58.3, 2.1, 'sheet');
-foe('weigh-4', 'weigher', 24, 58, -73.4, 90, { patrol: [[23, 58, -73.4], [35, 58, -73.4]] }); foe('under-3', 'underfloor', 30.6, 58, -65, 0); foe('under-4', 'underfloor', 21, 58, -70, 0); item('crumbs-5', 'crumb', 19.6, 58, -76.6, { count: 8 });
+// He walks as far as the corner round which the way goes on: from where one comes in it cannot be seen.
+foe('weigh-4', 'weigher', 24, 58, -73.4, 90, { patrol: [[23, 58, -73.4], [42.5, 58, -73.4]] }); foe('under-3', 'underfloor', 30.6, 58, -65, 0); foe('under-4', 'underfloor', 21, 58, -70, 0); item('crumbs-5', 'crumb', 19.6, 58, -76.6, { count: 8 });
 boards(40, -76, 48, -70, 58, 0.5); steps(43, -70, 48, -58, 58, 62, 'n'); boards(43, -58, 48, -50, 62, 0.5); low(40, -76, 48, -76, 58); low(48, -76, 48, -70, 58); wall(48.4, -70, 48.4, -50.4, 57.5, 10, HOUSE);
 house(40.2, -69.9, 43, -58, 58, 9, 'b', 0.5); house(38, -58, 43, -50.4, 58, 9, '', 0.5); foe('under-5', 'underfloor', 45, 58, -72.4, 0); t.data.airs.push({ air: 'air-well', at: [29, 60, -68], r: 12 });
 
@@ -158,6 +159,9 @@ road(26, 44, 36, 54, 44); wall(26, 44, 26, 54, 44, 5, HOUSE); wall(26, 44, 36, 4
 slope(36, 50, 78, 54, 11.2, 44, 'w', 'slide', { thick: 0.8 });
 const N = 6; for (let i = 0; i < N; i++) { const a = 36 + 42 * i / N, b = 36 + 42 * (i + 1) / N, y = 44 - 32.8 * (i + 1) / N; for (const z of [49.8, 54.2]) wall(a, z, b === 78 ? 77.4 : b, z, y - 0.6, 9.2, { ...ROCK, t: 0.4 }); }
 slope(36, 49.4, 77.4, 54.6, 14.9, 47.2, 'w', 'roof');
+// Over its mouth the wall of the room comes down as far as its roof: a hole one can go into, and not a dark board leaning there. The lead goes from the great scale into it, and some of it was dropped.
+wall(36, 50, 36, 54, 47.2, 1.8, HOUSE);
+for (const [x, z, q] of [[41.2, 41.6, 1], [39.3, 44.2, 0], [37.2, 46.9, 1], [34.4, 47.3, 0], [33.2, 49.4, 1], [34.7, 51.3, 0], [35.3, 53.1, 0]]) block(x - (q ? 0.2 : 0.38), z - (q ? 0.38 : 0.2), x + (q ? 0.2 : 0.38), z + (q ? 0.38 : 0.2), 44, 0.262, 'pan');
 t.data.ways = [{ to: 'chain', at: [40, 92, 3.4], when: [2, 3] }]; // The rope comes down from the broken link: it is written down there. Said high up on it, so that at the third step the berth beside its foot is the nearer one.
 t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100, near: 14 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }, { to: 'high', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, when: [2, 3] }, ...(BEAM ? [{ to: 'beam', a: [23.2, 34.6], b: [26, 34.6], y0: 112, y1: 115.3, when: [3] }] : [])];
 

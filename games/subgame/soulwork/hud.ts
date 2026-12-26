@@ -161,7 +161,7 @@ export class Hud {
     this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); { const has = !!flaskOf(w.deeds); this.count(0, 10, h.drinks, has); this.flask.off = !has; this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); } this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
-    const n = playing ? w.near : null; this.hint.set(n ? s.press(s.say('do-' + n.what)) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
+    const n = playing ? w.near : null; this.hint.set(n ? s.press(s.say('do-' + (w.away(n) ? 'call' : n.what))) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
     const t = this.tries[0], now = !!t && playing && !boss && this.bigT <= 0 && !this.lines.length; this.turnOver(dt, now ? t : ''); this.lesson.set(now ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }

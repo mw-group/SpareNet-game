@@ -36,9 +36,11 @@ export const WORDS: Record<string, Line> = {
   burden: ['Burden', '重さ', '负担'], b0: ['Light', '軽い', '轻'], b1: ['Steady', '安定', '稳'], b2: ['Heavy', '重い', '沉'], b3: ['Pressed down', '潰れそう', '压住了'],
   // What the hand can do
   'do-raise': ['Lift it down', '抱き下ろす', '抱下来'],
-  'do-rest': ['Rest', '休む', '休息'], 'do-light': ['Light the lamp', '灯をともす', '点亮秤灯'], 'do-door': ['Open', '開ける', '打开'], 'do-ladder': ['Climb', 'はしご', '爬梯子'], 'do-lift': ['Step on', '乗る', '站上去'], 'do-item': ['Take', '拾う', '拾取'], 'do-chest': ['Open', '開ける', '打开'], 'do-talk': ['Speak', '話す', '交谈'], 'do-read': ['Look closer', 'よく見る', '细看'], 'do-weight': ['Take up your weight', '重みを拾う', '捡回重量'],
+  'do-rest': ['Rest', '休む', '休息'], 'do-light': ['Light the lamp', '灯をともす', '点亮秤灯'], 'do-door': ['Open', '開ける', '打开'], 'do-ladder': ['Climb', 'はしご', '爬梯子'], 'do-lift': ['Step on', '乗る', '站上去'], 'do-call': ['Pull the rope', '縄を引く', '拉绳子'], 'do-item': ['Take', '拾う', '拾取'], 'do-chest': ['Open', '開ける', '打开'], 'do-talk': ['Speak', '話す', '交谈'], 'do-read': ['Look closer', 'よく見る', '细看'], 'do-weight': ['Take up your weight', '重みを拾う', '捡回重量'],
   // What is told
-  lit: ['The lamp burns', '灯がともった', '秤灯亮了'], locked: ['Locked.', '鍵がかかっている。', '锁着。'], 'other-side': ['It does not open from this side.', 'こちら側からは開かない。', '从这一边打不开。'], 'no-weapon': ['Your right hand is empty.', '右手に何も持っていない。', '右手空着。'], 'too-light': ['Nothing moves. You are too light.', '動かない。軽すぎるようだ。', '没有动静。你太轻了。'], 'too-heavy': ['Nothing moves. You are too heavy.', '動かない。重すぎるようだ。', '没有动静。你太重了。'],
+  lit: ['The lamp burns', '灯がともった', '秤灯亮了'], locked: ['Locked.', '鍵がかかっている。', '锁着。'], 'other-side': ['It does not open from this side.', 'こちら側からは開かない。', '从这一边打不开。'],
+  // The same of a ladder nobody has let down yet, and of a basket that is still tied up.
+  'other-ladder': ['The ladder is hooked fast at the other end.', 'はしごは、向こうの端で留めてある。', '梯子在另一头扣着。'], 'other-lift': ['The rope is tied at the other end.', '縄は、向こうの端で結んである。', '绳子在另一头拴着。'], 'no-weapon': ['Your right hand is empty.', '右手に何も持っていない。', '右手空着。'], 'too-light': ['Nothing moves. You are too light.', '動かない。軽すぎるようだ。', '没有动静。你太轻了。'], 'too-heavy': ['Nothing moves. You are too heavy.', '動かない。重すぎるようだ。', '没有动静。你太重了。'],
   key: ['Needs: #', '必要なもの：#', '需要：#'],
   'carried-off': ['Your weight is being carried off', '重みを背負っていかれた', '你的重量被背走了'],
   died: ['Back to nought', '零に戻る', '归零'], won: ['The scale moves', '秤が動く', '大秤动了'], lost: ['# lost for good', '重み # は消えた', '# 斤重量消失了'], regained: ['Weight regained', '重みを取り戻した', '重量捡回来了'], laid: ['# set down', '重み # を下ろした', '放下了 # 斤'], got: ['Taken: #', '# を手に入れた', '得到：#'],

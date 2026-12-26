@@ -539,6 +539,7 @@ const people: Record<string, Person> = {
           ['First time? I believe there used to be a ship here.', 'はじめてですか。ここには、船があったような気がします。', '头一回来？从前这里好像有条船。'],
           ['I thought I would wait a little.', '少し、待ってみようかと。', '我想着，等一等看。'],
           ['Mind your step. There was no rail last time either.', '足もとに気をつけて。前に来たときも、手すりはありませんでした。', '当心脚下。上回来，这里也没有栏杆。'],
+          ['The lead does not go this way. They carry it in by the low door.', '鉛は、こちらへは来ません。壁の低い戸口から、運びこむんです。', '铅不走这边。都从墙上那个矮门背进去。'],
         ],
         again: 'all' },
     ],

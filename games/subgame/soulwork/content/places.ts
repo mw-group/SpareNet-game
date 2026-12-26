@@ -188,7 +188,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'board-roof': { text: ['Kindly wipe your shoes. You are on somebody\'s roof.', '履物をぬぐってください。ここは、よその家の屋根です', '请擦干净鞋底。这里是别人家的屋顶。'] },
   'board-props': { text: ['Do not lean on anything.', '何にも寄りかからないこと', '什么都不要靠。'] },
   'board-load': { text: ['Set it down here. There is no need to thank anybody.', 'ここに下ろすこと。礼には及ばない', '放在这里就好。不必道谢。'] },
-  'look-root': { text: ['A slab of stone, set upright. It does not move.\nMud has come in underneath and dried.', '石の板が、立ててある。押しても動かない。\n下の隙間から泥が入って、乾いている。', '一块竖着的石板，推不动。\n底下的缝里进来过泥，已经干了。'] },
+  'look-root': { text: ['It does not move.\nMud has come in underneath and dried.', '押しても動かない。\n下の隙間から泥が入って、乾いている。', '推不动。\n底下的缝里进来过泥，已经干了。'] },
   'look-pane': { text: ['A window in the ground. The glass is clean.\nIt has been wiped from the other side.', '地面に窓がある。硝子は、きれいだ。\n拭いてあるのは、向こう側だ。', '地上有一扇窗，玻璃很干净。\n是从底下那一面擦的。'] },
   'look-halfdoor': { text: ['The upper half of a door.\nThe bell pull hangs at the height of a shin.', '戸の、上半分。\n呼び鈴の紐が、すねの高さに下がっている。', '一扇门，只露出上半截。\n门铃的绳子，垂在小腿那么高。'] },
   'look-layers': { text: ['A post on a slab. The slab on a roof.\nThe roof on a post.', '柱の下に、敷石。敷石の下に、屋根。\n屋根の下に、柱。', '柱子下面是石板。石板下面是屋顶。\n屋顶下面是柱子。'] },

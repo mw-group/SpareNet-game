@@ -584,6 +584,8 @@ export class World implements Field {
       this.walk.mount(h, l); this.near = null;
     }
   }
+  /** Whether the hand is at a lift that stands at its other end: there is nothing here to step on, only the rope. */
+  away(n: Near): boolean { if (n.what !== 'lift') return false; const l = this.find((a) => a.links, n.id), low = Math.abs(this.hero.y - l.low[1]) < Math.abs(this.hero.y - l.high[1]); return Math.abs((this.lifts.get(l.id) ?? 0) - (low ? 0 : 1)) > 0.02; }
   /** What lies behind is not there yet: the hand stays on it, and it opens by itself. */
   private held: { near: Near; to: string; x: number; z: number } | null = null;
   private waitsFor(to: string | undefined, near: Near): boolean { if (!to || this.has(to)) return false; if (this.held?.near.id !== near.id) this.tell({ t: 'slow', id: near.id }); this.held = { near, to, x: this.hero.x, z: this.hero.z }; return true; }
