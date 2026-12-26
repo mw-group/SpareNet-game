@@ -340,7 +340,7 @@ function pair(f: Field, h: HeroBody, mv: Move, dt: number): void {
     if (h.t < mv.hit) { const v = Math.max(-5, Math.min(5, (d - want) / Math.max(dt, 0.18))); h.vx += Math.sin(to / DEG) * v; h.vz += Math.cos(to / DEG) * v; }
     if (!m.bitten && h.t >= mv.hit) {
       m.bitten = true; const back = h.move === 'backstab', at = meet(h, o), dead = harm(f, o, h, mv.damage, true, at);
-      f.tell({ t: back ? 'backstab' : 'riposte', who: o, by: h, at }); h.stop = o.stop = 0.12; o.poise = o.poiseMax;
+      f.tell({ t: back ? 'backstab' : 'riposte', who: o, by: h, at }); h.stop = o.stop = mv.stop; o.poise = o.poiseMax;
       if (dead) m.pair = null; else if (!mind(o).sort?.big) push(o, o.x - h.x, o.z - h.z, 0.9 * (mind(o).sort?.mass ?? 1));
     }
   }
@@ -474,7 +474,7 @@ function guarded(f: Field, b: Body, mv: Move, h: HeroBody, share: number, at: { 
 }
 function turnedAside(f: Field, b: Body, mv: Move, h: HeroBody, turns: number, at: { x: number; y: number; z: number }): void {
   const m = mind(b), s = m.sort as Sort; b.landed = 'parried'; f.tell({ t: 'parried', who: h, by: b, at });
-  b.poise -= turns; m.calm = 0; b.stop = h.stop = 0.1; mind(h).up = 0; mind(h).off = 9;
+  b.poise -= turns; m.calm = 0; b.stop = h.stop = (mind(h).build?.moves.kill?.stop ?? 0.12) * 0.8; mind(h).up = 0; mind(h).off = 9;
   const drag = mv.pull ? flat(b, h) - 1.5 : 0;
   if (b.poise <= 0 || mv.pull) { b.poise = 0; suffer(b, 'open', 'open'); f.tell({ t: 'opened-up', who: b, at }); }
   else suffer(b, 'hurt', s.big ? 'bounce' : 'hurt-big');

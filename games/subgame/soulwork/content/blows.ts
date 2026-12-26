@@ -32,31 +32,31 @@ const sword: Record<string, Move> = {
   'run-hit': m('run-hit', 0.3, 0.42, 0.98, 26, 18, 22, { shape: 'sweep', path: [80, -60], reach: 2.3, step: 1.7, from: 0, to: 0.36, next: 0.66, roll: 0.68, force: 2, stop: 0.07, shove: 0.6, hard: 1, then: { light: 'light2' } }),
   'roll-hit': m('roll-hit', 0.2, 0.3, 0.78, 20, 12, 18, { shape: 'thrust', wide: 0.24, reach: 2.4, step: 0.8, from: 0, to: 0.24, next: 0.46, roll: 0.5, hard: 1, then: { light: 'light2' } }),
   'fall-hit': m('fall-hit', 0.02, 0.1, 0.9, 60, 60, 20, { shape: 'burst', reach: 1.5, force: 3, parry: false, roll: 0.7, stop: 0.12, shove: 0.8 }),
-  kill: m('kill', 0.6, 0.6, 1.6, 75, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 62, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 75, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.14 }), backstab: m('backstab', 0.55, 0.55, 1.5, 62, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.14 }),
 };
 
 /** The weight on a pole: slow, wide, not to be stopped once it moves. Held back it comes down like a gate. */
 const maul: Record<string, Move> = {
-  light1: m('light1', 0.54, 0.72, 1.45, 40, 34, 32, { shape: 'sweep', path: [105, -95], reach: 2.7, step: 0.9, from: 0.34, to: 0.66, next: 1.06, roll: 1.08, block: 1.16, force: 2, turn: 200, lock: 0.42, armour: [0.26, 0.74, 1], stop: 0.11, shove: 1.1, hard: 3, then: { light: 'light2', heavy: 'heavy' } }),
-  light2: m('light2', 0.5, 0.68, 1.5, 42, 36, 32, { shape: 'sweep', path: [-105, 95], reach: 2.7, step: 0.9, from: 0.3, to: 0.62, next: 1.1, roll: 1.1, block: 1.18, force: 2, turn: 200, lock: 0.38, armour: [0.2, 0.7, 1], stop: 0.11, shove: 1.1, hard: 3, then: { light: 'light1', heavy: 'heavy' } }),
-  heavy: m('heavy', 0.82, 0.92, 1.85, 58, 60, 40, { shape: 'thrust', wide: 0.45, reach: 2.7, step: 0.8, from: 0.56, to: 0.84, roll: 1.42, force: 3, turn: 150, lock: 0.66, armour: [0.3, 0.94, 2], charge: { at: 0.5, most: 0.9, times: 1.5 }, stop: 0.15, shove: 1.6, through: true, parry: false,
+  light1: m('light1', 0.54, 0.72, 1.45, 40, 34, 32, { shape: 'sweep', path: [105, -95], reach: 2.7, step: 0.9, from: 0.34, to: 0.66, next: 1.06, roll: 1.08, block: 1.16, force: 2, turn: 200, lock: 0.42, armour: [0.26, 0.74, 1], stop: 0.13, shove: 1.1, hard: 3, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.5, 0.68, 1.5, 42, 36, 32, { shape: 'sweep', path: [-105, 95], reach: 2.7, step: 0.9, from: 0.3, to: 0.62, next: 1.1, roll: 1.1, block: 1.18, force: 2, turn: 200, lock: 0.38, armour: [0.2, 0.7, 1], stop: 0.13, shove: 1.1, hard: 3, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.82, 0.92, 1.85, 58, 60, 40, { shape: 'thrust', wide: 0.45, reach: 2.7, step: 0.8, from: 0.56, to: 0.84, roll: 1.42, force: 3, turn: 150, lock: 0.66, armour: [0.3, 0.94, 2], charge: { at: 0.5, most: 0.9, times: 1.5 }, stop: 0.18, shove: 1.6, through: true, parry: false,
     more: [{ shape: 'burst', at: [0, 2.2], reach: 1.7, hit: 0.86, miss: 0.94, share: 0.35 }] }),
-  'run-hit': m('run-hit', 0.56, 0.72, 1.5, 46, 44, 36, { shape: 'thrust', wide: 0.45, reach: 2.6, step: 2.2, from: 0, to: 0.6, roll: 1.2, force: 3, turn: 90, armour: [0.2, 0.74, 1], stop: 0.13, shove: 1.3, through: true }),
-  'roll-hit': m('roll-hit', 0.44, 0.58, 1.3, 36, 28, 30, { shape: 'sweep', path: [-90, 60], reach: 2.6, step: 0.6, from: 0.1, to: 0.5, next: 0.96, roll: 1, force: 2, turn: 200, stop: 0.1, shove: 1, hard: 3, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.56, 0.72, 1.5, 46, 44, 36, { shape: 'thrust', wide: 0.45, reach: 2.6, step: 2.2, from: 0, to: 0.6, roll: 1.2, force: 3, turn: 90, armour: [0.2, 0.74, 1], stop: 0.16, shove: 1.3, through: true }),
+  'roll-hit': m('roll-hit', 0.44, 0.58, 1.3, 36, 28, 30, { shape: 'sweep', path: [-90, 60], reach: 2.6, step: 0.6, from: 0.1, to: 0.5, next: 0.96, roll: 1, force: 2, turn: 200, stop: 0.12, shove: 1, hard: 3, then: { light: 'light1' } }),
   'fall-hit': m('fall-hit', 0.02, 0.12, 1.3, 90, 90, 30, { shape: 'burst', reach: 2.2, force: 3, parry: false, roll: 1.05, stop: 0.16, shove: 1.4 }),
-  kill: m('kill', 0.6, 0.6, 1.6, 95, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 72, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 95, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 72, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.2 }),
 };
 
 /** The beam of a scale: keeps others one step away, thrusts from behind the shield, useless when they stand on one's feet. */
 const pole: Record<string, Move> = {
-  light1: m('light1', 0.32, 0.44, 0.88, 17, 10, 17, { shape: 'thrust', wide: 0.16, inner: 0.8, reach: 3.5, step: 0.35, from: 0.18, to: 0.36, next: 0.58, roll: 0.58, block: 0.56, tip: 1.5, counter: 1.4, hard: 2, shove: 0.55, lock: 0.24, then: { light: 'light2', heavy: 'heavy' } }),
-  light2: m('light2', 0.26, 0.38, 0.92, 18, 11, 17, { shape: 'thrust', wide: 0.16, inner: 0.8, reach: 3.7, step: 0.6, from: 0.12, to: 0.32, next: 0.6, roll: 0.6, block: 0.58, tip: 1.5, counter: 1.4, hard: 2, shove: 0.55, lock: 0.18, then: { light: 'light1', heavy: 'heavy' } }),
+  light1: m('light1', 0.32, 0.44, 0.88, 17, 10, 17, { shape: 'thrust', wide: 0.16, inner: 0.8, reach: 3.5, step: 0.35, from: 0.18, to: 0.36, next: 0.58, roll: 0.58, block: 0.56, tip: 1.5, counter: 1.4, hard: 2, stop: 0.04, shove: 0.55, lock: 0.24, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.26, 0.38, 0.92, 18, 11, 17, { shape: 'thrust', wide: 0.16, inner: 0.8, reach: 3.7, step: 0.6, from: 0.12, to: 0.32, next: 0.6, roll: 0.6, block: 0.58, tip: 1.5, counter: 1.4, hard: 2, stop: 0.04, shove: 0.55, lock: 0.18, then: { light: 'light1', heavy: 'heavy' } }),
   poke: m('poke', 0.36, 0.48, 0.94, 14, 9, 20, { shape: 'thrust', wide: 0.15, inner: 0.8, reach: 2.75, next: 0.66, roll: 0.62, cover: 0.94, tip: 1.4, counter: 1.3, hard: 2, shove: 0.5, turn: 200, then: { light: 'poke', heavy: 'heavy' } }),
   heavy: m('heavy', 0.56, 0.86, 1.42, 26, 26, 32, { shape: 'sweep', path: [150, -190], inner: 0.7, reach: 3.2, step: -0.5, from: 0.1, to: 0.4, roll: 1.1, block: 1.16, tip: 1.3, force: 2, turn: 240, stop: 0.07, shove: 1.7, hard: 2, then: { light: 'light2' } }),
   'run-hit': m('run-hit', 0.3, 0.56, 1.1, 28, 20, 26, { shape: 'thrust', wide: 0.2, inner: 0.6, reach: 3.5, step: 3.2, from: 0, to: 0.56, roll: 0.84, tip: 1.2, counter: 1.5, force: 2, turn: 60, stop: 0.09, shove: 1.2, hard: 2 }),
   'roll-hit': m('roll-hit', 0.24, 0.36, 0.86, 16, 10, 17, { shape: 'sweep', path: [-80, 70], band: [0, 0.9], reach: 2.9, next: 0.56, roll: 0.58, tip: 1.2, hard: 2, shove: 0.6, then: { light: 'light1' } }),
   'fall-hit': m('fall-hit', 0.02, 0.1, 1, 64, 60, 20, { shape: 'burst', reach: 1.4, force: 3, parry: false, roll: 0.8, stop: 0.12, shove: 0.8 }),
-  kill: m('kill', 0.6, 0.6, 1.6, 70, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 58, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 70, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.11 }), backstab: m('backstab', 0.55, 0.55, 1.5, 58, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.11 }),
 };
 
 /** The cargo hook: short and quick, for whoever dares to stand near. The strong one hooks in and tears the other one off his balance. */
@@ -68,7 +68,7 @@ const hook: Record<string, Move> = {
   'run-hit': m('run-hit', 0.24, 0.36, 0.8, 17, 11, 14, { shape: 'sweep', path: [80, -50], reach: 1.8, step: 1.8, from: 0, to: 0.3, next: 0.5, roll: 0.54, hard: 1, then: { light: 'light2' } }),
   'roll-hit': m('roll-hit', 0.14, 0.24, 0.58, 15, 8, 11, { shape: 'sweep', path: [-80, 60], reach: 1.7, step: 0.6, from: 0, to: 0.18, next: 0.32, roll: 0.38, hard: 1, then: { light: 'light1' } }),
   'fall-hit': m('fall-hit', 0.02, 0.1, 0.85, 39, 24, 18, { shape: 'burst', reach: 1.3, force: 3, parry: false, roll: 0.64, stop: 0.12, shove: 0.6 }),
-  kill: m('kill', 0.6, 0.6, 1.6, 91, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 77, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 91, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 77, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }),
 };
 
 /** The rope shears, taken apart: a blade in each hand, two cuts to every blow, and no hand left for a shield. */
@@ -81,7 +81,7 @@ const shears: Record<string, Move> = {
   'run-hit': m('run-hit', 0.24, 0.4, 0.9, 26, 10, 20, { shape: 'sweep', path: [100, -100], reach: 2, step: 2.4, from: 0, to: 0.36, next: 0.6, roll: 0.6, hard: 1, then: { light: 'light2' } }),
   'roll-hit': m('roll-hit', 0.12, 0.3, 0.7, 22, 7, 15, { shape: 'sweep', path: [120, -120], reach: 2, step: 1.3, from: 0, to: 0.28, next: 0.44, roll: 0.42, hard: 1, then: { light: 'light1' } }),
   'fall-hit': m('fall-hit', 0.02, 0.1, 0.9, 55, 21, 25, { shape: 'burst', reach: 1.5, force: 3, parry: false, roll: 0.7, stop: 0.12, shove: 0.7 }),
-  kill: m('kill', 0.6, 0.6, 1.6, 110, 0, 0, { reach: 2 }), backstab: m('backstab', 0.55, 0.55, 1.5, 121, 0, 0, { reach: 2 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 110, 0, 0, { reach: 2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 121, 0, 0, { reach: 2, stop: 0.12 }),
 };
 
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
