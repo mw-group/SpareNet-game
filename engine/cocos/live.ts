@@ -19,6 +19,8 @@ import {
 
 // ───── Drawn shapes: what a Graphics was told is kept beside it, so it can be told again elsewhere ─────
 
+import type { Runtime } from './runtime';
+
 const PATH = ['moveTo', 'lineTo', 'bezierCurveTo', 'quadraticCurveTo', 'arc', 'ellipse', 'circle', 'rect', 'roundRect', 'close'] as const;
 const FILL = 10, STROKE = 11;
 /** A shape of more steps than this is carried up to here: no game draws so much into one node. */
@@ -57,6 +59,8 @@ interface News {
 interface Frame {
   /** 1: the whole picture; a watcher forgets what it had. */
   k?: 1;
+  /** The 3D stage (stage3d.ts), or null when there is none. Left out by games without one. */
+  s3?: unknown;
   /** Milliseconds until the next frame is likely: the time a watcher takes to glide there. */
   g: number;
   /** The size the picture is designed in. */
@@ -91,6 +95,16 @@ class Seen {
 
 /** Paces: the usual time between two readings, and the slowest it may become, in milliseconds. */
 const GAP = 66, SLOWEST = 400;
+
+/**
+ * A part of the picture that is not made of 2D nodes joins in here: the 3D stage, in builds that have it.
+ * `read` gives the changes since the last reading (`fresh`: everything counts as new; `all`: everything, nothing remembered).
+ */
+export const liveParts: {
+  read?: (all: boolean, fresh: boolean) => unknown;
+  take?: (rt: Runtime, told: unknown, gap: number) => void;
+  step?: (dt: number) => void;
+} = {};
 /** A reading that takes longer than this (milliseconds) slows the pace. */
 const BUDGET = 1.5;
 /** A picture made while playing is carried up to this edge length. */
@@ -111,7 +125,8 @@ export class Sender {
   private frames = new WeakMap<SpriteFrame, string>();
   private made = new WeakMap<Texture2D, string>();
   private pictures: Record<string, string> = {};
-  private fresh: Record<string, string> | null = null;
+  /** Pictures whose data arrived since the last reading: packing one takes a while and is not waited for. */
+  private late: Record<string, string> = {};
   private nextPicture = 1;
   private sounds: [string, number][] = [];
   private music: [string, number] | null = null;
@@ -197,16 +212,17 @@ export class Sender {
   private read(all: boolean): Frame {
     const frame: Frame = { g: Math.round(this.gap), n: [], x: [] };
     if (!all) this.round++;
-    this.fresh = all ? null : {};
     const skip = this.skip();
     const size = view.getDesignResolutionSize();
     frame.sz = [size.width, size.height];
     this.kidsOf(this.root, 0, frame, all, skip);
+    const stage = liveParts.read?.(all, !all && this.whole);
+    if (stage !== undefined) frame.s3 = stage;
     if (!all) {
       for (const [node, s] of this.seen) if (s.round !== this.round) { frame.x.push(s.id); this.seen.delete(node); }
       if (this.sounds.length) { frame.ev = this.sounds; this.sounds = []; }
       if (!this.musicTold) { frame.mu = this.music; this.musicTold = true; }
-      if (this.fresh && Object.keys(this.fresh).length) frame.tx = this.fresh;
+      if (Object.keys(this.late).length) { frame.tx = this.late; this.late = {}; }
     }
     return frame;
   }
@@ -280,20 +296,23 @@ export class Sender {
     let key = this.frames.get(f);
     if (key !== undefined) return key;
     const own = uuidOf(f);
-    if (own) key = 'u|' + own;
+    // A picture cut in nine for stretching says where the cuts are; a copy of a file's picture may carry cuts of its own.
+    const nine = f.insetLeft || f.insetTop || f.insetRight || f.insetBottom ? `,${f.insetLeft},${f.insetTop},${f.insetRight},${f.insetBottom}` : '';
+    if (own && !nine) key = 'u|' + own;
     else {
       // Small pictures are gathered on one large sheet while the game runs; the picture's own texture and place are what both sides share.
       const packed = (f as unknown as { original?: { _texture: Texture2D; _x: number; _y: number } | null }).original;
       const tex = (packed?._texture ?? f.texture) as Texture2D, r = f.rect, o = f.originalSize, off = f.offset;
-      const cut = `|${packed ? packed._x : r.x},${packed ? packed._y : r.y},${r.width},${r.height},${f.rotated ? 1 : 0},${o.width},${o.height},${off.x},${off.y}`;
+      const cut = `|${packed ? packed._x : r.x},${packed ? packed._y : r.y},${r.width},${r.height},${f.rotated ? 1 : 0},${o.width},${o.height},${off.x},${off.y}${nine}`;
       const id = uuidOf(tex);
       if (id) key = 't|' + id + cut;
       else {
         let made = this.made.get(tex);
         if (made === undefined) {
           made = '';
-          const data = encode(tex);
-          if (data) { made = String(this.nextPicture++); this.pictures[made] = data; if (this.fresh) this.fresh[made] = data; }
+          const id = String(this.nextPicture);
+          // The watchers get the picture when it is packed; until then they show the place empty.
+          if (encode(tex, (data) => { this.pictures[id] = data; this.late[id] = data; })) { made = id; this.nextPicture++; }
           this.made.set(tex, made);
         }
         key = made ? 'd|' + made + cut : '';
@@ -305,28 +324,38 @@ export class Sender {
 }
 
 /** A picture that exists only in this page, as an image address. Empty when it cannot be read or is too large. */
-function encode(tex: Texture2D): string {
+function encode(tex: Texture2D, done: (data: string) => void): boolean {
+  // Packed by the browser beside the game, so that the player's own picture does not stall.
+  const pack = (canvas: HTMLCanvasElement): boolean => {
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const reader = new FileReader();
+      reader.onload = () => { if (typeof reader.result === 'string') done(reader.result); };
+      reader.readAsDataURL(blob);
+    }, 'image/webp', 0.85);
+    return true;
+  };
   try {
     const image = tex.image as ImageAsset | null;
     const data = image?.data as unknown;
     const w = tex.width, h = tex.height;
-    if (!data || w < 1 || h < 1 || w > MOST_EDGE || h > MOST_EDGE || typeof document === 'undefined') return '';
-    if (data instanceof HTMLCanvasElement) return data.toDataURL('image/webp', 0.85);
+    if (!data || w < 1 || h < 1 || w > MOST_EDGE || h > MOST_EDGE || typeof document === 'undefined') return false;
+    if (data instanceof HTMLCanvasElement) return pack(data);
     const canvas = document.createElement('canvas');
     canvas.width = w; canvas.height = h;
     const g = canvas.getContext('2d');
-    if (!g) return '';
+    if (!g) return false;
     if (data instanceof HTMLImageElement || (typeof ImageBitmap !== 'undefined' && data instanceof ImageBitmap)) g.drawImage(data, 0, 0);
     else if (ArrayBuffer.isView(data) && data.byteLength === w * h * 4) g.putImageData(new ImageData(new Uint8ClampedArray(data.buffer as ArrayBuffer, data.byteOffset, data.byteLength), w, h), 0, 0);
-    else return '';
-    return canvas.toDataURL('image/webp', 0.85);
-  } catch { return ''; }
+    else return false;
+    return pack(canvas);
+  } catch { return false; }
 }
 
 // ───── A watcher's side ─────
 
 interface Glide { node: Node; from: number[]; to: number[]; kind: 't' | 'r' | 's' }
-type Placed = Node & { mwSprite?: string; mwFont?: string };
+type Placed = Node & { mwSprite?: string; mwFont?: string; mwFill?: number[] };
 
 /** Runs in place of the game when the page was opened to watch (see boot.ts). */
 export class Watcher {
@@ -347,7 +376,9 @@ export class Watcher {
   private source: EventSource | null = null;
   private tries = 0;
 
-  constructor(root: Node, private id: string, private base = location.origin + '/live') {
+  private stepped = 0;
+
+  constructor(root: Node, private id: string, private rt: Runtime | null = null, private base = location.origin + '/live') {
     this.holder = new Node('live');
     this.holder.layer = root.layer;
     root.addChild(this.holder);
@@ -408,6 +439,7 @@ export class Watcher {
     this.glideFrom = performance.now();
     this.glideFor = Math.max(30, f.g * 1.15);
     for (const d of f.n) this.apply(d, !!f.k);
+    if (f.s3 !== undefined && this.rt) liveParts.take?.(this.rt, f.s3, this.glideFor);
     for (const id of f.x) { const n = this.nodes.get(id); this.nodes.delete(id); if (n && isValid(n, true)) n.destroy(); }
     for (const [id, volume] of f.ev ?? []) this.asset<AudioClip>(id, (clip) => { if (clip) this.sound.playOneShot(clip, volume); });
     if (f.mu !== undefined) this.music(f.mu);
@@ -475,6 +507,9 @@ export class Watcher {
 
   /** Every frame: everything that moves glides a little further toward where the last news put it. */
   update() {
+    const now = performance.now(), dt = this.stepped ? Math.min(0.1, (now - this.stepped) / 1000) : 0;
+    this.stepped = now;
+    liveParts.step?.(dt);
     if (this.glides.size === 0) return;
     const part = Math.min(1, (performance.now() - this.glideFrom) / this.glideFor);
     for (const g of this.glides.values()) {
@@ -497,8 +532,16 @@ export class Watcher {
     if (!s) s = node.addComponent(Sprite);
     const [key, color, sizeMode, type, trim, fillType, fillStart, fillRange] = sp as [string, number, number, number, number, number, number, number];
     s.enabled = !!key;
-    s.sizeMode = sizeMode; s.type = type; s.trim = !!trim;
-    s.fillType = fillType; s.fillStart = fillStart; s.fillRange = fillRange;
+    s.sizeMode = sizeMode; s.trim = !!trim;
+    // How the picture is laid out can only be set once the picture is there: the base engine reads its size for that.
+    node.mwFill = [type, fillType, fillStart, fillRange];
+    const fill = () => {
+      const v = node.mwFill;
+      if (!v || !s!.spriteFrame) return;
+      s!.type = v[0];
+      if (v[0] === Sprite.Type.FILLED) { s!.fillType = v[1]; s!.fillStart = v[2]; s!.fillRange = v[3]; }
+    };
+    fill();
     s.color = tint(color);
     if (node.mwSprite === key) return;
     node.mwSprite = key;
@@ -507,6 +550,7 @@ export class Watcher {
     this.frame(key, (frame) => {
       if (!isValid(node, true) || node.mwSprite !== key || !frame) return;
       s!.spriteFrame = frame;
+      fill();
       // A picture stretched to a size of the game's choosing keeps that size.
       if (size && sizeMode === Sprite.SizeMode.CUSTOM) node.getComponent(UITransform)?.setContentSize(size);
     });
@@ -591,13 +635,14 @@ export class Watcher {
       if (!tex) { then(null); return; }
       let f = this.cut.get(key);
       if (!f) {
-        const [x, y, w, h, rotated, ow, oh, ox, oy] = part[2].split(',').map(Number);
+        const [x, y, w, h, rotated, ow, oh, ox, oy, il, it, ir, ib] = part[2].split(',').map(Number);
         f = new SpriteFrame();
         f.texture = tex;
         f.rect = new Rect(x, y, w, h);
         f.rotated = !!rotated;
         f.originalSize = new Size(ow, oh);
         f.offset = new Vec2(ox, oy);
+        if (il || it || ir || ib) { f.insetLeft = il; f.insetTop = it; f.insetRight = ir; f.insetBottom = ib; }
         this.cut.set(key, f);
       }
       then(f);

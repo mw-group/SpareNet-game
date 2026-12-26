@@ -37,6 +37,8 @@ const moduleFactories: Record<string, ModuleFactory> = {};
 export function registerModule(name: string, factory: ModuleFactory): void {
   moduleFactories[name] = factory;
 }
+/** Whether a module is part of this build. */
+export function hasModule(name: string): boolean { return name in moduleFactories; }
 
 const MAX_DT = 1 / 30;
 /** Degrees of turning per pixel of mouse travel, per screen unit of finger travel, and per second of a fully pushed stick. */
@@ -625,7 +627,15 @@ export class Runtime {
   private touchAt = 0;
   private keysReleased = new Set<number>();
 
-  constructor(readonly root: Node, readonly def: GameDef) {
+  /** Done when the files the game needs at its start are there. */
+  private firstDone!: () => void;
+  readonly first = new Promise<void>((done) => { this.firstDone = done; });
+
+  /**
+   * With `watch` the game itself never starts: the page shows somebody else playing (live.ts), and this runtime
+   * only holds the game's files for the parts of the picture that are built from them by name.
+   */
+  constructor(readonly root: Node, readonly def: GameDef, watch = false) {
     fillsScreen = !!def.screen.fill;
     this.full = { width: def.screen.width, height: def.screen.height };
     keepInSafeArea();
@@ -645,11 +655,11 @@ export class Runtime {
       try { if (window.parent !== window) window.parent.postMessage({ mw: 'live_state', watching, id }, '*'); } catch { /* not embedded */ }
     });
     this.measure(true);
-    this.bindInput();
-    this.bindHost();
+    if (watch) this.controlsNode.active = false;
+    else { this.bindInput(); this.bindHost(); }
     this.ctx = this.makeCtx();
     // The first scene waits for the files and for the platform's answer, so that saves are there when it reads them.
-    this.loadAssets(() => { void this.gate.ready.then(() => { this.pending = { name: def.start }; }); });
+    this.loadAssets(() => { this.firstDone(); if (!watch) void this.gate.ready.then(() => { this.pending = { name: def.start }; }); });
   }
 
   /** Fetch one asset unless it is there or on its way already; `then` runs when it is there (or has failed). */
@@ -682,6 +692,11 @@ export class Runtime {
       }
     }
   }
+
+  /** Whether the game lists a file of this name. */
+  knows(name: string): boolean { return ASSET_KINDS.some((kind) => this.loaders.has(kind + ':' + name)); }
+  /** Fetch files by name; names the game does not list are passed over. */
+  fetchNames(names: string[]): Promise<void> { return this.loadNames(names.filter((name) => this.knows(name))); }
 
   private loadNames(names: string[]): Promise<void> {
     const keys: string[] = [];

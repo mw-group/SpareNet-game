@@ -2,7 +2,7 @@
 
 import { _decorator, director, Director, game as ccGame, ResolutionPolicy, view } from 'cc';
 import game from '../../game/main';
-import { Runtime, RuntimeDriver } from './runtime';
+import { hasModule, Runtime, RuntimeDriver } from './runtime';
 import { Watcher, watching } from './live';
 import './platformer';
 import './grid';
@@ -29,7 +29,9 @@ director.on(Director.EVENT_AFTER_SCENE_LAUNCH, () => {
   const show = watching();
   if (show) {
     view.setDesignResolutionSize(game.screen.width, game.screen.height, ResolutionPolicy.SHOW_ALL);
-    canvas.addComponent(RuntimeDriver).watcher = new Watcher(canvas, show);
+    // A game with a 3D stage: the watcher builds the stage from the game's own files, which a runtime that never starts holds.
+    const files = hasModule('stage3d') ? new Runtime(canvas, game, true) : null;
+    canvas.addComponent(RuntimeDriver).watcher = new Watcher(canvas, show, files);
     return;
   }
   canvas.addComponent(RuntimeDriver).rt = new Runtime(canvas, game);

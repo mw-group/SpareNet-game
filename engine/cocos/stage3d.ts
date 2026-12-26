@@ -15,6 +15,7 @@ import type { Color as HexColor, Vec2 } from '../api/core';
 import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Torch, TorchDef, Vec3 as V3, View3D } from '../api/stage3d';
 import { mixPose, restMatrices, restPose, sample, slotsOf, type GlbClip, type GlbModel, type Pose } from './glb';
 import { parseColor, registerModule, type Runtime } from './runtime';
+import { liveParts } from './live';
 
 /** A render layer of its own, so the 2D camera does not draw the stage a second time. */
 const LAYER = 1 << 10;
@@ -316,12 +317,27 @@ export class ThingImpl implements Thing {
   private p = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
   /** Set for things that keep turning to the viewer. */
   readonly face: ThingDef['face'];
-  constructor(private stage: StageImpl, readonly node: Node, private renderer: MeshRenderer | null, def: ThingDef) {
+  /** For watchers (live.ts): the number this thing goes by, how it came here, and the model it wears or waits to wear. */
+  id = 0;
+  named: string | null;
+  constructor(private stage: StageImpl, readonly node: Node, private renderer: MeshRenderer | null, def: ThingDef, readonly born: Born = {}) {
     this.face = def.face;
+    this.named = born.g ? null : (born.m ?? null);
+    stage.enrol(this);
     Object.assign(this.p, { x: def.x ?? 0, y: def.y ?? 0, z: def.z ?? 0, rx: def.rx ?? 0, ry: def.ry ?? 0, rz: def.rz ?? 0 });
     this.move(); this.spin();
     if (def.scale !== undefined) this.scale(def.scale);
     if (def.visible === false) node.active = false;
+  }
+  /** Where the node stands, for watchers: place, turn, size and whether it is on. */
+  state(into: number[]): void {
+    const p = this.node.position, q = this.node.rotation, s = this.node.scale;
+    into[0] = r3(p.x); into[1] = r3(p.y); into[2] = r3(p.z);
+    // What keeps turning to the viewer does so on the watcher's side too.
+    if (this.face) { into[3] = into[4] = into[5] = 0; into[6] = 1; } else { into[3] = r4(q.x); into[4] = r4(q.y); into[5] = r4(q.z); into[6] = r4(q.w); }
+    into[7] = r3(s.x); into[8] = r3(s.y); into[9] = r3(s.z);
+    into[10] = this.node.active ? 1 : 0;
+    into.length = 11;
   }
   private move(): void { this.node.setPosition(this.p.x, this.p.y, -this.p.z); }
   /** Take over where the node is now. For the physics layer, which moves the node itself. */
@@ -345,6 +361,7 @@ export class ThingImpl implements Thing {
     if (!this.renderer) return;
     this.stage.modelNamed(name);
     this.wanted = name;
+    this.named = name;
     if (!this.wear()) this.stage.waiting.add(this);
   }
   /** Puts the wanted model on once the thing is shown (it may be hidden through a parent). True when nothing is left to do. */
@@ -400,8 +417,14 @@ class FigureImpl extends ThingImpl {
 
   uses(kit: Kit): boolean { return this.kit === kit; }
 
-  constructor(private owner: StageImpl, node: Node, def: ThingDef, private kit: Kit, private made: Node[], private parts: Record<string, Node[]>) {
-    super(owner, node, null, def);
+  /** For watchers (live.ts): counted up whenever the clip, its time or its speed is set, and whenever a part is shown or hidden. */
+  beat = 0;
+  partsBeat = 0;
+  readonly partsOn: Record<string, boolean> = {};
+  clipNow(): [string, number, number, number, number] { return [this.now?.name ?? '', r3(this.at), this.rate, this.running ? 1 : 0, this.loop ? 1 : 0]; }
+
+  constructor(private owner: StageImpl, node: Node, def: ThingDef, private kit: Kit, private made: Node[], private parts: Record<string, Node[]>, born: Born = {}) {
+    super(owner, node, null, def, born);
     this.pose = new Float32Array(kit.rest);
     this.from = new Float32Array(kit.rest);
   }
@@ -410,13 +433,14 @@ class FigureImpl extends ThingImpl {
   get clip(): string { return this.now?.name ?? ''; }
   get playing(): boolean { return this.running; }
   get time(): number { return this.at; }
-  set time(v: number) { this.at = Math.max(0, Math.min(this.now?.length ?? 0, v)); this.dirty = true; }
-  get speed(): number { return this.rate; } set speed(v: number) { this.rate = v; }
+  set time(v: number) { this.at = Math.max(0, Math.min(this.now?.length ?? 0, v)); this.dirty = true; this.beat++; }
+  get speed(): number { return this.rate; } set speed(v: number) { if (v !== this.rate) this.beat++; this.rate = v; }
   model(): void { throw new Error(`stage3d: "${this.node.name}" comes from a file; place another model instead of changing this one`); }
 
   play(clip: string, opts: PlayOptions = {}): void {
     const next = this.kit.file.clips[clip];
     if (!next) throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}". It has: ${this.clips.join(', ') || 'none'}`);
+    this.beat++;
     if (opts.speed !== undefined) this.rate = opts.speed;
     if (next === this.now && this.running && !opts.restart) { this.loop = opts.loop ?? true; if (opts.then) this.then = opts.then; return; }
     const fade = opts.fade ?? 0.15;
@@ -503,13 +527,14 @@ class FigureImpl extends ThingImpl {
     back.layer = node.layer = this.node.layer;
     this.made[index].addChild(back);
     back.addChild(node);
-    return (this.joints[key] = new ThingImpl(this.owner, node, null, {}));
+    return (this.joints[key] = new ThingImpl(this.owner, node, null, {}, { j: [this.id, bone, axes] }));
   }
 
   show(part: string, on: boolean): void {
     const nodes = this.parts[part];
     if (!nodes) throw new Error(`stage3d: "${this.node.name}" has no part "${part}". It has: ${Object.keys(this.parts).join(', ')}`);
     for (const n of nodes) if (n.active !== on) n.active = on;
+    this.partsOn[part] = on; this.partsBeat++;
   }
 }
 
@@ -546,8 +571,17 @@ class StageImpl implements Stage3D {
   private now: Looks;
   private fade: { from: Looks; to: Looks; t: number; seconds: number } | null = null;
   readonly view: View3D;
+  /** For watchers (live.ts): this stage's number, what was defined on it, every thing by its number, and what the watchers know. */
+  readonly serial = ++stages;
+  private defs = new Map<string, { n: number; call: unknown[]; json?: string }>();
+  private defCount = 0;
+  private things = new Map<number, ThingImpl>();
+  private thingCount = 0;
+  private sweepAt = 256;
+  private looksRev = 0;
+  private told = newSeen();
 
-  constructor(private rt: Runtime, opts: Stage3DOptions) {
+  constructor(private rt: Runtime, private opts: Stage3DOptions) {
     const scene = director.getScene()!;
     this.light = { dir: unit(opts.light?.dir ?? [0.4, -1, 0.6]), sun: opts.light?.sun ?? 0.55, ambient: opts.light?.ambient ?? 0.6 };
     if (opts.torches && !rt.effects.lit) throw new Error("stage3d: torches need effects: ['lit'] in the game's assets");
@@ -639,6 +673,7 @@ class StageImpl implements Stage3D {
 
   model(name: string, parts: Part[], look: Paint | ModelLook = 'solid'): void {
     if (this.models[name]) return;
+    this.defs.set(name, { n: ++this.defCount, call: ['m', parts, look] });
     const l: ModelLook = typeof look === 'string' ? { paint: look } : look;
     const maker = new MeshMaker(this.light.dir, this.light.sun, this.light.ambient, l.lamps, l.cut ?? 0, l.tile ?? 1, this.rt.models, (l.fit === 'file' && !!l.image) || !!l.ground);
     // Torches ask which way a face looks.
@@ -668,6 +703,7 @@ class StageImpl implements Stage3D {
       const shown = director.getScene()!.getComponentsInChildren(MeshRenderer);
       if (shown.some((r) => isValid(r.node, true) && r.mesh === built.mesh)) still();
       delete this.models[name];
+      this.defs.delete(name);
       this.trash[0].push(built.mesh);
     }
     if (kit) {
@@ -692,6 +728,7 @@ class StageImpl implements Stage3D {
 
   card(name: string, def: CardDef): void {
     if (this.models[name]) return;
+    this.defs.set(name, { n: ++this.defCount, call: ['c', def] });
     const frame = def.frame === undefined ? this.rt.images[def.image] : this.rt.sheets[def.image]?.[def.frame];
     if (!frame) throw new Error(`stage3d: there is no image "${def.image}"${def.frame === undefined ? '' : ' with frame ' + def.frame}`);
     const tex = frame.texture as Texture2D, r = frame.rect;
@@ -710,6 +747,7 @@ class StageImpl implements Stage3D {
   }
 
   forget(t: ThingImpl): void {
+    this.things.delete(t.id);
     const i = this.facing.indexOf(t);
     if (i >= 0) this.facing.splice(i, 1);
     const k = this.figures.indexOf(t as FigureImpl);
@@ -723,6 +761,7 @@ class StageImpl implements Stage3D {
 
   private wear(l: Looks): void {
     this.now = l;
+    this.looksRev++;
     const old = this.sky.getComponent(MeshRenderer)!.mesh, ball = skyBall(l.top, l.horizon, l.bottom);
     for (const e of this.eyes.length ? this.eyes : [{ sky: this.sky, camera: this.camera }]) { e.sky.getComponent(MeshRenderer)!.mesh = ball; e.camera.clearColor = ccColor(l.horizon); }
     old?.destroy();
@@ -902,7 +941,7 @@ class StageImpl implements Stage3D {
     // What hangs on something held is held too.
     node.walk((n) => { n.layer = parent.layer; });
     parent.addChild(node);
-    const figure = new FigureImpl(this, node, def, kit, made, parts);
+    const figure = new FigureImpl(this, node, def, kit, made, parts, { m: name, g: 1, p: def.held || !def.parent ? 0 : (def.parent as ThingImpl).id, h: def.held ? 1 : undefined, f: def.face });
     this.figures.push(figure);
     return figure;
   }
@@ -933,7 +972,7 @@ class StageImpl implements Stage3D {
     let renderer: MeshRenderer | null = null;
     if (model !== null) { renderer = node.addComponent(MeshRenderer); this.dress(renderer, model); }
     parent.addChild(node);
-    const thing = new ThingImpl(this, node, renderer, def);
+    const thing = new ThingImpl(this, node, renderer, def, { m: model, p: def.held || !def.parent ? 0 : (def.parent as ThingImpl).id, h: def.held ? 1 : undefined, f: def.face });
     if (def.face) { this.facing.push(thing); this.turn(thing); }
     return thing;
   }
@@ -1018,6 +1057,11 @@ class StageImpl implements Stage3D {
     this.frame();
     if (this.torching && this.torchesChanged) this.tellTorches();
     this.emptyTrash();
+    // Things that went away with their parent drop out of the numbered list now and then, also while nobody watches.
+    if (this.things.size > this.sweepAt) {
+      for (const [id, t] of this.things) if (!t.node.isValid) this.things.delete(id);
+      this.sweepAt = this.things.size * 2 + 256;
+    }
     // Things that went away with their parent drop out here.
     if (this.facing.some((t) => !t.node.isValid)) this.facing = this.facing.filter((t) => t.node.isValid);
     for (const t of this.facing) this.turn(t);
@@ -1042,6 +1086,76 @@ class StageImpl implements Stage3D {
       e.node.setPosition(p.x + (Math.random() * 2 - 1) * k, p.y + (Math.random() * 2 - 1) * k, p.z);
     }
   }
+
+  // ---- For watchers (live.ts) ----
+
+  /** Whether this stage is still the one that is shown. */
+  alive(): boolean { return !this.gone; }
+
+  /** A new thing gets its number. */
+  enrol(t: ThingImpl): void { t.id = ++this.thingCount; this.things.set(t.id, t); }
+
+  private eyesNow(): number[][] {
+    return this.eyes.map((e) => [r3(e.at.x), r3(e.at.y), r3(e.at.z), r3(e.to.x), r3(e.to.y), r3(e.to.z), r3(e.roll), r3(e.camera.fov)]);
+  }
+
+  /**
+   * What changed on this stage since the last reading. With `fresh` everything counts as new. With `all` everything is
+   * given as it stands and nothing is remembered: that reading is for somebody who just came.
+   */
+  tell(all: boolean, fresh: boolean): Told {
+    if (fresh) this.told = newSeen();
+    const told = all ? newSeen() : this.told;
+    const out: Told = { s: this.serial };
+    if (!told.opts) { out.o = this.opts; told.opts = true; }
+    for (const [name, d] of this.defs) {
+      if (told.defs.get(name) === d.n) continue;
+      // The text of a definition is made once, however many watchers come.
+      (out.d ??= []).push([name, (d.json ??= JSON.stringify(d.call))]);
+      told.defs.set(name, d.n);
+    }
+    if (told.defs.size > this.defs.size) for (const name of [...told.defs.keys()]) if (!this.defs.has(name)) { (out.dx ??= []).push(name); told.defs.delete(name); }
+    const a = SCRATCH;
+    for (const [id, t] of this.things) {
+      if (!t.node.isValid) { this.things.delete(id); continue; }
+      let was = told.things.get(id);
+      if (!was) {
+        told.things.set(id, (was = { a: [], m: t.born.m ?? null, beat: -1, parts: -1 }));
+        (out.b ??= []).push([id, t.born]);
+      }
+      t.state(a);
+      let same = was.a.length === a.length;
+      for (let i = 0; same && i < a.length; i++) same = was.a[i] === a[i];
+      if (!same) { was.a = a.slice(); (out.t ??= []).push([id, ...a]); }
+      if (t instanceof FigureImpl) {
+        if (t.beat !== was.beat) { was.beat = t.beat; (out.f ??= []).push([id, ...t.clipNow()]); }
+        if (t.partsBeat !== was.parts) { was.parts = t.partsBeat; for (const part of Object.keys(t.partsOn)) (out.p ??= []).push([id, part, t.partsOn[part] ? 1 : 0]); }
+      } else if (t.named !== null && t.named !== was.m) { was.m = t.named; (out.m ??= []).push([id, t.named]); }
+    }
+    if (!all && told.things.size > this.things.size) for (const id of [...told.things.keys()]) if (!this.things.has(id)) { (out.x ??= []).push(id); told.things.delete(id); }
+    const eyes = this.eyesNow(), eyesText = eyes.join(';');
+    if (eyesText !== told.eyes) { told.eyes = eyesText; out.e = eyes; }
+    if (this.how !== told.how) { told.how = this.how; out.h = this.how; }
+    if (this.looksRev !== told.looks) { told.looks = this.looksRev; out.l = this.now; }
+    if (this.torching) {
+      const text = JSON.stringify(this.torches);
+      if (text !== told.torches) { told.torches = text; out.tc = this.torches; }
+    }
+    return out;
+  }
+
+  /** A watcher's stage: where the viewers stand, as the player's stage told it. */
+  watchEyes(list: number[][]): void {
+    list.forEach((v, i) => {
+      const e = this.eyes[i];
+      if (!e) return;
+      e.at = { x: v[0], y: v[1], z: v[2] }; e.to = { x: v[3], y: v[4], z: v[5] }; e.roll = v[6]; e.camera.fov = v[7];
+      this.aim(e);
+    });
+  }
+  watchEyesNow(): number[][] { return this.eyesNow(); }
+  watchLooks(l: unknown): void { this.fade = null; this.wear(l as Looks); }
+  watchTorches(list: unknown): void { if (this.torching) { this.torches = list as StageImpl['torches']; this.torchesChanged = true; } }
 
   dispose(): void {
     if (this.gone) return;
@@ -1104,3 +1218,186 @@ registerModule('stage3d', (rt, opts) => {
   rt.spawn({ x: 0, y: 0 }).node.once(Node.EventType.NODE_DESTROYED, () => stage.dispose());
   return { api: stage, update: (dt) => stage.update(dt) };
 });
+
+// ---- Showing the stage to watchers (live.ts) ----
+// The player's stage tells what was defined on it (models, cards), which things stand on it and how they stand.
+// A watcher builds a stage of its own from that with the same code, so meshes and paints are never sent.
+// Bones are not sent either: a figure is told its clip and the time in it, and plays it by itself.
+
+let stages = 0;
+
+/** How a thing came onto the stage: its model, the number of its parent, held, facing, a figure from a file, or a bone of a figure. */
+interface Born { m?: string | null; p?: number; h?: 1; f?: 'upright' | 'viewer'; g?: 1; j?: [number, string, string] }
+
+/** One reading of a stage. */
+interface Told {
+  s: number;
+  o?: Stage3DOptions;
+  /** Definitions by name, each as the text of ['m', parts, look] or ['c', def]; and names that were dropped. */
+  d?: [string, string][];
+  dx?: string[];
+  b?: [number, Born][];
+  /** id, x, y, z, turn (four numbers), size (three), on. */
+  t?: number[][];
+  m?: [number, string][];
+  /** id, clip, time, speed, running, repeating. */
+  f?: [number, string, number, number, number, number][];
+  p?: [number, string, number][];
+  x?: number[];
+  e?: number[][];
+  h?: 'none' | 'rows' | 'columns';
+  l?: unknown;
+  tc?: unknown;
+}
+
+interface Seen {
+  opts: boolean;
+  defs: Map<string, number>;
+  things: Map<number, { a: number[]; m: string | null; beat: number; parts: number }>;
+  eyes: string; how: string; looks: number; torches: string;
+}
+function newSeen(): Seen { return { opts: false, defs: new Map(), things: new Map(), eyes: '', how: 'none', looks: -1, torches: '' }; }
+
+const SCRATCH: number[] = [];
+function r3(v: number): number { return Math.round(v * 1000) / 1000; }
+function r4(v: number): number { return Math.round(v * 10000) / 10000; }
+
+/** Every text inside a definition that names a file of the game. */
+function namesIn(v: unknown, rt: Runtime, into: Set<string>): void {
+  if (typeof v === 'string') { if (rt.knows(v)) into.add(v); return; }
+  if (!v || typeof v !== 'object') return;
+  if (Array.isArray(v)) { for (const item of v) if (typeof item !== 'number') namesIn(item, rt, into); return; }
+  for (const key of Object.keys(v)) namesIn((v as Record<string, unknown>)[key], rt, into);
+}
+
+/** The stage a watcher sees: built and moved from the readings of the player's stage. */
+class Mirror {
+  private stage: StageImpl | null = null;
+  private serial = 0;
+  private things = new Map<number, ThingImpl>();
+  /** Readings are shown one after the other, also when one has to wait for a file. */
+  private line: Promise<void> = Promise.resolve();
+  private glides = new Map<number, { t: ThingImpl; a: number[]; b: number[] }>();
+  private eyes: { a: number[][]; b: number[][] } | null = null;
+  private from = 0;
+  private span = 100;
+
+  take(rt: Runtime, told: Told | null, gap: number): void {
+    this.line = this.line.then(() => this.show(rt, told, gap)).catch((e) => console.error('[mw] live: the 3D stage could not be shown', e));
+  }
+
+  private put(t: ThingImpl, v: number[]): void {
+    t.node.setPosition(v[0], v[1], v[2]);
+    t.node.setRotation(v[3], v[4], v[5], v[6]);
+    t.node.setScale(v[7], v[8], v[9]);
+  }
+
+  private settle(): void {
+    for (const g of this.glides.values()) if (g.t.node.isValid) this.put(g.t, g.b);
+    this.glides.clear();
+    if (this.eyes && this.stage) this.stage.watchEyes(this.eyes.b);
+    this.eyes = null;
+  }
+
+  private async show(rt: Runtime, told: Told | null, gap: number): Promise<void> {
+    // A reading that brings the stage's own settings is a whole one: what stood here is built anew.
+    if (!told || told.o || told.s !== this.serial) {
+      if (told && !told.o) return;
+      this.stage?.dispose();
+      this.stage = null; this.serial = 0; this.things.clear(); this.glides.clear(); this.eyes = null;
+      if (!told) return;
+      await rt.first;
+      this.stage = new StageImpl(rt, told.o!);
+      this.serial = told.s;
+    }
+    const stage = this.stage!, things = this.things, born = new Set<number>();
+    const attempt = (what: string, job: () => void) => { try { job(); } catch (e) { console.warn('[mw] live: ' + what, e); } };
+    this.settle();
+    for (const id of told.x ?? []) { const t = things.get(id); things.delete(id); if (t && t.node.isValid) t.remove(); }
+    for (const name of told.dx ?? []) attempt('drop', () => stage.drop(name));
+    for (const [name, text] of told.d ?? []) {
+      const call = JSON.parse(text) as unknown[], names = new Set<string>();
+      namesIn(call, rt, names);
+      if (names.size) await rt.fetchNames([...names]);
+      attempt('model ' + name, () => {
+        // The same name again is a new definition: the old one has to go first.
+        stage.drop(name);
+        if (call[0] === 'm') stage.model(name, call[1] as Part[], call[2] as ModelLook); else stage.card(name, call[1] as CardDef);
+      });
+    }
+    for (const [id, how] of told.b ?? []) {
+      if (how.j) {
+        const j = how.j, figure = things.get(j[0]);
+        attempt('joint', () => { if (figure) things.set(id, figure.joint(j[1], j[2] as 'bone' | 'figure') as ThingImpl); });
+      } else {
+        if (how.g && how.m) await rt.fetchNames([how.m]);
+        attempt('thing ' + how.m, () => things.set(id, stage.add(how.m ?? null, { parent: how.p ? things.get(how.p) : undefined, held: !!how.h, face: how.f }) as ThingImpl));
+      }
+      born.add(id);
+    }
+    for (const v of told.t ?? []) {
+      const t = things.get(v[0]);
+      if (!t || !t.node.isValid) continue;
+      const to = v.slice(1, 11), on = v[11] === 1;
+      if (t.visible !== on) t.visible = on;
+      // What is new, or was not to be seen, stands there at once; the rest glides.
+      if (born.has(v[0]) || !on) this.put(t, to);
+      else { const p = t.node.position, q = t.node.rotation, s = t.node.scale; this.glides.set(v[0], { t, a: [p.x, p.y, p.z, q.x, q.y, q.z, q.w, s.x, s.y, s.z], b: to }); }
+    }
+    for (const [id, name] of told.m ?? []) { const t = things.get(id); if (t) attempt('model of a thing', () => t.model(name)); }
+    for (const [id, clip, at, rate, , loop] of told.f ?? []) {
+      const t = things.get(id);
+      if (!t || !clip) continue;
+      attempt('clip ' + clip, () => {
+        const same = t.clip === clip && t.playing;
+        if (!same || Math.abs(t.time - at) > 0.25) { t.play(clip, { loop: !!loop, speed: rate, restart: true, fade: same || born.has(id) ? 0 : 0.15 }); t.time = at; }
+        else t.play(clip, { loop: !!loop, speed: rate });
+      });
+    }
+    for (const [id, part, on] of told.p ?? []) { const t = things.get(id); if (t) attempt('part ' + part, () => t.show(part, on === 1)); }
+    if (told.h) stage.split(told.h);
+    if (told.l) stage.watchLooks(told.l);
+    if (told.tc) stage.watchTorches(told.tc);
+    if (told.e) {
+      if (told.o) stage.watchEyes(told.e);
+      else this.eyes = { a: stage.watchEyesNow(), b: told.e };
+    }
+    this.from = performance.now();
+    this.span = Math.max(30, gap);
+  }
+
+  step(dt: number): void {
+    const stage = this.stage;
+    if (!stage) return;
+    if (this.glides.size || this.eyes) {
+      const k = Math.min(1, (performance.now() - this.from) / this.span);
+      for (const g of this.glides.values()) {
+        if (!g.t.node.isValid) continue;
+        const a = g.a, b = g.b, n = g.t.node;
+        n.setPosition(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k);
+        Quat.slerp(TURN, TURN_A.set(a[3], a[4], a[5], a[6]), TURN_B.set(b[3], b[4], b[5], b[6]), k);
+        n.setRotation(TURN);
+        n.setScale(a[7] + (b[7] - a[7]) * k, a[8] + (b[8] - a[8]) * k, a[9] + (b[9] - a[9]) * k);
+      }
+      const e = this.eyes;
+      if (e) stage.watchEyes(e.b.map((to, i) => { const at = e.a[i] ?? to; return to.map((v, n) => at[n] + (v - at[n]) * k); }));
+      if (k >= 1) { this.glides.clear(); this.eyes = null; }
+    }
+    stage.update(dt);
+  }
+}
+const TURN = new Quat(), TURN_A = new Quat(), TURN_B = new Quat();
+
+let toldStage = 0;
+liveParts.read = (all, fresh) => {
+  const stage = current && current.alive() ? current : null;
+  if (stage) { if (!all) toldStage = stage.serial; return stage.tell(all, fresh); }
+  // No stage: said with every whole reading, and once when the stage went.
+  if (all || fresh) { if (!all) toldStage = 0; return null; }
+  if (toldStage === 0) return undefined;
+  toldStage = 0;
+  return null;
+};
+const mirror = new Mirror();
+liveParts.take = (rt, told, gap) => mirror.take(rt, told as Told | null, gap);
+liveParts.step = (dt) => mirror.step(dt);
