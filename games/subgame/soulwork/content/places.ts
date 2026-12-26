@@ -156,7 +156,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-takeall': { text: ['"Take it all."\nA stone holds the paper down. It has been washed.', '「ぜんぶ、持っていって」\n紙の上に、石がひとつ。洗ってある。', '“都拿去吧。”\n纸上压着一块石头，是洗过的。'] },
   'look-landgate': { text: ['A gate as wide as the street, with a threshold and a bell.\nOutside there is nothing to stand on.', '通りと同じ幅の門。敷居も、呼び鈴もある。\n外には、立つところがない。', '一扇和街一样宽的大门，有门槛，也有门铃。\n外面没有地方可以站。'] },
   'look-cable': { text: ['A rope as thick as an arm comes in through the roof.\nThe floor below it is strewn with straw, as if for somebody to land on.', '腕ほどの太さの綱が、屋根から入ってきている。\nその下に、藁が敷いてある。誰かが降りてくるかのように。', '一根胳膊粗的绳子，从屋顶上穿进来。\n底下铺着稻草，像是等着谁落下来。'] },
-  'look-window': { text: ['A window that looks out on nothing.\nThe sill is polished, as if people had leaned here to talk across.', '向かいに何もない窓。\n窓の台は磨かれている。ここに寄りかかって、向こうと話していたかのように。', '一扇窗，对面什么也没有。\n窗台磨得很亮，像常有人靠在这里，和对面说话。'] },
+  'look-window': { text: ['A window with no house across from it.\nThe sill is polished, as if people had leaned here to talk across.', '向かいに家のない窓。\n窓の台は磨かれている。ここに寄りかかって、向こうと話していたかのように。', '一扇窗，对面没有人家。\n窗台磨得很亮，像常有人靠在这里，和对面说话。'] },
 
   // ═════════ The fifth area, the Cold Foundry: docs/FOUNDRY.md ═════════
   'rest-well': { name: ['Halfway Down the Well', '井戸の中ほど', '井腰'] },
