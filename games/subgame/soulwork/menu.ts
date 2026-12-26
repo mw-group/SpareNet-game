@@ -60,7 +60,7 @@ export function ask(s: Screen, text: string, yes: () => void): void {
 export function controls(s: Screen): void {
   const touch = s.touch, w = touch ? 1040 : 1020, foot = touch ? 92 : 84, h = (touch ? 600 : 470) + foot, sheet = new Leaf(s, () => sheet.close(), 0.45), p = sheet.slip(0, 0, w, h, -0.4); p.card(0, 0, w, h); head(s, s.say('how'), w)(p);
   const all = ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'toss', 'lay', 'menu'].filter((k) => s.key(k)), n = Math.ceil(all.length / 2), rh = (h - foot - 120) / n;
-  all.forEach((k, i) => { const l = i < n ? 36 : w / 2 + 14, t = 96 + (i % n) * rh, cw = touch ? 190 : 178; p.pic('tab-dim', l, t + 5, cw, rh - 14); p.mid(l + 8, t + 3, cw - 16, rh - 16, k === 'menu' && touch ? 'Ⅱ' : s.key(k), touch ? 26 : 19); const b = p.fit(l + cw + 16, t, w / 2 - cw - 66, rh, s.say('h-' + k), touch ? 26 : 20); b.y = t + rh / 2 - 3; p.lay(b); });
+  all.forEach((k, i) => { const l = i < n ? 36 : w / 2 + 14, t = 96 + (i % n) * rh, cw = touch ? 190 : 178; p.pic('tab-dim', l, t + 5, cw, rh - 14); p.mid(l + 8, t + 3, cw - 16, rh - 16, k === 'menu' && s.ctx.input.device === 'touch' ? 'Ⅱ' : s.key(k), touch ? 26 : 19); const b = p.fit(l + cw + 16, t, w / 2 - cw - 66, rh, s.say('h-' + k), touch ? 26 : 20); b.y = t + rh / 2 - 3; p.lay(b); });
   // Turning a blow aside is the one thing a key alone does not tell.
   p.pic('line', 36, h - foot - 14, w - 72, 4, 0.5); p.fit(40, h - foot, w - 80, foot - 18, s.say('h-parry', s.key('guard')), touch ? 25 : 20, DARK);
   sheet.wayOf(p); sheet.come();
@@ -130,7 +130,7 @@ class Rest extends Leaf {
     // What it takes, and where that goes.
     if (can) { p.fit(40, 415, 390, 34, s.say('after', d.weight, d.weight - price), touch ? 27 : 22); p.fit(40, 446, 390, 34, s.say('into', price, s.say(STATS[i]).toLowerCase()), touch ? 23 : 18, DARK); }
     else p.fit(40, 424, 390, 60, s.say('price', price, d.weight), touch ? 27 : 22, DARK);
-    this.seal = p.pic('seal', 452, 426, 112, 112, can ? 0.32 : 0.12, 7); p.fit(442, touch ? 494 : 492, 168, 44, touch ? s.say('sealIt') : `${s.key('use')}　${s.say('sealIt')}`, touch ? 28 : 21, can ? INK : PALE, { at: 2 }); if (can) p.zone(276, 416, 300, 130, () => this.sink(i));
+    this.seal = p.pic('seal', 452, 426, 112, 112, can ? 0.32 : 0.12, 7); p.fit(442, touch ? 494 : 492, 168, 44, s.press(s.say('sealIt')), touch ? 28 : 21, can ? INK : PALE, { at: 2 }); if (can) p.zone(276, 416, 300, 130, () => this.sink(i));
   }
   private sink(i: number): void {
     const s = this.s, was = this.w.deeds, d = gear.raise(was, STATS[i]); if (!d) { s.hear('ui-move'); return; }
@@ -210,6 +210,6 @@ export function reading(s: Screen, text: string, done: () => void, lines: string
   const large = !!hand;
   const back = (): void => { sheet.close(); done(); }, touch = s.touch, w = large ? 900 : 860, sheet = new Leaf(s, back, large ? 0.5 : 0.3), z = large ? 44 : touch ? 32 : 27, p = sheet.slip(0, large ? 0 : -150, w, 100, -0.5), b = hand ? p.wide(hand, w / 2, 24, w + 80) : p.word(w / 2, 48, text, z, INK, { at: 1, w: w - 130 });
   let y = b.y + b.h / 2 + (lines.length ? (hand ? 6 : 34) : 0); for (const l of lines) { const q = p.word(w / 2, y, l, touch ? 29 : 25, DARK, { at: 1 }); y += q.h + 10; }
-  p.h = y + 56; const c = p.card(0, 0, w, p.h); c.a.layer = p.layer - 0.5; const bw = touch ? 176 : 156, bh = touch ? 66 : 50; p.pic('tab', w - bw + 26, p.h - bh + 20, bw, bh, 1, 1.5, 0.2); const m = p.mid(w - bw + 34, p.h - bh + 20, bw - 16, bh - 5, touch ? s.say('next') : `${s.key('use')}　${s.say('next')}`, touch ? 27 : 19); m.turn = 1.5; p.all();
+  p.h = y + 56; const c = p.card(0, 0, w, p.h); c.a.layer = p.layer - 0.5; const bw = touch ? 176 : 156, bh = touch ? 66 : 50; p.pic('tab', w - bw + 26, p.h - bh + 20, bw, bh, 1, 1.5, 0.2); const m = p.mid(w - bw + 34, p.h - bh + 20, bw - 16, bh - 5, s.press(s.say('next')), touch ? 27 : 19); m.turn = 1.5; p.all();
   if (hand) void sheet.hold(hand); sheet.place(p, w / 2 - 1400, p.h / 2 - 900, 2800, 1800, back); sheet.come();
 }

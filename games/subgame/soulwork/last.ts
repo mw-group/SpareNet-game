@@ -44,7 +44,7 @@ export class Hold {
     if (said !== this.said) {
       const was = this.slip, small = was && more && this.said.startsWith(this.spot + ','); this.said = said; this.slip = this.ink = null; this.under = null; if (small) was.clear(), was.go(0.01); else was?.go();
       if (said) {
-        const size = touch ? 30 : 22, h = size * 2 + 8, first = (touch ? '' : s.key('use') + '　') + s.say('holdOn'), q = new Slip(s, touch ? -26 : 0, touch ? -304 : -318, 200, h, 0.4, L.hud, [0, -16, 1]);
+        const size = touch ? 30 : 22, h = size * 2 + 8, first = s.press(s.say('holdOn')), q = new Slip(s, touch ? -26 : 0, touch ? -304 : -318, 200, h, 0.4, L.hud, [0, -16, 1]);
         const a = q.word(0, 0, first, size, INK, { at: 1, head: true }), b = q.word(0, 0, s.say('hold-' + this.spot), size, INK, { at: 1, head: true }), aw = a.w, bw = b.w, w = aw + bw + 92; q.drop(a, b); q.w = w; if (more) q.h = h + size * 1.35;
         q.pic('slip', 0, 0, w, q.h); this.ink = new Stroke(q, 'grey', 12, 6, w - 24, h - 14, 0.5); this.under = q.pic('brush', 30, h - 17, aw + 4, 9, 0); q.mid(32, 0, aw, h - 5, first, size, INK, { head: true }); q.mid(60 + aw, 0, bw, h - 5, s.say('hold-' + this.spot), size, INK, { head: true });
         if (more) q.mid(26, h - 12, w - 52, size * 1.4, s.say('holdRead'), size * 0.76, FAINT); q.y += (q.h - h) / 2; this.slip = q; if (small) q.all(); else { q.come(0, 0.25); s.hear('ui-page', 0.8); }

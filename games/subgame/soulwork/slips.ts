@@ -47,6 +47,7 @@ export class Slip {
   }
   word(x: number, t: number, text: string, size: number, color = INK, m: Words = {}): Bit {
     const { at = 0, w, head, o = 1, ...more } = m;
+    if (w && this.s.lang !== 'en') text = held(text, w / size);
     const a = this.s.text(0, 0, text, size, color, this.layer + 1, { align: (['left', 'center', 'right'] as const)[at], ...(w ? { width: w } : {}), ...(head ? { font: this.s.head } : {}), ...more });
     const W = w ?? a.width; return this.put(a, w || at === 1 ? (w ? (at === 0 ? x + W / 2 : at === 1 ? x : x - W / 2) : x) : at === 0 ? x + W / 2 : x - W / 2, t + a.height / 2, W, a.height, 0, o);
   }
@@ -71,7 +72,7 @@ export class Slip {
   /** The slip that says what a press does now: on every sheet it lies in the lower right corner, `r` and `b` from the upper left one. */
   deed(r: number, b: number, text: string, dead: boolean, fn: () => void): void {
     const s = this.s, touch = s.touch, w = touch ? 150 : 128, h = touch ? 74 : 56, l = r - w, t = b - h; this.pic(dead ? 'tab-dim' : 'tab', l, t, w, h, dead ? 0.7 : 1);
-    this.mid(l + 8, t, w - 16, h - 6, touch ? text : `${s.key('use')}　${text}`, touch ? 29 : 20, dead ? '#7d766b' : INK); this.zone(l - 6, t - 8, w + 12, h + 16, fn);
+    this.mid(l + 8, t, w - 16, h - 6, s.press(text), touch ? 29 : 20, dead ? '#7d766b' : INK); this.zone(l - 6, t - 8, w + 12, h + 16, fn);
   }
   /** A place to press. It is seen by nobody. */
   zone(l: number, t: number, w: number, h: number, fn: () => void): Bit {
@@ -94,6 +95,24 @@ export class Slip {
   go(span = 0.11): void { if (!this.alive) return; this.alive = false; if (!this.seen) { this.clear(); this.gone?.(); return; } this.s.run(span, (k) => { this.k = 1 - k; this.all(); if (k >= 1) { this.clear(); this.gone?.(); } }); }
   /** Told when it has been taken away. */
   gone: (() => void) | null = null;
+}
+
+/** What must not begin a line, and what must not end one. The engine knows the first five of them only. */
+const CLOSE = '。，、？！”’』」）…：；', KNOWN = '。，、？！', OPEN = '“‘『「（';
+/** Chinese and Japanese: a closing mark never stands alone at the head of a line; the sign before it goes down with it. `room`: signs in a line. Text without the fault stays as it is. */
+export function held(text: string, room: number): string {
+  let out = '', bad = false;
+  for (const [n, line] of text.split('\n').entries()) {
+    const c = [...line], wide = (q: string): number => (q > '\u2e80' || '“”…—'.includes(q) ? 1 : 0.58); let from = 0, sum = 0; if (n) out += '\n';
+    for (let i = 0; i < c.length; i++) {
+      sum += wide(c[i]); if (sum <= room || i === from) continue;
+      let j = i; while (j > from + 1 && (CLOSE.includes(c[j]) || OPEN.includes(c[j - 1]) || (/[!-~]/.test(c[j]) && /[!-~]/.test(c[j - 1])))) j--;
+      if (j !== i && CLOSE.includes(c[i]) && !KNOWN.includes(c[i])) bad = true;
+      out += c.slice(from, j).join('') + '\n'; from = j; sum = 0; i = j - 1;
+    }
+    out += c.slice(from).join('');
+  }
+  return bad ? out : text;
 }
 
 /** A stroke that has dried out from the right. */
@@ -148,7 +167,7 @@ export class Leaf implements Lying {
   wayOf(p: Slip): void { this.way(p.x + p.w / 2 + 45, p.y + p.h / 2 - 60); }
   /** The slip that leads back, at the upper right of a paper. */
   way(x: number, y: number, back = this.back): void {
-    if (!back) return; const t = this.s.touch, w = t ? 118 : 104, h = t ? 62 : 44, p = this.slip(x, y, w, h, 1.2, [24, 0, 2]); p.pic('tab', 0, 0, w, h); p.mid(6, 0, w - 12, h - 4, t ? this.s.say('back') : `${this.s.ctx.input.device === 'pad' ? 'B' : 'Esc'}  ${this.s.say('back')}`, t ? 26 : 17); p.zone(-8, -12, w + 16, h + 24, () => { if (this.shown) back(); });
+    if (!back) return; const t = this.s.touch, w = t ? 118 : 104, h = t ? 62 : 44, p = this.slip(x, y, w, h, 1.2, [24, 0, 2]); p.pic('tab', 0, 0, w, h); p.mid(6, 0, w - 12, h - 4, this.s.ctx.input.device === 'touch' ? this.s.say('back') : `${this.s.ctx.input.device === 'pad' ? 'B' : 'Esc'}  ${this.s.say('back')}`, t ? 26 : 17); p.zone(-8, -12, w + 16, h + 24, () => { if (this.shown) back(); });
   }
   show(on: boolean): void { this.shown = on; for (const p of this.slips) p.show(on); this.born = true; }
   protected step(dx: number, dy: number): void {

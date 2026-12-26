@@ -94,7 +94,7 @@ export class Hud {
     if (text) this.aside([]); const s = this.s, was = this.line.length > 0; for (const a of this.line) a.go(); this.line = []; if (!text) { if (was) s.hear('ui-close', 0.6); return; } const touch = s.touch, e = s.edge, w = touch ? 900 : 760, most = touch ? 35 : 28;
     // What is only a little too long for one line is written a little smaller, so that no mark stands alone in a second one.
     const q = new Slip(s, 0, 0, w, 120, -0.4, L.big, [0, -20, 0.8]), one = q.word(0, 0, text, most, INK, { at: 1, head: true }), over = one.w / (w - 134), size = over > 1 && over < 1.16 ? Math.floor(most / over) : most; q.drop(one); const b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 130, head: true }), h = q.h = Math.max(touch ? 118 : 96, b.h + 52); b.y = h / 2 - 4; const up = low < e.b + h + 60; q.y = up ? e.t - 26 - h / 2 : e.b + 24 + h / 2;
-    const c = q.pic('slip', 0, 0, w, h); void c; const bw = touch ? 172 : 148, bh = touch ? 62 : 44; q.pic('tab', w - bw + 34, h - bh + 16, bw, bh, 1, 1.6, 0.2); const m = q.mid(w - bw + 42, h - bh + 16, bw - 16, bh - 5, touch ? s.say('next') : `${s.key('use')}　${s.say('next')}`, touch ? 26 : 18); m.turn = 1.6;
+    const c = q.pic('slip', 0, 0, w, h); void c; const bw = touch ? 172 : 148, bh = touch ? 62 : 44; q.pic('tab', w - bw + 34, h - bh + 16, bw, bh, 1, 1.6, 0.2); const m = q.mid(w - bw + 42, h - bh + 16, bw - 16, bh - 5, s.press(s.say('next')), touch ? 26 : 18); m.turn = 1.6;
     if (next) q.zone(w / 2 - 1400, h / 2 - 1500, 2800, 3000, next); this.line = [was ? q : q.come()]; q.all(); s.hear(was ? 'ui-page' : 'ui-slip', 0.8);
   }
   private by: Slip | null = null; private lines: string[] = []; private byT = 0; private byOpen = false;
@@ -120,7 +120,7 @@ export class Hud {
     const touch = s.touch, W = touch ? 700 : 600, H = touch ? 150 : 122, z = H - 30, y = s.edge.b + 24 + H / 2, q = new Slip(s, touch ? -26 : 0, y, W, H, -0.3, L.hud, [0, -20, 0.8]), f = large(o.id), sale = { slip: q, said, y }; this.sale = sale; q.pic('slip', 0, 0, W, H);
     const l = z + 44, r = W - (touch ? 158 : 134), ink = o.can ? INK : FAINT; q.fit(l, touch ? 16 : 14, r - l, touch ? 42 : 34, o.name, touch ? 31 : 25, INK, { head: true }); q.fit(l, touch ? 62 : 52, r - l, touch ? 76 : 60, o.use, touch ? 23 : 17, FAINT);
     q.pic('line', r + 6, H / 2 - 2, W - r - 30, 4, 0.4); q.pic('stone', r + 14, touch ? 22 : 18, touch ? 38 : 32, touch ? 38 : 32, o.can ? 1 : 0.5); q.number(r + (touch ? 60 : 52), touch ? 22 : 18, o.price, touch ? 28 : 23);
-    q.mid(r + 6, H / 2 + 6, W - r - 26, H / 2 - 18, o.can ? (touch ? s.say('buy') : `${s.key('use')}　${s.say('buy')}`) : s.say('short', o.price - this.w.deeds.weight), touch ? 29 : 21, ink); q.zone(-10, -12, W + 20, H + 24, () => { this.w.wantUse = true; });
+    q.mid(r + 6, H / 2 + 6, W - r - 26, H / 2 - 18, o.can ? s.press(s.say('buy')) : s.say('short', o.price - this.w.deeds.weight), touch ? 29 : 21, ink); q.zone(-10, -12, W + 20, H + 24, () => { this.w.wantUse = true; });
     void s.take(f).then(() => { if (q.alive) { q.big(o.id, 20, 15, z); q.all(); } q.gone = () => s.give(f); if (!q.alive) { s.give(f); q.gone = null; } }); if (was) q.all(); else { q.come(); s.hear('ui-slip', 0.7); if (this.by && !s.open && this.lines[0]) this.beside(this.lines[0], false); }
   }
   /** He has asked for it and cannot pay: the slip is drawn back a little and held out again. */
@@ -161,7 +161,7 @@ export class Hud {
     this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); { const has = !!flaskOf(w.deeds); this.count(0, 10, h.drinks, has); this.flask.off = !has; this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); } this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
-    const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
+    const n = playing ? w.near : null; this.hint.set(n ? s.press(s.say('do-' + n.what)) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
     const t = this.tries[0], now = !!t && playing && !boss && this.bigT <= 0 && !this.lines.length; this.turnOver(dt, now ? t : ''); this.lesson.set(now ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }

@@ -30,7 +30,9 @@ export class Screen {
   /** What it is called where it is pressed. The round buttons bear words that also stand in the sentence, so they are quoted. */
   key(what: string): string { const k = KEYS[what][{ keys: 0, pad: 1, touch: 2 }[this.ctx.input.device]]; if (!WORDS[k]) return k; const word = this.say(k); return !k.startsWith('t-') ? word : this.lang === 'ja' ? `「${word}」` : `“${word}”`; }
   /** Small and held in the hand: letters and places to press are larger. */
-  get touch(): boolean { return this.ctx.input.device === 'touch'; }
+  get touch(): boolean { const d = this.ctx.input.device, g = globalThis as { innerWidth?: number; innerHeight?: number }; return d === 'touch' || (d === 'pad' && Math.min(g.innerWidth ?? 999, g.innerHeight ?? 999) < 500); }
+  /** What a press does now, and with what it is pressed; a finger presses the word itself. */
+  press(text: string): string { return this.ctx.input.device === 'touch' ? text : `${this.key('use')}　${text}`; }
   /** The edges of what is seen, inside notch and home bar. */
   get edge(): { l: number; r: number; t: number; b: number } { const { full: f, safe: a } = this.ctx.screen; return { l: -f.width / 2 + a.left, r: f.width / 2 - a.right, t: f.height / 2 - a.top, b: -f.height / 2 + a.bottom }; }
   hear(name: string, volume = 1): void { hear(this.ctx, name, { volume }); }
