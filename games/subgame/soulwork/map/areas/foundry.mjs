@@ -90,7 +90,7 @@ pad(139.4, 23.4, 164.6, 48.6, -30.2, 'roof', { thick: 0.6 }); cliff(163.4, 24, 1
 pad(164, 30, 208, 42, -40, 'stone', THICK); low(164.6, 30, 208, 30, -40); low(164.6, 42, 208, 42, -40); low(208, 30, 208, 34, -40); low(208, 38, 208, 42, -40);
 // Once the pan has come up it lies here: where the grooves end there is a door, and one sees that the quay was never broken.
 berth(t, ...QUAY, 'w', [2]);
-cliff(164, 30.6, 208, 30.6, -52, -40, 0.8); cliff(164, 41.4, 208, 41.4, -52, -40, 0.8); cliff(207.4, 30, 207.4, 42, -52, -40, 0.8); for (const x of [172, 184, 196]) for (const z of [32, 40]) block(x - 1, z - 1, x + 1, z + 1, -96, 55, 'pillar');
+cliff(164, 30.6, 208, 30.6, -64, -40, 0.8); cliff(164, 41.4, 208, 41.4, -52, -40, 0.8); cliff(207.4, 30, 207.4, 42, -52, -40, 0.8); for (const x of [172, 184, 196]) for (const z of [32, 40]) block(x - 1, z - 1, x + 1, z + 1, -96, 55, 'pillar');
 item('casting-spike', 'casting-spike', 206, -40, 36); item('crumbs-6', 'crumb', 206.6, -40, 40.8, { count: 6 });
 item('gate-short', 'gate-short', 130.4, 8, 66.4); item('square-order', 'square-order', 124.6, -8, 78.6);
 

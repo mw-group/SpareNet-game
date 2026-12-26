@@ -47,6 +47,11 @@ const risen = (x0, z0, x1, z1, y, high, face, when) => {
   for (const i of [0, 1, 2]) { const [a, b, c, d] = front(x0, z0, x1, z1, face, 0.02 + i * 0.37); block(a, b, c, d, y + 0.72 - i * 0.24, 0.14, 'hangstep'); }
   if (when) for (const w of t.data.walls.slice(from)) w.when = when;
 };
+/** What one sees of the west street when he has given (docs/SHOTS.md, marks `end-given`): the empty houses stand on the ground again, and on that side every door is open and has light behind it. */
+const given = (risenOnes, doors) => {
+  for (const [q, high] of risenOnes) { const from = t.data.walls.length; house(...q, 92, high); for (const w of t.data.walls.slice(from)) w.when = ['end-given']; }
+  for (const z of doors) { const from = t.data.walls.length; block(-44.17, z - 0.46, -44.14, z + 0.46, 92.04, 1.98, 'sheet'); block(-44.98, z + 0.47, -44.14, z + 0.52, 92.03, 2, 'planks'); for (const w of t.data.walls.slice(from)) w.when = ['end-given']; }
+};
 /** A shop: a window and a hand. It hangs one step low from the start; two marks let it down by one more each, and with the third it is
  *  three steps up, for good (docs/STREET.md, part three). What was not sold will lie before it, under the paper. */
 const shop = (n, x0, z0, x1, z1, y, high, face) => {
@@ -87,9 +92,9 @@ row(-26, 40, -20, 44, 96, 5, 'b', [[-25.7, -20, 0.35, 0.8]]); row(-34, 40, -26, 
 // Nine steps down to a door.
 steps(-39, 42, -36, 44, 90.5, 92, 'n'); road(-39, 40.8, -36, 42, 90.5); house(-39, 40, -36, 40.8, 90.5, 6, 'd'); house(-36, 40, -34, 44, 92, 6); house(-44, 40, -39, 44, 92, 5.3); sign('look-lowstep', -37.5, 92, 45, 180);
 road(-50, -2, -44, 44, 92);
-risen(-44, 32.3, -40.4, 37.8, 92, 6.9, [[-1, 0], 34.2, 35.8]);
+risen(-44, 32.3, -40.4, 37.8, 92, 6.9, [[-1, 0], 34.2, 35.8], ['!end-given']);
 house(-44, 38, -40.4, 40, 92, 7.4); row(-44, 24, -40.4, 32, 91.4, 6, 'e', [[24, 27.8, 0, 1.3], [28.1, 32, 0, -0.5]]); row(-44, 12, -40.4, 24, 92, 5, 'f', [[12, 15.7, 0.4, 0.4], [15.95, 20.4, 0, 1.9], [20.65, 23.7, 0.5, -0.5]]); sign('look-doorscale', -45, 92, 26, 90); block(-44.4, 26.6, -44, 27.4, 92, 1.1, 'counter');
-risen(-44, 6, -40.4, 11.7, 92, 4.6, [[-1, 0], 8.2, 9.8]); row(-44, 2, -40.4, 6, 92, 5, undefined, [[2, 5.7, 0.3, 1.2]]);
+risen(-44, 6, -40.4, 11.7, 92, 4.6, [[-1, 0], 8.2, 9.8], ['!end-given']); given([[[-44, 32.3, -40.4, 37.8], 6], [[-44, 6, -40.4, 11.7], 3.7]], [36.15, 30.05, 25.9, 9.99]); row(-44, 2, -40.4, 6, 92, 5, undefined, [[2, 5.7, 0.3, 1.2]]);
 // The window over the plain, in a bay that stands out over the edge.
 low(-50, 20, -50, 38, 92); road(-54, 12, -50, 20, 92); wall(-54, 12, -54, 20, 92, 3.6, { ...HOUSE, gaps: [[2.5, 5.5]] }); low(-54, 14.5, -54, 17.5, 92); t.data.walls.at(-1).when = [0, 1]; wall(-54, 12, -50, 12, 92, 3.6, HOUSE); wall(-54, 20, -50, 20, 92, 3.6, HOUSE); pad(-54.4, 11.6, -50, 20.4, 95.6, 'roof');
 sign('look-window', -53, 92, 18.8, 270); low(-50, -2, -50, 12, 92); item('crumbs-1', 'crumb', -53, 92, 13.2, { count: 6 });
