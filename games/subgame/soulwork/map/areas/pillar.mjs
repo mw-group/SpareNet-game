@@ -67,6 +67,8 @@ pad(-28, -3, -20, 3, 24, 'stone', THICK); slope(-28, 3, -23, 27, 12, 24, 's', 's
 wall(-28, -3, -21, -3, 24, 6); wall(-23, 3, -21, 3, 24, 6); wall(-28, -3, -28, 3, 16, 14); wall(-30.8, 27.2, -28.2, 27.2, -1, 18); wall(-28.2, 3, -28.2, 27, 11, 19); wall(-22.8, 3, -22.8, 33, 11, 19); wall(-36, 33.2, -22.8, 33.2, 11, 6); wall(-36.2, 27, -36.2, 33, 11, 6);
 wall(-36.2, 2.4, -36.2, 27, -1, 18); wall(-30.8, -3, -30.8, 27, -1, 18); wall(-36.2, -3, -30.8, -3, 0, 6); wall(-36.2, -3, -36.2, -2.4, 0, 6); wall(-45, 2.6, -36.2, 2.6, 0, 4.4); wall(-45, -2.6, -36.2, -2.6, 0, 4.4);
 pad(-28.4, -3.2, -21, 3.2, 30, 'roof'); pad(-28.4, 3.2, -22.6, 27, 30, 'roof'); pad(-36.4, 27, -22.6, 33.4, 17, 'roof'); pad(-36.4, 2.6, -30.6, 27, 17, 'roof'); pad(-36.4, -3.2, -30.6, 2.6, 6, 'roof'); pad(-45, -2.8, -36.4, 2.8, 4.4, 'roof');
+// Where a roof steps down to the next one, the step is shut.
+wall(-28.2, 27, -22.8, 27, 12, 17.9, { gaps: [[0, 5.4, 4.7]] }); wall(-36.2, 2.8, -30.8, 2.8, 0, 16.9, { gaps: [[0, 5.4, 5.7]] }); wall(-36.2, -2.6, -36.2, 2.6, 0, 6.3, { gaps: [[0, 5.2, 4.3]] });
 // Pushed open from either side. Whoever has gone through it finds her out on the plain.
 t.door('westgate', -40, -2.4, -40, 2.4, 0.06, 4.3, undefined, { to: 'field' });
 foe('lead-1', 'leadback', -33.4, 12, 30, 90, { patrol: [[-33.4, 12, 30], [-25.6, 12, 30]] });
@@ -139,7 +141,7 @@ for (const [n, z, y] of [['basket-low', -12.3, 62 - 15 * T2], ['basket-high', -7
 
 // ───── The top. The needle in the middle, light from the windows, and a new nought with the dust still under it.
 pad(-20, -15, 20, -1.8, 96, 'tiles', THICK); pad(-20, 1.8, 20, 20, 96, 'tiles', THICK); pad(-20, -1.8, -2.9, 1.8, 96, 'tiles', THICK); pad(1.6, -1.8, 20, 1.8, 96, 'tiles', THICK);
-wall(-20, -15, 14, -15, 96, 4.4, { t: 0.6 });
+wall(-20, -14.7, 14, -14.7, 96, 4.4, { t: 0.6 });
 for (const [a, b, c, d] of [[-20, 12, -12, 20], [12, 20, 20, 12], [-20, -7, -12, -15]]) wall(a, b, c, d, 96, 18, SHAFT);
 low(-2.9, -1.8, 1.6, -1.8, 96); low(-2.9, 1.8, 1.6, 1.8, 96); low(1.6, -1.8, 1.6, 1.8, 96); low(-2.9, -1.8, -2.9, -0.9, 96); low(-2.9, 0.9, -2.9, 1.8, 96);
 // The plate by the plumb hangs in the hole; the hollow it falls into is the one beside the lamp, and nothing is in between.
@@ -184,6 +186,7 @@ for (const [a, b, c, d] of flights) {
   t.floor((turn > 0 ? q : q.reverse()).map((p) => p.map((v) => Math.round(v * 1000) / 1000)), 'ledge', { thick: Math.round(rise * 1000) / 1000 });
 }
 
+t.soffits();
 // Everything that stands on a tilted floor is set down on it.
 {
   const land = new Land([t.data]), down = (at, more = 0) => { const y = land.floorAt(at[0], at[2], at[1] + 1.2); if (y !== null) at[1] = Math.round((y + more) * 1000) / 1000; };

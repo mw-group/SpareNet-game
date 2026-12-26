@@ -5,7 +5,7 @@ const r3 = (v) => Math.round(v * 1000) / 1000;
 
 export function area(id, next = []) {
   const a = { id, next, floors: [], walls: [], rests: [], foes: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], props: [], lamps: [], sights: [] };
-  const name = (n) => (n.startsWith(id + '-') ? n : `${id}-${n}`);
+  const lintels = [], name = (n) => (n.startsWith(id + '-') ? n : `${id}-${n}`);
   const t = {
     data: a,
     /** Any convex flat piece; corners [x, z, y]. */
@@ -25,8 +25,18 @@ export function area(id, next = []) {
       const long = Math.hypot(x1 - x0, z1 - z0), at = (d) => [r3(x0 + (x1 - x0) * d / long), r3(z0 + (z1 - z0) * d / long)];
       const put = (from, to, y0, y1) => { if (to - from > 0.01 && y1 - y0 > 0.01) a.walls.push({ a: at(from), b: at(to), y0: r3(y0), y1: r3(y1), t: thick, look }); };
       let d = 0;
-      for (const [from, to, h] of [...gaps].sort((p, q) => p[0] - q[0])) { put(d, from, y, y + high); put(from, to, y + (h ?? high), y + high); d = to; }
+      for (const [from, to, h] of [...gaps].sort((p, q) => p[0] - q[0])) { put(d, from, y, y + high); put(from, to, y + (h ?? high), y + high); if (thick >= 0.5 && h < high) lintels.push([a.walls.at(-1), y + h]); d = to; }
       put(d, long, y, y + high);
+    },
+    /**
+     * Shuts the undersides of all walls that begin above an opening: painted walls are hollow, and from below one would look into them.
+     * Called at the very end of an area, because floors are only ever added behind the others.
+     */
+    soffits() {
+      for (const [w, y] of lintels) {
+        const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), u = (w.b[0] - w.a[0]) / l, v = (w.b[1] - w.a[1]) / l, h = w.t / 2 - 0.02, at = (p, k, s) => [p[0] + u * k * 0.05 - v * h * s, p[1] + v * k * 0.05 + u * h * s, y + 0.1];
+        t.floor([at(w.a, -1, 1), at(w.a, -1, -1), at(w.b, 1, -1), at(w.b, 1, 1)], 'roof', { thick: 0.14 });
+      }
     },
     /** Walls round a rectangle. `gaps`: { n: [[from, to, height]], ... } in the world's x or z; a side given as false is left out. */
     walls(x0, z0, x1, z1, y, high, { gaps = {}, ...more } = {}) {

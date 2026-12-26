@@ -17,8 +17,9 @@ const THICK = { thick: 1 }, EARTH = { look: 'earth', t: 0.8 }, falls = t.data.fa
 /** Rows of tipped chairs: they stop the feet and not the eye. */
 const chairs = (x0, z0, x1, z1) => wall(x0, z0, x1, z1, 0, 1.1, { look: 'chairs', t: 0.9 });
 /** Furniture heaped up solid, from y0 to y1. */
-/** Something long and thin that lies on the plain, from point to point: a cord, a trodden path. */
-const line = (points, wide, look, y = 0.03) => points.slice(1).forEach(([x1, z1], i) => { const [x0, z0] = points[i], l = Math.hypot(x1 - x0, z1 - z0), u = (z1 - z0) / l * wide / 2, v = (x0 - x1) / l * wide / 2; t.floor([[x0 + u, z0 + v, y], [x1 + u, z1 + v, y], [x1 - u, z1 - v, y], [x0 - u, z0 - v, y]], look, { thick: 0.05 }); });
+/** Something long and thin that lies on the plain, from point to point: a cord, a trodden path. A path is so wide that its pieces have to go on
+ *  a little round the bends; each second one lies a hair higher. */
+const line = (points, wide, look, y = 0.03) => points.slice(1).forEach(([x1, z1], i) => { const [X, Z] = points[i], l = Math.hypot(x1 - X, z1 - Z), m = wide > 0.3 ? 0.13 / l : 0, x0 = X - (x1 - X) * m, z0 = Z - (z1 - Z) * m; x1 += (x1 - X) * m; z1 += (z1 - Z) * m; const y0 = y + (m ? i % 2 * 0.004 : 0), k = wide / 2 / Math.hypot(x1 - x0, z1 - z0), u = (z1 - z0) * k, v = (x0 - x1) * k; t.floor([[x0 + u, z0 + v, y0], [x1 + u, z1 + v, y0], [x1 - u, z1 - v, y0], [x0 - u, z0 - v, y0]], look, { thick: 0.05 }); });
 const heap = (x0, z0, x1, z1, y0, y1) => block(x0, z0, x1, z1, y0, y1 - y0, 'heap');
 /** A heap whose upper edge goes up and down: from end to end in pieces, each of its own height. `cuts`: where one ends and the next begins. */
 const ragged = (x0, z0, x1, z1, y0, cuts, tops) => tops.forEach((y1, i) => heap(i ? cuts[i - 1] : x0, z0, cuts[i] ?? x1, z1, y0, y1));
@@ -183,6 +184,8 @@ slope(-70, -114, -34, -110, -9, 0, 'w', 'earth', THICK); slope(-34, -114, -30, -
 wall(-70, -109.6, -24, -109.6, -11, 12.2, EARTH); wall(-70, -114.4, -24, -114.4, -11, 12.2, EARTH);
 // Behind the painted rock, which has gaps, solid ground.
 for (const z of [-108.9, -115.1]) wall(-70, z, -23.6, z, -11.4, 10.6, { t: 0.7, look: 'earth-back' });
+// Near the pit the land beside it lies lower: there its banks are seen from behind.
+for (const z of [-108.9, -115.1]) wall(-34.2, z, -24.4, z, -0.8, 1.7, { t: 0.7, look: 'earth-back' });
 // And in the corners where it meets the rock of the pit, beside the low opening and over it.
 block(-24.35, -115.4, -23.4, -113.25, -11.4, 11.6, 'earth-back'); block(-24.35, -110.75, -23.4, -108.6, -11.4, 11.6, 'earth-back'); block(-24.35, -113.25, -23.9, -110.75, -6.5, 6.7, 'earth-back');
 // The feet are led to the middle a step before the rock: nobody stands where it will be once the pit is there.
@@ -205,5 +208,7 @@ t.data.airs = [...[-121, -130, -139].flatMap((x) => [[x, 36], [x, 15]]).map(([x,
 
 // What is left of the porch roof, under the wardrobe. Floors are only ever added behind the others.
 pad(-60.6, -5.8, -57.3, -2.7, 0.08, 'planks', { thick: 0.08 });
+
+t.soffits();
 
 export default t.data;

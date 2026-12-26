@@ -14,7 +14,7 @@ const { default: AREAS } = await import(process.env.AREAS ?? '../content/areas.t
 const { default: ITEMS } = await import('../content/items.ts').catch(() => ({ default: null }));
 const { default: PLACES } = await import('../content/places.ts').catch(() => ({ default: null }));
 
-const R = 0.35, G = 0.5, SAFE = 4;
+const R = 0.35, G = 0.5, SAFE = 4, EVERY = Number(process.env.EYES ?? 3.5);
 let bad = 0;
 const fault = (s) => { bad++; console.log('BAD ', s); };
 const all = (key) => AREAS.flatMap((a) => a[key] ?? []);
@@ -141,7 +141,7 @@ const hung = (q) => q.p.some(([ax, az, ay], e) => { const [bx, bz, by] = q.p[(e 
 // Ground of stone or rock is no board: wherever one can see its side, there is a wall from its lower edge down to the next ground.
 {
   const HEAVY = ['stone', 'rock', 'steps', 'tiles', 'mud', 'earth'], DEEP = 14, eyes = [], took = new Set(), open = new Map();
-  for (const { i, j, y } of f.seen.values()) { const k = `${Math.round(i / 7)},${Math.round(j / 7)},${Math.round(y / 2)}`; if (!took.has(k)) { took.add(k); eyes.push({ x: i * G, y: y + 1.9, z: j * G }); } }
+  for (const { i, j, y } of f.seen.values()) { const k = `${Math.round(i * G / EVERY)},${Math.round(j * G / EVERY)},${Math.round(y / 2)}`; if (!took.has(k)) { took.add(k); eyes.push({ x: i * G, y: y + 1.9, z: j * G }); } }
   // SPOTS=file keeps the eyes for whoever wants to look through them.
   if (process.env.SPOTS) writeFileSync(process.env.SPOTS, JSON.stringify(eyes));
   for (const q of all('floors')) {
