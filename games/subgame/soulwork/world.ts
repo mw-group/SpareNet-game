@@ -106,8 +106,8 @@ const SAT = '-sat';
 const NONE: readonly Cord[] = [];
 /** Metres from her within which she takes something from his hand. */
 const BY_HER = 4;
-/** How many areas are there beside the one he is in; from how many metres before its way in one is fetched, how many more it stays, and how much nearer another has to be to take its place: so nobody who walks to and fro has them fetched each time. */
-const BESIDE = 2, FETCH = 60, KEEP = 20, NEARER = 8;
+/** How many areas are there beside the one he is in; from how many metres before its way in one is fetched, how many more it stays, and how much nearer another has to be to take its place: so nobody who walks to and fro has them fetched each time. CLOSE: the same for a way out of an open place, see about(). */
+const BESIDE = 2, FETCH = 60, KEEP = 20, NEARER = 8, CLOSE = 32;
 
 export class World implements Field {
   now = 0;
@@ -275,6 +275,8 @@ export class World implements Field {
   /** The neighbours that have to be there: those one sees, and as many of the others as there is room for, the nearest first. */
   private about(a: Area): string[] {
     const { next } = a; if (!a.sees && next.length <= BESIDE) return next; const sees = a.sees ?? [], far = (id: string, less: number): number => this.wayTo(a, id) - (this.has(id) ? less : 0);
+    // An open place: the first ones of its list lie in plain view and are there everywhere; one of the others takes the place of the farthest of them, but only close to the way that leads into it.
+    if (!a.sees) { const more = next.slice(BESIDE).filter((id) => far(id, NEARER) < CLOSE).sort((p, q) => far(p, NEARER) - far(q, NEARER)).slice(0, 1); return [...next.slice(0, BESIDE).sort((p, q) => far(p, NEARER) - far(q, NEARER)).slice(0, BESIDE - more.length), ...more]; }
     return [...sees, ...next.filter((id) => !sees.includes(id) && far(id, KEEP) < FETCH).sort((p, q) => far(p, NEARER) - far(q, NEARER)).slice(0, Math.max(1, BESIDE - sees.length))];
   }
   /** Metres to the nearest way that leads from this area into that one; 0 if the map does not say where it is. */

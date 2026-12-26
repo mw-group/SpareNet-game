@@ -46,7 +46,7 @@ function weigh(name) {
 const landOf = (l) => [...new Set([...ALWAYS, ...l.flatMap((q) => needs(q))])];
 const whoIn = (l) => l.flatMap((a) => { const at = (q) => ({ x: q.at[0], y: q.at[1], z: q.at[2] }); return [...a.foes.map((f) => ({ files: filesOf(f.kind), at: at(f) })), ...a.people.map((p) => ({ files: folkOf(p.who), at: at(p), folk: true }))]; });
 /** Who can be there together with this one: its neighbours that are always there, and one of the others at a time (World.about). */
-const mates = (a) => { const by = (l) => l.map((id) => areas.find((q) => q.id === id)).filter(Boolean); if (!a.sees) return [by(a.next)]; const more = by(a.next.filter((id) => !a.sees.includes(id))); return more.length ? more.map((q) => [...by(a.sees), q]) : [by(a.sees)]; };
+const mates = (a) => { const by = (l) => l.map((id) => areas.find((q) => q.id === id)).filter(Boolean); if (!a.sees) { const [p, q, ...more] = a.next; return [by([p, q].filter(Boolean)), ...more.flatMap((m) => [[p, m], [q, m]].map(by))].filter((l, i) => !i || l.length === 2); } const more = by(a.next.filter((id) => !a.sees.includes(id))); return more.length ? more.map((q) => [...by(a.sees), q]) : [by(a.sees)]; };
 const card = (hero, ground, land, who) => { const l = [...new Set([...land, 'held-maul', 'held-lid', 'held-pillow', ...who.filter((q) => wanted(q, hero) && sent(q, hero, ground)).flatMap((q) => q.files)])]; return { mb: l.reduce((n, q) => n + weigh(q), PAGES + LEFT), l }; };
 
 // ───────── What a built model holds ─────────
@@ -104,9 +104,9 @@ for (const area of areas) if (!args.length || args.includes(area.id)) for (const
   /** What the scene draws has to be among the files that are fetched for these areas, or the game stops where one enters. */
   const missing = () => { const l = [...drawn].filter((n) => !land.includes(n) && !ALWAYS.includes(n) && !who.some((q) => q.files.includes(n)) && !/^held-/.test(n)); if (l.length) { faults += l.length; console.log(`FAULT ${name}: drawn but never fetched: ${l.join(' ')}`); } drawn.clear(); };
   const rows = []; let full = { mb: 0 };
-  for (const s of spots) { world.walk.put(hero, ...s, 0); world.look(); world.take(); if (world.here !== area.id) continue; const c = card(hero, world.ground, land, who); if (c.mb > full.mb) full = { ...c, s };
+  for (const s of spots) { world.walk.put(hero, ...s, 0); world.look(); world.take(); if (world.here !== area.id || (!area.sees && area.next.length > 2 && !with_.every((q) => world.about(area).includes(q.id)))) continue; /* not all of these are there together at this place */ const c = card(hero, world.ground, land, who); if (c.mb > full.mb) full = { ...c, s };
     for (let k = 0; k < 8; k++) { hero.face = k * 45; eye.behind(hero); eye.yaw = k * 45; for (let i = 0; i < 4; i++) { eye.update(1 / 60, hero, world.ground, null, { x: 0, y: 0 }, false); scene.update(0.05, eye.look, eye.room, null, world.deeds.worn, 0.05); } const l = seen(); rows.push({ s, way: k * 45, tris: l.reduce((n, q) => n + q[1], 0) + FIGHT.tris, draws: l.length + SCREEN + FIGHT.draws, l }); } }
-  missing();
+  missing(); if (!rows.length) continue;
   const bad = rows.filter((r) => r.tris > TRIS[area.id] || r.draws > DRAWS), most = (k) => rows.reduce((a, b) => (b[k] > a[k] ? b : a)), at = (r) => `${r.s.map((v) => v.toFixed(1)).join(' ')} looking ${r.way}`, a = most('tris'), b = most('draws'); faults += bad.length;
   console.log(`${name}: ${rows.length} pictures from ${rows.length / 8} places; most triangles ${a.tris} of ${TRIS[area.id]} at ${at(a)}; most draws ${b.draws} of ${DRAWS} at ${at(b)}; too heavy: ${bad.length}`);
   if (full.mb > MEMORY) faults++;
