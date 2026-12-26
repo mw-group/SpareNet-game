@@ -92,10 +92,10 @@ export class Eye {
     const lead = Math.max(-75, Math.min(75, this.turning * 0.42)), way = this.yaw / DEG, [fx, fz] = [Math.sin(way), Math.cos(way)], free = this.space(ground);
     // Measured from where the eye will hang: beside his head, and the steeper the more before it.
     const ray = (soon: number, o: number, p: number): number => {
-      const a = (this.yaw + o) / DEG, q = p / DEG, c = Math.cos(q) * WANT, up = Math.max(0, Math.min(1, (p - base) / 45)), on = up * free, x = this.x + fx * on + Math.cos(a) * this.side + this.vx * soon, z = this.z + fz * on - Math.sin(a) * this.side + this.vz * soon;
+      const a = (this.yaw + o) / DEG, q = p / DEG, c = Math.cos(q) * WANT, up = Math.max(0, Math.min(1, (p - base) / 45)), on = up * free, x = this.x + fx * on + Math.cos(a) * this.side + this.lx * soon, z = this.z + fz * on - Math.sin(a) * this.side + this.lz * soon;
       const m = ground.ray({ x, y: this.y, z }, { x: x - Math.sin(a) * c, y: this.y + Math.sin(q) * WANT, z: z - Math.cos(a) * c }, SKIN - 0.12 * up, true), eye = { x: x - Math.sin(a) * c * m, y: this.y + Math.sin(q) * WANT * m, z: z - Math.cos(a) * c * m };
       // Over the edge of a low wall there is room, but no more than his head to be seen.
-      return m * WANT > 1.2 && ground.ray(eye, { x: this.x + this.vx * soon, y: h.y + 1, z: this.z + this.vz * soon }, 0, true) < 1 ? 1.2 : m * WANT;
+      return m * WANT > 1.2 && ground.ray(eye, { x: this.x + this.lx * soon, y: h.y + 1, z: this.z + this.lz * soon }, 0, true) < 1 ? 1.2 : m * WANT;
     };
     const room = (o: number, p: number): number => Math.min(ray(0, o, p), ray(AHEAD, o, p), ray(AHEAD * 2, o, p) + 0.4, ray(0, o + 14, p) + 0.5, ray(0, o - 14, p) + 0.5, ...(Math.abs(lead) > 4 ? [ray(0, o + lead, p) + 0.3, ray(0, o + lead / 2, p) + 0.1] : [])), want = Math.max(1.75, WANT - 0.05 + Math.min(0, base) * 0.025);
     /** The least slant with room enough, or the one with the most. */
@@ -114,18 +114,25 @@ export class Eye {
   private vx = 0; private vz = 0; private hx = NaN; private hy = 0; private hz = 0; private rest = 0; private widen = 0; private stood = 0;
   /** How much of what it has begun is still to do. */
   private left = 0;
-  private goes(dt: number, h: Body): number {
+  private lx = 0; private lz = 0;
+  private goes(dt: number, h: Body, ground: Ground): number {
     const dx = h.x - this.hx, dy = h.y - this.hy, dz = h.z - this.hz, d = Math.hypot(dx, dy, dz); this.hx = h.x; this.hy = h.y; this.hz = h.z; if (dt <= 0) return 0;
     // Set down somewhere else, or carried: that is no walking.
     const none = !(d < 1.2) || h.way === 'lift', v = none ? 0 : d / dt;
     if (v < 0.05) this.vx = this.vz = 0; else { this.vx = soft(this.vx, dx / dt, 14, dt); this.vz = soft(this.vz, dz / dt, 14, dt); }
+    // It looks ahead only as far as he can get: what lies in or behind the wall before him is no reason to stir.
+    const len = Math.hypot(this.vx, this.vz) * AHEAD * 2, gets = (up: number): number => ground.ray({ x: h.x, y: h.y + up, z: h.z }, { x: h.x + this.vx * AHEAD * 2, y: h.y + up, z: h.z + this.vz * AHEAD * 2 }, SKIN + 0.07, true);
+    const share = len < 0.05 ? 1 : Math.max(0, Math.min(gets(HEAD), gets(1)) * len - 0.05) / len;
+    // Backing towards the eye it is the other way about: the wall behind him is what it has to rise from in good time.
+    const back = len < 0.05 ? 0 : Math.max(0, Math.min(1, -2 * (this.vx * Math.sin(this.yaw / DEG) + this.vz * Math.cos(this.yaw / DEG)) * AHEAD * 2 / len - 0.6)), much = share + (1 - share) * back;
+    this.lx = this.vx * much; this.lz = this.vz * much;
     return none && h.way !== 'lift' ? 9 : v;
   }
   /** `air`: how high something large floats before him that he has not locked on: the eye steps back and looks up a little by itself. `high`: how far up a jump has carried the foe; the eye looks up with it. */
   update(dt: number, h: Body, ground: Ground, foe: Body | null, look: { x: number; y: number }, touch: boolean, high = 0, air = 0): void {
     if (look.x || look.y) this.idle = 0; else this.idle += dt;
     // He stands and no hand turns it: it finishes what it has begun, softly, and then it does not stir until he does.
-    const went = this.goes(dt, h), quiet = !foe && !look.x && !look.y && went < 0.05 && h.way !== 'lift' && h.way !== 'climb' && h.way !== 'fall' && this.ride <= 0 && this.locked < 0.02 && !this.near && this.drawn < 0.01 && Math.abs(Math.min(1, air) - this.rise) < 0.02;
+    const went = this.goes(dt, h, ground), quiet = !foe && !look.x && !look.y && went < 0.05 && h.way !== 'lift' && h.way !== 'climb' && h.way !== 'fall' && this.ride <= 0 && this.locked < 0.02 && !this.near && this.drawn < 0.01 && Math.abs(Math.min(1, air) - this.rise) < 0.02;
     this.stood = quiet ? this.stood + dt : 0; this.rest = quiet && (this.left < 0.12 || this.stood > LONGEST) ? this.rest + dt : 0; this.left = 0;
     if (this.rest > CALM) {
       const e = this.look.eye, left = 1 - (this.rest - CALM) / CALM; if (left > 0) dt *= left;
@@ -190,7 +197,7 @@ export class Eye {
       // It feels to both sides and ahead, and draws in before the wall is there; out again slowly. What comes all the same brings it in fast, but never in one leap.
       const feel = (o: number, x = 0, z = 0): number => { const q = b + o / DEG; return ground.ray({ x: from.x + x, y: from.y, z: from.z + z }, { x: from.x + x - Math.sin(q) * Math.cos(p) * this.far, y: to.y, z: from.z + z - Math.cos(q) * Math.cos(p) * this.far }, skin, true) * this.far; };
       // Where it has gone round to the side it lies close along a wall, and what is beside it says nothing.
-      const wide = 8 * Math.max(turned, Math.min(1, Math.abs(this.aside) / 30)), near = Math.min(clear, feel(9) + 0.5 + wide, feel(-9) + 0.5 + wide, feel(20) + 1.3 + wide, feel(-20) + 1.3 + wide, feel(0, this.vx * AHEAD, this.vz * AHEAD) + 0.2, feel(0, this.vx * AHEAD * 2, this.vz * AHEAD * 2) + 0.9);
+      const wide = 8 * Math.max(turned, Math.min(1, Math.abs(this.aside) / 30)), near = Math.min(clear, feel(9) + 0.5 + wide, feel(-9) + 0.5 + wide, feel(20) + 1.3 + wide, feel(-20) + 1.3 + wide, feel(0, this.lx * AHEAD, this.lz * AHEAD) + 0.2, feel(0, this.lx * AHEAD * 2, this.lz * AHEAD * 2) + 0.9);
       let wants = Math.max(near, Math.min(clear, 2.4 * this.locked));
       // Out again only when there is much more room, and has been for a while.
       if (!foe) { this.widen = (!this.stood || this.room < 2) && wants > this.room + (this.widen > 0.3 ? 0.02 : 0.35) ? this.widen + (this.room < 2 ? 1 : dt) : 0; if (wants > this.room && this.widen < 0.3) wants = this.room; this.left = Math.max(this.left, Math.abs(wants - this.room)); }
