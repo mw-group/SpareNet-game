@@ -20,7 +20,8 @@ for (const [id, change] of Object.entries(JSON.parse(process.env.GEAR ?? '{}')))
 G.learn(gear, blows);
 // Trying a number without touching anybody's table: TRY='{"calm":8}' for the common ones, FOE='{"swallower":{"poise":120}}' for a foe.
 Object.assign(blows.common, JSON.parse(process.env.TRY ?? '{}'));
-for (const [id, change] of Object.entries(JSON.parse(process.env.FOE ?? '{}'))) Object.assign(SORTS[id], change);
+// `harder` there makes all its blows so much stronger.
+for (const [id, { harder, ...change }] of Object.entries(JSON.parse(process.env.FOE ?? '{}'))) { Object.assign(SORTS[id], change); if (harder) for (const m of Object.values(SORTS[id].moves)) m.damage = Math.round(m.damage * harder); }
 F.prepare(blows.common);
 
 const DT = 1 / 60, DEG = 180 / Math.PI;
@@ -31,9 +32,9 @@ export const WHO = {
   usual: { read: 0.75, late: 0.07, greed: 0.15, knows: 0.7 }, skilled: { read: 0.9, late: 0.04, greed: 0.04, knows: 1 },
 };
 
-export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', stats = {}, up = 0, cut = '' } = {}) {
+export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', stats = {}, up = 0, cut = '', done = [] } = {}) {
   const g = G.freshGear();
-  let d = { weight, drop: null, ...g, stats: { ...g.stats, ...stats }, up: up ? { [weapon]: up } : {}, ...(cut ? { cuts: { [weapon]: cut } } : {}) };
+  let d = { weight, drop: null, done, ...g, stats: { ...g.stats, ...stats }, up: up ? { [weapon]: up } : {}, ...(cut ? { cuts: { [weapon]: cut } } : {}) };
   d = G.wear(d, 'right', weapon);
   if (shield && !gear.weapons[weapon].both) d = G.wear(d, 'left', shield);
   for (const [id, c] of Object.entries(gear.clothes)) if (id.startsWith(clothes + '-')) d = G.wear(d, c.slot, id);
@@ -42,7 +43,7 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
 
 /** One who plays: is asked every step what he does now. `up`: the foes he has to do with. */
 export function fighter(who, style, r) {
-  const p = WHO[who], plans = new Map(); let side = 1, round = 0;
+  const p = WHO[who], plans = new Map(); let side = 1, round = 0; const beat = { t: 9, err: 0 };
   return ({ field, h, up, build, lumps }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
@@ -69,7 +70,7 @@ export function fighter(who, style, r) {
       if (!m || !m.damage || b.t > m.miss) continue;
       const pace = b.pace || 1, key = b.id + m.id + Math.round((field.now - b.t / pace) * 20);
       if (!plans.has(key)) plans.set(key, { read: r() < p.read, err: (r() * 2 - 1) * p.late, greed: r() < p.greed, know: r() < p.knows, side: r() < 0.5 ? 1 : -1, done: false });
-      const left = (m.hit - b.t) / pace, range = dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
+      const left = (m.hit - b.t) / pace, range = m.at && Math.abs(m.at[1]) > 2 ? Math.hypot(b.x + Math.sin(b.face / DEG) * m.at[1] - h.x, b.z + Math.cos(b.face / DEG) * m.at[1] - h.z) < m.reach + 0.6 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan: plans.get(key) };
     }
     if (danger && danger.plan.read && who !== 'masher') {
@@ -107,6 +108,9 @@ export function fighter(who, style, r) {
         else { if (r() < 0.004) side = -side; go(to + 1.6 * side, 0.4); }
       }
     }
+    // A weapon with its own beat: he waits for it, as well as he can.
+    const own = h.stance === 'act' ? build.moves[h.move] : null;
+    if (own?.beat && w.light && who !== 'masher') { if (h.t < beat.t) beat.err = (r() * 2 - 1) * p.late * 1.6; beat.t = h.t; if (h.t < (own.next ?? own.free) + beat.err) w.light = false; }
     return w;
   };
 }
@@ -141,7 +145,7 @@ export function play(kinds, who, seed, d, { picks = true, seconds = 480, style =
 }
 
 if (process.argv[1].endsWith('check-play.mjs')) {
-  const stats = JSON.parse(process.env.STATS ?? '{}'), more = { stats, up: +(process.env.UP ?? 0), cut: process.env.CUT ?? '', clothes: process.env.WEAR ?? 'rags', shield: process.env.SHIELD ?? 'lid' }, picks = process.env.PICKS !== '0', runs = +(process.argv[2] ?? 40), foes = process.argv[3], arm = process.argv[4], carried = process.argv[5];
+  const stats = JSON.parse(process.env.STATS ?? '{}'), more = { stats, up: +(process.env.UP ?? 0), cut: process.env.CUT ?? '', done: (process.env.DONE ?? '').split(',').filter(Boolean), clothes: process.env.WEAR ?? 'rags', shield: process.env.SHIELD ?? 'lid' }, picks = process.env.PICKS !== '0', runs = +(process.argv[2] ?? 40), foes = process.argv[3], arm = process.argv[4], carried = process.argv[5];
   const sets = foes ? [foes.split('+')] : [['tethered'], ['leadback'], ['hookarm'], ['tethered', 'tethered'], ['leadback', 'hookarm'], ['swallower']];
   const arms = arm ? [arm] : Object.keys(blows.arms), loads = carried !== undefined ? [+carried] : [0, 25, 50];
   for (const set of sets) for (const a of arms) for (const weight of loads) for (const style of (process.env.STYLE ?? 'roll,guard').split(',')) {

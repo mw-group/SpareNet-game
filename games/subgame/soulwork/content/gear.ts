@@ -54,12 +54,12 @@ const tables: GearTables = {
     },
     // Keeps its own time: each of the three is harder than the one before, but only for one who waits for it.
     pendulum: {
-      weight: 14, damage: 30, poise: 22, stamina: 26, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2, early: 0.65,
+      weight: 14, damage: 35, poise: 22, stamina: 24, arm: 0.7, hand: 0.3, kill: 2.9, backstab: 2.2, early: 0.65,
       blows: { light1: [1, 1, 1], light2: [1.2, 1.2, 1], light3: [1.5, 1.5, 1.1], heavy: [1.7, 2, 1.35], 'run-hit': [1.2, 1.3, 1.1], 'roll-hit': [0.9, 0.9, 0.95], 'fall-hit': [2.6, 3.2, 1] },
     },
     // Its strong blow hurts little: it catches the other one's arm and turns it aside.
     'coat-stand': {
-      weight: 9, damage: 18, poise: 13, stamina: 18, arm: 0.4, hand: 0.6, kill: 4.6, backstab: 3.6,
+      weight: 9, damage: 21, poise: 13, stamina: 17, arm: 0.4, hand: 0.6, kill: 4.6, backstab: 3.6,
       blows: { light1: [1, 1, 1], light2: [1.05, 1, 1], light3: [1.3, 1.5, 1.2], heavy: [1.1, 2.8, 1.6], 'run-hit': [1.4, 1.6, 1.3], 'roll-hit': [0.95, 1, 0.95], 'fall-hit': [3.3, 5, 1.1] },
     },
     // Only goes straight: nothing beside it, much before it.
