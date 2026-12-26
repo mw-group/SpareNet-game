@@ -45,7 +45,7 @@
   {
    "name": "sw-airsteps",
    "triangles": 60,
-   "what": "The steps of an empty house, which hang in the air under its door: x -0.8..0.8, y -1.15..0, height -1..0: three thick wooden treads one below another, each 0.12 thick, 0.33 deep, the lowest the newest, held together by two side pieces that are fastened at the top to the sill (y 0) and end free. Closed all round, seen from below too.",
+   "what": "The steps of an empty house, which hang in the air under its door: x -0.8..0.8, y -1.05..0, height -0.86..0: three thick wooden treads one below another, each 0.14 thick and 0.35 deep, their upper sides at height -0.24, -0.48 and -0.72, the lowest farthest from the door and the newest, held together by two side pieces that are fastened at the top to the sill (y 0) and end free. Closed all round, seen from below too.",
    "far": "one simple closed form of at most 16 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
   },
   {
