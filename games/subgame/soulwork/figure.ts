@@ -202,6 +202,7 @@ export class Figure {
     if (b.stance === 'open') return { name: own('open'), at: b.t };
     const c = q.broken?.[this.cut]; if (c && b.stance === 'hurt' && (!c[1] || b.move === c[1])) return { name: own(c[0]), at: b.t }; if (b.stance === 'idle') this.cut = '';
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
+    if (v <= 0.3 && !m.awake && m.pose && this.man.clips.includes(m.pose)) { const long = q.turns?.[m.pose]; return long && m.now !== undefined ? { name: m.pose, at: (m.now + (b.id % 2) * long / 2) % long } : { name: m.pose, speed: 1 }; }
     if (v <= 0.3) return { name: s?.idle ?? q.stands ?? (m.awake ? own('idle') : [m.pose, q.ear, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
     const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
   }

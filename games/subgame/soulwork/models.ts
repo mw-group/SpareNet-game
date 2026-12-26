@@ -9,14 +9,14 @@ import { PICTURES } from './far';
 export const MODELS: Record<string, string> = {
   'far-sky': 'parts/sky.glb', 'cord-bent': 'parts/cord-bent.glb',
   guide: 'models/guide.glb', 'guide-far': 'models/guide-far.glb',
-  hero: 'models/hero.glb', recarver: 'models/recarver.glb', straightener: 'models/straightener.glb', caller: 'models/caller.glb', tape: 'models/tape.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', 'held-rule': 'models/rule.glb', 'held-dial': 'models/dial.glb', 'held-plumb': 'models/plumb.glb', 'held-pendulum': 'models/pendulum.glb', 'held-coat-stand': 'models/coatstand.glb', 'held-umbrella': 'models/umbrella.glb', 'held-casement': 'models/casement.glb', 'held-pillow': 'models/pillow.glb', boaster: 'models/boaster.glb', ahead2: 'models/ahead2.glb', measurer: 'models/measurer.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb', shutin: 'models/shutin.glb', leaner: 'models/leaner.glb', catcher: 'models/catcher.glb', rummager: 'models/rummager.glb', household: 'models/household.glb', kin: 'models/kin.glb', 'kin-table': 'models/kin-table.glb',
+  hero: 'models/hero.glb', recarver: 'models/recarver.glb', straightener: 'models/straightener.glb', caller: 'models/caller.glb', tape: 'models/tape.glb', leadback: 'models/leadback.glb', striker: 'models/striker.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', 'held-rule': 'models/rule.glb', 'held-dial': 'models/dial.glb', 'held-plumb': 'models/plumb.glb', 'held-pendulum': 'models/pendulum.glb', 'held-coat-stand': 'models/coatstand.glb', 'held-umbrella': 'models/umbrella.glb', 'held-casement': 'models/casement.glb', 'held-pillow': 'models/pillow.glb', boaster: 'models/boaster.glb', ahead2: 'models/ahead2.glb', measurer: 'models/measurer.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb', shutin: 'models/shutin.glb', leaner: 'models/leaner.glb', catcher: 'models/catcher.glb', rummager: 'models/rummager.glb', household: 'models/household.glb', kin: 'models/kin.glb', 'kin-table': 'models/kin-table.glb',
   ...Object.fromEntries('find find-far find-pole find-pole-far find-sword find-sword-far find-lid find-lid-far find-scrap find-scrap-far find-paper find-paper-far find-stud find-stud-far buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder holes holes-far rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far heap heap-far heap-top heap-top-far chairs chairs-far chair chair-far leaf leaf-far gable gable-far mattress mattress-far table table-far mat mat-far mirror mirror-far deck deck-far rope rope-far knot knot-far plot plot-far crate-open crate-open-far marks marks-far line line-far wardrobe wardrobe-far wardrobe-shut wardrobe-shut-far heap-b heap-b-far crest-a crest-a-far crest-b crest-b-far bracing bracing-far parapet parapet-far bed bed-far clock clock-far shaft shaft-far shaft-b shaft-b-far slit slit-far needle needle-far needle-tip needle-tip-far hollow hollow-far prop prop-far splinters splinters-far lamp-hang lamp-hang-far frame frame-far cord cord-far nought nought-far nought-new nought-new-far table-level table-level-far highpan highpan-far corner corner-far pillar pillar-far door door-far lowdoor lowdoor-far leaf-names leaf-names-far wardrobe-open wardrobe-open-far doormat path path-b feet slivers bricks keepsakes powder ladle ladle-far chain chain-far rack rack-far six-1 six-1-far six-2 six-2-far six-3 six-3-far six-4 six-4-far six-5 six-5-far six-gap six-gap-far basin basin-far trim trim-far block block-far molds molds-far groove groove-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
-export const IMAGES: Record<string, string> = { sky: 'far/clouds-small.png', gate: 'sheets/gate.jpg', cast: 'sheets/cast.jpg', black: 'sheets/black.jpg', whitelead: 'sheets/lead.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', drop: 'sheets/drop.jpg', traces: 'sheets/traces.jpg', shaft: 'sheets/shaft.jpg', highpan: 'sheets/highpan.jpg', wardrobe: 'sheets/shutin.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', plain: 'sheets/plain.jpg', ledge: 'sheets/ledge.jpg', runs: 'sheets/runs.jpg', 'runs-old': 'sheets/runs-old.jpg', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg', 'stone-h': 'sheets/stone-h.png', 'rock-h': 'sheets/rock-h.png', 'ledge-h': 'sheets/ledge-h.png',
+export const IMAGES: Record<string, string> = { sky: 'far/clouds-small.png', gate: 'sheets/gate.jpg', cast: 'sheets/cast.jpg', black: 'sheets/black.jpg', whitelead: 'sheets/lead.jpg', well: 'sheets/well.jpg', backprint: 'sheets/backprint.png', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', drop: 'sheets/drop.jpg', traces: 'sheets/traces.jpg', shaft: 'sheets/shaft.jpg', highpan: 'sheets/highpan.jpg', wardrobe: 'sheets/shutin.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', plain: 'sheets/plain.jpg', ledge: 'sheets/ledge.jpg', runs: 'sheets/runs.jpg', 'runs-old': 'sheets/runs-old.jpg', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg', 'stone-h': 'sheets/stone-h.png', 'rock-h': 'sheets/rock-h.png', 'ledge-h': 'sheets/ledge-h.png',
   ...Object.fromEntries(PICTURES.map((n) => [n, `far/${n.slice(4)}.png`])) };
 /** Pictures of which the stage keeps a copy of its own that can repeat, with small versions for the distance: once everything is built the first copy can go. */
-export const COPIED = Object.keys(IMAGES).filter((n) => n !== 'lit' && n !== 'halo' && !n.startsWith('far-'));
+export const COPIED = Object.keys(IMAGES).filter((n) => n !== 'lit' && n !== 'halo' && n !== 'backprint' && !n.startsWith('far-'));
 export const LATER = [...Object.keys(MODELS), ...Object.keys(IMAGES)];
 export interface Shape {
   model: string;
@@ -48,6 +48,8 @@ export interface Shape {
     held?: Record<string, [from: number, to: number]>;
     /** Moves that are the same clip as another one, and moves that never come up and so need none. */
     as?: Record<string, string>; never?: string[];
+    /** Poses that two do in turns while they wait, and how long one round is: the second begins half a round later. */
+    turns?: Record<string, number>;
     /** What it does where it stands, and the clip it runs with from so many metres a second on. */
     stands?: string; runs?: [clip: string, from: number];
     /** Meshes that are never seen, and one that is seen in place of another until that second of a move. */
@@ -72,6 +74,8 @@ export const FIGURES: Record<string, Shape> = {
   // First it stands crooked, then straight.
   straightener: { model: 'straightener', parts: [], foe: { pace: { walk: 1.7, walk2: 2 }, die: 6, notice: 2.4, broken: { plumb: ['plumb-parried', 'bounce'] }, phases: [{ show: '', prefix: '', walk: 'walk' }, { show: '', prefix: 'up-', walk: 'walk2', idle: 'idle2' }] } },
   leaner: { model: 'leaner', parts: [], foe: { pace: { walk: 1.3 }, die: 2.6, notice: 0.8 } },
+  // Two of a kind: asleep it goes on hammering (its pose in the map), alone it keeps the beat.
+  striker: { model: 'striker', parts: [], foe: { pace: { trudge: 1.5 }, die: 2.8, turns: { work: 2.6 }, phases: [{ show: '', prefix: '', walk: 'trudge', idle: 'stands' }] } },
   swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.7, 'light-fly': 4.2 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };
 
@@ -115,7 +119,13 @@ const chain = (from: number, to: number): NonNullable<Kit['set']> => { const n =
 /** What is painted on the picture of the foundry: there the light comes from below, off the white lead, and it is in the paint. */
 const CAST = 'ladle chain rack six-1 six-2 six-3 six-4 six-5 six-gap basin trim block molds groove';
 const FOUNDRY: Kit = {
-  ...GATE, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, own: { names: CAST.split(' ').map((n) => 'p-' + n), light: '#ebe9e5' },
+  // The rock is one smooth picture, hewn: only the parapets are parts.
+  ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined,
+  // The lead shines up from far below: a wall in the shade is six tenths as light as one in the sun.
+  glow: { pics: ['well'], at: [112, -9000, 52], radius: 900000, power: 0.9, color: '#ffffff' },
+  // Where one great back has leaned for years.
+  prints: [{ image: 'backprint', at: [163.37, -38, 45.8], yaw: -90, size: 4 }],
+  own: { names: CAST.split(' ').map((n) => 'p-' + n), light: '#ebe9e5' },
   stands: [
     ...RACKS.map(([x, y, z, yaw, , wide]) => ({ name: 'p-rack', at: [x, y, z] as [number, number, number], yaw, looks: ['shelf'], r: 0.5, y: true, scale: [(wide ?? 8) / 8, 1, 1] as [number, number, number] })),
     { name: 'p-ladle', at: [112, LADLES[0], 52], yaw: 0, looks: ['rope', 'lead'], r: 0.5 },
@@ -148,7 +158,7 @@ export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('far
 
 /** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', junk: 'planks', table: 'planks', beam: 'planks', plaster: 'stone', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks', shaft: 'rock' };
-const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain', path: 'plain' }, pillar: { shaft: 'runs', 'shaft-old': 'runs-old', ledge: 'ledge', under: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' }, foundry: { stone: 'black', ledge: 'black', steps: 'black', lead: 'whitelead', slide: 'whitelead' } };
+const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain', path: 'plain' }, pillar: { shaft: 'runs', 'shaft-old': 'runs-old', ledge: 'ledge', under: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' }, foundry: { stone: 'black', ledge: 'black', steps: 'black', lead: 'whitelead', slide: 'whitelead', shaft: 'well', cliff: 'well', pillar: 'well', wall: 'well' } };
 /** The picture for a look in an area, if there is one. */
 export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
 /** The pictures that only this area lies on. */
@@ -156,4 +166,4 @@ export const landOf = (area: string): string[] => [...new Set(Object.values(LAND
 /** Floors of stone and rock that look carved near by: how high each point lies, six centimetres from the joints up to the slabs. Walls, boards and earth stay flat. The numbers stand here in full, so that a change in the engine does not change this ground. */
 export const CARVED: Record<string, ModelLook['relief']> = Object.fromEntries(['stone', 'rock', 'ledge'].map((n) => [n, { height: n + '-h', depth: 0.06, reach: 14, steps: 16, shade: 0.3 }]));
 /** How many metres wide a picture is laid. */
-export const tileOf = (pic: string): number => (pic === 'plain' ? 6 : pic.startsWith('runs') ? 20 : 4);
+export const tileOf = (pic: string): number => (pic === 'plain' ? 6 : pic.startsWith('runs') || pic === 'well' ? 20 : 4);

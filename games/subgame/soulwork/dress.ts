@@ -55,6 +55,10 @@ export interface Kit {
   hangs?: string;
   /** Parts that stand where the map has nothing: name, x, y, z, turn, and how much higher than their file. */
   set?: [name: string, x: number, y: number, z: number, turn: number, high?: number][];
+  /** A mark on a wall: a picture whose rim fades out, its middle a hair before the face, `size` metres wide and high. */
+  prints?: { image: string; at: [number, number, number]; yaw: number; size: number }[];
+  /** A light so far off that it falls on everything alike, for blocks painted with one of these pictures: it keeps those in the shade from going black. */
+  glow?: { pics: string[]; at: [number, number, number]; radius: number; power: number; color: string };
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
