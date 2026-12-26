@@ -310,6 +310,8 @@ export type News =
   | { t: 'settled'; who: Body }
   /** He slides on wet ink. */
   | { t: 'slid'; who: Body }
+  /** The last one fights no more and sits there: that is kept, he need not fight it again. */
+  | { t: 'sat'; who: Body }
   /** He bends down to the last one and lifts it up. */
   | { t: 'lifted'; who: Body }
   /** He has tied it with a rope of his own; that has come off. */

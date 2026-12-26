@@ -483,7 +483,7 @@ export class Pack {
   /** What he weighs, and what he does: it looks on. */
   private mirrors(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, him: HeroBody, o: Order, field?: Field): void {
     const none = (n: number): Record<Kin, number> => ({ far: n, near: n, light: n, heavy: n, parry: n });
-    const w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false, shy: 0, row: 0, rowAt: -9 }, load = laden(him);
+    const anew = !m.self, w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false, shy: 0, row: 0, rowAt: -9 }, load = laden(him);
     if (load === w.load) w.other = 0; else if ((w.other += dt) > 2) { w.load = load; w.other = 0; }
     const parried = f.landed === 'parried', now = him.busy === 'swing' ? him.move : parried ? 'parried' : '';
     if (now && now !== w.saw && m.awake) {
@@ -492,6 +492,8 @@ export class Pack {
     }
     // One slow blow after another, with no pause between: from the third on it will not stand there for it.
     if (him.busy === 'swing') { if (him.move !== w.saw) { w.row++; if (w.row >= 3 && (field?.blows?.light1?.hit ?? 0) >= SLOW) w.shy = 1; } w.rowAt = this.now; } else if (this.now - w.rowAt > 0.45) w.row = 0;
+    // He has come back to one that had already sat down: it has not got up since.
+    if (anew && f.hp <= 1) { w.over = true; this.begin(o, f, m, s, q.waits, 1); }
     w.saw = now; const g = q.grades[w.load], wards = f.stance === 'act' && f.move === q.kinds.parry[0] && f.t > 0.25 && f.t < 0.95 && (w.sore >= 2 || !(him.busy === 'swing' && him.move.startsWith('heavy')));
     // Struck out of what it did twice running, it will not have it a third time: its hands go up at once, and nothing gets past them.
     if (f.stance === 'hurt') { if (!w.hurt) { w.sore = this.now - w.soreAt < 3 ? w.sore + 1 : 1; w.soreAt = this.now; } w.hurt = true; } else w.hurt = false;
@@ -514,7 +516,7 @@ export class Pack {
     const d = Math.hypot(him.x - f.x, him.z - f.z), gap = d - f.r - 0.35, g = q.grades[w.load];
     if (!w.over && f.hp <= 1 && him.stance !== 'dead') w.over = true;
     if (w.over) {
-      const back = Math.hypot(m.home.x - f.x, m.home.z - f.z); o.aim = f.face; if (f.stance === 'act' && (f.move === q.waits || f.t < s.moves[f.move].hit)) return true;
+      const back = Math.hypot(m.home.x - f.x, m.home.z - f.z); o.aim = f.face; if (o.begin) return true; if (f.stance === 'act' && (f.move === q.waits || f.t < s.moves[f.move].hit)) return true;
       if (f.stance === 'act' && f.move === q.down) { this.begin(o, f, m, s, q.waits, 1); return true; } if (f.stance !== 'idle') return true;
       if (back > 0.25) { o.face = bearing(f, m.home); o.turn = 160; walk(o, o.face, Math.min(1.3, back * 2)); } else { o.face = m.home.face; o.turn = 120; if (Math.abs(angle(m.home.face - f.face)) < 6) this.begin(o, f, m, s, q.down, 1); }
       return true;

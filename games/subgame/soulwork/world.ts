@@ -101,6 +101,8 @@ const heightOf = (f: Floor): [number, number] => { const y = f.p.map((c) => c[2]
 
 /** So long the hero must be in another area before one that is no longer next to him is let go: he may turn round at the seam. */
 const LINGER = 8;
+/** After the name of the last foe: it has sat down and only waits to be lifted. */
+const SAT = '-sat';
 const NONE: readonly Cord[] = [];
 /** Metres from her within which she takes something from his hand. */
 const BY_HER = 4;
@@ -279,6 +281,8 @@ export class World implements Field {
     for (const p of a.foes) {
       if (this.did(p.id) || this.felled.has(p.id)) continue;
       const b = this.call(p.kind, { x: p.at[0], y: p.at[1], z: p.at[2] }, p.yaw ?? 0); b.key = p.id; this.places.set(b.id, p);
+      // It had sat down already when he went: it sits there still.
+      if (this.did(p.id + SAT)) b.hp = 1;
     }
   }
   /** Everything that was struck down stands again, but for bosses and what falls only once. */
@@ -314,9 +318,10 @@ export class World implements Field {
     this.foes = this.all.filter((f) => f.way === 'fall' || (flat(h, f.x, f.z) < AWAKE && Math.abs(f.y - h.y) < STOREY));
     const best = this.areaAt(h.x, h.y, h.z, 6);
     if (best && best !== this.here) { this.here = best; this.hereT = 0; this.tell({ t: 'area', id: best }); }
+    if (this.boss && this.parts.lain?.(this.boss)) { const id = this.place(this.boss)!.id + SAT; if (!this.did(id)) { this.mark(id); this.tell({ t: 'sat', who: this.boss }); } }
     if (!this.room && h.stance !== 'dead') for (const a of this.areas) for (const r of a.rooms) {
       if (h.y < r.y0 - 0.5 || h.y > r.y1 || !within(r.p, h.x, h.z)) continue;
-      const boss = this.all.find((f) => f.stance !== 'dead' && this.place(f)?.room === r.id); if (!boss) continue;
+      const boss = this.all.find((f) => f.stance !== 'dead' && this.place(f)?.room === r.id); if (!boss || this.did(this.place(boss)!.id + SAT)) continue;
       // The mist must not close on the hero's back.
       if (r.mist.some((m) => { const l = Math.hypot(m.b[0] - m.a[0], m.b[1] - m.a[1]); return Math.abs((m.b[0] - m.a[0]) * (h.z - m.a[1]) - (m.b[1] - m.a[1]) * (h.x - m.a[0])) / l < 1.4; })) continue;
       this.room = r; this.boss = boss; this.ground.mist(r.id, true); this.tell({ t: 'room', room: r.id, boss });
@@ -429,6 +434,7 @@ export class World implements Field {
     const p = this.place(b); if (p?.room || p?.once) this.mark(p.id); else if (p) this.felled.add(p.id);
     if (p?.room) for (const a of this.areas) if (a.rooms.some((r) => r.id === p.room)) { for (const f of a.floors) if (f.layer && this.gone.has(f)) this.mark(this.through(a, f.layer)); for (const c of this.strung) if (c.room?.id === p.room && c.cord.cut) this.mark(c.cord.id); }
     if (p?.room && this.room?.id === p.room) { const g = this.room.gives; if (g && !this.deeds.bag[g]) { this.deeds.bag[g] = 1; this.news.push({ t: 'found', item: g, count: 1 }); } this.news.push({ t: 'won', room: p.room, boss: b }); this.leaveRoom(); }
+    else if (p?.room && this.did(p.id + SAT)) this.news.push({ t: 'won', room: p.room, boss: b });
   }
 
   // ───────── Dying and resting ─────────
