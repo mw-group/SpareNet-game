@@ -71,8 +71,8 @@ export interface Shape {
 export const FIGURES: Record<string, Shape> = {
   hero: { model: 'hero', tall: 1.8, parts: ['sword', 'robe'] },
   tethered: { model: 'tethered', parts: ['body', 'stone'], foe: { pace: { walk: 2.4 }, die: 3, rises: 'body' } },
-  hookarm: { model: 'hookarm', parts: ['body', 'arm'], foe: { pace: { walk: 2.9 } } },
-  leadback: { model: 'leadback', parts: [], foe: { pace: { walk: 1.5 } } },
+  hookarm: { model: 'hookarm', parts: ['body', 'arm'], foe: { pace: { walk: 2.9, 'walk-left': 1.8, 'walk-right': 1.8 } } },
+  leadback: { model: 'leadback', parts: [], foe: { pace: { walk: 1.5, 'walk-left': 0.85, 'walk-right': 0.85 } } },
   catcher: { model: 'catcher', parts: [], foe: { pace: { walk: 2 }, die: 3, ear: 'listen' } },
   rummager: { model: 'rummager', parts: [], foe: { pace: { walk: 3.5, run: 5 }, die: 3, notice: 0.6, stands: 'rummage', runs: ['run', 3], as: { throw3: 'throw', throw5: 'throw', throw7: 'throw' }, never: ['swing2'], unseen: ['lead'], swaps: { move: 'scatter', until: 2.6, shows: 'rags', hides: 'bundle' }, tosses: { throw3: 3, throw5: 5, throw7: 7 } } },
   shutin: { model: 'shutin', parts: [], foe: { pace: { walk: 1.2 }, die: 3, hides: true, flat: { tip: 1.4, fall: 0.7, open: 0, killed: 0 }, held: { gulp: [1.32, 2.3] } } },
