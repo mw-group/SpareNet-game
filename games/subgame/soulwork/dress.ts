@@ -45,8 +45,13 @@ function box(f: Floor): { x0: number; z0: number; x1: number; z1: number } | nul
   return f.p.every(([x, z]) => (x === x0 || x === x1) && (z === z0 || z === z1)) ? { x0, z0, x1, z1 } : null;
 }
 
+/** How high a sloping rectangle lies at x, z. */
+function level(f: Floor, x: number, z: number): number {
+  const b = box(f)!, at = (px: number, pz: number): number => f.p.find((p) => p[0] === px && p[1] === pz)![2], y = at(b.x0, b.z0); return y + (at(b.x1, b.z0) - y) * (x - b.x0) / (b.x1 - b.x0) + (at(b.x0, b.z1) - y) * (z - b.z0) / (b.z1 - b.z0);
+}
+
 /** Where the light comes from, and how strong the sun and the shade are: the stage lights everything with the same numbers. */
-export const LIGHT = { dir: [0.8, -0.55, 0.3] as [number, number, number], sun: 0.8, ambient: 0.46 }, ROCK = 0.36, UNDER = '#a6a39e';
+export const LIGHT = { dir: [0.8, -0.55, 0.3] as [number, number, number], sun: 0.8, ambient: 0.46 }, ROCK = 0.36, UNDER = '#a6a39e', DIM = '#4d4b48';
 /** Rock and earth are lit as one face, by the way they look: their many small planes would else shine like cut glass. */
 function shadeOf(nx: number, nz: number, more = 1): string {
   const [x, y, z] = LIGHT.dir, k = ROCK * more + LIGHT.sun * Math.max(0, -(nx * x + nz * z) / Math.hypot(x, y, z)), v = Math.round(255 * Math.min(1, k)).toString(16).padStart(2, '0'); return `#${v}${v}${v}`;
@@ -95,6 +100,17 @@ export function dress(a: Area, kit: Kit): Dressed {
     out.gone.add(w);
   }
 
+  // Low walls beside stairs stand in the map as pieces, each a step higher than the last. What is seen is one wall that goes along the slope.
+  const lows = a.walls.filter((w) => w.look === 'low' && w.y1 - w.y0 > 1.25 && !w.door), next = (w: Wall): Wall | undefined => lows.find((o) => o !== w && o.a[0] === w.b[0] && o.a[1] === w.b[1] && Math.abs(Math.abs(o.y0 - w.y0) - (w.y1 - w.y0 - 1.2)) < 0.05);
+  const top0 = kit.walls.low; if (top0 && made(top0.top)) for (const first of lows) {
+    if (lows.some((o) => next(o) === first)) continue; const row = [first]; for (let w = next(first); w && !row.includes(w); w = next(w)) row.push(w); if (row.length < 2) continue;
+    const last = row[row.length - 1], up = last.y0 > first.y0, h0 = up ? first.y0 + 0.2 : first.y1 - 1, h1 = up ? last.y1 - 1 : last.y0 + 0.2, x = (first.a[0] + last.b[0]) / 2, z = (first.a[1] + last.b[1]) / 2; if (!inside(x, z)) continue;
+    // Its foot stands in the steps, and both its ends in the walls it meets.
+    const dx = last.b[0] - first.a[0], dz = last.b[1] - first.a[1], long = Math.hypot(dx, dz), l = Math.hypot(long, h1 - h0) + 0.3, n = Math.max(1, Math.round(l / 4)), turn = Math.atan2(-dz, dx) * DEG, lean = Math.atan2(h1 - h0, long) * DEG, k = l / Math.hypot(long, h1 - h0);
+    for (let i = 0; i < n; i++) { const u = 0.5 + ((i + 0.5) / n - 0.5) * k; put(top0.top, first.a[0] + dx * u, h0 + (h1 - h0) * u - 0.45, first.a[1] + dz * u, turn, [l / n / 4 + 0.005, 1.36, Math.max(0.8, first.t / top0.deep) + (i % 2) * 0.012], undefined, lean); }
+    for (const w of row) out.gone.add(w);
+  }
+
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number }>();
   const pier = (x: number, z: number, w: Wall, turn: number): void => {
@@ -121,12 +137,15 @@ export function dress(a: Area, kit: Kit): Dressed {
     return sum;
   };
   for (const w of a.walls) {
+    if (out.gone.has(w)) continue;
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
     const n = times(long, 4); if (!n) continue; const turn = Math.atan2(-dz, dx) * DEG, wide = long / n;
     const pale = kit.pale?.some((p) => Math.hypot(p[0] - (w.a[0] + w.b[0]) / 2, p[1] - (w.a[1] + w.b[1]) / 2) < 2) ? 1.35 : 1;
     // What has only a front looks to where there is ground at its foot; its back, seen from afar at most, is the simple form. Holding up the ground there, it needs none.
     let ways = [0], cap = s.mid.length === 0 || !roofed(w), open = false, holds = false; const nx = -dz / long, nz = dx / long;
     if (s.front) { const p = beside(w, 1), q = beside(w, -1), first = p >= q ? 0 : 180; open = Math.abs(p - q) < 1 || Math.max(p, q) <= 0; holds = Math.min(p, q) < 0; ways = holds && !open ? [first] : [first, 180 - first]; if (holds) cap = false; }
+    const stairs = s.front && w.look === 'cliff' ? a.floors.find((f) => f.look === 'steps' && !!box(f) && over(f, w.a[0] + dx / 2, w.a[1] + dz / 2) && Math.abs(Math.min(...f.p.map((c) => c[2])) - w.y1) < 0.6) : undefined;
+    if (stairs) { const b = box(stairs)!, first = ((b.x0 + b.x1) / 2 - w.a[0] - dx / 2) * nx + ((b.z0 + b.z1) / 2 - w.a[1] - dz / 2) * nz < 0 ? 0 : 180; ways = [first, 180 - first]; holds = true; open = cap = false; }
     // Before a slab of ground the relief is pressed flat and laid wholly in front of it, else the slab would look out of the hollows.
     const press = holds && !open, fold = press ? (s.back ? 0.17 : 0.3) : s.back ? 0.5 : 1, fore = press ? w.t / 2 + 0.03 + (s.back ?? 0) * fold : w.t / 2 - (s.front ?? 0) * fold;
     // The back lies close behind the middle line, where the slab below it ends: farther out one would look up between the two.
@@ -141,6 +160,11 @@ export function dress(a: Area, kit: Kit): Dressed {
       // Pieces side by side reach a finger into each other, one a little thicker, or the sky would shine through as a thin line.
       put(behind(f) || m - q > 3 ? plain(s.mid[0] ?? name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? shadeOf(nx * (f ? -1 : 1), nz * (f ? -1 : 1), pale) : undefined);
     }
+    // The rock under stairs goes up with them, in steps that the slab hides, or one would look in from the side.
+    if (stairs) for (let c = Math.round(long / 2), i = 0; i < c; i++) {
+      const u = (i + 0.5) / c, x = ax + dx * u, z = az + dz * u, more = level(stairs, x, z) - 0.6 - w.y1; if (more < 0.25) continue; const o = Math.max(1, Math.round(more / 4));
+      for (let q = 0; q < o; q++) for (const f of ways) { const off = fore * (f ? -1 : 1); put(behind(f) ? plain(s.mid[0]) : s.mid[(i + q) % s.mid.length], x + nx * off, w.y1 + q * more / o, z + nz * off, turn + f, [long / c / 4, more / o / 4, behind(f) ? 0.17 : fold], shadeOf(nx * (f ? -1 : 1), nz * (f ? -1 : 1), pale)); }
+    }
     // Two faces back to back are open at their ends: a pier closes them there.
     const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn);
     out.gone.add(w);
@@ -152,7 +176,9 @@ export function dress(a: Area, kit: Kit): Dressed {
   // A little higher and thicker than its walls, so that no two faces lie in one plane.
   if (made(kit.pier)) for (const p of piers.values()) {
     const high = p.y1 - p.y0 + 0.05, m = Math.max(1, Math.round(high / 4)), wide = Math.max(1, p.t / 0.6);
-    for (let k = 0; k < m; k++) put(m - k > 3 ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4, wide]);
+    // Close under a roof the sun does not reach it: one bright side would look like a slit in the wall.
+    const dim = a.floors.some((f) => { const h = f.p.reduce((q, c) => q + c[2], 0) / f.p.length; return h > p.y0 + 2.5 && h < p.y0 + 5 && over(f, p.x, p.z); }) ? DIM : undefined;
+    for (let k = 0; k < m; k++) put(m - k > 3 ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4, wide], dim);
   }
   // Heaps of crates: as many as fit side by side, behind and on each other.
   if (made(kit.crates)) for (const w of a.walls) {
