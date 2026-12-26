@@ -56,6 +56,8 @@ SETS['slab'] = """  1 slab-down, 0.30 s, no loop: from the first pose of 'guard'
   4 slab-up, 0.30 s, no loop: from the first pose of slab-lie back onto the feet, into the first pose of 'guard': pushed up with the back, the slab first."""
 ARM['slab'] = ('sw-slab', 'sword', SLAB)
 for kind, moves in SETS.items():
+  # Since 12-27 every kind of weapon has one set of motions: of these only the strong blows are still made, in soulwork-own.py, which reads them here.
+  if kind != 'slab': continue
   file, like, text = ARM[kind]
   ready = f"'maul-ready' in refs/sw-moves-maulwalk.glb, to the last bone (only the thing on the shoulder is another one). {READY['maul']}" if like == 'maul' else "'ready' in refs/sw-body.glb, to the last bone (only the thing in the fist is another one)."
   what = COMMON.replace("The old motions stay out of the new file, except that 'ready' (its first pose) is what every single motion\nof the armed man begins and ends with, to the last bone.", 'The old motions stay out of the new file.') + '\n\n' + text + f"\nUnless something else is said a motion begins and ends in the first pose of {ready}"
