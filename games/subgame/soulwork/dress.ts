@@ -301,6 +301,10 @@ export function dress(a: Area, kit: Kit): Dressed {
   if (made(kit.pillar)) for (const w of a.walls) {
     const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (w.look !== 'pillar' || Math.abs(long - w.t) > 0.3) continue; const m = Math.max(1, Math.round((w.y1 - w.y0) / 4)), k = (w.y1 - w.y0) / m;
     for (let q = 0; q < m; q++) put(kit.pillar, (w.a[0] + w.b[0]) / 2, w.y0 + q * k, (w.a[1] + w.b[1]) / 2, 0, [w.t / 0.9, k / 4, w.t / 0.9]); out.gone.add(w);
+    // Where nothing lies on it, it has broken off: the break is rock, and a lump of the core still stands on a low one.
+    const mx = (w.a[0] + w.b[0]) / 2, mz = (w.a[1] + w.b[1]) / 2; if (a.floors.some((f) => f.look !== 'unseen' && over(f, mx, mz) && Math.abs(ground(f, mx, mz) - w.y1) < 0.9) || a.walls.some((q) => q !== w && q.look !== 'unseen' && q.y0 < w.y1 + 0.5 && q.y1 > w.y1 && apart(q, mx, mz) < q.t / 2 + 0.05)) continue;
+    const c = w.t / 2 - 0.004, e = c * 0.8; out.faces.push({ x: mx, z: mz, pic: 'crag', side: 'near', part: { kind: 'plate', points: [[-e, -c], [e, -c], [c, -e], [c, e], [e, c], [-e, c], [-c, e], [-c, -e]], depth: 0.1, at: [mx, w.y1 - 0.04, mz], turn: [-90, 0, 0], color: '#d0d0d0' } });
+    if (w.y1 - w.y0 < 2.5) out.faces.push({ x: mx, z: mz, pic: 'crag', side: 'near', part: { kind: 'box', size: [w.t * 0.62, 0.3, w.t * 0.5], at: [mx - w.t * 0.1, w.y1 + 0.06, mz + w.t * 0.12], turn: [7, 24, -9], color: '#c4c4c4' } });
     // One that is broken off is open above.
     const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2, wide = w.t * 0.97 / 1.4; if (made('p-low') && !a.floors.some((f) => f.look !== 'unseen' && over(f, x, z) && ground(f, x, z) > w.y1 - 0.5 && ground(f, x, z) < w.y1 + 1.5)) put(plain('p-low'), x, w.y1 - 0.03, z - 0.4 * wide, 0, [w.t * 0.97 / 4, wide, 0.02], undefined, 0, false, 90);
   }
