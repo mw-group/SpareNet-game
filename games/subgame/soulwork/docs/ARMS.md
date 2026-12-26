@@ -20,7 +20,7 @@
 | | `prop-post` 撑屋柱 | `pole-` | 借秤杆 | 1/2 以后：夯进地里，放手（规则已有） |
 | | `ladle` 长柄勺 | `pole-` | 借秤杆 | 1/2 以后：泼一道铅（规则已有） |
 
-后来写的三件不在用户看过的表里，08 先这样放，00 可以改：`rust-knife` 锈刀 → 短剑，`rope-spool` 绳盘 → 锤子，`push-board` 推板 → 长枪。
+后来写的三件不在用户看过的表里，照 09 写进 `content/gear.ts` 的 `sort`：`rust-knife` 锈刀是短剑，`rope-spool` 绳盘和 `push-board` 推板是锤子。种类只认 `sort`（`short great axe hammer spear`），不另开表。
 
 ## 大剑和斧子的时间（照这些数做动作；01 写进 `content/blows.ts`）
 

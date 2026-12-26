@@ -1,0 +1,300 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "The Mud Bed, the top of the Pillar, the Beam, the last fight. Not made by Codex: the program is sound/last.py.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker.",
+ "mood": "Soft, near, nearly silent; not a graveyard.",
+ "music": [
+  {
+   "name": "whole",
+   "seconds": 82,
+   "what": "The title tune, whole for once, by one instrument.",
+   "zh": "泥床，完整的一遍"
+  },
+  {
+   "name": "shade1",
+   "seconds": 64,
+   "what": "A drum beats the rhythm of the title tune without its notes.",
+   "zh": "影子 一"
+  },
+  {
+   "name": "shade2",
+   "seconds": 64,
+   "what": "A second drum does it after the first.",
+   "zh": "影子 二"
+  }
+ ],
+ "effects": [
+  {
+   "name": "air-bed",
+   "seconds": 12.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "泥床的空气",
+   "loop": true
+  },
+  {
+   "name": "air-paper",
+   "seconds": 12.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "堆满纸的屋子",
+   "loop": true
+  },
+  {
+   "name": "air-beam",
+   "seconds": 12.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "大梁，没有风",
+   "loop": true
+  },
+  {
+   "name": "step-grass",
+   "seconds": 0.34,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "踩在软地上",
+   "count": 4
+  },
+  {
+   "name": "land-grass",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "落在软地上"
+  },
+  {
+   "name": "bed-water",
+   "seconds": 3.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "很慢的水",
+   "count": 3
+  },
+  {
+   "name": "far-iron",
+   "seconds": 6.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "极远的一声铁",
+   "count": 2
+  },
+  {
+   "name": "earth-takes",
+   "seconds": 3.4,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "土收走重量"
+  },
+  {
+   "name": "ink-slips",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "踩着湿墨滑一步"
+  },
+  {
+   "name": "rest-near",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "躺不住的，在附近",
+   "count": 2
+  },
+  {
+   "name": "rest-walks",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "躺不住的走",
+   "count": 2
+  },
+  {
+   "name": "rest-sits",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "躺不住的坐起来"
+  },
+  {
+   "name": "rest-holds",
+   "seconds": 1.6,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "被它抱住"
+  },
+  {
+   "name": "rest-settles",
+   "seconds": 3.4,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "躺下去，不再起来"
+  },
+  {
+   "name": "rest-lies",
+   "seconds": 2.4,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "躺不住的倒下"
+  },
+  {
+   "name": "rest-rises",
+   "seconds": 1.8,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "又浮起来"
+  },
+  {
+   "name": "plant-near",
+   "seconds": 3.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "栽下去的，在附近",
+   "count": 2
+  },
+  {
+   "name": "plant-reaches",
+   "seconds": 1.35,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "胳膊伸出去"
+  },
+  {
+   "name": "plant-mows",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "贴地扫过来"
+  },
+  {
+   "name": "plant-lifts",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "两条胳膊抬起来"
+  },
+  {
+   "name": "plant-beats",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "两条胳膊砸下"
+  },
+  {
+   "name": "plant-sinks",
+   "seconds": 4.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "抱着重量沉下去"
+  },
+  {
+   "name": "plant-falls",
+   "seconds": 2.8,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "栽下去的倒下"
+  },
+  {
+   "name": "copy-near",
+   "seconds": 3.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "抄写的，在附近",
+   "count": 2
+  },
+  {
+   "name": "copy-walks",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "抄写的走",
+   "count": 2
+  },
+  {
+   "name": "copy-dips",
+   "seconds": 0.85,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "蘸墨"
+  },
+  {
+   "name": "copy-line",
+   "seconds": 1.2,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "地上划一道墨"
+  },
+  {
+   "name": "copy-draws",
+   "seconds": 0.65,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "笔往回带"
+  },
+  {
+   "name": "copy-stroke",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "笔横扫"
+  },
+  {
+   "name": "copy-blows",
+   "seconds": 2.6,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "吹干那一页"
+  },
+  {
+   "name": "copy-falls",
+   "seconds": 2.8,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "抄写的倒下，纸散开"
+  },
+  {
+   "name": "shade-draws",
+   "seconds": 0.62,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "影子起手"
+  },
+  {
+   "name": "shade-raises",
+   "seconds": 0.95,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "影子的重击起手"
+  },
+  {
+   "name": "shade-cuts",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "影子挥过去",
+   "count": 3
+  },
+  {
+   "name": "shade-wards",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "影子张开手"
+  },
+  {
+   "name": "shade-lifted",
+   "seconds": 2.8,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "把影子抱下来"
+  },
+  {
+   "name": "pan-last",
+   "seconds": 5.0,
+   "often": "often",
+   "what": "See the program, sound/last.py.",
+   "zh": "空盘子轻轻一响"
+  }
+ ]
+}
