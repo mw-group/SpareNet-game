@@ -70,10 +70,13 @@ sign('board-count', ...a.p(-16, -5.4), a.yaw(0)); item('night-notes', 'night-not
 // Outside, under the stairs, a landing: here the basket from the third link comes down.
 a.pad(OUT, 0, 24, 5, 0, 'ironstairs', { thick: 0.3 }); a.low(OUT, -0.1, 24, -0.1, 0); a.low(24.1, 0, 24.1, 5, 0); a.low(OUT, 5.1, 24, 5.1, 0);
 
+// Under the stairs stands what they carried out: whoever moved away left the bed, a board without anything soft.
+a.block(12.9, -5.7, 14.9, -4.7, 0, 0.6, 'unseen');
 // ───── 2. Iron and felt, for the first time. At the far end one who listens; at the door scraps of lead to throw.
 const b = build(2); item('crumbs-1', 'crumb', ...b.p(-4.2, -4.2 * 1), { count: 5 }); b.soft(-6, -5.6, -1, -2); b.soft(-10, 1.6, -5, 4.6, 'straw'); b.soft(-14.4, -3, -11, 0.4); b.soft(1, -1.6, 5.4, 2); foe('listen-1', 'listener', ...b.p(-16.6, 0), b.yaw(90));
 sign('board-noise', ...b.p(2, 5.2), b.yaw(180)); item('crumbs-2', 'crumb', ...b.p(-17, 4.6), { count: 4 });
 
+b.block(12.9, -5.7, 14.9, -4.7, 0, 0.6, 'unseen'); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
 // ───── 3. The gallery outside, and the wind. The first scraper. From the end of it a basket goes back down to the first link.
 const c = build(3, { home: [[4.6, 7.4, 0, 3.2]] }); c.soft(-5, 1, -1, 5); c.pad(-24, -6, -OUT, 6, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, 6, -8, 9, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, -9, -8, -6, 0, 'ironstairs', { thick: 0.3 });
 c.low(-24.1, -9, -24.1, 9, 0); c.low(-24, 9.1, -8, 9.1, 0); c.low(-24, -9.1, -8, -9.1, 0); c.low(-7.9, 6.3, -7.9, 9, 0); c.low(-7.9, -9, -7.9, -6.3, 0);
@@ -81,7 +84,7 @@ foe('scrape-1', 'scraper', ...c.p(-21, 4), c.yaw(180)); item('flask-more', 'flas
 lift('basket', [CX + 21.6, 5, 2.4], [CX + 21.6, base(3), 2.4], 90, { first: 'high' });
 
 // ───── 4. The one that is most like a home. A bed that is a board, a flower, a lamp.
-const d = build(4, { floor: 'wood' }); t.rest('link', ...d.p(-8.4, 2), d.yaw(90), [...d.p(-8.6, 3.6), d.yaw(120)]); d.block(-17.8, -5.6, -15.6, -2, 0, 0.6, 'bed'); sign('look-bareboards', ...d.p(-14.8, -3.6), d.yaw(270)); d.block(-18, 1.6, -17.2, 4, 0, 1, 'counter'); sign('look-flower', ...d.p(-16.4, 2.6), d.yaw(270)); item('flask-better', 'flask-better', ...d.p(-16.4, 4.8));
+const d = build(4, { floor: 'wood' }); t.rest('link', ...d.p(-8.4, 2), d.yaw(90), [...d.p(-8.6, 3.6), d.yaw(120)]); d.block(-17.8, -5.6, -15.6, -2, 0, 0.6, 'unseen'); sign('look-bareboards', ...d.p(-14.8, -3.6), d.yaw(270)); d.block(-18, 1.6, -17.2, 4, 0, 1, 'counter'); sign('look-flower', ...d.p(-16.4, 2.6), d.yaw(270)); item('flask-better', 'flask-better', ...d.p(-16.4, 4.8));
 d.block(-12.6, 3.8, -10.8, 5.2, 0, 0.8, 'table'); item('escort-order', 'escort-order', ...d.p(-11.7, 3.2));
 
 // ───── 5. A flight has broken off. Outside, along the wall; or, for the light, up in the hands of those who hold on to each other.
@@ -96,6 +99,8 @@ e.pad(IN, -3, IN + 3, 0.6, RISE * 3, 'wood', { thick: 0.3 }); e.low(IN, 0.5, IN 
  foe('linked-1', 'linked', ...e.p(IN + 6, 0), e.yaw(270), { carry: e.p(IN + 1.4, -0.8, RISE * 3) }); item('ear-tube', 'ear-tube', ...e.p(IN + 0.6, -0.6, RISE * 3)); item('quilt', 'quilt', ...e.p(IN + 0.6, -1.8, RISE * 3));
 foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); sign('look-joint5', ...e.p(4.4, -5), e.yaw(0));
 
+// The sill where a flower stood in the last home; here nothing stands on it, and it is wiped.
+e.block(-18.1, -2.4, -17.3, 0, 0, 1, 'counter'); e.block(-17.8, 2.6, -15.8, 3.6, 0, 0.6, 'unseen');
 // ───── 6. Nobody lives here any more. All of them together: iron to stand on, a little felt, and one who drives you off it.
 const f = build(6); f.soft(-3.4, -1.6, 0, 1.6); f.soft(-12, 2.4, -8.6, 5.4, 'straw'); f.soft(3, -5.4, 6, -2.4); foe('listen-2', 'listener', ...f.p(-16.6, 1), f.yaw(90)); foe('scrape-3', 'scraper', ...f.p(-9, -3), f.yaw(90)); foe('scrape-4', 'scraper', ...f.p(4.6, 3.6), f.yaw(270)); foe('linked-2', 'linked', ...f.p(IN + 6, 0), f.yaw(270), { carry: f.p(IN + 1.5, 4.5, RISE * 3) }); f.block(IN, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron');
 item('first-creak', 'first-creak', ...f.p(-17.4, -4.6)); item('crumbs-3', 'crumb', ...f.p(-13, -5), { count: 8 });

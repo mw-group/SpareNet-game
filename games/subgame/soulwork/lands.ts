@@ -43,6 +43,11 @@ const SIDE = [0, 1, 1, -1, -1, 1, 1, -1];
 const CLOTHS = ['#8d8778', '#5f6a72', '#6d5a4c', '#a39a86', '#d8cfc8', '#d8d2c2'];
 /** From x0, y0, where it stands upright, to x1, y1, where it lies level. */
 const arc = (x0: number, y0: number, x1: number, y1: number, n = 6): [number, number][] => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI / 2; return [x0 + (x1 - x0) * (1 - Math.cos(a)), y0 + (y1 - y0) * Math.sin(a)]; });
+/** A bed with nothing soft left on it: two boards at its ends, two along its sides, and bare slats. From x0, z0 to x1, z1, on the floor y; its long side is the longer one. */
+const bare = (x0: number, z0: number, x1: number, z1: number, y: number): Blocks => {
+  const long = x1 - x0 > z1 - z0, l = long ? x1 - x0 : z1 - z0, w = long ? z1 - z0 : x1 - x0, put = (u: number, v: number, h: number, a: number, b: number, c: number): Blocks[number] => ({ look: 'wood', size: long ? [a, c, b] : [b, c, a], at: long ? [x0 + u, y + h + c / 2, z0 + v] : [x0 + v, y + h + c / 2, z0 + u] });
+  return [put(0.04, w / 2, 0, 0.08, w, 0.95), put(l - 0.04, w / 2, 0, 0.08, w, 0.62), put(l / 2, 0.04, 0.3, l - 0.16, 0.06, 0.16), put(l / 2, w - 0.04, 0.3, l - 0.16, 0.06, 0.16), ...Array.from({ length: 6 }, (_, i) => put(0.08 + (l - 0.16) * (i + 0.5) / 6, w / 2, 0.4, (l - 0.16) / 6 * 0.72, w - 0.15, 0.03))];
+};
 export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
   const y = 5 + UP * (k - 1), turn: V = [0, k % 2 ? 0 : -90, 0], at = (a: number, h: number, b: number): V => (k % 2 ? [CX + a, y + h, b] : [CX - b, y + h, a]);
   const bow = (foot: number, top: number): Blocks[number] => { const one = [...arc(-OUT, foot, 0, top), ...arc(OUT, foot, 0, top).reverse().slice(1)]; return { look: 'iron', plate: [top > foot ? one.reverse() : one, W * 2 + 0.5], at: at(0, 0, 0), turn }; };
@@ -57,7 +62,7 @@ export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
     if (k < 7) for (const q of [-1, 1]) for (let i = 0; i < 5; i++) { const n = (i * 7 + k * 3 + (q > 0 ? 2 : 0)) % 5; l.push({ look: 'cloth', color: CLOTHS[k - 2], size: [1.05 - n * 0.08, 0.34 + n * 0.09, 0.09], at: at(q * 5.72, 5.3 - n * 0.04, -4.6 + i * 2.25 + n * 0.1), turn: [0, (k % 2 ? 90 : 0), (n - 2) * 3] }); }
   }
   return l;
-});
+}).concat(bare(312.9, -5.7, 314.9, -4.7, 5), bare(294.3, 12.9, 295.3, 14.9, 28.8), bare(294.4, 15.6, 298, 17.8, 76.4), bare(282.2, 2.6, 284.2, 3.6, 100.2));
 
 /** A slab lying flat: its outline seen from above, so thick, its middle here. */
 const flat = (color: string, outline: [number, number][], thick: number, at: [number, number, number], yaw = 0): Blocks[number] => ({ look: 'cloth', color, plate: [outline, thick], at, turn: [90, yaw, 0] });

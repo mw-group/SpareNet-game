@@ -65,6 +65,8 @@ wall(44, -66, 44, -38, 34, 5.5, { ...HOUSE, gaps: [[8, 11, 3]] });
 for (const [n, x, z, h] of [[1, 25, -49, 30], [2, 16, -45, 26], [3, 33, -54, 28], [4, 12, -56, 24], [5, 35, -45.6, 32]]) if (n > 1) tied(`yard-${n}`, x, 34, z, h); else t.data.rings.push([x, 34, z]);
 block(24.8, -49.2, 25.2, -48.8, 34, 0.08, 'counter'); item('flask-more', 'flask-more', 25, 34, -48.2); sign('board-ring', 9, 34, -40.2, 180);
 foe('knot-1', 'knotter', 28, 34, -51, 270); foe('up-3', 'inverted', 41.6, 34, -48, 270); pad(39.4, -50.4, 43.8, -45.6, 37.8, 'planks', { thick: 0.2 }); item('push-board', 'push-board', 42, 34, -64); item('loose-end', 'loose-end', 42.6, 40, -64.6);
+// In the darkest corner of the arcade somebody has hidden what he should have thrown down: a cupboard, and a chair turned to the wall.
+block(42.9, -41.3, 43.55, -39.2, 34, 2.2, 'wardrobe'); prop('p-chair', 41.5, 34, -39.1, 20); block(41.1, -39.5, 41.9, -38.7, 34, 1, 'unseen');
 // Down a rope ladder, back to the first lamp.
 pad(44, -61, 60, -53, 26, 'stone', THICK); cliff(44, -53.6, 60, -53.6, -1.4, 26); low(44, -53, 60, -53, 26); wall(44, -61, 60, -61, 26, 5, HOUSE); block(44, -71, 60, -61.4, 0, 31, 'house');
 ladder('down', [44.55, 26, -56.5], [43, 34, -56.5], 270, { first: 'high' });
