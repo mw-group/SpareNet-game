@@ -29,6 +29,9 @@ export class Lead {
     if (file === 'held-casting-spike') { for (const it of [...this.lying, ...this.flies, ...[...this.stuck.values()].flat()]) it.remove(); this.lying = []; this.flies = []; this.stuck.clear(); }
   }
 
+  /** The land with the blocks goes, and their picture with it. */
+  clear(): void { for (const b of this.blocks) { b.it.remove(); b.dark.remove(); } this.blocks = []; }
+
   /** Shapes are made the first time that somebody needs them. */
   private add(name: 'cold' | 'nail' | 'block' | 'coat' | 'post' | 'slab' | 'shade', at?: Thing): Thing {
     const s = this.stage, own = name === 'nail' ? 'held-casting-spike' : name === 'post' ? 'held-prop-post' : '';
@@ -38,7 +41,7 @@ export class Lead {
       this.made.add(name);
       if (name === 'cold') s.model('cold-lead', [{ kind: 'box', size: [1, 0.03, 1], at: [0, 0, 0.5], color: '#4d4b47' }, { kind: 'box', size: [0.84, 0.03, 0.96], at: [0, 0.012, 0.5], color: '#b9b6af' }]);
       if (name === 'nail') s.model('lead-nail', [{ kind: 'box', size: [0.045, 0.045, 0.34], color: '#3a3733' }, { kind: 'box', size: [0.12, 0.12, 0.05], at: [0, 0, -0.17], color: '#8d8981' }]);
-      if (name === 'block') s.model('lead-block', [{ kind: 'box', size: [1.5, 1.5, 1.5], at: [0, 0.75, 0], color: '#5b5852' }, { kind: 'box', size: [1.3, 0.1, 1.3], at: [0, 1.52, 0], color: '#a5a199' }]);
+      if (name === 'block' && !MODELS['p-load']) s.model('lead-block', [{ kind: 'box', size: [1.5, 1.5, 1.5], at: [0, 0.75, 0], color: '#5b5852' }, { kind: 'box', size: [1.3, 0.1, 1.3], at: [0, 1.52, 0], color: '#a5a199' }]);
       if (name === 'post') s.model('lead-post', [{ kind: 'box', size: [0.17, 2.1, 0.17], at: [0, 1.05, 0], color: '#5a4836' }, { kind: 'box', size: [0.21, 0.16, 0.21], at: [0, 1.95, 0], color: '#55585c' }]);
       if (name === 'slab') s.model('lead-slab', [{ kind: 'box', size: [0.78, 0.12, 1.5], color: '#8d8981', bevel: 0.03 }]);
       if (name === 'coat') s.model('lead-coat', [{ kind: 'cylinder', radius: 0.085, top: 0.07, height: 0.3, sides: 8, at: [0, 0.2, 0], color: '#c4c1ba' }]);

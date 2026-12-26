@@ -239,6 +239,7 @@ export class Scene {
     if (this.pan && b.things.has(this.pan.it)) this.pan = null;
     // What has come down from above hangs on no area, yet its model is this one's: a model still in use cannot go, and then nothing here would.
     if (b.models.includes('junk-falls')) { for (const q of this.falling) { q.dark.remove(); q.it.remove(); } this.falling = []; }
+    if (b.models.includes('lead-block')) this.leads.clear();
     for (const t of b.things) t.remove(); this.going.push(b);
   }
   /** Areas that have been taken away and whose models still have to go: a few in every frame, for each one costs a look over the whole stage. The files go after the last of them. */
@@ -273,6 +274,8 @@ export class Scene {
     // What some foes throw is painted on a picture that goes when all is built.
     // What comes down from above in the plain: a wardrobe, held by its middle. It falls too fast for more than its simple form.
     if (a.falls?.length && MODELS['p-wardrobe']) s.model('junk-falls', [{ kind: 'glb', name: MODELS['p-wardrobe-far'] ? 'p-wardrobe-far' : 'p-wardrobe', at: [0, -1.05, 0] }], { image: sheetOf('field', 'p-wardrobe'), fit: 'file' });
+    // What slides from the back of the one who bears for all: a pile of the same pigs that lie about down there, a metre and a half wide.
+    if (a.foes.some((f) => f.kind === 'allbearer') && MODELS['p-load']) s.model('lead-block', [{ kind: 'glb', name: 'p-load', scale: [0.75, 1.5, 1.25] }], { image: sheetOf(kitOf(a), 'p-load'), fit: 'file' });
     if (a.foes.some((f) => FIGURES[f.kind]?.foe?.tosses)) for (const [part] of JUNK) if (MODELS[part]) s.model('junk-' + part, [{ kind: 'glb', name: part }], { image: sheetOf('field', part), fit: 'file' });
     // Only what a lamp reaches is cut into small pieces for its light.
     // In a narrow street the fronts of the houses stand in the shade, and still one has to see what they are made of.

@@ -49,10 +49,10 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
   };
   const shade = (name: string, x: number, y: number, z: number, yaw: number, scale: [number, number, number], look: string): void => { out.push({ x, z, pic: t.groundOf(a.id, look), look, side: 'near', part: { kind: 'glb', name: 'p-' + name, at: [x, y, z], turn: [0, yaw, 0], scale } }); };
 
-  /** Stones and earth at the foot of a wall, unless something stands there or the floor ends there. */
+  /** Stones and earth at the foot of a wall, unless something stands there or the floor ends there. In the city of lead the foot of the walls is dark, and pale stones before it would seem to float. */
   const fall = (name: string, x: number, f: { y: number; look: string }, z: number, yaw: number, k: number, mid: [number, number]): boolean => {
     const g = floorAt(...mid, f.y - 0.3, f.y + 2), free = name === 'fall-c' ? 0.9 : 1.3; if (!g || Math.abs(g.y - f.y) > 0.02 || inWall(mid[0], f.y + 0.2, mid[1]) || a.props.some((q) => Math.abs(q.at[1] - f.y) < 1 && Math.hypot(q.at[0] - mid[0], q.at[2] - mid[1]) < free) || a.walls.some((q) => (q.door || q.look === 'crate' || q.look === 'rail') && q.y0 < f.y + 1 && q.y1 > f.y && t.apart(q, ...mid) < q.t / 2 + free - 0.6)) return false;
-    stone(name, x, f.y, z, yaw, [k, k, k], '#bdbdbd'); return true;
+    stone(name, x, f.y, z, yaw, [k, k, k], a.id === 'low' ? '#9f9f9f' : '#bdbdbd'); return true;
   };
   // ───── The ground along the walls ─────
   /** The pillar has its triangles used up by what hangs in it. */
