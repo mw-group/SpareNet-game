@@ -19,6 +19,7 @@ export const WORDS: Record<string, Line> = {
   empty: ['Nothing here yet.', 'まだ何もない。', '还什么都没有。'], nextPage: ['Next', '次へ', '下一页'], next: ['Go on', '続ける', '继续'], sealIt: ['Seal it', '印を押す', '按印'], carry: ['You carry #', '所持 #', '身上有 #'],
   after: ['You carry # → @', '所持 # → @', '身上 # → @'], into: ['# go into the @ for good', '#は@に沈み、もう重くない', '# 沉进@里，不再压秤'], notHere: ['Not here.', 'ここではできない。', '这里不行。'],
   // At the lamp
+  go: ['Other lamps', '別の灯へ', '去别的灯'], here: ['here', '今ここ', '在这里'], handOver: ['Give it to her', '渡す', '交给她'], noMore: ['Full', 'もう入らない', '满了'], 'flask-more': ['Draughts', '飲める回数', '能喝几次'], 'flask-better': ['Healing', 'ひと口の回復', '一口的疗效'],
   lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce arms', '武器を鍛える', '强化武器'], undo: ['Take apart (5)', 'ばらす（5）', '拆开（5）'],
   cutLead: ['+#, filled with lead', '+#　鉛を詰める', '+#，灌铅'], cutLeadT: ['Half as heavy again, a little slower. Foes lose their footing sooner.', '五割重く、少し遅い。相手を崩しやすくなる。', '重一半，慢一点，更容易打破对方的架势。'],
   cutHollow: ['+#, hollowed out', '+#　肉を抜く', '+#，镂空'], cutHollowT: ['Half the weight, a little quicker. Foes keep their footing longer.', '重さは半分、少し速い。相手を崩しにくくなる。', '轻一半，快一点，不容易打破对方的架势。'],

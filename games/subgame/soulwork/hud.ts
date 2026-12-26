@@ -1,6 +1,7 @@
 // What lies over the picture while one plays: one small slip with life, breath, the steelyard, broth and weight; the name and life of a boss;
 // what the hand can do, places entered, dying. Quiet, at the edges, nothing that blinks. All that is painted here is one draw, each piece of text one more.
 
+import { flask as flaskOf } from './gear/gear';
 import { FAINT, INK, L, type Screen } from './kit';
 import { large, Slip, Stroke, Yard, type Bit } from './slips';
 import type { Body } from './types';
@@ -138,7 +139,7 @@ export class Hud {
 
   update(dt: number, boss: { body: Body; name: string } | null, playing: boolean, open: boolean): void {
     const w = this.w, h = w.hero, s = this.s; this.passing(dt); if (open === this.on) { this.on = !open; this.p.show(this.on); this.stop.show(this.on); if (this.on) { this.counted(); } }
-    this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); this.count(0, 10, h.drinks); this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
+    this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); { const has = !!flaskOf(w.deeds); this.count(0, 10, h.drinks, has); this.flask.off = !has; this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); } this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
     const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); this.saidT -= dt; if (this.saidT <= 0) this.told.set('');

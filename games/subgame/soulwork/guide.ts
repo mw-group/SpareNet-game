@@ -8,7 +8,7 @@ import type { Area, Deeds, Rest } from './types';
 type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string; at?: string; area?: string; by?: string; deaths?: number; lamps?: number; carries?: true; pressed?: true; empty?: true; road?: true; lines: Words[] }
 /** content/guide.ts. */
-export interface GuideWords { meet: Words[]; lit: Words[]; woke: [deaths: number, line: Words][]; talks: Talk[]; idle: Words[] }
+export interface GuideWords { meet: Words[]; lit: Words[]; flask: Words[]; took: Words; takes: Record<'more' | 'better', { first: Words; then: Words[]; last: Words }>; woke: [deaths: number, line: Words][]; talks: Talk[]; idle: Words[] }
 /** Where he meets her, and how laden he is. */
 export interface Seen { at: string; area: string; load: number }
 
@@ -61,6 +61,13 @@ export class Guide {
       && (!o.deaths || d.deaths >= o.deaths) && (!o.lamps || d.lit.length >= o.lamps) && (!o.carries || d.weight > 0) && (!o.pressed || q.load >= 3) && (!o.empty || d.weight === 0) && (!o.road || !!d.people[ROAD]));
     if (t) { d.done.push(t.id); if (t.by) delete d.people[BY]; if (t.road) delete d.people[ROAD]; return t.lines; }
     const n = count(d, IDLE); d.people[IDLE] = String(n + 1); return this.all.idle.slice(n % this.all.idle.length, (n % this.all.idle.length) + 1);
+  }
+  /** She hands him the flask. */
+  hands(): Words[] { return this.all.flask; }
+  /** He has just given her this; `full`: no more goes in. */
+  takes(d: Deeds, of: 'more' | 'better', full: boolean): Words[] {
+    const q = this.all.takes[of], key = 'guide-took-' + of, n = count(d, key), fresh = !count(d, 'guide-took-more') && !count(d, 'guide-took-better'); d.people[key] = String(n + 1);
+    return [...(fresh ? [this.all.took] : []), full ? q.last : n ? q.then[(n - 1) % q.then.length]! : q.first];
   }
   /** He comes floating back to her lamp. */
   woke(d: Deeds): Words[] {

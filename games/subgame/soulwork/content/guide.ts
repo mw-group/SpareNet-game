@@ -17,6 +17,33 @@ const lit: Words[] = [
     ['The ones ahead have stones tied to their feet.', 'この先の者は、足に石をつないでいる。', '前面那几个，脚上拴着石头。'],
     ['They are slowest when the stone comes down. Wait for that.', '石が落ちたとき、いちばん遅い。それまで待って。', '石头落地的那一下最慢。等到那时候。'],
   ];
+/** She hands him the flask, as soon as the first lamp burns and before the stones are spoken of. */
+const flask: Words[] = [
+    ['Here. Stand it under the lamp, and it fills by itself.', 'はい、これ。灯の下に置けば、ひとりでに満ちるの。', '给你。放在灯底下，自己会满。'],
+    ['Drink when it hurts. Until then, keep it.', '痛くなったら、飲んで。それまでは、とっておいて。', '疼了再喝。不疼，先留着。'],
+  ];
+/** What he brings for the flask: once, whatever it is, then to each kind its first line once and the others by turns, and the last when no more goes in. */
+const took: Words = ['I am not always here. And still you carried it.', 'いつもいるとは限らないのに。持っていてくれたの。', '我不一定在的。你还一直带着。'];
+const takes: Record<'more' | 'better', { first: Words; then: Words[]; last: Words }> = {
+  more: {
+    first: ['Hold the flask. One knot, one mouthful more.', '瓶を持っていて。結び目ひとつで、ひと口ふえる。', '瓶子拿着。打一个结，多一口。'],
+    then: [
+      ['Lend me a finger. Press here.', '指、貸して。ここを押さえて。', '手指借我。按住这里。'],
+      ['I tie them tight.', 'きつく結んでおくね。', '我打得很紧。'],
+      ['Somebody tied this before. It knows the way.', '前にも結んだことのある紐。くせがついている。', '这绳子从前打过结，自己会往那边弯。'],
+    ],
+    last: ['There is no room for another knot.', 'もう、結ぶところがない。', '没有地方再打结了。'],
+  },
+  better: {
+    first: ['A little salt. It will stay with you longer.', '塩を少し。そのほうが、体に残るの。', '放一点盐。喝下去，留得住。'],
+    then: [
+      ['Do not lick it.', 'なめないで。', '别舔。'],
+      ['It melts slowly. Wait.', 'ゆっくり溶けるの。待って。', '化得慢，等一等。'],
+      ['This one is old. Hardly any taste left.', 'これは古い塩。もう、あまり味がしない。', '这块很旧了，不怎么咸。'],
+    ],
+    last: ['Any more, and it would be bitter.', 'これ以上は、苦くなる。', '再放就苦了。'],
+  },
+};
 /** In passing, when he wakes at her lamp, from so many deaths on. */
 const woke: [deaths: number, line: Words][] = [
   [1, ['Got you. A little higher and I could not have reached.', 'つかまえた。もう少し高かったら、届かなかった。', '抓住了。再高一点，我就够不着了。']],
@@ -300,4 +327,4 @@ const idle: Words[] = [
     ['Go on. I will mind the lamp.', '行きなさい。灯は見ているから。', '去吧。灯我看着。'],
   ];
 
-export default { meet, lit, woke, talks, idle };
+export default { meet, lit, flask, took, takes, woke, talks, idle };
