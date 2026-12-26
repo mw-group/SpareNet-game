@@ -25,7 +25,7 @@ const keep = (name, q, seconds) => { if (folder) writeFileSync(`${folder}/${name
 /** What was heard in any of the fights. */
 const all = new Set();
 /** Foes that can be fought already and whose sounds are still being made. */
-const YET = new Set(['allbearer', 'weigher', 'underfloor', 'hungout']); console.log('  without sounds yet: ' + [...YET].join(', '));
+const YET = new Set(['allbearer']); console.log('  without sounds yet: ' + [...YET].join(', '));
 for (const [kind, s] of Object.entries(SORTS)) if (!YET.has(kind)) {
   const own = voices(kind), files = (n) => Object.keys(SOUNDS).filter((f) => f === n || f.replace(/\d+$/, '') === n), later = new Set(Object.keys(VOICES).flatMap(voices));
   for (const n of VOICES[kind] ?? []) ok(files(n).length, `${kind}: no file ${n}`);
@@ -56,7 +56,7 @@ function fight(name, kinds, who, seed, weapon, style) {
 }
 for (const [name, ...of] of [['one-tethered', ['tethered'], 'usual', 5, 'sword', 'roll'], ['leadback', ['leadback'], 'usual', 9, 'sword', 'guard'], ['maul-tethered', ['tethered'], 'usual', 5, 'maul', 'roll'], ['pole-tethered', ['tethered'], 'usual', 5, 'pole', 'guard'], ['hook-and-tethered', ['hookarm', 'tethered'], 'skilled', 4, 'sword', 'guard']]) fight(name, ...of);
 for (let s = 1; s < 12; s++) if (fight('swallower', ['swallower'], 'skilled', s * 31, 'sword', 'roll')) break;
-for (const [name, kinds, style] of [['shutin', ['shutin'], 'roll'], ['catcher', ['catcher'], 'roll'], ['rummagers', ['rummager', 'rummager', 'rummager'], 'roll'], ['leaner', ['leaner'], 'roll'], ['recarver', ['recarver'], 'roll'], ['caller', ['caller', 'tethered'], 'roll'], ['strikers', ['striker', 'striker'], 'roll'], ['ladler', ['ladler'], 'roll'], ['miscast', ['miscast'], 'roll'], ['trimmer', ['trimmer'], 'guard'], ['paving', ['paving'], 'roll'], ['turntaker', ['turntaker'], 'roll'], ['sunk', ['sunk'], 'roll'], ['foundry', ['ladler', 'miscast', 'trimmer'], 'roll']]) for (const seed of [5, 77]) fight(`${name}-${seed}`, kinds, 'skilled', seed, 'sword', style);
+for (const [name, kinds, style] of [['shutin', ['shutin'], 'roll'], ['catcher', ['catcher'], 'roll'], ['rummagers', ['rummager', 'rummager', 'rummager'], 'roll'], ['leaner', ['leaner'], 'roll'], ['recarver', ['recarver'], 'roll'], ['caller', ['caller', 'tethered'], 'roll'], ['strikers', ['striker', 'striker'], 'roll'], ['ladler', ['ladler'], 'roll'], ['miscast', ['miscast'], 'roll'], ['trimmer', ['trimmer'], 'guard'], ['weighers', ['weigher', 'weigher'], 'roll'], ['underfloor', ['underfloor'], 'roll'], ['hungout', ['hungout'], 'roll'], ['paving', ['paving'], 'roll'], ['turntaker', ['turntaker'], 'roll'], ['sunk', ['sunk'], 'roll'], ['foundry', ['ladler', 'miscast', 'trimmer'], 'roll']]) for (const seed of [5, 77]) fight(`${name}-${seed}`, kinds, 'skilled', seed, 'sword', style);
 for (const kind of ['household', 'straightener']) for (let s = 1; s < 9; s++) if (fight(`${kind}-${s}`, [kind], 'skilled', s * 31, 'sword', 'roll')) break;
 // Every move of every foe once, begun by order: each of its sounds comes at its time, also those that hardly ever happen in a fight
 for (const [kind, sort] of Object.entries(SORTS)) if (!YET.has(kind)) for (const move of Object.keys(sort.moves)) {
@@ -67,13 +67,13 @@ for (const [kind, sort] of Object.entries(SORTS)) if (!YET.has(kind)) for (const
   for (const [n, before, , rate = 1] of saysOf(kind, move) ?? []) { const at = begun + (before === 9 ? 0 : Math.max(0, sort.moves[move].hit - before / rate)), i = left.findIndex((l) => (l.n === n || plain(l.n) === n) && Math.abs(l.t - at) < 0.05); ok(i >= 0, `${kind} ${move}: ${n} is not heard at ${(at - begun).toFixed(2)}`); if (i >= 0) { all.add(left[i].n); left.splice(i, 1); } }
 }
 { // Nobody has noticed anything yet: each is heard by what it does all day, and the Household counts itself
-  for (const kind of ['shutin', 'catcher', 'rummager', 'leaner', 'recarver', 'caller', 'household', 'ladler', 'miscast', 'trimmer', 'turntaker']) {
+  for (const kind of ['shutin', 'catcher', 'rummager', 'leaner', 'recarver', 'caller', 'household', 'ladler', 'miscast', 'trimmer', 'turntaker', 'weigher', 'underfloor', 'hungout']) {
     const field = new Yard(G.build(P.deeds('sword', {})), SORTS, [], 7, 12), q = listener([kind]), f = field.call(kind, { x: 0, y: 0, z: 9 }, 180), ear = new Ear(q.ctx, Object.assign(field, { areas: [], deeds: P.deeds('sword', {}), boss: null, lifts: new Map() })); f.stance = 'idle';
     for (let i = 0; i < 24 * 60; i++) { q.at(i * DT); ear.update(DT, false); } const own = voices(kind), heard = q.log.filter((l) => own.includes(l.n) || own.some((n) => n.replace(/\d+$/, '') === l.n)); for (const l of q.log) if (l.n) all.add(l.n);
     ok(kind === 'household' ? heard.length === 28 : heard.length >= 2, `${kind} waits: heard ${heard.length} times in 24 s`);
   }
 }
-{ const kinds = ['shutin', 'catcher', 'rummager', 'household', 'leaner', 'recarver', 'caller', 'straightener', 'striker', 'ladler', 'miscast', 'trimmer', 'paving', 'turntaker', 'sunk'], never = kinds.flatMap(voices).map((n) => n.replace(/\d+$/, '')).filter((n) => ![...all].some((x) => x.replace(/\d+$/, '') === n)); console.log('  in none of these fights: ' + ([...new Set(never)].join(', ') || 'nothing')); }
+{ const kinds = ['shutin', 'catcher', 'rummager', 'household', 'leaner', 'recarver', 'caller', 'straightener', 'striker', 'ladler', 'miscast', 'trimmer', 'paving', 'turntaker', 'sunk', 'weigher', 'underfloor', 'hungout'], never = kinds.flatMap(voices).map((n) => n.replace(/\d+$/, '')).filter((n) => ![...all].some((x) => x.replace(/\d+$/, '') === n)); console.log('  in none of these fights: ' + ([...new Set(never)].join(', ') || 'nothing')); }
 
 { // The land: which air is where, and a walk with steps, doors, a lamp, a lift
   const w = new World(parts({ gear: gears, blows, foes: SORTS }), [areas[0]], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener(areas[0].foes.map((f) => f.kind)), ear = new Ear(q.ctx, w); let t = 0; w.all = [];
@@ -132,6 +132,8 @@ for (const [kind, sort] of Object.entries(SORTS)) if (!YET.has(kind)) for (const
   const at = async (far, s, there = true) => { for (let i = 0; i < s * 60; i++) { h.x = x + far; h.y = y; h.z = z; h.way = 'ground'; h.stance = 'idle'; w.guest = there ? [x, y, z] : null; t += DT; q.at(t); ear.update(DT, false); await null; await null; const v = cloth(); leap = Math.max(leap, Math.abs(v - was)); was = v; } return cloth(); };
   ok(await at(2, 8, false) === 0 && !had('guide-turns'), 'nothing of the lamplighter while she is away'); ok(await at(2, 90) > 0.5, 'her dress'); ok(had('guide-turns') === 1, 'she turns once: ' + had('guide-turns')); ok(had('guide-cord') >= 2 && had('guide-cord') <= 6, 'the cord: ' + had('guide-cord'));
   const lamp = async (id) => { w.deeds.lit.push(id); ear.tell({ t: 'lit', id }); await at(2, 5); }; await lamp('a'); await at(2, 5); ok(!had('guide-slack'), 'the first lamp leaves her up'); await lamp('b'); ok(had('guide-slack') === 1, 'one lamp more and the cord goes slack'); for (let i = 0; i < 9; i++) w.deeds.lit.push('c' + i); await lamp('last'); ok(had('guide-toe') === 1, 'her toe'); 
+  // Told what she does, each of it is heard at its moment, and nothing twice.
+  const sum = () => ['guide-cord', 'guide-turns', 'guide-lifts', 'guide-sways'].map(had).join(' '); w.deeds.lit.length = 2; w.guestDoes = 'idle'; await at(2, 90); const idle = sum(); for (const n of ['up', 'cord', 'sway', 'raise', 'talk', 'talk2', 'nod', 'talk3']) { w.guestDoes = n; await at(2, 9); } const [c, u, l, s] = idle.split(' ').map(Number); ok(sum() === [c + 1, u + 5, l + 1, s + 1].join(' '), `her movements: ${idle}, then ${sum()}`); await at(2, 60); ok(sum() === [c + 1, u + 5, l + 1, s + 1].join(' '), 'nothing by itself any more');
   ok(await at(2, 8, false) === 0, 'gone with her'); ok(leap < 0.03, 'not at once: ' + leap); console.log(`  the lamplighter: cord ${had('guide-cord')} times in a minute and a half, at most ${leap.toFixed(3)} a frame`);
 }
 { // Far down, on the real ground: the drops, the shelves that forget, the slope, two hammers before anybody sees them, lead on the legs, a street that sinks
@@ -153,6 +155,17 @@ for (const [kind, sort] of Object.entries(SORTS)) if (!YET.has(kind)) for (const
     }
     console.log(`  ${id}: ${Object.entries(airs).map(([n, of]) => n + ' at ' + of.join(' ')).join('; ')}`); keep(id, q, t);
   }
+}
+{ // Early Scale Street, made up: every house stops when he comes and goes on when he has passed; a shop puts out its hand
+  const none = { next: [], start: [0, 0, 0, 0], walls: [], rests: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], lamps: [], foes: [] }, homes = ['a', 'b', 'c', 'd', 'e', 'f'];
+  const land = { ...none, id: 'street', floors: [{ p: [[-10, -10, 0], [-10, 120, 0], [10, 120, 0], [10, -10, 0]], look: 'stone', thick: 0.3 }], rests: [{ id: 's-rest', at: [0, 0, 0] }], airs: homes.map((n, i) => ({ air: 'home-' + n, at: [3, 1, 10 + i * 9], r: 15 })), shops: [{ id: 'shop-a', at: [1, 1, 100], yaw: 270 }] };
+  const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w); let t = 0, most = 0, close = 0; w.here = 'street';
+  const plain = (n) => q.log.filter((l) => l.n?.replace(/\d+$/, '') === n), on = () => q.loops.filter((l) => l.to === null && l.n.startsWith('home-')), step = async (z, face = 0) => { h.x = 0; h.y = 0; h.z = z; h.face = face; h.way = 'ground'; h.stance = 'idle'; t += DT; q.at(t); ear.update(DT, false); await null; await null; };
+  for (let z = -8; z < 75; z += 3 * DT) { await step(z); most = Math.max(most, on().length); for (const l of on()) if (Math.hypot(3, 1.5, 10 + homes.indexOf(l.n.slice(-1)) * 9 - z) < 5) close++; }
+  const kinds = new Set(q.loops.filter((l) => l.n.startsWith('home-')).map((l) => l.n)); ok(kinds.size === 6, 'houses heard: ' + [...kinds]); ok(!close, 'a house went on beside him, frames: ' + close); ok(most <= 3, 'houses at once: ' + most); ok(plain('home-stops').length === 6, 'houses that stopped: ' + plain('home-stops').length); ok(plain('home-again').length >= 4, 'houses that went on: ' + plain('home-again').length); const [stops, again] = [plain('home-stops').length, plain('home-again').length];
+  for (let i = 0; i < 240; i++) await step(99.9, 90); ok(plain('hand-out').length === 1, 'the hand comes out: ' + plain('hand-out').length); w.deeds.done.push('sold-shop-a-tin', 'shop-a-1'); for (let i = 0; i < 240; i++) await step(99.9, 90); ok(plain('hand-takes').length === 1 && plain('hand-gives').length === 1 && plain('house-sinks').length === 1, 'bought, and the house sinks'); for (let i = 0; i < 60; i++) await step(90, 90); ok(plain('window-shuts').length === 1, 'the window shuts');
+  w.deeds.done.push('shop-a-3'); ear.tell({ t: 'rested', rest: 's-rest' }); for (let i = 0; i < 400; i++) await step(90); ok(plain('house-lighter').length === 1, 'the house rises'); ok(!plain('far-chain').length && !plain('far-rope').length, 'nothing of the first area');
+  console.log(`  the street: ${stops} houses stopped, ${again} went on, at most ${most} at once`); keep('street', q, t);
 }
 // From one land into the next, on the real ground and both ways: the air never breaks off and never leaps, though the files come late
 for (const [from, to] of [['gate', 'field'], ['gate', 'pillar'], ['field', 'pillar']]) for (const back of [false, true]) {

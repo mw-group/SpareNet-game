@@ -1,0 +1,397 @@
+{
+ "title": "Lighter Than the Dead",
+ "zh": "比死者更轻",
+ "game": "A dark, slow, hard third-person action game. In this world the dead have weight: sorrow, debts and what one could not let go of make a person heavy enough to sink into the earth and rest. A city stole everybody's weight, cast it into lead and hung it on the other end of a scale taller than a mountain, and so lifted itself above the clouds. Then the scale stuck. Those above are too light, drift, and tie stones to their feet so that the wind does not take them. Those below carry the weight of others, are bent and pressed flat and grown together with lead. Nobody can die. The player died once and was weighed wrongly, so he cannot stay dead either. This order is for EARLY SCALE STREET: a steep lane in morning mist, clinging to the outside of the great pillar, the only place in the game where people live an ordinary life. Every morning they are weighed at the door. They are afraid of being heard: as the player comes near a house, it falls silent, and goes on when he has passed. The street is for breathing out; only its back lanes, yards and undersides are dangerous.",
+ "player": "A grown-up player, alone, with headphones or on a phone speaker, tense and attentive. He is afraid of the next corner and loves the moment when a lamp comes in sight. He learns each warning by ear: with closed eyes he should know which creature it is, which blow comes, and exactly when. Warnings of different blows must differ clearly in kind, not only in pitch, and must be loud enough on a phone speaker (above 300 Hz about as loud as an ordinary sword hit, -20 to -24 LUFS).",
+ "mood": "Soft, near, warm, wooden, misty. Small things done by hands that have done them for years. Everything indoors comes through a wall or a paper window. No speech, no single voice, no breath, no cough, no singing. No comic sounds, no blood.",
+ "music": [],
+ "note": "No music in this order. The warnings of the foes (\"before the blow\") stand above 300 Hz at about -24 dB from their first 0.1 s and carry their movement clearly on top of it (accents of 6 to 9 dB, swelling by 7 to 9 dB towards the blow, loudest at the very end, then cut off: the blow is a file of its own). A level carpet is a fault. Loops of the houses: a person at work, with pauses, never a regular pulse; no event that one recognises when it comes round again. Loops: no beginning, no end, nothing in them that one recognises when it comes round again, and audible on a phone: at least a third of their strength above 300 Hz.",
+ "effects": [
+  {
+   "name": "home-a",
+   "seconds": 11,
+   "often": "loops for minutes",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). Somebody cuts vegetables on a board, pushes them into a pot, puts the lid on, cuts again.",
+   "zh": "切菜",
+   "loop": true
+  },
+  {
+   "name": "home-b",
+   "seconds": 11,
+   "often": "loops for minutes",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). Somebody sweeps a wooden floor with a short broom, corner by corner, knocks it out once.",
+   "zh": "扫地",
+   "loop": true
+  },
+  {
+   "name": "home-c",
+   "seconds": 11,
+   "often": "loops for minutes",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). Somebody mends: thread drawn through cloth, a thimble on the table, small scissors.",
+   "zh": "补衣服",
+   "loop": true
+  },
+  {
+   "name": "home-d",
+   "seconds": 11,
+   "often": "loops for minutes",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). Somebody dries bowls and stacks them, one upon the other, careful, never the same distance.",
+   "zh": "收碗",
+   "loop": true
+  },
+  {
+   "name": "home-e",
+   "seconds": 11,
+   "often": "loops for minutes",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). Somebody walks about indoors in wooden clogs, opens a drawer, looks for something, goes back.",
+   "zh": "木屐",
+   "loop": true
+  },
+  {
+   "name": "home-f",
+   "seconds": 11,
+   "often": "loops for minutes",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). Somebody rocks a child to sleep: only the chair, forwards and back, wood on wood, very quiet, not quite even.",
+   "zh": "摇椅子",
+   "loop": true
+  },
+  {
+   "name": "home-stops",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). Somebody outside comes near, and the hand stops in the air: (1) the knife is laid down, (2) the broom is leant against the wall, (3) the chair stays at its rear end. Afterwards nothing at all. One must feel: it is because of me.",
+   "zh": "听见有人来，手停住",
+   "count": 3
+  },
+  {
+   "name": "home-again",
+   "seconds": 1.4,
+   "often": "often",
+   "what": "A HOUSE, heard from the lane through its wall (soft, a little dull, but audible on a phone, about -27 LUFS). He has gone by. One small sound first, as a test, a pause, then a second one, bolder.",
+   "zh": "等他过去，再接着做",
+   "count": 2
+  },
+  {
+   "name": "air-street",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "The lane in the early mist: near, soft, warm, wide but veiled; whatever is far does not arrive. Hardly any wind. About -34 LUFS.",
+   "zh": "清早的街",
+   "loop": true
+  },
+  {
+   "name": "air-under",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "Below the houses and in the back lanes: narrow, cold, the floors of other people overhead, a little damp wood.",
+   "zh": "屋底和后巷",
+   "loop": true
+  },
+  {
+   "name": "air-well",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "A yard between four houses, deep and square; wet cloth moves slowly on the lines overhead.",
+   "zh": "晾衣的天井",
+   "loop": true
+  },
+  {
+   "name": "air-turn",
+   "seconds": 12,
+   "often": "loops for minutes",
+   "what": "The corner of the street and the bell terrace: the mist is gone, suddenly it is high up; a broad steady wind.",
+   "zh": "街的转角，雾散了",
+   "loop": true
+  },
+  {
+   "name": "street-far",
+   "seconds": 3,
+   "often": "now and then",
+   "what": "Somewhere in the mist a handcart goes over paving stones and away round the bend.",
+   "zh": "看不见的地方有人推车",
+   "count": 2
+  },
+  {
+   "name": "bell-morning",
+   "seconds": 5,
+   "often": "now and then",
+   "what": "The bell of the street: bronze, middle-sized, one stroke, not harsh; the whole street hears it, puts its work down and goes to stand on the scale. Obedience in one tone. It dies away within the file.",
+   "zh": "早上的铃"
+  },
+  {
+   "name": "horn",
+   "seconds": 4,
+   "often": "rare, important",
+   "what": "A big brass speaking horn on the bell terrace: first it clears itself, a cough of brass (0 to 0.6 s), then the rise and fall of one sentence inside the metal (1.0 to 3.4 s), a tone like a muted trombone bending; NO word, NO human voice, no vowels; the sentence is written on a sheet.",
+   "zh": "大铜喇叭要说话"
+  },
+  {
+   "name": "door-scale",
+   "seconds": 0.7,
+   "often": "now and then",
+   "what": "The little pan at a house door swings and comes to rest.",
+   "zh": "门口的小秤落定",
+   "count": 2
+  },
+  {
+   "name": "house-sinks",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "A house on its two ropes goes down by a hand's breadth: both ropes tighten, the sill grinds along its neighbour's, and it hangs still. From a little way off.",
+   "zh": "一间屋子往下坠一点"
+  },
+  {
+   "name": "house-lighter",
+   "seconds": 2.2,
+   "often": "rare, important",
+   "what": "Somebody has moved out, and the house rises a little: the ropes go slack by one bend, wood is relieved. As light as good news.",
+   "zh": "一间空了的屋子升上来"
+  },
+  {
+   "name": "hand-out",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "A SHOP is only a window: it is pushed open by a crack, and a hand comes out and lies on the sill, open.",
+   "zh": "窗推开一条缝，手伸出来"
+  },
+  {
+   "name": "hand-takes",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE SHOP: weights are laid into the hand; the hand gives way a little under them, closes, and draws in.",
+   "zh": "重量放进那只手"
+  },
+  {
+   "name": "hand-gives",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE SHOP: what was bought is pushed out over the sill, wrapped in paper.",
+   "zh": "东西推出来"
+  },
+  {
+   "name": "window-shuts",
+   "seconds": 0.6,
+   "often": "now and then",
+   "what": "A window is closed by somebody who does not want to be heard doing it.",
+   "zh": "窗悄悄关上",
+   "count": 2
+  },
+  {
+   "name": "grind",
+   "seconds": 8,
+   "often": "loops for minutes",
+   "what": "A knife-grinder at a wet stone by hand: a long light stroke, a pause, a test with the thumb, two short strokes; patient, thin, clean; not shrill.",
+   "zh": "磨刀",
+   "loop": true
+  },
+  {
+   "name": "grind-stop",
+   "seconds": 0.8,
+   "often": "now and then",
+   "what": "The grinder lays the blade down on the stone.",
+   "zh": "磨刀的停手"
+  },
+  {
+   "name": "chute-slide",
+   "seconds": 4,
+   "often": "rare, important",
+   "what": "He lets himself into the chute: black, sheet iron, he slides faster and faster (0 to 3.4 s), round two bends, and lands on a slope of cold lead: dull, thick, quiet (3.5 s).",
+   "zh": "滑进滑道"
+  },
+  {
+   "name": "weigh-puts",
+   "seconds": 1.7,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. It weighs first: the pan is set down before the player's feet (0.3 s), the chains settle, the needle takes its time and everything is still from 1.0 to 1.6 s. One must not dare to move.",
+   "zh": "秤盘搁到你脚下"
+  },
+  {
+   "name": "weigh-nods",
+   "seconds": 1.1,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. Nothing upon him: the beam becomes level, the pan is drawn back, it goes on. Relief.",
+   "zh": "没有重量，它点头"
+  },
+  {
+   "name": "weigh-bends",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. A heap of weights lies on the ground: it bends down over it, joint after joint of the stack of pans, and lays the weights on its pan one after the other, absorbed. For the player: its back is open.",
+   "zh": "弯腰称地上那堆"
+  },
+  {
+   "name": "weigh-dips",
+   "seconds": 0.9,
+   "often": "very often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. Before the blow: the heavy weight behind goes UP, chain links run, it hangs (0.65 s), and the front end falls; the blow comes exactly at the end of the file. A falling line.",
+   "zh": "后头翘起来"
+  },
+  {
+   "name": "weigh-tips",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. Before the blow: this time the front pan goes UP, light and thin, and the weight BEHIND comes down; the blow comes exactly at the end. A rising line, clearly the opposite of the other: do not stand behind it.",
+   "zh": "前头翘起来"
+  },
+  {
+   "name": "weigh-turns",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. Before the blow: the entire beam twists away, chains wind round it, and it lets go and spins; the blow comes exactly at the end.",
+   "zh": "身子拧过去"
+  },
+  {
+   "name": "weigh-draws",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. Before a kick: one thin iron-shod leg is drawn back, scrapes, and comes; the blow comes exactly at the end.",
+   "zh": "腿往后收"
+  },
+  {
+   "name": "weigh-lands-pan",
+   "seconds": 0.7,
+   "often": "very often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. The front end comes down: thin bronze plate and hook on stone. Loudest within the first 0.01 s. About -18 LUFS.",
+   "zh": "前头的盘落下",
+   "count": 2
+  },
+  {
+   "name": "weigh-lands-weight",
+   "seconds": 0.7,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. The rear end comes down: a solid iron weight on stone, short, dead. Loudest within the first 0.01 s. About -17 LUFS.",
+   "zh": "后头的砣落下"
+  },
+  {
+   "name": "weigh-sweeps",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. The beam comes round in one circle with its chains. Loudest at 0.1 s.",
+   "zh": "转一圈"
+  },
+  {
+   "name": "weigh-takes",
+   "seconds": 1.0,
+   "often": "now and then",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. With its third hit it takes some of the weight he carries: he becomes lighter, and the stack of pans on its back sinks a little deeper. Unpleasantly polite.",
+   "zh": "从你身上拿走几斤"
+  },
+  {
+   "name": "weigh-returns",
+   "seconds": 1.9,
+   "often": "now and then",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. It has fallen, and gives all back: the stack of pans comes loose from top to bottom, one after the other, and what lay in them runs to the player. Rich, just.",
+   "zh": "全还给你"
+  },
+  {
+   "name": "weigh-walks",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. One step: a thin long leg, and one pan after the other taps along its spine.",
+   "zh": "收早秤的走",
+   "count": 3
+  },
+  {
+   "name": "weigh-near",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. Nobody is there. It weighs a doorstep, waits for the needle, nods.",
+   "zh": "没看见你的时候",
+   "count": 2
+  },
+  {
+   "name": "weigh-dies",
+   "seconds": 1.8,
+   "often": "now and then",
+   "what": "THE EARLY WEIGHER. Goes from door to door every morning to fetch what is too much; tall, thin; its back is a beam, the pan in front, the weight behind, a stack of pans along it like a spine. It folds up at the joints, front end first, the beam last.",
+   "zh": "收早秤的倒下"
+  },
+  {
+   "name": "under-lifts",
+   "seconds": 0.75,
+   "often": "very often",
+   "what": "THE ONE UNDER THE FLOOR. It has nailed itself and its things in under the boards; it hears only who is heavy. Before the blow: nails move upwards in old wood beside his feet, the board lifts by a finger (0 to 0.35 s), stops, then by a hand (0.55 s); the hand comes exactly at the end. Clear from the first moment: go away from there.",
+   "zh": "板顶起一条缝"
+  },
+  {
+   "name": "under-grabs",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "THE ONE UNDER THE FLOOR. It has nailed itself and its things in under the boards; it hears only who is heavy. A dry quick hand closes round an ankle and holds it by the cloth. Loudest within the first 0.03 s.",
+   "zh": "抓住脚踝"
+  },
+  {
+   "name": "under-misses",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "THE ONE UNDER THE FLOOR. It has nailed itself and its things in under the boards; it hears only who is heavy. The hand has caught nothing: the palm lands flat on the board (at once), and the fingers feel about, one after the other. For the player: strike now.",
+   "zh": "抓空，手趴在板上"
+  },
+  {
+   "name": "under-near",
+   "seconds": 1.3,
+   "often": "now and then",
+   "what": "THE ONE UNDER THE FLOOR. It has nailed itself and its things in under the boards; it hears only who is heavy. Beneath the boards a finger-nail follows an old groove by half an inch, and stops.",
+   "zh": "重的人从上面走过",
+   "count": 3
+  },
+  {
+   "name": "under-dies",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "THE ONE UNDER THE FLOOR. It has nailed itself and its things in under the boards; it hears only who is heavy. It lets go; a small thing it had kept for a long time rolls away over the boards underneath, and nobody picks it up.",
+   "zh": "压在底下的不动了"
+  },
+  {
+   "name": "hung-fills",
+   "seconds": 0.9,
+   "often": "very often",
+   "what": "THE HUNG-OUT ONE. Weighed every day until nothing was left; at home they pegged it to the washing line so that it should not blow away. A coat with somebody still in it. Before the blow: wet cloth fills from below as if the wind went into it, both sleeves open, the line sags; it comes down over him exactly at the end of the file.",
+   "zh": "从下往上鼓起来"
+  },
+  {
+   "name": "hung-sleeve",
+   "seconds": 0.65,
+   "often": "often",
+   "what": "THE HUNG-OUT ONE. Weighed every day until nothing was left; at home they pegged it to the washing line so that it should not blow away. A coat with somebody still in it. Before the blow: one wet sleeve swings back and hangs an instant; it lashes exactly at the end.",
+   "zh": "袖子往后扬"
+  },
+  {
+   "name": "hung-covers",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE HUNG-OUT ONE. Weighed every day until nothing was left; at home they pegged it to the washing line so that it should not blow away. A coat with somebody still in it. A big wet coat falls over somebody: all other sounds become close and dull. Loudest within the first 0.05 s.",
+   "zh": "整件罩下来"
+  },
+  {
+   "name": "hung-slaps",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "THE HUNG-OUT ONE. Weighed every day until nothing was left; at home they pegged it to the washing line so that it should not blow away. A coat with somebody still in it. A wet sleeve slaps. Flat, short. Loudest within the first 0.01 s.",
+   "zh": "袖子甩到"
+  },
+  {
+   "name": "hung-slides",
+   "seconds": 0.9,
+   "often": "often",
+   "what": "THE HUNG-OUT ONE. Weighed every day until nothing was left; at home they pegged it to the washing line so that it should not blow away. A coat with somebody still in it. It moves along its line: wooden pegs slide over a taut rope, one after the other.",
+   "zh": "沿着绳子过来",
+   "count": 3
+  },
+  {
+   "name": "hung-near",
+   "seconds": 1.6,
+   "often": "now and then",
+   "what": "THE HUNG-OUT ONE. Weighed every day until nothing was left; at home they pegged it to the washing line so that it should not blow away. A coat with somebody still in it. It hangs among the washing; a drop falls from the hem; the line creaks once although there is no wind.",
+   "zh": "没看见你的时候",
+   "count": 2
+  },
+  {
+   "name": "hung-dies",
+   "seconds": 2.4,
+   "often": "now and then",
+   "what": "THE HUNG-OUT ONE. Weighed every day until nothing was left; at home they pegged it to the washing line so that it should not blow away. A coat with somebody still in it. The line gives (at once, thin), and it comes down slowly, very slowly, lighter than any cloth should be, and lies flat at 2.0 s.",
+   "zh": "绳子断，慢慢飘下来"
+  }
+ ]
+}

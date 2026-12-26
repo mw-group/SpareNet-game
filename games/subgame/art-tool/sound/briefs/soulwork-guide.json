@@ -52,6 +52,21 @@
    "often": "once in the game",
    "what": "After a very long time one bare toe touches the ground: a single grain of sand turns on stone beneath it. Tiny, very near, dry, clear. The quietest great event of the game. About -31 LUFS.",
    "zh": "脚尖碰到地"
+  },
+  {
+   "name": "guide-lifts",
+   "seconds": 1.1,
+   "often": "after every death",
+   "what": "The player has died and comes floating back in the dark; she lifts her lamp a little higher so that he finds the way. The iron handle turns softly in its two eyes, the flame leans and stands up again, a sleeve slips down her arm. Comforting. About -29 LUFS.",
+   "zh": "把灯举高",
+   "count": 2
+  },
+  {
+   "name": "guide-sways",
+   "seconds": 1.8,
+   "often": "rarely",
+   "what": "A blade went through the air beside her: its wind pushes her away and the cord swings her back. A quick breath of linen, one second of drifting, the cord drawing tight at about 1.1 s, stillness. No hit, no pain. About -28 LUFS.",
+   "zh": "被风推开又荡回来"
   }
  ]
 }

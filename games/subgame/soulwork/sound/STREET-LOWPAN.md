@@ -1,7 +1,7 @@
 # 早秤街、冷铸坊、秤柱下段加低盘的声音单子（08，第二稿）
 
 只写什么时候响、要人有什么感觉。早秤街和冷铸坊照 04 已通过的 `docs/STREET.md`、`docs/FOUNDRY.md`；低盘还是照 02 的 `docs/FOES2.md` 第一稿，`LOWPAN.md` 写好了再改。
-一个都还没做。灰盒走过一轮、招式的时刻定了，才写成 Codex 的需求。名字先占着，和已有的不重。
+12-26 20:15：冷铸坊、早秤街和低盘的怪物、地方声做好并接进游戏，名字以 `sounds.ts` 和 `ear.ts` 为准，和下面的有些不同（要求在 `art-tool/sound/briefs/soulwork-cast.json`、`-low`、`-street`、`-bear`）。还没有接的：大勺（`bucket-pull` `bucket-pours` `bucket-sets` `cast-breaks`）等玩法做出来；铃、喇叭、滑道、磨刀、推车等早秤街的灰盒；它们的文件都在。
 
 标 **先** 的，没有它就打不了、看不懂，灰盒一定就要做；其余的跟正式模型一起。
 
