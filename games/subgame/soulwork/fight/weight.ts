@@ -23,6 +23,8 @@ const FEELS: Record<string, Feel> = {
   sword,
   maul: { chips: 10, speed: 4.4, size: 1.7, fan: 170, long: 0.55, dust: 4, lean: 24, back: 6, turned: 20, end: { lean: 17, chips: 12, near: 0.14 } },
   pole: { chips: 8, speed: 6, size: 1, fan: 64, long: 0.7, dust: 0, lean: 12, back: 17, turned: 11, end: { lean: 6, chips: 10, near: 0.09 } },
+  pendulum: { chips: 9, speed: 4, size: 1.4, fan: 140, long: 0.5, dust: 2, lean: 21, back: 8, turned: 17, end: { lean: 13, chips: 11, near: 0.12 } },
+  'coat-stand': { chips: 7, speed: 4.4, size: 1.1, fan: 90, long: 0.55, dust: 0, lean: 14, back: 13, turned: 16, end: { lean: 8, chips: 10, near: 0.1 } },
   hook: { ...sword, chips: 5, size: 0.8, lean: 9, back: 17 },
   shears: { ...sword, chips: 5, size: 0.8, fan: 90, lean: 10, back: 17 },
 };

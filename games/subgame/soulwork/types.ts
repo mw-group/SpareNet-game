@@ -11,7 +11,9 @@ export interface Spot { x: number; y: number; z: number }
 /** A convex, flat slab: its corners in order, each [x, z, y]. Slanted is allowed, bent is not (use two). `thick` is measured downwards. */
 export interface Floor { p: [number, number, number][]; look: string; thick?: number;
   /** A bridge or board: gives way under a hero more laden than this (0 to 3). */
-  bears?: number }
+  bears?: number;
+  /** Is there only once this door is open: a wall that fell over and lies as a slope. */
+  door?: string }
 /** An upright slab from a to b, t thick, between the heights y0 and y1. With `door` it is gone once that door is open; 'left-<who>' opens when that person has gone for good. */
 export interface Wall { a: [number, number]; b: [number, number]; y0: number; y1: number; t: number; look: string; door?: string }
 interface Placed { id: string; at: [number, number, number]; yaw?: number }
@@ -36,7 +38,9 @@ export interface Link { id: string; kind: 'ladder' | 'lift'; low: [number, numbe
   /** A lift that goes down only under a hero at least this laden (0 to 3), or with a heap left on it that is. */
   needs?: number;
   /** The area at its other end: it goes only once that is there. */
-  to?: string }
+  to?: string;
+  /** A ladder that is none: `holes` cut into the rock, close together below, farther and farther apart above. */
+  look?: 'holes' }
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
 export interface Room { id: string; boss: string; /** Item the hero holds once the boss is down. */ gives?: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
 export interface Area {
@@ -54,6 +58,8 @@ export interface Area {
   doors: Door[]; links: Link[]; rooms: Room[];
   /** Boards and things that say something when looked at: the id is the one in content/places.ts. */
   signs?: Placed[];
+  /** Where things fall from above: the middle of the spot on the ground and how far its shadow reaches. `first`: falls at once when one comes here, where nobody stands. */
+  falls?: { id: string; at: [number, number, number]; r: number; first?: boolean }[];
   /** Only for the eye, never in the way: model, place, turn, size. */
   props: { model: string; at: [number, number, number]; yaw?: number; scale?: number }[];
   lamps: { at: [number, number, number]; color?: string; radius: number }[];
@@ -191,7 +197,11 @@ export type News =
   | { t: 'talk'; who: string }
   | { t: 'read'; id: string }
   /** A board gave way under the hero. */
-  | { t: 'broke' }
+  | { t: 'broke'; at: Spot }
+  /** A blow went along with the beat of its weapon, so many in a row; the glass in his hand broke; what lay there broke his fall. */
+  | { t: 'beat'; who: Body; row: number }
+  | { t: 'shattered'; who: Body; at: Spot }
+  | { t: 'burst'; at: Spot }
   /** Lumps of lead fall out of it. */
   | { t: 'shed'; who: Body; count: number }
   | { t: 'room' | 'won'; room: string; boss: Body }

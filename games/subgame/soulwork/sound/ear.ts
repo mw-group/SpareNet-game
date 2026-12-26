@@ -131,6 +131,10 @@ export class Ear {
       case 'found': this.after(this.now.has('gate-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'read': this.play('paper', null, 0.8); break;
       case 'broke': this.play('laden-topple', null, 0.9, 1.5); break;
+      // Borrowed until these have their own.
+      case 'beat': this.play('scale-small', null, 0.6 + 0.1 * Math.min(4, n.row), 0.9 + 0.12 * n.row); break;
+      case 'shattered': this.play('hit-iron', n.at, 1, 1.35); break;
+      case 'burst': this.play('land', null, 0.5, 0.7); break;
       case 'room': this.play('mist'); this.voiceT = 2; this.music('boss1', 1.2, 0.55); for (const n of ['boss2', 'boss3']) this.idle.set(n, 0); void this.ctx.load(['boss2', 'boss3']); break;
       case 'won': this.music('', 2.5); this.after(7.5, 'scale-moves'); break;
       default: break;

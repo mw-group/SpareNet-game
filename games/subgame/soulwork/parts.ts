@@ -29,7 +29,7 @@ export function parts(t: Tables): Parts {
     forget: (ids) => (ids ? pack.forget(ids) : pack.reset()),
     awake: (b) => pack.awake(b.id), rouse: (b) => pack.wake(b.id), phase: (b) => pack.phase(b.id), shed: (b) => (t.foes[b.sort].sheds ?? []).filter((q) => b.hp <= b.hpMax * q).length,
     heroStep: fight.heroStep, foeStep: fight.foeStep, heroFalls: fight.heroFalls, land: fight.land, fallen: fight.fallen,
-    fly: (f, dt) => { for (const d of fight.fly(f, dt)) { pack.hear(d.at, d.who); f.tell({ t: 'lead-fell', at: d.at }); } }, flying: () => (field ? fight.flying(field.hero) : []),
+    fly: (f, dt) => { for (const d of fight.fly(f, dt)) { if (fight.soft(d.what)) continue; pack.hear(d.at, d.who); f.tell({ t: 'lead-fell', at: d.at }); } }, flying: () => (field ? fight.flying(field.hero) : []),
     leave: gear.leave, loud: gear.loudness,
     grade: (d, more) => grade[gear.tierAt((gear.wornWeight(d) + d.weight + more) / gear.bears(d)).id],
   };

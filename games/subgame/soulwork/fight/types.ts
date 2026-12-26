@@ -76,6 +76,16 @@ export interface Move extends Edge {
   aloft?: readonly [from: number, to: number];
   /** Whom it grabs is carried to `carry` of its place in the area and set down there; without one, at its feet. */
   carry?: boolean;
+  /** Between these moments its plate does not count: it has to open up to strike. */
+  bare?: readonly [from: number, to: number];
+  /** It strikes whoever is in the way, its own kind as well. Taking hold of one of those only hurts and throws it down. */
+  wild?: boolean;
+  /** It has a beat of its own: whoever asks for the next blow within `wide` seconds of `next` goes along with it, and the row goes on. Otherwise it begins anew; asked for too early, that one does only `rash` (a weapon may say otherwise, see Build.early). */
+  beat?: { wide: number; rash: number };
+  /** Between these moments it takes hold of a blow from the front that could be turned aside, and wrings it away; it takes `turns` off the balance. */
+  catches?: { from: number; to: number; turns: number };
+  /** Lets something fly at `hit` instead of touching by itself: at the chest of whom it is meant for. `speed` in metres a second, `r` half its width. */
+  lob?: { what: string; speed: number; r: number };
 }
 
 export interface Shield {
@@ -84,6 +94,12 @@ export interface Shield {
   hard: number;
   /** Seconds after raising it in which it turns a blow aside, and what that takes off the other's balance; null: too heavy for that. */
   parry: readonly [from: number, to: number] | null; turns: number;
+  /** Held up it also keeps off small things that come down from above. */
+  over?: boolean;
+  /** Held up while falling it carries whoever is light. */
+  floats?: boolean;
+  /** The first blow it stops breaks it: the splinters do this to the one who struck, and until the next rest it is only `then`. */
+  glass?: { damage: number; push: number; then: Shield };
 }
 
 /** How one grade of load moves (the numbers are 05's). */
@@ -110,6 +126,14 @@ export interface Build {
   firm?: number;
   /** Extra seconds in which nothing touches a roll. */
   ghost?: number;
+  /** Share of the harm of a fall that counts, against 1. */
+  falls?: number;
+  /** Share of the damage that counts of what is thrown at him or comes down on him. */
+  pads?: number;
+  /** The blow after a deflect does so many times as much, for three seconds. */
+  sting?: number;
+  /** What a blow of a weapon with a beat still does when asked for too early, against 1. */
+  early?: number;
 }
 
 /** What the fight needs to know of a kind of foe. foes/types.ts adds what the head needs. */
@@ -123,7 +147,9 @@ export interface Sort {
   /** Share of a blow that counts, unless its move says otherwise from `soft` on. */
   taken?: number;
   /** Lead on the back: blows from behind, within so many degrees to each side, do so little and are thrown back. */
-  plate?: { back: number; taken: number };
+  plate?: { back: number; taken: number;
+    /** The same in front: whatever comes from within so many degrees to each side of its nose. */
+    front?: number };
   /** Cannot be stabbed in the back. */
   wary?: boolean;
   /** Too large to be thrown down or moved about by an execution. */
@@ -153,13 +179,19 @@ export interface Common {
   bite: { kill: number; backstab: number }; gulp: number;
   open: number;
   /** A small thing thrown: when it leaves the hand, metres it goes without an aim, metres a second, damage. */
-  toss: { at: number; far: number; speed: number; damage: number };
+  toss: { at: number; far: number; speed: number; damage: number;
+    /** What flies otherwise than a crumb. `lies`: it stays where it comes down and breaks one fall. */
+    things?: Record<string, { far: number; speed: number; damage: number; lies?: boolean }> };
 }
 
 /** Wished besides the rest of Wish: throw this thing (only when there is one in the bag), towards this spot if nobody is kept in view. */
 export interface Toss { toss?: string; aim?: { x: number; y: number; z: number } | null }
 /** Something in the air: where it is, where it was a step ago, and how fast it goes. */
-export interface Shot { id: number; what: string; x: number; y: number; z: number; was: { x: number; y: number; z: number }; vx: number; vy: number; vz: number; t: number }
+export interface Shot { id: number; what: string; x: number; y: number; z: number; was: { x: number; y: number; z: number }; vx: number; vy: number; vz: number; t: number;
+  /** Thrown by a foe, with this move: it is meant for the hero. */
+  by?: Body; mv?: Move }
+/** Something heavy comes down from above. `small`: a guard that covers the head keeps it off. */
+export interface Falling { r: number; damage: number; push: number; small?: boolean }
 /** Where it came down, and whom it struck. */
 export interface Drop { what: string; at: { x: number; y: number; z: number }; who: Body | null }
 
@@ -191,6 +223,10 @@ export interface Mind {
   door: { x: number; z: number } | null;
   /** What he throws and where to; what is in the air; the number of the next one. */
   toss: string; aim: { x: number; y: number; z: number } | null; shots: Shot[]; shot: number;
+  /** When in this blow the next one was asked for, -1 not yet; how many in a row went with the beat. */
+  tap: number; swing: number;
+  /** Seconds the next blow is still keener; the glass in his shield is broken; what lies about and breaks a fall. */
+  keen: number; cracked: boolean; pads: { x: number; y: number; z: number }[];
   /** How often it was interrupted in a row. */
   row: number;
 }

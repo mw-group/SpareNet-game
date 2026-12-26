@@ -17,7 +17,7 @@ const common: Common = {
   },
   speed: { walk: 1.6, jog: 4.4, run: 6.6, guard: 2.2, drink: 1.3 },
   cost: { roll: 22, backstep: 12, run: 13, parry: 6 }, backstep: { metres: 1.7, safe: 0.16 },
-  buffer: 0.42, fresh: 0.4, calm: 3, whole: 0.35, bite: { kill: 0.6, backstab: 0.55 }, gulp: 0.62, open: 2.2, toss: { at: 0.3, far: 11, speed: 15, damage: 4 },
+  buffer: 0.42, fresh: 0.4, calm: 3, whole: 0.35, bite: { kill: 0.6, backstab: 0.55 }, gulp: 0.62, open: 2.2, toss: { at: 0.3, far: 11, speed: 15, damage: 4, things: { pillow: { far: 2.2, speed: 3.6, damage: 0, lies: true } } },
 };
 
 const m = (id: string, hit: number, miss: number, free: number, damage: number, push: number, cost: number, rest: Partial<Move> & { reach: number }): Move =>
@@ -84,10 +84,41 @@ const shears: Record<string, Move> = {
   kill: m('kill', 0.6, 0.6, 1.6, 110, 0, 0, { reach: 2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 121, 0, 0, { reach: 2, stop: 0.12 }),
 };
 
+/** The pendulum of a clock: it goes at its own pace, to and fro. Whoever waits for it strikes harder with each of the three; whoever hurries it gets little. */
+const beat: Move['beat'] = { wide: 0.13, rash: 0.65 };
+const pendulum: Record<string, Move> = {
+  light1: m('light1', 0.46, 0.62, 1.4, 30, 24, 25, { shape: 'sweep', path: [95, -90], reach: 2.35, step: 0.8, from: 0.24, to: 0.54, next: 0.98, roll: 1, block: 1.08, force: 2, turn: 240, lock: 0.34, stop: 0.1, shove: 0.9, hard: 2, beat, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.46, 0.62, 1.4, 36, 28, 25, { shape: 'sweep', path: [-95, 90], reach: 2.35, step: 0.8, from: 0.24, to: 0.54, next: 0.98, roll: 1, block: 1.08, force: 2, turn: 240, lock: 0.34, stop: 0.1, shove: 0.9, hard: 2, beat, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.46, 0.62, 1.4, 45, 36, 27, { shape: 'sweep', path: [100, -95], reach: 2.35, step: 0.8, from: 0.24, to: 0.54, next: 0.98, roll: 1, block: 1.08, force: 2, turn: 240, lock: 0.34, stop: 0.13, shove: 0.9, hard: 2, beat, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.7, 0.8, 1.6, 46, 42, 34, { shape: 'thrust', wide: 0.42, reach: 2.45, step: 0.9, from: 0.44, to: 0.72, roll: 1.2, force: 3, turn: 180, lock: 0.56, stop: 0.14, shove: 1.3, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.44, 0.58, 1.25, 36, 30, 28, { shape: 'sweep', path: [100, -80], reach: 2.35, step: 2, from: 0, to: 0.5, roll: 1, force: 2, turn: 120, stop: 0.11, shove: 1, hard: 2 }),
+  'roll-hit': m('roll-hit', 0.34, 0.46, 1.08, 28, 22, 24, { shape: 'sweep', path: [-90, 70], reach: 2.3, step: 0.7, from: 0.06, to: 0.4, next: 0.86, roll: 0.84, force: 2, stop: 0.09, shove: 0.8, hard: 2, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 1.1, 76, 76, 26, { shape: 'burst', reach: 1.8, force: 3, parry: false, roll: 0.9, stop: 0.14, shove: 1.1 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 84, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.17 }), backstab: m('backstab', 0.55, 0.55, 1.5, 66, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.17 }),
+};
+
+/** A coat stand: long, clumsy near by. The strong blow first holds out its forked hooks and wrings away whatever is caught in them. */
+const stand: Record<string, Move> = {
+  light1: m('light1', 0.4, 0.54, 1.06, 22, 16, 21, { shape: 'sweep', path: [65, -55], inner: 0.6, reach: 3, step: 0.4, from: 0.2, to: 0.44, next: 0.74, roll: 0.74, block: 0.76, tip: 1.3, hard: 2, stop: 0.06, shove: 0.7, turn: 320, then: { light: 'light2', heavy: 'heavy' } }),
+  light2: m('light2', 0.36, 0.48, 1.04, 23, 17, 21, { shape: 'thrust', wide: 0.26, inner: 0.7, reach: 3.3, step: 0.6, from: 0.16, to: 0.4, next: 0.74, roll: 0.72, block: 0.74, tip: 1.4, hard: 2, stop: 0.06, shove: 0.9, turn: 320, then: { light: 'light3', heavy: 'heavy' } }),
+  light3: m('light3', 0.44, 0.58, 1.14, 27, 22, 23, { shape: 'sweep', path: [-75, 65], inner: 0.6, reach: 3.1, step: 0.5, from: 0.24, to: 0.48, next: 0.84, roll: 0.84, block: 0.86, tip: 1.3, hard: 2, stop: 0.08, shove: 1, turn: 300, then: { light: 'light1', heavy: 'heavy' } }),
+  heavy: m('heavy', 0.66, 0.8, 1.42, 32, 30, 30, { shape: 'thrust', wide: 0.34, inner: 0.5, reach: 3.1, step: 0.7, from: 0.46, to: 0.7, roll: 1.1, block: 1.14, force: 2, turn: 240, lock: 0.56, tip: 1, catches: { from: 0.1, to: 0.5, turns: 36 }, stop: 0.1, shove: 1.2, through: true, then: { light: 'light1' } }),
+  'run-hit': m('run-hit', 0.34, 0.54, 1.12, 27, 20, 25, { shape: 'thrust', wide: 0.3, inner: 0.5, reach: 3.1, step: 2.6, from: 0, to: 0.5, roll: 0.86, force: 2, turn: 80, stop: 0.09, shove: 1.1, hard: 2 }),
+  'roll-hit': m('roll-hit', 0.28, 0.4, 0.94, 20, 14, 20, { shape: 'sweep', path: [-80, 60], reach: 2.8, next: 0.66, roll: 0.64, tip: 1.2, hard: 2, stop: 0.05, shove: 0.6, then: { light: 'light1' } }),
+  'fall-hit': m('fall-hit', 0.02, 0.1, 1, 62, 60, 22, { shape: 'burst', reach: 1.5, force: 3, parry: false, roll: 0.8, stop: 0.12, shove: 0.9 }),
+  kill: m('kill', 0.6, 0.6, 1.6, 74, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }), backstab: m('backstab', 0.55, 0.55, 1.5, 60, 0, 0, { shape: 'thrust', wide: 0.3, reach: 2.2, stop: 0.12 }),
+};
+
 const lid: Shield = { keeps: 0.8, steady: 0.35, hard: 1, parry: [0.02, 0.19], turns: 50 };
 const door: Shield = { keeps: 1, steady: 0.6, hard: 2, parry: null, turns: 0 };
 /** Nothing in the left hand: the weapon itself is held up. It turns a blow aside, but it stops little. */
 const blade: Shield = { keeps: 0.45, steady: 0, hard: 0, parry: [0.02, 0.16], turns: 45 };
 
-const blows = { common, arms: { sword, maul, pole, hook, shears }, shields: { lid, door, blade } };
+/** Wide and thin: it keeps off what is light, in front and from above. A real blow goes half through it. */
+const umbrella: Shield = { keeps: 0.55, steady: 0.1, hard: 0, parry: [0.02, 0.17], turns: 38, over: true, floats: true };
+/** A casement: one sees through it. The glass stops one blow whole and goes into the face of whoever struck. */
+const frame: Shield = { keeps: 0.3, steady: 0, hard: 0, parry: [0.02, 0.21], turns: 55 };
+const casement: Shield = { keeps: 0.9, steady: 0.5, hard: 1, parry: [0.02, 0.17], turns: 45, glass: { damage: 20, push: 26, then: frame } };
+
+const blows = { common, arms: { sword, maul, pole, hook, shears, pendulum, 'coat-stand': stand }, shields: { lid, door, blade, umbrella, casement } };
 export default blows;

@@ -232,7 +232,10 @@ export class Play {
       case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
       case 'other-side': case 'too-light': u.tell(say(n.t)); break;
-      case 'broke': s.burst('chip', feet(h), 14, 3, 0.8, 1.6); break;
+      case 'broke': s.burst('chip', n.at, 11, 3, 0.8, 1.6); s.burst('dust', n.at, 5, 1.6, 0.7, 1.4); break;
+      case 'beat': s.burst('lead', chest(h), 2 + n.row, 1.4, 0.4, 0.5); break;
+      case 'shattered': s.burst('spark', n.at, 10, 5, 0.5, 0.7); break;
+      case 'burst': s.burst('dust', n.at, 5, 1.8, 0.9, 1.3); break;
       case 'found': {
         s.shows('take');
         if (n.item === 'crumb') { u.teach('try-toss'); u.counted(); this.ctx.input.controls(this.buttons()); }
