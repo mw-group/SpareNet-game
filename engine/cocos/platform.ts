@@ -30,6 +30,7 @@ export function createPlatform(rt: Runtime): Platform {
       break: async () => { emit('ad_break'); await ads.break(); },
       reward: async () => { emit('ad_reward'); return ads.reward(); },
       get rewardReady() { return ads.rewardReady; },
+      banner: (where) => { if (where !== 'top' && where !== 'bottom' && where !== 'none') throw new Error(`[mw] ads.banner: "${String(where)}" is not 'top', 'bottom' or 'none'`); ads.banner(where); },
     },
     pay: {
       buy: async (productId) => { emit('buy', { productId }); return false; },

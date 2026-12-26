@@ -553,6 +553,14 @@ export interface Ads {
   reward(): Promise<boolean>;
   /** Whether a rewarded ad is available now (to decide whether to show a "watch an ad to revive" button). */
   readonly rewardReady: boolean;
+  /**
+   * A strip of advertising above or below the game's picture, when the game wants one: `banner('bottom')`, `banner('top')`,
+   * and `banner('none')` to take it away. It stays through changes of scene until the game says otherwise. The strip never
+   * covers the game: the picture gets that much smaller and is fitted again, so call it at a quiet moment (a menu, a result
+   * screen), not in the middle of play. Only the Nendory phone app shows it; on a web page the places around the game are the
+   * site's and this does nothing. Subscribers see none. Nothing is told back: there may be no ad to show.
+   */
+  banner(where: 'top' | 'bottom' | 'none'): void;
 }
 
 export interface Pay {

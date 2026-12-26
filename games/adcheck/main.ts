@@ -26,6 +26,12 @@ export default defineGame({
         const got = await ctx.platform.ads.reward();
         say('after reward', { ticks, got });
         line.set(got ? 'reward' : 'no reward');
+        // A strip below the picture, the same once more (asked only once), then away again.
+        ctx.platform.ads.banner('bottom');
+        ctx.platform.ads.banner('bottom');
+        await ctx.time.wait(0.5);
+        ctx.platform.ads.banner('none');
+        say('after banner', { ticks });
       },
     },
   },

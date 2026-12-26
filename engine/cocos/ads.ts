@@ -4,6 +4,8 @@
 // provider. Without that file, or with a provider this build does not know, nothing is shown and
 // the game simply goes on. Known today: 'adsense' (Google's H5 Games Ads, Ad Placement API).
 // Inside the Nendory app the app shows the ads itself (AdMob): the game asks it and waits for its word.
+// There the game may also ask for a strip of advertising above or below its picture (a banner); on a web
+// page the places around the game belong to the site, and the same call does nothing.
 
 import { playConfig, type PlayConfig } from './config';
 
@@ -14,7 +16,11 @@ export interface AdsDriver {
   reward(): Promise<boolean>;
   /** Whether asking for a rewarded ad makes sense at all. */
   readonly rewardReady: boolean;
+  /** A strip of advertising beside the game's picture, or 'none' to take it away. */
+  banner(where: Strip): void;
 }
+
+export type Strip = 'top' | 'bottom' | 'none';
 
 type AdsConfig = NonNullable<PlayConfig['ads']>;
 /** What the provider's script understands; see https://developers.google.com/ad-placement/apis */
@@ -30,12 +36,14 @@ interface Placement {
 /** If the provider says nothing within this time (its script was blocked, the line is down), the game goes on. */
 const SILENCE = 2500;
 
-const NONE: AdsDriver = { break: async () => {}, reward: async () => false, rewardReady: false };
+const NONE: AdsDriver = { break: async () => {}, reward: async () => false, rewardReady: false, banner: () => {} };
 
 // The page the game runs in says so when the player is a subscriber: no ad is shown, and a reward that an ad
 // would have earned is given without one. The game asks at its start ('ads_ask') and the page answers ('ads_off').
 let off = false;
-export function adsOff(on: boolean): void { off = on; }
+/** Takes a strip that is up away again once the player turns out to be a subscriber. */
+let clear: (() => void) | undefined;
+export function adsOff(on: boolean): void { off = on; if (on) clear?.(); }
 
 /** `hold(true)` must stop and silence the game while an ad covers it; `hold(false)` lets it go on. */
 export function createAds(hold: (on: boolean) => void): AdsDriver {
@@ -47,10 +55,12 @@ export function createAds(hold: (on: boolean) => void): AdsDriver {
   else void playConfig().then((c) => {
     if (c.ads?.provider === 'adsense' && /^ca-pub-\d{6,20}$/.test(c.ads.client ?? '')) driver = adsense(c.ads, hold);
   });
+  clear = () => driver.banner('none');
   return {
     break: () => (off ? Promise.resolve() : driver.break()),
     reward: () => (off ? Promise.resolve(true) : driver.reward()),
     get rewardReady() { return off || driver.rewardReady; },
+    banner: (where) => driver.banner(off ? 'none' : where),
   };
 }
 
@@ -59,7 +69,8 @@ interface Shell { postMessage(text: string): void }
 /** The app around the game shows the ads. Each request carries a number; the app answers by calling
  *  `window.__mwAd(id, state, ok)`: 'show' when the ad covers the screen, 'done' when the game may go on
  *  (ok: a reward was earned), and with id 0 'ready' (ok: a rewarded ad could start now). An app that does
- *  not know the question stays silent, and the game goes on. */
+ *  not know the question stays silent, and the game goes on. A strip is asked for with kind 'banner' and
+ *  `where`; the app makes room for it beside the game and gives no answer. */
 function inApp(app: Shell, hold: (on: boolean) => void): AdsDriver {
   let ready = false, next = 1;
   const waiting = new Map<number, (state: string, ok: boolean) => void>();
@@ -67,9 +78,10 @@ function inApp(app: Shell, hold: (on: boolean) => void): AdsDriver {
     if (state === 'ready') ready = !!ok;
     else waiting.get(id)?.(state, !!ok);
   };
-  const say = (kind: string, id: number): boolean => {
-    try { app.postMessage(JSON.stringify({ mw: 'ad', data: { kind, id } })); return true; } catch { return false; }
+  const say = (kind: string, id: number, more?: Record<string, string>): boolean => {
+    try { app.postMessage(JSON.stringify({ mw: 'ad', data: { kind, id, ...more } })); return true; } catch { return false; }
   };
+  let strip: Strip = 'none';
   const ask = (kind: 'break' | 'reward'): Promise<boolean> => new Promise<boolean>((done) => {
     const id = next++;
     let over = false, showing = false;
@@ -86,6 +98,7 @@ function inApp(app: Shell, hold: (on: boolean) => void): AdsDriver {
     break: () => ask('break').then(() => undefined),
     reward: () => ask('reward'),
     get rewardReady() { return ready; },
+    banner: (where) => { if (where !== strip) { strip = where; say('banner', 0, { where }); } },
   };
 }
 
@@ -128,5 +141,7 @@ function adsense(c: AdsConfig, hold: (on: boolean) => void): AdsDriver {
       return place({ type: 'reward', name: 'reward', beforeReward: (show) => show(), adViewed: () => { watched = true; }, adDismissed: () => { watched = false; } }, () => watched);
     },
     get rewardReady() { return ready; },
+    // The places around a game on a web page are the site's.
+    banner: () => {},
   };
 }
