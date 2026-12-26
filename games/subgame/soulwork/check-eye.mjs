@@ -5,6 +5,7 @@
 //    picture with nothing large before them. Narrow things do not count: the scene leaves them out while they hide him.
 // 2. Walks along walls, round narrow things, through narrow ways, and into corners where the hand turns the view about, and
 //    says how fast the eye came nearer, went off and swung by itself, the turns of the hand taken off.  TRACE=1 tells every third frame.
+// 3. Pushes against walls, corners, pillars and door posts for five seconds: once he stands, so must the eye.
 import { registerHooks } from 'node:module'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args.splice(i, 2)[1]; }, SPOTS = Number(flag('spots', 500)), WALKS = Number(flag('walks', 60)), WORST = Number(flag('worst', 5)), EYE = flag('eye', ''), at = flag('at', '');
@@ -72,4 +73,33 @@ for (const [what, list] of Object.entries(KINDS)) { name = what;
   const l = []; for (const go of list()) { const r = go(); if (r) l.push(r); if (l.length >= WALKS) break; } if (!l.length) { console.log(`   ${name}: nowhere`); continue; }
   const top = (k, p) => l.map((r) => r[k]).sort((a, b) => a - b)[Math.min(l.length - 1, Math.floor(l.length * p))], sum = (k) => l.reduce((s, r) => s + r[k], 0), min = sum('t') / 60, w = l.reduce((a, b) => (b.move > a.move ? b : a));
   console.log(`   ${name}: ${l.length} walks, unseen ${(100 * sum('unseen') / (sum('t') * 60)).toFixed(1)}%, fastest nearer or off ${top('move', 0.5).toFixed(1)} m/s (half of them), ${top('move', 1).toFixed(1)} (worst, ${w.where}), swing ${top('swing', 0.5).toFixed(0)} and ${top('swing', 1).toFixed(0)} degrees/s, jumps ${(sum('jumps') / min).toFixed(1)} and changes of mind ${(sum('flips') / min).toFixed(1)} a minute`);
+}
+
+// ───────── He pushes against something and does not get on ─────────
+// As in the game: `vx` and `vz` are what he wants, not what he gets, and "ahead" is where the eye looks. Five seconds of pushing, straight and aslant.
+// Once he stands, the eye may finish what it began (a second at most); after that it stands as well.
+const PUSH = {
+  'a wall': function* () { for (const [x, y, z] of spots) for (const a of [0, 90, 180, 270]) if (open(x, y, z, a, 3) < 1.6 && open(x, y, z, a + 180, 3) > 1.5) { yield [x, y, z, a]; break; } },
+  'a corner': function* () { for (const [x, y, z] of spots) for (const a of [0, 90, 180, 270]) if (open(x, y, z, a, 3) < 2 && open(x, y, z, a + 90, 3) < 2) { yield [x, y, z, a + 45]; break; } },
+  'a pillar': function* () { for (const w of shuffle([...narrow])) { const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; for (const a of [0, 90, 180, 270]) { const px = x - Math.sin(a * RAD) * 2, pz = z - Math.cos(a * RAD) * 2, y = g.floorAt(px, pz, w.y0 + 0.4); if (y !== null && !g.blocked(px, pz, y, 0.35)) { yield [px, y, pz, a]; break; } } } },
+  'a door post': function* () { for (const [x, y, z] of spots) for (const a of [0, 90, 180, 270]) { const c = Math.cos(a * RAD), s = Math.sin(a * RAD), way = (o) => g.ray({ x: x + c * o, y: y + 1.1, z: z - s * o }, { x: x + c * o + s * 3, y: y + 1.1, z: z - s * o + c * 3 }) * 3; if (way(0) < 1.8 && (way(0.8) > 2.9 || way(-0.8) > 2.9)) { yield [x, y, z, a]; break; } } },
+};
+function push(x, y, z, yaw, slant, touch) {
+  const h = { ...body, x, y, z, face: yaw }, e = new Eye(); e.behind(h); for (let k = 0; k < 60; k++) e.update(DT, h, g, null, { x: 0, y: 0 }, touch);
+  const r = { stood: 0, path: 0, turned: 0, late: 0, lateTurn: 0, slid: 0, slidTurn: 0, unseen: 0, n: 0 }; let was = null, still = 0;
+  for (let k = 0; k < 300; k++) {
+    const to = e.yaw + slant; h.vx = Math.sin(to * RAD) * SPEED; h.vz = Math.cos(to * RAD) * SPEED; h.face = to;
+    const m = g.move(h.x, h.z, h.y, h.vx * DT, h.vz * DT, 0.35, 0.6), d = Math.hypot(m.x - h.x, m.z - h.z); h.x = m.x; h.z = m.z; h.y = g.floorAt(h.x, h.z, h.y + 0.1) ?? h.y; still = d < 0.0003 ? still + DT : 0;
+    const y0 = e.yaw; e.update(DT, h, g, null, { x: 0, y: 0 }, touch); const q = e.look, n = [q.at.x - q.eye.x, q.at.y - q.eye.y, q.at.z - q.eye.z], l = Math.hypot(...n), now = { eye: { ...q.eye }, n: n.map((v) => v / l) };
+    if (was) {
+      const go = Math.hypot(now.eye.x - was.eye.x, now.eye.y - was.eye.y, now.eye.z - was.eye.z), v = Math.hypot(...now.n.map((c, i) => c - was.n[i])) / RAD;
+      if (still) { r.stood += DT; r.path += go; r.turned += v; if (still > 1) { r.late += go; r.lateTurn += v; } } else { r.slid += DT; if (d < SPEED * DT * 0.75) r.slidTurn += Math.abs(e.yaw - y0); }
+    } was = now; r.n++; if (!seen(e, h)) r.unseen++;
+  }
+  return r;
+}
+for (const touch of [false, true]) for (const [what, list] of Object.entries(PUSH)) {
+  const l = []; let c = 0; for (const [x, y, z, a] of list()) { for (const slant of [0, 25, -50]) l.push({ ...push(x, y, z, a, slant, touch), at: [x, y, z].map((v) => v.toFixed(1)).join() + ` yaw ${a} slant ${slant}` }); if (++c >= WALKS / 2) break; } if (!l.length) { console.log(`   pushes against ${what}: nowhere`); continue; }
+  const stood = l.filter((r) => r.stood > 1.5), sum = (q, k) => q.reduce((s, r) => s + r[k], 0), per = (k) => (stood.length ? sum(stood, k) / stood.length : 0), w = stood.reduce((a, b) => (b.late + b.lateTurn / 10 > a.late + a.lateTurn / 10 ? b : a), stood[0] ?? {});
+  console.log(`   ${touch ? 'by touch, ' : ''}pushes against ${what}: ${l.length}, he stands in ${stood.length}. There the eye goes ${per('path').toFixed(2)} m and turns ${per('turned').toFixed(1)} degrees, ${per('late').toFixed(3)} m and ${per('lateTurn').toFixed(2)} of it later than a second (worst ${(w.late ?? 0).toFixed(2)} m, ${(w.lateTurn ?? 0).toFixed(1)}: ${w.at ?? ''}). Sliding it turns by itself ${(sum(l, 'slidTurn') / l.length).toFixed(1)}. Unseen ${(100 * sum(l, 'unseen') / sum(l, 'n')).toFixed(1)}%`);
 }
