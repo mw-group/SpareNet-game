@@ -232,8 +232,10 @@ export class Scene {
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
     for (const i of this.cover.keys()) if (i < 0 || !w.all.some((f) => f.id === i)) this.cover.delete(i);
     this.spare = this.spare.filter((p) => { if (kinds.has(p.sort)) return true; if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); return false; });
-    for (const t of b.things) t.remove(); for (const m of b.models) this.stage.drop(m);
     if (this.pan && b.things.has(this.pan.it)) this.pan = null;
+    // What has come down from above hangs on no area, yet its model is this one's: a model still in use cannot go, and then nothing here would.
+    if (b.models.includes('junk-falls')) { for (const q of this.falling) { q.dark.remove(); q.it.remove(); } this.falling = []; }
+    for (const t of b.things) t.remove(); for (const m of b.models) this.stage.drop(m);
     const used = new Set([...this.built.values()].flatMap((q) => q.needs)), free = b.needs.filter((n) => !used.has(n) && !this.near.keeps(n)); if (free.length) this.ctx.release(free);
   }
 
