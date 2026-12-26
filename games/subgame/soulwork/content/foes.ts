@@ -142,7 +142,7 @@ const shutin: Sort = {
     move('tip', 1.3, 1.42, 3.1, 2.9, 42, 40, { step: 1.5, from: 1.05, to: 1.35, turn: 90, lock: 0.95, shove: 1.8, bare: [1.45, 2.9], soft: 1.45, taken: 1.2 }),
     move('fall', 0.65, 0.75, 4.0, 2.2, 38, 18, { turn: 0, lock: 0, bare: [0, 3.8], soft: 0.3, taken: 1.15 }),
     // Whoever creeps round it: both doors fly round once.
-    move('whirl', 0.75, 1.0, 1.9, 2.2, 180, 22, { shape: 'burst', turn: 0, lock: 0, bare: [0.7, 1.7], soft: 0.75, taken: 1 }),
+    move('whirl', 0.75, 1.0, 1.9, 1.7, 180, 22, { shape: 'burst', turn: 0, lock: 0, bare: [0.7, 1.7], soft: 0.75, taken: 1 }),
   ]),
   fells: { do: 'fall', cool: 12 },
   choices: [
@@ -264,8 +264,8 @@ const leaner: Sort = {
     move('lean', 1.1, 2.7, 4.3, 1.25, 50, 34, { step: 9, from: 1.05, to: 2.7, turn: 170, lock: 0.95, shove: 3, heedless: [1.05, 2.9], heft: true, soft: 2.75, taken: 1.3 }),
     // The wall was there: it slides down along it.
     move('slump', 0.3, 0.3, 2.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.6, open: true }),
-    move('press', 0.7, 0.9, 1.7, 1.6, 60, 20, { step: 0.8, from: 0.5, to: 0.8, shove: 2.4, heft: true, soft: 0.95, taken: 1.1 }),
-    move('turn', 0.62, 0.8, 1.8, 1.8, 180, 22, { shape: 'burst', turn: 0, lock: 0, soft: 0.85, taken: 1.1 }),
+    move('press', 0.7, 0.9, 1.7, 1.2, 60, 20, { step: 0.8, from: 0.5, to: 0.8, shove: 2.4, heft: true, soft: 0.95, taken: 1.1 }),
+    move('turn', 0.62, 0.8, 1.8, 1.5, 180, 22, { shape: 'burst', turn: 0, lock: 0, soft: 0.85, taken: 1.1 }),
   ]),
   answer: { after: 2, do: 'press' },
   choices: [
