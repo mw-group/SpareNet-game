@@ -2,23 +2,23 @@
 
 | File | Triangles | Body | Eyes | Hair | Lamp | Cord | Loose shells |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| sw-guide.glb | 7,997 | 5,238 | 160 | 2,241 | 264 | 94 | 35 |
-| sw-guide-far.glb | 1,100 | 736 | 16 | 257 | 82 | 9 | 26 |
+| sw-guide.glb | 7,998 | 5,254 | 160 | 2,226 | 264 | 94 | 22 |
+| sw-guide-far.glb | 1,099 | 736 | 16 | 256 | 82 | 9 | 11 |
 
-Shell counts precede UV splits. In the near body, the face, neck, robe, sleeves and hands form one surface. The lower legs and sash ends add four shells. The hair has a crown, 15 solid locks and eight masked wisps. The far model uses painted eyes and simpler hands.
+Shell counts precede UV splits. In the dialogue model the face, neck, robe, sleeves and hands form one continuous surface. The lower legs and sash ends add four shells. Eight sheets per side share one solid hair surface from parting to tips. Ten masked wisps soften the silhouette. The distance model has painted eyes and omits the wisps.
 
-Both files embed the same 1,024 × 1,024 quality-95 JPEG. The face occupies a 512 × 512 square. Mirrored parts and some locks reuse paint. Distinct regions have at least 9 px of separation. The near model also uses a 256 × 512 PNG for the wisps, with 12 px between regions.
+Both files embed the same 1,024 × 1,024 quality-95 JPEG with a 512 × 512 face. The minimum spacing between distinct texture regions is 9 px for dialogue and 10 px for distance. The dialogue model also uses a 256 × 512 PNG for `hair_cut` with 12 px spacing.
 
-## Rig and checks
+## Fit and checks
 
-The 60-bone rig has five one-frame poses. The skirt branches share a waist pivot and the ribbons share their first pivot. The sash sweeps to the viewer’s right as drawn. The `knot` bone under `hips` drives `cord`. The `flame` bone under `lamp` marks the light centre. The toes reach zero in bind at 1.720 m tall. Flat feet reach zero in `stand`.
+The collar has 24 segments. The front sleeve gaps are closed in `lamp`. The feet are 12% smaller with slimmer ankles. The right toes reach zero and the left toes hang 21 mm higher. Both feet reach zero in `stand`. Bind height is 1.720 m.
 
-The largest of 22 facial landmark errors were 0.96% of head height in front and 1.07% in profile. Solid locks have 12–19 rings and turn at most 14.7° between segments. Both models passed body self-intersection and lantern clearance tests in bind and all five poses.
+Both exports passed skinning and lantern clearance checks with 60 bones and five one-frame poses. The solid hair has no self-intersections in bind or any pose. Maximum facial landmark errors are 0.96% of head height in front and 1.07% in profile.
 
 ## Remaining limitations
 
-The fingertips, cuff edges and some flyaways still show facets close up. The eyelids and tapered tips fall below 6 mm. The eye caps meet the lids, and hair roots and wisps pass into adjoining surfaces. The 6 mm separation rule is therefore not met everywhere.
+Some flyaways and the long tapered ends still look angular up close. The 6 mm rule is not met everywhere. The lids and tapered tips narrow below it, the eye surfaces meet the lids, and the masked wisps cross the solid hair.
 
 ## Rebuild
 
-Run `node blender.mjs make.py`, then `python3 verify.py`, `python3 angles.py` and `python3 sheet.py`. The pose definitions are in `rig.py`.
+Run `node blender.mjs make.py`, then `python3 verify.py`, `python3 angles.py` and `python3 sheet.py`. Pose definitions are in `rig.py`.

@@ -1,16 +1,31 @@
 from rig import *
 from portrait import point
 
+def collar_edge(i):
+    # Concentrate the 24 segments on the curving front overlap.
+    j=abs(i-12)
+    theta=radians([0,8,17,28,41,55,70,86,103,121,140,160,180][j])
+    facing=[1464,1475,1482,1487.8,1492,1495,1497,1499,1501.3,1504,1506.4,1508.3,1509]
+    under=[1464,1471,1475,1478.4,1481,1484.2,1488.4,1493.8,1499.2,1503.4,1506.4,1508.3,1509]
+    return (-theta,facing[j]) if i<12 else (theta,under[j])
+
 def throat(m,end,temple):
     m.tag='skin'
     # Front jaw becomes the underside of the chin and flows into the sternomastoid
     jaw=end['R'][::-1]+end['L'][1:]
     prev=remap(jaw,561,117,136,False)
+    m.ears={}
     for h in [0,1,2]:
         row=[]
-        for i in range(20):
-            t=(i-10)*pi/10;a=cos(t);b=sin(t)
-            z=[1528-23*a,1499-14*a,1492-14*a-21*max(a,0)**45-10*b*max(0,a)][h]
+        count=24 if h==2 else 20
+        for i in range(count):
+            if h==2:
+                t,z=collar_edge(i)
+                z-=3
+            else:
+                t=(2*i/count-1)*pi
+                z=1528-23*cos(t) if h==0 else 1499-14*cos(t)
+            a=cos(t);b=sin(t)
             p=v([37,37,44][h]*b,-a*[47,43,49][h]+[4,3,1][h],z)
             w=pair('neck','head',[.76,.36,0][h])
             row.append(m.add(p,w))
@@ -18,11 +33,12 @@ def throat(m,end,temple):
         if not h:
             m.band(prev,q[4:17])
         else:m.band(prev,q)
+        if h==0:throatTop=row
         prev=q
-    throatTop=[(i,) for i in range(len(m.p)-60,len(m.p)-40)]
+    collar=row
     # Low relief auricle. Its helix rolls out from the hair at the temples.
     for k,s in sides.items():
-        outer=[]
+        outer=[];m.ears[k]=outer
         for x,d,h in [(207,1114,353),(218,1130,329),(239,1164,318),(251,1197,328),(252,1222,355),(244,1228,397),(222,1205,441),(198,1168,468),(182,1135,472),(181,1118,440),(199,1115,389)]:
             outer.append(m.add(point(x*s,d,h),'head',(668+(d-1114)*.54,7+(h-317)*.609)))
         inside=[]
@@ -40,8 +56,7 @@ def throat(m,end,temple):
     # Continue the visible skin below the earlobe around the back of the neck.
     # The upper margin lies inside the nape, above the rear fall of hair.
     for k,s in sides.items():
-        base=1003 if s==1 else 1026
-        ear=[(base+i,) for i in [8,7,6,5,4]]
+        ear=m.ears[k][8:3:-1]
         neck=[throatTop[(10+s*i)%20] for i in [6,7,8,9,10]]
         arc=[temple[k][-1]]+ear
         for j,(x,y,z) in enumerate([(58,49,1584),(42,66,1573),(22,72,1570),(0,74,1567)]):
@@ -51,17 +66,17 @@ def throat(m,end,temple):
             arc.append(a)
         y=710 if s<0 else 742
         m.band(remap(arc,783,y,45,False),remap(neck,783,y+19,45,False))
-    return row
+    return collar
 def bodice(m,neck):
     m.tag='robe'
     rings=[]
     # collar top, hollow at the neck, shoulder slope, chest, waist, hemp
     for i,(z,x,f,b,y) in enumerate([(1495,50,56,54,528),(1445,54,59,60,571),(1431,94,71,73,578),(1410,131,80,82,587),(1375,144,97,88,599),(1327,146,119,94,621),(1276,134,112,88,641),(1205,119,101,84,664),(1117,111,91,83,701),(1081,116,90,86,717),(1075,125,99,95,0),(1061,125,99,95,0),(1054,117,91,87,0)]):
         row=[]
-        for j in range(20):
-            t=(j-10)*pi/10;u=sin(t);a=cos(t)
-            zz=z
-            if i==0:zz-=14*a+21*max(a,0)**45+10*u*max(a,0)
+        count=24 if i==0 else 20
+        for j in range(count):
+            t,zz=collar_edge(j) if i==0 else ((2*j/count-1)*pi,z)
+            u=sin(t);a=cos(t)
             if i==1:zz-=10*max(a,0)**6
             if i==2:zz-=9*u*u
             if i==3:zz-=19*u*u

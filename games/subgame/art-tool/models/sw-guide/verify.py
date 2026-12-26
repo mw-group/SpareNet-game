@@ -170,9 +170,54 @@ def check_cloth(meshes):
         assert not hits,(key,hits[:6])
     print('Body, sleeves and lantern clear in bind and five poses')
 
+def check_fit(body,hair):
+    """Test the visible joins on the dialogue mesh in millimetres."""
+    from crossings import collisions
+    from atelier import Mesh
+    assert len(body.bodice[0])==24
+    # The meshes share an edge along the forehead. Treat matching vertices
+    # as neighbours, then check every other triangle against the hair.
+    joined=Mesh('hair and body')
+    index={tuple(p):i for i,p in enumerate(body.p)}
+    ids=[index.get(tuple(p),i+len(body.p)) for i,p in enumerate(hair.p)]
+    joined.f=body.f+[[ids[i] for i in tri] for tri in hair.f]
+    for name in ('rest','lamp','you','give','stand','closed'):
+        frame=pose(name)
+        p=frame.skin(body)
+        q=np.vstack([p,frame.skin(hair)])
+        assert np.allclose(q[ids],q[len(p):],atol=.001,rtol=0)
+        pairs=collisions(joined,q,range(len(body.f),len(joined.f)))
+        assert not any(i<len(body.f) for i,j in pairs),name
+        for side,i in body.feet.items():
+            height=21 if side=='L' and name!='stand' else 0
+            assert abs(p[i:i+81,2].min()-height)<.001
+    print('Collar, hair clearance and toe heights verified')
+
+def check_armholes(body):
+    """Scan the front projection in the lamp pose at 1 mm intervals."""
+    p=pose('lamp').skin(body)
+    for distance,eye in [(1100,1330),(1100,1235),(2000,858),(np.inf,858)]:
+        xy=(p[:,[0,2]]-[0,eye])/(1+p[:,1:2]/distance)+[0,eye]
+        a=xy[np.asarray(body.f)]
+        b=np.roll(a,1,axis=1)
+        for z in range(1175,1300):
+            crossing=(a[:,:,1]<z)!=(b[:,:,1]<z)
+            x,y=a[crossing].T
+            u,v=b[crossing].T
+            intervals=(x+(u-x)*(z-y)/(v-y)).reshape(-1,2)
+            for side in (1,-1):
+                spans=np.sort(side*intervals,axis=1)
+                spans=spans[spans[:,0].argsort()]
+                start=spans[1:,0]
+                end=np.maximum.accumulate(spans[:-1,1])
+                assert not np.any((start>93)&(start<170)&(start>end+.001)),(distance,z,side)
+    print('No front gaps between upper sleeves and bodice in lamp')
+
 if __name__=='__main__':
     ms=sculpt()
     registration(*ms[:2])
+    check_fit(ms[0],ms[2])
+    check_armholes(ms[0])
     far=low(ms)
     for m in (ms,far):
         check_atlas(m)

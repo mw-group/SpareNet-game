@@ -18,7 +18,11 @@ def hand_frame(s):
 def palm(k,d,h,p):
     return bones['hand'+k][1]+hand_frame(sides[k])@v(d,h,p*sides[k])
 lamp=v(0,-348,1142)
-ank=v(0,0,173.29921227)
+foot_scale=.88
+ank=v(0,0,173.29921227*foot_scale)
+def ankle(s):
+    # Let the second foot trail slightly above and behind the first.
+    return ank+v(37*s,9*s,21 if s>0 else 0)
 ankle_rot=rot(X,66)
 hairbase={'L':v(80,46,1512),'R':v(-80,46,1512),'Back':v(0,102,1512)}
 skirtbase={'L':X,'R':-X,'Front':-Y,'Back':Y}
@@ -27,9 +31,9 @@ def setup():
     for n,p,z,t in [('hips','root',915,1065),('spine','hips',1065,1250),('chest','spine',1250,1438),('neck','chest',1438,1555),('head','neck',1555,1715)]:
         bone(n,p,z*Z,t*Z)
     for k,s in sides.items():
-        H=v(s*68,0,920);K=v(s*55,-6,545);B=ank+s*47*X
+        H=v(s*68,0,920);K=v(s*55,-6,545);B=ankle(s)
         bone('leg'+k,'hips',H,K);bone('shin'+k,'leg'+k,K,B)
-        bone('foot'+k,'shin'+k,B,B+ankle_rot@v(0,-155,-47))
+        bone('foot'+k,'shin'+k,B,B+foot_scale*ankle_rot@v(0,-155,-47))
         D=hand_frame(s)[:,0]
         A=v(s*119,0,1388);E=A+282*D;W=E+236*D
         bone('shoulder'+k,'chest',v(35*s,0,1405),A)
@@ -117,7 +121,7 @@ def pose(name):
     p=Pose()
     if name=='rest':return p
     stand=name=='stand';give=name=='give';bow=name=='lamp'
-    shift=-117.29921227*Z if stand else O
+    shift=(56*foot_scale-ank[2])*Z if stand else O
     p.d['hips']=bones['hips'][1]+shift,I
     for n in ['spine','chest']:p.child(n)
     p.face(20 if bow else 12 if give else -3 if stand else 0,
@@ -127,7 +131,10 @@ def pose(name):
         p.arm(k,give and k=='R',stand)
         for n in ['leg','shin','foot']:p.child(n+k)
         if stand:
-            b=p.d['foot'+k][0]
+            b=p.d['foot'+k][0].copy()
+            # Settle both soles on the floor with a little space between heels.
+            b[0]=s*46
+            b[2]=56*foot_scale
             p.d['foot'+k]=b,rot(Z,6*s)@ankle_rot.T
     for k in hairbase:
         for i in range(3):

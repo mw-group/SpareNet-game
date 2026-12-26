@@ -53,7 +53,7 @@ def relax(m):
             p[i]=mix(p[i],(p[i-1]+p[i+1])*.5,.88)-Z*12
         for k in sides:
             for i,*_ in m.sleeves[k][-1][5:8]:p[i]-=13*Z
-        for i in range(1003,1049):
+        for i in range(m.ears["L"][0][0],m.ears["R"][0][0]+23):
             s=np.sign(p[i,0])
             p[i,1]+=1
             p[i,0]+=s*1.5
@@ -175,3 +175,18 @@ def relax(m):
                 dx=(width+(17 if s<0 else 6)*roll)*curl
                 dz=(-14*inner+12*roll*inner-16*roll*(1-inner))*curl
                 p[i]+=main.d['sleeve'+k+'2'][1].T@v(-s*dx,0,dz)
+    # Carry the front-facing inside fold of each sleeve around the ribs.
+    # Solve in the lamp frame so the overlap survives perspective foreshortening.
+    Q=main.skin(m)
+    for k,s in sides.items():
+        for j,row in enumerate(m.sleeves[k][:4]):
+            for n,(i,*_) in enumerate(row):
+                x,y,z=Q[i]
+                amount=gauss((n-[5.8,5.7,5.9,6][j])/[1.22,1.7,1.9,1.7][j])
+                w=m.w[i]
+                R=sum(a*main.d[b][1] for b,a in w.items())
+                push=amount*v(-s*[4,38,33,12][j],-[7,23,22,8][j],0)
+                p[i]+=np.linalg.solve(R,push)
+        for n,dx,dy,dz in [(4,-10,-6,6),(5,-15,-4,14),(6,0,0,5)]:
+            i=m.sleeves[k][1][n][0]
+            p[i]+=np.linalg.solve(sum(a*main.d[b][1] for b,a in m.w[i].items()),v(s*dx,dy,dz))

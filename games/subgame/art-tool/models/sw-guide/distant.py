@@ -9,7 +9,9 @@ def low(ms):
     def row(i,js):return [cp(body,i+j,b) for j in js]
     prev=None
     # Same subdivisions on the lower edge of the crown and upper face.
-    front=[hair.cap['R'][4][j] for j in [14,11,7,4]]+[hair.cap['L'][4][j] for j in [0,4,7,11,14]]
+    # Take the same leading contour on the portrait and the hair so that the
+    # hairline remains shut when the engine switches meshes.
+    front=[hair.groom['R'][j][0] for j in [11,9,6,3]]+[hair.groom['L'][j][0] for j in [0,3,6,9,11]]
     for j,(y,w,d) in enumerate([(120,190,878),(270,205,839),(315,205,852),(387,205,819),(480,190,815),(566,152,844),(650,73,876)]):
         m=e if j in (2,3) else b
         line=[]
@@ -19,7 +21,7 @@ def low(ms):
             if j>=5:A-=35*abs(t)
             p=point(t*w,A,y-((j-4)*37*t*t if j>4 else 0))
             if j==0:p=hair.pos(front[len(line)])
-            line.append(m.add(p,'head',(685+(t*w+255)*.276,790+(unpoint(p)[2]-115)*.284)))
+            line.append(m.add(p,'head',(685+(t*w+255)*.276,max(792,790+(unpoint(p)[2]-115)*.284))))
         if j==2:
             b.band(prev,[b.add(e.pos(q),'head',q[1:]) for q in line])
         elif j==3:
@@ -27,12 +29,12 @@ def low(ms):
             line=[b.add(e.pos(q),'head',q[1:]) for q in line]
         elif j:b.band(prev,line)
         prev=line
-    neck=row(983,[0,3,5,7,10,13,15,17])
+    neck=row(983,[0,4,6,8,12,16,18,20])
     b.band(remap(prev,565,118,126,False),remap(neck[2:7],565,171,126,False))
     prev=remap(neck,10,524,306)
     loops=[]
     for j,y in [(0,528),(3,587),(6,641),(8,701),(9,717),(12,0)]:
-        A=row(body.bodice[j][0][0],[0,2,3,5,7,8,10,12,13,15,17,18])
+        A=row(body.bodice[j][0][0],[0,2,3,5,7,8,10,12,13,15,17,18] if j else range(0,24,2))
         q=remap(A,10,y,306)
         if j==12:b.band(remap(loops[-1],526,656,487),remap(A,526,692,487))
         else:b.band(prev,q,skip=[2,3,8,9] if j==6 else [])
@@ -73,39 +75,31 @@ def low(ms):
             q=[uv(cp(body,a[0],b),*a[1:]) for a in body.sash['A' if side>0 else 'B'][j]]
             if j:b.band(prev,q)
             prev=q
-    # A reduced crown and continuous narrow ribbons down each lock.
+    # Sample the continuous fall, using the same vertices through the part and
+    # the back. One double-sided, tapered ribbon per sheet below the shoulders.
     mapped={}
-    def scalp(a):
-        if a[0] not in mapped:mapped[a[0]]=h.add(hair.pos(a),'head',a[1:])
-        return mapped[a[0]]
+    def strand(a):
+        i=a[0]
+        if i not in mapped:mapped[i]=cp(hair,i,h)
+        return uv(mapped[i],a[1],a[2])
     for side in sides:
-        arcs=hair.cap[side]
-        prev=[scalp(a) for a in arcs[0][::2]]
-        q=[scalp(arcs[4][i]) for i in (0,4,7,11,14,16,18,20,22,24)]
-        h.band(prev,q[4:])
-        prev=q
-        for j,n in [(6,8),(8,6),(10,4)]:
-            ring=arcs[j]
-            q=[scalp(ring[round(t*(len(ring)-1)/n)]) for t in range(n+1)]
-            if j==10:q=[uv(a,a[1],a[2]-5*sin(pi*i/n)) for i,a in enumerate(q)]
-            h.band(prev,q);prev=q
-        h.face(*q)
-    nape=[scalp(a) for a in hair.cap['R'][0][0:10:2]+hair.cap['L'][0][::-2]]
-    lower=[h.add(h.pos(a)-Z*58,'head') for a in nape]
-    h.band(remap(nape,845,723,58,False),remap(lower,845,752,58,False))
-    for i,ringlist in enumerate(hair.locks):
-        count=4 if i<9 else 6
-        for j in range(count):
-            rowid=round(j*len(ringlist)/count)
-            r=ringlist[rowid]
-            q=[]
-            for a in [r[0],r[2]]:
-                p=mix(hair.pos(r[1]),hair.pos(a),1.29 if i<9 else 1.12)
-                q.append(h.add(p,hair.w[a[0]],a[1:]))
+        grid=hair.groom[side]
+        for j,idx in enumerate([0,3,6,9,11,14,18]):
+            r=[0,3,6,9,12,14,16] if j!=6 else list(range(0,17,2))
+            q=[strand(grid[2 if (idx,col)==(3,14) else idx][col]) for col in r]
             if j:h.band(prev,q)
             prev=q
-        end=ringlist[-1][-2][0]+1
-        h.face(*prev,h.add(hair.p[end],hair.w[end],(q[0][1]+30,636)))
+    for n,lock in enumerate(hair.locks):
+        base=len(hair.groom['L'])-1
+        for j in sorted({base,base+3,base+6,len(lock)-3}):
+            row=lock[j]
+            if j==base:
+                prev=remap([strand(row[0]),strand(row[-1])],525+33.5*(n%8),190,33.5,False)
+                continue
+            q=[strand(row[0]),strand(row[-1])]
+            h.band(prev,q)
+            prev=q
+        h.face(*prev,strand(lock[-1][0]))
     for j,y in [(0,362),(2,345),(4,300),(6,260),(10,222)]:
         q=remap([cp(lantern,10*j+i,l) for i in [0,1,3,4,5,6,8,9]],816,y,194)
         if j:l.band(prev,q)

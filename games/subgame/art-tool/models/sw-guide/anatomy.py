@@ -73,18 +73,20 @@ def feet(m,k,s):
         for j in range(8):
             a=j*pi/4;u=sin(a);b=cos(a)
             if i<3:
-                p=hip+v(s*width*u,-b*(width+3),[250,126,44][i])
+                r=width*(.84 if i==0 else .80)
+                p=hip+v(s*r*u,-b*(r+2),[250,126,44][i]*foot_scale)
+                if i==0:p+=s*8*X
                 w='shin'+k
             else:
                 d=distance
                 if i==3:d-=15*(1-b)
                 if i<6:d+=max(0,b)*[35,30,14][i-3]
                 if i>=9:d-=max(0,u)*15
-                p=hip+ankle_rot@v(s*(width*u+depth),-d,mix(bottom,top,.5+.5*b))
+                p=hip+foot_scale*ankle_rot@v(s*(width*u+depth),-d,mix(bottom,top,.5+.5*b))
                 w='foot'+k
             A.append(m.add(p,w))
         q=remap(A[4:]+A[:4],747,[9,31,48,58,71,84,102,122,142,160,174][i],52)
         if i:m.band(prev,q)
         prev=q
-    m.fan(prev[:-1],m.add(hip+ankle_rot@v(-21*s,-171,-42),'foot'+k,(773,178)))
+    m.fan(prev[:-1],m.add(hip+foot_scale*ankle_rot@v(-21*s,-171,-42),'foot'+k,(773,178)))
 

@@ -180,5 +180,7 @@ def build():
     bpy.context.preferences.filepaths.save_version=0
     bpy.context.preferences.filepaths.file_preview_type='NONE'
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('tmp/guide.blend'))
-    render(arm,[q for q in shots() if 'draft' not in sys.argv or q[0] in ('low','front','side','shut','quarter','watch','right','back','gift','ground','rest')])
+    preview=('low','front','side','shut','quarter','watch','right','back','gift','ground','rest',
+             'toes','close0','close1','close2','close3','close4','near0','near1','near3','near4')
+    render(arm,[q for q in shots() if 'draft' not in sys.argv or q[0] in preview])
 build()
