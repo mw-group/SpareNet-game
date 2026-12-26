@@ -109,13 +109,13 @@ export class Play {
   private listen(who: string): void {
     const bag = this.world.deeds.bag, has = (): number => Object.values(bag).reduce((n, c) => n + c, 0), before = has();
     const w = this.world, lamp = this.scene.guide.lamp; if (who === 'guide' && lamp) this.face = this.facing(lamp.id);
-    this.talk = (who === 'guide' ? this.guide.speak(w.deeds, { at: lamp?.id ?? '', area: w.here, load: w.hero.load }) : this.folk.speak(who, w.deeds)).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
+    const rest = who === 'guide' ? this.hud.unsaid : []; this.talk = rest.length ? rest : (who === 'guide' ? this.guide.speak(w.deeds, { at: lamp?.id ?? '', area: w.here, load: w.hero.load }) : this.folk.speak(who, w.deeds)).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
   }
-  /** She hands him the flask: 'holds' while she says her first line, 'given' from then on. He gets it even if something breaks in. */
+  /** She hands him the flask, after her greeting if they have not met: 'holds' while she says the first line about it, 'given' from then on. He gets it even if something breaks in. */
   private gift: '' | 'holds' | 'given' = '';
   private receives(rest: string): void {
     if (!present(this.world.deeds)) { this.world.handFlask(); this.hud.big('lit', 2.8, 170); this.hud.teach('try-drink'); return; }
-    this.gift = 'holds'; this.face = this.facing(rest); this.scene.speaker = 'guide'; this.talk = this.guide.hands().map((l) => this.s.pick(l)); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
+    const first = this.guide.meet(this.world.deeds); this.said = -first.length; this.gift = 'holds'; this.face = this.facing(rest); this.scene.speaker = 'guide'; this.talk = [...first, ...this.guide.hands()].map((l) => this.s.pick(l)); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
   }
   /** He has something for the flask: the eye stays with her, and the sheet lies below her face. */
   private gives(): void {
@@ -124,7 +124,7 @@ export class Play {
   }
   private said = 0;
   private further = (): void => {
-    if (this.gift === 'holds' && this.said++) { this.gift = 'given'; this.world.handFlask(); } const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null, this.low()); return; }
+    if (this.gift === 'holds' && this.said++ > 0) { this.gift = 'given'; this.world.handFlask(); } const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null, this.low()); return; }
     const who = this.scene.speaker; if (who === 'guide' && !this.gift && menu.offers(this.world.deeds)) { this.gives(); return; } this.hush(); this.scene.ended(who); this.save();
   };
   /** How low on the screen whoever speaks is seen, at the height of the breast of one who sits: the paper must not lie over that. */

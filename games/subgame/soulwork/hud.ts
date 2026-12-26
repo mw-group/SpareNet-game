@@ -17,6 +17,8 @@ class Life {
 class Note { slip: Slip | null = null; said = ''; private make: (text: string) => Slip; constructor(make: (text: string) => Slip) { this.make = make; } set(text: string): void { if (text === this.said) return; this.said = text; this.slip?.go(); this.slip = text ? this.make(text).come() : null; } }
 
 const gearSort = (id: string): string => tables().weapons[id]?.sort ?? '';
+/** Lessons, the most pressing ones first. */
+const ORDER = ['move', 'look', 'light', 'roll', 'guard', 'drink', 'lock', 'heavy'].map((t) => 'try-' + t);
 /** The places whose names are written by hand. */
 const HAND: Record<string, string> = { gate: 'place', field: 'field', pillar: 'pillar' };
 
@@ -60,19 +62,27 @@ export class Hud {
   /** Which of the four grades the burden is in; its name hangs below the steelyard for a while when it changes. */
   private grade = -1;
   graded(n: number): boolean { if (n === this.grade) return false; const first = this.grade < 0; this.grade = n; if (!first) this.gradeT = 3; return !first; }
-  teach(what: string): void { if (!this.known.has(what) && !this.tries.includes(what)) this.tries.push(what); }
+  /** What a fight asks for comes before what can wait, however early the other was taught. */
+  teach(what: string): void { if (this.known.has(what) || this.tries.includes(what)) return; const o = (t: string): number => (ORDER.indexOf(t) + 99) % 99, i = this.tries.findIndex((t) => o(t) > o(what)); this.tries.splice(i < 0 ? this.tries.length : i, 0, what); }
+  private lessonT = 0; private taught = '';
+  /** One that nobody takes up makes room after a while for the next. */
+  private turnOver(dt: number, shown: string): void { if (shown !== this.taught) { this.taught = shown; this.lessonT = 0; } else if (shown && (this.lessonT += dt) > 20 && this.tries.length > 1) this.tries.push(this.tries.shift()!); }
   /** A sheet lies over it: nothing asks to be read. */
   quiet(): void { this.offer(null); this.voice('', '', null); this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
   learned(what: string): boolean { if (this.known.has(what)) return false; this.known.add(what); this.tries = this.tries.filter((t) => t !== what); return true; }
   get lessons(): string[] { return [...this.known]; }
 
-  /** Large handwriting, slowly there and slowly gone. */
-  big(word: string, long = 3, y = 40, veil = 0): void { const f = `word-${this.s.lang}-${word}`; void this.s.take(f).then(() => this.write(f, long, y, veil)); }
+  /** How long the one on the screen still stands, and those that wait for it. */
+  private bigT = 0; private next: [word: string, long: number, y: number, veil: number][] = [];
+  /** Large handwriting, slowly there and slowly gone; one after the other. */
+  big(word: string, long = 3, y = 40, veil = 0): void { if (word === 'dead') this.next = []; else if (this.bigT > 0) { this.next.push([word, long, y, veil]); return; } this.bigT = long; const f = `word-${this.s.lang}-${word}`; void this.s.take(f).then(() => this.write(f, long, y, veil)); }
   private write(file: string, long: number, y: number, veil: number): void {
     const s = this.s, touch = s.touch; if (touch) y = Math.min(y, 128); const q = new Slip(s, 0, y, 10, 10, 0, L.big); if (veil) q.pic('dark', -1400, -900, 2800, 1800, veil, 0, -1); const a = s.ctx.world.spawn({ x: 0, y, image: file, layer: L.big }); a.scaleX = a.scaleY = Math.min(0.5, 590 / a.width) * (touch ? 0.8 : 1); const v = q.bits[0]?.a;
     a.alpha = 0; if (v) v.alpha = 0; s.run(long, (k) => { const o = Math.max(0, Math.min(1, k * long * 1.6, (1 - k) * long * 1.3)); a.alpha = o; if (v) v.alpha = o * veil; if (k >= 1) { a.kill(); q.clear(); s.give(file); } });
   }
-  enter(id: string, name: string): void { if (HAND[id]) this.big(HAND[id], 4.2, 190); else this.tell(name, 4); }
+  private named: Record<string, number> = {}; private clock = 0;
+  /** The name of a place. Who goes to and fro over its border does not read it every time. */
+  enter(id: string, name: string): void { const was = this.named[id]; this.named[id] = this.clock; if (was !== undefined && this.clock - was < 300) return; if (HAND[id]) this.big(HAND[id], 4.2, 190); else this.tell(name, 4); }
 
   // ───────── What people and foes say ─────────
   private line: Slip[] = [];
@@ -86,8 +96,10 @@ export class Hud {
   private by: Slip | null = null; private lines: string[] = []; private byT = 0; private byOpen = false;
   /** Said in passing: one line after the other, each for as long as it takes to read. It stops nothing and asks for no press. New lines take the place of the old ones, none takes them away. Beside the papers of a lamp it lies on the side of the lamp. */
   aside(lines: string[]): void { this.lines = [...lines]; this.byT = 0; if (!lines.length) { this.by?.go(); this.by = null; } else this.passing(0); }
+  /** Those of them that nobody has seen yet. */
+  get unsaid(): string[] { return this.lines.slice(this.byT > 0 ? 1 : 0); }
   private passing(dt: number): void {
-    if (!this.lines.length) return; const s = this.s, text = this.lines[0];
+    if (!this.lines.length || (this.bigT > 0 && !this.by)) return; const s = this.s, text = this.lines[0];
     if (this.by && this.byT > 0) { this.byT -= dt; if (this.byT <= 0) { this.lines.shift(); this.by.go(0.25); this.by = null; this.byT = 0; } else if (this.byOpen !== s.open) this.beside(text, false); return; }
     this.byT = Math.min(7.5, Math.max(3.5, 1.4 + [...text].reduce((n, c) => n + (c > '\u2e80' ? 0.17 : 0.062), 0))); this.beside(text, true); s.hear('ui-slip', 0.5);
   }
@@ -141,11 +153,11 @@ export class Hud {
   }
 
   update(dt: number, boss: { body: Body; name: string } | null, playing: boolean, open: boolean): void {
-    const w = this.w, h = w.hero, s = this.s; this.passing(dt); if (open === this.on) { this.on = !open; this.p.show(this.on); this.stop.show(this.on); if (this.on) { this.counted(); } }
+    const w = this.w, h = w.hero, s = this.s; this.clock += dt; this.bigT -= dt; if (this.bigT <= 0 && this.next.length) this.big(...this.next.shift()!); this.passing(dt); if (open === this.on) { this.on = !open; this.p.show(this.on); this.stop.show(this.on); if (this.on) { this.counted(); } }
     this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); { const has = !!flaskOf(w.deeds); this.count(0, 10, h.drinks, has); this.flask.off = !has; this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); } this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
     const n = playing ? w.near : null; this.hint.set(n ? (s.touch ? s.say('do-' + n.what) : `${s.key('use')}　${s.say('do-' + n.what)}`) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
-    const t = this.tries[0]; this.lesson.set(t && playing && !boss ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : t, s.key(t.slice(4))) : ''); void FAINT;
+    const t = this.tries[0], now = !!t && playing && !boss && this.bigT <= 0 && !this.lines.length; this.turnOver(dt, now ? t : ''); this.lesson.set(now ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }
