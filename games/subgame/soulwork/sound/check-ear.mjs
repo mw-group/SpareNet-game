@@ -124,6 +124,7 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
   for (const [kind, want, more] of [['poured', 'ladle-pours'], ['filled', 'ladle-fills'], ['cast', 'swing'], ['stuck', 'hit-plumb', { count: 3 }], ['glanced', 'hit-iron'], ['fetched', 'gear', { count: 2 }], ['printed', 'hit-stone'], ['skimmed', 'scale-small', { count: 1 }], ['planted', 'land'], ['post-hit', 'block-heavy'], ['toppled', 'laden-topple'], ['pulled', 'bar']]) {
     const got = says({ t: kind, who: h, at, ...more }); ok(got.includes(want), `${kind}: ${got}`); ok(!LATER_HEARD.some((n) => n.replace(/\d+$/, '') === want), want + ' is not always there');
   }
+  for (const [n, want] of [[{ t: 'flask-given' }, 'found'], [{ t: 'flask-raised', what: 'more', level: 3 }, 'found'], [{ t: 'flask-raised', what: 'better', level: 3 }, 'grow'], [{ t: 'travelled', from: 'a', to: 'b' }, 'lamp-lit'], [{ t: 'arrived', rest: 'b' }, 'wake']]) { const got = says(n); ok(got.length === 1 && got[0] === want, `${n.t}: ${got}`); }
   ok(!says({ t: 'poured', who: foe, at }).includes('ladle-pours'), 'a foe that pours is heard twice'); keep('tools', q, t);
 }
 { // The slab that sinks under whoever is heavy: heard from its first moment until it is down

@@ -319,6 +319,12 @@ export class Ear {
       case 'lit': this.play('lamp-lit'); if (w.deeds.lit.length > 1) this.lowers = 3; break;
       case 'rested': this.after(this.now.has('lamp-lit') ? 1.6 : 0, 'rest', 0.9); this.resting = true; this.music('lamp', 2.5, 0.5); this.moves(2.5);
         for (const a of w.areas) for (const q of a.shops ?? []) if (w.deeds.done.includes(q.id + '-3') && !this.rung.has('risen ' + q.id)) { this.rung.add('risen ' + q.id); this.after(4, 'house-lighter', 0.8); } break;
+      // The flask passes into his hand; what makes it hold more is a small clear thing, what makes it better goes into the body. Each step sits a little higher.
+      case 'flask-given': this.play('found'); break;
+      case 'flask-raised': n.what === 'more' ? this.play('found', null, 0.9, 1.03 + 0.03 * n.level) : this.play('grow', null, 0.8, 0.88 + 0.03 * n.level); break;
+      // The flame takes him away and he breathes at another one.
+      case 'travelled': this.play('lamp-lit', null, 0.6, 0.78); this.due = []; this.liftAt = ''; break;
+      case 'arrived': this.play('wake', null, 0.7, 1.06); this.moves(4); this.walks.clear(); this.aware.clear(); break;
       case 'woke': this.play('wake'); this.moves(4); this.walks.clear(); this.aware.clear(); break;
       case 'opened': { if (n.id === 'pillar-plumb') { this.play('plumb-falls'); break; }
         // A wall that turns over and lies as a slope lands after a little more than a second.
