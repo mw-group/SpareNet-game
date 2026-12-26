@@ -136,6 +136,9 @@ slope(-96, -36, -90, -28, 0, 4, 'n', 'steps', { thick: 0.8 }); wall(-96.4, -36.4
 wall(-164, -36.6, -96.4, -36.6, 0, 3.4, { look: 'heap', t: 1.6 }); wall(-90, -86, -90, -36, 0, 4.4, HEAP); wall(-166, -85, -90, -85, 0, 4, { look: 'earth', t: 1.6 });
 wall(-165, -86, -165, -66, 0, 4, HEAP); wall(-165, -58, -165, -36, 0, 4, HEAP);
 for (const [x, z] of [[-108, -58], [-127, -70], [-145, -52]]) { block(x - 2.6, z - 2, x + 2.6, z + 2, 0, 0.9, 'bed'); }
+// What came down long ago and has not been carried off: taller than a man, so that one never sees the whole place at once, and has something
+// to stand behind. None of it lies where things fall now.
+block(-120.6, -62.6, -117.6, -61.2, 0, 3, 'wardrobe'); block(-134.4, -50.6, -132, -48.8, 0, 2.7, 'heap'); block(-147.4, -76.6, -144.6, -76, 0, 3.4, 'bed'); block(-103.6, -51.2, -102.2, -49.8, 0, 3.6, 'clock'); block(-122.6, -78.4, -119.8, -76.4, 0, 2.6, 'heap');
 drop('fall-1', -108, -58, 2.4); drop('mattress-2', -127, -70, 2.4); drop('clock-3', -145, -52, 2.4); drop('fall-4', -117, -46, 2); drop('mattress-5', -136, -61, 2); drop('fall-6', -154, -70, 2.2);
 foe('catch-2', 'catcher', -113, 0, -62, 30); foe('catch-3', 'catcher', -131, 0, -65, 200); foe('catch-4', 'catcher', -141, 0, -56, 120);
 foe('catch-5', 'catcher', -156, 0, -58, 80); foe('shut-5', 'shutin', -162.8, 0, -76, 90); block(-163.1, -79, -162.5, -77.9, 0, 2.1, 'wardrobe'); block(-163.1, -74.6, -162.5, -73.5, 0, 2.1, 'wardrobe');
@@ -169,6 +172,8 @@ block(-141, -111.5, -139.4, -110.1, 0, 1, 'wardrobe'); block(-101.2, -113.9, -99
 line([[-176, -112], [-144, -112], [-141.6, -113], [-138.8, -113], [-136.4, -112], [-104, -112], [-101.8, -111], [-98.8, -111], [-96.4, -112], [-70.4, -112]], 0.6, 'path', 0.02);
 slope(-70, -114, -34, -110, -9, 0, 'w', 'earth', THICK); slope(-34, -114, -30, -110, -10, -9, 'w', 'earth', THICK); pad(-30, -114, -24, -110, -10, 'earth', THICK);
 wall(-70, -109.6, -24, -109.6, -11, 12.2, EARTH); wall(-70, -114.4, -24, -114.4, -11, 12.2, EARTH);
+// Behind the painted rock, which has gaps, solid ground.
+for (const z of [-108.9, -115.1]) wall(-70, z, -23.6, z, -11.4, 10.6, { t: 0.7, look: 'earth-back' });
 t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -6 }, { to: 'pillar', a: [-46, -2], b: [-46, 2], y0: 0, y1: 4.4 }];
 
 // ───── What one is to see.
