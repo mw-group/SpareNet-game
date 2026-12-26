@@ -137,6 +137,11 @@ export interface Sort extends Kind {
   paves?: { tremble: string; heave: string; pinned: string; shell: string; heavy: number };
   /** It is under the lead and comes along below its surface, as far as that goes, until it is at his feet. */
   under?: { do: string };
+  /** It takes everybody's weight on its back. `offer` holds out a hand for his, `empty` is the same hand when he has none and goes on with `gaze`; what lies on
+   *  the ground it picks up with `stoop`, at most `most` times. Each time it is `more` heavier, twice at the most: every blow reaches farther and does more.
+   *  `grown`: the same by its phases. `shed` lets a lump come down on his place; run into one with `rush` it does `stub`. Entering a phase, at the `hit` of that
+   *  move, the ground gives way. `spare`, once in the last phase: he stands beside one of the things of its place, and the blow goes past him. */
+  bears?: { offer: string; empty: string; gaze: string; stoop: string; most: number; more: number; grown: number[]; shed: string; lump: { r: number; secs: number; damage: number; push: number }; rush: string; stub: string; press: string; spare: string };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

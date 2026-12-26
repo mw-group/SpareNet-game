@@ -703,7 +703,76 @@ const sunk: Figure = {
   },
 };
 
-export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk };
+/** 替众人背的: tall, and never upright; on his back squares of lead, the lower the less square, and nearest to his skin an umbrella, a window, a kettle. */
+/** An arm that stands on the ground so far ahead of his feet, the elbow up: for a body bent by `bent`, moved by y and z. */
+const prop = (side: 'L' | 'R', bent: number, y: number, z: number, ahead: number, out = 10): Record<string, Put> => {
+  const q = bent * Math.PI / 180, down = 1.9 + y + 1.46 * Math.cos(q) - 0.08 * Math.sin(q), on = ahead - z - 1.46 * Math.sin(q) - 0.08 * Math.cos(q), A = 1.2, B = 1.48;
+  const far = Math.min(A + B - 0.01, Math.max(B - A + 0.05, Math.hypot(down, on))), to = Math.atan2(on, down), lift = Math.acos((A * A + far * far - B * B) / (2 * A * far)), upper = to + lift, bend = Math.PI - Math.acos((A * A + B * B - far * far) / (2 * A * B));
+  const deg = 180 / Math.PI; return { ['arm' + side]: r(-upper * deg - bent, 0, side === 'L' ? -out : out), ['fore' + side]: r(bend * deg) };
+};
+const props = (bent: number, y: number, z: number, ahead: number): Record<string, Put> => ({ ...prop('L', bent, y, z, ahead), ...prop('R', bent, y, z, ahead) });
+const ab = (t: number, p: Record<string, Put> = {}): Key => k(t, { body: r(48), head: r(-18), armL: r(-26, 0, -10), armR: r(-26, 0, 10), foreL: r(-30), foreR: r(-30), legL: r(-26), legR: r(-14), shinL: r(34), shinR: r(26), ...p });
+/** One hand on the ground; both. */
+const ab2 = (t: number, p: Record<string, Put> = {}): Key => ab(t, { all: m(0, -0.33, 0), body: r(60), head: r(-26), ...prop('R', 60, -0.33, 0, 2.1), armL: r(-50, 0, -14), foreL: r(-62), legL: r(-52), shinL: r(62), legR: r(-36), shinR: r(58), ...p });
+const ab3 = (t: number, p: Record<string, Put> = {}): Key => ab(t, { all: m(0, -1.05, -0.3), body: r(78), head: r(-40), ...props(78, -1.05, -0.3, 2.0), legL: r(-94), legR: r(-94), shinL: r(100), shinR: r(100), ...p });
+const FISTS: Record<string, Put> = { all: m(0, -0.8, -0.2), body: r(74), head: r(-20), ...props(74, -0.8, -0.2, 2.2), legL: r(-74), shinL: r(86), legR: r(-68), shinR: r(98) };
+const UP: Record<string, Put> = { all: m(0, -0.5, -0.4), body: r(30), head: r(-6), armL: r(-150, 0, -14), armR: r(-150, 0, 14), foreL: r(-20), foreR: r(-20), legL: r(-60), shinL: r(80), legR: r(-50), shinR: r(76) };
+const HAND: Record<string, Put> = { body: r(56), head: r(-34), armR: r(-92, 0, 4), foreR: r(-4), palm: r(-80), armL: r(-10, 0, -10) };
+const pressing = (aside: number, free: number, tail: Key[]): Key[] => [ab(0), ab(0.5, { body: r(34, 20), armR: r(-150, 0, 14), foreR: r(-24) }), ab(0.92, { body: r(28, 22), armR: r(-172, 0, 14), foreR: r(-20) }), ab(1.1, { all: m(0, -0.5, 0, [0, aside, 0]), body: r(72, -10), ...prop('R', 72, -0.5, 0, 2.7, 0), armL: r(-40, 0, -14), foreL: r(-80), legL: r(-58), shinL: r(70), legR: r(-38), shinR: r(78) }), ...tail, ab(free)];
+const allbearer: Figure = {
+  parts: [
+    { id: 'all', at: [0, 0, 0], look: 'cloth' },
+    { id: 'body', on: 'all', at: [0, 1.9, 0], size: [1.0, 1.7, 0.62], mid: [0, 0.8, 0], look: 'cloth' },
+    { id: 'head', on: 'body', at: [0, 1.62, 0.14], size: [0.4, 0.5, 0.42], mid: [0, 0.2, 0.08], look: 'face' },
+    { id: 'armL', on: 'body', at: [-0.66, 1.46, 0.08], size: [0.3, 1.26, 0.3], mid: [0, -0.58, 0], look: 'skin' }, { id: 'armR', on: 'body', at: [0.66, 1.46, 0.08], size: [0.3, 1.26, 0.3], mid: [0, -0.58, 0], look: 'skin' },
+    { id: 'foreL', on: 'armL', at: [0, -1.2, 0], size: [0.26, 1.2, 0.26], mid: [0, -0.56, 0], look: 'skin' }, { id: 'foreR', on: 'armR', at: [0, -1.2, 0], size: [0.26, 1.2, 0.26], mid: [0, -0.56, 0], look: 'skin' },
+    { id: 'palm', on: 'foreR', at: [0, -1.14, 0], size: [0.42, 0.5, 0.14], mid: [0, -0.2, 0], look: 'skin' }, { id: 'fist', on: 'foreL', at: [0, -1.2, 0], size: [0.36, 0.4, 0.36], mid: [0, -0.1, 0], look: 'skin' },
+    { id: 'legL', on: 'all', at: [-0.32, 1.9, 0], size: [0.38, 1.0, 0.42], mid: [0, -0.46, 0], look: 'cloth' }, { id: 'legR', on: 'all', at: [0.32, 1.9, 0], size: [0.38, 1.0, 0.42], mid: [0, -0.46, 0], look: 'cloth' },
+    { id: 'shinL', on: 'legL', at: [0, -0.94, 0], size: [0.32, 0.96, 0.34], mid: [0, -0.46, 0], look: 'cloth' }, { id: 'shinR', on: 'legR', at: [0, -0.94, 0], size: [0.32, 0.96, 0.34], mid: [0, -0.46, 0], look: 'cloth' },
+    // What people have given him. It hangs together and moves as one.
+    { id: 'hill', on: 'body', at: [0, 0.7, -0.36], look: 'lead' },
+    { id: 'umbrella', on: 'hill', at: [-0.5, 0.1, -0.12], size: [0.16, 1.5, 0.16], look: 'iron' }, { id: 'window', on: 'hill', at: [0.24, 0.16, -0.12], size: [0.86, 1.0, 0.12], look: 'stone' }, { id: 'kettle', on: 'hill', at: [0.0, -0.66, -0.16], size: [0.4, 0.34, 0.34], look: 'iron' },
+    { id: 'low1', on: 'hill', at: [0.02, 0.08, -0.46], size: [1.5, 1.62, 0.5], look: 'lead' }, { id: 'low2', on: 'hill', at: [-0.22, 0.34, -0.92], size: [1.16, 1.3, 0.44], look: 'lead' },
+    { id: 'sq1', on: 'hill', at: [0.36, 0.06, -1.34], size: [0.74, 0.74, 0.42], look: 'lead' }, { id: 'sq2', on: 'hill', at: [-0.44, 0.24, -1.33], size: [0.68, 0.68, 0.4], look: 'lead' }, { id: 'sq3', on: 'hill', at: [0.02, 0.88, -1.3], size: [0.6, 0.6, 0.38], look: 'lead' }, { id: 'sq4', on: 'hill', at: [0.04, 0.2, -1.74], size: [0.62, 0.62, 0.38], look: 'lead' },
+    // The hollow it all lay in.
+    { id: 'hollow', on: 'body', at: [0, 0.8, -0.32], size: [0.6, 0.9, 0.06], look: 'lead' },
+  ],
+  stand: ['stoops', 'leans', 'crawls'], walk: ['treads', 'treads2', 'treads3'], loops: { stoops: 4, leans: 4, crawls: 4, treads: 2.2, treads2: 2.6, treads3: 2.8 },
+  poses: {
+    stoops: [ab(0), ab(2, { body: r(52), head: r(-14) }), ab(4)], leans: [ab2(0), ab2(2, { body: r(63) }), ab2(4)], crawls: [ab3(0), ab3(2, { body: r(82), head: r(-44) }), ab3(4)],
+    treads: [ab(0, { legL: r(-46), shinL: r(30), legR: r(12), shinR: r(20) }), ab(1.1, { legL: r(12), shinL: r(20), legR: r(-46), shinR: r(30), hill: r(0, 0, 3) }), ab(2.2, { legL: r(-46), shinL: r(30), legR: r(12), shinR: r(20) })],
+    treads2: [ab2(0, prop('R', 60, -0.33, 0, 2.5)), ab2(1.3, { ...prop('R', 60, -0.33, 0, 1.6), legL: r(-24), legR: r(-60), shinR: r(66), hill: r(0, 0, 3) }), ab2(2.6, prop('R', 60, -0.33, 0, 2.5))],
+    treads3: [ab3(0, { ...prop('L', 78, -1.05, -0.3, 2.4), ...prop('R', 78, -1.05, -0.3, 1.6) }), ab3(1.4, { ...prop('L', 78, -1.05, -0.3, 1.6), ...prop('R', 78, -1.05, -0.3, 2.4), hill: r(0, 0, 3) }), ab3(2.8, { ...prop('L', 78, -1.05, -0.3, 2.4), ...prop('R', 78, -1.05, -0.3, 1.6) })],
+    shoulder: [ab(0), ab(0.6, { all: m(0, -0.3, -0.3), body: r(56, 34, 24), head: r(-20, -30), foreL: r(-66), legL: r(-56), shinL: r(70), shinR: r(58) }), ab(0.98, { all: m(0, -0.4, -0.4), body: r(58, 40, 28), head: r(-20, -34), foreL: r(-80), legL: r(-60), shinL: r(76), legR: r(-26), shinR: r(70) }), ab(1.12, { body: r(66, 44, 14), head: r(-10, -30), legL: r(-60), shinL: r(20), legR: r(30), shinR: r(20) }), ab(1.5, { body: r(70, 46, 14), head: r(-10, -30), legL: r(-50), shinL: r(20), legR: r(34), shinR: r(20) }), ab(2.4, { all: m(0, -0.3, 0), body: r(64, 20, 6), foreL: r(-60), foreR: r(-50), legL: r(-52), shinL: r(60), shinR: r(58) }), ab(2.9)],
+    stub: [ab(0, { body: r(70, 40, 10) }), ab(0.35, { all: m(0, -0.8, 0.2), body: r(80), head: r(-10), ...props(80, -0.8, 0.2, 2.6), legL: r(-74), shinL: r(90), legR: r(-56), shinR: r(100), hill: r(8, 0, 6) }), ab(2.2, { all: m(0, -0.8, 0.2), body: r(78), head: r(-20), ...props(78, -0.8, 0.2, 2.6), legL: r(-74), shinL: r(90), legR: r(-56), shinR: r(100) }), ab(2.8)],
+    // Away first: then all of it comes round low over the ground.
+    sway: [ab(0), ab(0.7, { all: r(0, 50), body: r(54, 20, 16), hill: r(0, 0, -8) }), ab(1.18, { all: r(0, 66), body: r(56, 24, 20), hill: r(0, 0, -10) }), ab(1.32, { all: m(0, -0.35, 0, [0, 200, 0]), body: r(20, 0, 0), head: r(10), hill: m(0, 0, -1.6, [-50, 0, 0]), legL: r(-40), shinL: r(56), legR: r(-20), shinR: r(50) }), ab(1.45, { all: m(0, -0.35, 0, [0, 262, 0]), body: r(18), head: r(10), hill: m(0, 0, -1.6, [-52, 0, 0]), legL: r(-40), shinL: r(56), legR: r(-20), shinR: r(50) }), ab(2.1, { all: r(0, 330), body: r(44) }), ab(2.8, { all: r(0, 360) })],
+    shed: [ab(0), ab(0.45, { body: r(52, 0, 18), hill: r(0, 0, 14) }), ab(0.7, { body: r(50, 0, -12), hill: r(0, 0, -10) }), ab(1.7)],
+    knee: [ab(0), ab(0.6, { all: m(0, 0.12, 0), body: r(40), legL: r(-70), shinL: r(80) }), ab(1.15, { all: m(0, 0.16, 0), body: r(34), head: r(0), legL: r(-86), shinL: r(96) }), ab(1.3, { all: m(0, -0.92, 0), body: r(66), legL: r(-90), shinL: r(92), legR: r(0), shinR: r(86), ...props(66, -0.92, 0, 2) }), ab(3.2, { all: m(0, -0.92, 0), body: r(70), head: r(4), legL: r(-90), shinL: r(92), legR: r(0), shinR: r(86), ...props(70, -0.92, 0, 2) }), ab(3.9)],
+    press: pressing(0, 2.5, [ab(2.0, { all: m(0, -0.5, 0), body: r(72, -10), ...prop('R', 72, -0.5, 0, 2.7, 0), armL: r(-40, 0, -14), foreL: r(-80), legL: r(-58), shinL: r(70), legR: r(-38), shinR: r(78) })]),
+    // The same blow, and at the last moment past him. Then the face turns to what lies there.
+    spare: pressing(38, 4.2, [ab(1.7, { all: m(0, -0.5, 0, [0, 38, 0]), body: r(72, -10), head: r(-20), ...prop('R', 72, -0.5, 0, 2.7, 0), armL: r(-40, 0, -14), foreL: r(-80), legL: r(-58), shinL: r(70), legR: r(-38), shinR: r(78) }), ab(2.3, { all: m(0, -0.6, 0, [0, 24, 0]), body: r(70, -10), head: r(-30, -46), ...prop('R', 70, -0.6, 0, 2.7, 0), armL: r(-40, 0, -14), foreL: r(-90), legL: r(-62), shinL: r(76), legR: r(-40), shinR: r(84) }), ab(3.5, { all: m(0, -0.6, 0, [0, 24, 0]), body: r(70, -10), head: r(-34, -46, 10), ...prop('R', 70, -0.6, 0, 2.7, 0), armL: r(-40, 0, -14), foreL: r(-90), legL: r(-62), shinL: r(76), legR: r(-40), shinR: r(84) })]),
+    sit: [ab(0), ab(0.6, { body: r(66), head: r(-30) }), ab(0.95, { all: m(0, -1.1, -0.7), body: r(6), head: r(20), legL: r(-96), shinL: r(50), legR: r(-96), shinR: r(50) }), ab(1.9, { all: m(0, -1.1, -0.7), body: r(12), head: r(20), legL: r(-96), shinL: r(50), legR: r(-96), shinR: r(50) }), ab(2.5)],
+    offer: [ab(0), ab(0.7, { ...HAND, armR: r(-60, 0, 8), foreR: r(-30) }), ab(1.6, HAND), ab(1.85, HAND), ab(2.3, { body: r(50), armR: r(-150, 0, 20), foreR: r(-60) }), ab(3.1)],
+    empty: [ab(0), ab(0.7, { ...HAND, armR: r(-60, 0, 8), foreR: r(-30) }), ab(1.6, HAND), ab(1.8, HAND)],
+    // Over the shoulder with it, and it sinks him a hand's breadth.
+    hoist: [ab(0, HAND), ab(0.7, { body: r(44), head: r(-10), armR: r(-170, 0, 16), foreR: r(-50) }), ab(1.3, { all: m(0, -0.34, 0), body: r(58), head: r(4), armR: r(-196, 0, 20), foreR: r(-70), legL: r(-52), shinL: r(62), legR: r(-36), shinR: r(58), hill: r(5) }), ab(2.4, { all: m(0, -0.3, 0), body: r(56), head: r(0), armR: r(-120, 0, 16), foreR: r(-60), legL: r(-50), shinL: r(60), legR: r(-34), shinR: r(56), hill: r(2) }), ab(3)],
+    // The hand stays where it is; the face goes down to it.
+    gaze: [ab(0, HAND), ab(0.6, { ...HAND, head: r(12, 10), armR: r(-80, 0, 4), foreR: r(-34) }), ab(2.0, { ...HAND, head: r(18, 14), armR: r(-78, 0, 4), foreR: r(-40) }), ab(2.5)],
+    stoop: [ab(0), ab(0.5, { all: m(0, -0.7, 0), body: r(80), head: r(-10), ...prop('R', 80, -0.7, 0, 2.3), armL: r(-30, 0, -14), foreL: r(-100), legL: r(-68), shinL: r(84), legR: r(-56), shinR: r(96) }), ab(1.6, { all: m(0, -0.7, 0), body: r(82), head: r(0), ...prop('R', 82, -0.7, 0, 2.3), armL: r(-30, 0, -14), foreL: r(-100), legL: r(-68), shinL: r(84), legR: r(-56), shinR: r(96) }), ab(2.3, { body: r(50), armR: r(-200, 0, 20), foreR: r(-60) }), ab(3)],
+    sink: [ab(0), ab(0.8, UP), ab(1.5, { ...UP, body: r(24) }), ab(1.7, FISTS), ab(2.2, { ...FISTS, body: r(78), ...props(78, -0.8, -0.2, 2.2) }), ab2(2.7)],
+    quake: [ab3(0), ab3(0.7, UP), ab3(1.05, { ...UP, body: r(26) }), ab3(1.2, FISTS), ab3(1.6, { ...FISTS, body: r(60), armL: r(-110, 0, -10), armR: r(-110, 0, 10), foreL: r(-20), foreR: r(-20) }), ab3(2.0, FISTS), ab3(3.3, FISTS), ab3(3.9)],
+    crawl: [ab3(0), ab3(0.9, { head: r(-70), body: r(70), all: m(0, -1.0, -0.8), ...props(70, -1, -0.8, 1.7) }), ab3(1.32, { head: r(-74), body: r(68), all: m(0, -1.0, -0.9), ...props(68, -1, -0.9, 1.7) }), ab3(1.6, { body: r(84), ...props(84, -1.05, -0.3, 2.9), legL: r(20), legR: r(10), shinL: r(56), shinR: r(66) }), ab3(1.9, { all: m(0, -1.4, 0.2), body: r(88), head: r(-20), ...props(88, -1.4, 0.2, 3.4), legL: r(74), legR: r(70), shinL: r(12), shinR: r(14) }), ab3(3.1, { all: m(0, -1.4, 0.2), body: r(86), head: r(-20), ...props(86, -1.4, 0.2, 3.4), legL: r(74), legR: r(70), shinL: r(12), shinR: r(14) }), ab3(3.9)],
+    hurt: [ab(0, { body: r(40), hill: r(0, 0, 5) }), ab(0.5)],
+    open: [ab(0, { body: r(36) }), ab(0.6, { all: m(0, -0.92, 0), body: r(74), head: r(10), legL: r(-90), shinL: r(92), legR: r(0), shinR: r(86), ...props(74, -0.92, 0, 2) }), ab(2.6, { all: m(0, -0.92, 0), body: r(72), head: r(10), legL: r(-90), shinL: r(92), legR: r(0), shinR: r(86), ...props(72, -0.92, 0, 2) }), ab(3)],
+    // It slides off behind him. He stands up straight, for the first time, looks up, two seconds; and then he sits down.
+    dead: [ab3(0), ab(0.9, { all: m(0, -0.7, 0), body: r(50), armL: r(-30, 0, -14), foreL: r(-100), legL: r(-68), shinL: r(84), legR: r(-56), shinR: r(96), hill: m(0, -0.2, -0.4, [-20, 0, 0]) }), ab(1.8, { body: r(14), head: r(0), armL: r(0, 0, -6), armR: r(0, 0, 6), foreL: r(0), foreR: r(0), legL: r(-6), shinL: r(8), legR: r(-4), shinR: r(6), hill: m(0, -1.3, -1.3, [-24, 0, 0]) }),
+      ab(2.4, { body: r(-3), head: r(-26), armL: r(0, 0, -6), armR: r(0, 0, 6), foreL: r(0), foreR: r(0), legL: r(0), shinL: r(0), legR: r(0), shinR: r(0), hill: m(0, -1.75, -1.7, [6, 0, 0]) }), ab(4.6, { body: r(-4), head: r(-34), armL: r(0, 0, -6), armR: r(0, 0, 6), foreL: r(0), foreR: r(0), legL: r(0), shinL: r(0), legR: r(0), shinR: r(0), hill: m(0, -1.75, -1.7, [6, 0, 0]) }),
+      ab(5.8, { all: m(0, -1.62, 0.5), body: r(12), head: r(20), armL: r(-34, 0, -8), armR: r(-34, 0, 8), foreL: r(-66), foreR: r(-66), legL: r(-90), shinL: r(14), legR: r(-88), shinR: r(10), hill: m(0, -0.2, -2.2, [-10, 0, 0]) }), ab(7, { all: m(0, -1.62, 0.5), body: r(14), head: r(26), armL: r(-36, 0, -8), armR: r(-36, 0, 8), foreL: r(-68), foreR: r(-68), legL: r(-90), shinL: r(14), legR: r(-88), shinR: r(10), hill: m(0, -0.2, -2.2, [-10, 0, 0]) })],
+  },
+};
+
+export const BOXES: Record<string, Figure> = { tethered, leadback, hookarm, swallower, shutin, catcher, rummager, household, leaner, recarver, caller: callman, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk, allbearer };
 
 const NONE: Required<Put> = { r: [0, 0, 0], m: [0, 0, 0], s: [1, 1, 1] };
 /** How every part is put at this moment of a pose. Between two keys it eases in and out; loops go round. */

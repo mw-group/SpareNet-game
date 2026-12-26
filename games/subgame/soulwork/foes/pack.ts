@@ -66,6 +66,8 @@ interface Mind {
   mate: number; cue: string; jam: boolean; lost: { x: number; z: number; hp: number } | null;
   /** It lies apart and will come together in another shape; when it picked something up last. */
   apart: boolean; tidied: number;
+  /** So much heavier than it came, what it held a step ago, heaps it has fetched, floors that are gone; the one blow it turned aside; this move has let go of its lump. */
+  grade: number; held: number; fetched: number; sunk: number; spared: boolean; let: boolean;
 }
 /** How far a falling piece of lead is heard, and how long one stands over it. */
 const DROP = 8, LOOK = 3;
@@ -115,7 +117,7 @@ export class Pack {
   }
 
   private mind(f: Body): Mind {
-    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99 };
+    return { awake: false, home: { x: f.x, z: f.z, face: f.face }, wait: 0.6 + this.rnd() * 0.6, phase: 0, round: this.rnd() < 0.5 ? -1 : 1, roundFor: 1 + this.rnd() * 2, cool: new Map(), last: '', again: 0, linked: '', bites: -9, lastBite: -9, shed: 0, startle: 0, hp: f.hp, struck: 0, leg: 0, ran: 1, away: 0, lure: null, heard: null, broken: 0, wasOpen: false, mend: false, tips: false, tipped: -99, laden: false, through: false, cut: false, looked: 0, stuck: 0, was: { x: f.x, z: f.z }, mate: 0, cue: '', jam: false, lost: null, apart: false, tidied: -99, grade: 0, held: 0, fetched: 0, sunk: 0, spared: false, let: false };
   }
 
   /** Those that were called: until when they stand and listen (by the number of the body), and where the noise came from. */
@@ -190,6 +192,7 @@ export class Pack {
     if (m.phase && s.phases[m.phase].radius) f.r = (s.phases[m.phase].radius as number) - m.shed * (s.phases[m.phase].less ?? 0);
     if (s.shapes) this.shape(f, m, s);
     if (s.paves) { const lies = m.phase === 0 && f.move !== s.paves.heave; o.shell = lies ? { taken: 0.05, plate: f.move === s.paves.pinned ? null : { back: 180, front: 180, taken: 0.05 } } : {}; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r; }
+    if (s.bears) this.bears(f, m, s, s.bears, hero, o, field);
     if (s.under) o.shell = { hidden: f.stance === 'idle' || (f.stance === 'act' && f.t < s.moves[f.move].hit && f.move === s.under.do) };
     if (s.paves && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.paves.heave) m.phase = 1; else if (f.move === s.paves.shell) { m.phase = 0; m.wait = Math.max(m.wait, 1.4); } }
     if (s.dips && f.stance === 'act' && f.t >= s.moves[f.move].hit) { if (f.move === s.dips.pour) m.phase = 1; else if (f.move === s.dips.fill) m.phase = 0; }
@@ -203,6 +206,7 @@ export class Pack {
     if (ear && f.stance === 'act') o.aim = bearing(f, hero);
     if (s.pair && m.jam && this.jammed(f, m, s, s.pair, up, o)) return o;
     if (m.lost && f.stance === 'act' && f.hp >= m.lost.hp) o.aim = bearing(f, m.lost);
+    if (o.begin) return o;
     if (f.stance === 'act') { this.follow(f, m, s, p.pace, share, hero, o, up); return o; }
     if (f.stance !== 'idle') { m.wait = Math.max(m.wait, 0.25); return o; }
     if (m.tips) { m.tips = false; m.tipped = this.now; this.begin(o, f, m, s, (s.fells as NonNullable<Sort['fells']>).do, 1); return o; }
@@ -246,10 +250,12 @@ export class Pack {
     if (s.gathers && m.phase === 0 && this.gathers(f, m, s, s.gathers, o, field)) return o;
     if (s.steals && STEALS && this.steals(f, m, s, hero, o, field)) return o;
     m.wait -= dt * (hero.busy === 'drink' ? 3 : 1);
+    if (s.bears && this.fetches(f, m, s, s.bears, o, field)) return o;
     // Struck again and again it answers at once, if nobody else's blow is on its way.
     if (s.answer && m.struck >= s.answer.after && !(m.last === s.answer.do && m.again > 0) && this.clear(f, up, s.moves[s.answer.do])) { this.begin(o, f, m, s, s.answer.do, this.pace(p.pace, m.phase, s, share)); return o; }
     if (m.wait <= 0) {
       const pick = this.choose(f, m, s, hero, up, field);
+      if (pick && s.bears) { m.cool.set(pick.do, pick.cool); this.begin(o, f, m, s, this.instead(f, m, s.bears, pick.do, hero, field), this.pace(p.pace, m.phase, s, share)); return o; }
       if (pick) { m.cool.set(pick.do, pick.cool); this.begin(o, f, m, s, pick.do, this.pace(p.pace, m.phase, s, share)); return o; }
     }
     if (s.paves && this.paves(dt, f, m, s, s.paves, hero, o)) return o;
@@ -267,6 +273,31 @@ export class Pack {
     if (m.said) return;
     m.said = true; const keys = field?.place(f)?.calls;
     for (const b of alive) if (b !== f && (keys ? keys.includes(b.key) : b.y - f.y > 2 && b.y - f.y < 9 && Math.hypot(b.x - f.x, b.z - f.z) < 16)) this.called.set(b.id, { until: this.now + 40, x: f.x, z: f.z });
+  }
+  /** What it has on its back makes it heavier; what slides off it, what it runs into, and the ground that does not bear it. */
+  private bears(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['bears']>, hero: HeroBody, o: Order, field?: Field): void {
+    const holds = f.holds ?? 0; if (holds > m.held + 0.5) m.grade = Math.min(2, m.grade + 1); m.held = holds;
+    o.grown = q.grown[m.phase] * (1 + q.more * m.grade);
+    if (f.stance !== 'act') { m.let = false; return; }
+    const mv = s.moves[f.move];
+    if (f.move === q.shed && !m.let && f.t >= mv.hit) { m.let = true; o.lump = { x: hero.x, z: hero.z, ...q.lump }; }
+    if (f.move === q.stoop && !m.let && f.t >= mv.hit) { m.let = true; o.take = true; }
+    if (f.move === s.phases[m.phase].enter && m.sunk < m.phase && f.t >= mv.hit) { m.sunk = m.phase; o.sinks = m.phase as 1 | 2; o.breaks = -1; }
+    const hit = f.move === q.rush && f.t > (mv.from ?? 0) && f.t < mv.miss ? field?.lumps?.find((l) => l.down && Math.hypot(l.x - f.x, l.z - f.z) < f.r + l.r + 0.2) : undefined;
+    if (hit && f.t >= mv.hit) { o.breaks = hit.id; this.begin(o, f, m, s, q.stub, 1); }
+  }
+  /** The empty hand for one who has nothing; and once, late, the blow that would have hit him if he did not stand beside a window, a kettle, somebody's umbrella. */
+  private instead(f: Body, m: Mind, q: NonNullable<Sort['bears']>, id: string, hero: HeroBody, field?: Field): string {
+    if (id === q.offer && field && field.weight <= 0) return q.empty;
+    if (id === q.press && !m.spared && m.phase === q.grown.length - 1 && field?.place(f)?.things?.some((p) => Math.hypot(p[0] - hero.x, p[1] - hero.z) < 1.4)) { m.spared = true; return q.spare; }
+    return id;
+  }
+  /** Weight that lies about, his as well as anybody's, it cannot leave lying. */
+  private fetches(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['bears']>, o: Order, field?: Field): boolean {
+    const h = field?.heap; if (!h || m.fetched >= q.most || Math.abs(h.y - f.y) > 1.5) return false;
+    const d = Math.hypot(h.x - f.x, h.z - f.z); if (d > 16) return false;
+    o.face = bearing(f, h); if (d > f.r + 0.6) { walk(o, o.face, s.phases[m.phase].speed * 1.25); return true; }
+    m.fetched++; this.begin(o, f, m, s, q.stoop, 1); return true;
   }
   /** A stone of the road until somebody stands on it. */
   private paves(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['paves']>, hero: HeroBody, o: Order): boolean {
@@ -472,7 +503,7 @@ export class Pack {
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
     const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do]));
-    const w = (c: Choice): number => c.weight * (hero.busy === 'drink' ? c.thirst ?? 1 : 1);
+    const w = (c: Choice): number => c.weight * (hero.busy === 'drink' ? c.thirst ?? 1 : 1) * (s.bears?.offer === c.do && hero.load > 0 ? 1 + 4 * hero.load : 1);
     let r = this.rnd() * open.reduce((n, c) => n + w(c), 0);
     for (const c of open) { r -= w(c); if (r <= 0) return c; }
     return null;

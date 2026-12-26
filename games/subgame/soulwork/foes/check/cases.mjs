@@ -118,4 +118,14 @@ const well = (r) => { r.hero.hp = r.hero.hpMax = 9999; };
   const a = at(0, -9), b = at(3, -9), c = at(0, 3), has = (q, m) => q.seen.some((e) => e.move === m); say('sunk: draws a light one down, a heavy one draws it out', has(a, 'pull') && !has(a, 'hauled') && has(b, 'hauled') && !has(b, 'pull'), `${a.seen.map((q) => q.move).join(' ')} / ${b.seen.map((q) => q.move).join(' ')}`);
   say('sunk: stays in the lead and below it', c.near > 2.9 && !c.seen.length && c.seenAt < 5, `${c.near.toFixed(1)} m, the lead ends at 3`);
 }
+// The one who bears for all: takes the weight and gets heavier by it; an empty hand is looked at; what lies on the ground he fetches, three times; the floor goes twice; once he strikes past.
+{
+  const go = (secs, keep, prep = () => {}, things) => { const q = make([{ sort: 'allbearer', x: 0, z: 5 }]); q.ring.hero.z = 0; if (things) q.ring.field.place = () => ({ things }); prep(q); q.run(secs, (r) => { well(r); r.hero.hp = r.hero.hpMax = 9999; keep?.(r, q); }); return q; };
+  const near = (r) => { if (r.hero.stance === 'idle' || r.hero.stance === 'down') { const b = r.foes[0], a = b.face * Math.PI / 180; r.hero.x = b.x + Math.sin(a) * 3; r.hero.z = b.z + Math.cos(a) * 3; } };
+  const a = go(25, near, (q) => { q.ring.field.weight = 40; }), n = a.seen.filter((q) => q.move === 'offer').length; say('allbearer: takes all of it, and is heavier', a.ring.field.weight === 0 && a.ring.foes[0].holds === 40 && a.ring.foes[0].grown > 1.05 && n >= 1, `${n} offers, grown ${a.ring.foes[0].grown?.toFixed(2)}`);
+  const b = go(40, near), i = b.seen.findIndex((q) => q.move === 'empty'); say('allbearer: the hand finds nothing, he looks at it', i >= 0 && b.seen[i + 1]?.move === 'gaze' && !b.seen.some((q) => q.move === 'offer'));
+  const c = go(60, (r, q) => { near(r); if (!r.field.heap && q.seen.filter((e) => e.move === 'take').length < 5 && Math.floor(r.now) % 9 === 0) r.field.heap = { x: 5, y: 0, z: 9 }; if (r.foes[0].move === 'stoop' && r.foes[0].t > 0.6) r.field.heap = null; }), k = c.seen.filter((q) => q.move === 'take').length; say('allbearer: fetches what lies about, three times and no more', k === 3, `${k}`);
+  let sinks = []; const d = go(14, (r) => { const b = r.foes[0]; if (r.now > 1 && r.now < 1.05) b.hp = 1200; if (r.now > 8 && r.now < 8.05) b.hp = 500; if (sinks.at(-1) !== r.size) sinks.push(r.size); }); say('allbearer: goes through the floor twice', d.seen.filter((q) => q.move === 'sink').length === 2 && sinks.join(' ').endsWith('11 9'), sinks.join(' '));
+  const e = go(60, near, (q) => { q.ring.foes[0].hp = 400; }, [[0, 0], [3, 0], [-3, 0], [0, 4], [3, 4], [-3, 4], [0, 8], [3, 8], [-3, 8], [0, -4], [6, 4], [-6, 4]]), z = e.seen.filter((q) => q.move === 'spare').length; say('allbearer: once, late, a blow goes past', z === 1, `${z}`);
+}
 console.log(bad ? `${bad} wrong` : 'all right'); process.exitCode = bad ? 1 : 0;

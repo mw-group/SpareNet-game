@@ -8,7 +8,7 @@ const GREY = (await import('../../content/foes.ts')).default;
 const runs = +(process.argv[2] ?? 60), only = process.argv[3] ?? '', arm = process.argv[4] ?? 'sword', DT = 1 / 60, DEG = 180 / Math.PI;
 const rnd = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 // read: share of blows seen in time. late: seconds of error in the moment. greed: chance to strike into a windup. knows: uses the right answer to this foe.
-const WHO = { masher: { read: 0, late: 0, greed: 1, knows: 0 }, first: { read: 0.55, late: 0.1, greed: 0.35, knows: 0.3 }, usual: { read: 0.75, late: 0.07, greed: 0.15, knows: 0.7 }, skilled: { read: 0.9, late: 0.04, greed: 0.04, knows: 1 } };
+const WHO = { masher: { read: 0, late: 0, greed: 1, knows: 0 }, first: { sees: 0.45, read: 0.55, late: 0.1, greed: 0.35, knows: 0.3 }, usual: { sees: 0.65, read: 0.75, late: 0.07, greed: 0.15, knows: 0.7 }, skilled: { sees: 0.85, read: 0.9, late: 0.04, greed: 0.04, knows: 1 } };
 const SETS = {
   tethered: ['tethered'], leadback: ['leadback'], hookarm: ['hookarm'],
   'two tethered': ['tethered', 'tethered'], 'lead+hook': ['leadback', 'hookarm'], 'three mixed': ['tethered', 'leadback', 'hookarm'], 'four': ['tethered', 'tethered', 'leadback', 'hookarm'],
@@ -17,7 +17,7 @@ const SETS = {
   household: ['household'],
   leaner: ['leaner'], recarver: ['recarver'], 'lean+carve': ['leaner', 'recarver'], pillar: ['leaner', 'recarver', 'caller'], straightener: ['straightener'],
   ladler: ['ladler'], miscast: ['miscast'], trimmer: ['trimmer'], 'trimmers3': ['trimmer', 'trimmer', 'trimmer'], foundry: ['ladler', 'miscast', 'trimmer'], lastroom: ['striker', 'striker', 'striker', 'striker', 'ladler'],
-  paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
+  allbearer: ['allbearer'], paving: ['paving'], turntaker: ['turntaker'], sunk: ['sunk'], 'pave+turn': ['paving', 'turntaker'], sunk3: ['sunk', 'sunk', 'sunk'],
   strikers: ['striker', 'striker'], 'strikers2': ['striker', 'striker', 'striker', 'striker'],
 };
 
@@ -49,22 +49,34 @@ export function play(set, who, seed, watch) {
     for (const b of up) {
       let m = f.move(b); if (!m || !m.damage) continue;
       if (m.path && m.path[0] === m.path[1]) { const next = [m, ...(m.more ?? [])].find((e) => b.t < e.miss && lined(b, e)); if (!next) continue; m = { ...m, ...next, line: true, id: m.id + next.hit }; }
+      // A second ring runs out after the first one.
+      if (m.shape === 'burst' && m.more && b.t > m.miss) { const next = m.more.find((e) => b.t < e.miss); if (next) m = { ...m, ...next, id: m.id + next.hit }; }
       if (b.t > m.miss) continue;
       const key = b.id + ':' + Math.round((f.now - b.t / b.pace) * 30) + m.id;
       if (!plans.has(key)) plans.set(key, { read: r() < p.read, err: (r() * 2 - 1) * p.late, greed: r() < p.greed, know: r() < p.knows });
       const plan = plans.get(key), left = (m.hit - b.t) / b.pace + (m.shape === 'thrust' ? Math.max(0, ((dist(b) + b.r) / m.reach - 0.45) / 0.9) * (m.miss - m.hit) : round(b, m));
+      // Who rushes comes along a lane, and reaches him a little later.
+      const lane = m.at && (m.step ?? 0) > 3, q = angle(bearing(b, h) - b.face) / DEG, wide = dist(b) + b.r + h.r;
+      if (lane && b.t < m.miss) { if (Math.cos(q) > 0 && Math.abs(Math.sin(q)) * wide < m.reach + 0.7 && Math.cos(q) * wide < m.step + m.at[1] + m.reach + 0.4) { const till = m.hit - b.t + Math.max(0, (Math.cos(q) * wide - m.at[1] - m.reach) / m.step * (m.to - m.from) - (m.hit - m.from)); if (!danger || till / b.pace < danger.left) danger = { b, m, left: till / b.pace, plan }; } continue; }
       const range = m.line ? true : m.at ? Math.hypot(spot(b, m).x - h.x, spot(b, m).z - h.z) < m.reach + 0.9 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
+      // Whoever knows the one who bears for all lets him have it.
+      const lets = m.takes && plan.know && h.load > 0; if (lets) continue;
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan };
     }
     const safe = !danger || danger.left > 0.95;
-    if (danger && danger.plan.read && who !== 'masher') {
+    const over = f.field.lumps?.find((l) => !l.down && l.left < p.sees && Math.hypot(l.x - h.x, l.z - h.z) < l.r + h.r + 0.5);
+    if (over && who !== 'masher' && !(danger && danger.left < 0.4)) go(bearing(over, h) / DEG);
+    else if (danger && danger.plan.read && who !== 'masher') {
       const { b, m, left, plan } = danger, to = bearing(h, m.at ? spot(b, m) : b) / DEG;
       // Off the line, to the side on which he stands already.
       if (m.line) { const o = spot(b, { at: m.at }), q = angle(bearing(o, h) - b.face - m.path[0]), out = (b.face + m.path[0] + (q > 0 ? 90 : -90)) / DEG; if (left > 0.3) go(out); else if (left < 0.16 + plan.err && left > -0.12) { w.roll = true; go(out); } }
       else
       if (m.parry && !m.at && plan.know && dist(b) < 9) { if (left < 0.13 + plan.err && left > -0.05) { w.guard = true; w.guardPress = !held; } else if (dist(b) > 1) go(to, 0.3); }
-      else if (left < 0.16 + plan.err && left > -0.12) { w.roll = true; const out = m.shape === 'burst'; go(to + (out ? Math.PI : m.inner && dist(b) < 4 ? 0.2 : (r() < 0.5 ? 1 : -1) * 1.75)); }
+      else if (left < 0.16 + plan.err && left > -0.12) { w.roll = true; const out = m.shape === 'burst' && !(m.at && m.step > 3); go(to + (out ? Math.PI : m.inner && dist(b) < 4 ? 0.2 : (r() < 0.5 ? 1 : -1) * 1.75)); }
+      else if (m.at && m.step > 3) { if (b.t > m.lock - 0.1) go((b.face + (angle(bearing(b, h) - b.face) > 0 ? 90 : -90)) / DEG); }
       else if (left > 0.35 && m.shape === 'burst') go(to + Math.PI);
+      // The hand comes slowly: a few steps to the side.
+      else if (m.grab && m.turn < 100) go(to + 1.7);
     } else {
       const m = f.move(t), left = m ? (m.hit - t.t) / t.pace : 9, rest = m ? (m.free - t.t) / t.pace : 0;
       // The back of lead: whoever knows does not stand there.

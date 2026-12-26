@@ -491,5 +491,52 @@ const sunk: Sort = {
   links: [{ after: 'reach', at: 0.82, when: 'hit', do: 'hauled', chance: 1, load: [2, 3] }, { after: 'reach', at: 0.82, when: 'hit', do: 'pull', chance: 1 }],
 };
 
-const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk };
+/** 替众人背的. Three streets, one below the other, and he goes through the floor of two of them. He gets heavier, slower and lower, and the room gets smaller. He never
+ *  takes anything: he comes to fetch it. Its answers: stand where the shoulder has not sunk; go in to his legs when the back swings; the knee costs him most; carry
+ *  nothing, and his hand finds nothing; lay it down, and he turns away to pick it up. */
+const allbearer: Sort = {
+  id: 'allbearer', hp: 1900, radius: 1.15, poise: 200, calm: 8, tall: 3.6, firm: 3, mass: 0.05, big: true, wary: true, taken: 0.75, weight: 100, sight: 20, view: 180, hears: 20, turn: 60, boss: true,
+  stays: true, open: 3, edge: { ahead: 60, side: 60, near: 4 },
+  bears: { offer: 'offer', empty: 'empty', gaze: 'gaze', stoop: 'stoop', most: 3, more: 0.06, grown: [1, 1.2, 1.2], shed: 'shed', lump: { r: 0.8, secs: 1, damage: 34, push: 40 }, rush: 'shoulder', stub: 'stub', press: 'press', spare: 'spare' },
+  phases: [
+    phase(1, 1.9, [0.6, 2.4], [0.4, 1.1], { pace: [1, 1] }), phase(0.65, 1.6, [0.6, 2.2], [0.35, 0.9], { pace: [0.92, 0.92], enter: 'sink', tall: 3.2 }),
+    phase(0.3, 1.1, [0.4, 2], [0.3, 0.8], { pace: [0.84, 0.84], enter: 'sink', tall: 2.4 }),
+  ],
+  moves: table([
+    // One shoulder goes down, and then all of him.
+    move('shoulder', 1.1, 1.42, 2.9, 1.25, 0, 38, { shape: 'burst', at: [0, 0.8], step: 6, from: 1.0, to: 1.45, turn: 110, lock: 0.9, shove: 1.6, soft: 1.52, taken: 1.1 }),
+    move('stub', 0.1, 0.1, 2.8, 0, 0, 0, { turn: 0, lock: 0, soft: 0.1, taken: 1.35 }),
+    // He turns away, and what he has on his back comes round. Whoever stands at his legs is under it.
+    move('sway', 1.2, 1.45, 2.8, 4.4, 0, 38, { shape: 'sweep', path: [100, -100], inner: 2.1, turn: 80, lock: 0.8, shove: 1.8, soft: 1.5, taken: 1.15 }),
+    move('shed', 0.7, 0.7, 1.7, 0, 0, 0, { turn: 60, lock: 0.7 }),
+    move('knee', 1.3, 1.42, 3.9, 3.4, 180, 40, { shape: 'burst', turn: 0, lock: 0, shove: 1.8, soft: 1.45, taken: 1.35 }),
+    move('press', 1.1, 1.22, 2.5, 1.3, 0, 39, { shape: 'burst', at: [0.2, 2.5], turn: 90, lock: 0.92, step: 0.5, from: 0.8, to: 1.1, soft: 1.25, taken: 1.1 }),
+    move('spare', 1.1, 1.1, 4.2, 0, 0, 0, { turn: 90, lock: 0.92, step: 0.5, from: 0.8, to: 1.1, soft: 1.3, taken: 1.2 }),
+    // Whoever stands behind him is sat upon.
+    move('sit', 0.95, 1.08, 2.5, 1.9, 0, 37, { shape: 'burst', at: [0, -1.5], turn: 0, lock: 0, soft: 1.1, taken: 1.2 }),
+    // Give it to me. Nothing keeps the hand off, and it hardly hurts; one step to the side is enough.
+    move('offer', 1.6, 1.85, 3.1, 3.1, 0, 3, { arc: 26, grab: true, hold: 0.5, takes: { weight: 99999 }, step: 1.4, from: 0.5, to: 1.6, turn: 50, lock: 1.3, soft: 1.9, taken: 1.1 }),
+    // He lays it with the rest, and takes his time over it.
+    move('hoist', 0.4, 0.4, 3.0, 0, 0, 0, { turn: 0, lock: 0, taken: 1.35 }),
+    move('empty', 1.6, 1.6, 1.8, 0, 0, 0, { step: 1.4, from: 0.5, to: 1.6, turn: 50, lock: 1.3 }),
+    move('gaze', 0.1, 0.1, 2.5, 0, 0, 0, { turn: 0, lock: 0, taken: 1.4 }),
+    move('stoop', 0.5, 0.5, 3.0, 0, 0, 0, { turn: 0, lock: 0, taken: 1.3 }),
+    // Both hands on the ground, and the ground does not hold.
+    move('sink', 1.7, 1.7, 2.7, 0, 0, 0, { turn: 0, lock: 0, taken: 0.15 }),
+    move('quake', 1.2, 1.4, 3.9, 6, 180, 35, { shape: 'burst', turn: 0, lock: 0, shove: 1.4, soft: 2.2, taken: 1.2, more: [{ shape: 'burst', reach: 6, hit: 2.0, miss: 2.2 }] }),
+    move('crawl', 1.4, 1.74, 3.9, 1.3, 0, 40, { shape: 'burst', at: [0, 0.9], step: 5, from: 1.3, to: 1.8, turn: 90, lock: 1.15, shove: 1.8, soft: 1.82, taken: 1.3 }),
+  ]),
+  choices: [
+    { do: 'shoulder', gap: [1.6, 8], side: [0, 40], weight: 3, cool: 4, phase: 0, thirst: 2 }, { do: 'shoulder', gap: [1.8, 8], side: [0, 40], weight: 2.4, cool: 5, phase: 1, thirst: 2 },
+    { do: 'sway', gap: [0, 3.6], side: [0, 100], weight: 2.6, cool: 3, phase: 0 }, { do: 'sway', gap: [0, 4], side: [0, 100], weight: 2.4, cool: 3, phase: 1 },
+    { do: 'press', gap: [0, 3], side: [0, 35], weight: 2.4, cool: 2 }, { do: 'sit', gap: [0, 1.8], side: [115, 180], weight: 5, cool: 3 },
+    { do: 'knee', gap: [0, 1.6], side: [0, 180], weight: 2.2, cool: 5, phase: 0 }, { do: 'knee', gap: [0, 1.8], side: [0, 180], weight: 2.4, cool: 5, phase: 1 },
+    { do: 'shed', gap: [2.5, 12], side: [0, 180], weight: 1.6, cool: 7, phase: 0 }, { do: 'shed', gap: [1.5, 12], side: [0, 180], weight: 2, cool: 6, phase: 1 },
+    { do: 'offer', gap: [0.2, 4], side: [0, 40], weight: 1.8, cool: 9 },
+    { do: 'quake', gap: [0, 5], side: [0, 180], weight: 2.6, cool: 6, phase: 2 }, { do: 'crawl', gap: [1, 7], side: [0, 40], weight: 3, cool: 4, phase: 2, thirst: 2 },
+  ],
+  links: [{ after: 'offer', at: 1.95, when: 'hit', do: 'hoist', chance: 1 }, { after: 'empty', at: 1.62, when: 'always', do: 'gaze', chance: 1 }],
+};
+
+const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, paving, turntaker, sunk, allbearer };
 export default foes;
