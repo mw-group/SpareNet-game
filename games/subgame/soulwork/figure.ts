@@ -143,6 +143,13 @@ export class Figure {
     if (flies) { l.play(clip, { loop: false, fade: 0, restart: anew, flow: false }); l.speed = 0; l.time = t; }
   }
 
+  /** What his weapon shows of its state: whether there is lead in the ladle, whether the iron is hot, and the pan of the scale, which stands out straight while it strikes. */
+  tend(full: boolean, hot: boolean, cut: Cut | null): void {
+    const t = this.tool.right, b = this.body; if (!t || !b || !MODELS['held-' + this.held.right]) return;
+    if (this.held.right === 'ladle') t.show('lead', full);
+    if (this.held.right === 'smoothing-iron') t.show('sole', hot);
+    if (this.held.right === 'hand-scale') { const out = b.stance === 'act' && !!cut && cut.reach > 0 && b.t > cut.hit - 0.04 && b.t < cut.hit + 0.08; t.show('swung', out); t.show('still', !out); }
+  }
   /** An umbrella is open only while he holds it up. */
   private wide = false;
   private spread(on: boolean, anew = false): void { if (this.held.left !== 'umbrella' || !this.plate || (on === this.wide && !anew)) return; this.wide = on; this.plate.show('open', on); this.plate.show('closed', !on); }

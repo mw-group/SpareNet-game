@@ -57,6 +57,10 @@ export interface Kit {
   set?: [name: string, x: number, y: number, z: number, turn: number, high?: number][];
   /** A mark on a wall: a picture whose rim fades out, its middle a hair before the face, `size` metres wide and high. */
   prints?: { image: string; at: [number, number, number]; yaw: number; size: number }[];
+  /** How dark the blocks of a look are in this land, and its painted stairs (`steps`). */
+  tints?: Record<string, string>;
+  /** So many times as wide as elsewhere are the pieces it is drawn in: a land of large plain blocks. */
+  wide?: number;
   /** A light so far off that it falls on everything alike, for blocks painted with one of these pictures: it keeps those in the shade from going black. */
   glow?: { pics: string[]; at: [number, number, number]; radius: number; power: number; color: string };
   /** Names in the map (Area.props) that stand for a part. */
@@ -159,7 +163,7 @@ export function dress(a: Area, kit: Kit): Dressed {
       const turn = long ? (up > 0 ? -90 : 90) : up > 0 ? 180 : 0, low = Math.min(y, y + up), lean = tilt ? Math.atan2(tilt, across) * DEG * (turn === 0 || turn === -90 ? 1 : -1) : 0;
       for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) {
         const u = (i + 0.5) * along / n, v = (k + 0.5) * across / m, step = up > 0 ? i : n - 1 - i;
-        put(kit.steps, b.x0 + (long ? u : v), low + step * rise + tilt * v / across, b.z0 + (long ? v : u), turn, [across / m / 4, rise / 2, along / n / 4], undefined, lean);
+        put(kit.steps, b.x0 + (long ? u : v), low + step * rise + tilt * v / across, b.z0 + (long ? v : u), turn, [across / m / 4, rise / 2, along / n / 4], kit.tints?.steps, lean);
       }
       // The stone that carries them would look out between the steps.
       out.lower.set(f, 0.3);

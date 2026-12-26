@@ -180,7 +180,7 @@ export class Scene {
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
-    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []));
+    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
     ctx.release(COPIED);
   }
@@ -218,7 +218,7 @@ export class Scene {
     const of = (p: { sort: string }): boolean => p !== this.hero && filesOf(p.sort).includes(file), off = (p: Puppet | BoxFoe | Figure | Family): void => { if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); };
     for (const [i, p] of this.bodies) if (of(p)) { off(p); this.bodies.delete(i); } this.spare = this.spare.filter((p) => { if (of(p)) off(p); return !of(p); });
     for (const p of this.people) if (p.man && folkOf(p.place.who).includes(file)) { p.man.remove(); p.man = null; }
-    this.guide.strip(file); if (file === 'held-pillow') { for (const it of this.soft) it.remove(); this.soft = []; } return true;
+    this.guide.strip(file); this.leads.strip(file); if (file === 'held-pillow') { for (const it of this.soft) it.remove(); this.soft = []; } return true;
   }
   /** Everybody whose file may be needed here. */
   private all = (): Who[] => [
@@ -240,7 +240,7 @@ export class Scene {
     const put = (x: number, z: number, p: Part, look = '', floor = false): void => {
       // The boards over the lamp on the plain stay grey: its light would turn so dark a ceiling brown.
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? groundOf(a.id, look) : '', near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${floor && kit && SLABS.has(look) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
+      const pic = kit ? groundOf(a.id, look) : '', near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), wide = (near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL) * (kit?.wide ?? 1), k = `${pic}:${floor && kit && SLABS.has(look) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = kit?.tints?.[look] ?? SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
     for (const f of a.floors) if (f.bears !== undefined || f.door || f.layer) {
@@ -548,8 +548,8 @@ export class Scene {
     // Carried off, it rides on somebody's back, and its light is seen from afar.
     const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
-    this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '']), w.ground);
-    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) ? '' : this.arms.right, w.hero.lying ? '' : this.arms.left); if (this.hero instanceof Figure) this.hero.dress(show); on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+    this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', ...this.leads.needs(w)]), w.ground);
+    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) ? '' : this.arms.right, w.hero.lying ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.dress(show); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero)); } on(this.hero.root, room > 0.7); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     for (const f of w.foes) {

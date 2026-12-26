@@ -5,6 +5,7 @@ import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { DEG, type Body } from './types';
 import type { Shot } from './fight/types';
 import type { World } from './world';
+import { MODELS } from './models';
 
 /** Seconds in which a strip runs together before it is gone. */
 const DRIES = 1.2;
@@ -16,13 +17,22 @@ const COVERS = 0.3;
 
 export class Lead {
   private stage: Stage3D; private strips: Thing[] = []; private lying: Thing[] = []; private flies: Thing[] = []; private stuck = new Map<number, Thing[]>(); private blocks: { it: Thing; dark: Thing }[] = []; private legs: Thing[] = []; private post: Thing | null = null; private slab: Thing | null = null; private over = 0; private made = new Set<string>();
-  private shins: () => Thing[];
-  /** `shins`: the bones of his lower legs. */
-  constructor(stage: Stage3D, shins: () => Thing[]) { this.stage = stage; this.shins = shins; }
+  private shins: () => Thing[]; private there: (file: string) => boolean;
+  /** `shins`: the bones of his lower legs. `there`: whether that file has been fetched. */
+  constructor(stage: Stage3D, shins: () => Thing[], there: (file: string) => boolean) { this.stage = stage; this.shins = shins; this.there = there; }
+  /** The weapons that stand or lie about without him, whose files it takes. */
+  needs(w: World): string[] { const p = w.parts, h = w.hero; return [p.nails(h).length || p.flying().some((s) => (s as Shot).what === 'casting-spike') || w.foes.some((f) => p.stuckIn(f) > 0) ? 'casting-spike' : '', p.post(h) ? 'prop-post' : ''].filter((n) => n); }
+  /** That file goes: whatever is made of it is taken off, and made anew when it is wanted. */
+  strip(file: string): void {
+    if (file === 'held-prop-post') { this.post?.remove(); this.post = null; }
+    if (file === 'held-casting-spike') { for (const it of [...this.lying, ...this.flies, ...[...this.stuck.values()].flat()]) it.remove(); this.lying = []; this.flies = []; this.stuck.clear(); }
+  }
 
   /** Shapes are made the first time that somebody needs them. */
   private add(name: 'cold' | 'nail' | 'block' | 'coat' | 'post' | 'slab' | 'shade', at?: Thing): Thing {
-    const s = this.stage;
+    const s = this.stage, own = name === 'nail' ? 'held-casting-spike' : name === 'post' ? 'held-prop-post' : '';
+    // The weapon itself, which runs along its y from the hand.
+    if (own && MODELS[own] && this.there(own)) { const it = s.add(null, at ? { parent: at } : {}); s.add(own, name === 'nail' ? { parent: it, rx: 90, z: -0.11 } : { parent: it, y: 0.6 }); return it; }
     if (name !== 'shade' && !this.made.has(name)) {
       this.made.add(name);
       if (name === 'cold') s.model('cold-lead', [{ kind: 'box', size: [1, 0.03, 1], at: [0, 0, 0.5], color: '#4d4b47' }, { kind: 'box', size: [0.84, 0.03, 0.96], at: [0, 0.012, 0.5], color: '#b9b6af' }]);
