@@ -5,7 +5,7 @@ import type { ModelLook } from '../../../engine/api/stage3d';
 import type { Kit, Single } from './dress';
 import { PICTURES } from './far';
 import { HOUSES } from './houses';
-import { LINKS, SPOKEN, WHITE } from './lands';
+import { BEAMS, ROOTS, TREAD, LINKS, SPOKEN, WHITE } from './lands';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
@@ -202,13 +202,19 @@ const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: []
 /** The chain: nothing but iron, and boards where somebody lives. */
 const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: LINKS,
   tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#8d8272', straw: '#eed8ac' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
-export const KITS: Record<string, Kit> = { street: STREET, high: HIGH, chain: CHAIN,
+/** The Mud Bed: brown and wet, never black. Only the tips of the grass are green. */
+const MUD: Kit = { ...GATE, walls: {}, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, blocks: ROOTS,
+  tints: { grass: '#d6caa8', mud: '#b09c84', earth: '#bfae96', water: '#a9a59b', shaft: '#cfc9be', cliff: '#a99a86', beam: '#a08c76', root: '#94826e', blade: '#a3a274', stone: '#c9c4ba', lead: '#a8a7a5' } };
+/** The top of the pillar, and the beam: old stone, paper up to the ceiling, then wood in iron and nothing else. */
+const BEAM: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, treads: TREAD, blocks: BEAMS,
+  tints: { shaft: '#dcd8d0', roof: '#8f8a82', planks: '#cdc6ba', steps: '#d9d5cd', paper: '#fffaf0', beam: '#a39a90', pan: '#f2efea', iron: '#cfcac3', ironstairs: '#cfcac3', low: '#b4b0a9', wood: '#a89d90', bright: '#ffffff', worn: '#c9c3b8', 'page-0': '#f6f0e4', 'page-1': '#e6ddcc', 'page-2': '#fffbf2', 'page-3': '#d8cebc' } };
+export const KITS: Record<string, Kit> = { street: STREET, high: HIGH, chain: CHAIN, mud: MUD, beam: BEAM,
   // The corner between the end of the shed's wall and the post before it is broken: in the shade it looked like a gap.
   gate: { ...GATE, blocks: [{ look: 'wall', size: [0.22, 3.6, 0.22], at: [11.105, 3.8, -187.755], turn: [0, 45, 0] },
     // Round the great yard; and where the brick of the lower yard begins on the rock.
     ...course('wall', -24, -97.6, -24, -66.8, 32, 1.12), ...course('wall', 16, -97.6, 16, -66.8, 32, 1.12), ...course('wall', -23.8, -66, 15.8, -66, 38, 1.32, 0.26, 0.4),
     ...[[-20, -17.2], [-10.8, 7.8], [14.2, 21.4]].flatMap(([a, b]) => course('wall', a, -159.62, b, -159.62, 1.7, 0.32, 0.33, 0.05, false, 0.55)), ...SPOKEN] }, field: FIELD, pillar: PILLAR, foundry: FOUNDRY, low: LOW };
-export const SHEETS: Record<string, string> = { gate: 'gate', street: 'gate', field: 'gate', pillar: 'gate', foundry: 'gate', low: 'gate', high: 'gate', chain: 'gate' };
+export const SHEETS: Record<string, string> = { gate: 'gate', street: 'gate', field: 'gate', pillar: 'gate', foundry: 'gate', low: 'gate', high: 'gate', chain: 'gate', mud: 'gate', beam: 'gate' };
 /** Parts that are painted on another picture than the rest of their area. */
 const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ cast: CAST + ' ingot', buried: 'halfdoor lowwindow brace pane pane-clean pane-dark lowsign load oldfloor', lane: 'post tie window-lit window-head window-dark housedoor housedoor-bare housedoor-new-bare housescale housedoor-new airsteps rope-taut rope-up rope-slack eave shopwindow under cloth bell horn', gate: 'buttress buttress-high breach', parts: 'find find-pole find-sword find-lid find-scrap find-paper find-stud sign chest burden ladder rail basket pan counter gateleaf gateleaf-b bridge', drop: 'heap heap-b heap-m clock-b clock-c clock-d clock-e clock-f clock-g clock-h clock-i crest-a crest-b heap-top chairs chair leaf wardrobe bed clock gable mattress table mat mirror deck rope knot plot crate-open marks line', shaft: 'bracing parapet shaft shaft-b slit needle needle-tip hollow prop splinters lamp-hang frame cord nought nought-new table-level', highpan: 'highpan', traces: 'lowdoor leaf-names wardrobe-open doormat path path-b feet slivers bricks keepsakes powder', wardrobe: 'wardrobe-shut', things: 'crates gallery hoist scale scale-small net stack weights', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar holes', door: 'door' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
 /** Rooms that are shut on all sides but for a door and a window: from outside one sees nothing of what is in here, x0 .. x1, z0 .. z1, and from inside nothing of the other areas, except at the height of the window, and there only the one that it looks out to. */
@@ -228,7 +234,9 @@ export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('far
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', junk: 'planks', table: 'planks', beam: 'planks', plaster: 'stone', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks', berth: 'planks', shaft: 'rock' };
 const LAND: Record<string, Record<string, string>> = { street: { house: 'plaster', wall: 'plaster', street: 'slabs', tiles: 'slabs', tread: 'slabs', roof: 'slates', shaft: 'oldstone', sheet: 'plaster', rope: 'planks', hangstep: 'planks', window: 'planks', shelf: 'planks', slide: 'slabs' }, field: { earth: 'plain', path: 'plain' }, pillar: { ledge: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' }, foundry: { stone: 'ledge', ledge: 'ledge', steps: 'ledge', lead: 'whitelead', slide: 'whitelead', roof: 'oldstone' }, low: { pigs: 'low-paving', stone: 'low-paving', roof: 'low-paving', steps: 'low-paving', ledge: 'low-paving', lead: 'whitelead', house: 'masonry', pillar: 'oldstone', cliff: 'oldstone', berth: 'planks', shaft: 'oldstone' },
   high: { low: 'white', house: 'white', wall: 'white', shaft: 'white', cliff: 'white', roof: 'white', dome: 'white', stone: 'whitestone', ledge: 'whitestone', steps: 'whitestone', pillar: 'whitestone', worn: 'whitestone' },
-  chain: { low: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', roof: 'iron', house: 'iron', wall: 'iron', felt: 'earth', straw: 'earth' } };
+  chain: { low: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', roof: 'iron', house: 'iron', wall: 'iron', felt: 'earth', straw: 'earth' },
+  mud: { grass: 'plain', mud: 'earth', earth: 'earth', water: 'earth', root: 'earth', beam: 'earth', blade: 'earth', shaft: 'oldstone', cliff: 'crag', stone: 'stone', lead: 'whitelead' },
+  beam: { shaft: 'oldstone', roof: 'oldstone', planks: 'planks', stone: 'stone', steps: 'stone', paper: 'plain', page: 'plain', beam: 'planks', pan: 'iron', iron: 'iron', ironstairs: 'iron', low: 'iron', bright: 'iron', worn: 'whitestone' } };
 /** The picture for a look in an area, if there is one. */
 export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
 /** The pictures that only this area lies on. */
@@ -249,5 +257,6 @@ export const WALLPICS: Record<string, { looks: Record<string, string>; parts: Re
   street: { looks: {}, parts: { low: 'oldstone' } },
   gate: { looks: { wall: 'masonry', cliff: 'crag', earth: 'crag' }, parts: STONES }, field: { looks: { wall: 'masonry', cliff: 'crag', earth: 'crag' }, parts: STONES },
   high: { looks: { house: 'white', shaft: 'white', cliff: 'white' }, parts: { low: 'white' } }, chain: { looks: { iron: 'iron' }, parts: { low: 'iron' } },
+  mud: { looks: { shaft: 'oldstone', cliff: 'crag', earth: 'earth' }, parts: {} }, beam: { looks: { shaft: 'oldstone' }, parts: { low: 'iron' } },
   pillar: { looks: { wall: 'oldstone', cliff: 'oldstone', shaft: 'oldstone', 'shaft-old': 'oldstone', under: 'oldstone' }, parts: Object.fromEntries(Object.keys(STONES).map((n) => [n, 'oldstone'])) },
 };

@@ -186,3 +186,20 @@ export const BEAMS: Blocks = [
   // Under the pan: eight ribs from the axle to its rim.
   ...Array.from({ length: 8 }, (_, i): Blocks[number] => { const a = (i + 0.5) * Math.PI / 4; return { look: 'iron', size: [8.6, 0.34, 0.3], at: [Math.cos(a) * 6.6, ON - 0.74, -Math.sin(a) * 6.6], turn: [0, a * 57.29578, 0] }; }),
 ];
+
+// ───── The Mud Bed (map/areas/mud.mjs): over it there is no sky but roots. They come down out of the white, thick above and thin below, each its own way; none touches the ground.
+/** Where the thin end hangs: x, y, z, how thick it is far up, which way it leans, how much. */
+const HANG: [x: number, y: number, z: number, thick: number, way: number, lean: number][] = [
+  [-22, -199, -222, 0.9, 40, 5], [-46, -201, -252, 1.3, 200, 7], [-58, -204, -226, 0.6, 120, 9], [-88, -203, -270, 1.1, 300, 6], [-98, -207, -240, 0.5, 70, 11], [-130, -206, -250, 1.5, 160, 5], [-118, -210, -214, 0.7, 10, 8],
+  [-160, -208, -206, 1.2, 250, 6], [-136, -213, -190, 0.6, 330, 10], [-120, -211, -168, 1.0, 95, 6], [-157, -210, -160, 0.8, 215, 8], [-140, -215, -138, 0.5, 20, 12], [-112, -212, -124, 1.4, 130, 5], [-146, -214, -104, 0.9, 280, 7],
+  [-114, -216, -84, 0.6, 60, 10], [-150, -213, -64, 1.3, 190, 5], [-126, -217, -48, 0.5, 345, 11], [-104, -211, -30, 1.0, 110, 7], [-122, -209, 2, 1.4, 230, 5], [-86, -212, -8, 0.6, 30, 10], [-76, -207, 24, 1.1, 165, 6],
+  [-56, -209, -4, 0.7, 310, 9], [-34, -206, 16, 1.2, 80, 6], [-26, -204, -18, 0.6, 205, 10], [24, -200, -30, 1.0, 140, 6], [6, -201, -60, 0.6, 15, 9], [-12, -198, -88, 1.2, 255, 6], [12, -197, -106, 0.7, 100, 8]];
+export const ROOTS: Blocks = HANG.flatMap(([x, y, z, thick, way, lean], i) => {
+  const l: Blocks = [], parts = 6, high = [7, 10, 14, 20, 28, 44]; let at: V = [x, y, z], r = 0.05;
+  for (let k = 0; k < parts; k++) {
+    // The lower, the more it wanders.
+    const a = (way + 40 * Math.sin(k * 1.1 + i) * (1 - k / parts)) / 57.29578, b = lean * (1.5 - k * 0.27) / 57.29578, up: V = [Math.sin(a) * Math.sin(b), Math.cos(b), Math.cos(a) * Math.sin(b)], h = high[k], top = thick * [0.16, 0.3, 0.48, 0.7, 0.92, 1.15][k];
+    l.push({ look: 'root', round: [r, top, h + r * 0.4], at: [at[0] + up[0] * h / 2, at[1] + up[1] * h / 2, at[2] + up[2] * h / 2], turn: [b * 57.29578, a * 57.29578, 0] }); at = [at[0] + up[0] * h, at[1] + up[1] * h, at[2] + up[2] * h]; r = top;
+  }
+  return l;
+});
