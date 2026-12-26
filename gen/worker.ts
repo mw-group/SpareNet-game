@@ -1,9 +1,8 @@
 // The generation worker: takes the jobs the studio queued, runs the pipeline on them and keeps the books.
 //
 // Rules it enforces in code, not by anyone watching:
-// - Queued jobs run one after the other, oldest first, without anyone starting them. What keeps the cost down are the limits:
-//   before every model call the most it can cost is reserved. The call is not made when the run would pass
-//   its limit, when all runs together would pass the total limit, or when the creator's credit would not cover it.
+// - Queued jobs run one after the other, oldest first, without anyone starting them. Before every model call
+//   the most it can cost is reserved. The call is not made when the creator's credit would not cover it.
 // - What every call cost is written to the job at once, so the count survives a restart. Failed runs count too.
 // - A run that ends without a game charges the creator nothing and leaves the game as it was.
 
@@ -38,7 +37,6 @@ export interface WorkerOptions {
   log?: (line: string) => void;
 }
 
-const usdToMicro = (v: string) => Math.round(Number(v) * 1e6);
 /** The card of the board a part belongs to: its notes are written under that step. */
 /** The step under which a gate's notes are kept: they go when that step is made again. */
 const STEP_OF: Record<Gate, 'art' | 'build'> = { lines: 'art', build: 'build' };
@@ -99,8 +97,6 @@ export function startWorker(o: WorkerOptions) {
 
     // The creator's own markup when the company set one, otherwise the site's.
     const markup = (await markupOf(db, job.user_id)).times;
-    const runLimit = usdToMicro(await setting('run_limit_usd')), totalLimit = usdToMicro(await setting('gen_total_limit_usd'));
-    const before = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from game_jobs where id != ?`, job.id))!.n);
     const credit = Number((await db.get(`select coalesce(sum(delta_micro), 0) as n from game_credit_ledger where user_id = ?`, job.user_id))!.n);
     const deadline = Date.now() + (o.maxMinutes ?? 30) * 60_000;
     // A generation that was sent again goes on at the part it stopped before, or at the part the creator named.
@@ -170,8 +166,6 @@ export function startWorker(o: WorkerOptions) {
         const would = spent + reserved + micro;
         if (o.halted?.()) throw new Stop('service', 'interrupted: the worker was told to end');
         if (Date.now() > deadline) throw new Stop('time');
-        if (would > runLimit) throw new Stop('limit');
-        if (before + would > totalLimit) throw new Stop('total');
         if (Math.ceil(would * markup) > credit) throw new Stop('credit');
         reserved += micro;
       },

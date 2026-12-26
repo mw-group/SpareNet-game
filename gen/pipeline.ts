@@ -34,8 +34,8 @@ export interface Io {
   /** Called with every prompt before it is sent, so that the company can read it later. */
   prompt(step: string, model: string, body: string): Promise<void> | void;
   /**
-   * Called before every call with the most it can cost. Throws a Stop when the run, or all runs together,
-   * would go over their limit: the call is then not made.
+   * Called before every call with the most it can cost. Throws a Stop when that cannot be paid for: the call
+   * is then not made.
    */
   reserve(micro: number): void;
   /** Called after every call with what it did cost and what had been reserved for it. */
@@ -49,7 +49,7 @@ export interface Io {
 
 /** A run that ends without a game, for a reason the creator can be told. */
 export class Stop extends Error {
-  code: 'declined' | 'limit' | 'total' | 'credit' | 'time' | 'code' | 'build' | 'service' | 'answer';
+  code: 'declined' | 'limit' | 'credit' | 'time' | 'code' | 'build' | 'service' | 'answer';
   constructor(code: Stop['code'], detail = '') { super(detail || code); this.name = 'Stop'; this.code = code; }
 }
 

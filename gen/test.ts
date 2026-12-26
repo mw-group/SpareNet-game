@@ -150,26 +150,21 @@ test('a Japanese sentence gives the game its Japanese title; pictures are drawn 
   assert.equal((await w.db.get(`select title from game_games where id = ?`, made.id))!.title, 'ほしあつめ（テスト）');
 });
 
-test('limits stop a run before the call that would pass them, and a failed run charges nothing', async () => {
+test('a run stops before the call the creator\'s credit would not cover, and a failed run charges nothing', async () => {
   const w = await world();
   const before = await w.balance();
-  await w.call('POST', '/api/admin/settings', { values: { run_limit_usd: '0.1' } }, w.admin);
+  // What earlier runs cost the company does not hold a new one back.
+  await w.db.run(`insert into game_jobs(game_id, user_id, kind, status, cost_micro, created_at, updated_at) select null, id, 'generate', 'done', 900000000, '2026-01-01', '2026-01-01' from game_users where email = 'nova@dev.local'`);
   let made = await w.make();
-  assert.equal((await w.job(made.job)).job.error, 'limit');
-  assert.equal(w.models.calls.length, 0);
-
-  // The total over all runs: 9.9 dollars are gone, the next call could cost more than the 0.1 left.
-  await w.call('POST', '/api/admin/settings', { values: { run_limit_usd: '2' } }, w.admin);
-  await w.db.run(`update game_jobs set cost_micro = 9900000 where id = ?`, made.job);
-  made = await w.make();
-  assert.equal((await w.job(made.job)).job.error, 'total');
-  await w.db.run(`update game_jobs set cost_micro = 0`);
+  assert.equal((await w.job(made.job)).job.status, 'done');
+  const calls = w.models.calls.length;
+  await w.db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, at) select id, ?, 'adjust', '2026-01-01' from game_users where email = 'nova@dev.local'`, before - (await w.balance()));
 
   // The creator's own credit.
   await w.db.run(`insert into game_credit_ledger(user_id, delta_micro, reason, at) select id, ?, 'adjust', '2026-01-01' from game_users where email = 'nova@dev.local'`, 100_000 - before);
   made = await w.make();
   assert.equal((await w.job(made.job)).job.error, 'credit');
-  assert.equal(w.models.calls.length, 0);
+  assert.equal(w.models.calls.length, calls);
   assert.equal(await w.balance(), 100_000);
   assert.equal((await w.call('GET', '/api/studio/games', undefined, w.creator)).body.games.find((g: any) => g.id === made.id).playable, false);
 });

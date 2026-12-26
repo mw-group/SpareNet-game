@@ -4,7 +4,7 @@
 //   node gen/cli.ts "<idea>" [--name <id>] [--landscape] [--category <name>] [--limit <dollars>] [--pictures] [--fake] [--no-build]
 //
 // Writes .data/studio/<id>/ (main.ts, assets/, .gen/) and builds it to dist/<id>. The run stops before a call
-// that could take its cost past the limit (default 2 dollars). Keys are read from ~/keys and never printed.
+// that could take its cost past the limit, when one is given. Keys are read from ~/keys and never printed.
 // --fake uses the stand-in models and costs nothing.
 
 import { spawnSync } from 'node:child_process';
@@ -21,7 +21,7 @@ const args = process.argv.slice(2);
 const flag = (name: string) => { const i = args.indexOf('--' + name); if (i < 0) return false; args.splice(i, 1); return true; };
 const opt = (name: string) => { const i = args.indexOf('--' + name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
 const fake = flag('fake'), landscape = flag('landscape'), withPictures = flag('pictures'), noBuild = flag('no-build');
-const name = opt('name'), category = opt('category') ?? 'casual', limit = Math.round(Number(opt('limit') ?? SETTINGS.run_limit_usd.value) * 1e6);
+const name = opt('name'), category = opt('category') ?? 'casual', limit = Math.round(Number(opt('limit') ?? Infinity) * 1e6);
 const idea = args.join(' ').trim();
 if (!idea || !CATEGORIES.includes(category) || !(limit > 0)) {
   console.error('usage: node gen/cli.ts "<idea>" [--name <id>] [--landscape] [--category <name>] [--limit <dollars>] [--pictures] [--fake] [--no-build]');

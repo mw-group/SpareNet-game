@@ -164,11 +164,6 @@ export const SETTINGS: Record<string, { kind: 'text' | 'number' | 'ips' | 'origi
   markup_percent: { kind: 'number', value: '100', min: 0, max: 500 },
   // One second of the build container, in millionths of a US dollar.
   build_micro_per_second: { kind: 'number', value: '36', min: 0, max: 100000 },
-  // A single generation stops when it has cost this much, in US dollars.
-  // Not a budget: creators are not limited per game (user, 12-24). It only stops a run that has gone wrong.
-  run_limit_usd: { kind: 'number', value: '30', min: 0.1, max: 1000 },
-  // All generations together stop when our model costs reach this much, in US dollars. Raised by hand when it is reached.
-  gen_total_limit_usd: { kind: 'number', value: '10', min: 0, max: 100000 },
   invite_credit_usd: { kind: 'number', value: '50', min: 0, max: 10000 },
   // The addresses company accounts may come from, separated by commas. Empty means any address.
   admin_ips: { kind: 'ips', value: '' },
@@ -1850,8 +1845,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
       (select body from game_prompts p where p.job_id = j.id and p.source = 'creator' order by p.id limit 1) as ask
       from game_jobs j join game_users u on u.id = j.user_id left join game_games g on g.id = j.game_id where j.kind in ('generate', 'edit') order by j.id desc limit 200`);
     const spent = Number((await db.get(`select coalesce(sum(cost_micro), 0) as n from game_jobs`))!.n);
-    return json({ jobs, spentMicro: spent,
-      totalLimitMicro: Math.round(Number(await setting('gen_total_limit_usd')) * 1e6), runLimitMicro: Math.round(Number(await setting('run_limit_usd')) * 1e6) });
+    return json({ jobs, spentMicro: spent });
   }
   // A queued job runs by itself as soon as the worker is free. Staff can take one out of the line before that.
   if ((m = match('POST', /^\/api\/admin\/jobs\/(\d+)\/cancel$/))) {

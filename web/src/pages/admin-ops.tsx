@@ -21,8 +21,6 @@ function settingText(key: string, t: T): { group: 'models' | 'prices' | 'access'
     case 'model_sound': return { group: 'models', label: t('common.sound'), hint: t('adminOps.leaveEmptyWhileSounds') };
     case 'markup_percent': return { group: 'prices', label: t('adminOps.markupOnCost'), hint: t('adminOps.addedToWhatA') };
     case 'build_micro_per_second': return { group: 'prices', label: t('adminOps.buildCostPerSecond'), hint: t('adminOps.whatOneSecondOf') };
-    case 'run_limit_usd': return { group: 'prices', label: t('adminOps.stopOneGenerationAt'), hint: t('adminOps.aSingleGenerationStops') };
-    case 'gen_total_limit_usd': return { group: 'prices', label: t('adminOps.stopAllGenerationsAt'), hint: t('adminOps.allGenerationsTogetherStop') };
     case 'invite_credit_usd': return { group: 'prices', label: t('adminOps.creditForANew'), hint: t('adminOps.appliesToInvitationsMade') };
     case 'admin_ips': return { group: 'access', label: t('staff.companyAddresses'), hint: t('staff.companyAddressesHint') };
     case 'gate_origins': return { group: 'gate', label: t('gate.origins'), hint: t('gate.originsHint') };
@@ -168,7 +166,7 @@ interface GenJob {
 /** The line of generation jobs: what each one asked for, where it stands and what it cost. Jobs run by themselves; a waiting one can be cancelled here. */
 export function JobsPage() {
   const t = useT();
-  const data = useApi<{ jobs: GenJob[]; spentMicro: number; totalLimitMicro: number; runLimitMicro: number }>('/admin/jobs');
+  const data = useApi<{ jobs: GenJob[]; spentMicro: number }>('/admin/jobs');
   const d = data.data;
   const paged = usePaged(d?.jobs ?? []);
   // Jobs under way change by themselves; the list follows them.
@@ -190,8 +188,7 @@ export function JobsPage() {
     <>
       <PageHead title={t('common.generationJobs')} sub={t('adminJobs.sub')} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label={t('adminJobs.spentOfTotal')} value={usd(d.spentMicro)} hint={t('adminJobs.ofLimit', { limit: usd(d.totalLimitMicro) })} />
-        <Stat label={t('adminJobs.perRun')} value={usd(d.runLimitMicro)} />
+        <Stat label={t('adminJobs.spentOfTotal')} value={usd(d.spentMicro)} />
       </div>
       <Card className="mt-5">
         {d.jobs.length ? (
