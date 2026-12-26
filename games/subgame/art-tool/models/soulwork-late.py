@@ -31,11 +31,11 @@ Centuries of pulling have made them longer: arms like drawn-out dough, 1.1 m, ha
 All four differ in width, clothing and pose; the outline is a crooked, knotted chain that swings slowly, broad and narrow by turns, not a rope of four equal beads.""",
   'Between the storeys of a link, seen from below and from the side, 1 to 12 metres away; the beam is 8.9 m above the floor, the lowest hands end 1.4 m above it.' + IRON, 3200,
   """- SKELETON: ONE armature 'sw-linked', at most 46 bones: root (AT THE CROSS BEAM, y = 0, never moves, THE FIGURE LIES BELOW IT, y < 0; the game sets it at the beam's height), 'swing' (child of root), then for each of the four, from the top a, b, c, d: hips, spine, chest, head, one bone for both legs together, per side arm, fore; for d also 'handR', 'handL', 'fingersR', 'fingersL'. b is a child of a's hands, c of b's, d of c's, so that the whole length bends.
-- MESHES: 'upper' (a and b) and 'lower' (c and d), cut at b's hands and closed on both sides: the game hides 'lower' when the middle is struck through; the cut shows closed fists that let go, no wound. One texture 1024 x 1024.""" + RUST + """
+- MESHES: 'upper' (a, the topmost, ALONE) and 'lower' (b, c and d), cut at a's hands and closed on both sides: the game hides 'lower' when the creature comes apart; the cut shows closed fists that let go, no wound. One texture 1024 x 1024.""" + RUST + """
 - """ + RIG + """
   'hangs' 5.0 s loop: a very slow swing, 0.25 m to each side at the lowest hands, running down through the four one after the other; the lowest hands open and close.
   'reaches' 2.0 s loop: all four stretched, the lowest hands 0.4 m lower, taut as a rope and quite still; only once, slowly, they sink 40 mm further and are drawn back.
-- The skin must survive this: gathered up like an accordion close under the beam, a bundle only 2.2 m high, the arms of the lowest one stretched UPWARD past the beam with something heavy between the hands; pulled down to 8.2 m; the swing 1.2 m forward along +z; 'lower' away and the upper two left with empty open hands.""", SHEET, BODY + CHAIN)
+- The skin must survive this: gathered up like an accordion close under the beam, a bundle only 2.2 m high, the arms of the lowest one stretched UPWARD past the beam with something heavy between the hands; pulled down to 8.2 m; the swing 1.2 m forward along +z; 'lower' away and the topmost left alone with empty open hands.""", SHEET, BODY + CHAIN)
 
 brief('sw-linkedone', """ONE OF THE HAND-OVER-HAND AFTER IT HAS COME APART: it lies on the floor and crawls towards you, one hand still closed as if somebody were in it. Used three times at once, therefore cheap. A grown-up's body drawn long and thin by pulling, 1.9 m from hands to heels, 0.45 m high in the crawl; arms like drawn-out dough, 1.1 m; ANKLES WITH A GROWN-ON RING OF FINGERS, the hands of the one who held it, smooth and grey like a cuff of clay. The head hangs, a cloth has slid over it, no face. The same faded clothes as the four of 'sw-linked', the back torn open in folds, nothing beneath but grey cloth.""",
   'Three at a time on an iron floor, 1 to 8 metres away, mostly from above.' + IRON, 1200,
@@ -50,7 +50,7 @@ brief('sw-scraper', """THE RUST-SCRAPER: afraid that the chain would rust throug
 From behind: a red-brown sack on two short legs with two iron blades out at the sides. Not a miner, not a dwarf of the fairy tale: no beard, no cap.""",
   'On iron floors and landings, 1 to 10 metres away, quick, always close to you.' + IRON, 3000,
   f"""- SKELETON: an armature of its own, 'sw-scraper', {HUMAN}: root, hips, spine, chest, neck, head; 'sack', 'sack2' (child of chest, a little late in every motion, sack also by scale 0.35 to 1 when it runs empty); per side shoulder, arm, fore, 'blade' (child of fore), leg, shin, foot; 'leak' (child of sack: the game's powder begins here).
-- MESHES: 'body' and 'sack' (at most 500 triangles, shrinks when struck open). One texture 1024 x 1024.
+- MESHES: 'body', 'sack' (full, at most 500 triangles) and 'flat' (the SAME sack empty, slack, hanging down the back in long folds with a slit in it, at most 300 triangles, on the same bones; the game shows only one of the two: show both states in the sheet). One texture 1024 x 1024.
 - Red-brown here is allowed on the sack and the crust; blades, body and ear are greys.""" + RUST + """
 - """ + RIG + """
   'scrapes' 2.2 s loop: bent, one blade scrapes along the floor before it, short strokes; the ear turns.
