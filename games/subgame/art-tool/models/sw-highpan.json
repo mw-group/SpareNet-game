@@ -1,0 +1,21 @@
+{
+ "game": "soulwork",
+ "thin": "60 cm",
+ "gap": "30 cm",
+ "what": "One enormous part for a dark, melancholy action adventure seen from behind the hero: THE HIGH PAN, the raised pan of the balance of the world, on which a white city stands, SEEN FROM BELOW. It hangs 180 metres over a wide empty plain and takes half the sky. The player walks under its edge for a quarter of an hour, looks up and sees a dark curved bottom, a rim, and hardly anything of the city: a few roofs looking over the edge.\nTHE LOOK IS CHOSEN: refs/field.jpg shows it at the upper left, refs/ink-a.jpg is the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/white.png shows the same pan from the side, from very far. Open them first.\nTHE JOB: from below one must feel its weight and see at once that it is a PAN and round. Broad dry strokes that run from the middle to the rim, some rings worn by age, at the rim a thick lip with a lighter edge. Pale haze lies between it and the player and takes away more than half of the contrast: so paint it TWO STEPS DARKER than the things on the ground: average brightness 60 to 80, the lip 130, darkest places 30. The outline against the white sky must be one clean strong curve. Nothing small: a stroke is at least one metre broad, a detail smaller than two metres is not seen. Warm greys, ink a warm black (about #1d1b19), never blue. No writing, no cross-like marks.\nSOURCE OF THE PAINT: one or two pictures painted with the built-in image tool, with refs/field.jpg as the style reference: the dark underside of an old beaten metal bowl in dry brush strokes, flat, without perspective; pale houses at a rim. One 1024 x 1024 picture: the underside is ONE sector of 45 degrees that is mirrored from sector to sector, so that the seams fit and no striking stain repeats eight times.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "Seen from 180 to 400 metres away, always from below or from the side, never from above. One unit is one metre.",
+ "keep": "- Blender's axes: X to the right, Y into the depth, Z up. Origin: the middle of the underside at its lowest point, height 0.\n- Closed from below and from the side; upwards it may be open where nobody can look.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- No two faces in the same place.\n- sheet.png shows besides the part from below and from the side: a picture 1600 wide from a point 178 metres below the rim and 40 metres outside of it, looking up at 35 degrees, with paper-coloured haze that takes 60 percent of the contrast; and one from a point under it, 60 metres inside the rim, looking at 25 degrees to where the rim meets the sky.",
+ "models": [
+  {
+   "name": "sw-highpan",
+   "triangles": 420,
+   "what": "A wide shallow bowl, radius 150 at the rim, the rim at height 26, 48-sided at the rim and fewer sides towards the middle; the curve is flat in the middle and steeper outside. A lip 6 high that stands out by 4. From the lip a dozen things look over the edge, spread very unevenly: low houses with flat pale roofs, a flight of stairs that ends in the air, a balcony, the leg of a very large chair. In the middle of the underside a round boss of radius 14 with an iron eye. Three stumps of chain, each link 20 metres long, go up from the rim for 60 metres at 90, 210 and 330 degrees.",
+   "far": "the same outline with at most 120 triangles, without the small things at the rim."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/field.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/art/far/white.png"
+ ]
+}
