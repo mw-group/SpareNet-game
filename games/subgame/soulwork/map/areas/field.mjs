@@ -232,6 +232,8 @@ for (const z of [-108.9, -115.1]) wall(-34.2, z, -24.4, z, -0.8, 1.15, { t: 0.7,
 block(-24.35, -115.4, -23.4, -113.25, -11.4, 11.6, 'earth-back'); block(-24.35, -110.75, -23.4, -108.6, -11.4, 11.6, 'earth-back'); block(-24.35, -113.25, -23.9, -110.75, -6.5, 6.7, 'earth-back');
 // The feet are led to the middle a step before the rock: nobody stands where it will be once the pit is there.
 wall(-26.6, -109.9, -24.1, -110.6, -10, 3.4, { t: 0.3, look: 'unseen' }); wall(-26.6, -114.1, -24.1, -113.4, -10, 3.4, { t: 0.3, look: 'unseen' });
+// The rock under the weighing gate, from this side: it has split off in pillars of all heights, and the foot of it stands out into the plain.
+for (const [x0, z0, x1, z1, high] of [[-30.5, -99.4, -24.9, -91, 15], [-28.2, -91.3, -24.8, -82, 19.6], [-31.6, -82.4, -24.9, -74, 11.5], [-28.8, -74.3, -24.8, -65, 17.2], [-33.4, -66, -29.5, -56, 13.2], [-31.7, -56.4, -29.4, -44, 17.6], [-34.2, -44.5, -29.5, -34.6, 9.8]]) block(x0, z0, x1, z1, -0.6, high + 0.6, 'earth');
 t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -6 }, { to: 'pillar', a: [-46, -2], b: [-46, 2], y0: 0, y1: 4.4 }];
 
 // ───── What one is to see.
