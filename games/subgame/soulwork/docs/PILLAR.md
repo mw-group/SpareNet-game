@@ -171,7 +171,7 @@ The Straightener ／ 歪み直し。请 02 看能不能做，数字和招式都�
 
 | 段 | 牌子和看得见的 | 捡到来读的 |
 |---|---|---|
-| 一 柱脚 | `look-hollow`、`look-needle`、`board-needle`、`board-east`；灯是 `rest-foot` | |
+| 一 柱脚 | `look-hollow`、`board-needle`、`board-east`；灯是 `rest-foot` | |
 | 二 西门的下坡 | `board-west` | |
 | 三 看针的廊子 | `look-noughts`，只放一次，在第一串的开头 | `needle-reports`，压在值班的桌上；`mason-bills` |
 | 四 木撑 | `look-props`、`look-feet`，断栏杆边上 `look-rail` | `prop-orders`；`dial`，在栏杆断口下面那一圈廊子上 |

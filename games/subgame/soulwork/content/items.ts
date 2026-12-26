@@ -524,7 +524,7 @@ const items: Record<string, Item> = {
       '铜的。“零”磨掉了又刻，刻了又磨，那一块已经很薄。',
     ] },
   'robe-head': {
-    name: ["Reader's Cowl", '針見の頭巾', '看针人的兜帽'],
+    name: ["Needle Reader's Cowl", '針見の頭巾', '看针人的兜帽'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
       'Sewn a little crooked.\nWith it on, everything looks straight.',
@@ -532,23 +532,23 @@ const items: Record<string, Item> = {
       '缝得有一点歪。\n戴上以后，看什么都是正的。',
     ] },
   'robe-body': {
-    name: ["Reader's Robe", '針見の衣', '看针人的长袍'],
+    name: ["Needle Reader's Robe", '針見の衣', '看针人的长袍'],
     use: ['Light. You lay weight down, and take it up, in half the time.', '軽い。重さを下ろすのも拾うのも、半分の間ですむ。', '很轻。放下重量和捡起重量，都快一倍。'],
     text: [
-      'One side of the hem is two fingers longer than the other.\nOn the upper floors it hangs even.',
-      '裾の片側が、指二本ぶん長い。\n上の階で着ると、ちょうどそろう。',
-      '下摆一边比另一边长两指。\n在楼上穿，刚好是齐的。',
+      'The back is shiny, and white with the chalk of one particular wall.\nThe needle cannot be seen from there.',
+      '背中が光っている。いつも同じ壁の、白い粉がついている。\nその壁ぎわからは、針が見えない。',
+      '后背磨得发亮，沾着同一面墙的白灰。\n坐在那面墙下，看不见针。',
     ] },
   'robe-arms': {
-    name: ["Reader's Cuffs", '針見の袖', '看针人的袖口'],
+    name: ["Needle Reader's Cuffs", '針見の袖', '看针人的袖口'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
-      'The right one is black with ink.\nThere were only ever two words to write.',
-      '右の袖だけ、墨で真っ黒だ。\n書く言葉は、いつもひとつだったのに。',
-      '右边那只蹭满了墨。\n每天要写的，不过两个字。',
+      'The right one is black with ink.\nInside it, in small writing: "True. True. True."',
+      '右の袖は、墨で真っ黒だ。\n内側に、小さな字で「正しく零。正しく零」',
+      '右边那只蹭满了墨。\n里面用小字写着：“正中。正中。正中。”',
     ] },
   'robe-legs': {
-    name: ["Reader's Shoes", '針見の靴', '看针人的鞋'],
+    name: ["Needle Reader's Shoes", '針見の靴', '看针人的鞋'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
       'One heel has been built up with cork, a layer at a time.',
@@ -573,7 +573,7 @@ const items: Record<string, Item> = {
     name: ["A Mason's Bills", '石工の請求書', '石匠的账单'],
     text: [
       '"For cutting one nought." There are forty of them on the pin.\nFrom the second on, each has a line more: "And for removing one."',
-      '「零、ひとつ彫り」が四十枚、綴じてある。\n二枚めからは、もう一行ある。「零、ひとつ削り」',
+      '「零彫り　一つ」が四十枚、綴じてある。\n二枚めからは、もう一行ある。「零削り　一つ」',
       '“刻零一个。”这样的账单钉了四十张。\n从第二张起，每张都多一行：“去零一个。”',
     ] },
 };
