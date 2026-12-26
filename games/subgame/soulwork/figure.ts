@@ -33,6 +33,9 @@ const OWN: Record<string, string> = { sword: 'sword' };
 const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-45, 0, 0];
 const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
+/** Whose clips a weapon borrows. */
+const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole' };
+
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 export class Figure {
@@ -83,6 +86,8 @@ export class Figure {
     let c = this.known.get(name); if (c !== undefined) return c;
     // With another weapon first its own clip: maul-light1, pole-guard. Such a clip keeps the times of its move in content/blows.ts by itself.
     c = this.held.right + '-' + name; if (this.man.clips.includes(c)) { this.known.set(name, c); return c; }
+    // How it is carried, and the executions, it may have from a weapon of its kind; a blow with times of its own never.
+    c = KIN[this.held.right] + '-' + name; if (!/^(light|heavy|(run|roll|fall)-hit)/.test(name) && this.man.clips.includes(c)) { this.known.set(name, c); return c; }
     c = name; for (let i = 0; i < 6 && !this.man.clips.includes(c); i++) c = ELSE[c] ?? 'ready';
     if (!this.man.clips.includes(c)) c = this.man.clips[0]; this.known.set(name, c); return c;
   }
