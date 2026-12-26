@@ -9,11 +9,15 @@ import pillar from './areas/pillar.mjs';
 import street from './areas/street.mjs';
 import foundry from './areas/foundry.mjs';
 import low from './areas/low.mjs';
+import { loadingSlide } from './areas/loading-slide.mjs';
 
 const { ONLY, OUT } = process.env;
 export const AREAS = [gate, field, pillar, street, foundry, low].filter((a) => !ONLY || ONLY.split(',').includes(a.id));
 // The door to the street opens once there is a street; until then it can only be listened at.
 if (AREAS.includes(street)) pillar.signs = pillar.signs.filter((s) => s.id !== 'look-stairs'); else pillar.doors = pillar.doors.filter((d) => d.id !== 'pillar-street');
+// Without the street the foundry is entered through the pillar's east door, which then yields from the inside, and down a slide of its own.
+const DETOUR = AREAS.includes(foundry) && !AREAS.includes(street);
+if (DETOUR) { loadingSlide(foundry); foundry.seams = foundry.seams.filter((s) => s.to !== 'street'); delete pillar.doors.find((d) => d.id === 'pillar-eastdoor').side; }
 // An opening towards an area that is left out is a wall.
 for (const a of AREAS) {
   for (const s of a.seams ?? []) if (!AREAS.some((b) => b.id === s.to)) a.walls.push({ a: s.a, b: s.b, y0: s.y0, y1: s.y1, t: 0.6, look: 'wall' });
