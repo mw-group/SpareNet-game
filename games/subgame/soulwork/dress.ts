@@ -25,10 +25,10 @@ export interface Kit {
   things?: Record<string, Single | Single[]>;
   /** Which way such a thing looks, near x, z: the map only knows its block. */
   turned?: [x: number, z: number, yaw: number][];
-  /** Walls that are painted only on the side one is on, `wide` and `high` metres a piece; around `mid` (x, z) one stands inside. Those farther out than `out` are looked at from outside, in pieces `big` times as large. */
-  skin?: Record<string, { mid: string[]; wide: number; high: number; at: [number, number]; out: number; big: number }>;
-  /** Heaps of furniture (look `heap`): a face 4 wide and 3 high, open behind, and what lies on its upper edge, 1.2 deep and high. `also`: walls of these looks that stand on the ground and are as high as a heap. */
-  heap?: { face: string; top: string; also?: string[] };
+  /** Walls that are painted only on the side one is on, `wide` and `high` metres a piece; around `mid` (x, z) one stands inside. Those farther out than `out` are looked at from outside, in pieces `big` times as large. `laid`: inside it is one smooth wall with a picture laid on it, up to the height `old` an older one. */
+  skin?: Record<string, { mid: string[]; wide: number; high: number; at: [number, number]; out: number; big: number; laid?: boolean; old?: number }>;
+  /** Heaps of furniture (look `heap`): a face 4 wide and 3 high, open behind, and what lies on its upper edge, 1.2 deep and high. `also`: walls of these looks that stand on the ground and are as high as a heap. `other`: a second face, one in four; `crests`: what sticks out of the upper edge here and there. */
+  heap?: { face: string; top: string; also?: string[]; other?: string; crests?: string[] };
   /** Within `r` of a foe of that kind this part stands for the look, one a little turned against the next. */
   near?: { look: string; name: string; foe: string; r: number }[];
   /** How light it is at which height, inside (kit.skin): the light comes from above. */
@@ -89,6 +89,12 @@ const high = (f: Floor, x: number, z: number): number => (box(f) ? level(f, x, z
 
 /** A colour with so much of its light, 0 to 1. */
 export const dimmed = (color: string, k: number): string => '#' + [1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * Math.min(1, k)).toString(16).padStart(2, '0')).join('') + color.slice(7);
+/** A smooth wall inside in bands, from one height of Kit.tones to the next: each fades from its lower light to its upper one. The lowest of it is older. */
+export function bands(kit: Kit | undefined, w: Wall): Wall[] {
+  const s = kit?.skin?.[w.look]; if (!s?.laid || Math.hypot((w.a[0] + w.b[0]) / 2 - s.at[0], (w.a[1] + w.b[1]) / 2 - s.at[1]) > s.out) return [w];
+  const l = kit!.tones ?? [], cuts = [w.y0, w.y1, ...(s.old ? [s.old] : [])]; for (const [y] of l) cuts.push(y);
+  const at = [...new Set(cuts)].filter((y) => y >= w.y0 && y <= w.y1).sort((p, q) => p - q); return at.slice(1).map((y, i) => ({ ...w, y0: at[i], y1: y, look: s.old && y <= s.old ? w.look + '-old' : w.look }));
+}
 /** How light it is there (Kit.tones); round a lamp it stays as light as the lamp makes it. */
 export function tone(a: Area, kit: Kit, x: number, y: number, z: number): number {
   const l = kit.tones, s = kit.skin && Object.values(kit.skin)[0]; if (!l || !s || Math.hypot(x - s.at[0], z - s.at[1]) > s.out) return 1;
@@ -231,7 +237,7 @@ export function dress(a: Area, kit: Kit): Dressed {
       }
     }
     // The low wall is open at its ends: where it meets nothing, a thin piece across shuts it.
-    if (w.look === 'low') for (const i of [0, 1]) {
+    if (w.look === 'low' && s.top === 'p-low') for (const i of [0, 1]) {
       const [px, pz] = i ? w.b : w.a, side = i ? 1 : -1;
       if (a.walls.some((q) => q !== w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.y0 < w.y0 + 0.3 && q.y1 > w.y1 - 0.3 && apart(q, px, pz) < q.t / 2 + 0.15)) continue;
       const thick = Math.max(0.8, w.t / s.deep); put(s.top, px - ux * side * 0.012, w.y0, pz - uz * side * 0.012, turn + 90, [thick * 0.5 * 1.03 / 4, ck, 0.03]);
@@ -304,7 +310,7 @@ function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y
     if (w.door || out.gone.has(w) || out.body.has(w)) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz) || 1, ux = dx / long, uz = dz / long, nx = -uz, nz = ux, turn = Math.atan2(-dz, dx) * DEG, all = w.y1 - w.y0, x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
     const pole = kit.pole; if (pole && w.look === pole.look && made(pole.mid) && made(pole.tip)) { const n = Math.round((all - pole.foot) / pole.high), k = (all - pole.foot) / n / pole.high, c = pole.bright ? '#ffffff' : undefined; const s = pole.wide ?? 1; put(pole.tip, x, w.y0, z, 0, [s, 1, s], c); for (let i = 0; i < n; i++) put(i > 5 ? plain(pole.mid) : pole.mid, x, w.y0 + pole.foot + i * pole.high * k, z, 0, [s, k, s], c); out.gone.add(w); continue; }
 
-    const skin = kit.skin?.[w.look]; if (skin && skin.mid.every(made)) {
+    const skin = kit.skin?.[w.look]; if (skin?.laid && Math.hypot(x - skin.at[0], z - skin.at[1]) <= skin.out) continue; if (skin && skin.mid.every(made)) {
       const outer = Math.hypot(x - skin.at[0], z - skin.at[1]) > skin.out, side = ((skin.at[0] - x) * nx + (skin.at[1] - z) * nz > 0) !== outer ? 1 : -1, size = outer ? skin.big : 1, n = Math.max(1, Math.round(long / skin.wide / size)), m = Math.max(1, Math.round(all / skin.high / size)); if (long / n / skin.wide / size < 0.25) continue;
       const off = w.t / 2 * side, back = 0.05;
       for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) {
@@ -323,9 +329,13 @@ function furnish(a: Area, kit: Kit, out: Dressed, put: Put, under: (x: number, y
         if (size < 0.5) continue; const wide = size + 0.36, n = Math.max(1, Math.round(wide / 4)), over = (wide + 0.7) / wide;
         for (let i = 0; i < n; i++) {
           const u = ((i + 0.5) / n - 0.5) * wide, px = x + ax * u + ox * off, pz = z + az * u + oz * off;
-          for (let k = 0; k < m; k++) { const y = w.y0 + k * high / m; if ([-0.35, 0, 0.35].some((e) => !inside(px + ox * 0.4 + ax * e * wide / n, y + high / m / 2, pz + oz * 0.4 + az * e * wide / n))) put(kit.heap.face, px, y, pz, turn + side, [wide / n / 4 * (((i + k) % 2) || side % 180 ? 1 : 1.004), high / m / 3, deep]); }
+          for (let k = 0; k < m; k++) { const y = w.y0 + k * high / m; if ([-0.35, 0, 0.35].some((e) => !inside(px + ox * 0.4 + ax * e * wide / n, y + high / m / 2, pz + oz * 0.4 + az * e * wide / n))) put(made(kit.heap.other) && (i * 7 + k * 5 + Math.round(x * 3 + z)) % 4 === 2 ? kit.heap.other : kit.heap.face, px, y, pz, turn + side, [wide / n / 4 * (((i + k) % 2) || side % 180 ? 1 : 1.004), high / m / 3, deep]); }
           if (cap) for (let q = 0, r = side % 180 ? 1 : Math.max(1, Math.round(w.t / 2 / 1.2)); q < r; q++) { const inn = side % 180 ? 0 : w.t / 2 / r, back = q * inn; put(q ? plain(kit.heap.top) : kit.heap.top, px + ax * u * (over - 1) - ox * back, w.y0 + high - (0.12 + ((i * 5 + q * 3) % 4) * 0.05) * cap, pz + az * u * (over - 1) - oz * back, turn + side, [wide * over / n / 4, cap, side % 180 ? 0.7 : Math.max(0.3, inn / 1.2)]); }
         }
+      }
+      const crests = (kit.heap.crests ?? []).filter(made); if (cap && crests.length) for (const side of w.t > 1.6 ? [1, -1] : [1]) for (let u = 2.5 + Math.abs(Math.round(x + z)) % 4, c = side + 1; u < long - 1; u += 9 + (c * 5) % 4, c++) {
+        const px = w.a[0] + ux * u + nx * side * (w.t / 2 - 0.35), pz = w.a[1] + uz * u + nz * side * (w.t / 2 - 0.35); if (a.floors.some((f) => f.look !== 'unseen' && [0, 1, 2, 3].some((q) => over(f, px + [1.2, -1.2, 0, 0][q], pz + [0, 0, 1.2, -1.2][q])) && Math.abs(f.p.reduce((q, c) => q + c[2], 0) / f.p.length - w.y1) < 2)) continue;
+        put(crests[c % crests.length], px, w.y1 - 0.5, pz, turn + (side > 0 ? 0 : 180) + ((c * 37) % 50) - 25, [1, 1, 1]);
       }
       out.body.set(w, { ...w, y1: w.y0 + high + 0.1 * cap - 0.04, t: Math.max(0.1, w.t - 0.06), a: [w.a[0] + ux * 0.03, w.a[1] + uz * 0.03], b: [w.b[0] - ux * 0.03, w.b[1] - uz * 0.03] }); continue;
     }

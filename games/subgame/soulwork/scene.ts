@@ -5,13 +5,14 @@ import type { Ctx } from '../../../engine/api/core';
 import { stage3d, type Lamp, type ModelLook, type Paint, type Part, type Stage3D, type Thing, type ThingDef } from '../../../engine/api/stage3d';
 import type { Look } from './camera';
 import { BoxFoe } from './boxfoe';
+import { Family, FAMILY } from './family';
 import { Far } from './far';
 import { Swish } from './fight/swish';
 import { Lines } from './lines';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
-import { dimmed, dress, LIGHT, shadeOf, tone, type Dressed } from './dress';
-import { ALWAYS, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn } from './models';
+import { bands, dimmed, dress, LIGHT, shadeOf, tone, type Dressed } from './dress';
+import { ALWAYS, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
@@ -38,7 +39,7 @@ const WIDE = 32;
 /** The share of its distance at which the great pan is drawn. */
 const PAN = 0.55;
 /** Painted blocks that are darker than their picture. */
-const SHADE: Record<string, string> = { 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', counter: '#b5afa4', shaft: '#8a857c', rail: '#dedad2' };
+const SHADE: Record<string, string> = { 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', counter: '#b5afa4', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms. */
 const PLAIN = 32;
 /** From here on a thing that lies about shows its simple form. */
@@ -66,6 +67,13 @@ export function slab(f: Floor): Part {
   const points = f.p.map(([x, z, y]): [number, number] => { const d: V = [x - mid[0], y - mid[1], z - mid[2]]; return [d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * v[0] + d[1] * v[1] + d[2] * v[2]]; });
   return { kind: 'plate', points, depth: thick, at: [mid[0] - up[0] * thick / 2, mid[1] - up[1] * thick / 2, mid[2] - up[2] * thick / 2], turn: [Math.atan2(-up[1], v[1]) * DEG, Math.atan2(-u[2], u[0]) * DEG, 0], color: hue(FLOORS, f.look, '#a5a097') };
 }
+/** Whether the light of a lamp comes as far as this part. */
+function reaches(l: Lamp, p: Part, x: number, z: number): boolean {
+  if (p.kind !== 'box' || !p.at) return Math.hypot(l.at[0] - x, l.at[2] - z) < l.radius + (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : 4);
+  // The nearest point of the block: it stands upright and is turned round its height only.
+  const t = (p.turn?.[1] ?? 0) / DEG, dx = l.at[0] - p.at[0], dy = l.at[1] - p.at[1], dz = l.at[2] - p.at[2], u = dx * Math.cos(t) - dz * Math.sin(t), v = dx * Math.sin(t) + dz * Math.cos(t), out = (d: number, s: number): number => Math.max(0, Math.abs(d) - s / 2);
+  return Math.hypot(out(u, p.size[0]), out(dy, p.size[1]), out(v, p.size[2])) < l.radius;
+}
 /** The middle of a block. */
 const heightOf = (p: Part): number => { const q = p as { at?: V; points?: V[] }; return (q.at?.[1] ?? 0) + (q.points ? q.points.reduce((n, c) => n + c[1], 0) / q.points.length : 0); };
 export function upright(w: Wall, color = hue(WALLS, w.look, '#7d7972')): Part {
@@ -80,11 +88,13 @@ const kitOf = (a: Area): string => a.kit ?? a.id;
 const LAID = new WeakMap<Area, Dressed>();
 function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) return null; let d = LAID.get(a); if (!d) LAID.set(a, d = dress(a, kit)); return d; }
 /** The files an area is made of, besides those that always stay. */
+/** The files of a foe. */
+const filesOf = (kind: string): string[] => (kind === 'household' ? FAMILY.filter((n) => MODELS[n]) : FIGURES[kind] ? [FIGURES[kind].model] : []);
 export function needs(a: Area): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) part('p-holes'); }
   for (const n of landOf(a.id)) out.add(n);
-  for (const f of a.foes) { if (FIGURES[f.kind]) out.add(FIGURES[f.kind].model); for (const n of voices(f.kind)) out.add(n); }
+  for (const f of a.foes) { for (const n of filesOf(f.kind)) out.add(n); for (const n of voices(f.kind)) out.add(n); }
   for (const p of a.people) if (PEOPLE[p.who]) out.add(PEOPLE[p.who].model);
   return [...out].filter((n) => !ALWAYS.includes(n));
 }
@@ -108,7 +118,7 @@ const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, dr
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
   private boards: { it: Thing; floor: Floor }[] = []; private doors: Shown[] = []; private items: Item[] = []; private lamps: Shown[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
-  private bodies = new Map<number, Puppet | BoxFoe | Figure>(); private spare: (Puppet | BoxFoe | Figure)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
+  private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   private time = 0; private swish: Swish; private lines: Lines; private far: Far; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
@@ -168,7 +178,7 @@ export class Scene {
 
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
-    for (const n of new Set([...a.foes.map((f) => FIGURES[f.kind]?.model), ...a.people.map((p) => PEOPLE[p.who]?.model)])) if (n && !ALWAYS.includes(n)) { this.stage.add(n, { visible: false }).remove(); yield; }
+    for (const n of new Set([...a.foes.flatMap((f) => filesOf(f.kind)), ...a.people.map((p) => PEOPLE[p.who]?.model)])) if (n && !ALWAYS.includes(n)) { this.stage.add(n, { visible: false }).remove(); yield; }
     const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
     const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
@@ -177,7 +187,7 @@ export class Scene {
     const seen = new Map<string, Part[]>(), afar = (pic: string, ...p: Part[]): void => { const c = seen.get(pic); if (c) c.push(...p); else seen.set(pic, [...p]); };
     const put = (x: number, z: number, p: Part, look = ''): void => {
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => Math.hypot(l.at[0] - x, l.at[2] - z) < l.radius + half(p)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const t = tone(a, kit, x, heightOf(p), z); if (t < 1 && p.color) p.color = dimmed(p.color, t); }
+      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => reaches(l, p, x, z)), wide = near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff'; if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), t = tone(a, kit, x, y + high, z); if (t < 1) p.color = dimmed(base, t); if (fades && p.kind === 'box') p.bottom = dimmed(base, tone(a, kit, x, y - high, z)); }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (!shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
     for (const f of a.floors) if (f.bears !== undefined || f.door) {
@@ -193,7 +203,7 @@ export class Scene {
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
-    for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(low?.body.get(q) ?? q), q.look);
+    for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) for (const o of bands(kit, low?.body.get(q) ?? q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(o), o.look);
     if (!kit?.ladder) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.2, l.low[1] + y, l.low[2] - n * u + c * 0.2];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
@@ -215,7 +225,7 @@ export class Scene {
         if (k.startsWith('parts:')) { s.model(`k-${a.id}-${k}`, parts, { image: 'parts', fit: 'file' }); s.add(`k-${a.id}-${k}`); yield; continue; }
         const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * WIDE), look = { image: pic, fit: 'file' as const };
         s.model(name, parts, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }), plain: false }; this.swaps.push(swap);
-        const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]))); yield;
+        const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
       // Four cells that are all far off are drawn at once.
       for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, g.parts, g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
@@ -283,8 +293,9 @@ export class Scene {
   // ───────── Every frame ─────────
   /** A foe whose file has not a clip for every blow yet stays made of blocks: they show the warning before it. */
   private made = new Map<string, boolean>();
-  private make(sort: string, tall: number): Puppet | BoxFoe | Figure {
+  private make(sort: string, tall: number): Puppet | BoxFoe | Figure | Family {
     const f = FIGURES[sort];
+    if (sort === 'household' && FAMILY.every((n) => MODELS[n])) return new Family(this.stage, sort);
     if (f && this.made.get(sort) !== false) { const p = new Figure(this.stage, sort, f, tall); if (!f.foe || p.can(this.world.parts.moves(sort))) return p; this.made.set(sort, false); p.remove(); }
     return BOXES[sort] ? new BoxFoe(this.stage, sort) : new Puppet(this.stage, sort, tall);
   }
@@ -365,7 +376,7 @@ export class Scene {
   shows(clip: 'take' | 'push' | 'wake'): void { if (this.hero instanceof Figure) this.hero.show(clip); }
   seat(): void { if (this.hero instanceof Figure) this.hero.seat(); }
   drag(on: boolean): void { if (this.hero instanceof Figure) this.hero.dragged = on; }
-  private puppet(b: Body): Puppet | BoxFoe | Figure {
+  private puppet(b: Body): Puppet | BoxFoe | Figure | Family {
     let p = this.bodies.get(b.id);
     if (!p) { const i = this.spare.findIndex((q) => q.sort === b.sort); p = i >= 0 ? this.spare.splice(i, 1)[0] : this.make(b.sort, b.tall); p.wear(b); p.visible = true; this.bodies.set(b.id, p); }
     return p;
@@ -440,7 +451,7 @@ export class Scene {
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
       const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) };
       if (f.tall > 3) this.spout(f, dt);
-      if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
+      if (p instanceof Family) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), mood); } else if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.bare(look, dt);
     this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground);

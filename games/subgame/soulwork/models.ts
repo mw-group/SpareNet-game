@@ -6,11 +6,11 @@ import { PICTURES } from './far';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
-  hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb', shutin: 'models/shutin.glb',
-  ...Object.fromEntries('find find-far find-pole find-pole-far find-sword find-sword-far find-lid find-lid-far find-scrap find-scrap-far find-paper find-paper-far find-stud find-stud-far buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder holes holes-far rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far heap heap-far heap-top heap-top-far chairs chairs-far chair chair-far leaf leaf-far gable gable-far mattress mattress-far table table-far mat mat-far mirror mirror-far deck deck-far rope rope-far knot knot-far plot plot-far crate-open crate-open-far marks marks-far line line-far wardrobe wardrobe-far wardrobe-shut wardrobe-shut-far bed bed-far clock clock-far shaft shaft-far shaft-b shaft-b-far slit slit-far needle needle-far needle-tip needle-tip-far hollow hollow-far prop prop-far splinters splinters-far lamp-hang lamp-hang-far frame frame-far cord cord-far nought nought-far nought-new nought-new-far table-level table-level-far highpan highpan-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
+  hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', 'held-rule': 'models/rule.glb', 'held-dial': 'models/dial.glb', measurer: 'models/measurer.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb', shutin: 'models/shutin.glb', catcher: 'models/catcher.glb', rummager: 'models/rummager.glb', household: 'models/household.glb', kin: 'models/kin.glb', 'kin-table': 'models/kin-table.glb',
+  ...Object.fromEntries('find find-far find-pole find-pole-far find-sword find-sword-far find-lid find-lid-far find-scrap find-scrap-far find-paper find-paper-far find-stud find-stud-far buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder holes holes-far rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far heap heap-far heap-top heap-top-far chairs chairs-far chair chair-far leaf leaf-far gable gable-far mattress mattress-far table table-far mat mat-far mirror mirror-far deck deck-far rope rope-far knot knot-far plot plot-far crate-open crate-open-far marks marks-far line line-far wardrobe wardrobe-far wardrobe-shut wardrobe-shut-far heap-b heap-b-far crest-a crest-a-far crest-b crest-b-far bracing bracing-far parapet parapet-far bed bed-far clock clock-far shaft shaft-far shaft-b shaft-b-far slit slit-far needle needle-far needle-tip needle-tip-far hollow hollow-far prop prop-far splinters splinters-far lamp-hang lamp-hang-far frame frame-far cord cord-far nought nought-far nought-new nought-new-far table-level table-level-far highpan highpan-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
-export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', drop: 'sheets/drop.jpg', shaft: 'sheets/shaft.jpg', highpan: 'sheets/highpan.jpg', shutin: 'sheets/shutin.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', plain: 'sheets/plain.jpg', ledge: 'sheets/ledge.jpg', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg',
+export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', drop: 'sheets/drop.jpg', shaft: 'sheets/shaft.jpg', highpan: 'sheets/highpan.jpg', shutin: 'sheets/shutin.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', plain: 'sheets/plain.jpg', ledge: 'sheets/ledge.jpg', runs: 'sheets/runs.jpg', 'runs-old': 'sheets/runs-old.jpg', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg',
   ...Object.fromEntries(PICTURES.map((n) => [n, `far/${n.slice(4)}.png`])) };
 export const LATER = [...Object.keys(MODELS), ...Object.keys(IMAGES)];
 export interface Shape {
@@ -29,12 +29,22 @@ export interface Shape {
     rises?: string;
     /** How long it looks up when it notices somebody, if not 0.9 seconds. */
     notice?: number;
+    /** What it does until it wakes. */
+    ear?: string;
     /** Until it wakes nothing gives it away: no shadow at its feet, no pale paper behind it. */
     hides?: boolean;
     /** Moves in which it lies on the ground, and from which second on: what is locked on it lies there too. */
     flat?: Record<string, number>;
     /** Between these seconds of a move, and only while it holds somebody, the clip with `-hold` behind its name. */
     held?: Record<string, [from: number, to: number]>;
+    /** Moves that are the same clip as another one, and moves that never come up and so need none. */
+    as?: Record<string, string>; never?: string[];
+    /** What it does where it stands, and the clip it runs with from so many metres a second on. */
+    stands?: string; runs?: [clip: string, from: number];
+    /** Meshes that are never seen, and one that is seen in place of another until that second of a move. */
+    unseen?: string[]; swaps?: { move: string; until: number; shows: string; hides: string };
+    /** Things it throws behind itself: how many metres in which move. */
+    tosses?: Record<string, number>;
     /** From phase to phase another body: which mesh, how its clips begin, what it walks with. `after`: it is seen from that second of that move on. */
     phases?: { show: string; prefix: string; walk: string; idle?: string; after?: [move: string, t: number] }[];
   };
@@ -44,12 +54,14 @@ export const FIGURES: Record<string, Shape> = {
   tethered: { model: 'tethered', parts: ['body', 'stone'], foe: { pace: { walk: 2.4 }, die: 3, rises: 'body' } },
   hookarm: { model: 'hookarm', parts: ['body', 'arm'], foe: { pace: { walk: 2.9 } } },
   leadback: { model: 'leadback', parts: [], foe: { pace: { walk: 1.5 } } },
+  catcher: { model: 'catcher', parts: [], foe: { pace: { walk: 2 }, die: 3, ear: 'listen' } },
+  rummager: { model: 'rummager', parts: [], foe: { pace: { walk: 1.7, run: 5 }, die: 3, notice: 0.6, stands: 'rummage', runs: ['run', 3], as: { throw3: 'throw', throw5: 'throw', throw7: 'throw' }, never: ['swing2'], unseen: ['lead'], swaps: { move: 'scatter', until: 2.6, shows: 'rags', hides: 'bundle' }, tosses: { throw3: 3, throw5: 5, throw7: 7 } } },
   shutin: { model: 'shutin', parts: [], foe: { pace: { walk: 1.2 }, die: 3, hides: true, flat: { tip: 1.4, fall: 0.7, open: 0, killed: 0 }, held: { gulp: [1.32, 2.3] } } },
   swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.7, 'light-fly': 4.2 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };
 
 /** People from files. Besides stay, talk and flinch: `takes`, once when something is given; `now`, every so many seconds while nobody speaks with them; `ends`, once when a talk is over. */
-export const PEOPLE: Record<string, { model: string; takes?: string; now?: [clip: string, every: number]; ends?: string }> = { bowls: { model: 'bowls', takes: 'give' }, scribe: { model: 'scribe', now: ['read', 14] }, ahead: { model: 'ahead' }, keeper: { model: 'keeper', ends: 'bow' } };
+export const PEOPLE: Record<string, { model: string; takes?: string; now?: [clip: string, every: number]; ends?: string }> = { bowls: { model: 'bowls', takes: 'give' }, scribe: { model: 'scribe', now: ['read', 14] }, ahead: { model: 'ahead' }, 'ahead-field': { model: 'ahead' }, 'measurer-field': { model: 'measurer' }, measurer: { model: 'measurer' }, keeper: { model: 'keeper', ends: 'bow' } };
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. An area without them stays blocks. */
 const GATE: Kit = {
@@ -64,7 +76,7 @@ const GATE: Kit = {
 const FIELD: Kit = {
   ...GATE, props: {}, pale: [], dim: [], road: 'p-deck', roads: ['junk'], plate: [2, 0.24], pole: { look: 'rope', mid: 'p-rope', tip: 'p-knot', high: 10, foot: 5 }, cord: { look: 'cord', name: 'p-line' }, gable: 'p-gable',
   stands: [{ name: 'p-mat', at: [-88.4, 0, 24], yaw: 90, looks: ['mat'], r: 1 }, { name: 'p-plot', at: [-193, 0.02, -100], yaw: 0, looks: ['chairs', 'wood', 'mud'], r: 3.4 }, { name: 'p-crate-open', at: [-95.3, 0, -81.4], yaw: 180, looks: ['wood', 'planks'], r: 3 }, { name: 'p-marks', at: [-146, 0.05, 32.4], yaw: 270, looks: ['leaf'], r: 1.2 }],
-  heap: { face: 'p-heap', top: 'p-heap-top', also: ['earth'] }, near: [{ look: 'wardrobe', name: 'p-wardrobe-shut', foe: 'shutin', r: 12 }],
+  heap: { face: 'p-heap', top: 'p-heap-top', other: 'p-heap-b', crests: ['p-crest-a', 'p-crest-b'], also: ['earth'] }, near: [{ look: 'wardrobe', name: 'p-wardrobe-shut', foe: 'shutin', r: 12 }],
   walls: { ...GATE.walls, earth: { ...GATE.walls.earth, bare: true } },
   things: { chairs: { name: 'p-chairs', size: [3.88, 1.1, 0.9] }, chair: { name: 'p-chair', size: [0.6, 1.1, 0.84], tall: true, thin: true }, leaf: { name: 'p-leaf', size: [1.1, 2.3, 0.16] }, wardrobe: { name: 'p-wardrobe', size: [1.1, 2.1, 0.6] }, bed: [{ name: 'p-bed', size: [2, 1.15, 3], tall: true }, { name: 'p-mattress', size: [5.13, 0.9, 3.9] }], table: { name: 'p-table', size: [3, 0.7, 3.6], tall: true }, clock: { name: 'p-clock', size: [0.6, 2, 0.6] } },
   turned: [[-98, 22.4, 90], [-98, 23.7, 90], [-98, 26.3, 90], [-105.4, 41.9, 180], [-103.7, 42.8, 180], [-111.6, 42.2, 180], [-158.2, -12.9, 90], [-158.4, -21.2, 90], [-163.4, -71.4, 90], [-163.5, -80.4, 90], [-91, -27.1, 270], [-90.7, -23.8, 270], [-95.5, -22.9, 90], [-98.2, -21.5, 0], [-108.8, 41.7, 160], [-158.6, -15, 100], [-158.6, -19, 100], [-163.7, -78.45, 90], [-163.7, -74.05, 90], ...[-121, -130, -139].flatMap((x): [number, number, number][] => [[x + 2.4, 41.1, 180], [x + 2.4, 9.9, 0], [x - 2.4, 39.5, 180], [x - 2.4, 11.5, 0]]), ...Array.from({ length: 9 }, (_, i): [number, number, number] => [-156.4, 27.7 + i * 0.9, 90])],
@@ -72,17 +84,21 @@ const FIELD: Kit = {
 const SLITS = [-11.4, -4.4, 4.4, 11.4];
 const PILLAR: Kit = {
   ...GATE, props: {}, pale: [], dim: [], pole: { look: 'needle', mid: 'p-needle', tip: 'p-needle-tip', high: 8, foot: 8, bright: true, wide: 2.2 }, tones: [[24, 0.42], [46, 0.62], [62, 0.78], [84, 0.95], [96, 1]], frame: 'p-frame', hangs: 'p-lamp-hang',
-  skin: { shaft: { mid: ['p-shaft', 'p-shaft-b'], wide: 4, high: 6, at: [0, 0], out: 30, big: 2 } },
+  walls: { ...GATE.walls, low: { mid: [], top: 'p-parapet', high: 1.1, deep: 0.4, tall: 2.1 } },
+  skin: { shaft: { mid: ['p-shaft', 'p-shaft-b'], wide: 4, high: 6, at: [0, 0], out: 30, big: 2, laid: true, old: 34 } },
   things: { chair: FIELD.things!.chair, bed: FIELD.things!.bed, table: { name: 'p-table-level', size: [2.8, 1, 2] }, beam: [{ name: 'p-splinters', size: [3, 3.6, 0.4], walls: true }, { name: 'p-prop', size: [2.8, 0.32, 0.3], from: [1, 0.5], turn: 180 }], rope: { name: 'p-cord', size: [0.22, 2.4, 0.22], thin: true } },
   set: [['p-hollow', -1.7, 24, 0, 0], ...SLITS.flatMap((v): [string, number, number, number, number][] => [['p-slit', v, 105, 20, 180], ['p-slit', v, 105, -20, 0], ['p-slit', 20, 105, v, 270], ['p-slit', -20, 105, v, 90]])],
 };
 export const KITS: Record<string, Kit> = { gate: GATE, field: FIELD, pillar: PILLAR };
 export const SHEETS: Record<string, string> = { gate: 'gate', field: 'gate', pillar: 'gate' };
 /** Parts that are painted on another picture than the rest of their area. */
-const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ gate: 'buttress buttress-high breach', parts: 'find find-pole find-sword find-lid find-scrap find-paper find-stud sign chest burden ladder rail basket pan counter gateleaf gateleaf-b bridge', drop: 'heap heap-top chairs chair leaf wardrobe bed clock gable mattress table mat mirror deck rope knot plot crate-open marks line', shaft: 'shaft shaft-b slit needle needle-tip hollow prop splinters lamp-hang frame cord nought nought-new table-level', highpan: 'highpan', shutin: 'wardrobe-shut', things: 'crates gallery hoist scale scale-small net stack weights', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar door holes' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
+const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ gate: 'buttress buttress-high breach', parts: 'find find-pole find-sword find-lid find-scrap find-paper find-stud sign chest burden ladder rail basket pan counter gateleaf gateleaf-b bridge', drop: 'heap heap-b crest-a crest-b heap-top chairs chair leaf wardrobe bed clock gable mattress table mat mirror deck rope knot plot crate-open marks line', shaft: 'bracing parapet shaft shaft-b slit needle needle-tip hollow prop splinters lamp-hang frame cord nought nought-new table-level', highpan: 'highpan', shutin: 'wardrobe-shut', things: 'crates gallery hoist scale scale-small net stack weights', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar door holes' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
 /** Rooms that are shut on all sides but for a door and a window: from outside one sees nothing of what is in here, x0 .. x1, z0 .. z1, and from inside nothing of the other areas, except at the height of the window, and there only the one that it looks out to. */
 export const SHUT: Record<string, { x0: number; z0: number; x1: number; z1: number; window: [from: number, to: number]; sees: string }> = { pillar: { x0: -33, z0: -33, x1: 33, z1: 33, window: [82, 92], sees: 'field' } };
 export const shutIn = (area: string, x: number, z: number): boolean => { const q = SHUT[area]; return !!q && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1; };
+/** From where an area is seen when one is not in it: corners of the ground of its neighbours. Faces of rock and earth that show themselves to none of them are not drawn from afar. */
+const FROM: Record<string, [x: number, z: number][]> = { gate: [[-230, -160], [-34, -160], [-24, -114], [-24, -110], [-45, 75], [-230, 75]] };
+export const turnedAway = (area: string, name: string, x: number, z: number, yaw: number): boolean => !!FROM[area] && /^p-(cliff|earth)(-b)?-far$/.test(name) && FROM[area].every((q) => (q[0] - x) * Math.sin(yaw * Math.PI / 180) + (q[1] - z) * Math.cos(yaw * Math.PI / 180) < 0);
 export const sheetOf = (area: string, part: string): string => OTHER[part] ?? SHEETS[area];
 /** How things look that lie about, by their name in content/items.ts; all others are a small bundle. Names with held- are the weapons themselves. */
 export const FINDS: Record<string, string> = { sword: 'find-sword', lid: 'find-lid', maul: 'held-maul', pole: 'find-pole', crumb: 'find-scrap', rivet: 'find-stud', 'slip-baker': 'find-paper', 'slip-last': 'find-paper', 'bearer-terms': 'find-paper', 'weigher-rules': 'find-paper', 'zero-sheet': 'find-paper' };
@@ -92,10 +108,10 @@ export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('hel
 
 /** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', junk: 'planks', table: 'planks', beam: 'planks', plaster: 'stone', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks', shaft: 'rock' };
-const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain' }, pillar: { ledge: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' } };
+const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain' }, pillar: { shaft: 'runs', 'shaft-old': 'runs-old', ledge: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' } };
 /** The picture for a look in an area, if there is one. */
-export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
+export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
 /** The pictures that only this area lies on. */
 export const landOf = (area: string): string[] => [...new Set(Object.values(LAND[area] ?? {}))];
 /** How many metres wide a picture is laid. */
-export const tileOf = (pic: string): number => (pic === 'plain' ? 6 : 4);
+export const tileOf = (pic: string): number => (pic === 'plain' ? 6 : pic.startsWith('runs') ? 20 : 4);

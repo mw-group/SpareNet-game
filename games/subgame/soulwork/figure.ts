@@ -4,7 +4,7 @@
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
 import type { Mood } from './boxfoe';
-import { MODELS, type Shape } from './models';
+import { MODELS, sheetOf, type Shape } from './models';
 import { DEG, type Body } from './types';
 
 const CALM: Mood = { phase: 0, awake: true, shed: 0 };
@@ -33,6 +33,9 @@ const OWN: Record<string, string> = { sword: 'sword' };
 const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-45, 0, 0];
 const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
+/** What is thrown out of a heap of furniture, how large; when it is taken up, let go and down, and how high the hands are then. */
+const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]], TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.22;
+
 /** Whose clips a weapon borrows. */
 const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole' };
 
@@ -56,10 +59,26 @@ export class Figure {
 
   constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
     const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);
-    this.root = stage.add(null); this.root.scale(this.size); this.man = stage.add(model, { parent: this.root });
+    this.root = stage.add(null); this.root.scale(this.size); this.man = stage.add(model, { parent: this.root }); for (const q of shape.foe?.unseen ?? []) this.man.show(q, false); this.torn(false);
+    if (shape.foe?.tosses) this.junk = JUNK.filter(([part]) => MODELS[part]).map(([part, size]) => {
+      stage.model('junk-' + part, [{ kind: 'glb', name: part }], { image: sheetOf('field', part), fit: 'file' });
+      return [stage.add('junk-' + part, { parent: this.man.joint('handR'), scale: size / this.size, visible: false }), stage.add('junk-' + part, { scale: size, visible: false })];
+    });
     stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#24211e58', bright: true }], 'clear'); this.shadow = stage.add('shadow');
   }
-  set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
+  /** What it throws: each thing once in its hand and once in the air. */
+  private junk: [Thing, Thing][] = []; private next = 0; private lastToss = 9;
+  private tossing(b: Body): void {
+    const far = b.stance === 'act' && this.root.visible ? this.shape.foe?.tosses?.[b.move] : undefined, t = far ? b.t : -1; if (far && t < this.lastToss) this.next = (this.next + 1) % this.junk.length; this.lastToss = far ? t : 9;
+    this.junk.forEach(([hand, air], i) => {
+      const mine = i === this.next && t >= TAKEN, up = mine && t < GONE, flies = mine && !up && t < DOWN; if (hand.visible !== up) hand.visible = up; if (air.visible !== flies) air.visible = flies; if (!flies) return;
+      const q = (t - GONE) / (DOWN - GONE), back = 0.3 + (far! - 0.3) * q; air.x = b.x - Math.sin(b.face / DEG) * back; air.z = b.z - Math.cos(b.face / DEG) * back; air.y = this.y + HANDS + 4.6 * q * (1 - q) - (HANDS - 0.1) * q; air.rx = q * 400; air.ry = b.face;
+    });
+  }
+  private tear = false;
+  /** What it carries lies about in rags. */
+  private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); this.man.show(q.hides, !on); }
+  set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
   wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.lain = false; this.once = ''; this.nod = this.bent = 0; this.phase = -1; this.woke = false; this.shed = -1; }
   /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
@@ -68,7 +87,7 @@ export class Figure {
   show(clip: string): void { if (this.man.clips.includes(clip)) { this.once = clip; this.onceT = 0; } }
   /** Down at a rest point: it stays so until it may walk again. */
   seat(): void { this.sit = 0; }
-  remove(): void { this.root.remove(); this.shadow.remove(); }
+  remove(): void { this.root.remove(); this.shadow.remove(); for (const [, air] of this.junk) air.remove(); }
 
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {
@@ -83,7 +102,7 @@ export class Figure {
   }
 
   /** Whether the file has a clip for each of these moves, in one of its phases. */
-  can(moves: string[]): boolean { const has = this.man.clips, heads = ['', ...(this.shape.foe?.phases ?? []).map((p) => p.prefix)]; return moves.every((m) => heads.some((h) => has.includes(h + m))); }
+  can(moves: string[]): boolean { const has = this.man.clips, heads = ['', ...(this.shape.foe?.phases ?? []).map((p) => p.prefix)]; const q = this.shape.foe; return moves.every((m) => q?.never?.includes(m) || heads.some((h) => has.includes(h + (q?.as?.[m] ?? m)))); }
 
   /** It lay on the ground before it died. */
   private lain = false;
@@ -131,11 +150,11 @@ export class Figure {
     // One that lay already when it died does not stand up first to fall: what flies away is lifted off the ground slowly, the rest goes on from the end of its fall.
     if (b.stance === 'dead') return { name: own('die'), at: b.t + (this.lain && !q.rises ? 1 : 0) }; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
     const h = this.holds && b.stance === 'act' ? q.held?.[b.move] : undefined; if (h && b.t >= h[0] && b.t < h[1]) return { name: own(b.move + '-hold'), at: b.t - h[0] };
-    if (b.stance === 'act') return { name: own(b.move), at: b.t };
+    if (b.stance === 'act') return { name: own(q.as?.[b.move] ?? b.move), at: b.t };
     if (b.stance === 'open') return { name: own('open'), at: b.t };
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
-    if (v <= 0.3) return { name: s?.idle ?? (m.awake ? own('idle') : [m.pose, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
-    const walk = own(s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
+    if (v <= 0.3) return { name: s?.idle ?? q.stands ?? (m.awake ? own('idle') : [m.pose, q.ear, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
+    const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'); return { name: walk, speed: v / (q.pace[walk] ?? 1.6) };
   }
   /** One that floats lies on the ground in these, and its clips are made so. */
   private lies(b: Body): boolean { return b.stance === 'dead' || b.stance === 'open' || (b.stance === 'down' && b.move !== 'rise') || (b.stance === 'act' && ((b.move === 'drop' && b.t > 1.55) || (b.move === 'retch' && b.t < 2.6))); }
@@ -157,6 +176,7 @@ export class Figure {
       this.face += way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) ? 0 : b.lift) - this.lift) * (1 - Math.exp(-5 * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
+    if (this.junk.length) this.tossing(b); const rent = this.shape.foe?.swaps, on = !!rent && b.stance === 'act' && b.move === rent.move && b.t < rent.until; if (rent && on !== this.tear) this.torn(on);
     if (b.way !== 'still') this.sit = -1; else if (this.sit >= 0) this.sit += dt;
     let w = this.shape.foe ? this.beast(b, mood, v) : this.which(b, cut, busy, v);
     if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || v > 1 || (this.onceT += dt) > ((this.once === 'notice' && this.shape.foe?.notice) || ONCE[this.once]))) this.once = '';
