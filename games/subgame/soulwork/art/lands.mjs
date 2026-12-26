@@ -1,6 +1,6 @@
 // One concept picture for each further land, in the same hand as concepts/ink-a.jpg, drawn by the installed Codex CLI with its built-in image tool
 // (the owner's subscription, no API):
-//   node games/subgame/soulwork/art/lands.mjs <field|pillar|street|foundry|lowpan> [--again "what to do better"]
+//   node games/subgame/soulwork/art/lands.mjs <field|pillar|street|foundry|lowpan|high|chain> [--again "what to do better"]
 // Codex works only in art-tool/build/soulwork-concepts/<land>/ and leaves a.png and b.png there. The chosen one goes to concepts/ by hand.
 import { spawn } from 'node:child_process';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync } from 'node:fs';
@@ -118,8 +118,40 @@ before it is frightening. No blood, no weapon, no child, no ordinary healthy fac
 THE TWO PICTURES stand in different places. a.png: on the fifth street, the hero from behind on the slabs, the bright clean pane near the feet, the broken edge with the layers to the left, the turn-takers nine metres ahead on a pale worn part
 of the paving, and beyond them, down the slope, the giant's back. b.png: a little lower, under the eaves at the broken edge: the layers opposite and below in full width, five of them, the hero on a plank walk of the fourth street, half buried doors beside
 the hero, the turn-takers ahead under the props, the narrow strip of sky above and the giant's back in the gap between two streets.`,
+  high: `THE HIGH PAN, the white city above the clouds, on the light side of the balance. The people here had all their sorrow, debt and longing weighed off them, and life became easy. Then they became so light that they woke up lying against
+the ceiling. By now they live up there. So somebody ties them down, one after another, with a rope round the waist to an iron ring in the floor. Nobody tells the player. He must be able to see it: THE FLOOR IS NEW AND THE CEILING IS WORN.
+INK FOR THIS LAND: HARDLY PAINTED AT ALL. The emptiest and lightest land of the game: paper, a little pale grey on the sides turned from the light, thin brush lines, a very faint gold leaf line along the rim of the domes. BUT IT IS NOT A BLANK WHITE:
+every wall and floor has a readable surface: pale stone blocks of uneven size with chipped edges and fine cracks, soft grey washes in the corners, clear joints between the floor slabs, a clear dark foot where wall meets floor. One always sees where the
+ground is and how far away things are. Black only in the ropes, the iron and the hero.
+- THE ONE THING TO REMEMBER: overhead, along the middle of the pale plank ceiling, runs a path worn dark and hollow by feet, with single bare footprints beside it; it bends and turns into the doors like a corridor floor. The handrail is fixed to the
+  CEILING. The door frame has its threshold and its worn step at the TOP and its handle above the hero's head. Two plain chairs are fixed to the ceiling, upside down, seats towards the floor. The stone floor under all this is spotless: no print, no scratch.
+- Iron rings are set in the floor, far apart. From each a rope rises EXACTLY STRAIGHT UP, taut, and leaves through a round hole in the ceiling. Always from the floor upwards; nothing and nobody hangs down from anywhere.
+- On the wall a few paler rectangles where pictures used to hang. One round window or arch opens on bare paper sky; deep below through it, tiny, small and in darker ink, the plain with scattered furniture.
+- Rounded forms: low domes, round arches, thick smooth curves of white stone, crowded and simple. No columns with ornament, no statues, no palace, no hospital, no beds with patients, no wings, no halo, no angels.
+- NOT: people, faces, hanging bodies, nooses, ropes round necks, clouds as a floor, blossoms, gold ornament.
+THE MONSTER: THE SWEEPER, the politest servant of the city, who every morning asks somebody to go down. Two and a half metres tall, narrow and upright, in a long, plain, pale grey-white apron coat with a high stiff collar. There is NO head: in the open collar hangs one
+small dark iron bell. Both long arms grow together, without hands, into the shaft of one very wide flat wooden pushing board, as wide as a house door is high, that stands on the floor before it. Its outline must be clear: the coat has grey folds and a dark lower edge, it stands before
+a darker arch. Calm, courteous, wrong. No blood, no face, no broom of twigs.
+THE TWO PICTURES stand in different places. a.png: a wide vaulted passage inside: hero on the spotless slabs, the worn path, rail and chairs overhead, three taut ropes, the sweeper ten metres ahead in front of the darker arch, the round window to the left. b.png: the narrow
+outer walk along the rim of the pan: low stone parapet on the left with ONE gap a stride wide, the slabs before the gap polished and scratched, a wide broom leaning beside it; far below in the gap, small and dark, the plain and, tiny, the customs gate with a speck of light; white
+domes and walls on the right; high above two empty white gowns lie flat on the wind like kites, each on a rope that comes up from a ring in the ground and is tied round the waist; the sweeper ten metres ahead on the walk.`,
+  chain: `THE CHAIN from which the low pan hangs. Every link is as large as a tower and people live inside the iron. Where two links bite into each other the metal grinds and cries at night, so every household pushes something soft into the joint under its own floor before going to
+bed, so that others can sleep. By morning it is worn to powder. First rags, then coats, then quilts. Nobody has ever met the people above or below.
+INK FOR THIS LAND: IRON AND EMPTY AIR. Dry, coarse, split brush strokes for the iron, rough as bark, with much bare paper showing in them; the only colour besides the lamp is a dull red-brown rust, laid on thinly, stronger towards the top. All around nothing but pale empty
+sky with two faint hill lines far down. No mist: this land must make one feel the height.
+- THE ONE THING TO REMEMBER: the chain itself, understood at once: gigantic oval links, each turned a quarter against the next (one seen broad, the next from its edge), going up and up, smaller and smaller, and going down in the same way under the hero's feet, until far below, small, lies a dark round city full of tiny
+  dull amber lights. Small windows, a gallery with a railing and a stair are let into the sides of the links.
+- THE JOINT: where the next link comes in through the roof and presses on this one, the gap is stuffed with cloth: the corner of a quilt, the sleeve of a coat, grey and worn thin. Around it the iron is polished bright, and there is fine red powder on the floor.
+- The floor is of two kinds that one tells apart at one glance: bare IRON plates with rivets, pale worn, and a few pieces of thick dark felt and straw mat with curled edges. The felt lies like stepping stones.
+- Poor, clean, swept: a bed of bare boards, a window sill with one flower pot, no curtain, no blanket. Nothing soft is left.
+- NOT: hanging bodies, cages, prison, factory, gears, ship, anchor, fire, sparks, faces at the windows.
+THE MONSTER: THE LISTENER. Somebody who lay with one ear on the iron night after night to hear whether it still cried, for fear that others might wake. The left half of the body has sunk into the iron wall and become rust and iron; the ear laid against the wall has grown as large as a basin, a plain ribbed
+shell of skin and metal. No eyes, smooth skin where they were; the mouth closed, one long thin finger of the free hand raised before it, the other joints of that hand resting on the iron, ready to knock. Crouching, still taller than the hero. Sad and strange before it is frightening. No blood, no weapon.
+THE TWO PICTURES stand in different places. a.png: on the outer gallery of a link: the hero from behind on iron plates with felt pieces ahead, the chain rising steeply in front and falling away on the left down to the small city of lights, the joint with the quilt overhead, the listener nine metres ahead,
+half in the iron wall on the right. b.png: inside a link, in the living room in its lower curve: the curved iron ground with boards, felt and bare plates, the joint coming through the roof in the middle, bed of boards and flower pot, the great oval opening behind it with the next link seen from its edge
+and the empty sky, the listener grown into the wall at the far end.`,
 };
-if (!LAND[name]) { console.error('Usage: node lands.mjs <field|pillar|street|foundry|lowpan> [--again "..."]'); process.exit(2); }
+if (!LAND[name]) { console.error('Usage: node lands.mjs <field|pillar|street|foundry|lowpan|high|chain> [--again "..."]'); process.exit(2); }
 
 const here = dirname(fileURLToPath(import.meta.url)), dir = join(here, '../../art-tool/build/soulwork-concepts', name);
 mkdirSync(dir, { recursive: true });
