@@ -58,6 +58,8 @@ function guide(w) {
       if (l.first && !w.did(l.id) && (l.first === 'low') !== low) continue;
       // One he has to start himself goes up under anybody; those that feel the load rise only under a light one.
       if (l.needs && (w.parts.grade(w.deeds, 0) < l.needs) !== low && (l.self || !low)) continue;
+      // Up there without him it does not come down for anybody who waits below.
+      if (l.self && low && (w.lifts.get(l.id) ?? 1) > 0.5) continue;
       const p = near(a), q = near(b); if (p && q) jumps.set(k(p), { link: l, low, at: q, cost: 6 + Math.abs(l.high[1] - l.low[1]) });
     }
     // Whoever is heavy goes down with a platform that sinks by itself: he walks round it while there is a way round.
