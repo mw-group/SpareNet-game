@@ -31,7 +31,7 @@ const OWN: Record<string, string> = { sword: 'sword' };
 
 /** How a shield sits on the left hand, as turns in degrees: before a raised arm, along the leg on a hanging one, upright on a bent one. */
 const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45];
-const BEARING: Record<string, number[]> = { guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
+const BEARING: Record<string, number[]> = { guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
@@ -65,9 +65,9 @@ export class Figure {
       if (this.held[side] === name) continue; this.held[side] = name; if (side === 'right') this.known.clear(); this.tool[side]?.remove(); this.tool[side] = null; if (side === 'left') this.plate = null;
       const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.man.show(mesh, own);
       const blocks = TOOLS[name]; if (own || !blocks?.length) continue;
-      // Blocks point along z; in the hand the blade runs along the bone's y.
+      // In the hand the blade runs along the bone's y. The painted weapons are made that way, the blocks point along z.
       const tool = MODELS['held-' + name] ? 'held-' + name : 'tool-' + name; if (tool.startsWith('tool-')) this.stage.model(tool, inked(blocks));
-      if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: -90 });
+      if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: tool.startsWith('held-') ? 0 : -90 });
       else { const hung = this.tool.left = this.stage.add(null, { parent: this.man.joint('gripL') }); this.plate = this.stage.add(tool, { parent: hung }); this.bear(); }
     }
   }
