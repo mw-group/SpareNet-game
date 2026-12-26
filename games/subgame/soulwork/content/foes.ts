@@ -601,8 +601,8 @@ const inverted: Sort = {
   phases: [phase(1, 2.7, [0, 0.4], [1.0, 2.0])],
   moves: table([
     // The shadow stands still on him: both hands let go, a breath, and it hangs down to his shoulders. The hands are at his height then, and they stay there.
-    move('drop', 0.95, 1.1, 2.9, 0.95, 180, 30, { shape: 'burst', grab: true, hold: 1.0, turn: 0, lock: 0, soft: 1.12, taken: 1.25 }),
-    move('leap', 0.9, 1.15, 1.7, 1.2, 60, 26, { grab: true, hold: 0.8, step: 2.4, from: 0.62, to: 1.0, turn: 120, lock: 0.6 }),
+    move('drop', 0.95, 1.1, 2.9, 0.95, 180, 38, { shape: 'burst', grab: true, hold: 1.0, turn: 0, lock: 0, soft: 1.12, taken: 1.25 }),
+    move('leap', 0.9, 1.15, 1.7, 1.2, 60, 33, { grab: true, hold: 0.8, step: 2.4, from: 0.62, to: 1.0, turn: 120, lock: 0.6 }),
     // No ceiling: it lies in the air and holds on to whatever stands there.
     move('cling', 0.2, 0.2, 3.6, 0, 0, 0, { turn: 0, lock: 0, soft: 0.1, taken: 1.4, open: true }),
     move('climb', 1.0, 1.0, 1.7, 0, 0, 0, { turn: 0, lock: 0, taken: 1.1 }),
@@ -634,7 +634,7 @@ const knotter: Sort = {
   moves: table([
     // The hand goes round twice above its head, then once more, and it flies.
     move('noose', 1.0, 1.05, 2.2, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 200, lock: 0.9, soft: 1.1, taken: 1.1, lob: { what: 'noose', speed: 9, r: 0.35 }, ropes: { long: 4, stays: 8 } }),
-    move('slap', 0.6, 0.74, 1.7, 1.6, 50, 17, { parry: true, turn: 200, lock: 0.42, soft: 0.8 }),
+    move('slap', 0.6, 0.74, 1.7, 1.6, 50, 22, { parry: true, turn: 200, lock: 0.42, soft: 0.8 }),
   ]),
   choices: [{ do: 'noose', gap: [1.1, 9], side: [0, 40], weight: 3, cool: 11.5, open: true, seen: 100 }, { do: 'slap', gap: [0, 1.2], side: [0, 60], weight: 2, cool: 2.2 }],
   links: [],
@@ -685,7 +685,7 @@ const listener: Sort = {
   phases: [phase(1, 0, [0, 30], [0.5, 0.9])],
   moves: table([
     // The hand goes up and stops; a line of rust leaps up towards the place it has heard; then it runs along there, as fast as one can see. Under its hands it does not begin.
-    move('knock', 1.4, 2.3, 3.1, 26, 0, 34, { shape: 'thrust', wide: 0.5, inner: 1.6, iron: true, turn: 200, lock: 0.6, guard: 26, shove: 1.2, soft: 1.5, taken: 1.1 }),
+    move('knock', 1.4, 2.3, 3.1, 26, 0, 42, { shape: 'thrust', wide: 0.5, inner: 1.6, iron: true, turn: 200, lock: 0.6, guard: 26, shove: 1.2, soft: 1.5, taken: 1.1 }),
   ]),
   choices: [], links: [],
 };
@@ -698,7 +698,7 @@ const linked: Sort = {
   moves: table([
     // Both hands open, and sink, and wait a little. Can you reach?
     move('reach', 1.1, 1.35, 2.9, 1.5, 45, 0, { force: 2, grab: true, hold: 0.7, hoists: true, turn: 70, lock: 0.85, soft: 1.4, taken: 1.15 }),
-    move('clap', 0.85, 1.0, 2.1, 1.8, 55, 28, { parry: true, turn: 90, lock: 0.6, soft: 1.05, taken: 1.1 }),
+    move('clap', 0.85, 1.0, 2.1, 1.8, 55, 36, { parry: true, turn: 90, lock: 0.6, soft: 1.05, taken: 1.1 }),
     // What holds lets go: struck through, or too heavy.
     move('torn', 0.7, 0.7, 1.4, 0, 0, 0, { turn: 0, lock: 0 }),
     move('pulled', 0.9, 0.9, 1.6, 0, 0, 0, { turn: 0, lock: 0 }),
@@ -722,10 +722,10 @@ const scraper: Sort = {
   phases: [phase(1, 3.3, [0.3, 1.3], [0.7, 1.5]), phase(0, 3.5, [0.3, 1.3], [0.7, 1.4])],
   moves: table([
     // One blade across, the other after it; then it scrapes over the ground and is slow for once.
-    move('scrape', 0.55, 0.68, 1.35, 1.6, 65, 18, { parry: true, step: 0.8, from: 0.3, to: 0.58, turn: 260, lock: 0.36, soft: 0.75 }),
-    move('scrape2', 0.5, 0.63, 1.65, 1.7, 65, 30, { parry: true, force: 2, step: 0.6, from: 0.28, to: 0.52, turn: 200, lock: 0.3, soft: 0.7, taken: 1.15 }),
+    move('scrape', 0.55, 0.68, 1.35, 1.6, 65, 22, { parry: true, step: 0.8, from: 0.3, to: 0.58, turn: 260, lock: 0.36, soft: 0.75 }),
+    move('scrape2', 0.5, 0.63, 1.65, 1.7, 65, 38, { parry: true, force: 2, step: 0.6, from: 0.28, to: 0.52, turn: 200, lock: 0.3, soft: 0.7, taken: 1.15 }),
     // Both together from above, pushed on along the ground.
-    move('plane', 0.95, 1.2, 2.2, 1.7, 30, 30, { parry: true, step: 2.6, from: 0.75, to: 1.15, turn: 200, lock: 0.72, soft: 1.25, taken: 1.2 }),
+    move('plane', 0.95, 1.2, 2.2, 1.7, 30, 38, { parry: true, step: 2.6, from: 0.75, to: 1.15, turn: 200, lock: 0.72, soft: 1.25, taken: 1.2 }),
     // A hand into the bag, a step back, and nobody sees anybody.
     move('puff', 0.5, 0.5, 1.1, 0, 0, 0, { turn: 200, lock: 0.4, step: -1.4, from: 0.5, to: 0.85 }),
     move('burst', 0.1, 0.1, 2.2, 0, 0, 0, { turn: 0, lock: 0, soft: 0, taken: 1.3 }),
@@ -778,9 +778,9 @@ const copyist: Sort = {
   phases: [phase(1, 2.5, [1.2, 2.6], [0.7, 1.5])],
   moves: table([
     // One line along the ground, away from itself: wet for a while.
-    move('line', 0.85, 1.0, 1.7, 2.7, 0, 30, { shape: 'thrust', wide: 0.35, parry: true, step: 0.8, from: 0.5, to: 0.9, turn: 200, lock: 0.62, soft: 1.05, pours: { long: 3.4, wide: 0.9, secs: 7, what: 'ink' } }),
-    move('stroke', 0.65, 0.8, 1.5, 2.3, 0, 26, { shape: 'sweep', path: [95, -70], parry: true, step: 0.5, from: 0.35, to: 0.7, turn: 220, lock: 0.44, soft: 0.85 }),
-    move('stroke2', 0.55, 0.7, 1.5, 2.3, 0, 26, { shape: 'sweep', path: [-95, 70], parry: true, step: 0.5, from: 0.25, to: 0.6, turn: 180, lock: 0.34, soft: 0.75 }),
+    move('line', 0.85, 1.0, 1.7, 2.7, 0, 38, { shape: 'thrust', wide: 0.35, parry: true, step: 0.8, from: 0.5, to: 0.9, turn: 200, lock: 0.62, soft: 1.05, pours: { long: 3.4, wide: 0.9, secs: 7, what: 'ink' } }),
+    move('stroke', 0.65, 0.8, 1.5, 2.3, 0, 33, { shape: 'sweep', path: [95, -70], parry: true, step: 0.5, from: 0.35, to: 0.7, turn: 220, lock: 0.44, soft: 0.85 }),
+    move('stroke2', 0.55, 0.7, 1.5, 2.3, 0, 33, { shape: 'sweep', path: [-95, 70], parry: true, step: 0.5, from: 0.25, to: 0.6, turn: 180, lock: 0.34, soft: 0.75 }),
     // The page is full. It bends down to it and blows until it is dry.
     move('dries', 0.5, 0.5, 2.9, 0, 0, 0, { turn: 0, lock: 0, soft: 0.3, taken: 1.35 }),
   ]),

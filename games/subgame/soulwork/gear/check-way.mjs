@@ -23,6 +23,8 @@ let sent = 1; const all = (k) => (sent > 1 && (k === 'rests' || k === 'doors') ?
 if (AREAS.length < ROUTE.length) throw new Error(`no area ${ROUTE.filter((id) => !known.some((a) => a.id === id))} yet`);
 const far = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]) + Math.abs(a[1] - b[1]) * 2, pos = (b) => [b.x, b.y, b.z];
 
+/** How far down he lets himself fall on purpose: it hurts, but he gets up. DROP=4.4 where a floor is left only that way. */
+const DROP = +(process.env.DROP ?? 3.4);
 /** The shortest walk over a grid half a metre wide, ladders and lifts included. */
 function guide(w) {
   let grid = new Map(), marks = '';
@@ -41,11 +43,11 @@ function guide(w) {
     let edge = 0;
     for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
       const x = (i + u) * G, z = (j + v) * G, to = w.ground.move(i * G, j * G, y, u * G, v * G, R), g = w.ground.floorAt(x, z, y);
-      if (g === null || y - g > 1) { edge++; if (g === null || y - g > 3.4) continue; }
+      if (g === null || y - g > 1) { edge++; if (g === null || y - g > DROP) continue; }
       if (Math.hypot(to.x - x, to.z - z) > 0.02 || w.ground.blocked(x, z, g, R)) continue;
       // The side of a slope: a long step gets over it, his feet do not.
       if (g - y > 0.15 && !reaches(i * G, j * G, y, x, z)) continue;
-      l.push({ bears: w.ground.under(x, z, g + 0.1)?.floor.bears, at: [i + u, j + v, g], cost: Math.hypot(u, v) * G + (y - g > 1 ? 6 : 0) });
+      l.push({ bears: w.ground.under(x, z, g + 0.1)?.floor.bears, at: [i + u, j + v, g], cost: Math.hypot(u, v) * G + (y - g > 3.4 ? 25 : y - g > 1 ? 6 : 0) });
     }
     for (const s of l) s.cost += edge * 0.4 + (process.env.HIGH && s.at[2] < -0.5 ? 40 : 0);
     grid.set(k, l); return l;
