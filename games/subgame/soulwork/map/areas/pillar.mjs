@@ -139,7 +139,7 @@ low(-2.9, -1.8, 1.3, -1.8, 96); low(-2.9, 1.8, 1.3, 1.8, 96); low(1.3, -1.8, 1.3
 // The plate by the plumb hangs in the hole; the hollow it falls into is the one beside the lamp, and nothing is in between.
 pad(-2.9, -0.9, -0.7, 0.9, 96, 'planks', { thick: 0.2 }); t.rail(-2.9, -0.9, -0.7, -0.9, 96, 96); t.rail(-2.9, 0.9, -0.7, 0.9, 96, 96); t.rail(-0.7, -0.9, -0.7, 0.9, 96, 96);
 t.door('hatch', -2.9, -0.9, -2.9, 0.9, 96, 1.1, [-4.2, 96, 0], { key: 'rule' });
-t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high' });
+t.lift('plumb', [-1.7, 24, 0], [-1.7, 96, 0], 90, { first: 'high', alone: true });
 foe('straightener', 'straightener', -6, 96, 9, 150, { room: 'pillar-top' });
 t.room('top', 'straightener', [[-19.4, -14.4], [19.4, -14.4], [19.4, 19.4], [-19.4, 19.4]], 95, 114, [{ a: [14, -15], b: [20, -15], y0: 96, y1: 101 }], { gives: 'rule' });
 sign('look-newest', 9.6, 96, 17.4, 200);
@@ -160,7 +160,7 @@ for (const z of [15, 19.65]) block(11.2, z, 11.6, z + 0.35, 23.9, 3.7, 'beam'); 
 frame(-20, -15, 11.6, 34, T1); frame(-20, -15, -10.4, 62, T2); frame(15, 20, 11.6, 76, T3); frame(-20, -15, 12.4, 84, T4);
 // The noughts: cut into the wall beside the way, each struck out and the next one cut beside it, from the first step to the top.
 const NOUGHTS = [[8, 19.98, 25, -18, 19.98, 34, 180], [-19.98, 17, 34, -19.98, -18, 40, 90], [-17, -19.98, 40, 18, -19.98, 46, 0], [19.98, -17, 46, 19.98, 18, 46, 270], [13, 19.98, 47, -18, 19.98, 54, 180], [-19.98, 8, 55, -19.98, -18, 62, 90], [-17, -19.98, 62, 18, -19.98, 69, 0], [19.98, -14, 70, 19.98, 18, 76, 270], [12, 19.98, 76, -18, 19.98, 84, 180], [-19.98, 17, 83, -19.98, 11, 83, 90], [-17, -19.98, 84, 10, -19.98, 95, 0]];
-prop('p-nought-new', 9.6, 97.6, 19.98, 180);
+prop('p-nought-new', 9.6, 97.7, 19.98, 180);
 
 // ───── What one is to see.
 sight([-3, 25.7, 3], [0.3, 60, 0.8], 'the needle, going up into the light');

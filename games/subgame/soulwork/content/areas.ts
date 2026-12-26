@@ -1443,7 +1443,7 @@ const areas: Area[] = [
       {"model":"p-chair","at":[-24,12,31.6],"yaw":30,"scale":1},
       {"model":"p-chair","at":[-34.8,0.06,1.4],"yaw":30,"scale":1},
       {"model":"p-chair","at":[-32.2,0.06,-2],"yaw":30,"scale":1},
-      {"model":"p-nought-new","at":[9.6,97.6,19.98],"yaw":180,"scale":1},
+      {"model":"p-nought-new","at":[9.6,97.7,19.98],"yaw":180,"scale":1},
       {"model":"p-nought","at":[8,26.68,19.98],"yaw":180,"scale":1},
       {"model":"p-nought","at":[5.4,27.96,19.98],"yaw":180,"scale":1},
       {"model":"p-nought","at":[2.8,29.24,19.98],"yaw":180,"scale":1},
