@@ -760,7 +760,7 @@ export class Pack {
       && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35)
       && (c.seen === undefined || off <= c.seen) && (c.flank === undefined || turned * c.flank > 0)
       && (!c.when || c.when === (hero.guard ? 'guard' : hero.busy === 'swing' ? 'swing' : 'still'))
-      && (!c.waits || hero.stance !== 'hurt') && (!c.open || !field || field.ground.ray(eye(f), eye(hero)) >= 1));
+      && (!c.waits || hero.stance !== 'hurt') && (!c.lane || up.every((e) => e === f || e.sort !== f.sort || (e.stance === 'act' && e.move === c.do ? Math.abs(angle(bearing(hero, e) - bearing(hero, f))) > c.lane! : Math.hypot(e.x - f.x, e.z - f.z) > 2))) && (!c.open || !field || field.ground.ray(eye(f), eye(hero)) >= 1));
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
     const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do]));

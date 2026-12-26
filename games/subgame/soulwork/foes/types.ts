@@ -67,6 +67,8 @@ export interface Choice {
   when?: 'guard' | 'swing' | 'still';
   /** Not while he still reels from the blow before. */
   waits?: boolean;
+  /** Not while another of its kind runs at him with this from much the same side: they would be in each other's body. In degrees, seen from him. */
+  lane?: number;
 }
 
 export interface Phase {

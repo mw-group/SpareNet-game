@@ -269,7 +269,7 @@ const leaner: Sort = {
   ]),
   answer: { after: 2, do: 'press' },
   choices: [
-    { do: 'lean', gap: [0.6, 8], side: [0, 14], weight: 3, cool: 2.4, thirst: 3, seen: 60 },
+    { do: 'lean', gap: [0.6, 8], side: [0, 14], weight: 3, cool: 2.4, thirst: 3, seen: 60, lane: 40 },
     { do: 'press', gap: [0, 1.5], side: [0, 60], weight: 2, cool: 1.8 },
     { do: 'turn', gap: [0, 1.4], side: [80, 180], weight: 4, cool: 2 },
   ],
