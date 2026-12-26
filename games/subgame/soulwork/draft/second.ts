@@ -1,5 +1,5 @@
 // What the people of the second three areas say (docs/PEOPLE.md twelve, docs/STREET.md): Morning Scale Street, the Cold Foundry, the Low Pan. Same rules as content/people.ts, into which it goes when the areas are there.
-// Marks still to be made: pillar-streetdoor (door), up-3 and up-4 (first weapon that far), shop-a-1 to shop-c-3 (paid there so far, street.ts; at -3 the house is empty), low-bearer (the boss of the Low Pan). Things: shoe-tag, neighbours.
+// Marks still to be made: pillar-street (door), up-3 and up-4 (first weapon that far), shop-a-1 to shop-c-3 (paid there so far, street.ts; at -3 the house is empty), low-bearer (the boss of the Low Pan). Things: shoe-tag, neighbours.
 type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string[]; holds?: string; takes?: boolean; /** Handed to the hero after the last line. */ gives?: string; /** How many of it, one if left out. */ many?: number; teaches?: string[]; lines: Words[]; again?: Words[] | 'all' }
 interface Person { until?: string; away?: [string, string]; talks: Talk[] }
@@ -40,7 +40,7 @@ export const people: Record<string, Person> = {
     ],
   },
 
-  // The measurer, on the street: the rope goes once round it. Numbers and directions. The pillar's `measurer` gets `until: 'pillar-streetdoor'`.
+  // The measurer, on the street: the rope goes once round it. Numbers and directions. The pillar's `measurer` gets `until: 'pillar-street'`.
   'measurer-street': {
     away: ['pillar-westgate', 'field-household'],
     talks: [
