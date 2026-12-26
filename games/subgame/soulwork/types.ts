@@ -62,6 +62,8 @@ export interface Area {
   signs?: Placed[];
   /** Where things fall from above: the middle of the spot on the ground and how far its shadow reaches. `first`: falls at once when one comes here, where nobody stands. */
   falls?: { id: string; at: [number, number, number]; r: number; first?: boolean }[];
+  /** Air of its own at a place: its name in sound/ear.ts, the middle and how far it reaches. */
+  airs?: { air: string; at: [number, number, number]; r: number }[];
   /** Only for the eye, never in the way: model, place, turn, size. */
   props: { model: string; at: [number, number, number]; yaw?: number; scale?: number }[];
   lamps: { at: [number, number, number]; color?: string; radius: number }[];
@@ -134,6 +136,8 @@ export interface Body {
   target: Body | null;
   /** Anything a part needs to remember about it. Nobody else reads it. */
   fight?: unknown; mind?: unknown;
+  /** It rushes on and minds no edge just now. Written by the fight, read by the walk. */
+  loose?: boolean;
 }
 
 export interface HeroBody extends Body {
@@ -234,6 +238,8 @@ export interface Field {
   falls?: readonly { x: number; z: number; r: number; at: number }[];
   /** Bring a foe or a thrown thing into the fight. */
   call(sort: string, at: Spot, face: number): Body;
+  /** The boss's room whose mist is shut. */
+  room?: { id: string } | null;
   /** The place of a foe in the area, with its round and its room; null for what was called up. */
   place(foe: Body): FoePlace | null;
 }
@@ -260,6 +266,8 @@ export interface Deeds {
   stats: Record<string, number>;
   /** Item ids with their count, and the strength of what was improved. */
   bag: Record<string, number>; up: Record<string, number>;
+  /** What was filled with lead or hollowed out; old saves have none. */
+  cuts?: Record<string, 'lead' | 'hollow'>;
   /** Slot to item id: right, left, head, body, arms, legs, ring1, ring2. */
   worn: Record<string, string>;
   /** Doors opened, links set going, things taken, foes and bosses that stay dead: their ids in the areas. */
