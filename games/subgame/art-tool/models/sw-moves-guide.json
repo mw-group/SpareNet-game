@@ -26,6 +26,7 @@
     "art-tool/models/sw-guide/publish.py",
     "art-tool/models/sw-guide/relics.py",
     "art-tool/models/sw-guide/review.py",
+    "art-tool/models/sw-guide/review_hair.py",
     "art-tool/models/sw-guide/rig.py",
     "art-tool/models/sw-guide/sheet.py",
     "art-tool/models/sw-guide/silk.py",
