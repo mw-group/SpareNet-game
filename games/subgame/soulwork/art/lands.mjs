@@ -1,6 +1,6 @@
 // One concept picture for each further land, in the same hand as concepts/ink-a.jpg, drawn by the installed Codex CLI with its built-in image tool
 // (the owner's subscription, no API):
-//   node games/subgame/soulwork/art/lands.mjs <field|pillar> [--again "what to do better"]
+//   node games/subgame/soulwork/art/lands.mjs <field|pillar|street|foundry|lowpan> [--again "what to do better"]
 // Codex works only in art-tool/build/soulwork-concepts/<land>/ and leaves a.png and b.png there. The chosen one goes to concepts/ by hand.
 import { spawn } from 'node:child_process';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync } from 'node:fs';
@@ -53,8 +53,73 @@ THE TWO PICTURES stand in different places. a.png at the foot: the hero on the o
 leaner pushing against the needle about nine metres ahead, the eye drawn up along the needle past the tilting galleries into the light. b.png on a gallery at a third of the height: the hero on its tilted planks
 beside the railing, the needle huge and close, the leaner ahead where a timber bridge touches the needle, pushing; far down in the black the one small amber lamp with its circle of light; above the higher
 galleries, more and more tilted. In b.png the scale lamp stands only down there, small.`,
+  street: `MORNING SCALE STREET, where the common people live: a street of small houses hung on ropes round the outside of the gigantic stone pillar that carries the balance. Every morning each household is weighed
+at its own door, and what is too much is taken away. So everybody hides a little of his own weight, sewn into hems, nailed under floors, saving up until there is enough to die properly. A house that hides much
+sinks on its ropes; its owner adds one step after another down to the door. When there is enough, the owner sinks into the earth, the house springs up again, light, and the added steps hang from the sill in the air.
+Nobody tells the player. At first he sees an ordinary old street; then he notices that no two doors are at the same height.
+INK FOR THIS LAND: WET, SOFT, NEAR, INHABITED. Early morning fog. Roof edges one behind another: the nearest dark and full, the next paler, the farthest only one soft line on the paper. Wet strokes whose edges run out;
+no hard black outlines, no dry brush. Window paper is bare paper with the glow of a room behind it. This is the one place in the game where people live, it must feel close and quietly alive, a place to breathe.
+- Below: a level paved street, four metres wide, curving away to the left round the pillar; on its right the huge pale stone wall of the pillar going up into the fog, on its left the hung houses, behind them only fog.
+- The houses: plain, narrow, timber and plaster, two storeys, eaves far out over the street, each hanging from TWO thick ropes that go straight up out of the picture. Every house is itself exactly LEVEL, none tilted.
+  Their sills differ clearly: one door a metre above the street, one level with it, one a metre and a half below it with nine steps leading down, the lower steps newer and paler than the upper ones. The ropes of
+  the low houses are tight as strings; the ropes of the highest house hang slack in a bow.
+- THE ONE THING TO REMEMBER: near the middle, where nobody can miss it, the empty house: it hangs highest, its door is at breast height, FRESHLY PAINTED in a full, even dark ink while all other doors are worn and pale; four
+  wooden steps are still fastened under its sill and end in the air, not reaching the ground. Its window is dark.
+- At every door a small hand balance on a hook, all of them off by a hair towards the same side.
+- In the other windows a soft pale glow, bare paper with a breath of ivory, far weaker than the amber lamp and never orange; on two of them a shadow behind the paper: a bowl, a bent head. NOT ONE inhabitant is seen outside, no
+  faces, no figures in doors, no hands.
+- High across the street one line with a few bed sheets, hanging still. In the distance over the roofs, pale, a large plain bell under a small roof and beside it one big horn of copper painted in grey ink.
+- No shop signs, no lanterns on strings, no paper umbrellas, no market crowd, no tiles with ornaments, no temple roofs: a working people's street of no particular country.
+THE MONSTER: THE MORNING WEIGHER, who came to every door each morning, carried on his own back whatever he took away and has never been able to hand it in. Very tall, three metres if he stood upright, but deeply bent; long
+thin limbs in a long worn clerk's coat; on his back, from the neck to the hips, a row of stacked shallow scale pans like a second spine; one hand has grown into the iron hook of a hand balance from which one empty pan hangs on three
+cords, held out low in front of him over the ground; the face hidden in a deep collar. Not hostile yet: he waits for somebody to step into the pan. No blood, no weapon, no horns. He never stands on the street itself:
+he stands in a dark back lane.
+THE TWO PICTURES stand in different places. a.png: the street as described; the hero stands where a narrow, darker back lane opens to the right between two houses, and about nine metres into that lane, before a pale patch of fog,
+clear in outline, stands the weigher. b.png: the drying court a little higher up: four tall housefronts round a deep well of air, bed sheets on level lines from bottom to top, one patch of white sky; hung houses with their steps to the left
+(also the empty one with its steps in the air); the weigher stands on a plank walk nine metres ahead in the pale light; on one line between the sheets hangs, held by wooden pegs, something as thin as a sheet with the
+shadow of long fingers showing through.`,
+  foundry: `THE COLD FOUNDRY. What the scales take from the living comes down here through a black chute and is cast into lead. There is NO fire: the lead is cold, white and still as milk. They want square bars, all alike. But as soon as the
+weight sets, it turns back into the thing somebody could not let go of: a half open window, a dog lying down. So it is melted and cast again, and again, until it has forgotten. The farther down, the more is forgotten.
+Nobody tells the player; he sees it on the shelves while he climbs down.
+INK FOR THIS LAND: BLACK, HARD, STILL. The opposite of all others: a black picture in which light is left out. Two thirds are deep burnt black ink in large quiet shapes with hard edges, laid on in few broad strokes. THE LIGHT COMES
+FROM BELOW: the cold lead is bare, untouched paper, and it lights the undersides of things: of the ladles, the beams, the hero's boots and hem, the monster's chin and arms. Upwards everything sinks into black. No fog, no mist, no grey
+veil over the picture. No red and no orange anywhere: no fire, no embers, no glowing metal, no smoke, no steam, no chimney, no oven.
+- The place: a deep well in the rock, one storey under another, each storey a wide stone ledge with heavy timber beams, open on one side. In the middle of the well five huge plain casting ladles hang one below another on
+  heavy chains, each as big as a room, the nearest one level with the eye, its underside lit from the pool.
+- The pools and a channel, three metres wide, full of the white lead, flat, without ripples, without reflections, simply bare paper with one thin wet edge. The channel crosses the hero's way; a narrow dry path leads round it.
+- THE ONE THING TO REMEMBER: along the wall at eye height a long shelf of black stone with SIX things of dull grey lead, each alone in its place with room round it, lit from below, set out with care like something loved: a window frame half open, a dog
+  lying down, a kettle, a closed umbrella, a chair, a short piece of road with a bend in it. On the shelf of the storey below, seen deeper in the well, the same six in the same order, but rounded and half forgotten; and on
+  the lowest one, far down and small, six equal square blocks. The eye must be able to compare them.
+- Small round dents punched in a row in the foot of each thing: few above, more below. No numbers, no letters.
+- One dead straight black gap on the open side of a lower storey, where two deep grooves in the floor run out to a broken edge; behind it a piece of pale empty sky.
+- NOT: heaps, piles of belongings, shoes, hair, clothes, suitcases, names or numbers on walls, rows of people, rails, wagons, cages. Things stand one by one on shelves.
+THE MONSTER: THE LADLER, a caster who has cast the same piece again and again for centuries. A head taller than the hero, broad and stooped, in a stiff oilcloth apron and hood; both arms have grown together below the elbows into ONE long-handled ladle, as
+long as he is tall, its bowl full of the white lead held low before him, the brightest thing on him; the head hangs so that he looks only into the bowl; the light of the lead shines up into the shadow under the hood and finds no ordinary
+face there. Cold lead has set on his boots like white socks. No blood, no fire, no horns, no other tool.
+THE TWO PICTURES stand in different places. a.png: on the ledge of the second storey: the shelf with the six clear things runs along the left wall into the depth, the channel of white lead crosses in the middle distance, the ladler stands behind it before the
+white pool so that his black outline is clear, the well with the hanging ladles to the right, the deeper shelves visible in it. b.png: at the rim of the well, looking a little down: the five ladles on their chain in the middle, three storeys with
+their shelves one under another on the far wall (clear things, half forgotten things, squares), the large white pool at the bottom as the source of all light, the ladler on the ledge ahead to the left against the lit wall.`,
+  lowpan: `THE LOW PAN, the leaden city down in the pit, on the heavy side of the balance. Bar upon bar of lead has been stacked here; each time the stack rose, the street was buried and the people paved the roofs as a new street. This
+is the fifth street, laid on the roofs of the fourth. Those who did not want to move stayed below, and their lamps still burn. From far away one sees a field of lights; only when one walks here one understands that all of them are UNDER ONE'S FEET.
+INK FOR THIS LAND: LAID ON IN LAYERS, FLAT, THICK, LOW. One dry wash over another, broad horizontal strokes, dark warm-less greys piled up like slabs; everything lies, nothing rises. The sky is only one narrow pale strip along the upper edge.
+No fog as in a street of mist, no black void: a dense, heavy, low picture with many readable layers of dark grey.
+- LIGHT: this is the one land with a second warm light. Small panes of window glass are set flat into the lead paving and glow from below, a dull amber, clearly weaker than the scale lamp, each a small patch, about ten in the picture, a few of them dark.
+  They light the undersides of nearby walls and the hero's boots a little. One single pane, near the hero, is polished quite clean and brighter than the others. No faces, no hands, no figures behind the glass.
+- Ground: the street is paved with square lead slabs, dull and dented; it BENDS DOWN towards the middle of the picture like a bed on which somebody sits, and so do all the eaves and walls beside it, softly and evenly.
+- Houses along the street are sunk: only the upper half of a door stands out of the paving, a blank sign board hangs at the height of a knee, a row of eaves serves as a step. Low, wide, heavy roofs of slate and lead.
+- THE ONE THING TO REMEMBER: at one side the street is broken open and one looks into the cut edge: layer under layer, five streets one below another, each a flat band with its own paving, half buried doors and one or two lit windows, held up by
+  short thick props; under the props slabs, under the slabs again props. The lowest band is barely seen. The slabs of the upper layers are perfect squares, those further down more and more irregular.
+- Far off in the middle, where everything slopes to, the back of THE BEARER OF ALL: a seated, bent giant, still and small in the distance, on his back a mountain of square lead bars, wide and flat like a hill, darker than all around. At
+  first one takes it for a hill. No bundles, no suitcases, no arms or hands in that mountain.
+- NOT: heaps of rubbish or belongings, corpses, graves, a cave, machines, a harbour, ships, chimneys, tall towers, chains of lanterns.
+THE MONSTER: THE TURN-TAKERS, two who once agreed to carry each other by turns: one bent, broad, grey figure with long arms and a sack-cloth hood walks heavily and carries on the back a second one, just as grown and just as grey, who hangs
+over the shoulders with closed eyes and long loose arms, the chin on the other's head. Both in the same worn cloth with a wide padded shoulder strap round the two of them; one outline, broad and two-headed, taller than the hero. Sad and tired
+before it is frightening. No blood, no weapon, no child, no ordinary healthy face.
+THE TWO PICTURES stand in different places. a.png: on the fifth street, the hero from behind on the slabs, the bright clean pane near the feet, the broken edge with the layers to the left, the turn-takers nine metres ahead on a pale worn part
+of the paving, and beyond them, down the slope, the giant's back. b.png: a little lower, under the eaves at the broken edge: the layers opposite and below in full width, five of them, the hero on a plank walk of the fourth street, half buried doors beside
+the hero, the turn-takers ahead under the props, the narrow strip of sky above and the giant's back in the gap between two streets.`,
 };
-if (!LAND[name]) { console.error('Usage: node lands.mjs <field|pillar> [--again "..."]'); process.exit(2); }
+if (!LAND[name]) { console.error('Usage: node lands.mjs <field|pillar|street|foundry|lowpan> [--again "..."]'); process.exit(2); }
 
 const here = dirname(fileURLToPath(import.meta.url)), dir = join(here, '../../art-tool/build/soulwork-concepts', name);
 mkdirSync(dir, { recursive: true });
