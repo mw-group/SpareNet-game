@@ -170,14 +170,16 @@ class Scene:
             k=frames(.007 if warning or 'windup' in self.name else min(.07,self.d*.06))
             x[:,-k:]*=np.linspace(1,0,k,dtype='f')**1.6
             x[:,:24]*=np.linspace(0,1,24,dtype='f')
-        if phone:
-            high=np.fft.irfft(np.fft.rfft(x.mean(axis=0))*(f>=300),n)
-            energy=np.cumsum(np.r_[0.,high**2],dtype='d')
-            w=frames(.1)
-            measured=10*np.log10(np.max(energy[w:]-energy[:-w])/w)
-        else:
-            measured=level(x,music)
-        x*=10**((target-measured)/20)
+        # Drawn envelopes already specify absolute dry levels.
+        if target is not None:
+            if phone:
+                high=np.fft.irfft(np.fft.rfft(x.mean(axis=0))*(f>=300),n)
+                energy=np.cumsum(np.r_[0.,high**2],dtype='d')
+                w=frames(.1)
+                measured=10*np.log10(np.max(energy[w:]-energy[:-w])/w)
+            else:
+                measured=level(x,music)
+            x*=10**((target-measured)/20)
         limit(x)
         if music:
             x*=10**((target-level(x,True))/20)
@@ -1123,12 +1125,7 @@ def gate():
         swallowed(s,u(.157,.183),.97,206,2.96)
         air(s,.177,.29,.84,397,1230,.34)
         s.save(-11.1,2.56,.48)
-        s=Scene('gate-swipe'+str(i+1),.8)
-        air(s,0,.74,.54,131,0,.47,-.27,u(446,583))
-        air(s,.13,.67,.57,474,0,.35,.27,77)
-        cloth(s,.05,.65,.22)
-        rub(s,.11,.54,.34,137,.14,37,.62,.69)
-        s.save(-19.8,1.58,.32)
+        swipe(i+1)
     s=Scene('gate-dies',5)
     farewell(s)
     roll(s,3.6,1.31,.94,257,.17)
@@ -1177,79 +1174,126 @@ def gulp():
     warn(s,0,.36,.08,.63,.169,.41,.25,.59,.34,.18,.53,.42,.67,.29,
          .89,.52,1,.77,1.1,1.17)
 
+def draw(s,*points,crest=None,width=.82,trim=0):
+    # Control the sustained sound, leaving the brief catches of the weave
+    # alone. Points specify time and mono RMS in dBFS above 300 Hz.
+    t=clock(s.d)
+    f=np.fft.rfftfreq(len(t),1/SR)
+    mid=np.fft.irfft(np.fft.rfft(s.x.mean(0))*(f>=300),len(t))
+    e=np.cumsum(np.r_[0.,mid**2],dtype='d')
+    a=np.arange(0,len(t)+1,441)
+    lo,hi=np.maximum(0,a-882),np.minimum(len(t),a+882)
+    power=(e[hi]-e[lo])/(hi-lo)
+    gain=1/sqrt(power+.008*power.mean())
+    s.x*=np.interp(t,a/SR,gain)*10**((curve(t,*points)+trim)/20)*rise(t,.004)
+    s.save(None,.56,.082,width,warning=crest is None,crest=crest)
+
+def swipe(i):
+    s=Scene('gate-swipe'+str(i),.8)
+    t=clock(s.d)
+    # A heavy pressure wave held below the cloth. Air separates from the
+    # leading edge and folds back down in pitch as the hand goes by.
+    f=curve(t,0,476,.17,718,.26,1040,.28,1120,.33,647,.51,385,.8,246)*u(.96,1.04)
+    body=cavity(t,139+.084*f,86)+.39*noise(t,62,339)
+    wake=cavity(t,f,226)+.46*cavity(t,f*1.86,343)+.19*noise(t,960,2890)
+    # A fold on the forearm catches the air before the pressure maximum.
+    wake+=cavity(t,2.28*f+740,324)*(.53-.32*rise(t,.27))*(1+.18*flutter(t,48))
+    hem=cavity(t,3460-2800*np.minimum(t,.21),267)
+    wake+=hem*curve(t,0,.84,.070,.84,.14,.17,.21,0)
+    y=.86*body+wake*(.87+.13*flutter(t,32))
+    pan=curve(t,0,-.54,.20,-.33,.26,0,.30,0,.42,.48,.8,.55)*(-1)**i
+    s.x[0]=y*sqrt(1-pan)
+    s.x[1]=y*sqrt(1+pan)
+    # Bring the room to centre too as the hand crosses the listener.
+    width=.82*rise(abs(t-.28)-.012,.022)
+    draw(s,0,-27,.09,-25,.16,-23.3,.217,-22.6,.253,-21,.27,-18,
+         .28,-14,.29,-18,.32,-21,.44,-26,.61,-33,.8,-51,crest=.28,width=width,trim=(i-1)*1.22)
+
 def swoop(i):
     s=Scene('swoop-windup'+str(i),.75)
     t=clock(s.d)
-    # The seams stretch together, then diverge under the load.
-    strain=curve(t,0,1380,.08,1700,.15,1660,.29,2070,.56,2180,.75,2380)*u(.97,1.04)
-    for side in [-1,1]:
-        hz=strain*(1+side*(.024+.095*t))
-        x=cavity(t,hz,54)+.59*cavity(t,hz*1.49,139)
-        x*=.7+.29*sin(phase(62+36*t+12*flutter(t,28)))
-        s.add(0,x*(1-.15*t),.72,.38*side)
-    s.add(0,cavity(t,strain*.49,260)*(.22+.55*t))
-    s.add(0,noise(t,720,2840)*(.102+.39*t)+noise(t,129,596)*(.18+.85*t))
+    # Two stretching seams part in pitch over a widening rush of air.
+    strain=curve(t,0,1340,.08,1640,.15,1680,.29,1990,.56,2190,.75,2560)*u(.98,1.02)
+    for side in (-1,1):
+        hz=strain*(1+side*(.024+.104*t))
+        x=cavity(t,hz,98)+.48*cavity(t,hz*1.49,174)
+        x*=.76+.22*sin(phase(59+48*t+13*flutter(t,28)))
+        s.add(0,x,.72,.38*side)
+    s.add(0,cavity(t,strain*.49,256)*(.21+.63*t))
+    s.add(0,noise(t,720,2840)*(.112+.34*t)+noise(t,129,596)*(.17+.79*t))
     rub(s,0,.24,.32,383,.22,79,2,.62,.035)
-    warn(s,0,.4,.049,.75,.12,.39,.22,.56,.31,.36,.48,.52,.63,.67,.75,1.14)
+    draw(s,0,-21,.045,-18.6,.12,-20.4,.22,-20,.31,-21,.48,-19.6,
+         .63,-18.6,.702,-17.1,.75,-13.8)
 
 def drop():
     s=Scene('drop-windup',1.4)
     t=clock(s.d)
-    # Rapid lift through several registers, loose hems trailing behind it.
-    lift=curve(t,0,365,.07,612,.155,1360,.26,2460,.51,3080)
-    up=cavity(t,lift,109)+.47*cavity(t,lift*.68,151)+.22*noise(t,315,1690)
+    # The hems lift first. A thinner upper fold peels away from the body.
+    lift=curve(t,0,486,.07,752,.155,1360,.26,2460,.51,3080)
+    hem=curve(t,0,2020,.14,2980,.29,3620,.55,2920)
+    up=cavity(t,lift,124)+.47*cavity(t,lift*.68,151)+.22*noise(t,315,1690)
+    up+=cavity(t,hem,371)*(.97-.64*rise(t,.31))*(1+.16*flutter(t,60))
     s.add(0,up*(t<.62))
     s.add(0,cavity(t,lift*.28,88)*(t<.62),.59,-.27)
     cloth(s,.029,.39,.26,.36)
+    # Air below the falling body deepens while the outer stream brightens.
     fall=curve(t,.7,2120,.92,1740,1.18,878,1.4,367)
     down=cavity(t,fall,239)+.57*cavity(t,fall*.59,182)
-    s.add(0,(down+.34*noise(t,410,2500)+.74*noise(t,52,331))*(t>.62))
-    warn(s,0,.29,.09,.48,.21,.67,.34,.58,.48,.27,.555,0,.811,0,
-         .947,.44,1.13,.5,1.27,.69,1.4,1.22)
+    edge=cavity(t,2250+1460*(t-.85),519)*(.43+.51*rise(t-.85,.55))
+    s.add(0,(down+edge+.21*noise(t,410,2500)+.66*noise(t,52,331))*(t>.62))
+    draw(s,0,-21,.06,-20,.21,-18.6,.34,-20,.48,-26,.53,-34,.555,-90,.811,-90,.836,-36,
+         .85,-29,.947,-24,1.13,-21.5,1.27,-19,1.35,-16.8,1.4,-12.9)
 
 def billow():
     s=Scene('billow-windup',.8)
     t=clock(s.d)
-    # A slack canopy starts vibrating in broad, uneven lobes. Air pushes
-    # outwards as the membrane tightens, with a low, rounded double swell.
+    # Air fills the two halves of the canopy out of phase. The rim tightens
+    # before the deeper membrane takes over, keeping a body in the mono sum.
     skin=curve(t,0,323,.19,374,.28,363,.54,406,.8,449)
     for side in (-1,1):
         f=skin*(1+.031*side+.027*flutter(t,17))
-        # The taut rim speaks above the low register of the boss score.
-        rim=cavity(t,3.68*f,109)*(.97-.62*t)
-        x=cavity(t,f,34)+rim+.81*cavity(t,.44*f,54)
-        s.add(0,x*(.68+.28*sin(phase(7+5*t)+side*1.12)),.8,.57*side)
+        rim=cavity(t,3.68*f,109)*(1.1-.64*t)+.59*cavity(t,7.2*f,298)
+        x=cavity(t,f,41)+rim+.77*cavity(t,.44*f,54)
+        s.add(0,x*(.68+.27*sin(phase(7+5*t)+side*1.12)),.8,.84*side)
     s.add(0,noise(t,105,491)*.32+noise(t,720,1840)*.089)
     for at in (.032,.18,.315,.51,.63):
         air(s,at,.16,.27,700,0,.29,u(-.6,.6),298)
     s.add(0,noise(t,319,1010)*rise(t-.65,.15)**2,.66)
-    warn(s,0,.32,.06,.44,.153,.77,.233,.27,.335,.42,.49,.54,.6,.47,.8,1.12)
+    draw(s,0,-22,.06,-20.8,.153,-18.8,.233,-22,.335,-21,.49,-19.7,
+         .6,-20,.72,-18,.8,-14.1,width=.98)
 
 def snatch(i):
     last=i==0
     s=Scene('slap-last' if last else 'slap-windup'+str(i),.8 if last else .45)
     t=clock(s.d)
     side=u(.26,.56)*(-1)**i
-    # A fold caught up in the hand. Two short catches for a quick slap.
-    # The long pull starts lower, creaks under tension and stays audible.
-    leather=curve(t,0,823,.082,1250,.17,1270,.335,1305,.57,1180,.8,1610)
-    shear=noise(t,3100,5770)+.57*cavity(t,leather*2,510)
-    flap=cavity(t,leather,186)+.45*noise(t,125,658)
-    folds=.75+.22*flutter(t,93)+.12*flutter(t,199)
+    folds=.78+.16*flutter(t,93)+.09*flutter(t,199)
     if last:
-        s.add(0,flap*folds,.86,-side)
-        s.add(0,shear*folds*(.21+.34*t+.65*exp(-40*t)),.85,side)
-        rub(s,.09,.584,.45,317,-side,34,1.53,.42,.08)
-        s.add(0,cavity(t,leather*.44,44)*window(t,.36,.15),.54)
-        warn(s,0,.28,.029,.78,.092,.16,.16,.58,.286,.63,.348,.51,
-             .445,.36,.584,.38,.66,.62,.732,.74,.8,1.16)
+        # A longer double tug pulls a low seam tight almost immediately.
+        # Two neighbouring cloth modes beat gently through the held stretch.
+        f=curve(t,0,546,.06,724,.104,674,.19,911,.35,1027,.46,998,.63,1022,.8,1385)
+        pull=cavity(t,f*4.2,372)+.58*cavity(t,f*2.82,247)
+        s.add(0,pull*folds*curve(t,0,2.23,.06,.66,.13,1.25,.26,.33,.57,.19,.8,.60),1,side)
+        held=cavity(t,f,74)+.74*cavity(t,f*.56,37)+.32*cavity(t,f*1.51,89)
+        s.add(0,held*(.82+.15*flutter(t,33)),.96,-side)
+        s.add(0,cavity(t,1.93*f,105)*window(t,.32,.14),.31,side)
+        for r in (.54,.553):
+            bend=phase(f*r*(1+.011*flutter(t,27)))
+            s.add(0,(sin(bend)+.43*sin(2.08*bend))*window(t,.25,.18),.45)
+        rub(s,.09,.584,.53,317,-side,34,1.53,.42,.08)
+        draw(s,0,-19,.03,-16.4,.089,-21.3,.161,-17.2,.286,-19,.348,-19.6,
+             .445,-22.3,.584,-22,.66,-19.8,.732,-17.8,.8,-13.8)
     else:
-        s.add(0,shear*folds,.74,side)
-        s.add(0,flap*(.24+t*.25),.85,-side)
-        rub(s,.05,.322,.42,u(570,675),-side,97,.61,.89,.12)
+        # Broad, shifting folds instead of a continuous high noise floor.
         k=u(.116,.145)
-        warn(s,0,.35,.029,.72,.071,.07,k,.77,k+.047,.18,.265,.29,
-             .315,.41,.396,.78,.45,1.24)
+        f=curve(t,0,2730,.03,3330,.078,2590,k,3580,.22,2770,.34,3020,.45,3690)*u(.96,1.04)
+        shear=cavity(t,f,424)+.57*cavity(t,f*1.19,455)
+        flap=cavity(t,f*.36,191)+.55*noise(t,145,743)
+        s.add(0,shear*folds,.84,side)
+        s.add(0,flap*curve(t,0,.34,.04,.41,.08,.61,k,.44,.22,.77,.35,.75,.45,.69),.85,-side)
+        rub(s,.05,.322,.42,u(570,675),-side,97,.61,.89,.12)
+        draw(s,0,-18.8,.029,-16.1,.071,-20.1,k,-16.7,k+.047,-19.1,
+             .265,-19,.315,-18.5,.396,-17.2,.45,-13.5)
 
 def palm(i):
     s=Scene('slap'+str(i),.4)
