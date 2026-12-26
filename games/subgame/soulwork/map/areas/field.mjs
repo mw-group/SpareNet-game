@@ -174,6 +174,10 @@ slope(-70, -114, -34, -110, -9, 0, 'w', 'earth', THICK); slope(-34, -114, -30, -
 wall(-70, -109.6, -24, -109.6, -11, 12.2, EARTH); wall(-70, -114.4, -24, -114.4, -11, 12.2, EARTH);
 // Behind the painted rock, which has gaps, solid ground.
 for (const z of [-108.9, -115.1]) wall(-70, z, -23.6, z, -11.4, 10.6, { t: 0.7, look: 'earth-back' });
+// And in the corners where it meets the rock of the pit, beside the low opening and over it.
+block(-24.35, -115.4, -23.4, -113.25, -11.4, 11.6, 'earth-back'); block(-24.35, -110.75, -23.4, -108.6, -11.4, 11.6, 'earth-back'); block(-24.35, -113.25, -23.9, -110.75, -6.5, 6.7, 'earth-back');
+// The feet are led to the middle a step before the rock: nobody stands where it will be once the pit is there.
+wall(-26.6, -109.9, -24.1, -110.6, -10, 3.4, { t: 0.3, look: 'unseen' }); wall(-26.6, -114.1, -24.1, -113.4, -10, 3.4, { t: 0.3, look: 'unseen' });
 t.data.seams = [{ to: 'gate', a: [-24, -113.8], b: [-24, -110.2], y0: -10, y1: -6 }, { to: 'pillar', a: [-46, -2], b: [-46, 2], y0: 0, y1: 4.4 }];
 
 // ───── What one is to see.

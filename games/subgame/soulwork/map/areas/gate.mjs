@@ -188,7 +188,7 @@ t.door('citygate', -7, -66, -1, -66, 24, 6, [-4, 24, -68], { key: 'bare-weight' 
 
 // ───── 9. Behind the gate: a passage into the foot of the pillar.
 pad(-8, -66, 0, -46, 24, 'tiles', THICK); walls(-8, -66, 0, -46, 24, 6, { t: 0.8, gaps: { s: false, n: false } }); pad(-8.4, -65.4, 0.4, -45.6, 30.4, 'roof');
-t.rest('lamp2', -4, 24, -50, 180); sign('board-leaving', -7, 24, -62, 90);
+t.rest('lamp2', -6.9, 24, -50, 90); sign('board-leaving', -7, 24, -62, 90);
 
 // ───── Great dark things that lean in from one side of the picture. Bodies a little smaller than the parts, so that neither a hero nor
 // a camera goes through; the hanging ones begin above the heads.
