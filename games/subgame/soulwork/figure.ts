@@ -146,7 +146,8 @@ export class Figure {
   show(clip: string): void { if (this.man.clips.includes(clip)) { this.once = clip; this.onceT = 0; } }
   /** Down at a rest point: it stays so until it may walk again. */
   seat(): void { this.sit = 0; }
-  remove(): void { this.root.remove(); this.shadow.remove(); for (const [, air] of this.junk) air.remove(); }
+  // What is in its hand is an area's model: going only along with the body, it would count as still there in this frame, and the area could not let the model go.
+  remove(): void { for (const pair of this.junk) for (const it of pair) it.remove(); this.root.remove(); this.shadow.remove(); }
 
   /** What it wears, slot by slot: a set that its file holds as parts of their own stands in for the clothes of that place. */
   private clad: Record<string, string> = {};
