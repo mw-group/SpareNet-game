@@ -1,0 +1,52 @@
+{
+ "game": "soulwork",
+ "thin": "4 cm",
+ "gap": "2 cm",
+ "what": "MORNING SCALE STREET, fourth place of a dark, melancholy action adventure seen from behind the hero: a poor, clean, lived-in street that hangs on ropes on the outside of an enormous tower, in the mist of early morning. The houses hang at different heights: whoever has saved up much weight sinks a little every year and adds a step down to the door; one day there is enough, the owner is gone, the house springs up again, light, and its steps hang in the air. Nobody tells the player; he sees it by the thresholds.\nTHE LOOK IS CHOSEN: refs/street.jpg is the picture of this place, refs/ink-a.jpg the owner's choice for the whole game: a real 3D world that seems painted with brush and black ink on old paper. refs/style-ink.jpg and refs/sheet.jpg show ACCEPTED parts of a neighbouring place: same ink black, same paper white, same width of brush strokes. Open the pictures first and compare every render of yours with them side by side.\nIn words: WET, SOFT, NEAR, INHABITED: wet washes that run into each other, edges softly bled, damp plaster, wood dark from the mist at the foot of every post; the paper a cool grey white (about #d8d6d0), ink a warm black (about #1d1b19), never blue. Fronts quiet, average 120 to 150; beams and shutters give the dark. THE HERO IS THE DARKEST THING IN THE PICTURE. The engine lights every face by its direction and lays the mist over it: paint no mist, no gradient from near to far; clear planes, not little facets. Lit windows are bare pale paper (215 to 230), NOT yellow: the only warm light of the street is the scale lamp, which is not in this set.\nOF NO PARTICULAR COUNTRY: timber frame and plaster, roofs of plain flat stone slabs. NO curved or ribbed tiles, no upturned eaves, no sliding paper doors, no lanterns, nothing that looks like Japan, China or the Alps. The houses are LEVEL and still, never leaning. No writing, no figures (a shadow behind paper only where it is named).\nTHE PAINT IS THERE ALREADY: refs/lane.jpg is the finished picture of the first set. Use it UNCHANGED as the only texture and write it into every file. Do not paint anything new. What follows says how it was made. SOURCE OF THE PAINT: paint the pieces of material with the built-in image tool, with refs/street.jpg and refs/ink-a.jpg as style references: flat, straight from the front, without perspective, filling the whole picture. Not photographs, not noise. Five such pictures are enough: damp plaster between beams; old plank doors and one freshly painted dark door; bare window paper with a wooden grid; washed linen and rope; stone slabs, brass and iron.\nUSE OF THE TEXTURE: one 1024 x 1024 picture for the whole place, used as a trim sheet: a few excellent pieces, many faces use them turned, mirrored and shifted. At least 100 pixels per metre on what the player stands beside, 60 on walls. It is finished; choose good places in it. No single striking stain.\nTHE FILE: glTF counts v from the TOP of the picture, Blender from the bottom: write 1 - v. Read the finished .glb files back in and make sheet.png from THEM, not from the Blender scene. TIME: other people wait for this computer. No call of Blender may take longer than 2 minutes.",
+ "size": "The player, 1.8 m tall with real human proportions, walks right up to these things. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.",
+ "keep": "- Origin and directions: written in Blender's axes, X to the right, Y into the depth, Z up; front is -Y. 'x -2..2' means the part reaches exactly from -2 to 2.\n- Where two parts meet the border is a straight line at exactly the given place, the outline of both ends is the same, and there is NO end face: the end stays open. Two parts side by side never have two faces in the same place.\n- Everything that is NOT said to be joined is closed all round, underside too: one sees it from below when it falls, and nobody may look into an empty shell.\n- Irregular on purpose, but the collision is a plain box: nothing sticks out more than 12 cm from the given size.\n- Nothing passes through anything else; two faces never lie in one plane closer than 2 cm.\n- One material named 'set', every mesh named 'hard'. No transparency.\n- sheet.png shows besides the single parts two pictures 1600 wide, each with the plain dark figure of a man 1.8 m high: (1) a narrow yard four storeys high with three rows of three sw-sheet one behind the other, pale light above; (2) an open place with sw-bell and sw-horn, a wall with sw-lasts beside it. The figure has to be found at once in both.",
+ "models": [
+  {
+   "name": "sw-sheet",
+   "triangles": 40,
+   "what": "A very long washed sheet hanging from a line: x 0..2.2, y -0.05..0.05, height 0..8.8, thin linen in three broad soft folds, hem wet and darker, two wooden pegs at the top; both sides. A MONSTER THAT LOOKS LIKE THIS hangs among them and differs only by the shadow of long fingers: so this one is plain and quiet.",
+   "far": "one simple closed form of at most 8 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-sheet-small",
+   "triangles": 60,
+   "what": "A piece of washing line for rows: x -2..2, y -0.05..0.05, height 0..1.6: the line at height 1.5, on it two small cloths and one shirt without anybody in it, pegs; borders of the line fit left and right.",
+   "far": "one simple closed form of at most 12 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed. Where the near part is open at a border, the far one is open too, on the same line."
+  },
+  {
+   "name": "sw-bell",
+   "triangles": 220,
+   "what": "The morning bell in its frame: x -0.6..0.6, y -3..3, height 0..5.5: two heavy posts at y -2.7 and 2.7, a cross beam at height 5..5.5, in the middle a plain wide brass bell, 1.6 wide, its lip at height 2.6, dull, a rope end hanging from the clapper to height 1.9 worn bright by hands. No tower roof, no temple bell, no pattern.",
+   "far": "one simple closed form of at most 36 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-horn",
+   "triangles": 150,
+   "what": "A brass horn as large as a cart: x -1..1, y -1.5..1.5, height 0..3: a wide plain mouth turned to -Y and a little upwards, narrowing backwards into a thick pipe that bends down into the floor at y 1.4, resting on a low timber block. Dull, dented, polished at the lip. No machine, no cable.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-lasts",
+   "triangles": 200,
+   "what": "The shelf in the workshop of a shoemaker who is gone: x -3..3, y -0.5..0.5, height 0..1.4, back against a wall (none there): two swept boards, on them in exact pairs wooden lasts, growing smaller from left to right, all clean; the last place on the right is empty. NO SHOES. No tools.",
+   "far": "one simple closed form of at most 28 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  },
+  {
+   "name": "sw-grindstone",
+   "triangles": 130,
+   "what": "A sharpener's place: x -1.6..1.6, y -0.5..0.5, height 0..0.9: a low bench with a round stone in a water trough, beside it three flat rings of stone, each worn thinner than the one before. No sparks, no blade.",
+   "far": "one simple closed form of at most 24 triangles with the same outline (at least 85 percent overlap from every side) and the same average brightness, painted from the same places of the SAME texture; no enlarged brush strokes; the change at 45 metres must not be noticed."
+  }
+ ],
+ "refs": [
+  "soulwork/art/concepts/street.jpg",
+  "soulwork/art/concepts/ink-a.jpg",
+  "soulwork/assets/sheets/lane.jpg",
+  "art-tool/models/sw-street-1/sheet.jpg"
+ ]
+}
