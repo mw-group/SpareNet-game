@@ -167,7 +167,7 @@ export function joints(a: Area, sides: Side[], t: Tools): Piece[] {
       if (y + 3 > s.y1 || old) continue;
       const m = Math.floor(long / 4.6); for (let i = 0; i < m; i++) {
         const u = (i + 0.5) * long / m + (dice(ax, az + i, level) - 0.5) * 1.4, d = dice(az, ax + i * 3, level); if (d > 0.72 || !free(u, y + 1.6, 1)) continue;
-        if (d > 0.52) { for (const v of [1, -1]) bar('slab', u + v * 0.98, y + 2.2, [2.2, 0.13, 0.12], 0.62, -v * 27); continue; }
+        if (d > 0.52) { for (const v of [1, -1]) bar('slab', u + v * 0.98, y + 2.2, [2.2, 0.13, 0.12], 0.62, (ux * nz > uz * nx ? -v : v) * 27); continue; }
         const wide = 0.85 + 0.35 * dice(u, az, 5), high = 1.25 + 0.4 * dice(u, ax, 6), y0 = y + 0.75, [x, z] = at(u, 0.014);
         out.push({ x, z, pic: sheet, side: 'near', part: { kind: 'glb', name: 'p-face-0011', at: [x, y0, z], turn: [0, yaw, 0], scale: [wide, high, 1], color: t.lit(nx, nz, 0.5 * t.deep(y)) } });
         bar('slab', u, y0 - 0.08, [wide + 0.5, 0.17, 0.2], 1); bar('slab', u, y0 + high + 0.13, [wide + 0.6, 0.27, 0.12], 0.96); for (const v of [1, -1]) bar('bar', u + v * (wide / 2 + 0.1), y0 + high / 2, [high, 0.2, 0.09], 0.9, 90);
