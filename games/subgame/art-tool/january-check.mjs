@@ -14,6 +14,7 @@ const here = dirname(fileURLToPath(import.meta.url)), GAME = join(here, '../soul
 const side = (long, pace) => ({ 'walk-left': { long, go: [pace, 0], loop: 1, apart: 1 }, 'walk-right': { long, go: [-pace, 0], loop: 1, apart: 1 } });
 const KINDS = ['', 'great-', 'axe-', 'maul-', 'pole-'], ARMS = { 'great-': 'rule', 'axe-': 'hook', 'maul-': 'maul', 'pole-': 'pole' };
 const jogs = Object.fromEntries(KINDS.flatMap((k) => [['jogL', [4.7, 0]], ['jogR', [-4.7, 0]], ['jog-back', [0, -4.7]]].map(([n, go]) => [k + n, { long: 0.6, go, loop: 1, flight: 1, slip: 0.35, ahead: 0.54, legs: k ? n : undefined, holds: k ? ARMS[k] : undefined }])));
+const sides = (name, long, pace) => Object.fromEntries(Object.entries(side(long, pace)).map(([k, v]) => [k.replace('walk', name), v])), loop = (long, more) => ({ long, loop: 1, ...more });
 const roll = (holds) => ({ long: 0.62, holds, rolls: 1, ends: 1 });
 export const WANT = {
   'sw-side-hookarm': { of: 'hookarm', clips: side(1, 1.8) },
@@ -25,6 +26,14 @@ export const WANT = {
   'sw-side-shutin': { of: 'shutin', clips: { ...side(1.3, 0.9), walk: { long: 1.3, go: [0, 1.2], loop: 1 } } },
   'sw-own-first': { of: 'hero', clips: { 'shears-heavy': { long: 1.2, hit: [0.46, 0.58], holds: 'shears', go: [0, 2.6 / 0.36], during: [0.24, 0.6], slip: 1e9, ends: 1 }, 'minute-hand-heavy': { long: 1.95, hit: [0.92, 1.04], holds: 'minute-hand', go: [0, 0.8 / 0.3], during: [0.64, 0.94], slip: 1.2, still: [0.44, 0.6], ends: 1 }, 'casting-spike-heavy': { long: 0.96, holds: 'casting-spike', hand: [0.42, [-0.25, 1.5, 0.55]], ends: 1 } } },
   'sw-own-roll': { of: 'hero', clips: { 'great-roll': roll('rule'), 'maul-roll': roll('maul'), 'pole-roll': roll('pole') } },
+  'sw-side-striker': { of: 'striker', clips: sides('trudge', 1.2, 1) },
+  'sw-side-ladler': { of: 'ladler', clips: { ...sides('shuffle', 1.6, 0.8), ...sides('hurries', 0.9, 1.8) } },
+  'sw-side-trimmer': { of: 'trimmer', clips: sides('scurries', 0.44, 2) },
+  'sw-side-miscast': { of: 'miscast', clips: { ...sides('creeps', 0.9, 1.6), ...sides('stalks', 1.6, 1), ...sides('sways', 1.3, 1.2) } },
+  // New bodies: there is no older file to compare the bones with.
+  'sw-hungout': { triangles: 1600, meshes: ['body'], clips: { hangs: loop(5) } },
+  'sw-weigher': { triangles: 3200, meshes: ['body', 'beam'], clips: { waits: loop(4), rounds: loop(1.5, { go: [0, 2] }) } },
+  'sw-underfloor': { triangles: 2200, meshes: ['body', 'boards'], clips: { listens: loop(4, { under: 1 }), drags: loop(1.2, { under: 1 }) } },
   'sw-flask': { things: {
     'sw-flask': { triangles: 700, size: [[0.06, 0.09], [0.14, 0.18], [0.06, 0.09]], meshes: ['flask', ...Array.from({ length: 10 }, (_, i) => 'knot' + (i + 1)), 'salt'], most: { knot: 34, salt: 60 } },
     'sw-flask-cord': { triangles: 220, size: [[0.02, 0.15], [0.003, 0.08], [0.02, 0.15]] },
@@ -93,7 +102,8 @@ function tool(name) {
 }
 
 function motions(name, want, path, say) {
-  const g = open(path), game = open(GAME + want.of + '.glb');
+  const g = open(path), game = want.of ? open(GAME + want.of + '.glb') : g;
+  if (want.triangles) { const n = g.nodes.filter((x) => x.mesh !== undefined && !/^Icosphere/.test(x.name)), all = n.reduce((s, x) => s + g.d.meshes[x.mesh].primitives.reduce((q, p) => q + g.d.accessors[p.indices ?? p.attributes.POSITION].count / 3, 0), 0), no = want.meshes.filter((m) => !n.some((x) => base(x.name) === m)); say(all <= want.triangles, `at most ${want.triangles} triangles`, String(all)); say(!no.length, 'all its meshes by name', no.length ? 'missing: ' + no.join(' ') : n.map((x) => x.name).join(' ')); }
   // The same body: every bone of the game's file rests in the same place, or clips.mjs will refuse and the figure would be bent.
   const lost = [...game.named.keys()].filter((b) => !g.named.has(b)), moved = [...game.named].filter(([b, i]) => { const j = g.named.get(b); if (j === undefined) return false; const a = game.nodes[i], c = g.nodes[j], p = a.translation ?? REST.translation, q = c.translation ?? REST.translation, r = a.rotation ?? REST.rotation, s = c.rotation ?? REST.rotation; return far(p, q) > 0.002 || Math.abs(r.reduce((n, x, k) => n + x * s[k], 0)) < 0.99999; }).map(([b]) => b);
   const strange = [...g.named.keys()].filter((b) => !game.named.has(b));
@@ -121,7 +131,7 @@ function motions(name, want, path, say) {
     ask(leap[0] < 60 || (w.rolls || w.hit || w.hand ? null : false), 'no bone turns 60 degrees in a thirtieth of a second', `${Math.round(leap[0])} ${leap[1]} at ${leap[2].toFixed(2)} s`);
     // The mannequin's own sword does not count where another weapon is held: that one is asked about below.
     const S = P.map((p) => skin.map((q) => g.stand(q, p))), low = S.reduce((m, s, i) => { let k = 0; s.forEach((v, j) => { if (v[1] < s[k][1] && !(w.holds && skin[j].mesh === 'sword')) k = j; }); return s[k][1] < m[0] ? [s[k][1], T[i], skin[k].mesh] : m; }, [9, 0, '']);
-    ask(low[0] > -0.016, 'nothing under the floor', `${mm(low[0])} (${low[2]}) at ${low[1].toFixed(2)} s`);
+    if (!w.under) ask(low[0] > -0.016, 'nothing under the floor', `${mm(low[0])} (${low[2]}) at ${low[1].toFixed(2)} s`);
     if (w.go && w.slip !== 1e9) {
       // A place of the sole that lies on the floor in two pictures running must go against the way as fast as the game moves the body.
       const may = w.slip ?? Math.max(0.12, 0.12 * Math.hypot(...w.go)), [from, to] = w.during ?? [0, c.long], slide = []; let held = 0, asked = 0, drags = 0; const ids = soles.map((s) => s.map((p) => skin.indexOf(p)));
