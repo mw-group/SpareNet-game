@@ -34,7 +34,7 @@ const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-
 const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 /** Whose clips a weapon borrows. */
-const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole' };
+const KIN: Record<string, string> = { pendulum: 'maul', 'coat-stand': 'pole', rule: 'pole' };
 
 const way = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 

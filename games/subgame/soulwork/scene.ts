@@ -9,8 +9,8 @@ import { Far } from './far';
 import { Swish } from './fight/swish';
 import { BOXES } from './foes/boxes';
 import { Figure } from './figure';
-import { dress, LIGHT, type Dressed } from './dress';
-import { ALWAYS, FIGURES, FINDS, GROUND, KITS, MODELS, sheetOf, TILE, PEOPLE } from './models';
+import { dress, LIGHT, shadeOf, type Dressed } from './dress';
+import { ALWAYS, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
@@ -19,13 +19,19 @@ import type { World } from './world';
 
 /** Light ground and dark walls, as if washed in with ink; warm is only what gives rest or is worth something. */
 const FLOORS: Record<string, string> = { stone: '#a8a39a', mud: '#837e77', planks: '#79736a', steps: '#afaaa1', tiles: '#9f9b92', crate: '#777065', pan: '#908b83', rock: '#928e85', wood: '#767069', earth: '#8c867d', lead: '#66645f', iron: '#6c6965', water: '#7b7a77', roof: '#5f5c58' };
-const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', earth: '#625c54', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d' };
+const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', earth: '#625c54', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d', heap: '#5d564c', chairs: '#6b6357', chair: '#6f675a', leaf: '#8b8377', wardrobe: '#4b443b', bed: '#a39c90', table: '#6a5f50', clock: '#54483a', plaster: '#aaa49a', rope: '#5a5148', junk: '#665d50', shaft: '#8d8880', needle: '#f0ece2', beam: '#5c5247', mat: '#8f8778', cord: '#5a5148' };
 /** The sky is the paper itself, and what is far away fades into it. */
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
 /** A cell of painted parts, near by and in its simple form, and the wider cell that stands for it when all around it is far off. */
 interface Swap { x: number; z: number; near: Thing; far: Thing; plain: boolean; wide?: Wide }
 interface Wide { it: Thing; of: Swap[] }
 const CELL = 20;
+/** How far from the climber's feet the face of the rock is that holes are cut into. */
+const HOLES = 0.46;
+/** Metres from the way between two areas at which the other one is shown whole. */
+const SEAM = 32;
+/** A wall that falls over and becomes a slope: seconds it takes. */
+const TOPPLE = 1.1;
 /** The same for the painted parts, which are light. */
 const WIDE = 32;
 /** Painted blocks that are darker than their picture. */
@@ -71,13 +77,18 @@ function laid(a: Area): Dressed | null { const kit = KITS[kitOf(a)]; if (!kit) r
 /** The files an area is made of, besides those that always stay. */
 export function needs(a: Area): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
-  if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); }
+  if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (a.links.some((l) => l.look === 'holes')) part('p-holes'); }
+  for (const n of landOf(a.id)) out.add(n);
   for (const f of a.foes) { if (FIGURES[f.kind]) out.add(FIGURES[f.kind].model); for (const n of voices(f.kind)) out.add(n); }
   for (const p of a.people) if (PEOPLE[p.who]) out.add(PEOPLE[p.who].model);
   return [...out].filter((n) => !ALWAYS.includes(n));
 }
 /** All that stands on the stage for one area. */
-interface Built { needs: string[]; things: Set<Thing>; models: string[] }
+interface Built {
+  needs: string[]; things: Set<Thing>; models: string[]; area: Area;
+  /** Everything but ground and rock hangs here. From another area only those are seen, the rock in its simplest form, drawn at once: `shell`. */
+  fine: Thing; ground: Thing; shell?: Thing;
+}
 
 interface Shown { it: Thing; id: string }
 interface Item extends Shown { near?: Thing; far?: Thing; /** Has still to be turned to the open side. */ turn?: boolean }
@@ -134,7 +145,7 @@ export class Scene {
     const b = this.built.get(id); if (!b) return; this.built.delete(id);
     const w = this.world, stays = (q: { it: Thing }): boolean => !b.things.has(q.it), kinds = new Set(w.areas.flatMap((a) => a.foes.map((f) => f.kind)));
     this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays);
-    this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near));
+    this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
     // Bodies of foes that no area here has any more.
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
     for (const i of this.cover.keys()) if (i < 0 || !w.all.some((f) => f.id === i)) this.cover.delete(i);
@@ -145,44 +156,44 @@ export class Scene {
 
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
-    const stage = this.stage, own: Built = { needs: needs(a), things: new Set(), models: [] }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
-    const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, def); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
+    const stage = this.stage, fine = stage.add(null), ground = stage.add(null), own: Built = { needs: needs(a), things: new Set([fine, ground]), models: [], area: a, fine, ground }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
+    const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, base: (name: string, def?: ThingDef): Thing => { const t = stage.add(name, { parent: ground, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
     // Only what a lamp reaches is cut into small pieces for its light.
     const lit = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
     const put = (x: number, z: number, p: Part, look = ''): void => {
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? GROUND[look] ?? GROUND[look.split('-')[0]] ?? '' : '', near = lamps.some((l) => Math.hypot(l.at[0] - x, l.at[2] - z) < l.radius + half(p)), wide = near ? CELL * 2 : pic ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff';
+      const pic = kit ? groundOf(a.id, look) : '', near = lamps.some((l) => Math.hypot(l.at[0] - x, l.at[2] - z) < l.radius + half(p)), wide = near ? CELL * 2 : pic ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${shutIn(a.id, x, z) || (!pic && half(p) < 6) ? 'fine' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff';
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k);
     };
-    for (const f of a.floors) if (f.bears !== undefined) {
+    for (const f of a.floors) if (f.bears !== undefined || f.door) {
       const name = `f-${a.id}-${own.models.length}`, xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]), long = Math.max(...zs) - Math.min(...zs), wide = Math.max(...xs) - Math.min(...xs);
       // A narrow bridge of boards on ropes, laid from pieces of two metres.
       if (kit && MODELS['p-bridge'] && f.look === 'planks' && Math.abs(wide - 1.8) < 0.3 && f.p.every((p) => p[2] === f.p[0][2])) {
         const n = Math.max(1, Math.round(long / 2)); s.model(name, Array.from({ length: n }, (_, i): Part => ({ kind: 'glb', name: 'p-bridge', at: [(Math.max(...xs) + Math.min(...xs)) / 2, f.p[0][2], Math.min(...zs) + (i + 1) * long / n], scale: [wide / 1.8, 1, long / n / 2] })), { image: 'parts', fit: 'file' }); this.boards.push({ it: s.add(name), floor: f }); continue;
       }
-      const pic = kit ? GROUND[f.look] : undefined; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: TILE } : {}); this.boards.push({ it: s.add(name), floor: f }); yield; }
-    for (const f0 of a.floors) if (f0.bears === undefined && f0.look !== 'unseen' && !low?.gone.has(f0)) {
+      const pic = kit ? groundOf(a.id, f.look) : ''; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: tileOf(pic) } : {}); const it = s.add(name, { visible: !f.door }); if (!f.door) this.boards.push({ it, floor: f }); else this.leans(a, f, it, name); yield; }
+    for (const f0 of a.floors) if (f0.bears === undefined && !f0.door && f0.look !== 'unseen' && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
       const lay = (q: Floor): void => { const p = slab(q) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
     for (const q of a.walls) if (!q.door && q.look !== 'unseen' && !low?.gone.has(q)) put((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, upright(q), q.look);
-    // Holes cut into a strip of smoothed rock, left and right in turn: close together below, farther and farther apart above.
-    for (const l of a.links) if (l.look === 'holes') {
-      const high = l.high[1] - l.low[1] - 0.12, c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number, d: number): V => [l.low[0] + c * u + n * d, l.low[1] + y, l.low[2] - n * u + c * d];
-      put(l.low[0], l.low[2], { kind: 'box', size: [0.84, high, 0.5], at: at(0, high / 2, 0.5), turn: [0, l.yaw, 0], color: '#6d6963' });
-      for (let y = 0.35, k = 0; y < high - 0.15; y += 0.36 + 0.3 * y / high, k++) { const u = k % 2 ? 0.17 : -0.17; put(l.low[0], l.low[2], { kind: 'box', size: [0.24, 0.15, 0.04], at: at(u, y, 0.245), turn: [0, l.yaw, 0], color: '#171614' }); put(l.low[0], l.low[2], { kind: 'box', size: [0.28, 0.035, 0.07], at: at(u, y - 0.09, 0.24), turn: [0, l.yaw, 0], color: '#96918a' }); }
-    }
     if (!kit?.ladder) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
       const high = l.high[1] - l.low[1], c = Math.cos(l.yaw / DEG), n = Math.sin(l.yaw / DEG), at = (u: number, y: number): V => [l.low[0] + c * u + n * 0.2, l.low[1] + y, l.low[2] - n * u + c * 0.2];
       for (const u of [-0.28, 0.28]) put(l.low[0], l.low[2], { kind: 'box', size: [0.07, high + 0.9, 0.07], at: at(u, (high + 0.9) / 2), turn: [0, l.yaw, 0], color: '#5a5148' });
       for (let y = 0.3; y < high + 0.6; y += 0.36) put(l.low[0], l.low[2], { kind: 'box', size: [0.52, 0.05, 0.05], at: at(0, y), turn: [0, l.yaw, 0], color: '#6a6055' });
     }
+    const shell: Part[] = [];
     if (low) {
       const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const k = `${sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', ''))}:${Math.floor(x / WIDE)},${Math.floor(z / WIDE)}`.replace(/^parts:.*/, `parts:${Math.floor(x / WIDE / 2)},${Math.floor(z / WIDE / 2)}`); let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
+      // Holes cut into the rock, a piece for every 1.8 metres: close together below, farther and farther apart above.
+      if (MODELS['p-holes']) for (const l of a.links) if (l.look === 'holes') {
+        const high = l.high[1] - l.low[1], n = Math.max(1, Math.round(high / 1.8)), all = n + 0.12 * n * (n - 1) / 2; let y = l.low[1];
+        for (let i = 0; i < n; i++) { const part = high * (1 + 0.12 * i) / all; lay(l.low[0], l.low[2], { kind: 'glb', name: 'p-holes', at: [l.low[0] + Math.sin(l.yaw / DEG) * HOLES, y, l.low[2] + Math.cos(l.yaw / DEG) * HOLES], turn: [0, l.yaw, 0], scale: [1, part / 1.8, 1], bright: true, color: shadeOf(-Math.sin(l.yaw / DEG), -Math.cos(l.yaw / DEG)) }); y += part; }
+      }
       if (MODELS['p-sign']) for (const q of a.signs ?? []) lay(q.at[0], q.at[2], { kind: 'glb', name: 'p-sign', at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] });
       const wide = new Map<string, { parts: Part[]; look: { image: string; fit: 'file' }; of: Swap[] }>();
       for (const [k, parts] of drawn) {
@@ -191,18 +202,19 @@ export class Scene {
         if (k.startsWith('parts:')) { s.model(`k-${a.id}-${k}`, parts, { image: 'parts', fit: 'file' }); s.add(`k-${a.id}-${k}`); yield; continue; }
         const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * WIDE), look = { image: pic, fit: 'file' as const };
         s.model(name, parts, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }), plain: false }; this.swaps.push(swap);
-        const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); yield;
+        const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); if (pic === 'walls') shell.push(...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]))); yield;
       }
       // Four cells that are all far off are drawn at once.
       for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, g.parts, g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
     }
-    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { ...(lit.has(k) ? { cut: 3, lamps } : {}), ...(pic ? { image: pic, tile: TILE } : {}) }); s.add(name); yield; }
+    if (shell.length) { const name = `shell-${a.id}`; s.model(name, shell, { image: 'walls', fit: 'file' }); own.shell = s.base(name, { visible: false }); yield; }
+    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { ...(lit.has(k) ? { cut: 3, lamps } : {}), ...(pic ? { image: pic, tile: tileOf(pic) } : {}) }); if (k.includes('fine')) s.add(name); else s.base(name); yield; }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
       if (!own.models.includes('scale-lamp-' + a.id)) s.model('scale-lamp-' + a.id, [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: sheetOf(kitOf(a), 'p-lamp'), fit: 'file' }); stage.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'clear' });
       const post = s.add('scale-lamp-' + a.id, { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); this.pools.push({ it: s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }), x: r.at[0], z: r.at[2] }); this.lamps.push({ it, id: r.id });
     } else for (const r of a.rests) { s.add('lamp', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
-    for (const q of a.walls) if (q.door && q.look !== 'unseen') {
+    for (const q of a.walls) if (q.door && q.look !== 'unseen' && !a.floors.some((f) => f.door === q.door)) {
       const name = `d-${a.id}-${own.models.length}`; const wide = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), high = q.y1 - q.y0, turn = Math.atan2(q.a[1] - q.b[1], q.b[0] - q.a[0]) * DEG;
       // Two leaves, one hung at each side.
       const leaf = (at: [number, number], ry: number): Part => ({ kind: 'glb', name: 'p-door', at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 2, high / 3, 1], bright: true });
@@ -306,6 +318,13 @@ export class Scene {
   /** Not in the first moment of a play or after waking: nobody has seen them there yet. */
   private seenOnce = false;
   /** What was thrown flies as a small dark lump. */
+  private topples: { slope: Thing; wall: Thing; id: string; t: number; dx: number; dz: number; turn: number; mid: V; wide: number }[] = [];
+  /** The wall with the same door as the floor `f` turns over its foot towards it, and then the floor lies there instead. */
+  private leans(a: Area, f: Floor, slope: Thing, name: string): void {
+    const q = a.walls.find((o) => o.door === f.door); if (!q) return; const s = this.stage, n = f.p.length, mid = [0, 1, 2].map((i) => f.p.reduce((t, c) => t + c[i], 0) / n), x = (q.a[0] + q.b[0]) / 2, z = (q.a[1] + q.b[1]) / 2, along = Math.abs(q.a[0] - q.b[0]) > Math.abs(q.a[1] - q.b[1]);
+    const ys = f.p.map((c) => c[2]), foot = Math.max(...ys), p = upright(q) as Part & { at: V }, xs = f.p.map((c) => c[along ? 1 : 0]), dx = along ? 0 : Math.sign(mid[0] - x), dz = along ? Math.sign(mid[1] - z) : 0;
+    s.model(name + '-wall', [{ ...p, at: [p.at[0] - x, p.at[1] - foot, p.at[2] - z] }]); this.topples.push({ slope, wall: s.add(name + '-wall', { x, y: foot, z }), id: f.door!, t: this.world.did(f.door!) ? 1 : 0, dx, dz, turn: 90 + Math.atan2(foot - Math.min(...ys), Math.max(...xs) - Math.min(...xs)) * DEG, mid: [mid[0], mid[2], mid[1]], wide: Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1]) });
+  }
   private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: Swap[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** What comes down from above: its shadow grows for three seconds, in the last one the thing itself is seen falling. Pillows lie where they were thrown. */
@@ -333,6 +352,14 @@ export class Scene {
   }
   /** Farther off, whoever stands wholly behind walls is neither posed nor drawn. A rim around him is asked for, so that he is there before he comes into view. */
   private cover = new Map<number, { wait: number; hid: boolean }>();
+  /** Whether it stands or hangs so close before the eye that it covers the hero. */
+  private hides(f: Body, look: Look, shown: boolean): boolean {
+    const h = this.world.hero, e = look.eye, dx = h.x - e.x, dz = h.z - e.z, long = Math.hypot(dx, dz); if (long < 1.2) return false;
+    const u = ((f.x - e.x) * dx + (f.z - e.z) * dz) / long, off = Math.abs((f.x - e.x) * dz - (f.z - e.z) * dx) / long, more = shown ? 0 : 0.2; if (u < 0 || u > Math.min(long - f.r - 0.5, 2.6) + more || off > f.r * 0.7 + more) return false;
+    const y = e.y + (h.y + 1 - e.y) * u / long; return y > f.y + f.lift - 0.2 && y < f.y + f.lift + f.tall + 0.2;
+  }
+  /** Whether it belongs to an area of which only the rock is shown. */
+  private away(f: Body): boolean { const place = this.world.place(f); if (!place) return false; for (const b of this.built.values()) if (!b.fine.visible && b.area.foes.includes(place)) return true; return false; }
   private covered(f: Pick<Body, 'id' | 'r' | 'x' | 'y' | 'z' | 'lift' | 'tall'>, d: number, look: Look, dt: number): boolean {
     let c = this.cover.get(f.id); if (!c) this.cover.set(f.id, c = { wait: 0, hid: false }); if (d < 9) return c.hid = false;
     if ((c.wait -= dt) > 0) return c.hid; c.wait = 0.1;
@@ -341,14 +368,24 @@ export class Scene {
   }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
     const w = this.world, s = this.stage; this.time += dt;
-    s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye);
+    s.view.fov = look.fov; s.view.look(look.eye, look.at); this.far.update(look.eye, w.here === 'field' || w.has('pillar'));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss(); this.rain();
+    // Of the other areas only ground and rock, except close to the way that leads there.
+    const den = Object.keys(SHUT).find((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)), hall = den && SHUT[den], home = den ?? w.here, inside = !!hall && (look.eye.y < hall.window[0] || look.eye.y > hall.window[1]);
+    for (const [id, b] of this.built) {
+      const near = id === home || (b.area.seams ?? []).some((q) => this.built.has(q.to) && Math.hypot((q.a[0] + q.b[0]) / 2 - look.eye.x, q.y0 + 1 - look.eye.y, (q.a[1] + q.b[1]) / 2 - look.eye.z) < SEAM + (b.fine.visible ? 2 : -2));
+      on(b.fine, near); on(b.ground, near || !inside); if (b.shell) on(b.shell, !near);
+    }
     // Far off the pool of light draws in and is gone, so that it costs nothing.
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
     for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); q.plain = d > PLAIN + (q.plain ? -2 : 2); }
     for (const q of this.swaps) { const all = !!q.wide && q.wide.of.every((o) => o.plain); on(q.near, !q.plain); on(q.far, q.plain && !all); if (q.wide) on(q.wide.it, all); }
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
+    for (const q of this.topples) {
+      if (w.did(q.id) && q.t < 1) { q.t = Math.min(1, q.t + dt / TOPPLE); if (q.t === 1) for (const u of [-0.4, -0.15, 0.15, 0.4]) this.burst('dust', { x: q.mid[0] + q.dz * u * q.wide, y: q.mid[1] + 0.3, z: q.mid[2] + q.dx * u * q.wide }, 1, 2, 3); }
+      const lies = q.t === 1; on(q.slope, lies); on(q.wall, !lies); if (!lies) { const k = q.t * q.t * q.turn; q.wall.rx = q.dz * k; q.wall.rz = -q.dx * k; }
+    }
     for (const d of this.doors) on(d.it, !w.did(d.id));
     // What the eye itself runs into is left out.
     for (const i of this.items) {
@@ -369,9 +406,11 @@ export class Scene {
       const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z);
       // Behind the eye nobody is posed.
       if (d > 5 && (f.x - look.eye.x) * (look.at.x - look.eye.x) + (f.z - look.eye.z) * (look.at.z - look.eye.z) < 0) { p.visible = false; continue; }
+      if (d > 26 && this.away(f)) { p.visible = false; continue; }
       if (this.covered(f, d, look, dt)) { p.visible = false; continue; }
       // Whoever stands in front of the eye itself is left out, and comes back a little further off.
       const near = f !== target || d < f.r + 0.5 ? f.r + (p.visible ? 0.55 : 0.85) : 0; if (d < near && look.eye.y < f.y + f.lift + f.tall + 0.3) { p.visible = false; continue; }
+      if (f !== target && this.hides(f, look, p.visible)) { p.visible = false; continue; }
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
       const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f) };
       if (f.tall > 3) this.spout(f, dt);

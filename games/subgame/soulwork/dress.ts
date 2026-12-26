@@ -60,7 +60,7 @@ function apart(w: Wall, x: number, z: number): number {
 /** Where the light comes from, and how strong the sun and the shade are: the stage lights everything with the same numbers. */
 export const LIGHT = { dir: [0.8, -0.55, 0.3] as [number, number, number], sun: 0.8, ambient: 0.46 }, ROCK = 0.36, UNDER = '#a6a39e', DIM = '#4d4b48';
 /** Rock and earth are lit as one face, by the way they look: their many small planes would else shine like cut glass. */
-function shadeOf(nx: number, nz: number, more = 1): string {
+export function shadeOf(nx: number, nz: number, more = 1): string {
   const [x, y, z] = LIGHT.dir, k = ROCK * more + LIGHT.sun * Math.max(0, -(nx * x + nz * z) / Math.hypot(x, y, z)), v = Math.round(255 * Math.min(1, k)).toString(16).padStart(2, '0'); return `#${v}${v}${v}`;
 }
 
@@ -68,7 +68,7 @@ export function dress(a: Area, kit: Kit): Dressed {
   const out: Dressed = { parts: [], gone: new Set(), lower: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
   const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
-  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean = 0): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, lean], scale, ...(shade ? { bright: true, color: shade } : under(x, y, z) ? { color: UNDER } : {}) } }); };
+  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade?: string, lean = 0, below = under(x, y, z)): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [0, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: UNDER } : {}) } }); };
 
   for (const f of a.floors) {
     const b = f.bears === undefined ? box(f) : null; if (!b || !inside((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)) continue;
@@ -199,8 +199,10 @@ export function dress(a: Area, kit: Kit): Dressed {
     const high = p.y1 - p.y0 + 0.05, m = Math.max(1, Math.round(high / 4)), wide = Math.max(1, p.t / 0.6);
     // Close under a roof the sun does not reach it: one bright side would look like a slit in the wall.
     const dim = a.floors.some((f) => { const h = f.p.reduce((q, c) => q + c[2], 0) / f.p.length; return h > p.y0 + 2.5 && h < p.y0 + 5 && over(f, p.x, p.z); }) ? DIM : undefined;
+    // In the shade or not, but the whole of it: a pier that is dark below and bright above looks patched.
+    const shaded = under(p.x, p.y0, p.z) && (m < 2 || under(p.x, p.y1 - 4, p.z));
     for (let k = 0; k < m;) {
-      const simple = (q: number): boolean => m - q > 3 || !close(p.x, p.y0 + (q + 0.5) * high / m, p.z, 0, 0), deep = k + 3 <= m && simple(k) && simple(k + 1) && simple(k + 2) ? 3 : 1; put(simple(k) ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4 * deep, wide], dim); k += deep;
+      const simple = (q: number): boolean => m - q > 3 || !close(p.x, p.y0 + (q + 0.5) * high / m, p.z, 0, 0), deep = k + 3 <= m && simple(k) && simple(k + 1) && simple(k + 2) ? 3 : 1; put(simple(k) ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4 * deep, wide], dim, 0, shaded); k += deep;
     }
   }
   // Heaps of crates: as many as fit side by side, behind and on each other.

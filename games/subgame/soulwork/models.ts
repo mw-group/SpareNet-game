@@ -7,10 +7,10 @@ import { PICTURES } from './far';
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
   hero: 'models/hero.glb', leadback: 'models/leadback.glb', swallower: 'models/swallower.glb', 'held-lid': 'models/lid.glb', 'held-maul': 'models/maul.glb', 'held-pole': 'models/pole.glb', bowls: 'models/bowls.glb', scribe: 'models/scribe.glb', ahead: 'models/ahead.glb', keeper: 'models/keeper.glb', tethered: 'models/tethered.glb', hookarm: 'models/hookarm.glb',
-  ...Object.fromEntries('find find-far find-pole find-pole-far find-sword find-sword-far find-lid find-lid-far find-scrap find-scrap-far find-paper find-paper-far find-stud find-stud-far buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
+  ...Object.fromEntries('find find-far find-pole find-pole-far find-sword find-sword-far find-lid find-lid-far find-scrap find-scrap-far find-paper find-paper-far find-stud find-stud-far buttress buttress-far buttress-high buttress-high-far breach breach-far net net-far stack stack-far weights weights-far sign sign-far chest chest-far burden burden-far ladder holes holes-far rail basket pan counter gateleaf gateleaf-b bridge arch arch-far lamp lamp-far pier pier-far road steps steps-far crates crates-far gallery gallery-far hoist hoist-far scale scale-far scale-small scale-small-far wall-mid-a wall-mid-a-far wall-mid-b wall-mid-b-far wall-top wall-top-far earth earth-far earth-top earth-top-far cliff cliff-far cliff-b cliff-b-far cliff-top cliff-top-far low low-far corner corner-far pillar pillar-far door door-far'.split(' ').map((n) => ['p-' + n, `parts/${n}.glb`])),
 };
 /** The pictures the painted parts share, one for each set (art/parts.mjs). */
-export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg',
+export const IMAGES: Record<string, string> = { gate: 'sheets/gate.jpg', things: 'sheets/things.jpg', walls: 'sheets/walls.jpg', parts: 'sheets/parts.jpg', lit: 'sheets/lit.png', halo: 'sheets/halo.png', plain: 'sheets/plain.jpg', ledge: 'sheets/ledge.jpg', stone: 'sheets/stone.jpg', earth: 'sheets/earth.jpg', rock: 'sheets/rock.jpg', planks: 'sheets/planks.jpg',
   ...Object.fromEntries(PICTURES.map((n) => [n, `far/${n.slice(4)}.png`])) };
 export const LATER = [...Object.keys(MODELS), ...Object.keys(IMAGES)];
 export interface Shape {
@@ -45,17 +45,22 @@ export const FIGURES: Record<string, Shape> = {
 export const PEOPLE: Record<string, { model: string; takes?: string; now?: [clip: string, every: number]; ends?: string }> = { bowls: { model: 'bowls', takes: 'give' }, scribe: { model: 'scribe', now: ['read', 14] }, ahead: { model: 'ahead' }, keeper: { model: 'keeper', ends: 'bow' } };
 
 /** Painted parts of the land by area (dress.ts), and the picture they are painted on. An area without them stays blocks. */
-export const KITS: Record<string, Kit> = { gate: {
+const GATE: Kit = {
   crates: 'p-crates', props: { crane: 'p-hoist' }, steps: 'p-steps', rail: 'p-rail', counter: 'p-counter', pan: 'p-pan', ladder: 'p-ladder', pier: 'p-corner', pillar: 'p-pillar', roads: [], pale: [[33.4, -132], [33.4, -124.2]],
   walls: {
     wall: { mid: ['p-wall-mid-a', 'p-wall-mid-b'], top: 'p-wall-top', high: 4, deep: 0.6, pier: true },
     earth: { mid: ['p-earth'], top: 'p-earth-top', high: 2.5, front: 0.12, deep: 0.8 }, cliff: { mid: ['p-cliff', 'p-cliff-b'], top: 'p-cliff-top', high: 3, front: 0.4, back: 0.36, deep: 0.8 },
     low: { mid: [], top: 'p-low', high: 1.1, deep: 0.5, tall: 2.1 },
   },
-} };
-export const SHEETS: Record<string, string> = { gate: 'gate' };
+};
+// The second and the third area borrow the walls and rocks of the first until their own parts are there.
+export const KITS: Record<string, Kit> = { gate: GATE, field: { ...GATE, props: {}, pale: [] }, pillar: { ...GATE, props: {}, pale: [] } };
+export const SHEETS: Record<string, string> = { gate: 'gate', field: 'gate', pillar: 'gate' };
 /** Parts that are painted on another picture than the rest of their area. */
-const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ gate: 'buttress buttress-high breach', parts: 'find find-pole find-sword find-lid find-scrap find-paper find-stud sign chest burden ladder rail basket pan counter gateleaf gateleaf-b bridge', things: 'crates gallery hoist scale scale-small net stack weights', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar door' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
+const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ gate: 'buttress buttress-high breach', parts: 'find find-pole find-sword find-lid find-scrap find-paper find-stud sign chest burden ladder rail basket pan counter gateleaf gateleaf-b bridge', things: 'crates gallery hoist scale scale-small net stack weights', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar door holes' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));
+/** Rooms that are shut on all sides but for a door and a window: from outside one sees nothing of what is in here, x0 .. x1, z0 .. z1, and from inside nothing of the other areas, except at the height of the window. */
+export const SHUT: Record<string, { x0: number; z0: number; x1: number; z1: number; window: [from: number, to: number] }> = { pillar: { x0: -33, z0: -33, x1: 33, z1: 33, window: [82, 92] } };
+export const shutIn = (area: string, x: number, z: number): boolean => { const q = SHUT[area]; return !!q && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1; };
 export const sheetOf = (area: string, part: string): string => OTHER[part] ?? SHEETS[area];
 /** How things look that lie about, by their name in content/items.ts; all others are a small bundle. Names with held- are the weapons themselves. */
 export const FINDS: Record<string, string> = { sword: 'find-sword', lid: 'find-lid', maul: 'held-maul', pole: 'find-pole', crumb: 'find-scrap', rivet: 'find-stud', 'slip-baker': 'find-paper', 'slip-last': 'find-paper', 'bearer-terms': 'find-paper', 'weigher-rules': 'find-paper', 'zero-sheet': 'find-paper' };
@@ -65,4 +70,10 @@ export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('hel
 
 /** What floors and plain blocks are painted with, by their look: a picture that goes on without a seam, TILE metres wide. */
 export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', steps: 'stone', pan: 'stone', earth: 'earth', mud: 'earth', rock: 'rock', cliff: 'rock', wall: 'rock', low: 'rock', pillar: 'rock', planks: 'planks', wood: 'planks', crate: 'planks', roof: 'planks', counter: 'planks', rail: 'rock', door: 'planks' };
-export const TILE = 4;
+const LAND: Record<string, Record<string, string>> = { field: { earth: 'plain' }, pillar: { ledge: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' } };
+/** The picture for a look in an area, if there is one. */
+export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
+/** The pictures that only this area lies on. */
+export const landOf = (area: string): string[] => [...new Set(Object.values(LAND[area] ?? {}))];
+/** How many metres wide a picture is laid. */
+export const tileOf = (pic: string): number => (pic === 'plain' ? 6 : 4);
