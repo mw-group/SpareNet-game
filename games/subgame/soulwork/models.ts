@@ -112,7 +112,8 @@ const GATE: Kit = {
 const FIELD: Kit = {
   ...GATE, tips: [-83, -40, -48, 29],
   // The spade in the bed of earth.
-  blocks: [{ look: 'wood', size: [0.05, 1, 0.05], at: [-191, 0.62, -100], turn: [0, 20, 7] }, { look: 'wood', size: [0.3, 0.05, 0.05], at: [-191.065, 1.13, -100], turn: [0, 20, 7] }, { look: 'junk', size: [0.24, 0.26, 0.04], at: [-190.94, 0.1, -100], turn: [0, 20, 7] }],
+  // A pale cloth lies on the table at the second lamp, so that one sees the chair before it; and the things on the empty plot.
+  blocks: [...([[2.2, 0.02, 2.5, 0, 0.836], [0.02, 0.36, 2.5, 1.1, 0.66], [0.02, 0.3, 2.5, -1.1, 0.69]] as const).map(([w, h, d, x, y]) => ({ look: 'cloth', color: '#d9d3c4', size: [w, h, d] as [number, number, number], at: [-196 + x, y, -91.7] as [number, number, number] })), { look: 'wood', size: [0.05, 1, 0.05], at: [-191, 0.62, -100], turn: [0, 20, 7] }, { look: 'wood', size: [0.3, 0.05, 0.05], at: [-191.065, 1.13, -100], turn: [0, 20, 7] }, { look: 'junk', size: [0.24, 0.26, 0.04], at: [-190.94, 0.1, -100], turn: [0, 20, 7] }],
   props: {}, pale: [], dim: [], road: 'p-deck', roads: ['junk'], plate: [2, 0.24], pole: { look: 'rope', mid: 'p-rope', tip: 'p-knot', high: 10, foot: 5 }, cord: { look: 'cord', name: 'p-line' }, gable: 'p-gable',
   stands: [{ name: 'p-doormat', at: [-88.4, 0, 24], yaw: 90, looks: ['mat'], r: 1 }, { name: 'p-plot', at: [-193, 0.02, -100], yaw: 0, looks: ['chairs', 'wood', 'mud'], r: 3.4 }, { name: 'p-crate-open', at: [-95.3, 0, -81.4], yaw: 180, looks: ['wood', 'planks'], r: 3 }, { name: 'p-marks', at: [-146, 0.05, 32.4], yaw: 90, looks: ['leaf'], r: 1.2 }],
   heap: { face: 'p-heap', top: 'p-heap-top', other: 'p-heap-b', crests: ['p-crest-a', 'p-crest-b'], also: ['earth'] }, near: [{ look: 'wardrobe', name: 'p-wardrobe-shut', foe: 'shutin', r: 12 }],
@@ -155,12 +156,17 @@ const FOUNDRY: Kit = {
     ...Array.from({ length: 11 }, (_, i): [string, number, number, number, number] => ['p-groove', 168 + i * 4, -40, 36, 90]),
   ],
 };
+/** The posts of the street under the props: how far along it, the ground there, how many props stand one on the other. */
+const POSTS = [[40, -90, 2], [24, -94, 3], [12, -94, 3], [4, -94, 3], [-20, -98, 4], [-30, -98, 4], [-40, -98, 4], [-50, -98, 4]] as const;
 /** A city of lead: street upon street, all of it smooth and painted; the parts of its own hang on that. */
-const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175,
+const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175, treads: 0.22,
   // The windows in the ground are lit from below: neither a roof nor the shade takes anything from them.
   own: { names: ['p-pane', 'p-pane-clean'], light: '#ffffff' },
   // Props, one on the other, up to what they carry; and a wardrobe that has become one.
-  set: [...([[40, -90, 2], [24, -94, 3], [12, -94, 3], [4, -94, 3], [-20, -98, 4], [-30, -98, 4], [-40, -98, 4], [-50, -98, 4]] as const).flatMap(([z, y, n]) => [353.7, 360.3].flatMap((x) => Array.from({ length: n }, (_, i): [string, number, number, number, number, number] => { const k = (-83 - y) / n; return ['p-brace', x, y + i * k, z + 0.3, (i % 4) * 90, k / 3.5]; }))), ['p-wardrobe', 362.3, -94, 9.2, 270, 1.24]],
+  set: [...POSTS.flatMap(([z, y, n]) => [353.7, 360.3].flatMap((x) => Array.from({ length: n }, (_, i): [string, number, number, number, number, number] => { const k = (-83.4 - y) / n; return ['p-brace', x, y + i * k, z + 0.3, (i % 4) * 90, k / 3.5]; }))), ['p-wardrobe', 362.3, -94, 9.2, 270, 1.24]],
+  // Every two posts carry a beam from wall to wall, and there are thinner ones between; under each post lies a board, over it a short one.
+  blocks: [...POSTS.flatMap(([z, y]) => [{ look: 'beam', size: [13, 0.4, 0.5] as [number, number, number], at: [357, -83.195, z + 0.3] as [number, number, number] }, ...[353.7, 360.3].flatMap((x) => [{ look: 'beam', size: [1.7, 0.2, 0.42] as [number, number, number], at: [x, -83.49, z + 0.3] as [number, number, number] }, { look: 'planks', size: [0.95, 0.1, 0.8] as [number, number, number], at: [x, y + 0.045, z + 0.3] as [number, number, number], turn: [0, (z * 7) % 13 - 6, 0] as [number, number, number] }])]),
+    ...[45, 35.5, 31, 27.6, 19, 15.8, 8.2, 0, -4.4, -8.7, -13, -16.5, -25, -35, -45, -55].map((z) => ({ look: 'beam', size: [13, 0.24, 0.26] as [number, number, number], at: [357, -83.115, z] as [number, number, number], turn: [0, z % 2 ? 0.7 : -0.5, 0] as [number, number, number] }))],
   // The lead that has been poured here is cold, and as grey as the street.
   tints: { lead: '#b2b2b1', steps: '#a3a19d', low: '#abaaa7', rail: '#abaaa7', beam: '#b9b7b3' },
   glow: { pics: ['low-front', 'low-layer'], at: [290, -9000, 0], radius: 900000, power: 0.55, color: '#ffffff' } };

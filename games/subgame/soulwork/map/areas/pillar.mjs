@@ -213,4 +213,6 @@ frame(15, 20, -13.4, 46, T2); frame(-20, -15, 14.2, 54, T2); frame(15, 20, -13.4
   for (const o of t.data.foes) { down(o.at); for (const p of o.patrol ?? []) down(p); }
 }
 
+// And one where the first long stairs end. (Down here, because floors are only ever added at the end.)
+frame(-20, -15, -9, 40, T1);
 export default t.data;

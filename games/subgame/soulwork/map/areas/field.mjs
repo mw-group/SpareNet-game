@@ -130,6 +130,9 @@ for (const [what, x, y, z, yaw, lean] of [
   ['wardrobe', -132.7, 4.4, -4.4, 172, 74], ['chair', -130.6, 6.3, -4.5, 200, 105], ['chair', -129.2, 4.2, -4.45, 150, -62], ['chair', -127.9, 5.6, -4.5, 215, 160], ['wardrobe', -126.4, 6.3, -4.35, 190, -16],
   ['chair', -138.4, 4.6, -5.95, 165, 98], ['chair', -135.3, 4.8, -5.9, 205, -40], ['chair', -136.8, 4.1, -12.1, 20, 75],
   ['chair', -107.2, 5.2, -4.1, 160, -100], ['chair', -105.3, 6, -4.05, 210, 35], ['wardrobe', -116.4, 5.2, -4.4, 184, 63], ['chair', -118.6, 6.6, -4.5, 145, 120],
+  // Beside the landing and along the boards, where one passes within a step of it: tall things too, from the foot of the face to over its edge.
+  ['leaf', -137.2, 3.1, -6.1, 178, -14], ['clock', -139.1, 3.2, -6.2, 186, 26], ['mirror', -135.2, 4.4, -6.05, 172, -34], ['wardrobe', -138.7, 3.1, -12.05, 8, -22], ['leaf', -135.2, 3, -12, 4, 17], ['chair', -139.7, 4.4, -12.1, 30, 150], ['clock', -137, 3.7, -11.95, 354, -63],
+  ['leaf', -131.4, 3.1, -4.15, 176, 19], ['table', -128.9, 5.2, -4.2, 180, 84], ['clock', -125.5, 3.3, -4.2, 170, -31], ['leaf', -119.5, 3, -4.1, 183, -16], ['mirror', -114.6, 3.4, -4.1, 176, 38], ['clock', -108.6, 3.6, -4.1, 190, 33], ['wardrobe', -106.3, 3.6, -4, 176, -81],
 ]) prop('p-' + what, x, y, z, yaw, 1, lean);
 // The far side of the boards, and from there the top.
 pad(-107.6, -20, -104, -12, 3, 'junk', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });
@@ -193,7 +196,7 @@ t.lift('highbasket', [-197.6, 0, -65], [-197.6, 126, -65], 90, { to: 'high', whe
 chairs(-198, -84, -198, -114); chairs(-198, -84, -190, -84); chairs(-184, -84, -176, -84); chairs(-176, -84, -176, -109);
 t.rest('table', -192.6, 0, -88, 0, [-194.1, 0, -88.2, 35]);
 block(-197, -93.2, -195, -89.8, 0, 0.8, 'table'); // The one that is drawn back stands alone on this side, clear of the table; the others were pushed away long ago.
-for (const [x, z, yaw] of [[-198.9, -94.6, 290], [-199.4, -88.4, 215], [-193.9, -91.6, 250]]) { block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, yaw); } sign('look-seat', -193.2, 0, -91.6, 90);
+for (const [x, z, yaw] of [[-200.3, -95.8, 290], [-201, -87.4, 215], [-193.9, -91.6, 250]]) { block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, yaw); } sign('look-seat', -193.2, 0, -91.6, 90);
 walls(-196, -103, -190, -97, 0, 0.7, { look: 'chairs', t: 0.2 }); pad(-195.8, -102.8, -190.2, -97.2, 0.04, 'mud', { thick: 0.1 }); block(-191.05, -100.2, -190.95, -99.8, 0, 1.2, 'wood'); sign('look-plot', -189, 0, -100, 90);
 sign('look-path', -174, 0, -111, 270);
 // One person wide to the eye, four metres to the feet. It is straight; the plain lies on both sides, and nobody has walked there.

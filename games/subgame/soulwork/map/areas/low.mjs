@@ -43,7 +43,7 @@ pad(226, 14, 236, 30, -75, 'stone', THICK); slope(226, 30, 236, 42, -78, -75, 's
 wall(226, 14, 226, 60, -78, 8, { look: HOUSE, t: 1 }); wall(226, 60, 292, 60, -81, 9, { look: HOUSE, t: 1 }); wall(236, 14, 236, 42, -78, 4.1, { look: HOUSE, t: 1 }); wall(236, 42, 244, 42, -78, 1.1, { look: 'low', t: 0.4 }); wall(244, 42, 244, 48, -78, 1.1, { look: 'low', t: 0.4 }); wall(244, 48, 262, 48, -81, 4.1, { look: HOUSE, t: 1 });
 for (const [a, b, c, d, y] of [[226.6, 14, 226.6, 60, -76], [226, 59.4, 262, 59.4, -79], [235.4, 14, 235.4, 42, -76], [236, 42.6, 244, 42.6, -78], [243.4, 42, 243.4, 48, -78], [244, 48.6, 262, 48.6, -79]]) cliff(a, b, c, d, BED, y);
 sign('look-halfdoor', 234.8, -75, 22, 90); sign('board-roof', 227.2, -75, 20, 270); sign('look-pane', 235, -78, 50, 0); item('rivet-1', 'rivet', 242.6, -78, 43.4); item('fifth-street', 'fifth-street', 227.4, -75, 27);
-foe('pave-1', 'paving', 252, -80, 54, 270); foe('pave-2', 'paving', 262, -81, 51, 270);
+foe('pave-1', 'paving', 240, -78, 52, 270); foe('pave-2', 'paving', 262, -81, 51, 270);
 // The sinking floor: three metres square, in the middle of the way. Whoever is heavy goes down with it to the fourth street.
 pad(256, 48, 271, 60, -81, 'stone', THICK); pad(271, 48, 275, 52, -81, 'stone', THICK); pad(271, 56, 275, 60, -81, 'stone', THICK); pad(275, 48, 292, 60, -81, 'ledge', THICK);
 pad(271, 52, 275, 56, -81, 'planks', { thick: 0.3 }); t.lift('sink-1', [273, -90, 54], [273, -81, 54], 90, { needs: 2, self: true });
