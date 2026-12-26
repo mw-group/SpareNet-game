@@ -223,6 +223,14 @@ export class World implements Field {
     const d = this.deeds.drop; if (!d || this.bearer) return; const [x, y, z] = d.at; let top = -Infinity;
     for (const a of this.areas) for (const f of a.floors) if (f.layer && !this.gone.has(f) && within(f.p, x, z)) top = Math.max(top, heightOf(f)[1]);
     if (top > y + 0.5) d.at = [x, this.ground.floorAt(x, z, top + 0.3) ?? y, z];
+    // A porch that leads elsewhere now, or nowhere: what lay in it lies on the nearest ground before it.
+    if (this.areaAt(x, y, z, 1.5)) return;
+    for (const a of this.areas) if (a.bygone?.some((f) => within(f.p, x, z) && Math.abs(heightOf(f)[1] - y) < 1.5)) {
+      let near = Infinity; for (const f of a.floors) {
+        const [lo, hi] = heightOf(f), xs = f.p.map((c) => c[0]), zs = f.p.map((c) => c[1]), into = (v: number, l: number[]): number => { const p = Math.min(...l) + 0.6, q = Math.max(...l) - 0.6; return p > q ? (p + q) / 2 : Math.min(q, Math.max(p, v)); };
+        if (hi - lo > 0.1 || Math.abs(hi - y) > 1.5 || f.door || f.layer || f.bears !== undefined || f.look === 'unseen' || f.look === 'roof') continue; const nx = into(x, xs), nz = into(z, zs), far = Math.hypot(nx - x, nz - z); if (far < near && within(f.p, nx, nz)) { near = far; d.at = [nx, hi, nz]; }
+      }
+    }
   }
   /** The places where things come down, of all areas that are there. */
   private over: NonNullable<Area['falls']> = [];

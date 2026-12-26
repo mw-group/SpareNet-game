@@ -149,6 +149,8 @@ const hung = (q) => q.p.some(([ax, az, ay], e) => { const [bx, bz, by] = q.p[(e 
   for (const { i, j, y } of f.seen.values()) { const k = `${Math.round(i * G / EVERY)},${Math.round(j * G / EVERY)},${Math.round(y / 2)}`; if (!took.has(k)) { took.add(k); eyes.push({ x: i * G, y: y + 1.9, z: j * G }); } }
   // SPOTS=file keeps the eyes for whoever wants to look through them.
   if (process.env.SPOTS) writeFileSync(process.env.SPOTS, JSON.stringify(eyes));
+  // WAYS=1: only the ways are asked for, not what the land looks like from below.
+  if (process.env.WAYS) eyes.length = 0;
   /** Other areas are drawn only where `sees` names them. */
   const home = new Map(AREAS.flatMap((a) => a.floors.map((f) => [f, a]))), sees = (o, q) => { const a = home.get(land.under(o.x, o.z, o.y - 1.8)?.floor), b = home.get(q); return !a || a === b || !(a.sees ?? b.sees) || !!a.sees?.includes(b.id); };
   for (const q of all('floors')) {

@@ -67,6 +67,8 @@ export interface Link extends Timed { id: string; kind: 'ladder' | 'lift'; low: 
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
 export interface Room { id: string; boss: string; /** Item the hero holds once the boss is down. */ gives?: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
 export interface Area {
+  /** Floors that are not there at this step of the scale (borders.ts, asOf); never in the content. */
+  bygone?: Floor[];
   id: string;
   /** Areas that must be there while the hero is in this one: whatever is seen or stepped into from here. */
   next: string[];

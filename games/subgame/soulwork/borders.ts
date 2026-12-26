@@ -21,7 +21,8 @@ const there = (n: Now) => (q: Timed): boolean => { if (!q.when) return true; con
 export function asOf(a: Area, n: Now): Area {
   const now: Record<string, unknown> = {};
   for (const k of LISTS) { const all = a[k] as Timed[] | undefined; if (all?.some((q) => !there(n)(q))) now[k] = all.filter(there(n)); }
-  return { ...a, ...now };
+  // Something may still lie on a floor that is not there now: world.ts brings it to where one can stand.
+  return { ...a, ...now, ...(now.floors ? { bygone: a.floors.filter((f) => !there(n)(f as Timed)) } : {}) };
 }
 /** What is not seen, so that nothing has to be built anew for it. */
 const QUIET = ['joins', 'shops', 'windows'] as const;
