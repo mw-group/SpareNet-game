@@ -298,6 +298,9 @@ if (MUD) {
   pad(-2.2, -127.5, 0.4, -122.5, -10, 'mud', THICK); wall(-2.2, -124.5, -2.2, -122.7, -10, 3.4, { look: 'earth' }); wall(0.4, -127.5, 0.4, -122.7, -10, 3.4, { look: 'earth' }); wall(-2.4, -127.7, 0.6, -127.7, -10, 3.4, { look: 'earth' });
   pad(-2.4, -127.9, 0.8, -122.6, -6.6, 'roof'); t.door('mudhatch', -1.9, -122.9, 0.1, -122.9, -10, 1.95, [-0.9, -10, -124.4]);
 }
+// ───── What the words speak of (lands.ts, SPOKEN, has the rest of it): the smallest pan of the hall in its corner, the doorkeeper's stool, a few receipts, the note on the cloth.
+block(14, -225.8, 14.8, -224.45, 2, 2.2, 'unseen'); block(-1.8, -97.1, -1.4, -96.7, 24, 0.5, 'unseen');
+prop('p-find-paper', -11.5, 2, -206.6, 20); prop('p-find-paper', -14.38, 0.09, -146.95, 100);
 t.soffits();
 
 export default t.data;

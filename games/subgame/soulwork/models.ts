@@ -5,7 +5,7 @@ import type { ModelLook } from '../../../engine/api/stage3d';
 import type { Kit, Single } from './dress';
 import { PICTURES } from './far';
 import { HOUSES } from './houses';
-import { LINKS, WHITE } from './lands';
+import { LINKS, SPOKEN, WHITE } from './lands';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
@@ -195,7 +195,7 @@ export const KITS: Record<string, Kit> = { street: STREET, high: HIGH, chain: CH
   gate: { ...GATE, blocks: [{ look: 'wall', size: [0.22, 3.6, 0.22], at: [11.105, 3.8, -187.755], turn: [0, 45, 0] },
     // Round the great yard; and where the brick of the lower yard begins on the rock.
     ...course('wall', -24, -97.6, -24, -66.8, 32, 1.12), ...course('wall', 16, -97.6, 16, -66.8, 32, 1.12), ...course('wall', -23.8, -66, 15.8, -66, 38, 1.32, 0.26, 0.4),
-    ...[[-20, -17.2], [-10.8, 7.8], [14.2, 21.4]].flatMap(([a, b]) => course('wall', a, -159.62, b, -159.62, 1.7, 0.44, 0.33, 0.05, false, 0.55))] }, field: FIELD, pillar: PILLAR, foundry: FOUNDRY, low: LOW };
+    ...[[-20, -17.2], [-10.8, 7.8], [14.2, 21.4]].flatMap(([a, b]) => course('wall', a, -159.62, b, -159.62, 1.7, 0.44, 0.33, 0.05, false, 0.55)), ...SPOKEN] }, field: FIELD, pillar: PILLAR, foundry: FOUNDRY, low: LOW };
 export const SHEETS: Record<string, string> = { gate: 'gate', street: 'gate', field: 'gate', pillar: 'gate', foundry: 'gate', low: 'gate', high: 'gate', chain: 'gate' };
 /** Parts that are painted on another picture than the rest of their area. */
 const OTHER: Record<string, string> = Object.fromEntries(Object.entries({ cast: CAST, buried: 'halfdoor lowwindow brace pane pane-clean pane-dark lowsign load oldfloor', lane: 'post tie window-lit window-head window-dark housedoor housedoor-new airsteps rope-taut rope-slack eave shopwindow under', gate: 'buttress buttress-high breach', parts: 'find find-pole find-sword find-lid find-scrap find-paper find-stud sign chest burden ladder rail basket pan counter gateleaf gateleaf-b bridge', drop: 'heap heap-b crest-a crest-b heap-top chairs chair leaf wardrobe bed clock gable mattress table mat mirror deck rope knot plot crate-open marks line', shaft: 'bracing parapet shaft shaft-b slit needle needle-tip hollow prop splinters lamp-hang frame cord nought nought-new table-level', highpan: 'highpan', traces: 'lowdoor leaf-names wardrobe-open doormat path path-b feet slivers bricks keepsakes powder', wardrobe: 'wardrobe-shut', things: 'crates gallery hoist scale scale-small net stack weights', walls: 'wall-mid-a wall-mid-b wall-top earth earth-top cliff cliff-b cliff-top low corner pillar holes', door: 'door' }).flatMap(([pic, names]) => names.split(' ').map((n) => ['p-' + n, pic])));

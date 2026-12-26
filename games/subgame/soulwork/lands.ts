@@ -58,3 +58,30 @@ export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
   }
   return l;
 });
+
+/** A slab lying flat: its outline seen from above, so thick, its middle here. */
+const flat = (color: string, outline: [number, number][], thick: number, at: [number, number, number], yaw = 0): Blocks[number] => ({ look: 'cloth', color, plate: [outline, thick], at, turn: [90, yaw, 0] });
+const oval = (a: number, b: number, n = 14): [number, number][] => Array.from({ length: n }, (_, i) => [Math.cos(i / n * Math.PI * 2) * a, Math.sin(i / n * Math.PI * 2) * b]);
+const piece = (color: string, size: [number, number, number], at: [number, number, number], turn: [number, number, number] = [0, 0, 0]): Blocks[number] => ({ look: 'cloth', color, size, at, turn });
+/** What the words in the first area speak of. The bowl on its board and the blanket where one wakes; the receipts by the great scale; the doorkeeper's stool; the cloth at the hut; the smallest pan of the hall. */
+export const SPOKEN: Blocks = [
+  piece('#5d5145', [0.56, 0.05, 0.4], [-10.6, -9.985, -107], [0, 14, 0]),
+  { look: 'cloth', color: '#cdc4b1', round: [0.135, 0.07, 0.09], at: [-10.58, -9.915, -106.99] }, { look: 'cloth', color: '#b9af9b', round: [0.05, 0.055, 0.022], at: [-10.58, -9.859, -106.99] },
+  // Slept in, thrown back at the head end. The patches lie on it, thick and brown.
+  flat('#8b8475', [[-0.5, -0.94], [-0.12, -0.99], [0.44, -0.93], [0.52, -0.4], [0.47, 0.1], [0.53, 0.72], [0.2, 0.78], [-0.3, 0.72], [-0.49, 0.76], [-0.54, 0.2], [-0.48, -0.4]], 0.05, [-11.7, -9.975, -109.5], 24),
+  flat('#9c9585', [[-0.5, -0.2], [0.1, -0.24], [0.52, -0.17], [0.49, 0.22], [0, 0.17], [-0.51, 0.2]], 0.045, [-11.48, -9.928, -109.03], 27),
+  ...([[-0.2, -0.45, 0.17, 0.13, 31], [0.22, -0.1, 0.13, 0.19, 12], [0.1, -0.72, 0.12, 0.1, 40], [-0.27, 0.14, 0.11, 0.15, 20]] as const).map(([u, v, a, b, yaw]) => { const n = 24 * Math.PI / 180; return piece('#5b3d29', [a * 2, 0.014, b * 2], [-11.7 + u * Math.cos(n) + v * Math.sin(n), -9.944, -109.5 - u * Math.sin(n) + v * Math.cos(n)], [0, yaw, 0]); }),
+  // Three legs, a round seat, and before it the two places where his feet stood.
+  { look: 'cloth', color: '#6d5a45', round: [0.2, 0.2, 0.05], at: [-1.6, 24.46, -96.9] },
+  ...[0, 120, 240].map((q) => piece('#57483a', [0.045, 0.46, 0.045], [-1.6 + Math.sin(q / 57.3) * 0.15, 24.22, -96.9 + Math.cos(q / 57.3) * 0.15], [Math.cos(q / 57.3) * -9, 0, Math.sin(q / 57.3) * 9])),
+  ...[-0.14, 0.14].flatMap((x) => [flat('#5f5b55', oval(0.085, 0.17), 0.008, [-1.6 + x, 24.004, -96.38], x * 60), flat('#46433f', oval(0.055, 0.125), 0.006, [-1.6 + x, 24.0085, -96.37], x * 60)]),
+  // Few enough to count, drifted against each other where nobody walks.
+  ...Array.from({ length: 24 }, (_, i): Blocks[number] => { const a = i * 2.4, r = 0.16 * Math.sqrt(i) * 1.15; return piece(['#d6ccb3', '#c9bd9f', '#dcd5c3'][i % 3], [0.2, 0.004, 0.28], [-11.05 + Math.cos(a) * r, 2.012 + (24 - i) * 0.0045, -207.1 + Math.sin(a) * r * 0.8], [(i % 5 - 2) * 2.4, i * 47, (i % 3 - 1) * 3]); }),
+  piece('#a79c86', [0.8, 0.05, 0.58], [-14.4, 0.025, -147], [0, 8, 0]), piece('#b3a892', [0.76, 0.045, 0.52], [-14.41, 0.0725, -147.01], [0, 10, 0]),
+  // A post in the corner with an arm, three cords, and a pan no wider than two hands can reach round. In it the cloth, folded.
+  piece('#4a4540', [0.5, 0.1, 0.5], [14.4, 2.05, -225.5]), piece('#4a4540', [0.09, 2.05, 0.09], [14.4, 3.1, -225.5]), piece('#4a4540', [0.07, 0.07, 0.86], [14.4, 4.03, -225.14]), piece('#4a4540', [0.05, 0.05, 0.62], [14.4, 3.82, -225.29], [-42, 0, 0]),
+  { look: 'cloth', color: '#7d6a45', round: [0.19, 0.35, 0.09], at: [14.4, 2.755, -224.8] },
+  ...Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2; return piece('#8f7a50', [0.165, 0.075, 0.022], [14.4 + Math.sin(a) * 0.352, 2.82, -224.8 + Math.cos(a) * 0.352], [0, a * 180 / Math.PI, 0]); }),
+  ...[60, 180, 300].map((q) => piece('#3c3732', [0.016, 1.21, 0.016], [14.4 + Math.sin(q / 57.3) * 0.172, 3.43, -224.8 + Math.cos(q / 57.3) * 0.172], [Math.cos(q / 57.3) * -16.5, 0, Math.sin(q / 57.3) * 16.5])),
+  piece('#d8d0be', [0.36, 0.045, 0.27], [14.4, 2.824, -224.8], [0, 18, 0]), piece('#e2dbca', [0.33, 0.035, 0.25], [14.4, 2.865, -224.8], [0, 21, 0]),
+];

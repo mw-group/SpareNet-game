@@ -9,7 +9,7 @@ import { BoxFoe } from './boxfoe';
 import { Family, FAMILY } from './family';
 import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
 import { Far } from './far';
-import { fewer } from './fewer';
+import { broad, fewer } from './fewer';
 import { roofed, roofs } from './roof';
 import { Swish } from './fight/swish';
 import { Lamplighter } from './lamplighter';
@@ -270,7 +270,7 @@ export class Scene {
     const put = (x: number, z: number, p: Part, look = '', floor = false, only = ''): void => {
       // The boards over the lamp on the plain stay grey: its light would turn so dark a ceiling brown.
       // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
-      const fresh = kit && (!floor || look === 'under') ? WALLPICS[kitOf(a)]?.looks[look] : undefined, pic = fresh ?? (kit ? groundOf(a.id, look) : ''), near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), small = p.kind === 'glb' && p.name.startsWith('p-shade-'), wide = small ? FOOTCELL : (near ? CELL * 2 : pic || a.id !== 'gate' ? CELL * 4 : CELL) * (kit?.wide ?? 1), k = `${pic}:${small ? 'small' : ''}${(floor && kit && SLABS.has(look) || fresh) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = kit?.tints?.[look] ?? (fresh ? undefined : SHADE[look]) ?? '#ffffff'; if (fresh) fills.add(k); if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), soft = (v: number): number => (fresh ? 0.45 + 0.55 * v : v), t = soft(tone(a, kit, x, y + high, z)); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') && !fresh ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, soft(tone(a, kit, x, y - high, z))); }
+      const fresh = kit && (!floor || look === 'under') ? WALLPICS[kitOf(a)]?.looks[look] : undefined, pic = fresh ?? (kit ? groundOf(a.id, look) : ''), near = !(look === 'roof' && a.id === 'field') && lamps.some((l) => reaches(l, p, x, z)), small = p.kind === 'glb' && p.name.startsWith('p-shade-'), wide = small ? FOOTCELL : (near ? CELL * 2 : pic || a.id !== 'gate' || look === 'cloth' ? CELL * 4 : CELL) * (kit?.wide ?? 1), k = `${pic}:${small ? 'small' : ''}${(floor && kit && SLABS.has(look) || fresh) && CARVED[pic] && own.needs.includes(CARVED[pic]!.height) ? 'carved' : ''}${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = kit?.tints?.[look] ?? (fresh ? undefined : SHADE[look]) ?? '#ffffff'; if (fresh) fills.add(k); if (kit?.tones) { const fades = p.kind === 'box' && look.startsWith('shaft'), high = fades ? p.size[1] / 2 - 0.01 : 0, base = p.color ?? '#ffffff', y = heightOf(p), soft = (v: number): number => (fresh ? 0.45 + 0.55 * v : v), t = soft(tone(a, kit, x, y + high, z)); if (t < 1) p.color = dimmed(base, t * (look.endsWith('-old') && !fresh ? OLD : 1)); if (fades && p.kind === 'box') p.bottom = dimmed(base, soft(tone(a, kit, x, y - high, z))); }
       if (only === 'far') { afar(pic, p); return; }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (only !== 'near' && !shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
@@ -326,7 +326,7 @@ export class Scene {
       for (const q of kit?.blocks ?? []) put(q.at[0], q.at[2], { ...(q.round ? { kind: 'cylinder', radius: q.round[0], top: q.round[1], height: q.round[2], sides: 16 } : q.plate ? { kind: 'plate', points: q.plate[0], depth: q.plate[1] } : { kind: 'box', size: q.size ?? [1, 1, 1] }), at: [...q.at], turn: q.turn ?? [0, 0, 0], color: q.color ?? '#ffffff' }, q.look);
       if (!rock) for (const h of holes) lay(h.x, h.z, h.part);
       // Only what somebody has written up stands on a board. What is merely looked at has none: it would point at the answer.
-      if (MODELS['p-sign']) for (const q of a.signs ?? []) { const name = (a.id === 'gate' && q.id !== 'look-bolt') || q.id.startsWith('board-') || BOARDS.includes(q.id) ? 'p-sign' : PAPERS.includes(q.id) ? 'p-find-paper' : ''; if (name) lay(q.at[0], q.at[2], { kind: 'glb', name, at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] }); }
+      if (MODELS['p-sign']) for (const q of a.signs ?? []) { const name = q.id.startsWith('board-') || BOARDS.includes(q.id) ? 'p-sign' : PAPERS.includes(q.id) ? 'p-find-paper' : ''; if (name) lay(q.at[0], q.at[2], { kind: 'glb', name, at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] }); }
       const wide = new Map<string, { parts: Part[]; look: { image: string; fit: 'file'; twoSided: boolean; lamps?: (typeof FILL)[] }; of: Swap[] }>();
       for (const [k, parts] of drawn) {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
@@ -340,7 +340,8 @@ export class Scene {
       for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, fewer(g.parts), g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
     }
     const glow = kit?.glow;
-    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : parts, pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic), ...(glow?.pics.includes(pic) ? { lamps: [glow] } : {}) } : {}); s.add(name, { parent: shell }); yield; }
+    // Of the high pan one sees the houses and domes from the street, not the low walls between them.
+    for (const [pic, parts] of seen) { const name = `shell-${a.id}-${pic}`; s.model(name, pic === 'walls' ? fewer(parts) : broad(a.id === 'high' ? parts.filter((p) => p.kind !== 'glb' || p.name !== 'p-low-far') : parts), pic === 'walls' ? { image: pic, fit: 'file', twoSided: true } : pic ? { image: pic, tile: tileOf(pic), ...(glow?.pics.includes(pic) ? { lamps: [glow] } : {}) } : {}); s.add(name, { parent: shell }); yield; }
     // Cells with hardly anything in them are one draw for the whole area and not one each: what goes into them costs less than asking for it.
     const heads = new Map<string, string[]>(); for (const [k, parts] of cells) if (parts.length <= FEW && !k.includes(':small')) { const h = k.replace(/-?\d+,-?\d+$/, ''); heads.set(h, [...(heads.get(h) ?? []), k]); }
     for (const [h, ks] of heads) if (ks.length > 1) { const all = ks.flatMap((k) => cells.get(k)!), one = h + 'few', bright = lit.has(ks[0]); for (const k of ks) { cells.delete(k); lit.delete(k); } cells.set(one, all); if (bright) lit.add(one); }
