@@ -14,7 +14,7 @@ const get = (i) => {
   return out;
 };
 /** How far out each skin lies in metres (before it is made uneven), how thick its ink is. TONE is the ink itself (as light, not as on the screen), ARMS how much darker what strikes is. */
-const SKINS = [[0, 1], [0.006, 0.2], [0.014, 0.15], [0.024, 0.11], [0.037, 0.08], [0.053, 0.055], [0.073, 0.035]], TONE = (process.env.TONE ?? '25,24,25').split(',').map(Number), ARMS = 0.72, FADE = 0.42;
+const SKINS = [[0, 1], [0.006, 0.2], [0.014, 0.15], [0.024, 0.11], [0.037, 0.08], [0.053, 0.055], [0.073, 0.035]], TONE = (process.env.TONE ?? '25,23,20').split(',').map(Number), ARMS = 0.72, FADE = 0.42;
 /** How broad the wet edge is at a place, 0.25 to 1.75: slow, so that no step and no thorn appears. */
 const broad = (x, y, z) => 1 + 0.45 * Math.sin(y * 6.1 + 2.2 * Math.sin(x * 4.3 + 0.7)) + 0.3 * Math.sin(x * 7.7 - z * 5.2 + 1.9 * Math.sin(y * 3.7));
 /** Slow blots over the body, 0 to 1. */
@@ -48,7 +48,7 @@ g.meshes.forEach((m, mi) => {
       const o = s * c + k, l = Math.hypot(N[k * 3], N[k * 3 + 1], N[k * 3 + 2]) || 1, x = v(k, 0), y = v(k, 1), z = v(k, 2), w = out * broad(x, y, z);
       for (let j = 0; j < 3; j++) { const q = (pos[o * 3 + j] = v(k, j) + (N[k * 3 + j] / l) * w); lo[j] = Math.min(lo[j], q); hi[j] = Math.max(hi[j], q); }
       const low = Math.max(0, Math.min(1, y / FADE)), tone = arms * (0.86 + 0.3 * blot(x, y, z)) * (1.25 - 0.25 * Math.min(1, y / 1.2));
-      col.set([...TONE.map((q) => Math.round(q * tone)), Math.round(255 * ink * (0.12 + 0.88 * low * low * (3 - 2 * low)))], o * 4);
+      col.set([...TONE.map((q) => Math.round(q * tone)), Math.round(255 * ink * (0.26 + 0.74 * low * low * (3 - 2 * low)))], o * 4);
       let sum = 0;
       for (let j = 0; j < 4; j++) { jo[o * 4 + j] = J[one[k] * 4 + j]; we[o * 4 + j] = Math.round(255 * W[one[k] * 4 + j]); sum += we[o * 4 + j]; }
       we[o * 4] += 255 - sum;
