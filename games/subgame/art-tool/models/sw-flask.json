@@ -1,0 +1,36 @@
+{
+  "game": "soulwork",
+  "what": "Three small things in a slow, melancholy sword game. A quiet woman gives the hero the bottle at the first lamp; the other two are brought to her, one by one, and she makes the bottle better with them. Shown large and alone in the menu, small in the hero's hand and on the open palm of the woman.\n\nONE FAMILY. refs/style-sw-hero.jpg, style-sw-leadback.jpg and style-sw-swallower.jpg show the three figures of this game that are finished and loved: same brush, same values, same amount of detail,\nsame kind of faces. The new ones must stand beside them as if the same hand had made it in the same week.\nIT ALSO STANDS IN FRONT OF BLACK. The world has large patches of deep wet ink close by. So the broken paper white rim along every long edge is not decoration: on a black ground\nthe whole thing must be recognised by it alone, on a pale ground by its dark patches. Prove both in the sheet.\n\nTHE LOOK. refs/ink-a.jpg is the chosen picture of this game and binding: a dark, melancholy world painted with brush and ink on old paper, and yet a\nreal 3D world. (Where the general text below says bright and friendly, this picture counts instead.) Broad wet and dry brush strokes that follow the form,\ndeep ink black in the folds, warm greys, paper white where light falls from above left, edges that break up into dry brush. NO colour except where it is\nnamed here. No clean gradients, no cartoon outline round everything, no plastic. The strokes must be large enough to be read at 5 metres on a phone;\nfine hatching turns into noise there.\nREADABLE IN GREY: walls, floor and mist of the world are grey too, so the figure must stand out at one glance. (1) A clear silhouette of its own. (2) Along\nthe upper and outer edges (head, shoulders, back, forearms, thighs) a broken rim of paper white, 1.5 to 3 cm wide, as if light came from behind and above, painted into the texture.\n(3) The hand or weapon that strikes is much darker or much lighter than the body. (4) Large calm patches of three values: dark, middle, light;\nsquint at your render on a middle grey ground, on a dark ground and on a pale one: it must read on all three.\nReal bodies and real proportions, not chibi, no large heads or hands where it is not said. The design is original: no known creature or hero of another game or film. No blood, no gore.",
+  "size": "Seen in the hands of the hero from 4 to 6 metres, and alone and large in the menu.",
+  "thin": "12 mm",
+  "gap": "6 mm",
+  "triangles": 600,
+  "keep": "- Each is a file of its own, meshes named as written, a texture of its own of 512 x 512, no skeleton. The sentences above about the origin on the floor, one common texture and the outer size of an old file do not count here.\n- ORIGIN: of the bottle in the middle of its belly, where the fist closes round it, standing upright along +Y of the glb; of the two other things in their middle, lying as on an open palm.\n- NOTHING OF IT SHINES by itself, no fire, no amber, no colour in the glass: clear, cool, plain, like water in the morning. It must not remind of any other game's flask.\n- The glass is painted, not transparent: one opaque body in pale greys with the water line, a darker lower part and two soft highlights painted on; good on black and on pale ground.\nBLENDER IS SCARCE HERE: start it as seldom as you can, at most about ten times in the whole run. Put the building, all checks, all film strips, all angles and the export of one round into ONE start; look at many poses joined in one picture; never start it for a single view or a single number. Read finished .glb files with plain python or node instead. If Blender crashes at its start, try once more after a minute, then stop and say so.\nCLOTH IS DULL. The last figures came out with long, hard, white, speckled streaks down backs, sleeves, trousers and boots, as if they were wet leather or metal. Not so: old, dry, matt cloth in broad calm strokes, big quiet dark and middle patches; the pale rim is thin (1.5 to 3 cm), broken, and lies ONLY along the outer upper edges, never down the middle of a surface, never on both sides of a seam. Look at it from 45, 90, 135 and 180 degrees as well: the sides and the back get the same care as the front.",
+  "sheet": ", each large by itself, and in the hands of refs/sw-hero.glb and refs/sw-guide.glb, on a black, a middle grey and a pale ground; the bottle with 0, 4 and 10 knots",
+  "refs": [
+    "soulwork/art/concepts/ink-a.jpg",
+    "art-tool/models/style-sw-hero.jpg",
+    "art-tool/models/style-sw-leadback.jpg",
+    "art-tool/models/style-sw-swallower.jpg",
+    "art-tool/build/sw-third/sw-hero.glb",
+    "art-tool/models/sw-guide/out/sw-guide.glb",
+    "art-tool/models/guide-figure.jpg"
+  ],
+  "models": [
+    {
+      "name": "sw-flask",
+      "triangles": 700,
+      "what": "The DEW BOTTLE: a small old glass bottle, 0.16 m high, round belly 0.075 m wide, a long slender neck, 0.07 m of it free, a plain worn cork. Hand blown, not quite even, a few bubbles. Meshes: 'flask'; 'knot1' ... 'knot10', ten small knots of thin old hemp cord, one above the other round the neck, each at most 34 triangles, each a little different and one below the next without touching: the game shows as many as have been given; 'salt', a low white layer at the bottom of the belly seen through the glass,\nat most 60 triangles, origin at its underside, scaled upwards by the game from nothing to a third of the belly."
+    },
+    {
+      "name": "sw-flask-cord",
+      "triangles": 220,
+      "what": "A SHORT END OF CORD: 0.14 m of thin old hemp, pale grey, twisted from two strands, both ends frayed; it still keeps the bend of whatever it once tied up: a loose open loop that remembers a corner."
+    },
+    {
+      "name": "sw-flask-salt",
+      "triangles": 160,
+      "what": "A PIECE OF SALT: one coarse crystal as big as a thumb's nail (make it 3 cm), half clear, white, with a few flat broken faces and rounded edges, a grey shadow inside. Not a jewel: kitchen salt."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1600,900);document.body.append(r.domElement);
+const load=f=>new Promise((a,b)=>new GLTFLoader().load(f,a,undefined,b));
+// list: [{f, clip, t, x, ry, hide}], cam: {y, ly, d, fov}; the painted picture alone, without light; black = the bare silhouette
+window.shot=async(list,cam)=>{const s=new T.Scene();s.background=new T.Color(cam.bg??'#8f8c88');
+ for(const q of list){const g=await load(q.f);g.scene.traverse(o=>{if(o.isMesh){o.frustumCulled=false;const m=o.material;o.material=new T.MeshBasicMaterial(cam.black?{color:0,side:m.side}:{map:m.map,color:m.color,vertexColors:!!o.geometry.attributes.color,side:m.side,alphaTest:m.alphaTest,transparent:m.transparent});}
+   if(q.hide?.includes(o.name))o.visible=false});
+  const w=new T.Group();w.add(g.scene);w.position.x=q.x??0;w.rotation.y=(q.ry??0)*Math.PI/180;s.add(w);
+  if(q.clip){const x=new T.AnimationMixer(g.scene),c=g.animations.find(a=>a.name===q.clip);if(!c)throw Error('no clip '+q.clip+': '+g.animations.map(a=>a.name));x.clipAction(c).play();x.setTime(q.t??0)}}
+ const c=new T.PerspectiveCamera(cam.fov??14,1600/900,.05,200);c.position.set(0,cam.y,cam.d);c.lookAt(0,cam.ly,0);r.render(s,c);return 1};
+window.reach=async(f,clip,t0,t1)=>{const g=await load(f);const x=new T.AnimationMixer(g.scene);x.clipAction(g.animations.find(a=>a.name===clip)).play();const out={};const v=new T.Vector3();
+ for(let i=0;i<=10;i++){x.setTime(t0+(t1-t0)*i/10);g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(!o.isMesh)return;const n=o.geometry.attributes.position.count;for(let k=0;k<n;k++){o.getVertexPosition(k,v);v.applyMatrix4(o.matrixWorld);const e=(out[o.name]??={z:-9,r:0});const at=[v.x,v.y,v.z,t0+(t1-t0)*i/10].map(q=>+q.toFixed(2));if(v.z>e.z){e.z=v.z;e.at=at}const R=Math.hypot(v.x,v.z);if(R>e.r){e.r=R;e.far=at}}})}
+ return Object.fromEntries(Object.entries(out).map(([k,e])=>[k,{forward:e.at,far:+e.r.toFixed(2),farAt:e.far}]))};
+window.ready=1;
+</script>
