@@ -145,9 +145,9 @@ class Debug implements Probe {
     }
 
     // What has no picture yet belongs to lands that are not made.
-    const made = (of: object): string[] => Object.keys(of).filter((id) => THINGS.includes(id)), arms = made(T.weapons), shields = made(T.shields), clothes = made(T.clothes), charms = made(T.charms), every = [...arms, ...shields, ...clothes, ...charms];
+    const made = (of: object): string[] => Object.keys(of).filter((id) => THINGS.includes(id)), arms = made(T.weapons).filter((id) => id === 'sword' || MODELS['held-' + id]), shields = made(T.shields), clothes = made(T.clothes), charms = made(T.charms), every = [...arms, ...shields, ...clothes, ...charms];
     if (head('装备')) {
-      const take = (id: string): void => { w.deeds.bag[id] ||= 1; const slot = gear.slotOf(id); if (slot) w.deeds = gear.wear(w.deeds, slot, id); w.changed(); }, has = (id: string): boolean => !!w.deeds.bag[id], list = (name: string, ids: string[]): void => { if (!ids.length) return; const q = line(name); for (const id of ids) act(q, this.item(id) + (gear.wears(d, id) ? '（用着）' : '') + (T.weapons[id] && id !== 'sword' && !MODELS['held-' + id] ? '（还没有模型）' : ''), () => take(id), has(id)); };
+      const take = (id: string): void => { w.deeds.bag[id] ||= 1; const slot = gear.slotOf(id); if (slot) w.deeds = gear.wear(w.deeds, slot, id); w.changed(); }, has = (id: string): boolean => !!w.deeds.bag[id], list = (name: string, ids: string[]): void => { if (!ids.length) return; const q = line(name); for (const id of ids) act(q, this.item(id) + (gear.wears(d, id) ? '（用着）' : ''), () => take(id), has(id)); };
       const q = line(); act(q, '全部给我', () => { for (const id of every) w.deeds.bag[id] ||= 1; w.changed(); this.said = '全部装备都在包里了。'; }); q.append(el('span', '点一下：拿到并换上。亮的是已经有的。', 'color:#bbb'));
       const now = d.worn.right, up = now ? d.up[now] ?? 0 : 0; if (now && T.weapons[now]) { const r = line(`${this.item(now)} 强化`); for (let i = 0; i <= T.improve.max; i++) act(r, String(i), () => { w.deeds.up[now] = i; if (i < T.improve.cutAt && w.deeds.cuts) delete w.deeds.cuts[now]; w.changed(); }, i === up); }
       for (const [k, name] of KINDS) list(name, arms.filter((id) => T.weapons[id]!.sort === k)); list('盾', shields); for (const [k, name] of WEAR) list(name, clothes.filter((id) => T.clothes[id]!.slot === k)); list('挂件', charms);
