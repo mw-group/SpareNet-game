@@ -54,7 +54,7 @@ export class Play {
   private waking = false; private lid; private lidTo = 0; private moved = 0; private looked = 0; private swings = 0; private tending = false; private later = 0; private unmade = new Set<string>(); private ear: Ear;
 
   /** Lines still to be said by whoever the hero talks with; null while he talks with nobody. */
-  private talk: string[] | null = null; private folk: Folk; private cries: { who: Body; at: number; text: string }[] = [];
+  private talk: string[] | null = null; /** Keeps so many lines for the next time, when something breaks in. */ private broken: ((left: number) => void) | null = null; private folk: Folk; private cries: { who: Body; at: number; text: string }[] = [];
 
   /** The lamplighter: her words come and go by themselves, and nobody has to wait for them. */
   private guide: Guide;
@@ -82,7 +82,7 @@ export class Play {
 
   constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[], folk: Folk, guide: Guide, raw: Area[], now: Now) {
     for (const a of raw) this.raw.set(a.id, a); this.now = now;
-    this.folk = world.folk = folk; this.guide = guide;
+    this.folk = world.folk = folk; folk.rested(world.deeds); this.guide = guide;
     this.ear = new Ear(ctx, world);
     this.ctx = ctx; this.world = world; this.t = t; this.known = world.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
@@ -109,7 +109,7 @@ export class Play {
   private listen(who: string): void {
     const bag = this.world.deeds.bag, has = (): number => Object.values(bag).reduce((n, c) => n + c, 0), before = has();
     const w = this.world, lamp = this.scene.guide.lamp; if (who === 'guide' && lamp) this.face = this.facing(lamp.id);
-    const rest = who === 'guide' ? this.hud.unsaid : []; this.talk = rest.length ? rest : (who === 'guide' ? this.guide.speak(w.deeds, { at: lamp?.id ?? '', area: w.here, load: w.hero.load }) : this.folk.speak(who, w.deeds)).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
+    const rest = who === 'guide' ? this.hud.unsaid : []; this.broken = rest.length ? null : who === 'guide' ? (n) => this.guide.broke(w.deeds, n) : (n) => this.folk.broke(who, w.deeds, n); this.talk = rest.length ? rest : (who === 'guide' ? this.guide.speak(w.deeds, { at: lamp?.id ?? '', area: w.here, load: w.hero.load }) : this.folk.speak(who, w.deeds)).map((l) => this.s.pick(l)); this.scene.speaker = who; if (has() < before) this.scene.took(who); this.world.changed(); this.hud.quiet(); this.ctx.input.controls('none'); this.further();
   }
   /** She hands him the flask, after her greeting if they have not met: 'holds' while she says the first line about it, 'given' from then on. He gets it even if something breaks in. */
   private gift: '' | 'holds' | 'given' = '';
@@ -119,18 +119,19 @@ export class Play {
   }
   /** He has something for the flask: the eye stays with her, and the sheet lies below her face. */
   private gives(): void {
-    this.talk = []; this.hud.speech(''); this.halt(); const w = this.world, most = gear.tables().flask.most;
+    this.broken = null; this.talk = []; this.hud.speech(''); this.halt(); const w = this.world, most = gear.tables().flask.most;
     menu.give(this.s, w, this.t, this.doings(), (of) => this.guide.takes(w.deeds, of, (gear.flask(w.deeds)?.[of] ?? 0) >= most).map((l) => this.s.pick(l)), () => { this.hush(); this.scene.ended('guide'); this.go(); });
   }
   private said = 0;
   private further = (): void => {
     if (this.gift === 'holds' && this.said++ > 0) { this.gift = 'given'; this.world.handFlask(); } const text = this.talk?.shift(); if (text) { this.hud.speech(text, this.ctx.input.device === 'touch' ? this.further : null, this.low()); return; }
-    const who = this.scene.speaker; if (who === 'guide' && !this.gift && menu.offers(this.world.deeds)) { this.gives(); return; } this.hush(); this.scene.ended(who); this.save();
+    const who = this.scene.speaker; if (who === 'guide' && !this.gift && menu.offers(this.world.deeds)) { this.gives(); return; } this.broken = null; this.hush(); this.scene.ended(who); this.save();
   };
   /** How low on the screen whoever speaks is seen, at the height of the breast of one who sits: the paper must not lie over that. */
   private low(): number { const p = this.world.areas.flatMap((a) => a.people ?? []).find((q) => q.who === this.scene.speaker), q = p && this.scene.stage.toScreen(p.at[0], p.at[1] + 0.8, p.at[2]); return q ? q.y : 0; }
   private hush(): void {
-    if (!this.talk) return; const gift = this.gift; this.gift = ''; this.said = 0; this.still();
+    // The line on the paper may not have been read either.
+    if (!this.talk) return; this.broken?.(this.talk.length + 1); this.broken = null; const gift = this.gift; this.gift = ''; this.said = 0; this.still();
     // What a lamp that burns is greeted with has waited, so that it does not lie over her face.
     if (gift) { this.world.handFlask(); this.hud.big('lit', 2.8, 170); this.hud.teach('try-drink'); this.aside(this.guide.lit(this.world.deeds)); this.save(); }
   }
@@ -175,6 +176,8 @@ export class Play {
   }
   /** The round buttons, only what he can do: the flask once she has given it, the throw once he has something to throw. */
   private buttons(): string[] { const d = this.world.deeds, l = gear.flask(d) ? BUTTONS : BUTTONS.filter((b) => b !== 'drink'); return d.bag.crumb || d.bag.pillow ? [...l, 'toss'] : l; }
+  /** With which weapon he was last told that there is no guard. */
+  private bare: string | null = null;
   private dived = 0;
   private lock(): void {
     if (this.target) { this.target = null; return; }
@@ -348,7 +351,7 @@ export class Play {
         }
         s.burst(n.who === h ? 'ink' : 'chip', n.at, n.heavy ? 9 : 5, n.heavy ? 4 : 2.8, 0.4);
         if (!['hurt', 'open', 'dead', 'down'].includes(n.who.stance)) s.nudge(n.who, Math.atan2(n.who.x - n.by.x, n.who.z - n.by.z) * DEG, n.who.sort === 'tethered' ? 20 : 12);
-        if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8) u.teach('try-guard'); }
+        if (n.who === h) { u.teach('try-roll'); if (h.hp < h.hpMax * 0.8 && w.deeds.worn.left) u.teach('try-guard'); }
         break;
       case 'guarded': s.burst('spark', n.at, 4, 2.4, 0.3); u.learned('try-guard'); break;
       case 'guard-broken': break;
@@ -369,6 +372,8 @@ export class Play {
       case 'parried': s.flash(n.at, 2.2); s.burst('spark', n.at, 12, 5, 0.4, 0.6, drives(h, n.by), 150); s.nudge(n.by, drives(h, n.by), f.turned * gives(n.by), 7); u.learned('try-guard'); break;
       case 'riposte': case 'backstab': { const q = chips(h, n.who, n.at, drives(h, n.who)); s.flash(q.at, 2); s.burst('chip', q.at, f.end.chips, f.speed, 0.6, f.size, q.to, f.fan * q.fan); } if (f.dust) s.burst('dust', feet(n.who), f.dust, 1.6, 0.6); if (n.who.stance !== 'dead') s.nudge(n.who, drives(h, n.who), f.end.lean * gives(n.who), f.back); break;
       case 'opened-up': s.burst('spark', chest(n.who), 8, 3, 0.5); break;
+      case 'scraped': s.burst('spark', n.at, 4, 2.6, 0.3); break;
+      case 'no-guard': { const of = w.deeds.worn.right ?? ''; if (this.bare !== of) { this.bare = of; u.tell(say(gear.tables().weapons[of]?.both ? 'no-guard' : 'no-shield'), 2.6); } break; }
       case 'bounced': case 'clang': if (n.at) { s.burst('spark', n.at, 7, 3.4, 0.35); } break;
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
       case 'died':

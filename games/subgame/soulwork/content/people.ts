@@ -10,6 +10,12 @@ interface Talk {
   id: string;
   /** Marks of `deeds.done`: a talk, a door, a thing picked up, a boss that is down. */
   after?: string[];
+  /** Not any more once one of these is set. */
+  unless?: string[];
+  /** Only after a rest since this mark was set: what the lines tell happens while he rests, or was "yesterday". */
+  slept?: string;
+  /** Once this mark is set only so many of the lines are said: the others would not be true any more. */
+  cut?: [mark: string, lines: number];
   /** A thing the hero must carry; `takes` hands one of it over. */
   holds?: string; takes?: boolean;
   /** One of these is handed to the hero after the last line. */
@@ -260,7 +266,7 @@ const people: Record<string, Person> = {
           ['And what was melted down says, "Not forgotten."', '溶かされたものは、「まだ、覚えてる」と。', '化掉的那些说，“还记得。”'],
           ['The two with hammers only say, "Your turn."', '槌の二人は、「つぎ、そっち」。それだけです。', '拿锤的两个只说，“该你了。”'],
         ] },
-      { id: 'scribe-first', teaches: ['tethered', 'swallower', 'household', 'straightener'],
+      { id: 'scribe-first', cut: ['gate-swallower', 2], teaches: ['tethered', 'swallower', 'household', 'straightener'],
         lines: [
           ['"Is anyone here." You mean, "Is anyone still here."', '「誰かいますか」。「まだ、誰かいますか」ですね。', '“这里有人吗。”您是想说，“这里还有人吗。”'],
           ['Yes.', 'います。', '有的。'],
@@ -419,7 +425,7 @@ const people: Record<string, Person> = {
   // Grinds, and forges nothing new. Speaks to the blade, in halves of sentences. The hands shake; that is seen, not said.
   grinder: {
     talks: [
-      { id: 'grinder-gift', after: ['up-4'], gives: 'rivet', many: 2,
+      { id: 'grinder-gift', after: ['grinder-first', 'up-4'], gives: 'rivet', many: 2,
         lines: [
           ['Ground four times over. I haven\'t seen many.', '四度、研いである。そう何本も見ていない。', '四遍。磨到这么多遍的，我没见过几把。'],
           ['Two studs. I got them for my filings.', '鋲が二つ。貯めた粉と、換えてきた。', '两颗铜钉。拿攒的铁末换来的。'],
@@ -427,7 +433,7 @@ const people: Record<string, Person> = {
           ['My doorstep has gone up two steps. I\'ll have to jump.', '敷居が、二段も上がった。跳ばなきゃ出られない。', '门槛高了两级。出门得跳了。'],
         ],
         again: [['Don\'t stand there. Grind.', '突っ立ってないで。研ぎな。', '别站着。磨。']] },
-      { id: 'grinder-chain', after: ['grinder-first', 'pair-first'],
+      { id: 'grinder-chain', after: ['grinder-first', 'pair-first'], unless: ['chain-cut', 'chain-pulled'],
         lines: [
           ['A chain. You want it cut?', '鎖か。切りたいのかい。', '链子。你要断开？'],
           ['Did they both say so?', '二人とも、そう言ったのかい。', '他们两个都开口了？'],
@@ -435,14 +441,14 @@ const people: Record<string, Person> = {
           ['One stroke will do it now. Point to the wall.', 'これなら、一太刀だ。切っ先は、壁へ。', '现在一下就断。刀尖朝墙。'],
         ],
         again: [['I did not ask why.', 'わけは、訊かなかったよ。', '为什么，我没问。']] },
-      { id: 'grinder-three', after: ['grinder-first', 'up-3'],
+      { id: 'grinder-three', after: ['grinder-first', 'up-3'], unless: ['up-4'],
         lines: [
           ['Three times over. Good.', '三度めだね。よし。', '第三遍了。行。'],
           ['I mean the stone. Not you.', '砥石のことだよ。あんたじゃない。', '我说石头，没说你。'],
           ['The rest you do yourself. I\'ll stand here and scold.', 'あとは自分でやりな。横で叱ってやる。', '剩下的你自己来。我在边上骂。'],
         ],
         again: [['Crooked.', '曲がってる。', '歪了。'], ['Again.', 'もう一度。', '重来。']] },
-      { id: 'grinder-shop', after: ['grinder-first', 'shop-b-3'],
+      { id: 'grinder-shop', after: ['grinder-first', 'shop-b-3'], slept: 'shop-b-3',
         lines: [
           ['The shop across has closed. I helped to paint the door.', '向かいが閉まった。戸は、わたしも塗ったよ。', '对面关了门。漆，我也去刷了。'],
           ['A small knife was left with me, to be ground. It is done.', '小刀を一本、預かったままだ。研ぎあがってる。', '还有把小刀放在我这儿。磨好了。'],
@@ -470,28 +476,28 @@ const people: Record<string, Person> = {
           ['It is not the corners.', '角のせいではない。', '不是拐弯的错。'],
         ],
         again: [['Eleven.', '十一歩。', '十一步。']] },
-      { id: 'measurer-street-tower', after: ['measurer-street-first', 'measurer-first'],
+      { id: 'measurer-street-tower', after: ['measurer-street-first', 'measurer-first'], unless: ['low-bearer'],
         lines: [
           ['One pace over, in the tower. Eleven, on the street.', '塔の中で、一歩。通りで、十一歩。', '塔里多一步。街上多十一步。'],
           ['The farther out, the more of them.', '外へ行くほど、多くあまる。', '越往外，多得越多。'],
           ['There is no such rule. I have looked.', 'そんな決まりはない。調べた。', '没有这种规矩。我查过。'],
         ],
         again: [['Eleven.', '十一歩。', '十一步。']] },
-      { id: 'measurer-street-shop', after: ['measurer-street-first', 'shop-a-3'],
+      { id: 'measurer-street-shop', after: ['measurer-street-first', 'shop-a-3'], unless: ['low-bearer'], slept: 'shop-a-3',
         lines: [
           ['That window was three steps down yesterday. Today, three steps up.', 'あの窓は、きのう三段低かった。今日は、三段高い。', '那扇窗，昨天低三级。今天高三级。'],
           ['By the stair, six steps. By the road, none.', '段で数えれば、六段。歩けば、零歩。', '数台阶，六级。走路，零步。'],
           ['I have written none.', '零、と書いた。', '我记的是零。'],
         ],
         again: [['Eleven, all the same.', 'それでも、十一歩。', '还是十一步。']] },
-      { id: 'measurer-street-low', after: ['measurer-street-first', 'low-bearer'],
+      { id: 'measurer-street-low', after: ['measurer-street-first', 'low-bearer'], unless: ['high-gatherer'], slept: 'measurer-street-first',
         lines: [
           ['Seven paces over. Yesterday it was eleven.', '七歩あまる。きのうは、十一歩だった。', '多出七步。昨天是十一步。'],
           ['Same rope.', '縄は同じ。', '绳子没有换过。'],
           ['The street is shorter. No door is missing.', '通りが縮んだ。戸は、ひとつも減っていない。', '街短了。门一扇也没少。'],
         ],
         again: [['Seven.', '七歩。', '七步。']] },
-      { id: 'measurer-street-high', after: ['measurer-street-first', 'high-gatherer'],
+      { id: 'measurer-street-high', after: ['measurer-street-first', 'high-gatherer'], slept: 'measurer-street-first',
         lines: [
           ['One pace over. That is all.', '一歩あまる。それだけ。', '多出一步。没有别的了。'],
           ['Nine times round, looking for it.', 'それを探して、九回まわった。', '为了找它，绕了九圈。'],

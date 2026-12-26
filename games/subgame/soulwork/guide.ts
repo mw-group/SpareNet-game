@@ -13,7 +13,7 @@ export interface GuideWords { meet: Words[]; lit: Words[]; flask: Words[]; took:
 export interface Seen { at: string; area: string; load: number }
 
 /** NOW: she is there ('1') or not ('0'), as he sees it. NEXT: the same from the moment he does not look. MISSED: rests without her. LUCK: something happened that brings her sooner. */
-const NOW = 'guide', NEXT = 'guide-next', MISSED = 'guide-missed', LUCK = 'guide-luck', BY = 'guide-by', ROAD = 'guide-road', WOKE = 'guide-woke', IDLE = 'guide-idle';
+const NOW = 'guide', NEXT = 'guide-next', MISSED = 'guide-missed', LUCK = 'guide-luck', BY = 'guide-by', ROAD = 'guide-road', WOKE = 'guide-woke', IDLE = 'guide-idle', HALF = 'half-guide';
 /** Until there is a figure of her nobody hears of her. */
 const MADE = !!MODELS.guide;
 /** One rest in three, twice as likely after a lamp was lit or a boss is down; never twice running, and at the latest after so many without her. */
@@ -50,18 +50,22 @@ export function stand(r: Rest): [x: number, y: number, z: number, yaw: number] {
 }
 
 export class Guide {
-  private all: GuideWords;
+  private all: GuideWords; /** The talk whose lines are being said. */ private now = '';
   constructor(all: GuideWords) { this.all = all; }
   /** He comes near the first lamp for the first time. */
   meet(d: Deeds): Words[] { if (d.done.includes('guide-met')) return []; d.done.push('guide-met'); return d.lit.length ? this.all.meet.slice(0, 1) : this.all.meet; }
   lit(d: Deeds): Words[] { return d.lit.length === 1 && present(d) ? this.all.lit : []; }
   /** The next talk. When all is said, a short line. */
   speak(d: Deeds, q: Seen): Words[] {
-    const has = (m: string): boolean => d.done.includes(m), t = this.all.talks.find((o) => !has(o.id) && (!o.after || has(o.after)) && (!o.at || o.at === q.at) && (!o.area || o.area === q.area) && (!o.by || o.by === d.people[BY])
-      && (!o.deaths || d.deaths >= o.deaths) && (!o.lamps || d.lit.length >= o.lamps) && (!o.carries || d.weight > 0) && (!o.pressed || q.load >= 3) && (!o.empty || d.weight === 0) && (!o.road || !!d.people[ROAD]));
-    if (t) { d.done.push(t.id); if (t.by) delete d.people[BY]; if (t.road) delete d.people[ROAD]; return t.lines; }
+    const has = (m: string): boolean => d.done.includes(m), holds = (o: Talk): boolean => (!o.at || o.at === q.at) && (!o.area || o.area === q.area) && (!o.carries || d.weight > 0) && (!o.pressed || q.load >= 3) && (!o.empty || d.weight === 0);
+    // What was left unsaid the last time comes first, if it still holds here.
+    const [id, from] = (d.people[HALF] ?? '').split(':'), half = id ? this.all.talks.find((o) => o.id === id) : undefined; delete d.people[HALF]; if (half && holds(half) && Number(from) < half.lines.length) { this.now = half.id; return half.lines.slice(Number(from)); }
+    const t = this.all.talks.find((o) => !has(o.id) && (!o.after || has(o.after)) && (!o.by || o.by === d.people[BY]) && (!o.deaths || d.deaths >= o.deaths) && (!o.lamps || d.lit.length >= o.lamps) && (!o.road || !!d.people[ROAD]) && holds(o));
+    this.now = t?.id ?? ''; if (t) { d.done.push(t.id); if (t.by) delete d.people[BY]; if (t.road) delete d.people[ROAD]; return t.lines; }
     const n = count(d, IDLE); d.people[IDLE] = String(n + 1); return this.all.idle.slice(n % this.all.idle.length, (n % this.all.idle.length) + 1);
   }
+  /** Something broke in, or he went, while the last `left` lines had not been read to their end. */
+  broke(d: Deeds, left: number): void { const t = this.all.talks.find((o) => o.id === this.now); this.now = ''; if (t && left > 0) d.people[HALF] = `${t.id}:${Math.max(0, t.lines.length - left)}`; }
   /** She hands him the flask. */
   hands(): Words[] { return this.all.flask; }
   /** He has just given her this; `full`: no more goes in. */

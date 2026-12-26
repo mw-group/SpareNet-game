@@ -441,7 +441,7 @@ export class World implements Field {
   }
   /** Seconds since the hero died, 0 while alive. The picture decides when to wake him. */
   get dead(): number { return this.hero.stance === 'dead' ? Math.max(this.deadT, 1e-6) : 0; }
-  wake(): void { this.deadT = 0; this.folk?.rested(); this.raiseAll(); this.toRest(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, this.deeds, true); this.look(); this.tell({ t: 'woke' }); }
+  wake(): void { this.deadT = 0; this.folk?.rested(this.deeds); this.raiseAll(); this.toRest(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, this.deeds, true); this.look(); this.tell({ t: 'woke' }); }
   private toRest(): void {
     const all = this.areas.flatMap((a) => a.rests), start = this.areas.find((a) => a.start)?.start; let r = all.find((q) => q.id === this.deeds.rest);
     if (!r && start) { this.walk.put(this.hero, ...start); return; }
@@ -452,7 +452,7 @@ export class World implements Field {
     const d = this.deeds, first = !d.lit.includes(id); this.seat = first ? '' : id; d.rest = id; d.restArea = this.areas.find((a) => a.rests.some((q) => q.id === id))?.id ?? ''; if (first) { d.lit.push(id); this.tell({ t: 'lit', rest: id }); return; }
     const h = this.hero, r = this.areas.flatMap((a) => a.rests).find((q) => q.id === id)!;
     h.face = Math.atan2(r.at[0] - h.x, r.at[2] - h.z) * DEG; h.way = 'still'; h.wayT = 0; h.vx = h.vz = 0;
-    this.folk?.rested(); this.raiseAll(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
+    this.folk?.rested(this.deeds); this.raiseAll(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, d, true); this.tell({ t: 'rested', rest: id });
   }
   /** Up from the rest point, away from the door, the talk is over. */
   free(): void { const h = this.hero; if (this.going) return; this.seat = ''; if (h.way === 'still') { h.way = 'ground'; h.wayT = 0; } }
@@ -473,7 +473,7 @@ export class World implements Field {
   /** Like waking there: life and flask are full, and what was struck down stands again. False while the area is not there yet. */
   arrive(): boolean {
     const d = this.deeds; if (!this.going || !this.has(d.restArea)) return false;
-    this.going = false; this.seat = ''; this.folk?.rested(); this.raiseAll(); this.toRest(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, d, true); this.look(); this.tell({ t: 'arrived', rest: d.rest }); return true;
+    this.going = false; this.seat = ''; this.folk?.rested(this.deeds); this.raiseAll(); this.toRest(); this.settle(this.areas); this.rested = this.now; this.parts.refit(this, d, true); this.look(); this.tell({ t: 'arrived', rest: d.rest }); return true;
   }
 
   // ───────── The flask ─────────
