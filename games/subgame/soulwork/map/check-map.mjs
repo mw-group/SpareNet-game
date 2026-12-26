@@ -165,7 +165,8 @@ const hung = (q) => q.p.some(([ax, az, ay], e) => { const [bx, bz, by] = q.p[(e 
   for (const [k, [lo, hi, n, e]] of open) fault(`hollow under ${k}: seen from ${lo.toFixed(1)} to ${hi.toFixed(1)}, ${(n * 1.5).toFixed(0)} m of it, by an eye at ${e.x} ${e.y.toFixed(1)} ${e.z}`);
 }
 
-// Every slope is walked from below to above and back, from a step before it to a step behind it.
+// Every slope is walked from below to above and back, from a step before it to a step behind it, as slowly as the most laden
+// go: 2.6 m in a second, 60 pictures. A fast foot steps over what stands out of a slope by a hand, a slow one is held by it.
 for (const q of all('floors')) {
   const n = q.p.length, high = (e) => (q.p[e][2] + q.p[(e + 1) % n][2]) / 2, es = q.p.map((_, e) => e).sort((a, b) => high(a) - high(b)), lo = es[0], hi = es[n - 1];
   const mx = q.p.reduce((s, p) => s + p[0], 0) / n, mz = q.p.reduce((s, p) => s + p[1], 0) / n;
@@ -173,7 +174,7 @@ for (const q of all('floors')) {
   if (n !== 4 || high(hi) - high(lo) < 0.8 || (high(hi) - high(lo)) / Math.hypot(...[0, 1].map((k) => q.p[hi][k] + q.p[(hi + 1) % 4][k] - q.p[lo][k] - q.p[(lo + 1) % 4][k])) * 2 < 0.09 || q.look === 'roof') continue;
   /** A point at u along an edge, 0.7 m out of the slab. */
   const spot = (e, u) => { const a = q.p[e], b = q.p[(e + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let nx = (b[1] - a[1]) / l, nz = (a[0] - b[0]) / l; if (nx * (mx - a[0]) + nz * (mz - a[1]) > 0) { nx = -nx; nz = -nz; } return [a[0] + (b[0] - a[0]) * u + nx * 0.7, a[1] + (b[1] - a[1]) * u + nz * 0.7, a[2] + (b[2] - a[2]) * u]; };
-  const walk = (from, to) => { let x = from[0], z = from[1], y = land.floorAt(x, z, from[2] + 0.1); if (y === null || Math.abs(y - from[2]) > 0.45 || land.blocked(x, z, y, R)) return false; const l = Math.hypot(to[0] - x, to[1] - z), dx = (to[0] - x) / l * 0.1, dz = (to[1] - z) / l * 0.1; for (let d = 0; d < l; d += 0.1) { ({ x, z } = land.move(x, z, y, dx, dz, R, 0.6)); y = land.floorAt(x, z, y) ?? y; } return Math.hypot(x - to[0], z - to[1]) < 0.4 && Math.abs(y - to[2]) < 0.45; };
+  const walk = (from, to) => { let x = from[0], z = from[1], y = land.floorAt(x, z, from[2] + 0.1); if (y === null || Math.abs(y - from[2]) > 0.45 || land.blocked(x, z, y, R)) return false; const l = Math.hypot(to[0] - x, to[1] - z), dx = (to[0] - x) / l * 0.043, dz = (to[1] - z) / l * 0.043; for (let d = 0; d < l; d += 0.043) { ({ x, z } = land.move(x, z, y, dx, dz, R, 0.6)); y = land.floorAt(x, z, y) ?? y; } return Math.hypot(x - to[0], z - to[1]) < 0.4 && Math.abs(y - to[2]) < 0.45; };
   const us = [0.15, 0.3, 0.5, 0.7, 0.85];
   for (const [a, b, way] of [[lo, hi, 'up'], [hi, lo, 'down']]) if (!us.some((u) => walk(spot(a, u), spot(b, 1 - u)))) fault(`a slope one cannot walk ${way}: ${q.look} ${q.p.map((p) => p.join('/')).join(' ')}`);
 }

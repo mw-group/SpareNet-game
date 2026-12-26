@@ -107,7 +107,7 @@ board(-122.4, -7.4, -121, -4, 0); pad(-125, -4, -120, 0.4, 3, 'junk', { thick: 0
 board(-114.5, -23.2, -113.1, -19, 0); stand(-116, -26, -111.4, -23.2); item('crumbs-1', 'crumb', -112.2, 3, -25.2, { count: 6 });
 // The far side of the boards, and from there the top.
 pad(-107.6, -20, -104, -12, 3, 'junk', { thick: 0.6 }); wall(-104.2, -20, -104.2, -12, -1, 3.4, { look: 'heap', t: 0.6 });
-slope(-108, -12, -104, -4, 3, 7, 'n', 'steps', { thick: 1.2 }); for (let i = 0; i < 4; i++) heap(-108.4, -12 + i * 2, -104, -10 + i * 2, -1, 2.95 + i); pad(-109, -4, -99, 1.4, 7, 'junk', { thick: 0.6 });
+slope(-108, -12, -104, -4, 3, 7, 'n', 'steps', { thick: 1.2 }); for (let i = 0; i < 4; i++) heap(-108.4, -12 + i * 2, -104, -10 + i * 2, -1, 2.45 + i); pad(-109, -4, -99, 1.4, 7, 'junk', { thick: 0.6 });
 low(-109, 1.4, -99, 1.4, 7, { look: 'chairs' }); wall(-109, -4, -109, 1.4, 7, 2.6, { look: 'heap', t: 0.8 }); low(-99, -4, -99, 1.4, 7, { look: 'chairs' }); low(-104, -4, -99, -4, 7, { look: 'chairs' }); low(-108, -12, -108, -4, 3, { look: 'heap' });
 pad(-101.4, -1.6, -99.6, 0.6, 7.45, 'junk', { thick: 0.6 }); item('star', 'beam-star', -100.4, 7.45, -0.4);
 person('ahead', 'ahead-field', -107.4, 7, 0, 140); t.body(-107.4, 7, 0, 140, 0.8, -0.23, 1, 1, { door: 'left-ahead-field' }); item('notches', 'notch-board', -105.6, 7, 0.6);

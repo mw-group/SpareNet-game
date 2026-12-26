@@ -68,7 +68,7 @@ sign('board-west', -21.8, 24, 2.2, 200); item('crumbs-1', 'crumb', -35, 0.06, -2
 for (const [x, z, y] of [[-24, 31.6, 12], [-34.8, 1.4, 0.06], [-32.2, -2, 0.06]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, y, 0.8, 'chair'); prop('p-chair', x, y, z, 30); }
 
 // ───── 1 degree. The first noughts: they begin where the stairs begin, and go up with them.
-alongX(10, -10, 15, 20, 24, 0, 34, T1); for (let i = 1; i < 10; i++) block(8 - i * 2, 15.1, 10 - i * 2, 19.9, 24, i - 0.2, 'ledge');
+alongX(10, -10, 15, 20, 24, 0, 34, T1); for (let i = 1; i < 10; i++) block(8 - i * 2, 15.1, 10 - i * 2, 19.9, 24, i - 0.7, 'ledge');
 edge(8, 15, -10, 15, 25, 34 - T1 * 10); sign('look-noughts', 11.6, 24, 18.6, 180);
 flat(-20, 15, -10, 20, 34, T1); edge(-10, 15, -15, 15, 34 - T1 * 10, 34 - T1 * 15);
 flat(-20, 9, -15, 15, 34, T1); alongZ(9, -3, -20, -15, 34, 40, T1); flat(-20, -15, -15, -3, 40, T1); edge(-15, 15, -15, 9, 33.74); edge(-15, 9, -15, -3, 33.74, 39.74); edge(-15, -3, -15, -15, 39.74);
@@ -86,7 +86,9 @@ edge(9, -15, 5, -15, 46.3, 46.2); edge(5, -15, 5, 0, 46.17); edge(5, 5, 5, 14, 4
 for (const z of [-12, -10.2, -8.6, -6.8, -5, -3.2, 7, 8.8, 10.6, 12.4]) { const k = 5.2 / Math.hypot(5.2, z * 0.5); t.wall(4.8, z, 4.8 - 2.8 * k, z - z * 0.25, 46.6, 0.35, { t: 0.3, look: 'beam' }); }
 for (const z of [-0.6, 1.8, 4]) t.wall(1.6, z * 0.4, 0.5, z * 0.15, 46.6, 0.35, { t: 0.3, look: 'beam' });
 // Where the railing ends: whoever pushes on lands on the ring below, and so may one who jumps after him. A step leads back to the stairs.
-flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -4, 42.02); edge(0.9, 2.6, 0.9, 7, 42.02); edge(0.9, 7, 5.2, 7, 42.02); block(4.6, -14.6, 5.4, 7, 41, 0.6, 'ledge');
+flat(0.9, -15, 5.2, 7, 42, T1, 'ledge'); edge(0.9, -14.6, 0.9, -2, 42.02);
+// Broken props have piled up on its rim, right below the gap: whoever is pushed over flies against them and not past.
+wall(0.9, -2, 0.9, 7, 41.8, 3.6, { t: 0.4, look: 'beam' }); edge(0.9, 7, 5.2, 7, 42.02); block(4.6, -14.6, 5.4, 7, 41, 0.6, 'ledge');
 item('dial', 'dial', 3.4, 42, 5.6); item('crumbs-2', 'crumb', 2, 42, -12.6, { count: 5 });
 foe('lean-1', 'leaner', 16, 46, 2.4, 270); foe('lean-2', 'leaner', 11.6, 46, 9.6, 90); foe('carve-2', 'recarver', 19.3, 47.5, -9, 270);
 t.data.airs = [{ air: 'props', at: [4, 46, -4], r: 8 }];
