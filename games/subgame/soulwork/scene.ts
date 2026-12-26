@@ -22,6 +22,9 @@ const FLOORS: Record<string, string> = { stone: '#a8a39a', mud: '#837e77', plank
 const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: '#5b5852', earth: '#625c54', counter: '#6b655c', crate: '#77705f', pillar: '#8a867e', roof: '#5f5b56', rock: '#5f5c56', rail: '#4f4b46', wood: '#57524b', lead: '#4c4a48', iron: '#4a4846', door: '#4f473d' };
 /** The sky is the paper itself, and what is far away fades into it. */
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
+/** A cell of painted parts, near by and in its simple form, and the wider cell that stands for it when all around it is far off. */
+interface Swap { x: number; z: number; near: Thing; far: Thing; plain: boolean; wide?: Wide }
+interface Wide { it: Thing; of: Swap[] }
 const CELL = 20;
 /** The same for the painted parts, which are light. */
 const WIDE = 32;
@@ -105,7 +108,7 @@ export class Scene {
     if (!this.painted('plate', 'basket')) s.model('plate', [{ kind: 'box', size: [2.4, 0.16, 2.4], at: [0, -0.08, 0], color: '#737a84', bevel: 0.03 }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [-1.1, 0.55, 1.1], color: '#50555c' }, { kind: 'box', size: [0.1, 1.1, 0.1], at: [1.1, 0.55, 1.1], color: '#50555c' }]);
     s.model('mark', [{ kind: 'sphere', radius: 0.07, color: '#b03a26', bright: true }], 'shine');
     s.model('spark', [{ kind: 'sphere', radius: 0.08, detail: 4, color: '#f0a040', bright: true }], 'shine'); s.model('chip', [{ kind: 'box', size: [0.09, 0.09, 0.09], color: '#3a3733' }]);
-    s.model('flash', [{ kind: 'sphere', radius: 0.26, detail: 8, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
+    s.model('flash', [{ kind: 'sphere', radius: 0.14, detail: 10, color: '#24211e50', bright: true }], 'clear'); s.model('dust', [{ kind: 'sphere', radius: 0.13, detail: 5, color: '#5d585038' }], 'clear'); s.model('drop', [[0, 0, 0], [0.2, 0.17, 0.1], [-0.17, 0.26, -0.12], [0.06, -0.24, -0.2]].map((at) => ({ kind: 'sphere' as const, radius: 0.05, detail: 5, scale: [0.8, 1.7, 0.8] as [number, number, number], at: at as [number, number, number], color: '#5f5a52' }))); s.model('lead', [{ kind: 'sphere', radius: 0.09, detail: 5, color: WARM, bright: true }], 'shine');
     // Edges darker than the middle would look like a hole: it is one even wash.
     s.model('shade', [{ kind: 'cylinder', radius: 1, height: 0.02, color: '#1b1a187a', bright: true }], 'clear'); s.model('pillow', [{ kind: 'box', size: [0.72, 0.2, 0.46], at: [0, 0.11, 0], color: '#cfcabf', bevel: 0.09 }]);
     s.model('junk', [{ kind: 'box', size: [1.1, 1.5, 0.6], color: '#4a443d', bevel: 0.04 }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [-0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [0.45, -0.9, 0.2], color: '#37322d' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [-0.45, -0.9, 0.2], color: '#37322d' }]);
@@ -145,10 +148,12 @@ export class Scene {
     const stage = this.stage, own: Built = { needs: needs(a), things: new Set(), models: [] }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
     const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, def); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: 0.75 }))];
+    // Only what a lamp reaches is cut into small pieces for its light.
+    const lit = new Set<string>(), half = (p: Part): number => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : 4);
     const put = (x: number, z: number, p: Part, look = ''): void => {
-      // Painted blocks lie in wider cells, one for each picture; dark ones keep a little of their own shade.
-      const pic = kit ? GROUND[look] ?? GROUND[look.split('-')[0]] ?? '' : '', wide = pic ? CELL * 2 : CELL, k = `${pic}:${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff';
-      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p);
+      // Painted blocks lie in wider cells, those in the light of a lamp apart from the rest, one for each picture; dark ones keep a little of their own shade.
+      const pic = kit ? GROUND[look] ?? GROUND[look.split('-')[0]] ?? '' : '', near = lamps.some((l) => Math.hypot(l.at[0] - x, l.at[2] - z) < l.radius + half(p)), wide = near ? CELL * 2 : pic ? CELL * 4 : CELL, k = `${pic}:${near ? 'lit' : ''}${Math.floor(x / wide)},${Math.floor(z / wide)}`; if (pic) p.color = SHADE[look] ?? '#ffffff';
+      let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k);
     };
     for (const f of a.floors) if (f.bears !== undefined) {
       const name = `f-${a.id}-${own.models.length}`, xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]), long = Math.max(...zs) - Math.min(...zs), wide = Math.max(...xs) - Math.min(...xs);
@@ -179,15 +184,19 @@ export class Scene {
       const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const k = `${sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', ''))}:${Math.floor(x / WIDE)},${Math.floor(z / WIDE)}`.replace(/^parts:.*/, `parts:${Math.floor(x / WIDE / 2)},${Math.floor(z / WIDE / 2)}`); let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
       if (MODELS['p-sign']) for (const q of a.signs ?? []) lay(q.at[0], q.at[2], { kind: 'glb', name: 'p-sign', at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] });
+      const wide = new Map<string, { parts: Part[]; look: { image: string; fit: 'file' }; of: Swap[] }>();
       for (const [k, parts] of drawn) {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
         if (k.startsWith('parts:')) { s.model(`k-${a.id}-${k}`, parts, { image: 'parts', fit: 'file' }); s.add(`k-${a.id}-${k}`); yield; continue; }
         const name = `k-${a.id}-${k}`, plain = parts.map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far' } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * WIDE), look = { image: pic, fit: 'file' as const };
-        s.model(name, parts, look); yield; s.model(name + '-far', plain, look); this.swaps.push({ x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }) }); yield;
+        s.model(name, parts, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(name), far: s.add(name + '-far', { visible: false }), plain: false }; this.swaps.push(swap);
+        const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...plain); g.of.push(swap); yield;
       }
+      // Four cells that are all far off are drawn at once.
+      for (const [k, g] of wide) if (g.of.length > 1) { const name = `k-${a.id}-${k}-wide`; s.model(name, g.parts, g.look); const w: Wide = { it: s.add(name, { visible: false }), of: g.of }; for (const q of g.of) q.wide = w; yield; }
     }
-    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { cut: 3, lamps, ...(pic ? { image: pic, tile: TILE } : {}) }); s.add(name); yield; }
+    for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0]; s.model(name, parts, { ...(lit.has(k) ? { cut: 3, lamps } : {}), ...(pic ? { image: pic, tile: TILE } : {}) }); s.add(name); yield; }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
       if (!own.models.includes('scale-lamp-' + a.id)) s.model('scale-lamp-' + a.id, [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: sheetOf(kitOf(a), 'p-lamp'), fit: 'file' }); stage.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'clear' });
@@ -297,7 +306,7 @@ export class Scene {
   /** Not in the first moment of a play or after waking: nobody has seen them there yet. */
   private seenOnce = false;
   /** What was thrown flies as a small dark lump. */
-  private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: { x: number; z: number; near: Thing; far: Thing }[] = [];
+  private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: Swap[] = [];
   private toss(): void { const l = this.world.parts.flying(); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** What comes down from above: its shadow grows for three seconds, in the last one the thing itself is seen falling. Pillows lie where they were thrown. */
   private falling: { dark: Thing; it: Thing }[] = []; private soft: Thing[] = [];
@@ -337,7 +346,8 @@ export class Scene {
     this.toss(); this.rain();
     // Far off the pool of light draws in and is gone, so that it costs nothing.
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
-    for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z), far = d > PLAIN + (q.far.visible ? -2 : 2); on(q.near, !far); on(q.far, far); }
+    for (const q of this.swaps) { const d = Math.hypot(q.x - look.eye.x, q.z - look.eye.z); q.plain = d > PLAIN + (q.plain ? -2 : 2); }
+    for (const q of this.swaps) { const all = !!q.wide && q.wide.of.every((o) => o.plain); on(q.near, !q.plain); on(q.far, q.plain && !all); if (q.wide) on(q.wide.it, all); }
     for (const b of this.boards) on(b.it, !w.gone.has(b.floor));
     for (const d of this.doors) on(d.it, !w.did(d.id));
     // What the eye itself runs into is left out.

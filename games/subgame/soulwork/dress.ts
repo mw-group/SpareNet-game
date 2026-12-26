@@ -28,6 +28,8 @@ export interface Dressed { parts: { x: number; z: number; part: Part }[]; /** Th
 
 /** Parts are stretched by no more than this, so that the brush strokes keep their size. */
 const LEAST = 0.48, MOST = 1.5;
+/** Metres from which the relief of a rock is still seen as more than its picture. */
+const SEES = 6;
 /** How often a part of `size` goes into `long`, or 0 if it would be stretched too far. */
 const times = (long: number, size: number): number => { const n = Math.max(1, Math.round(long / size)), k = long / n / size; return k >= LEAST && k <= MOST ? n : 0; };
 
@@ -48,6 +50,11 @@ function box(f: Floor): { x0: number; z0: number; x1: number; z1: number } | nul
 /** How high a sloping rectangle lies at x, z. */
 function level(f: Floor, x: number, z: number): number {
   const b = box(f)!, at = (px: number, pz: number): number => f.p.find((p) => p[0] === px && p[1] === pz)![2], y = at(b.x0, b.z0); return y + (at(b.x1, b.z0) - y) * (x - b.x0) / (b.x1 - b.x0) + (at(b.x0, b.z1) - y) * (z - b.z0) / (b.z1 - b.z0);
+}
+
+/** How far x, z is from the middle line of a wall. */
+function apart(w: Wall, x: number, z: number): number {
+  const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], k = Math.max(0, Math.min(1, ((x - w.a[0]) * dx + (z - w.a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(w.a[0] + dx * k - x, w.a[1] + dz * k - z);
 }
 
 /** Where the light comes from, and how strong the sun and the shade are: the stage lights everything with the same numbers. */
@@ -136,6 +143,9 @@ export function dress(a: Area, kit: Kit): Dressed {
     }
     return sum;
   };
+  /** Whether somebody can stand so near before this piece of rock, `nx`, `nz` its face (0, 0: from any side), that he sees more than its simple form. */
+  const seen = a.floors.filter((f) => f.look !== 'unseen').map((f) => ({ p: f.p, x0: Math.min(...f.p.map((c) => c[0])), x1: Math.max(...f.p.map((c) => c[0])), z0: Math.min(...f.p.map((c) => c[1])), z1: Math.max(...f.p.map((c) => c[1])), y0: Math.min(...f.p.map((c) => c[2])), y1: Math.max(...f.p.map((c) => c[2])) }));
+  const close = (x: number, y: number, z: number, nx: number, nz: number): boolean => seen.some((f) => f.y1 > y - 7 && f.y0 < y + 7 && Math.hypot(Math.max(f.x0 - x, 0, x - f.x1), Math.max(f.z0 - z, 0, z - f.z1)) < SEES && (!(nx || nz) || f.p.some((c) => (c[0] - x) * nx + (c[1] - z) * nz > 1.6)));
   for (const w of a.walls) {
     if (out.gone.has(w)) continue;
     const s = kit.walls[w.look], [e0, e1] = w.look === 'low' ? round(w) : [0, 0], l0 = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) || 1, ux = (w.b[0] - w.a[0]) / l0, uz = (w.b[1] - w.a[1]) / l0, ax = w.a[0] - ux * e0, az = w.a[1] - uz * e0, long = l0 + e0 + e1, dx = ux * long, dz = uz * long, all = w.y1 - w.y0; if (!s || w.door || !made(s.top) || !s.mid.every(made) || !inside((w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2)) continue;
@@ -154,11 +164,22 @@ export function dress(a: Area, kit: Kit): Dressed {
     const rest = all - s.high, alone = !s.mid.length || rest < 4 * LEAST; let m = 0, k = 1, ck = 1;
     if (cap && alone) ck = all / s.high; else { const h = cap ? rest : all; m = Math.max(1, Math.round(h / 4)); k = h / m / 4; }
     if (k < 0.3 || k > MOST || ck < LEAST || ck > (s.tall ?? MOST)) continue;
-    for (let i = 0; i < n; i++) for (let q = 0; q < m + (cap ? 1 : 0); q++) for (const f of ways) {
-      const u = (i + 0.5) / n, name = q === m ? s.top : s.mid[(i + q) % s.mid.length], out = s.front ? (behind(f) ? 0.1 : fore) * (f ? -1 : 1) : 0;
-      // Far down nobody sees more than the simple form.
-      // Pieces side by side reach a finger into each other, one a little thicker, or the sky would shine through as a thin line.
-      put(behind(f) || m - q > 3 ? plain(s.mid[0] ?? name) : name, ax + dx * u + nx * out, w.y0 + q * 4 * k, az + dz * u + nz * out, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? shadeOf(nx * (f ? -1 : 1), nz * (f ? -1 : 1), pale) : undefined);
+    for (let i = 0; i < n; i++) for (const f of ways) {
+      const u = (i + 0.5) / n, px = ax + dx * u, pz = az + dz * u, off = s.front ? (behind(f) ? 0.1 : fore) * (f ? -1 : 1) : 0, fx = nx * (f ? -1 : 1), fz = nz * (f ? -1 : 1);
+      // Far down, or where nobody comes near, nobody sees more than the simple form.
+      const simple = (q: number): boolean => behind(f) || m - q > 3 || (!!s.front && !close(px, w.y0 + (q + 0.5) * 4 * k, pz, fx, fz));
+      for (let q = 0; q < m + (cap ? 1 : 0);) {
+        // One simple piece of rock stands for three.
+        const deep = s.front && q + 3 <= m && simple(q) && simple(q + 1) && simple(q + 2) ? 3 : 1, name = q === m ? s.top : s.mid[(i + q) % s.mid.length];
+        // Pieces side by side reach a finger into each other, one a little thicker, or the sky would shine through as a thin line.
+        put(simple(q) ? plain(q === m ? name : s.mid[0] ?? name) : name, px + nx * off, w.y0 + q * 4 * k, pz + nz * off, turn + (s.front ? f : ((i + q) % 2) * 180), [wide / 4 + (s.front || n < 2 ? 0 : 0.005), q === m ? ck : k * deep, s.front ? (behind(f) ? 0.17 : fold) : Math.max(0.8, w.t / s.deep) + ((i + q) % 2) * 0.012], s.front ? shadeOf(fx, fz, pale) : undefined); q += deep;
+      }
+    }
+    // The low wall is open at its ends: where it meets nothing, a thin piece across shuts it.
+    if (w.look === 'low') for (const i of [0, 1]) {
+      const [px, pz] = i ? w.b : w.a, side = i ? 1 : -1;
+      if (a.walls.some((q) => q !== w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.y0 < w.y0 + 0.3 && q.y1 > w.y1 - 0.3 && apart(q, px, pz) < q.t / 2 + 0.15)) continue;
+      const thick = Math.max(0.8, w.t / s.deep); put(s.top, px - ux * side * 0.012, w.y0, pz - uz * side * 0.012, turn + 90, [thick * 0.5 * 1.03 / 4, ck, 0.03]);
     }
     // The rock under stairs goes up with them, in steps that the slab hides, or one would look in from the side.
     if (stairs) for (let c = Math.round(long / 2), i = 0; i < c; i++) {
@@ -178,7 +199,9 @@ export function dress(a: Area, kit: Kit): Dressed {
     const high = p.y1 - p.y0 + 0.05, m = Math.max(1, Math.round(high / 4)), wide = Math.max(1, p.t / 0.6);
     // Close under a roof the sun does not reach it: one bright side would look like a slit in the wall.
     const dim = a.floors.some((f) => { const h = f.p.reduce((q, c) => q + c[2], 0) / f.p.length; return h > p.y0 + 2.5 && h < p.y0 + 5 && over(f, p.x, p.z); }) ? DIM : undefined;
-    for (let k = 0; k < m; k++) put(m - k > 3 ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4, wide], dim);
+    for (let k = 0; k < m;) {
+      const simple = (q: number): boolean => m - q > 3 || !close(p.x, p.y0 + (q + 0.5) * high / m, p.z, 0, 0), deep = k + 3 <= m && simple(k) && simple(k + 1) && simple(k + 2) ? 3 : 1; put(simple(k) ? plain(kit.pier) : kit.pier, p.x, p.y0 + k * high / m, p.z, p.turn + (k % 2) * 180, [wide, high / m / 4 * deep, wide], dim); k += deep;
+    }
   }
   // Heaps of crates: as many as fit side by side, behind and on each other.
   if (made(kit.crates)) for (const w of a.walls) {
