@@ -596,6 +596,7 @@ const items: Record<string, Item> = {
     ] },
   'lined-head': {
     name: ['Lined Cap', '綿入れの帽子', '夹层帽'],
+    use: ['Light.', '軽い。', '很轻。'],
     text: [
       'Something crackles in the lining. Paper.\nSlips from the morning scale, folded very small.',
       '裏地の中で、かさかさ鳴る。紙だ。\n朝の秤札が、小さく小さく畳んである。',
@@ -603,7 +604,7 @@ const items: Record<string, Item> = {
     ] },
   'lined-body': {
     name: ['Lined Coat', '綿入れの上着', '夹衣'],
-    use: ['What is sewn into the hem stays with you: when you fall, a little of your weight is not dropped.', '裾に縫いこんだぶんは、身を離れない。倒れても、重みを少しだけ落とさずにすむ。', '缝在衣摆里的不会掉。倒下的时候，身上的重量留得住一点。'],
+    use: ['Of middling weight. When you fall, a little of what you carry stays sewn in the hem.', 'ほどほどの重さ。倒れても、裾に縫いこんだぶんの重みは落とさずにすむ。', '不轻不重。倒下的时候，缝在衣摆里的那一点重量不会掉。'],
     text: [
       'Everyone on the street wears one, in summer too.\nThe hem has been unpicked and sewn up more often than the elbows.',
       '通りの者は、夏でもこれを着る。\n肘よりも、裾のほうが、何度もほどいて縫いなおしてある。',
@@ -611,6 +612,7 @@ const items: Record<string, Item> = {
     ] },
   'lined-arms': {
     name: ['Double Cuffs', '二重の袖口', '双层袖口'],
+    use: ['Light.', '軽い。', '很轻。'],
     text: [
       'The left cuff is heavier than the right.\nOne learns to swing that arm a little less.',
       '左の袖口が、右より重い。\nそのうち、左の腕をあまり振らずに歩くようになる。',
@@ -618,6 +620,7 @@ const items: Record<string, Item> = {
     ] },
   'lined-legs': {
     name: ['Lined Trousers', '綿入れの袴', '夹裤'],
+    use: ['Light.', '軽い。', '很轻。'],
     text: [
       'The knees are patched three deep.\nOne has to kneel to get at what is under the floor.',
       '膝に、つぎが三枚重ねてある。\n床下のものは、膝をつかないと取れない。',
@@ -664,7 +667,7 @@ const items: Record<string, Item> = {
     ] },
   'casting-spike': {
     name: ['Sprue Spike', '湯口の釘', '浇口钉'],
-    use: ['Thrown. Each costs a little of the weight you carry, and makes the foe heavier and slower. Fetch them once it is down.', '投げて使う。一本ごとに抱えた重みを少し使い、相手を重く、遅くする。倒せば拾える。', '投出去用。每支花掉身上一点重量，钉中的怪变沉变慢。打倒以后捡得回来。'],
+    use: ['Thrown. Each uses a little of your weight and slows the foe. A foe holds five; more glance off. Fetch them once it is down.', '投げる。重みを少し使い、刺さった相手は遅くなる。一体に五本まで、あとは弾かれる。倒せば拾える。', '投出去用。每支花一点重量，钉中的变慢。一只最多钉五支，再投会弹开。打倒后捡得回来。'],
     text: [
       'What stays in the channel when a mould is full. One breaks it off and throws it back in the pool.\nSomebody ground this one to a point, and took a long time over it.',
       '鋳型が満ちたあと、注ぎ口に残る切れ端。折って、池に戻す決まりだ。\nこの一本は、誰かが尖らせてある。ずいぶん時間をかけて。',
@@ -672,7 +675,7 @@ const items: Record<string, Item> = {
     ] },
   'half-mold': {
     name: ['Half a Mould', '片側の鋳型', '半只模子'],
-    use: ['Takes the print of each blow it stops. The same blow from the same kind of foe is far easier to stop again.', '防いだ一撃の形が残る。同じ敵の同じ技なら、二度目からは、ほとんど疲れずに防げる。', '挡过的招会印在里面。同一种怪的同一招，第二次起挡得几乎不费力。'],
+    use: ['Keeps the print of the last blow it stopped. While it does, that same blow is far easier to stop.', '最後に防いだ一撃の形が残る。残っているあいだ、同じ技なら、ほとんど疲れずに防げる。', '印着最近挡过的那一招。同一招再来，挡得几乎不费力。换一招，就重新印过。'],
     text: [
       'For casting blocks. The other half is missing.\nThe inside is not quite square. Somebody has rounded one corner with a thumb.',
       '四角い鉛を鋳る型。もう片側はない。\n内側は、あまり四角くない。角がひとつ、親指でまるめてある。',
@@ -680,6 +683,7 @@ const items: Record<string, Item> = {
     ] },
   'caster-head': {
     name: ['Caster\'s Hood', '鋳方の頭巾', '铸工的兜帽'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Oilcloth, with a slit for the eyes.\nThrough it one sees the mould. One does not see the shelves.',
       '油をひいた布。目のところに、細い隙間がある。\nそこから、鋳型は見える。棚は見えない。',
@@ -687,7 +691,7 @@ const items: Record<string, Item> = {
     ] },
   'caster-body': {
     name: ['Caster\'s Apron', '鋳方の前掛け', '铸工的围裙'],
-    use: ['Cold lead will not cling to you.', '冷たい鉛が、身につかない。', '冷铅沾不到身上。'],
+    use: ['Of middling weight. Cold lead will not cling to you.', 'ほどほどの重さ。冷たい鉛が、身につかない。', '不轻不重。冷铅沾不到身上。'],
     text: [
       'Oiled so often that it stands up by itself.\nThere is a pocket on the inside, as large as the spout of a jug.',
       '何度も油をひいて、ひとりで立つほど固い。\n裏に、隠しがひとつ。水差しの口が、ちょうど入る大きさだ。',
@@ -695,6 +699,7 @@ const items: Record<string, Item> = {
     ] },
   'caster-arms': {
     name: ['Caster\'s Gloves', '鋳方の手袋', '铸工的手套'],
+    use: ['Light.', '軽い。', '很轻。'],
     text: [
       'They reach to the elbow.\nOnly the right thumb has worn through.',
       '肘まである長い手袋。\n穴があいているのは、右の親指だけだ。',
@@ -702,6 +707,7 @@ const items: Record<string, Item> = {
     ] },
   'caster-legs': {
     name: ['Caster\'s Clogs', '鋳方の木靴', '铸工的木鞋'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Thick wooden soles, to stand clear of the lead.\nThe heels are worn round, from turning on one spot.',
       '鉛に浸からないよう、底を厚くした木の靴。\n同じ場所でふり返ってばかりいて、かかとが丸い。',
@@ -748,6 +754,7 @@ const items: Record<string, Item> = {
     ] },
   'bearer-head': {
     name: ['Carrying Ring', '頭当て', '头垫'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'A ring of cloth, to set a load on.\nIt is pressed flat on one side only.',
       '荷を載せるための、輪にした布。\n片側だけが、ぺしゃんこだ。',
@@ -755,7 +762,7 @@ const items: Record<string, Item> = {
     ] },
   'bearer-body': {
     name: ['Quilted Shoulders', '肩当てつきの綿入れ', '垫肩厚衣'],
-    use: ['The more weight you carry, the less a blow hurts.', '重みを抱えているほど、打たれても痛くない。', '身上带得越重，挨打越不疼。'],
+    use: ['Rather heavy. The more weight you carry, the less a blow hurts.', 'やや重い。重みを抱えているほど、打たれても痛くない。', '有点重。身上带得越重，挨打越不疼。'],
     text: [
       'A tag is pinned to the lining. "Your turn."\nThe pin has rusted fast.',
       '裏地に、小さな札が留めてある。「次はあなた」\n留め針は、錆びて動かない。',
@@ -763,6 +770,7 @@ const items: Record<string, Item> = {
     ] },
   'bearer-arms': {
     name: ['Bearer\'s Mitts', '担ぎ手の手甲', '背负人的手套'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'The palms are whole. The backs are worn through.\nThey must have lain under something for years.',
       '手のひらは、傷んでいない。甲のほうが、すり切れている。\n長いあいだ、何かの下に敷かれていたらしい。',
@@ -770,6 +778,7 @@ const items: Record<string, Item> = {
     ] },
   'bearer-legs': {
     name: ['Bearer\'s Leggings', '担ぎ手の脚絆', '背负人的绑腿'],
+    use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Bound tight from ankle to knee.\nThe knots are at the back, where somebody else had to tie them.',
       '足首から膝まで、固く巻いてある。\n結び目は後ろ。誰かに結んでもらわないと、できない場所だ。',
