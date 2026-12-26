@@ -532,7 +532,7 @@ export class Scene {
     const w = this.world, s = this.stage; this.time += dt;
     s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field'; this.far.alone(open); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
-    this.toss(); this.rain(); this.leads.update(w, dt);
+    this.toss(); this.rain(); this.leads.update(w, dt, this.step > 0);
     // A hot iron smokes a little, beside his right thigh.
     if (w.hot && this.arms.right === 'smoothing-iron' && w.hero.stance !== 'dead' && (this.steam -= dt) <= 0) { this.steam = 0.45; const h = w.hero, q = h.face / DEG; this.burst('dust', { x: h.x + Math.cos(q) * 0.35, y: h.y + 0.75, z: h.z - Math.sin(q) * 0.35 }, 1, 0.5, 1.1, 0.7); }
     // Of the other areas only ground and rock, except close to the way that leads there.

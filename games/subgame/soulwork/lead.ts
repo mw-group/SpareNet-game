@@ -48,7 +48,8 @@ export class Lead {
   private row<T>(l: readonly T[], things: Thing[], make: () => Thing, put: (it: Thing, q: T, i: number) => void): void {
     for (let i = 0; i < Math.max(l.length, things.length); i++) { const it = things[i] ??= make(), on = i < l.length; if (it.visible !== on) it.visible = on; if (on) put(it, l[i], i); }
   }
-  update(w: World, dt: number): void {
+  /** `faint`: he is drawn faintly, or not at all; then what sticks to his legs is not drawn either. */
+  update(w: World, dt: number, faint = false): void {
     const h = w.hero, p = w.parts;
     // The post he drove into the ground, standing or fallen over; the slab over him while he lies.
     const post = p.post(h); if (post || this.post?.visible) { const it = this.post ??= this.add('post'); if (it.visible !== !!post) it.visible = !!post; if (post) { it.x = post.x; it.z = post.z; it.y = post.y + (post.down ? 0.1 : -0.15); it.rx = post.down ? 90 : 0; it.ry = post.x * 50; } }
@@ -56,7 +57,7 @@ export class Lead {
     this.row(p.pools(h), this.strips, () => this.add('cold'), (it, q) => { const k = Math.min(1, q.left / DRIES); it.x = q.x; it.y = q.y + 0.01 + (q.id % 6) * LAYER; it.z = q.z; it.ry = q.face; it.scale(Math.max(0.05, q.wide * k), 1, q.long); });
     this.row(p.nails(h).flatMap((n) => Array.from({ length: Math.min(3, n.count) }, (_, i) => ({ ...n, i }))), this.lying, () => this.add('nail'), (it, q) => { it.x = q.x + (q.i - 1) * 0.13; it.y = q.y + 0.05; it.z = q.z + (q.i % 2) * 0.1; it.ry = q.x * 200 + q.i * 70; });
     this.row((p.flying() as readonly Shot[]).filter((s) => s.what === 'casting-spike'), this.flies, () => this.add('nail'), (it, s) => { it.x = s.x; it.y = s.y; it.z = s.z; it.ry = Math.atan2(s.vx, s.vz) * DEG; it.rx = -Math.atan2(s.vy, Math.hypot(s.vx, s.vz)) * DEG; });
-    this.holds(w); const on = !!h.mired && h.stance !== 'dead'; if (on && !this.legs.length) this.legs = this.shins().map((j) => this.add('coat', j)); for (const it of this.legs) if (it.visible !== on) it.visible = on;
+    this.holds(w); const on = !!h.mired && h.stance !== 'dead' && !faint; if (on && !this.legs.length) this.legs = this.shins().map((j) => this.add('coat', j)); for (const it of this.legs) if (it.visible !== on) it.visible = on;
     const down = p.lumps?.(h) ?? [];
     for (let i = 0; i < Math.max(down.length, this.blocks.length); i++) {
       const b = this.blocks[i] ??= { it: this.add('block'), dark: this.add('shade') }, q = down[i], show = !!q; if (b.it.visible !== show) b.it.visible = show; if (b.dark.visible !== (show && !q!.down)) b.dark.visible = show && !q!.down; if (!q) continue;
