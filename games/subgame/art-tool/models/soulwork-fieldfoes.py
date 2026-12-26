@@ -47,13 +47,12 @@ foe('sw-moves-rummager', 'the rummager', 'sw-rummager', IDLE, """  1 notice, 0.6
   3 run, 0.50 s, loop, two steps at 5.0 m/s: flees with the bundle, one hand behind on its knot.
   4 swing, 1.60 s, HIT 0.62-0.84: takes the bundle off the shoulder by its knot with both hands, winds round with it (held 0.28-0.55, bundle low behind the hip), then swings it once all round itself level at hip height, 1.7 m far, is carried round by it, sits down for a moment, shoulders it again.
   5 swing2, 2.20 s, HIT 0.85-1.12: the same with a bundle in which there is lead: it can hardly be lifted, drags along the floor in the wind up (held 0.45-0.78), then flies wide, 2.2 m, and pulls the little one off its feet so that it lies on the belly behind it until 1.7.
-  6 heavy, 1.10 s, loop, two steps at 1.7 m/s: carries a bundle full of lead: bent to the floor, knees shaking, bundle low on the hips.
-  7 scatter, 3.00 s: struck; the bundle has burst at 0.0 (the game hides 'bundle', shows 'rags'): it throws up its hands, drops on its seat at 0.35, legs apart, and sorts: this to the left, that to the right, holds one up, no; at 2.6 it ties the sheet together again and gets up.
-  8 hurt, 0.40 s: a hop and a jerk, both hands to the bundle.
-  9 open, 2.20 s, loose end: falls on its back onto the bundle like a beetle, arms and legs up, tired. Ends there.
-  10 killed, 1.60 s, from the last pose of open: """ + STAB.format('the breast, slanting downwards,') + """; Ends lying.
-  11 rise, 0.80 s, from the last pose of killed up into idle.
-  12 die, 2.20 s: gets smaller and smaller over its bundle, puts both arms round it, lays the head on it as on a pillow, still.""",
+  6 scatter, 3.00 s: struck; the bundle has burst at 0.0 (the game hides 'bundle', shows 'rags'): it throws up its hands, drops on its seat at 0.35, legs apart, and sorts: this to the left, that to the right, holds one up, no; at 2.6 it ties the sheet together again and gets up.
+  7 hurt, 0.40 s: a hop and a jerk, both hands to the bundle.
+  8 open, 2.20 s, loose end: falls on its back onto the bundle like a beetle, arms and legs up, tired. Ends there.
+  9 killed, 1.60 s, from the last pose of open: """ + STAB.format('the breast, slanting downwards,') + """; Ends lying.
+  10 rise, 0.80 s, from the last pose of killed up into idle.
+  11 die, 2.20 s: gets smaller and smaller over its bundle, puts both arms round it, lays the head on it as on a pillow, still.""",
   'Three to five of them at once, 2 to 10 metres away, mostly from behind.', "Quick, busy, absent-minded, like a bird on the ground: jerks and pauses, never smooth. It is not angry with anybody, it is only looking. The bundle is heavier than itself and always half a beat late.")
 
 foe('sw-moves-household', 'the Household in its first shape, a house on six legs', 'sw-household', IDLE, """  1 notice, 2.0 s, from the first pose of 'count': the lamp curtains are drawn aside together, the house lifts itself on its legs, front first, shakes dust off the roof, the door turns to the front. Ends in idle.
