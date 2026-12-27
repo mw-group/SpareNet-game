@@ -266,7 +266,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     for (const w of row) out.gone.add(w);
   }
 
-  yield* flats(a, kit, out, under); if (a.id === 'chain') { const round = mouths(a, out); bound(a, out, round); irons(out); } if (a.id === 'high') limed(a, out);
+  yield* flats(a, kit, out, under); if (a.id === 'chain') { const round = mouths(a, out); bound(a, out, round); irons(out); } if (a.id === 'high') { limed(a, out); arches(a, out); }
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -737,6 +737,23 @@ function irons(out: Dressed): void {
     if (k === 2 || k === 5) { const n = Math.max(1, Math.floor(wide / 5)); for (let i = 0; i < n; i++) { const u = (i + 0.3 + 0.4 * die(x + z + i)) / n * wide - wide / 2, up = 0.8 - foot + die(z - x + i) * 1.4; for (let b = 0; b < 3; b++) if (Math.abs(u) < wide / 2 - 0.9) on(u + (die(i * 3 + b) - 0.5) * 0.2, up + b * 0.27, 1.3 + die(i + b * 7) * 0.4, 0.25, 0.012 + b * 0.003, (die(b + x) - 0.5) * 7, 'planks', dimmed(was, 0.85 + 0.2 * die(b + i))); } }
   }
   out.faces.push(...more);
+}
+/** The round frames of the high pan (docs/ARCHES.md): half the width and the height of the square hole they stand in, and the line under the middle of the ring: its middle and its half axes. */
+const FRAMES: Record<string, { half: number; high: number; mid: number; line: [number, number]; blind?: boolean }> = { 'p-higharch': { half: 3.5, high: 8.4, mid: 4.9, line: [3.6, 3.6] }, 'p-highround': { half: 2.5, high: 5.9, mid: 2.95, line: [2.4, 2.85] }, 'p-highblind': { half: 2, high: 5, mid: 3, line: [1.8, 1.8], blind: true } };
+/** The hole in the wall stays square, the part is only the ring of stones: the corners between them are wall, as thick, in its picture and tone. Behind a walled-up arch the wall is darker. */
+function arches(a: Area, out: Dressed): void {
+  for (const p of a.props) {
+    const f = FRAMES[p.model]; if (!f) continue; const [x, y, z] = p.at, yaw = p.yaw ?? 0, [sx, sy] = Array.isArray(p.scale) ? p.scale : [p.scale ?? 1, p.scale ?? 1], { half, high, mid, line: [w, h] } = f;
+    const beside = out.faces.flatMap((q) => (q.pic === 'white' && q.part.kind === 'glb' && q.part.name.startsWith('p-face-') && q.part.at && q.part.color && Math.abs(q.part.at[1] - y) < 6 && !q.part.turn?.[0] && Math.abs(Math.sin(((q.part.turn?.[1] ?? 0) - yaw) / DEG)) < 0.1 ? [{ d: Math.hypot(q.x - x, q.z - z), color: q.part.color }] : [])).sort((p, q) => p.d - q.d)[0]?.color ?? '#c8c6c2';
+    const lay = (points: [number, number][], depth: number, off: number, color: string): void => { out.faces.push({ x, z, pic: 'white', part: { kind: 'plate', points: points.map(([u, v]) => [u * sx, v * sy]), depth, at: [x + Math.sin(yaw / DEG) * off, y, z + Math.cos(yaw / DEG) * off], turn: [0, yaw, 0], color } }); };
+    if (f.blind) { lay([...Array.from({ length: 13 }, (_, i): [number, number] => { const t = Math.PI * i / 12; return [Math.cos(t) * w, mid + Math.sin(t) * h]; }), [-w, 0], [w, 0]], 0.03, 0.02, dimmed(beside, 0.62)); continue; }
+    for (const side of [1, -1]) for (const up of mid * 2 > high + 0.1 ? [1] : [1, -1]) {
+      const from = w > half ? Math.acos(half / w) : 0, to = mid + h > high ? Math.asin((high - mid) / h) : Math.PI / 2, edge = up > 0 ? high : 0;
+      const arc = Array.from({ length: 7 }, (_, i): [number, number] => { const t = from + (to - from) * i / 6; return [side * Math.cos(t) * w, mid + up * Math.sin(t) * h]; });
+      const all: [number, number][] = [...arc, ...(Math.abs(arc[6][1] - edge) > 0.02 ? [[arc[6][0], edge] as [number, number]] : []), [side * half, edge], ...(Math.abs(Math.abs(arc[0][0]) - half) > 0.02 ? [[side * half, arc[0][1]] as [number, number]] : [])];
+      lay(side * up > 0 ? all : all.reverse(), 0.8, 0, beside);
+    }
+  }
 }
 /** The whitewashed walls of the city on the pan, where one walks beside them: the whitewash does not reach down to the floor, there the stones are bare; and at the height of the hands it is rubbed bright, in stretches. */
 function limed(a: Area, out: Dressed): void {
