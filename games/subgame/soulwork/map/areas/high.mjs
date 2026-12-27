@@ -28,14 +28,18 @@ const mat = (n, x, z, y0, top) => { const y1 = top + 0.04; pad(x - 1.2, z - 1.2,
 pad(60, -78, 78, -56, 26, 'stone', THICK); wall(60, -78, 78, -78, 26, 6, HOUSE); wall(78, -78, 78, -56, 26, 6, HOUSE); wall(60, -56, 78, -56, 26, 6, HOUSE);
 wall(60, -78, 60, -56, 26, 6, { ...HOUSE, gaps: [[2.6, 5.4, 3], [17, 19.4, 3]] }); pad(59.4, -78.6, 78.6, -55.4, 32, 'roof');
 cliff(60, -77.4, 78, -77.4, -1.4, 26); cliff(77.4, -78, 77.4, -56, -1.4, 26); cliff(60, -56.6, 78, -56.6, -1.4, 26);
-block(64, -67.4, 68.6, -62.6, 26, 1.6, 'counter'); for (const [x, z] of [[62.4, -76.4], [65, -76.6], [76, -58.4], [73.6, -57.8]]) block(x - 0.9, z - 0.9, x + 0.9, z + 0.9, 26, 1.3, 'crate');
+block(64.7, -66, 67.9, -64, 26, 2.2, 'unseen'); prop('p-winch', 66.3, 26, -65, 180);
+// The rope of those who went up is kept, coiled, a basket for each: three by three, and room left for more.
+for (const [i, [x, z]] of [[62.4, -76.4], [65, -76.6], [76, -58.4], [73.6, -57.8]].entries()) { block(x - 0.95, z - 0.9, x + 0.95, z + 0.9, 26, 0.8, 'unseen'); for (const [k, [dx, dz]] of [[-0.48, -0.42], [0.47, -0.36], [i % 2 ? 0.4 : -0.38, 0.45]].entries()) prop('p-ropebasket', x + dx, 26, z + dz, (i * 83 + k * 131) % 360); }
 t.rest('winch', 64, 26, -72.4, 60, [62.6, 26, -71.6, 60]); door('way', 60, -75.3, 60, -72.7, 26, 2.95, [61.4, 26, -74]); sign('board-greet', 61, 26, -70.6, 90); item('house-rules', 'house-rules', 75.6, 26, -76);
 
 // ───── 2. The rim. Outside of it there is nothing. Where the railing stops, the ground is worn in lines that all lead outwards.
 pad(-52, -76, 60, -71, 26, 'stone', THICK); pad(28, -80, 38, -76, 26, 'stone', THICK); cliff(-52, -75.4, 60, -75.4, -1.4, 26); cliff(28, -79.4, 38, -79.4, 12, 26); cliff(28.6, -80, 28.6, -76, 12, 26); cliff(37.4, -80, 37.4, -76, 12, 26); cliff(-51.4, -76, -51.4, -54, -1.4, 26);
-const GAPS = [16, -8, -31]; low(-52, -76, 28, -76, 26, { gaps: GAPS.map((x) => [x + 51.2, x + 52.8]) }); low(38, -76, 60, -76, 26); low(28, -80, 38, -80, 26); low(28, -80, 28, -76, 26); low(38, -80, 38, -76, 26); low(-52, -76, -52, -71, 26); low(-52, -58, -52, -54, 26);
-for (const x of GAPS) for (const d of [-0.5, 0, 0.45]) pad(x + d - 0.05, -75.9, x + d + 0.05, -73.7 - d, 26.015, 'worn', { thick: 0.03 });
-sign('look-firstday', 35.4, 26, -78.8, 180); sign('board-weekly', 11, 26, -71.9, 180); item('crumbs-1', 'crumb', 29.4, 26, -79, { count: 5 }); for (const x of [14.4, -9.8]) block(x - 0.1, -76.3, x + 0.1, -76.1, 26, 1.7, 'wood');
+const GAPS = [15, -9, -31]; low(-52, -76, 28, -76, 26, { look: 'unseen', gaps: GAPS.map((x) => [x + 51.4, x + 52.6]) }); low(38, -76, 60, -76, 26, { look: 'unseen' });
+// The rail is laid in pieces of two metres; where it stops a slab lies, polished by all who went over it.
+for (let x = -51; x < 60; x += 2) if (x < 28 || x > 38) prop(GAPS.includes(x) ? 'p-rimgap' : 'p-rimrail', x, 26, -76); low(28, -80, 38, -80, 26); low(28, -80, 28, -75.8, 26); low(38, -80, 38, -75.8, 26); low(-52, -76, -52, -71, 26); low(-52, -58, -52, -54, 26);
+for (const x of GAPS) for (const d of [-0.5, 0, 0.45]) pad(x + d - 0.05, -74.97, x + d + 0.05, -73.7 - d, 26.015, 'worn', { thick: 0.03 });
+sign('look-firstday', 35.4, 26, -78.8, 180); sign('board-weekly', 11, 26, -71.9, 180); item('crumbs-1', 'crumb', 29.4, 26, -79, { count: 5 }); prop('p-broom', 8.6, 26, -71.42, 180); for (const x of [13.4, -10.8]) block(x - 0.1, -76.3, x + 0.1, -76.1, 26, 1.7, 'wood');
 // An empty cupboard on its way to the edge. Two of them see to it that nothing stays.
 block(1.4, -74.6, 2.4, -73.4, 26, 1.9, 'wardrobe'); foe('sweep-1', 'sweeper', 6, 26, -73.4, 270, { patrol: [[6, 26, -73.4], [22, 26, -73.4]] }); foe('sweep-2', 'sweeper', -24, 26, -73.4, 90, { patrol: [[-24, 26, -73.4], [-40, 26, -73.4]] });
 block(-46, -71, 44, -66.4, 0, 32.6, 'house'); wall(44, -71, 60, -71, 26, 5, HOUSE);
@@ -51,7 +55,7 @@ low(-52, -58, -46, -58, 32); low(-52, -70.6, -52, -58, 32); low(-52, -70.6, -46,
 wall(-46, -66.2, -30, -66.2, 32, 1.1, { t: 0.4, look: 'low' }); rail(-30, -66.2, -22, -66.2, 32, 36, 'low'); low(-22, -66.2, -2, -66.2, 36); rail(-2, -66.2, 6, -66.2, 36, 40, 'low'); low(-46, -58, -30, -58, 35.8); 
 under(-30, -22, -66.2, 31, 32, 36); under(-22, -2, -66.2, 31, 36, 36); under(-2, 6, -66.2, 31, 36, 40);
 // Rooms open on the passage: white oblongs where pictures hung, chairs nailed to the ceiling.
-block(-44, -66, -41.6, -65.2, 26, 2.2, 'wardrobe'); block(-37, -59.2, -34.6, -58.4, 26, 2.2, 'wardrobe'); block(-20, -66, -17.4, -65, 30, 0.7, 'bed'); block(-10.4, -59.4, -8, -58.4, 30, 2.2, 'wardrobe'); wall(-13, -66, -13, -61, 30, 5.5, { ...THIN, gaps: [[1.4, 3.8, 3]] });
+block(-44, -66, -41.6, -65.2, 26, 2.2, 'wardrobe'); block(-37, -59.2, -34.6, -58.4, 26, 2.2, 'wardrobe'); block(-20, -66, -17.4, -65, 30, 0.7, 'bed'); block(-10.4, -59.4, -8, -58.4, 30, 2.2, 'wardrobe'); wall(-13, -66, -13, -61, 30, 5.5, { ...THIN, gaps: [[1.5, 3.7, 3]] }); /* A door as they used it: the threshold is above. */ prop('p-high-door', -13, 30, -63.4, 90); for (const z of [-64.35, -62.45]) block(-13.15, z - 0.15, -12.85, z + 0.15, 30, 2.6, 'unseen');
 sign('look-ceiling', -40, 26, -62, 90); foe('up-1', 'inverted', -34, 26, -62, 270); foe('up-2', 'inverted', -6, 30, -62, 270); /* Where those hang who never came down again, the ceiling comes down to them: the old boards, trodden dark. */ pad(-38, -65.9, -30, -58.3, 29.8, 'planks', { thick: 0.2 }); pad(-12.6, -65.9, -2.4, -58.3, 33.8, 'planks', { thick: 0.2 }); item('plain-legs', 'plain-legs', -20.4, 30, -58.9); item('flask-better', 'flask-better', -11.8, 30, -65.2);
 // Nailed to the ceiling, feet up, as they were last used; and the rail they held on to.
 for (const [n, x, y, z, yaw] of [['chair', -43.6, 31.5, -60.2, 200], ['chair', -36.6, 31.5, -64.6, 20], ['table', -40.4, 31.5, -64.6, 90], ['chair', -19.4, 35.5, -59.8, 170], ['chair', -14.8, 35.5, -59.6, 215], ['bed', -5.6, 35.5, -60.2, 90], ['chair', 41, 46.6, -35.6, 300], ['chair', 26.6, 46.6, -22.8, 40]]) prop(`p-${n}`, x, y, z, yaw, 1, 180);
@@ -64,7 +68,7 @@ pad(6, -66, 44, -61, 40, 'ledge', SLAB); for (const x of [6.6, 14, 21.4, 28.8, 3
 pad(39, -61, 44, -38, 40, 'ledge', SLAB); for (const z of [-54.6, -46.6, -39]) block(39, z, 39.8, z + 0.8, 34, 5.5, 'pillar'); low(38.8, -61, 38.8, -38, 40); low(44, -66, 44, -38, 40);
 wall(44, -66, 44, -38, 34, 5.5, { ...HOUSE, gaps: [[8, 11, 3]] });
 for (const [n, x, z, h] of [[1, 25, -49, 30], [2, 16, -45, 26], [3, 33, -54, 28], [4, 12, -56, 24], [5, 35, -45.6, 32]]) if (n > 1) tied(`yard-${n}`, x, 34, z, h); else t.data.rings.push([x, 34, z]);
-block(24.8, -49.2, 25.2, -48.8, 34, 0.08, 'counter'); item('flask-more', 'flask-more', 25, 34, -48.2); sign('board-ring', 9, 34, -40.2, 180);
+item('flask-more', 'flask-more', 25, 34, -48.2); sign('board-ring', 9, 34, -40.2, 180);
 foe('knot-1', 'knotter', 28, 34, -51, 270); foe('up-3', 'inverted', 41.6, 34, -48, 270); pad(39.4, -50.4, 43.8, -45.6, 37.8, 'planks', { thick: 0.2 }); item('push-board', 'push-board', 42, 34, -64); item('loose-end', 'loose-end', 42.6, 40, -64.6);
 // In the darkest corner of the arcade somebody has hidden what he should have thrown down: a cupboard, and a chair turned to the wall.
 block(42.9, -41.3, 43.55, -39.2, 34, 2.2, 'wardrobe'); prop('p-chair', 41.5, 34, -39.1, 20); block(41.1, -39.5, 41.9, -38.7, 34, 1, 'unseen');
@@ -86,7 +90,7 @@ pad(-4, -38, 16, -35, 48, 'planks', SLAB); low(-4, -34.8, 13.2, -34.8, 48); mat(
 slope(-12, -34, -4, -27, 44, 48, 'w', 'steps', THICK); wall(-12, -34.2, -4, -34.2, 44, 9, THIN); wall(-12, -26.8, -4, -26.8, 44, 9, THIN);
 pad(-44, -38, -12, -21, 48, 'stone', THICK); wall(-44, -38, -12, -38, 48, 10, { ...HOUSE, gaps: [[4, 9, 7], [14, 19, 7]] }); low(-44, -38, -12, -38, 48); wall(-44, -38, -44, 4, 48, 10, { ...HOUSE, gaps: [[6, 11, 7], [30, 35, 7]] }); low(-44, -32, -44, -27, 48); low(-44, -8, -44, -3, 48); wall(-12, -38, -12, -21, 48, 10, { ...HOUSE, gaps: [[4, 11, 5]] }); wall(-44, -21, -12, -21, 48, 10, { ...HOUSE, gaps: [[8, 14, 6]] }); pad(-44.6, -38.6, -11.4, 4.6, 58, 'roof');
 cliff(-44, -37.4, -12, -37.4, 0, 48); cliff(-43.4, -38, -43.4, 4, 0, 48); cliff(-24.6, -21, -24.6, 4, 0, 48); cliff(-44, 3.4, -24, 3.4, 0, 48); cliff(-24, -21.6, -12, -21.6, 0, 48);
-foe('sweep-4', 'sweeper', -17, 48, -33, 180); pad(-25, -27, -13, -21.3, 51.8, 'planks', { thick: 0.2 }); foe('knot-3', 'knotter', -38, 48, -29.6, 90); foe('up-5', 'inverted', -19, 48, -24, 90); for (const [n, x, z] of [[1, -24, -30], [2, -36, -25]]) t.data.rings.push([x, 48, z]); item('plain-body', 'plain-body', -42, 48, -36); item('plain-arms', 'plain-arms', -14, 48, -36.4); item('crumbs-3', 'crumb', -13.6, 48, -22.6, { count: 8 });
+foe('sweep-4', 'sweeper', -17, 48, -33, 180); pad(-25, -27, -13, -21.3, 51.8, 'planks', { thick: 0.2 }); foe('knot-3', 'knotter', -38, 48, -29.6, 90); foe('up-5', 'inverted', -19, 48, -24, 90); for (const [n, x, z] of [[1, -24, -30], [2, -36, -25]]) t.data.rings.push([x, 48, z]); prop('p-broom', -28.6, 48, -21.82, 180); item('plain-body', 'plain-body', -42, 48, -36); item('plain-arms', 'plain-arms', -14, 48, -36.4); item('crumbs-3', 'crumb', -13.6, 48, -22.6, { count: 8 });
 // The best of all: an iron ring.
 pad(-44, -21, -24, 4, 48, 'stone', THICK); wall(-44, 4, -24, 4, 48, 10, HOUSE); wall(-24, -21, -24, 4, 48, 10, { ...HOUSE, gaps: [[15, 19, 5]] }); tied('best', -34, 48, -7, 10); sign('look-bareroom', -34, 48, -8.4, 0);
 slope(-24, -6, -20, -2, 48, 50, 'e', 'steps', THICK); wall(-24, -6.2, -20, -6.2, 44, 10.4, THIN); wall(-24, -1.8, -20, -1.8, 44, 10.4, THIN); pad(-23.6, -6.6, -20.4, -1.4, 54.4, 'roof');
@@ -103,7 +107,7 @@ door('farwindow', 20, 14.6, 20, 17.4, 50, 3.3, [18.6, 50, 16]); sign('look-farwi
 { const N = 10, X = (i) => 20.4 + (210 - 20.4) * i / N, Y = (i) => 50 - 58 * i / N; for (let i = 0; i < N; i++) slope(X(i), 14.5, X(i + 1), 17.5, Y(i + 1), Y(i), 'w', 'planks', { thick: 0.3 }); for (const z of [14.4, 17.6]) { rail(20.4, z, 210, z, 50, -8); rail(210, z, 215.8, z, -8, -8); } pad(210, 14.5, 216, 17.5, -8, 'planks', { thick: 0.3 }); /* level where it meets the street */ pad(20, 14.5, 20.4, 17.5, 50, 'planks', { thick: 0.3 }); }
 // Out of the dome to the north: a passage of doors. The second on the right is his. For once he had it right.
 pad(-3, 20, 3, 40, 50, 'stone', THICK); wall(-3, 20.4, -3, 40, 50, 5, HOUSE); wall(3, 20.4, 3, 40, 50, 5, { ...HOUSE, gaps: [[9, 11.4, 2.95]] }); wall(-3, 40, 3, 40, 50, 5, { ...HOUSE, gaps: [[1.5, 4.5, 3.6]] }); low(-3, 40, 3, 40, 50); pad(-3.6, 20.4, 3.6, 40.6, 55, 'roof');
-block(3.3, 22.6, 3.5, 24.8, 50, 2.8, 'door'); block(2.55, 22.6, 2.74, 24.8, 50, 2.8, 'door'); door('home', 3, 29.4, 3, 31.8, 50, 2.9, null); pad(3, 26, 15, 36, 50, 'stone', THICK); wall(3, 26, 15, 26, 50, 5, HOUSE); wall(3, 36, 15, 36, 50, 5, HOUSE); wall(15, 26, 15, 36, 50, 5, { ...HOUSE, gaps: [[3.4, 6.6, 3.6]] }); low(15, 26, 15, 36, 50); pad(3.6, 25.4, 15.6, 36.6, 55, 'roof', { thick: 0.5 });
+block(3.3, 22.6, 3.5, 24.8, 50, 2.8, 'door'); prop('p-high-door', 2.5, 50, 23.7, 270); prop('p-high-leaf', 2.5, 50, 24.5, 270); door('home', 3, 29.4, 3, 31.8, 50, 2.9, null); pad(3, 26, 15, 36, 50, 'stone', THICK); wall(3, 26, 15, 26, 50, 5, HOUSE); wall(3, 36, 15, 36, 50, 5, HOUSE); wall(15, 26, 15, 36, 50, 5, { ...HOUSE, gaps: [[3.4, 6.6, 3.6]] }); low(15, 26, 15, 36, 50); pad(3.6, 25.4, 15.6, 36.6, 55, 'roof', { thick: 0.5 });
 sign('look-chairmark', 11.6, 50, 31, 90); item('recall-slip', 'recall-slip', 13.4, 50, 34.4); cliff(-2.4, 20, -2.4, 40, 0, 50); cliff(-3, 39.4, 3, 39.4, 0, 50); cliff(2.4, 36, 2.4, 40, 0, 50); cliff(3, 26.6, 15, 26.6, 0, 50); cliff(3, 35.4, 15, 35.4, 0, 50); cliff(14.4, 26, 14.4, 36, 0, 50); cliff(2.4, 20, 2.4, 26, 0, 50);
 
 // ───── 7. The well of the ropes: down round them, twelve metres in every turn, and they grow thicker and darker.
@@ -146,6 +150,9 @@ air('morning', -36, 27, -62, 5); air('morning-light', -12, 31, -62, 5); air('mor
 sight([37.2, 27.7, -79.4], [270, -80, -200], 'the Weighing Gate, from the rim');
 sight([-15, 51.7, 14], [0, 60, 2], 'all the ropes, from the lamp under the dome');
 sight([31.5, 1.7, 0.8], [80, -92, 0.8], 'the plain, where the taut rope goes out');
+
+// Every ring, with or without somebody at the end of a rope.
+for (const [i, p] of t.data.rings.entries()) prop('p-ring', ...p, (i * 67) % 360);
 
 t.soffits();
 

@@ -14,6 +14,8 @@ const LETS: [done: string, ropes: string][] = [['high-gatherer', 'high-other-']]
 /** Degrees and seconds of one swing of a rope that hangs. */
 const SWING = 2.2, BEAT = 5.3;
 const PAINT = '#4b453d', THICK = 0.035;
+/** The inside of the ring's upper edge: there a rope begins that is pulled. */
+const FOOT = 0.46;
 
 interface One { id: string; x: number; y: number; z: number; high: number; up: Thing | null; rest: Thing | null; gone: number; lies: number }
 interface Group { area: string; all: One[]; whole: Thing }
@@ -34,7 +36,7 @@ export class Cords {
         if (r.iron) continue; const [x, y, z] = r.at, one: One = { id: r.id, x, y, z, high: r.high, up: null, rest: null, gone: AWAY, lies: 0 };
         const g = mine.find((q) => Math.abs(q.all[0].y - y) < 6 && q.all.every((o) => Math.hypot(o.x - x, o.z - z) < GROUP)); if (g) g.all.push(one); else mine.push({ area: a.id, all: [one], whole: null! });
       }
-      for (const g of mine) { const name = `cords-${g.all[0].id}`; this.stage.model(name, g.all.map((o) => ({ kind: 'cylinder' as const, radius: THICK, height: o.high, at: [o.x, o.y + o.high / 2, o.z] as [number, number, number], color: PAINT }))); g.whole = this.stage.add(name, { visible: false }); this.groups.push(g); }
+      for (const g of mine) { const name = `cords-${g.all[0].id}`; this.stage.model(name, g.all.map((o) => ({ kind: 'cylinder' as const, radius: THICK, height: o.high - FOOT, at: [o.x, o.y + (o.high + FOOT) / 2, o.z] as [number, number, number], color: PAINT }))); g.whole = this.stage.add(name, { visible: false }); this.groups.push(g); }
     }
   }
   /** Every step. */
@@ -51,7 +53,7 @@ export class Cords {
           if (!here) q.gone = AWAY; q.gone = Math.min(AWAY, q.gone + dt * UP); on(up, here && q.gone < AWAY); up.y = q.y + AT + q.gone; up.rx = up.rz = 0; up.scale(1, q.high - AT, 1);
         } else {
           q.gone = 0; on(up, here);
-          if (s === 0) { up.y = q.y; up.rx = up.rz = 0; up.scale(1, q.high, 1); } else { const k = this.time / BEAT * Math.PI * 2 + i * 1.7; up.y = q.y + q.high; up.rx = 180 + Math.sin(k) * SWING; up.rz = Math.sin(k * 0.71 + i) * SWING * 0.7; up.scale(1, q.high - 0.04, 1); }
+          if (s === 0) { up.y = q.y + FOOT; up.rx = up.rz = 0; up.scale(1, q.high - FOOT, 1); } else { const k = this.time / BEAT * Math.PI * 2 + i * 1.7; up.y = q.y + q.high; up.rx = 180 + Math.sin(k) * SWING; up.rz = Math.sin(k * 0.71 + i) * SWING * 0.7; up.scale(1, q.high - 0.04, 1); }
         }
         if (s && !q.rest) q.rest = this.stage.add('cord-end', { x: q.x, y: q.y, z: q.z, ry: i * 77 });
         if (s && q.rest && q.lies !== s) { q.lies = s; q.rest.model(s === 2 ? 'cord-heap' : 'cord-end'); }
