@@ -6,7 +6,7 @@
 
 import type { Ctx, Loop } from '../../../../engine/api/core';
 import { hear, MUSIC, soundless, SOUNDS } from '../sounds';
-import type { Area, Body, Deeds, Field, News, Spot } from '../types';
+import type { Area, Body, Deeds, Field, Link, News, Spot } from '../types';
 import { floats } from '../guide';
 import { Lastings } from './lasting';
 import { sill } from '../street';
@@ -323,6 +323,8 @@ const SAID: Record<string, boolean> = { morning: true, 'morning-light': false, '
 const LINK = { high: 23.7, up: 0.035 };
 /** Who knocks on the iron of the Chain is answered from overhead, but only in two of the links: in the second with one knock more than his, in the fourth with as many; everywhere else with nothing (docs/CHAIN.md). `foot`: where the first link begins; seconds of quiet before the answer, from one knock of it to the next, and how many of his are counted. */
 const KNOCKS = { foot: 5, rise: 23.8, more: { 2: 1, 4: 0 } as Record<number, number>, waits: 1.9, gap: 0.62, most: 5 };
+/** The lifts: how far off one is heard, how loud its rope is at either end, metres in a second beyond which it was put there and did not go, seconds it may stand on its way, metres from its end at which it has arrived when it stands, and how near he comes before its sound is fetched. */
+const LIFTS = { far: 34, rope: 0.16, fastest: 60, halts: 0.2, lands: 0.4, ready: 12 };
 /** The cable down to the street is a lift by its rule; and what the ear-tube brings is four seconds long. */
 const CABLE = 'chain-cable', TUBE = 4.2;
 /** The path to the small door, one person wide: everything draws back from it, and one treads softly. */
@@ -344,7 +346,7 @@ export class Ear {
   private due: Due[] = []; private now = new Map<string, { volume: number; rate: number }>(); private later: { in: number; name: string; volume: number }[] = [];
   private air = ''; private airNext = ''; private airFor = 0; private airT = 0; private wind: Loop | null = null; private old: { l: Loop; v: number; name: string; t: number; long: number }[] = [];
   private airLoading = ''; private land = ''; private turn = { t: 1, long: 1 }; private airV = 0;
-  private flame: Loop | null = null; private lift: Loop | null = null; private liftT = 0; private liftAt = '';
+  private flame: Loop | null = null; private lift: Loop | null = null;
   private song = ''; private resting = false; private steps = 0; private sip = false; private creaks = false; private load = -1;
   private walks = new Map<number, { x: number; z: number; far: number; t: number }>();
   private got = new Set<string>(); private home = false; private gustT = 9; private gusts = 0; private doorsIn = -1;
@@ -552,18 +554,18 @@ export class Ear {
       case 'flask-given': this.play('flask-passes'); break;
       case 'flask-raised': n.what === 'more' ? this.play('flask-holds-more', null, 0.9, 0.94 + 0.015 * n.level) : this.play('flask-does-more', null, 0.9, 0.94 + 0.015 * n.level); break;
       // The flame takes him away and he breathes at another one.
-      case 'travelled': this.play('way-goes', null, 0.9); this.due = []; this.liftAt = ''; break;
+      case 'travelled': this.play('way-goes', null, 0.9); this.due = []; this.going.clear(); break;
       case 'arrived': this.echoAt = this.shape(); this.rings(0.3); this.play('way-comes', null, 0.9); this.moves(4); this.walks.clear(); this.aware.clear(); break;
       case 'woke': this.echoAt = this.shape(); this.rings(0.3); this.play('wake'); this.moves(4); this.walks.clear(); this.aware.clear(); break;
       case 'opened': { if (n.id === 'pillar-plumb') { this.play('plumb-falls'); break; }
         // A wall that turns over and lies as a slope lands after a little more than a second.
         if (w.areas.some((a) => a.floors.some((f) => f.door === n.id))) { this.play('drop-loose'); this.after(1.1, 'drop-wardrobe'); break; }
+        if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'ladder' && l.look !== 'holes'))) { this.play('ladder-down'); break; }
         const d = w.areas.flatMap((a) => a.doors).find((q) => q.id === n.id); this.play(d && !d.side ? 'door' : 'bar'); if (d?.side) this.after(0.9, 'door', 0.8); break; }
       case 'locked': case 'other-side': this.play('door-shut'); break;
       case 'too-light': this.play('too-light'); break;
       case 'too-heavy': this.play('too-heavy'); break;
-      case 'moved': if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.self))) { if (w.here !== 'high') this.play('street-sinks'); this.liftAt = n.id; this.slab = true; break; }
-        if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'lift'))) { this.liftAt = n.id; this.slab = false; } break;
+      case 'moved': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.self) { if (w.here !== 'high') this.play('street-sinks'); } else if (l && h.way !== 'lift') this.play('rope-pull'); /* He calls it: the rope is all he has of it here. */ break; }
       case 'found': this.after(this.now.has('house-ends') ? 9.2 : this.now.has('bear-falls') ? 24 : this.now.has('gate-dies') || this.now.has('ruler-dies') ? 4.6 : 0, 'found', 0.8); break;
       case 'crashed': this.play(w.boss?.sort === 'allbearer' || w.here === 'low' ? 'bear-lump' : this.what(n.at), n.at, 1, 1, 60); break;
       case 'sunk-in': this.play('floor-goes'); break;
@@ -861,20 +863,45 @@ export class Ear {
     const left = b.hp / b.hpMax; this.music(b.lift > 0.3 || left < 0.45 ? 'boss3' : left < 0.68 ? 'boss2' : 'boss1', 1.2, BATTLE);
     if ((this.voiceT -= dt) <= 0) { this.voiceT = 7 + Math.random() * 6; if (b.stance === 'idle') this.play('gate-voice', b, 0.9, b.lift > 0.3 ? 1.12 : 1); }
   }
-  /** What moves is a piece of the street: slower and lower than a lift. */
-  private slab = false; private liftOf = 'lift';
+  /** Every lift he has seen, where each stood a moment ago, and those that move: how fast they go against their fastest, and for how long one has stood. */
+  private shafts = new Map<string, Link>(); private stood = new Map<string, number>(); private going = new Map<string, { l: Link; top: number; pace: number; still: number }>();
+  private liftOf = 'lift'; private liftAt = ''; private ready = new Set<string>(); private readyT = 0;
+  private runs1(l: Link): string { return l.id === CABLE ? 'cable-slide' : l.self && l.floats ? 'mat-goes' : 'lift'; }
+  /** How loud a lift is where he stands. At either end one hears its rope run, however far off it is itself. */
+  private hoist(l: Link, k: number): number {
+    const h = this.w.hero, on = (n: 0 | 1 | 2): number => l.low[n] + (l.high[n] - l.low[n]) * k, by = (at: readonly number[]): boolean => Math.hypot(at[0] - h.x, at[2] - h.z) < 3.5 && Math.abs(at[1] - h.y) < 3;
+    return Math.max(this.loud({ x: on(0), y: on(1), z: on(2) }, LIFTS.far), !l.self && (by(l.low) || by(l.high)) ? LIFTS.rope : 0);
+  }
+  /** Told by the lifts themselves, not by who set them going: also one that goes home by itself. It begins, runs and lands in the very frame that shows it. */
   private lifts(dt: number): void {
-    const id = this.liftAt; if (!id) return;
-    const at = this.w.lifts.get(id) ?? 0, on = at > 0.001 && at < 0.999; this.liftT += dt;
-    // On the High Pan it is a mat on four cords.
-    if (on && !this.lift) { const mat = this.slab && this.w.here === 'high', cable = id === CABLE; this.liftOf = cable ? 'cable-slide' : mat ? 'mat-goes' : 'lift'; this.idle.set(this.liftOf, 0); this.lift = this.long.loop(this.liftOf, cable ? { volume: 0.75 } : mat ? { volume: 0.7 } : this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
-    if (!on && (this.lift || this.liftT > 1)) { if (this.lift) this.play(this.liftOf === 'mat-goes' ? 'mat-stops' : 'lift-stop'); this.lift?.stop(0.15); this.lift = null; this.liftAt = ''; this.liftT = 0; }
+    const w = this.w, h = w.hero; if (dt <= 0) return; for (const a of w.areas) for (const l of a.links) if (l.kind === 'lift') this.shafts.set(l.id, l);
+    for (const [id, at] of w.lifts) {
+      const l = this.shafts.get(id), was = this.stood.get(id); this.stood.set(id, at); if (!l || was === undefined) continue;
+      const long = Math.hypot(l.high[0] - l.low[0], l.high[1] - l.low[1], l.high[2] - l.low[2]), far = Math.abs(at - was) * long; let q = this.going.get(id);
+      // It was put there, not moved.
+      if (far > Math.max(3, LIFTS.fastest * dt)) { this.going.delete(id); continue; }
+      const name = this.runs1(l);
+      if (far > 0) { if (!q) { this.going.set(id, q = { l, top: 0, pace: 0, still: 0 }); if (!l.self) this.play('lift-start', null, this.hoist(l, at)); } q.pace = far / dt; q.top = Math.max(q.top, q.pace); q.still = 0; } else if (q) q.still += dt;
+      // Whoever rides gets off in the frame of its last step, and there it stands.
+      if (q && (far > 0 ? at === 0 || at === 1 : Math.min(at, 1 - at) * long < LIFTS.lands)) { this.play(name === 'mat-goes' ? 'mat-stops' : 'lift-stop', null, this.hoist(l, at)); this.going.delete(id); } else if (q && q.still > LIFTS.halts) this.going.delete(id);
+    }
+    let best = '', loudest = 0.02; for (const [id, q] of this.going) { const v = this.hoist(q.l, w.lifts.get(id) ?? 0) * (id === this.liftAt ? 1.4 : 1); if (v > loudest) { best = id; loudest = v; } }
+    if (this.lift && best !== this.liftAt) { this.lift.stop(0.12); this.lift = null; } this.liftAt = best;
+    if (best) {
+      const q = this.going.get(best)!, share = q.top ? q.pace / q.top : 1, base = this.runs1(q.l), to = this.hoist(q.l, w.lifts.get(best) ?? 0) * (base === 'cable-slide' ? 0.75 : base === 'mat-goes' ? 0.7 : q.l.self ? 0.45 : 0.8) * (0.6 + 0.4 * share), rate = (q.l.self && base === 'lift' ? 0.75 : 1) * (0.85 + 0.15 * share);
+      if (!this.lift) { this.liftOf = base; this.idle.set(base, 0); this.lift = this.long.loop(base, { volume: to, rate }); } else { this.lift.volume += (to - this.lift.volume) * Math.min(1, dt * 8); this.lift.rate += (rate - this.lift.rate) * Math.min(1, dt * 6); }
+    }
+    // The long sound is there before he puts his hand to it.
+    if ((this.readyT -= dt) <= 0) {
+      this.readyT = 0.5; const near = new Set<string>(); for (const a of w.areas) for (const l of a.links) if (l.kind === 'lift' && [l.low, l.high].some((at) => Math.hypot(at[0] - h.x, at[2] - h.z) < LIFTS.ready && Math.abs(at[1] - h.y) < 6)) near.add(this.runs1(l));
+      for (const n of near) if (!this.ready.has(n)) { this.idle.set(n, 0); void this.ctx.load([n]); } this.ready = near;
+    }
   }
 
   /** Lets the long ones go that nobody hears any more. */
   private rests(dt: number): void {
     if ((this.idleT += dt) < 1) return;
-    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? this.liftOf : '', ...[...this.hold.keys()].map((id) => HELD[id][0]), ...(this.reel ? ['gather-hauls'] : []), ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.hole ? ['hole-wind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...(this.beats ? ['strike-far'] : []), ...(this.creep ? ['lead-runs'] : []), ...(this.stone ? ['grind'] : []), ...[...this.lived.values()].filter((q) => q.loop).map((q) => q.air), ...this.old.map((o) => o.name)]);
+    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? this.liftOf : '', ...this.ready, ...[...this.hold.keys()].map((id) => HELD[id][0]), ...(this.reel ? ['gather-hauls'] : []), ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.hole ? ['hole-wind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...(this.beats ? ['strike-far'] : []), ...(this.creep ? ['lead-runs'] : []), ...(this.stone ? ['grind'] : []), ...[...this.lived.values()].filter((q) => q.loop).map((q) => q.air), ...this.old.map((o) => o.name)]);
     // Of a great fight's pieces the ones before and after the present one stay.
     for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song) && Math.abs(q.indexOf(n) - q.indexOf(this.song)) < 2))) this.idle.set(n, 0);
     for (const [n, t] of this.idle) if (t < RESTS) this.idle.set(n, t + this.idleT); else { this.idle.delete(n); this.ctx.release([n]); }

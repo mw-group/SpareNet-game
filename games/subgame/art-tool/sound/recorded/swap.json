@@ -12739,6 +12739,44 @@
 ]
 ],
 "loud": 0
+},
+"lift-start": {
+"old": [],
+"new": [
+[
+"lift-start1",
+"sfx/lift-start1.mp3"
+],
+[
+"lift-start2",
+"sfx/lift-start2.mp3"
+]
+],
+"loud": 0
+},
+"rope-pull": {
+"old": [],
+"new": [
+[
+"rope-pull1",
+"sfx/rope-pull1.mp3"
+],
+[
+"rope-pull2",
+"sfx/rope-pull2.mp3"
+]
+],
+"loud": 0
+},
+"ladder-down": {
+"old": [],
+"new": [
+[
+"ladder-down",
+"sfx/ladder-down.mp3"
+]
+],
+"loud": 0
 }
 },
 "music": {
