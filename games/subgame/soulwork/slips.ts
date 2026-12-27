@@ -131,6 +131,8 @@ export function held(text: string, room: number): string {
     for (let i = 0; i < c.length; i++) {
       sum += wide(c[i]); if (sum <= room || i === from) continue;
       let j = i; while (j > from + 1 && (CLOSE.includes(c[j]) || OPEN.includes(c[j - 1]) || (/[!-~]/.test(c[j]) && /[!-~]/.test(c[j - 1])))) j--;
+      // A lone kana before its mark ("…くる / の。") does not begin a line either: the clause since the last comma goes down whole, if it has room there.
+      if (CLOSE.includes(c[j + 1] ?? '') && c[j] > '\u3040' && c[j] < '\u3100') { let k = j - 1; while (k > from && !KNOWN.includes(c[k])) k--; if (k - from >= 4 && c.length - k - 1 <= room) { j = k + 1; bad = true; } }
       if (j !== i && CLOSE.includes(c[i]) && !KNOWN.includes(c[i])) bad = true;
       out += c.slice(from, j).join('') + '\n'; from = j; sum = 0; i = j - 1;
     }
