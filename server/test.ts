@@ -7,6 +7,7 @@ import { TERMS_VERSION } from './config.ts';
 import { openLocal } from './local.ts';
 import { firstGames, seed } from './first.ts';
 import { fakePay, noticeSignature, stripePay } from './stripe.ts';
+import { fakeNotices, firebaseNotices } from './push.ts';
 import { CALL_MAX_PEOPLE, CALL_MAX_ROOMS, fakeCalls, livekitCalls, sign } from './call.ts';
 
 async function world(extra: Partial<Deps> = {}) {
@@ -1193,4 +1194,47 @@ test('a player\'s card: games played lately for everyone, the game played now fo
   await call('POST', '/api/plus/confirm', { session: new URL(page.body.url).searchParams.get('plus') }, player);
   assert.equal((await card()).player.plus, true);
   assert.equal((await call('GET', '/api/me', undefined, player)).body.user.plus, true);
+});
+
+test('notices to the app: super admins only, one text per language, each to its readers', async () => {
+  const notices = fakeNotices();
+  const { call, login } = await world({ notices });
+  const admin = await login('admin@dev.local'), player = await login('player@dev.local');
+  assert.equal((await call('POST', '/api/admin/notices', { title: { en: 'Hi' }, text: { en: 'New games' } }, player)).status, 403);
+  assert.equal((await call('GET', '/api/admin/notices', undefined, admin)).body.open, true);
+  // A language with only half of its text is refused, and nothing is sent.
+  assert.equal((await call('POST', '/api/admin/notices', { title: { en: 'Hi', ja: 'やあ' }, text: { en: 'New games' } }, admin)).body.error, 'bad_notice');
+  assert.equal((await call('POST', '/api/admin/notices', { title: {}, text: {} }, admin)).body.error, 'bad_notice');
+  assert.equal(notices.sent.length, 0);
+  const r = await call('POST', '/api/admin/notices', { title: { en: 'Hi', ja: 'やあ' }, text: { en: 'New games', ja: '新しいゲーム' } }, admin);
+  assert.deepEqual(r.body.sent, ['en', 'ja']);
+  assert.deepEqual(notices.sent, [{ topic: 'lang_en', title: 'Hi', text: 'New games' }, { topic: 'lang_ja', title: 'やあ', text: '新しいゲーム' }]);
+  assert.equal((await call('GET', '/api/admin/notices', undefined, admin)).body.sent.length, 1);
+  // Without the service the page is told so.
+  const closed = await world();
+  const a2 = await closed.login('admin@dev.local');
+  assert.equal((await closed.call('GET', '/api/admin/notices', undefined, a2)).body.open, false);
+  assert.equal((await closed.call('POST', '/api/admin/notices', { title: { en: 'Hi' }, text: { en: 'x' } }, a2)).body.error, 'notices_closed');
+});
+
+test('notices to the app: the sender signs in with the service key and names the topic', async () => {
+  const { privateKey, publicKey } = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+  const pem = `-----BEGIN PRIVATE KEY-----\n${Buffer.from(await crypto.subtle.exportKey('pkcs8', privateKey)).toString('base64')}\n-----END PRIVATE KEY-----\n`;
+  const asked: { url: string; init: RequestInit }[] = [];
+  const ask = (async (url: string, init: RequestInit) => {
+    asked.push({ url, init });
+    return new Response(JSON.stringify(url.includes('oauth2') ? { access_token: 'pass-1' } : {}), { status: 200 });
+  }) as unknown as typeof fetch;
+  const at = new Date('2027-01-02T03:04:05Z');
+  await firebaseNotices(() => ({ project_id: 'p-1', client_email: 'a@p-1.test', private_key: pem }), ask, () => at).send('lang_ja', 'やあ', '本文');
+  const [head, body, mark] = new URLSearchParams(String(asked[0].init.body)).get('assertion')!.split('.');
+  assert.ok(await crypto.subtle.verify('RSASSA-PKCS1-v1_5', publicKey, Buffer.from(mark, 'base64url'), new TextEncoder().encode(`${head}.${body}`)));
+  const claims = JSON.parse(Buffer.from(body, 'base64url').toString());
+  assert.equal(claims.iss, 'a@p-1.test');
+  assert.equal(claims.exp - claims.iat, 600);
+  assert.equal(asked[1].url, 'https://fcm.googleapis.com/v1/projects/p-1/messages:send');
+  assert.equal((asked[1].init.headers as Record<string, string>).authorization, 'Bearer pass-1');
+  assert.deepEqual(JSON.parse(String(asked[1].init.body)), { message: { topic: 'lang_ja', notification: { title: 'やあ', body: '本文' } } });
+  const refuse = (async (url: string) => new Response('{}', { status: url.includes('oauth2') ? 200 : 403 })) as unknown as typeof fetch;
+  await assert.rejects(firebaseNotices(() => ({ project_id: 'p-1', client_email: 'a@p-1.test', private_key: pem }), refuse).send('all', 'a', 'b'), /refused/);
 });

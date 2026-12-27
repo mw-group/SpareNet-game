@@ -63,6 +63,9 @@ export function errorText(e: unknown, t: T): string {
     case 'call_full': return t('call.full');
     case 'call_busy': return t('call.busy');
     case 'call_closed': return t('call.closed');
+    case 'notices_closed': return t('notice.closed');
+    case 'bad_notice': return t('notice.bad');
+    case 'notice_failed': return t('notice.failed');
     case 'call_failed': return t('call.couldNotConnect');
     case 'bad_call': return t('call.badInvitation');
     case 'plus_already': return t('plus.already');

@@ -1,6 +1,6 @@
 // Company admin, running the service: generation jobs, models and prices, usage of the last 30 days, the staff log.
 
-import { Ban, Copy, RotateCcw, Save, TicketPlus, X } from 'lucide-react';
+import { Ban, BellRing, Copy, RotateCcw, Save, TicketPlus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, errorText, useApi } from '../api';
 import { day, usd } from '../data';
@@ -120,10 +120,68 @@ export function SettingsPage() {
           <Card className="p-5"><h2 className="mb-4 text-lg font-semibold">{t('adminOps.pricesAndLimits')}</h2>{group('prices')}</Card>
           <Card className="p-5 lg:col-span-2"><h2 className="mb-4 text-lg font-semibold">{t('staff.access')}</h2>{group('access')}</Card>
           <Card className="p-5 lg:col-span-2"><h2 className="text-lg font-semibold">{t('gate.title')}</h2><p className="mb-4 mt-1 text-[13px] text-mute">{t('gate.sub')}</p><div className="grid gap-x-5 lg:grid-cols-2">{group('gate')}</div><GateKeys /></Card>
+          <AppNotice />
         </div>
       ) : <Empty>{data.error ? errorText(data.error, t) : t('common.loading')}</Empty>}
       <p className="mt-4 text-[13px] text-mute">{t('adminOps.theGenerationServiceIs')}</p>
     </>
+  );
+}
+
+const NOTICE_LANGS = ['en', 'ja', 'zh'] as const;
+
+/** One notice to everyone who has the app: a title and a text per language, each sent to the readers of that language. */
+function AppNotice() {
+  const t = useT();
+  const data = useApi<{ open: boolean; sent: { at: string; detail: string }[] }>('/admin/notices');
+  const blank = () => Object.fromEntries(NOTICE_LANGS.map((l) => [l, ''])) as Record<string, string>;
+  const [title, setTitle] = useState(blank), [text, setText] = useState(blank);
+  const [asking, setAsking] = useState(false), [busy, setBusy] = useState(false);
+  const filled = NOTICE_LANGS.filter((l) => title[l].trim() || text[l].trim());
+  const whole = filled.length > 0 && filled.every((l) => title[l].trim() && text[l].trim());
+  const send = async () => {
+    setAsking(false); setBusy(true);
+    try {
+      const r = await api<{ sent: string[] }>('/admin/notices', { title, text });
+      toast(t('notice.sent', { langs: r.sent.join(', ') }));
+      setTitle(blank()); setText(blank()); data.reload();
+    } catch (e) { toast(errorText(e, t), true); }
+    setBusy(false);
+  };
+  if (!data.data) return null;
+  return (
+    <Card className="p-5 lg:col-span-2" data-app-notice>
+      <h2 className="text-lg font-semibold">{t('notice.title')}</h2>
+      <p className="mb-4 mt-1 text-[13px] text-mute">{data.data.open ? t('notice.sub') : t('notice.closed')}</p>
+      {data.data.open && (
+        <>
+          <div className="grid gap-x-5 lg:grid-cols-3">
+            {NOTICE_LANGS.map((l) => (
+              <div key={l}>
+                <Field label={`${t('notice.heading')} (${l})`}><input value={title[l]} onChange={(e) => setTitle({ ...title, [l]: e.target.value })} maxLength={60} className={inputClass} data-notice-title={l} /></Field>
+                <Field label={`${t('notice.text')} (${l})`}><textarea value={text[l]} onChange={(e) => setText({ ...text, [l]: e.target.value })} maxLength={180} rows={3} className={inputClass} data-notice-text={l} /></Field>
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 flex items-center gap-3">
+            <Button kind="primary" disabled={busy || !whole} onClick={() => setAsking(true)} data-action="notice-send"><BellRing size={17} />{t('notice.send')}</Button>
+            <span className="text-[13px] text-mute">{t('notice.hint')}</span>
+          </div>
+          {data.data.sent.length > 0 && (
+            <ul className="mt-4 space-y-1 text-[13px] text-dim">
+              {data.data.sent.map((s) => <li key={s.at}><span className="num text-mute">{day(s.at)}</span> {s.detail}</li>)}
+            </ul>
+          )}
+        </>
+      )}
+      {asking && (
+        <Modal title={t('notice.sure')} onClose={() => setAsking(false)} onSubmit={send}
+          footer={<><Button onClick={() => setAsking(false)}>{t('common.cancel')}</Button><Button kind="primary" type="submit">{t('notice.send')}</Button></>}>
+          <p className="text-dim">{t('notice.sureHint', { langs: filled.join(', ') })}</p>
+          {filled.map((l) => <p key={l} className="mt-3"><b>{title[l]}</b><br />{text[l]}</p>)}
+        </Modal>
+      )}
+    </Card>
   );
 }
 

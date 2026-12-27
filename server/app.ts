@@ -8,6 +8,7 @@ import { SUPER_ADMINS, TERMS_VERSION } from './config.ts';
 import { GATE_LEVELS, GATE_SETTINGS, newTicket, originList } from './gate.ts';
 import { CALL_MAX_PEOPLE, CALL_MAX_ROOMS, CALL_PREFIX, type Calls } from './call.ts';
 import { isShowId, showId } from './shows.ts';
+import type { Notices } from './push.ts';
 
 export interface Deps {
   db: Db;
@@ -55,6 +56,8 @@ export interface Deps {
   pay?: Pay;
   /** Voice and video between friends who play together. Without it the invitation says that it is not open yet. */
   calls?: Calls;
+  /** Notices to the phones that have the app. Without it the admin page says that notices are not open yet. */
+  notices?: Notices;
 }
 
 /** A payment service that sells creation credit on its own payment page. Amounts are whole US cents. */
@@ -1856,6 +1859,30 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need((await db.run(`update game_games set gate = ? where id = ?`, level, m[1])) === 1, 404, 'no_game', 'This game does not exist.');
     await record('gate_level', m[1], level);
     return json({ ok: true });
+  }
+  // A notice to everyone who has the app and allowed notifications: one text per language, each sent to the readers
+  // of that language. Super admins only (the path has no entry in ADMIN_RIGHTS).
+  if (is('GET', '/api/admin/notices')) {
+    admin();
+    const sent = await db.all(`select at, detail from game_audit where action = 'notice_sent' order by at desc limit 20`);
+    return json({ open: !!deps.notices, sent });
+  }
+  if (is('POST', '/api/admin/notices')) {
+    admin();
+    need(deps.notices, 503, 'notices_closed', 'Notices to the app are not open yet.');
+    const b = await body(req), titles = (b.title ?? {}) as Record<string, unknown>, texts = (b.text ?? {}) as Record<string, unknown>;
+    const notes = TEXT_LANGS.map((l) => ({ lang: l, title: str(titles[l], 60).trim(), text: str(texts[l], 180).trim() })).filter((n) => n.title || n.text);
+    need(notes.length && notes.every((n) => n.title && n.text), 400, 'bad_notice', 'A notice needs a title and a text in each language it is sent in.');
+    await limit('notice', 5, 3600);
+    const done: string[] = [];
+    for (const n of notes) {
+      try { await deps.notices.send(`lang_${n.lang}`, n.title, n.text); done.push(n.lang); } catch (e) {
+        await record('notice_failed', null, `${n.lang}: ${e instanceof Error ? e.message : String(e)}`.slice(0, 300));
+        need(false, 502, 'notice_failed', `The notice service refused the notice${done.length ? ` (already sent: ${done.join(', ')})` : ''}.`);
+      }
+    }
+    await record('notice_sent', null, notes.map((n) => `${n.lang}: ${n.title}`).join(' / ').slice(0, 300));
+    return json({ ok: true, sent: done });
   }
   if (is('GET', '/api/admin/settings')) {
     admin();

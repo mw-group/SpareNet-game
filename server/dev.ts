@@ -13,6 +13,7 @@ import { openLocal } from './local.ts';
 import { seed } from './first.ts';
 import { fakePay, stripePay } from './stripe.ts';
 import { fakeCalls, livekitCalls } from './call.ts';
+import { fakeNotices, firebaseNotices } from './push.ts';
 import { gate, randomId, type ContentSource, type GateDeps, type SetInfo } from './gate.ts';
 
 /**
@@ -83,6 +84,19 @@ export function calls(): Deps['calls'] {
   return livekitCalls(read);
 }
 
+/**
+ * Notices to the app: sent for real when the Firebase project's service key is on this machine
+ * (~/keys/nendory-firebase.json, or the file GAME_FIREBASE_KEY_FILE names). The file is read at each call
+ * and never printed. NOTICES=fake only remembers what was asked. Without either the admin page says "not open yet".
+ */
+export function notices(): Deps['notices'] {
+  if (process.env.NOTICES === 'fake') { console.log('[notice] stand-in notices (nothing is sent)'); return fakeNotices(); }
+  const file = process.env.GAME_FIREBASE_KEY_FILE ?? join(homedir(), 'keys', 'nendory-firebase.json');
+  if (!existsSync(file)) { console.log('[notice] no service key on this machine: notices to the app are closed'); return undefined; }
+  console.log('[notice] notices to the app are open');
+  return firebaseNotices(() => JSON.parse(readFileSync(file, 'utf8')));
+}
+
 export async function devApi(file?: string) {
   const here = dirname(fileURLToPath(import.meta.url));
   const path = file ?? resolve(here, '..', '.data', 'game.db');
@@ -115,7 +129,7 @@ export async function devApi(file?: string) {
     put: async (owner, file, bytes) => { const at = place(owner, file); if (!at) throw new Error('bad path'); mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, bytes); },
     drop: async (owner, file) => { const at = place(owner, file); if (at) rmSync(at, { force: true }); },
   };
-  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, studioPut, uploads, pay: payments(), calls: calls() };
+  const deps: Deps = { db, devLogin: true, accounts: ACCOUNTS, verifyAccount: supabaseAccounts(ACCOUNTS.url, ACCOUNTS.key), studioFile, studioTree, studioPut, uploads, pay: payments(), calls: calls(), notices: notices() };
 
   // A game added to games.json shows up at the next request, without starting the development server again.
   const seedFile = resolve(here, 'games.json');
