@@ -361,7 +361,7 @@ if (packOnly || split) {
         if (count > 0) {
           const { mix } = await import('./mix.mjs'), plain = readFileSync(made.file, 'utf8'), files = [];
           for (let n = 0; n < count; n++) {
-            const own = seed + 1 + n, short = replace(plain, names.names, own, { cliDir }), mixed = mix(short.text, own, { toolDir: join(root, '.tools', 'obfuscator'), held: heldArg });
+            const own = seed + 1 + n, short = replace(plain, names.names, own, { cliDir }), mixed = mix(short.text, own, { toolDir: join(root, '.tools', 'obfuscator'), held: heldArg, stamp: `${engine.hash}.${n}` });
             writeFileSync(join(engineDir, `${engine.hash}.m${n}.js`), mixed.text);
             writeFileSync(join(engineDir, `${engine.hash}.m${n}.json`), JSON.stringify({ hash: engine.hash, seed: own, names: short.table }, null, 2) + '\n');
             files.push(`${engine.hash}.m${n}.js`);

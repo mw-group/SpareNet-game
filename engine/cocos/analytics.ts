@@ -16,6 +16,9 @@ export interface Note { n: string; t: number; s: string; d?: Record<string, stri
 export interface Batch { game: string; session: string; via: 'frame' | 'shell' | 'direct'; events: Note[] }
 
 /** Names the engine uses itself. A game's own event of the same name is kept apart with a prefix. */
+/** tools/mix.mjs writes here which mixed engine file this is ("<engine hash>.<number>"); in every other build it stays as it is. */
+const MIX = ['mw:mix:none'];
+
 const OWN = new Set(['open', 'loaded', 'scene', 'time', 'slow', 'error']);
 const BATCH_EVERY = 10_000;     // ms between hand-overs
 const BATCH_FULL = 20;          // notes that trigger a hand-over at once
@@ -86,7 +89,9 @@ export class Analytics {
   fault(message: string): void {
     if (this.faults >= FAULTS_MAX) return;
     this.faults++;
-    this.note('error', { message: String(message).slice(0, 80) });
+    // An engine file with short names says which one it is, so that the platform can read the names in the message back.
+    const engine = MIX[0].slice(7);
+    this.note('error', engine === 'none' ? { message: String(message).slice(0, 80) } : { message: String(message).slice(0, 80), engine });
     // At once: a game whose frames fail may never reach the regular hand-over.
     this.send();
   }
