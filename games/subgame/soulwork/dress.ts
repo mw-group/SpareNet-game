@@ -94,7 +94,7 @@ export interface Kit {
 export interface Single { name: string; size: [number, number, number]; from?: [number, number]; tall?: boolean; thin?: boolean; turn?: number; walls?: boolean }
 const made = (name: string | undefined): name is string => !!name && !!MODELS[name];
 
-export interface Dressed { /** Flat faces of walls and parts on which a picture that repeats is laid. */ faces: { x: number; z: number; part: Part; pic: string; /** Drawn with the floors of this look. */ look?: string; /** The picture is a sheet on which the part has its own place. */ sheet?: boolean; /** Small, and only drawn near by. */ fine?: boolean; /** Only drawn while one is in this area, or only while one is not. */ side?: 'near' | 'far' }[]; parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
+export interface Dressed { /** Flat faces of walls and parts on which a picture that repeats is laid. */ faces: { x: number; z: number; part: Part; pic: string; /** Drawn with the floors of this look. */ look?: string; /** Metres one repeat of the picture is wide, where it is not as wide as elsewhere. */ tile?: number; /** The picture is a sheet on which the part has its own place. */ sheet?: boolean; /** Small, and only drawn near by. */ fine?: boolean; /** Only drawn while one is in this area, or only while one is not. */ side?: 'near' | 'far' }[]; parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
 
 /** Parts are stretched by no more than this, so that the brush strokes keep their size. */
 const LEAST = 0.48, MOST = 1.5;
@@ -164,8 +164,8 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 
 /** Areas where one walks over and under the same spot. */
 const STOREYS = new Set(['high', 'chain', 'beam']);
-/** Their walls stay as they were accepted: where the roof is near, or the gloom begins, the tone may change from one row to the next. */
-const STEPPED = new Set(['gate', 'field', 'pillar']);
+/** Ends of rock walls that the eye comes right up to: x, z. So close the rock is a smooth grey board; they are built up of stones, like the low wall that meets them there. */
+const CLOSE: [area: string, x: number, z: number][] = [['gate', 20, -154]];
 /** No row of a wall may be lighter or darker than the next one by more than this: a change of tone between two rows is a straight line. */
 const SOFT = 1.035;
 /** Everything the painted parts make of an area. `dressing` does it a little at a time, so that a play that is running does not stand still. */
@@ -770,7 +770,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
     }
     const trim = [0, 1].map((i) => own.bend[i].map((q) => (q ? BEND : 0))), reach = [0, 1].map((j) => bare + own.a[j] + own.b[j] - trim[0][j] - trim[1][j]), long = Math.max(...reach), all = w.y1 - w.y0, turn = Math.atan2(-dz, dx) * DEG;
     const face = (cx: number, cz: number, ox: number, oz: number, size: number, yaw: number, main: boolean, cleft = -1): void => {
-      const pic = hewn && w.look === 'cliff' && a.floors.some((f) => f.look === 'roof' && over(f, cx + ox * 0.6, cz + oz * 0.6) && ground(f, cx + ox * 0.6, cz + oz * 0.6) > w.y0 + 1.5 && ground(f, cx + ox * 0.6, cz + oz * 0.6) < w.y1 + 2) ? hewn : rock;
+      const close = !main && CLOSE.some((q) => q[0] === a.id && Math.hypot(cx - q[1], cz - q[2]) < 0.6), pic = close ? 'masonry' : hewn && w.look === 'cliff' && a.floors.some((f) => f.look === 'roof' && over(f, cx + ox * 0.6, cz + oz * 0.6) && ground(f, cx + ox * 0.6, cz + oz * 0.6) > w.y0 + 1.5 && ground(f, cx + ox * 0.6, cz + oz * 0.6) < w.y1 + 2) ? hewn : rock;
       // The floors that touch this side, and what lies over it.
       const feet = new Set<number>(), real = new Map<number, number>(), share = new Map<number, number>(); let roof = false, spots = 0;
       for (let u = 0.4; u < size || u === 0.4; u += 1.2) {
@@ -813,17 +813,17 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
       const ex = main ? ux : -oz, ez = main ? uz : ox; sides.push({ w, main, ends: [[cx - ex * size / 2, cz - ez * size / 2], [cx + ex * size / 2, cz + ez * size / 2]], n: [ox, oz], yaw, y0: w.y0, y1: w.y1, pic, wild });
       const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !((wild ? i > 0 : stub) && dice(200 + c * 13 + i * 7) < (stub ? 0.45 : 0.3)) ? 1 : 0);
       // One tone for all of a wall that goes through several storeys: else a line would run across it where the roof is no longer near.
-      const covered = (y: number): boolean => under(cx + ox * 0.8, Math.max(w.y0, y), cz + oz * 0.8), whole = STEPPED.has(a.id) ? undefined : STOREYS.has(a.id) ? covered(rows[rows.length - 2][0]) : rows.slice(1).reduce((n, r, i) => n + (r[0] - rows[i][0]) * (covered(rows[i][0]) ? 1 : -1), 0) > 0;
-      const roofs = (y: number): number => (whole ?? covered(y) ? 0.86 : 1);
+      const covered = (y: number): boolean => under(cx + ox * 0.8, Math.max(w.y0, y), cz + oz * 0.8), whole = STOREYS.has(a.id) ? covered(rows[rows.length - 2][0]) : rows.slice(1).reduce((n, r, i) => n + (r[0] - rows[i][0]) * (covered(rows[i][0]) ? 1 : -1), 0) > 0;
+      const roofs = (y: number): number => (whole ? 0.86 : 1);
       // The gloom of each row; where two that touch differ too much, they meet half way.
       const deeps = rows.slice(1).map((r, i) => deep((rows[i][0] + r[0]) / 2));
-      if (!STEPPED.has(a.id)) for (let turn = 0, calm = false; turn < 60 && !calm; turn++) { calm = true; for (let i = 0; i + 1 < deeps.length; i++) { const [p, q] = [deeps[i], deeps[i + 1]]; if (Math.max(p / q, q / p) < SOFT + 0.001) continue; const mid = Math.sqrt(p * q), half = Math.sqrt(SOFT); deeps[i] = p > q ? mid * half : mid / half; deeps[i + 1] = p > q ? mid / half : mid * half; calm = false; } }
+      for (let turn = 0, calm = false; turn < 60 && !calm; turn++) { calm = true; for (let i = 0; i + 1 < deeps.length; i++) { const [p, q] = [deeps[i], deeps[i + 1]]; if (Math.max(p / q, q / p) < SOFT + 0.001) continue; const mid = Math.sqrt(p * q), half = Math.sqrt(SOFT); deeps[i] = p > q ? mid * half : mid / half; deeps[i + 1] = p > q ? mid / half : mid * half; calm = false; } }
       for (let i = 0; i + 1 < rows.length; i++) {
         const y0 = rows[i][0], y1 = rows[i + 1][0], dark = roofs(y0), color = hex((stub ? Math.min(want, 0.8) * 0.88 : cleft >= 0 ? Math.min(want, 0.86) * 0.9 : want) * dark * deeps[i] * (worn ? 1.35 : 1) / k);
         for (let c = 0; c + 1 < cols.length; c++) {
           const u0 = cols[c][0], u1 = cols[c + 1][0], m = (u0 + u1) / 2, x = cx + (main ? ux : 0) * m, z = cz + (main ? uz : 0) * m;
           const [L, R] = yaw === turn || !main ? [c, c + 1] : [c + 1, c], own = wild ? dimmed(color, 0.86 + 0.14 * dice(300 + clefts.filter((q) => q < m).length)) : color;
-          out.faces.push({ x, z, pic, ...(wild ? { side: 'near' as const } : {}), part: { kind: 'glb', name: 'p-face-' + light(L, i) + light(R, i) + light(R, i + 1) + light(L, i + 1), at: [x, y0, z], turn: [0, yaw, 0], scale: [u1 - u0, y1 - y0, 1], color: own } });
+          out.faces.push({ x, z, pic, ...(wild ? { side: 'near' as const } : {}), ...(close ? { tile: 1.9 } : {}), part: { kind: 'glb', name: 'p-face-' + light(L, i) + light(R, i) + light(R, i + 1) + light(L, i + 1), at: [x, y0, z], turn: [0, yaw, 0], scale: [u1 - u0, y1 - y0, 1], color: own } });
         }
       }
       // Half a metre above each floor it stands on the wall is darker still, unevenly. Above, this strip is as light as the wall behind it.
