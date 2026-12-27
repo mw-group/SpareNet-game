@@ -229,11 +229,19 @@ export const ROOTS: Blocks = HANG.flatMap(([x, y, z, thick, way, lean], i) => {
   return l;
 });
 
+/** On top of the chain the hut of the man at the winch has a roof the water runs off, and an iron edge round it. */
+export const HUT: Blocks = [
+  { look: 'iron', plate: [[[-5.2, 0], [5.2, 0], [0, 1.5]], 9.0], at: [262.1, 169.14, 2], turn: [0, 90, 0] },
+  ...[[257.52, 2, 0.2, 10.3], [266.7, 2, 0.2, 10.3]].map(([x, z, w, d]): Blocks[number] => ({ look: 'iron', size: [w, 0.42, d], at: [x, 169.0, z] })), ...[-3.0, 7.0].map((z): Blocks[number] => ({ look: 'iron', size: [9.0, 0.42, 0.2], at: [262.1, 169.0, z] })),
+];
+
 // ───── The foundry (map/areas/foundry.mjs)
 const slab = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, look = 'under'): Blocks[number] => ({ look, size: [x1 - x0, y1 - y0, z1 - z0], at: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2] });
 /** An opening hewn into the rock is set in timber, like the beams overhead: two uprights that stand out a little on both sides, a lintel that lies on them and is longer. `off`: the middle of the wall, `t`: half its thickness, from `a` to `b`, `h` high over `y`. */
 const framed = (along: 'x' | 'z', off: number, t: number, a: number, b: number, y: number, h: number): Blocks => ([[a - 0.42, a + 0.05, 0, h - 0.04, 0.13], [b - 0.05, b + 0.42, 0, h - 0.04, 0.13], [a - 0.72, b + 0.72, h - 0.05, h + 0.52, 0.2]] as const).map(([p, q, low, high, out]) => along === 'z' ? slab(off - t - out, y + low, p, off + t + out, y + high, q, 'beam') : slab(p, y + low, off - t - out, q, y + high, off + t + out, 'beam'));
 export const HEWN: Blocks = [
+  // The passage between the well and the pillar: four frames of old beams hold the rock up, no two set alike.
+  ...[[22.3, 0.02], [25.3, -0.03], [28.5, 0.04], [31.7, -0.02]].flatMap(([x, off]): Blocks => [...[-1, 1].map((side): Blocks[number] => ({ look: 'beam', size: [0.3, 3.36, 0.26], at: [x + off * side, 25.68, side * 1.9] })), { look: 'beam', size: [0.36, 0.34, 4.02], at: [x, 27.53, 0], turn: [off * 14, 0, 0] }, ...[-1, 1].map((side): Blocks[number] => ({ look: 'beam', size: [0.2, 0.2, 1], at: [x, 27.12, side * 1.5], turn: [side * 45, 0, 0] }))]),
   // The way out over the bridge.
   ...framed('z', 164, 0.6, 31, 41, -40, 6),
   // Above it, outside: the stones the roof lies on, none as deep as the next, and at both ends of the wall a pier that grows out of it.

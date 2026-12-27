@@ -11,7 +11,7 @@
 import type { Actor, Ctx } from '../../../engine/api/core';
 import type { PixelData } from '../../../engine/api/paint';
 import { pixels, type Pixels } from '../../../engine/api/pixels';
-import type { Stage3D, Thing } from '../../../engine/api/stage3d';
+import type { Part, Stage3D, Thing } from '../../../engine/api/stage3d';
 import type { Look } from './camera';
 import { houses } from './houses';
 import { INK, L, PAPER, type Screen } from './kit';
@@ -115,15 +115,21 @@ const chain = (loose: boolean) => (s: Stage3D): Extra => {
  * The low pan with all its lamps, as the street sees it. The haze would swallow it where it is: like the far scale it is drawn smaller and nearer by the same share, and the
  * share grows as it goes down, until the haze has it. `falls`: straight down, and the lamps go out ring by ring from the edge.
  */
-const PAN: V = [215, -75, 0], RINGS = 6;
+const PAN: V = [215, -75, 0], RINGS = 6, DEEP = 7;
+/** A house of the low pan (art/concepts/lowpan.jpg): dark walls, and one slope of slate that comes down towards the middle of the pan and stands out over the walls. */
+const house = (x: number, z: number, yaw: number, wide: number, high: number, i: number): Part[] => {
+  // Its outline from the side, the way out of the pan to the right.
+  const d = DEEP / 2, e = d + 1, low = high - 1.6, up = high + 1.6, over = 3.2 / DEEP, side = (points: [number, number][], long: number, color: string): Part => ({ kind: 'plate', points, depth: long, at: [x, 0, z], turn: [0, yaw, 0], color });
+  return [side([[-d, 0], [d, 0], [d, up], [-d, low]], wide - 1.4, ['#6b655c', '#5f594f', '#746e64'][i % 3]), side([[-e, low - over], [e, up + over], [e, up + over + 0.7], [-e, low - over + 0.7]], wide, ['#a29b8f', '#958e83', '#aea79b', '#8b847a'][(i * 3) % 4])];
+};
 const pan = (falls: boolean) => (s: Stage3D): Extra => {
-  const [ex, ey, ez] = CORNER.eye, root = s.add(null), lamps: { it: Thing; ring: number }[] = [], dark = '#6f6a62', roofs: { kind: 'box'; size: V; at: V; turn: V; color: string }[] = [];
+  const [ex, ey, ez] = CORNER.eye, root = s.add(null), lamps: { it: Thing; ring: number }[] = [], dark = '#6f6a62', town: Part[] = [];
   s.model('end-lamp', [{ kind: 'sphere', radius: 1, detail: 6, color: '#ffb850', bright: true }], 'shine');
-  for (let ring = 0; ring < RINGS; ring++) for (let i = 0, n = 5 + ring * 6; i < n; i++) {
-    const a = (i + (ring % 2) * 0.5 + Math.sin(i * 7.3 + ring) * 0.22) / n * Math.PI * 2, r = 9 + ring * 14 + Math.sin(i * 3.1 + ring * 2) * 3, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 4 + 2.4 * Math.sin(i * 5 + ring);
-    roofs.push({ kind: 'box', size: [7 + 2 * Math.sin(i * 2.3), h, 5.5], at: [x, h / 2, z], turn: [0, -a * DEG + 90, 0], color: i % 3 ? '#8b857b' : dark }); lamps.push({ ring, it: s.add('end-lamp', { parent: root, x: x * 0.93, y: h * 0.75, z: z * 0.93, scale: 1.35 }) });
+  for (let ring = 0; ring < RINGS; ring++) for (let i = 0, n = 7 + ring * 8; i < n; i++) {
+    const a = (i + (ring % 2) * 0.5) / n * Math.PI * 2, r = 10.5 + ring * 13.6 + Math.sin(i * 3.1 + ring * 2) * 1.3, x = Math.cos(a) * r, z = Math.sin(a) * r, wide = 2 * Math.PI * r / n * (0.8 + 0.12 * Math.sin(i * 2.3 + ring));
+    town.push(...house(x, z, -a * DEG, wide, 4.2 + 1.5 * Math.sin(i * 5 + ring), i + ring)); const near = 1 - (DEEP / 2 + 0.5) / r; lamps.push({ ring, it: s.add('end-lamp', { parent: root, x: x * near, y: 1.7, z: z * near, scale: 1.1 }) });
   }
-  s.model('end-pan', [{ kind: 'cylinder', radius: 86, height: 5, sides: 48, at: [0, -2.5, 0], color: dark }, ...roofs], 'solid'); s.add('end-pan', { parent: root });
+  s.model('end-pan', [{ kind: 'cylinder', radius: 86, height: 5, sides: 48, at: [0, -2.5, 0], color: dark }, { kind: 'ring', radius: 86, thick: 1.6, sides: 48, color: '#99938a' }, ...town], 'solid'); s.add('end-pan', { parent: root });
   const at = (down: number, share: number): void => { root.x = ex + (PAN[0] - ex) * share; root.y = ey + (PAN[1] - down - ey) * share; root.z = ez + (PAN[2] - ez) * share; root.scale(share); };
   at(0, 0.3); return { things: [root], move(t) { if (!falls) return; const k = Math.max(0, t - 0.6); at(2.8 * k * k, 0.3 + 0.62 * Math.min(1, k / 5.4) ** 1.8); for (const l of lamps) l.it.visible = k < (l === lamps[0] ? 5.5 : 0.7 + (RINGS - 1 - l.ring) * 0.85); } };
 };
@@ -142,8 +148,11 @@ const scales = (from: V, every: number) => (s: Stage3D, world: World): Extra => 
 };
 /** The pointer of the great scale, a hair beside the middle of its yoke. It goes to the middle, and stops. Beside it the horn. */
 const pointer = (s: Stage3D): Extra => {
-  s.model('end-needle', ([[0.13, 0, 1.8], [0.09, 1.8, 3.4], [0.05, 3.4, 4.5]] as const).map(([w, y0, y1]) => ({ kind: 'box' as const, size: [w * 2, y1 - y0, 0.08] as V, at: [0, (y0 + y1) / 2, 0] as V, color: '#38342e' })), 'solid');
-  const it = s.add('end-needle', { x: 0, y: 253.8, z: -11.9 }); return { things: [it, part(s, 'street', 'p-horn', { x: 3, y: 255.9, z: -12.3, ry: 315 }, true)], move(t) { const k = Math.min(1, Math.max(0, (t - 1.35) / 1.05)); it.rz = 2.2 * (1 - k * k * (3 - 2 * k)); } };
+  // The eye looks at the side the sun does not reach, where all of it would be one black shape: here it has the light that is painted on it, and more of the same on top (`more`: how much), for the iron is painted dark.
+  type Glb = Extract<Part, { kind: 'glb' }>; const lit = (name: string, parts: Glb[], x: number, y: number, z: number, more: string, ry = 0): Thing => { for (const paint of ['shine', 'glow'] as const) s.model(name + paint, parts.map((q) => ({ ...q, bright: true, color: paint === 'glow' ? more : '#ffffff' })), { image: sheetOf('beam', parts[0].name), fit: 'file', twoSided: true, paint }); const it = s.add(name + 'shine', { x, y, z, ry }); s.add(name + 'glow', { parent: it, scale: 1.002 }); return it; };
+  // Its yoke: the rim of the pan once more, upright at both sides and across the top.
+  const yoke = ([[-0.57, 2.2, 90, 2.42], [0.79, 2.2, 90, 2.42], [0, 4.63, 0, 0.8]] as const).map(([x, y, rz, long]): Glb => ({ kind: 'glb', name: 'p-panrim', at: [x, y, 0], turn: [0, 0, rz], scale: [long, 0.21, 1.1] }));
+  const it = lit('end-needle', [{ kind: 'glb', name: 'p-pointer' }], 0, 253.8, -11.9, '#6a6a6a'); return { things: [it, lit('end-yoke', yoke, 0, 253.8, -11.84, '#5a5a5a'), lit('end-horn', [{ kind: 'glb', name: 'p-horn' }], 3, 255.9, -12.3, '#ffffff', 315)], move(t) { const k = Math.min(1, Math.max(0, (t - 1.35) / 1.05)); it.rz = 2.2 * (1 - k * k * (3 - 2 * k)); } };
 };
 /** What burns behind the four open doors of the empty houses: a lamp that stands on the floor, brightest low down. */
 const lit = (s: Stage3D): Extra => {
@@ -173,7 +182,7 @@ export const REEL: Record<End, (Shot | null)[]> = {
   ])],
   stood: [
     { area: 'beam', eye: [-3.4, 255.6, 1.5], yaw: 104, pitch: 0, fov: 45, sides: [{ long: 6, asks: true, stands: [-1.4, 254, 1.5, 110], cast: [{ who: 'ahead-field', at: [2.4, 254, -0.9], yaw: 290, clip: 'stand', holds: 2, less: ['sword', 'case'] }] }] },
-    { area: 'beam', marks: ['end-needle'], eye: [1.4, 255.5, -4.6], yaw: 180, pitch: 8, fov: 45, parts: ['p-horn'], sides: [{ long: 7.2, extra: pointer }] },
+    { area: 'beam', marks: ['end-needle'], eye: [1.4, 255.5, -4.6], yaw: 180, pitch: 8, fov: 45, parts: ['p-horn', 'p-pointer', 'p-panrim'], sides: [{ long: 7.2, extra: pointer }] },
     { ...CORNER, sides: [{ long: 6, extra: pan(false) }] },
     { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', table: 150, eye: [14.8, 1.6, -138.6], yaw: 320, pitch: -13, fov: 45, sides: [
     // Seen from here the table would show its narrow end and look like a board on edge: it is turned, so that it lies across the picture.
@@ -277,7 +286,7 @@ export class Reel {
   private built = new Map<string, string>(); private nowIn = ''; private extra: Extra | null = null;
   private leave(keep: (string | undefined)[]): void { for (const a of this.q.world.areas.map((o) => o.id)) if (!keep.includes(a)) this.q.part(a); }
   private files(shot: Shot): string[] { const near = shot.sides.some((s) => s.bowls); return [...(near ? ['end-table', 'end-bowl'] : []), ...(shot.parts ?? []).filter((n) => MODELS[n]), ...new Set(shot.sides.flatMap((s) => this.sitters(s)))]; }
-  private sheets(shot: Shot): string[] { return [...new Set((shot.parts ?? []).map((n) => sheetOf('foundry', n)))]; }
+  private sheets(shot: Shot): string[] { return [...new Set((shot.parts ?? []).flatMap((n) => [sheetOf('foundry', n), ...(MODELS[n] ? [n] : [])]))]; }
   private sitters(side: Side): string[] { return (side.sit?.(this.q.world.deeds) ?? []).concat((side.cast ?? []) as never[]).map((p) => PEOPLE[p.who].model); }
 
   /** What was seen last lies over it, the land behind is made ready, and then the ink runs. */
@@ -285,7 +294,7 @@ export class Reel {
     const old = this.ink && this.q.still ? await this.q.still(this.ink.cols, this.ink.rows).catch(() => null) : null; if (this.over) return;
     if (old) this.ink!.lay(old, side.sweep); else { this.paperTo = 1; await this.wait(RUN / 2); }
     if (old) this.hold = true; if (this.look && !(await this.raise(shot, side))) { this.hold = false; this.paperTo = 0; return; } if (this.over) return;
-    // The scene lets go of its sheets once the land is built; whatever is made of parts needs its own once more.
+    // The scene lets go of its sheets once the land is built; whatever is made of parts needs its own once more, and the parts too.
     const sheets = this.sheets(shot); if (sheets.length) await this.q.ctx.load(sheets).catch(() => undefined); if (this.over) return;
     // A picture that cannot be made is left out rather than waited for.
     try { this.stand(shot, side); await this.ready(side); } catch (e) { console.error(e); } this.q.ctx.release(sheets); this.hold = false; this.paperTo = 0; this.t = 0;

@@ -260,7 +260,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     for (const w of row) out.gone.add(w);
   }
 
-  yield* flats(a, kit, out, under); if (a.id === 'chain') irons(out); if (a.id === 'high') limed(a, out);
+  yield* flats(a, kit, out, under); if (a.id === 'chain') { bound(a, out); irons(out); } if (a.id === 'high') limed(a, out);
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -672,6 +672,20 @@ function teeth(out: Dressed): void {
 
 /** Each link of the chain has its own iron, from below: oily, eaten by rust, mended with boards, rubbed bright at the height of the shoulders, grey, rust under boards, and one that nobody has lived in yet. */
 const LINK = ['#a09a90', '#cdb2a3', '#cfcbc3', '#968f86', '#b0b5b2', '#c3a596', '#e2d5cb'];
+/** Where a sheet of iron ends or turns, an upright stands on its edge, and a strip runs along under the ceiling: walls, door and ceiling do not simply run against each other. */
+function bound(a: Area, out: Dressed): void {
+  interface Post { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }
+  const posts: Post[] = [], lay = (x: number, y: number, z: number, size: [number, number, number], yaw: number): void => { out.faces.push({ x, z, pic: 'iron', part: { kind: 'box', size, at: [x, y, z], turn: [0, yaw, 0], color: '#d2cdc4' } }); };
+  for (const w of a.walls) {
+    const [ax, az] = w.a, [bx, bz] = w.b, long = Math.hypot(bx - ax, bz - az), high = w.y1 - w.y0; if (w.look !== 'iron' || w.door || w.t < 0.4 || w.t > 1 || long < 1 || high < 1.5) continue;
+    lay((ax + bx) / 2, w.y1 - 0.16, (az + bz) / 2, [long, 0.26, w.t + 0.08], Math.atan2(az - bz, bx - ax) * DEG); if (high < 3) continue;
+    for (const [x, z] of [w.a, w.b]) {
+      const p = posts.find((q) => x > q.x0 - 0.45 && x < q.x1 + 0.45 && z > q.z0 - 0.45 && z < q.z1 + 0.45 && w.y0 < q.y1 && w.y1 > q.y0);
+      if (p) Object.assign(p, { x0: Math.min(p.x0, x), x1: Math.max(p.x1, x), z0: Math.min(p.z0, z), z1: Math.max(p.z1, z), y0: Math.min(p.y0, w.y0), y1: Math.max(p.y1, w.y1) }); else posts.push({ x0: x, x1: x, z0: z, z1: z, y0: w.y0, y1: w.y1 });
+    }
+  }
+  for (const p of posts) lay((p.x0 + p.x1) / 2, (p.y0 + p.y1) / 2, (p.z0 + p.z1) / 2, [p.x1 - p.x0 + 0.64, p.y1 - p.y0 - 0.04, p.z1 - p.z0 + 0.64], 0);
+}
 function irons(out: Dressed): void {
   const more: Dressed['faces'] = [], die = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
   // A wall that goes through several links is cut at every floor, so that the iron changes there and nowhere else.

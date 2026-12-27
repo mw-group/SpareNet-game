@@ -5,7 +5,7 @@ import type { ModelLook } from '../../../engine/api/stage3d';
 import type { Kit, Single } from './dress';
 import { PICTURES } from './far';
 import { HOUSES } from './houses';
-import { BEAMS, HEWN, ROOTS, TREAD, LINKS, SPOKEN, WHITE } from './lands';
+import { BEAMS, HEWN, HUT, ROOTS, TREAD, LINKS, SPOKEN, WHITE } from './lands';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
@@ -247,7 +247,7 @@ const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: []
   tints: { roof: '#e2e0da', worn: '#8f897f', 'tread-0': '#d6d0c5', 'tread-1': '#b4ac9f', 'tread-2': '#f6f1e8', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
   things: { wardrobe: FIELD.things!.wardrobe, bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The chain: nothing but iron, and boards where somebody lives. */
-const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: LINKS, flight: 'p-ironsteps', rail: 'p-irongallery', span: 2,
+const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: [...LINKS, ...HUT], flight: 'p-ironsteps', rail: 'p-irongallery', span: 2,
   tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#736e66', straw: '#8f8672' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The Mud Bed: brown and wet, never black. Only the tips of the grass are green. */
 const MUD: Kit = { ...GATE, walls: {}, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, blocks: ROOTS,

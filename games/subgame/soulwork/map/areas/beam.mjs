@@ -94,7 +94,7 @@ pad(-80, -2, -73, 2, TOP, 'beam', WAY); pad(-62, -2, -60, 2, TOP, 'beam', WAY);
   // Outside the north rim the pointer, in its yoke, and beside it the horn that calls every morning. Who sits in the pan has both before him.
   block(-1.3, -13.8, 4.4, -R - 0.35, y - 1.6, 1.4, 'iron'); for (const x of [-0.75, 0.6]) block(x, -12, x + 0.15, -11.8, y - 0.2, 4.7, 'iron'); block(-0.75, -12, 0.75, -11.8, y + 4.5, 0.14, 'iron');
   t.prop('p-pointer', 0, y - 0.2, -11.9); t.data.props.at(-1).when = ['!end-needle'];
-  t.prop('p-horn', 3, y + 1.9, -12.3, 270); for (const x of [2.4, 3.45]) block(x, -13.7, x + 0.15, -13.55, y - 0.2, 2.1, 'iron');
+  t.prop('p-horn', 3, y + 1.9, -12.3, 270); t.data.props.at(-1).when = ['!end-needle']; for (const x of [2.4, 3.45]) block(x, -13.7, x + 0.15, -13.55, y - 0.2, 2.1, 'iron');
   // What holds it all together, one storey down, on the axle itself.
   slope(-1.17, R, 1.17, 17, TOP - 3, TOP, 's', 'ironstairs', { thick: 0.3 }); pad(-1.2, 17, 1.2, 19.4, TOP - 3, 'iron', { thick: 0.4 }); pad(1.2, 12, 4.4, 19.4, TOP - 3, 'iron', { thick: 0.4 });
   t.rail(-1.4, R, -1.4, 17, TOP, TOP - 3); t.rail(1.4, R, 1.4, 17, TOP, TOP - 3); t.rail(-1.4, 17, -1.4, 19.6, TOP - 3, TOP - 3); t.rail(-1.4, 19.6, -0.6, 19.6, TOP - 3, TOP - 3); t.rail(0.6, 19.6, 4.6, 19.6, TOP - 3, TOP - 3); t.rail(4.6, 12, 4.6, 19.6, TOP - 3, TOP - 3);

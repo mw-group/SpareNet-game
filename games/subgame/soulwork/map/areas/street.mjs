@@ -73,7 +73,7 @@ wall(-35.3, 35.3, 35.3, 35.3, 20, 76, SHAFT); if (BEAM) { wall(-35.3, 35.3, 35.3
 
 // ───── 1. The gatehouse: through the wall of the pillar with two bends, and out into the mist.
 pad(-3, 20.75, 3, 26, 96, 'tiles', ROAD); pad(-12, 23, -3, 26, 96, 'tiles', ROAD); pad(-12, 26, -9, 35.6, 96, 'tiles', ROAD);
-wall(3, 21.2, 3, 26, 96, 4); wall(-9, 26, 3, 26, 96, 4); wall(-12, 23, -3, 23, 96, 4); wall(-3, 21.2, -3, 23, 96, 4); wall(-12, 23, -12, 35, 96, 4); wall(-9, 26, -9, 35, 96, 4); pad(-12.4, 21.2, 3.4, 26.4, 100.2, 'roof'); pad(-12.4, 26.4, -8.6, 35, 100.2, 'roof');
+const INSIDE = { look: 'shaft' }; wall(3, 21.2, 3, 26, 96, 4, INSIDE); wall(-9, 26, 3, 26, 96, 4, INSIDE); wall(-12, 23, -3, 23, 96, 4, INSIDE); wall(-3, 21.2, -3, 23, 96, 4, INSIDE); wall(-12, 23, -12, 35, 96, 4, INSIDE); wall(-9, 26, -9, 35, 96, 4, INSIDE); pad(-12.4, 21.2, 3.4, 26.4, 100.2, 'roof'); pad(-12.4, 26.4, -8.6, 35, 100.2, 'roof');
 road(-20, 35.6, 2, 50, 96); low(-20, 50, 2, 50, 96); t.rail(1.8, 35.6, 1.8, 38, 96, 96); t.rest('gatehouse', -14, 96, 45, 200, [-15.6, 96, 45.2, 160]);
 block(-4.6, 37, -3.4, 38, 96, 1.2, 'counter'); sign('board-daily', -4, 96, 39, 0);
 // The long stairs go on: up to a skylight that is locked.
