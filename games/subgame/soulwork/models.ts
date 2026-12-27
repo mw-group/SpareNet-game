@@ -50,6 +50,8 @@ export interface Shape {
     notice?: number;
     /** Its standing clip hardly moves: it sways by so many degrees besides. */
     sways?: number;
+    /** What one that only stands does every so many seconds while it has seen nobody: a motion up to that second or, with `back`, there and back again, `pace` times as fast. Not in the first three areas. */
+    chore?: { does: string; to: number; every: number; back?: boolean; pace?: number };
     /** What it does until it wakes. */
     ear?: string;
     /** The clip that goes on from a move which a hit has cut short, and what kind of hit, if not any. */
@@ -92,7 +94,7 @@ export const FIGURES: Record<string, Shape> = {
   hero: { model: 'hero', tall: 1.8, parts: ['sword'] }, shadow: { model: 'inkman', tall: 1.8, parts: [], ink: true, arms: ['inkarms', 'inkline'] },
   tethered: { model: 'tethered', parts: ['body', 'stone'], foe: { pace: { walk: 2.4 }, die: 3, rises: 'body' } },
   hookarm: { model: 'hookarm', parts: ['body', 'arm'], foe: { pace: { walk: 2.9, 'walk-left': 1.8, 'walk-right': 1.8 } } },
-  leadback: { model: 'leadback', parts: [], foe: { pace: { walk: 1.5, 'walk-left': 0.85, 'walk-right': 0.85 } } },
+  leadback: { model: 'leadback', parts: [], foe: { chore: { does: 'heave', to: 0.6, every: 6, back: true, pace: 0.5 }, pace: { walk: 1.5, 'walk-left': 0.85, 'walk-right': 0.85 } } },
   catcher: { model: 'catcher', parts: [], foe: { pace: { walk: 2 }, die: 3, ear: 'listen' } },
   rummager: { model: 'rummager', parts: [], foe: { pace: { walk: 3.5, run: 5 }, die: 3, notice: 0.6, stands: 'rummage', runs: ['run', 3], as: { throw3: 'throw', throw5: 'throw', throw7: 'throw' }, never: ['swing2'], unseen: ['lead'], swaps: { move: 'scatter', until: 2.6, shows: 'rags', hides: 'bundle' }, tosses: { throw3: 3, throw5: 5, throw7: 7 } } },
   shutin: { model: 'shutin', parts: [], foe: { pace: { walk: 1.2, 'walk-left': 0.9, 'walk-right': 0.9 }, die: 3, hides: true, flat: { tip: 1.4, fall: 0.7, open: 0, killed: 0 }, held: { gulp: [1.32, 2.3] } } },
@@ -101,23 +103,23 @@ export const FIGURES: Record<string, Shape> = {
   caller: { model: 'caller', parts: [], foe: { pace: { walk: 1 }, notice: 0.6, broken: { call: ['choke'] } } },
   // First it stands crooked, then straight.
   straightener: { model: 'straightener', parts: [], foe: { pace: { walk: 1.7, walk2: 2, 'walk-left': 0.85, 'walk-right': 0.85, 'walk2-left': 1.2, 'walk2-right': 1.2 }, die: 6, notice: 2.4, broken: { plumb: ['plumb-parried', 'bounce'] }, phases: [{ show: '', prefix: '', walk: 'walk' }, { show: '', prefix: 'up-', walk: 'walk2', idle: 'idle2' }] } },
-  leaner: { model: 'leaner', parts: [], foe: { pace: { walk: 1.3, 'walk-left': 0.6, 'walk-right': 0.6 }, die: 2.6, notice: 0.8 } },
+  leaner: { model: 'leaner', parts: [], foe: { chore: { does: 'press', to: 0.55, every: 6, back: true, pace: 0.5 }, pace: { walk: 1.3, 'walk-left': 0.6, 'walk-right': 0.6 }, die: 2.6, notice: 0.8 } },
   // Two of a kind: asleep it goes on hammering (its pose in the map), alone it keeps the beat.
-  striker: { model: 'striker', twin: 'striker-2', parts: [], foe: { pace: { trudge: 1.5 }, die: 2.8, turns: { work: 2.6 }, phases: [{ show: '', prefix: '', walk: 'trudge', idle: 'stands' }] } },
+  striker: { model: 'striker', twin: 'striker-2', parts: [], foe: { chore: { does: 'work', to: 2.6, every: 1.2 }, pace: { trudge: 1.5 }, die: 2.8, turns: { work: 2.6 }, phases: [{ show: '', prefix: '', walk: 'trudge', idle: 'stands' }] } },
   // Empty it runs back to its pool; the lead in its ladle grows and shrinks within the clips.
-  ladler: { model: 'ladler', parts: [], foe: { pace: { shuffle: 1, hurries: 2.4, 'shuffle-left': 0.5, 'shuffle-right': 0.5 }, die: 2.8, phases: [{ show: '', prefix: '', walk: 'shuffle', idle: 'holds' }, { show: '', prefix: '', suffix: '-empty', walk: 'hurries', idle: 'hollow' }] } },
+  ladler: { model: 'ladler', parts: [], foe: { chore: { does: 'fill', to: 1.7, every: 5, pace: 0.6 }, pace: { shuffle: 1, hurries: 2.4, 'shuffle-left': 0.5, 'shuffle-right': 0.5 }, die: 2.8, phases: [{ show: '', prefix: '', walk: 'shuffle', idle: 'holds' }, { show: '', prefix: '', suffix: '-empty', walk: 'hurries', idle: 'hollow' }] } },
   // Runs on its blades with short quick steps; standing it opens and shuts them.
   trimmer: { model: 'trimmer', parts: [], foe: { pace: { scurries: 3.6, 'scurries-left': 2.13, 'scurries-right': 2.13 }, die: 2.4, phases: [{ show: '', prefix: '', walk: 'scurries', idle: 'snips' }] } },
   // Low, tall, long. Fallen apart it lies in one heap, and comes up from there as another one.
-  miscast: { model: 'miscast', parts: [], foe: { pace: { creeps: 2.9, stalks: 1.5, sways: 1.9, 'creeps-left': 1.6, 'creeps-right': 1.6, 'stalks-left': 1, 'stalks-right': 1, 'sways-left': 1.2, 'sways-right': 1.2 }, die: 3, notice: 0.8, phases: [{ show: '', prefix: '', suffix: '-low', walk: 'creeps', idle: 'crouches' }, { show: '', prefix: '', suffix: '-tall', walk: 'stalks', idle: 'towers' }, { show: '', prefix: '', suffix: '-long', walk: 'sways', idle: 'spreads' }] } },
+  miscast: { model: 'miscast', parts: [], foe: { chore: { does: 'melt01', to: 0.55, every: 4, back: true, pace: 0.35 }, pace: { creeps: 2.9, stalks: 1.5, sways: 1.9, 'creeps-left': 1.6, 'creeps-right': 1.6, 'stalks-left': 1, 'stalks-right': 1, 'sways-left': 1.2, 'sways-right': 1.2 }, die: 3, notice: 0.8, phases: [{ show: '', prefix: '', suffix: '-low', walk: 'creeps', idle: 'crouches' }, { show: '', prefix: '', suffix: '-tall', walk: 'stalks', idle: 'towers' }, { show: '', prefix: '', suffix: '-long', walk: 'sways', idle: 'spreads' }] } },
   // It lies in the road like any other stone until somebody steps on it.
   paving: { model: 'paving', parts: [], foe: { pace: { trudge: 1.5, 'trudge-left': 0.63, 'trudge-right': 0.63 }, die: 3, hides: true, phases: [{ show: '', prefix: '', suffix: '-lies', walk: 'trudge', idle: 'lies' }, { show: '', prefix: '', walk: 'trudge', idle: 'stoops' }] } },
   // One carries the other; after the knee the clips of the second.
-  turntaker: { model: 'turntaker', parts: [], foe: { pace: { walks: 2.1, walks2: 1.6, 'walks-left': 1.04, 'walks-right': 1.04, 'walks2-left': 0.79, 'walks2-right': 0.79 }, die: 3, as: { sag: 'sag2' }, phases: [{ show: '', prefix: '', walk: 'walks', idle: 'carries' }, { show: '', prefix: '', suffix: '2', walk: 'walks2', idle: 'carries2' }] } },
+  turntaker: { model: 'turntaker', parts: [], foe: { chore: { does: 'bump', to: 0.35, every: 6, back: true, pace: 0.5 }, pace: { walks: 2.1, walks2: 1.6, 'walks-left': 1.04, 'walks-right': 1.04, 'walks2-left': 0.79, 'walks2-right': 0.79 }, die: 3, as: { sag: 'sag2' }, phases: [{ show: '', prefix: '', walk: 'walks', idle: 'carries' }, { show: '', prefix: '', suffix: '2', walk: 'walks2', idle: 'carries2' }] } },
   // All of it is below the lead but a wave.
   sunk: { model: 'sunk', parts: [], foe: { pace: { ripples: 2.5 }, die: 3, hides: true, phases: [{ show: '', prefix: '', walk: 'ripples', idle: 'still' }] } },
   // The early street. A pan before him, a weight behind him, and the beam across his back.
-  weigher: { model: 'weigher', parts: [], foe: { pace: { rounds: 2 }, die: 3, notice: 0.9, phases: [{ show: '', prefix: '', walk: 'rounds', idle: 'waits' }] } },
+  weigher: { model: 'weigher', parts: [], foe: { chore: { does: 'bend', to: 3.4, every: 4, pace: 0.8 }, pace: { rounds: 2 }, die: 3, notice: 0.9, phases: [{ show: '', prefix: '', walk: 'rounds', idle: 'waits' }] } },
   // Three boards of the road, and the tips of four fingers between them.
   underfloor: { model: 'underfloor', parts: [], foe: { pace: {}, die: 3, notice: 0.6, hides: true, flat: { open: 0.4, killed: 0 }, held: { clutch: [0.85, 1.85] }, phases: [{ show: '', prefix: '', walk: 'drags', idle: 'listens' }] } },
   // A shirt on the line. Its feet never reach the ground, so nothing steps when it turns.
@@ -128,7 +130,7 @@ export const FIGURES: Record<string, Shape> = {
   gatherer: { model: 'gatherer', parts: [], foe: { pace: {}, die: 6, notice: 2.4, phases: [{ show: '', prefix: '', walk: 'sits', idle: 'sits' }, { show: '', prefix: 'late-', walk: 'sits2', idle: 'sits2', after: ['gather', 3] }] } },
   // Hands and feet on the ceiling; without one it holds on to what stands there.
   inverted: { model: 'inverted', parts: [], foe: { pace: { crawls: 2.2, creeps: 0.95 }, die: 3, notice: 0.8, ceils: true, held: { drop: [1.1, 2.1], leap: [1.15, 1.95] }, phases: [{ show: '', prefix: '', walk: 'crawls', idle: 'clings' }] } },
-  sweeper: { model: 'sweeper', parts: [], foe: { pace: { sweeps: 1.6, 'sweeps-left': 0.67, 'sweeps-right': 0.67 }, die: 3, phases: [{ show: '', prefix: '', walk: 'sweeps', idle: 'waits' }] } },
+  sweeper: { model: 'sweeper', parts: [], foe: { chore: { does: 'nudge', to: 1.5, every: 1.5, pace: 0.8 }, pace: { sweeps: 1.6, 'sweeps-left': 0.67, 'sweeps-right': 0.67 }, die: 3, phases: [{ show: '', prefix: '', walk: 'sweeps', idle: 'waits' }] } },
   knotter: { model: 'knotter', parts: [], foe: { pace: { shuffles: 1.7, 'shuffles-left': 0.85, 'shuffles-right': 0.85 }, die: 3, notice: 0.8, hauls: 'pulls', phases: [{ show: '', prefix: '', walk: 'shuffles', idle: 'knots' }] } },
   // Four from a beam. Let go, the lower three fall, and lie there as others.
   linked: { model: 'linked', parts: [], foe: { pace: {}, die: 4.4, notice: 1.2, hangs: true, hung: 8.86, aware: 'reaches', clasps: { reach: [1.35, 1.5] }, gone: { mesh: 'lower', from: { torn: 1.1, pulled: 1.3, die: 0 } }, phases: [{ show: '', prefix: '', walk: 'hangs', idle: 'hangs' }] } },
@@ -139,8 +141,8 @@ export const FIGURES: Record<string, Shape> = {
   scraper: { model: 'scraper', parts: [], foe: { pace: { steps: 1.2, stalks: 3.3, 'steps-left': 0.6, 'steps-right': 0.6, 'stalks-left': 1.48, 'stalks-right': 1.48 }, die: 3.2, notice: 0.7, runs: ['stalks', 2.2], phases: [{ show: 'sack', prefix: '', walk: 'steps', idle: 'scrapes' }, { show: 'flat', prefix: '', walk: 'steps', idle: 'scrapes', after: ['burst', 0.1] }] } },
   // It lies there until one comes too near. With a weight on its breast it stays down; without one it comes up again.
   unsettled: { model: 'unsettled', parts: [], foe: { pace: { walks: 0.8, 'walks-left': 0.48, 'walks-right': 0.48 }, die: 2.6, notice: 1.2, clasps: { hugs: [1.15, 1.7] }, phases: [{ show: '', prefix: '', walk: 'walks', idle: 'lies' }] } },
-  planted: { model: 'planted', parts: [], foe: { pace: {}, die: 3.6, notice: 1.2, aware: 'aware', phases: [{ show: '', prefix: '', walk: 'stands', idle: 'stands' }] } },
-  copyist: { model: 'copyist', parts: [], foe: { pace: { hurries: 2.5, 'hurries-left': 1.5, 'hurries-right': 1.5 }, die: 3.2, notice: 0.9, phases: [{ show: '', prefix: '', walk: 'hurries', idle: 'stands' }] } },
+  planted: { model: 'planted', parts: [], foe: { chore: { does: 'settles', to: 2.4, every: 5, back: true, pace: 0.6 }, pace: {}, die: 3.6, notice: 1.2, aware: 'aware', phases: [{ show: '', prefix: '', walk: 'stands', idle: 'stands' }] } },
+  copyist: { model: 'copyist', parts: [], foe: { chore: { does: 'dries', to: 2.7, every: 3.5, pace: 0.9 }, pace: { hurries: 2.5, 'hurries-left': 1.5, 'hurries-right': 1.5 }, die: 3.2, notice: 0.9, phases: [{ show: '', prefix: '', walk: 'hurries', idle: 'stands' }] } },
   'copyist-still': { model: 'copyist', parts: [], foe: { pace: { hurries: 2.5, 'hurries-left': 1.5, 'hurries-right': 1.5 }, die: 3.2, notice: 1.2, dozes: ['writes', 'looks-up'], phases: [{ show: '', prefix: '', walk: 'hurries', idle: 'stands' }] } },
   swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.2, 'walk-left': 0.8, 'walk-right': 0.8, 'light-fly': 4.2 }, carries: { gulp: 3.4 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };
