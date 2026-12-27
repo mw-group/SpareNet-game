@@ -20,11 +20,11 @@ const mac = (key, text) => createHmac('sha256', key).update(text).digest();
 const escaped = (path) => path.split('/').map((s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())).join('/');
 
 /** The headers of a signed request (AWS Signature Version 4). `headers` are the ones to send besides. */
-export function signed(key, method, host, path, headers, body, date = new Date()) {
+export function signed(key, method, host, path, headers, body, date = new Date(), query = '') {
   const at = date.toISOString().replace(/[-:]|\.\d+/g, ''), day = at.slice(0, 8);
   const all = { ...headers, host, 'x-amz-content-sha256': hex(body), 'x-amz-date': at };
   const names = Object.keys(all).sort();
-  const request = [method, path, '', ...names.map((n) => `${n}:${all[n]}`), '', names.join(';'), all['x-amz-content-sha256']].join('\n');
+  const request = [method, path, query, ...names.map((n) => `${n}:${all[n]}`), '', names.join(';'), all['x-amz-content-sha256']].join('\n');
   const scope = `${day}/auto/s3/aws4_request`;
   const signature = createHmac('sha256', ['auto', 's3', 'aws4_request'].reduce(mac, mac('AWS4' + key.secret, day)))
     .update(['AWS4-HMAC-SHA256', at, scope, hex(request)].join('\n')).digest('hex');
@@ -51,3 +51,18 @@ async function ask(key, method, name, headers, body) {
 
 export const store = (key, name, body, type, encoding) => ask(key, 'PUT', name, { 'content-type': type, ...(encoding ? { 'content-encoding': encoding } : {}) }, body);
 export const erase = (key, name) => ask(key, 'DELETE', name, {}, '');
+
+/** Every object whose name begins with `prefix`: [{ name, size }]. */
+export async function list(key, prefix) {
+  const found = [];
+  for (let next = ''; ;) {
+    const query = Object.entries({ ...(next ? { 'continuation-token': next } : {}), 'list-type': '2', prefix }).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+    const r = await fetch(`https://${HOST}/${BUCKET}?${query}`, { headers: signed(key, 'GET', HOST, `/${BUCKET}`, {}, '', new Date(), query), signal: AbortSignal.timeout(60_000) });
+    const text = await r.text();
+    if (!r.ok) throw new Error(`the list of ${prefix || 'the bucket'} was not given: ${r.status} ${/<Message>(.*?)<\/Message>/.exec(text)?.[1] ?? ''}`);
+    for (const m of text.matchAll(/<Contents>(.*?)<\/Contents>/gs)) found.push({ name: /<Key>(.*?)<\/Key>/s.exec(m[1])[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&'), size: Number(/<Size>(\d+)<\/Size>/.exec(m[1])[1]) });
+    next = /<IsTruncated>true/.test(text) ? /<NextContinuationToken>(.*?)<\/NextContinuationToken>/.exec(text)[1] : '';
+    if (!next) return found;
+  }
+}
+export const read = (key, name) => ask(key, 'GET', name, {}, '');
