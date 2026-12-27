@@ -193,7 +193,9 @@ block(-205, -64.4, -200.2, -59.6, 0, 95, 'rope'); prop('p-highpan', -290, 70, -1
 // Their door, with the names on it, leans before the way in.
 wall(-163.6, -57.2, -163.6, -56, 0, 2.3, { t: 0.12, look: 'unseen' }); prop('p-leaf-names', -163.6, 0, -56.6, 90); sign('look-names', -163, 0, -56.6, 90);
 foe('household', 'household', -190, 0, -62, 90, { room: 'field-knot', carry: [-178, 0, -62] });
-t.room('knot', 'household', [[-205, -81], [-169, -81], [-169, -43], [-205, -43]], -1, 16, [{ a: [-168, -66], b: [-168, -58], y0: 0, y1: 5 }, { a: [-190, -82], b: [-184, -82], y0: 0, y1: 5 }]);
+t.room('knot', 'household', [[-205, -81], [-169, -81], [-169, -43], [-205, -43]], -1, 16, [{ a: [-168, -66], b: [-168, -58], y0: 0, y1: 5 }, { a: [-190, -82], b: [-184, -82], y0: 0, y1: 5 }], {
+  // Once they lie still, the lamp behind the bank shines in through the way out: from the middle all four sides look alike.
+  glow: [[-186.6, 0.06, -77.5, 9.4, 20], [-187, 0.04, -81.5, 8, 13]] });
 drop('fall-7', -180, -50, 2.2); drop('fall-8', -181, -74, 2.2); drop('fall-9', -196, -49, 2.2);
 
 // The basket that goes up beside the rope: once the pan has come down so far, and only for whoever is light.

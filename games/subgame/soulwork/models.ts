@@ -220,6 +220,8 @@ const LOW: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [],
   blocks: [...POSTS.flatMap(([z, y]) => [{ look: 'beam', size: [13, 0.4, 0.5] as [number, number, number], at: [357, -83.195, z + 0.3] as [number, number, number] }, ...[353.7, 360.3].flatMap((x) => [{ look: 'planks', size: [0.95, 0.1, 0.8] as [number, number, number], at: [x, y + 0.045, z + 0.3] as [number, number, number], turn: [0, (z * 7) % 13 - 6, 0] as [number, number, number] }])]),
     ...[45, 35.5, 31, 27.6, 19, 15.8, 8.2, 0, -4.4, -8.7, -13, -16.5, -25, -35, -45, -55].map((z) => ({ look: 'beam', size: [13, 0.24, 0.26] as [number, number, number], at: [357, -83.115, z] as [number, number, number], turn: [0, z % 2 ? 0.7 : -0.5, 0] as [number, number, number] }))],
   // The lead that has been poured here is cold, and as grey as the street.
+  // Single pigs, the same as in the foundry they come from.
+  stand: { lead: { name: 'p-ingot', to: 0.3 } },
   tints: { lead: '#b2b2b1', steps: '#dedcd8', low: '#abaaa7', rail: '#abaaa7', beam: '#b9b7b3' },
   glow: { pics: ['masonry', 'oldstone'], at: [290, -9000, 0], radius: 900000, power: 0.55, color: '#ffffff' } };
 /** Morning Scale Street: smooth houses that hang on ropes; doors, windows and beams are hung on them by houses.ts. What is farther off than from one side of the pillar to the other is behind it. */

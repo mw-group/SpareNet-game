@@ -168,6 +168,8 @@ squares(142.3, -40, 38.4, HEAP); squares(142.6, -40, 36.9, FEW); put('ladle', 15
 // What they carry down to the lead road they lose on the way there: from the block of the first two to the low hole in the west wall.
 // The grooves and the daylight draw everybody out to the quay, and the hole lies behind one's back: this and its new timber say that somebody still goes in there.
 for (const [x, z, q, y] of [[144.5, 32.9, 1, -40], [143.9, 34.6, 0, -40], [142.9, 40.6, 0, -40], [141.3, 44.5, 1, -40]]) squares(x, y, z, [[0, 0, 0, q]]);
+// And one at the very edge of the grooves: whoever follows those with his eyes comes past it.
+squares(149.9, -40, 34.2, [[0, 0, 0, 0]]);
 for (const z of [40.72, 44]) block(140.5, z, 140.86, z + 0.28, -40, 2.8, 'beam'); block(140.5, 40.5, 140.9, 44.5, -37.2, 0.34, 'beam');
 // On every table lies a bar with a clean cut through it; the other half is gone, and there is not a crumb on the floor.
 for (const [x, y, z, l] of [[111.3, -36, 29.7, 0.62], [115.2, -36, 29.3, 0.4], [119.4, -36, 29.6, 0.7], [121.3, -36, 29.2, 0.35], [89.2, -32, 30.2, 0.66], [92.6, -32, 29.8, 0.45], [102.3, -8, 78.3, 0.5], [135.6, -40, 34.3, 0.55]]) block(x - l, z - 0.17, x + l, z + 0.17, y + 1.0, 0.16, 'lead');

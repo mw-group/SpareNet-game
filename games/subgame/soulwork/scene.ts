@@ -280,7 +280,7 @@ export class Scene {
   drop(id: string): void {
     const b = this.built.get(id); if (!b) return; this.built.delete(id);
     const w = this.world, stays = (q: { it: Thing }): boolean => !b.things.has(q.it), kinds = new Set(w.areas.flatMap((a) => a.foes.map((f) => f.kind)));
-    this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.cables = this.cables.filter(stays); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays);
+    this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.cables = this.cables.filter(stays); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays); this.warmths = this.warmths.filter(stays);
     this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.cords.forget((q) => b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.loose = this.loose.filter((q) => q.own !== b); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
     // Bodies of foes that no area here has any more.
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
@@ -489,6 +489,7 @@ export class Scene {
       }
       const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 }));
     }
+    for (const r of a.rooms) if (r.glow) { const boss = a.foes.find((q) => q.room === r.id)?.id ?? ''; stage.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'clear' }); for (const [x, y, z, wide, long] of r.glow) this.warmths.push({ it: s.add('lit', { x, y, z, rx: -90, visible: false }), x, z, boss, wide: wide / 7, long: long / 7, k: this.world.did(boss) ? 1 : 0 }); }
     for (const r of a.rooms) for (const m of r.mist) {
       const dx = m.b[0] - m.a[0], dz = m.b[1] - m.a[1], open = a.id === 'beam', it = s.add(open ? 'mist-low' : 'mist', { x: (m.a[0] + m.b[0]) / 2, y: m.y0, z: (m.a[1] + m.b[1]) / 2, ry: Math.atan2(-dz, dx) * DEG, visible: false }); it.scale(Math.hypot(dx, dz), open ? 1.5 : m.y1 - m.y0, 1); this.mists.push({ it, id: r.id });
     }
@@ -639,7 +640,7 @@ export class Scene {
     const part = KITS[kitOf(a)]?.gable, whole = !!part && !!MODELS[part]; if (whole) s.model(name + '-wall', [{ kind: 'glb', name: part, at: [dx * 0.2, 0, dz * 0.2], turn: [0, Math.atan2(-dx, -dz) * DEG, 0] }], { image: sheetOf(kitOf(a), part), fit: 'file' });
     else s.model(name + '-wall', [{ ...p, at: [p.at[0] - x, p.at[1] - foot, p.at[2] - z] }]); this.topples.push({ slope, wall: s.add(name + '-wall', { x, y: foot, z }), id: f.door!, t: this.world.did(f.door!) ? 1 : 0, dx, dz, whole, turn: 90 + Math.atan2(foot - Math.min(...ys), Math.max(...xs) - Math.min(...xs)) * DEG, mid: [mid[0], mid[2], mid[1]], wide: Math.hypot(q.a[0] - q.b[0], q.a[1] - q.b[1]) });
   }
-  private let: { it: Thing; id: string }[] = []; private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private swaps: Swap[] = []; private loose: Loose[] = [];
+  private let: { it: Thing; id: string }[] = []; private thrown: Thing[] = []; private pools: { it: Thing; x: number; z: number }[] = []; private warmths: { it: Thing; x: number; z: number; boss: string; wide: number; long: number; /** 0 to 1: how far it has come. */ k: number }[] = []; private swaps: Swap[] = []; private loose: Loose[] = [];
   /** A board that broke is away at once; a floor of a boss's room is seen to go down, unless it was gone when he came. */
   private stays(b: { it: Thing; floor: Floor; fell?: number }, gone: boolean, dt: number): void {
     if (gone && b.floor.layer && b.fell !== undefined && b.fell < DOWN) { b.fell += dt; b.it.y = -9 * b.fell * b.fell; gone = b.fell >= DOWN; } else { b.fell = gone ? DOWN : 0; if (!gone && b.it.y) b.it.y = 0; }
@@ -736,6 +737,8 @@ export class Scene {
     }
     // Far off the pool of light draws in and is gone, so that it costs nothing.
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
+    // What the lamp outside throws into a boss's room comes slowly when the fight is over, and draws in again from afar.
+    for (const q of this.warmths) { if (q.k < 1 && w.did(q.boss)) q.k = Math.min(1, q.k + dt / 3); const k = Math.min(q.k * q.k * (3 - 2 * q.k), Math.max(0, (56 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k * q.wide, k * q.long, 1); }
     // Hundreds of cells, every frame: counted once for each strip, not once for each of its cells.
     const { swaps } = this, { x: ex, z: ez } = look.eye; for (let i = 0; i < swaps.length; i++) { const q = swaps[i]; if (q.wide) q.wide.plain = q.wide.gone = true; }
     for (let i = 0; i < swaps.length; i++) { const q = swaps[i], dx = q.x - ex, dz = q.z - ez, dy = q.y === undefined ? 0 : Math.max(0, Math.abs(q.y - look.eye.y) - LINK / 2) * 4, d = Math.sqrt(dx * dx + dz * dz + dy * dy); const m = q.alone ? q.alone - 6 + (q.plain ? 0 : 1.5) : 0; /* What stands alone may lie in a corner, far from the middle: never the simple form of the piece one is in. */ q.plain = d > q.from + (q.plain ? -2 : 2) && !(Math.abs(dx) < m && Math.abs(dz) < m); q.gone = d > q.to; if (q.wide) { if (!q.plain || q.edge && Math.max(Math.abs(dx), Math.abs(dz)) < q.edge || q.alone && Math.abs(dx) < q.alone && Math.abs(dz) < q.alone) q.wide.plain = false; if (!q.gone) q.wide.gone = false; } }

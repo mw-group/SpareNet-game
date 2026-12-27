@@ -70,7 +70,7 @@ export interface Link extends Timed { id: string; kind: 'ladder' | 'lift'; low: 
   /** It comes out behind this door: while the door is shut, nobody gets on at either end. */
   door?: string }
 /** Where a boss waits: the ground it keeps to, and the mist that closes behind the hero. */
-export interface Room { id: string; boss: string; /** Item the hero holds once the boss is down. */ gives?: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
+export interface Room { id: string; boss: string; /** Warm light that lies on the ground there once the boss is down, from a lamp one does not see from inside: the middle x, y, z, and how wide along x and along z. */ glow?: [number, number, number, number, number][]; /** Item the hero holds once the boss is down. */ gives?: string; p: [number, number][]; y0: number; y1: number; mist: { a: [number, number]; b: [number, number]; y0: number; y1: number }[] }
 export interface Area {
   /** Floors that are not there at this step of the scale (borders.ts, asOf); never in the content. */
   bygone?: Floor[];

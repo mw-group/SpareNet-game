@@ -66,6 +66,7 @@ t.door('eastdoor', 20.6, -2, 20.6, 2, 24, 4, [24, 24, 0], { to: 'foundry' }); si
 // A window lets the day in, or the way down would be a black hole in a black wall: one sees it from the lamp.
 wall(-33.4, -4.2, -28.1, -2.85, 25.7, 6.2); wall(-33.4, 4.2, -28.1, 2.85, 25.7, 6.2);
 // ───── Down to the west gate: two long flights behind the wall. The wind comes up here, and chairs have come in with it.
+// One stands in the middle of the opening: from the lamp it is what tells this bright hole from the other, by which one came in.
 pad(-28, -3, -20.8, 3, 24, 'stone', THICK); slope(-28, 3, -23, 27, 12, 24, 's', 'steps', THICK); pad(-36, 27, -23, 33, 12, 'stone', THICK); slope(-36, 3, -31, 27, 0.06, 12, 'n', 'steps', THICK); pad(-36, -3, -31, 3, 0.06, 'stone', THICK); pad(-46, -2.4, -36, 2.4, 0.06, 'stone', { thick: 0.6 });
 wall(-28, -3, -21, -3, 24, 6); wall(-23, 3, -21, 3, 24, 6); wall(-28, -3, -28, 3, 16, 9.9); wall(-28, -3, -28, 3, 25.9, 4.1, { gaps: [[0.4, 5.6, 3.5]] }); wall(-30.8, 27.2, -28.2, 27.2, -1, 18); wall(-28.2, 3, -28.2, 27, 11, 19); wall(-22.8, 3, -22.8, 33, 11, 19); wall(-36, 33.2, -22.8, 33.2, 11, 6); wall(-36.2, 27, -36.2, 33, 11, 6);
 wall(-36.2, 2.4, -36.2, 27, -1, 18); wall(-30.8, -3, -30.8, 27, -1, 18); wall(-36.2, -3, -30.8, -3, 0, 6); wall(-36.2, -3, -36.2, -2.4, 0, 6); wall(-45, 2.6, -36.2, 2.6, 0, 4.4); wall(-45, -2.6, -36.2, -2.6, 0, 4.4);
@@ -76,7 +77,7 @@ wall(-28.2, 27, -22.8, 27, 12, 17.9, { gaps: [[0, 5.4, 4.7]] }); wall(-36.2, 2.8
 t.door('westgate', -40, -2.4, -40, 2.4, 0.06, 4.3, undefined, { to: 'field' });
 foe('lead-1', 'leadback', -33.4, 12, 30, 90, { patrol: [[-33.4, 12, 30], [-25.6, 12, 30]] });
 sign('board-west', -21.8, 24, 2.2, 200); item('crumbs-1', 'crumb', -35, 0.06, -2, { count: 4 });
-for (const [x, z, y] of [[-24, 31.6, 12], [-34.8, 1.4, 0.06], [-32.2, -2, 0.06]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, y, 0.8, 'chair'); prop('p-chair', x, y, z, 30); }
+for (const [x, z, y, yaw] of [[-24, 31.6, 12, 30], [-20, 0, 24, 60], [-32.2, -2, 0.06, 30]]) { block(x - 0.35, z - 0.35, x + 0.35, z + 0.35, y, 0.8, 'chair'); prop('p-chair', x, y, z, yaw); }
 
 // ───── 1 degree. The first noughts: they begin where the stairs begin, and go up with them.
 alongX(10, -10, 15, 20, 24, 0, 34, T1); for (let i = 1; i < 10; i++) block(8 - i * 2, 15.1, 10 - i * 2, 19.9, 24, i - 0.7, 'ledge');
