@@ -12,6 +12,8 @@ export const LEAVES = 0.5; const THERE = 0.64, BACK = 0.95, WOUND = 1.45, FAR = 
 const WAIST = 0.55;
 /** Where the spool is while he throws: seconds into the blow, metres before him, metres above the ground. It follows the clip he throws with; another clip wants other numbers. */
 const SPOOL: [t: number, out: number, up: number][] = [[0.5, 1.04, 1.39], [0.7, 1.04, 1.39], [0.8, 0.91, 1.26], [0.95, 0.23, 0.94], [1.05, 0.23, 0.94], [1.2, 0.58, 0.99], [1.35, 0.61, 0.91], [1.5, 0.58, 0.83]];
+/** Where the hand is that a foe holds its rope with: between which seconds of which move, metres before it, metres above the ground; '' at any other time. It follows the clips; one that is not here holds it before its body. */
+const HOLDS: Record<string, Record<string, [from: number, to: number, out: number, up: number]>> = { gatherer: { noose: [1.27, 3.35, 4.5, 1.3], tether: [1.04, 1.45, 4.07, 0.57], '': [0, 0, 2.18, 1.5] } };
 const PAINT = '#4b453d', THICK = 0.02, PIECES = 4;
 
 /** How far from the hand the empty noose is, or -1 while it is in the hand. */
@@ -38,15 +40,21 @@ export class Nooses {
   private ring(at: Spot, wide: number): void { const it = this.loops[this.loop] ??= this.stage.add('noose'); this.loop++; if (!it.visible) it.visible = true; it.x = at.x; it.y = at.y; it.z = at.z; it.scale(wide); }
   private waist(b: Body): Spot { return { x: b.x, y: b.y + b.lift + b.tall * WAIST, z: b.z }; }
 
+  /** Where the rope leaves it towards somebody `far` metres away: who is nearer than the hand is drawn in along the arm. */
+  private hand(b: Body, far: number): Spot {
+    const q = HOLDS[b.sort], m = q?.[b.move], [, , out, up] = m && b.stance === 'act' && b.t >= m[0] && b.t < m[1] ? m : q?.[''] ?? [0, 0, 0, Math.min(b.tall * WAIST, 2.4)], o = Math.min(out, Math.max(0, far - 0.4)), a = b.face / DEG;
+    return { x: b.x + Math.sin(a) * o, y: b.y + b.lift + up, z: b.z + Math.cos(a) * o };
+  }
+
   /** Every step. `spool`: whether that is what he holds. */
   update(w: World, spool: boolean): void {
     this.cord = this.loop = 0; const h = w.hero, me = w.rope;
     if (me) {
-      const to = this.waist(h), by = me.held, from = by ? { x: me.x, y: by.y + by.lift + Math.min(by.tall * WAIST, 2.4), z: me.z } : { x: me.x, y: me.y + 0.06, z: me.z };
+      const to = this.waist(h), by = me.held, from = by ? this.hand(by, Math.hypot(to.x - by.x, to.z - by.z)) : { x: me.x, y: me.y + 0.06, z: me.z };
       this.ring(to, h.r + 0.08); this.span(from, to, me.taut ? 0 : me.long - Math.hypot(to.x - from.x, to.z - from.z), h.y);
     }
     // One on its way to him, and the rope behind it.
-    for (const q of w.parts.flying() as readonly Shot[]) if (q.what === 'noose') { this.ring(q, 0.4); if (q.by) this.span({ x: q.by.x, y: q.by.y + q.by.lift + Math.min(q.by.tall * WAIST, 2.4), z: q.by.z }, q, 0.4, q.by.y); }
+    for (const q of w.parts.flying() as readonly Shot[]) if (q.what === 'noose') { this.ring(q, 0.4); if (q.by) this.span(this.hand(q.by, Math.hypot(q.x - q.by.x, q.z - q.by.z)), q, 0.4, q.by.y); }
     const out = spool && h.stance === 'act' && h.move === 'heavy' && h.t >= LEAVES && h.t < WOUND, a = h.face / DEG, [before, up] = spoolAt(h.t), hand: Spot = { x: h.x + Math.sin(a) * before, y: h.y + up, z: h.z + Math.cos(a) * before }; let caught = false;
     for (const q of w.parts.ties()) {
       if (q.who.hidden) continue; const to = this.waist(q.who); this.ring(to, q.who.r + 0.08);

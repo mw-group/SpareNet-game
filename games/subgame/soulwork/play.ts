@@ -276,6 +276,7 @@ export class Play {
     if (!this.view) this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
     this.ear.update(dt, this.open); this.sit = Math.max(0, Math.min(1, this.sit + (this.talk && this.scene.speaker === 'guide' ? dt : -dt) / 0.9));
     const k = this.sit * this.sit * (3 - 2 * this.sit), sight = this.view ?? (k && this.face ? between(this.eye.look, this.face, k) : this.eye.look);
+    if (w.rope?.drawn) this.scene.drag(true); // on a rope his feet go over the ground
     this.scene.update(this.open || this.sinks ? 0 : dt, sight, this.eye.room, held, w.deeds.worn, dt); this.cryOut(this.open ? 0 : dt);
     this.hud.burden = gear.burden(w.deeds); const grade = menu.gradeOf(w.deeds);
     if (this.hud.graded(grade)) { if (grade >= 2) this.hud.teach('try-lay'); else this.lighter(); }
