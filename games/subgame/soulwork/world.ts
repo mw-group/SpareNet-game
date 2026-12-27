@@ -150,7 +150,7 @@ export class World implements Field {
     if (deeds.at === null) this.rested = this.now; parts.refit(this, deeds, deeds.at === null); this.hot = !!parts.hot?.(this, deeds);
     // The land may have been built anew since then: where nothing is under him any more he wakes at his lamp.
     if (deeds.at && !this.areaAt(deeds.at[0], deeds.at[1], deeds.at[2], 1)) { deeds.at = null; this.raiseAll(); }
-    if (deeds.at) { this.walk.put(this.hero, ...deeds.at); if (deeds.hp > 0) this.hero.hp = Math.min(deeds.hp, this.hero.hpMax); if (deeds.drinks >= 0) this.hero.drinks = deeds.drinks; } else this.toRest();
+    if (deeds.at) { this.walk.put(this.hero, ...deeds.at); if (deeds.hp > 0) this.hero.hp = Math.min(deeds.hp, this.hero.hpMax); if (deeds.drinks >= 0) this.hero.drinks = deeds.drinks; this.hero.gulps = deeds.gulps ?? 0; } else this.toRest();
     this.settle(this.areas);
     this.look();
   }
@@ -640,7 +640,7 @@ export class World implements Field {
     // Never in the middle of a fall, of a boss's room or of dying.
     // The area belongs to that place: at a seam he may be over it already while the last safe step was before it, or the other way round.
     d.area = (s && this.areaAt(s.x, s.y, s.z, 1)) || this.here;
-    d.at = h.stance === 'dead' || this.room || !s ? null : [s.x, s.y, s.z, h.face]; d.hp = h.hp; d.drinks = h.drinks;
+    d.at = h.stance === 'dead' || this.room || !s ? null : [s.x, s.y, s.z, h.face]; d.hp = h.hp; d.drinks = h.drinks; if (h.gulps) d.gulps = h.gulps; else delete d.gulps;
     // What others have of his, and what he has thrown, is his again when he goes on.
     const all = JSON.parse(JSON.stringify(d)) as Deeds; all.down = [...this.felled]; all.weight += this.all.reduce((n, f) => n + (f.holds ?? 0), 0) + this.parts.owed(h); return all;
   }

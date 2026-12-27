@@ -200,6 +200,8 @@ export interface Body {
 export interface HeroBody extends Body {
   stamina: number; staminaMax: number;
   drinks: number;
+  /** How often he has swallowed lead with the flask empty since he last rested or woke: each time costs twice as much as the one before. */
+  gulps?: number;
   /** What it is busy with, for the foes to see and answer. */
   busy: 'free' | 'swing' | 'roll' | 'guard' | 'parry' | 'drink' | 'hurt' | 'down';
 }
@@ -422,6 +424,8 @@ export interface Deeds {
   /** Where the hero stands when the game is closed in the middle of the way; null wakes it at the rest point. */
   at: [x: number, y: number, z: number, face: number] | null;
   hp: number; drinks: number;
+  /** Draughts of lead since the last lamp: see HeroBody. */
+  gulps?: number;
   /** How far the flask has come both ways; null: she has not given it to him yet; missing: a game begun before that. */
   flask?: { more: number; better: number } | null;
   /** The weight the hero carries: it is spent like money, slows the roll, sinks lifts and breaks thin bridges. */
