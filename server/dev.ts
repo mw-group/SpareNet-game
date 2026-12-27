@@ -152,5 +152,5 @@ export async function devApi(file?: string) {
 
 /** The engine files on this machine, as `node tools/build.mjs --engine-pack` writes them. */
 export function localEngine(dir: string): (file: string) => Promise<string | null> {
-  return async (file) => (/^[a-f0-9]+(\.m)?\.js$/.test(file) && existsSync(join(dir, file)) ? readFileSync(join(dir, file), 'utf8') : null);
+  return async (file) => (/^[a-f0-9]+(\.m\d*)?\.js$|^[a-f0-9]+\.mixes\.json$/.test(file) && existsSync(join(dir, file)) ? readFileSync(join(dir, file), 'utf8') : null);
 }

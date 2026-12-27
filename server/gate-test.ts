@@ -432,3 +432,28 @@ test('the two ways back: the file as it was built, and the file without a pass',
   gateDeps.engine = undefined;
   assert.equal((await file(p)).status, 404);
 });
+
+test('mixed engine files take turns by the week; "names" gives the one that only has short names', async () => {
+  const { db, file, pass, hours, gateDeps } = await engineWorld();
+  const files: Record<string, string> = { [HASH + '.js']: 'plain();', [HASH + '.m.js']: 'short();', [HASH + '.m0.js']: 'mix0();', [HASH + '.m1.js']: 'mix1();',
+    [HASH + '.mixes.json']: JSON.stringify({ files: [HASH + '.m0.js', HASH + '.m1.js', '../other.js', HASH + '.m.json'] }) };
+  gateDeps.engine = async (name) => files[name] ?? null;
+  const now = async () => (await file(await pass())).text;
+  const first = await now();
+  assert.match(first, /^mix[01]\(\);$/);
+  hours(1);
+  assert.equal(await now(), first);
+  hours(168);
+  assert.notEqual(await now(), first);
+  assert.match(await now(), /^mix[01]\(\);$/);
+  hours(168);
+  assert.equal(await now(), first);
+  await db.run(`insert into game_settings(key, value, updated_at) values ('gate_engine_form', 'names', '2026-12-25')`);
+  assert.equal(await now(), 'short();');
+  await db.run(`update game_settings set value = 'plain' where key = 'gate_engine_form'`);
+  assert.equal(await now(), 'plain();');
+  // A mixed file that is listed and not there: the one with short names instead.
+  await db.run(`delete from game_settings where key = 'gate_engine_form'`);
+  delete files[HASH + '.m0.js']; delete files[HASH + '.m1.js'];
+  assert.equal(await now(), 'short();');
+});

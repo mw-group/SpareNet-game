@@ -18,7 +18,7 @@
 // (default: .tools/cocos-cli next to this repo's root files).
 
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineState, typeCheck } from './engine-state.mjs';
@@ -40,7 +40,7 @@ const flag = (name) => {
   const i = args.indexOf('--' + name);
   return i >= 0 && !!args.splice(i, 1);
 };
-const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), engineDirArg = opt('engine-dir'), engineUrlArg = opt('engine-url'), seedArg = opt('seed');
+const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), engineDirArg = opt('engine-dir'), engineUrlArg = opt('engine-url'), seedArg = opt('seed'), mixesArg = opt('mixes');
 // The middle engine apart from the games (tools/split.mjs): --engine-pack writes the engine as a file of its own,
 // --split builds a game without the engine, whose page fetches that file. Without either a game holds its engine, as always.
 // --short-names (with --engine-pack) also writes the engine file with its inner names replaced by short ones
@@ -354,6 +354,20 @@ if (packOnly || split) {
         writeFileSync(join(engineDir, engine.hash + '.m.js'), done.text);
         writeFileSync(join(engineDir, engine.hash + '.m.json'), JSON.stringify({ hash: engine.hash, seed, names: done.table }, null, 2) + '\n');
         console.log(`build: engine file with short names ${engine.hash}.m.js (${names.names.length} of ${names.declared} names replaced in ${done.places} places, seed ${seed})`);
+        // --mixes N: N more files, each with other short names and the heavier layers on top (tools/mix.mjs), for the
+        // platform to hand out in turn. Their tables (<hash>.m<n>.json) must never be handed out either.
+        const count = Math.floor(Number(mixesArg ?? 0));
+        if (count > 0) {
+          const { mix } = await import('./mix.mjs'), plain = readFileSync(made.file, 'utf8'), files = [];
+          for (let n = 0; n < count; n++) {
+            const own = seed + 1 + n, short = replace(plain, names.names, own, { cliDir }), mixed = mix(short.text, own, { toolDir: join(root, '.tools', 'obfuscator') });
+            writeFileSync(join(engineDir, `${engine.hash}.m${n}.js`), mixed.text);
+            writeFileSync(join(engineDir, `${engine.hash}.m${n}.json`), JSON.stringify({ hash: engine.hash, seed: own, names: short.table }, null, 2) + '\n');
+            files.push(`${engine.hash}.m${n}.js`);
+          }
+          writeFileSync(join(engineDir, engine.hash + '.mixes.json'), JSON.stringify({ hash: engine.hash, files }, null, 2) + '\n');
+          console.log(`build: ${count} mixed engine files ${engine.hash}.m0.js … (${(statSync(join(engineDir, files[0])).size / 1024).toFixed(0)} KB each)`);
+        }
       }
     } else {
       enginePack = splitGame(next, project, engine.hash, engineDir, (engineUrlArg ?? '../.engine/{hash}.js').replace('{hash}', engine.hash), engineGate ? name : null);

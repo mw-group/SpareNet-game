@@ -109,7 +109,9 @@ async function run(game, mode) {
 let failed = 0;
 try {
   await send('Runtime.enable'); await send('Page.enable');
-  for (const game of games) {
+  for (const [i, game] of games.entries()) {
+    // Where an engine has mixed files, each game meets another of them: the gate's clock stands a week further every time.
+    gateDeps.now = () => new Date(Date.now() + i * 168 * 3_600_000);
     if (!existsSync(join(dist, game, 'index.html'))) { console.log(`${game}: NOT BUILT`); failed++; continue; }
     const plain = await run(game, 'plain'), short = existsSync(join(dist, '.engine')) ? await run(game, 'short') : null;
     const gated = short ? await run(game, 'gated') : null;

@@ -22,7 +22,8 @@ export interface GateDeps {
   content?: ContentSource;
   /**
    * The engine files that games without an engine of their own fetch (docs/引擎保护方案.md): the text of
-   * "<hash>.js", or of "<hash>.m.js", the one with short names; null when there is none. Without it no engine is given here.
+   * "<hash>.js", of "<hash>.m.js", the one with short names, of "<hash>.m<n>.js", the mixed ones, and of their list
+   * "<hash>.mixes.json"; null when there is none. Without it no engine is given here.
    */
   engine?: (file: string) => Promise<string | null>;
 }
@@ -52,10 +53,13 @@ export const GATE_SETTINGS: Record<string, { kind: 'number' | 'origins' | 'text'
   // The engine file of games that have none of their own. How long one pass for it is good for; a page keeps its
   // pass and asks with the same address until then, so the browser fetches the file once in that time.
   gate_engine_minutes: { kind: 'number', value: '120', min: 10, max: 1440 },
-  // Two ways back when something is wrong with it: "plain" gives the file as it was built, without short names;
-  // "off" gives the file to whoever asks, without looking at the pass. Anything else: "short" and "on".
+  // Ways back when something is wrong with it: "names" gives the file that only has short names, without the
+  // heavier layers; "plain" gives the file as it was built; "off" gives the file to whoever asks, without looking
+  // at the pass. Anything else: "short" (the mixed file of this week, where there are mixed ones) and "on".
   gate_engine_form: { kind: 'text', value: 'short' },
   gate_engine_pass: { kind: 'text', value: 'on' },
+  // Every so many hours the next of the mixed files of an engine is the one that is given (168 = a week).
+  gate_engine_mix_hours: { kind: 'number', value: '168', min: 1, max: 8760 },
 };
 
 /** How much a game leans on the platform. 'none' is a game that never asks. */
@@ -307,6 +311,24 @@ function savesIn(list: unknown): SaveRow[] {
   return out;
 }
 
+/**
+ * The engine file to give just now. An engine may come in several mixed forms (tools/mix.mjs), listed in
+ * "<hash>.mixes.json"; they take turns, so that what somebody has worked out about one stops being of use.
+ */
+async function engineText(engine: NonNullable<GateDeps['engine']>, hash: string, form: string, hours: number, nowMs: number): Promise<string | null> {
+  if (form === 'plain') return engine(hash + '.js');
+  if (form !== 'names') {
+    let files: string[] = [];
+    try {
+      const list = JSON.parse((await engine(hash + '.mixes.json')) ?? 'null') as { files?: unknown } | null;
+      if (list && Array.isArray(list.files)) files = list.files.filter((f): f is string => typeof f === 'string' && f.startsWith(hash + '.m') && /^[a-f0-9]+\.m\d+\.js$/.test(f));
+    } catch { /* a list that cannot be read is no list */ }
+    const text = files.length ? await engine(files[Math.floor(nowMs / (hours * 3_600_000)) % files.length]) : null;
+    if (text !== null) return text;
+  }
+  return (await engine(hash + '.m.js')) ?? engine(hash + '.js');
+}
+
 /** Answers one request under /gate/. `path` is what follows /gate, for example "/start". */
 export async function gate(req: Request, deps: GateDeps, path = new URL(req.url).pathname.replace(/^.*\/gate(?=\/)/, '')): Promise<Response> {
   const { db } = deps, now = deps.now?.() ?? new Date(), nowMs = now.getTime(), url = new URL(req.url);
@@ -343,7 +365,7 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
         if ((from && from !== claims.o) || (dest && dest !== 'script')) throw new Refuse(403, 'bad_origin');
         left = Math.max(0, claims.e - Math.floor(nowMs / 1000));
       }
-      const text = (s.gate_engine_form !== 'plain' ? await deps.engine(file[1] + '.m.js') : null) ?? (await deps.engine(file[1] + '.js'));
+      const text = await engineText(deps.engine, file[1], s.gate_engine_form, Number(s.gate_engine_mix_hours), nowMs);
       if (text === null) throw new Refuse(404, 'no_engine');
       return new Response(text, { status: 200, headers: { ...cors, 'content-type': 'text/javascript; charset=utf-8', 'x-content-type-options': 'nosniff', 'cache-control': `private, max-age=${left}` } });
     }
