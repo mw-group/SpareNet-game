@@ -70,7 +70,7 @@ export interface Kit {
   /** A light so far off that it falls on everything alike, for blocks painted with one of these pictures: it keeps those in the shade from going black. */
   glow?: { pics: string[]; at: [number, number, number]; radius: number; power: number; color: string };
   /** Floors of these looks lose so much of the light and shade that their slopes would have. */
-  even?: { looks: string[]; share: number };
+  even?: { looks: string[]; share: number; /** Far off and hazy, or as blank as paper: these have no light and shade at all. */ flat?: string[] };
   /** Walls of this look and thickness are the edge of open ground: in place of them the ground itself goes on and up, each step so far out and so high, in its own look. */
   banks?: { look: string; t: number; steps: [out: number, up: number, look: string][] };
   /** Painted parts farther off than this are not drawn: for a land that lies in two places. */

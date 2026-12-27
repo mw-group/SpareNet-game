@@ -251,8 +251,8 @@ const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [
   tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#736e66', straw: '#8f8672' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The Mud Bed: brown and wet, never black. Only the tips of the grass are green. */
 const MUD: Kit = { ...GATE, walls: {}, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, blocks: ROOTS,
-  even: { looks: ['grass', 'bank'], share: 0.6 }, banks: { look: 'earth', t: 1.6, steps: [[2.5, 1.1, 'grass'], [7, 4.2, 'bank-1'], [14, 7.4, 'bank-2'], [26, 9.4, 'bank-3']] },
-  tints: { grass: '#eee8e0', 'bank-1': '#ece5da', 'bank-2': '#eeeae2', 'bank-3': '#f2eee7', mud: '#cfcac3', earth: '#bfb3a2', water: '#d3d5d2', shaft: '#cfc9be', cliff: '#a99a86', beam: '#a08c76', root: '#94826e', blade: '#a3a274', stone: '#c9c4ba', lead: '#a8a7a5' } };
+  even: { looks: ['grass', 'mud', 'bank'], share: 0.6, flat: ['bank', 'water'] }, banks: { look: 'earth', t: 1.6, steps: [[2.5, 1.1, 'bank-0'], [7, 4.2, 'bank-1'], [14, 7.4, 'bank-2'], [26, 9.4, 'bank-3']] },
+  tints: { grass: '#f4efef', 'bank-0': '#e6e0dc', 'bank-1': '#eeeae9', 'bank-2': '#f7f4f3', 'bank-3': '#ffffff', mud: '#e2dddb', earth: '#bfb3a2', water: '#eae6e0', shaft: '#cfc9be', cliff: '#a99a86', beam: '#a08c76', root: '#94826e', blade: '#a3a274', stone: '#c9c4ba', lead: '#a8a7a5' } };
 /** The top of the pillar, and the beam: old stone, paper up to the ceiling, then wood in iron and nothing else. */
 const BEAM: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, treads: TREAD, blocks: BEAMS,
   tints: { shaft: '#dcd8d0', roof: '#8f8a82', planks: '#cdc6ba', steps: '#d9d5cd', paper: '#fffaf0', beam: '#a39a90', pan: '#f2efea', iron: '#cfcac3', ironstairs: '#cfcac3', low: '#b4b0a9', wood: '#a89d90', bright: '#ffffff', worn: '#c9c3b8', 'page-0': '#f6f0e4', 'page-1': '#e6ddcc', 'page-2': '#fffbf2', 'page-3': '#d8cebc' } };
@@ -283,7 +283,7 @@ export const GROUND: Record<string, string> = { stone: 'stone', tiles: 'stone', 
 const LAND: Record<string, Record<string, string>> = { street: { house: 'plaster', wall: 'plaster', street: 'slabs', tiles: 'slabs', tread: 'slabs', roof: 'slates', shaft: 'oldstone', sheet: 'plaster', rope: 'planks', hangstep: 'planks', window: 'planks', shelf: 'planks', slide: 'slabs' }, field: { earth: 'plain', path: 'plain' }, pillar: { ledge: 'ledge', stone: 'ledge', tiles: 'ledge', steps: 'ledge' }, foundry: { stone: 'ledge', ledge: 'ledge', steps: 'ledge', lead: 'whitelead', slide: 'whitelead', roof: 'oldstone' }, low: { pigs: 'low-paving', stone: 'low-paving', roof: 'low-paving', steps: 'low-paving', ledge: 'low-paving', lead: 'whitelead', house: 'masonry', pillar: 'oldstone', cliff: 'oldstone', berth: 'planks', shaft: 'oldstone' },
   high: { low: 'white', house: 'white', wall: 'white', shaft: 'white', cliff: 'white', roof: 'white', dome: 'white', stone: 'whitestone', ledge: 'whitestone', steps: 'whitestone', pillar: 'whitestone', worn: 'whitestone', tread: 'whitestone' },
   chain: { low: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', roof: 'iron', house: 'iron', wall: 'iron', felt: 'earth', straw: 'earth', rag: 'earth' },
-  mud: { grass: 'meadow', mud: 'meadow', earth: 'earth', bank: 'meadow', water: 'plain', root: 'earth', beam: 'earth', blade: 'earth', shaft: 'oldstone', cliff: 'crag', stone: 'stone', lead: 'whitelead' },
+  mud: { grass: 'meadow', mud: 'meadow', earth: 'earth', bank: 'meadow', water: '', root: 'earth', beam: 'earth', blade: 'earth', shaft: 'oldstone', cliff: 'crag', stone: 'stone', lead: 'whitelead' },
   beam: { shaft: 'oldstone', roof: 'oldstone', planks: 'planks', stone: 'stone', steps: 'stone', paper: 'plain', page: 'plain', beam: 'planks', pan: 'iron', iron: 'iron', ironstairs: 'iron', low: 'iron', bright: 'iron', worn: 'whitestone' } };
 /** The picture for a look in an area, if there is one. */
 export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
@@ -292,7 +292,7 @@ export const landOf = (area: string): string[] => [...new Set(Object.values(LAND
 /** Floors of stone and rock that look carved near by: how high each point lies, six centimetres from the joints up to the slabs. Walls, boards and earth stay flat. The numbers stand here in full, so that a change in the engine does not change this ground. */
 export const CARVED: Record<string, ModelLook['relief']> = Object.fromEntries(['stone', 'rock', 'ledge', 'masonry', 'crag', 'oldstone', 'whitelead', 'slabs'].map((n) => [n, { height: n + '-h', depth: 0.06, reach: 14, steps: 16, shade: /^(masonry|oldstone)$/.test(n) ? 0.55 : n === 'crag' ? 0.4 : 0.3 }]));
 /** How many metres wide a picture is laid. */
-const TILE: Record<string, number | [number, number]> = { white: 6, plain: 6, meadow: 5, whitelead: 8, crag: 10, oldstone: 5, runs: 20, 'runs-old': 20, well: 20, iron: 6, 'low-paving': [5, 6.5], };
+const TILE: Record<string, number | [number, number]> = { white: 6, plain: 6, meadow: 4, whitelead: 8, crag: 10, oldstone: 5, runs: 20, 'runs-old': 20, well: 20, iron: 6, 'low-paving': [5, 6.5], };
 export const tileOf = (pic: string): number | [number, number] => TILE[pic] ?? 4;
 
 
