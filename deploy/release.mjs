@@ -6,6 +6,7 @@
 //                               of engine/, gen/, prompts/, server/ or tools/build.mjs, and once before the first release
 //   node release.mjs --prepare  only the part on this computer: builds and checks what the release will send. Cloudflare is
 //                               not touched and no login is needed. A release after it goes straight to the upload
+//   --upgrade <game,game...>    these games are built again on the engine as it is now; "--upgrade all" for every game
 //   --engine-inside             the way back: games that carry their engine themselves, as before the engine was taken out
 //
 // The games go online without the engine; their pages get it from the gate (docs/引擎保护方案.md). Everything that can
@@ -13,8 +14,12 @@
 // online is changed.
 //
 // Advertising is taken from web/.env.local (see web/.env.example): the website, the games and ads.txt
-// all follow it. Games are built only when their files or the engine changed since the last build, and
-// uploaded only when the result differs from what is online.
+// all follow it.
+//
+// A new engine does not touch the games: each stays on the engine version it was built with (tools/engine-version.mjs),
+// whose files stay online. A game is built again, on the engine as it is now, only when its own files changed, when its
+// build is missing or not good, or when --upgrade names it. Only games that were built again are checked again, and
+// a game is uploaded only when the result differs from what is online.
 //
 // Uses the Cloudflare login of wrangler on this computer. The website stays closed (503) until
 // its user name and password are set. This script asks for them when it runs in a terminal, and
@@ -26,6 +31,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { engineState } from '../tools/engine-state.mjs';
+import { cutVersion, versionOf } from '../tools/engine-version.mjs';
 import { contentFiles, packFile } from '../tools/content.mjs';
 import { COLUMNS, missingColumns } from './shared/migrate.mjs';
 import { WRANGLER } from './shared/wrangler.mjs';
@@ -55,19 +61,26 @@ const inside = process.argv.includes('--engine-inside');
 /** Where the builds for the release are: without the engine they are kept apart from those the local server shows. */
 const BUILDS = inside ? join(root, 'dist') : join(root, '.work', 'online');
 const ENGINES = join(BUILDS, '.engine');
-/** The tools that shape an engine file and the page asking for it. What is older than them is made again. */
-const toolsAt = Math.max(...['split', 'names', 'rename', 'mix'].map((f) => `${f}.mjs`).concat('engineloader.js').map((f) => statSync(join(root, 'tools', f)).mtimeMs));
 /** So many differently mixed files of one engine; the gate gives them in turn, a week each (tools/mix.mjs). */
 const MIXES = 12;
 const engineFiles = (hash) => [`${hash}.js`, `${hash}.m.js`, `${hash}.json`, ...Array.from({ length: MIXES }, (_, n) => `${hash}.m${n}.js`), `${hash}.mixes.json`].map((f) => join(ENGINES, f));
-const hasEngine = (hash) => engineFiles(hash).every((f) => existsSync(f) && statSync(f).mtimeMs > toolsAt);
+/** All files of one engine. They are drawn anew each time and the source of an old engine is gone, so what is there is never made twice. */
+const hasEngine = (hash) => engineFiles(hash).every((f) => existsSync(f));
 const madeOf = (game) => { try { return JSON.parse(readFileSync(join(BUILDS, game, 'build.json'), 'utf8')); } catch { return null; } };
 
-/** Whether the build of a game was made from the files and the engine that are on disk now. */
+/** The games named by --upgrade. */
+const upgrade = (() => {
+  const i = process.argv.indexOf('--upgrade');
+  return i < 0 ? [] : process.argv[i + 1] === 'all' ? GAMES : (process.argv[i + 1] ?? '').split(',');
+})();
+
+/** Whether the build of a game can go online as it is. */
 function isFresh(game, dir, engine) {
   const made = madeOf(game);
-  if (!made || made.engine.hash !== engine.hash || made.engine.dirty || made.checked === false) return false;
-  if (!inside && (!made.enginePack?.gated || Date.parse(made.built) < toolsAt)) return false;
+  if (!made || made.engine.dirty || made.checked === false) return false;
+  // A game that holds its engine follows the engine on disk; the others keep theirs until they are told to move.
+  if (inside || upgrade.includes(game)) { if (made.engine.hash !== engine.hash) return false; }
+  if (!inside && (!made.enginePack?.gated || !hasEngine(made.engine.hash))) return false;
   return (contentFiles(dir).size === 0 || existsSync(packFile(game))) && changedAt(dir) < Date.parse(made.built);
 }
 
@@ -89,10 +102,16 @@ if (major < 22 || (major === 22 && minor < 18)) fail(`Node.js 22.18 or newer is 
 if (!WRANGLER) fail('Run "npm install" in deploy/ first.');
 if (!existsSync(join(root, 'web', 'node_modules'))) fail('Run "npm install" in web/ first.');
 
+if (process.argv.includes('--upgrade')) {
+  const wrong = upgrade.filter((game) => !GAMES.includes(game));
+  if (wrong.length || !upgrade.length) fail(`--upgrade needs "all" or the names of listed games, with commas between them${wrong[0] ? `; not listed: ${wrong.join(', ')}` : ''}.`);
+  if (inside || process.argv.includes('--site')) fail('--upgrade does not go with --engine-inside or --site.');
+}
+
 if (process.argv.includes('--prepare')) {
   if (inside) fail('--prepare is for games without the engine; --engine-inside builds as it goes.');
   prepare();
-  say(`${GAMES.length} games are ready in ${BUILDS}. Nothing online was changed.`);
+  say(`${GAMES.length} games are ready in ${BUILDS}. Nothing online was changed.\n${onEngines()}`);
   process.exit(0);
 }
 
@@ -117,21 +136,38 @@ function build(game, dir) {
   return r.ok ? '' : r.out.trim().slice(-1500);
 }
 
+/** Gives an engine that games are about to be built on its version, and commits the list on this computer. */
+function number(engine) {
+  if (versionOf(engine.hash)) return;
+  const version = cutVersion(engine);
+  console.log(`engine ${engine.hash} is version ${version} from now on`);
+  const saved = run('git', ['commit', '-q', '-m', `引擎版本 ${version}（${engine.hash}）`, '--', 'tools/engine-versions.json'], { cwd: root, may: true });
+  if (!saved.ok) console.log(`tools/engine-versions.json could not be committed; do it by hand:\n${saved.out.trim()}`);
+}
+
+/** One line: how many games run on which engine version. */
+function onEngines() {
+  const count = new Map();
+  for (const game of GAMES) { const hash = madeOf(game)?.engine.hash; count.set(hash, (count.get(hash) ?? 0) + 1); }
+  return `engine versions: ${[...count].map(([hash, n]) => `${versionOf(hash) ?? 'no version'} (${hash}) ${n} games`).join(', ')}`;
+}
+
 /** Engine file, games, and a look at each game in a browser, all on this computer. Ends the release when one is not good. */
 function prepare() {
   const wrong = [];
   for (const [i, game] of GAMES.entries()) {
     const dir = folder(game);
     if (!dir) { wrong.push(`${game}: no games/${game} or games/subgame/${game}`); continue; }
-    // Others may work on the engine meanwhile. Each game then runs on the engine it was built with, as long as that one is committed.
     const engine = engineState();
-    if (engine.dirty) fail('engine/ has changes that are not committed. Commit them and start again; finished games are kept. Nothing online was changed.');
+    if (isFresh(game, dir, engine)) continue;
+    // Others may work on the engine meanwhile. Each game then runs on the engine it was built with, as long as that one is committed.
+    if (engine.dirty) fail('engine/ has changes that are not committed, and games have to be built on it. Commit them and start again; finished games are kept. Nothing online was changed.');
+    number(engine);
     if (!hasEngine(engine.hash)) {
-      say(`engine file ${engine.hash}`);
+      say(`engine file ${engine.hash}, version ${versionOf(engine.hash)}`);
       run(process.execPath, [join(root, 'tools', 'build.mjs'), '--engine-pack', '--short-names', '--mixes', String(MIXES), '--held', '--engine-dir', ENGINES], { cwd: root });
       if (!hasEngine(engine.hash)) fail('engine/ was changed while its file was made. Start again. Nothing online was changed.');
     }
-    if (isFresh(game, dir, engine)) continue;
     say(`game ${i + 1} of ${GAMES.length}, ${game}: building (one to three minutes)`);
     const fault = build(game, dir), made = madeOf(game);
     if (fault) { console.log(fault); wrong.push(`${game}: not built`); } else if (made.engine.dirty) wrong.push(`${game}: engine/ was being changed while it was built`);
@@ -296,4 +332,5 @@ if (!process.argv.includes('--site')) {
     problems.push(game);
   }
 }
+if (!inside && !process.argv.includes('--site')) console.log(`\n${onEngines()}`);
 say(`finished. Website: ${SITE}${problems.length ? `\nNot online: ${problems.join(', ')} (reason above). The other parts are fine.` : ''}`);

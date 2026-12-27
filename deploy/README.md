@@ -60,6 +60,15 @@
 
 `node release.mjs --prepare` 只做第 1 步，不需要登录，可以提前跑。
 
+引擎有版本号（`tools/engine-versions.json`，`node tools/engine-version.mjs` 看各版各有几款）。引擎改了，已经上架的游戏不重打，继续用自己那一版。只有这些游戏会用现在的引擎重打并重查：自己的文件改过的、没有合格的包的、点名升级的。
+
+```
+node release.mjs --upgrade meteor,hyakki
+node release.mjs --upgrade all
+```
+
+`.work/online/.engine/` 里旧版引擎的文件做不出第二次，不要删；少了的话，用那一版的游戏会换成现在的引擎重打。
+
 回退，从轻到重：
 
 - 后台设置 `gate_engine_form` 改成 `names`（只改短名字，没有重混淆和启动时的放行检查）或 `plain`（给原样的引擎文件），或 `gate_engine_pass` 改成 `off`（不看通行证）。马上生效。
@@ -90,7 +99,7 @@ cd deploy && node release.mjs
 
 `wrangler` 用 `deploy/` 里装的，没有就用 `portal/` 里的，登录是同一个。在终端里运行时会问访问用的用户名和密码；不在终端里运行时不问，网站保持关闭，要另外在 `deploy/site` 里运行 `wrangler secret put GATE_USER` 和 `GATE_PASS`。
 
-游戏只在自己的文件或引擎改过时才重新编译，内容和线上相同就不再上传，所以中断后重跑会接着做。
+游戏只在自己的文件改过或点名升级时才重新编译，内容和线上相同就不再上传，所以中断后重跑会接着做。
 
 只更新网站用 `node release.mjs --site`。它会把 `database_id` 写进 `site/wrangler.jsonc`（不是密钥，要提交）。
 
