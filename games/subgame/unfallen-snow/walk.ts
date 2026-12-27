@@ -440,7 +440,8 @@ export class Walk {
 
   private play(name: string | null): void {
     if (name && !MUSIC[name]) return;
-    this.ctx.audio.music(name, { volume: 0.55, fade: 1.2 });
+    // Silence comes at once: in the story a bell rings into it.
+    this.ctx.audio.music(name, name ? { volume: 0.55, fade: 1.2 } : undefined);
   }
   private dark(t: number): Promise<void> { const from = this.veil.visible ? this.veil.alpha : 0; this.veil.visible = true; return this.s.run(t, (k) => { this.veil.alpha = from + (1 - from) * k; }); }
   private async light(t: number): Promise<void> { const from = this.veil.alpha; await this.s.run(t, (k) => { this.veil.alpha = from * (1 - k); }); this.veil.visible = false; }

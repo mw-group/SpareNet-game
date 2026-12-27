@@ -68,6 +68,7 @@ export default defineGame({
     walk: { kind: 'stick', label: 'Walk', keys: 'both' },
     use: key('OK', 'Enter', 'Space', 'KeyE'), quick: key('Auto / faster', 'KeyF'), back: key('Menu', 'Escape', 'Backspace', 'KeyX'),
   },
+  musicFade: true,
   start: 'title',
   // Everything can be done by pressing on it, so no pads are drawn on phones.
   scenes: { title: { enter: titleScene, controls: 'none' }, play: { enter: playScene, controls: 'none' } },
