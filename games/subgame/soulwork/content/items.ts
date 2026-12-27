@@ -16,23 +16,23 @@ const items: Record<string, Item> = {
     ] },
   hook: {
     name: ['Cargo Hook', '荷鉤', '货钩'],
-    use: ['Short and slow to start: carry a shield. Heavy blow: splits shields and shut doors, then hooks the foe in, or down.', '短く、出が遅い。空いた手に盾を。強攻撃は盾も閉じた戸も割り、鉤で引き寄せる。浮くものは引き下ろす。', '短，起手慢，另一只手最好拿着盾。重击劈得开盾和关着的门板，再把对方钩过来，飘着的钩下来。'],
+    use: ['Slow to start: carry a shield. Heavy blow: splits shields and shut doors, then hooks the foe in, or down.', '短く、出が遅い。空いた手に盾を。強攻撃は盾も閉じた戸も割り、鉤で引き寄せる。浮くものは引き下ろす。', '短，起手慢，另一只手最好拿着盾。重击劈得开盾和关着的门板，再把对方钩过来，飘着的钩下来。'],
     text: [
-      'The hook draws a crate in, the blade cuts it loose.\nWhen someone grew too light and drifted off the ledge, the dockers hooked them back. In the early days they got there in time.',
+      'The hook draws a crate in, the blade cuts it loose.\nPeople who grew too light were hooked back with it. At first, in time.',
       '鉤で吊り荷をたぐり寄せ、刃で縄を切る。\n軽くなりすぎた者が崖から流されると、荷役がこれで引き戻した。はじめのうちは、間に合っていた。',
       '钩子把吊着的货箱拉近，斧刃砍断捆绳。\n有人太轻，从崖边飘出去，吊货的就用它拽回来。起初都还来得及。',
     ] },
   pole: {
     name: ['Steelyard', '竿秤', '秤杆'],
-    use: ['Long. Thrusts from behind a shield. The point bites best two steps off. Heavy blow: a full sweep, which walls will stop.', '長い。盾を構えたまま突ける。二歩離れて先端を当てると深い。強攻撃はぐるりと薙ぐが、壁に当たる。', '很长，举着盾也能刺。隔两步用尖扎最疼，贴近了只剩杆子。重击横扫一圈，会磕到墙。'],
+    use: ['Long. Thrusts from behind a shield, best from two steps off. Heavy blow: a full sweep, which walls will stop.', '長い。盾を構えたまま突ける。二歩離れると、いちばん深い。強攻撃はぐるりと薙ぐが、壁に当たる。', '很长，举着盾也能刺。隔两步用尖扎最疼，贴近了只剩杆子。重击横扫一圈，会磕到墙。'],
     text: [
-      'The iron beam of a scale, one end ground to a point.\nThe cord sits a finger off true. Everything weighs a little less. No one was told.',
-      '秤から外した鉄の竿。片端だけ、あとから尖らせてある。\n吊り緒が指一本ずれていて、何を量っても少し軽い。誰も知らされていない。',
+      'The beam of a scale, ground to a point.\nThe cord sits a finger off, so everything weighs a little less. No one was told.',
+      '秤から外した鉄の竿。片端は尖らせてある。\n吊り緒が指一本ずれ、何を量っても少し軽い。誰も知らない。',
       '秤上拆下来的铁杆，有一头后来磨尖了。\n提绳偏了一指，称什么都轻一点。没有人说过。',
     ] },
   maul: {
     name: ['Weight Maul', '分銅槌', '砣锤'],
-    use: ['Very heavy, slow to recover. The more weight you carry with you, the harder it breaks their footing.', 'とても重く、空振りの隙が大きい。重みを多く抱えているほど、相手の構えを深く崩す。', '非常重，挥空了很难收回来。你身上带的重量越多，它砸得越狠。'],
+    use: ['Very heavy, slow to recover. The more weight you carry with you, the harder it breaks their footing.', 'とても重い。空振りの隙も大きい。重みを多く抱えるほど、相手の構えを深く崩す。', '非常重，挥空了很难收回来。你身上带的重量越多，它砸得越狠。'],
     text: [
       'A scale weight lashed to a wooden handle.\nThe bearers beat other people\'s lead flat with it. Flat, there is room for one more.',
       '木の柄に分銅をくくりつけた槌。\n鉛負いたちは、これで他人の鉛を平たく叩いた。薄ければ、もう一枚背負える。',
@@ -40,10 +40,10 @@ const items: Record<string, Item> = {
     ] },
   shears: {
     name: ['Parted Shears', '割り鋏', '剪绳刀'],
-    use: ['One hand, light, short. Cuts any rope at a stroke. While you are light, strike straight out of a roll to cut through.', '片手で軽く、短い。どんな縄も一太刀。身が軽いとき、転がりざまに斬り抜ける。', '单手，又轻又短。什么绳子都一刀割断。身上轻的时候，滚完立刻出刀会穿过去。'],
+    use: ['One hand, light, short. Cuts any rope at a stroke. While light, strike out of a roll to cut through.', '片手で軽く、短い。どんな縄も一太刀。身が軽いとき、転がりざまに斬り抜ける。', '单手，又轻又短。什么绳子都一刀割断。身上轻的时候，滚完立刻出刀会穿过去。'],
     text: [
-      'One half of a great pair of shears. The other half is not here.\nEvery tether along the cliff has a cut in it. Every cut stops halfway.',
-      '大きな鋏の、片方の刃。もう片方は見当たらない。\n崖につながれた縄には、どれも切れ目がある。どれも、半分で止まっている。',
+      'One half of a great pair of shears.\nEvery tether along the cliff has a cut in it. Every cut stops halfway.',
+      '大きな鋏の、片方の刃。\n崖につながれた縄には、どれも切れ目がある。どれも、半分まで。',
       '大剪子拆开的一半，另一半不在这里。\n崖边每根拴人的绳上都有刀口。每一道都只割了一半。',
     ] },
 
@@ -58,7 +58,7 @@ const items: Record<string, Item> = {
     ] },
   door: {
     name: ['Lead Door', '鉛の扉', '铅门'],
-    use: ['Very heavy. Stops everything, turns nothing aside, and slows your step while it is up.', 'とても重い。すべてを受け止めるが、弾くことはできない。構えると足が遅くなる。', '非常重。什么都挡得住，但不能弹开，举着走得慢。'],
+    use: ['Very heavy. Stops everything, turns nothing aside, and slows your step while it is up.', 'とても重い。何でも防ぐが、弾くことはできない。構えると足が遅くなる。', '非常重。什么都挡得住，但不能弹开，举着走得慢。'],
     text: [
       'The door of a lead cabinet, taken off with its hinges.\nThe keyhole is on the inside.',
       '鉛の戸棚から、蝶番ごと外した扉。\n鍵穴は、内側についている。',
@@ -151,7 +151,7 @@ const items: Record<string, Item> = {
     use: ['Very heavy. Small blows push you back but never stagger you. When you run, everyone hears it.', 'とても重い。小さな攻撃では、押されてもひるまない。走ると遠くまで音が響く。', '非常重。挨小招只会后退，不会被打断。跑起来，很远都听得见。'],
     text: [
       'Sheets of lead sewn edge to edge. Each one carries a name, and no name comes twice.\nThe sheet over the heart was left blank.',
-      '鉛の板を縫い合わせた衣。一枚ごとに名前があり、同じ名は二つとない。\n胸の真ん中の一枚だけ、何も書かれていない。',
+      '鉛の板を縫い合わせてある。一枚ごとに、違う名前。\n胸の真ん中の一枚だけ、何も書かれていない。',
       '一片片铅缝成的衣服。每片上都有名字，没有一个重复。\n只有心口那一片是空着的。',
     ] },
   'plate-arms': {
@@ -173,7 +173,7 @@ const items: Record<string, Item> = {
 
   'old-shoes': {
     name: ['Kept Shoes', '預けられた靴', '寄存的鞋'],
-    use: ['No weight at all, and no protection. Foes hear you from only half as far. They still see you.', '重さがなく、守りにもならない。足音が敵に届く距離が半分になる。姿は見える。', '没有重量，也挡不住什么。脚步很轻，敌人要近一半才听得见，但还是看得见。'],
+    use: ['No weight at all, and no protection. Foes hear you from only half as far. They still see you.', '重さも守りもない。足音が敵に届く距離が半分になる。姿は見える。', '没有重量，也挡不住什么。脚步很轻，敌人要近一半才听得见，但还是看得见。'],
     text: [
       'The claim tag says twenty-six pairs. The first would fit in your palm.',
       '預かり札には二十六足とある。最初の一足は、手のひらに載る大きさだ。',
@@ -183,10 +183,10 @@ const items: Record<string, Item> = {
   // ───────── Charms ─────────
   'empty-pan': {
     name: ['Empty Pan', '空の皿', '空秤盘'],
-    use: ['While you carry no weight at all, a roll keeps you clear of blows a little longer.', '重みをひとつも抱えていないとき、転がって攻撃をかわせる間が少し延びる。', '身上一点重量都没带的时候，翻滚更不容易被打中。'],
+    use: ['While you carry no weight at all, a roll keeps you clear of blows a little longer.', '重みを抱えていなければ、転がって攻撃をかわせる間が少し延びる。', '身上一点重量都没带的时候，翻滚更不容易被打中。'],
     text: [
-      'A brass pan the size of a palm. Two of its three cords are gone.\nHang it up empty and it sinks, by about the thickness of a hair.',
-      '手のひらほどの真鍮の皿。三本の吊り緒のうち、二本は切れている。\n何も載せずに吊るすと、髪の毛一本ぶんだけ下がる。',
+      'A palm-sized brass pan. Two of its three cords are gone.\nHung up empty, it still sinks by a hair.',
+      '手のひらほどの真鍮の皿。吊り緒は、三本のうち二本が切れている。\n空で吊るすと、髪の毛一本ぶん下がる。',
       '巴掌大的铜盘，三根吊绳断了两根。\n什么也不放，把它提起来，它会往下沉一根头发那么多。',
     ] },
   'luggage-tag': {
@@ -199,9 +199,9 @@ const items: Record<string, Item> = {
     ] },
   'lead-tongue': {
     name: ['Lead Tongue', '鉛の舌', '铅舌头'],
-    use: ['When the flask is empty, swallow weight you carry to heal. Each swallow costs twice the last, until you rest at a lamp.', '瓶が空でも、抱えた重みをのみこんで傷を癒やせる。のむたびに倍の重みが要る。灯で休めば、もとに戻る。', '瓶子空了还能再“喝”：吞下身上带的重量来疗伤。每吞一次，下一次贵一倍，到秤灯旁休息为止。'],
+    use: ['When the flask is empty, swallow weight to heal. Each swallow costs twice the last, until you rest at a lamp.', '瓶が空でも、抱えた重みをのみこんで傷を癒やせる。のむたびに倍の重みが要る。灯で休めば、もとに戻る。', '瓶子空了还能再“喝”：吞下身上带的重量来疗伤。每吞一次，下一次贵一倍，到秤灯旁休息为止。'],
     text: [
-      'A piece of lead shaped like a tongue, to be held in the mouth.\nBearers get one on their first day, so as not to say whose it is they carry.',
+      'A tongue of lead, to hold in the mouth.\nBearers get one the first day, so as not to say for whom they carry.',
       '舌の形をした鉛。口に含んで使う。\n鉛負いは初日に渡される。誰のぶんを背負っているか、言わないように。',
       '一块舌头形状的铅，要含在嘴里。\n背铅的第一天上工就领一块，免得说出是替谁背的。',
     ] },
@@ -217,7 +217,7 @@ const items: Record<string, Item> = {
     ] },
   'flask-more': {
     name: ['Length of Cord', '紐ひと切れ', '一截绳子'],
-    use: ['For the Lamplighter, when she is there. She ties a knot in it round your flask: one more draught.', '灯ともしがいるときに渡す。瓶に結んでくれて、飲める回数が一回増える。', '掌灯的在的时候，交给她。她在瓶子上打一个结，就能多喝一口。'],
+    use: ['For the Lamplighter, when she is there. She ties it round your flask with a knot: one more draught.', '灯ともしがいるときに渡す。瓶に結んでくれて、飲める回数が一回増える。', '掌灯的在的时候，交给她。她在瓶子上打一个结，就能多喝一口。'],
     text: [
       'Long enough for one knot.\nIt still keeps the bend of whatever it was tied round.',
       '結び目ひとつぶんの長さ。\n前に縛っていたものの形に、まだ曲がっている。',
@@ -306,7 +306,7 @@ const items: Record<string, Item> = {
     name: ['Zeroing Sheet', '零合わせの記録', '对零单'],
     text: [
       '"Before opening. On the pan: one, empty. Reading: nought." The same line, every day.\nBeside one, a word was added, then crossed out so hard that the paper tore.',
-      '「開門の前。皿の上、空がひとつ。目盛り、零」。毎日、同じ一行。\n一行の脇に何か書き足され、消されている。紙が破れるほど強く。',
+      '「開門の前。皿の上、空がひとつ。目盛り、零」。毎日、同じ一行。\n一行の脇に、何か書いて消してある。紙が破れるほど強く。',
       '“开关之前。盘上：空的一个。读数：零。”天天都是这一行。\n有一行旁边添过一个词，又涂掉了，纸都涂破了。',
     ] },
   'bare-weight': {
@@ -331,7 +331,7 @@ const items: Record<string, Item> = {
     name: ['Minute Hand', '分針', '分针'],
     use: ['Both hands. Slow to start, and sweeps wide. Heavy blow: straight down from overhead. Hold to charge.', '両手で持つ。出は遅いが、横に広く届く。強攻撃は頭の上からまっすぐ。長押しで溜める。', '双手，起手慢，一扫一大片。重击举过头顶直劈下去，按住可以蓄力。'],
     text: [
-      'Taken off a tall clock. Cloth is wound round the thick end.\nThe tip is rubbed bright. Someone used to push it back.',
+      'Taken off a tall clock, with cloth round the thick end.\nThe tip is rubbed bright. Someone used to push it back.',
       '背の高い時計から外した針。根元に布が巻いてある。\n針の先だけ、光っている。誰かがよく、戻していたらしい。',
       '从大座钟上拆下来的，根上缠着布。\n只有针尖磨得发亮。有人常常把它往回拨。',
     ] },
@@ -347,7 +347,7 @@ const items: Record<string, Item> = {
   // ───────── The left hand ─────────
   umbrella: {
     name: ['Umbrella', '雨傘', '雨伞'],
-    use: ['Very light. Open, it stops small blows from the front and from above. While you are light, it lets you down slowly.', 'とても軽い。開けば正面と頭上の軽い攻撃を防ぐ。身が軽いときは、ゆっくり降りられる。', '非常轻。撑开能挡正面和头顶的小招。身上轻的时候，可以撑着它慢慢落下。'],
+    use: ['Very light. Open, it stops small blows from the front and from above. While you are light, it lets you down slowly.', 'とても軽い。開けば正面と頭上の軽い攻撃を防ぐ。身が軽ければ、ゆっくり降りられる。', '非常轻。撑开能挡正面和头顶的小招。身上轻的时候，可以撑着它慢慢落下。'],
     text: [
       'It never rains above the clouds. The cloth has never been wet.\nThe tip is worn down from walks.',
       '雲の上に雨は降らない。布は一度も濡れていない。\n石突きは、散歩で短くなっている。',
@@ -536,7 +536,7 @@ const items: Record<string, Item> = {
     use: ['Light. Thrown on its line, it goes round shields. The less you carry, the farther it flies.', '軽い。糸の先で振り飛ばすと、盾を回りこむ。身が軽いほど、遠くまで届く。', '很轻。甩出去，绳子能绕过盾牌。身上越轻，甩得越远。'],
     text: [
       'A cone of lead on a line. It was kept in a locked drawer.\nThe label says: "Leads to arguments."',
-      '円錐形の鉛に、糸がついている。鍵つきの引き出しにしまってあった。\n札には「争いのもと」とある。',
+      '円錐形の鉛に、糸がついている。鍵つきの引き出しにあった。\n札には「争いのもと」とある。',
       '锥形的铅坠，拴着一根线，从前锁在抽屉里。\n标签上写着：“引起争论。”',
     ] },
   dial: {
@@ -630,7 +630,7 @@ const items: Record<string, Item> = {
     name: ['Lined Coat', '綿入れの上着', '夹衣'],
     use: ['Of middling weight. When you fall, a little of what you carry stays sewn in the hem.', 'ほどほどの重さ。倒れても、裾に縫いこんだぶんの重みは落とさずにすむ。', '不轻不重。倒下的时候，缝在衣摆里的那一点重量不会掉。'],
     text: [
-      'Everyone on the street wears one, in summer too.\nThe hem has been unpicked and sewn up more often than the elbows.',
+      'Everyone on the street wears one, in summer too.\nThe hem has been resewn more often than the elbows.',
       'この通りの者は、夏でもこれを着る。\n肘よりも、裾のほうが、何度もほどいて縫いなおしてある。',
       '这条街上人人一件，夏天也穿。\n衣摆拆了又缝的次数，比手肘还多。',
     ] },
@@ -683,23 +683,23 @@ const items: Record<string, Item> = {
   // ═════════ The fifth area, the Cold Foundry: docs/FOUNDRY.md ═════════
   'lead-cutter': {
     name: ['Lead Cutter', '鉛断ち', '裁铅刀'],
-    use: ['Both hands, very slow, one wide sweep after another. Heavy blow: the whole edge comes down flat across. Hold to charge.', '両手で持つ。とても遅いが、横に大きく薙ぐ。強攻撃は、刃をまるごと寝かせて上から押し切る。長押しで溜める。', '双手拿，很慢，横着扫一大片。重击整条刀刃宽宽地压下来，按住可以蓄力。'],
+    use: ['Both hands, very slow, one wide sweep after another. Heavy blow: the whole edge comes down flat. Hold to charge.', '両手で持つ。とても遅いが、横に大きく薙ぐ。強攻撃は刃を寝かせ、上から押し切る。長押しで溜める。', '双手拿，很慢，横着扫一大片。重击整条刀刃宽宽地压下来，按住可以蓄力。'],
     text: [
-      "The great blade of the cutting bench. Whatever stuck out, it took off.\nIt is blunt in one place only, about as wide as a dog's tail.",
+      "The blade of the cutting bench. Whatever stuck out, it took off.\nBlunt in one place only, as wide as a dog's tail.",
       '裁ち台の大きな刃。はみだしたものは、みなこれで落とした。\n刃こぼれは一か所だけ。犬の尾ほどの幅だ。',
       '裁台上的整片刀，多出来的都归它切。\n刀刃只坏了一处，和一条狗尾巴一样宽。',
     ] },
   'kindling-axe': {
     name: ['Kindling Axe', '薪割り斧', '劈柴斧'],
-    use: ['One hand, lighter than the cargo hook, but it pulls nobody in. Heavy blow: straight down, then a second push on its back.', '片手で持つ。荷鉤より軽いが、相手を引き寄せることはできない。強攻撃はまっすぐ振り下ろし、斧の背をもう一度押しこむ。', '一只手拿，比货钩轻，不会拉人。重击直直劈下，再在斧背上补一下。'],
+    use: ['One hand, lighter than the cargo hook, but pulls nobody in. Heavy blow: straight down, then a push on its back.', '片手で持つ。荷鉤より軽いが、相手を引き寄せることはできない。強攻撃はまっすぐ振り下ろし、斧の背をもう一度押しこむ。', '一只手拿，比货钩轻，不会拉人。重击直直劈下，再在斧背上补一下。'],
     text: [
-      'The back is wrapped in cloth, so as not to wake the house below.\nA line is cut in the handle: "Chair legs, this long."',
+      'The back is wrapped in cloth, not to wake the house below.\nA line is cut in the handle: "Chair legs, this long."',
       '下の家を起こさないように、背に布が巻いてある。\n柄に線が一本。「椅子の脚は、この長さに」',
       '斧背上缠着布，好不吵醒底下那一家。\n柄上量过一道线：“椅子腿，劈到这么长。”',
     ] },
   ladle: {
     name: ['Long Ladle', '長柄の柄杓', '长柄勺'],
-    use: ['Rather heavy. Heavy blow: pours out lead that slows whoever steps in it. One ladleful; fills again at a pool or a lamp.', 'やや重い。強攻撃で鉛をまき、踏んだ者を鈍らせる。一杯きりで、池か灯でまた満ちる。', '有点重。重击泼出一勺冷铅，谁踩谁慢。只有一勺，在池边或灯旁再满。'],
+    use: ['Rather heavy. Heavy blow: pours out lead that slows whoever steps in it. One ladleful; fills again at a pool or a lamp.', 'やや重い。強攻撃で鉛をまき、踏んだ者を鈍らせる。一杯ぶん。池か灯でまた満ちる。', '有点重。重击泼出一勺冷铅，谁踩谁慢。只有一勺，在池边或灯旁再满。'],
     text: [
       'Tilt it as you like, the lead inside lies level.\nA hand has left its shape in the handle.',
       'どう傾けても、中の鉛は水平のまま。\n柄に、握った手の形が残っている。',
@@ -707,15 +707,15 @@ const items: Record<string, Item> = {
     ] },
   'casting-spike': {
     name: ['Sprue Spike', '湯口の釘', '浇口钉'],
-    use: ['Thrown. Each one costs you a little weight and slows the foe. A foe holds five; more glance off. Fetch them once it is down.', '投げる。重みを少し使い、刺さった相手は遅くなる。一体に五本まで、あとは弾かれる。倒せば拾える。', '投出去用。每支花一点重量，钉中的变慢。一只最多钉五支，再投会弹开。打倒后捡得回来。'],
+    use: ['Thrown. Each costs a little weight and slows the foe. A foe holds five; more glance off. Fetch them once it is down.', '投げる。重みを少し使い、刺さった相手は遅くなる。一体に五本まで、あとは弾かれる。倒せば拾える。', '投出去用。每支花一点重量，钉中的变慢。一只最多钉五支，再投会弹开。打倒后捡得回来。'],
     text: [
-      'What stays in the channel when a mould is full. It gets broken off and thrown back in the pool.\nSomebody ground this one to a point, and took a long time over it.',
-      '鋳型が満ちたあと、注ぎ口に残る切れ端。折って、池に戻す決まりだ。\nこの一本は、誰かが尖らせてある。ずいぶん時間をかけて。',
+      'Left in the channel when a mould is full. It belongs back in the pool.\nSomebody took a long time grinding this one to a point.',
+      '鋳型の注ぎ口に残る切れ端。折って、池に戻す決まりだ。\nこの一本は、誰かが尖らせてある。ずいぶん時間をかけて。',
       '铅灌满以后留在浇口里的一截，掰下来要扔回池子。\n这一支有人磨尖了。看得出，磨了很久。',
     ] },
   'half-mold': {
     name: ['Half a Mould', '片側の鋳型', '半只模子'],
-    use: ['Keeps the print of the last blow it stopped. While it does, that same blow is far easier to stop.', '最後に防いだ一撃の形が残る。残っているあいだ、同じ技なら、ほとんど疲れずに防げる。', '印着最近挡过的那一招。同一招再来，挡得几乎不费力。换一招，就重新印过。'],
+    use: ['Keeps the print of the last blow it stopped. While it does, that same blow is far easier to stop.', '最後に防いだ一撃の形が残る。同じ一撃なら、ほとんど疲れずに防げる。', '印着最近挡过的那一招。同一招再来，挡得几乎不费力。换一招，就重新印过。'],
     text: [
       'For casting blocks. The other half is missing.\nThe inside is not quite square. Somebody has rounded one corner with a thumb.',
       '四角い鉛を鋳る型。もう片側はない。\n内側は、あまり四角くない。角がひとつ、親指でまるめてある。',
@@ -786,7 +786,7 @@ const items: Record<string, Item> = {
     ] },
   'paving-shield': {
     name: ['Paving Slab', '敷石の盾', '铺路石'],
-    use: ['Heavy. Keep it raised and you crouch beneath it: no blow gets in from any side, but you cannot move.', '重い。構えつづけると下にうずくまる。どこから打たれても通さないが、動けない。', '很沉。一直举着就趴到底下，四面和头顶都打不进来，可是动不了。'],
+    use: ['Heavy. Keep it raised and you crouch beneath it: no blow gets in from any side, but you cannot move.', '重い。構えつづけると、下に身を縮める。どこからの攻撃も通さないが、動けない。', '很沉。一直举着就趴到底下，四面和头顶都打不进来，可是动不了。'],
     text: [
       'One side has been worn smooth by shoes.\nSo has the other.',
       '片面は、靴に踏まれて、つるつるになっている。\nもう片面も、つるつるだ。',
@@ -802,7 +802,7 @@ const items: Record<string, Item> = {
     ] },
   'bearer-body': {
     name: ['Quilted Shoulders', '肩当てつきの綿入れ', '垫肩厚衣'],
-    use: ['Rather heavy. The more weight you carry, the less a blow hurts.', 'やや重い。重みを抱えているほど、打たれたときの傷が浅い。', '有点重。身上带得越重，挨打越不疼。'],
+    use: ['Rather heavy. The more weight you carry, the less a blow hurts.', 'やや重い。重みを抱えるほど、打たれたときの傷が浅い。', '有点重。身上带得越重，挨打越不疼。'],
     text: [
       'A tag is pinned to the lining. "Your turn."\nThe pin has rusted fast.',
       '裏地に、小さな札が留めてある。「次はあなた」\n留め針は、錆びて動かない。',
@@ -821,12 +821,12 @@ const items: Record<string, Item> = {
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Bound tight from ankle to knee.\nThe knots are at the back, where somebody else had to tie them.',
-      '足首から膝まで、固く巻いてある。\n結び目は後ろ。誰かに結んでもらわないと、できない場所だ。',
+      '足首から膝まで、固く巻いてある。\n結び目は後ろ。自分の手では、結べない場所だ。',
       '从脚踝缠到膝盖，缠得很紧。\n结打在后面，要别人帮忙才打得上。',
     ] },
   'carry-strap': {
     name: ['Carrying Strap', '背負い紐', '背带'],
-    use: ['However hard you are pressed down, you can still walk and roll, though not far.', 'どれほど重みに潰されそうでも、歩けるし、転がれる。ただし、転がる幅は短い。', '压得再重，也还走得动，滚得动，只是滚不远。'],
+    use: ['However hard you are pressed down, you can still walk and roll, though not far.', 'どれほど重みに潰されても、歩けるし、転がれる。ただし、転がる幅は短い。', '压得再重，也还走得动，滚得动，只是滚不远。'],
     text: [
       'Broad across the shoulders, worn thin where the hands held it.\nThere is no buckle.',
       '肩に当たるところは広く、手で握るところは、すり減って細い。\n留め金は、ない。',
@@ -872,7 +872,7 @@ const items: Record<string, Item> = {
     ] },
   'rope-spool': {
     name: ['Spool of Rope', '綱の糸巻き', '一轴绳子'],
-    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手はしばらく遠くへ行けない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
+    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手は、遠くへ逃げられない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
     text: [
       'Two hundred yards, wound without one crossing.\nThe last arm\'s length has been tied and untied until it is soft.',
       '百尋あまり、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、柔らかい。',
@@ -890,7 +890,7 @@ const items: Record<string, Item> = {
     name: ['White Day-Gown', '白い普段着', '白常服'],
     use: ['Weighs almost nothing. Carry no weight and stand still, and your breath comes back faster.', 'ほとんど重さがない。重みを何も持たずに立ち止まれば、息が早く整う。', '几乎没有重量。身上一点重量都不带，站着不动，力气回得更快。'],
     text: [
-      'There were pockets. Someone has sewn them shut, with very small stitches.\nRound the waist, the cloth is worn by a rope.',
+      'There were pockets. They are sewn shut, with very small stitches.\nRound the waist, a rope has worn the cloth.',
       'ポケットがあったらしい。とても細かい針目で、縫い閉じてある。\n腰のまわりだけ、綱に擦れている。',
       '本来有口袋，用很细的针脚缝死了。\n腰上一圈，是绳子磨的。',
     ] },
@@ -912,10 +912,10 @@ const items: Record<string, Item> = {
     ] },
   'loose-end': {
     name: ['Loose End', '綱の端', '绳头'],
-    use: ['Roped, hooked or seized, you struggle free sooner.', '縛られても、鉤にかかっても、つかまれても、早く抜け出せる。', '被套住、钩住、抓住的时候，挣得更快。'],
+    use: ['Roped, hooked or seized, you struggle free sooner.', '縄や鉤にかかっても、つかまれても、早く抜け出せる。', '被套住、钩住、抓住的时候，挣得更快。'],
     text: [
       'A hand\'s length of rope, frayed at one end.\nThe other end still has the shape of a knot in it.',
-      '手のひらほどの綱。片端は、ほつれている。\nもう片端には、結び目の形が残っている。',
+      '手のひらほどの綱。片端はほつれている。\nもう片端には、結び目の形が残っている。',
       '巴掌长的一截绳子，一头散开了。\n另一头，还留着打过结的形状。',
     ] },
   'house-rules': {
@@ -929,7 +929,7 @@ const items: Record<string, Item> = {
     name: ['The Morning List', '朝の名簿', '早上的单子'],
     text: [
       'Names, a page of them. The ink has run where a hand rested.\nThe last line is the same on every sheet. "Myself. Next week."',
-      '名前が一枚ぶん。手を置いたところだけ、墨がにじんでいる。\n最後の行は、どの紙も同じ。「自分。来週」',
+      '名前が一枚ぶん。手の跡だけ、墨がにじんでいる。\n最後の行は、どの紙も同じ。「自分。来週」',
       '一整页名字。手按过的地方，墨洇开了。\n每一张的最后一行都一样。“我自己。下星期。”',
     ] },
   'recall-slip': {
@@ -951,9 +951,9 @@ const items: Record<string, Item> = {
     ] },
   quilt: {
     name: ['Folded Quilt', '畳んだ布団', '叠起来的棉被'],
-    use: ['For the left hand. Stops hammers and tremors, but no blade points. Held up, you make no noise, even on iron.', '左手に持つ。槌も揺れも防ぐが、刃先は通す。構えていれば、鉄の上でも足音がしない。', '左手拿。挡得住砸和震，挡不住刀尖。举着走，踩在铁上也没有声音。'],
+    use: ['Stops hammers and tremors, but no blade points. Held up, you make no noise, even on iron.', '槌も揺れも防ぐが、刃先は通す。構えていれば、鉄の上でも足音がしない。', '左手拿。挡得住砸和震，挡不住刀尖。举着走，踩在铁上也没有声音。'],
     text: [
-      'Good for one more night. A ring has been pressed into the middle of it.\nThe corners are embroidered, each by a different hand.',
+      'Good for one more night. A ring is pressed into the middle.\nThe corners are embroidered, each by a different hand.',
       'あとひと晩は、もちそうだ。真ん中に、輪の跡がついている。\n四隅に刺繍。どの隅も、違う人の針だ。',
       '大概还能垫一夜。中间压着一个圆印。\n四个角都绣了花，是四个人绣的。',
     ] },
