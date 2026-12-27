@@ -41,7 +41,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'board-cliff': { text: ['Strong wind. Tie down your family.', '強風。ご家族は、しっかりつなぐこと', '风大。请拴好家人。'] },
   'board-leaving': { text: [
     'No weighing for those who leave.\nThe paint is as good as new.',
-    '出る者は、量らない\n塗りは、新品のままだ。',
+    '出る者は量らない\n塗りは新品のままだ。',
     '出城的人不必过秤。\n牌子上的漆还是新的。',
   ] },
 
@@ -52,10 +52,10 @@ const places: Record<string, { name?: Words; text?: Words }> = {
     '畳んだ布の上に、書き置き。「中身はいただきました。すみません。魚は置いていきます。昔から苦手なので」',
     '叠好的布上压着一张纸：“里面的我拿了，对不住。鱼留下了，我从来不爱吃鱼。”',
   ] },
-  'look-blanket': { text: ['A mended blanket. The patches are thick oxhide.', '繕った毛布。つぎは、厚い牛革だ。', '一条补过的毯子。补丁是厚牛皮的。'] },
+  'look-blanket': { text: ['A mended blanket. The patches are thick oxhide.', '繕った毛布。つぎは厚い牛革だ。', '一条补过的毯子。补丁是厚牛皮的。'] },
   'look-steps': { text: [
     'A wooden ladder. The low rungs are worn thin in the middle. The high ones are almost new.',
-    '木のはしご。下の段は、まん中がすり減っている。上の段は、ほとんど新しいままだ。',
+    '木のはしご。下の段は、真ん中がすり減っている。上の段は、ほとんど新しいままだ。',
     '一架木梯子。底下几级，中间磨薄了。上面几级，还像新的。',
   ] },
   'look-pan': { text: [
@@ -65,12 +65,12 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   ] },
   'look-stool': { text: [
     "The doorkeeper's stool.\nTwo hollows are worn into the stone where his feet were.",
-    '門番の腰掛け。\n足もとの石が、二つ、すり減ってくぼんでいる。',
+    '門番の腰掛け。\n足もとの石が二か所、すり減ってくぼんでいる。',
     '看门人的凳子。\n脚下的石头，磨出了两个窝。',
   ] },
-  'look-crates': { text: ['Every label is in a different hand. They all name the same goods.', '札の字は、どれも違う。書いてある品は、どれも同じだ。', '签条上的字各不相同。写的都是同一种货。'] },
+  'look-crates': { text: ['Every label is in a different hand. They all name the same goods.', '札の字はどれも違う。書いてある品はどれも同じだ。', '签条上的字各不相同。写的都是同一种货。'] },
   'look-receipts': { text: ['Receipts, lying where they were let go.', '預かり証が、落ちたままになっている。', '收条，掉在哪里，就还在哪里。'] },
-  'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは、白い。低いほうには、灯がともっている。あいだに、竿が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
+  'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは白い。低いほうには灯がともっている。あいだに、竿が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
   'look-slip': { text: ['A slip of paper under the stones. "I am leaving it here. I will come back for it when I am light enough."\nThere is nothing under the paper.', '石の下に、紙が一枚。「ここに置いていきます。軽くなったら、取りに来ます」\n紙の下には、何もない。', '碎石底下一张纸：“先放在这里。等我轻了，再来拿。”\n纸底下什么也没有。'] },
   'look-pansight': { text: ['From here one sees the whole of the pan.\nIt is too far to tell whether there is anyone in it.', 'ここからは、皿がまるごと見える。\n人がいるかどうかは、遠くてわからない。', '从这里看得见整只秤盘。\n太远了，看不出上面有没有人。'] },
 
@@ -84,7 +84,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'foe-household': { name: ['The Household', '一つ屋根', '一家子'] },
 
   // ───────── Boards that fell from above: polite, unreasonable ─────────
-  'board-cup': { text: ['Residents are asked not to keep the same cup for more than a year.', '同じ湯呑みを、一年を越えてお使いにならぬよう', '同一只杯子，请不要用满一年。'] },
+  'board-cup': { text: ['Residents are asked not to keep the same cup for more than a year.', '同じ湯呑みを、一年を超えてお使いにならぬよう', '同一只杯子，请不要用满一年。'] },
   'board-missing': { text: ['If someone is missing, kindly do not ask twice.', 'お姿の見えない方について、二度はお尋ねにならぬよう', '有人不见了，请不要问第二遍。'] },
   'board-morning': { text: ['Good morning. Please be as you were yesterday, or less.', 'おはようございます。本日も、昨日より重くなりませぬよう', '早上好。请和昨天一样，或者更轻。'] },
   // ───────── Written by those who live here ─────────
@@ -98,16 +98,16 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-marks': { text: ['Pencil marks climb the door frame, a little higher every year.\nThey go on past the top, onto a wall that is not here.', '戸口の柱に、背丈のしるし。年ごとに、少しずつ高い。\n上まで来て、その先の壁に続いている。壁は、ここにはない。', '门框上一道道量身高的铅笔印，一年一道。\n画到顶了，又接着画到墙上。墙不在这里。'] },
   'look-table5': { text: ['A table with five legs. None of them was added later.', '脚の五本ある机。あとから継いだ脚は、一本もない。', '一张五条腿的桌子。没有一条是后来加的。'] },
   'look-clocks': { text: ['Nine clocks, all ticking. No two agree, and nobody has set them right.', '時計が九つ。みな動いている。ひとつも合っていないし、合わせた跡もない。', '九座钟都在走，没有两座一样。也没有人去拨。'] },
-  'look-plot': { text: ['A plot, fenced off, with a spade standing in it.\nThe ground has never been broken.', '囲いをした一画に、シャベルが立ててある。\n土は、一度も掘られていない。', '围好的一块地，插着一把铲子。\n土从来没有动过。'] },
+  'look-plot': { text: ['A plot, fenced off, with a spade standing in it.\nThe ground has never been broken.', '囲いをした一画に、シャベルが立ててある。\n土は一度も掘られていない。', '围好的一块地，插着一把铲子。\n土从来没有动过。'] },
   'look-rope': { text: ['The rope goes all the way up to the city. The knot is down here.\nThere are fresh finger marks on it.', '縄は、上の都まで続いている。結び目は、こちらにある。\n指の跡が、まだ新しい。', '绳子一直通到上面的城。结打在这一头。\n上面有新的手指印。'] },
   'look-wardrobe': { text: ['A wardrobe, empty. The handle has been taken off the front and put on the inside.', '空の衣装戸棚。取っ手が表から外され、内側に付けてある。', '一只空衣柜。把手从外面拆下来，装到里面去了。'] },
   'look-mattress': { text: ['Mattresses, one on top of another, just where the shadows fall.\nOnly the top one is clean.', '敷き布団が何枚も、影の落ちる所に重ねてある。\nいちばん上の一枚だけ、汚れていない。', '床垫铺了一层又一层，正好在影子落下来的地方。\n只有最上面那一层是干净的。'] },
-  'look-wanted': { text: ['"Lost: a small blue cup, chipped, with a bird on it."\nLower down: "Lost: a cup." Lower still: "Lost."', '「探しています。青い小さな湯呑み。縁に欠け、鳥の絵」\n下に「探しています。湯呑み」。さらに下に「探しています」', '“寻物：蓝色小杯子，缺一个口，画着一只鸟。”\n下面一行：“寻物：杯子。”再下面：“寻物。”'] },
-  'look-names': { text: ['Names on the door, each in a different hand.\nThey all have the same surname.', '戸口に名前が並ぶ。筆跡は、どれも違う。\n名字は、みな同じだ。', '门上写着一排名字，笔迹个个不同。\n姓都一样。'] },
+  'look-wanted': { text: ['"Lost: a small blue cup, chipped, with a bird on it."\nLower down: "Lost: a cup." Lower still: "Lost."', '「探しています。小さな青い湯呑み。縁に欠けあり、鳥の絵」\n下に「探しています。湯呑み」。さらに下に「探しています」', '“寻物：蓝色小杯子，缺一个口，画着一只鸟。”\n下面一行：“寻物：杯子。”再下面：“寻物。”'] },
+  'look-names': { text: ['Names on the door, each in a different hand.\nThey all have the same surname.', '戸口に名前が並ぶ。筆跡は、どれも違う。\n名字はみな同じだ。', '门上写着一排名字，笔迹个个不同。\n姓都一样。'] },
   'look-seat': { text: ['The table is laid. One chair has been pulled out a little.', '食卓の支度ができている。椅子がひとつ、少しだけ引いてある。', '桌子摆好了。有一把椅子，往外拉开了一点。'] },
   'look-path': { text: ['A path, one person wide. It goes round things, and is straight everywhere else.', '人ひとりぶんの細道。物をよけるほかは、まっすぐ続く。', '一条小路，只有一个人宽。遇到东西就绕，别的地方都是直的。'] },
   'look-bolt': { text: ['The bolt is on this side. It has been wrapped in cloth.', '閂は、こちら側にある。布が巻いてある。', '插销在这一边，上面裹着布。'] },
-  'look-doornumber': { text: ['A door, and nothing behind it. The number has been taken down.\nThe wood is paler where it was.', '扉だけが立っている。番地の札は、外してある。\nその跡だけ、木の色がうすい。', '一扇门，后面没有屋子。门牌摘走了。\n钉过门牌的地方，木头颜色浅一些。'] },
+  'look-doornumber': { text: ['A door, and nothing behind it. The number has been taken down.\nThe wood is paler where it was.', '扉だけが立っている。番地の札は外してある。\nその跡だけ、木の色が薄い。', '一扇门，后面没有屋子。门牌摘走了。\n钉过门牌的地方，木头颜色浅一些。'] },
   'look-onechair': { text: ['Chairs, drawn up close, as if for a talk.\nOnly one of them has a worn seat.', '椅子が寄せてある。話でもしていたかのように。\n座面がすり減っているのは、ひとつだけだ。', '几把椅子挨在一起，像是坐着说过话。\n只有一把，坐的地方磨薄了。'] },
 
   // ═════════ The third area, the Pillar: docs/PILLAR.md ═════════
@@ -124,11 +124,11 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'board-west': { text: ['There is nothing outside the west gate. Kindly do not look.', '西門の外には、何もない。見に行かぬこと', '西门外面什么也没有。请不要去看。'] },
   'board-east': { text: ['Lead goes east. People go up.', '鉛は東へ。人は上へ', '铅往东。人往上。'] },
 
-  'look-hollow': { text: ['A small round hollow in the stone, polished by long use. There is nothing in it.', '石の床に、小さな丸いくぼみ。長く使われて光っている。何も、はまっていない。', '石地上一个小圆窝，用得发亮。里面什么也没有。'] },
+  'look-hollow': { text: ['A small round hollow in the stone, polished by long use. There is nothing in it.', '石の床に、小さな丸いくぼみ。長く使われて光っている。何もはまっていない。', '石地上一个小圆窝，用得发亮。里面什么也没有。'] },
   'look-noughts': { text: ['A nought, struck out. Beside it a nought, struck out.', '零。消してある。となりに、零。消してある。', '一个零，划掉了。旁边一个零，也划掉了。'] },
   'look-newest': { text: ['A nought. The stone dust under it has not been swept up yet.', '零。下に落ちた石の粉は、まだ掃かれていない。', '一个零。底下的石粉还没有扫。'] },
   'look-props': { text: ['Wooden props, dozens of them, set against the needle. Every one has snapped.', '針に当てた木のつっかい棒が、何十本も。一本残らず、折れている。', '几十根木撑，顶在针上。没有一根不是断的。'] },
-  'look-feet': { text: ['Two rows of hollows in the floor, deepest at the toes.', '床に、足の形のくぼみが二列。つま先のほうが、深い。', '地上两排脚印形的坑，脚尖那一头最深。'] },
+  'look-feet': { text: ['Two rows of hollows in the floor, deepest at the toes.', '床に、足の形のくぼみが二列。つま先のほうが深い。', '地上两排脚印形的坑，脚尖那一头最深。'] },
   'look-rail': { text: [
     'A note under a stone. "The railing ends here. For whoever comes next, and for myself."',
     '石の下に、書き置き。「手すりは、ここまで。次に来る方へ。それから、自分へ」',
@@ -150,7 +150,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'foe-hungout': { name: ['The Hung-Out', '吊り干し', '晾着的'] },
   'board-daily': { text: ['Every morning, with both feet. Shoes may be kept on.', '毎朝、両足で乗ること。履物はそのままでよい', '每天早上，双脚站上来。鞋可以不脱。'] },
   'board-hems': { text: ['Hems wider than two fingers will be opened.', '指二本より広い裾は、その場でほどく', '衣摆宽过两指的，当场拆开。'] },
-  'board-bell': { text: ['After the bell, nobody is asleep.', '鐘のあとは、眠っている者はいない', '铃响以后，没有人在睡觉。'] },
+  'board-bell': { text: ['After the bell, nobody is asleep.', '鐘が鳴ったあとに、眠っている者はいない', '铃响以后，没有人在睡觉。'] },
   'board-chute': { text: ['For weight only. Residents take the stairs.', '重みに限る。住民は、階段をお使いください', '只送重量。居民请走楼梯。'] },
   'look-lowstep': { text: ['Nine steps down to this door.\nThe first is worn hollow. The last still has sawdust on it.', 'この戸までは、下り九段。\nいちばん上は、すり減ってくぼんでいる。いちばん下には、まだ木くずがついている。', '往下九级，才到这家的门口。\n最上面一级磨凹了。最下面一级还沾着木屑。'] },
   'look-lasts': { text: ['Wooden lasts in a row, from the length of a palm to that of a grown man\'s foot.\nOn every pair the big toe bends inwards in the same way.', '靴の木型が並んでいる。手のひらほどのものから、大人の足ほどのものまで。\nどの一足も、親指の曲がり方が同じだ。', '一排木头鞋楦，从巴掌长，到大人的脚那么长。\n每一双的大脚趾，都往里弯得一模一样。'] },
@@ -163,8 +163,8 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-window': { text: ['A window with no house across from it.\nThe sill is polished, as if people had leaned here to talk across.', '向かいに家のない窓。\n窓台が、磨いたように光っている。ここに寄りかかって、向かいと話していたかのように。', '一扇窗，对面没有人家。\n窗台磨得很亮，像常有人靠在这里，和对面说话。'] },
 
   // The topmost door, at the head of the long stairs: barred until the scale stands level, then open. Nobody has been up there.
-  'look-topdoor': { text: ['Barred from the inside. It does not give.\nThe sill is like new. No foot has worn it.', '内側から、閂がかかっている。押しても動かない。\n敷居は新しい。踏まれた跡がない。', '从里面闩着，推不动。\n门槛很新，没有人踩过。'] },
-  'look-topdoor-open': { text: ['The bar has dropped inside. One push would open it.\nThe sill is still like new.', '内側で、閂が落ちている。押せば、開く。\n敷居は、新しいまま。', '里面的门闩掉了，一推就开。\n门槛还是新的。'] },
+  'look-topdoor': { text: ['Barred from the inside. It does not give.\nThe sill is like new. No foot has worn it.', '内側から閂がかかっている。押しても動かない。\n敷居は新しい。踏まれた跡がない。', '从里面闩着，推不动。\n门槛很新，没有人踩过。'] },
+  'look-topdoor-open': { text: ['The bar has dropped inside. One push would open it.\nThe sill is still like new.', '内側で閂が落ちている。押せば開く。\n敷居は新しいままだ。', '里面的门闩掉了，一推就开。\n门槛还是新的。'] },
 
   // ═════════ The fifth area, the Cold Foundry: docs/FOUNDRY.md ═════════
   'rest-well': { name: ['Halfway Down the Well', '井戸の中ほど', '井腰'] },
@@ -177,7 +177,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'board-chain': { text: ['Look down before you pull.', '引く前に、下を見ること', '拉链子以前，先看下面。'] },
   'board-pier': { text: ['The ship is always there. Push.', '船は、いつもいる。押すこと', '船一直都在。只管推。'] },
   'look-shelf1': { text: ['Six things cast in lead. A window half open. A dog lying down. A jug.\nAn umbrella. A chair. A stretch of road with a bend in it.', '鉛の鋳物が六つ。半分開いた窓。伏せた犬。水差し。\n傘。椅子。曲がり角のある、道ひと切れ。', '六件铅铸的东西。半开的窗。趴着的狗。水壶。\n伞。椅子。一段有拐弯的路。'] },
-  'look-shelf3': { text: ['Six things cast in lead.\nThe second may be a dog.', '鉛の鋳物が六つ。\n二つめは、たぶん、犬だ。', '六件铅铸的东西。\n第二件，大概是一条狗。'] },
+  'look-shelf3': { text: ['Six things cast in lead.\nThe second may be a dog.', '鉛の鋳物が六つ。\n二つ目は、たぶん犬だ。', '六件铅铸的东西。\n第二件，大概是一条狗。'] },
   'look-shelf5': { text: ['Six blocks of lead.', '四角い鉛が六つ。', '六块方铅。'] },
   'look-gap': { text: ['One place on the shelf is empty.\nThere is dust to the left of it and to the right.', '棚に、ひとつぶんの空きがある。\n右にも左にも、埃が積もっている。', '架子上空着一格。\n左边右边都积了灰。'] },
   'look-makeup': { text: ['A row of moulds, each as small as a grain of rice. "To make up the difference."\nThere is nothing in any of them.', '米粒ほどの鋳型が、一列。「不足を補う分」とある。\nどれも、空のままだ。', '一排模子，个个小得像米粒，刻着“补差”。\n里面全是空的。'] },
@@ -194,18 +194,18 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'foe-sunk': { name: ['The Sunk', '沈んだ手', '陷着的'] },
   'foe-allbearer': { name: ['The Bearer of All', '肩代わり', '替众人背的'] },
   'board-mooring': { text: ['The Low Pan is not sinking. Everything else is rising.', '下の皿は沈んでいない。よそが上がっているのである', '低盘没有往下沉。是别处在往上升。'] },
-  'board-roof': { text: ['Kindly wipe your shoes. You are on somebody\'s roof.', '履物をぬぐってください。ここは、よその家の屋根です', '请擦干净鞋底。这里是别人家的屋顶。'] },
+  'board-roof': { text: ['Kindly wipe your shoes. You are on somebody\'s roof.', '履物の泥を落としてください。ここは、よその家の屋根です', '请擦干净鞋底。这里是别人家的屋顶。'] },
   'board-props': { text: ['Do not lean on anything.', '何にも寄りかからないこと', '什么都不要靠。'] },
   'board-load': { text: ['Set it down here. There is no need to thank anybody.', 'ここに下ろすこと。礼には及ばない', '放在这里就好。不必道谢。'] },
   'look-root': { text: ['It does not move.\nMud has come in underneath and dried.', '押しても動かない。\n下の隙間から泥が入って、乾いている。', '推不动。\n底下的缝里进来过泥，已经干了。'] },
   'look-pane': { text: ['A window in the ground. The glass is clean.\nIt has been wiped from the other side.', '地面に窓がある。硝子は、きれいだ。\n拭いてあるのは、向こう側だ。', '地上有一扇窗，玻璃很干净。\n是从底下那一面擦的。'] },
   'look-halfdoor': { text: ['The upper half of a door.\nThe bell pull hangs at the height of a shin.', '戸の、上半分。\n呼び鈴の紐が、すねの高さに下がっている。', '一扇门，只露出上半截。\n门铃的绳子，垂在小腿那么高。'] },
   'look-layers': { text: ['A post on a slab. The slab on a roof.\nThe roof on a post.', '柱の下に、敷石。敷石の下に、屋根。\n屋根の下に、柱。', '柱子下面是石板。石板下面是屋顶。\n屋顶下面是柱子。'] },
-  'look-litfoot': { text: ['A window at the foot of the wall. A light is on inside.\nAnyone standing up in there has his head beneath your shoes.', '壁の足もとに窓がある。中に、灯がついている。\n中の人が立てば、頭は、この靴の下だ。', '墙脚下的一扇窗，里面亮着灯。\n屋里的人站直了，头就在你的鞋底下。'] },
+  'look-litfoot': { text: ['A window at the foot of the wall. A light is on inside.\nAnyone standing up in there has his head beneath your shoes.', '壁の足もとに窓がある。中に灯がついている。\n中の人が立てば、頭はこの靴の下だ。', '墙脚下的一扇窗，里面亮着灯。\n屋里的人站直了，头就在你的鞋底下。'] },
   'look-outbed': { text: ['A bed outside the door, neatly made.\nThe door has sunk too low to take it in.', '戸の外に、寝台。きちんと整えてある。\n戸が低くなって、もう運びこめない。', '一张床摆在门外，铺得很整齐。\n门陷得太低，已经搬不进去了。'] },
   'look-swept': { text: ['A bare patch, large enough for one to sit.\nIt has been swept.', 'ひとり座れるほどの、空いた場所。\n掃いてある。', '空着的一小块地，坐得下一个人。\n扫过。'] },
   'look-nolist': { text: ['No names on this wall, and no sums.\nA piece of chalk lies ready. It has never been used.', 'この壁には、名前も、数もない。\n白墨がひとつ置いてある。使った跡はない。', '这面墙上没有名字，也没有数目。\n粉笔倒是备着一支，没有用过。'] },
-  'look-oldcast': { text: ['Things cast in lead. A window. A dog. A jug.\nThere is one dot under each.', '鉛の鋳物。窓。犬。水差し。\n裏の点は、どれも、ひとつだけ。', '铅铸的东西。窗。狗。水壶。\n底下都只有一个点。'] },
+  'look-oldcast': { text: ['Things cast in lead. A window. A dog. A jug.\nThere is one dot under each.', '鉛の鋳物。窓。犬。水差し。\n裏の点は、どれもひとつだけ。', '铅铸的东西。窗。狗。水壶。\n底下都只有一个点。'] },
   'look-firstlead': { text: ['The lowest piece of lead in the pan. It is small and round.\nIt bears no stamp.', '皿のいちばん底にある鉛。小さくて、丸い。\n刻印はない。', '盘底最下面的一块铅，又小又圆。\n没有戳记。'] },
 
   // ═════════ The seventh area, the High Pan: docs/HIGHPAN.md ═════════
@@ -228,7 +228,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-tautrope': { text: ['All the ropes have gone slack.\nOne has not. It goes out by a hole in the floor, and down.', '綱は、みな、ゆるんでいる。\n一本だけ、張ったままだ。床の穴を抜けて、下へ続いている。', '绳子全松了。\n只有一根还绷着。它穿过地上的洞，一直往下。'] },
 
   // ═════════ The eighth area, the Chain: docs/CHAIN.md ═════════
-  'rest-link': { name: ['The Fourth Link', '四つめの輪', '第四环'] },
+  'rest-link': { name: ['The Fourth Link', '四つ目の輪', '第四环'] },
   'foe-listener': { name: ['The Listener', '聞き耳', '贴着听的'] },
   'foe-linked': { name: ['The Hand-over-Hand', '人つなぎ', '一个拉一个的'] },
   'foe-scraper': { name: ['The Rust-Scraper', '錆落とし', '刮锈的'] },
@@ -239,7 +239,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-joint5': { text: ['A dress. It has never been worn.\nThe iron has gone halfway through it.', '一度も袖を通していない服。\n鉄が、半ばまで食いこんでいる。', '一件从来没有穿过的新衣。\n铁已经磨进去一半。'] },
   'look-flower': { text: ['A pot with one flower in it.\nThe saucer is wrapped in the last of the felt.', '鉢に、花が一輪。\n受け皿が、残りわずかな毛氈でくるんである。', '一盆花，开着一朵。\n底下的碟子，用最后一点毡子包着。'] },
   'look-bareboards': { text: ['A bed, made. There is only the board.', '整えられた寝台。板だけだ。', '床铺得很整齐，只有一块板。'] },
-  'look-understairs': { text: ['A bed board, under the stairs.\nEvery step overhead can be heard here. Nobody was ever told so.', '階段の下に、寝台の板。\n上り下りの足音が、みな聞こえる。そう言われた者は、いない。', '楼梯底下的一块床板。\n谁上楼，这里都听得见。睡在这里的人从来没有说过。'] },
+  'look-understairs': { text: ['A bed board, under the stairs.\nEvery step overhead can be heard here. Nobody was ever told so.', '階段の下に、寝台の板。\n上り下りの足音が、みな聞こえる。そのことを言われた者はいない。', '楼梯底下的一块床板。\n谁上楼，这里都听得见。睡在这里的人从来没有说过。'] },
   'look-hatch': { text: ['A hatch. There is light in the crack.', '跳ね上げ戸。隙間から、光がもれている。', '一扇舱门，缝里透着光。'] },
   'look-thin': { text: ['Nothing was ever put in this joint.\nThe iron is no thicker than a wrist here, and bright enough to see a face in.', 'この合わせ目には、何も詰められていない。\n鉄は手首ほどに細り、顔が映るほど光っている。', '这个接头里什么也没有垫过。\n铁只剩手腕那么细，亮得照见人。'] },
 
@@ -252,7 +252,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-widefull': { text: ['The broad hollow is full now. There is grass on it.\nOn one side the earth has been heaped a little higher, as if against the wind.', '広いくぼみは、もう埋まっている。草が生えた。\n片側だけ、土が少し高い。風をよけるように。', '很宽的那个窝满了，上面长了草。\n有一边的土堆得高一点，像在挡风。'] },
   'look-sunkcorner': { text: ['A square of lead, sunk until only the top of it shows.\nThe grass has come in from every side.', '四角い鉛が沈んで、上の端だけ出ている。\n草が、四方から寄ってきている。', '一块方铅，陷得只剩顶上一截。\n草从四面长过来，快要盖住了。'] },
   'look-putdown': { text: ['Somebody carried lead as far as this, and set it down.\nBeyond it the grass is hardly bent.', '鉛をここまで運んで、下ろした人がいる。\nこの先の草は、ほとんど倒れていない。', '有人把铅背到这里，放下了。\n再往前，草只弯了一点。'] },
-  'look-warmstone': { text: ['A stone at the foot of the Pillar.\nOn the side out of the wind, it is warm.', '柱の根もとの石。\n風の当たらない側は、あたたかい。', '柱子脚下的一块石头。\n背风的那一面，摸着是暖的。'] },
+  'look-warmstone': { text: ['A stone at the foot of the Pillar.\nOn the side out of the wind, it is warm.', '柱の根もとの石。\n風の当たらない側は温かい。', '柱子脚下的一块石头。\n背风的那一面，摸着是暖的。'] },
   'look-yours': { text: ['Very shallow. But it is there.', 'とても浅い。けれど、ある。', '很浅。可是有。'] },
   'look-pairbed': { text: ['Two hollows, head to head, one deep and one shallow.\nA narrow groove runs from the one to the other.', '頭と頭をつけた、ふたつのくぼみ。深いのと、浅いの。\n細い溝が、ふたつをつないでいる。', '两个窝，头碰着头，一个深，一个浅。\n中间连着一条细沟。'] },
   'look-sweptbed': { text: ['The grass round this one has been combed flat, all in one direction.', 'ここだけ、まわりの草が、きれいに同じ向きへ撫でつけてある。', '这一个，周围的草梳得整整齐齐，全朝一边。'] },
@@ -266,9 +266,9 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'board-silence': { text: ['No answer means that all is well.', '返事のないのは、無事のしるしである', '没有回话，就是没有事。'] },
   'look-kneel': { text: ['Two hollows in the stone before the door, side by side.\nThey are the width of a pair of knees.', '戸の前の石に、くぼみが二つ並んでいる。\n両膝の幅だ。', '门前的石头上，并排两个凹。\n是跪出来的。'] },
   'look-heap': { text: ['Paper, from the floor to the ceiling.\nNot one sheet has ever been turned.', '床から天井まで、紙。\nめくられたものは、一枚もない。', '从地上堆到天花板，全是纸。\n一张也没有翻动过。'] },
-  'look-lastline': { text: ['Small letters, cut into the rim of the pan. "One, empty."\nIt has not been struck out.', '皿の縁に、小さな字が彫ってある。「空、ひとつ」\n消されては、いない。', '盘沿上刻着一行小字：“空的一个。”\n没有划掉。'] },
-  'look-release': { text: ['An iron pin through the axle, with a plate beside it.\n"Once drawn, everything goes back where it came from."', '軸を貫く、鉄の留め栓。脇に、銘板がある。\n「抜けば、すべて、もとの所へ帰る」', '转轴上插着一根铁销，旁边一块小铜牌。\n“拔出以后，各归各处。”'] },
-  'look-westend': { text: ['No nail at this end, and no chain.\nThere is not even a hole where a nail has been.', 'こちらの端には、釘も鎖もない。\n釘を抜いた穴も、ない。', '这一头没有钉，也没有链子。\n连钉过的眼也没有。'] },
-  'look-lastpin': { text: ['The whole chain hangs from this one nail.', '鎖は、ぜんぶ、この釘一本に掛かっている。', '整条链子，都挂在这一颗钉上。'] },
+  'look-lastline': { text: ['Small letters, cut into the rim of the pan. "One, empty."\nIt has not been struck out.', '皿の縁に、小さな字が彫ってある。「空、ひとつ」\n消されてはいない。', '盘沿上刻着一行小字：“空的一个。”\n没有划掉。'] },
+  'look-release': { text: ['An iron pin through the axle, with a plate beside it.\n"Once drawn, everything goes back where it came from."', '軸を貫く、鉄の留め栓。脇に、銘板がある。\n「抜けば、すべてもとの所へ帰る」', '转轴上插着一根铁销，旁边一块小铜牌。\n“拔出以后，各归各处。”'] },
+  'look-westend': { text: ['No nail at this end, and no chain.\nThere is not even a hole where a nail has been.', 'こちらの端には、釘も鎖もない。\n釘を抜いた穴もない。', '这一头没有钉，也没有链子。\n连钉过的眼也没有。'] },
+  'look-lastpin': { text: ['The whole chain hangs from this one nail.', '鎖はぜんぶ、この釘一本に掛かっている。', '整条链子，都挂在这一颗钉上。'] },
 };
 export default places;

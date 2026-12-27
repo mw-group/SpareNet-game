@@ -143,7 +143,7 @@ const items: Record<string, Item> = {
     use: ['Heavy.', '重い。', '很重。'],
     text: [
       'It bends the head forward, and the neck learns to stay that way.\nA flap guards the nape. The face is left bare: nobody looks there.',
-      'かぶると首が前に折れる。やがて、そのまま戻らなくなる。\nうなじには垂れがある。顔はむき出しだ。そこを見る者はいない。',
+      'かぶると、重みで首が前に傾く。やがて、そのまま戻らなくなる。\nうなじには垂れがある。顔はむき出しだ。そこを見る者はいない。',
       '戴上头就垂下去，日子久了，再也抬不起来。\n后颈有一片护着。脸露在外面，反正没有人往那里看。',
     ] },
   'plate-body': {
@@ -217,7 +217,7 @@ const items: Record<string, Item> = {
     ] },
   'flask-more': {
     name: ['Length of Cord', '紐ひと切れ', '一截绳子'],
-    use: ['For the Lamplighter, when she is there. She ties a knot in it round your flask: one more draught.', '灯ともしがいるときに渡す。瓶に結んでくれて、飲める回数がひとつ増える。', '掌灯的在的时候，交给她。她在瓶子上打一个结，就能多喝一口。'],
+    use: ['For the Lamplighter, when she is there. She ties a knot in it round your flask: one more draught.', '灯ともしがいるときに渡す。瓶に結んでくれて、飲める回数が一回増える。', '掌灯的在的时候，交给她。她在瓶子上打一个结，就能多喝一口。'],
     text: [
       'Long enough for one knot.\nIt still keeps the bend of whatever it was tied round.',
       '結び目ひとつぶんの長さ。\n前に縛っていたものの形に、まだ曲がっている。',
@@ -225,7 +225,7 @@ const items: Record<string, Item> = {
     ] },
   'flask-better': {
     name: ['Lump of Salt', '塩のかけら', '一块盐'],
-    use: ['For the Lamplighter, when she is there. She puts it in your flask: every draught heals more.', '灯ともしがいるときに渡す。瓶に入れてくれて、ひと口ごとに、よく癒えるようになる。', '掌灯的在的时候，交给她。她放进瓶子里，每一口都更管用。'],
+    use: ['For the Lamplighter, when she is there. She puts it in your flask: every draught heals more.', '灯ともしがいるときに渡す。瓶に入れてくれて、ひと口で癒える傷が増える。', '掌灯的在的时候，交给她。她放进瓶子里，每一口都更管用。'],
     text: [
       'What is left when it has dried.\nThe scale has never counted it.',
       '乾いたあとに、残ったもの。\n秤にかけられたことは、一度もない。',
@@ -340,7 +340,7 @@ const items: Record<string, Item> = {
     use: ['Long, of middling weight. Heavy blow: catches a weapon between its hooks and wrenches it aside.', '長く、ほどほどの重さ。強攻撃で相手の得物を鉤に絡めとり、ねじり払う。', '很长，不轻不重。重击会用钩子卡住对方的兵器，拧到一边。'],
     text: [
       'Five hooks. On four of them the varnish is gone.\nAbove the fifth, somebody has painted a name.',
-      '鉤は五つ。四つは塗りが剥げている。\n五つめの上には、名前が書いてある。',
+      '鉤は五つ。四つは塗りが剥げている。\n五つ目の上には、名前が書いてある。',
       '五个钩子，四个磨得没有漆了。\n第五个上面写着名字。',
     ] },
 
@@ -418,7 +418,7 @@ const items: Record<string, Item> = {
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'White gloves, for running along the shelves.\nThey take whatever has no dust on it.',
-      '白い手袋。棚をひと撫でするのに使う。\n埃のついていない物を、持ってゆく。',
+      '白い手袋。棚をひと撫でするのに使う。\n埃のついていない物を、持っていく。',
       '白手套，用来在架子上抹一把。\n哪一件上没有灰，就搬走哪一件。',
     ] },
   'mover-legs': {
@@ -433,7 +433,7 @@ const items: Record<string, Item> = {
   // ───────── Charms ─────────
   'beam-star': {
     name: ['Beam Star', '竿の星', '秤星'],
-    use: ['Foes come over to look at any weight you lay down.', '下ろした重みを、敵が見に来る。', '你放下的重量，会引敌人过去看。'],
+    use: ['Foes come over to look at any weight you set down.', '下ろした重みを、敵が見に来る。', '你放下的重量，会引敌人过去看。'],
     text: [
       'One point of a brass star from the great beam. Whole, it was as wide as a cartwheel.',
       '大竿から落ちた真鍮の星の、先のひとかけら。もとは車輪ほどもあった。',
@@ -557,7 +557,7 @@ const items: Record<string, Item> = {
     ] },
   'robe-body': {
     name: ["Needle Reader's Robe", '針見の衣', '看针人的长袍'],
-    use: ['Light. Laying weight down carries you one step back, at no cost in stamina.', '軽い。重みを下ろすと、そのまま一歩さがる。体力は使わない。', '很轻。放下重量的那一下，人会顺势退一步，不花体力。'],
+    use: ['Light. Setting weight down carries you one step back, at no cost in stamina.', '軽い。重みを下ろすと、そのまま一歩さがる。体力は使わない。', '很轻。放下重量的那一下，人会顺势退一步，不花体力。'],
     text: [
       'The back is shiny, and white with the chalk of one particular wall.\nThe needle cannot be seen from there.',
       '背中が光っている。いつも同じ壁の、白い粉がついている。\nその壁ぎわからは、針が見えない。',
@@ -583,7 +583,7 @@ const items: Record<string, Item> = {
     name: ['Three Reports', '三枚の報告', '三张报告'],
     text: [
       '"This morning the needle stands a hair to one side." "Look again." The second sheet is the same.\nThe third: "This morning the needle stands true." "Good."',
-      '「今朝、針が髪一本ぶん傾いております」「見なおせ」。二枚めも、同じ。\n三枚め。「今朝、針は正しく零」「よし」',
+      '「今朝、針が髪一本ぶん傾いております」「見なおせ」。二枚目も、同じ。\n三枚目。「今朝、針は正しく零」「よし」',
       '“今早，指针偏了一根头发。”批：“再看。”第二张也一样。\n第三张：“今早，指针正中。”批：“好。”',
     ] },
   'prop-orders': {
@@ -597,14 +597,14 @@ const items: Record<string, Item> = {
     name: ["A Mason's Bills", '石工の請求書', '石匠的账单'],
     text: [
       '"For cutting one nought." There are forty of them on the pin.\nFrom the second on, each has a line more: "And for removing one."',
-      '「零彫り　一つ」が四十枚、綴じてある。\n二枚めからは、もう一行ある。「零削り　一つ」',
+      '「零彫り　一つ」が四十枚、綴じてある。\n二枚目からは、もう一行ある。「零削り　一つ」',
       '“刻零一个。”这样的账单钉了四十张。\n从第二张起，每张都多一行：“去零一个。”',
     ] },
 
   // ═════════ The fourth area, Morning Scale Street: docs/STREET.md ═════════
   'hand-scale': {
     name: ['Morning Weigher\'s Hand Scale', '取り立ての手秤', '收早秤的手秤'],
-    use: ['Light and weak. Every blow that lands takes a little of the foe\'s weight and puts it on you. Mind how heavy you grow.', '軽くて弱い。当てるたび、相手の重みを少し取り、自分に足す。重くなりすぎないように。', '又轻又弱。每打中一下，从对方身上拿一点重量，加到你身上。当心越来越沉。'],
+    use: ['Light and weak. Every blow that lands takes a little of the foe\'s weight and puts it on you. Mind how heavy you grow.', '軽くて弱い。当てるたびに相手の重みを少し取るが、そのぶん自分が重くなる。取りすぎないように。', '又轻又弱。每打中一下，从对方身上拿一点重量，加到你身上。当心越来越沉。'],
     text: [
       'For going from door to door.\nThe marks end at the weight of a sleeping cat. No house on this street ever owned up to more.',
       '戸口を回るための、小さな竿秤。\n目盛りは、眠った猫一匹ぶんまで。それより多いと言う家は、一軒もなかった。',
@@ -631,7 +631,7 @@ const items: Record<string, Item> = {
     use: ['Of middling weight. When you fall, a little of what you carry stays sewn in the hem.', 'ほどほどの重さ。倒れても、裾に縫いこんだぶんの重みは落とさずにすむ。', '不轻不重。倒下的时候，缝在衣摆里的那一点重量不会掉。'],
     text: [
       'Everyone on the street wears one, in summer too.\nThe hem has been unpicked and sewn up more often than the elbows.',
-      '通りの者は、夏でもこれを着る。\n肘よりも、裾のほうが、何度もほどいて縫いなおしてある。',
+      'この通りの者は、夏でもこれを着る。\n肘よりも、裾のほうが、何度もほどいて縫いなおしてある。',
       '这条街上人人一件，夏天也穿。\n衣摆拆了又缝的次数，比手肘还多。',
     ] },
   'lined-arms': {
@@ -748,7 +748,7 @@ const items: Record<string, Item> = {
     name: ['Three Orders', '三通の指図', '三封来信'],
     text: [
       '"Square ones." "Still not square." "Very good."\nThe first two are full of pin holes. The third was never put up.',
-      '「四角いものを」「まだ四角くない」「たいへんよろしい」\nはじめの二通は、鋲の穴だらけだ。三通めは、一度も貼られていない。',
+      '「四角いものを」「まだ四角くない」「たいへんよろしい」\nはじめの二通は、鋲の穴だらけだ。三通目は、一度も貼られていない。',
       '“要方的。”“还是不方。”“甚好。”\n前两封上全是钉眼。第三封没有往墙上钉过。',
     ] },
   seventeen: {
@@ -786,7 +786,7 @@ const items: Record<string, Item> = {
     ] },
   'bearer-body': {
     name: ['Quilted Shoulders', '肩当てつきの綿入れ', '垫肩厚衣'],
-    use: ['Rather heavy. The more weight you carry, the less a blow hurts.', 'やや重い。重みを抱えているほど、打たれても痛くない。', '有点重。身上带得越重，挨打越不疼。'],
+    use: ['Rather heavy. The more weight you carry, the less a blow hurts.', 'やや重い。重みを抱えているほど、打たれたときの傷が浅い。', '有点重。身上带得越重，挨打越不疼。'],
     text: [
       'A tag is pinned to the lining. "Your turn."\nThe pin has rusted fast.',
       '裏地に、小さな札が留めてある。「次はあなた」\n留め針は、錆びて動かない。',
@@ -820,7 +820,7 @@ const items: Record<string, Item> = {
     name: ['An Agreement', '取り決め', '两个人的约定'],
     text: [
       '"Each of us one stretch, as far as the lamp."\nTally marks on the back, by two hands. After the first row, by one.',
-      '「一人ひと区切りずつ。灯のところまで」\n裏に、二通りの筆で正の字。二列めからは、一通りだけ。',
+      '「一人ひと区切りずつ。灯のところまで」\n裏に、二通りの筆で正の字。二列目からは、一通りだけ。',
       '“一人一段，背到灯那里换。”\n背面的正字有两种笔迹。从第二行起，只剩一种。',
     ] },
   'fifth-street': {
@@ -848,7 +848,7 @@ const items: Record<string, Item> = {
   // ═════════ The seventh area, the High Pan: docs/HIGHPAN.md ═════════
   'push-board': {
     name: ['Morning Board', '朝の押し板', '早上的推板'],
-    use: ['Heavy and wide. Hardly hurts, but shoves far. Against a wall, the foe stands dazed for a good while.', '重くて幅が広い。ほとんど痛くないが、遠くまで押す。壁に当てれば、相手はしばらく動けない。', '又重又宽。几乎不疼，推得很远。推到墙上，对方要愣好一会儿。'],
+    use: ['Heavy and wide. Hardly hurts, but shoves far. Against a wall, the foe stands dazed for a good while.', '重くて幅が広い。ほとんど傷つけないが、遠くまで押しやる。壁に当てれば、相手はしばらく動けない。', '又重又宽。几乎不疼，推得很远。推到墙上，对方要愣好一会儿。'],
     text: [
       'As wide as a door. The lower edge is bound in felt, so as not to wake anyone.\nThe grip has been wiped after every use.',
       '戸と同じ幅の板。誰も起こさないように、下の縁に毛氈が張ってある。\n握りは、使うたびに拭いてある。',
@@ -859,7 +859,7 @@ const items: Record<string, Item> = {
     use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手はしばらく遠くへ行けない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
     text: [
       'Two hundred yards, wound without one crossing.\nThe last arm\'s length has been tied and untied until it is soft.',
-      '百尋あまり、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、やわらかい。',
+      '百尋あまり、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、柔らかい。',
       '六十丈，绕得一圈不乱。\n只有绳头那一臂长，系了又解，都软了。',
     ] },
   'plain-head': {
@@ -872,7 +872,7 @@ const items: Record<string, Item> = {
     ] },
   'plain-body': {
     name: ['White Day-Gown', '白い普段着', '白常服'],
-    use: ['Weighs almost nothing. Carry no weight and stand still, and your breath comes back faster.', 'ほとんど重さがない。重みを何も持たずに立ち止まれば、息が早く戻る。', '几乎没有重量。身上一点重量都不带，站着不动，力气回得更快。'],
+    use: ['Weighs almost nothing. Carry no weight and stand still, and your breath comes back faster.', 'ほとんど重さがない。重みを何も持たずに立ち止まれば、息が早く整う。', '几乎没有重量。身上一点重量都不带，站着不动，力气回得更快。'],
     text: [
       'There were pockets. Someone has sewn them shut, with very small stitches.\nRound the waist, the cloth is worn by a rope.',
       'ポケットがあったらしい。とても細かい針目で、縫い閉じてある。\n腰のまわりだけ、綱に擦れている。',
@@ -981,7 +981,7 @@ const items: Record<string, Item> = {
   // ═════════ The ninth area, the Mud Bed: docs/MUD.md ═════════
   spade: {
     name: ['Spade', 'シャベル', '铲子'],
-    use: ['Long, of middling weight. An ordinary foe finished off with it never comes back. One for each rest at a lamp.', '長くて、重さはほどほど。これでとどめを刺した雑魚は、二度と戻らない。灯で休むごとに一体まで。', '很长，不轻不重。最后一下用它打倒的小怪，再也不会回来。每在灯旁歇一次，只管一只。'],
+    use: ['Long, of middling weight. An ordinary foe finished off with it never comes back. One for each rest at a lamp.', '長くて、重さはほどほど。これでとどめを刺した並の敵は、二度と戻らない。灯で休むごとに一体まで。', '很长，不轻不重。最后一下用它打倒的小怪，再也不会回来。每在灯旁歇一次，只管一只。'],
     text: [
       'Somebody left it standing in the ground.\nThe grass has grown up round it, and not over it.',
       '誰かが、地面に立てたままにしていった。\n草は、まわりに伸びている。上には、かかっていない。',

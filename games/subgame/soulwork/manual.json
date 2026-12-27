@@ -6,16 +6,16 @@
       "A foe you strike down leaves you its weight. Sit by a lamp to take it in for good, and to choose what grows: life, stamina, what you can bear, heavy arms or light ones.",
       "Until then you carry it, together with all you wear and hold. The more it is, the shorter you roll and the sooner you tire, but blows shake you less.",
       "If you fall, your weight stays where you fell. Go back and pick it up. If you fall again before that, it is lost.",
-      "Watch a foe before you strike. Every blow is announced. Roll away, hold up your guard, or press guard only as the blow is about to land: that throws it back and leaves the foe open.",
+      "Watch a foe before you strike. Every blow is announced. Roll away, hold up your guard, or press guard only as the blow is about to land: that turns it aside and leaves the foe open.",
       "Some lifts need a heavy load and some a light one. If nothing moves, set weight down, or come back with more.",
       "When a great foe falls and the scale moves, look round. Doors that led nowhere may now lead somewhere."
     ],
     "controls": [
       { "input": "W A S D or arrow keys / left stick / ring on the left", "does": "Walk" },
-      { "input": "Mouse / right stick / drag on the right half", "does": "Look around" },
+      { "input": "Mouse / right stick / drag on the right half", "does": "Look round" },
       { "input": "Left mouse button or J / RB / strike button", "does": "Strike" },
       { "input": "Shift + left button or F / RT / heavy button", "does": "Strike hard" },
-      { "input": "Right mouse button or K / LB / guard button", "does": "Guard while held; pressed at the last moment, throw the blow back" },
+      { "input": "Right mouse button or K / LB / guard button", "does": "Guard while held; pressed at the last moment, turn the blow aside" },
       { "input": "Space / B / roll button", "does": "Roll; hold it to run" },
       { "input": "Middle mouse button or Tab / LT / lock button", "does": "Fix your eyes on one foe" },
       { "input": "R / X / drink button", "does": "Drink from the flask, once you have it" },
@@ -26,7 +26,7 @@
     ],
     "tips": [
       "Foes walk over to look where a scrap of lead falls. That is how you part two of them.",
-      "Before a hard fight, take in your weight at a lamp, or lay it down somewhere safe.",
+      "Before a hard fight, take in your weight at a lamp, or set it down somewhere safe.",
       "The woman with the lamp is not always there. Keep a piece of cord or salt for her; she makes the flask better with it.",
       "Try every weapon you find. The five kinds ask for different distances and different patience.",
       "Read the notes and boards, and look at how things stand. Most of the story is there."
@@ -35,7 +35,7 @@
   "ja": {
     "goal": "捨て穴から這い出し、関所を抜けて、大きな秤を上へ下へとたどりましょう。傾いた秤を、水平に戻す旅です。",
     "steps": [
-      "秤灯を見つけたら、灯をともします。休むと傷が癒え、瓶も満ちます。灯のついた所どうしは、行き来もできます。ただし、敵も元どおりになります。",
+      "秤灯を見つけたら、灯をともします。休むと傷が癒え、瓶も満ちます。灯をともした場所どうしは、行き来もできます。ただし、敵ももとどおりになります。",
       "敵を倒すと、その重みが手に入ります。灯のそばに座ると自分の身に沈められ、生命、体力、担げる重さ、重い武器、軽い武器のどれかが伸びます。",
       "沈めるまでは、身につけた物といっしょに担いで歩きます。重いほど転がりは短く、息も切れますが、打たれても崩れにくくなります。",
       "倒れると、重みはその場に残ります。拾いに戻りましょう。拾う前にもう一度倒れると、消えてしまいます。",
@@ -50,7 +50,7 @@
       { "input": "Shift＋左クリック・F／RT／強攻撃ボタン", "does": "強攻撃" },
       { "input": "右クリック・K／LB／防御ボタン", "does": "押している間、防御。当たる寸前に押すと弾き返す" },
       { "input": "スペース／B／転がるボタン", "does": "転がる。長押しで走る" },
-      { "input": "中クリック・Tab／LT／注視ボタン", "does": "ひとりの敵に狙いを定める" },
+      { "input": "中クリック・Tab／LT／注視ボタン", "does": "敵を一体、注視する" },
       { "input": "R／X／飲むボタン", "does": "瓶の露を飲む（瓶をもらってから）" },
       { "input": "E・Enter／A／調べるボタン", "does": "拾う、開ける、話す、休む" },
       { "input": "Q／LB＋Y／投げるボタン", "does": "鉛くずを投げる（拾ってから）" },

@@ -60,7 +60,7 @@ const talks: Talk[] = [
   { id: 'guide-swallower', after: 'gate-swallower', lines: [
     ['The great scale moved. The cord gave me a tug.', '大秤が動いた。紐が、わたしを引いた。', '大秤动了。绳子把我拽了一下。'],
     ['Of all you came carrying, one part was still warm.', 'あなたが抱えてきたなかに、まだ温かいのが、ひとつあった。', '你带过来的里面，有一份是温的。'],
-    ['The others are all cold. Only that one.', 'ほかは、みんな冷たい。それだけ。', '别的都凉。就那一份。'],
+    ['The others are all cold. Only that one.', 'ほかは、みんな冷たい。温かいのは、それだけ。', '别的都凉。就那一份。'],
     ['Your hands smell of lead. Wash them before you eat.', '手が鉛くさい。洗ってから、食べに行きなさい。', '你手上全是铅味。先洗手，再去吃饭。'],
   ] },
   { id: 'guide-household', after: 'field-household', lines: [
@@ -143,7 +143,7 @@ const talks: Talk[] = [
   // What she sees of the weight on him.
   { id: 'guide-by-weigher', by: 'weigher', lines: [
     ['The one with the hand scale weighs first and strikes after.', '手秤を持った者は、まず量って、それから打つの。', '收早秤的先称人，再打人。'],
-    ['Set down what you carry. It bends to weigh the heap, and does not look at you.', '持っているものを置いて。山のほうを量ろうと、かがむから。あなたを見ていない。', '把身上的放在地上。它弯腰去称，就不看你了。'],
+    ['Set down what you carry. It bends to weigh the heap, and does not look at you.', '持っているものを置いて。山のほうを量ろうとかがむから、あなたを見なくなる。', '把身上的放在地上。它弯腰去称，就不看你了。'],
     ['Go past with nothing, and it nods.', '何も持たずに通れば、うなずいてくれる。', '空着走过去，它还会点头。'],
   ] },
   { id: 'guide-by-underfloor', by: 'underfloor', lines: [
@@ -157,9 +157,9 @@ const talks: Talk[] = [
     ['One heavy blow cuts the line. What comes down after that is only clothes.', '重い一撃で、綱が切れる。そのあと下りてくるのは、ただの服。', '重重砍一下，绳子就断。飘下来的，只是一身衣服了。'],
   ] },
   { id: 'guide-by-ladler', by: 'ladler', lines: [
-    ['Once the ladle is poured, it has to go back to the pool.', 'ひしゃくを空けたら、池まで汲みに戻るの。', '泼完那一勺，它得回池边去舀。'],
-    ['On the way the ladle is empty.', '戻るあいだ、ひしゃくは空。', '路上，勺是空的。'],
-    ['Walk with it. Do not let it arrive.', 'ついて行って。着かせないで。', '跟上去。别让它走到。'],
+    ['Once it has emptied the ladle, it has to go back to the pool.', '柄杓を空けたら、池まで汲みに戻るの。', '泼完那一勺，它得回池边去舀。'],
+    ['On the way the ladle is empty.', '戻るあいだ、柄杓は空。', '路上，勺是空的。'],
+    ['Walk with it. Do not let it arrive.', 'ついて行って。たどり着かせないで。', '跟上去。别让它走到。'],
   ] },
   { id: 'guide-by-miscast', by: 'miscast', lines: [
     ['Break it, and it stands up again as something else.', '崩しても、別の形でまた立ちあがる。', '打散了，它换个样子再站起来。'],
@@ -177,13 +177,13 @@ const talks: Talk[] = [
     ['When one is gone, the other goes on. It is only keeping time.', 'ひとりになっても、打ちつづける。拍子を取っているだけ。', '少了一个，另一个还在打。它只是在数拍子。'],
   ] },
   { id: 'guide-by-paving', by: 'paving', lines: [
-    ['One slab in the road stands a finger higher. No dust in its cracks.', '道の石板が一枚、指一本ぶん高い。すきまに、ほこりがない。', '路上有块石板，高出一指，缝里没有灰。'],
+    ['One slab in the road stands a finger higher. No dust in its cracks.', '道の石板が一枚、指一本ぶん高い。隙間に、埃がない。', '路上有块石板，高出一指，缝里没有灰。'],
     ['It gets up when somebody light steps on it.', '軽い人が踏むと、起きあがるの。', '轻的人踩上去，它会站起来。'],
     ['Carry enough, and it cannot. Then stay where you are.', '重ければ、起きられない。そのまま、踏んでいて。', '身上够重，它就起不来。踩着别动。'],
   ] },
   { id: 'guide-by-turntaker', by: 'turntaker', lines: [
     ['What comes along so bent is two people. Count both.', '背負って歩いてくるのは、ふたり。両方、数えて。', '背着走来的，是两个人。两个都要数。'],
-    ['When the lower one is done, it kneels, and they change.', '下のほうが力つきると、ひざをついて、入れかわる。', '底下的没力气了，就跪下来，两个人换。'],
+    ['When the lower one is done, it kneels, and they change.', '下のほうが力つきると、膝をついて、入れかわる。', '底下的没力气了，就跪下来，两个人换。'],
     ['After that it is slower, and heavier.', 'そのあとは、遅くて、重い。', '换过以后，走得慢，也更重。'],
   ] },
   { id: 'guide-by-sunk', by: 'sunk', lines: [
@@ -208,8 +208,8 @@ const talks: Talk[] = [
     ['Come up to it quietly, and there is nothing it can do.', 'そっとそばまで行けば、もう何もできない。', '轻轻走到它跟前，它就没办法了。'],
   ] },
   { id: 'guide-by-linked', by: 'linked', lines: [
-    ['Those who hold hands lift you if you are light. If heavy, you bring them down.', '手をつないだ者たちは、あなたが軽ければ引きあげる。重ければ、落ちてくる。', '手拉着手的，你轻就提你上去，你重就被你拽下来。'],
-    ['Where they set you down, look about you.', '下ろされた所で、まわりを見てみて。', '把你放下的地方，四处看看。'],
+    ['Those who hold hands lift you if you are light. If you are heavy, you bring them down.', '手をつないだ者たちは、あなたが軽ければ引きあげる。重ければ、落ちてくる。', '手拉着手的，你轻就提你上去，你重就被你拽下来。'],
+    ['Where they set you down, look about you.', '下ろされた所で、まわりを、よく見て。', '把你放下的地方，四处看看。'],
   ] },
   { id: 'guide-by-scraper', by: 'scraper', lines: [
     ['In the red dust, it cannot see you either.', '赤い粉の中では、向こうも、あなたが見えていない。', '红粉里面，它也看不见你。'],
@@ -246,7 +246,7 @@ const talks: Talk[] = [
   { id: 'guide-board', at: 'gate-lamp2', lines: [
     ['That board is there for those who leave.', 'あの立て札は、出ていく人のために立っている。', '那块牌子，是写给出城的人看的。'],
     ['The paint is like new. Not one fingermark.', '塗りは新しいまま。指の跡ひとつ、ないの。', '漆还是新的，一个指印都没有。'],
-    ['I dust it now and then. Somebody ought to look at it.', 'ほこりは、わたしが払っている。誰かが見てあげないと。', '灰是我掸的。总得有人看它一眼。'],
+    ['I dust it now and then. Somebody ought to look at it.', '埃は、わたしが払っている。誰かが見てあげないと。', '灰是我掸的。总得有人看它一眼。'],
   ] },
   { id: 'guide-porch', at: 'field-porch', lines: [
     ['The wind is strong here. Chairs fly. I have tied the cord twice.', 'ここは風が強い。椅子も飛ぶの。紐は二重に結んである。', '这里风大，椅子都会飞。我把绳子打了两个结。'],
@@ -302,7 +302,7 @@ const talks: Talk[] = [
     ['Somebody has just changed the padding.', '誰か、詰めものを替えたばかりね。', '有人刚换过垫的。'],
   ] },
   { id: 'guide-mud', area: 'mud', lines: [
-    ['It is soft.', 'やわらかい。', '是软的。'],
+    ['It is soft.', '柔らかい。', '是软的。'],
   ] },
   { id: 'guide-receipts', area: 'gate', lamps: 2, lines: [
     ['There are receipts on the floor of the weighing hall.', '量りの間の床に、預かり証が落ちているの。', '称重厅的地上，掉着几张收条。'],
@@ -322,9 +322,9 @@ const talks: Talk[] = [
     ['Do not laugh. Try it yourself, some day.', '笑わないで。あなたも、いつか試してみて。', '别笑。哪天你也试试。'],
   ] },
   { id: 'guide-who', lamps: 2, lines: [
-    ['You want to ask who I am.', '誰なのか、聞きたいのね。', '你想问我是谁。'],
+    ['You want to ask who I am.', '誰なのか、訊きたいのね。', '你想问我是谁。'],
     ['The lamp is lit and you can see me. That will do.', '灯がついていて、わたしが見える。それでいいでしょう。', '灯亮着，你看得见我，就行了。'],
-    ['I have not asked you either.', 'わたしも、あなたに聞いていない。', '我也没有问过你。'],
+    ['I have not asked you either.', 'わたしも、あなたに訊いていない。', '我也没有问过你。'],
   ] },
   { id: 'guide-often', deaths: 6, lines: [
     ['You always come back feet first.', 'あなたは、いつも足から帰ってくる。', '你每次飘回来，都是脚先到。'],
