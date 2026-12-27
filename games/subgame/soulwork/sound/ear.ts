@@ -242,8 +242,10 @@ const SCALE = ['scale-moves', 'scale-greater'];
 export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED, ...new Set(Object.keys(PLACES).flatMap(local)), ...new Set(Object.values(ITEMS).flatMap(every)), ...SCALE, ...Object.keys(SOUNDS).filter((n) => n.startsWith('end-'))];
 /** What a thing that comes down sounds like: by the name of its place, else always the same one for the same place. */
 const DOWN = ['drop-wardrobe', 'drop-bed', 'drop-chairs'], WHISTLE = 1.2;
-/** Of what a floor is made; everything else is stone. */
-const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', junk: 'junk', pan: 'iron', rail: 'iron', iron: 'iron', water: 'water', felt: 'felt', quilt: 'felt', straw: 'straw', grass: 'grass' };
+/** Of what a floor is made; everything else is stone. What is drawn there counts (GROUND and LAND in models.ts), and a roof is drawn as something else in most areas: see ROOFS. */
+const UNDER: Record<string, string> = { mud: 'earth', earth: 'earth', cord: 'earth', mat: 'earth', lead: 'earth', planks: 'wood', wood: 'wood', crate: 'wood', roof: 'wood', beam: 'wood', junk: 'junk', pan: 'iron', rail: 'iron', iron: 'iron', ironstairs: 'iron', bright: 'iron', water: 'water', felt: 'felt', quilt: 'felt', straw: 'straw', grass: 'grass' };
+/** Slates in the street, old stone in the foundry and on the beam, paving on the low pan, white plaster on the high one, iron on the chain. */
+const ROOFS: Record<string, string> = { street: 'stone', foundry: 'stone', low: 'stone', high: 'stone', chain: 'iron', beam: 'stone' };
 /** How far a kind of place is heard, and how loud. */
 const AIR: Record<string, number> = { 'air-pit': 0.95, 'air-gate': 0.45, 'air-hall': 0.7, 'air-cliff': 0.36, 'air-field': 0.8, 'air-heap-top': 0.9, 'air-heap-in': 1, 'air-below-pan': 1, 'air-shaft': 0.6, 'air-stairs': 0.68, 'air-foundry': 0.62, 'air-outside': 0.65, 'air-leadway': 0.68, 'air-press': 0.6, 'air-porch': 0.65, 'air-old': 1, 'air-street': 0.65, 'air-under': 0.65, 'air-well': 0.65, 'air-turn': 0.65,
   'air-float': 0.75, 'air-rooms': 0.85, 'air-court': 0.65, 'air-dome': 0.85, 'air-ropes': 0.85, 'air-link': 0.7, 'air-padded': 0.9, 'air-gap': 0.6, 'air-bed': 0.8, 'air-paper': 0.8, 'air-beam': 0.9 };
@@ -380,7 +382,7 @@ export class Ear {
   private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade }); }
   private get bite(): (typeof BITES)[string] { return BITES[this.w.deeds.worn.right ?? ''] ?? BITES.sword; }
   /** The iron of the Chain rings through the whole link. */
-  private floor(b: Body): string { const u = this.w.ground.under?.(b.x, b.z, b.y + 0.1), of = u ? UNDER[u.floor.look] ?? 'stone' : 'stone'; return of === 'iron' && this.w.here === 'chain' && this.got.has('chain') ? 'link' : of; }
+  private floor(b: Body): string { const look = this.w.ground.under?.(b.x, b.z, b.y + 0.1)?.floor.look ?? '', here = this.w.here; if (look === 'iron' && here === 'chain' && this.got.has('chain')) return 'link'; return (look === 'roof' && here && ROOFS[here]) || (UNDER[look] ?? 'stone'); }
 
   tell(n: News): void {
     const w = this.w, h = w.hero;
