@@ -94,8 +94,13 @@ const DROP = 8, LOOK = 3;
 /** From this many seconds before it lands a blow counts as a slow one (only for the one that fights like him). */
 const SLOW = 0.36;
 const THUD = 12, SILENCE = 5;
-/** The first three areas are as the player knows them: there nobody looks for a way round. */
-const SETTLED = /^(gate|field|pillar)-/;
+/**
+ * The first three areas are as the player knows them: there nobody looks for a way round.
+ * Switched on, one who would walk on the spot stands instead, nothing else: no way round, no giving up, bosses left out.
+ */
+export const STANDS: { [area: string]: boolean } = { gate: false, field: false, pillar: false };
+/** 0: as the player knows it, 1: stands, 2: looks for the way round. */
+const ways = (key: string): number => { const on = STANDS[key.slice(0, key.indexOf('-'))]; return on === undefined ? 2 : on ? 1 : 0; };
 /** Side of a square of the search, how far it looks, the highest step, and seconds without a way until it turns back. */
 const CELL = 0.5, SEEKS = 13, STEP = 0.55, BORED = 7;
 /** Whether those that carry things off may take the weight he left. */
@@ -132,7 +137,7 @@ export class Pack {
     if (field) { const w = field.weight, was = this.weighed; if (was < 0) this.weighed = w; else if (Math.abs(w - was) > Math.max(2, Math.max(was, w) * 0.25)) { this.weighed = w; looks = true; } }
     const orders = new Map<number, Order>();
     for (const f of foes) if (!this.minds.has(f.id)) this.minds.set(f.id, this.mind(f));
-    const near = foes.find((f) => f.key); if (near) this.settled = SETTLED.test(near.key);
+    const near = foes.find((f) => f.key); if (near) this.settled = ways(near.key as string);
     const alive = foes.filter((f) => f.stance !== 'dead');
     for (const f of alive) if (this.sorts[f.sort].pair) this.pairs(f, alive, field);
     this.senses(dt, hero, alive, field);
@@ -225,7 +230,7 @@ export class Pack {
       const woken = f.stance === 'hurt' || m.poked.n >= 3 || d < s.hears * told * (field?.loud ?? 1) * noise;
       if (woken || (seen && (!field || field.ground.ray(eye(f), eye(hero)) >= 1))) { m.awake = true; field?.tell({ t: 'notice', who: f }); continue; }
       // A comrade that fights nearby is heard, a moment later.
-      const same = !field || this.old(f); if (alive.some((o) => o !== f && (same || Math.abs(o.y - f.y) < 3) && (this.minds.get(o.id) as Mind).awake && !this.sorts[o.sort].boss && Math.hypot(o.x - f.x, o.z - f.z) < 6)) { m.startle += dt; if (m.startle > 0.8) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }
+      const same = !field || !this.ways(f); if (alive.some((o) => o !== f && (same || Math.abs(o.y - f.y) < 3) && (this.minds.get(o.id) as Mind).awake && !this.sorts[o.sort].boss && Math.hypot(o.x - f.x, o.z - f.z) < 6)) { m.startle += dt; if (m.startle > 0.8) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }
     }
   }
 
@@ -798,8 +803,8 @@ export class Pack {
   }
 
   /** Those of the first three areas, and whatever came out of them. */
-  private settled = false;
-  private old(f: Body): boolean { return f.key ? SETTLED.test(f.key) : this.settled; }
+  private settled = 2;
+  private ways(f: Body): number { return f.key ? ways(f.key) : this.settled; }
   /** Whether it can walk straight from a to b: no wall, no pit, no step too high. */
   private straight(f: Body, a: { x: number; y: number; z: number }, b: { x: number; z: number }, g: Field['ground']): boolean {
     const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.3); let y = a.y;
@@ -828,13 +833,13 @@ export class Pack {
   }
   /** Who walks against a wall, a box, a stair looks for the way round it; who finds none stands still, and after a while lets him go. */
   private goes(dt: number, f: Body, hero: HeroBody, o: Order, field: Field): void {
-    const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort]; if (s.under || s.rings || s.paves || this.old(f)) return;
+    const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], how = this.ways(f); if (!how || s.under || s.rings || s.paves || (how < 2 && s.boss)) return;
     const w = m.path ??= { held: 0, x: f.x, z: f.z, v: 0, way: [], to: { x: f.x, z: f.z }, not: 0, looked: 0, flip: -9, none: 0, bored: 0 }, v = Math.hypot(o.vx, o.vz), on = Math.hypot(f.x - w.x, f.z - w.z);
     const free = f.stance === 'idle' && f.way === 'ground' && f.stop <= 0; if (!free) { w.held = 0; w.v = 0; w.x = f.x; w.z = f.z; if (f.stance === 'act') w.none = 0; return; }
     w.held = w.v > 0.3 && on < w.v * dt * 0.3 ? w.held + dt : Math.max(0, w.held - dt * 2); w.x = f.x; w.z = f.z;
     const round = m.awake || m.lure ? undefined : field.place(f)?.patrol, p = round?.length ? round[m.leg % round.length] : null;
     const to = m.awake ? m.heard ?? hero : m.lure ?? (p ? { x: p[0], z: p[2] } : m.home), far = Math.hypot(to.x - f.x, to.z - f.z);
-    if (m.awake && !s.boss && w.none > BORED) { m.awake = false; m.startle = 0; w.none = 0; w.way = []; w.bored = this.now + 6; field.tell({ t: 'lost', who: f }); }
+    if (how > 1 && m.awake && !s.boss && w.none > BORED) { m.awake = false; m.startle = 0; w.none = 0; w.way = []; w.bored = this.now + 6; field.tell({ t: 'lost', who: f }); }
     if (v < 0.05) { w.v = 0; return; }
     if (w.way.length && (Math.hypot(w.to.x - to.x, w.to.z - to.z) > 2 || w.held > 0.5)) { if (w.held > 0.5) w.looked = this.now + 0.6; w.way = []; if (w.held <= 0.5) w.held = 0.4; }
     if (!w.way.length && w.held > 0.35 && this.now > w.looked) {
@@ -843,7 +848,7 @@ export class Pack {
       if (s.ceils || s.line || s.hangs) w.not = this.now + 1;
       // Nothing in between, it only goes round him along a wall: the other way then.
       else if (far < 6 && this.straight(f, f, { x: f.x + (to.x - f.x) * Math.max(0, 1 - (f.r + 0.6) / far), z: f.z + (to.z - f.z) * Math.max(0, 1 - (f.r + 0.6) / far) }, field.ground)) { if (this.now < w.flip + 2) w.not = this.now + 1; w.flip = this.now; m.round = -m.round; m.roundFor = 2; if (Math.abs(hero.y - f.y) < 1.5) w.none = 0; }
-      else { w.way = this.seeks(f, to, field.ground); w.to = { x: to.x, z: to.z }; if (!w.way.length) w.not = this.now + 1.5; }
+      else { w.way = how < 2 && m.awake ? [] : this.seeks(f, to, field.ground); w.to = { x: to.x, z: to.z }; if (!w.way.length) w.not = this.now + 1.5; }
     }
     if (w.way.length) {
       w.none = 0; while (w.way.length && Math.hypot(w.way[0].x - f.x, w.way[0].z - f.z) < 0.25) w.way.shift();
