@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url)), dir = mkdtempSync(join(tmpdir(), 'inkman-')), OWN = ['asks', 'goes-down', 'waits'];
 /** What it never does. */
-const NEVER = /^(rest|climb.*|toss|.*-toss|drink|parry|bounce|clang|caught|dragged|take|push|sit-down|wake|glide|fall|land|lifts|roll.*|.*-roll|kill|backstab|.*-kill|.*-backstab|.*fall-hit|idle|.*-idle|guard-hit|down|rise|backstep|sit-table|wash|slab-.*)$/;
+const NEVER = /^(rest|climb.*|toss|.*-toss|.*drink|parry|bounce|clang|caught|dragged|take|push|sit-down|wake|glide|fall|land|lifts|roll.*|.*-roll|kill|backstab|.*-kill|.*-backstab|.*fall-hit|idle|.*-idle|guard-hit|down|rise|backstep|sit-table|wash|slab-.*)$/;
 /** A copy of a file with other contents: `change` gets what is written in it. */
 function copy(from, to, change) {
   const f = readFileSync(from), n = f.readUInt32LE(12), g = JSON.parse(f.subarray(20, 20 + n)), rest = f.subarray(20 + n); change(g);

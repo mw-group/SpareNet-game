@@ -19,6 +19,17 @@ const SKINS = [[0, 1], [0.006, 0.2], [0.014, 0.15], [0.024, 0.11], [0.037, 0.08]
 const broad = (x, y, z) => 1 + 0.45 * Math.sin(y * 6.1 + 2.2 * Math.sin(x * 4.3 + 0.7)) + 0.3 * Math.sin(x * 7.7 - z * 5.2 + 1.9 * Math.sin(y * 3.7));
 /** Slow blots over the body, 0 to 1. */
 const blot = (x, y, z) => 0.5 + 0.25 * Math.sin(x * 9 + 1.7 * Math.sin(y * 5 + z * 4)) + 0.25 * Math.sin(y * 7 - z * 8 + 2 * Math.sin(x * 6));
+/** The soft edge has no use for fingers and folds: all points in one small cube become the one nearest to their middle, and what has no surface any more is left out. */
+const CUBE = Number(process.env.CUBE ?? 0.06);
+function coarse(T, one, P) {
+  const cubes = new Map(), at = (k, j) => P[one[k] * 3 + j], key = (k) => [0, 1, 2].map((j) => Math.floor(at(k, j) / CUBE)).join();
+  one.forEach((_, k) => { const q = key(k); if (!cubes.has(q)) cubes.set(q, []); cubes.get(q).push(k); });
+  const to = []; for (const all of cubes.values()) {
+    const mid = [0, 1, 2].map((j) => all.reduce((n, k) => n + at(k, j), 0) / all.length), far = (k) => Math.hypot(...mid.map((v, j) => at(k, j) - v)), best = all.reduce((x, k) => (far(k) < far(x) ? k : x)); for (const k of all) to[k] = best;
+  }
+  const out = [], had = new Set(); for (let k = 0; k < T.length; k += 3) { const t = [to[T[k]], to[T[k + 1]], to[T[k + 2]]], id = [...t].sort((a, q) => a - q).join(); if (new Set(t).size === 3 && !had.has(id)) { had.add(id); out.push(...t); } }
+  return out;
+}
 const parts = [], views = [], acc = [], meshes = [], kept = new Map();
 let at = 0, faces = 0;
 const push = (buf, target) => {
@@ -40,7 +51,8 @@ g.meshes.forEach((m, mi) => {
     const x = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]];
     for (const r of [a, q, d]) for (let j = 0; j < 3; j++) N[r * 3 + j] += x[j];
   }
-  const pos = new Float32Array(c * S * 3), col = new Uint8Array(c * S * 4), jo = new Uint8Array(c * S * 4), we = new Uint8Array(c * S * 4), ix = new Uint16Array(T.length * S), lo = [9, 9, 9], hi = [-9, -9, -9];
+  const pos = new Float32Array(c * S * 3), col = new Uint8Array(c * S * 4), jo = new Uint8Array(c * S * 4), we = new Uint8Array(c * S * 4), rough = coarse(T, one, P), ix = new Uint16Array(T.length + rough.length * (S - 1)), lo = [9, 9, 9], hi = [-9, -9, -9];
+  let to = 0;
   if (c * S > 65535) throw Error(`${m.name}: too many points`);
   const arms = /hands|arms/.test(m.name) ? ARMS : 1;
   SKINS.forEach(([out, ink], s) => {
@@ -53,7 +65,7 @@ g.meshes.forEach((m, mi) => {
       for (let j = 0; j < 4; j++) { jo[o * 4 + j] = J[one[k] * 4 + j]; we[o * 4 + j] = Math.round(255 * W[one[k] * 4 + j]); sum += we[o * 4 + j]; }
       we[o * 4] += 255 - sum;
     }
-    T.forEach((q, k) => { ix[s * T.length + k] = q + s * c; });
+    for (const q of s ? rough : T) ix[to++] = q + s * c;
   });
   // What lies below FADE goes from the solid skin to the clear ones.
   const three = []; for (let k = 0; k < T.length; k += 3) three.push([T[k], T[k + 1], T[k + 2]]);
