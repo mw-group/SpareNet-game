@@ -459,7 +459,7 @@ const items: Record<string, Item> = {
   // ───────── Used up ─────────
   pillow: {
     name: ['Feather Pillow', '羽根枕', '羽毛枕'],
-    use: ['Drop it, then drop onto it: no harm done. Some things will run to catch it.', '先に落とし、その上へ飛び降りれば傷つかない。受けとめに走ってくるものもいる。', '先扔下去，再跳在上面，不会受伤。有的东西会跑过来接它。'],
+    use: ['Drop it, then drop onto it: no harm done. Some things will run to catch it.', '先に落として、その上へ飛び降りれば無傷。受けとめに走ってくるものもいる。', '先扔下去，再跳在上面，不会受伤。有的东西会跑过来接它。'],
     text: [
       'Washed so often that the flowers on the cover are gone.\nThe fingers still find them.',
       '洗いすぎて、覆いの花模様はもう見えない。\n指でなぞれば、まだわかる。',
