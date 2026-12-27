@@ -372,7 +372,7 @@ export class Figure {
     const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c + (s?.suffix ?? ''); return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
     // One that lay already when it died does not stand up first to fall: what flies away is lifted off the ground slowly, the rest goes on from the end of its fall.
     // One with no such clip for the state it is in falls as when it is stabbed.
-    if (b.stance === 'dead') return { name: [own('die'), own('killed')].find((c) => c.endsWith('die') || c.endsWith('killed')) ?? own('die'), at: b.t + (this.lain && !q.rises ? entry(b, this.stabbed) : 0) }; this.stabbed = b.move === 'killed' || b.move === 'stabbed'; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
+    if (b.stance === 'dead') return { name: [own('die'), own('killed')].find((c) => /(die|killed)2?$/.test(c)) ?? own('die'), at: b.t + (this.lain && !q.rises ? entry(b, this.stabbed) : 0) }; this.stabbed = b.move === 'killed' || b.move === 'stabbed'; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
     const h = this.holds && b.stance === 'act' ? q.held?.[b.move] : undefined; if (h && b.t >= h[0] && b.t < h[1]) return { name: own(b.move + '-hold'), at: b.t - h[0] };
     // It runs off with whom it has caught in its hands and sets him down where it stops.
     const far = b.stance === 'act' ? q.carries?.[b.move] : undefined, load = own(b.move + '-carry');
