@@ -176,7 +176,7 @@ const FIELD: Kit = {
 };
 const SLITS = [-11.4, -4.4, 4.4, 11.4];
 const PILLAR: Kit = {
-  ...GATE, props: {}, pale: [], dim: [], pole: { look: 'needle', mid: 'p-needle', tip: 'p-needle-tip', high: 8, foot: 8, bright: true, wide: 3, tint: '#808080' }, porch: { from: [-28.6, 22, -3.7], to: [-20.9, 29.6, 3.7], floor: 0.58, wall: 1.3 }, tones: [[24, 0.3], [40, 0.42], [56, 0.58], [72, 0.76], [88, 0.92], [100, 1]], frame: 'p-frame', hangs: 'p-lamp-hang',
+  ...GATE, props: {}, pale: [], dim: [], pole: { look: 'needle', mid: 'p-needle', tip: 'p-needle-tip', high: 8, foot: 8, bright: true, wide: 3, tint: '#808080' }, climbs: [{ x: -17.5, z: 3, from: 33, to: 39, light: 0.66 }], porch: { from: [-28.6, 22, -3.7], to: [-20.9, 29.6, 3.7], floor: 0.58, wall: 1.3 }, tones: [[24, 0.3], [40, 0.42], [56, 0.58], [72, 0.76], [88, 0.92], [100, 1]], frame: 'p-frame', hangs: 'p-lamp-hang',
   walls: { ...GATE.walls, low: { mid: [], top: 'p-parapet', high: 1.1, deep: 0.4, tall: 2.1 } },
   skin: { shaft: { mid: ['p-shaft', 'p-shaft-b'], wide: 4, high: 6, at: [0, 0], out: 30, big: 2, laid: true, old: 34 } },
   things: { chair: FIELD.things!.chair, bed: FIELD.things!.bed, table: { name: 'p-table-level', size: [2.8, 1, 2] }, beam: [{ name: 'p-splinters', size: [3, 3.6, 0.4], walls: true }, { name: 'p-prop', size: [2.8, 0.32, 0.3], from: [1, 0.5], turn: 180 }], rope: { name: 'p-cord', size: [0.22, 2.4, 0.22], thin: true } },

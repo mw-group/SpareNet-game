@@ -23,6 +23,8 @@ export interface Kit {
   crates?: string;
   /** Rock walls with their middle here are a third lighter in the shade: one walks close along them, dark clothes before dark rock. */
   pale?: [x: number, z: number][];
+  /** Stairs that climb away from the light, near x, z and between two heights: each as light as this, or the steps are one black slope. */
+  climbs?: { x: number; z: number; from: number; to: number; light: number }[];
   /** And these stand at the end of a deep cut, where the sun does not come. */
   dim?: [x: number, z: number][];
   /** Single things that stand for one block of the map, or for a few side by side, by its look. */
@@ -406,7 +408,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
   }
   yield; lays(a, out); yield;
   if (a.id === 'gate') for (const { part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { name?: string; color?: string }, q = pic || !/^p-(steps|low)/.test(p.name ?? '') ? inked(pic) : 0.94; if (q !== 1) p.color = dimmed(p.color ?? '#ffffff', q); }
-  if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q; if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
+  if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q, up = /^p-steps/.test((part as { name?: string }).name ?? '') ? kit.climbs?.find((c) => Math.hypot(c.x - x, c.z - z) < 8 && p.at[1] > c.from && p.at[1] < c.to) : undefined; if (up) p.color = hex(up.light); else if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
   return out;
 }
 
