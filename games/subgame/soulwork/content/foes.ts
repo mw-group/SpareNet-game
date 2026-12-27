@@ -635,7 +635,7 @@ const knotter: Sort = {
     // The hand goes round twice above its head, then once more, and it flies.
     move('noose', 1.0, 1.05, 2.2, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 200, lock: 0.9, soft: 1.1, taken: 1.1, lob: { what: 'noose', speed: 9, r: 0.35 }, ropes: { long: 4, stays: 8 } }),
     // It begins while he is still coming, and takes one step: whoever is already striking would only break it.
-    move('slap', 0.6, 0.74, 1.7, 1.7, 50, 34, { parry: true, step: 1.0, from: 0.3, to: 0.58, turn: 200, lock: 0.42, soft: 0.8 }),
+    move('slap', 0.6, 0.74, 1.7, 1.7, 50, 34, { parry: true, step: 1.0, from: 0.46, to: 0.7, turn: 200, lock: 0.42, soft: 0.8 }),
   ]),
   choices: [{ do: 'noose', gap: [1.1, 9], side: [0, 40], weight: 3, cool: 11.5, open: true, seen: 100 }, { do: 'slap', gap: [0, 2.2], side: [0, 60], weight: 4, cool: 2.2 }],
   links: [],
