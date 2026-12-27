@@ -93,7 +93,7 @@ export const FIGURES: Record<string, Shape> = {
   // Runs on its blades with short quick steps; standing it opens and shuts them.
   trimmer: { model: 'trimmer', parts: [], foe: { pace: { scurries: 3.6 }, die: 2.4, phases: [{ show: '', prefix: '', walk: 'scurries', idle: 'snips' }] } },
   // Low, tall, long. Fallen apart it lies in one heap, and comes up from there as another one.
-  miscast: { model: 'miscast', parts: [], foe: { pace: { creeps: 2.9, stalks: 1.5, sways: 1.9 }, die: 3, notice: 0.8, phases: [{ show: '', prefix: '', suffix: '-low', walk: 'creeps', idle: 'crouches' }, { show: '', prefix: '', suffix: '-tall', walk: 'stalks', idle: 'towers' }, { show: '', prefix: '', suffix: '-long', walk: 'sways', idle: 'spreads' }] } },
+  miscast: { model: 'miscast', parts: [], foe: { pace: { creeps: 2.9, stalks: 1.5, sways: 1.9, 'creeps-left': 1.6, 'creeps-right': 1.6, 'stalks-left': 1, 'stalks-right': 1, 'sways-left': 1.2, 'sways-right': 1.2 }, die: 3, notice: 0.8, phases: [{ show: '', prefix: '', suffix: '-low', walk: 'creeps', idle: 'crouches' }, { show: '', prefix: '', suffix: '-tall', walk: 'stalks', idle: 'towers' }, { show: '', prefix: '', suffix: '-long', walk: 'sways', idle: 'spreads' }] } },
   // It lies in the road like any other stone until somebody steps on it.
   paving: { model: 'paving', parts: [], foe: { pace: { trudge: 1.5 }, die: 3, hides: true, phases: [{ show: '', prefix: '', suffix: '-lies', walk: 'trudge', idle: 'lies' }, { show: '', prefix: '', walk: 'trudge', idle: 'stoops' }] } },
   // One carries the other; after the knee the clips of the second.

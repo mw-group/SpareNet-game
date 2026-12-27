@@ -47,7 +47,7 @@ const OWN: Record<string, string> = { sword: 'sword' };
 
 /** How a shield sits on the left hand, as turns in degrees: before a raised arm, along the leg on a hanging one, upright on a bent one. */
 const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-45, 0, 0];
-const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
+const BEARING: Record<string, number[]> = { ...Object.fromEntries(['slab-down', 'slab-lie', 'slab-hit', 'slab-up'].map((n) => [n, [0, 0, 0]])), glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 /** What is thrown out of a heap of furniture, how large; when it is taken up, let go and down, and how high the hands are then. */
 export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]]; const LAIN = 0.7, TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
@@ -143,7 +143,7 @@ export class Figure {
   private tear = false;
   /** What it carries lies about in rags. */
   /** How far he has lain down under his slab, 0 to 1. */
-  private prone = 0;
+  private prone = 0; private lowers = false;
   /** His feet stand on the steps and slopes that are there: `floor` gives the height at a place, near that height. */
   onGround(floor: (x: number, z: number, y: number) => number | null): void {
     this.man.feet({ legs: [['legL', 'shinL', 'footL'], ['legR', 'shinR', 'footR']], hips: 'hips', reach: 0.8, floor: (x, z) => {
@@ -247,6 +247,7 @@ export class Figure {
     if (this.down) { const { t, pace } = this.down; if (b.sort !== 'hero') return this.down.carried?.stands ? { name: 'ready', speed: 1 } : { name: 'waits', at: b.t % 5 }; return t >= 0 ? { name: 'lifts', at: t } : Math.abs(pace) > 0.15 ? { name: pace > 0 ? 'walk' : 'back', speed: Math.abs(pace) / 1.6 } : { name: 'ready', speed: 1 }; }
     if (b.stance === 'dead') return { name: 'die', at: b.t };
     // Flat on the ground under his slab.
+    if (this.prone > 0 && this.man.clips.includes('slab-lie')) return this.prone < 1 ? this.lowers ? { name: 'slab-down', at: this.prone * 0.3 } : { name: 'slab-up', at: (1 - this.prone) * 0.3 } : b.move === 'guard-hit' && b.stance !== 'idle' && b.t < 0.35 ? { name: 'slab-hit', at: b.t } : { name: 'slab-lie', speed: 1 };
     if (this.prone > 0) return { name: 'down', at: this.prone * LAIN };
     // Under an umbrella he hangs still.
     if (b.way === 'fall') return b.guard ? { name: 'glide', speed: 0.5 } : { name: 'fall', speed: 1 };
@@ -354,7 +355,8 @@ export class Figure {
   update(dt: number, cut: Cut | null, busy = '', mood: Mood = CALM): void {
     const b = this.body; if (!b) return; const go = b.stop <= 0, v = this.gets(b, Math.hypot(b.vx, b.vz), go ? dt : 0), rolls = busy === 'roll' && b.stance === 'act';
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
-    this.prone = Math.max(0, Math.min(1, this.prone + (b.lying ? dt : -dt) / 0.3));
+    // The rules let him cover himself the moment he lies: he goes down before that, as soon as he holds it up.
+    this.lowers = !!b.lying || (!!b.guard && this.held.left === 'paving-shield'); this.prone = Math.max(0, Math.min(1, this.prone + (this.lowers ? dt : -dt) / 0.3));
     const along = go ? this.gait(b, v, dt) : 1;
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;

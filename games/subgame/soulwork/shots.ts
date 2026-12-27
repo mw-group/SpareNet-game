@@ -71,7 +71,7 @@ const SEATS: [along: number, across: number, turn: number][] = [[1.25, 0, -90], 
 /** Who may sit there: by the mark of their first talk. Whoever lived on the pan is gone with it. */
 const GUESTS: [mark: string, who: string][] = [['ahead-first', 'ahead-field'], ['keeper-first', 'keeper'], ['scribe-first', 'scribe'], ['boaster-first', 'boaster'], ['measurer-first', 'measurer-street'], ['measurer-field-first', 'measurer-street'], ['measurer-street-first', 'measurer-street'], ['grinder-first', 'grinder']];
 /** What they work with stays where they work. */
-const LESS: Record<string, string[]> = { scribe: ['desk', 'brush'], keeper: ['parcel'], boaster: ['chair'], 'measurer-street': ['coil', 'line'], grinder: ['knife', 'stone', 'blades', 'box'], 'ahead-field': ['sword'] };
+const LESS: Record<string, string[]> = { scribe: ['desk', 'brush'], keeper: ['parcel'], 'measurer-street': ['coil', 'line'], grinder: ['knife', 'stone', 'blades', 'box'], 'ahead-field': ['sword'] };
 function met(d: Deeds): Sitter[] {
   const all: string[] = []; for (const m of d.done) { const g = GUESTS.find(([mark]) => mark === m); if (g && !all.includes(g[1])) all.push(g[1]); }
   return all.slice(0, SEATS.length).map((who, i) => ({ who, at: [SEATS[i][0], SEATS[i][1]], turn: SEATS[i][2], less: LESS[who] }));
