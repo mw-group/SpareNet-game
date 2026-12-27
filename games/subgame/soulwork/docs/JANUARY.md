@@ -110,8 +110,8 @@
 |---|---|---|---|---|---|---|---|
 | 26 | 泥床、大梁的样子图，00 先看 | 03 定 | 03 | 2 | 2.6% | 要写 | |
 | 27 | 影子自己的四段动作（身体用 `art-tool/shade.mjs` 从主角来，不用 Codex） | `sw-moves-shadow` | 07 | 1 | 1.3% | 好了 | 220eba4d，等 01 接上 |
-| 28 | 躺不住的、栽下去的、抄写的，三个身体 | `sw-unsettled`、`sw-planted`、`sw-copyist` | 04 | 3 | 3.9% | 好了 | 抄写的 9dfe681b、栽下去的 c5dac44f；躺不住的重画脸 |
-| 29 | 这三种的动作 | `sw-moves-unsettled`、`-planted`、`-copyist` | 04 | 3 | 3.9% | 好了（`soulwork-mudfoes.py`） | 抄写的 c5dac44f |
+| 28 | 躺不住的、栽下去的、抄写的，三个身体 | `sw-unsettled`、`sw-planted`、`sw-copyist` | 04 | 3 | 3.9% | 好了 | 抄写的 9dfe681b、栽下去的 c5dac44f；躺不住的 78042c12 |
+| 29 | 这三种的动作 | `sw-moves-unsettled`、`-planted`、`-copyist` | 04 | 3 | 3.9% | 好了（`soulwork-mudfoes.py`） | 抄写的 c5dac44f、栽下去的 78042c12 |
 | 30 | 泥床、大梁的零件 | `sw-mud-1`、`sw-beam-1` | 06 | 2 | 2.6% | 说明已写好（`art-tool/models/`），等 03 看过 | |
 | 31 | 结局第五张：主角坐在矮桌后面洗碗、坐着看碗 | `sw-moves-wash` | 07 | 1 | 1.3% | 好了 | e6465b58，等 01 接上 |
 | 32 | 结局里坐满一桌：管门的、量路的坐下（先走一步的、抄写的、吹牛的、磨刀的本来就坐着，用 `stay`） | `sw-table-keeper`、`sw-table-measurer` | 07 | 2 | 2.6% | 好了 | 管门的 e827708e，等 01 接上；量路的在做 |
