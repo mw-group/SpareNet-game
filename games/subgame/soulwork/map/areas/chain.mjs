@@ -85,7 +85,7 @@ a.bare(13.9, -5.2);
 item('lead-tongue', 'lead-tongue', ...a.p(15.7, -4.9));
 // ───── 2. Iron and felt, for the first time. At the far end one who listens; at the door scraps of lead to throw.
 const b = build(2); item('crumbs-1', 'crumb', ...b.p(-4.2, -4.2 * 1), { count: 5 }); b.soft(-6, -5.6, -1, -2); b.soft(-10, 1.6, -5, 4.6, 'straw'); b.soft(-14.4, -3, -11, 0.4); b.soft(1, -1.6, 5.4, 2); foe('listen-1', 'listener', ...b.p(-18.15, 0), b.yaw(90));
-sign('board-noise', ...b.p(2, 5.2), b.yaw(180)); item('crumbs-2', 'crumb', ...b.p(-17, 4.6), { count: 4 });
+sign('look-understairs', 295, 28.8, 15.4, 180); sign('board-noise', ...b.p(2, 5.2), b.yaw(180)); item('crumbs-2', 'crumb', ...b.p(-17, 4.6), { count: 4 });
 
 b.bare(13.9, -5.2); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
 // ───── 3. The gallery outside, and the wind. The first scraper. From the end of it a basket goes back down to the first link.

@@ -3572,6 +3572,7 @@ const areas: Area[] = [
       {"id":"board-chain","at":[104,-8,63.2],"yaw":180},
       {"id":"board-dots","at":[113,-36,27.8],"yaw":0},
       {"id":"board-pier","at":[162.8,-40,29.6],"yaw":90},
+      {"id":"look-fullladle","at":[125.4,-8,65.6],"yaw":215},
     ],
     props: [
       {"model":"p-molds","at":[90.9,8,46.6],"yaw":88,"scale":1},
@@ -4308,6 +4309,8 @@ const areas: Area[] = [
       {"id":"look-nolist","at":[311,-104,-39],"yaw":90},
       {"id":"look-oldcast","at":[293,-116,5],"yaw":0},
       {"id":"look-firstlead","at":[306,-116,-4],"yaw":90},
+      {"id":"look-outbed","at":[360.7,-90,51],"yaw":90},
+      {"id":"look-litfoot","at":[362.7,-98,-53.4],"yaw":90},
     ],
     props: [
 ...([
@@ -6679,6 +6682,7 @@ const areas: Area[] = [
     signs: [
       {"id":"board-count","at":[284,5,-5.4],"yaw":0},
       {"id":"look-joint1","at":[303.1,5,4.7],"yaw":180},
+      {"id":"look-understairs","at":[295,28.8,15.4],"yaw":180},
       {"id":"board-noise","at":[305.2,28.8,2],"yaw":270},
       {"id":"look-joint3","at":[300.5,52.6,4.7],"yaw":180},
       {"id":"look-bareboards","at":[296.4,76.4,14.8],"yaw":0},

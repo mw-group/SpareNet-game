@@ -193,6 +193,8 @@ t.floor([[-0.06, -0.85], [0.07, -0.8], [0.05, 0.9], [-0.08, 0.85]].map(([a, b]) 
 sign('look-sweptbed', ...nest('swept'), 90);
 foe('rest-1', 'unsettled', ...nest('rest1'), 300); item('green-leaf', 'green-leaf', ...P(-152, -148.4)); item('farewell', 'farewell', ...P(-116, -158));
 
+// Three far corners. Things lie there as they were let go of, and nothing is written on them.
+t.prop('p-sunklead-a', ...P(-161, -78.4), 30); sign('look-sunkcorner', ...P(-160, -78), 270); t.prop('p-sunklead-b', ...P(-101.6, -122), 200); sign('look-putdown', ...P(-101.4, -122.9), 0); sign('look-warmstone', ...P(16.4, 15.2), 20);
 // ───── 4. The water. Three who went in as far as the waist. Before the last one the spade stands, just out of its use and within its reach.
 foe('plant-1', 'planted', ...P(-118, -104), 200); foe('plant-2', 'planted', ...P(-142, -80), 110); foe('plant-3', 'planted', ...P(-118, -58), 230); item('spade', 'spade', ...P(-120.2, -59.8)); for (const [x, z, h] of [[-120.75, -59.5, 1.4], [-119.6, -60.3, 1.2]]) tuft(x, z, h);
 

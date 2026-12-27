@@ -244,6 +244,10 @@ function ends() {
   for (const [k, c] of cells) for (const b of c.back) { const q = cells.get(b); if (q && Math.hypot(q.i - c.i, q.j - c.j) < 1.6 && Math.abs(q.y - c.y) < 0.8) { next.get(k).add(b); next.get(b).add(k); } }
   const ball = (k, r) => { const far = new Map([[k, 0]]), l = [k]; for (let n = 0; n < l.length; n++) { const c = cells.get(l[n]), d = far.get(l[n]); if (d >= r) continue; for (const q of next.get(l[n])) if (!far.has(q)) { const e = cells.get(q); far.set(q, d + Math.hypot(e.i - c.i, e.j - c.j) * G); l.push(q); } } return far; };
   const out = links.flatMap((l) => [l.low, l.high]).concat(all('seams').map((s) => s.at ?? [(s.a[0] + s.b[0]) / 2, s.y0 ?? s.y ?? 0, (s.a[1] + s.b[1]) / 2]), all('joins').map(middle), doors.map((d) => d.at), all('rests').map((r) => r.at)).filter(Boolean);
+  // The ways one has to go anyhow: from the start to every lamp, door, link and way out. How far an end lies off them is how much of a walk it is for nothing.
+  const down = (k) => { const c = cells.get(k); let best = null, far = c.far; for (const q of c.back) { const e = cells.get(q); if (e && e.far < far) { far = e.far; best = q; } } return best; }, main = new Set();
+  for (const o of out) { let k = null, d = 2.5; for (const [q, c] of cells) { const e = Math.hypot(c.i * G - o[0], c.j * G - o[2]) + Math.abs(c.y - o[1]); if (e < d) { d = e; k = q; } } while (k && !main.has(k)) { main.add(k); k = down(k); } }
+  const off = (k) => { let n = 0, q = k; while (q && !main.has(q)) { const p = down(q); if (p) { const a = cells.get(q), b = cells.get(p); n += Math.hypot((a.i - b.i) * G, (a.j - b.j) * G, a.y - b.y); } q = p; } return n; };
   const list = [];
   for (const [k, c] of cells) {
     if ([...next.get(k)].some((q) => cells.get(q).far > c.far)) continue;
@@ -255,9 +259,9 @@ function ends() {
     if (out.some((o) => by(o, 7))) continue;
     const area = AREAS.find((a) => a.floors.some((q) => { const h = land.floorAt(at[0], at[2], at[1] + 0.2); if (h === null) return false; const xs = q.p.map((n) => n[0]), zs = q.p.map((n) => n[1]), ys = q.p.map((n) => n[2]); return at[0] >= Math.min(...xs) && at[0] <= Math.max(...xs) && at[2] >= Math.min(...zs) && at[2] <= Math.max(...zs) && at[1] >= Math.min(...ys) - 0.3 && at[1] <= Math.max(...ys) + 0.3; }))?.id;
     const has = ['items', 'signs', 'people', 'foes'].flatMap((n) => all(n).filter((o) => by(o.at)).map((o) => (n === 'foes' ? 'foe ' : '') + o.id)), props = [...all('props').map((o) => [o.at, o.model]), ...all('walls').filter((w) => SHOWN.has(w.look)).map((w) => [[(w.a[0] + w.b[0]) / 2, w.y0, (w.a[1] + w.b[1]) / 2], w.look])].filter(([o]) => Math.hypot(o[0] - at[0], o[2] - at[2]) < 5.5 && Math.abs(o[1] - at[1]) < 1.5 && land.ray({ x: at[0], y: at[1] + 1.6, z: at[2] }, { x: o[0], y: o[1] + 1.6, z: o[2] }) > 0.85).map(([, n]) => n);
-    list.push({ area, at, size: b.size, wide, has, props });
+    list.push({ area, at, size: b.size, wide, has, props, way: off(k) });
   }
-  for (const e of list.sort((a, b) => String(a.area).localeCompare(b.area) || a.has.length - b.has.length)) console.log(`END ${e.area} ${e.at.map((n) => n.toFixed(1)).join(',')} cells ${e.size} mouth ${e.wide} | ${e.has.join(' ') || 'NOTHING'} | ${[...new Set(e.props)].join(' ')}`);
+  for (const e of list.sort((a, b) => String(a.area).localeCompare(b.area) || a.has.length - b.has.length)) console.log(`END ${e.area} ${e.at.map((n) => n.toFixed(1)).join(',')} way ${e.way.toFixed(0)} cells ${e.size} mouth ${e.wide} | ${e.has.join(' ') || 'NOTHING'} | ${[...new Set(e.props)].join(' ')}`);
 }
 
 function draw() {

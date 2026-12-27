@@ -183,7 +183,7 @@ const seat = (x, y, z, yaw) => put('chair', x, y, z, yaw, 0.38, 0.38, 1);
 seat(79.2, 8, 45.2, 25); seat(81.4, -16, 43.6, 60);
 put('block', 95.2, 8, 37.4, 12, 0.6, 0.6, 0.9); item('crumbs-7', 'crumb', 96.6, 8, 37.4, { count: 3 });
 // On the balcony over the well: carried to the edge, and then not thrown in.
-squares(95.4, -8, 63.2, FEW); put('ladle', 124.2, -8, 64, 70, 1.2, 1.2, 2);
+sign('look-fullladle', 125.4, -8, 65.6, 215); squares(95.4, -8, 63.2, FEW); put('ladle', 124.2, -8, 64, 70, 1.2, 1.2, 2);
 // Out on the boards: set down where the wind is least, and never fetched. And a chair from which one sees nothing but the way out.
 pigs(105, -24, 21.1, 7); seat(141.2, -24, 13.2, 135);
 // At the foot of the long stairs one sits down before going up again. And in the low passage, where two cannot pass, whoever could not go on has let one bar down at the wall.

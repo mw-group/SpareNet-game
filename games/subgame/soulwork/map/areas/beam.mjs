@@ -103,7 +103,7 @@ pad(-80, -2, -73, 2, TOP, 'beam', WAY); pad(-62, -2, -60, 2, TOP, 'beam', WAY);
   const q = P.map(([x, z]) => [x * 0.96, z * 0.96]); t.room('pan', 'shadow', q, y - 1, y + 7, [{ a: [-R, -2], b: [-R, 2], y0: y, y1: y + 4 }, { a: [R, -2], b: [R, 2], y0: y, y1: y + 4 }, { a: [-1.2, R], b: [1.2, R], y0: y, y1: y + 4 }]);
 }
 // The heads: in the west nothing, in the east the nail.
-for (const x of [-END + 0.2, END - 0.2]) low(x, -2, x, 2, TOP, { look: 'unseen', t: 0.3 }); t.prop('p-beamend', 296.75, TOP, 0, 180); t.data.props.at(-1).when = ['!end-cut']; block(296.35, -0.4, 297.15, 0.4, TOP, 2.4, 'unseen'); t.data.walls.at(-1).when = ['!end-cut']; sign('look-lastpin', 295.4, TOP, 0, 90); t.data.signs.at(-1).when = ['!end-cut'];
+sign('look-westend', -295.4, TOP, 0, 270); for (const x of [-END + 0.2, END - 0.2]) low(x, -2, x, 2, TOP, { look: 'unseen', t: 0.3 }); t.prop('p-beamend', 296.75, TOP, 0, 180); t.data.props.at(-1).when = ['!end-cut']; block(296.35, -0.4, 297.15, 0.4, TOP, 2.4, 'unseen'); t.data.walls.at(-1).when = ['!end-cut']; sign('look-lastpin', 295.4, TOP, 0, 90); t.data.signs.at(-1).when = ['!end-cut'];
 sight([-60, TOP + 1.7, 0], [-9, TOP + 1.6, 0], 'who sits in the pan, from the door of the axle house'); sight([0, TOP + 1.7, -9], [290, TOP + 1, 0], 'the east end, from the pan');
 
 // ───── 5. From outside: the pillar goes on up as it is, under the beam. In it that one window, and the hole for the stairs.

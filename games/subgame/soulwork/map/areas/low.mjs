@@ -227,6 +227,8 @@ put('wardrobe', 281.6, -90, 48.42, 0, 0.56, 0.32, 2.1); load(312, -90, 60.65); p
 
 // Under the props. What is not a post has become one: a wardrobe, two beds with a load on top, and the bars themselves, one load on the other.
 fronts([['halfdoor', 363.5, -90, 56, 270], ['lowwindow', 363.5, -90, 44.6, 270], ['halfdoor', 350.5, -90, 44.8, 90], ['lowwindow', 350.5, -90, 38.4, 90], ['halfdoor', 363.5, -94, 4.6, 270], ['lowwindow', 363.5, -94, 13.6, 270], ['lowwindow', 350.5, -94, 10.6, 90], ['halfdoor', 350.5, -98, -24, 90], ['lowwindow', 350.5, -98, -36, 90], ['lowwindow', 363.5, -98, -20, 270], ['halfdoor', 363.5, -98, -46.6, 270], ['lowwindow', 363.5, -98, -54, 270], ['halfdoor', 357.6, -98, -59.5, 0]]);
+// At the ends of the longest ways round there is something to read (docs/ENDS.md).
+sign('look-outbed', 360.7, -90, 51, 90); sign('look-litfoot', 362.7, -98, -53.4, 90);
 put('bed', 362.3, -90, 50.6, 0, 1, 1.5, 0.9); prop('p-mat', 360.6, -90, 50.4, 0); seat(362.8, -90, 47.6, 250); pigs(362.4, -90, 58.8, 4); block(361.98, 8.64, 362.62, 9.76, -94, 2.6, 'unseen'); prop('p-mat', 362.8, -94, 4.6, 268);
 for (const [i, w] of [[0, 90], [1, 270]]) prop('p-bed', 362.3, -98 + i * 1.16, -42, w === 90 ? 0 : 180); for (const x of [361.4, 363.08]) for (const z of [-43.38, -40.74]) block(x, z, x + 0.12, z + 0.12, -98, 1.08, 'beam'); pad(361.3, -43.5, 363.3, -40.5, -96.86, 'planks', { thick: 0.06 }); prop('p-load', 362.3, -96.16, -42, 90); block(361.3, -43.5, 363.3, -40.5, -98, 3.3, 'unseen'); load(351.7, -98, -29.6, 90, 3); load(362.3, -98, -28.6, 90, 3);
 // Two who took turns, up to the lamp: two seats face to face, and one bed, for one of them was always under way.
