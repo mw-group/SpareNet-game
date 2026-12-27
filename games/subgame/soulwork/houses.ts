@@ -87,6 +87,8 @@ export function* houses(a: Area, k: Houses, put: Put): Generator<void, { gone: S
         else if (shop) name = ''; else if (voice) { speaks.add(voice.id); name = luck(z, y, x) < 0.5 ? k.head : k.lit; }
         // Behind the windows of a house that has gone up there is nobody. The walls of a yard have no windows where one stands beside them on both sides.
         else if (r >= 0 && wide > 1.95 && high > 1.95 && !(thin && here > y - 1)) name = risen ? (chance < 0.5 ? k.dark : '') : chance < 0.4 ? '' : chance < 0.72 ? k.dark : chance < 0.95 ? k.lit : k.head;
+        // Where a floor lies so high before a window that only its head would look out of it, there is none.
+        const head = y + (high - HIGH) / 2 + 2.4, lies = floorAt(ox, oz, head); if (!isDoor && !voice && lies > head - 0.5) name = '';
         // A window keeps its size, and stands in the middle between two beams.
         if (name) put(name, x, isDoor ? y : y + (high - HIGH) / 2, z, turn, [1, isDoor && high < 2.5 ? high / 2.5 : 1, 1]);
         if (!isDoor && close) put(k.tie, x, y, z, turn, [wide / WIDE, 1, 1]);
