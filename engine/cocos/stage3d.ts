@@ -25,7 +25,7 @@ const HELD = 1 << 11;
 const SKY = [1 << 12, 1 << 13];
 
 /** One viewer: where it stands, how it looks, and the camera that draws its picture. */
-interface Eye { node: Node; camera: CcCamera; sky: Node; at: V3; to: V3; roll: number; shakeBy: number; shakeLeft: number }
+interface Eye { node: Node; camera: CcCamera; sky: Node; at: V3; to: V3; roll: number; shakeBy: number; shakeLeft: number; /** The angle the game asked for, where the camera's own is wider (see StageImpl.grow). */ fov?: number }
 const TECHNIQUE: Record<Paint, number> = { solid: 0, shine: 0, clear: 1, glow: 2, cut: 0 };
 /** The technique of lit.effect for what a model file calls _veil and _veilnear. */
 const VEIL = 3;
@@ -717,7 +717,7 @@ class StageImpl implements Stage3D {
     const self = this;
     return {
       look(eye, target) { e.at = { ...eye }; e.to = { ...target }; self.aim(e); },
-      get fov() { return e.camera.fov; }, set fov(v) { e.camera.fov = v; },
+      get fov() { return e.fov ?? e.camera.fov; }, set fov(v) { e.fov = v; self.lens(e); },
       get roll() { return e.roll; }, set roll(v) { e.roll = v; self.aim(e); },
       shake(strength, seconds) { e.shakeBy = strength; e.shakeLeft = seconds; },
     };
@@ -1161,13 +1161,30 @@ class StageImpl implements Stage3D {
     e.sky.setPosition(e.node.position);
   }
 
-  /** The 3D picture fills exactly the design screen, whatever the shape of the window. */
+  /**
+   * How much taller than the design screen the picture is. A game that fills the screen (`screen.fill`) is shown more
+   * of the world on a screen of another shape: on a longer one simply more to the sides, on a taller one the camera
+   * opens by this much, so that what the design screen showed is still all there.
+   */
+  private grow = 1;
+  private lens(e: Eye): void {
+    if (e.fov === undefined) return;
+    e.camera.fov = this.grow === 1 ? e.fov : (2 * Math.atan(Math.tan((e.fov * RAD) / 2) * this.grow)) / RAD;
+  }
+
+  /** The 3D picture fills exactly what the player sees of the game: the design screen, or more of it in a game that fills the screen. */
   private frame(force = false): void {
     // The window may be wider or taller than the design screen (a phone held upright with a game that lies on
     // its side): the design screen is fitted into it whole, and the 3D picture takes exactly that part.
     // The visible size is no help here: with the whole design shown it always equals the design size.
-    const all = view.getFrameSize(), { width, height } = this.rt.def.screen;
-    const k = Math.min(all.width / width, all.height / height) || 1;
+    const all = view.getFrameSize(), design = this.rt.def.screen, { width, height } = this.rt.full;
+    const k = Math.min(all.width / design.width, all.height / design.height) || 1;
+    const grow = Math.max(1, height / design.height);
+    if (Math.abs(grow - this.grow) > 1e-4) {
+      for (const e of this.eyes) e.fov ??= (2 * Math.atan(Math.tan((e.camera.fov * RAD) / 2) / this.grow)) / RAD;
+      this.grow = grow;
+      for (const e of this.eyes) this.lens(e);
+    }
     const w = Math.min(1, (width * k) / all.width), h = Math.min(1, (height * k) / all.height), x = (1 - w) / 2, y = (1 - h) / 2;
     const old = this.wasFrame;
     const less = this.dots < 1 && this.how === 'none' && !!game.canvas;
@@ -1202,7 +1219,7 @@ class StageImpl implements Stage3D {
     if (!w || this.small) return;
     const tex = new RenderTexture();
     tex.reset({ width: w, height: h });
-    const node = new Node('stage-picture'), { width, height } = this.rt.def.screen;
+    const node = new Node('stage-picture'), { width, height } = this.rt.full;
     node.layer = this.rt.world.layer;
     this.rt.root.insertChild(node, 0);
     node.addComponent(UITransform).setContentSize(width, height);
@@ -1223,7 +1240,7 @@ class StageImpl implements Stage3D {
   }
 
   toScreen(x: number, y: number, z: number, n = 0): Vec2 | null {
-    const e = (this.how !== 'none' && this.eyes[n]) || this.eyes[0], { width, height } = this.rt.def.screen;
+    const e = (this.how !== 'none' && this.eyes[n]) || this.eyes[0], { width, height } = this.rt.full;
     const p = new Vec3(x, y, -z).subtract(e.node.position);
     const q = Quat.invert(new Quat(), e.node.rotation);
     Vec3.transformQuat(p, p, q);
@@ -1279,7 +1296,7 @@ class StageImpl implements Stage3D {
   enrol(t: ThingImpl): void { t.id = ++this.thingCount; this.things.set(t.id, t); }
 
   private eyesNow(): number[][] {
-    return this.eyes.map((e) => [r3(e.at.x), r3(e.at.y), r3(e.at.z), r3(e.to.x), r3(e.to.y), r3(e.to.z), r3(e.roll), r3(e.camera.fov)]);
+    return this.eyes.map((e) => [r3(e.at.x), r3(e.at.y), r3(e.at.z), r3(e.to.x), r3(e.to.y), r3(e.to.z), r3(e.roll), r3(e.fov ?? e.camera.fov)]);
   }
 
   /**
@@ -1332,7 +1349,7 @@ class StageImpl implements Stage3D {
     list.forEach((v, i) => {
       const e = this.eyes[i];
       if (!e) return;
-      e.at = { x: v[0], y: v[1], z: v[2] }; e.to = { x: v[3], y: v[4], z: v[5] }; e.roll = v[6]; e.camera.fov = v[7];
+      e.at = { x: v[0], y: v[1], z: v[2] }; e.to = { x: v[3], y: v[4], z: v[5] }; e.roll = v[6]; e.fov = v[7]; this.lens(e);
       this.aim(e);
     });
   }

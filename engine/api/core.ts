@@ -26,7 +26,8 @@ export interface GameDef {
    * game itself is laid out for it as before. What a game with `fill` has to do: draw its background over the whole
    * of `ctx.screen.full`, and keep everything a player must see or press inside the design screen. Screen-fixed UI
    * (`ctx.ui`), the on-screen controls and the camera's bounds follow the real edges by themselves and keep out of
-   * notches and home bars. The 3D stage keeps the design screen for now.
+   * notches and home bars. The 3D stage fills the same: more of the world is seen to the sides on a longer screen, and
+   * on a taller one the camera opens so that nothing the design screen showed is lost.
    */
   screen: { width: number; height: number; orientation: 'landscape' | 'portrait' | 'any'; fill?: boolean };
   /** Assets used by the game, referenced by name. The engine loads them and shows progress. */
