@@ -54,7 +54,7 @@ export const WORDS: Record<string, Line> = {
   // When all the great ones of these three areas are down. The three small lines stand each by itself: a line may be left out.
   // ───────── The end of the journey (last.ts) ─────────
   holdOn: ['Hold', '長押し', '按住'], 'hold-release': ['Pull it out', '抜く', '拔出来'], 'hold-lastpin': ['Knock it loose', 'はずす', '敲开'], 'hold-ahead': ['Let him step up', 'ゆずる', '让给他'], holdRead: ['Tap to read it again', '短く押すと、もう一度読む', '点一下，再看一遍'],
-  lookOn: ['Go on looking', '続きを見る', '接着看'], skip: ['Skip', '飛ばす', '跳过'], receipt: ['Receipt', '受取証', '收条'], signed: ['Signed', '受取人', '签收'], keep: ['Keep it', 'しまう', '收好'],
+  lookOn: ['Go on looking', '続きを見る', '接着看'], skip: ['Skip', '飛ばす', '跳过'], ours: ['Lighter Than the Dead', '死者より軽く', '比死者更轻'], thanks: ['Thank you for playing this far', 'ここまで遊んでくれて、ありがとう', '谢谢玩到这里'], receipt: ['Receipt', '受取証', '收条'], signed: ['Signed', '受取人', '签收'], keep: ['Keep it', 'しまう', '收好'],
   'who-bowls': ['The bowl setter', '椀を並べる人', '摆碗的'], 'who-keeper': ['The parcel keeper', '荷を預かる人', '看柜子的'], 'who-scribe': ['The letter writer', '手紙を書く人', '写信的'], 'who-ahead': ['The one who went ahead', 'ひと足先の人', '先走一步的'], 'who-boaster': ['The one who has seen it all', '何でも見てきた人', '什么都见过的'],
   'who-measurer': ['The road measurer', '道を測る人', '量路的'], 'who-grinder': ['The knife grinder', '刃物を研ぐ人', '磨刀的'], 'who-claimer': ['The one who came to claim', '引き取りに来た人', '来认领的'], 'who-pair': ['The two on one chain', '鎖でつながった二人', '拴在一起的两个'],
   end: ['The road ahead has not been laid yet.', 'この先の道は、まだ敷かれていない。', '前面的路，还没有铺好。'],

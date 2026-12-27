@@ -1,11 +1,11 @@
 // The end of the journey, the part of it that is paper (docs/ENDING.md): the slip that is held for three seconds, the two answers, the slip of the
-// pause while the pictures run, and the receipt after them. The pictures themselves are in shots.ts.
+// pause while the pictures run, the receipt after them, and the thanks after that. The pictures themselves are in shots.ts.
 //
 //   const hold = new Hold(s, () => shots.hold());             // one for the whole game
 //   hold.update(dt, spot, input.down('use'))                  // every frame; spot: 'release' | 'lastpin' | 'ahead' while he stands there and has read or heard what there is, else ''
 //                                                             // → 'done' once it was held long enough, 'again' if he wants to read it once more
 //   hold.k                                                    // 0 to 1: from the first moment on the rest of the screen goes away
-//   const last = new Last(stand, 'given', people, save, home) // the journey is kept first, then the pictures, then the receipt; home: to the title
+//   const last = new Last(stand, 'given', people, save, home) // the journey is kept first, then the pictures, the receipt and the thanks; home: to the title
 //   last.update(dt)                                           // every frame in place of the world; Screen.update goes on as always
 //
 // Not in the game yet: play.ts has to hold both (10).
@@ -124,9 +124,24 @@ export class Receipt extends Leaf {
   }
 }
 
+// ───────── Thanks ─────────
+/** After the receipt: the name of the game and a word of thanks, nobody's name (the user's word, 12-27). It goes by itself, or with a press. */
+export class Thanks extends Leaf {
+  private t = 0; private done: (() => void) | null;
+  constructor(s: Screen, done: () => void) {
+    super(s, null, 0, ''); this.done = done; const back = this.slip(0, 0, 2800, 1700, 0, [0, 0, 0]); back.pic('blank', 0, 0, 2800, 1700); back.all();
+    const k = s.touch ? 1.16 : 1, w = 620 * k, h = 300 * k, p = this.slip(0, 0, w, h, -0.6, [0, -24, 0.8]); p.card(0, 0, w, h);
+    p.word(w / 2, 84 * k, s.say('ours'), 46 * k, INK, { at: 1, head: true }); p.pic('line', 170 * k, 166 * k, w - 340 * k, 4, 0.5); p.word(w / 2, 192 * k, s.say('thanks'), 24 * k, FAINT, { at: 1, head: true });
+    this.place(p, w / 2 - 1400, h / 2 - 900, 2800, 1800, () => this.press()); p.come(0.2, 0.7); s.hear('ui-slip', 0.6);
+  }
+  /** The press that put the receipt away is not one for this. */
+  press(): void { if (this.t < 1.2 || !this.done) return; const f = this.done; this.done = null; f(); }
+  steer(dt: number): void { super.steer(dt); this.t += dt; if (this.t > 8) this.press(); }
+}
+
 // ───────── All of it ─────────
 export class Last {
-  private q: Stand; private reel: Reel; private people: People; private end: End; private home: () => void; private seen: boolean; private paused = false; private sheet: Receipt | null = null; /** The small pictures on the receipt. */ private there = false;
+  private q: Stand; private reel: Reel; private people: People; private end: End; private home: () => void; private seen: boolean; private paused = false; private sheet: Leaf | null = null; /** The small pictures on the receipt. */ private there = false;
   /** The journey is kept with this ending in it before the first picture: whoever leaves in the middle stands at the last lamp again. */
   constructor(q: Stand, end: End, people: People, save: () => void, home: () => void) {
     void q.s.take('ui-things').then(() => { this.there = true; }); const d = q.world.deeds, mark = 'ended-' + end; this.q = q; this.end = end; this.people = people; this.home = home; this.seen = d.done.includes(mark); if (!this.seen) d.done.push(mark); save(); this.reel = new Reel({ ...q, ask: q.ask ?? (async () => { while (this.paused) await q.ctx.time.wait(0.1); /* Never on top of the slip he has halted it with. */ await asks(q.s, q.ends, d, save); }) }, end, this.seen);
@@ -134,7 +149,7 @@ export class Last {
   update(dt: number): void {
     if (this.sheet || this.paused) return; const { s, ctx } = this.q;
     if (s.pulled() || ctx.input.pressed('menu')) { this.pause(); return; }
-    this.reel.update(dt); if (this.reel.done && this.there) this.sheet = new Receipt(s, this.people, this.q.world.deeds, this.end, () => { s.shutAll(); s.give('ui-things'); this.home(); });
+    this.reel.update(dt); if (this.reel.done && this.there) this.sheet = new Receipt(s, this.people, this.q.world.deeds, this.end, () => { this.sheet = new Thanks(s, () => { s.shutAll(); s.give('ui-things'); this.home(); }); });
   }
   private pause(): void {
     this.paused = true; const s = this.q.s, on = (): void => { sheet.close(); this.paused = false; };
