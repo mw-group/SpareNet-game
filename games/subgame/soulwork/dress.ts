@@ -827,11 +827,17 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
         for (let y = w.y0 + 4.5 + dice(90) * 3, n = 91; y < w.y1 - 2; y += 4.5 + dice(n++) * 4) add(y, 1);
         rows.sort((p, q) => p[0] - q[0]); cols.sort((p, q) => p[0] - q[0]);
       }
+      // The long fronts of the low pan: one even row of stones after the other. Damp has come down from the eaves and up from the street, never twice at the same distance.
+      const damp = a.id === 'low' && main && w.look === 'house' && size > 9 && all > 3;
+      if (damp) {
+        for (let u = -size / 2 + 2 + dice(1) * 6, n = 2; u < size / 2 - 2; u += 6 + dice(n++) * 7) put(u, 1);
+        cols.sort((p, q) => p[0] - q[0]);
+      }
       // The end of a wall of rock is too narrow for the picture's own clefts: it gets dark patches, and is no lighter than rock in the shade.
       const stub = cleft < 0 && !main && pic === 'crag' && all > 2;
       if (wild) out.faces.push({ x: cx, z: cz, pic, side: 'far', part: { kind: 'glb', name: 'p-face-1111', at: [cx, w.y0, cz], turn: [0, yaw, 0], scale: [size, all, 1], color: hex(want * 0.86 * deep((w.y0 + w.y1) / 2) / k) } });
       const ex = main ? ux : -oz, ez = main ? uz : ox; sides.push({ w, main, ends: [[cx - ex * size / 2, cz - ez * size / 2], [cx + ex * size / 2, cz + ez * size / 2]], n: [ox, oz], yaw, y0: w.y0, y1: w.y1, pic, wild });
-      const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !((wild ? i > 0 : stub) && dice(200 + c * 13 + i * 7) < (stub ? 0.45 : 0.3)) ? 1 : 0);
+      const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !((wild ? i > 0 : stub || (damp && c > 0 && c < cols.length - 1)) && dice(200 + c * 13 + i * 7) < (stub || damp ? 0.45 : 0.3)) ? 1 : 0);
       // One tone for all of a wall that goes through several storeys: else a line would run across it where the roof is no longer near.
       const covered = (y: number): boolean => under(cx + ox * 0.8, Math.max(w.y0, y), cz + oz * 0.8), whole = STOREYS.has(a.id) ? covered(rows[rows.length - 2][0]) : rows.slice(1).reduce((n, r, i) => n + (r[0] - rows[i][0]) * (covered(rows[i][0]) ? 1 : -1), 0) > 0;
       const roofs = (y: number): number => (whole ? 0.86 : 1);
