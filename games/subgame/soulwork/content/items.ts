@@ -709,9 +709,9 @@ const items: Record<string, Item> = {
     name: ['Caster\'s Hood', '鋳方の頭巾', '铸工的兜帽'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
-      'Oilcloth, with a slit for the eyes.\nThrough it you see the mould. You do not see the shelves.',
-      '油をひいた布。目のところに、細い隙間がある。\nそこから、鋳型は見える。棚は見えない。',
-      '油布做的，眼睛那里留一道缝。\n从缝里看得见模子，看不见架子。',
+      'Oilcloth, deep at the sides.\nYou see the mould in front of you. You do not see the shelves.',
+      '油をひいた布。両脇が、深くかぶさる。\n目の前の鋳型は見える。棚は見えない。',
+      '油布做的，两边垂得很深。\n看得见面前的模子，看不见架子。',
     ] },
   'caster-body': {
     name: ['Caster\'s Apron', '鋳方の前掛け', '铸工的围裙'],
@@ -730,11 +730,11 @@ const items: Record<string, Item> = {
       '长到手肘。\n只有右手的拇指磨穿了。',
     ] },
   'caster-legs': {
-    name: ['Caster\'s Clogs', '鋳方の木靴', '铸工的木鞋'],
+    name: ['Caster\'s Clogs', '鋳方の木底靴', '铸工的木底鞋'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Thick wooden soles, to stand clear of the lead.\nThe heels are worn round, from turning on one spot.',
-      '鉛に浸からないよう、底を厚くした木の靴。\n同じ場所でふり返ってばかりいて、かかとが丸い。',
+      '鉛に浸からないよう、木の底を厚くしてある。\n同じ場所でふり返ってばかりいて、かかとが丸い。',
       '木底很厚，站在铅水里也不沾脚。\n总在同一个地方回头，鞋跟磨圆了。',
     ] },
   'gate-short': {
