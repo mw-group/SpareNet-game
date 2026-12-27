@@ -106,9 +106,8 @@ foe('cellar-3', 'hookarm', -48.4, -4, -204, 0);
 t.door('cellardoor', -24, -205.5, -24, -203.5, 2, 3, [-26, 2, -204.4]);
 
 // ───── 4. The weighing hall. The great pan stands in the only light.
-// SCALE=1: the great pan hangs in a pit, four rods go up from its corners to a beam, and all round it one sees the dark below. Waits until it has been looked at.
-const HUNG = MUD || !!process.env.SCALE;
-if (HUNG) pad(-24, -226, 16, -212.5, 2, 'tiles', THICK); else pad(-24, -226, 16, -190, 2, 'tiles', THICK);
+// The great pan hangs in a pit, four rods go up from its corners to a beam, and all round it one sees the dark below. The owner said yes on 12-27.
+pad(-24, -226, 16, -212.5, 2, 'tiles', THICK);
 walls(-24, -226, 16, -190, 2, 12, { t: 0.8, gaps: { n: [[-6, -2, 5]], w: [[-205.5, -203.5, 3], [-216.5, -213.5, 3]], e: [[-206, -203, 9]] } });
 pad(-24.4, -226.4, 16.4, -213, 14.4, 'roof'); pad(-24.4, -203, 16.4, -189.6, 14.4, 'roof'); pad(-24.4, -213, -9, -203, 14.4, 'roof'); pad(1, -213, 16.4, -203, 14.4, 'roof');
 pad(-8, -212, 0, -204, 2.3, 'pan', { thick: 0.29 });
@@ -282,7 +281,7 @@ cliff(34.7, -168, 34.7, -164.6, -20, 15.3);
 }
 // Under the rock over the low door.
 pad(-24.75, -113.7, -24.02, -110.3, -6.55, 'roof', { thick: 0.2 });
-if (HUNG) {
+{
   pad(-24, -203.5, 16, -190, 2, 'tiles', THICK); pad(-24, -212.5, -8.5, -203.5, 2, 'tiles', THICK); pad(0.5, -212.5, 16, -203.5, 2, 'tiles', THICK);
   // The feet do not go down into the slit.
   pad(-8.6, -212.6, 0.6, -203.4, 1.98, 'unseen', { thick: 0.1 }); if (!MUD) pad(-8.6, -212.6, 0.6, -203.4, 1.02, 'roof', { thick: 0.3 });
