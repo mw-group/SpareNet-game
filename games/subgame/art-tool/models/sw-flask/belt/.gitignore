@@ -1,0 +1,5 @@
+*.png
+hero-drink.glb
+try/
+__pycache__/
+job*.json

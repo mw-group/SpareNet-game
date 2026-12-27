@@ -10,6 +10,7 @@ def quat(X_,Y,Z):
 def hand(y,z): y=unit(y); z=np.asarray(z,float); z=unit(z-y*(z@y)); return quat(np.cross(y,z),y,z)
 def local(p,name,q):
     up=r.n[r.up[r.id[name]]]['name']; p[name][1]=unit(qmul(qinv(r.world(p,up)[1]),q))
+KINS={'great':('great',.3),'maul':('maul',.3),'pole':('pole',.3)} # whose walk, and which second of it
 A=.105 # from the wrist to the middle of the bottle, along the hand
 rest=Rig(j,b); rest.ch=[]; R0=rest.pose(0); LU=np.linalg.norm(R0['foreL'][0]); LF=np.linalg.norm(R0['handL'][0])
 SK=R0; hipAt=np.array([.125,.905,-.178]) # the bottle's middle on the hip, standing as built
@@ -23,6 +24,7 @@ def shield(gp,gq):
     """A shield on the back of the forearm, as figure.ts writes it: hung turned by z and x, the plate in it by y."""
     q=qmul(qinv(gq),axis([0,1,0],-90)); m=np.stack([rot(q,e) for e in np.eye(3)],1) # = Rz Rx Ry
     rx=np.degrees(np.arcsin(np.clip(m[2,1],-1,1))); rz=np.degrees(np.arctan2(-m[0,1],m[1,1])); ry=np.degrees(np.arctan2(-m[2,0],m[2,2])); at=rot(qinv(gq),np.array([-.095,-.25,0])-gp)
+    json.dump(gq.tolist(),open('gripq.json','w'))
     json.dump({'turn':[rx,ry,rz],'at':at.tolist()},open('away.json','w')); print('AWAY',open('away.json').read())
 def goals(p):
     """Wrist and turn of the hand at the hip and at the mouth, in this pose."""
@@ -75,6 +77,17 @@ if __name__=='__main__':
         a['samplers'].append(s)
         if c: c['sampler']=len(a['samplers'])-1
         else: a['channels'].append({'sampler':len(a['samplers'])-1,'target':{'node':r.id[n],'path':'rotation'}})
+    # With a long weapon the arm of the sword puts it half a metre into the floor: there the right arm stays as it carries the thing in walking.
+    import copy; two=add(np.array([0,LEN]),'SCALAR'); ARM=['shoulderR','armR','foreR','handR','gripR']; walk=Rig(j,b)
+    for kin in KINS:
+        j['animations']=[x for x in j['animations'] if x['name']!=kin+'-drink']; q=copy.deepcopy(a); q['name']=kin+'-drink'; walk.clip(KINS[kin][0]+'-walk'); pose=walk.pose(KINS[kin][1]); print(kin,[x[:2] for x in walk.ch if x[0] in('gripR','gripL') or x[1]!='rotation'])
+        for n in ARM:
+            q['samplers'].append({'input':two,'output':add(np.array([pose[n][1]]*2),'VEC4'),'interpolation':'LINEAR'}); c=next((c for c in q['channels'] if c['target']['node']==r.id[n] and c['target']['path']=='rotation'),None)
+            if c: c['sampler']=len(q['samplers'])-1
+            else: q['channels'].append({'sampler':len(q['samplers'])-1,'target':{'node':r.id[n],'path':'rotation'}})
+        used=sorted({c['sampler'] for c in q['channels']}); q['samplers']=[q['samplers'][i] for i in used]
+        for c in q['channels']: c['sampler']=used.index(c['sampler'])
+        j['animations'].append(q)
     save('hero-drink.glb',j,b)
     # how the bottle sits: in the hand (from gripL) and on the hip (from skirtB)
     gp,gq=R0['gripL'][0],R0['gripL'][1]; c=np.array([0,A,0])-gp; at=rot(qinv(gq),c); turn=qmul(qinv(gq),quat(np.array([-1.,0,0]),np.array([0,0,1.]),np.array([0,1.,0]))); shield(gp,gq); json.dump({'hand':[at.tolist(),turn.tolist()],'hip':[HIP.tolist(),HQ.tolist()]},open('sits.json','w')); print(open('sits.json').read())
