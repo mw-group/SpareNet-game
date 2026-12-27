@@ -1,0 +1,101 @@
+{
+  "en": {
+    "goal": "Climb out of the pit, pass the gate, and find a way up and down the great scale. It hangs askew. Set it level.",
+    "steps": [
+      "Light every scale lamp you find. Resting there heals you and fills the flask, and you can travel to any other lamp that burns. The foes stand again as well.",
+      "A foe you strike down leaves you its weight. Sit by a lamp to take it in for good, and to choose what grows: life, stamina, what you can bear, heavy arms or light ones.",
+      "Until then you carry it, together with all you wear and hold. The more it is, the shorter you roll and the sooner you tire, but blows shake you less.",
+      "If you fall, your weight stays where you fell. Go back and pick it up. If you fall again before that, it is lost.",
+      "Watch a foe before you strike. Every blow is announced. Roll away, hold up your guard, or press guard only as the blow is about to land: that throws it back and leaves the foe open.",
+      "Some lifts need a heavy load and some a light one. If nothing moves, set weight down, or come back with more.",
+      "When a great foe falls and the scale moves, look round. Doors that led nowhere may now lead somewhere."
+    ],
+    "controls": [
+      { "input": "W A S D or arrow keys / left stick / ring on the left", "does": "Walk" },
+      { "input": "Mouse / right stick / drag on the right half", "does": "Look around" },
+      { "input": "Left mouse button or J / RB / strike button", "does": "Strike" },
+      { "input": "Shift + left button or F / RT / heavy button", "does": "Strike hard" },
+      { "input": "Right mouse button or K / LB / guard button", "does": "Guard while held; pressed at the last moment, throw the blow back" },
+      { "input": "Space / B / roll button", "does": "Roll; hold it to run" },
+      { "input": "Middle mouse button or Tab / LT / lock button", "does": "Fix your eyes on one foe" },
+      { "input": "R / X / drink button", "does": "Drink from the flask, once you have it" },
+      { "input": "E or Enter / A / use button", "does": "Take, open, speak, rest" },
+      { "input": "Q / LB + Y / throw button", "does": "Throw a scrap of lead, once you have some" },
+      { "input": "G / Y / in the pause menu", "does": "Set weight down" },
+      { "input": "Esc or P / Start / pause button", "does": "Pause, equipment, belongings" }
+    ],
+    "tips": [
+      "Foes walk over to look where a scrap of lead falls. That is how you part two of them.",
+      "Before a hard fight, take in your weight at a lamp, or lay it down somewhere safe.",
+      "The woman with the lamp is not always there. Keep a piece of cord or salt for her; she makes the flask better with it.",
+      "Try every weapon you find. The five kinds ask for different distances and different patience.",
+      "Read the notes and boards, and look at how things stand. Most of the story is there."
+    ]
+  },
+  "ja": {
+    "goal": "捨て穴から這い出し、関所を抜けて、大きな秤を上へ下へとたどりましょう。傾いた秤を、水平に戻す旅です。",
+    "steps": [
+      "秤灯を見つけたら、灯をともします。休むと傷が癒え、瓶も満ちます。灯のついた所どうしは、行き来もできます。ただし、敵も元どおりになります。",
+      "敵を倒すと、その重みが手に入ります。灯のそばに座ると自分の身に沈められ、生命、体力、担げる重さ、重い武器、軽い武器のどれかが伸びます。",
+      "沈めるまでは、身につけた物といっしょに担いで歩きます。重いほど転がりは短く、息も切れますが、打たれても崩れにくくなります。",
+      "倒れると、重みはその場に残ります。拾いに戻りましょう。拾う前にもう一度倒れると、消えてしまいます。",
+      "斬る前に、相手をよく見ます。攻撃の前には必ず合図があります。転がってよけるか、防御するか、当たる寸前に防御を押して弾き返しましょう。弾けば、大きな隙ができます。",
+      "昇降台には、重くないと動かないものと、軽くないと動かないものがあります。動かないときは、重みを下ろすか、増やして出直します。",
+      "大きな相手を倒して秤が動いたら、まわりを見わたしてください。行き止まりだった戸が、どこかへつながっているかもしれません。"
+    ],
+    "controls": [
+      { "input": "WASD・矢印キー／左スティック／左の輪", "does": "歩く" },
+      { "input": "マウス／右スティック／右半分をなぞる", "does": "見まわす" },
+      { "input": "左クリック・J／RB／攻撃ボタン", "does": "攻撃" },
+      { "input": "Shift＋左クリック・F／RT／強攻撃ボタン", "does": "強攻撃" },
+      { "input": "右クリック・K／LB／防御ボタン", "does": "押している間、防御。当たる寸前に押すと弾き返す" },
+      { "input": "スペース／B／転がるボタン", "does": "転がる。長押しで走る" },
+      { "input": "中クリック・Tab／LT／注視ボタン", "does": "ひとりの敵に狙いを定める" },
+      { "input": "R／X／飲むボタン", "does": "瓶の露を飲む（瓶をもらってから）" },
+      { "input": "E・Enter／A／調べるボタン", "does": "拾う、開ける、話す、休む" },
+      { "input": "Q／LB＋Y／投げるボタン", "does": "鉛くずを投げる（拾ってから）" },
+      { "input": "G／Y／一時停止の画面から", "does": "重みを下ろす" },
+      { "input": "Esc・P／Start／一時停止ボタン", "does": "一時停止、装備、持ち物" }
+    ],
+    "tips": [
+      "鉛くずを投げると、敵は落ちた所を見に行きます。二体を引き離したいときに。",
+      "手ごわい相手の前では、灯で重みを沈めるか、安全な所に下ろしておくと楽になります。",
+      "灯をともす人は、いつもいるとは限りません。紐の切れ端や塩を見つけたら、会えるまで持っていましょう。瓶をよくしてくれます。",
+      "拾った武器は、ひととおり試してみてください。五つの種類で、間合いも待ち方も違います。",
+      "貼り紙や札を読み、物の置かれ方を見てみましょう。話のほとんどは、そこにあります。"
+    ]
+  },
+  "zh": {
+    "goal": "从弃物坑里爬出来，穿过关口，沿着大秤上上下下找路。秤是歪的，去把它放平。",
+    "steps": [
+      "见到秤灯就点亮。在灯边休息，伤会好，瓶子会满，还可以去别的亮着的灯。不过敌人也会重新站起来。",
+      "打倒敌人，就拿到它的重量。坐到灯边可以沉进身体，从生命、体力、能扛多重、重武器、轻武器里挑一样变强。",
+      "没沉进去以前，这份重量和身上的装备一起扛着。越重，滚得越近，越容易累，可是挨了打不容易乱。",
+      "倒下了，重量留在原地，回去捡。没捡到又倒一次，那一份就没了。",
+      "先看清楚再出手。每一下攻击都有预兆：滚开，举起来防御，或者在快要打到身上时再按防御，把它弹开。弹开以后，对方会露出很大的破绽。",
+      "有的吊台要够重才动，有的要够轻才动。没有动静，就放下一些重量，或者多带一些再来。",
+      "打倒大怪、大秤动了以后，到处看看。原来不通的门，现在也许通了。"
+    ],
+    "controls": [
+      { "input": "WASD、方向键／左摇杆／左边的圆圈", "does": "走动" },
+      { "input": "鼠标／右摇杆／在右半边滑动", "does": "看四周" },
+      { "input": "鼠标左键、J／RB／攻击按钮", "does": "攻击" },
+      { "input": "Shift + 左键、F／RT／重击按钮", "does": "重击" },
+      { "input": "鼠标右键、K／LB／防御按钮", "does": "按住防御；快打到时才按，可以弹开" },
+      { "input": "空格／B／翻滚按钮", "does": "翻滚，按住是跑" },
+      { "input": "鼠标中键、Tab／LT／盯住按钮", "does": "盯住一个敌人" },
+      { "input": "R／X／喝按钮", "does": "喝瓶子里的露水（拿到瓶子以后）" },
+      { "input": "E、回车／A／使用按钮", "does": "拾取、打开、交谈、休息" },
+      { "input": "Q／LB + Y／扔按钮", "does": "扔碎铅（捡到以后）" },
+      { "input": "G／Y／在暂停里", "does": "放下重量" },
+      { "input": "Esc、P／Start／暂停按钮", "does": "暂停、装备、物品" }
+    ],
+    "tips": [
+      "碎铅扔到哪里，敌人就走到哪里去看。想把两个分开，就用这个。",
+      "硬仗以前，先到灯边把重量沉进去，或者找个安全的地方放下。",
+      "掌灯的女子不一定在。捡到绳子或者盐，先留着，等见到她再给，瓶子会变得更好。",
+      "捡到的武器都拿起来试试。五类武器，远近和快慢都不一样。",
+      "字条和牌子读一读，东西怎么摆的也看一看。故事大半在那里。"
+    ]
+  }
+}
