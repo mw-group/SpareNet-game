@@ -4,13 +4,13 @@
 //   back   the back of a face the game does not draw (a model that is two-sided has none): one looks into the thing
 //   fight  two drawn faces in one place, either of which may win: it flickers when one moves
 //   gap    past something solid: the land has a wall or a floor there and the picture has nothing
-// The high pan and the chain are there only from the second step of the great scale: STEP=2 check-holes.mjs high chain.
+// The land is as it is at the first step of the great scale; the high pan and the chain are there only from the second on: STEP=2 check-holes.mjs high chain. MARKS=a,b: with these things done.
 // GRID=metres between eyes (4), TURN=degrees between rays (4), ALL=1 lists every place, OUT=file writes them all as JSON.
 // VIEW=file, a list of [name, x, y, z, yaw, pitch, zoom], draws what is seen from there into VIEW.png instead: backs are red, gaps blue; WHO=1 names the red ones, WHO=2 all that lies one above the other in the middle.
 import { registerHooks } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { tmpdir } from 'node:os'; import { deflateSync, crc32 } from 'node:zlib';
 registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !/\.(ts|mjs|json)$/.test(spec) ? spec + '.ts' : spec, ctx); } });
 const HERE = fileURLToPath(new URL('.', import.meta.url)), RAD = Math.PI / 180, GRID = Number(process.env.GRID ?? 4), TURN = Number(process.env.TURN ?? 4);
-const { Scene } = await import('./scene.ts'), { MODELS } = await import('./models.ts'), { Land } = await import('./map/ground.ts'), areas = (await import(process.env.AREAS ?? './content/areas.ts')).default;
+const { Scene } = await import('./scene.ts'), { MODELS } = await import('./models.ts'), { Land } = await import('./map/ground.ts'), { asOf } = await import('./borders.ts'), now = { step: Number(process.env.STEP ?? 1), done: (process.env.MARKS ?? '').split(',').filter(Boolean) }, areas = (await import(process.env.AREAS ?? './content/areas.ts')).default.filter((a) => !a.when || a.when.includes(now.step)).map((a) => asOf(a, now));
 
 // ───── What the game draws, as triangles.
 const files = new Map();
