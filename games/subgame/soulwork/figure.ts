@@ -300,7 +300,7 @@ export class Figure {
     return { name: walk, speed: v / (q.pace[walk] ?? 1.6) * (walk.endsWith('fly') ? 1 : along) };
   }
   /** How fast it turns on the spot, how long it still takes steps for it, and whether the last clip ran by itself. */
-  private swayed = 0; private calms = 0; private turns = 0; private pivot = 0; private ran = false; private longs = new Map<string, number>();
+  private swayed = 0; private calms = 0; private turns = 0; private spin = 0; private pivot = 0; private ran = false; private longs = new Map<string, number>();
   /** The clip whose steps it takes while it turns standing, if it stands on feet of its own. */
   private treads(b: Body, name: string): string {
     const q = this.shape.foe; if (!q) return name === 'guard' ? 'guard-walk' : name === 'ready' || name === 'idle' ? 'walk' : '';
@@ -340,7 +340,7 @@ export class Figure {
     const along = go ? this.gait(b, v, dt) : 1;
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
-      const by = way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.face += by; if (dt > 0) this.turns += (Math.abs(by) / dt - this.turns) * (1 - Math.exp(-12 * dt)); this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
+      const by = way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.face += by; if (dt > 0) { const k = 1 - Math.exp(-12 * dt); this.turns += (Math.abs(by) / dt - this.turns) * k; this.spin += (by / dt - this.spin) * k; } this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
     if (this.junk.length) this.tossing(b); const rent = this.shape.foe?.swaps, on = !!rent && b.stance === 'act' && b.move === rent.move && b.t < rent.until; if (rent && on !== this.tear) this.torn(on);
@@ -351,14 +351,15 @@ export class Figure {
     if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle' && w.name !== 'lies') this.show('notice'); else if (this.shed >= 0 && mood.shed > this.shed && !mood.phase) this.show('shed'); this.woke = mood.awake; this.shed = mood.shed; }
     if (this.forms && b.stance === 'idle') { this.forms = false; this.show('form' + (this.shape.foe?.phases?.[this.phase]?.suffix ?? '')); }
     if (this.once) w = { name: this.once, at: this.onceT };
-    const still = v <= 0.3 && b.stance === 'idle' && b.way === 'ground' && w.at === undefined, foot = still ? this.treads(b, w.name) : ''; this.pivot = !foot ? 0 : this.turns > PIVOT ? STEPS : Math.max(0, this.pivot - dt);
+    const foe = !!this.shape.foe, still = v <= 0.3 && b.stance === 'idle' && b.way === 'ground' && w.at === undefined, own = foe && this.man.clips.includes('turn'), foot = !still ? '' : own ? 'turn' : this.treads(b, w.name); this.pivot = !foot ? 0 : this.turns > PIVOT ? STEPS : Math.max(0, this.pivot - dt);
     // Nobody turns like a top: the feet go along, as fast as the rim of the body does.
-    if (this.pivot > 0) w = { name: foot, speed: Math.max(0.5, Math.min(1.1, this.turns / DEG * b.r * 1.5 / ((this.shape.foe?.pace ?? PACE)[foot] ?? 1.6))) };
+    // One that sits has a clip for it, to its left at 60 degrees a second; backwards it is the other way.
+    if (this.pivot > 0) w = own ? { name: 'turn', speed: this.spin / 60 } : { name: foot, speed: Math.max(0.5, Math.min(1.1, this.turns / DEG * b.r * 1.5 / ((this.shape.foe?.pace ?? PACE)[foot] ?? 1.6))) };
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
-    const from = this.man.clip, at = this.man.time, foe = !!this.shape.foe;
+    const from = this.man.clip, at = this.man.time;
     // Who takes long strides gets into them more slowly while it turns: at full length on the spot they look like the start of a blow.
     // Into a blow it goes at once, as its times ask; out of one, and to what is only seen, it takes its time.
-    const fade = b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? (foe && this.ran ? 0.15 : 0.09) : foe && (this.once || b.stance === 'dead' || b.stance === 'open') || (!foe && this.once && this.once !== 'land') ? 0.14 : w.name === 'climb' ? 0.2 : rolls ? 0.08 : 0.05) : this.pivot > 0 ? (foe ? Math.max(0.6, Math.min(2, this.shape.foe!.pace[foot] * 0.55)) : 0.6) : still ? 0.3 : foe && !this.ran ? 0.28 : 0.18;
+    const fade = b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? (foe && this.ran ? 0.15 : 0.09) : foe && (this.once || b.stance === 'dead' || b.stance === 'open') || (!foe && this.once && this.once !== 'land') ? 0.14 : w.name === 'climb' ? 0.2 : rolls ? 0.08 : 0.05) : this.pivot > 0 ? (foe ? Math.max(0.6, Math.min(2, (this.shape.foe!.pace[foot] ?? 1) * 0.55)) : 0.6) : still ? 0.3 : foe && !this.ran ? 0.28 : 0.18;
     this.man.play(clip, { loop: !timed, fade, restart: anew, flow: !timed }); if (!timed && clip !== from) this.enter(b, w.name, from, at, still); this.ran = !timed;
     const pace = w.speed ?? 1; this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(QUICK.includes(w.name) ? 2 : 1.7, Math.abs(pace))) * (pace < 0 ? -1 : 1);
     if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
