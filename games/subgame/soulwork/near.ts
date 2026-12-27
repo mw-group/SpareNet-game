@@ -61,10 +61,10 @@ export class Near {
     const lacks = (n: string): boolean => !ALWAYS.includes(n) && !this.have.has(n) && (this.again.get(n) ?? 0) <= this.time, next = [...by].find(lacks) ?? [...want].find(lacks); this.calm = !(next && by.has(next)) && !by.has(this.getting); if (this.busy) return;
     const old = [...this.have].find((n) => this.time - this.last.get(n)! > STAYS); if (old) void this.leave(old); else if (next) void this.fetch(next);
   }
-  /** Whoever is made of it is taken off the stage first (`lets`, false if an area itself has need of the file); what was taken off is gone with the end of the frame, and only then may the file go: a wait may be over in the frame it began in, three are not. */
+  /** Whoever is made of it is taken off the stage first (`lets`, false if an area itself has need of the file); what was taken off is gone with the end of the frame, and only then may the file go: a wait may be over in the frame it began in, three are not. Whoever noted it down again meanwhile (`there`, the last pictures) keeps it. */
   private async leave(file: string): Promise<void> {
     this.busy = true; this.have.delete(file);
-    try { if (this.lets(file)) { for (let i = 0; i < 3; i++) await this.ctx.time.wait(0.01); if (!this.over) this.ctx.release([file]); } } finally { this.busy = false; this.wait = 0; }
+    try { if (this.lets(file)) { for (let i = 0; i < 3; i++) await this.ctx.time.wait(0.01); if (!this.over && !this.have.has(file)) this.ctx.release([file]); } } finally { this.busy = false; this.wait = 0; }
   }
   /** One file at a time, made ready on the stage in a frame of its own. */
   private async fetch(file: string): Promise<void> {
