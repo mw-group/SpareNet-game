@@ -90,8 +90,13 @@ const foot = (at: V, yaw: number) => (s: Stage3D): Extra => {
 /** More hollows on the slope, each lying its own way: pressed into the grass and empty, or a little raised, with grass on them. The wide one of the map and the shallow one beside it stay as they are. */
 const NEST: [x: number, z: number, wide: number, long: number, yaw: number][] = [[-7.4, -109.6, 0.75, 1.5, 70], [-3.2, -105.4, 0.85, 1.7, 330], [-17.2, -112.4, 0.7, 1.6, 200], [-11.6, -115.6, 0.9, 1.4, 110], [-4.6, -116.8, 0.75, 1.7, 20], [2.4, -111.2, 0.8, 1.6, 145], [-15.2, -121.5, 0.8, 1.6, 290]];
 const nests = (full: boolean) => (s: Stage3D, world: World): Extra => {
-  const name = full ? 'end-mound' : 'end-nest'; s.model(name, full ? [{ kind: 'sphere', radius: 1, detail: 12, scale: [1.2, 0.42, 1.2], color: '#7c756a', smooth: true }] : [{ kind: 'sphere', radius: 1, detail: 12, scale: [1.3, 0.05, 1.3], color: '#7d7568' }, { kind: 'sphere', radius: 1, detail: 12, scale: [1, 0.075, 1], color: '#625a4f' }], 'solid');
-  return { things: NEST.map(([x, z, wide, long, yaw]) => { const it = s.add(name, { x, y: world.ground.floorAt(x, z, -200) ?? -207, z, ry: yaw }); it.scale(wide, 1, long); return it; }) };
+  if (!full) s.model('end-nest', [{ kind: 'glb', name: 'p-pressed' }], { image: 'pressed', fit: 'file', paint: 'clear' });
+  // Each lies as the slope lies under it. The skin of a hollow is as deep as the ground it is made for: here it is laid flat on the grass.
+  return { things: NEST.map(([x, z, wide, long, yaw]) => {
+    const h = (a: number, b: number): number => world.ground.floorAt(x + a, z + b, -200) ?? -207, gx = (h(0.8, 0) - h(-0.8, 0)) / 1.6, gz = (h(0, 0.8) - h(0, -0.8)) / 1.6, n = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG);
+    const at = { x, y: h(0, 0) + (full ? -0.02 : 0.03), z, rx: -Math.atan(gx * n + gz * c) * DEG, ry: yaw, rz: Math.atan(gx * c - gz * n) * DEG }, it = full ? part(s, 'mud', 'p-mound', at) : s.add('end-nest', at);
+    if (full) it.scale(wide * 1.35, 1, long); else it.scale(wide, 0.06, long); return it;
+  }) };
 };
 /** The greatest chain, out of the underside of the beam below its nail: tight as a plumb line, or slack; and the bright hole where the nail was. */
 const NAIL: V = [296.75, 254, 0], THICK = 4;
@@ -150,7 +155,7 @@ export const REEL: Record<End, (Shot | null)[]> = {
     { area: 'foundry', eye: [150.2, -38.5, 43.6], yaw: 0, pitch: 0, fov: 45, parts: ['p-six-1', 'p-six-5'], without: ['p-six-5'], sides: [{ long: 1.5, extra: shelf('p-six-5') }, { long: 5.4, sweep: true, extra: shelf('p-six-1') }] },
     { area: 'street', eye: [-49.5, 93.8, 40], yaw: 143, pitch: 0, fov: 45, sides: [{ long: 1.8 }, { long: 4.2, marks: ['end-given'], extra: lit }] },
     { area: 'high', eye: [-303.4, 126.5, -62], yaw: 270, pitch: 0, fov: 58, sides: [{ long: 2 }, { long: 4, extra: foot([-304.9, 126.02, -62.1], 250) }] },
-    { area: 'mud', noBoards: true, marks: ['!gate-swallower'], eye: [-10.6, -205.4, -96.5], yaw: 184, pitch: -14, fov: 45, sides: [{ long: 1.8, extra: nests(false) }, { long: 4.2, extra: nests(true) }] },
+    { area: 'mud', noBoards: true, marks: ['!gate-swallower'], eye: [-10.6, -205.4, -96.5], yaw: 184, pitch: -14, fov: 45, parts: ['p-mound'], sides: [{ long: 1.8, extra: nests(false) }, { long: 4.2, extra: nests(true) }] },
     table([
     { long: 7.6, bowls: SEVEN, sit: () => [HER], says: 'given' },
     { long: 6.2, hero: [0, -0.62, 0], washes: true, bowls: [{ at: [0.42, 0], over: true }, { at: [0.24, 0], over: true }, { at: [-0.1, -0.07], over: true }] },
