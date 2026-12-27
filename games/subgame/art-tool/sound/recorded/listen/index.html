@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新旧音效对照</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新旧声音对照</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#17181a;color:#d9d6cf;font:16px/1.6 -apple-system,"PingFang SC","Hiragino Sans",sans-serif}
 main{max-width:860px;margin:0 auto;padding:36px 20px 80px}h1{font-size:26px;margin:0 0 6px;font-weight:600}h2{font-size:18px;margin:40px 0 4px;font-weight:600}p{margin:0 0 14px;color:#9b978e;font-size:14px}
@@ -6,9 +6,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-bottom:1p
 button{font:inherit;font-size:15px;color:#d9d6cf;background:#26282b;border:1px solid #3a3c40;border-radius:6px;padding:7px 14px;cursor:pointer;min-width:84px}button:hover{background:#303236}button:focus-visible{outline:2px solid #c9a86a;outline-offset:2px}
 button.new{border-color:#80683c;color:#ecd3a0}button.on{background:#4b3f28}.two{display:flex;gap:8px;flex-wrap:wrap}
 .track{position:relative;height:54px;background:#1f2023;border-radius:6px;margin:14px 0 4px;overflow:hidden;cursor:pointer}.track i{position:absolute;bottom:0;width:2px;background:#6f6a60}.track b{position:absolute;top:0;bottom:0;width:2px;background:#ecd3a0;left:0}
-#say{height:24px;color:#ecd3a0;font-size:14px}
+#say,.say{height:24px;color:#ecd3a0;font-size:14px}
+a{color:#ecd3a0}h2.big{font-size:22px;margin-top:52px;padding-top:22px;border-top:1px solid #3a3c40}label{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}input{width:18px;height:18px;accent-color:#c9a86a}#parts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}#tp{margin-bottom:10px}
 </style><main>
-<h1>新旧音效对照</h1><p>左边是游戏里现在的声音，按游戏里实际的音量放；右边是用真实录音新混的。每点一次换一个，不会连着重复。</p>
+<h1>新旧声音对照</h1><p><a href="#songs">音乐</a>　<a href="#effects">音效</a></p>
+<h2 id="songs" class="big">音乐</h2><p>按游戏里的音量放，觉得轻就把电脑的音量调大。每首都会一直循环。</p>
+<h2>大怪曲：吞砝码的</h2><p>游戏里大怪越伤，曲子越往后换。三段走同一条谱，放的途中点哪一段，就从同一处淡过去。</p>
+<div class="two" id="parts"></div><div class="two"><label><input type="checkbox" id="war">加上打斗声一起听</label><button id="bx">停</button></div><div class="track" id="bt"><b></b></div><div class="say" id="bs"></div>
+<h2>标题曲</h2><p>打开游戏时的那一首。</p>
+<div class="two" id="tp"></div><div class="track" id="tt"><b></b></div><div class="say" id="ts"></div>
+<h2 id="effects" class="big">音效</h2><p>左边是游戏里现在的声音，按游戏里实际的音量放；右边是用真实录音新混的。每点一次换一个，不会连着重复。</p>
 <h2>一段路，打一只怪</h2><p>石头路、木板、泥地、跑起来、打一场、背重走开。两段的时刻完全一样，放的途中点另一个按钮会从同一处接着放。时刻是照游戏的节奏手工排的，不是录下来的一局。</p>
 <div class="two"><button id="so">放旧的</button><button id="sn" class="new">放新的</button><button id="sx">停</button></div><div class="track" id="track"><b id="head"></b></div><div id="say"></div>
 <h2>脚步</h2><p>每种 8 个。“一步”点一下响一下，“连着走”按游戏里的步子快慢走 8 步。</p><table id="steps"><tr><th></th><th>旧</th><th>新</th></tr></table>
@@ -28,8 +35,20 @@ let count=0;const btn=(t,c,f)=>{const b=document.createElement('button');b.textC
 for(const k of Object.keys(N)){const step=k.includes('-')&&/walk|run|laden/.test(k),r=$(step?'steps':'fight').insertRow();r.insertCell().textContent=N[k]
  for(const s of['old','new']){const d=document.createElement('div');d.className='two';d.append(btn(step?'一步':s==='old'?'旧的':'新的',s,async()=>{await C.resume();one(k,s,0,count++)}));if(step)d.append(btn('连着走',s,()=>walk(k,s)));r.insertCell().append(d)}}
 const D=L.seconds;for(const[t,k]of L.scene){const i=document.createElement('i');i.style.left=t/D*100+'%';i.style.height=/walk|run|laden/.test(k)?'30%':'75%';$('track').append(i)}
-const scene=async(s,from)=>{await C.resume();const b=await buf('scene-'+s+'.wav');if(from===undefined)from=cur?C.currentTime-cur.t0:0;hush();if(from>=D-.1)from=0;const me=cur={s,t0:C.currentTime-from};$(s==='old'?'so':'sn').classList.add('on');const n=await play('scene-'+s+'.wav',1,0,from);n.addEventListener('ended',()=>{if(cur===me)hush()})}
+const scene=async(s,from)=>{await C.resume();silence();const b=await buf('scene-'+s+'.wav');if(from===undefined)from=cur?C.currentTime-cur.t0:0;hush();if(from>=D-.1)from=0;const me=cur={s,t0:C.currentTime-from};$(s==='old'?'so':'sn').classList.add('on');const n=await play('scene-'+s+'.wav',1,0,from);n.addEventListener('ended',()=>{if(cur===me)hush()})}
 $('so').onclick=()=>scene('old');$('sn').onclick=()=>scene('new');$('sx').onclick=()=>{hush();$('head').style.left=0;$('say').textContent=''};$('track').onclick=e=>{const r=$('track').getBoundingClientRect();scene(cur?.s??'new',(e.clientX-r.left)/r.width*D)}
 buf('scene-old.wav');buf('scene-new.wav')
-const tick=()=>{if(cur){const t=C.currentTime-cur.t0;$('head').style.left=t/D*100+'%';const n=L.scene.filter(x=>x[0]<=t).at(-1);$('say').textContent=n?N[n[1]]:''}requestAnimationFrame(tick)};tick()
+// The music: one song at a time; from part to part it fades over 1.2 s at the same place, as the game does.
+const W=['','一','二','三'],songs={old:{},new:{}};for(const s of['old','new'])for(const n of['boss1','boss2','boss3','title'])songs[s][n]='music/'+(s==='old'?'old-'+n+'.mp3':n+'.wav')
+let song=null,war=null,ask=0;const mb={}
+const out=(p,d)=>{const t=C.currentTime;p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(p.g.gain.value,t);p.g.gain.linearRampToValueAtTime(0,t+d);p.n.stop(t+d+.05)}
+const loop=(b,v,at,d)=>{const n=C.createBufferSource(),g=C.createGain(),t=C.currentTime;n.buffer=b;n.loop=true;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d);n.connect(g).connect(C.destination);n.start(t,at%b.duration);return{n,g,b,t0:t-at%b.duration}}
+const fight=async()=>{const want=()=>song&&song.k!=='title'&&$('war').checked;if(war&&!want()){out(war,.1);war=null}if(want()&&!war){const b=await buf('scene-new.wav');if(want()&&!war)war=loop(b,1,0,.05)}}
+const silence=()=>{ask++;if(song)out(song,.3);song=null;for(const b of Object.values(mb))b.classList.remove('on');for(const i of['bs','ts'])$(i).textContent='';fight()}
+const music=async(s,k,at)=>{await C.resume();hush();const me=++ask,where=$(k==='title'?'ts':'bs');for(const b of Object.values(mb))b.classList.remove('on');mb[s+k].classList.add('on');if(!bufs[songs[s][k]])where.textContent='正在读……';const b=await buf(songs[s][k]);if(me!==ask)return
+ const same=song&&(song.k==='title')===(k==='title');if(at===undefined)at=same?C.currentTime-song.t0:0;if(song)out(song,1.2);song=Object.assign(loop(b,k==='title'?.5:.42,at,same||at?1.2:.05),{s,k});$(k==='title'?'bs':'ts').textContent='';where.textContent=(s==='old'?'旧的':'新的')+(k==='title'?'':'，第'+W[+k.at(-1)]+'段')+`，一遍 ${Math.round(b.duration)} 秒`;fight()}
+for(const s of['new','old'])for(const k of['boss1','boss2','boss3','title']){const b=btn((s==='old'?'旧的':'新的')+(k==='title'?'':'第'+W[+k.at(-1)]+'段'),s,()=>music(s,k));mb[s+k]=b;$(k==='title'?'tp':'parts').append(b)}
+$('tp').append(btn('停','',silence));$('bx').onclick=silence;$('war').onchange=fight
+for(const[i,k]of[['bt','boss'],['tt','title']])$(i).onclick=e=>{const r=$(i).getBoundingClientRect(),on=song&&song.k.startsWith(k),n=on?song.k:k==='boss'?'boss1':k,s=on?song.s:'new';buf(songs[s][n]).then(b=>music(s,n,(e.clientX-r.left)/r.width*b.duration))}
+const tick=()=>{for(const[i,k]of[['bt','boss'],['tt','title']])$(i).firstChild.style.left=song&&song.k.startsWith(k)?(C.currentTime-song.t0)%song.b.duration/song.b.duration*100+'%':0;if(cur){const t=C.currentTime-cur.t0;$('head').style.left=t/D*100+'%';const n=L.scene.filter(x=>x[0]<=t).at(-1);$('say').textContent=n?N[n[1]]:''}requestAnimationFrame(tick)};tick()
 </script></html>
