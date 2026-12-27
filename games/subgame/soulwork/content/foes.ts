@@ -743,7 +743,7 @@ const scraper: Sort = {
 
 /** 躺不住的. Dug its own way down and cannot stay. Its answer: leave it alone; or give it something that holds it down. */
 const unsettled: Sort = {
-  id: 'unsettled', hp: 70, radius: 0.45, poise: 30, tall: 0.8, firm: 0, mass: 0.8, taken: 1, weight: 1, sight: 0, view: 0, hears: 0, turn: 140,
+  id: 'unsettled', hp: 70, radius: 0.45, poise: 30, tall: 0.8, firm: 0, mass: 0.8, taken: 1, weight: 2, sight: 0, view: 0, hears: 0, turn: 140,
   rests: 1.5, sinks: { do: 'settles', near: 1.8, again: 14 },
   phases: [phase(1, 1.1, [0.1, 0.5], [0.8, 1.6])],
   moves: table([
@@ -757,7 +757,7 @@ const unsettled: Sort = {
 
 /** 栽下去的. Tied stones to himself and went in as far as the waist. Its answer: round it, or set a little weight down before it. */
 const planted: Sort = {
-  id: 'planted', hp: 190, radius: 0.55, poise: 90, tall: 1.2, firm: 2, mass: 0, taken: 0.85, weight: 5, sight: 5.5, view: 180, hears: 4, turn: 55, wary: true,
+  id: 'planted', hp: 190, radius: 0.55, poise: 90, tall: 1.2, firm: 2, mass: 0, taken: 0.85, weight: 12, sight: 5.5, view: 180, hears: 4, turn: 55, wary: true,
   sinks: { do: 'settles', near: 3 },
   phases: [phase(1, 0, [0, 30], [1.0, 2.0])],
   moves: table([
@@ -775,7 +775,7 @@ const planted: Sort = {
 
 /** 抄写的. Copies what comes up from below and sends it on. Its answer: not into the wet ink; and strike while it blows on the page. */
 const copyist: Sort = {
-  id: 'copyist', hp: 210, radius: 0.45, poise: 60, tall: 1.75, firm: 1, mass: 0.7, taken: 1, weight: 5, sight: 11, view: 75, hears: 3, turn: 220,
+  id: 'copyist', hp: 210, radius: 0.45, poise: 60, tall: 1.75, firm: 1, mass: 0.7, taken: 1, weight: 10, sight: 11, view: 75, hears: 3, turn: 220,
   blows: { do: 'dries', after: 3 },
   phases: [phase(1, 2.5, [1.2, 2.6], [0.7, 1.5])],
   moves: table([

@@ -242,7 +242,7 @@ const casement: Shield = { keeps: 0.9, steady: 0.5, hard: 1, parry: [0.02, 0.17]
 const dial: Shield = { keeps: 0.4, steady: 0.25, hard: 1, parry: [0.02, 0.24], turns: 60 };
 
 /** One half of a mould: it takes the print of the last blow it stopped, and the same blow does next to nothing the second time. */
-const mold: Shield = { keeps: 0.6, steady: 0.3, hard: 2, parry: [0.02, 0.15], turns: 42, print: { keeps: 0.95, steady: 0.67 } };
+const mold: Shield = { keeps: 0.72, steady: 0.35, hard: 2, parry: [0.02, 0.15], turns: 42, print: { keeps: 0.95, steady: 0.67 } };
 
 /** A slab of the pavement: too heavy to turn anything aside with. He lies down under it, and nothing gets at him, and he gets nowhere. */
 const paving: Shield = { keeps: 1, steady: 0.65, hard: 3, parry: null, turns: 0, over: true, lies: true };

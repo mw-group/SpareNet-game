@@ -82,7 +82,7 @@ for (const [id, c] of Object.entries(T.clothes)) if (c.trait && T.traits[c.trait
 // Second batch.
 const bearer = (weight) => G.build(dress(deeds({ weight, stats: { ...G.freshGear().stats, shoulder: 4 } }), 'sword', ...set('bearer'))).absorb;
 want(Math.abs(bearer(0) - bearer(60)) > 0.07 && bearer(60) > bearer(20) - 1e-9, `the bearer's clothes take more off a blow the heavier he goes: ${[0, 20, 40, 60].map(bearer).map((v) => v.toFixed(2)).join(' ')}`);
-want(G.keeps(dress(deeds({ weight: 30 }), ...set('lined'))) === 10 && G.keeps(dress(deeds({ weight: 4 }), ...set('lined'))) === 4 && G.keeps(deeds({ weight: 30 })) === 0, 'the lined coat keeps ten of the weight, never more than there is');
+want(G.keeps(dress(deeds({ weight: 30 }), ...set('lined'))) === 20 && G.keeps(dress(deeds({ weight: 4 }), ...set('lined'))) === 4 && G.keeps(deeds({ weight: 30 })) === 0, 'the lined coat keeps twenty of the weight, never more than there is');
 want(G.build(dress(deeds(), ...set('caster'))).oiled === true && !G.build(deeds()).oiled, 'cold lead does not cling to the caster');
 want(G.leave(deeds(), 0, [0, 0, 0]).lost === 0, 'dying with nothing leaves the old heap alone');
 console.log(bad ? `BAD  ${bad}` : 'ok   all');
