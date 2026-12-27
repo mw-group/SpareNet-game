@@ -26,7 +26,7 @@ import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
 import { Figure, JUNK, MOVES, movesOf } from './figure';
 import { FILL, bands, dimmed, dressing, inked, LIGHT, shadeOf, tone, type Dressed } from './dress';
-import { alone, hang, joined, SLAB, STILL, turn, type Hung, type Leaf } from './doors';
+import { alone, hang, joined, SLAB, STILL, turn, veil, type Hung, type Leaf } from './doors';
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
@@ -473,6 +473,8 @@ export class Scene {
       if (!own.models.includes('scale-lamp-' + a.id)) s.model('scale-lamp-' + a.id, [{ kind: 'glb', name: 'p-lamp', bright: true }], { image: sheetOf(kitOf(a), 'p-lamp'), fit: 'file', twoSided: true }); stage.card('lit', { image: 'lit', height: 7, width: 7, origin: 'middle', paint: 'clear' });
       const post = s.add('scale-lamp-' + a.id, { x: r.at[0], y: r.at[1], z: r.at[2], ry: r.yaw ?? 0 }), it = s.add('glow', { parent: post, x: 0.585, y: 1.59, scale: 0.6 }); this.pools.push({ it: s.add('lit', { parent: it, y: -1.52 / 0.6, z: 0.3, rx: -90, scale: 1 / 0.6 }), x: r.at[0], z: r.at[2] }); this.lamps.push({ it, id: r.id, at: r.at, post });
     } else for (const r of a.rests) { s.add('lamp-post', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id, at: r.at }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
+    // A leaf of a door, and the same one seen through for when the eye is close to it.
+    const leafOf = (name: string, l: Leaf, look: ModelLook | Paint): [Thing, Thing] => [name, name + '~'].map((n, i) => { s.model(n, i ? veil(l) : alone(l), i ? { ...(typeof look === 'string' ? {} : look), paint: 'clear' } : look); return s.add(n, { x: l.at[0], y: l.at[1], z: l.at[2], visible: false }); }) as [Thing, Thing];
     for (const q of a.walls) if (q.door && q.look !== 'unseen' && !a.floors.some((f) => f.door === q.door)) {
       const name = `d-${a.id}-${own.models.length}`; const wide = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), high = q.y1 - q.y0, turn = Math.atan2(q.a[1] - q.b[1], q.b[0] - q.a[0]) * DEG;
       // Two leaves, one hung at each side, or a single one. A picture from a file looks the other way along the wall.
@@ -485,7 +487,7 @@ export class Scene {
       else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) { look = paint('p-door'); leaves = two(() => ({ kind: 'glb', name: 'p-door', turn: [0, 180, 0], scale: [wide / 2, high / 3, 1], bright: true })); }
       else { look = kit ? { image: 'planks', tile: tileOf('planks') } : {}; const p = upright(q, kit ? '#ffffff' : undefined); whole = [p]; leaves = one({ ...p, at: [wide / 2, high / 2, 0], turn: [0, 0, 0] } as Part); }
       s.model(name, whole ?? joined(leaves), look); const door = s.add(name), turns = !!it && !STILL.has(a.id);
-      const hung = turns ? hang(q.door, door, leaves, (l, i) => { s.model(name + '-' + i, alone(l), look); return s.add(name + '-' + i, { x: l.at[0], y: l.at[1], z: l.at[2], visible: false }); }, it!.at, it!.yaw, it!.side, this.world.did(q.door)) : null;
+      const hung = turns ? hang(q.door, door, leaves, (l, i) => leafOf(name + '-' + i, l, look), it!.at, it!.yaw, it!.side, this.world.did(q.door)) : null;
       if (hung) this.hung.push(hung); else this.doors.push({ it: door, id: q.door });
       // The window towards the street: boards nailed across it from this side, and painted over.
       if (q.door === 'high-farwindow') {
@@ -499,7 +501,7 @@ export class Scene {
     // The dead wall is pushed open from behind, all of it in one piece.
     for (const it of a.doors) if (it.id === SLAB.door && MODELS[SLAB.part]) {
       const look: ModelLook = { image: sheetOf(kitOf(a), SLAB.part), fit: 'file' }, leaf: Leaf = { at: [it.at[0] + 0.01, it.at[1], it.at[2] - SLAB.wide / 2], shut: -90, long: SLAB.wide, deep: SLAB.deep, parts: [{ kind: 'glb', name: SLAB.part, at: [SLAB.wide / 2, 0, 0], turn: [0, 180, 0], bright: true, color: '#484644' }] };
-      s.model('slab', joined([leaf]), look); s.model('slab-0', alone(leaf), look); this.hung.push(hang(it.id, s.add('slab'), [leaf], (l) => s.add('slab-0', { x: l.at[0], y: l.at[1], z: l.at[2], visible: false }), it.at, it.yaw, it.side, this.world.did(it.id)));
+      s.model('slab', joined([leaf]), look); this.hung.push(hang(it.id, s.add('slab'), [leaf], (l) => leafOf('slab-0', l, look), it.at, it.yaw, it.side, this.world.did(it.id)));
     }
     // A ladder let down from above hangs short until somebody has done it.
     if (kit?.ladder && MODELS[kit.ladder]) for (const l of a.links) if (l.kind === 'ladder' && l.first === 'high' && !l.look) {
@@ -793,7 +795,7 @@ export class Scene {
       if (w.did(q.id) && q.t < 1) { q.t = Math.min(1, q.t + dt / TOPPLE); if (q.t === 1) for (const u of [-0.4, -0.15, 0.15, 0.4]) this.burst('dust', { x: q.mid[0] + q.dz * u * q.wide, y: q.mid[1] + 0.3, z: q.mid[2] + q.dx * u * q.wide }, 1, 2, 3); }
       const lies = q.t === 1; on(q.slope, lies && !q.whole); on(q.wall, !lies || q.whole); if (!lies || q.whole) { const k = q.t * q.t * q.turn; q.wall.rx = q.dz * k; q.wall.rz = -q.dx * k; }
     }
-    for (const d of this.hung) turn(d, w.did(d.id), dt, w.hero.x, w.hero.z, Math.hypot(d.x - look.eye.x, d.z - look.eye.z));
+    for (const d of this.hung) turn(d, w.did(d.id), dt, w.hero.x, w.hero.z, Math.hypot(d.x - look.eye.x, d.z - look.eye.z), look.eye.x, look.eye.z);
     for (const d of this.doors) on(d.it, !w.did(d.id) && (!d.near || Math.hypot(d.near[0] - look.eye.x, d.near[1] - look.eye.z) < 36)); for (const d of this.let) on(d.it, w.did(d.id));
     // What the eye itself runs into is left out.
     for (const i of this.items) {
