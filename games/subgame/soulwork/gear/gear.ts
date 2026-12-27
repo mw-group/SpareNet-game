@@ -160,6 +160,8 @@ export const bears = (d: Deeds): number => T.hero.bear + sum(d, 'bear');
 export const burden = (d: Deeds): number => (wornWeight(d) + d.weight) / bears(d);
 export const tierAt = (share: number): Tier => T.tiers.find((t) => share <= t.upTo) ?? T.tiers[T.tiers.length - 1];
 export const tier = (d: Deeds): Tier => tierAt(burden(d));
+/** How fast he goes on foot, against 1 (fight/index.ts, walking). */
+export const pace = (d: Deeds): number => B.common.grades[tier(d).id].run || 0.6;
 
 /**
  * The hero for the fight. The numbers in `moves` are final: level, improvement, burden and carried weight are all in them,

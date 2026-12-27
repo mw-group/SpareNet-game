@@ -125,10 +125,10 @@ export class Hud {
   }
   private sale: { slip: Slip; said: string; y: number } | null = null;
   /** What the hand in a window holds out, as long as the hero stands before it: picture, name, what it is for, its weight in return. May be asked every frame. A finger on the slip buys. */
-  offer(o: { id: string; name: string; use: string; price: number; can: boolean } | null): void {
-    const said = o ? [o.id, o.price, o.can, this.w.deeds.weight].join() : ''; if (said === (this.sale?.said ?? '')) return; const s = this.s, was = this.sale; this.sale = null; if (was) was.slip.go(); if (!o) return;
-    const touch = s.touch, W = touch ? 700 : 600, H = touch ? 150 : 122, z = H - 30, y = s.edge.b + 24 + H / 2, q = new Slip(s, touch ? -26 : 0, y, W, H, -0.3, L.hud, [0, -20, 0.8]), f = large(o.id), sale = { slip: q, said, y }; this.sale = sale; q.pic('slip', 0, 0, W, H);
-    const l = z + 44, r = W - (touch ? 158 : 134), ink = o.can ? INK : FAINT; q.fit(l, touch ? 16 : 14, r - l, touch ? 42 : 34, o.name, touch ? 31 : 25, INK, { head: true }); q.fit(l, touch ? 62 : 52, r - l, touch ? 76 : 60, o.use, touch ? 23 : 17, FAINT);
+  offer(o: { id: string; name: string; use: string; price: number; can: boolean; /** What it would change if he put it on. */ tells?: string } | null): void {
+    const said = o ? [o.id, o.price, o.can, this.w.deeds.weight, o.tells].join() : ''; if (said === (this.sale?.said ?? '')) return; const s = this.s, was = this.sale; this.sale = null; if (was) was.slip.go(); if (!o) return;
+    const touch = s.touch, W = touch ? 700 : 600, more = o.tells ? (touch ? 36 : 28) : 0, H = (touch ? 150 : 122) + more, z = H - more - 30, y = s.edge.b + 24 + H / 2, q = new Slip(s, touch ? -26 : 0, y, W, H, -0.3, L.hud, [0, -20, 0.8]), f = large(o.id), sale = { slip: q, said, y }; this.sale = sale; q.pic('slip', 0, 0, W, H);
+    const l = z + 44, r = W - (touch ? 158 : 134), ink = o.can ? INK : FAINT; q.fit(l, touch ? 16 : 14, r - l, touch ? 42 : 34, o.name, touch ? 31 : 25, INK, { head: true }); q.fit(l, touch ? 62 : 52, r - l, touch ? 76 : 60, o.use, touch ? 23 : 17, FAINT); if (o.tells) q.fit(l, H - more - (touch ? 14 : 12), r - l, more, o.tells, touch ? 23 : 17, INK);
     q.pic('line', r + 6, H / 2 - 2, W - r - 30, 4, 0.4); q.pic('stone', r + 14, touch ? 22 : 18, touch ? 38 : 32, touch ? 38 : 32, o.can ? 1 : 0.5); q.number(r + (touch ? 60 : 52), touch ? 22 : 18, o.price, touch ? 28 : 23);
     q.mid(r + 6, H / 2 + 6, W - r - 26, H / 2 - 18, o.can ? s.press(s.say('buy')) : s.say('short', o.price - this.w.deeds.weight), touch ? 29 : 21, ink); q.zone(-10, -12, W + 20, H + 24, () => { this.w.wantUse = true; });
     void s.take(f).then(() => { if (q.alive) { q.big(o.id, 20, 15, z); q.all(); } q.gone = () => s.give(f); if (!q.alive) { s.give(f); q.gone = null; } }); if (was) q.all(); else { q.come(); s.hear('ui-slip', 0.7); if (this.by && !s.open && this.lines[0]) this.beside(this.lines[0], false); }

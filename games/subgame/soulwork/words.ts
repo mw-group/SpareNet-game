@@ -21,6 +21,7 @@ export const WORDS: Record<string, Line> = {
   // At the lamp
   go: ['Other lamps', '別の灯へ', '去别的灯'], here: ['here', '今ここ', '在这里'], handOver: ['Give it to her', '渡す', '交给她'], noMore: ['Full', 'もう入らない', '满了'], 'flask-more': ['Draughts', '飲める回数', '能喝几次'], 'flask-better': ['Healing', 'ひと口の回復', '一口的疗效'],
   lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce weapons', '武器を鍛える', '强化武器'], undo: ['Take apart', 'ばらす', '拆开'], weighing: ['weight @', '重み @', '重量 @'], lackStud: ['Studs short: #', '鋲があと # 足りない', '铜钉还差 # 个'], lackWeight: ['Weight short: #', '重みがあと # 足りない', '重量还差 #'],
+  'w-less': ['Protects', '軽減', '减伤'], 'w-keeps': ['Guard', '防御', '防御'], 'w-pace': ['Pace', '歩み', '脚步'],
   'd-share': ['@#%', '@#%', '@#%'], 'd-metre': ['@# m', '@# m', '@# 米'], 'd-more': ['+', '+', '+'], 'd-less': ['−', '−', '−'], 'd-same': ['same', '同じ', '一样'],
   cutLead: ['+#, filled with lead', '+#　鉛を詰める', '+#，灌铅'], cutLeadT: ['Half as heavy again, a little slower. Foes lose their footing sooner.', '五割重く、少し遅い。相手を崩しやすくなる。', '重一半，慢一点，更容易打破对方的架势。'],
   cutHollow: ['+#, hollowed out', '+#　肉を抜く', '+#，镂空'], cutHollowT: ['Half the weight, a little quicker. Foes keep their footing longer.', '重さは半分、少し速い。相手を崩しにくくなる。', '轻一半，快一点，不容易打破对方的架势。'],
