@@ -3,7 +3,7 @@
 import type { SheetDef } from '../../../engine/api/core';
 
 export const FILLS = [1, 0.9, 0.81, 0.73, 0.65, 0.58, 0.51, 0.44, 0.37, 0.31, 0.25, 0.19, 0.13, 0.08];
-export const THINGS = ['ankle-stone', 'apron-arms', 'apron-body', 'apron-head', 'apron-legs', 'bare-weight', 'beam-star', 'bearer-arms', 'bearer-body', 'bearer-head', 'bearer-legs', 'bearer-terms', 'blank-slips', 'carry-strap', 'casement', 'caster-arms', 'caster-body', 'caster-head', 'caster-legs', 'casting-spike', 'clothes-peg', 'coat-arms', 'coat-body', 'coat-head', 'coat-legs', 'coat-stand', 'crumb', 'dial', 'door', 'doorbell', 'empty-pan', 'fifth-street', 'fish', 'flask', 'flask-better', 'flask-more', 'gate-short', 'gown-arms', 'gown-body', 'gown-head', 'gown-legs', 'half-mold', 'hand-scale', 'hem-notes', 'hook', 'house-keys', 'jam', 'ladle', 'lead-tongue', 'leek', 'letter-up', 'lid', 'lined-arms', 'lined-body', 'lined-head', 'lined-legs', 'list-monday', 'luggage-tag', 'mason-bills', 'maul', 'minute-hand', 'mover-arms', 'mover-body', 'mover-head', 'mover-legs', 'needle-reports', 'neighbours', 'notch-board', 'old-shoes', 'paving-shield', 'pendulum', 'pillow', 'plate-arms', 'plate-body', 'plate-head', 'plate-legs', 'plumb', 'pole', 'prop-orders', 'prop-post', 'put-it-here', 'rags-body', 'rivet', 'robe-arms', 'robe-body', 'robe-head', 'robe-legs', 'rule', 'seventeen', 'shears', 'shoe-tag', 'slip-baker', 'slip-last', 'slip-returned', 'slip-street', 'smoothing-iron', 'square-order', 'sword', 'thimble', 'tomato', 'turns', 'umbrella', 'weigher-rules', 'zero-sheet', 'lead-cutter', 'kindling-axe'];
+export const THINGS = ['ankle-stone', 'apron-arms', 'apron-body', 'apron-head', 'apron-legs', 'bare-weight', 'beam-star', 'bearer-arms', 'bearer-body', 'bearer-head', 'bearer-legs', 'bearer-terms', 'blank-slips', 'carry-strap', 'casement', 'caster-arms', 'caster-body', 'caster-head', 'caster-legs', 'casting-spike', 'clothes-peg', 'coat-arms', 'coat-body', 'coat-head', 'coat-legs', 'coat-stand', 'crumb', 'dial', 'door', 'doorbell', 'empty-pan', 'fifth-street', 'fish', 'flask', 'flask-better', 'flask-more', 'gate-short', 'gown-arms', 'gown-body', 'gown-head', 'gown-legs', 'half-mold', 'hand-scale', 'hem-notes', 'hook', 'house-keys', 'jam', 'ladle', 'lead-tongue', 'leek', 'letter-up', 'lid', 'lined-arms', 'lined-body', 'lined-head', 'lined-legs', 'list-monday', 'luggage-tag', 'mason-bills', 'maul', 'minute-hand', 'mover-arms', 'mover-body', 'mover-head', 'mover-legs', 'needle-reports', 'neighbours', 'notch-board', 'old-shoes', 'paving-shield', 'pendulum', 'pillow', 'plate-arms', 'plate-body', 'plate-head', 'plate-legs', 'plumb', 'pole', 'prop-orders', 'prop-post', 'put-it-here', 'rags-body', 'rivet', 'robe-arms', 'robe-body', 'robe-head', 'robe-legs', 'rule', 'seventeen', 'shears', 'shoe-tag', 'slip-baker', 'slip-last', 'slip-returned', 'slip-street', 'smoothing-iron', 'square-order', 'sword', 'thimble', 'tomato', 'turns', 'umbrella', 'weigher-rules', 'zero-sheet', 'lead-cutter', 'kindling-axe', 'push-board', 'rope-spool', 'rust-knife', 'quilt', 'spade', 'plain-head', 'plain-body', 'plain-arms', 'plain-legs', 'ear-tube', 'loose-end', 'green-leaf', 'check-book', 'escort-order', 'first-creak', 'house-rules', 'own-line', 'night-notes', 'recall-slip', 'last-report', 'farewell'];
 /** How much wider than high the large picture of a thing is; the thing stands in the middle. */
 export const BIG = 3.25;
 export const SPOTS: Record<string, [string, number, number, number, number, number]> = {
@@ -172,6 +172,27 @@ export const SPOTS: Record<string, [string, number, number, number, number, numb
   't-umbrella': ['ui-things', 101, 144, 144, 2, 2],
   't-weigher-rules': ['ui-things', 102, 144, 144, 2, 2],
   't-zero-sheet': ['ui-things', 103, 144, 144, 2, 2],
+  't-farewell': ['ui-things', 126, 144, 144, 2, 2],
+  't-last-report': ['ui-things', 125, 144, 144, 2, 2],
+  't-recall-slip': ['ui-things', 124, 144, 144, 2, 2],
+  't-night-notes': ['ui-things', 123, 144, 144, 2, 2],
+  't-own-line': ['ui-things', 122, 144, 144, 2, 2],
+  't-house-rules': ['ui-things', 121, 144, 144, 2, 2],
+  't-first-creak': ['ui-things', 120, 144, 144, 2, 2],
+  't-escort-order': ['ui-things', 119, 144, 144, 2, 2],
+  't-check-book': ['ui-things', 118, 144, 144, 2, 2],
+  't-green-leaf': ['ui-things', 117, 144, 144, 2, 2],
+  't-loose-end': ['ui-things', 116, 144, 144, 2, 2],
+  't-ear-tube': ['ui-things', 115, 144, 144, 2, 2],
+  't-plain-legs': ['ui-things', 114, 144, 144, 2, 2],
+  't-plain-arms': ['ui-things', 113, 144, 144, 2, 2],
+  't-plain-body': ['ui-things', 112, 144, 144, 2, 2],
+  't-plain-head': ['ui-things', 111, 144, 144, 2, 2],
+  't-spade': ['ui-things', 110, 144, 144, 2, 2],
+  't-quilt': ['ui-things', 109, 144, 144, 2, 2],
+  't-rust-knife': ['ui-things', 108, 144, 144, 2, 2],
+  't-rope-spool': ['ui-things', 107, 144, 144, 2, 2],
+  't-push-board': ['ui-things', 106, 144, 144, 2, 2],
   't-kindling-axe': ['ui-things', 105, 144, 144, 2, 2],
   't-lead-cutter': ['ui-things', 104, 144, 144, 2, 2],
   'tab': ['u272x144', 8, 272, 144, 16, 17],
