@@ -67,6 +67,7 @@ function afresh(s: Screen, begin: () => void, done: () => void): Panel {
 }
 
 export default defineGame({
+  musicFade: true,
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: { images: IMAGES, models: MODELS, later: LATER, sounds: SOUNDS, music: MUSIC, fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' } },
   actions: {
