@@ -672,10 +672,12 @@ function teeth(out: Dressed): void {
 
 /** Each link of the chain has its own iron, from below: oily, eaten by rust, mended with boards, rubbed bright at the height of the shoulders, grey, rust under boards, and one that nobody has lived in yet. */
 const LINK = ['#a09a90', '#cdb2a3', '#cfcbc3', '#968f86', '#b0b5b2', '#c3a596', '#e2d5cb'];
-/** Where a sheet of iron ends or turns, an upright stands on its edge, and a strip runs along under the ceiling: walls, door and ceiling do not simply run against each other. */
+/** The height at which the lowest link ends, and how far apart the links are. */
+const FLOOR0 = 4.9, STOREY = 23.8;
+/** Where a sheet of iron ends or turns, an upright stands on its edge, and a strip runs along under the ceiling: walls, door and ceiling do not simply run against each other. They are darker than the sheets: the plates' pattern runs on through them, and in the same tone they look like glass. */
 function bound(a: Area, out: Dressed): void {
   interface Post { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }
-  const posts: Post[] = [], lay = (x: number, y: number, z: number, size: [number, number, number], yaw: number): void => { out.faces.push({ x, z, pic: 'iron', part: { kind: 'box', size, at: [x, y, z], turn: [0, yaw, 0], color: '#d2cdc4' } }); };
+  const posts: Post[] = [], lay = (x: number, y: number, z: number, size: [number, number, number], yaw: number): void => { out.faces.push({ x, z, pic: 'iron', part: { kind: 'box', size, at: [x, y, z], turn: [0, yaw, 0], color: '#7f7a73' } }); };
   for (const w of a.walls) {
     const [ax, az] = w.a, [bx, bz] = w.b, long = Math.hypot(bx - ax, bz - az), high = w.y1 - w.y0; if (w.look !== 'iron' || w.door || w.t < 0.4 || w.t > 1 || long < 1 || high < 1.5) continue;
     lay((ax + bx) / 2, w.y1 - 0.16, (az + bz) / 2, [long, 0.26, w.t + 0.08], Math.atan2(az - bz, bx - ax) * DEG); if (high < 3) continue;
@@ -684,12 +686,16 @@ function bound(a: Area, out: Dressed): void {
       if (p) Object.assign(p, { x0: Math.min(p.x0, x), x1: Math.max(p.x1, x), z0: Math.min(p.z0, z), z1: Math.max(p.z1, z), y0: Math.min(p.y0, w.y0), y1: Math.max(p.y1, w.y1) }); else posts.push({ x0: x, x1: x, z0: z, z1: z, y0: w.y0, y1: w.y1 });
     }
   }
-  for (const p of posts) lay((p.x0 + p.x1) / 2, (p.y0 + p.y1) / 2, (p.z0 + p.z1) / 2, [p.x1 - p.x0 + 0.64, p.y1 - p.y0 - 0.04, p.z1 - p.z0 + 0.64], 0);
+  // An upright through several links changes its iron where the walls do (irons).
+  for (const p of posts) for (let y0 = p.y0; y0 < p.y1 - 0.01;) {
+    const next = FLOOR0 + STOREY * (Math.floor((y0 - FLOOR0 + 0.3) / STOREY) + 1), y1 = next > p.y1 - 0.3 ? p.y1 : next;
+    lay((p.x0 + p.x1) / 2, (y0 + y1) / 2, (p.z0 + p.z1) / 2, [p.x1 - p.x0 + 0.64, y1 - y0 - (y1 === p.y1 ? 0.04 : 0), p.z1 - p.z0 + 0.64], 0); y0 = y1;
+  }
 }
 function irons(out: Dressed): void {
   const more: Dressed['faces'] = [], die = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
   // A wall that goes through several links is cut at every floor, so that the iron changes there and nowhere else.
-  const cut = 4.9, up = 23.8, all: Dressed['faces'] = [];
+  const cut = FLOOR0, up = STOREY, all: Dressed['faces'] = [];
   for (const q of out.faces) {
     const p = q.part; if (q.pic !== 'iron' || p.kind !== 'glb' || !/^p-face-[01]{4}$/.test(p.name) || !p.at || !p.scale || p.turn?.[0] || p.turn?.[2]) { all.push(q); continue; }
     const [x, y, z] = p.at, [wide, high] = p.scale as [number, number, number], c = p.name.slice(7), ends = [y]; for (let e = cut + up * Math.ceil((y - cut + 0.3) / up); e < y + high - 0.3; e += up) ends.push(e); ends.push(y + high);
