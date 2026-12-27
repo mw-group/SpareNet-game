@@ -160,7 +160,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
 
   // The topmost door, at the head of the long stairs: barred until the scale stands level, then open. Nobody has been up there.
   'look-topdoor': { text: ['Barred from the inside. It does not give.\nThe sill is like new. No foot has worn it.', '内側から、閂がかかっている。押しても動かない。\n敷居は新しい。踏まれた跡がない。', '从里面闩着，推不动。\n门槛很新，没有人踩过。'] },
-  'look-topdoor-open': { text: ['The bar lies on the floor inside. The door stands open.\nThere is still no mark on the sill.', '閂が、内側の床に落ちている。戸は開いている。\n敷居には、やはり跡がない。', '门闩掉在里面的地上，门开了。\n门槛上还是没有人踩过。'] },
+  'look-topdoor-open': { text: ['The bar has dropped inside. One push would open it.\nThe sill is still like new.', '内側で、閂が落ちている。押せば、開く。\n敷居は、新しいまま。', '里面的门闩掉了，一推就开。\n门槛还是新的。'] },
 
   // ═════════ The fifth area, the Cold Foundry: docs/FOUNDRY.md ═════════
   'rest-well': { name: ['Halfway Down the Well', '井戸の中ほど', '井腰'] },
