@@ -87,7 +87,7 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
   }
   const l = areas[0].links.find((x) => x.kind === 'lift' && x.needs === undefined); w.walk.put(h, ...l.high, 0); await run(0.5); await run(1 / 60, { use: true }); await run(16);
   const load = h.load; w.deeds.weight = 400; w.changed(); await run(2); ok(h.load > load, 'carries more'); w.deeds.weight = 0; w.changed(); await run(2);
-  const had = (n) => q.log.some((x) => x.n?.replace(/\d$/, '') === n); for (const n of ['step-earth', 'lamp-lit', 'rest', 'lift-stop', 'heavier', 'lighter']) ok(had(n), 'not heard: ' + n);
+  const had = (n) => q.log.some((x) => x.n?.replace(/\d$/, '') === n); ok(had('step-earth') || had('step-mud'), 'no step on earth'); for (const n of ['lamp-lit', 'rest', 'lift-stop', 'heavier', 'lighter']) ok(had(n), 'not heard: ' + n);
   ok(q.gone.has('lift') && q.gone.has('air-pit'), 'the long ones are let go when nobody hears them');
   ok(q.loops.some((x) => x.n === 'lift' && x.to !== null), 'the lift ran and stopped'); ok(q.loops.some((x) => x.n === 'lamp-near'), 'the flame was heard'); keep('land', q, t); void s;
 }

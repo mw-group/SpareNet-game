@@ -20,6 +20,7 @@ BODY = {'swing': ('swing', 6, OWN), 'swing-heavy': ('swing-heavy', 4, OWN), 'hit
 FLOORS = {'stone': 'stone', 'earth': 'earth', 'wood': 'wood', 'water': 'water', 'iron': 'iron', 'junk': 'junk', 'link': 'link', 'felt': 'felt', 'straw': 'straw', 'grass': 'grass', 'mud': 'earth', 'rope': 'earth', 'slate': 'stone', 'chalk': 'stone', 'paper': 'earth'}; LIKE = {}
 for f, like in FLOORS.items():
     for gait, n in ('walk', 6), ('run', 6), ('laden', 4): name = f'step-{f}' + ('' if gait == 'walk' else '-' + gait); BODY[name] = (f"step-{'wood2' if f == 'wood' else f}-{gait}", n, FOE); LIKE[name] = 'step-' + like
+NOTE = '// Since then real recordings have taken the place of most of them: art-tool/sound/recorded/swap.py (`new`, `old`, `sizes`). Run install.mjs only after `swap.py old`.\n'
 fam = lambda n: re.sub(r'\d+$', '', n)
 
 
@@ -85,6 +86,7 @@ def new(which):
             for _, f in had: os.remove(os.path.join(GAME, 'assets', f))
             for _, f in files: subprocess.run(['cp', os.path.join(t, f), os.path.join(GAME, 'assets', f)], check=True)
             s = write(s, name, files, None if had else LIKE[name]); done[name] = {'old': had, 'new': files, 'loud': like}
+    if NOTE not in s: s = s.replace('import type', NOTE + 'import type', 1)
     open(LIST, 'w').write(s); store(b); print(len(plan), 'families,', len(jobs), 'files')
 
 
@@ -95,7 +97,7 @@ def old(which):
         for _, f in q['new']: os.remove(os.path.join(GAME, 'assets', f))
         for _, f in q['old']: open(os.path.join(GAME, 'assets', f), 'wb').write(git('show', f"{b['before']}:./assets/{f}"))
         s = write(s, name, [tuple(x) for x in q['old']])
-    open(LIST, 'w').write(s)
+    open(LIST, 'w').write(s if done else s.replace(NOTE, ''))
     if not done: os.remove(BOOK)
     else: store(b)
     print(len(todo), 'families back')
