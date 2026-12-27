@@ -23,7 +23,7 @@ interface Inner {
 interface Land { seat: string; news: { t: string; who?: Body }[]; raiseAll(): void; leaveRoom(): void; look(): void; through(a: Area, layer: number): string }
 
 // ───────── The other save ─────────
-const OWN = ['deeds', 'learned'], ON = 'debug-on', BEFORE = 'debug-before';
+const OWN = ['deeds', 'learned', 'read'], ON = 'debug-on', BEFORE = 'debug-before';
 const wrapped = new WeakSet<object>();
 let on = false;
 /** As long as it is on, what belongs to the journey is read and written under names of its own. Called wherever a scene begins; the real save is never touched. */

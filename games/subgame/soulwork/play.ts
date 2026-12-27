@@ -113,7 +113,7 @@ export class Play {
     this.folk = world.folk = folk; folk.rested(world.deeds); this.guide = guide;
     this.ear = new Ear(ctx, world);
     this.ctx = ctx; this.world = world; world.lays = () => this.lay(); this.t = t; this.known = world.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
-    this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
+    this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause(), ctx.save.get<unknown>('read', null));
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? this.beside() : 0);
   }
   private probe: Probe | null = null;
@@ -127,7 +127,7 @@ export class Play {
     if (typeof document === 'undefined' || !document.addEventListener) return; const of = on ? 'addEventListener' : 'removeEventListener';
     globalThis[of]('pagehide', this.leaving, { capture: true }); document[of]('visibilitychange', this.leaving, { capture: true });
   }
-  save(): void { if (this.elsewhere()) return; this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
+  save(): void { if (this.elsewhere()) return; this.marks(); this.ctx.save.set('deeds', this.world.keep()); this.ctx.save.set('read', this.hud.read); }
   /** The same journey is open in a second page: only the one that was opened last writes, or an old one would undo what was done in the new one. */
   private page = Math.random().toString(36).slice(2); private asked = 0; private away = false;
   private elsewhere(): boolean {

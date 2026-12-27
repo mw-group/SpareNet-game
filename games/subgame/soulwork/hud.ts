@@ -32,7 +32,8 @@ export class Hud {
   /** What is being learned: what it says, and the mark under which it counts as learned. */
   private tries: string[] = []; private known: Set<string>;
 
-  constructor(s: Screen, w: World, known: string[], pause: () => void) {
+  constructor(s: Screen, w: World, known: string[], pause: () => void, read: unknown = null) {
+    if (read && typeof read === 'object') for (const [t, n] of Object.entries(read)) if (typeof n === 'number' && n > 0) this.read[t] = n;
     this.s = s; this.w = w; this.known = new Set(known); const touch = s.touch, u = this.u = touch ? 1.32 : 1, e = s.edge, W = 332 * u, H = 112 * u;
     const p = this.p = new Slip(s, e.l + (touch ? 18 : 22) + W / 2, e.t - (touch ? 14 : 18) - H / 2, W, H, -0.7, L.hud); p.pic('slip', 0, 0, W, H);
     this.life = new Life(p, 'red', 16 * u, 11 * u, 226 * u, 20 * u); this.breath = new Life(p, 'grey', 16 * u, 33 * u, 190 * u, 11 * u); this.yard = new Yard(p, 14 * u, 43 * u, 236 * u);
@@ -71,9 +72,13 @@ export class Hud {
   graded(n: number): boolean { if (n === this.grade) return false; const first = this.grade < 0; this.grade = n; if (!first) this.gradeT = 3; return !first; }
   /** What a fight asks for comes before what can wait, however early the other was taught. */
   teach(what: string): void { if (this.known.has(what) || this.tries.includes(what)) return; const o = (t: string): number => (ORDER.indexOf(t) + 99) % 99, i = this.tries.findIndex((t) => o(t) > o(what)); this.tries.splice(i < 0 ? this.tries.length : i, 0, what); }
-  private lessonT = 0; private taught = '';
+  private lessonT = 0; private taught = ''; private still = 0;
+  /** How many seconds each lesson has been seen, over all visits. */
+  readonly read: Record<string, number> = {};
   /** One that nobody takes up makes room after a while for the next. */
   private turnOver(dt: number, shown: string): void { if (shown !== this.taught) { this.taught = shown; this.lessonT = 0; } else if (shown && (this.lessonT += dt) > 20 && this.tries.length > 1) this.tries.push(this.tries.shift()!); }
+  /** Seen for a minute in all, it is put away: the sheet of the controls still has it. Seconds in which nobody plays do not count. */
+  private wearOut(dt: number, shown: string): void { const h = this.w.hero; this.still = h.stance !== 'idle' || Math.hypot(h.vx, h.vz) > 0.2 ? 0 : this.still + dt; if (shown && this.still < 6 && (this.read[shown] = (this.read[shown] ?? 0) + dt) >= 60) this.learned(shown); }
   /** A sheet lies over it: nothing asks to be read. */
   quiet(): void { this.offer(null); this.voice('', '', null); this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
   /** Before the last pictures all of it goes, and does not come back. */
@@ -172,6 +177,6 @@ export class Hud {
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
     const n = playing ? w.near : null; this.hint.set(n ? s.press(s.say('do-' + (w.away(n) ? 'call' : n.id === 'chain-cable' ? 'seat' : n.what === 'rest' && w.deeds.weight >= levelPrice(w.deeds) ? 'rest-full' : n.what))) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) { this.told.set(''); if (this.then && this.saidT < -0.3) { const [a, b] = this.then; this.then = null; this.tell(a, b); } }
-    const t = this.tries[0], now = !!t && playing && !boss && this.bigT <= 0 && !this.lines.length; this.turnOver(dt, now ? t : ''); this.lesson.set(now ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : s.ctx.input.device === 'touch' && BORNE.includes(t) ? t + '-touch' : t, s.key(t.slice(4))) : ''); void FAINT;
+    const t = this.tries[0], now = !!t && playing && !boss && this.bigT <= 0 && !this.lines.length; this.turnOver(dt, now ? t : ''); this.wearOut(dt, now ? t : ''); this.lesson.set(now ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : s.ctx.input.device === 'touch' && BORNE.includes(t) ? t + '-touch' : t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }
