@@ -44,7 +44,7 @@ export const WORDS: Record<string, Line> = {
   key: ['Needs: #', '必要なもの：#', '需要：#'],
   'carried-off': ['Your weight is being carried off', '重みを背負っていかれた', '你的重量被背走了'],
   // Before an empty sheet, as long as the files of the next place are on their way.
-  fetching: ['Loading', '読み込んでいます', '正在装载'],
+  fetching: ['Loading', '読み込んでいます', '正在载入'],
   // The same game in two pages of the browser.
   elsewhere: ['This journey is open on another page, so it stops here.\nGo on, and you carry on from wherever you got to there.', 'この旅は、別のページで開いています。こちらは、ここで止めます。\n続ければ、向こうで着いた所から歩き出せます。', '这一局在另一个页面里打开了，这里先停下。\n按继续，就从那边走到的地方接着走。'],
   died: ['Back to nought', '零に戻る', '归零'], won: ['The scale moves', '秤が動く', '大秤动了'], lost: ['# lost for good', '重み # は消えた', '# 斤重量消失了'], regained: ['Weight regained', '重みを取り戻した', '重量捡回来了'], laid: ['# set down', '重み # を下ろした', '放下了 # 斤'], got: ['Taken: #', '# を手に入れた', '得到：#'],
