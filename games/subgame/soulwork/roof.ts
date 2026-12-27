@@ -92,14 +92,14 @@ export function roofs(a: Area, tops: Floor[] = []): Piece[] {
     };
     if (slope) for (const side of [-1, 1] as const) {
       if (side === lean) continue;
-      const hangs = free(side, false), first = hangs ? 0.35 : 0, n = Math.max(1, Math.round(long / (r.simple ? 5.4 : 4))), w = long / n, rows = Math.max(1, Math.round((down - first) / (r.simple ? 2.7 : tall && r.plain ? 2 : 1))), deep = (down - first) / rows;
+      const hangs = free(side, false), first = hangs ? 0.35 : 0, n = Math.max(1, Math.round(long / (r.simple ? 6.4 : 4))), w = long / n, rows = Math.max(1, Math.round((down - first) / (r.simple ? 3.6 : tall && r.plain ? 2 : 1))), deep = (down - first) / rows;
       for (let j = 0; j < n; j++) {
         const u = -long / 2 + (j + 0.5) * w; if (hangs) piece(EAVES[(j + (side > 0 ? 1 : 0)) % EAVES.length], side, u, 0, w, [w / 4, 1, 1]);
         for (let i = 0; i < rows; i++) { const c = luck(j, i, side * 3 + s.z0); piece(c < (r.broken ? 0.34 - i * 0.05 : 0.09) ? 'p-roof-slates-gone' : c < 0.55 ? 'p-roof-slates-a' : 'p-roof-slates-b', side, u, first + i * deep, w, [w / 4, 1, deep]); }
       }
       // A net with stones lies on it here and there, where the wind gets under the slates.
       if (!tall) for (let k = 0; k < Math.floor(long * down / 60); k++) piece('p-roof-weight', side, (luck(k, 3, s.z0) - 0.5) * (long - 3), down * (0.35 + luck(k, 5, s.x0) * 0.4), 1.6, [1.1, 1, 1.1], {}, (luck(k, 7, 1) - 0.5) * 24);
-      for (const e of [-1, 1] as const) if (!joins(e) && free(e, true)) { const m = Math.max(1, Math.round(down / (r.simple ? 2.7 : tall && r.plain ? 2 : 1))), q = down / m, turned = alongX ? side : -side; for (let i = 0; i < m; i++) piece('p-roof-verge', side, e * long / 2, i * q, 1, [e * turned, 1, q]); }
+      for (const e of [-1, 1] as const) if (!joins(e) && free(e, true)) { const m = Math.max(1, Math.round(down / (r.simple ? 3.6 : tall && r.plain ? 2 : 1))), q = down / m, turned = alongX ? side : -side; for (let i = 0; i < m; i++) piece('p-roof-verge', side, e * long / 2, i * q, 1, [e * turned, 1, q]); }
       if (r.net && hangs) piece('p-roof-hang', side, (r.net === 'n' || r.net === 'e' ? 1 : -1) * (long / 2 - 0.3), -0.3, 1, [1, 1, 1]);
       quad('rock', -long / 2, long / 2, crest, crest + side * (run + (hangs ? OUT : 0)), (_, v) => top(0, v) + 0.1, 0.14, { far: true, dim: 0.7 });
       // The boards below the slates, for whoever looks up inside; the stones of the eaves throw their shadow by themselves.
@@ -108,7 +108,7 @@ export function roofs(a: Area, tops: Floor[] = []): Piece[] {
       if (r.open) { const m = Math.max(2, Math.round(long / RAFTER)); for (let j = 0; j < m; j++) { const u = -long / 2 + (j + 0.5 + (luck(j, 13, s.z0) - 0.5) * 0.4) * long / m; quad('wood', u - 0.09, u + 0.09, crest, crest + side * (run - 0.05), (_, v) => top(u, v) - 0.08, 0.2, { near: true, dim: 0.95 }); } }
     }
     if (slope) {
-      if (!lean) { const n = Math.max(1, Math.round(long / (r.simple ? 5.4 : 4))), w = long / n; for (let j = 0; j < n; j++) { const u = -long / 2 + (j + 0.5) * w, [x, z] = at(u, crest), a0 = Math.atan((low(u - w / 2) - low(u + w / 2)) / w) * 57.29578; all.push({ x, z, look: '', part: { kind: 'glb', name: tall ? 'p-roof-ridge-far' : 'p-roof-ridge', at: [x, top(u, crest) + 0.12, z], turn: [0, alongX ? 0 : 90, alongX ? a0 : -a0], scale: [w / 4, 1, 1], ...(tall ? { color: FARTHER } : {}) } }); } }
+      if (!lean) { const n = Math.max(1, Math.round(long / (r.simple ? 6.4 : 4))), w = long / n; for (let j = 0; j < n; j++) { const u = -long / 2 + (j + 0.5) * w, [x, z] = at(u, crest), a0 = Math.atan((low(u - w / 2) - low(u + w / 2)) / w) * 57.29578; all.push({ x, z, look: '', part: { kind: 'glb', name: tall ? 'p-roof-ridge-far' : 'p-roof-ridge', at: [x, top(u, crest) + 0.12, z], turn: [0, alongX ? 0 : 90, alongX ? a0 : -a0], scale: [w / 4, 1, 1], ...(tall ? { color: FARTHER } : {}) } }); } }
       // The gables.
       for (const e of [-1, 1] as const) { if (joins(e) || !free(e, true)) continue; const [x, z] = at(e * (long / 2 - 0.16), 0), peak = run * rise; all.push({ x, z, look: 'wall', part: { kind: 'plate', points: [[-half, -0.05], [half, -0.05], [alongX ? -crest : crest, peak]], depth: 0.28, color: COLORS.wall, at: [x, s.y, z], turn: [0, alongX ? 90 : 0, 0] } }); }
     }
