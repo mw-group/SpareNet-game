@@ -13,7 +13,7 @@ const say = (what: string, data: unknown): void => (globalThis as { console?: { 
 
 export default defineGame({
   screen: { width: 960, height: 540, orientation: 'landscape' },
-  assets: { models: { figure: 'figure.glb', crate: 'crate.glb' } },
+  assets: { models: { figure: 'figure.glb', more: 'figure-more.glb', crate: 'crate.glb' } },
   actions: { move: { kind: 'stick', label: 'Move', keys: 'wasd' } },
   start: 'hall',
   scenes: {
@@ -110,6 +110,15 @@ export default defineGame({
             say('back', { file: tried(() => { v.crates = [v.stage.add('crate', { x: 4.5, z: 5 })]; }), built: tried(() => { v.stage.add('spare', { x: 5.4, y: 0.2, z: 5 }); }) });
           });
         }
+        // Motions out of a second file, while everybody is in full motion.
+        if (v.t > 3.2 && v.step === 3) {
+          v.step = 4;
+          const w = v.crowd[0], was = { clip: w.clip, time: w.time }, wrong = tried(() => w.learn('crate')), none = tried(() => w.learn('nobody')), box = tried(() => v.crates[0].learn('more')), plain = tried(() => v.stage.add(null).learn('more'));
+          w.learn('more'); const same = w.clip === was.clip && w.time === was.time && w.playing;
+          say('learned', { clips: w.clips, others: v.crowd[5].clips.length, later: v.stage.add('figure', { x: 6, z: 9 }).clips.length, same, wrong, none, box, plain, let: tried(() => ctx.release(['more'])) });
+          v.striker.play('tip'); v.crowd[1].play('tip', { flow: true, fade: 0.3 });
+        }
+        if (v.t > 3.8 && v.step === 4) { v.step = 5; say('plays what it learned', { clip: v.striker.clip, time: v.striker.time > 0, old: tried(() => v.striker.play('attack', { loop: false })) }); }
         if (v.t > 0.5 && !v.told) { v.told = true; ctx.platform.event('ready'); say('running', { walker: v.walker.clip, time: v.walker.time > 0, crowd: v.crowd.length }); }
       },
     },

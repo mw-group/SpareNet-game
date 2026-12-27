@@ -320,6 +320,14 @@ export interface Thing {
    * simply say every frame what the figure does.
    */
   play(clip: string, opts?: PlayOptions): void;
+  /**
+   * Take the clips of another loaded model (assets.models) as well, so that a figure's motions can come in more
+   * than one file: the first small, the rest once the game runs. Both files must have the same objects and bones
+   * in the same order, else it throws and says which one differs. A clip whose name is known already is replaced;
+   * the one that is running runs on. All figures placed from the same model share their clips, those placed later too.
+   * Afterwards the other file may be released.
+   */
+  learn(model: string): void;
   /** The clip that is running or ran last; '' before the first. */
   readonly clip: string;
   /** False once a clip that does not repeat has reached its end; the figure keeps its last pose. */

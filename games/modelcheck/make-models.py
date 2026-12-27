@@ -119,9 +119,7 @@ hat = f.prim(box((0, 0, 0), (0.34, 0.05, 0.34), colors=['#3a6ea5'] * 6), 2)
 picture = f.view(png(64, 64, stripes))
 inverse = f.acc([[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -y, 0, 1] for y in (0.0, 0.6, 1.2)], 'f', 'MAT4', 5126)
 wave = lambda k: math.sin(2 * math.pi * k)
-f.write(os.path.join(here, 'figure.glb'), {
-    'scene': 0, 'scenes': [{'name': 'figure', 'nodes': [0, 1]}],
-    'nodes': [
+NODES = [
         {'name': 'body', 'mesh': 0, 'skin': 0},
         {'name': 'root', 'children': [2]},
         {'name': 'spine', 'translation': [0, 0.6, 0], 'children': [3, 6]},
@@ -129,7 +127,10 @@ f.write(os.path.join(here, 'figure.glb'), {
         {'name': 'hold_top', 'translation': [0, 0.9, 0]},
         {'name': 'hat', 'translation': [0, 0.62, 0], 'mesh': 1},
         {'name': 'hold_slant', 'translation': [0.45, 0.3, 0], 'rotation': SLANT},
-    ],
+]
+f.write(os.path.join(here, 'figure.glb'), {
+    'scene': 0, 'scenes': [{'name': 'figure', 'nodes': [0, 1]}],
+    'nodes': NODES,
     'meshes': [{'name': 'body', 'primitives': [body, lamp]}, {'name': 'hat', 'primitives': [hat]}],
     'skins': [{'joints': [1, 2, 3], 'inverseBindMatrices': inverse}],
     'materials': [
@@ -143,6 +144,17 @@ f.write(os.path.join(here, 'figure.glb'), {
         clip(f, 'walk', 0.8, [(2, 'rotation', lambda k: turn_x(0.5 * wave(k))), (3, 'rotation', lambda k: turn_x(-0.3 * wave(k)))]),
         clip(f, 'attack', 0.5, [(2, 'rotation', lambda k: turn_x(1.0 * math.sin(math.pi * k))), (3, 'rotation', lambda k: turn_x(1.0 * math.sin(math.pi * k)))]),
         clip(f, 'swell', 1.0, [(3, 'scale', lambda k: (1 + k, 1 + k, 1 + k))]),
+    ],
+})
+
+# figure-more.glb: motions only, for the same bones (Thing.learn). 'tip' moves the hat, which no clip of figure.glb does; 'walk' takes the place of the other one.
+m = File()
+m.write(os.path.join(here, 'figure-more.glb'), {
+    'scene': 0, 'scenes': [{'name': 'figure', 'nodes': [0, 1]}],
+    'nodes': [{k: v for k, v in n.items() if k not in ('mesh', 'skin')} for n in NODES],
+    'animations': [
+        clip(m, 'tip', 1.0, [(5, 'translation', lambda k: (0, 0.62 + 0.5 * math.sin(math.pi * k), 0)), (2, 'rotation', lambda k: turn_z(0.3 * wave(k)))]),
+        clip(m, 'walk', 1.2, [(2, 'rotation', lambda k: turn_x(0.5 * wave(k))), (3, 'rotation', lambda k: turn_x(-0.3 * wave(k)))]),
     ],
 })
 

@@ -385,6 +385,7 @@ export class ThingImpl implements Thing {
   get time(): number { return 0; } set time(_v: number) { /* nothing to set */ }
   get speed(): number { return 1; } set speed(_v: number) { /* nothing to set */ }
   play(clip: string, _opts?: PlayOptions): void { throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}": only models from assets.models have clips`); }
+  learn(model: string): void { throw new Error(`stage3d: "${this.node.name}" cannot learn the clips of "${model}": only models from assets.models have clips`); }
   joint(bone: string, _axes?: 'bone' | 'figure'): Thing { throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}": only models from assets.models have bones`); }
   show(part: string, _on: boolean): void { throw new Error(`stage3d: "${this.node.name}" has no part "${part}": only models from assets.models have named parts`); }
   feet(_plan: FeetPlan | null): void { throw new Error(`stage3d: "${this.node.name}" has no feet: only models from assets.models have bones`); }
@@ -527,6 +528,18 @@ class FigureImpl extends ThingImpl {
     this.loop = opts.loop ?? true;
     this.then = opts.then ?? null;
     this.running = true;
+    this.dirty = true;
+  }
+
+  learn(model: string): void { this.owner.teach(this.kit, this.node.name, model); }
+  /** The model's list of moved nodes has grown: both poses keep what they hold, and the new nodes start at rest. */
+  wider(from: Int32Array): void {
+    const kit = this.kit, over = (was: Pose): Pose => {
+      const now = new Float32Array(kit.rest);
+      from.forEach((slot, node) => { if (slot >= 0) now.set(was.subarray(slot * 10, slot * 10 + 10), kit.slots[node] * 10); });
+      return now;
+    };
+    this.pose = over(this.pose); this.from = over(this.from);
     this.dirty = true;
   }
 
@@ -1026,6 +1039,24 @@ class StageImpl implements Stage3D {
     if (kit.file.nodes.some((g) => g.mesh >= 0 && g.skin < 0)) throw new Error(`stage3d: "${name}" cannot be worn: a part of it hangs on no bones`);
     for (const s of kit.skeletons) for (const path of s.joints) if (!on.stand.getChildByPath(path)) throw new Error(`stage3d: "${name}" cannot be worn by "${on.node.name}", which has no bone "${path}"`);
     return on;
+  }
+
+  /** Thing.learn: the clips of the file `model` for every figure of this kit. */
+  teach(kit: Kit, name: string, model: string): void {
+    const file = kit.file, more = this.rt.models[model];
+    if (!more) throw new Error(`stage3d: "${name}" cannot learn from "${model}": no such model is loaded`);
+    const count = Math.max(file.nodes.length, more.nodes.length);
+    for (let i = 0; i < count; i++) {
+      const a = file.nodes[i], b = more.nodes[i];
+      if (!a || !b || a.name !== b.name || a.parent !== b.parent) throw new Error(`stage3d: "${name}" cannot learn from "${model}": its object ${i} is "${b?.name ?? 'missing'}", not "${a?.name ?? 'missing'}"`);
+    }
+    // The file itself stays as it was loaded: the game may place it again after a drop.
+    const clips = { ...file.clips, ...more.clips }, moved = [...new Set([...file.moved, ...more.moved])].sort((a, b) => a - b);
+    const slots = kit.slots, grown = moved.length > file.moved.length;
+    kit.file = { ...file, clips, moved };
+    if (!grown) return;
+    kit.slots = slotsOf(kit.file); kit.rest = restPose(kit.file);
+    for (const f of this.figures) if (f.uses(kit)) f.wider(slots);
   }
 
   private addFigure(name: string, def: ThingDef): Thing {
