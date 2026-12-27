@@ -95,8 +95,18 @@ export class Play {
   }
   private probe: Probe | null = null;
   stop(): void { this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
-  start(): void { this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
-  save(): void { this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
+  start(): void { this.ctx.save.set('page', this.page); this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  save(): void { if (this.elsewhere()) return; this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
+  /** The same journey is open in a second page: only the one that was opened last writes, or an old one would undo what was done in the new one. */
+  private page = Math.random().toString(36).slice(2); private asked = 0; private away = false;
+  private elsewhere(): boolean {
+    if (!this.away && this.ready && this.ctx.save.get('page', this.page) !== this.page) this.away = true; return this.away;
+  }
+  /** Asked now and then. The older page says so and stands still; from its slip one goes on here, from where the other one stands. */
+  private second(dt: number): void {
+    if (this.open || this.waking || (this.asked -= dt) > 0) return; this.asked = 2; if (!this.elsewhere()) return;
+    this.halt(); menu.reading(this.s, this.s.say('elsewhere'), () => this.ctx.goto('play'));
+  }
   /** What people talk about later: the first weapon that is improved so far. Saves from before get it as soon as they are kept again. */
   private marks(): void { const d = this.world.deeds, most = Math.max(0, ...Object.values(d.up)); for (const n of [3, 4]) if (most >= n && !d.done.includes('up-' + n)) d.done.push('up-' + n); }
 
@@ -250,11 +260,11 @@ export class Play {
   private async finish(end: End): Promise<void> {
     const { ctx, s, world, scene, folk } = this; this.halt(); this.target = null; while (this.tending) await ctx.time.wait(0.05); if (!this.ready) return; this.ear.stop(); this.hud.leave();
     const bring = async (id: string, marks: string[]): Promise<boolean> => { const was = this.now; this.now = { step: was.step, done: [...was.done.filter((d) => !marks.includes('!' + d)), ...marks.filter((m) => m[0] !== '!')] }; try { return await this.bring(id); } finally { this.now = was; } };
-    this.last = new Last({ ctx, s, world, scene, bring, part: (id) => this.part(id), ends: folk.all.ends }, end, folk.all, () => { this.marks(); ctx.save.set('deeds', { ...world.keep(), at: null }); }, () => ctx.goto('title')); this.hold?.kill(); this.hold = null;
+    this.last = new Last({ ctx, s, world, scene, bring, part: (id) => this.part(id), ends: folk.all.ends }, end, folk.all, () => { if (this.elsewhere()) return; this.marks(); ctx.save.set('deeds', { ...world.keep(), at: null }); }, () => ctx.goto('title')); this.hold?.kill(); this.hold = null;
   }
 
   /** He has just taken up what he lost when he died. */
-  private took = false; private again = false;
+  private took = false; private again = false; /** This death has been kept. */ private lost = false;
   private lighter(): void { if (this.again) { this.again = false; this.hud.learned('now-lay'); } }
 
   update(dt: number): void {
@@ -266,7 +276,10 @@ export class Play {
       if (this.talk) { this.hears(); } else { this.hands(dt); this.ends(dt); this.trade(dt); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();
-      if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
+      if ((this.saveT -= dt) <= 0 && h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) { this.saveT = 15; this.save(); }
+      // A page that is closed while he lies there does not give him back what he has lost.
+      if (!w.dead) this.lost = false; else if (!this.lost && w.dead > STEP) { this.lost = true; this.save(); }
+      this.second(dt);
       if (w.dead > 3.4) void this.wake();
     }
     const down = this.scene.lift; if (down && !this.open && down.step(dt)) { w.released(down.it); this.scene.lift = null; } if (this.at) w.near = null;
@@ -411,6 +424,7 @@ export class Play {
       case 'shed': s.burst('lead', chest(n.who), 10, 3, 0.9, 1.4); break;
       case 'died':
         if (n.who === h) { u.big('dead', 3.6, 20, 0.3); this.target = null; fell(w.deeds, n.by?.sort ?? 'fall'); } else if (n.who.sort !== 'shadow') { s.burst('dust', feet(n.who), 6, 1.4, 0.8, 1.4); }
+        if (n.who !== h && !w.dead) this.save();
         break;
       case 'landed': if (n.deep > 2) s.landed(n.who); s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
       case 'weight': s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); break;

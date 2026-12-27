@@ -439,6 +439,8 @@ export interface Deeds {
   /** The stage each person's story stands at. */
   people: Record<string, string>;
   deaths: number; time: number;
+  /** Who was struck down since the last rest: whoever comes back in the middle of the way does not find them on their feet around him. */
+  down?: string[];
 }
 
 export const STEP = 1 / 60;

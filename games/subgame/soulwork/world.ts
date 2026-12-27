@@ -143,12 +143,13 @@ export class World implements Field {
   constructor(parts: Parts, areas: Area[], deeds: Deeds, seed = 7) {
     this.parts = parts; this.deeds = deeds; this.seed = seed;
     this.ground = parts.ground(areas); this.hero = parts.hero(deeds); this.walk = new Walk(this);
+    if (deeds.at) this.felled = new Set(deeds.down);
     this.add(areas);
     // In a game begun before the flask was hers to give he has it, and what was done for it by then is counted once.
     if (deeds.flask === undefined && parts.flask) deeds.flask = parts.flask.of(deeds);
     if (deeds.at === null) this.rested = this.now; parts.refit(this, deeds, deeds.at === null); this.hot = !!parts.hot?.(this, deeds);
     // The land may have been built anew since then: where nothing is under him any more he wakes at his lamp.
-    if (deeds.at && !this.areaAt(deeds.at[0], deeds.at[1], deeds.at[2], 1)) deeds.at = null;
+    if (deeds.at && !this.areaAt(deeds.at[0], deeds.at[1], deeds.at[2], 1)) { deeds.at = null; this.raiseAll(); }
     if (deeds.at) { this.walk.put(this.hero, ...deeds.at); if (deeds.hp > 0) this.hero.hp = Math.min(deeds.hp, this.hero.hpMax); if (deeds.drinks >= 0) this.hero.drinks = deeds.drinks; } else this.toRest();
     this.settle(this.areas);
     this.look();
@@ -637,6 +638,6 @@ export class World implements Field {
     d.area = (s && this.areaAt(s.x, s.y, s.z, 1)) || this.here;
     d.at = h.stance === 'dead' || this.room || !s ? null : [s.x, s.y, s.z, h.face]; d.hp = h.hp; d.drinks = h.drinks;
     // What others have of his, and what he has thrown, is his again when he goes on.
-    const all = JSON.parse(JSON.stringify(d)) as Deeds; all.weight += this.all.reduce((n, f) => n + (f.holds ?? 0), 0) + this.parts.owed(h); return all;
+    const all = JSON.parse(JSON.stringify(d)) as Deeds; all.down = [...this.felled]; all.weight += this.all.reduce((n, f) => n + (f.holds ?? 0), 0) + this.parts.owed(h); return all;
   }
 }
