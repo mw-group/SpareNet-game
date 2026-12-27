@@ -141,7 +141,7 @@ export class Hud {
   voice(id: string, text: string, at: { x: number; y: number } | null): void {
     const s = this.s, h = this.heard; if (h && (!at || h.id !== id || h.text !== text)) { h.slip.go(0.25); this.heard = null; } if (!at || !text) return;
     if (!this.heard) { const size = s.touch ? 27 : 21, q = new Slip(s, 0, 0, 100, size * 2 + 4, 0.8, L.hud, [0, -8, 0]), b = q.word(0, 0, text, size, INK, { at: 1, head: true }), w = b.w + 52; q.drop(b); q.w = w; q.pic('slip', 0, 0, w, q.h, 0.86); q.mid(18, 0, w - 36, q.h - 5, text, size, INK, { head: true }); this.heard = { id, text, slip: q.come(0, 0.3) }; }
-    const q = this.heard.slip, e = s.edge; q.x = Math.max(e.l + 20 + q.w / 2, Math.min(e.r - (s.touch ? 250 : 20) - q.w / 2, at.x)); q.y = Math.min(q.x - q.w / 2 < this.p.x + this.p.w / 2 + 12 ? this.p.y - this.p.h / 2 - q.h / 2 - 10 : 230, at.y); q.all();
+    const q = this.heard.slip, e = s.edge; q.x = Math.max(e.l + 20 + q.w / 2, Math.min(e.r - (s.touch ? 276 : 20) - q.w / 2, at.x)); q.y = Math.min(q.x - q.w / 2 < this.p.x + this.p.w / 2 + 12 ? this.p.y - this.p.h / 2 - q.h / 2 - 10 : 230, at.y); q.all();
   }
   private cries: { body: Body; it: Slip; t: number }[] = [];
   /** Words over the head of a foe, for as long as one needs to read three of them. */
