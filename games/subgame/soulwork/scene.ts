@@ -28,6 +28,7 @@ import { FILL, bands, dimmed, dressing, LIGHT, shadeOf, tone, type Dressed } fro
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
+import { soundless } from './sounds';
 import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
 import { DEG } from './types';
 import type { World } from './world';
@@ -253,10 +254,16 @@ export class Scene {
     let from = Date.now(); for (const _ of laying(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); }
     // The files of what lies behind go first, or for a moment there would be more on the card than it holds.
     while (this.going.length) { this.sweep(this.going[0], 4); await breath(); if (this.over) return false; }
-    this.coming = needs(a, this.flat); await this.ctx.load([...this.coming, ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); from = Date.now();
+    this.coming = needs(a, this.flat); await this.ctx.load([...this.coming.filter(soundless), ...COPIED.filter((n) => ALWAYS.includes(n))]); await breath(); from = Date.now();
     // A file that did not come is only missed here: then nothing of the area stays, and it is fetched again later.
     try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { this.coming = []; await breath(); if (!this.over) { this.drop(a.id); this.ctx.release(COPIED); } return false; }
-    this.coming = []; this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
+    void this.voices(this.coming.filter((n) => !soundless(n))); this.coming = []; this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
+  }
+  /** What only the foes of an area are heard with comes after it, and nobody waits for it. If its area is gone by then, it goes too: a file on its way cannot be let go. */
+  private still = new Set<string>();
+  private async voices(files: string[]): Promise<void> {
+    for (const n of files) this.still.add(n); await this.ctx.load(files); for (const n of files) this.still.delete(n); if (this.over) return;
+    const used = new Set([...this.coming, ...[...this.built.values()].flatMap((q) => q.needs)]), free = files.filter((n) => !used.has(n)); if (free.length) this.ctx.release(free);
   }
   /** Takes an area away that the world has let go, with every file no other area uses. */
   drop(id: string): void {
@@ -280,7 +287,7 @@ export class Scene {
   private coming: string[] = [];
   private sweep(b: Built, most: number): void {
     for (const m of b.models.splice(0, most)) if (![...this.built.values()].some((q) => q.models.includes(m))) this.stage.drop(m); if (b.models.length) return; this.going.splice(this.going.indexOf(b), 1);
-    const used = new Set([...this.coming, ...[...this.built.values()].flatMap((q) => q.needs)]), free = b.needs.filter((n) => !used.has(n) && !this.near.keeps(n)); if (free.length) this.ctx.release(free);
+    const used = new Set([...this.coming, ...[...this.built.values()].flatMap((q) => q.needs)]), free = b.needs.filter((n) => !used.has(n) && !this.near.keeps(n) && !this.still.has(n)); if (free.length) this.ctx.release(free);
   }
 
   /** This file goes: whoever is made of it is taken off the stage, and made anew when it is back. False if an area itself has need of it, as of a weapon that lies there. */

@@ -5,7 +5,7 @@
 // that strikes, so that a frozen or a quickened body stays in time with its sound.
 
 import type { Ctx, Loop } from '../../../../engine/api/core';
-import { hear, MUSIC, SOUNDS } from '../sounds';
+import { hear, MUSIC, soundless, SOUNDS } from '../sounds';
 import type { Area, Body, Deeds, Field, News, Spot } from '../types';
 import { floats } from '../guide';
 import { sill } from '../street';
@@ -240,6 +240,8 @@ const GREATS = ['great-swing', 'hit-great', 'great-falls'], ITEMS: Record<string
 const SCALE = ['scale-moves', 'scale-greater'];
 /** What is not fetched at the start of the game. */
 export const VOICED = [...new Set(Object.keys(VOICES).flatMap(voices))], LATER_HEARD = [...LONG, ...VOICED, ...new Set(Object.keys(PLACES).flatMap(local)), ...new Set(Object.values(ITEMS).flatMap(every)), ...SCALE, ...Object.keys(SOUNDS).filter((n) => n.startsWith('end-'))];
+/** What is heard everywhere. On a slow line it would take the first seconds away from what has to be seen, so the engine does not send for it by itself: the sheets' own sounds come with the title, the others as soon as he can walk. */
+export const PLAIN = Object.keys(SOUNDS).filter((n) => !LATER_HEARD.includes(n) && !soundless(n)), SHEETS_HEARD = PLAIN.filter((n) => n.startsWith('ui-'));
 /** What a thing that comes down sounds like: by the name of its place, else always the same one for the same place. */
 const DOWN = ['drop-wardrobe', 'drop-bed', 'drop-chairs'], WHISTLE = 1.2;
 /** Of what a floor is made; everything else is stone. What is drawn there counts (GROUND and LAND in models.ts), and a roof is drawn as something else in most areas: see ROOFS. */

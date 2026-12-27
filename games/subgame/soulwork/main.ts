@@ -14,8 +14,9 @@ import { IMAGES, LATER, MODELS } from './models';
 import { UI_LATER, UI_NOW } from './slips';
 import { SHEETS } from './ui-atlas';
 import { BUTTONS, ahead, playScene } from './play';
+import { Fetching } from './slips';
 import { probe } from './probe';
-import { LATER_HEARD } from './sound/ear';
+import { LATER_HEARD, PLAIN, SHEETS_HEARD } from './sound/ear';
 import { MUSIC, SOUNDS } from './sounds';
 import type { Deeds } from './types';
 
@@ -26,7 +27,7 @@ export default defineGame({
   screen: { width: 1280, height: 720, orientation: 'landscape', fill: true },
   soundRate: 32000,
   soundPitch: true,
-  assets: { effects: ['relief', 'lit'], models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, later: [...LATER, ...LATER_HEARD, ...Object.keys(UI_LATER), 'ui-things'], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
+  assets: { effects: ['relief', 'lit'], models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, later: [...LATER, ...LATER_HEARD, ...PLAIN, ...Object.keys(UI_LATER), 'ui-things'], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
@@ -49,7 +50,11 @@ export default defineGame({
       controls: 'none',
       async enter(ctx) {
         probe?.save(ctx); page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const s = new Screen(ctx); ctx.release(Object.keys(UI_LATER)); await ctx.load(['far-hills', `word-${s.lang}-title`]);
-        title(s, !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => ctx.goto('play', { fresh })); page = s; void ahead(ctx, () => page === s);
+        // Whoever has pressed waits here, where there is something to see, and is told that something is on its way.
+        let begun = false; const there = (): boolean => page === s;
+        title(s, !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => {
+          if (begun) return; begun = true; s.shutAll(); const note = new Fetching(s, 0.4, 250); void ahead(ctx, there, fresh, (k) => note.far(k)).then(() => { if (there()) ctx.goto('play', { fresh }); });
+        }); page = s; void ctx.load(SHEETS_HEARD); void ahead(ctx, () => there() && !begun);
       },
       update(_ctx, dt) { page?.update(dt); },
       leave() { page = null; },

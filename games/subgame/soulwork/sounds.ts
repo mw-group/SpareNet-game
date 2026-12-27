@@ -1,6 +1,7 @@
 // Written by sound/install.mjs: run it again instead of changing this file.
 // The sounds themselves are computed by sound/fight.py, sound/world.py, sound/field.py, sound/kin.py, sound/pillar.py, sound/small.py, sound/door.py, sound/ui.py, sound/guide.py, sound/cast.py, sound/low.py, sound/street.py, sound/bear.py, sound/high.py, sound/chain.py, sound/tools.py, sound/shots.py, sound/last.py, sound/five.py, sound/bite.py, sound/swing.py; what each one is for stands in art-tool/sound/briefs/soulwork.json, soulwork-world.json, soulwork-field.json, soulwork-kin.json, soulwork-pillar.json, soulwork-small.json, soulwork-door.json, soulwork-ui.json, soulwork-guide.json, soulwork-cast.json, soulwork-low.json, soulwork-street.json, soulwork-bear.json, soulwork-high.json, soulwork-chain.json, soulwork-tools.json, soulwork-shots.json, soulwork-last.json, soulwork-five.json, soulwork-bite.json, soulwork-swing.json.
 import type { Ctx } from '../../../engine/api/core';
+import { IMAGES, MODELS } from './models';
 
 export const SOUNDS: Record<string, string> = {
   swing1: 'sfx/swing1.wav',
@@ -964,3 +965,6 @@ export function hear(ctx: Ctx, name: string, options?: { volume?: number; rate?:
   // The menus and the notes are not in the place he stands in.
   ctx.audio.play(name, name.startsWith('ui-') ? { ...options, echo: 0 } : options);
 }
+
+/** What is only heard is not waited for: until it has come it is silent. A door is heard and seen under one name, and what is seen has to be there. */
+export const soundless = (name: string): boolean => !SOUNDS[name] || !!MODELS[name] || !!IMAGES[name];

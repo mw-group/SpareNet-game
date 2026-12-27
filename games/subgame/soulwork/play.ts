@@ -6,7 +6,7 @@ import * as gear from './gear/gear';
 import { Hud } from './hud';
 import { Hold, Last, type Spot3 } from './last';
 import { H, L, PAPER, Screen, W } from './kit';
-import { UI_LATER } from './slips';
+import { Fetching, UI_LATER } from './slips';
 import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import { probe, type Probe } from './probe';
@@ -18,10 +18,10 @@ import { ALWAYS, LATER } from './models';
 import { held as offered, pay, sill, Voices } from './street';
 import { first } from './near';
 import { fell, Guide, laid, lucky, present, roll, stand, turned, waits, type GuideWords } from './guide';
-import { Ear, VOICED } from './sound/ear';
+import { Ear, PLAIN, VOICED } from './sound/ear';
 import { SOFT } from './fight/index';
 import { chips, drives, feel, gives } from './fight/weight';
-import { hear } from './sounds';
+import { hear, soundless } from './sounds';
 import { Shots, type End } from './sound/shots';
 import { LiftDown } from './lift-down';
 import { Folk, type People } from './talk';
@@ -30,6 +30,8 @@ import { fresh, still, World } from './world';
 
 /** What a finger finds on the screen. */
 export const BUTTONS = ['move', 'use', 'drink', 'roll', 'light', 'guard', 'heavy', 'lock'];
+/** After so many seconds before an empty sheet he is told what he waits for. */
+const PATIENCE = 1.5;
 /** Held longer than this, the roll button means running. */
 const TAP = 0.2;
 /** Where he comes to himself the lamp stands at his back, just where the eye would be: it begins so many degrees to the side. */
@@ -298,7 +300,11 @@ export class Play {
     // Whoever has sat down is not fought any more: no name and no stroke of blood.
     this.hud.update(dt, w.boss && w.boss.stance !== 'dead' && !w.parts.lain?.(w.boss) ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk && !this.view, this.open || !!this.talk);
     this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
+    // Whoever looks at nothing for longer than this is told what he waits for.
+    if (this.lidTo && a > 0.95 && !w.dead) this.shut += dt; else if (!this.lidTo) this.shut = 0;
+    if (this.shut > PATIENCE) this.note ??= new Fetching(this.s, 0); else if (this.note) { this.note.gone(); this.note = null; }
   }
+  private shut = 0; private note: Fetching | null = null;
   // ───────── The land comes and goes ─────────
   /** First what lies far behind goes, then what lies ahead is fetched, one area at a time. */
   private async tend(): Promise<void> {
@@ -472,11 +478,14 @@ export class Play {
 }
 
 /** While the title is up: what the play begins with is sent for, so that it is there when the button is pressed. Nothing waits for it, and what does not come is fetched again by the play itself. */
-export async function ahead(ctx: Ctx, there: () => boolean): Promise<void> {
+export async function ahead(ctx: Ctx, there: () => boolean, anew = false, far: (share: number) => void = () => undefined): Promise<void> {
   try {
-    const c = ctx.content, old = ctx.save.get<Deeds | null>('deeds', null), place = old ? (old.at ? old.area : old.restArea) : '', i = Math.max(0, Array.from({ length: c.count('areas') }, (_, n) => c.info<Known>('areas', n)?.id).indexOf(place));
-    const a = asOf(await c.get<Area>('areas', i), nowOf({ ...fresh(''), ...old })), rest = a.rests.find((r) => r.id === old?.rest) ?? a.rests[0], at = old?.at ?? rest?.at; if (!there()) return;
-    await ctx.load([...ALWAYS, ...needs(a, flatGround(ctx)), ...(at ? first([a], { x: at[0], y: at[1], z: at[2] }, (old ?? (await c.get<gear.GearTables>('gear')).start).worn) : [])]);
+    const c = ctx.content, old = anew ? null : ctx.save.get<Deeds | null>('deeds', null), place = old ? (old.at ? old.area : old.restArea) : '', i = Math.max(0, Array.from({ length: c.count('areas') }, (_, n) => c.info<Known>('areas', n)?.id).indexOf(place));
+    const a = asOf(await c.get<Area>('areas', i), nowOf({ ...fresh(''), ...old })), rest = a.rests.find((r) => r.id === old?.rest) ?? a.rests[0], at = old ? old.at ?? rest?.at : a.start ?? rest?.at; if (!there()) return;
+    const files = [...new Set([...ALWAYS, ...needs(a, flatGround(ctx)).filter(soundless), ...(at ? first([a], { x: at[0], y: at[1], z: at[2] }, (old ?? (await c.get<gear.GearTables>('gear')).start).worn) : [])])];
+    // How much of it is there, by a rough guess at how large each file is: he himself is by far the largest.
+    const size = (n: string): number => (n === 'hero' ? 160 : /^p-|-far$/.test(n) ? 1 : 12), all = files.reduce((n, f) => n + size(f), 0); let got = 0;
+    await Promise.all(files.map((n) => ctx.load([n]).then(() => { got += size(n); far(got / all); })));
   } catch (e) { console.warn('ahead', e); /* without the net the play says so */ }
 }
 
@@ -496,8 +505,8 @@ export function playScene(): SceneDef {
       const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
       for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));
       // What an earlier play has left behind goes first.
-      const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, flatGround(ctx))), ...first(areas, world.hero, deeds.worn)]; ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files);
-      play = new Play(ctx, world, texts, known, folk, guide, raw, now); play.voices = new Voices(people.voices, people.later); play.start();
+      const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, flatGround(ctx))), ...first(areas, world.hero, deeds.worn)], heard = files.filter((n) => !soundless(n)); ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files.filter(soundless));
+      play = new Play(ctx, world, texts, known, folk, guide, raw, now); play.voices = new Voices(people.voices, people.later); play.start(); void ctx.load(heard).then(() => ctx.load(PLAIN));
     },
     update(_ctx, dt) { play?.update(dt); },
     leave() { play?.stop(); play = null; },
