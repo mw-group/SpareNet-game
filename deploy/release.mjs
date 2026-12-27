@@ -28,6 +28,8 @@
 
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { resolve4 } from 'node:dns';
+import { get } from 'node:https';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -275,7 +277,11 @@ wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: joi
 // The website sends every player there, so it is built only once the address answers. A new one needs some minutes for its name and certificate.
 let answers = '';
 for (let i = 0; i < 60; i++) {
-  try { const r = await fetch(`${play}/config.json`); await r.json(); answers = r.ok ? 'yes' : ''; } catch { answers = ''; }
+  // The name is looked up past the memory of this computer, which keeps "there is no such name" for up to half an hour.
+  answers = await new Promise((done) => {
+    const lookup = (name, o, say) => resolve4(name, (e, found) => (e ? say(e) : o.all ? say(null, found.map((address) => ({ address, family: 4 }))) : say(null, found[0], 4)));
+    get(`${play}/config.json`, { lookup, timeout: 8000 }, (r) => { r.resume(); done(r.statusCode === 200 ? 'yes' : ''); }).on('error', () => done('')).on('timeout', function () { this.destroy(); });
+  });
   if (answers) break;
   await new Promise((r) => setTimeout(r, 10_000));
 }
