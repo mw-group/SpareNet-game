@@ -466,9 +466,13 @@ export class World implements Field {
 
   // ───────── Dying and resting ─────────
   /** What the hero carried stays where he last stood safely. An older heap is gone. */
+  /** Chooses where his weight comes to lie, by what the eye sees. */
+  lays: (() => Spot) | null = null;
+  /** He fell where he stood: on firm ground, that he has not dropped down to or ridden to in the last second. There the weight may lie beside him. */
+  private onFoot(): boolean { const h = this.hero, y = this.ground.floorAt(h.x, h.z, h.y + 0.3), way = [h, ...this.walk.safe]; return h.way === 'ground' && !this.walk.ride && this.walk.safe.length > 0 && y !== null && Math.abs(y - h.y) < 0.3 && way.every((q, i) => !i || Math.abs(q.y - way[i - 1].y) < 0.6); }
   private lose(): void {
     for (const f of this.all) if (f.holds) this.deeds.weight += this.parts.repay(f);
-    const n = Math.max(0, this.deeds.weight - (this.parts.keeps?.(this.deeds) ?? 0)), at = { ...(this.walk.safe[this.walk.safe.length - 1] ?? this.hero) }; if (!this.walk.safe.length) at.y = this.ground.floorAt(at.x, at.z, at.y + 0.3) ?? at.y;
+    const n = Math.max(0, this.deeds.weight - (this.parts.keeps?.(this.deeds) ?? 0)), at = this.lays && this.onFoot() ? this.lays() : { ...(this.walk.safe[this.walk.safe.length - 1] ?? this.hero) }; if (!this.walk.safe.length) at.y = this.ground.floorAt(at.x, at.z, at.y + 0.3) ?? at.y;
     if (n > 0) { const l = this.parts.leave(this.deeds, n, [at.x, at.y, at.z]); this.deeds = l.deeds; this.bearer = null; if (l.lost) this.news.push({ t: 'lost-weight', count: l.lost }); this.news.push({ t: 'dropped', count: n }); }
     this.deeds.deaths++; this.deeds.at = null;
   }

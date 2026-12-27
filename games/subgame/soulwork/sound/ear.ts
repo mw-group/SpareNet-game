@@ -513,7 +513,7 @@ export class Ear {
       case 'fell': if (n.who.sort === 'leaner' && n.who.loose) this.play('lean-over', n.who); break;
       case 'landed': if (n.deep < 30 && n.who === h && this.floor(h) === 'water') this.splashes(); if (n.deep < 30) this.play({ link: 'land-link', felt: 'land-felt', straw: 'land-felt', grass: 'land-grass', water: 'land-grass' }[this.floor(n.who)] ?? 'land', n.who === h ? null : n.who, Math.min(1, 0.4 + n.deep * 0.12)); break;
       case 'weight': this.after(0.6, 'weight'); break;
-      case 'dropped': this.after(1.5, 'weight-left', 0.8); break;
+      case 'dropped': this.after(0.66, 'weight-left', 0.22); this.after(0.96, 'weight-left', 0.16); this.after(1.6, 'weight-left', 0.8); break;
       case 'laid-down': this.play('weight-left'); break;
       case 'picked-up': this.play('weight-back'); break;
       case 'lit': this.play('lamp-lit'); if (w.deeds.lit.length > 1) this.lowers = 3; break;

@@ -82,6 +82,23 @@ export class Play {
     return null;
   }
 
+  /** Where the weight comes to lie when he falls: near him, on even ground, where the eye sees it and neither he nor a slip hides it. Else at his feet. */
+  private lay(): Spot {
+    const g = this.world.ground, h = this.world.hero, { eye, at, fov } = this.eye.look, { full } = this.ctx.screen, n = Math.hypot(at.x - eye.x, at.y - eye.y, at.z - eye.z) || 1, f = { x: (at.x - eye.x) / n, y: (at.y - eye.y) / n, z: (at.z - eye.z) / n };
+    const flat = Math.hypot(f.x, f.z) || 1e-6, side = { x: -f.z / flat, z: f.x / flat }, up = { x: -f.y * f.x / flat, y: flat, z: -f.y * f.z / flat }, tan = Math.tan(fov / 2 / DEG);
+    // From -1 to 1 across the picture and up it.
+    const seen = (q: Spot, high: number): { x: number; y: number } | null => { const x = q.x - eye.x, y = q.y + high - eye.y, z = q.z - eye.z, d = x * f.x + y * f.y + z * f.z; return d < 0.5 ? null : { x: (x * side.x + z * side.z) / d / tan / (full.width / full.height), y: (x * up.x + y * up.y + z * up.z) / d / tan }; };
+    const even = (x: number, z: number): number | null => { const y = g.floorAt(x, z, h.y + 0.4); if (y === null || Math.abs(y - h.y) > 0.5) return null; for (let i = 0; i < 8; i++) { const q = g.floorAt(x + Math.sin(i * 0.785) * 0.45, z + Math.cos(i * 0.785) * 0.45, y + 0.3); if (q === null || Math.abs(q - y) > 0.2) return null; } return y; };
+    const him = seen(h, 0.5)?.x ?? 0; let best: Spot | null = null, most = -9;
+    for (const far of [1.4, 1.1, 0.8, 0.5]) for (let i = 0; i < 24; i++) {
+      const a = i * Math.PI / 12, x = h.x + Math.sin(a) * far, z = h.z + Math.cos(a) * far, y = even(x, z); if (y === null) continue; const q = { x, y, z }, low = seen(q, 0), top = seen(q, 0.55); if (!low || !top) continue;
+      if (Math.abs(low.x) > 0.5 || low.y < -0.85 || top.y > (Math.abs(low.x) < 0.34 ? -0.2 : 0.4)) continue;
+      if (g.ray({ x: h.x, y: h.y + 0.7, z: h.z }, { x, y: y + 0.4, z }, 0.25) < 1 || g.ray(eye, { x, y: y + 0.35, z }, 0.05) < 1) continue;
+      const mark = Math.min(0.3, Math.abs(low.x - him)) * 4 + far * 0.4 - Math.abs(low.x) * 0.4; if (mark > most) { most = mark; best = q; }
+    }
+    return best ?? { x: h.x, y: g.floorAt(h.x, h.z, h.y + 0.4) ?? h.y, z: h.z };
+  }
+
   /** He comes to the first lamp and has not touched it yet; or she has something to remind him of. */
   private meets(): void {
     const w = this.world, h = w.hero, met = w.deeds.done.includes('guide-met'); if ((met && (!this.guide.ships(w.deeds) || this.hud.unsaid.length)) || !present(w.deeds) || h.way !== 'ground' || w.foes.some((f) => w.parts.awake(f))) return;
@@ -92,7 +109,7 @@ export class Play {
     for (const a of raw) this.raw.set(a.id, a); this.now = now;
     this.folk = world.folk = folk; folk.rested(world.deeds); this.guide = guide;
     this.ear = new Ear(ctx, world);
-    this.ctx = ctx; this.world = world; this.t = t; this.known = world.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
+    this.ctx = ctx; this.world = world; world.lays = () => this.lay(); this.t = t; this.known = world.known = known; this.s = new Screen(ctx); this.scene = new Scene(ctx, world, cutOf);
     this.hud = new Hud(this.s, world, ctx.save.get<string[]>('learned', []), () => this.pause());
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? this.beside() : 0);
   }
@@ -443,7 +460,7 @@ export class Play {
         break;
       case 'landed': if (n.deep > 2) s.landed(n.who); s.burst('dust', feet(n.who), 5, 1.4, 0.5); break;
       case 'weight': s.burst('lead', chest(h), 4, 0.8, 0.5, 0.6); if (u.learned('first-weight') && w.deeds.lit.length < 2) u.tell(say('first-weight'), 3.6); break;
-      case 'dropped': break;
+      case 'dropped': this.scene.drops(); break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
       case 'picked-up': this.took = true; u.tell(say('regained'), 2.6); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
       case 'laid-down': laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;

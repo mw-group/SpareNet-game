@@ -242,7 +242,7 @@ export class Scene {
     s.model('shade', [{ kind: 'cylinder', radius: 1, height: 0.02, color: '#1b1a187a', bright: true }], 'clear'); s.model('pillow', [{ kind: 'box', size: [0.72, 0.2, 0.46], at: [0, 0.11, 0], color: '#cfcabf', bevel: 0.09 }]);
     s.model('junk', [{ kind: 'box', size: [1.1, 1.5, 0.6], color: '#4a443d', bevel: 0.04 }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [-0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.46, 1.2, 0.06], at: [0.25, 0, 0.32], color: '#6a6258' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [0.45, -0.9, 0.2], color: '#37322d' }, { kind: 'box', size: [0.09, 0.4, 0.09], at: [-0.45, -0.9, 0.2], color: '#37322d' }]);
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
-    this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
+    this.heap = s.add('heap', { visible: false }); this.heapGlow = s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero); if (this.hero instanceof Figure) this.hero.onGround((x, z, y) => world.ground.floorAt(x, z, y));
     for (const n of movesOf(world.deeds.worn.right)) this.learns(n);
@@ -511,6 +511,31 @@ export class Scene {
   burst(model: 'spark' | 'ink' | 'chip' | 'dust' | 'lead', at: Spot, count: number, speed: number, long: number, size = 1, to = 0, fan = 360): void {
     for (let i = 0; i < Math.min(count, MOST[model]); i++) { const s = this.one(model, at.x, at.y, at.z, long * (0.6 + Math.random() * 0.5), size * (0.6 + Math.random() * 0.6)), a = (to + (Math.random() - 0.5) * fan) / DEG, v = speed * (0.4 + Math.random() * 0.8); s.vx = Math.sin(a) * v; s.vz = Math.cos(a) * v; s.vy = model === 'dust' ? 0.5 : speed * (0.3 + Math.random() * 0.9); if (model === 'dust') s.grow = 1.4; }
   }
+  // ───────── What he carried falls from him ─────────
+  private heapGlow!: Thing; private heapCome = 1; private fallT = 99; private lumps: { it: Thing; from: Spot; mid: Spot; to: Spot; wait: number; size: number }[] = [];
+  /** He has died with weight on him: a few lumps slide from his chest and roll to where it will lie. */
+  drops(): void {
+    const w = this.world, h = w.hero, d = w.deeds.drop; for (const l of this.lumps) l.it.remove(); this.lumps = []; this.fallT = 99; if (!d) return;
+    // Fallen off an edge, he lies far below it: there they only roll the last piece along the edge.
+    const [x, y, z] = d.at, firm = (px: number, pz: number): boolean => { const q = w.ground.floorAt(px, pz, y + 0.4); return q !== null && Math.abs(q - y) < 0.4; }, far = Math.hypot(h.x - x, h.z - z), deep = Math.abs(h.y - y) > 1.2, reach = (): number => { let m = 0; while (m < 1.4 && firm(x + (h.x - x) / far * (m + 0.3), z + (h.z - z) / far * (m + 0.3))) m += 0.1; return m; }, k = deep && far > 0.01 ? Math.min(far, reach()) / far : 1, sx = x + (h.x - x) * k, sz = z + (h.z - z) * k;
+    const floor = (px: number, pz: number): number => w.ground.floorAt(px, pz, y + 0.6) ?? y; this.fallT = 0;
+    for (let i = 0; i < 4; i++) {
+      const a = (i * 97 + 40) / DEG, off = 0.12 + (i % 2) * 0.1, out = 0.3 + off * 0.5, ends = firm(x + Math.sin(a) * (out + 0.1), z + Math.cos(a) * (out + 0.1)) ? out : 0.05, tx = x + Math.sin(a) * ends, tz = z + Math.cos(a) * ends, m = 0.16, off2 = firm(sx + (x - sx) * m + Math.sin(a) * off * 1.6, sz + (z - sz) * m + Math.cos(a) * off * 1.6) ? off : 0, mx = sx + (x - sx) * m + Math.sin(a) * off2, mz = sz + (z - sz) * m + Math.cos(a) * off2, size = 1.25 + (i * 7 % 4) * 0.22;
+      const mid = { x: mx, y: floor(mx, mz) + 0.04 * size, z: mz }, it = this.stage.add('chip', { visible: false }); it.scale(size * (0.8 + (i % 3) * 0.2), size * (0.75 + (i % 2) * 0.3), size * (1.25 - (i % 3) * 0.2));
+      this.lumps.push({ it, from: { x: sx + Math.sin(a) * 0.1, y: deep ? mid.y : h.y + 0.8, z: sz + Math.cos(a) * 0.1 }, mid, to: { x: tx, y: floor(tx, tz) + 0.04 * size, z: tz }, wait: 0.3 + i * 0.13, size });
+    }
+  }
+  /** Moves them. Gives how far the heap has come out: 0 while they roll, 1 when its light is whole. They stay beside it until it is taken up. */
+  private falls(dt: number, d: { at: number[] } | null | undefined): number {
+    if (!this.lumps.length) return 1; if (!d || this.world.bearer) { for (const l of this.lumps) l.it.remove(); this.lumps = []; return 1; }
+    this.fallT += dt; const FALL = 0.36, ROLL = 0.8;
+    for (const l of this.lumps) {
+      const t = this.fallT - l.wait; if (t < 0) continue; l.it.visible = true; const p = Math.min(1, t / FALL), r = Math.max(0, Math.min(1, (t - FALL) / ROLL)), e = 1 - (1 - r) ** 3;
+      const at = (a: number, b: number, c: number): number => (r > 0 ? b + (c - b) * e : a + (b - a) * p); l.it.x = at(l.from.x, l.mid.x, l.to.x); l.it.z = at(l.from.z, l.mid.z, l.to.z);
+      l.it.y = r > 0 ? Math.max(l.mid.y + (l.to.y - l.mid.y) * e, (this.world.ground.floorAt(l.it.x, l.it.z, Math.max(l.mid.y, l.to.y) + 0.5) ?? -1e9) + 0.04 * l.size) : l.from.y + (l.mid.y - l.from.y) * p * p; l.it.rx = e * 540 + l.size * 90; l.it.ry = Math.atan2(l.to.x - l.mid.x, l.to.z - l.mid.z) * DEG;
+    }
+    const k = this.fallT - 0.3 - 3 * 0.13 - FALL - ROLL * 0.7; return k <= 0 ? 0 : Math.max(0.01, Math.min(1, k));
+  }
   /** What the big one throws up: dark water and small weights, far out while it bites, and once in a heap before its feet. */
   private spout(b: Body, dt: number): void {
     const c = b.stance === 'act' ? this.cut(b) : null, spew = !!c && b.move === 'spew' && b.t > c.hit - 0.1 && b.t < c.miss, all = b.move === 'retch' && b.stance === 'act' && b.t > 1.9 && b.t < 2.9; if (dt <= 0 || (!spew && !all)) return;
@@ -737,7 +762,7 @@ export class Scene {
       if (l) { const [x, z] = [l.low[0], l.low[2]]; it.x = rope.x = x; it.z = rope.z = z; it.y = l.low[1] + (l.high[1] - l.low[1]) * this.leadAt - 0.25; rope.y = it.y + 0.94; rope.scale(1, Math.max(0.1, l.high[1] + 6 - rope.y), 1); } else { it.remove(); rope.remove(); this.lead = null; }
     }
     // Carried off, it rides on somebody's back, and its light is seen from afar.
-    const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
+    const h = w.deeds.drop, c = w.bearer; const come = this.falls(real, h); on(this.heap, !!h && come > 0); if (h) { if (come !== this.heapCome) this.heapGlow.scale(0.42 * Math.max(0.01, this.heapCome = come)); this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale((0.8 + Math.min(1, h.weight / 60)) * (0.4 + 0.6 * Math.min(1, come / 0.4))); }
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)]).concat(wearOf(show), wearOf(this.clothes)), w.ground);
     for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) { if (side === 'right' && this.arms.right !== n) void this.learn(movesOf(n)); this.arms[side] = n; } } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; for (const n of ['head', 'body', 'arms', 'legs']) { const id = show[n] ?? ''; if (this.near.has(wearOf({ [n]: id }))) this.clothes[n] = id; } this.hero.dress(this.clothes); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
