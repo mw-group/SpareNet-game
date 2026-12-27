@@ -17,7 +17,7 @@ def shoulders(b):
         b.w[i]*=1-gain
         b.w[i,allbones.index('shoulderL')]+=gain
     # The lower left leaf has a little give where the resting wrist crosses.
-    ids=np.unique(b.f[np.isin(b.tags,['lapfrontL','edgefrontL','liningfront','gussetfront','facingL-1'])])
+    ids=np.unique(b.f[np.isin(b.tags,['none'])])
     for i in ids:
         x,y,z=b.p[i]
         if z>929:continue
@@ -37,7 +37,7 @@ def finish(b):
         tilt=.048*np.exp(-((x-380)/80)**2-((y+42)/60)**2-((z-1329)/100)**2)
         b.w[i]*=1-tilt
         b.w[i,J('shoulderL')]+=tilt
-    for i in np.unique(b.f[np.isin(b.tags,['lapfrontL','edgefrontL','liningfront','gussetfront','facingL-1'])]):
+    for i in np.unique(b.f[np.isin(b.tags,['none'])]):
         x,y,z=b.p[i]
         lap=.1*np.exp(-((x+10)/65)**2-((z-780)/110)**2)
         b.w[i]*=1-lap

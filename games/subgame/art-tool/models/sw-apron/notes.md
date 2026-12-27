@@ -21,3 +21,7 @@ I sampled all 190 clips at eight times each. Peak stretch was 1.960×. Estimated
 The sleeve still clips the hanging leather by up to 38.1 mm in `great-fall-hit`. Hand and cuff contact with the head reached 22.4 mm in `sit-down`. I kept the original fist and grip, so the fist still passes into the flask by 30.3 mm in `drink`. [Motion measurements in mm](../tmp/fit.csv)
 
 The black masks on black have a one-pixel grey edge for visibility. Rebuild from the project folder with `python3 make.py`.
+
+## After the second pass
+
+The loops on the breast are gone, the straps are tied with thongs, a small balance weight hangs on the breast, and the front leather hangs between the legs as one apron. The head was brought to 1,214 triangles with art-tool/lighter.py. The body has 2,602.

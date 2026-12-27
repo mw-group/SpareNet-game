@@ -118,18 +118,20 @@ def ink(n,w,h,k,copies):
         c-=line(r-5+.48*small,.74)*18
         c+=line(r-6.4+.38*small,.61)*wear*34
         if not lower:
-            if front:
+            if False:
                 for i in range(7):
                     dd=z-76-i*8;V=(X*.948-40*i+120)/10
                     shadow=sat(1.45-abs(V-.42)*.8)*sat((dd+1)/10)*sat((129-70*i/6-dd)/14)
                     c=mix(c,6,sat(shadow*1.43))
             a=abs(X)-98-.026*z
-            D=np.maximum(abs(a)-26,z-53+np.sign(X)*a*.065)*.46
+            D=np.maximum(abs(a)-15,z-53+np.sign(X)*a*.065)*.46
             c=tape(c,D)
-            for lo in (11,37):
-                ds=np.hypot(np.maximum(abs(a)-15,0),z-lo+np.sin(X*.11)*1.25)
-                c=mix(c,9,sat((9-ds)/3))
-                c=mix(c,161+brush*1.7+small*13,sat((4.2-ds)/2.5))
+            # Tied on, no iron: a thong through two holes, knotted, both ends hanging.
+            def thong(c,ax,az,bx,bz,r):
+                t=np.clip(((a-ax)*(bx-ax)+(z-az)*(bz-az))/((bx-ax)**2+(bz-az)**2),0,1);q=np.hypot(a-ax-t*(bx-ax),z-az-t*(bz-az))+.5*small
+                c=mix(c,10,sat((r+3.4-q)/2.2));return mix(c,128+brush*1.3+small*9-9*(q-r*.4),sat((r-q)/1.6+.5))
+            c=thong(c,-5,30,-13,60,3);c=thong(c,4,31,9,54,3)
+            c=thong(c,-13,12,12,33,3.6);c=thong(c,13,12,-12,33,3.6);c=thong(c,-4,23,4,24,6.5)
             for pos in [295,366]:
                 b=(d-6)**2+((z-pos)*.45)**2
                 c=mix(c,12+brush*.25,sat(6-np.sqrt(b)))
@@ -138,7 +140,18 @@ def ink(n,w,h,k,copies):
                 c=mix(c,13,sat(6-abs(C))*sat(12-d))
                 c=mix(c,159+brush*1.5-22*C,sat(3.5-abs(C))*sat(9-d))
     elif n.startswith('loop'):
-        # A broad flat light plane between two visibly sewn feet.
+        # The cord, and the iron weight worn bright at its edges.
+        if n=='loopcord':
+            c=118+brush+34*np.sin((y+x*.8)*1.5)
+            c=np.clip(c,7,251);return np.stack([c+3,c,c-3],-1)
+        if n!='loopweight':
+            c=(74 if n=='loopfoot' else 150)+brush
+            c=np.clip(c,7,251);return np.stack([c+3,c,c-3],-1)
+        l=np.cos((u-.0)*2*pi+pi/8)
+        c=84+brush*.9+38*l+marks(12,5,7,16)
+        c-=52*bell((v-.24)*13);c+=95*line(y-h*.43+.4*small,.9)*wear+80*line(y-h*.93+.4*small,.8)*wear
+        c-=62*line(abs(y-h*.66)-5+.2*small,.8)*sat(l*3)
+        c=np.clip(c,7,251);return np.stack([c+3,c,c-3],-1)
         d=np.minimum(y,h-y)
         c=101+brush*.87+10*cut+marks(12,4,7,10)
         c-=28*sat(1.5-d/6)+18*sat(1.95-(w-x))
@@ -163,7 +176,7 @@ def ink(n,w,h,k,copies):
         c-=line(r-10.4,.91)*sat((.57-abs(X))*40)*50
         c+=line(r-8.6,.9)*sat((.57-abs(X))*40)*(20+35*wear)
         c+=line(r-1.7)*sat((.56-abs(X))*40)*18
-        d=(abs(abs(X)-(.65-v*.034))-.176)*w*.5
+        d=(abs(abs(X)-(.65-v*.034))-.104)*w*.5
         c=tape(c,d)
         c+=v*23*sat(-d)+marks(8,5,7,38)
         c-=line(r-1.9)*sat((abs(X)-.54)*20)*23

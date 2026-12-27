@@ -425,31 +425,24 @@ def torso(m):
         fall=clamp((z-1140)/71)*clamp((1420-z)/48)*clamp((208-abs(x))/52)
         m.p[i][1]*=1-.14*fall
         m.p[i][0]*=1-.052*fall
-    # Narrow blind-stitched belt loops, sewn horizontally across both ends.
-    # Shape the bow lengthways. Each end uses the actual vertices of the board.
-    for i in range(7):
-        top,base=[fronts[-1][j][2*i+1:2*i+3] for j in [2,3]]
-        key=chart('loop'+str(i),15,max(22,54-i*5))
-        def bow(t,d):
-            return [m.pt(mix(m.p[l],m.p[r],t)+[0,-d,0],'chest')for l,r in zip(top,base)]
-        if i<6:
-            a=top;v=0.
-            h=110-70*i/6
-            for t,d in ([(14/h,12-i*.7),(.34,18.7-i*1.15),(.66,18.1-i*1.12),(1-14/h,11-i*.72),(1,0)] if i<4 else [(.27,12.9-i*.72),(.73,12.6-i*.72),(1,0)]):
-                b=bow(t,d)
-                m.strip(a,b,key,v,t,True)
-                a=b;v=t
-        else:
-            # Two torn ends curled apart
-            p,q=[m.p[j] for j in top]
-            b=[m.pt(p+[0,-12,-14],'chest'),m.pt(q+[-3,-10,-11],'chest')]
-            c=[m.pt(p+[-7,-17,-31],'chest'),m.pt(q+[-8,-16,-23],'chest')]
-            m.strip(top,b,key,0,.24,True)
-            m.strip(b,c,key,.24,.5,True)
-            p,q=[m.p[j] for j in base]
-            b=[m.pt(p+[3,-12,7],'chest'),m.pt(q+[3,-11,13],'chest')]
-            c=[m.pt(p+[8,-19,-16],'chest'),m.pt(q+[8,-16,-5],'chest')]
-            m.strip(base,b,key,1,.8,True);m.strip(b,c,key,.8,.52,True)
+    # What tells his trade: a small balance weight on a cord between the two straps, on the breast.
+    wt='chest';cord=chart('loopcord',10,60)
+    for s in [-1,1]:
+        a=None
+        for k,(x,z,y) in enumerate([(86,1376,-134),(46,1335,-141),(5,1300,-153)]):
+            b=[m.pt([s*x,y,z+5],wt),m.pt([s*(x-3),y-1,z-5],wt)]
+            if a:m.strip(a,b,cord,(k-1)/2,k/2,s>0)
+            a=b
+    tag=chart('loopweight',118,64);a=None;c=(0,-171,0)
+    turn=lambda r,z:[m.pt([c[0]+r*sin(i*pi/4+pi/8),c[1]-.8*r*cos(i*pi/4+pi/8),z],wt) for i in range(8)]
+    for k,(r,z,v) in enumerate([(13,1312,0),(17,1300,.1),(9,1286,.22),(33,1272,.42),(43,1200,.93),(38,1191,1)]):
+        b=turn(r,z)
+        if a:m.strip(ring(a),ring(b),tag,v0,v,False)
+        a=b;v0=v
+    for (r,z,flip,name) in [(38,1191,False,'loopfoot'),(13,1312,True,'loophead')]:
+        q=turn(r,z);chart(name,20,20)
+        for i in range(1,7):
+            m.face([q[0],q[i],q[i+1]],[(.5+.5*sin(j*pi/4),.5+.5*cos(j*pi/4)) for j in (0,i,i+1)],name,flip)
 def build():
     pieces=[]
     for n,f in [('head',portrait),('body',torso),('arms',arms),('legs',leggings)]:

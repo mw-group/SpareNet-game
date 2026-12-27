@@ -36,7 +36,7 @@ def lap(m,g,name,rows):
                 if g>0:Y+=inner*[7,9,1,0,0,0,0,0][k]
                 zz=z+(sin(4*r+s)*2.4+2*s)*clamp((1020-z)/390)
                 if k==7:
-                    zz+=max(0,t-.83)*78+max(0,.10-t)*41
+                    zz+=max(0,t-.83)*78
                     x-=max(0,t-.88)*83
                 leg='leg'+side(s);shin='shin'+side(s)
                 cross=0
@@ -52,7 +52,13 @@ def lap(m,g,name,rows):
                     cross=inner*[.085,.39,.42,.1,.01,0,0,0][k]
                 shinpart=([0,0,0,0,.14,.52,.903,.985] if g<0 else [0,0,0,.09,.36,.552,.744,.902])[k]
                 thigh=1-hip-skirt-shinpart
-                w={'hips':hip,'skirtF' if g<0 else 'skirtB':skirt,leg:thigh-cross,shin:shinpart,'leg'+side(-s):cross}
+                # One apron, not two trouser legs: towards the middle both legs carry the leather alike, so it hangs between them.
+                own=.5+.5*max(-1,min(1,x/74)) if g<0 else 1  # the back keeps to its thigh, or a leg swung behind comes through
+                if shinpart and g<0:hip=skirt=0
+                thigh=1-hip-skirt-shinpart
+                if own<1:
+                    w={'hips':hip,'skirtF' if g<0 else 'skirtB':skirt,leg:thigh*own,'leg'+side(-s):thigh*(1-own),shin:shinpart*own,'shin'+side(-s):shinpart*(1-own)}
+                else:w={'hips':hip,'skirtF' if g<0 else 'skirtB':skirt,leg:thigh-cross,shin:shinpart,'leg'+side(-s):cross}
                 b.append(m.pt([s*x,Y*g,zz],w))
             key=chart('lap'+name+side(s),95 if g<0 else 104,265 if g<0 else 289)
             for i in range(9):
@@ -100,6 +106,6 @@ def lap(m,g,name,rows):
                 # The tucked cloth responds to the skirt bone
                 bone=30 if g<0 else 31
                 extra=[.015,.034,.025,.024,.019,.013,.01][j]
-                w*=1-extra;w[bone]+=extra
+                if g>0:w*=1-extra;w[bone]+=extra  # in front it goes with the leather it is sewn to
                 b.append(m.pt(p,w))
             m.strip(a,b,chart('gusset'+name,98,11),0,1,g>0,U=[(862-z)/449 for z in Z[2:]])
