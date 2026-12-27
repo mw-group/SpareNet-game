@@ -80,6 +80,7 @@ export default defineGame({
     walk: { kind: 'stick', label: 'Steer', keys: 'both' },
     use: { kind: 'button', label: 'OK', keys: ['Enter', 'Space', 'KeyE'] }, back: { kind: 'button', label: 'Menu', keys: ['Escape', 'Backspace', 'KeyX'] },
   },
+  musicFade: true,
   start: 'title',
   // Everything can be done by touching it, so no pads are drawn on phones.
   scenes: { title: { enter: titleScene, controls: 'none' }, home: { enter: kept(homeScene), controls: 'none' }, ending: { enter: kept(endScene), controls: 'none' }, book: { enter: kept(bookScene), controls: 'none' } },
