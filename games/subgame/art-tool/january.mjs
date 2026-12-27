@@ -8,6 +8,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, openSync, readFileSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
+import { loadavg } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), own = join(here, 'build/january/'), STOP = 95, TELL = 90, PLACES = 10, FEWER = 8, COST = 1.3;
@@ -30,8 +31,8 @@ const busy = () => run('/bin/ps', ['-axo', 'command']).split('\n').filter((l) =>
 const surfaces = () => +(run('/usr/sbin/ioclasscount', ['IOSurfaceRootUserClient']).match(/= (\d+)/)?.[1] ?? 0); // Blender leaks these; at 1020 it crashes until the computer starts again
 /** Written down in a file, so that it holds at once for those that wait already. */
 const most = () => { try { return Math.min(PLACES, +readFileSync(own + 'places.txt', 'utf8') || PLACES); } catch { return PLACES; } };
-/** How many may run in the whole project: fewer when the computer is short of memory. */
-const places = () => (+(run('/usr/bin/memory_pressure', ['-Q']).match(/free percentage: (\d+)/)?.[1] ?? 100) < 15 ? Math.min(FEWER, most()) : most());
+/** How many may run in the whole project: fewer when the computer is short of memory or has too much to do. */
+const places = () => (loadavg()[0] > 40 || +(run('/usr/bin/memory_pressure', ['-Q']).match(/free percentage: (\d+)/)?.[1] ?? 100) < 25 ? Math.min(FEWER, most()) : most());
 /** Percent of the week that is used, or null when the program does not answer. */
 const used = () => { const m = [...run(process.execPath, [join(here, 'build/x/quota.mjs')]).matchAll(/(\d+(?:\.\d+)?) %/g)].map((x) => +x[1]); return m.length ? Math.max(...m) : null; };
 
