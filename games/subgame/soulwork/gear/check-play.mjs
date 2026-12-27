@@ -27,10 +27,11 @@ F.prepare(blows.common);
 
 const DT = 1 / 60, DEG = 180 / Math.PI;
 export const rnd = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-/** read: share of blows seen in time. late: seconds of error. greed: chance to strike into a windup. knows: has learnt the answer to this foe. */
+/** read: share of blows seen in time. late: seconds of error. greed: chance to strike into a windup. knows: has learnt the answer to this foe.
+ *  Only against the one who is he himself: fooled: goes by the usual time of a blow and not by his eyes; jumpy: rolls as soon as anything moves. Both grow less by a fifth every time it has cost him something, down to a third. A guess, like all of this. */
 export const WHO = {
-  masher: { read: 0, late: 0, greed: 1, knows: 0 }, first: { read: 0.55, late: 0.1, greed: 0.35, knows: 0.3 },
-  usual: { read: 0.75, late: 0.07, greed: 0.15, knows: 0.7 }, skilled: { read: 0.9, late: 0.04, greed: 0.04, knows: 1 },
+  masher: { read: 0, late: 0, greed: 1, knows: 0, fooled: 0, jumpy: 0 }, first: { read: 0.55, late: 0.1, greed: 0.35, knows: 0.3, fooled: 0.9, jumpy: 0.25 },
+  usual: { read: 0.75, late: 0.07, greed: 0.15, knows: 0.7, fooled: 0.7, jumpy: 0.12 }, skilled: { read: 0.9, late: 0.04, greed: 0.04, knows: 1, fooled: 0.4, jumpy: 0.04 },
 };
 
 export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', stats = {}, up = 0, cut = '', done = [], flask } = {}) {
@@ -44,7 +45,7 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
 
 /** One who plays: is asked every step what he does now. `up`: the foes he has to do with. */
 export function fighter(who, style, r) {
-  const p = WHO[who], plans = new Map(), knowers = new Map(); let side = 1, bound = 9, round = 0, seen = null, waited = 0, blood = 0; const beat = { t: 9, err: 0 };
+  const p = WHO[who], plans = new Map(), knowers = new Map(), runs = new Map(), burnt = { holds: 0, turns: 0 }; let side = 1, bound = 9, round = 0, seen = null, waited = 0, blood = 0; const beat = { t: 9, err: 0 };
   return ({ field, h, up, build, lumps, cords = [] }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
@@ -78,10 +79,15 @@ export function fighter(who, style, r) {
       // A noose flies: it is there a moment after the hand has let go, and over once it has gone by.
       if (m?.ropes && !F.rope(h)) { const by = m.hit + dist(b) / m.lob.speed; m = { ...m, reach: m.ropes.long, hit: by, miss: by + 0.15 }; }
       if (!m || (!m.damage && !m.ropes && !m.force) || (m.ropes && F.rope(h)) || b.t > m.miss) continue;
-      const pace = b.pace || 1, key = b.id + m.id + Math.round((field.now - b.t / pace) * 20);
+      const pace = b.pace || 1, own = SORTS[b.sort].mirrors; let run = null;
+      if (own) { run = runs.get(b.id); if (!run || run.id !== m.id || b.t < run.t) { if (run?.early && run.t < run.hit) burnt.turns++; runs.set(b.id, run = { id: m.id, n: (run?.n ?? 0) + 1, from: field.now - b.t / pace, usual: m.hit / pace, hit: m.hit, early: false, held: false }); } run.t = b.t; if (b.pace < 0.1 && !run.held) { run.held = true; burnt.holds++; } }
+      const key = run ? b.id + 'own' + run.n : b.id + m.id + Math.round((field.now - b.t / pace) * 20);
       if (!plans.has(key)) plans.set(key, { read: r() < p.read, err: (r() * 2 - 1) * p.late, greed: r() < p.greed, know: r() < p.knows, side: r() < 0.5 ? 1 : -1, done: false });
-      const left = (m.hit - b.t) / pace, range = m.line ? true : m.at && Math.abs(m.at[1]) > 2 ? Math.hypot(b.x + Math.sin(b.face / DEG) * m.at[1] - h.x, b.z + Math.cos(b.face / DEG) * m.at[1] - h.z) < m.reach + 0.6 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
-      if (range && (!danger || left < danger.left)) danger = { b, m, left, plan: plans.get(key) };
+      const plan = plans.get(key); if (own && plan.clock === undefined) { const less = (n) => Math.max(0.33, 0.8 ** n); plan.clock = r() < p.fooled * less(burnt.holds); plan.jump = r() < p.jumpy * less(burnt.turns) ? 0.2 + r() * 0.2 : 0; }
+      let left = (m.hit - b.t) / pace; const range = m.line ? true : m.at && Math.abs(m.at[1]) > 2 ? Math.hypot(b.x + Math.sin(b.face / DEG) * m.at[1] - h.x, b.z + Math.cos(b.face / DEG) * m.at[1] - h.z) < m.reach + 0.6 : dist(b) + b.r - (m.step ?? 0) < m.reach + 0.6;
+      // By the clock it would be there now. Having rolled for nothing, he looks.
+      if (plan.clock) { left = run.usual - (field.now - run.from); if (left < -0.2) { plan.clock = false; plan.done = false; left = (m.hit - b.t) / pace; } }
+      if (range && (!danger || left < danger.left)) danger = { b, m, left, plan, run };
     }
     // Tied: a heavy blow as soon as the rope is tight. Slack, he pulls it tight first, unless it leads to the one he wants to strike anyway.
     // One that has grown into the ground turns slowly: whoever knows that walks round behind it, close by, and strikes from there.
@@ -110,7 +116,8 @@ export function fighter(who, style, r) {
         if (!plan.done && left < 0.12 + plan.err) { w.guardPress = w.guard = true; plan.done = true; } else if (plan.done) w.guard = true; else if (dist(b) > 1) go(at, 0.3);
       } else if (style === 'guard' && build.shield && !m.grab && !m.pierce && h.stamina > m.guard * (1 - build.shield.steady)) {
         if (left < 0.45 + plan.err) w.guard = true; else if (left > 0.7 && dist(b) > reach) go(at, 0.5);
-      } else if ((comes(b, m).at - b.t) / pace < early(m, pace) + plan.err && (comes(b, m).at - b.t) / pace > -0.12) {
+      } else if (plan.jump && !plan.done && left < plan.jump + 0.12 && left > 0.1) { w.roll = true; go(at + plan.side * 1.75); if (able) { plan.done = true; danger.run.early = true; }
+      } else if (plan.clock ? left + comes(b, m).at - m.hit < early(m, 1) + plan.err : (comes(b, m).at - b.t) / pace < early(m, pace) + plan.err && (comes(b, m).at - b.t) / pace > -0.12) {
         const wide = m.arc >= 150 || m.dir;
         w.roll = !plan.done; go(at + (wide ? Math.PI : m.inner && dist(b) < 4 ? 0.2 : plan.side * 1.75)); if (able) plan.done = true;
       } else if (left > 0.35 && m.arc >= 150) go(at + Math.PI);

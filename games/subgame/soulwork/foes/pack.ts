@@ -82,7 +82,7 @@ interface Mind {
   /** Its way round what stands between: how long it has walked against something; where it was a step ago and how fast it meant to go; the corners still to come and where they lead; until when it stands, when it looks again, when it turned round last; seconds without any way to him, and until when it does not care for the sight of him. */
   path?: { held: number; x: number; z: number; v: number; way: { x: number; z: number }[]; to: { x: number; z: number }; not: number; looked: number; flip: number; none: number; bored: number };
   /** The one who is he himself: how heavy it goes, since when he goes otherwise; what he has done how often, and from when on it does so too; the blow it saw him begin; how often it has lifted its hands; it has gone back; how often running it has been struck out of what it did, when last, and whether it is just now; whether it goes back before the blow he is swinging (1) or not (2). */
-  self: { load: number; other: number; used: Record<Kin, number>; from: Record<Kin, number>; saw: string; asked: number; over: boolean; sore: number; soreAt: number; hurt: boolean; shy: number; row: number; rowAt: number } | null;
+  self: { load: number; other: number; used: Record<Kin, number>; from: Record<Kin, number>; saw: string; asked: number; over: boolean; sore: number; soreAt: number; hurt: boolean; shy: number; row: number; rowAt: number; /** Seconds it still holds the blow back; the pace of that blow; it will break off if he rolls too soon; it has, and comes after him; what it makes of the flask in his hand. */ holds: number; pace: number; turns: boolean; after: boolean; flask: '' | 'lets' | 'leaps'; /** What it has just played on him, till its next blow: it held the blow back, or broke off and came after him. For the check that learns by it. */ trick: '' | 'holds' | 'turned' | 'leapt' } | null;
   /** Where it saw him last, before the rust; what is left of its bag. */
   seen: { x: number; z: number } | null; bag: number;
   /** So much heavier than it came, what it held a step ago, heaps it has fetched, floors that are gone; the one blow it turned aside; this move has let go of its lump. */
@@ -509,7 +509,7 @@ export class Pack {
   /** What he weighs, and what he does: it looks on. */
   private mirrors(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, him: HeroBody, o: Order, field?: Field): void {
     const none = (n: number): Record<Kin, number> => ({ far: n, near: n, light: n, heavy: n, parry: n });
-    const anew = !m.self, w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false, shy: 0, row: 0, rowAt: -9 }, load = laden(him);
+    const anew = !m.self, w = m.self ??= { load: laden(him), other: 0, used: none(0), from: none(99999), saw: '', asked: 0, over: false, sore: 0, soreAt: -9, hurt: false, shy: 0, row: 0, rowAt: -9, holds: 0, pace: 1, turns: false, after: false, flask: '', trick: '' }, load = laden(him);
     if (load === w.load) w.other = 0; else if ((w.other += dt) > 2) { w.load = load; w.other = 0; }
     const parried = f.landed === 'parried', now = him.busy === 'swing' ? him.move : parried ? 'parried' : '';
     if (now && now !== w.saw && m.awake) {
@@ -524,22 +524,28 @@ export class Pack {
     // Struck out of what it did twice running, it will not have it a third time: its hands go up at once, and nothing gets past them.
     if (f.stance === 'hurt') { if (!w.hurt) { w.sore = this.now - w.soreAt < 3 ? w.sore + 1 : 1; w.soreAt = this.now; } w.hurt = true; } else w.hurt = false;
     o.shell = w.over ? { hidden: true } : { taken: g.taken, plate: wards ? { back: 0, front: 70, taken: 0.1 } : null };
-    // Drawn back slowly, let loose as quickly as his own.
-    if (f.stance === 'act' && q.kinds.parry[0] !== f.move && s.moves[f.move].reach > 0 && f.t >= s.moves[f.move].hit - 0.03) o.pace = f.t < s.moves[f.move].miss ? 0.9 : g.pace;
+    // Drawn back slowly, let loose as quickly as his own; on its feet again sooner than he, but not with the long ones, or nobody comes near it.
+    if (f.stance === 'act' && q.kinds.parry[0] !== f.move && s.moves[f.move].reach > 0 && f.t >= s.moves[f.move].hit - 0.03) o.pace = f.t < s.moves[f.move].miss ? 0.9 : g.pace * ((field?.blows?.light1?.reach ?? 0) > 3 ? 1 : q.back);
+    // Drawn back, and it does not come: who goes by the clock and not by his eyes has rolled already.
+    if (f.stance === 'act' && w.holds > 0 && f.t >= s.moves[f.move].hit * 0.5) { w.holds -= dt; o.pace = w.holds > 0 ? 0.06 : w.pace; }
+    if (f.stance !== 'act' && w.holds) w.holds = 0;
     if (f.stance === 'act' && f.move === q.ask) o.pace = f.t > 1.2 && f.t < 4.2 ? 3 / q.asks[Math.min(q.asks.length, Math.max(1, w.asked)) - 1][1] : 1;
   }
   /** One blow of his, as it does it: with its own harm, and drawn back so long that he can see which it is. */
   private borrow(o: Order, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, id: string, seconds: number, field?: Field): void {
     const g = q.grades[(m.self as NonNullable<Mind['self']>).load], his = field?.blows?.[id], b = his && his.reach > 0 ? his : null, strong = id === 'heavy', quick = field?.blows?.light1?.hit ?? 0.28;
     // What he swings slowly hurts more when it comes back.
-    const damage = Math.round((strong ? q.harm.heavy : q.harm.light) * g.damage * Math.min(1.7, Math.max(1, (quick / 0.3) ** 0.85)));
+    const damage = Math.round((strong ? q.harm.heavy : q.harm.light) * g.damage * Math.min(q.most, Math.max(1, (quick / 0.3) ** 0.85)));
     if (b) s.moves[id] = { id, hit: b.hit, miss: b.miss, free: b.free, next: b.next, reach: b.reach, shape: b.shape, path: b.path, arc: b.arc, wide: b.wide, inner: b.inner, at: b.at, band: b.band, step: b.step, steps: b.steps, from: b.from, to: b.to, more: b.more, then: b.then, armour: id === q.kinds.parry[0] ? b.armour : [b.hit * 0.5, b.miss, 2], stop: b.stop, shove: b.shove,
       damage, push: damage, guard: Math.round(damage * 0.6), force: strong ? 3 : 2, parry: !strong, turn: 300, lock: Math.max(0.05, b.hit - 0.12), soft: b.miss, taken: g.taken * 1.1 };
-    this.begin(o, f, m, s, id, id === q.kinds.parry[0] ? 1 : Math.min(g.pace, s.moves[id].hit / seconds));
+    const w = m.self as NonNullable<Mind['self']>; w.pace = id === q.kinds.parry[0] ? 1 : Math.min(g.pace, s.moves[id].hit / seconds); w.holds = 0; w.turns = false; w.trick = '';
+    this.begin(o, f, m, s, id, w.pace);
   }
   /** What he would do. True: that is all for this step. */
   private itself(dt: number, f: Body, m: Mind, s: Sort, q: NonNullable<Sort['mirrors']>, w: NonNullable<Mind['self']>, him: HeroBody, share: number, o: Order, field?: Field): boolean {
     const d = Math.hypot(him.x - f.x, him.z - f.z), gap = d - f.r - 0.35, g = q.grades[w.load];
+    // With a long weapon it has him wherever he goes, with a slow one he has no time left for a blow of his own: there it makes half as much of what it has learnt.
+    const t = q.tricks, half = (field?.blows?.light1?.reach ?? 0) > 3 || (field?.blows?.light1?.hit ?? 0) >= SLOW ? 0.5 : 1, press = (t?.presses ?? 0) * w.asked * half;
     if (!w.over && f.hp <= 1 && him.stance !== 'dead') w.over = true;
     if (w.over) {
       const back = Math.hypot(m.home.x - f.x, m.home.z - f.z); o.aim = f.face; if (o.begin) return true;
@@ -552,17 +558,24 @@ export class Pack {
     }
     if (f.stance === 'act') {
       const mv = s.moves[f.move];
+      if (w.turns && him.busy === 'roll' && f.t > mv.hit * 0.25 && f.t < mv.hit * 0.75) { w.turns = false; w.after = true; o.halts = true; return true; }
       if (f.move === q.kinds.parry[0]) { if (f.t > 1.2) w.sore = 0; if (f.t >= mv.hit && him.move === 'bounce' && gap < 2.2) this.borrow(o, f, m, s, q, 'light1', 0.42, field); return true; }
       // It may be struck while it asks, but not hammered upon: the third slow blow running meets its raised hands.
       if (f.move === q.ask && w.shy === 1 && w.row >= 3 && gap < 2.8 && him.busy === 'swing' && him.t < 0.12) { o.face = bearing(f, him); o.turn = 720; this.begin(o, f, m, s, q.kinds.parry[0], 1); return true; }
       // From three metres off nobody gets away between one blow and the next: with the long ones it goes on half as often.
-      if (m.linked !== f.move && mv.reach > 0 && f.t >= Math.max(mv.miss, mv.next ?? 0)) { m.linked = f.move; const next = mv.then?.light; if (next && s.moves[next] && gap < s.moves[next].reach && this.rnd() < ((field?.blows?.[next]?.reach ?? s.moves[next].reach) > 3 ? 0.5 : 1) * (f.move === 'light1' ? 0.6 : 0.35) + 0.1 * Math.min(3, w.used.light / 6)) this.borrow(o, f, m, s, q, next, 0.46, field); }
+      if (m.linked !== f.move && mv.reach > 0 && f.t >= Math.max(mv.miss, mv.next ?? 0)) { m.linked = f.move; const next = mv.then?.light; if (next && s.moves[next] && gap < s.moves[next].reach && this.rnd() < ((field?.blows?.[next]?.reach ?? s.moves[next].reach) > 3 ? 0.5 : 1) * (f.move === 'light1' ? 0.6 : 0.35) + 0.1 * Math.min(3, w.used.light / 6) + (him.stance === 'hurt' ? 0 : press)) this.borrow(o, f, m, s, q, next, 0.46, field); }
       return true;
     }
     if (f.stance !== 'idle' || !m.awake) return false;
     if (w.sore >= 2) { if (this.now - w.soreAt < 1.5 && gap < 2.8) { o.face = bearing(f, him); o.turn = 720; this.begin(o, f, m, s, q.kinds.parry[0], 1); m.wait = 0; return true; } w.sore = 0; }
     if (w.asked < q.asks.length && share <= q.asks[w.asked][0]) { while (w.asked < q.asks.length && share <= q.asks[w.asked][0]) w.asked++; this.begin(o, f, m, s, q.ask, 1); m.wait = 1; return true; }
-    o.face = bearing(f, him); o.turn = s.turn; m.wait -= dt * (him.busy === 'drink' ? 3 : 1); for (const [k, v] of m.cool) m.cool.set(k, v - dt);
+    o.face = bearing(f, him); o.turn = s.turn; m.wait -= dt * (him.busy === 'drink' ? 3 : 1) * (1 + press); for (const [k, v] of m.cool) m.cool.set(k, v - dt);
+    const there = (this.sorts[f.sort].moves[q.kinds.far[0]].reach) + 1.2, faces = Math.abs(angle(o.face - f.face)) < 30 && him.stance !== 'down' && Math.abs(him.y - f.y) < 1.5;
+    // He has rolled from a blow that was not coming: here is the one that does, once he is on his feet: he can still get away from it.
+    if (w.after) { if (gap > there + 1) w.after = false; else if (him.busy === 'roll') { walk(o, o.face, g.speed); return true; } else if (faces) { w.after = false; this.borrow(o, f, m, s, q, gap > 1.3 ? q.kinds.far[0] : q.kinds.near[0], 0.55, field); w.trick = 'turned'; return true; } }
+    // The flask: it comes running, and strikes when he has just put it down: who looks up in time still gets away.
+    if (him.busy !== 'drink') w.flask = ''; else if (!w.flask) w.flask = t && this.rnd() < t.leaps * half ? 'leaps' : 'lets';
+    if (w.flask === 'leaps') { if (gap < there && faces) { w.flask = 'lets'; this.borrow(o, f, m, s, q, q.kinds.far[0], Math.max(0.5, 1.25 - him.t), field); w.trick = 'leapt'; } else walk(o, o.face, g.speed * 1.5); return true; }
     // A slow blow is seen coming, by it as by him: more often than not it goes back out of reach, and is there again before he has the thing up.
     const his = him.busy === 'swing' ? field?.blows?.[him.move] : undefined; if (!his) w.shy = 0; else if (!w.shy) w.shy = his.hit >= SLOW && gap < his.reach + 0.4 && this.rnd() < 0.6 ? 1 : 2;
     if (his && w.shy === 1) {
@@ -577,7 +590,7 @@ export class Pack {
         [q.kinds.far[0], gap > 1.8 && gap < long('run-hit') + 0.2 ? may('far') + (him.busy === 'drink' ? 2 : 0) : 0, 0.62], [q.kinds.near[0], gap < 1 ? may('near') : 0, 0.55], [q.kinds.parry[0], gap < 2.4 && (m.cool.get('ward') ?? 0) <= 0 ? may('parry') : 0, 1],
       ];
       let r = this.rnd() * list.reduce((n, l) => n + l[1], 0);
-      for (const [id, k, secs] of list) { if (!k) continue; r -= k; if (r <= 0) { if (id === q.kinds.parry[0]) m.cool.set('ward', 6); this.borrow(o, f, m, s, q, id, secs, field); return true; } }
+      for (const [id, k, secs] of list) { if (!k) continue; r -= k; if (r <= 0) { if (id === q.kinds.parry[0]) m.cool.set('ward', 6); this.borrow(o, f, m, s, q, id, secs, field); if (t && id !== q.kinds.parry[0]) { const n = this.rnd(); if (n < t.holds) { w.holds = t.hold[0] + this.rnd() * (t.hold[1] - t.hold[0]); w.trick = 'holds'; } else w.turns = n < t.holds + (1 - t.holds) * t.turns; } return true; } }
     }
     this.place(dt, f, m, s, him, [f], o); const k = g.speed / s.phases[0].speed * (m.wait <= 0 && gap > 1.6 ? 1.15 : 0.8); o.vx *= k; o.vz *= k; if (m.wait <= 0 && gap > 1.4) walk(o, o.face, g.speed);
     return true;

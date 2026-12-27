@@ -800,9 +800,11 @@ const shadow: Sort = {
     grades: [{ speed: 4.2, pace: 0.66, damage: 0.95, taken: 1.05 }, { speed: 3.7, pace: 0.6, damage: 1, taken: 1 }, { speed: 2.9, pace: 0.54, damage: 1.1, taken: 0.88 }, { speed: 1.7, pace: 0.46, damage: 1.25, taken: 0.78 }],
     harm: { light: 52, heavy: 78 },
     kinds: { far: ['run-hit'], near: ['roll-hit'], light: ['light1'], heavy: ['heavy'], parry: ['ward'] },
-    asks: [[0.85, 3], [0.68, 3.6], [0.5, 4.2], [0.32, 5], [0.16, 6]], ask: 'asks', down: 'goes-down', waits: 'waits',
+    most: 1.25, back: 1.25,
+    asks: [[0.85, 1.35], [0.68, 1.6], [0.5, 1.9], [0.32, 2.25], [0.16, 2.7]], ask: 'asks', down: 'goes-down', waits: 'waits',
+    tricks: { holds: 0.65, hold: [0.35, 0.7], turns: 1, leaps: 0.8, presses: 0.2 },
   },
-  phases: [phase(1, 3.7, [1.4, 3.0], [0.7, 1.5])],
+  phases: [phase(1, 3.7, [1.4, 3.0], [0.4, 0.9])],
   moves: table([
     // His own blows come in here as soon as it sees what he has in his hand (foes/pack.ts); these stand for the straight sword until then.
     move('light1', 0.28, 0.38, 0.86, 2.2, 0, 46, { shape: 'sweep', path: [75, -65], parry: true }), move('light2', 0.24, 0.34, 0.84, 2.2, 0, 46, { shape: 'sweep', path: [-75, 65], parry: true }), move('light3', 0.4, 0.5, 1.08, 2.4, 0, 50, { shape: 'thrust', wide: 0.32, parry: true }),
