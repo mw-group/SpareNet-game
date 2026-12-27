@@ -277,7 +277,7 @@ export class Play {
 
   update(dt: number): void {
     this.probe?.tick(dt); if (!this.ready) return;
-    if (this.last) { this.last.update(dt); this.s.update(dt); return; }
+    if (this.last) { if (this.lid.alpha) this.lid.alpha = Math.max(0, this.lid.alpha - dt * 1.4); this.last.update(dt); this.s.update(dt); return; }
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {

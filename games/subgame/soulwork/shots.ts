@@ -90,11 +90,11 @@ const foot = (at: V, yaw: number) => (s: Stage3D): Extra => {
 /** More hollows on the slope, each lying its own way: pressed into the grass and empty, or a little raised, with grass on them. The wide one of the map and the shallow one beside it stay as they are. */
 const NEST: [x: number, z: number, wide: number, long: number, yaw: number][] = [[-7.4, -109.6, 0.75, 1.5, 70], [-3.2, -105.4, 0.85, 1.7, 330], [-17.2, -112.4, 0.7, 1.6, 200], [-11.6, -115.6, 0.9, 1.4, 110], [-4.6, -116.8, 0.75, 1.7, 20], [2.4, -111.2, 0.8, 1.6, 145], [-15.2, -121.5, 0.8, 1.6, 290]];
 const nests = (full: boolean) => (s: Stage3D, world: World): Extra => {
-  if (!full) s.model('end-nest', [{ kind: 'glb', name: 'p-pressed' }], { image: 'pressed', fit: 'file', paint: 'clear' });
+  if (!full) s.card('end-nest', { image: 'pressed', height: 3.2, width: 3.2, origin: 'middle', paint: 'clear' });
   // Each lies as the slope lies under it. An empty one is only its skin, flat on the grass.
   return { things: NEST.map(([x, z, wide, long, yaw]) => {
     const h = (a: number, b: number): number => world.ground.floorAt(x + a, z + b, -200) ?? -207, gx = (h(0.8, 0) - h(-0.8, 0)) / 1.6, gz = (h(0, 0.8) - h(0, -0.8)) / 1.6, n = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG);
-    const at = { x, y: h(0, 0) + (full ? -0.02 : 0.03), z, rx: -Math.atan(gx * n + gz * c) * DEG, ry: yaw, rz: Math.atan(gx * c - gz * n) * DEG }, it = full ? part(s, 'mud', 'p-mound', at) : s.add('end-nest', at);
+    const at = { x, y: h(0, 0) + (full ? -0.02 : 0.05), z, rx: -Math.atan(gx * n + gz * c) * DEG, ry: yaw, rz: Math.atan(gx * c - gz * n) * DEG }, it = full ? part(s, 'mud', 'p-mound', at) : s.add(null, at); if (!full) s.add('end-nest', { parent: it, rx: -90 });
     if (full) it.scale(wide * 1.35, 1, long); else it.scale(long / 1.6); return it;
   }) };
 };
@@ -115,23 +115,23 @@ const chain = (loose: boolean) => (s: Stage3D): Extra => {
  * The low pan with all its lamps, as the street sees it. The haze would swallow it where it is: like the far scale it is drawn smaller and nearer by the same share, and the
  * share grows as it goes down, until the haze has it. `falls`: straight down, and the lamps go out ring by ring from the edge.
  */
-const PAN: V = [215, -75, 0], RINGS = 6, DEEP = 7;
+const PAN: V = [215, -75, 0], RINGS = 6, DEEP = 7, NEAR = 0.12;
 /** A house of the low pan (art/concepts/lowpan.jpg): dark walls, and one slope of slate that comes down towards the middle of the pan and stands out over the walls. */
 const house = (x: number, z: number, yaw: number, wide: number, high: number, i: number): Part[] => {
   // Its outline from the side, the way out of the pan to the right.
   const d = DEEP / 2, e = d + 1, low = high - 1.6, up = high + 1.6, over = 3.2 / DEEP, side = (points: [number, number][], long: number, color: string): Part => ({ kind: 'plate', points, depth: long, at: [x, 0, z], turn: [0, yaw, 0], color });
-  return [side([[-d, 0], [d, 0], [d, up], [-d, low]], wide - 1.4, ['#453f38', '#3d3831', '#4d4740'][i % 3]), side([[-e, low - over], [e, up + over], [e, up + over + 0.7], [-e, low - over + 0.7]], wide, ['#b3ab9e', '#a29a8d', '#c2baad', '#928a7e'][(i * 3) % 4])];
+  return [side([[-d, 0], [d, 0], [d, up], [-d, low]], wide - 1.4, ['#2b2722', '#231f1b', '#302c26'][i % 3]), side([[-e, low - over], [e, up + over], [e, up + over + 0.7], [-e, low - over + 0.7]], wide, ['#6b645a', '#5f584f', '#777064', '#544e45'][(i * 3) % 4])];
 };
 const pan = (falls: boolean) => (s: Stage3D): Extra => {
-  const [ex, ey, ez] = CORNER.eye, root = s.add(null), lamps: { it: Thing; ring: number }[] = [], dark = '#5a544c', town: Part[] = [];
+  const [ex, ey, ez] = CORNER.eye, root = s.add(null), lamps: { it: Thing; ring: number }[] = [], dark = '#1b1815', town: Part[] = [];
   s.model('end-lamp', [{ kind: 'sphere', radius: 1, detail: 6, color: '#ffb850', bright: true }], 'shine');
   for (let ring = 0; ring < RINGS; ring++) for (let i = 0, n = 7 + ring * 8; i < n; i++) {
     const a = (i + (ring % 2) * 0.5) / n * Math.PI * 2, r = 10.5 + ring * 13.6 + Math.sin(i * 3.1 + ring * 2) * 1.3, x = Math.cos(a) * r, z = Math.sin(a) * r, wide = 2 * Math.PI * r / n * (0.8 + 0.12 * Math.sin(i * 2.3 + ring));
     town.push(...house(x, z, -a * DEG, wide, 4.2 + 1.5 * Math.sin(i * 5 + ring), i + ring)); const near = 1 - (DEEP / 2 + 0.5) / r; lamps.push({ ring, it: s.add('end-lamp', { parent: root, x: x * near, y: 1.7, z: z * near, scale: 1.1 }) });
   }
-  s.model('end-pan', [{ kind: 'cylinder', radius: 86, height: 5, sides: 48, at: [0, -2.5, 0], color: dark }, { kind: 'ring', radius: 86, thick: 1.6, sides: 48, color: '#99938a' }, ...town], 'solid'); s.add('end-pan', { parent: root });
+  s.model('end-pan', [{ kind: 'cylinder', radius: 86, height: 5, sides: 48, at: [0, -2.5, 0], color: dark }, { kind: 'ring', radius: 86, thick: 1.6, sides: 48, color: '#4a453d' }, ...town], 'solid'); s.add('end-pan', { parent: root });
   const at = (down: number, share: number): void => { root.x = ex + (PAN[0] - ex) * share; root.y = ey + (PAN[1] - down - ey) * share; root.z = ez + (PAN[2] - ez) * share; root.scale(share); };
-  at(0, 0.3); return { things: [root], move(t) { if (!falls) return; const k = Math.max(0, t - 0.6); at(2.8 * k * k, 0.3 + 0.62 * Math.min(1, k / 5.4) ** 1.8); for (const l of lamps) l.it.visible = k < (l === lamps[0] ? 5.5 : 0.7 + (RINGS - 1 - l.ring) * 0.85); } };
+  at(0, NEAR); return { things: [root], move(t) { if (!falls) return; const k = Math.max(0, t - 0.6); at(2.8 * k * k, NEAR + (0.92 - NEAR) * Math.min(1, k / 5.4) ** 1.8); for (const l of lamps) l.it.visible = k < (l === lamps[0] ? 5.5 : 0.7 + (RINGS - 1 - l.ring) * 0.85); } };
 };
 /**
  * The small scale beside every door of the street, each finding its balance all the time. Then they hang straight and still, one after the other, the nearest first.
@@ -230,7 +230,9 @@ const spot = (yaw: number, along: number, across: number, y = 0): V => { const a
 
 interface Body { man: Thing; shadow: Thing; remove(): void }
 /** What the reel reaches for past what the scene shows to others. */
-interface Inner { people: { it: Thing }[]; lamps: { it: Thing }[]; pools: { it: Thing }[]; hero: { visible: boolean }; heap: Thing; items: { it: Thing }[]; guide: { root: Thing; shade: Thing; cord: Thing }; far: { lead?: Thing; last?(kind: string | null): void } }
+/** The painted scale stands before the eye smaller and nearer than it is, by this share (far.ts). Where it is what one looks at, it comes nearer still: just as large, but the haze no longer lies on its ink. */
+const SHARE = 0.42, CLOSE = 0.14;
+interface Inner { people: { it: Thing }[]; lamps: { it: Thing }[]; pools: { it: Thing }[]; hero: { visible: boolean }; heap: Thing; items: { it: Thing }[]; guide: { root: Thing; shade: Thing; cord: Thing }; far: { root: Thing; lead?: Thing; last?(kind: string | null): void } }
 
 export class Reel {
   done = false; readonly end: End; readonly seen: boolean;
@@ -245,7 +247,7 @@ export class Reel {
   /** Straight to the receipt, if this ending is known. */
   skip(): boolean { if (!this.seen || this.done) return false; this.close(); return true; }
   /** Everything of it goes. */
-  stop(): void { this.close(); if (this.gone) return; this.gone = true; this.clear(); this.ink?.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
+  stop(): void { this.close(); if (this.gone) return; this.gone = true; this.clear(); this.in.far.root.scale(SHARE); this.ink?.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
   private gone = false;
   /** The reel is over. Its last picture stays as it is, for the receipt to come down on. */
   private close(): void { if (this.over) return; this.over = this.done = true; Object.assign(KITS, this.kits); this.sound.stop(); this.slip?.go(); this.slip = null; }
@@ -310,7 +312,7 @@ export class Reel {
     this.look = { eye: { x, y, z }, at: { x: x + Math.sin(a) * Math.cos(p) * 4, y: y + Math.sin(p) * 4, z: z + Math.cos(a) * Math.cos(p) * 4 }, fov: shot.fov };
     // The land shows itself by where he is: he stands where the eye is, unseen. Who is seen at the table is a second one, who only sits.
     w.foes = []; w.here = shot.area; h.vx = h.vz = 0; h.stance = 'idle'; h.move = ''; h.guard = false; h.lying = false; h.way = 'still'; h.stop = 0;
-    h.x = x; h.y = y - 1.6; h.z = z; this.in.hero.visible = false; this.in.far.last?.(side.scale ?? null); if (this.in.far.lead) this.in.far.lead.visible = shot.eye !== CORNER.eye;
+    h.x = x; h.y = y - 1.6; h.z = z; this.in.hero.visible = false; this.in.far.last?.(side.scale ?? null); this.in.far.root.scale(side.scale ? CLOSE : SHARE); if (this.in.far.lead) this.in.far.lead.visible = shot.eye !== CORNER.eye;
     this.extra = side.extra?.(scene.stage, w) ?? null; if (this.extra) this.set.push(...this.extra.things);
     if (side.stands) { const [x, y, z, yaw] = side.stands; this.shows([x, y, z], yaw, ['idle']); }
     if (!side.bowls) return; const s = scene.stage, lies = this.lies = shot.table ?? TABLE.yaw, at = spot(lies, 0, -0.62); this.set.push(s.add('end-table', { x: at[0], y: at[1], z: at[2], ry: lies }));
@@ -343,7 +345,7 @@ export class Reel {
   }
 
   private draw(dt: number): void {
-    const { scene, world } = this.q; if (!this.look) return; scene.update(dt, this.look, 9, null, { ...world.deeds.worn, right: '', left: '' }, dt);
+    const { scene, world } = this.q; if (!this.look) return; scene.update(dt, this.look, 9, null, { ...world.deeds.worn, right: '', left: '' }, dt); if (this.side?.scale) { const { eye } = this.look, r = this.in.far.root, k = 1 - CLOSE; r.x = eye.x * k; r.y = eye.y * k; r.z = eye.z * k; }
     if (this.wanted.length) scene.near.there(this.wanted); this.washing(); this.extra?.move?.(this.t);
     // Neither the lamplighter nor anybody else who has his place here; whoever is in the picture sits there by himself.
     const { people, items, lamps, pools, heap, guide } = this.in; for (const l of [...lamps, ...pools]) l.it.visible = false; for (const p of [...people, ...items]) p.it.visible = false; heap.visible = guide.root.visible = guide.shade.visible = guide.cord.visible = false;
