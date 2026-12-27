@@ -10,6 +10,8 @@ fam = lambda folder, n: [os.path.basename(p) for p in sorted((p for e in ('wav',
 # (key, new sound, present sound, loudness the game gives the present one: soulwork/sound/ear.ts)
 LIST = [(f'{g}-{w}', f'step-{g}-{w}', o, 0.6 if w == 'run' else 0.38) for g, o in (('stone', 'step-stone'), ('mud', 'step-earth'), ('wood', 'step-wood')) for w in ('walk', 'run', 'laden')]
 LIST += [('swing', 'swing', 'swing', 0.8), ('swing-heavy', 'swing-heavy', 'swing-heavy', 1), ('hit', 'hit', 'hit', 1), ('hit-heavy', 'hit-heavy', 'hit-heavy', 1), ('block', 'block', 'block', 1), ('parry', 'parry', 'parry', 1), ('roll', 'roll', 'roll', 0.9), ('hurt', 'hurt', 'hurt', 0.85), ('falls', 'falls', 'foe-down', 1)]
+# Grounds the page has beside them, not heard in the stretch: what the game plays on such a floor today. `wood2` is held against the first new wood, not against the game's.
+MORE = [(f'{g}-{w}', f'step-{g}-{w}', o, 0.6 if w == 'run' else 0.38) for g, o in (('earth', 'step-earth'), ('water', 'step-water'), ('grass', 'step-grass'), ('straw', 'step-straw'), ('felt', 'step-felt'), ('junk', 'step-junk'), ('iron', 'step-iron'), ('link', 'step-link'), ('lead', 'lead-step'), ('chalk', 'step-wood'), ('slate', 'step-wood'), ('paper', 'step-stone'), ('rope', 'step-stone')) for w in ('walk', 'run', 'laden')]
 # Set by hand in the rhythm the game's own rules gave for a walk and a fight: steps 0.6 s walking, 0.27 jogging, 0.21 running; a blow lands 0.19 s after its swing starts.
 T = []; t = 0.3
 def go(kind, n, gap):
@@ -26,8 +28,15 @@ if __name__ == '__main__':
     for k, n, o, v in LIST:
         new, old = fam(os.path.join(L, 'new'), n), fam(SFX, o); assert new and old, k; rows[k] = dict(new=new, old=old, v=v)
     rows['gear'] = dict(new=[], old=fam(SFX, 'gear'), v=0.35)
+    for k, n, o, v in MORE:
+        new, old = fam(os.path.join(L, 'new'), n), fam(SFX, o)
+        if new: assert old, k; rows[k] = dict(new=new, old=old, v=v)
+    for w in ('walk', 'run', 'laden'):
+        new, old = (fam(os.path.join(L, 'new'), f'step-{g}-{w}') for g in ('wood2', 'wood'))
+        if new: rows[f'wood2-{w}'] = dict(new=new, old=[f'../new/{f}' for f in old], v=1, plain=True)   # plain: without the game's extra rattle
     for r in rows.values():
-        for f in r['old']: shutil.copyfile(os.path.join(SFX, f), os.path.join(L, 'old', f))
+        for f in r['old']:
+            if '/' not in f: shutil.copyfile(os.path.join(SFX, f), os.path.join(L, 'old', f))
     pcm = lambda p: np.frombuffer(subprocess.run([FF, '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, '<f4').reshape(-1, 2).astype(float)
     whole = {}
     for side in ('old', 'new'):

@@ -20,6 +20,16 @@
   "size": 1206466
  },
  {
+  "file": "20-rustles-dry-leaves/qubodup-rustle.7z",
+  "url": "https://opengameart.org/sites/default/files/qubodup-rustle.7z",
+  "page": "https://opengameart.org/content/20-rustles-dry-leaves",
+  "author": "qubodup",
+  "license": "CC0 1.0",
+  "posted": "Wednesday, May 19, 2010",
+  "taken": "2026-12-27",
+  "size": 10565232
+ },
+ {
   "file": "20-sword-sound-effects-attacks-and-clashes/sword_-_starninjas_1.zip",
   "url": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
   "page": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
@@ -38,6 +48,16 @@
   "posted": "Saturday, March 6, 2021",
   "taken": "2026-12-27",
   "size": 144575
+ },
+ {
+  "file": "33-metal-clang-sounds-cast-iron-pans/cast_iron_clangs.7z",
+  "url": "https://opengameart.org/sites/default/files/cast_iron_clangs.7z",
+  "page": "https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans",
+  "author": "bart",
+  "license": "CC0 1.0",
+  "posted": "Sunday, May 1, 2011",
+  "taken": "2026-12-27",
+  "size": 4949898
  },
  {
   "file": "35-wooden-crackshitsdestructions/independent_nu_ljudbank-wood_crack_hit_destruction.7z",
@@ -98,6 +118,56 @@
   "posted": "Thursday, August 13, 2009",
   "taken": "2026-12-27",
   "size": 586806
+ },
+ {
+  "file": "Red_Library_Creaks/R04-51-Creaky Wood.wav",
+  "url": "https://archive.org/download/Red_Library_Creaks/R04-51-Creaky%20Wood.wav",
+  "page": "https://archive.org/details/Red_Library_Creaks",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 1611178
+ },
+ {
+  "file": "Red_Library_Creaks/R17-09-Wood Creak and Buzz.wav",
+  "url": "https://archive.org/download/Red_Library_Creaks/R17-09-Wood%20Creak%20and%20Buzz.wav",
+  "page": "https://archive.org/details/Red_Library_Creaks",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 1512226
+ },
+ {
+  "file": "Red_Library_Creaks/R27-16-Wood Splinters and Creaks.wav",
+  "url": "https://archive.org/download/Red_Library_Creaks/R27-16-Wood%20Splinters%20and%20Creaks.wav",
+  "page": "https://archive.org/details/Red_Library_Creaks",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 11917380
+ },
+ {
+  "file": "Red_Library_Creaks/R28-03-Large Wood Ship Creaking.wav",
+  "url": "https://archive.org/download/Red_Library_Creaks/R28-03-Large%20Wood%20Ship%20Creaking.wav",
+  "page": "https://archive.org/details/Red_Library_Creaks",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 13461026
+ },
+ {
+  "file": "Red_Library_Creaks/R29-31-Slow Wood Floor Creaks.wav",
+  "url": "https://archive.org/download/Red_Library_Creaks/R29-31-Slow%20Wood%20Floor%20Creaks.wav",
+  "page": "https://archive.org/details/Red_Library_Creaks",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 1837642
  },
  {
   "file": "Red_Library_Fights/R09-56-Rustling Fight.wav",
@@ -270,6 +340,286 @@
   "size": 6922000
  },
  {
+  "file": "Red_Library_Foley_Props_1/R04-33-Wrapping Paper.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_1/R04-33-Wrapping%20Paper.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_1",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4021320
+ },
+ {
+  "file": "Red_Library_Foley_Props_1/R10-52-Large Object Dragged on Ground.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_1/R10-52-Large%20Object%20Dragged%20on%20Ground.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_1",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 10218252
+ },
+ {
+  "file": "Red_Library_Foley_Props_1/R17-15-General Rustling.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_1/R17-15-General%20Rustling.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_1",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 3769288
+ },
+ {
+  "file": "Red_Library_Foley_Props_1/R17-17-Drag and Crinkle.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_1/R17-17-Drag%20and%20Crinkle.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_1",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4927420
+ },
+ {
+  "file": "Red_Library_Foley_Props_1/R17-26-Canvas Bag.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_1/R17-26-Canvas%20Bag.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_1",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 8776378
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R17-42-Paper Rattling.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R17-42-Paper%20Rattling.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 7188652
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R17-48-Paper Crumpling.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R17-48-Paper%20Crumpling.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5437726
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R18-06-Straw or Brush Rattles and Crackles.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-06-Straw%20or%20Brush%20Rattles%20and%20Crackles.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 3530500
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R18-13-Heavy Clothing Movement in Room.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-13-Heavy%20Clothing%20Movement%20in%20Room.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5709568
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R18-38-Move and Scrape Large Wood.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-38-Move%20and%20Scrape%20Large%20Wood.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 7836132
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R18-58-Crumple Heavy Paper.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R18-58-Crumple%20Heavy%20Paper.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4815410
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R19-10-Sheet of Paper Movement and Crumple.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R19-10-Sheet%20of%20Paper%20Movement%20and%20Crumple.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 6426900
+ },
+ {
+  "file": "Red_Library_Foley_Props_2/R21-42-Heavy Fabric Rustling.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_2/R21-42-Heavy%20Fabric%20Rustling.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5991314
+ },
+ {
+  "file": "Red_Library_Foley_Props_3/R15-08-Noisy Metal Item Dropping.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_3/R15-08-Noisy%20Metal%20Item%20Dropping.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_3",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 8090038
+ },
+ {
+  "file": "Red_Library_Foley_Props_3/R22-38-Crush Leaves and Twigs.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_3/R22-38-Crush%20Leaves%20and%20Twigs.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_3",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 2676806
+ },
+ {
+  "file": "Red_Library_Foley_Props_3/R22-42-Moving Wood Objects in Room.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_3/R22-42-Moving%20Wood%20Objects%20in%20Room.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_3",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 6655460
+ },
+ {
+  "file": "Red_Library_Foley_Props_3/R26-07-Large Wooden Object Dragged on Wood Floor.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_3/R26-07-Large%20Wooden%20Object%20Dragged%20on%20Wood%20Floor.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_3",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 14810532
+ },
+ {
+  "file": "Red_Library_Foley_Props_3/R26-10-Shaking Heavy Cloth.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_3/R26-10-Shaking%20Heavy%20Cloth.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_3",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 13650262
+ },
+ {
+  "file": "Red_Library_Foley_Props_4/R20-12-Paper Rips.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_4/R20-12-Paper%20Rips.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 2247848
+ },
+ {
+  "file": "Red_Library_Foley_Props_4/R22-35-Wood Foley - Hollow Flat Surface.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_4/R22-35-Wood%20Foley%20-%20Hollow%20Flat%20Surface.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 18696804
+ },
+ {
+  "file": "Red_Library_Foley_Props_4/R26-19-Foley Chains.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_4/R26-19-Foley%20Chains.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 19343824
+ },
+ {
+  "file": "Red_Library_Foley_Props_4/R26-22-Hitting Objects on Stone Wall with Breakage.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_4/R26-22-Hitting%20Objects%20on%20Stone%20Wall%20with%20Breakage.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 12093756
+ },
+ {
+  "file": "Red_Library_Foley_Props_4/R27-08-Snap and Break Large Stick or Limb.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_4/R27-08-Snap%20and%20Break%20Large%20Stick%20or%20Limb.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 2365478
+ },
+ {
+  "file": "Red_Library_Foley_Props_5/R27-14-Break Sticks and Twigs.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_5/R27-14-Break%20Sticks%20and%20Twigs.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_5",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 8077370
+ },
+ {
+  "file": "Red_Library_Foley_Props_5/R27-41-Metal Gear Rattles on Army.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_5/R27-41-Metal%20Gear%20Rattles%20on%20Army.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_5",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4622194
+ },
+ {
+  "file": "Red_Library_Foley_Props_5/R27-43-Metal Gear Rattles on Army.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_5/R27-43-Metal%20Gear%20Rattles%20on%20Army.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_5",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 7404182
+ },
+ {
+  "file": "Red_Library_Foley_Props_5/R29-08-Small Metal Objects on Metal Tray.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_5/R29-08-Small%20Metal%20Objects%20on%20Metal%20Tray.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_5",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5304446
+ },
+ {
+  "file": "Red_Library_Foley_Props_5/R29-30-Breaking Wooden Poles.wav",
+  "url": "https://archive.org/download/Red_Library_Foley_Props_5/R29-30-Breaking%20Wooden%20Poles.wav",
+  "page": "https://archive.org/details/Red_Library_Foley_Props_5",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 10880938
+ },
+ {
   "file": "Red_Library_Footsteps_1/R10-07-Variety of Light and Heavy Steps.wav",
   "url": "https://archive.org/download/Red_Library_Footsteps_1/R10-07-Variety%20of%20Light%20and%20Heavy%20Steps.wav",
   "page": "https://archive.org/details/Red_Library_Footsteps_1",
@@ -288,6 +638,16 @@
   "posted": "2023-05-19",
   "taken": "2026-12-27",
   "size": 7454586
+ },
+ {
+  "file": "Red_Library_Footsteps_1/R10-14-Quick Steps on Wooden Floor.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_1/R10-14-Quick%20Steps%20on%20Wooden%20Floor.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_1",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5065192
  },
  {
   "file": "Red_Library_Footsteps_1/R10-18-Steady Jog on Dirt.wav",
@@ -330,6 +690,16 @@
   "size": 4462040
  },
  {
+  "file": "Red_Library_Footsteps_2/R10-31-Walking in Water.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-31-Walking%20in%20Water.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4174422
+ },
+ {
   "file": "Red_Library_Footsteps_2/R10-38-Shoes Scraping on Hard Surface.wav",
   "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-38-Shoes%20Scraping%20on%20Hard%20Surface.wav",
   "page": "https://archive.org/details/Red_Library_Footsteps_2",
@@ -348,6 +718,46 @@
   "posted": "2023-05-19",
   "taken": "2026-12-27",
   "size": 3615642
+ },
+ {
+  "file": "Red_Library_Footsteps_2/R10-41-Walking Quickly Up Creaky Stairs.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-41-Walking%20Quickly%20Up%20Creaky%20Stairs.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 7590044
+ },
+ {
+  "file": "Red_Library_Footsteps_2/R10-43-Footsteps on Hard Hollow Floor.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-43-Footsteps%20on%20Hard%20Hollow%20Floor.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 2332802
+ },
+ {
+  "file": "Red_Library_Footsteps_2/R10-44-Footsteps in Leaves.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-44-Footsteps%20in%20Leaves.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 9513782
+ },
+ {
+  "file": "Red_Library_Footsteps_2/R10-46-Running in Water.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-46-Running%20in%20Water.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 1786694
  },
  {
   "file": "Red_Library_Footsteps_2/R10-49-Heavy Steady Steps.wav",
@@ -388,6 +798,36 @@
   "posted": "2023-05-19",
   "taken": "2026-12-27",
   "size": 12310780
+ },
+ {
+  "file": "Red_Library_Footsteps_2/R10-56-Footsteps on Metal Staircase.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_2/R10-56-Footsteps%20on%20Metal%20Staircase.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_2",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4081052
+ },
+ {
+  "file": "Red_Library_Footsteps_3/R11-01-Footsteps on Gravel.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_3/R11-01-Footsteps%20on%20Gravel.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_3",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 16497396
+ },
+ {
+  "file": "Red_Library_Footsteps_3/R11-02-Running Up and Down Wooden Stairs.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_3/R11-02-Running%20Up%20and%20Down%20Wooden%20Stairs.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_3",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5470496
  },
  {
   "file": "Red_Library_Footsteps_3/R11-05-Walking Outside.wav",
@@ -450,6 +890,26 @@
   "size": 10264916
  },
  {
+  "file": "Red_Library_Footsteps_4/R11-41-Walking Up Metal Stairs.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_4/R11-41-Walking%20Up%20Metal%20Stairs.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 6996830
+ },
+ {
+  "file": "Red_Library_Footsteps_4/R17-11-Walking on Gravel.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_4/R17-11-Walking%20on%20Gravel.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5997930
+ },
+ {
   "file": "Red_Library_Footsteps_4/R17-22-Cowboy or Soldier Walking.wav",
   "url": "https://archive.org/download/Red_Library_Footsteps_4/R17-22-Cowboy%20or%20Soldier%20Walking.wav",
   "page": "https://archive.org/details/Red_Library_Footsteps_4",
@@ -488,6 +948,16 @@
   "posted": "2023-05-19",
   "taken": "2026-12-27",
   "size": 6640992
+ },
+ {
+  "file": "Red_Library_Footsteps_4/R22-31-Footsteps Wood Floor with Creaks.wav",
+  "url": "https://archive.org/download/Red_Library_Footsteps_4/R22-31-Footsteps%20Wood%20Floor%20with%20Creaks.wav",
+  "page": "https://archive.org/details/Red_Library_Footsteps_4",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 3721862
  },
  {
   "file": "Red_Library_Footsteps_4/R24-02-Men Moving Forward with Equipment.wav",
@@ -558,6 +1028,146 @@
   "posted": "2023-05-19",
   "taken": "2026-12-27",
   "size": 5400612
+ },
+ {
+  "file": "Red_Library_Metal/R04-50-Metal Scraping.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R04-50-Metal%20Scraping.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 1055610
+ },
+ {
+  "file": "Red_Library_Metal/R08-55-Metal Clanks.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R08-55-Metal%20Clanks.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4206088
+ },
+ {
+  "file": "Red_Library_Metal/R09-22-Metal Banging and Clanging.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R09-22-Metal%20Banging%20and%20Clanging.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 4582736
+ },
+ {
+  "file": "Red_Library_Metal/R15-07-Metal Clangs and Hollow Hits.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R15-07-Metal%20Clangs%20and%20Hollow%20Hits.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 8286016
+ },
+ {
+  "file": "Red_Library_Metal/R16-30-Large Metal Squeak.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R16-30-Large%20Metal%20Squeak.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 1178412
+ },
+ {
+  "file": "Red_Library_Metal/R16-33-Chains Dragging.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R16-33-Chains%20Dragging.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 6114106
+ },
+ {
+  "file": "Red_Library_Metal/R16-35-Metal Thump.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R16-35-Metal%20Thump.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 3654298
+ },
+ {
+  "file": "Red_Library_Metal/R16-43-Metal Rattling and Dragging.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R16-43-Metal%20Rattling%20and%20Dragging.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 6783112
+ },
+ {
+  "file": "Red_Library_Metal/R19-46-Wood Hitting Metal Clang.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R19-46-Wood%20Hitting%20Metal%20Clang.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 6914622
+ },
+ {
+  "file": "Red_Library_Metal/R26-14-Hitting Metal with Wood..wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R26-14-Hitting%20Metal%20with%20Wood..wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5803810
+ },
+ {
+  "file": "Red_Library_Metal/R27-37-Metal Clanks and Hits.wav",
+  "url": "https://archive.org/download/Red_Library_Metal/R27-37-Metal%20Clanks%20and%20Hits.wav",
+  "page": "https://archive.org/details/Red_Library_Metal",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 7024944
+ },
+ {
+  "file": "Red_Library_Tools/R08-57-Digging with Shovel.wav",
+  "url": "https://archive.org/download/Red_Library_Tools/R08-57-Digging%20with%20Shovel.wav",
+  "page": "https://archive.org/details/Red_Library_Tools",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 5003302
+ },
+ {
+  "file": "Red_Library_Tools/R17-56-Metal Shovel.wav",
+  "url": "https://archive.org/download/Red_Library_Tools/R17-56-Metal%20Shovel.wav",
+  "page": "https://archive.org/details/Red_Library_Tools",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 8244768
+ },
+ {
+  "file": "Red_Library_Tools/R26-21-Metal Hand Tools on Stone.wav",
+  "url": "https://archive.org/download/Red_Library_Tools/R26-21-Metal%20Hand%20Tools%20on%20Stone.wav",
+  "page": "https://archive.org/details/Red_Library_Tools",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 3685586
  },
  {
   "file": "Red_Library_Weapons_Swords/R19-45-Sword or Metal Objects hit Wood.wav",
@@ -688,6 +1298,26 @@
   "posted": "2023-05-19",
   "taken": "2026-12-27",
   "size": 10602090
+ },
+ {
+  "file": "SSE_Library_CHAINS/CHAINMvmt_Hitting chain with metal object; dragging_CS_USC.wav",
+  "url": "https://archive.org/download/SSE_Library_CHAINS/MOVEMENT/CHAINMvmt_Hitting%20chain%20with%20metal%20object%3B%20dragging_CS_USC.wav",
+  "page": "https://archive.org/details/SSE_Library_CHAINS",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 18741072
+ },
+ {
+  "file": "SSE_Library_CHAINS/CHAINMvmt_Rattling chains or spurs; high metal clinks_CS_USC.wav",
+  "url": "https://archive.org/download/SSE_Library_CHAINS/MOVEMENT/CHAINMvmt_Rattling%20chains%20or%20spurs%3B%20high%20metal%20clinks_CS_USC.wav",
+  "page": "https://archive.org/details/SSE_Library_CHAINS",
+  "author": "USC Cinema / Sunset Editorial collection",
+  "license": "CC0 1.0",
+  "posted": "2023-05-19",
+  "taken": "2026-12-27",
+  "size": 8609946
  },
  {
   "file": "SSE_Library_DIRT_SAND/DIRTMisc_Digging with shovel; poking ground_CS_USC.wav",
@@ -830,6 +1460,16 @@
   "size": 2224450
  },
  {
+  "file": "chain-winch-sounds/winch.zip",
+  "url": "https://opengameart.org/sites/default/files/winch.zip",
+  "page": "https://opengameart.org/content/chain-winch-sounds",
+  "author": "bart",
+  "license": "CC0 1.0",
+  "posted": "Saturday, April 30, 2011",
+  "taken": "2026-12-27",
+  "size": 1480794
+ },
+ {
   "file": "different-steps-on-wood-stone-leaves-gravel-and-mud/[kdd]DifferentSteps_0.zip",
   "url": "https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip",
   "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
@@ -928,6 +1568,126 @@
   "posted": "Friday, September 19, 2025",
   "taken": "2026-12-27",
   "size": 194760
+ },
+ {
+  "file": "various-paper-sound-effects/paper_crushed_-_1.mp3",
+  "url": "https://opengameart.org/sites/default/files/paper_crushed_-_1.mp3",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 28158
+ },
+ {
+  "file": "various-paper-sound-effects/paper_crushed_-_2.mp3",
+  "url": "https://opengameart.org/sites/default/files/paper_crushed_-_2.mp3",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 20330
+ },
+ {
+  "file": "various-paper-sound-effects/paper_ripped_-_1.mp3",
+  "url": "https://opengameart.org/sites/default/files/paper_ripped_-_1.mp3",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 11978
+ },
+ {
+  "file": "various-paper-sound-effects/paper_sound_-_1.mp3",
+  "url": "https://opengameart.org/sites/default/files/paper_sound_-_1.mp3",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 12292
+ },
+ {
+  "file": "various-paper-sound-effects/paper_sound_-_2.mp3",
+  "url": "https://opengameart.org/sites/default/files/paper_sound_-_2.mp3",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 12811
+ },
+ {
+  "file": "various-paper-sound-effects/paper_sound_-_3.mp3",
+  "url": "https://opengameart.org/sites/default/files/paper_sound_-_3.mp3",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 15212
+ },
+ {
+  "file": "various-paper-sound-effects/paper_sound_-_4.mp3",
+  "url": "https://opengameart.org/sites/default/files/paper_sound_-_4.mp3",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 53511
+ },
+ {
+  "file": "various-paper-sound-effects/sounds_6.zip",
+  "url": "https://opengameart.org/sites/default/files/sounds_6.zip",
+  "page": "https://opengameart.org/content/various-paper-sound-effects",
+  "author": "Luckius",
+  "license": "CC0 1.0",
+  "posted": "Friday, July 2, 2021",
+  "taken": "2026-12-27",
+  "size": 974191
+ },
+ {
+  "file": "water-splash-and-sand-footsteps/drowning_0.wav",
+  "url": "https://opengameart.org/sites/default/files/drowning_0.wav",
+  "page": "https://opengameart.org/content/water-splash-and-sand-footsteps",
+  "author": "Peludo",
+  "license": "CC0 1.0",
+  "posted": "Sunday, January 31, 2021",
+  "taken": "2026-12-27",
+  "size": 659352
+ },
+ {
+  "file": "water-splash-and-sand-footsteps/sand_footsteps_0.mp3",
+  "url": "https://opengameart.org/sites/default/files/sand_footsteps_0.mp3",
+  "page": "https://opengameart.org/content/water-splash-and-sand-footsteps",
+  "author": "Peludo",
+  "license": "CC0 1.0",
+  "posted": "Sunday, January 31, 2021",
+  "taken": "2026-12-27",
+  "size": 333321
+ },
+ {
+  "file": "water-splash-and-sand-footsteps/splash1_0.wav",
+  "url": "https://opengameart.org/sites/default/files/splash1_0.wav",
+  "page": "https://opengameart.org/content/water-splash-and-sand-footsteps",
+  "author": "Peludo",
+  "license": "CC0 1.0",
+  "posted": "Sunday, January 31, 2021",
+  "taken": "2026-12-27",
+  "size": 225378
+ },
+ {
+  "file": "water-splash-and-sand-footsteps/splash2_0.wav",
+  "url": "https://opengameart.org/sites/default/files/splash2_0.wav",
+  "page": "https://opengameart.org/content/water-splash-and-sand-footsteps",
+  "author": "Peludo",
+  "license": "CC0 1.0",
+  "posted": "Sunday, January 31, 2021",
+  "taken": "2026-12-27",
+  "size": 150572
  },
  {
   "file": "wood-and-metal-sound-effects-volume-2/wood_and_metal_vol.2_0.zip",

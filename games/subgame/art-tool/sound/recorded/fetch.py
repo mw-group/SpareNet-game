@@ -5,11 +5,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); RAW = os.path.join(HERE, 'raw
 OGA = '''fantasy-weapons-and-apparel-sfx-library fantasy-sound-effects-tinysized-sfx different-steps-on-wood-stone-leaves-gravel-and-mud fantozzis-footsteps-grasssand-stone
 42-snow-and-gravel-footsteps 20-sword-sound-effects-attacks-and-clashes swishes-sound-pack
 swish-bamboo-stick-weapon-swhoshes 37-hitspunches 40-wet-towel-clubpoundhitattack-sounds 12-wet-towel-hittingfallingpunching-floor-sounds 10-impactshield-blocks
-35-wooden-crackshitsdestructions 75-cc0-breaking-falling-hit-sfx metal-footsteps-on-concrete wood-and-metal-sound-effects-volume-2 ripping-into-meat 8-wet-squish-slurp-impacts thwack-sounds tree-chop-fall-thud'''.split()
-IA = {'Red_Library_Footsteps_1': 'R10-07 R10-09 R10-18 R10-21 R10-24 R10-25', 'Red_Library_Footsteps_2': 'R10-38 R10-39 R10-49 R10-50 R10-53 R10-54', 'Red_Library_Footsteps_3': 'R11-05 R11-11 R11-14 R11-22 R11-26 R11-34',
-  'Red_Library_Footsteps_4': 'R17-22 R17-25 R19-07 R19-19 R25-21 R24-02 R30-17', 'Red_Library_Weapons_Swords': 'R19-45 R26-27 R26-28 R26-29 R26-30 R26-31 R26-32 R26-33 R27-01 R27-02 R27-03 R27-07 R28-04',
+35-wooden-crackshitsdestructions 75-cc0-breaking-falling-hit-sfx metal-footsteps-on-concrete wood-and-metal-sound-effects-volume-2 ripping-into-meat 8-wet-squish-slurp-impacts thwack-sounds tree-chop-fall-thud
+various-paper-sound-effects 20-rustles-dry-leaves water-splash-and-sand-footsteps 33-metal-clang-sounds-cast-iron-pans chain-winch-sounds'''.split()
+IA = {'Red_Library_Footsteps_1': 'R10-07 R10-09 R10-18 R10-21 R10-24 R10-25 R10-14', 'Red_Library_Footsteps_2': 'R10-38 R10-39 R10-49 R10-50 R10-53 R10-54 R10-31 R10-46 R10-44 R10-56 R10-41 R10-43', 'Red_Library_Footsteps_3': 'R11-05 R11-11 R11-14 R11-22 R11-26 R11-34 R11-01 R11-02',
+  'Red_Library_Footsteps_4': 'R17-22 R17-25 R19-07 R19-19 R25-21 R24-02 R30-17 R11-41 R17-11 R22-31', 'Red_Library_Weapons_Swords': 'R19-45 R26-27 R26-28 R26-29 R26-30 R26-31 R26-32 R26-33 R27-01 R27-02 R27-03 R27-07 R28-04',
   'Red_Library_Fights': 'R09-56 R09-75 R09-76 R09-79 R09-81 R09-82 R15-14 R15-18 R15-19 R15-20 R17-40 R17-49 R19-01 R19-03 R19-04 R19-06 R24-08', 'Red_Library_Impacts': 'R27-18 R28-55 R28-56 R29-27',
-  'SSE_Library_FOOTSTEPS': 'FEETHmn', 'SSE_Library_FIGHT': 'FGHTBf', 'SSE_Library_WEAPONS': 'WHIP WEAPSwrd_Hitting', 'SSE_Library_ROCKS': 'ROCKCrsh', 'SSE_Library_DIRT_SAND': 'DIRT'}
+  'SSE_Library_FOOTSTEPS': 'FEETHmn', 'SSE_Library_FIGHT': 'FGHTBf', 'SSE_Library_WEAPONS': 'WHIP WEAPSwrd_Hitting', 'SSE_Library_ROCKS': 'ROCKCrsh', 'SSE_Library_DIRT_SAND': 'DIRT',
+  'Red_Library_Foley_Props_1': 'R04-33 R10-52 R17-15 R17-17 R17-26', 'Red_Library_Foley_Props_2': 'R17-42 R17-48 R18-06 R18-13 R18-38 R18-58 R19-10 R21-42', 'Red_Library_Foley_Props_3': 'R15-08 R22-38 R22-42 R26-07 R26-10',
+  'Red_Library_Foley_Props_4': 'R20-12 R22-35 R26-19 R26-22 R27-08', 'Red_Library_Foley_Props_5': 'R27-14 R27-41 R27-43 R29-08 R29-30', 'Red_Library_Metal': 'R04-50 R08-55 R09-22 R15-07 R16-30 R16-33 R16-35 R16-43 R19-46 R26-14 R27-37',
+  'Red_Library_Creaks': 'R04-51 R17-09 R27-16 R28-03 R29-31', 'Red_Library_Tools': 'R08-57 R17-56 R26-21', 'SSE_Library_CHAINS': 'CHAINMvmt_Hitting CHAINMvmt_Rattling'}
 def curl(url, out=None):
   # A cut-off file goes on where it stopped; what never came whole keeps its .part name and is not used.
   p = subprocess.run(['curl', '-sL', '--fail', '-m', '3600' if out else '60', '-A', 'Mozilla/5.0', *(['-C', '-', '-o', out] if out else []), url], capture_output=True); return p.returncode == 0 if out else p.stdout.decode('utf8', 'ignore')
