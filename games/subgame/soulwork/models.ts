@@ -198,10 +198,22 @@ const course = (look: string, x0: number, z0: number, x1: number, z1: number, y:
   for (let u = 0, i = 0; u < long - 0.3; i++) { const k = (n: number): number => ((i * 7 + n * 5 + Math.round(Math.abs(x0 + z0))) * 37 % 101) / 101, d = Math.min(long - u, 1.05 + k(1) * 0.95), h = low + k(2) * more, m = u + d / 2; u += d; if (gaps && k(3) > 0.86) continue; l.push({ look, size: [gaps ? d - 0.03 : d, h + 0.04 + hang * k(6), gaps ? wide + k(4) * 0.12 : wide], at: [x0 + ux * m, y + h / 2 - 0.02 - hang * k(6) / 2, z0 + uz * m], turn: [0, turn + (gaps ? (k(5) - 0.5) * 1.6 : 0), 0] }); }
   return l;
 };
+/** The ropes of the High Pan: from all sides under the dome they come together, are tied into one bundle and go down the well, darker and thicker the lower they are. Nine strands, each a ninth of a turn further from one tie to the next. */
+const ROPES = ((): NonNullable<Kit['blocks']> => {
+  const l: NonNullable<Kit['blocks']> = [], N = 9, STEPS = 7, [low, top] = [105, 159], X = -270, high = (top - low) / STEPS, hue = (k: number, i: number): string => { const m = 0.9 + ((i * 5) % N) / N * 0.22, a = [78, 70, 59], b = [158, 148, 130]; return '#' + a.map((c, j) => Math.round(Math.min(255, (c + (b[j] - c) * k) * m)).toString(16).padStart(2, '0')).join(''); };
+  const line = (from: number[], to: number[], thick: number, color: string): void => { const d = to.map((q, i) => q - from[i]), long = Math.hypot(...d), e = d.map((q) => q / long), flat = Math.hypot(e[0], e[2]); l.push({ look: 'rope', round: [thick, thick, long], at: [0, 1, 2].map((i) => (from[i] + to[i]) / 2) as [number, number, number], turn: [0, Math.atan2(e[0], e[2]) * 180 / Math.PI - 90, -Math.atan2(flat, e[1]) * 180 / Math.PI], color }); };
+  const at = (i: number, s: number): number[] => { const a = (i + s) * 2 * Math.PI / N, w = 0.88 - s / STEPS * 0.16; return [X + Math.cos(a) * w, low + s * high, Math.sin(a) * w]; };
+  for (let s = 0; s < STEPS; s++) { for (let i = 0; i < N; i++) line(at(i, s), at(i, s + 1), 0.34 - s / STEPS * 0.05, hue((s + 0.5) / STEPS, i)); if (s) l.push({ look: 'rope', round: [1.24 - s / STEPS * 0.2, 1.24 - s / STEPS * 0.2, 0.5], at: [X, low + s * high, 0], color: hue(s / STEPS * 0.5, 3) }); }
+  l.push({ look: 'rope', round: [1.12, 1.12, 0.9], at: [X, top, 0], color: hue(0.5, 3) });
+  // One to every family: from high up on the walls to the tie.
+  for (let i = 0; i < 16; i++) { const a = (i + 0.3 + (i % 3) * 0.14) * Math.PI / 8, c = Math.cos(a), s = Math.sin(a), k = 19.7 / Math.max(Math.abs(c), Math.abs(s)); line([X + c * 0.8, top, s * 0.8], [X + c * k, 163.4 + (i * 7 % 5) * 0.35, s * k], 0.07 + (i % 3) * 0.02, hue(0.8, i)); }
+  return l;
+})();
 /** The white city: walls of plaster, floors of pale stone with clear joints, its own light from the south so that every house has a side in the shade. */
 const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, hides: 175, treads: 0.25,
   // The one rope that stays taut: out from under the winch, along the floor, over a worn roller and down.
-  blocks: [...WHITE, { look: 'rope', color: '#5f574b', size: [33.4, 0.09, 0.09], at: [-251.65, 100.06, 0] }, { look: 'beam', size: [0.3, 0.3, 6], at: [-234.98, 99.86, 0] }],
+  // Where his chair stood, facing the window: the floor under it has stayed whiter, with a rim of dirt round it. Seat, back, four feet.
+  blocks: [...WHITE, ...ROPES, ...[[0.05, '#a8a298', 150.004], [0, '#fffefa', 150.008]].flatMap(([m, color, y]) => [[-258.1, 31, 0.6, 0.62], [-258.54, 31, 0.13, 0.74], ...[-1, 1].flatMap((d) => [[-257.76, 31 + d * 0.29, 0.1, 0.1]])].map(([x, z, w, d]) => ({ look: 'mark', color: color as string, size: [w + 2 * (m as number), 0.012, d + 2 * (m as number)] as [number, number, number], at: [x, y as number, z] as [number, number, number] }))), { look: 'rope', color: '#5f574b', size: [33.4, 0.09, 0.09], at: [-251.65, 100.06, 0] }, { look: 'beam', size: [0.3, 0.3, 6], at: [-234.98, 99.86, 0] }],
   tints: { roof: '#e2e0da', worn: '#8f897f', 'tread-0': '#d6d0c5', 'tread-1': '#b4ac9f', 'tread-2': '#f6f1e8', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
   things: { wardrobe: FIELD.things!.wardrobe, bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The chain: nothing but iron, and boards where somebody lives. */

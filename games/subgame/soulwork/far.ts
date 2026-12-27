@@ -24,11 +24,13 @@ const CLEAR = 14;
 const DRIFT = 0.12;
 /** The endings: how far each end of the beam goes, the one down to the white town and the other up; from which height on the chains of the town are drawn anew, slack, and where they lie there (white.png). */
 const TILT = 56, LOOSE = 0.414, CHAINS = [-0.31, -0.02, 0.02, 0.31];
+/** The Weighing Gate as one sees it from the balcony on the rim of the High Pan, no larger than a palm. Really it lies further to the left and deeper, where the balustrade would hide it: here it hangs where he looks who reads there. */
+const BELOW: V = [-162, 88, -316], PALM = 78;
 /** The pictures it needs, in assets/far. */
-export const PICTURES = ['white', 'lead', 'beam', 'pillar', 'hills'].map((n) => 'far-' + n);
+export const PICTURES = ['white', 'lead', 'beam', 'pillar', 'hills', 'below'].map((n) => 'far-' + n);
 
 export class Far {
-  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private told = false; private rise: Thing; private veil: Thing;
+  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private told = false; private rise: Thing; private veil: Thing; private below: Thing;
   /** `state`: 0 to 3, how far the scale has come back to level. */
   constructor(stage: Stage3D, state: number) {
     const s = this.stage = stage, [white, lead] = PANS[state], paint = 'clear' as const; this.at = this.to = this.from = PANS[state]; this.root = s.add(null); this.root.scale(SHARE); this.hills = s.add(null);
@@ -45,6 +47,7 @@ export class Far {
     const [w, h] = RISE, foot = h * 0.395; s.model('far-rise', [{ kind: 'plate', points: [[0, foot], [w, foot], [w, h], [0, h]], depth: 0.02, color: '#ffffff', bright: true }], { paint: 'clear', image: 'far-pillar', tile: [w, h], twoSided: true });
     this.rise = s.add(null, { face: 'upright', visible: false }); s.add('far-rise', { parent: this.rise, x: -w / 2, y: -foot });
     s.model('far-veil', [{ kind: 'box', size: [2 * VEIL, 87, 2 * VEIL], at: [0, 68.5, 0], color: MIST, bright: true }, { kind: 'box', size: [2 * VEIL, 25, 0.2], at: [0, 12.6, VEIL - 0.1], color: MIST, bright: true }], { paint: 'shine' }); this.veil = s.add('far-veil', { visible: false });
+    s.card('far-below', { image: 'far-below', height: PALM * 0.375, width: PALM, origin: 'middle', paint }); this.below = s.add('far-below', { parent: this.root, x: BELOW[0], y: BELOW[1], z: BELOW[2], face: 'viewer', visible: false });
     const wide = 2 * HILLS * Math.tan(Math.PI / ROUND) * 1.002; s.card('far-hills', { image: 'far-hills', height: wide / 4, width: wide, paint });
     for (let i = 0; i < ROUND; i++) { const a = (i + 0.35) * 2 * Math.PI / ROUND; s.add('far-hills', { parent: this.hills, x: Math.sin(a) * HILLS, y: -14, z: Math.cos(a) * HILLS, ry: a * DEG + 180 }); }
   }
@@ -85,6 +88,8 @@ export class Far {
     const d = Math.hypot(eye.x, eye.z) || 1, front = d - VEIL * (Math.abs(eye.x) + Math.abs(eye.z)) / d - 0.6, k = Math.max(0.05, front / d), r = this.rise;
     r.x = eye.x * (1 - k); r.z = eye.z * (1 - k); r.y = 22; r.scale(k, k, 1);
   }
+  /** The Weighing Gate far below: only where the balcony looks out over it. */
+  gate(on: boolean): void { if (this.below.visible !== on) this.below.visible = on; }
   /** Under the ground there is no land far off and no cloud either. */
   buried(on: boolean): void { if (this.sky.visible === on) this.sky.visible = this.hills.visible = !on; }
   /** The painted beam hangs so near before the eye that it would lie on what stands here: on the street round the pillar. */

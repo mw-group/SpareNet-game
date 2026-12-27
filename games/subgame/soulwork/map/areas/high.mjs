@@ -101,7 +101,7 @@ for (const [a, b, c, d] of [[-20, -20, 20, -12], [-20, 12, 20, 20], [-20, -12, -
 // Its walls go down to where the houses round it hide them; an opening begins at the floor.
 wall(-20, -20, 20, -20, 6, 60, HOUSE); for (const [a, b, c, d, y, gap] of [[-20, 20, 20, 20, 6, [18.4, 21.6, 3.6]], [-20, -20, -20, 20, 14, [14, 18, 4.4]], [20, -20, 20, 20, 6, [34.5, 37.5, 3.4]]]) { wall(a, b, c, d, y, 49.4 - y, HOUSE); wall(a, b, c, d, 50, 16, { ...HOUSE, gaps: [gap] }); }
 for (const [a, b, c, d] of [[-20.6, -20.6, 20.6, -7], [-20.6, 7, 20.6, 20.6], [-20.6, -7, -7, 7], [7, -7, 20.6, 7]]) pad(a, b, c, d, 66, 'roof', THICK);
-block(-1.1, -1.1, 1.1, 1.1, 5, 72, 'rope'); t.rest('dome', -15.6, 50, 16, 150, [-14.2, 50, 16.8, 170]);
+block(-1.1, -1.1, 1.1, 1.1, 5, 72, 'unseen'); /* The ropes themselves: ROPES in models.ts. */ t.rest('dome', -15.6, 50, 16, 150, [-14.2, 50, 16.8, 170]);
 low(-12.2, -12.2, 12.2, -12.2, 50); low(-12.2, -12.2, -12.2, 12.2, 50); low(-12.2, 12.2, 8, 12.2, 50); low(12.2, -12.2, 12.2, 12.2, 50); sign('look-stamp', 16.4, 50, -16.8, 90); block(17, -17.6, 18.6, -16, 50, 0.9, 'table');
 // The window that was nailed shut from this side, and behind it the bridge: a hundred and ninety metres down to the street where hands sell things.
 door('farwindow', 20, 14.6, 20, 17.4, 50, 3.3, [18.6, 50, 16]); sign('look-farwindow', 18.8, 50, 13.6, 90);
