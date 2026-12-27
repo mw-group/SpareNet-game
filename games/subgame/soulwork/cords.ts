@@ -22,7 +22,7 @@ const TINT = '#8a8074';
 /** The inside of the ring's upper edge: there a rope begins that is pulled. */
 const FOOT = 0.46;
 
-interface One { id: string; x: number; y: number; z: number; high: number; up: Thing | null; rest: Thing | null; gone: number; lies: number; out?: [number, number]; lid?: true }
+interface One { id: string; x: number; y: number; z: number; high: number; up: Thing | null; rest: Thing | null; gone: number; lies: number; /** Seconds it is left out yet, because it stood between the eye and him. */ off: number; out?: [number, number]; lid?: true }
 /** What the files give to one rope: the robe that floats, the knot at the ring, and the knot when nobody pulls any more. */
 interface Worn { robe: Thing; y: number; knot: Thing; loose: Thing }
 interface Group { area: string; all: One[]; whole: Thing }
@@ -54,19 +54,25 @@ export class Cords {
   private meet(w: World): void {
     for (const a of w.areas) {
       if (this.known.has(a.id)) continue; this.known.add(a.id);
-      const mine: Group[] = grouped((a.ropes ?? []).filter((r) => !r.iron)).map((g) => ({ area: a.id, whole: null!, all: g.map((r): One => ({ id: r.id, x: r.at[0], y: r.at[1], z: r.at[2], high: r.high, up: null, rest: null, gone: Infinity, lies: 0, out: r.out, lid: r.lid })) }));
+      const mine: Group[] = grouped((a.ropes ?? []).filter((r) => !r.iron)).map((g) => ({ area: a.id, whole: null!, all: g.map((r): One => ({ id: r.id, x: r.at[0], y: r.at[1], z: r.at[2], high: r.high, up: null, rest: null, gone: Infinity, lies: 0, off: 0, out: r.out, lid: r.lid })) }));
       for (const g of mine) { const name = `cords-${g.all[0].id}`; this.stage.model(name, g.all.map((o) => ({ kind: 'cylinder' as const, radius: THICK, height: o.high - FOOT, at: [o.x, o.y + (o.high + FOOT) / 2, o.z] as [number, number, number], color: PAINT }))); g.whole = this.stage.add(name, { visible: false }); this.groups.push(g); }
     }
   }
   /** It hangs from its upper end, and swings a little. */
   private swings(up: Thing, q: One, i: number): void { const k = this.time / BEAT * Math.PI * 2 + i * 1.7; up.y = q.y + q.high; up.rx = 180 + Math.sin(k) * SWING; up.rz = Math.sin(k * 0.71 + i) * SWING * 0.7; }
-  /** Every step. */
-  update(dt: number, w: World): void {
+  /** Whether it stands between the eye and him: then it is not drawn, however near to him it is. */
+  private hides(q: One, w: World, e: { x: number; y: number; z: number }): boolean {
+    const h = w.hero, dx = h.x - e.x, dz = h.z - e.z, long = Math.hypot(dx, dz) || 1, u = ((q.x - e.x) * dx + (q.z - e.z) * dz) / long, y = e.y + (h.y + 1 - e.y) * u / long;
+    return u > -0.2 && u < long - 0.15 && Math.abs((q.x - e.x) * dz - (q.z - e.z) * dx) / long < 0.32 && y > q.y && y < q.y + q.high;
+  }
+  /** Every step, with the place of the eye. */
+  update(dt: number, w: World, eye: { x: number; y: number; z: number }): void {
     this.meet(w); if (!this.groups.length) return; this.time += dt; const h = w.hero, on = (t: Thing | null, v: boolean): void => { if (t && t.visible !== v) t.visible = v; };
     for (const g of this.groups) {
       const o = g.all[0], here = w.areas.some((a) => a.id === g.area) && Math.hypot(o.x - h.x, o.z - h.z) < SEEN && Math.abs(o.y - h.y) < FLOORS;
       const state = g.all.map((q) => { if (LETS.some(([d, ids]) => q.id.startsWith(ids) && w.deeds.done.includes(d))) return 2; const c = w.cords.find((k) => k.id === q.id); return (c ? c.cut : w.deeds.done.includes(q.id)) ? 1 : 0; });
-      const whole = state.every((s) => !s); on(g.whole, here && whole); on(this.sets.get(g.all[0].id) ?? null, here && whole);
+      if (here) g.all.forEach((q, i) => { if (state[i] !== 1 && this.hides(q, w, eye)) q.off = 0.3; else q.off -= dt; });
+      const whole = state.every((s) => !s) && !(here && g.all.some((q) => q.off > 0)); on(g.whole, here && whole); on(this.sets.get(g.all[0].id) ?? null, here && whole);
       if (whole) { for (const q of g.all) { q.gone = 0; on(q.up, false); on(q.rest, false); const k = this.worn.get(q.id); if (k) { on(k.robe, false); on(k.knot, false); on(k.loose, false); } } continue; }
       g.all.forEach((q, i) => {
         const s = state[i], k = this.worn.get(q.id), side = q.out ? Math.hypot(q.out[0] - q.x, q.out[1] - q.z) : 0, end = side + AWAY, up = q.up ??= this.stage.add('rope', { x: q.x, z: q.z, visible: false });
@@ -77,12 +83,12 @@ export class Cords {
           if (q.lid) { this.swings(up, q, i); up.scale(1, q.high - AT, 1); } else { up.y = q.y + AT + rise; up.rx = up.rz = 0; up.scale(1, q.high - AT, 1); }
           if (k) { on(k.robe, seen); k.robe.x = x; k.robe.z = z; k.robe.y = k.y + rise; k.robe.scale(1 - LESS * (rise / AWAY) ** 2); }
         } else {
-          q.gone = 0; on(up, here); up.x = q.x; up.z = q.z; if (k) { on(k.robe, here); k.robe.x = q.x; k.robe.y = k.y; k.robe.z = q.z; k.robe.scale(1); }
+          q.gone = 0; on(up, here && q.off <= 0); up.x = q.x; up.z = q.z; if (k) { on(k.robe, here); k.robe.x = q.x; k.robe.y = k.y; k.robe.z = q.z; k.robe.scale(1); }
           if (s === 0) { up.y = q.y + FOOT; up.rx = up.rz = 0; up.scale(1, q.high - FOOT, 1); } else { this.swings(up, q, i); up.scale(1, q.high - 0.04, 1); }
         }
         if (s && !q.rest) q.rest = this.stage.add('cord-end', { x: q.x, y: q.y, z: q.z, ry: i * 77 });
         if (s && q.rest && q.lies !== s) { q.lies = s; q.rest.model(s === 2 ? 'cord-heap' : 'cord-end'); }
-        on(q.rest, here && s > 0 && !(k && s === 1)); if (k) { on(k.knot, here && !s); on(k.loose, here && s === 1); }
+        on(q.rest, here && s > 0 && !(k && s === 1)); if (k) { on(k.knot, here && !s && q.off <= 0); on(k.loose, here && s === 1); }
       });
     }
   }
