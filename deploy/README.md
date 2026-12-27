@@ -14,7 +14,7 @@
 
 - `game-projects/studio/<游戏>/<路径>`：一个工作台游戏的全部文件，`.gen/` 里是生成过程的记录。
 - `game-builds/<游戏>/<版本>/…`：编译结果，写好后不再改。
-- `game-builds/<游戏>/current`：内容是现在发布的版本号。发布和回退只改这一个文件。
+- `game-builds/<游戏>/current`：内容是现在发布的版本号。发布只改这一个文件。
 - `game-builds/.engine/<引擎哈希>.js`、`.m.js`、`.m0.js` 到 `.m11.js`、`.mixes.json`：游戏共用的引擎文件（原样的、改短名字的、12 份重混淆的和它们的清单）。没有任何地址能直接取到，只由关口凭通行证给。对照表 `<引擎哈希>.m.json`、`.m<n>.json` 只留在本机，不上传。
 
 ## 生成服务
@@ -43,7 +43,7 @@
 
 主密钥 `GATE_MASTER` 由本人在 `deploy/play` 里用 `wrangler secret put GATE_MASTER` 放一次，以后不能换。没有它，`node release.mjs` 会在改动线上之前停下；`--site` 可以照常发布，这时游戏的设置里不写关口地址。
 
-有 `content/` 的游戏，关卡等内容在编译时放进 `.data/content/<游戏>.json`。`upload.mjs` 把它按版本写进 D1 的 `game_content`，然后才切换到新版本，并把这款游戏的级别从“无”“弱”改成“中”（“强”不动）。内容改了就是新版本。旧版本的内容留着，回退时要用。
+有 `content/` 的游戏，关卡等内容在编译时放进 `.data/content/<游戏>.json`。`upload.mjs` 把它按版本写进 D1 的 `game_content`，然后才切换到新版本，并把这款游戏的级别从“无”“弱”改成“中”（“强”不动）。内容改了就是新版本。
 
 ## 引擎由关口下发
 
@@ -74,7 +74,11 @@ node release.mjs --upgrade all
 - 后台设置 `gate_engine_form` 改成 `names`（只改短名字，没有重混淆和启动时的放行检查）或 `plain`（给原样的引擎文件），或 `gate_engine_pass` 改成 `off`（不看通行证）。马上生效。
 - `node release.mjs --engine-inside`：发布带引擎的游戏包，和以前一样。
 
-线上生成的游戏（`builder/`）还是带着引擎，没有走这条路。旧的引擎文件不要删：还在用它的游戏版本会打不开。
+线上只留每款正在用的版本，旧版本要本人说了才删，删了不能恢复：`node clean.mjs` 只列清单，`node clean.mjs --delete` 才删。它不碰名单以外的游戏、数据库和本机文件。2026-12-27 23:59 删过一次（376 个旧版本），所以退不回第 10 次发布以前的包，只能用上面的办法。
+
+线上生成的游戏（`builder/`）也不带引擎，草稿和上架的一样向关口取。容器镜像里只放引擎的清单（`builder/.engine/<哈希>.json`，发布时自动放，不进仓库），不放引擎文件和对照表。`--builder` 发布时先在本机打好这一版引擎、编号、上传并向线上关口取一次，通了才换镜像。镜像里编译出来的引擎和清单对不上时，镜像做不出来，发布停下。换镜像之前生成的游戏还带着引擎，照常能玩，重新生成一次就换成新的。
+
+旧的引擎文件不要手工删：还在用它的游戏会打不开。`clean.mjs` 会先看所有游戏和生成服务在用哪几版。
 
 ## 广告
 
@@ -86,7 +90,7 @@ node release.mjs --upgrade all
 cd deploy && npm install
 npm run check
 npm test               # 网站、游戏运行和联机；要先在 web/ 里 npm run build
-npm run test:builder   # 生成服务，用不花钱的替身模型；要先启动 Docker
+npm run test:builder   # 生成服务，用不花钱的替身模型；要先启动 Docker，并跑过 node release.mjs --builder --prepare
 ```
 
 ## 发布网站和游戏

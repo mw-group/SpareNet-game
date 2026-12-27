@@ -5,7 +5,8 @@
 //   --builder in addition       also the generation service (builder/); needs Docker running. Do this after a change
 //                               of engine/, gen/, prompts/, server/ or tools/build.mjs, and once before the first release
 //   node release.mjs --prepare  only the part on this computer: builds and checks what the release will send. Cloudflare is
-//                               not touched and no login is needed. A release after it goes straight to the upload
+//                               not touched and no login is needed. A release after it goes straight to the upload.
+//                               With --builder also what the generation service needs of the engine
 //   --upgrade <game,game...>    these games are built again on the engine as it is now; "--upgrade all" for every game
 //   --engine-inside             the way back: games that carry their engine themselves, as before the engine was taken out
 //
@@ -26,7 +27,7 @@
 // otherwise says how to set them; wrangler sends them straight to Cloudflare, they are never stored here.
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -66,6 +67,7 @@ const MIXES = 12;
 const engineFiles = (hash) => [`${hash}.js`, `${hash}.m.js`, `${hash}.json`, ...Array.from({ length: MIXES }, (_, n) => `${hash}.m${n}.js`), `${hash}.mixes.json`].map((f) => join(ENGINES, f));
 /** All files of one engine. They are drawn anew each time and the source of an old engine is gone, so what is there is never made twice. */
 const hasEngine = (hash) => engineFiles(hash).every((f) => existsSync(f));
+const builder = process.argv.includes('--builder');
 const madeOf = (game) => { try { return JSON.parse(readFileSync(join(BUILDS, game, 'build.json'), 'utf8')); } catch { return null; } };
 
 /** The games named by --upgrade. */
@@ -111,9 +113,12 @@ if (process.argv.includes('--upgrade')) {
 if (process.argv.includes('--prepare')) {
   if (inside) fail('--prepare is for games without the engine; --engine-inside builds as it goes.');
   prepare();
+  if (builder) console.log(`the generation service gets engine ${builderEngine()}`);
   say(`${GAMES.length} games are ready in ${BUILDS}. Nothing online was changed.\n${onEngines()}`);
   process.exit(0);
 }
+
+if (builder && !run('docker', ['info'], { may: true }).ok) fail('Docker is not running. Start it and run this again. Nothing was changed.');
 
 say('checking the Cloudflare login');
 const who = wrangler(['whoami', '--json'], { may: true });
@@ -127,7 +132,7 @@ console.log(`account: ${accounts.find((a) => a.id === process.env.CLOUDFLARE_ACC
 // Games ask the gate only when the settings name it, and games that keep their levels on the platform cannot be
 // played without it. So its secret comes first; the person who owns it types it in, once and for good.
 const gated = /"GATE_MASTER"/.test(wrangler(['secret', 'list', '--format', 'json'], { cwd: join(here, 'play'), may: true }).text);
-if (!gated && !process.argv.includes('--site')) fail('GATE_MASTER is not set. Run "wrangler secret put GATE_MASTER" in deploy/play first (a long random text that is never changed again). Nothing was changed.');
+if (!gated && (builder || !process.argv.includes('--site'))) fail('GATE_MASTER is not set. Run "wrangler secret put GATE_MASTER" in deploy/play first (a long random text that is never changed again). Nothing was changed.');
 
 /** Builds what is not built yet; the reason when it did not work. */
 function build(game, dir) {
@@ -143,6 +148,29 @@ function number(engine) {
   console.log(`engine ${engine.hash} is version ${version} from now on`);
   const saved = run('git', ['commit', '-q', '-m', `引擎版本 ${version}（${engine.hash}）`, '--', 'tools/engine-versions.json'], { cwd: root, may: true });
   if (!saved.ok) console.log(`tools/engine-versions.json could not be committed; do it by hand:\n${saved.out.trim()}`);
+}
+
+/** The number and all files of the engine as it is now. */
+function makeEngine(engine) {
+  number(engine);
+  if (hasEngine(engine.hash)) return;
+  say(`engine file ${engine.hash}, version ${versionOf(engine.hash)}`);
+  run(process.execPath, [join(root, 'tools', 'build.mjs'), '--engine-pack', '--short-names', '--mixes', String(MIXES), '--held', '--engine-dir', ENGINES], { cwd: root });
+  if (!hasEngine(engine.hash)) fail('engine/ was changed while its file was made. Start again. Nothing online was changed.');
+}
+
+/**
+ * The engine the generation service will build with: the one on disk now, which goes into its image. The image gets
+ * only the list of what that engine is made of, never the files with the tables of names. Returns its hash.
+ */
+function builderEngine() {
+  const engine = engineState(), box = join(here, 'builder', '.engine');
+  if (engine.dirty) fail('engine/ has changes that are not committed, and the generation service would take them along. Commit them and start again. Nothing online was changed.');
+  makeEngine(engine);
+  rmSync(box, { recursive: true, force: true });
+  mkdirSync(box, { recursive: true });
+  cpSync(join(ENGINES, `${engine.hash}.json`), join(box, `${engine.hash}.json`));
+  return engine.hash;
 }
 
 /** One line: how many games run on which engine version. */
@@ -162,12 +190,7 @@ function prepare() {
     if (isFresh(game, dir, engine)) continue;
     // Others may work on the engine meanwhile. Each game then runs on the engine it was built with, as long as that one is committed.
     if (engine.dirty) fail('engine/ has changes that are not committed, and games have to be built on it. Commit them and start again; finished games are kept. Nothing online was changed.');
-    number(engine);
-    if (!hasEngine(engine.hash)) {
-      say(`engine file ${engine.hash}, version ${versionOf(engine.hash)}`);
-      run(process.execPath, [join(root, 'tools', 'build.mjs'), '--engine-pack', '--short-names', '--mixes', String(MIXES), '--held', '--engine-dir', ENGINES], { cwd: root });
-      if (!hasEngine(engine.hash)) fail('engine/ was changed while its file was made. Start again. Nothing online was changed.');
-    }
+    makeEngine(engine);
     say(`game ${i + 1} of ${GAMES.length}, ${game}: building (one to three minutes)`);
     const fault = build(game, dir), made = madeOf(game);
     if (fault) { console.log(fault); wrong.push(`${game}: not built`); } else if (made.engine.dirty) wrong.push(`${game}: engine/ was being changed while it was built`);
@@ -203,6 +226,31 @@ async function engineFault(play, game, hash) {
 }
 
 if (!inside && !process.argv.includes('--site')) prepare();
+const builderHash = builder ? builderEngine() : '';
+
+/** Puts engines online and makes sure that the gate gives them. Before anything that needs them. */
+const sent = new Set();
+async function sendEngines(all, unchanged) {
+  const hashes = all.filter((hash) => !sent.has(hash));
+  if (!hashes.length) return;
+  say(`engine file for the gate: ${hashes.join(', ')}`);
+  run(process.execPath, [join(here, 'upload-engine.mjs'), ENGINES, ...hashes]);
+  // Into our own database only: with these the staff's page turns the short names in reported errors back into words.
+  const names = run(process.execPath, [join(root, 'tools', 'names-sql.mjs'), ENGINES, ...hashes]).text;
+  if (names.split('\n').filter((line) => line.startsWith('insert ')).length !== hashes.length * MIXES) fail(`the names of the mixed engine files are not complete. ${unchanged}`);
+  const namesFile = join(mkdtempSync(join(tmpdir(), 'game-names-')), 'names.sql');
+  writeFileSync(namesFile, names);
+  wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', namesFile], { cwd: siteDir });
+  rmSync(dirname(namesFile), { recursive: true });
+  // The new Worker may take a moment to be everywhere.
+  for (const hash of hashes) {
+    let fault = '';
+    for (let i = 0; i < 12; i++) { fault = await engineFault(play, GAMES[0], hash); if (!fault) break; await new Promise((r) => setTimeout(r, 5000)); }
+    if (fault) fail(`The engine file ${hash} does not arrive online: ${fault}. ${unchanged}`);
+    sent.add(hash);
+  }
+  console.log('the gate gives it');
+}
 
 say('storage for the games (R2 buckets game-builds and game-projects)');
 for (const name of ['game-builds', 'game-projects']) {
@@ -225,15 +273,6 @@ console.log(gated ? 'gate: on' : 'gate: off, GATE_MASTER is not set');
 const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: join(here, 'play') }).out)?.[0];
 if (!play) fail('wrangler did not print the workers.dev address of sparenets-game-play.');
 console.log(play);
-
-// Before the website, which is bound to it.
-if (process.argv.includes('--builder')) {
-  say('generation service (the first image takes 10 to 20 minutes)');
-  if (!run('docker', ['info'], { may: true }).ok) fail('Docker is not running. Start it and run this again.');
-  wrangler(['deploy'], { cwd: join(here, 'builder') });
-  const known = wrangler(['secret', 'list', '--format', 'json'], { cwd: join(here, 'builder') }).text;
-  for (const name of ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY']) if (!known.includes(`"${name}"`)) console.log(`not set yet: run "wrangler secret put ${name}" in deploy/builder`);
-}
 
 say('website');
 run('npm', ['run', 'build'], { cwd: join(root, 'web'), env: { VITE_PLAY_ORIGIN: play, VITE_SITE_NAME: 'Nendory' } });
@@ -276,6 +315,17 @@ if (added.length) { console.log(added.join('\n')); writeFileSync(columnFile, add
 for (const file of [...(added.length ? [columnFile] : []), schemaFile, seedFile]) wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', file], { cwd: siteDir });
 rmSync(temp, { recursive: true });
 
+// Before the website, which is bound to it.
+if (builder) {
+  // What it builds from now on asks the gate for this engine.
+  await sendEngines([builderHash], 'The generation service and the games were not changed.');
+  if (engineState().hash !== builderHash) fail('engine/ was changed during the release. The generation service and the games were not changed. Start again.');
+  say('generation service (the first image takes 10 to 20 minutes)');
+  wrangler(['deploy'], { cwd: join(here, 'builder') });
+  const known = wrangler(['secret', 'list', '--format', 'json'], { cwd: join(here, 'builder') }).text;
+  for (const name of ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY']) if (!known.includes(`"${name}"`)) console.log(`not set yet: run "wrangler secret put ${name}" in deploy/builder`);
+}
+
 wrangler(['deploy'], { cwd: siteDir });
 
 const listed = wrangler(['secret', 'list', '--format', 'json'], { cwd: siteDir }).text;
@@ -301,23 +351,7 @@ console.log(status === expected ? (closed ? 'online, and closed until the passwo
 const problems = [];
 if (!process.argv.includes('--site')) {
   if (!inside) {
-    const hashes = [...new Set(GAMES.map((game) => madeOf(game).engine.hash))];
-    say(`engine file for the gate: ${hashes.join(', ')}`);
-    run(process.execPath, [join(here, 'upload-engine.mjs'), ENGINES, ...hashes]);
-    // Into our own database only: with these the staff's page turns the short names in reported errors back into words.
-    const names = run(process.execPath, [join(root, 'tools', 'names-sql.mjs'), ENGINES, ...hashes]).text;
-    if (names.split('\n').filter((line) => line.startsWith('insert ')).length !== hashes.length * MIXES) fail('the names of the mixed engine files are not complete. No game was changed; the other parts are online.');
-    const namesFile = join(mkdtempSync(join(tmpdir(), 'game-names-')), 'names.sql');
-    writeFileSync(namesFile, names);
-    wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', namesFile], { cwd: siteDir });
-    rmSync(dirname(namesFile), { recursive: true });
-    // The new Worker may take a moment to be everywhere.
-    for (const hash of hashes) {
-      let fault = '';
-      for (let i = 0; i < 12; i++) { fault = await engineFault(play, GAMES[0], hash); if (!fault) break; await new Promise((r) => setTimeout(r, 5000)); }
-      if (fault) fail(`The engine file ${hash} does not arrive online: ${fault}. No game was changed; the other parts are online.`);
-    }
-    console.log('the gate gives it');
+    await sendEngines([...new Set(GAMES.map((game) => madeOf(game).engine.hash))], 'No game was changed; the other parts are online.');
   }
   for (const [i, game] of GAMES.entries()) {
     const dir = folder(game);

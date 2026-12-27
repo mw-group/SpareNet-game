@@ -38,6 +38,7 @@ export class Builder extends Container<Env> {
     super(ctx, env);
     this.envVars = {
       GEN_API: 'http://gen.internal',
+      GEN_ENGINE_DIR: '/app/engines',
       ANTHROPIC_BASE_URL: 'http://anthropic.internal',
       ...(env.OPENAI_API_KEY ? { OPENAI_BASE_URL: 'http://openai.internal/v1' } : {}),
     };

@@ -2,6 +2,8 @@
 // The models are stand-ins that cost nothing (gen/fake.ts); the Cocos build is the real one.
 // Needs Docker running. Touches nothing on Cloudflare and needs no login.
 //
+// The image needs the list of its engine, which "node release.mjs --builder --prepare" puts into builder/.engine.
+//
 //   npm run test:builder                           builds the image first (slow the first time)
 //   BUILDER_IMAGE=<local tag> npm run test:builder  uses an image that already exists
 
@@ -60,14 +62,16 @@ async function generate(id) {
   await sql(`insert into game_jobs(user_id, game_id, kind, created_at, updated_at) values ('u1', '${id}', 'generate', '${at}', '${at}')`);
   await sql(`insert into game_prompts(game_id, user_id, version, job_id, source, step, body, at) select '${id}', 'u1', 1, max(id), 'creator', 'idea', 'a small game about a frog', '${at}' from game_jobs`);
   const began = Date.now();
-  await get('wake');
-  for (let i = 0; i < 600; i++) {
+  // On a Mac Docker runs the Linux programs through a translator: a build that takes 20 s online can take 8 minutes here.
+  let woken = '';
+  get('wake').catch((e) => { woken = String(e); });
+  for (let i = 0; i < 1800; i++) {
     const [job] = await sql(`select id, status, step, error from game_jobs where game_id = '${id}'`);
     if (job.status === 'done') { console.log(`${id}: done in ${Math.round((Date.now() - began) / 1000)} s`); return; }
     if (job.status === 'failed') throw new Error(`${id}: ${job.error} ${JSON.stringify(await sql(`select detail from game_audit`))}`);
     await sleep(1000);
   }
-  throw new Error(`${id}: no outcome`);
+  throw new Error(`${id}: no outcome ${woken}`);
 }
 async function ended() {
   for (let i = 0; i < 60; i++) { const s = await (await get('state')).json(); if (/^stopped/.test(s.status)) return; await sleep(1000); }
@@ -87,6 +91,12 @@ try {
   const files = await (await get(`builds?prefix=frog/${version}/`)).json();
   const page = files.find((f) => f.key === `frog/${version}/index.html`);
   assert.deepEqual([page.type, page.encoding], ['text/html; charset=utf-8', 'gzip']);
+  // It leaves without its engine: the page asks the gate for it, and no script of the engine is in the package.
+  const html = await (await get(`build?key=frog/${version}/index.html`)).text(), script = await (await get(`build?key=frog/${version}/assets/main/index.js`)).text();
+  const hash = /HASH = "([a-f0-9]{12})"/.exec(html)?.[1];
+  assert.ok(hash && /GAME = "frog"/.test(html), 'the page asks the gate for the engine');
+  assert.ok(!/System\.register\("chunks:\/\/\/_virtual\/mw\.cocos\.runtime\.js"/.test(script) && script.includes('mw.cocos.runtime.js'), 'the engine is not in the package');
+  console.log(`without its engine ${hash}`);
   assert.equal((await sql(`select playable from game_games where id = 'frog'`))[0].playable, 1);
   console.log(`stored: ${kept.length} project files, ${files.length} build files`);
 

@@ -12,3 +12,4 @@ build/
 __pycache__/
 .look/
 .t.tgz
+/deploy/builder/.engine/

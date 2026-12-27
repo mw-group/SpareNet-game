@@ -20,6 +20,10 @@ export default {
       const { objects } = await env[path === 'builds' ? 'BUILDS' : 'PROJECTS'].list({ prefix: url.searchParams.get('prefix') ?? '', include: ['httpMetadata'] });
       return Response.json(objects.map((o) => ({ key: o.key, size: o.size, type: o.httpMetadata?.contentType, encoding: o.httpMetadata?.contentEncoding })));
     }
+    if (path === 'build') {
+      const o = await env.BUILDS.get(url.searchParams.get('key') ?? '');
+      return new Response(o && (o.httpMetadata?.contentEncoding === 'gzip' ? o.body.pipeThrough(new DecompressionStream('gzip')) : o.body), { status: o ? 200 : 404 });
+    }
     if (path === 'current') return new Response(await env.BUILDS.get(`${url.searchParams.get('game')}/current`).then((o) => o?.text()));
     return new Response('ready');
   },

@@ -34,12 +34,17 @@ COPY --from=cocos --chown=builder /app/.tools .tools
 # The type checker and the model provider's SDK.
 COPY --chown=builder package.json package-lock.json ./
 RUN npm ci && rm -rf ~/.npm
-COPY --chown=builder tools/build.mjs tools/engine-state.mjs tools/engine-version.mjs tools/fonts.mjs tools/shrink.mjs tools/manual.mjs tools/content.mjs tools/
+COPY --chown=builder tools/build.mjs tools/engine-state.mjs tools/engine-version.mjs tools/fonts.mjs tools/shrink.mjs tools/manual.mjs tools/content.mjs tools/split.mjs tools/engineloader.js tools/
 COPY --chown=builder engine engine
 COPY --chown=builder examples examples
+# What the engine file is made of that the platform hands out (release.mjs puts the list there). Games leave here without
+# their engine, and every build compares the engine it took out with this list: an image with another engine, or one
+# that compiles it to something else than the owner's computer did, fails right here.
+COPY --chown=builder deploy/builder/.engine engines
+RUN node --input-type=module -e "import { existsSync } from 'node:fs'; import { engineState } from '/app/tools/engine-state.mjs'; const { hash } = engineState(); if (!existsSync('/app/engines/' + hash + '.json')) { console.error('this is engine ' + hash + ', and its list is not in deploy/builder/.engine: run node release.mjs --builder --prepare'); process.exit(1); }"
 # Build one example now and keep its project: every real build starts from this copy,
 # which saves the one-time compile of the engine scripts.
-RUN node tools/build.mjs examples/jump.ts --work /app/work --out /tmp/first \
+RUN node tools/build.mjs examples/jump.ts --work /app/work --out /tmp/first --split --engine-gate --engine-dir /app/engines \
  || { cat /app/work/*.log; exit 1; }
 RUN rm -rf /tmp/first work/project/build work/project/assets/game work/project/assets/resources work/*.log && mv work warm
 # Last, because these change most often.

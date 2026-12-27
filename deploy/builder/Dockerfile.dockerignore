@@ -9,6 +9,9 @@
 !tools/shrink.mjs
 !tools/manual.mjs
 !tools/content.mjs
+!tools/split.mjs
+!tools/engineloader.js
+!deploy/builder/.engine
 !engine
 !examples
 !server
