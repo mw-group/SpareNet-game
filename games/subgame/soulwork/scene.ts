@@ -647,7 +647,7 @@ export class Scene {
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
     // Hundreds of cells, every frame: counted once for each strip, not once for each of its cells.
     const { swaps } = this, { x: ex, z: ez } = look.eye; for (let i = 0; i < swaps.length; i++) { const q = swaps[i]; if (q.wide) q.wide.plain = q.wide.gone = true; }
-    for (let i = 0; i < swaps.length; i++) { const q = swaps[i], dx = q.x - ex, dz = q.z - ez, d = Math.sqrt(dx * dx + dz * dz); q.plain = d > q.from + (q.plain ? -2 : 2); q.gone = d > q.to; if (q.wide) { if (!q.plain || q.alone && Math.abs(dx) < q.alone && Math.abs(dz) < q.alone) q.wide.plain = false; if (!q.gone) q.wide.gone = false; } }
+    for (let i = 0; i < swaps.length; i++) { const q = swaps[i], dx = q.x - ex, dz = q.z - ez, d = Math.sqrt(dx * dx + dz * dz); const m = q.alone ? q.alone - 6 + (q.plain ? 0 : 1.5) : 0; /* What stands alone may lie in a corner, far from the middle: never the simple form of the piece one is in. */ q.plain = d > q.from + (q.plain ? -2 : 2) && !(Math.abs(dx) < m && Math.abs(dz) < m); q.gone = d > q.to; if (q.wide) { if (!q.plain || q.alone && Math.abs(dx) < q.alone && Math.abs(dz) < q.alone) q.wide.plain = false; if (!q.gone) q.wide.gone = false; } }
     for (let i = 0; i < swaps.length; i++) { const q = swaps[i], all = !!q.wide && !!q.wide.plain; on(q.near, !q.plain); on(q.far, q.plain && !all && !q.gone); if (q.wide) on(q.wide.it, all && !q.wide.gone); }
     this.clear(look, target, real); for (const b of this.boards) this.stays(b, w.gone.has(b.floor), dt);
     for (const q of this.topples) {
