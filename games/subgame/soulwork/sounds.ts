@@ -541,7 +541,7 @@ export const SOUNDS: Record<string, string> = {
   'weight-back': 'sfx/weight-back.mp3',
   grow: 'sfx/grow.mp3',
   found: 'sfx/found.mp3',
-  door: 'sfx/door.mp3',
+  'door-turns': 'sfx/door.mp3',
   'door-shut1': 'sfx/door-shut1.mp3',
   'door-shut2': 'sfx/door-shut2.mp3',
   bar: 'sfx/bar.mp3',

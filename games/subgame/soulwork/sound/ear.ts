@@ -585,7 +585,7 @@ export class Ear {
         // A wall that turns over and lies as a slope lands after a little more than a second.
         if (w.areas.some((a) => a.floors.some((f) => f.door === n.id))) { this.play('drop-loose'); this.after(1.1, 'drop-wardrobe'); break; }
         if (w.areas.some((a) => a.links.some((l) => l.id === n.id && l.kind === 'ladder' && l.look !== 'holes'))) { this.play('ladder-down'); break; }
-        const d = w.areas.flatMap((a) => a.doors).find((q) => q.id === n.id); this.play(d && !d.side ? 'door' : 'bar'); if (d?.side) this.after(0.9, 'door', 0.8); break; }
+        const d = w.areas.flatMap((a) => a.doors).find((q) => q.id === n.id); this.play(d && !d.side ? 'door-turns' : 'bar'); if (d?.side) this.after(0.9, 'door-turns', 0.8); break; }
       case 'locked': case 'other-side': this.play('door-shut'); break;
       case 'too-light': this.play('too-light'); break;
       case 'too-heavy': this.play('too-heavy'); break;

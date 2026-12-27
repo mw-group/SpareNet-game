@@ -148,6 +148,10 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
     if (id === 'kindling-axe' && move === 'heavy') ok(hits.length === 2 && palm.length >= 1 && bite[1].v < bite[0].v, `the palm: ${hits.length} ${palm.length}`); ok(s.some((x) => x.n === 'axe-pulls') === (id === 'hook' && move === 'heavy') && s.some((x) => x.n === 'great-falls') === (kin === 'great' && move === 'heavy'), `${id} ${move}: ${s.map((x) => x.n)}`);
   }
 }
+{ // Pictures and models are let go of by name when their area is left: a sound of the same name would go with them, and the doors opened without a sound
+  const { MODELS, IMAGES } = await import('../models.ts'), { SHEETS } = await import('../ui-atlas.ts'), { UI_NOW, UI_LATER } = await import('../slips.ts'), taken = new Set([MODELS, IMAGES, SHEETS, UI_NOW, UI_LATER].flatMap((o) => Object.keys(o))); ok(taken.size > 700, 'the names of the pictures are not there');
+  for (const n of [...Object.keys(SOUNDS), ...Object.keys(MUSIC)]) ok(!taken.has(n), `${n} is the name of a picture or a model too`);
+}
 { // What each is busy with while it knows of nobody, from the fourth area on: heard near by and not all the time, nothing the moment it looks up, and as long as its picture
   const { foeBody } = await import('../fight/index.ts'), { FIGURES } = await import('../models.ts'), { doing } = await import('../chores.ts'), many = [], base = (n) => n.replace(/\d$/, '');
   for (const [kind, c] of Object.entries(DOES)) {

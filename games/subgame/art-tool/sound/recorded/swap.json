@@ -9886,16 +9886,16 @@
 ],
 "loud": 0
 },
-"door": {
+"door-turns": {
 "old": [
 [
-"door",
+"door-turns",
 "sfx/door.mp3"
 ]
 ],
 "new": [
 [
-"door",
+"door-turns",
 "sfx/door.mp3"
 ]
 ],
