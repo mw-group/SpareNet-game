@@ -423,7 +423,7 @@ export class Play {
       case 'flask-given': s.guide.does('raise'); s.shows('take'); u.got('flask', name('flask')); this.ctx.input.controls(this.buttons()); break;
       case 'flask-raised': s.guide.does('nod'); s.burst('lead', chest(h), 6, 1, 0.6, 0.6); break;
       case 'arrived': s.guide.does('raise'); break;
-      case 'caught': s.drag(n.by.sort === 'hookarm'); break;
+      case 'caught': s.drag(n.by.sort === 'hookarm' || n.by.sort === 'unsettled'); break;
       case 'woke': s.shows('wake'); this.aside(this.guide.woke(w.deeds)); this.save(); break;
       case 'rested': s.seat(); s.guide.does('nod'); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { const lands = this.known.map((q) => q.id); if (due(w.deeds, lands)) ending(this.s, w.deeds, lands, () => { this.save(); rest(); }); else rest(); }); } break;
       case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
