@@ -12,6 +12,10 @@ const PANS: [white: number, lead: number][] = [[40, -58], [34, -50], [16, -30], 
 const WHITE: V = [-400, 0, -172], LEAD: V = [190, 0, 170], TALL = 125, WIDE = 104;
 /** For one who stands on the beam: both towns hang from it at the same height, so many metres below; and the lead town as far to the one side as the white one to the other, so far out that the boards under his feet do not hide them. */
 const UNDER = 254 - TALL, EAST: V = [400, 0, 270], WEST: V = [-400, 0, -270];
+/** In the low pan, where the mist is thinner (BOWL in scene.ts), the clouds hang so much further off: they look as they do everywhere. */
+const THIN = 1.9;
+/** From there they are drawn nearer still, with less mist before them, and deeper: they are what one has come from. */
+const CLOSE = 0.24, DEEP = { white: '#c9c4ba', lead: '#a39d94' };
 /** So many seconds the scale takes to come to another state while one looks on. */
 const TURNS = 6;
 /** The share, and how far off the hills stand. */
@@ -30,12 +34,13 @@ const BELOW: V = [-162, 88, -316], PALM = 78;
 export const PICTURES = ['white', 'lead', 'beam', 'pillar', 'hills', 'below'].map((n) => 'far-' + n);
 
 export class Far {
-  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private told = false; private rise: Thing; private veil: Thing; private below: Thing;
+  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private within = false; private close: Thing; private told = false; private rise: Thing; private veil: Thing; private below: Thing;
   /** `state`: 0 to 3, how far the scale has come back to level. */
   constructor(stage: Stage3D, state: number) {
     const s = this.stage = stage, [white, lead] = PANS[state], paint = 'clear' as const; this.at = this.to = this.from = PANS[state]; this.root = s.add(null); this.root.scale(SHARE); this.hills = s.add(null);
     s.card('far-white', { image: 'far-white', height: TALL, width: WIDE, paint }); s.card('far-lead', { image: 'far-lead', height: TALL, width: WIDE, paint });
     this.white = s.add('far-white', { parent: this.root, x: WHITE[0], y: white, z: WHITE[2], face: 'upright' }); this.lead = s.add('far-lead', { parent: this.root, x: LEAD[0], y: lead, z: LEAD[2], face: 'upright' });
+    this.close = s.add(null, { visible: false, scale: CLOSE }); for (const [n, at] of [['white', WEST], ['lead', EAST]] as const) { s.card('far-' + n + '-deep', { image: 'far-' + n, height: TALL, width: WIDE, paint, color: DEEP[n] }); s.add('far-' + n + '-deep', { parent: this.close, x: at[0], y: UNDER, z: at[2], face: 'upright' }); }
     // The beam from the top of one pan to the top of the other, and the pillar under its middle.
     const dx = LEAD[0] - WHITE[0], dy = lead - white, dz = LEAD[2] - WHITE[2], flat = Math.hypot(dx, dz), long = Math.hypot(flat, dy), mid: V = [(WHITE[0] + LEAD[0]) / 2, (white + lead) / 2 + TALL, (WHITE[2] + LEAD[2]) / 2];
     s.model('clouds', [{ kind: 'glb', name: 'far-sky', bright: true, color: '#ffffff' }], { paint, image: 'sky', fit: 'file', twoSided: true }); this.sky = s.add('clouds');
@@ -76,10 +81,11 @@ export class Far {
   private hang(at: [number, number]): void {
     this.at = at; const flat = Math.hypot(LEAD[0] - WHITE[0], LEAD[2] - WHITE[2]), mid = (at[0] + at[1]) / 2 + TALL, lean = (q: [number, number]): number => Math.hypot(flat, q[1] - q[0]);
     this.white.y = at[0]; this.lead.y = at[1]; this.beam.y = mid; this.beam.rz = Math.atan2(at[1] - at[0], flat) * DEG; const k = lean(at) / this.long; this.beam.scale(k, 1, 1); this.pillar.y = mid - 242;
-    if (this.above) this.white.y = this.lead.y = UNDER;
   }
   /** The eye is on the beam itself, and no ending is being shown. */
-  on(beam: boolean): void { const up = beam && !this.told; if (this.above === up) return; this.above = up; const l = up ? EAST : LEAD, r = up ? WEST : WHITE; this.lead.x = l[0]; this.lead.z = l[2]; this.white.x = r[0]; this.white.z = r[2]; this.hang(this.at); }
+  on(beam: boolean): void { const up = beam && !this.told; if (this.above === up) return; this.above = this.close.visible = up; this.white.visible = this.lead.visible = !up; }
+  /** Down in the low pan: its own slope stands all round, and the painting of it goes. */
+  inside(on: boolean): void { if (this.within === on) return; this.within = on; this.lead.visible = this.hills.visible = !on; this.sky.scale(on ? THIN : 1); }
   /** Only the hills: the scale itself hangs above. */
   alone(on: boolean): void { if (this.root.visible === on) this.root.visible = !on; }
   /** At its foot: the pillar goes on above the rock. It is drawn as much nearer and smaller as it takes to lie wholly before the mist. */
@@ -100,6 +106,6 @@ export class Far {
   /** `there`: the real pillar stands before the eye, and the painted one is left out. `within`: the eye is inside it, and the beam would go right through its walls. */
   update(eye: { x: number; y: number; z: number }, there: boolean, within = false): void {
     if (this.pillar.visible === there) this.pillar.visible = !there; const beam = !within && !this.above && !this.through(eye); if (this.beam.visible !== beam) this.beam.visible = beam;
-    const k = 1 - SHARE; this.root.x = eye.x * k; this.root.y = eye.y * k; this.root.z = eye.z * k; this.sky.x = eye.x; this.sky.y = eye.y; this.sky.z = eye.z; this.hills.x = eye.x; this.hills.y = eye.y * 0.8; this.hills.z = eye.z;
+    const k = 1 - SHARE; this.root.x = eye.x * k; this.root.y = eye.y * k; this.root.z = eye.z * k; this.sky.x = eye.x; this.sky.y = eye.y; this.sky.z = eye.z; const c = 1 - CLOSE; this.close.x = eye.x * c; this.close.y = eye.y * c; this.close.z = eye.z * c; this.hills.x = eye.x; this.hills.y = eye.y * 0.8; this.hills.z = eye.z;
   }
 }

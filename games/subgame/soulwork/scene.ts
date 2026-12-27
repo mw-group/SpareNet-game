@@ -42,6 +42,9 @@ const PALE = new Set(['pillar', 'beam']);
 /** A weak white light on the sides the sun does not reach, where the pictures of the area are paler there than the sun alone leaves them. */
 const SOFT: Record<string, Partial<typeof FILL>> = { street: { at: [5e3, -3e3, 8e3], power: 0.45 }, high: { power: 0.5 }, chain: { power: 0.95 } };
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
+const TINT = '#cfccc6';
+/** Down in the low pan no mist drifts in from outside: one sees across to the streets on the other side. */
+const BOWL = { near: 90, far: 600 };
 /** A cell of painted parts, near by and in its simple form, and the wider cell that stands for it when all around it is far off. */
 interface Swap { x: number; z: number; /** The middle of its storey, where rooms stand one above the other. */ y?: number; near: Thing; far: Thing; plain: boolean; /** Nearer to its middle than this along both x and z, the wider form is not drawn. */ edge?: number; /** Nearer to its middle than this along both x and z, it is not drawn at once with others: that form has no posts and ties. */ alone?: number; /** Farther off than `to` it is not drawn at all. */ to: number; gone?: boolean; /** From how many metres on it is the simple form. */ from: number; wide?: Wide }
 interface Wide { /** Every one of its cells shows its simple form, or none at all. */ plain?: boolean; gone?: boolean; it: Thing; of: Swap[] }
@@ -76,6 +79,8 @@ const GROWN = /^p-mud(land|clay)-/, skinOf = (n: string): string => ({ 'p-nestsk
 const cellOf = (area: string, sheet: string): number => (area === 'high' || area === 'chain' ? WIDE * 2 : sizeOf(sheet));
 /** The share of its distance at which the great pan is drawn. */
 const PAN = 0.4;
+/** The middle of the low pan at its lowest ground. */
+const PIT: V = [325, -122, 0];
 /** What is read there is a sheet of paper under a stone. */
 const PAPERS = ['look-rail'], BOARDS = ['look-wanted'];
 /** Painted blocks that are darker than their picture. */
@@ -175,7 +180,7 @@ export function needs(a: Area, flat = false): string[] {
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
   if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow'); for (const q of a.lays ?? []) { out.add(q.model); if (!GROWN.test(q.model)) out.add(skinOf(q.model)); }
   if (a.ropes?.some((q) => !q.iron)) for (const n of ['p-robe-a', 'p-robe-b', 'p-knot-taut', 'p-knot-slack']) part(n);
-  if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.id === 'low') part('p-sinkfloor'); if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.links.some((l) => l.alone)) out.add('plummet'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
+  if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.id === 'low') { part('p-sinkfloor'); out.add('pan-rim'); out.add('panwall'); } if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.links.some((l) => l.alone)) out.add('plummet'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
   { const n = KITS[kitOf(a)]?.board; if (n && a.signs?.some((q) => q.id.startsWith('board-'))) part(n); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
@@ -217,11 +222,11 @@ export class Scene {
   private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: (Shown & { /** Too small to be seen from afar. */ near?: [number, number] })[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = []; private cables: Shown[] = [];
   /** What is seen in his hands. */
   private step = 0; private arms = { right: '', left: '' }; /** What he is seen in: what he has put on, once its file is there. */ clothes: Record<string, string> = {}; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private chain: ChainLink; private cords: Cords; private nooses: Nooses; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
+  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private chain: ChainLink; private cords: Cords; private nooses: Nooses; private far: Far; private slope: Thing | null = null; private bowl = false; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx; this.flat = flatGround(ctx);
-    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, tint: '#cfccc6', light: LIGHT });
+    const s = this.stage = stage3d(ctx, { sky: SKY, fog: FOG, tint: TINT, light: LIGHT });
     // Not 'lamp': the music by the lamps is called so, and when the game lets go of a file the stage drops the model of the same name.
     s.model('lamp-post', [{ kind: 'cylinder', radius: 0.06, height: 1.7, at: [0, 0.85, 0], color: '#3a3632' }, { kind: 'cylinder', radius: 0.4, top: 0.3, height: 0.12, at: [0, 0.06, 0], color: '#3f3c3a' }, { kind: 'cylinder', radius: 0.05, top: 0.3, height: 0.16, at: [0, 1.74, 0], color: '#4a443c' }]);
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
@@ -290,7 +295,7 @@ export class Scene {
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
     for (const i of this.cover.keys()) if (i < 0 || !w.all.some((f) => f.id === i)) this.cover.delete(i);
     this.spare = this.spare.filter((p) => { if (kinds.has(p.sort)) return true; if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); return false; });
-    if (this.pan && b.things.has(this.pan.it)) this.pan = null;
+    if (this.pan && b.things.has(this.pan.it)) this.pan = null; if (this.slope && b.things.has(this.slope)) this.slope = null;
     // What has come down from above hangs on no area, yet its model is this one's: a model still in use cannot go, and then nothing here would.
     if (b.models.includes('junk-falls')) { for (const q of this.falling) { q.dark.remove(); q.it.remove(); } this.falling = []; }
     if (b.models.includes('lead-block')) this.leads.clear();
@@ -481,6 +486,8 @@ export class Scene {
       this.items.push({ it, id: i.id, near, far: held ? undefined : s.add(name + '-far', { parent: it, visible: false }), turn: i.yaw === undefined });
     }
     for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, bright: true, color: '#c8c5c0' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: (q.yaw ?? 0) + 60 }), at: [...q.at] as V }; }
+    // The slope of the pan with the rest of the town, for whoever is down in it. Seen from anywhere else it would stand before the pan.
+    if (a.id === 'low') { s.model('pan-rim-all', [{ kind: 'glb', name: 'pan-rim', bright: true, color: '#ffffff' }], { image: 'panwall', fit: 'file', twoSided: true }); this.slope = s.add('pan-rim-all', { x: PIT[0], y: PIT[1], z: PIT[2], visible: false }); }
     for (const p of a.people) {
       const it = s.add(PEOPLE[p.who] ? null : 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p, given: [PEOPLE[p.who]?.gift?.talk, PEOPLE[p.who]?.bears?.heard].some((m) => !!m && this.world.did(m)) });
       if (lays) for (let i = 0; i < lays[1]; i++) s.add(lays[0], { parent: it, y: 0.02, z: lays[2] + 2 * i });
@@ -729,7 +736,7 @@ export class Scene {
   turn(step: number, slow: boolean): void { this.far.turn(step, slow); }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
     const w = this.world, s = this.stage; this.time += dt; if (this.going.length) this.sweep(this.going[0], 4);
-    s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field', buried = look.eye.y < BURIED; this.far.alone(open || buried); this.far.buried(buried); this.far.on(w.here === 'beam'); this.far.rises(open, look.eye); this.far.gate(w.here === 'high' && look.eye.z < -70); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)) || w.here === 'high' && (look.eye.x < -249.5 || look.eye.z < 5));
+    s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field', buried = look.eye.y < BURIED; const pit = w.here === 'low' && look.eye.x > 150; if (this.slope && this.slope.visible !== pit) this.slope.visible = pit; if (this.bowl !== pit) { this.bowl = pit; s.mood({ sky: SKY, fog: pit ? { ...FOG, ...BOWL } : FOG, tint: TINT }); } this.far.inside(pit); this.far.alone(open || buried); this.far.buried(buried); this.far.on(w.here === 'beam'); this.far.rises(open, look.eye); this.far.gate(w.here === 'high' && look.eye.z < -70); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)) || w.here === 'high' && (look.eye.x < -249.5 || look.eye.z < 5));
     const on = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
     this.toss(); this.rain(); this.leads.update(w, dt, this.step > 0);
     // A hot iron smokes a little, beside his right thigh.

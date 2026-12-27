@@ -1,5 +1,6 @@
-// Two shapes that are nothing but a curve, computed and not modelled:  node art/air.mjs   ->  assets/parts/sky.glb, assets/parts/cord-bent.glb
+// Three shapes that are nothing but a curve, computed and not modelled:  node art/air.mjs   ->  assets/parts/sky.glb, cord-bent.glb, pan-rim.glb
 // sky        two rings of painted cloud round the eye (assets/far/clouds-small.png, the upper half the high ones, the lower half the banks): one draw.
+// pan-rim    the slope of the low pan with all its streets (assets/sheets/panwall.jpg), round the place where one walks; open towards the berth, where the pan has no wall.
 // cord-bent  the lamplighter's cord between two knots, one metre apart along z, hanging down a quarter of a metre and a little to the side in an S.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -23,6 +24,15 @@ for (const { repeat, turn, rows } of [{ repeat: 2, turn: 75, rows: [[178, 60, 0.
     sky.i.push(at, at + 2, at + 1, at + 1, at + 2, at + 3);
   }
 save('sky', sky, [1, 1, 1, 1]);
+// Radius, height, place in the picture. The files come in with left and right changed over: the berth, west of it, lies at a quarter turn. Towards it the slope sinks from step to step, as a bowl does at its lip.
+const rim = { p: [], n: [], t: [], i: [] }, ROUND = 16, EACH = 4, SLOPE = [[118, 0, 0.998], [133, 34, 0.6], [160, 77, 0.002]], SINKS = [12, 38, 61, 74];
+const upTo = (h) => { const [a, b] = h < SLOPE[1][1] ? SLOPE : SLOPE.slice(1), k = (h - a[1]) / (b[1] - a[1]); return a.map((v, i) => v + (b[i] - v) * k); };
+for (let k = 1; k < ROUND - 1; k++) {
+  const at = rim.p.length / 3, high = [0, 1].map((e) => SINKS[Math.min(k + e - 1, ROUND - 1 - k - e)] ?? SLOPE[2][1]);
+  for (let q = 0; q < 3; q++) for (const e of [0, 1]) { const [r, y, v] = upTo(q === 2 ? high[e] : q * Math.min(SLOPE[1][1], high[e] / 2)), w = (k + e) / ROUND * Math.PI * 2 + Math.PI / 2; rim.p.push(Math.sin(w) * r, y, Math.cos(w) * r); rim.n.push(0, 1, 0); rim.t.push(((k % EACH) + e) / EACH * 0.998 + 0.001, v); }
+  for (const q of [at, at + 2]) rim.i.push(q, q + 1, q + 2, q + 1, q + 3, q + 2);
+}
+save('pan-rim', rim, [1, 1, 1, 1]);
 const cord = { p: [], n: [], t: [], i: [] }, RINGS = 9, THIN = 0.013;
 for (let r = 0; r < RINGS; r++) { const z = r / (RINGS - 1), x = 0.03 * Math.sin(z * 2 * Math.PI), y = -4 * 0.25 * z * (1 - z), l = Math.hypot(1, 1 - 2 * z); for (let k = 0; k < 4; k++) { const a = (k + 0.5) * Math.PI / 2, u = Math.cos(a), v = Math.sin(a); cord.p.push(x + u * THIN, y + v * THIN / l, z + v * THIN * (1 - 2 * z) / l); cord.n.push(u, v / l, v * (1 - 2 * z) / l); cord.t.push(0.01, 0.01); } }
 for (let r = 0; r + 1 < RINGS; r++) for (let k = 0; k < 4; k++) { const a = r * 4 + k, b = r * 4 + (k + 1) % 4; cord.i.push(a, b, a + 4, b, b + 4, a + 4); }
