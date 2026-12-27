@@ -43,5 +43,6 @@ foe('sw-moves-copyist', 'the copyist', 'sw-copyist', first('stands') + " The RIG
   9 open, 2.20 s, loose end: out of balance: sinks on both knees, brushes to the left and right on the floor, the stack hangs forward, breast free. Ends there.
   10 killed, 1.60 s, from the last pose of open: """ + STAB.format('the breast') + """; the leaves turn over one after the other as if in a hurry, and stop. Ends there.
   11 rise, 1.10 s, from the last pose of killed up into stands.
-  12 die, 3.20 s: on his knees, trunk deep, he writes on: the right brush draws one line from right to left before him, slower and slower, to its end (0.9-2.2); puts it down; bends over it until the stack lies on the floor and falls open.""",
+  12 die, 3.20 s: on his knees, trunk deep, he writes on: the right brush draws one line from right to left before him, slower and slower, to its end (0.9-2.2); puts it down; bends over it until the stack lies on the floor and falls open.
+  13 hurries, 0.84 s, loop, 2.5 m/s: the walk of one who is late with a page: many short quick steps, trunk further forward, both brushes dragged behind him, the stack bobs a beat late and the hem slaps the shins. Even, not wild.""",
   'In narrow stairs and small rooms full of paper, two of them, 1.5 to 8 metres away, against pale walls.', "A clerk: small dragging steps, neat, absent, always in the middle of a line. The two long brushes are heavy with ink and pull him round after them; the stack of leaves on his neck is loose and comes last. He does not fight, he crosses out." + CLEAR)
