@@ -75,7 +75,7 @@ class Thing {
   constructor(stage, name, def = {}) { this.stage = stage; for (const k of ['x', 'y', 'z', 'rx', 'ry', 'rz']) if (def[k] !== undefined) this[k] = def[k]; if (def.scale !== undefined) this.scale(def.scale); if (def.visible === false) this.visible = false; this.held = !!def.held; this.up = def.parent ?? stage.root; this.up?.kids.add(this); if (name) this.model(name); }
   model(name) { this.name = name; const m = this.stage.models.get(name); if (m) this.meshes = [m]; else { const f = file(name); this.meshes = f.meshes; this.clips = f.clips; } }
   scale(x, y = x, z = x) { this.size = [x, y, z]; } remove() { this.up?.kids.delete(this); } play(clip) { this.clip = clip; } show(part, on) { if (on) this.hidden.delete(part); else this.hidden.add(part); }
-  joint() { return new Thing(this.stage, null, { parent: this }); }
+  joint() { return new Thing(this.stage, null, { parent: this }); } feet() {}
 }
 const stage = { models: new Map(), root: null, view: { fov: 60, roll: 0, shake() {}, look(e, a) { this.eye = e; this.at = a; } }, views: [], split() {}, mood() {}, toScreen: () => null, drop(n) { this.models.delete(n); },
   model(n, l, look) { if (!this.models.has(n)) { const m = built(l, look); m.name = n; this.models.set(n, m); } }, card(n, d) { const w = (d.width ?? d.height) / 2, m = { name: n, tris: 2, box: new Box() }; m.box.add(-w, d.origin === 'middle' ? -d.height / 2 : 0, 0); m.box.add(w, d.origin === 'middle' ? d.height / 2 : d.height, 0); this.models.set(n, m); }, add(n, d) { return new Thing(this, n, d); } };

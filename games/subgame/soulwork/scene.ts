@@ -18,6 +18,7 @@ import type { Shot } from './fight/types';
 import { ChainLink } from './chain-link';
 import { Lines } from './lines';
 import { Cords } from './cords';
+import { Nooses } from './noose';
 import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
@@ -189,7 +190,7 @@ export class Scene {
   private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: (Shown & { /** Too small to be seen from afar. */ near?: [number, number] })[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = [];
   /** What is seen in his hands. */
   private step = 0; private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
-  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private chain: ChainLink; private cords: Cords; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
+  readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private chain: ChainLink; private cords: Cords; private nooses: Nooses; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
     this.world = world; this.cut = cut; this.ctx = ctx; this.flat = flatGround(ctx);
@@ -219,7 +220,7 @@ export class Scene {
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
-    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.chain = new ChainLink(s); this.cords = new Cords(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
+    this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.chain = new ChainLink(s); this.cords = new Cords(s); this.nooses = new Nooses(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
     ctx.release(COPIED);
   }
@@ -541,7 +542,7 @@ export class Scene {
     if (gone && b.floor.layer && b.fell !== undefined && b.fell < DOWN) { b.fell += dt; b.it.y = -9 * b.fell * b.fell; gone = b.fell >= DOWN; } else { b.fell = gone ? DOWN : 0; if (!gone && b.it.y) b.it.y = 0; }
     if (b.it.visible === gone) b.it.visible = !gone;
   }
-  private toss(): void { const l = (this.world.parts.flying() as readonly Shot[]).filter((q) => q.what !== 'casting-spike'); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
+  private toss(): void { const l = (this.world.parts.flying() as readonly Shot[]).filter((q) => q.what !== 'casting-spike' && q.what !== 'noose'); for (let i = 0; i < Math.max(l.length, this.thrown.length); i++) { const it = this.thrown[i] ??= this.stage.add('chip', { scale: 1.3 }), q = l[i]; it.visible = !!q; if (q) { it.x = q.x; it.y = q.y; it.z = q.z; it.rx = q.y * 400; } } }
   /** What comes down from above: its shadow grows for three seconds, in the last one the thing itself is seen falling. Pillows lie where they were thrown. */
   private falling: { dark: Thing; it: Thing }[] = []; private soft: Thing[] = [];
   private rain(): void {
@@ -677,7 +678,7 @@ export class Scene {
       if (p instanceof Family) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), mood); } else if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.bare(look, dt);
-    this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground); this.chain.update(dt, w); this.cords.update(dt, w);
+    this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground); this.chain.update(dt, w); this.cords.update(dt, w); this.nooses.update(w, this.arms.right === 'rope-spool');
     const aim = target && this.bodies.get(target.id), sits = aim instanceof Figure && aim.marked(true); if (this.aim !== aim) { if (this.aim instanceof Figure) this.aim.marked(false); this.aim = aim ?? null; }
     on(this.lock, !!target && !sits); if (target && !sits) { this.lock.scale(this.ctx.input?.device === 'touch' ? 1.8 : 1); this.lock.x = target.x; this.lock.y = target.y + this.high(target) + target.tall * 0.62; this.lock.z = target.z; }
     this.sparks = this.sparks.filter((q) => {

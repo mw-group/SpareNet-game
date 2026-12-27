@@ -3,6 +3,7 @@
 
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
+import { flown } from './noose';
 import type { Mood } from './boxfoe';
 import { Faint } from './faint';
 import { MODELS, sheetOf, type Shape } from './models';
@@ -49,7 +50,7 @@ const BEARING: Record<string, number[]> = { glide: OVER, guard: RAISED, 'guard-w
 export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]]; const LAIN = 0.7, TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
 
 /** Whose clips a weapon has where it has none of its own: those of its kind (docs/ARMS.md). A sword's are without a name before them. */
-const KIN: Record<string, string> = { rule: 'great', 'minute-hand': 'great', hook: 'axe', pendulum: 'maul', plumb: 'maul', 'smoothing-iron': 'maul', 'hand-scale': 'maul', 'push-board': 'maul', 'rope-spool': 'maul', 'coat-stand': 'pole', 'prop-post': 'pole', ladle: 'pole' };
+const KIN: Record<string, string> = { rule: 'great', 'minute-hand': 'great', 'lead-cutter': 'great', hook: 'axe', 'kindling-axe': 'axe', pendulum: 'maul', plumb: 'maul', 'smoothing-iron': 'maul', 'hand-scale': 'maul', 'push-board': 'maul', 'rope-spool': 'maul', 'coat-stand': 'pole', 'prop-post': 'pole', ladle: 'pole' };
 /** What is small and hangs in one hand is carried like the sword, however it strikes. */
 const SMALL = Object.fromEntries(['idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'jogL', 'jogR', 'jog-back', 'guard', 'guard-walk', 'toss', 'roll', 'roll-light', 'roll-heavy'].map((n) => [n, n]));
 /** Blows that go another way than those of their kind, and the clip that goes theirs. */
@@ -171,7 +172,7 @@ export class Figure {
     for (const [side, name] of [['right', right], ['left', left]] as const) {
       if (this.held[side] === name) continue; this.held[side] = name; if (side === 'right') { this.known.clear(); this.line?.remove(); this.line = null; } this.tool[side]?.remove(); this.tool[side] = null; this.in[side] = null; if (side === 'left') this.plate = null;
       const mesh = side === 'right' ? 'sword' : 'shield', own = OWN[name] === mesh && this.parts.has(mesh); if (this.parts.has(mesh)) this.whole.show(mesh, own);
-      const blocks = TOOLS[name]; if (own || !blocks?.length) continue;
+      const blocks = TOOLS[name] ?? []; if (own || (!blocks.length && !MODELS['held-' + name])) continue;
       // In the hand the blade runs along the bone's y. The painted weapons are made that way, the blocks point along z.
       const tool = MODELS['held-' + name] ? 'held-' + name : 'tool-' + name; if (tool.startsWith('tool-')) this.stage.model(tool, inked(blocks));
       if (side === 'right') this.tool.right = this.stage.add(tool, { parent: this.man.joint('gripR'), rx: tool.startsWith('held-') ? 0 : -90 }), this.in.right = this.faded(this.tool.right, tool), this.string(tool);
@@ -187,11 +188,12 @@ export class Figure {
     if (flies) { l.play(clip, { loop: false, fade: 0, restart: anew, flow: false }); l.speed = 0; l.time = t; }
   }
 
-  /** What his weapon shows of its state: whether there is lead in the ladle, whether the iron is hot, and the pan of the scale, which stands out straight while it strikes. */
+  /** What his weapon shows of its state: whether there is lead in the ladle, whether the iron is hot, whether the noose is on the spool, and the pan of the scale, which stands out straight while it strikes. */
   tend(full: boolean, hot: boolean, cut: Cut | null): void {
     const t = this.in.right, b = this.body; if (!t || !b || !MODELS['held-' + this.held.right]) return;
     if (this.held.right === 'ladle') t.show('lead', full);
     if (this.held.right === 'smoothing-iron') t.show('sole', hot);
+    if (this.held.right === 'rope-spool') t.show('end', !(b.stance === 'act' && b.move === 'heavy' && flown(b.t) >= 0));
     if (this.held.right === 'hand-scale') { const out = b.stance === 'act' && !!cut && cut.reach > 0 && b.t > cut.hit - 0.04 && b.t < cut.hit + 0.08; t.show('swung', out); t.show('still', !out); }
   }
   /** An umbrella is open only while he holds it up. */

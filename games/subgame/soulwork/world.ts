@@ -73,6 +73,8 @@ export interface Parts {
   sunk?(field: Field): void;
   repay(foe: Body): number; owed(hero: HeroBody): number;
   /** Spikes that lie about, how many hold in a foe, whether there is something in his ladle: for the picture. */
+  /** Whom he has tied with a rope, and to what spot; null: only slower for it. */
+  ties(): { who: Body; at: Spot | null }[];
   nails(hero: HeroBody): readonly { x: number; y: number; z: number; count: number }[]; stuckIn(foe: Body): number; ladleful(hero: HeroBody): boolean;
   /** Moves on what falls from above and says what has landed; `soon`: what is on its way; `clear`: all of it begins anew. */
   above(field: Field, falls: NonNullable<Area['falls']>, dt: number): { at: Spot; r: number }[];
