@@ -7,6 +7,9 @@
 // The published version is the text in the object <game>/current. Publishing and rolling back
 // only change that object.
 //
+// The engine files that the games run on lie in the same bucket below ".engine/". No address leads there, because the
+// name of a game never begins with a dot; only the gate hands them out, against a pass.
+//
 //   /config.json, /<game>/config.json  → settings, asked for by every game (engine/cocos/config.ts)
 //   /gate/...                          → what the platform decides and keeps for a play (server/gate.ts)
 //   /net/...                           → rooms for playing together (net.ts)
@@ -27,6 +30,17 @@ interface Env extends NetEnv, LiveEnv {
   DB: D1Database;
   /** Signing keys are stored encrypted with it. Once set it must never change. Without it the gate answers 503. */
   GATE_MASTER?: string;
+}
+
+// An engine file never changes under its name, so the last ones asked for stay in memory. A file that is not there is asked for again.
+const engines = new Map<string, string>();
+async function engineFile(env: Env, file: string): Promise<string | null> {
+  const have = engines.get(file);
+  if (have !== undefined) return have;
+  if (!/^[a-f0-9]{8,40}(\.m)?\.js$/.test(file)) return null;
+  const text = (await (await env.BUILDS.get(`.engine/${file}`))?.text()) ?? null;
+  if (text !== null) { if (engines.size >= 4) engines.clear(); engines.set(file, text); }
+  return text;
 }
 
 const plain = (status: number, text: string, headers: HeadersInit = {}) => new Response(text, { status, headers });
@@ -71,7 +85,7 @@ export default {
     if (pathname.startsWith('/net/')) return net(req, env);
     if (pathname.startsWith('/live/')) return live(req, env);
     // The gate sets its own headers for caching and for other addresses.
-    if (pathname.startsWith('/gate/')) return gate(req, { db: openD1(env.DB), master: env.GATE_MASTER ?? '' });
+    if (pathname.startsWith('/gate/')) return gate(req, { db: openD1(env.DB), master: env.GATE_MASTER ?? '', engine: (file) => engineFile(env, file) });
     const res = await serve(req, env);
     const headers = new Headers(res.headers);
     const origins = env.SITE_ORIGINS.split(' ');

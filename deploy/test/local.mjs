@@ -302,6 +302,28 @@ try {
     // The daily task, with and without the secret.
     for (const base of [play, noMaster]) assert.equal((await get(`${base}/cdn-cgi/handler/scheduled`)).status, 200);
   });
+  await test('gate: engine files lie where no address leads, and are given against a pass', async () => {
+    const hash = 'ab12cd34ef56', dir = join(state, 'engine');
+    mkdirSync(dir, { recursive: true });
+    for (const [name, text] of [['js', 'plain'], ['m.js', 'short'], ['m.json', 'secret']]) writeFileSync(join(dir, `${hash}.${name}`), text);
+    const engine = (...more) => spawnSync(process.execPath, [join(root, 'upload-engine.mjs'), dir, ...more, '--', '--local', '--persist-to', state], { env, encoding: 'utf8' });
+    assert.equal(engine('ffffffffffff').status, 1);
+    const sent = engine(hash);
+    assert.equal(sent.status, 0, sent.stdout + sent.stderr);
+    const ask = (value, origin = play) => fetch(`${play}/gate/engine`, { method: 'POST', headers: { origin }, body: JSON.stringify(value) });
+    const pass = await ask({ game: 'demo', hash });
+    assert.equal(pass.status, 200);
+    const { t, path } = await pass.json(), at = `${play}/gate${path}`;
+    const file = await get(`${at}?t=${encodeURIComponent(t)}`, { origin: play });
+    assert.equal(file.status, 200);
+    assert.match(file.headers.get('content-type'), /javascript/);
+    assert.equal(await file.text(), 'short');
+    assert.equal((await get(at, { origin: play })).status, 401);
+    assert.equal((await ask({ game: 'demo', hash }, 'https://evil.example')).status, 403);
+    const other = await (await ask({ game: 'demo', hash: 'ffffffffffff' })).json();
+    assert.equal((await get(`${play}/gate${other.path}?t=${encodeURIComponent(other.t)}`, { origin: play })).status, 404);
+    for (const to of ['js', 'm.js', 'm.json']) for (const before of ['/.engine/', '/%2eengine/', '/demo/.engine/', '/demo/v1/.engine/', '/demo/v1/..%2f..%2f.engine/', '/.engine/v1/']) assert.equal((await fetch(`${play}${before}${hash}.${to}`)).status, 404, before + to);
+  });
   await test('play: advertising settings are found from a game and from the top', async () => {
     for (const path of ['/config.json', '/demo/config.json']) assert.equal((await (await get(play + path)).json()).ads.frequency, '120s');
   });

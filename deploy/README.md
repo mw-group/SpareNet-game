@@ -15,6 +15,7 @@
 - `game-projects/studio/<游戏>/<路径>`：一个工作台游戏的全部文件，`.gen/` 里是生成过程的记录。
 - `game-builds/<游戏>/<版本>/…`：编译结果，写好后不再改。
 - `game-builds/<游戏>/current`：内容是现在发布的版本号。发布和回退只改这一个文件。
+- `game-builds/.engine/<引擎哈希>.js`、`.m.js`：游戏共用的引擎文件（原样的、改短名字的）。没有任何地址能直接取到，只由关口凭通行证给。对照表 `<引擎哈希>.m.json` 只留在本机，不上传。
 
 ## 生成服务
 
@@ -43,6 +44,24 @@
 主密钥 `GATE_MASTER` 由本人在 `deploy/play` 里用 `wrangler secret put GATE_MASTER` 放一次，以后不能换。没有它，`node release.mjs` 会在改动线上之前停下；`--site` 可以照常发布，这时游戏的设置里不写关口地址。
 
 有 `content/` 的游戏，关卡等内容在编译时放进 `.data/content/<游戏>.json`。`upload.mjs` 把它按版本写进 D1 的 `game_content`，然后才切换到新版本，并把这款游戏的级别从“无”“弱”改成“中”（“强”不动）。内容改了就是新版本。旧版本的内容留着，回退时要用。
+
+## 引擎由关口下发
+
+上架的游戏包里不带引擎，页面向关口要通行证再取引擎（`docs/引擎保护方案.md`）。`release.mjs` 的顺序：
+
+1. 只在本机：打引擎文件，打不带引擎的游戏包（放在 `.work/online/`，和 `dist/` 分开），用 `tools/enginecheck.mjs` 在无界面浏览器里逐款检查。有一款不过，线上什么都不动。通过的会记下来，重跑不再检查。
+2. 发布 `play/`、网站、数据库。
+3. 上传引擎文件，像游戏一样向线上关口取一次，并确认直接取不到。不通就停下，游戏不换。
+4. 逐款上传游戏并切换。
+
+`node release.mjs --prepare` 只做第 1 步，不需要登录，可以提前跑。
+
+回退，从轻到重：
+
+- 后台设置 `gate_engine_form` 改成 `plain`（给原样的引擎文件），或 `gate_engine_pass` 改成 `off`（不看通行证）。马上生效。
+- `node release.mjs --engine-inside`：发布带引擎的游戏包，和以前一样。
+
+线上生成的游戏（`builder/`）还是带着引擎，没有走这条路。旧的引擎文件不要删：还在用它的游戏版本会打不开。
 
 ## 广告
 
@@ -73,7 +92,7 @@ cd deploy && node release.mjs
 
 没设密码时网站一律回答 503，不会意外公开。正式开放时把 `site/wrangler.jsonc` 的 `GATE` 改成 `off` 再发布。
 
-本机编译好的游戏（`dist/<游戏>`）用 `node upload.mjs <游戏>` 上线，全部传完才切换到新版本。脚本、模型、WAV 等文件先压缩好再上传，因为 Cloudflare 不会自动压缩 `.bin` 和 `.wav`。
+本机编译好的一款游戏（`dist/<游戏>`，带引擎）可以用 `node upload.mjs <游戏>` 单独上线；不带引擎的加 `--dir ../.work/online/<游戏>`，有内容的再加 `--content ../.data/content/<游戏>.json`。全部传完才切换到新版本。脚本、模型、WAV 等文件先压缩好再上传，因为 Cloudflare 不会自动压缩 `.bin` 和 `.wav`。
 
 上传有两条路。运行过 `node set-key.mjs`（由本人在终端里输入 R2 密钥，只能读写 `game-builds` 这一个桶）的电脑走 R2 的 S3 接口，不受下面的限制。没有密钥时用 `wrangler`，它受账号每 5 分钟 1,200 次请求的限制，所以每秒只传 3.5 个文件。密钥存在 `~/.sparenet/r2-game-builds.json`，不在仓库里。
 
