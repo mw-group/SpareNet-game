@@ -1,4 +1,4 @@
-// The place where the panel for trying things out hangs on. In the game there is none: this file stays as it is, nobody imports debug.ts, and nothing of it goes out.
+// The place where the panel for trying things out hangs on. In the game there is none: this file stays as it is, nobody imports the panel (debug.test.ts; a build leaves *.test.ts out), and nothing of it goes out.
 // Only a pack to be played on this machine puts the panel's in place of the last line (art-tool/build/p10/first.sh does it with DEBUG=1).
 // check-probe.mjs looks that a built game has nothing of it.
 
