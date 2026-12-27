@@ -508,7 +508,7 @@ export function playScene(): SceneDef {
       // What is swung with both hands now was carried with a shield in older games.
       if (gear.tables().weapons[deeds.worn.right ?? '']?.both && deeds.worn.left) { deeds.worn = { ...deeds.worn }; delete deeds.worn.left; }
       // The one he stands in and the one he would wake in.
-      const need = new Set([deeds.at ? deeds.area : '', deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
+      const need = new Set([deeds.at ? deeds.area : deeds.restArea, deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
       for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));
       // What an earlier play has left behind goes first.
       const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, flatGround(ctx))), ...first(areas, world.hero, deeds.worn)], heard = files.filter((n) => !soundless(n)); ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files.filter(soundless));
