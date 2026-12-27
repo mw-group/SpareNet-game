@@ -35,10 +35,12 @@ export class Screen {
   /** What it is called where it is pressed. The round buttons bear words that also stand in the sentence, so they are quoted. */
   key(what: string): string {
     const k = KEYS[what][{ keys: 0, pad: 1, touch: 2 }[this.ctx.input.device]], word = WORDS[k] ? this.say(k) : k;
-    return this.names(!WORDS[k] || !k.startsWith('t-') ? word : this.lang === 'ja' ? `「${word}」` : `“${word}”`, () => this.key(what));
+    return this.names(!WORDS[k] || !k.startsWith('t-') ? word : this.lang === 'ja' ? `「${word}」` : this.lang === 'en' ? `"${word}"` : `“${word}”`, () => this.key(what));
   }
   /** Small and held in the hand: letters and places to press are larger. */
   get touch(): boolean { const d = this.ctx.input.device, g = globalThis as { innerWidth?: number; innerHeight?: number }; return d === 'touch' || (d === 'pad' && Math.min(g.innerWidth ?? 999, g.innerHeight ?? 999) < 500); }
+  /** The least a finger needs: 44 points of the glass, in the measures of the papers. Nothing for a mouse, keys and a gamepad. */
+  get finger(): number { const g = globalThis as { innerHeight?: number }; return this.ctx.input.device === 'touch' && g.innerHeight ? Math.ceil(44.2 * this.ctx.screen.full.height / g.innerHeight) : 0; }
   /** What a press does now, and with what it is pressed; a finger presses the word itself, which ends in a blank to be told from the same word on another place. */
   press(text: string): string { return this.names(this.ctx.input.device === 'touch' ? text + ' ' : `${this.key('use')}　${text}`, () => this.press(text)); }
   /** What leads back from a sheet. */

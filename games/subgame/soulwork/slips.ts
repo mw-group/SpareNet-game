@@ -49,6 +49,7 @@ export class Slip {
     const { at = 0, w, head, o = 1, ...more } = m, again = this.s.again.get(text);
     if (w && this.s.lang !== 'en') text = held(text, w / size);
     const a = this.s.text(0, 0, text, size, color, this.layer + 1, { align: (['left', 'center', 'right'] as const)[at], ...(w ? { width: w } : {}), ...(head ? { font: this.s.head } : {}), ...more });
+    if (w && !again && this.s.lang === 'en' && a.height > size * 2) even(a, text);
     const W = w ?? a.width, b = this.put(a, w || at === 1 ? (w ? (at === 0 ? x + W / 2 : at === 1 ? x : x - W / 2) : x) : at === 0 ? x + W / 2 : x - W / 2, t + a.height / 2, W, a.height, 0, o); if (again) { b.again = again; b.at = w ? 1 : at; if (w) b.room = w; } return b;
   }
   /** He has taken up something else to play with: keys are called by their names there. */
@@ -133,9 +134,18 @@ export function held(text: string, room: number): string {
       if (j !== i && CLOSE.includes(c[i]) && !KNOWN.includes(c[i])) bad = true;
       out += c.slice(from, j).join('') + '\n'; from = j; sum = 0; i = j - 1;
     }
+    // One or two signs left over take their neighbours down with them.
+    if (from && c.length - from < 3 && c.length > 8) { let j = c.length - 4; while (j > 1 && (CLOSE.includes(c[j]) || OPEN.includes(c[j - 1]) || (/[!-~]/.test(c[j]) && /[!-~]/.test(c[j - 1])))) j--; out = out.slice(0, out.length - (from - j) - 1) + '\n' + c.slice(j, from).join(''); bad = true; }
     out += c.slice(from).join('');
   }
   return bad ? out : text;
+}
+
+/** English: one short word is never left alone in the last line; those before it go down with it, if that makes no line more. */
+function even(a: Actor, text: string): void {
+  const from = text.lastIndexOf('\n') + 1, words = text.slice(from).split(' '); let n = 1; while (n < words.length && words.slice(-n).join(' ').length < 12) n++;
+  if (n < 2 || words.length < n + 2) return; const h = a.height, first = text.slice(0, from) + words.slice(0, -n).join(' ');
+  a.setText(first + ' ' + words[words.length - n]); const alone = a.height < h - 1; a.setText(alone ? first + '\n' + words.slice(-n).join(' ') : text); if (a.height > h + 1) a.setText(text);
 }
 
 /** A stroke that has dried out from the right. */

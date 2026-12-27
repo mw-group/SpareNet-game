@@ -26,8 +26,8 @@ export interface Row { label: string; note?: string; /** Why it cannot be presse
 export class Rows extends Leaf {
   private rows: Row[] = []; private p: Slip; private foot: Slip; private mark1: Bit; private high: number; private top: number; private size: number; private opt: { w: number; bare?: boolean; footH?: number; foot?: (p: Slip, t: number, i: number) => void };
   constructor(s: Screen, rows: Row[], back: (() => void) | null, opt: { w: number; x?: number; y?: number; veil?: number; bare?: boolean; topH?: number; top?: (p: Slip) => void; footH?: number; foot?: (p: Slip, t: number, i: number) => void; high?: number; sound?: string }) {
-    super(s, back, opt.veil ?? 0.38, opt.sound); this.opt = opt; const touch = s.touch; this.high = opt.high ?? (touch ? 76 : 58); this.size = touch ? 31 : 25; this.top = (opt.topH ?? 24) + 0;
-    const h = this.top + rows.length * this.high + 26 + (opt.footH ?? 0), x = opt.x ?? 0, y = opt.y ?? 0, p = this.p = this.slip(x, y, opt.w, h, opt.bare ? 0 : -0.5);
+    super(s, back, opt.veil ?? 0.38, opt.sound); this.opt = opt; const touch = s.touch; this.high = Math.max(opt.high ?? (touch ? 76 : 58), s.finger); this.size = touch ? 31 : 25; this.top = (opt.topH ?? 24) + 0;
+    const h = this.top + rows.length * this.high + 26 + (opt.footH ?? 0), x = opt.x ?? 0, { t, b } = s.edge, y = opt.y ?? (h > t - b - 20 ? (t + b) / 2 : 0), p = this.p = this.slip(x, y, opt.w, h, opt.bare ? 0 : -0.5);
     if (!opt.bare) p.card(0, 0, opt.w, h); this.mark1 = p.pic(opt.bare ? 'brush' : 'mark', 0, 0, 100, 20); opt.top?.(p); this.foot = this.slip(x, y, opt.w, h, opt.bare ? 0 : -0.5); if (back && !opt.bare) this.wayOf(p); this.fill(rows); this.come();
   }
   private made: Bit[] = [];
@@ -46,7 +46,7 @@ export class Rows extends Leaf {
   private below(): void { const p = this.foot, t = this.top + this.rows.length * this.high + 10; p.clear(); if (this.why) p.fit(this.opt.w / 2, t, this.opt.w - 60, (this.opt.footH ?? 0) + 6, this.why, this.s.touch ? 25 : 19, DARK, { at: 1 }); else this.opt.foot?.(p, t, this.at); }
 }
 
-const head = (s: Screen, text: string, w: number) => (p: Slip): void => { p.word(w / 2, 22, text, 32, INK, { at: 1, head: true }); p.pic('line', 40, 72, w - 80, 4, 0.5); };
+const head = (s: Screen, text: string, w: number, up = 0) => (p: Slip): void => { p.word(w / 2, 22 - up / 2, text, 32, INK, { at: 1, head: true }); p.pic('line', 40, 72 - up, w - 80, 4, 0.5); };
 
 export function title(s: Screen, has: boolean, go: (fresh: boolean) => void): void {
   const rows: Row[] = []; if (has) rows.push({ label: s.say('goOn'), fn: () => go(false) });
@@ -73,7 +73,7 @@ export function pause(s: Screen, w: World, t: Texts, on: Doings): void {
     { label: s.say('put'), dead: !w.deeds.weight ? s.say('nothing') : w.hero.way !== 'ground' ? s.say('notHere') : undefined, fn: () => lay(s, w, (done) => { if (done) { sheet.close(''); on.changed('weight-left'); on.resume(); } }) },
     { label: s.say('how'), fn: () => controls(s) }, { label: s.say('cries'), note: s.say(on.cries(false) ? 'shown' : 'hidden'), fn: () => { on.cries(true); s.hear('ui-move'); sheet.fill(rows()); } }, { label: s.say('toTitle'), fn: () => { s.shutAll(); on.leave(); } },
   ];
-  const sheet: Rows = new Rows(s, rows(), back, { w: W, high: s.touch ? 71 : 58, topH: 88, top: head(s, s.say('pause'), W), footH: s.touch ? 38 : 34, foot: (p, y) => { p.fit(W / 2, y, W - 50, 34, s.say('saved'), s.touch ? 23 : 18, FAINT, { at: 1 }); } }); void sheet.hold('ui-ledger'); void s.take('ui-things');
+  const sheet: Rows = new Rows(s, rows(), back, { w: W, high: s.touch ? 71 : 58, topH: s.finger > 71 ? 70 : 88, top: head(s, s.say('pause'), W, s.finger > 71 ? 14 : 0), footH: s.finger > 71 ? 18 : s.touch ? 38 : 34, foot: (p, y) => { p.fit(W / 2, y - (s.finger > 71 ? 8 : 0), W - 50, 34, s.say('saved'), s.touch ? 23 : 18, FAINT, { at: 1 }); } }); void sheet.hold('ui-ledger'); void s.take('ui-things');
 }
 
 /** All or half of what one carries, and what the steelyard would show then. */
@@ -82,7 +82,7 @@ export function lay(s: Screen, w: World, end: (done: boolean) => void): void {
   const rows: Row[] = n ? [{ label: s.say('putAll', n), fn: put(1) }, { label: s.say('putHalf', Math.round(n / 2)), dead: n < 2 ? s.say('nothing') : undefined, fn: put(0.5) }, { label: s.say('back'), fn: close }] : [{ label: s.say('nothing'), fn: close }];
   const sheet: Rows = new Rows(s, rows, close, { w: W, topH: 88, top: head(s, s.say('put'), W), footH: lost ? 176 : 104, foot: (p, y, i) => {
     const left = i === 0 ? 0 : i === 1 ? n - Math.round(n / 2) : n, share = (v: number): number => (gear.wornWeight(w.deeds) + v) / gear.bears(w.deeds); new Yard(p, 40, y, 260, true).set(share(left), share(n));
-    p.fit(320, y + 14, W - 350, 60, left === n ? s.say('carry', n) : s.say('after', n, left), s.touch ? 26 : 21); if (lost && i < 2) p.fit(W / 2, y + 92, W - 70, 72, s.say('loses', lost), s.touch ? 25 : 19, '#8a2f24', { at: 1 });
+    p.fit(320, y + 14, W - 350, 36, left === n ? s.say('carry', n) : s.say('after', n, left), s.touch ? 26 : 21); if (lost && i < 2) p.fit(W / 2, y + 92, W - 70, 72, s.say('loses', lost), s.touch ? 25 : 19, '#8a2f24', { at: 1 });
   } });
 }
 
@@ -91,14 +91,16 @@ export function rest(s: Screen, w: World, t: Texts, on: Doings): void { new Rest
 const STATS = ['bone', 'breath', 'shoulder', 'arm', 'hand'];
 class Rest extends Leaf {
   private names: string[]; private w: World; private on: Doings; private p: Slip; private over: Slip; private foot: Slip; private tells: Bit[] = []; private next: (Bit | null)[] = []; private seal: Bit | null = null; private row = 0;
+  /** Where the five lines begin, how high one is, and how much lower what stands below them lies for it. */
+  private t0: number; private rh: number; private d: number;
   constructor(s: Screen, w: World, t: Texts, on: Doings) {
-    super(s, () => { this.close(); on.resume(); }, 0.12); this.w = w; this.on = on; const TAGS = this.names = ['level', 'mend', 'worn', 'bag', ...(on.travel && w.lamps().length > 1 ? ['go'] : []), 'stand'], many = TAGS.length > 5, pitch = s.touch ? 128 : many ? 105 : 124, tw = s.touch ? 124 : many ? 101 : 112; const l = s.edge.l + 40, top = 360 - 14, long = s.touch ? TAGS.length * pitch + 8 : 640, rope = this.slip(l - 5 + long / 2, top - 14, long, 24, 0, [0, 20, 0]); rope.pic('rope', 0, 0, long, 25);
+    super(s, () => { this.close(); on.resume(); }, 0.12); this.w = w; this.on = on; const TAGS = this.names = ['level', 'mend', 'worn', 'bag', ...(on.travel && w.lamps().length > 1 ? ['go'] : []), 'stand'], many = TAGS.length > 5, pitch = s.touch ? 128 : many ? 105 : 124, tw = s.touch ? 124 : many ? 101 : 112, th = s.finger > 74 ? 100 : 122; this.t0 = s.finger > 74 ? 20 : 28; this.rh = Math.max(74, s.finger); this.d = this.t0 + 5 * this.rh - 398; const l = s.edge.l + 40, top = 360 - 14, long = s.touch ? TAGS.length * pitch + 8 : 640, rope = this.slip(l - 5 + long / 2, top - 14, long, 24, 0, [0, 20, 0]); rope.pic('rope', 0, 0, long, 25);
     TAGS.forEach((k, i) => {
-      const p = this.slip(l + (s.touch ? 62 : many ? 50 : 60) + i * pitch, top - 62, tw, 122, [-1, 1.4, -0.8, 1, -1.6, 0.9][i], [0, 22, 3]); this.tags.push([p, p.pic('tag-dim', 0, 0, tw, 122), p.pic('tag', 0, 0, tw, 122)]); const word = s.say(k), size = s.lang === 'en' ? (s.touch ? 23 : 19) : s.touch ? 25 : 21, m = s.lang !== 'en' && word.length < 6 ? p.mid(6, 58, tw - 12, 48, word, size) : p.fit(tw / 2, 58, s.lang === 'en' ? tw - 14 : 88, 58, word, size, INK, { at: 1 }); m.y = 82; p.lay(m);
+      const p = this.slip(l + (s.touch ? 62 : many ? 50 : 60) + i * pitch, top - 1 - th / 2, tw, th, [-1, 1.4, -0.8, 1, -1.6, 0.9][i], [0, 22, 3]); this.tags.push([p, p.pic('tag-dim', 0, 0, tw, th), p.pic('tag', 0, 0, tw, th)]); const word = s.say(k), size = s.lang === 'en' ? (s.touch ? 23 : 19) : s.touch ? 25 : 21, m = s.lang !== 'en' && word.length < 6 ? p.mid(6, 58, tw - 12, 48, word, size) : p.fit(tw / 2, 58, s.lang === 'en' ? tw - 14 : 88, 58, word, size, INK, { at: 1 }); m.y = th - 40; p.lay(m);
       const act = ({ level: () => this.mark(TAGS.length + this.row), mend: () => { new Ledger(s, w, t, on, 'smith', () => undefined); }, worn: () => { new Ledger(s, w, t, on, 'worn', () => undefined); }, bag: () => { new Ledger(s, w, t, on, 'cat-all', () => undefined); }, go: () => lamps(s, w, t, (id) => { this.close(''); on.travel?.(id); }), stand: () => { this.close(); on.resume(); } } as Record<string, () => void>)[k]!;
-      this.place(p, 0, 0, tw, 122, act, { on: (v) => { p.y = top - 62 - (v ? 7 : 0); p.all(); if (v) this.about(-1); } });
+      this.place(p, 0, 0, tw, th, act, { on: (v) => { p.y = top - 1 - th / 2 - (v ? 7 : 0); p.all(); if (v) this.about(-1); } });
     });
-    const x = l + 300, y = 360 - 152 - 276, sh = this.slip(x, y, 600, 552, -0.5); sh.card(0, 0, 600, 552); this.over = this.slip(x, y, 600, 552, -0.5); this.p = this.slip(x, y, 600, 552, -0.5); this.foot = this.slip(x, y, 600, 552, -0.5); this.wayOf(sh);
+    const h = (s.finger > 74 ? 538 : 552) + this.d, x = l + 300, y = 360 - 30 - th - h / 2, sh = this.slip(x, y, 600, h, -0.5); sh.card(0, 0, 600, h); this.over = this.slip(x, y, 600, h, -0.5); this.p = this.slip(x, y, 600, h, -0.5); this.foot = this.slip(x, y, 600, h, -0.5); this.wayOf(sh);
     this.draw(); this.mark(TAGS.length, true); this.come(); void this.hold('ui-ledger'); void s.take('ui-things');
   }
   private tags: [Slip, Bit, Bit][] = [];
@@ -108,36 +110,38 @@ class Rest extends Leaf {
   private draw(): void {
     const s = this.s, p = this.p, d = this.w.deeds, touch = s.touch, en = s.lang === 'en'; this.loosen(); p.clear(); this.tells = []; this.next = [];
     STATS.forEach((k, i) => {
-      const t = 28 + i * 74, n = d.stats[k] ?? 0, x = en ? 196 : 104; p.word(38, t + 6, s.say(k), en ? 30 : 38, INK, { head: true });
+      const t = this.t0 + i * this.rh + (this.rh - 74) / 2, n = d.stats[k] ?? 0, x = en ? 196 : 104; p.word(38, t + 6, s.say(k), en ? 30 : 38, INK, { head: true });
       // Strokes in fives, as one counts sacks; when there are too many, a number.
       const step = n > 14 ? 0 : n > 9 ? 9 : 13; if (step) for (let q = 0; q <= n; q++) { const b = p.pic('tally', x + q * step + Math.floor(q / 5) * 7, t + 13, 9, 34, q === n ? 0.3 : 1, 0, 0.5); if (q === n) { this.next[i] = b; b.off = true; p.lay(b); } } else { p.number(x, t + 11, n, 30); this.next[i] = null; }
-      const b = p.fit(564, t, en ? 250 : 270, 62, s.say(k + 'T'), touch ? 25 : 20, FAINT, { at: 2 }); b.y = t + 31; p.lay(b); this.tells[i] = b;
-      this.place(p, 14, t - 6, 572, 74, () => this.sink(i), { loose: true, slow: true, on: (v) => { const m = this.next[i]; if (m) { m.off = !v; p.lay(m); } if (v) { this.row = i; this.about(i); } } });
+      const b = p.fit(564, t, this.room(i), 62, s.say(k + 'T'), touch ? 25 : 20, FAINT, { at: 2 }); b.y = t + 31; p.lay(b); this.tells[i] = b;
+      this.place(p, 14, t - 6 - (this.rh - 74) / 2, 572, this.rh, () => this.sink(i), { loose: true, slow: true, on: (v) => { const m = this.next[i]; if (m) { m.off = !v; p.lay(m); } if (v) { this.row = i; this.about(i); } } });
     });
-    p.pic('line', 36, 408, 528, 4, 0.5);
+    p.pic('line', 36, 408 + this.d, 528, 4, 0.5);
   }
+  /** How wide the words at the end of a line may be: they begin behind the strokes. */
+  private room(i: number): number { const n = this.w.deeds.stats[STATS[i]] ?? 0, en = this.s.lang === 'en', step = n > 9 ? 9 : 13; return n > 14 ? 250 : Math.min(en ? 250 : 270, 564 - (en ? 196 : 104) - n * step - Math.floor(n / 5) * 7 - 22); }
   /** What a point more would be, where the game can say it in a number. */
   private gain(i: number): string {
     const s = this.s, d = this.w.deeds, k = STATS[i], more: Deeds = { ...d, stats: { ...d.stats, [k]: (d.stats[k] ?? 0) + 1 } }, a = gear.build(d), b = gear.build(more), of = (q: typeof a, e: Deeds): number => (k === 'bone' ? q.hp : k === 'breath' ? q.stamina : k === 'shoulder' ? gear.bears(e) : q.moves.light1?.damage ?? 0), u = Math.round(of(a, d)), v = Math.round(of(b, more));
     return i < 3 && u !== v ? `${s.say(k + 'T')}${s.lang === 'en' ? '\n' : '  '}${u} → ${v}` : s.say(k + 'T');
   }
   private about(i: number): void {
-    const s = this.s, p = this.foot, o = this.over, d = this.w.deeds, touch = s.touch; p.clear(); o.clear(); this.seal = null; this.tells.forEach((b, n) => { b.off = n === i; this.p.lay(b); });
-    const price = gear.levelPrice(d), can = d.weight >= price, share = (n: number): number => (gear.wornWeight(d) + n) / gear.bears(d), y = new Yard(p, 34, 484, 226, true);
-    if (i < 0) { y.set(share(d.weight)); p.fit(40, 424, 330, 48, s.say('carry', d.weight), touch ? 27 : 22); return; }
-    o.pic('mark', 14, 28 + i * 74 - 5, 572, 72); const b = p.fit(564, 28 + i * 74, s.lang === 'en' ? 250 : 270, 62, this.gain(i), touch ? 25 : 20, INK, { at: 2 }); b.y = 28 + i * 74 + 31; p.lay(b);
+    const s = this.s, p = this.foot, o = this.over, d = this.w.deeds, touch = s.touch, D = this.d, at = this.t0 + i * this.rh + (this.rh - 74) / 2; p.clear(); o.clear(); this.seal = null; this.tells.forEach((b, n) => { b.off = n === i; this.p.lay(b); });
+    const price = gear.levelPrice(d), can = d.weight >= price, share = (n: number): number => (gear.wornWeight(d) + n) / gear.bears(d), y = new Yard(p, 34, (s.finger > 74 ? 474 : 484) + D, 226, true);
+    if (i < 0) { y.set(share(d.weight)); p.fit(40, 424 + D, 330, 48, s.say('carry', d.weight), touch ? 27 : 22); return; }
+    o.pic('mark', 14, at - 5 - (this.rh - 74) / 2, 572, this.rh - 2); const b = p.fit(564, at, this.room(i), 62, this.gain(i), touch ? 25 : 20, INK, { at: 2 }); b.y = at + 31; p.lay(b);
     y.set(share(can ? d.weight - price : d.weight), share(d.weight));
     // What it takes, and where that goes.
-    if (can) { p.fit(40, 415, 390, 34, s.say('after', d.weight, d.weight - price), touch ? 27 : 22); p.fit(40, 446, 390, 34, s.say('into', price, s.say(STATS[i]).toLowerCase()), touch ? 23 : 18, DARK); }
-    else p.fit(40, 424, 390, 60, s.say('price', price, d.weight), touch ? 27 : 22, DARK);
-    this.seal = p.pic('seal', 452, 426, 112, 112, can ? 0.32 : 0.12, 7); p.fit(442, touch ? 494 : 492, 168, 44, s.press(s.say('sealIt')), touch ? 28 : 21, can ? INK : PALE, { at: 2 }); if (can) p.zone(276, 416, 300, 130, () => this.sink(i));
+    if (can) { p.fit(40, 415 + D, 390, 34, s.say('after', d.weight, d.weight - price), touch ? 27 : 22); p.fit(40, 446 + D, 390, 34, s.say('into', price, s.say(STATS[i]).toLowerCase()), touch ? 23 : 18, DARK); }
+    else p.fit(40, 424 + D, 390, 60, s.say('price', price, d.weight), touch ? 27 : 22, DARK);
+    this.seal = p.pic('seal', 452, 426 + D, 112, 112, can ? 0.32 : 0.12, 7); p.fit(442, (touch ? (s.finger > 74 ? 478 : 494) : 492) + D, 168, 44, s.press(s.say('sealIt')), touch ? 28 : 21, can ? INK : PALE, { at: 2 }); if (can) p.zone(276, 416 + D, 300, 130, () => this.sink(i));
   }
   private sink(i: number): void {
     const s = this.s, was = this.w.deeds, d = gear.raise(was, STATS[i]); if (!d) { s.hear('ui-move'); return; }
     this.w.deeds = d; this.w.changed(); this.on.changed(''); s.hear('ui-seal'); s.run(0.01, () => s.hear('grow'), 0.4);
     // The lead leaves the steelyard and goes to where the new stroke stands.
-    const n = was.stats[STATS[i]] ?? 0, step = n > 9 ? 9 : 13, to = { x: (s.lang === 'en' ? 196 : 104) + n * step + Math.floor(n / 5) * 7 + 4, y: 28 + i * 74 + 30 }, from = { x: 34 + 226 * (0.22 + 0.72 * Math.min(1.06, (gear.wornWeight(was) + was.weight) / gear.bears(was))), y: 522 };
-    this.draw(); this.mark(this.names.length + i, true); const p = this.foot, bit = p.pic('stone', 0, 0, 26, 26, 1, 0, 1), seal = p.pic('seal', 452, 426, 112, 112, 0.95, 7, 1);
+    const n = was.stats[STATS[i]] ?? 0, step = n > 9 ? 9 : 13, to = { x: (s.lang === 'en' ? 196 : 104) + n * step + Math.floor(n / 5) * 7 + 4, y: this.t0 + i * this.rh + (this.rh - 74) / 2 + 30 }, from = { x: 34 + 226 * (0.22 + 0.72 * Math.min(1.06, (gear.wornWeight(was) + was.weight) / gear.bears(was))), y: 522 + this.d };
+    this.draw(); this.mark(this.names.length + i, true); const p = this.foot, bit = p.pic('stone', 0, 0, 26, 26, 1, 0, 1), seal = p.pic('seal', 452, 426 + this.d, 112, 112, 0.95, 7, 1);
     s.run(0.42, (k) => { if (!p.bits.includes(bit)) return; const e = k * k * (3 - 2 * k); bit.x = from.x + (to.x - from.x) * e; bit.y = from.y + (to.y - from.y) * e - Math.sin(e * 3.14) * 40; bit.o = Math.min(1, (1 - k) * 4); p.lay(bit); });
     s.run(0.12, (k) => { if (!p.bits.includes(seal)) return; seal.a.scaleX = seal.a.scaleY = 1.22 - 0.22 * k; seal.o = 0.3 + 0.65 * k; p.lay(seal); }); s.run(0.6, (k) => { if (!p.bits.includes(seal)) return; seal.o = 0.95 * (1 - k); p.lay(seal); }, 1.1);
   }
@@ -149,17 +153,19 @@ const lampName = (s: Screen, t: Texts, id: string): string => placed(s, t, SIGN[
 /** Along the cord to another lamp: the lands on the left, their lamps on the right. Only what burns is here, and nothing says that there is more. */
 export function lamps(s: Screen, w: World, t: Texts, go: (id: string) => void): void { new Lamps(s, w, t, go); }
 class Lamps extends Leaf {
-  private right: Slip; private foot: Slip; private lands: string[]; private tabs: { on: Bit; off: Bit }[] = []; private open = -1; private lit: string[]; private land: (id: string) => string; private here: string; private t: Texts; private go: (id: string) => void; private W = 860; private rh: number;
+  private right: Slip; private foot: Slip; private lands: string[]; private tabs: { on: Bit; off: Bit }[] = []; private open = -1; private lit: string[]; private land: (id: string) => string; private here: string; private t: Texts; private go: (id: string) => void; private W = 860; private rh: number; private left = 396;
   constructor(s: Screen, w: World, t: Texts, go: (id: string) => void) {
     super(s, () => this.close(), 0.45); this.t = t; this.go = go; const all = w.lamps(), land = (id: string): string => all.find((q) => q.id === id)?.area ?? ''; this.land = land; this.here = all.find((q) => q.here)?.id ?? ''; this.lit = all.map((q) => q.id);
-    this.lands = this.lit.map(land).filter((a, i, all) => all.indexOf(a) === i); const W = this.W, n = Math.max(this.lands.length, 3, ...this.lands.map((a) => this.lit.filter((q) => land(q) === a).length)), touch = s.touch, rh = this.rh = Math.min(touch ? 78 : 62, (touch ? 500 : 490) / n), H = 104 + n * rh + (touch ? 96 : 78), p = this.slip(0, 0, W, H, -0.4);
+    this.lands = this.lit.map(land).filter((a, i, all) => all.indexOf(a) === i); // Under a finger more lands than six lie in two rows of slips.
+    const touch = s.touch, two = touch && this.lands.length * Math.max(78, s.finger) > 510, many = Math.max(3, ...this.lands.map((a) => this.lit.filter((q) => land(q) === a).length)), per = two ? Math.ceil(this.lands.length / 2) : this.lands.length, n = Math.max(per, many), tw = two ? 262 : 330; if (two) { this.W = 1060; this.left = 612; }
+    const W = this.W, rh = this.rh = Math.max(Math.min(touch ? 78 : 62, (touch ? 500 : 490) / n), s.finger), H = 104 + n * rh + (touch ? 96 : 78), p = this.slip(0, 0, W, H, -0.4);
     p.card(0, 0, W, H); head(s, s.say('go'), W)(p); this.right = this.slip(0, 0, W, H, -0.4); this.foot = this.slip(0, 0, W, H, -0.4);
-    this.lands.forEach((a, i) => { const y = 92 + i * rh; this.tabs.push({ off: p.pic('tab-dim', 34, y + 4, 330, rh - 8), on: p.pic('tab', 34, y + 4, 330, rh - 8) }); p.mid(50, y, 298, rh - 2, placed(s, t, 'area-' + a), touch ? 28 : 23, INK, { head: true }); this.place(p, 28, y, 342, rh, () => this.mark(this.lands.length), { on: (on) => { if (on) { this.show1(i); this.below('choose'); } } }); });
+    this.lands.forEach((a, i) => { const y = 92 + (i % per) * rh, x = 34 + Math.floor(i / per) * (tw + 14); this.tabs.push({ off: p.pic('tab-dim', x, y + 4, tw, rh - 8), on: p.pic('tab', x, y + 4, tw, rh - 8) }); p.mid(x + 16, y, tw - 32, rh - 2, placed(s, t, 'area-' + a), touch ? 28 : 23, INK, { head: true }); this.place(p, x - 6, y, tw + 12, rh, () => this.mark(this.lands.length), { on: (on) => { if (on) { this.show1(i); this.below('choose'); } } }); });
     this.wayOf(p); const at = Math.max(0, this.lands.indexOf(land(this.here))); this.show1(at); this.mark(at, true); this.come();
   }
   private below(word: string, dead = false): void { this.foot.clear(); this.foot.deed(this.W - 26, this.foot.h - 22, this.s.say(word), dead, () => this.press()); }
   private show1(i: number): void {
-    if (i === this.open) return; this.open = i; const s = this.s, p = this.right, touch = s.touch, l = 396, w = this.W - l - 34; this.loosen(); p.clear(); this.tabs.forEach((b, n) => { b.on.off = n !== i; b.off.off = n === i; }); for (const q of this.slips) q.all();
+    if (i === this.open) return; this.open = i; const s = this.s, p = this.right, touch = s.touch, l = this.left, w = this.W - l - 34; this.loosen(); p.clear(); this.tabs.forEach((b, n) => { b.on.off = n !== i; b.off.off = n === i; }); for (const q of this.slips) q.all();
     this.lit.filter((id) => this.land(id) === this.lands[i]).forEach((id, n) => {
       const y = 92 + n * this.rh, here = id === this.here, m = p.pic('mark', l, y + 3, w, this.rh - 6); m.off = true; p.lay(m); const b = p.fit(l + 20, y, w - (here ? 180 : 40), this.rh - 2, lampName(s, this.t, id), touch ? 29 : 24, here ? PALE : INK); b.y = y + this.rh / 2; p.lay(b); if (here) { const q = p.fit(l + w - 16, y, 150, this.rh - 2, s.say('here'), touch ? 25 : 19, FAINT, { at: 2 }); q.y = b.y; p.lay(q); }
       this.place(p, l, y, w, this.rh, () => { if (here) { s.hear('ui-move'); return; } this.close(''); this.go(id); }, { loose: true, slow: true, on: (on) => { m.off = !on; p.lay(m); if (on) this.below('goThere', here); } });

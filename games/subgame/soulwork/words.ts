@@ -27,9 +27,9 @@ export const WORDS: Record<string, Line> = {
   cutUndo: ['One or the other, not both. Take it apart, and it is as it was.', '選べるのは、どちらか一つ。ばらせば、もとに戻る。', '两样只能选一样。拆掉就还原。'], isLead: ['leaded', '鉛入り', '灌铅'], isHollow: ['hollow', '肉抜き', '镂空'],
   rivets: ['Studs #, weight @', '鋲 #　重み @', '铜钉 # 个，重量 @'], full: ['As good as it gets.', 'これ以上は鍛えられない。', '已经不能再强化了。'],
   bone: ['Bone', '骨', '骨'], breath: ['Breath', '息', '息'], shoulder: ['Shoulder', '肩', '肩'], arm: ['Arm', '腕', '臂'], hand: ['Hand', '手', '手'],
-  boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy arms hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light arms, openings and backs', '軽い武器、隙と背後への一撃', '轻武器，以及背后和破绽上的一击'],
+  boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy arms hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light arms, openings and backs', '軽い武器、隙と背後', '轻武器，以及背后和破绽上的一击'],
   // The five kinds of weapons
-  swap: ['Move the work to this one, # weight', '鍛えをこちらへ移す、重み#', '把强化换到这件上，# 斤'], goThere: ['Go', '行く', '过去'], 'w-quick': ['Speed', '速さ', '快慢'], 'w-far': ['Reach', '間合い', '远近'], 'w-hard': ['Damage', '威力', '伤害'], 'w-heavy': ['Weight', '重さ', '重量'], 'w-now': ['Thin line: # in your hand', '細い線は、手にある「#」', '细线是手上的“#”'],
+  swap: ['Swap the work', '鍛えの入れ替え', '把强化换过来'], goThere: ['Go', '行く', '过去'], 'w-quick': ['Speed', '速さ', '快慢'], 'w-far': ['Reach', '間合い', '远近'], 'w-hard': ['Damage', '威力', '伤害'], 'w-heavy': ['Weight', '重さ', '重量'], 'w-now': ['Thin line: # in your hand', '細い線は、手にある「#」', '细线是手上的“#”'],
   'sort-short': ['Short sword', '短剣', '短剑'], 'sort-great': ['Greatsword', '大剣', '大剑'], 'sort-axe': ['Axe', '斧', '斧子'], 'sort-hammer': ['Hammer', '槌', '锤子'], 'sort-spear': ['Spear', '槍', '长枪'],
   // Slots
   right: ['Right', '右手', '右手'], left: ['Left', '左手', '左手'], head: ['Head', '頭', '头'], body: ['Body', '胴', '身'], arms: ['Arms', '腕', '手臂'], legs: ['Legs', '脚', '腿'], ring1: ['Charm', '下げ物', '挂件'], ring2: ['Charm', '下げ物', '挂件'], none: ['Nothing', 'なし', '空着'],

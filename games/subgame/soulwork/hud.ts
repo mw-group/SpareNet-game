@@ -41,13 +41,13 @@ export class Hud {
     this.lesson = new Note((t) => { const size = touch ? 27 : 20, q = new Slip(s, 0, 0, 200, size * 2 + 6, 0.5, L.hud, [30, 0, 1]), b = q.word(0, 0, t, size, INK, { at: 1 }), most = touch ? 560 : 600, w = Math.min(most, b.w + 58), two = b.w + 58 > most; q.drop(b); q.w = w; if (two) q.h = size * 3.6; q.x = e.r - (touch ? 246 : 96) - w / 2; q.y = e.t - 20 - q.h / 2; q.pic('slip', 0, 0, w, q.h); if (two) { const m = q.fit(w / 2, 0, w - 50, q.h - 10, t, size, INK, { at: 1 }); m.y = q.h / 2 - 3; q.lay(m); } else q.mid(24, 0, w - 48, q.h - 5, t, size); return q; });
     this.mood = new Note((t) => { const size = touch ? 27 : 20, q = new Slip(s, 0, p.y - H / 2 - size - 10, 200, size * 2, 0.6, L.hud, [-20, 0, 1]), b = q.word(0, 0, t, size, INK, { at: 1 }), w = b.w + 44; q.drop(b); q.w = w; q.x = p.x - W / 2 + 12 + w / 2; q.pic('tab', 0, 0, w, q.h); q.mid(14, 0, w - 28, q.h - 4, t, size); return q; });
     // By touch the corner belongs to the topmost round button, the one for throwing: a finger there must not stop the game as well.
-    const b = touch ? 62 : 46, m = this.stop = new Slip(s, e.r - (touch ? 170 : 20) - b / 2, e.t - 18 - b / 2, b, b, 1, L.hud); m.pic('chip', 0, 0, b, b); for (const k of [0.27, 0.53]) m.pic('tally', b * k, b * 0.2, b * 0.2, b * 0.6); m.zone(-14, -14, b + 24, b + 18, pause); m.all();
+    const b = touch ? 62 : 46, m = this.stop = new Slip(s, e.r - (touch ? 170 : 20) - b / 2, e.t - 18 - b / 2, b, b, 1, L.hud); m.pic('chip', 0, 0, b, b); for (const k of [0.27, 0.53]) m.pic('tally', b * k, b * 0.2, b * 0.2, b * 0.6); m.zone(-14, -18, b + 24, b + 24, pause); m.all();
   }
   private count(i: number, y: number, n: number, on = true): void { const t = on ? String(n) : ''; if (t === this.shown[i]) return; this.shown[i] = t; this.p.drop(...this.digits[i]); this.digits[i] = on ? this.p.number(283 * this.u, y * this.u, n, (t.length > 3 ? 15 : 18) * this.u) : []; }
   /** Above the hint, or above the slip of a boss. */
-  private get low(): number { const tops = this.s.open ? [] : [this.sale?.slip, this.by].flatMap((o) => (o?.alive ? [o.y + o.h / 2] : [])); if (tops.length) return Math.max(...tops) + 40; return this.boss ? this.hintY + 64 : this.s.touch ? -226 : -258; }
+  private get low(): number { const tops = this.s.open ? [] : [this.sale?.slip, this.by].flatMap((o) => (o?.alive ? [o.y + o.h / 2] : [])); if (tops.length) return Math.max(...tops) + 40; return this.boss ? this.hintY + 64 : this.s.touch ? this.hintY + 78 : -258; }
   /** Where the slip that says what the hand can do lies: at the lower edge, or above the slip of a boss, so that it never covers his name and life. */
-  private get hintY(): number { const b = this.boss?.slip; return b ? b.y + b.h / 2 + (this.s.touch ? 48 : 38) : this.s.touch ? -304 : -318; }
+  private get hintY(): number { const b = this.boss?.slip; return b ? b.y + b.h / 2 + (this.s.touch ? 48 : 38) : this.s.touch ? Math.max(-304, this.s.edge.b + 40) : -318; }
   tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
