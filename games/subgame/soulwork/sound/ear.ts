@@ -139,6 +139,9 @@ const BITES: Record<string, { plain: [name: string, volume: number, rate: number
   // The other great sword, broader; the axe; the one short knife.
   rule: { plain: ['hit-great', 0.85, 1], strong: ['hit-great', 1, 0.9], ring: 0.86, end: 0.9 },
   hook: { plain: ['hit-axe', 0.8, 1], strong: ['hit-axe', 1, 0.9], ring: 0.95, end: 0.94 },
+  // The blade of a cutting bench, the broadest of all; a short axe for kindling, its back wrapped in cloth.
+  'lead-cutter': { plain: ['hit-great', 0.85, 0.93], strong: ['hit-great', 1, 0.84], ring: 0.82, end: 0.87 },
+  'kindling-axe': { plain: ['hit-axe', 0.75, 1.12], strong: ['hit-axe', 0.95, 1.02], ring: 1.02, end: 1 },
   shears: { plain: ['hit', 0.85, 1.12], strong: ['hit', 1, 1.02], ring: 1.1, end: 1.08 },
   plumb: { plain: ['hit-plumb', 0.85, 1], strong: ['hit-plumb', 1, 0.92], ring: 1.02, end: 1.02 },
   // An iron spoon, a small spike of lead, a thin pan, a flat iron, a timber.
@@ -171,7 +174,9 @@ const WALLS: Record<string, string> = { door: 'wood', chair: 'wood', chairs: 'wo
 const OWNED: Record<string, number> = { 'hit-great': 0.3, 'hit-axe': 0.5 }, BESIDE = 0.8;
 /** The air of a weapon that is not swung like the others: name, how long before the blow it begins, and the only shape of blow it is for, if it is not for all. */
 const AIRY: Record<string, [name: string, before: number, only?: string]> = { pole: ['pole-air', 0.1, 'thrust'], 'coat-stand': ['pole-air', 0.1, 'thrust'], ladle: ['pole-air', 0.1, 'thrust'], maul: ['maul-air', 0.5], pendulum: ['maul-air', 0.5], 'push-board': ['maul-air', 0.5], 'prop-post': ['maul-air', 0.5],
-  'hand-scale': ['small-hammer-air', 0.14], 'smoothing-iron': ['small-hammer-air', 0.14], 'rope-spool': ['small-hammer-air', 0.14], rule: ['great-swing', 0.26], hook: ['axe-swing', 0.13], 'minute-hand': ['great-swing', 0.24], plumb: ['plumb-swing', 0.18] };
+  'hand-scale': ['small-hammer-air', 0.14], 'smoothing-iron': ['small-hammer-air', 0.14], 'rope-spool': ['small-hammer-air', 0.14], rule: ['great-swing', 0.26], hook: ['axe-swing', 0.13], 'minute-hand': ['great-swing', 0.24], 'lead-cutter': ['great-swing', 0.26], 'kindling-axe': ['axe-swing', 0.13], plumb: ['plumb-swing', 0.18] };
+/** Seconds into the strong blow of the kindling axe at which the palm comes down on its back (content/blows.ts). */
+const PALM = 0.78;
 /** One blow after the other never sounds the same: how each lies against the first in pitch, in the air and in the bite, and how loud. The strong one is by far the lowest, and there is always a dull weight under it. */
 const STROKES: Record<string, [air: number, bite: number, loud: number]> = { light1: [1, 1, 0.88], light2: [1.13, 1.1, 0.88], light3: [0.91, 0.92, 0.94], 'run-hit': [0.94, 0.95, 1], 'roll-hit': [1.18, 1.12, 0.85], 'fall-hit': [0.85, 0.88, 1], poke: [1.08, 1.06, 0.85], heavy: [0.76, 0.86, 1] }, EVEN: [number, number, number] = [1, 1, 1];
 const UNDERNEATH: [name: string, volume: number, rate: number] = ['hit-heavy', 0.6, 0.72], DULL = new Set(['hit-heavy', 'hit-great', 'hit-post', 'maul-bite']);
@@ -242,7 +247,7 @@ const every = (of: string[]): string[] => Object.keys(SOUNDS).filter((n) => of.i
 /** For check-ear.mjs: what an area fetches. */
 export const placed = local;
 /** What only one thing he wears is heard with: fetched when he puts it on, and kept from then on. */
-const GREATS = ['great-swing', 'hit-great', 'great-falls'], ITEMS: Record<string, string[]> = { rule: GREATS, 'minute-hand': GREATS, hook: ['axe-swing', 'hit-axe', 'axe-pulls'], plumb: ['plumb-swing', 'hit-plumb'], ladle: ['pole-air', 'hit-ladle'], maul: ['maul-air', 'maul-bite'], pole: ['pole-air', 'pole-bite'], 'casting-spike': ['spike-thrown', 'hit-spike', 'spike-holds', 'spike-springs', 'spikes-back'], 'hand-scale': ['small-hammer-air', 'hit-pan', 'pan-takes'], 'smoothing-iron': ['small-hammer-air', 'hit-flat'], 'prop-post': ['maul-air', 'hit-post', 'post-stands', 'post-struck', 'post-falls', 'post-out'], 'push-board': ['maul-air', 'hit-board'], 'rope-spool': ['small-hammer-air', 'hit-spool'], 'rust-knife': ['hit-rust'],
+const GREATS = ['great-swing', 'hit-great', 'great-falls'], ITEMS: Record<string, string[]> = { rule: GREATS, 'minute-hand': GREATS, 'lead-cutter': GREATS, hook: ['axe-swing', 'hit-axe', 'axe-pulls'], 'kindling-axe': ['axe-swing', 'hit-axe'], plumb: ['plumb-swing', 'hit-plumb'], ladle: ['pole-air', 'hit-ladle'], maul: ['maul-air', 'maul-bite'], pole: ['pole-air', 'pole-bite'], 'casting-spike': ['spike-thrown', 'hit-spike', 'spike-holds', 'spike-springs', 'spikes-back'], 'hand-scale': ['small-hammer-air', 'hit-pan', 'pan-takes'], 'smoothing-iron': ['small-hammer-air', 'hit-flat'], 'prop-post': ['maul-air', 'hit-post', 'post-stands', 'post-struck', 'post-falls', 'post-out'], 'push-board': ['maul-air', 'hit-board'], 'rope-spool': ['small-hammer-air', 'hit-spool'], 'rust-knife': ['hit-rust'],
   pendulum: ['maul-air', 'beat'], 'coat-stand': ['pole-air', 'pole-bite', 'hooks-catch'], umbrella: ['umbrella-opens', 'umbrella-falls'], casement: ['shattered'], 'half-mold': ['mold-prints'], quilt: ['quilt-takes'], doorbell: ['doorbell'], 'ear-tube': ['tube-hears'] };
 /** The great scale moves twice in a whole game: fetched when a great fight begins. */
 const SCALE = ['scale-moves', 'scale-greater'];
@@ -442,6 +447,8 @@ export class Ear {
     this.play(name, at, volume * (OWNED[name] ?? BESIDE) * loud, rate * bends); this.play('on-' + on, at, (strong ? 1 : 0.8) * loud, this.bite.ring * (strong ? 0.94 : 1) * Math.sqrt(bends));
     if (this.w.hero.move === 'heavy' && !DULL.has(name)) { this.kept.add(UNDERNEATH[0]); this.play(UNDERNEATH[0], at, UNDERNEATH[1], UNDERNEATH[2]); }
   }
+  /** The kindling axe is in already, and the palm drives it on: the second bite of its strong blow is the smaller one. */
+  private get driven(): boolean { const h = this.w.hero; return h.move === 'heavy' && this.w.deeds.worn.right === 'kindling-axe' && h.t > PALM - 0.1; }
   /** The blow he is at. Some weapons have only one or two light ones: the third in a row is counted, not named. */
   private stroke = EVEN; private row = 0; private rowT = -9;
   private counted(move: string, long: number): void { if (/^light/.test(move)) { this.row = move === 'light3' ? 3 : this.clockT < this.rowT ? this.row % 3 + 1 : 1; this.rowT = this.clockT + long + 0.4; move = 'light' + this.row; } this.stroke = STROKES[move] ?? EVEN; }
@@ -478,7 +485,7 @@ export class Ear {
         if (n.who === h) { this.play('hurt', null, n.heavy ? 1 : 0.85, n.heavy ? 0.92 : 1); break; }
         // What is thrown or falls has no weight of a weapon.
         if (n.by !== h || h.stance !== 'act' || !mvOf(h)) { this.play(n.heavy ? 'hit-heavy' : 'hit', n.at); break; }
-        { this.bites(this.made(n.who), n.at, n.heavy || h.move === 'heavy'); if (h.move === 'heavy' && w.deeds.worn.right === 'hook') this.after(0.16, 'axe-pulls', 0.9); } break;
+        { this.bites(this.made(n.who), n.at, (n.heavy || h.move === 'heavy') && !this.driven); if (h.move === 'heavy' && w.deeds.worn.right === 'hook') this.after(0.16, 'axe-pulls', 0.9); } break;
       case 'guarded': if (n.who === h && w.deeds.worn.left === 'quilt') this.play('quilt-takes', n.at, (mvOf(n.by)?.force ?? 1) >= 3 ? 1 : 0.8); else if (n.by.sort === 'trimmer') this.play('trim-shield', n.at); else this.play((mvOf(n.by)?.force ?? 1) >= 3 ? 'block-heavy' : 'block', n.at); break;
       case 'guard-broken': this.play('guard-break'); break;
       case 'parried': if (h.move === 'heavy' && h.stance === 'act' && w.deeds.worn.right === 'coat-stand') this.play('hooks-catch', n.at, 0.5); else this.play('parry', n.at, 1, this.bite.ring); break;
@@ -522,7 +529,7 @@ export class Ear {
       case 'chain-freed': this.play('two-freed', null, 0.9); break;
       case 'scraped': if (!this.knocks(n.at)) this.play('on-' + this.wall(n.at), n.at, h.move === 'heavy' ? 0.6 : 0.45, this.bite.ring * 1.1); break;
       case 'no-weapon': this.play('empty', null, 0.6); break;
-      case 'clang': { const at = n.at ?? n.who, on = this.wall(at); if (n.who !== h) this.play('on-' + on, at, 0.8); else if (!this.knocks(at)) this.bites(on, at, h.move === 'heavy'); break; }
+      case 'clang': { const at = n.at ?? n.who, on = this.wall(at); if (n.who !== h) this.play('on-' + on, at, 0.8); else if (!this.knocks(at)) this.bites(on, at, h.move === 'heavy' && !this.driven); break; }
       // The tube at his ear: somebody walks behind the wall, fainter the farther off. One hearing ends before the next begins.
       case 'overheard': if (this.clockT >= this.tubeT) { this.tubeT = this.clockT + TUBE; this.play('tube-hears', null, Math.max(0.35, 0.9 - n.far * 0.045)); } break;
       // A crumb of lead he threw comes down on the iron of the Chain.
@@ -596,7 +603,9 @@ export class Ear {
     const says = b === this.w.hero ? undefined : saysOf(b.sort, move, this.phase(b)); if (says) for (const s of says) put(...s);
     else if (b === this.w.hero && mv.reach > 0 && AIRY[this.w.deeds.worn.right ?? ''] && [undefined, mv.shape].includes(AIRY[this.w.deeds.worn.right as string][2])) { const [name, before] = AIRY[this.w.deeds.worn.right as string], strong = (mv.force ?? 1) >= 3, [bends, , loud] = this.stroke; put(name, before, (move === 'heavy' ? 1 : strong ? 0.9 : 0.8) * loud, move === 'heavy' ? bends : bends * (strong ? 0.94 : 1));
       // The great sword does not stop in what it strikes: its strong blow ends on the ground.
-      if (name === 'great-swing' && move === 'heavy') this.due.push({ b, move, at: mv.hit + 0.08, name: 'great-falls', volume: 0.9, rate: 1, hit: mv.hit }); }
+      if (name === 'great-swing' && move === 'heavy') this.due.push({ b, move, at: mv.hit + 0.08, name: 'great-falls', volume: 0.9, rate: 1, hit: mv.hit });
+      // The palm on the cloth at the back of the axe.
+      if (move === 'heavy' && this.w.deeds.worn.right === 'kindling-axe') this.due.push({ b, move, at: PALM, name: 'on-soft', volume: 0.7, rate: 1.15, hit: mv.hit }); }
     else if (mv.reach > 0) { const own = b === this.w.hero, [bends, , loud] = own ? this.stroke : EVEN; (mv.force ?? 1) >= 2 || own && move === 'heavy' ? put('swing-heavy', 0.15, own && move !== 'heavy' ? loud * 0.75 : loud, bends) : put('swing', 0.07, 0.9 * loud, bends); }
   }
 

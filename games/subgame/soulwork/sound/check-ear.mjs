@@ -136,6 +136,18 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
   w.deeds.worn.left = 'quilt'; ear.update(DT, false); { const got = says({ t: 'guarded', who: h, by: foe, at }); ok(got.length === 1 && got[0] === 'quilt-takes', 'quilt: ' + got); } Object.assign(w.deeds.worn, was);
   ok(!says({ t: 'poured', who: foe, at }).includes('ladle-pours'), 'a foe that pours is heard twice'); keep('tools', q, t);
 }
+{ // The great swords and the axes, every stroke of them against one that stands still: the air before the blow, the bite in its frame, and what only one of them has
+  const only = (n) => n.replace(/\d$/, ''), KIN = { rule: 'great', 'lead-cutter': 'great', hook: 'axe', 'kindling-axe': 'axe' };
+  for (const [id, kin] of Object.entries(KIN)) for (const move of ['light1', 'heavy']) {
+    const build = { hp: 100, stamina: 400, back: 200, breath: 0.1, load: 'even', absorb: 0, moves: blows.arms[id], shield: blows.shields.lid, drinks: 4, heal: 45 }, field = new Yard(build, SORTS), h = field.hero; field.walk.put(h, 0, 0, 0, 0); const f = field.call('tethered', { x: 0, y: 0, z: 1.6 }, 180); f.hp = f.full = 9000; f.sleeps = true;
+    const q = listener(['tethered']), d = { ...fresh(''), ...G.freshGear() }; d.worn = { ...d.worn, right: id }; const heard = Object.assign(field, { areas: [], deeds: d, boss: null, lifts: new Map(), parts: { phase: () => 0 } }), ear = new Ear(q.ctx, heard), hits = [];
+    for (let i = 0; i < 130; i++) { f.x = 0; f.z = h.z + 1.6; if (i === 20) { const w = still(); w[move === 'heavy' ? 'heavy' : 'light'] = true; field.step(w, new Map()); } else field.step(still(), new Map()); q.at(field.now); for (const n of field.take()) { if (n.t === 'hit' && n.who === f) hits.push(field.now); ear.tell(n); } ear.update(DT, false); await null; }
+    const s = q.log.filter((x) => x.n), air = s.filter((x) => only(x.n) === kin + '-swing'), bite = s.filter((x) => only(x.n) === 'hit-' + kin), palm = s.filter((x) => only(x.n) === 'on-soft');
+    if (folder) console.log(id, move, 'hits', hits.map((x) => x.toFixed(2)).join(' '), '|', s.map((x) => `${x.t.toFixed(2)} ${x.n} ${x.v.toFixed(2)}x${x.r.toFixed(2)}`).join(', '));
+    ok(air.length === 1 && hits.length && air[0].t < hits[0], `${id} ${move}: air ${air.length}`); ok(bite.length === hits.length && hits.every((x, i) => Math.abs(bite[i].t - x) < 0.02), `${id} ${move}: bites ${bite.map((x) => x.t)} at ${hits}`);
+    if (id === 'kindling-axe' && move === 'heavy') ok(hits.length === 2 && palm.length >= 1 && bite[1].v < bite[0].v, `the palm: ${hits.length} ${palm.length}`); ok(s.some((x) => x.n === 'axe-pulls') === (id === 'hook' && move === 'heavy') && s.some((x) => x.n === 'great-falls') === (kin === 'great' && move === 'heavy'), `${id} ${move}: ${s.map((x) => x.n)}`);
+  }
+}
 { // The slab that sinks under whoever is heavy: heard from its first moment until it is down
   const land = areas.find((a) => a.id === 'low'), l = land.links.find((x) => x.self), w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w); let t = 0, down = 0; w.all = []; w.foes = []; await q.ctx.load(['street-sinks']);
   w.deeds.weight = 400; w.changed(); w.walk.put(h, ...l.high, 0); for (let i = 0; i < 60 * 14; i++) { w.step(still()); t += DT; q.at(t); for (const n of w.take()) ear.tell(n); ear.update(DT, false); await null; await null; if (!down && h.way === 'ground' && h.y < l.low[1] + 0.3) down = t; }
