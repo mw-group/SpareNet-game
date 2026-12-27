@@ -96,8 +96,14 @@ export class Play {
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? this.beside() : 0);
   }
   private probe: Probe | null = null;
-  stop(): void { this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
-  start(): void { this.ctx.save.set('page', this.page); this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  stop(): void { this.watch(false); this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
+  start(): void { this.ctx.save.set('page', this.page); this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; this.watch(true); if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  /** The page is hidden or closed: what he has just thrown or taken is kept now, not at the next quiet moment. Before the platform's own last word, which sends what was kept: hence `capture`. */
+  private leaving = (e: Event): void => { if ((e.type === 'pagehide' || document.visibilityState === 'hidden') && this.ready && !this.waking && !this.last && !this.sinks) this.save(); };
+  private watch(on: boolean): void {
+    if (typeof document === 'undefined' || !document.addEventListener) return; const of = on ? 'addEventListener' : 'removeEventListener';
+    globalThis[of]('pagehide', this.leaving, { capture: true }); document[of]('visibilitychange', this.leaving, { capture: true });
+  }
   save(): void { if (this.elsewhere()) return; this.marks(); this.ctx.save.set('deeds', this.world.keep()); }
   /** The same journey is open in a second page: only the one that was opened last writes, or an old one would undo what was done in the new one. */
   private page = Math.random().toString(36).slice(2); private asked = 0; private away = false;
