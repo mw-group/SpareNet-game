@@ -25,4 +25,6 @@ copy(here('../../art-tool/build/sw-third/sw-moves-shadow.glb'), own, (g) => { g.
 const run = (...a) => execFileSync(process.execPath, a, { stdio: 'inherit' });
 run(here('../../art-tool/clips.mjs'), plain, all, own);
 copy(all, join(dir, 'names.glb'), (g) => { names = g.animations.map((a) => a.name).filter((n) => !NEVER.test(n)); });
+// So dark that a raised arm is seen on the iron of the pan, which has grown darker since the first try.
+process.env.TONE ??= '8,7,6';
 run(here('../../art-tool/shade.mjs'), all, here('../assets/models/inkman.glb'), names.join());
