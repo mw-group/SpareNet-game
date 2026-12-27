@@ -872,7 +872,7 @@ const items: Record<string, Item> = {
     ] },
   'rope-spool': {
     name: ['Spool of Rope', '綱の糸巻き', '一轴绳子'],
-    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手は、遠くへ逃げられない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
+    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手は、遠くまで動けない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
     text: [
       'Two hundred yards, wound without one crossing.\nThe last arm\'s length has been tied and untied until it is soft.',
       '百尋あまり、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、柔らかい。',
