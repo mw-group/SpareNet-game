@@ -1,7 +1,7 @@
 // What lies over the picture while one plays: one small slip with life, breath, the steelyard, broth and weight; the name and life of a boss;
 // what the hand can do, places entered, dying. Quiet, at the edges, nothing that blinks. All that is painted here is one draw, each piece of text one more.
 
-import { flask as flaskOf, tables } from './gear/gear';
+import { flask as flaskOf, levelPrice, tables } from './gear/gear';
 import { FAINT, INK, L, type Screen } from './kit';
 import { large, Slip, Stroke, Yard, type Bit } from './slips';
 import type { Body } from './types';
@@ -18,7 +18,9 @@ class Note { slip: Slip | null = null; said = ''; private make: (text: string) =
 
 const gearSort = (id: string): string => tables().weapons[id]?.sort ?? '';
 /** Lessons, the most pressing ones first. */
-const ORDER = ['move', 'look', 'light', 'roll', 'guard', 'drink', 'lock', 'heavy'].map((t) => 'try-' + t);
+const ORDER = ['move', 'look', 'light', 'roll', 'drink', 'lock', 'guard', 'parry', 'heavy'].map((t) => 'try-' + t);
+/** The round buttons bear their names: with a finger these say what for. */
+const BORNE = ['try-light', 'try-lock', 'try-heavy', 'try-guard'];
 /** The places whose names are written by hand. */
 const HAND: Record<string, string> = { gate: 'place', field: 'field', pillar: 'pillar' };
 
@@ -48,6 +50,9 @@ export class Hud {
   private get low(): number { const tops = this.s.open ? [] : [this.sale?.slip, this.by].flatMap((o) => (o?.alive ? [o.y + o.h / 2] : [])); if (tops.length) return Math.max(...tops) + 40; return this.boss ? this.hintY + 64 : this.s.touch ? this.hintY + 78 : -258; }
   /** Where the slip that says what the hand can do lies: at the lower edge, or above the slip of a boss, so that it never covers his name and life. */
   private get hintY(): number { const b = this.boss?.slip; return b ? b.y + b.h / 2 + (this.s.touch ? 48 : 38) : this.s.touch ? Math.max(-304, this.s.edge.b + 40) : -318; }
+  /** Said when what is being shown has gone. */
+  private then: [text: string, seconds: number] | null = null;
+  after(text: string, seconds: number): void { this.then = [text, seconds]; }
   tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
@@ -163,7 +168,7 @@ export class Hud {
     this.life.set(h.hp / h.hpMax, dt); this.breath.set(h.stamina / h.staminaMax, dt); { const has = !!flaskOf(w.deeds); this.count(0, 10, h.drinks, has); this.flask.off = !has; this.flask.o = h.drinks ? 1 : 0.35; this.p.lay(this.flask); } this.count(2, 72, w.deeds.weight); this.swell(dt, w.deeds.weight);
     this.kx += (this.burden - this.kx) * (1 - Math.exp(-6 * dt)); this.yard.set(this.kx);
     this.gradeT -= dt; this.mood.set(this.gradeT > 0 && !open ? s.say('b' + this.grade) : ''); this.great(open ? null : boss); if (this.boss) this.boss.life.set(this.boss.body.hp / this.boss.body.hpMax, dt);
-    const n = playing ? w.near : null; this.hint.set(n ? s.press(s.say('do-' + (w.away(n) ? 'call' : n.id === 'chain-cable' ? 'seat' : n.what))) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) this.told.set('');
-    const t = this.tries[0], now = !!t && playing && !boss && this.bigT <= 0 && !this.lines.length; this.turnOver(dt, now ? t : ''); this.lesson.set(now ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : t, s.key(t.slice(4))) : ''); void FAINT;
+    const n = playing ? w.near : null; this.hint.set(n ? s.press(s.say('do-' + (w.away(n) ? 'call' : n.id === 'chain-cable' ? 'seat' : n.what === 'rest' && w.deeds.weight >= levelPrice(w.deeds) ? 'rest-full' : n.what))) : ''); { const q = this.hint.slip, y = this.hintY; if (q && q.y !== y) { q.y = y; q.all(); } } this.saidT -= dt; if (this.saidT <= 0) { this.told.set(''); if (this.then && this.saidT < -0.3) { const [a, b] = this.then; this.then = null; this.tell(a, b); } }
+    const t = this.tries[0], now = !!t && playing && !boss && this.bigT <= 0 && !this.lines.length; this.turnOver(dt, now ? t : ''); this.lesson.set(now ? s.say(t.endsWith('-lay') && w.deeds.done.includes('guide-lay') ? 'just-lay' : s.ctx.input.device === 'touch' && BORNE.includes(t) ? t + '-touch' : t, s.key(t.slice(4))) : ''); void FAINT;
   }
 }

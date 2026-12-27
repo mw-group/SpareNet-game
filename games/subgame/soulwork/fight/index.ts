@@ -555,6 +555,8 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   // The one that listens has grown into its wall: nobody who comes near squeezes it out.
   if (s.rings) b.vx = b.vz = 0;
 }
+/** Whether what he guards with can turn a blow aside. */
+export const turnsAside = (h: Body): boolean => !!mind(h).build?.shield?.parry;
 /** What he holds up swallows every sound of his; how far he hears through walls when he stands still. */
 export const muffled = (h: Body): boolean => !!(h as HeroBody).guard && !!mind(h).build?.shield?.hush, ears = (h: Body): number => mind(h).build?.ears ?? 0;
 /** One that is tied gets as far as the rope lets it, and still goes round. */

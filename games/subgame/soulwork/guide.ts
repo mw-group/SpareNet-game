@@ -8,7 +8,7 @@ import type { Area, Deeds, Rest } from './types';
 type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string; at?: string; area?: string; by?: string; deaths?: number; lamps?: number; carries?: true; pressed?: true; empty?: true; road?: true; lines: Words[] }
 /** content/guide.ts. */
-export interface GuideWords { meet: Words[]; lit: Words[]; flask: Words[]; took: Words; takes: Record<'more' | 'better', { first: Words; then: Words[]; last: Words }>; woke: [deaths: number, line: Words][]; talks: Talk[]; idle: Words[] }
+export interface GuideWords { meet: Words[]; lit: Words[]; flask: Words[]; took: Words; takes: Record<'more' | 'better', { first: Words; then: Words[]; last: Words }>; woke: [deaths: number, line: Words][]; lies: Words; talks: Talk[]; idle: Words[] }
 /** Where he meets her, and how laden he is. */
 export interface Seen { at: string; area: string; load: number }
 
@@ -64,6 +64,10 @@ export class Guide {
     this.now = t?.id ?? ''; if (t) { d.done.push(t.id); if (t.by) delete d.people[BY]; if (t.road) delete d.people[ROAD]; return t.lines; }
     const n = count(d, IDLE); d.people[IDLE] = String(n + 1); return this.all.idle.slice(n % this.all.idle.length, (n % this.all.idle.length) + 1);
   }
+  /** Whether she has something to say about what struck him down last. */
+  tells(d: Deeds): boolean { const by = d.people[BY]; return !!by && this.all.talks.some((o) => o.by === by && !d.done.includes(o.id)); }
+  /** Said once, when he wakes and what he carried lies where he fell. */
+  get lies(): Words { return this.all.lies; }
   /** Something broke in, or he went, while the last `left` lines had not been read to their end. */
   broke(d: Deeds, left: number): void { const t = this.all.talks.find((o) => o.id === this.now); this.now = ''; if (t && left > 0) d.people[HALF] = `${t.id}:${Math.max(0, t.lines.length - left)}`; }
   /** She hands him the flask. */

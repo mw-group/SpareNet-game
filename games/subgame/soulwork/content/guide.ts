@@ -52,6 +52,7 @@ const woke: [deaths: number, line: Words][] = [
   [15, ['Sit a while. The lamp is in no hurry.', '少し座っていって。灯は、急かさないから。', '在这儿坐一会儿。灯不催人。']],
   [30, ['I used to count. Now I only catch.', '数えていたの。もうやめた。受けとめるだけ。', '我数过。后来不数了，只管接。']],
 ];
+const lies: Words = ['Your weight still lies where you fell.', 'あなたの重みは、まだ、倒れたところにある。', '你的重量，还在倒下的地方。'];
 const talks: Talk[] = [
   // He has thrown down one of the great ones. The weight may be gone from him by now, so she speaks of what she heard as he came.
   { id: 'guide-swallower', after: 'gate-swallower', lines: [
@@ -102,6 +103,11 @@ const talks: Talk[] = [
     ['Got hooked? The hook flies straight.', '引っかけられた？　鉤は、まっすぐ飛んでくる。', '让钩子钩着了？钩子是直着飞过来的。'],
     ['One step to the side, and it goes past.', '横に一歩で、通りすぎる。', '往旁边走一步，它就过去了。'],
     ['Knock it back, if you dare. Then he is the one who gets dragged.', 'こわくなければ、弾き返して。引きずられるのは、向こうになる。', '不怕的话，把钩子弹回去。那就是他被拖过来。'],
+  ] },
+  { id: 'guide-by-swallower', by: 'swallower', lines: [
+    ['The swallower stands up tall before it falls on you. Step away.', '分銅呑みは、背を伸ばしたら、倒れこんでくるの。よけて。', '吞砝码的一挺直，就要压下来。让开。'],
+    ['When its head goes back, it is about to spit. Stay close to its feet.', '頭をそらしたら、吐くの。足もとへ寄って。', '头往后仰，是要吐。贴着它的脚。'],
+    ['Once it is empty, it floats. Watch the shadow on the ground.', '吐ききると、浮きあがる。地面の影を見て。', '吐空了，它会飘。看地上的影子。'],
   ] },
   { id: 'guide-by-catcher', by: 'catcher', lines: [
     ['The catcher cannot see you. He only listens.', '抱きとめる人は、あなたが見えないの。聞いているだけ。', '接人的看不见你。他只会听。'],
@@ -382,4 +388,4 @@ const idle: Words[] = [
     ['Go on. I will mind the lamp.', '行きなさい。灯は見ているから。', '去吧。灯我看着。'],
   ];
 
-export default { meet, lit, flask, took, takes, woke, talks, idle };
+export default { meet, lit, flask, took, takes, woke, lies, talks, idle };

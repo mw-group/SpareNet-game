@@ -542,7 +542,7 @@ export class World implements Field {
     const see = (what: Near['what'], id: string, at: readonly number[], far: number, name?: string): void => {
       const d = flat(h, at[0], at[2]); if (d > far || Math.abs(at[1] - h.y) > 1.6) return;
       // Rather what lies ahead than what lies behind; and what can be taken before what stays: once it is taken, the other is at hand.
-      const a = Math.abs((((Math.atan2(at[0] - h.x, at[2] - h.z) * DEG - h.face) % 360) + 540) % 360 - 180), k = d + (d > 0.5 ? a / 90 : 0) - (what === 'item' ? 0.8 : 0);
+      const a = Math.abs((((Math.atan2(at[0] - h.x, at[2] - h.z) * DEG - h.face) % 360) + 540) % 360 - 180), k = d + (d > 0.5 ? a / 90 : 0) - (what === 'item' ? 0.8 : name === 'guide' && this.eager ? 2 : 0);
       if (k < best) { best = k; this.near = { what, id, at: [at[0], at[1], at[2]], name }; }
     };
     const d = this.deeds; if (d.drop && !this.bearer) see('weight', 'weight', d.drop.at, 1.5);
@@ -551,7 +551,7 @@ export class World implements Field {
       if (calm) for (const r of a.rests) see(d.lit.includes(r.id) ? 'rest' : 'light', r.id, r.at, 2);
       for (const i of a.items) if (!this.did(i.id)) see(i.chest ? 'chest' : 'item', i.id, i.at, 1.7, i.item);
       for (const q of a.doors) if (!this.did(q.id)) see('door', q.id, q.at, q.wide / 2 + 1.3);
-      if (calm && this.guest) see('talk', 'guide', this.guest, 1.9, 'guide');
+      if (calm && this.guest) see('talk', 'guide', this.guest, this.eager ? 2.6 : 1.9, 'guide');
       if (calm) for (const p of a.people) if (this.there(p) && !this.folk?.silent(p.who, d)) see('talk', p.id, p.at, 2.2, p.who);
       for (const q of a.signs ?? []) see('read', q.id, q.at, 1.8);
       for (const l of a.links) if (!l.self && (!l.door || this.did(l.door))) for (const at of !l.one ? [l.low, l.high] : /* it goes one way and once */ this.did(l.id) ? [] : [l.first === 'low' ? l.low : l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
@@ -559,6 +559,8 @@ export class World implements Field {
   }
   /** Where the lamplighter is to be spoken to; null while she is away (lamplighter.ts). */
   guest: readonly number[] | null = null;
+  /** She knows how to get past what struck him down last: she comes before the lamp. */
+  eager = false;
   /** What she is doing, by the name of the movement: for the ear. */
   guestDoes?: string;
   /** Who has come while one looked there: he is not there before one has looked away. The picture knows (scene.ts). */

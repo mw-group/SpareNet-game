@@ -11,7 +11,7 @@ export const INK = '#24211e', FAINT = '#6b655c', AMBER = '#95500f', PAPER = '#e9
 export const L = { hud: 30, big: 60, shade: 80, sheet: 90 };
 /** Keys, buttons of a gamepad and places on the glass, by what they do. */
 const KEYS: Record<string, [keys: string, pad: string, touch: string]> = {
-  move: ['wasd', 'stickL', 'ring'], look: ['mouse', 'stickR', 'drag'], light: ['mouseL', 'RB', 't-light'], heavy: ['shiftL', 'RT', 't-heavy'], guard: ['mouseR', 'LB', 't-guard'], roll: ['space', 'B', 't-roll'],
+  move: ['wasd', 'stickL', 'ring'], look: ['mouse', 'stickR', 'drag'], light: ['mouseL', 'RB', 't-light'], heavy: ['shiftL', 'RT', 't-heavy'], guard: ['mouseR', 'LB', 't-guard'], parry: ['mouseR', 'LB', 't-guard'], roll: ['space', 'B', 't-roll'],
   lock: ['mouseM', 'LT', 't-lock'], drink: ['R', 'X', 't-drink'], use: ['E', 'A', 't-use'], toss: ['Q', 'LB + Y', 't-toss'], lay: ['G', 'Y', 'II'], menu: ['esc', 'Start', 'Ⅱ'],
 };
 /** The words on the round buttons of a touch screen; the hints in words.ts (t-…) call them by the same names. The faces are paper with a ring of ink. */
