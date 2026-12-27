@@ -55,6 +55,8 @@ interface Shot { area: string; marks?: string[]; /** Painted parts its extras ar
 
 /** When the last bowl leaves his hand and lies there (07: 3.6 its rim is down, 3.7 it is let go). */
 const LET_GO = 3.7;
+/** How the bowl lies in his left hand (07's notes.md): its foot, and its turn. */
+const IN_HAND = { x: -0.0241, y: 0.0968, z: 0.0676, rx: -136.77, ry: -148.4, rz: -64.34 };
 /** Seconds the ink takes to come loose; after which a slip comes, and how long it stays. */
 const RUN = 1.2, SAID = 2, STAYS = 5;
 /** How often a land is asked for, a second apart, before its picture is left out. */
@@ -303,7 +305,7 @@ export class Reel {
   private shows([x, y, z]: V, yaw: number, clips: string[], washes = false): void {
     const { scene, world } = this.q, f = new Figure(scene.stage, 'hero', FIGURES.hero, world.hero.tall), own = f as unknown as Body, m = own.man; this.man = own; f.hold('', ''); f.dress(world.deeds.worn as Record<string, string>);
     f.root.x = x; f.root.y = y; f.root.z = z; f.root.ry = yaw; own.shadow.x = x; own.shadow.y = y + 0.03; own.shadow.z = z; own.shadow.scale(0.45, 1, 0.45); const turns = washes && m.clips.includes('wash');
-    m.play(turns ? 'wash' : clips.find((c) => m.clips.includes(c)) ?? m.clips[0], { loop: !turns, fade: 0 }); if (turns) { this.inHand = scene.stage.add('end-bowl', { parent: m.joint('gripL') }); m.speed = 0; }
+    m.play(turns ? 'wash' : clips.find((c) => m.clips.includes(c)) ?? m.clips[0], { loop: !turns, fade: 0 }); if (turns) { this.inHand = scene.stage.add('end-bowl', { parent: m.joint('gripL'), ...IN_HAND }); m.speed = 0; }
   }
   /** The bowl goes with his hand until it lies on the table; his moments are those of the picture. */
   private washing(): void {
