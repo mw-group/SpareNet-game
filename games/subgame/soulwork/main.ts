@@ -60,7 +60,7 @@ export default defineGame({
         }); page = s; void ctx.load(SHEETS_HEARD); void ahead(ctx, () => there() && !begun);
       },
       update(_ctx, dt) { page?.update(dt); },
-      leave() { page = null; },
+      leave() { if (page) page.over = true; page = null; },
     },
     play: { controls: BUTTONS, ...playScene() },
   },

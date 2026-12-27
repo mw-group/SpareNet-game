@@ -119,7 +119,7 @@ export class Play {
   private probe: Probe | null = null;
   /** For the time of a picture all that moves stands between two steps of the rules. */
   private midway = new Midway();
-  stop(): void { this.watch(false); this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
+  stop(): void { this.watch(false); this.probe?.stop(); this.probe = null; this.ready = false; this.s.over = true; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
   start(): void { this.ctx.save.set('page', this.page); this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; this.watch(true); if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   /** The page is hidden or closed: what he has just thrown or taken is kept now, not at the next quiet moment. Before the platform's own last word, which sends what was kept: hence `capture`. */
   private leaving = (e: Event): void => { if ((e.type === 'pagehide' || document.visibilityState === 'hidden') && this.ready && !this.waking && !this.last && !this.sinks) this.save(); };
