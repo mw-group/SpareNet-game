@@ -681,6 +681,22 @@ const items: Record<string, Item> = {
     ] },
 
   // ═════════ The fifth area, the Cold Foundry: docs/FOUNDRY.md ═════════
+  'lead-cutter': {
+    name: ['Lead Cutter', '鉛断ち', '裁铅刀'],
+    use: ['Both hands, very slow, one wide sweep after another. Heavy blow: the whole edge comes down flat across. Hold to charge.', '両手で持つ。とても遅いが、横に大きく薙ぐ。強攻撃は、刃をまるごと寝かせて上から押し切る。長押しで溜める。', '双手拿，很慢，横着扫一大片。重击整条刀刃宽宽地压下来，按住可以蓄力。'],
+    text: [
+      "The great blade of the cutting bench. Whatever stuck out, it took off.\nIt is blunt in one place only, about as wide as a dog's tail.",
+      '裁ち台の大きな刃。はみだしたものは、みなこれで落とした。\n刃こぼれは一か所だけ。犬の尾ほどの幅だ。',
+      '裁台上的整片刀，多出来的都归它切。\n刀刃只坏了一处，和一条狗尾巴一样宽。',
+    ] },
+  'kindling-axe': {
+    name: ['Kindling Axe', '薪割り斧', '劈柴斧'],
+    use: ['One hand, lighter than the cargo hook, but it pulls nobody in. Heavy blow: straight down, then a second push on its back.', '片手で持つ。荷鉤より軽いが、相手を引き寄せることはできない。強攻撃はまっすぐ振り下ろし、斧の背をもう一度押しこむ。', '一只手拿，比货钩轻，不会拉人。重击直直劈下，再在斧背上补一下。'],
+    text: [
+      'The back is wrapped in cloth, so as not to wake the house below.\nA line is cut in the handle: "Chair legs, this long."',
+      '下の家を起こさないように、背に布が巻いてある。\n柄に線が一本。「椅子の脚は、この長さに」',
+      '斧背上缠着布，好不吵醒底下那一家。\n柄上量过一道线：“椅子腿，劈到这么长。”',
+    ] },
   ladle: {
     name: ['Long Ladle', '長柄の柄杓', '长柄勺'],
     use: ['Rather heavy. Heavy blow: pours out lead that slows whoever steps in it. One ladleful; fills again at a pool or a lamp.', 'やや重い。強攻撃で鉛をまき、踏んだ者を鈍らせる。一杯きりで、池か灯でまた満ちる。', '有点重。重击泼出一勺冷铅，谁踩谁慢。只有一勺，在池边或灯旁再满。'],
