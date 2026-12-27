@@ -541,8 +541,8 @@ export class World implements Field {
     let best = 9;
     const see = (what: Near['what'], id: string, at: readonly number[], far: number, name?: string): void => {
       const d = flat(h, at[0], at[2]); if (d > far || Math.abs(at[1] - h.y) > 1.6) return;
-      // Rather what lies ahead than what lies behind.
-      const a = Math.abs((((Math.atan2(at[0] - h.x, at[2] - h.z) * DEG - h.face) % 360) + 540) % 360 - 180), k = d + (d > 0.5 ? a / 90 : 0);
+      // Rather what lies ahead than what lies behind; and what can be taken before what stays: once it is taken, the other is at hand.
+      const a = Math.abs((((Math.atan2(at[0] - h.x, at[2] - h.z) * DEG - h.face) % 360) + 540) % 360 - 180), k = d + (d > 0.5 ? a / 90 : 0) - (what === 'item' ? 0.8 : 0);
       if (k < best) { best = k; this.near = { what, id, at: [at[0], at[1], at[2]], name }; }
     };
     const d = this.deeds; if (d.drop && !this.bearer) see('weight', 'weight', d.drop.at, 1.5);
