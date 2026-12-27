@@ -151,9 +151,18 @@ for k in range(5):
     p = [(xs[k], ends[k], out[k][1]), (xs[k + 1], ends[k + 1], out[k + 1][1]), (xs[k + 1], tops[k + 1], out[k + 1][0]), (xs[k], tops[k], out[k][0])]; uv = [CLOTH(x + 0.5, y) for x, y, _ in p]; l = [0.76 if out[i][1] > 0 else 0.62 for i in (k, k + 1, k + 1, k)]
     m.poly(p, FRONT, l, uv, n=FRONT); m.poly(p, (0, 0, -1), [v * 0.82 for v in l], uv, n=(0, 0, -1))
 m.save('cloth', True)
-# The bell, from its rim up, and the horn: it lies, its mouth towards +X.
+# The bell, from its rim up, and the horn: it lies, its mouth towards +X. It hangs beside the great pan, of the same dark iron as its rim (beamset.jpg).
+HORN = lambda u, v: (0.03 + 0.58 * u, 0.5 + 0.21 * v)
 m = Mesh(); round_(m, [(0.98, 0, 0.75), (0.86, 0.3, 0.95), (0.62, 1.1, 0.85), (0.42, 1.7, 0.7), (0.14, 1.94, 1), (0.1, 2.66, 0.6)], BRONZE); m.save('bell', True)
-m = Mesh(); round_(m, [(1.42, 0, 1), (0.98, 0.32, 0.6), (0.52, 0.94, 0.8), (0.26, 1.84, 0.7), (0.2, 2.54, 0.5)], BRONZE); m.p = [np.array([p[1], p[0], p[2]]) for p in m.p]; m.n = [np.array([n[1], n[0], n[2]]) for n in m.n]; m.i = [m.i[k + j] for k in range(0, len(m.i), 3) for j in (0, 2, 1)]; m.save('horn', True)
+m = Mesh(); round_(m, [(1.42, 0, 1), (0.98, 0.32, 0.6), (0.52, 0.94, 0.8), (0.26, 1.84, 0.7), (0.2, 2.54, 0.5)], HORN, 20)
+# It is cast, not folded: the light goes round it without a step. Its flare opens towards the mouth.
+m.n = [np.array([p[0], np.interp(p[1], [0, 0.32, 0.94, 1.84, 2.54], [1.3, 1, 0.5, 0.15, 0.08]) * np.hypot(p[0], p[2]), p[2]]) for p in m.p]; m.n = [n / np.linalg.norm(n) for n in m.n]
+m.p = [np.array([p[1], p[0], p[2]]) for p in m.p]; m.n = [np.array([n[1], n[0], n[2]]) for n in m.n]; m.i = [m.i[k + j] for k in range(0, len(m.i), 3) for j in (0, 2, 1)]
+# Its inside, darker and darker to where it ends.
+IN = [(1.4, 0.0, 0.75), (0.96, 0.33, 0.42), (0.5, 0.95, 0.2), (0.24, 1.7, 0.07)]; A = [2 * np.pi * k / 20 for k in range(21)]
+for (r0, y0, l0), (r1, y1, l1) in zip(IN, IN[1:]):
+    for k in range(20): c = (np.cos((A[k] + A[k + 1]) / 2), np.sin((A[k] + A[k + 1]) / 2)); m.poly([(-y0, r0 * np.cos(A[k]), r0 * np.sin(A[k])), (-y0, r0 * np.cos(A[k + 1]), r0 * np.sin(A[k + 1])), (-y1, r1 * np.cos(A[k + 1]), r1 * np.sin(A[k + 1])), (-y1, r1 * np.cos(A[k]), r1 * np.sin(A[k]))], (0.3, -c[0], -c[1]), [l0, l0, l1, l1], [HORN(0.5, 0.2)] * 4)
+m.poly([(-1.7, 0.24 * np.cos(q), 0.24 * np.sin(q)) for q in A[:20]], (1, 0, 0), 0.07, [HORN(0.5, 0.2)] * 20); m.save('horn', True)
 # ───── The crest of a cliff seen from afar, 4 m along X, 1 high, as thick as Z -1 to 1: peaks and gaps, no level line ─────
 def ridge(name, line):
     m = Mesh()

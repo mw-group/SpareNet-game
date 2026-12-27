@@ -150,8 +150,6 @@ export const BEAMS: Blocks = [
   // One storey under the pan, on the axle: beside the pin that holds everything a small copper plate.
   { look: 'mark', color: '#a06a3e', size: [0.56, 0.32, 0.03], at: [3.36, 252.17, 11.985] }, ...[0.05, -0.05].map((h, i): Blocks[number] => ({ look: 'mark', color: '#3c2413', size: [i ? 0.3 : 0.4, 0.035, 0.01], at: [3.36, 252.17 + h, 12.004] })), ...[-0.24, 0.24].map((d): Blocks[number] => ({ look: 'mark', color: '#4a2f1b', round: [0.018, 0.018, 0.02], at: [3.36 + d, 252.17, 12.005], turn: [90, 0, 0] })),
   ...Object.values(OWN).flat(),
-  // The hips of the roof under the beam.
-  ...[45, 135, 225, 315].map((q): Blocks[number] => ({ look: 'iron', size: [49.6, 0.24, 0.5], at: [Math.cos(q / 57.29578) * 25, 248, -Math.sin(q / 57.29578) * 25], turn: [0, q, -3.33] })),
   ...Array.from({ length: 10 }, (_, k): Blocks => {
     const [x, z] = ROOMS[k % 4], y = 112 + 14 * k, look = made(k), l: Blocks = [], e = k < 4 ? 0.42 : 0.3;
     // Posts in the corners and three ties under the roof, stouter below than above.
