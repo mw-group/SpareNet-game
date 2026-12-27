@@ -6,7 +6,7 @@
 // files there, is the piece not made already. After every run january-check.mjs asks its questions and january-look.py draws the strips. Nothing is committed here.
 // It waits by itself for a free place, so it may be started once and left alone. Log: art-tool/build/january/log.txt.
 import { execFileSync, spawn } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, openSync, readFileSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,6 +47,10 @@ if (!list.length || list.some((n) => !existsSync(join(here, 'models', n + '.json
 if (better && existsSync(own + list[0] + '.again')) { console.error(list[0] + ' had its second try already. More is decided by 00.'); process.exit(2); }
 
 let halt = '', told = false, turn = Promise.resolve();
+/** The same among all threads that start runs with this program: a folder that only one can make. Who has died with it in its hand loses it after two minutes. */
+const LOCK = own + 'start.lock', age = () => { try { return (Date.now() - statSync(LOCK).mtimeMs) / 1000; } catch { return 0; } };
+const open = () => { try { rmdirSync(LOCK); } catch { /* gone already */ } };
+async function alone(f) { for (;;) { try { mkdirSync(LOCK); break; } catch { if (age() > 120) open(); await wait(2 + Math.random() * 3); } } try { return await f(); } finally { open(); } }
 /** Lets one after the other through, so that two of them never take the same last place. */
 const gate = (f) => (turn = turn.then(f, f));
 async function mayStart(n) {
@@ -65,14 +69,17 @@ async function mayStart(n) {
 async function one(n) {
   const no = missing(n); if (no.length) return say(`${n} left out: ${no.join(', ')}`);
   if (!better && (made(n) || kept(n))) return say(n + ' left out: it is made already');
-  let over; const ok = await gate(async () => {
-    if (!(await mayStart(n))) return false;
-    if (run('/bin/ps', ['-axo', 'command']).split('\n').some((l) => l.includes('model.mjs') && l.split(' ').includes(n))) { say(n + ' left out: another thread makes it now'); over = Promise.resolve('elsewhere'); return true; }
+  let over;
+  const ok = await gate(async () => {
+    if (!(await mayStart(n))) return false; let went = false; while (!went) { went = await alone(async () => { if (busy() >= places()) return false; await start(); return true; }); if (!went && !(await mayStart(n))) return false; } return true;
+  });
+  async function start() {
+    if (run('/bin/ps', ['-axo', 'command']).split('\n').some((l) => l.includes('model.mjs') && l.split(' ').includes(n))) { say(n + ' left out: another thread makes it now'); over = Promise.resolve('elsewhere'); return; }
     if (better) writeFileSync(own + n + '.again', better);
     say(`start ${n}${better ? ' again' : ''}`); const log = openSync(own + n + '.log', 'a');
     over = new Promise((r) => spawn(process.execPath, [join(here, 'model.mjs'), n, ...(better ? ['--again', better] : [])], { stdio: ['ignore', log, log] }).on('exit', r));
-    await wait(30); return true; // until ps shows it
-  });
+    await wait(15); // until ps shows it
+  }
   if (!ok) return say(`${n} not started: ${halt}`);
   const code = await over; if (code === 'elsewhere') return; if (code) { halt = `${n} ended with ${code}, see build/january/${n}.log`; return say(halt); }
   const text = run(process.execPath, [join(here, 'january-check.mjs'), n]); writeFileSync(own + n + '.check.txt', text); say(`done ${n}, ${used() ?? '?'} % used\n${text.trim()}`);

@@ -32,6 +32,10 @@ export const WANT = {
   'sw-side-miscast': { of: 'miscast', clips: { ...sides('creeps', 0.9, 1.6), ...sides('stalks', 1.6, 1), ...sides('sways', 1.3, 1.2) } },
   // New bodies: there is no older file to compare the bones with.
   'sw-hungout': { triangles: 1600, meshes: ['body'], clips: { hangs: loop(5) } },
+  'sw-listener': { triangles: 2600, meshes: ['body'], clips: { listens: loop(4), uneasy: loop(2.4) } },
+  'sw-linked': { triangles: 3200, meshes: ['upper', 'lower'], clips: { hangs: loop(5, { under: 1 }), reaches: loop(2, { under: 1 }) } },
+  'sw-linkedone': { triangles: 1200, meshes: ['body'], clips: { lies: loop(3), crawls: loop(1.1, { go: [0, 1.3] }) } },
+  'sw-scraper': { triangles: 3300, meshes: ['body', 'sack', 'flat'], clips: { scrapes: loop(2.2), stalks: loop(0.6, { go: [0, 3.3], flight: 1 }), steps: loop(1.2, { go: [0, 1.2] }) } },
   'sw-weigher': { triangles: 3200, meshes: ['body', 'beam'], clips: { waits: loop(4), rounds: loop(1.5, { go: [0, 2] }) } },
   'sw-underfloor': { triangles: 2200, meshes: ['body', 'boards'], clips: { listens: loop(4, { under: 1 }), drags: loop(1.2, { under: 1 }) } },
   'sw-flask': { things: {
