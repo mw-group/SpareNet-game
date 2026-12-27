@@ -7,11 +7,14 @@
 //
 //   link  1     2     3      4     5      6      7
 //   y     5     28.8  52.6   76.4  100.2  124    147.8    and the broken place y 164.85, west of the last tower
+import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 
 const t = area('chain', ['low', 'street']);
 const { pad, slope, wall, block, foe, item, sign, sight, door, ladder, lift, prop } = t;
+/** Whether the picture of a part is there already. */
+const made = (part) => !!process.env.ALL || existsSync(new URL(`../../assets/parts/${part}.glb`, import.meta.url));
 /** The railing here is of iron, and one sees through it. */
 const low = (x0, z0, x1, z1, y, more = {}) => wall(x0, z0, x1, z1, y - 0.2, 1.2, { t: 0.2, look: 'rail', ...more });
 /** Something soft is laid out of many pieces, each brought by somebody: as many as go in, `long` by `wide` metres, a little apart. */
@@ -46,9 +49,12 @@ const link = (k) => {
 const FLIGHTS = [[3, -6, 9, -3, 'a', 0], [9, -3, 12, 3, 'b', 0], [3, 3, 9, 6, 'a', 1], [0, -3, 3, 3, 'b', 1]], CORNERS = [[0, -6], [9, -6], [9, 3], [0, 3]], links = [null];
 /** Builds one. `flights`: how many of the eight there are. `gone`: one that has broken off. `outer`: openings in the outer wall of the stairs, `side`: in its wall at b 6, `home`: in the far wall of the home. All [from, to, y, height]. */
 const build = (k, { flights = 8, gone = -1, outer = [], side = [], home = [], floor = 'iron' } = {}) => {
+  // Where the link lets the day in: a lying oval behind the home, a round one beside the foot of the stairs. Nobody and nothing gets through. Not where one listens at that wall, nor where there is a door.
+  const oval = [4, 5, 7].includes(k) && made('oval'), round = k > 1 && k < 7 && made('round'); if (oval) home = [...home, [1, 11, 0.7, 4.1]]; if (round) outer = [...outer, [6.6, 11.4, 0.7, 4.2]];
   const q = links[k] = link(k), T = (a) => IN + a;
   q.pad(-OUT, -W, OUT, W, 0, floor, { thick: 0.6 }); q.pad(-OUT, -W, IN, W, HIGH + 0.3, 'roof', { thick: 0.3 });
   /** A wall with openings that begin at any height: between two of them it is cut into storeys. */
+  if (oval) { q.wall(-OUT, -5, -OUT, 5, 0.7, 4.1, { t: 0.5, look: 'unseen' }); prop('p-oval', ...q.p(-OUT, 0, 0.7), q.yaw(90)); } if (round) { q.wall(OUT, 0.6, OUT, 5.4, 0.7, 4.2, { t: 0.5, look: 'unseen' }); prop('p-round', ...q.p(OUT, 3, 0.7), q.yaw(270)); }
   const holed = (a0, b0, a1, b1, h0, h1, holes) => { let h = h0; for (const [from, to, y, high] of [...holes].sort((m, n) => m[2] - n[2])) { if (y > h) q.wall(a0, b0, a1, b1, h, y - h, IRON); q.wall(a0, b0, a1, b1, y, high + 0.6, { ...IRON, gaps: [[from, to, high]] }); h = y + high + 0.6; } if (h1 > h) q.wall(a0, b0, a1, b1, h, h1 - h, IRON); };
   // The room: its long walls between the towers. On one of them, from the second link on, is the door one comes in by.
   const from = k > 1 ? SIDE[k - 1] : 0;
@@ -97,6 +103,8 @@ lift('basket', [CX + 21.6, 5, 2.4], [CX + 21.6, base(3), 2.4], 90, { first: 'hig
 // ───── 4. The one that is most like a home. A bed that is a board, a flower, a lamp.
 const d = build(4, { floor: 'wood' }); t.rest('link', ...d.p(-8.4, 2), d.yaw(90), [...d.p(-8.6, 3.6), d.yaw(120)]); d.bare(-16.8, -4.6); sign('look-bareboards', ...d.p(-14.8, -3.6), d.yaw(270)); d.block(-18, 1.6, -17.2, 4, 0, 1, 'counter'); prop('p-flower', ...d.p(-17.55, 2.6, 1.04), d.yaw(90)); sign('look-flower', ...d.p(-16.4, 2.6), d.yaw(270)); item('flask-better', 'flask-better', ...d.p(-16.4, 4.8));
 d.block(-12.6, 3.8, -10.8, 5.2, 0, 0.8, 'table'); item('escort-order', 'escort-order', ...d.p(-11.7, 3.2));
+// They sleep on straw here, each where it is least cold; what was soft has gone up between the iron.
+for (const [u, v, yaw] of [[-10.9, -3.9, 97], [-5.2, -4.6, 6], [-3.1, 3.7, 74]]) prop('p-strawmat', ...d.p(u, v, 0.012), d.yaw(yaw));
 
 // ───── 5. A flight has broken off. Outside, along the wall; or, for the light, up in the hands of those who hold on to each other.
 const e = build(5, { gone: 3, side: [[0.3, 2.7, RISE * 3, 3.2], [9.3, 11.7, RISE * 6, 3.2]] }); e.soft(-6, -5, -2, -1.4); e.soft(2, 1.6, 5.8, 5); e.soft(8, 3.4, 11, 5.6);

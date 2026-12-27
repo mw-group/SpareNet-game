@@ -138,6 +138,8 @@ for (const [x, z] of [[19.4, -63], [22, -63], [35, -67], [37.4, -67]]) { block(x
 // He walks as far as the corner round which the way goes on: from where one comes in it cannot be seen.
 foe('weigh-4', 'weigher', 24, 58, -73.4, 90, { patrol: [[23, 58, -73.4], [42.5, 58, -73.4]] }); foe('under-3', 'underfloor', 30.6, 58, -65, 0); foe('under-4', 'underfloor', 21, 58, -70, 0); item('crumbs-5', 'crumb', 19.6, 58, -76.6, { count: 8 });
 boards(40, -76, 48, -70, 58, 0.5); steps(43, -70, 48, -58, 58, 62, 'n'); boards(43, -58, 48, -50, 62, 0.5); low(40, -76, 48, -76, 58); low(48, -76, 48, -70, 58); wall(48.4, -70, 48.4, -50.4, 57.5, 10, HOUSE);
+// Over the lane between the two rows somebody has washing out, small things, high enough to walk under.
+for (const [z, y, all] of [[-54.2, 66, [[44.3, 0.45], [45.7, 0.34]]], [-64.6, 64.3, [[43.9, 0.36], [46.2, 0.47]]]]) { block(42.7, z - 0.02, 48.2, z + 0.02, y, 0.04, 'rope'); for (const [x, k] of all) t.prop('p-sheet-short', x + 2.2 * k, y - 2.1 * k, z, 0, [k, k, 1]); }
 house(40.2, -69.9, 43, -58, 58, 9, 'b', 0.5); house(38, -58, 43, -50.4, 58, 9, '', 0.5); foe('under-5', 'underfloor', 45, 58, -72.4, 0); t.data.airs.push({ air: 'air-well', at: [29, 60, -68], r: 12 });
 
 // ───── 6. The windy corner. No mist here: one looks down on the low pan and sees how it sinks.

@@ -184,6 +184,8 @@ t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { t
 sign('look-hollows', ...nest('first'), 220); t.prop('p-find-scrap', ...P(-32.6, -238.4), 20, 1, 6);
 // ───── 2. The meadow, and the only lamp.
 t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); t.prop('p-lampfoot', ...P(-112, -238), 60); for (const [a, b, n, w] of [[-0.55, -0.5, 7, 0.55], [0.65, -0.45, 6, 0.5], [1.6, -1.15, 5, 0.5], [-1.5, 0.75, 4, 0.45], [0.3, 0.75, 3, 0.35]]) tuft(-112 + a, -238 + b, 1.35, n, w); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });
+// Round the lamp it stands longest: nobody lies down there.
+for (const [a, b, size, lean] of [[-1.35, -0.95, 1.5, 200], [-0.95, -1.6, 1.25, 170], [0.35, -1.75, 1.45, 140], [1.25, 0.35, 1.3, 60], [1.05, 1.2, 1.55, 30], [-0.5, 1.7, 1.4, 340], [-1.75, 0.2, 1.3, 260], [2.1, -0.35, 1.2, 80]]) blade(size > 1.35 ? 'a' : 'b', -112 + a, -238 + b, lean, size);
 
 // ───── 3. Scattered, each lying its own way: whose they are one has to find out.
 sign('look-pairbed', ...nest('pair1'), 180);

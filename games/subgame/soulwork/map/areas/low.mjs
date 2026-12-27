@@ -159,6 +159,8 @@ prop('p-halfdoor', 259.4, -81, 48.5, 0); prop('p-lowwindow', 266, -81, 59.5, 180
 // The fourth, older: here the doors have sunk as well, and more of the windows are dark.
 prop('p-halfdoor', 270.4, -90, 61.5, 180); prop('p-lowwindow', 283, -90, 61.5, 180); prop('p-halfdoor', 281.6, -90, 47.9, 0); prop('p-lowsign', 283.4, -90, 48.25, 0); prop('p-halfdoor', 312, -90, 61.5, 180); prop('p-lowwindow', 340, -90, 61.5, 180); prop('p-lowwindow', 335.4, -90, 47.9, 0);
 prop('p-pane', 267.4, -90, 52, 0); prop('p-pane-dark', 284.4, -90, 56.4, 90); prop('p-pane', 295.4, -90, 51.4, 0); prop('p-pane-dark', 337, -90, 59.4, 0);
+// Over the doors that have sunk they have moved up: a lit window here and there in the long walls along the way, never two at one height.
+for (const [x, y, z, yaw] of [[226.5, -71.9, 19.7, 90], [226.5, -72.3, 33.4, 90], [226.5, -74.5, 53, 90], [245.4, -77.4, 59.5, 180], [259.8, -77.9, 59.5, 180], [280.2, -77.2, 59.5, 180], [276.4, -86.3, 61.5, 180], [309.8, -86.9, 61.5, 180], [329, -86.2, 61.5, 180]]) prop('p-lowwindow', x, y, z, yaw);
 // East, under the props: a slab, a post, the edge of a roof, and again a slab and a post. Three such layers are seen beside one.
 for (const [z0, z1, y] of [[2, 16, -91], [-46, -18, -94.6], [-46, -18, -91.4]]) for (const [x0, x1] of [[350.5, 353], [361, 363.5]]) pad(x0, z0, x1, z1, y, 'roof', { thick: 0.35 });
 // Lead dust and scraps lie everywhere by the wellhead, but for one round place, as large as somebody who sits.
