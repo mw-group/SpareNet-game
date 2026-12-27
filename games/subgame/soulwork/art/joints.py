@@ -49,6 +49,14 @@ for name, ends, mids in (('band-a', (1, 1), ()), ('band-b', (1, 1), ()), ('band-
     tops = np.interp(xs, [-0.5, 0.5], [TOP if e else DARK for e in ends]); hs = [0.5, *mids, 0.5]
     grid(m, xs, [[(0, 0, t * (0.16 + 0.24 * abs(h - 0.36))), (1, 0, t)] for t, h in zip(tops, hs)], FRONT, FRONT); m.save(name)
 
+# Iron rubbed bright at the height of the shoulders, on the lowest 1.7 m of a wall: at its edges, which waver, as light as the wall is there, between them up to 1.33 times its colour (irons in dress.ts).
+SAME = 1.33 ** -2.2
+for name, (l, r) in (('rub', (1, 1)), ('rub-l', (0, 1)), ('rub-r', (1, 0))):
+    m = Mesh(); xs = [-0.5, -0.22, 0.12, 0.5]; there = lambda x, y: SAME * (DARK + ((l + (r - l) * (x + 0.5)) * (1 - DARK)) * y / 1.7); rows = []
+    for x, low, high, most in zip(xs, (0.84, 0.72, 0.95, 0.84), (1.6, 1.66, 1.5, 1.6), (0.86, 0.95, 0.72, 0.86)):
+        k = min(1, (l + (r - l) * (x + 0.5)) * 1.6); mids = [low + (high - low) * q for q in (0.4, 0.68)]; rows.append([(low, 0, there(x, low)), *[(y, 0, there(x, y) + max(0, most - there(x, y)) * k) for y in mids], (high, 0, there(x, high))])
+    grid(m, xs, rows, FRONT, FRONT); m.save(name)
+
 # The ground along it, dark at the wall, its own colour at the outer edge.
 def shade(name, mids, outs, xs):
     m = Mesh(); hs, os = [0.36, *mids, 0.36], [1, *outs, 1]; grid(m, xs, [[(0, 0, 0.13), (0, h, 0.42), (0, o, 1)] for h, o in zip(hs, os)], UP, UP); m.save(name)

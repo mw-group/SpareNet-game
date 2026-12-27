@@ -682,7 +682,8 @@ function irons(out: Dressed): void {
     p.color = '#' + [1, 3, 5].map((i) => Math.round(parseInt(was.slice(i, i + 2), 16) * parseInt(LINK[k].slice(i, i + 2), 16) / 255).toString(16).padStart(2, '0')).join('') + was.slice(7);
     if (q.side === 'far' || p.kind !== 'glb' || !p.name.startsWith('p-face-') || p.turn?.[0] || p.turn?.[2]) continue;
     const [wide, high] = p.scale as [number, number, number], yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), foot = (y - cut + 0.05) % up, on = (u: number, up: number, w: number, h: number, off: number, roll: number, pic: string, color: string): void => { const X = x + c * u + s * off, Z = z - s * u + c * off; more.push({ x: X, z: Z, pic, side: 'near', part: { kind: 'glb', name: 'p-face-1111', at: [X, y + up, Z], turn: [0, yaw, roll], scale: [w, h, 1], color } }); };
-    if (k === 3 && foot < 0.3 && wide > 0.8) on(0, 1 - foot, wide, 0.55, 0.006, 0, 'iron', dimmed(was, 0.86));
+    const rub = ({ '0011': 'rub', '0010': 'rub-l', '0001': 'rub-r' } as Record<string, string>)[p.name.slice(7)];
+    if (k === 3 && foot < 0.3 && wide > 0.8 && rub && Math.abs(high - 1.7) < 0.35) more.push({ x: x + s * 0.006, z: z + c * 0.006, pic: 'iron', side: 'near', part: { kind: 'glb', name: 'p-' + rub, at: [x + s * 0.006, y, z + c * 0.006], turn: [0, yaw, 0], scale: [wide, high / 1.7, 1], color: dimmed(p.color, 1.33) } });
     if (wide < 2.4 || high < 2.5 || foot > 2) continue;
     if (k === 2 || k === 5) { const n = Math.max(1, Math.floor(wide / 5)); for (let i = 0; i < n; i++) { const u = (i + 0.3 + 0.4 * die(x + z + i)) / n * wide - wide / 2, up = 0.8 - foot + die(z - x + i) * 1.4; for (let b = 0; b < 3; b++) if (Math.abs(u) < wide / 2 - 0.9) on(u + (die(i * 3 + b) - 0.5) * 0.2, up + b * 0.27, 1.3 + die(i + b * 7) * 0.4, 0.25, 0.012 + b * 0.003, (die(b + x) - 0.5) * 7, 'planks', dimmed(was, 0.85 + 0.2 * die(b + i))); } }
   }
@@ -757,11 +758,17 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
         const e = i ? size / 2 : -size / 2, x = cx + ux * e + ox * 0.7, z = cz + uz * e + oz * 0.7;
         if (a.walls.some((q) => q !== w && !q.door && q.look !== 'rail' && q.look !== 'unseen' && q.look !== 'low' && q.y0 < w.y0 + 1.5 && q.y1 > w.y0 + 1.5 && apart(q, x, z) < q.t / 2 + 0.35 && Math.abs((q.b[0] - q.a[0]) * uz - (q.b[1] - q.a[1]) * ux) > 0.4 * Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]))) { cols[i][1] = 0; put(e + (i ? -1 : 1) * Math.min(1.5, size / 2), 1); }
       }
+      // An iron wall that reaches a little way past the one it meets stands in that one's corner there: the narrow strip is as dark as the corner.
+      if (main && pic === 'iron') for (const i of [0, 1]) for (const q of a.walls) {
+        if (q === w || q.look !== 'iron' || q.door || Math.min(q.y1, w.y1) - Math.max(q.y0, w.y0) < 2 || Math.abs((q.b[0] - q.a[0]) * ux + (q.b[1] - q.a[1]) * uz) > 0.01) continue;
+        const at = (q.a[0] - cx) * ux + (q.a[1] - cz) * uz, rest = size / 2 - (i ? at : -at) - q.t / 2; if (rest < 0.21 || rest > 0.6 || apart(q, cx + ux * at, cz + uz * at) > q.t / 2 + 0.35) continue;
+        cols[i][1] = 0; put(i ? size / 2 - rest : rest - size / 2, 0); break;
+      }
       // The light of a lamp is worked out at the corners of the faces.
       const my = (w.y0 + w.y1) / 2; for (const l of lamps) { const u = (l[0] - cx) * ux + (l[2] - cz) * uz, off = Math.abs((l[0] - cx) * ox + (l[2] - cz) * oz); if (main && off < 9 && Math.abs(u) < size / 2 + 9 && Math.abs(l[1] - my) < all / 2 + 9) { for (let q = -8; q <= 8; q += 2) put(u + q, 1); for (let q = -4; q <= 6; q += 2) add(l[1] + q, 1); } }
       const worn = !!rubbed && main && pic === hewn && w.y0 === rubbed[4] && cx > rubbed[0] && cx < rubbed[2] && cz > rubbed[1] && cz < rubbed[3]; if (worn) rows.splice(0, rows.length, [w.y0, 0], [w.y0 + 1.1, 0], [w.y0 + 1.42, 1], [w.y0 + 1.74, 0], [w.y1, 0]);
       rows.sort((p, q) => p[0] - q[0]); if (all > 1 && rows.every((q) => !q[1])) rows.splice(1, 0, [(w.y0 + w.y1) / 2, 1]); cols.sort((p, q) => p[0] - q[0]);
-      const [lx, ly, lz] = LIGHT.dir, sun = -(ox * lx + oz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)), want = Math.max(SHADED, Math.min(1, k * 1.02));
+      const [lx, ly, lz] = LIGHT.dir, sun = -(ox * lx + oz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)), want = !main && pic === 'iron' && [-0.4, 0.4].some((e) => [w.y0, w.y1 - 11, w.y1 - 5].some((y) => under(cx + ox * 0.8 + oz * e, Math.max(w.y0, y), cz + oz * 0.8 - ox * e))) ? SHADED * 1.1 : Math.max(SHADED, Math.min(1, k * 1.02)); // the end of a wall in a room stands in a corner: as light as they are, whichever way it looks
       // Rock is repeated too: what the eye reads from afar are upright clefts at unequal distances, a tone of its own between two of them, and light and dark in patches of many metres.
       const dice = (n: number): number => { const v = Math.sin(cx * 12.9898 + cz * 78.233 + yaw * 3.7 + n * 37.719) * 43758.5453; return v - Math.floor(v); }, clefts: number[] = [], wild = main && pic === 'crag' && size > 8 && all > 6;
       if (wild) {
