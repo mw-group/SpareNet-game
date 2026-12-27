@@ -2,6 +2,7 @@
 
 import type { Actor, Ctx, TextDef } from '../../../engine/api/core';
 import { skin, type Skin, type SkinStyle } from '../../../engine/api/skin';
+import { LANGS } from './langs';
 import { hear } from './sounds';
 import { pick, WORDS, type Lang, type Line } from './words';
 
@@ -24,7 +25,7 @@ export interface Lying { show(on: boolean): void; steer(dt: number): void; kill(
 export class Screen {
   readonly ctx: Ctx; readonly lang: Lang; readonly body: string; readonly head: string; readonly skin: Skin;
   private sheets: Lying[] = []; private anims: { t: number; wait: number; span: number; fn: (k: number) => void }[] = [];
-  constructor(ctx: Ctx) { this.ctx = ctx; this.skin = skin(ctx, TOUCH); const l = ctx.platform.lang.slice(0, 2); this.lang = l === 'ja' || l === 'zh' ? l : 'en'; this.body = l === 'ja' ? 'body-ja' : 'body'; this.head = l === 'zh' ? 'title-zh' : 'title'; }
+  constructor(ctx: Ctx) { this.ctx = ctx; this.skin = skin(ctx, TOUCH); const l = LANGS.find((k) => k === ctx.platform.lang.slice(0, 2)) ?? 'en'; this.lang = l; this.body = l === 'ja' ? 'body-ja' : 'body'; this.head = l === 'zh' ? 'title-zh' : 'title'; }
   say(key: string, a: string | number = '', b: string | number = ''): string {
     const text = pick(WORDS[key] ?? [key, key, key], this.lang).replace('#', String(a)).replace('@', String(b)), again = typeof a === 'string' ? this.again.get(a) : undefined; return again ? this.names(text, () => this.say(key, again(), b)) : text;
   }

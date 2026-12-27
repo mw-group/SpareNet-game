@@ -4,6 +4,7 @@
 
 import type { Actor, TextDef } from '../../../engine/api/core';
 import { INK, L, type Lying, type Screen } from './kit';
+import { LANGS } from './langs';
 import { BIG, FILLS, SPOTS, THINGS } from './ui-atlas';
 
 /** Pictures with a file of their own; the large ones are fetched when they are first shown. */
@@ -11,7 +12,7 @@ export const UI_NOW: Record<string, string> = { 'ui-card': 'ui/card.png', 'ui-pa
 const WORDS = ['title', 'place', 'field', 'pillar', 'dead', 'lit', 'won', 'end'];
 export const UI_LATER: Record<string, string> = {
   'ui-ledger': 'ui/ledger.png', ...Object.fromEntries(THINGS.map((t) => [`big-${t}`, `ui/big/${t}.png`])),
-  ...Object.fromEntries(['en', 'ja', 'zh'].flatMap((l) => WORDS.map((w) => [`word-${l}-${w}`, `ui/words/${l}-${w}.png`]))),
+  ...Object.fromEntries(LANGS.flatMap((l) => WORDS.map((w) => [`word-${l}-${w}`, `ui/words/${l}-${w}.png`]))),
 };
 /** The large picture of a thing. */
 export const large = (id: string): string => 'big-' + (THINGS.includes(id) ? id : 'blank-slips');

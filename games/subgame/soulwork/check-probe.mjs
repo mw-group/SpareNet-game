@@ -5,6 +5,7 @@ import { join } from 'node:path';
 const here = new URL('.', import.meta.url).pathname, bad = [], read = (f) => readFileSync(join(here, f), 'utf8');
 if (!/^export const probe: Probing \| null = null as Probing \| null;$/m.test(read('probe.ts')) || /^import \{/m.test(read('probe.ts'))) bad.push('probe.ts is not empty');
 for (const f of readdirSync(here).filter((f) => f.endsWith('.ts') && f !== 'debug.ts')) if (/^(import|export).*from '\.\/debug'/m.test(read(f)) || /import\('\.\/debug'\)/.test(read(f))) bad.push(f + ' takes debug.ts in');
+if (!/^export const LANGS: readonly Lang\[\] = \['en', 'ja'\];$/m.test(read('langs.ts'))) bad.push('langs.ts is not English and Japanese');
 const all = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? all(p) : [p]; });
 // Names that stand in debug.ts and nowhere else.
 const MARKS = ['debug-deeds', '调试中', '一击必杀', '画面数字'];

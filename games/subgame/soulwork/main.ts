@@ -10,6 +10,7 @@
 import { defineGame } from '../../../engine/api/core';
 import { Screen } from './kit';
 import { holds } from './keep';
+import { LANGS } from './langs';
 import { title } from './menu';
 import { COPIED, IMAGES, LATER, MODELS } from './models';
 import { UI_LATER, UI_NOW } from './slips';
@@ -29,7 +30,7 @@ export default defineGame({
   soundRate: 32000,
   soundPitch: true,
   musicFade: true,
-  assets: { effects: ['relief', 'lit'], models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, laid: COPIED, later: [...LATER, ...LATER_HEARD, ...PLAIN, ...Object.keys(UI_LATER), 'ui-things'], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', 'title-zh': 'title-zh.ttf', body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
+  assets: { effects: ['relief', 'lit'], models: MODELS, images: { ...IMAGES, ...UI_NOW, ...UI_LATER }, sheets: SHEETS, laid: COPIED, later: [...LATER, ...LATER_HEARD, ...PLAIN, ...Object.keys(UI_LATER), 'ui-things'], sounds: SOUNDS, music: MUSIC, fonts: { title: 'title.ttf', ...(LANGS.includes('zh') ? { 'title-zh': 'title-zh.ttf' } : {}), body: 'body.ttf', 'body-ja': 'body-ja.ttf' } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
     move: { kind: 'stick', label: 'Move', keys: 'both' },
