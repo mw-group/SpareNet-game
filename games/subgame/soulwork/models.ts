@@ -56,6 +56,14 @@ export interface Shape {
     flat?: Record<string, number>;
     /** Between these seconds of a move, and only while it holds somebody, the clip with `-hold` behind its name. */
     held?: Record<string, [from: number, to: number]>;
+    /** A hold that goes by a clock of its own, from this second of the move on: `<move>-hold` as long as it has somebody, then `<move>-back`, or without one the move itself from the later second on. */
+    clasps?: Record<string, [from: number, on: number]>;
+    /** It hangs from something so many metres above the ground it belongs to, and its file counts from there. */
+    hung?: number;
+    /** A mesh that is gone from such a second of these moves on. */
+    gone?: { mesh: string; from: Record<string, number> };
+    /** Its standing clip once it has seen him; what it does before, and how it looks up from that. */
+    aware?: string; dozes?: [clip: string, up: string];
     /** Moves with which it runs off with somebody, and how fast its feet go in the clip `<move>-carry`; it sets him down in `<move>-set`. */
     carries?: Record<string, number>;
     /** Moves that are the same clip as another one, and moves that never come up and so need none. */
@@ -108,6 +116,15 @@ export const FIGURES: Record<string, Shape> = {
   hungout: { model: 'hungout', parts: [], foe: { pace: {}, die: 4, notice: 0.9, hides: true, held: { drop: [1, 2.1] }, phases: [{ show: '', prefix: '', walk: 'hangs', idle: 'hangs' }] } },
   // Lower from street to street. The lump he has taken is in his hand until it lies with the rest.
   allbearer: { model: 'allbearer', parts: [], foe: { pace: { treads: 1.9, treads2: 1.6, treads3: 1.1 }, die: 7, notice: 2.4, swaps: { move: 'hoist', until: 2.2, shows: 'lump' }, phases: [{ show: '', prefix: '', walk: 'treads', idle: 'stoops' }, { show: '', prefix: '', suffix: '2', walk: 'treads2', idle: 'leans' }, { show: '', prefix: 'low-', walk: 'treads3', idle: 'crawls' }] } },
+  // Grown together with his winch. Half beaten he has all the ropes in one hand, and other clips to wait in.
+  gatherer: { model: 'gatherer', parts: [], foe: { pace: {}, die: 6, notice: 2.4, phases: [{ show: '', prefix: '', walk: 'sits', idle: 'sits' }, { show: '', prefix: 'late-', walk: 'sits2', idle: 'sits2', after: ['gather', 3] }] } },
+  // Four from a beam. Let go, the lower three fall, and lie there as others.
+  linked: { model: 'linked', parts: [], foe: { pace: {}, die: 4.4, notice: 1.2, hangs: true, hung: 8.86, aware: 'reaches', clasps: { reach: [1.35, 1.5] }, gone: { mesh: 'lower', from: { torn: 1.1, pulled: 1.3, die: 0 } }, phases: [{ show: '', prefix: '', walk: 'hangs', idle: 'hangs' }] } },
+  // It lies there until one comes too near. With a weight on its breast it stays down; without one it comes up again.
+  unsettled: { model: 'unsettled', parts: [], foe: { pace: { walks: 0.8 }, die: 2.6, notice: 1.2, clasps: { hugs: [1.15, 1.7] }, phases: [{ show: '', prefix: '', walk: 'walks', idle: 'lies' }] } },
+  planted: { model: 'planted', parts: [], foe: { pace: {}, die: 3.6, notice: 1.2, aware: 'aware', phases: [{ show: '', prefix: '', walk: 'stands', idle: 'stands' }] } },
+  copyist: { model: 'copyist', parts: [], foe: { pace: { hurries: 2.5 }, die: 3.2, notice: 0.9, phases: [{ show: '', prefix: '', walk: 'hurries', idle: 'stands' }] } },
+  'copyist-still': { model: 'copyist', parts: [], foe: { pace: { hurries: 2.5 }, die: 3.2, notice: 1.2, dozes: ['writes', 'looks-up'], phases: [{ show: '', prefix: '', walk: 'hurries', idle: 'stands' }] } },
   swallower: { model: 'swallower', parts: ['heavy', 'light'], foe: { pace: { walk: 1.2, 'walk-left': 0.8, 'walk-right': 0.8, 'light-fly': 4.2 }, carries: { gulp: 3.4 }, die: 5, notice: 2.4, phases: [{ show: 'heavy', prefix: '', walk: 'walk' }, { show: 'light', prefix: 'light-', walk: 'light-fly', idle: 'float', after: ['retch', 2.6] }] } },
 };
 

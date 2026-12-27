@@ -11,7 +11,7 @@ const BELOW = 6, OVER = 5.5, AT = 1.1;
 /** One link: from one to the next, how wide it is, how thick its iron. */
 const PITCH = 0.24, WIDE = 0.17, THICK = 0.04;
 /** Iron, and here and there a link that has rusted. The pictures of the area have been let go by the time this is made. */
-const PAINT = ['#5e5a56', '#565350', '#6b5a4e', '#5a5652', '#63605b', '#74533f', '#58544f'];
+const PAINT = ['#383532', '#322f2d', '#43372f', '#363330', '#3c3936', '#483428', '#33302d'];
 /** How far it gives before it slips. Upward: metres a second, reached little by little, and after how many it is out of sight; downward it falls. */
 const GIVES = 0.5, UP = 5, GONE = 9, WEIGHT = 9, DEEP = 45;
 /** The two on its ends (models/pair.glb): the light one's cuff is so high over the ground beside it, the heavy one's so far under it; which way they look. */

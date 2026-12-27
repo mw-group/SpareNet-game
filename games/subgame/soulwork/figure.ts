@@ -74,7 +74,7 @@ const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], [
 /** Houses and weights: nothing in them moves like a body. */
 const CHESTLESS = new Set(['household', 'plumb']);
 /** Bodies whose middle has another name. */
-const CHEST: Record<string, string> = { miscast: 'core', turntaker: 'a-chest' };
+const CHEST: Record<string, string> = { gatherer: 'eye', linked: 'dchest', miscast: 'core', turntaker: 'a-chest' };
 
 /** A foe's file has one walk, straight on. Going aside it turns its body so many degrees at most into the way it goes, a broad one less, and backwards the clip runs backwards. */
 const ASIDE = 50, BROAD = 20;
@@ -128,7 +128,7 @@ export class Figure {
 
   constructor(stage: Stage3D, sort: string, shape: Shape, tall: number) {
     const { model, parts } = shape; this.shape = shape; this.stage = stage; this.sort = sort; this.size = shape.tall ? tall / shape.tall : 1; this.parts = new Set(parts);
-    this.root = stage.add(null); this.root.scale(this.size); this.man = stage.add(model, { parent: this.root }); this.whole = new Faint(this.man, model); for (const q of shape.foe?.unseen ?? []) this.man.show(q, false); this.torn(false);
+    this.root = stage.add(null); this.root.scale(this.size); this.man = stage.add(model, { parent: this.root, y: shape.foe?.hung ?? 0 }); this.whole = new Faint(this.man, model); for (const q of shape.foe?.unseen ?? []) this.man.show(q, false); this.torn(false);
     if (shape.foe?.tosses) this.junk = JUNK.filter(([part]) => MODELS[part]).map(([part, size]) => {
       stage.model('junk-' + part, [{ kind: 'glb', name: part }], { image: sheetOf('field', part), fit: 'file' });
       return [stage.add('junk-' + part, { parent: this.man.joint('handR'), scale: size / this.size, visible: false }), stage.add('junk-' + part, { scale: size, visible: false })];
@@ -144,7 +144,7 @@ export class Figure {
       const q = (t - GONE) / (DOWN - GONE), back = 0.3 + (far! - 0.3) * q; air.x = b.x - Math.sin(b.face / DEG) * back; air.z = b.z - Math.cos(b.face / DEG) * back; air.y = this.y + HANDS + 4.6 * q * (1 - q) - (HANDS - 0.1) * q; air.rx = q * 400; air.ry = b.face;
     });
   }
-  private tear = false;
+  private tear = false; private without = false;
   /** What it carries lies about in rags. */
   /** How far he has lain down under his slab, 0 to 1. */
   private prone = 0; private lowers = false;
@@ -163,7 +163,7 @@ export class Figure {
   private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); if (q.hides) this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; }
   /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
   nudge(to: number, by: number, back = 14): void { this.nod = by; this.nodTo = to; this.nodBack = back; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
@@ -308,6 +308,21 @@ export class Figure {
     // Before a blow it is straight again long before the edge comes.
     this.aside += (to - this.aside) * (1 - Math.exp(-(b.stance === 'idle' ? 4 : 16) * dt)); return along;
   }
+  /** Seconds it has held somebody by a clock of its own, seconds since it let go, seconds since it came up again; whether it lies under what was laid before it. All -1 or false when not. */
+  private clasp = -1; private loose = -1; private anew = -1; private rested = false; private held2 = '';
+  /** What goes on longer than the rules say what it does: a hold, coming up again from the dead, rest. */
+  private lasts(b: Body, q: NonNullable<Shape['foe']>, dt: number, v: number): { name: string; at?: number; speed?: number } | null {
+    const has = this.man.clips;
+    if (b.stance === 'dead') { this.clasp = this.loose = -1; this.anew = has.includes('again') ? 0 : -1; this.rested = false; return null; }
+    if (this.anew >= 0) { this.sink = 0; this.anew += dt; if (this.anew < 3 && b.stance !== 'act' && b.stance !== 'hurt' && v < 0.3) return { name: 'again', at: this.anew }; this.anew = -1; }
+    if (b.stance === 'act' && b.move === 'settles') this.rested = true; else if (this.rested && b.stance !== 'idle') this.rested = false;
+    if (this.rested && b.stance === 'idle') return has.includes('settled') ? { name: 'settled', speed: 1 } : { name: 'settles', at: 99 };
+    const c = b.stance === 'act' ? q.clasps?.[b.move] : undefined;
+    if (this.clasp < 0 && c && this.holds && b.t >= c[0] - 0.2) { this.clasp = 0; this.held2 = b.move; this.loose = -1; }
+    if (this.clasp >= 0) { if (this.holds && (b.stance === 'idle' || (b.stance === 'act' && b.move === this.held2))) { this.clasp += dt; return { name: this.held2 + '-hold', at: this.clasp }; } this.clasp = -1; this.loose = 0; }
+    if (this.loose >= 0) { this.loose += dt; const back = this.held2 + '-back', on = has.includes(back), end = on ? 1.8 : 0.6; if (this.loose < end && (b.stance === 'idle' || (b.stance === 'act' && b.move === this.held2)) && v < 0.3) return on ? { name: back, at: this.loose } : { name: this.held2, at: q.clasps![this.held2][1] + this.loose }; this.loose = -1; }
+    return null;
+  }
   /** The same for a foe. What it has no clip for yet it does standing. */
   private beast(b: Body, m: Mood, v: number, along: number): { name: string; at?: number; speed?: number } {
     const q = this.shape.foe!, list = q.phases; let n = Math.min(m.phase, (list?.length ?? 1) - 1); const a = list?.[n]?.after;
@@ -328,6 +343,7 @@ export class Figure {
     const c = q.broken?.[this.cut]; if (c && b.stance === 'hurt' && (!c[1] || b.move === c[1])) return { name: own(c[0]), at: b.t }; if (b.stance === 'idle') this.cut = '';
     if (b.stance === 'hurt' || b.stance === 'down') return { name: own(b.move === 'stabbed' ? 'killed' : b.move === 'killed' || b.move === 'rise' ? b.move : 'hurt'), at: b.t };
     if (v <= 0.3 && !m.awake && m.pose && this.man.clips.includes(m.pose)) { const long = q.turns?.[m.pose]; return long && m.now !== undefined ? { name: m.pose, at: (m.now + (b.id % 2) * long / 2) % long } : { name: m.pose, speed: 1 }; }
+    if (v <= 0.3 && q.dozes && !m.awake) return { name: q.dozes[0], speed: 1 }; if (v <= 0.3 && q.aware && m.awake) return { name: q.aware, speed: 1 };
     if (v <= 0.3) return { name: s?.idle ?? q.stands ?? (m.awake ? own('idle') : [m.pose, q.ear, 'weigh', 'wait'].find((c) => c && this.man.clips.includes(c)) ?? own('idle')), speed: 1 };
     const walk = own(q.runs && v >= q.runs[1] ? q.runs[0] : s?.walk ?? 'walk'), aside = walk + (this.flank > 0 ? '-right' : '-left'); if (this.flank && q.pace[aside]) return { name: aside, speed: v / q.pace[aside] * along };
     return { name: walk, speed: v / (q.pace[walk] ?? 1.6) * (walk.endsWith('fly') ? 1 : along) };
@@ -377,12 +393,13 @@ export class Figure {
       const by = way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.face += by; if (dt > 0) { const k = 1 - Math.exp(-12 * dt); this.turns += (Math.abs(by) / dt - this.turns) * k; this.spin += (by / dt - this.spin) * k; } this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
+    const over = this.shape.foe?.gone; if (over) { const at = over.from[b.stance === 'dead' ? 'die' : b.stance === 'act' ? b.move : ''], off = at !== undefined && b.t >= at; if (off !== this.without) { this.without = off; this.man.show(over.mesh, !off); } }
     if (this.junk.length) this.tossing(b); const rent = this.shape.foe?.swaps, on = !!rent && b.stance === 'act' && b.move === rent.move && b.t < rent.until; if (rent && on !== this.tear) this.torn(on);
     if (b.way !== 'still') this.sit = -1; else if (this.sit >= 0) this.sit += dt;
-    let w = this.shape.foe ? this.beast(b, mood, v, along) : this.which(b, cut, busy, v);
-    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || (v > 1 && !this.once.startsWith('form')) || (this.onceT += dt) > ((this.once === 'notice' && this.shape.foe?.notice) || ONCE[this.once]))) this.once = '';
+    let w = this.shape.foe ? this.lasts(b, this.shape.foe, go ? dt : 0, v) ?? this.beast(b, mood, v, along) : this.which(b, cut, busy, v);
+    if (this.once && (b.stance !== 'idle' || b.way !== 'ground' || (v > 1 && !this.once.startsWith('form')) || (this.onceT += dt) > (((this.once === 'notice' || this.once === this.shape.foe?.dozes?.[1]) && this.shape.foe?.notice) || ONCE[this.once]))) this.once = '';
     // Whom it sees it turns up its head to, unless it strikes at once.
-    if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle' && w.name !== 'lies') this.show('notice'); else if (this.shed >= 0 && mood.shed > this.shed && !mood.phase) this.show('shed'); this.woke = mood.awake; this.shed = mood.shed; }
+    if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle' && (w.name !== 'lies' || this.shape.model === 'unsettled')) this.show(this.shape.foe.dozes?.[1] ?? 'notice'); else if (this.shed >= 0 && mood.shed > this.shed && !mood.phase) this.show('shed'); this.woke = mood.awake; this.shed = mood.shed; }
     if (this.forms && b.stance === 'idle') { this.forms = false; this.show('form' + (this.shape.foe?.phases?.[this.phase]?.suffix ?? '')); }
     if (this.once) w = { name: this.once, at: this.onceT };
     const foe = !!this.shape.foe, still = v <= 0.3 && b.stance === 'idle' && b.way === 'ground' && w.at === undefined, part = this.shape.foe?.phases?.[Math.max(0, this.phase)], own = foe ? [(part?.prefix ?? '') + 'turn' + (part?.suffix ?? ''), 'turn'].find((c) => this.man.clips.includes(c)) : undefined, foot = !still ? '' : own ?? this.treads(b, w.name); this.pivot = !foot ? 0 : this.turns > PIVOT ? STEPS : Math.max(0, this.pivot - dt);
