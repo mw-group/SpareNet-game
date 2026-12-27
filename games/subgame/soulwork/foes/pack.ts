@@ -102,9 +102,10 @@ const SLOW = 0.36;
 const THUD = 12, SILENCE = 5;
 /**
  * The first three areas are as the player knows them: there nobody looks for a way round.
+ * The second and third are switched on (the player chose so on 27 December), the first stays as it is.
  * Switched on, one who would walk on the spot stands instead, nothing else: no way round, no giving up, bosses left out.
  */
-export const STANDS: { [area: string]: boolean } = { gate: false, field: false, pillar: false };
+export const STANDS: { [area: string]: boolean } = { gate: false, field: true, pillar: true };
 /** 0: as the player knows it, 1: stands, 2: looks for the way round. */
 const ways = (key: string): number => { const on = STANDS[key.slice(0, key.indexOf('-'))]; return on === undefined ? 2 : on ? 1 : 0; };
 /** Side of a square of the search, how far it looks, the highest step, and seconds without a way until it turns back. */
