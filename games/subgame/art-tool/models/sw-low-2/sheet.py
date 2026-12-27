@@ -112,7 +112,7 @@ views={
 'deadwall':[(5,5),(-47,17)],
 'chimney':[(23,15),(-132,26)],
 'crossbeam':[(-12,12),(151,-16)],
-'firstcasts':[(13,23),(47,49)],
+'firstcasts':[(7,8),(46,30)],
 'firstlead':[(27,18),(-136,35)]}
 def rule(s,x,y,w,name,far):
     k=3
@@ -150,8 +150,16 @@ def sheet(scene,quality=2):
         for p,w in row:
             name=p+('-far' if far else '')
             for j,angle in enumerate(views[p]):
-                pane=render(name,angle,w//2-8,height,quality)
-                page.paste(pane,(x+j*(w//2)+4,y))
+                if p=='firstcasts':
+                    # The low and high views have wide, shallow silhouettes.
+                    # Keep the three shapes of each view together on one line.
+                    split=round(height*.445)
+                    offset=split if j else 0
+                    pane=render(name,angle,w-8,(height-split if j else split)-8,quality)
+                    page.paste(pane,(x+4,y+offset+4))
+                else:
+                    pane=render(name,angle,w//2-8,height,quality)
+                    page.paste(pane,(x+j*(w//2)+4,y))
             rule(page,x,y+height+30,w,'sw-'+name,far)
             x+=w+20
         y+=height+74

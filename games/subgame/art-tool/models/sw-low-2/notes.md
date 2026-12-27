@@ -7,7 +7,7 @@
 | sw-deadwall | 90 | 10 | 1 | 1 |
 | sw-chimney | 69 | 10 | 1 | 1 |
 | sw-crossbeam | 56 | 12 | 1 | 1 |
-| sw-firstcasts | 260 | 12 | 3 | 1 |
+| sw-firstcasts | 420 | 60 | 3 | 3 |
 | sw-firstlead | 38 | 12 | 1 | 1 |
 
 Shells are counted after matching positions at UV and normal splits. Every file has one `hard` mesh and one unlit `set` material.
@@ -18,6 +18,8 @@ Shells are counted after matching positions at UV and normal splits. Every file 
 
 Maximum measured UV stretch ratio across all triangles was 1.4945×. The fixed atlas reuses painted regions, so overlapping UVs do not have independent eight-pixel gutters.
 
-**What still shows** — The 12-triangle `sw-firstcasts-far` fills in the handle, chair opening and spaces between casts. Silhouette overlap measured about 88% head-on, 86% from above and 84% side-on, with some lower oblique views. The change can show at 45 m. The distant eaves also simplify the rafter shadows.
+**First casts** — I used the larger footprint of ±1.3 m in X and ±1 m in Y. The near mesh measures 2.55 × 1.98 × 0.55 m. The narrowest clear strip of floor is 39.6 cm near and 37.7 cm far. Both versions have three separate shells open only at ground level.
 
-**Rebuild** — Run `node blender.mjs make.py --proof`, then `python3 sheet.py` and `python3 verify.py`. The sheet reads the GLBs and their embedded JPEGs. Only the street view adds distance haze and contact shadows on the paving.
+**What still shows** — The far chair fills the openings between the rails and the dog's ears and paws simplify. Near/far silhouette overlap is 87.2% head-on, 85.8% side-on and 87.0% from above. It falls to 78.0% at 45° around and 15° up, so the 45 m change can show. The distant eaves also simplify the rafter shadows.
+
+**Rebuild** — Run `node blender.mjs make.py --proof`, then `python3 sheet.py` and `python3 verify.py`. The build preserves existing pairs outside the first casts. The sheet reads the GLBs and embedded JPEGs. Only the street view adds distance haze and contact shadows on the paving.

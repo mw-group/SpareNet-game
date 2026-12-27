@@ -10,6 +10,7 @@ import sculpt,layout
 t0=time.monotonic()
 bpy.ops.wm.read_factory_settings(use_empty=True)
 os.makedirs("out",exist_ok=True)
+os.makedirs("tmp",exist_ok=True)
 jpg=Path("refs/low.jpg").read_bytes()
 expected=hashlib.sha256(jpg).hexdigest()
 img=bpy.data.images.load(str(root/'refs/low.jpg'))
@@ -29,6 +30,8 @@ def build(s):
     uvmap=me.uv_layers.new(name="UVMap")
     for l,(u,v) in zip(uvmap.data,[uv for f in s.faces for i,uv in f]):
         l.uv=(u/1024,1-v/1024)
+    if hasattr(s,'soft'):
+        for i in s.soft:me.polygons[i].use_smooth=True
     me.materials.append(mat)
     assert not me.validate(verbose=True)
     me.update()
@@ -82,8 +85,15 @@ def write(s,ob):
     file.write_bytes(struct.pack('<4sIII4s',b'glTF',2,28+len(j)+len(data),len(j),b'JSON')+j+struct.pack('<I4s',len(data),b'BIN\0')+data)
     print(s.name,len(ids)//3,"triangles,",s.shells,"shells")
 for func in sculpt.kit:
+    if func!=sculpt.firstcasts and ('--casts' in sys.argv or
+        ('--all' not in sys.argv and all(Path('out/sw-'+func.__name__+suffix+'.glb').exists()
+                                        for suffix in ('','-far')))):continue
     for far in (False,True):
+        if far and "--near" in sys.argv:continue
         s=layout.fit(func(far).finish())
+        if func==sculpt.firstcasts:
+            import patina
+            patina.match(s,img)
         ob=build(s)
         write(s,ob)
         me=ob.data
@@ -105,7 +115,7 @@ def validate_imports():
         assert len(ob.material_slots)==1 and ob.data.name.split('.')[0]=='hard'
         assert ob.material_slots[0].name.split('.')[0]=='set'
         assert ob.data.polygons and not ob.data.validate()
-        if name.stem in ['sw-firstcasts','sw-chimney','sw-eaves']:
+        if name.stem=="sw-firstcasts":
             focus.append((name.stem,ob))
         else:ob.hide_render=True
         print("Read back",name.stem,len(ob.data.polygons),tuple(round(x,3) for x in ob.dimensions))
@@ -117,12 +127,11 @@ def validate_imports():
     sc.collection.objects.link(co)
     sc.camera=co
     camera.type='ORTHO'
-    camera.ortho_scale=4.62
+    camera.ortho_scale=3.6
     co.location=(4,-9,5.77)
     co.rotation_euler=(-co.location).to_track_quat('-Z','Y').to_euler()
-    for name,ob in focus:
-        rot=co.rotation_euler.to_matrix()
-        ob.location=rot@Vector({'sw-firstcasts':(.54,-.656,0),'sw-chimney':(-1.334,-.96,0),'sw-eaves':(0,.675,0)}[name])
+    for _,ob in focus:
+        ob.location=co.rotation_euler.to_matrix()@Vector((0,-.18,0))
     sc.render.engine='CYCLES'
     sc.cycles.samples=2
     sc.cycles.use_denoising=False
