@@ -94,9 +94,9 @@ for f, (rows, names) in THINGS.items():
     for i, n in enumerate(names.split()):
         part(a, 't-' + n, round(i % 5 * w / 5), round(i // 5 * h / rows), round((i % 5 + 1) * w / 5), round((i // 5 + 1) * h / rows))
 # Painted anew when the garment itself was made: each a picture of its own, in place of the one in the sheet.
-for n in ['plate-head', 'plate-legs']:
+for n in ['plate-head', 'plate-legs', 'coat-head']:
     save(ink(read('ui-' + n + '/things.png')), 't-' + n)
-for n in ['coat-head', 'coat-body', 'coat-legs', 'apron-body', 'apron-arms', 'apron-legs']:
+for n in ['coat-body', 'coat-legs', 'apron-body', 'apron-arms', 'apron-legs']:
     save(ink(read('ui-%s/%s.png' % (n.split('-')[0], n))), 't-' + n)
 # The bare lead over the heart is as white as the ground and would be a hole: whatever white lies inside the outline becomes pale paint.
 a = ink(read('ui-plate-body/things.png'))
