@@ -266,6 +266,8 @@ const SONGS: Record<string, string[]> = { swallower: ['boss1', 'boss2', 'boss3']
 /** Some have one piece more, heard once when they are down: seconds until it begins, its length. */
 const ENDS: Record<string, [name: string, wait: number, long: number]> = { allbearer: ['bear-end', 7.6, 15.9], gatherer: ['gather-end', 8, 17.9] };
 /** How loud they are: quiet enough that every warning stands above them. */
+/** The house marches in fours and whirls in sevens: its second piece begins at its beginning. */
+const JOINLESS = new Set(['house1', 'house2']);
 const BATTLE = 0.42;
 /** What a foe is heard with while it knows of nobody: name, the shortest wait, how much longer it may be, how far it is heard. */
 const NEAR: Record<string, [name: string, least: number, more: number, far?: number]> = { shutin: ['shut-near', 6, 6, 14], catcher: ['catch-near', 5, 4, 18], rummager: ['rummage', 1, 1, 34], leaner: ['lean-near', 3, 3], recarver: ['carve-near', 3, 2.5, 40], caller: ['call-near', 4, 3], ladler: ['ladle-near', 5, 4], miscast: ['mis-near', 5, 5], trimmer: ['trim-near', 3, 3], turntaker: ['turn-near', 5, 5], weigher: ['weigh-near', 6, 5], underfloor: ['under-near', 7, 7, 13], hungout: ['hung-near', 6, 7, 12],
@@ -419,7 +421,7 @@ export class Ear {
   /** Whoever rolls or lands in the shallow water strikes it with more than a foot, and it falls back. */
   private splashes(): void { this.play('step-water', null, 1, 0.72); this.after(0.28, 'step-water', 0.8); }
   private after(seconds: number, name: string, volume = 1): void { this.later.push({ in: seconds, name, volume }); }
-  private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade });
+  private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; const join = name !== '' && !JOINLESS.has(name) && Object.values(SONGS).some((l) => l.includes(name) && l.includes(this.song)); this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade, join });
     // Of a great fight's pieces only the next one is fetched beside the one that is heard: a minute and a half takes 37 MB of memory.
     const q = Object.values(SONGS).find((l) => l.includes(name)), next = q?.[q.indexOf(name) + 1]; if (next) { this.idle.set(next, 0); void this.ctx.load([next]); } }
   private get bite(): (typeof BITES)[string] { return BITES[this.w.deeds.worn.right ?? ''] ?? BITES.sword; }
