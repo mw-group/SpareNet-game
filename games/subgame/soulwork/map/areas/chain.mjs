@@ -91,8 +91,8 @@ a.bare(13.9, -5.2);
 // What he took off with the bedding: it is no use to one who wants to be light.
 item('lead-tongue', 'lead-tongue', ...a.p(15.7, -4.9));
 // ───── 2. Iron and felt, for the first time. At the far end one who listens; at the door scraps of lead to throw.
-const b = build(2); item('crumbs-1', 'crumb', ...b.p(-4.2, -4.2 * 1), { count: 5 }); b.soft(-6, -5.6, -1, -2); b.soft(-10, 1.6, -5, 4.6, 'straw'); b.soft(-14.4, -3, -11, 0.4); b.soft(1, -1.6, 5.4, 2); foe('listen-1', 'listener', ...b.p(-18.15, 0), b.yaw(90));
-sign('look-understairs', 295, 28.8, 15.4, 180); sign('board-noise', ...b.p(2, 5.2), b.yaw(180)); item('crumbs-2', 'crumb', ...b.p(-17, 4.6), { count: 4 });
+const b = build(2); item('crumbs-1', 'crumb', ...b.p(-4.2, -4.2 * 1), { count: 2 }); b.soft(-6, -5.6, -1, -2); b.soft(-10, 1.6, -5, 4.6, 'straw'); b.soft(-14.4, -3, -11, 0.4); b.soft(1, -1.6, 5.4, 2); foe('listen-1', 'listener', ...b.p(-18.15, 0), b.yaw(90));
+sign('look-understairs', 295, 28.8, 15.4, 180); sign('board-noise', ...b.p(2, 5.2), b.yaw(180)); item('crumbs-2', 'crumb', ...b.p(-17, 4.6), { count: 2 });
 
 b.bare(13.9, -5.2); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
 // ───── 3. The gallery outside, and the wind. The first scraper. From the end of it a basket goes back down to the first link.
@@ -116,17 +116,17 @@ e.pad(IN + 9, 6, OUT, 9, RISE * 6, 'ironstairs', { thick: 0.3 }); e.low(IN + 9, 
 // ladder that somebody drew up after them, and so has gone round the outside way for good.
 e.pad(IN, -3, IN + 3, 0.6, RISE * 3, 'wood', { thick: 0.3 }); e.low(IN, 0.5, IN + 3, 0.5, RISE * 3); e.block(IN + 3, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron'); e.block(IN + 0.02, -3.3, IN + 2.98, -3.02, RISE * 3, RISE - 0.3, 'iron');
 { const u = e.at(IN + 2.45, -2.5), v = e.at(IN + 2.45, -3.75); ladder('drawn', [u[0], e.y + RISE * 3, u[1]], [v[0], e.y + RISE * 4, v[1]], e.yaw(180), { first: 'low' }); }
- foe('linked-1', 'linked', ...e.p(IN + 6, 0), e.yaw(270), { carry: e.p(IN + 1.4, -0.8, RISE * 3) }); item('ear-tube', 'ear-tube', ...e.p(IN + 0.6, -0.6, RISE * 3)); item('quilt', 'quilt', ...e.p(IN + 0.6, -1.8, RISE * 3));
+ foe('linked-1', 'linked', ...e.p(IN + 6, 0), e.yaw(270), { carry: e.p(IN + 1.4, -0.8, RISE * 3) }); item('ear-tube', 'ear-tube', ...e.p(IN + 0.6, -0.6, RISE * 3));
 foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); prop('p-scrapings', ...e.p(-12.6, 5.1), 200); prop('p-grips', ...e.p(IN + 6, 0, 8.85), e.yaw(0)); sign('look-joint5', ...e.p(3.1, -4.7), e.yaw(0));
 
 // The sill where a flower stood in the last home; here nothing stands on it, and it is wiped.
 e.block(-18.1, -2.4, -17.3, 0, 0, 1, 'counter'); e.bare(-16.8, 3.1);
 // ───── 6. Nobody lives here any more. All of them together: iron to stand on, a little felt, and one who drives you off it.
 const f = build(6); f.soft(-3.4, -1.6, 0, 1.6); f.soft(-12, 2.4, -8.6, 5.4, 'straw'); f.soft(3, -5.4, 6, -2.4); foe('listen-2', 'listener', ...f.p(-18.15, 1), f.yaw(90)); foe('scrape-3', 'scraper', ...f.p(-9, -3), f.yaw(90)); foe('scrape-4', 'scraper', ...f.p(4.6, 3.6), f.yaw(270)); foe('linked-2', 'linked', ...f.p(IN + 6, 0), f.yaw(270), { carry: f.p(IN + 1.5, 4.5, RISE * 3) }); f.block(IN, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron'); prop('p-grips', ...f.p(IN + 6, 0, 8.85), f.yaw(0)); prop('p-scrapings', ...f.p(-8, -5.1), 70); prop('p-scrapings', ...f.p(5.5, 5.1), 300);
-item('first-creak', 'first-creak', ...f.p(-17.4, -4.6)); item('crumbs-3', 'crumb', ...f.p(-13, -5), { count: 8 });
+item('first-creak', 'first-creak', ...f.p(-17.4, -4.6)); item('crumbs-3', 'crumb', ...f.p(-13, -5), { count: 3 });
 
 // ───── 7. The broken place (docs/PEOPLE.md, part thirteen). Its other end has gone: where the outer wall opens, there is a floor, and in the floor a hole.
-const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(-4, -3, 0, 1); item('crumbs-4', 'crumb', ...g.p(-16, 0), { count: 6 });
+const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(-4, -3, 0, 1); item('crumbs-4', 'crumb', ...g.p(-16, 0), { count: 2 });
 {
   // x 267..281, z -2.5..6.5; the hole round 274, 2, 3.2 across; he comes in at the east end, one step for every hand of 0.8 m.
   const top = base(7) + RISE * 6, y = Math.round((top - 0.8) * 1000) / 1000, X = 274, Z = 2, R = 1.6, r = R * Math.tan(Math.PI / 8), IR = { thick: 0.5 };

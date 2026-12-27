@@ -56,8 +56,10 @@ const EVEN: Record<string, boolean> = { 'p-face-1111': true, 'p-face-0000': true
 /** The darker corners of a wall are not seen from so far off; its dark foot is. */
 const EVENED: Record<string, string> = { 'p-face-0110': 'p-face-1111', 'p-face-1001': 'p-face-1111', 'p-face-0010': 'p-face-0011', 'p-face-0001': 'p-face-0011', 'p-face-0100': 'p-face-1100', 'p-face-1000': 'p-face-1100' };
 const grey = (p: Glb): number => parseInt((p.color ?? '#ffffff').slice(1, 3), 16);
+/** Half of what a plate measures from corner to corner, wherever its origin lies: the corners around a round window hang far from theirs. */
+const across = (l: readonly (readonly [number, number])[]): number => { const long = (k: 0 | 1): number => Math.max(...l.map((q) => q[k])) - Math.min(...l.map((q) => q[k])); return Math.hypot(long(0), long(1)) / 2 + 0.01; };
 /** Less than six metres across. */
-const small = (p: Part): boolean => (p.kind === 'plate' ? Math.max(...p.points.map((q) => Math.hypot(...q))) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : p.kind === 'cylinder' ? Math.hypot(p.radius, p.height / 2) : Infinity) < 3;
+const small = (p: Part): boolean => (p.kind === 'plate' ? across(p.points) : p.kind === 'box' ? Math.hypot(...p.size) / 2 : p.kind === 'cylinder' ? Math.hypot(p.radius, p.height / 2) : Infinity) < 3;
 /** The same parts with faces of one wall that touch joined into one, first along the wall, then upward, and round things with fewer sides. The picture on them is laid by metres, so it does not move. `dim`: what is always seen through a hundred metres of mist and more. */
 export function broad(parts: readonly Part[], dim: (p: Part) => boolean = () => false): Part[] {
   const out: Part[] = []; let faces: Glb[] = [];

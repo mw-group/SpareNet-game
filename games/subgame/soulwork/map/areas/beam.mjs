@@ -52,7 +52,7 @@ for (const [k, tall] of [[6, 2.7], [7, 4], [8, 5.3]]) for (const [i, [dx, dz]] o
   const [x, y, z] = middleOf(k), W = 5.22, u = 'ew'[dx > 0 ? 1 : 0], v = 'ns'[dz > 0 ? 1 : 0], put = (a, b, c, d, h, sides) => pile(r3(x + Math.min(dx * a, dx * b)), r3(z + Math.min(dz * c, dz * d)), r3(x + Math.max(dx * a, dx * b)), r3(z + Math.max(dz * c, dz * d)), y, r3(h), sides), far = 1 - 0.12 * ((i * 3 + k) % 4);
   put(3.6, W, 3.6, W, tall * far, u + v); put(3.9, W, 2.1 + 0.3 * (i % 2), 3.6, tall * far * 0.62, u + v); put(2.2 + 0.25 * (k % 2), 3.6, 4.05, W, tall * far * 0.4, u + v);
 }
-item('crumbs-1', 'crumb', ...at(3, -3.6, -3.6), { count: 8 }); item('crumbs-2', 'crumb', ...at(5, 3.8, 3.8), { count: 10 }); sign('board-under', ...at(8, -4.6, 0), 90);
+item('crumbs-1', 'crumb', ...at(3, -3.6, -3.6), { count: 3 }); item('crumbs-2', 'crumb', ...at(5, 3.8, 3.8), { count: 3 }); sign('board-under', ...at(8, -4.6, 0), 90);
 sight([-27, level(1) + 1.7, 28], [-60, level(1) + 1, 28], 'the plain, through the one window');
 
 // ───── 2. The last door. So far they all came, and here they knelt.

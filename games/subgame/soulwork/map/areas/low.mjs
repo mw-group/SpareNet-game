@@ -62,7 +62,7 @@ for (const [a, b, c, d] of [[300, 48, 308, 62], [316, 48, 320.5, 62], [323.7, 48
 wall(262, 48, 262, 62, -90, 8, { look: HOUSE, t: 1 }); wall(262, 62, 350, 62, -90, 18, { look: HOUSE, t: 1 }); wall(262, 47.4, 292, 47.4, -90, 8, { look: HOUSE, t: 1 }); wall(292, 47.4, 350, 47.4, -90, 5, { look: HOUSE, t: 1 });
 for (const [x, z] of [[276, 49], [288, 49], [276, 60.4], [288, 60.4]]) block(x, z, x + 0.8, z + 0.8, -90, 8, 'pillar');
 for (const x of [298, 310, 319.8, 331]) for (const z of [53.4, 58.4]) block(x, z, x + 0.5, z + 0.5, x === 319.8 ? -90.3 : -90, x === 310 ? 10.6 : x === 319.8 ? 10.9 : 8.6, 'beam');
-foe('sunk-1', 'sunk', 303.4, -90.25, 55, 270); foe('sunk-2', 'sunk', 325.8, -90.25, 55, 270); item('paving-shield', 'paving-shield', 322.8, -90, 55); item('crumbs-2', 'crumb', 264, -90, 60, { count: 6 });
+foe('sunk-1', 'sunk', 303.4, -90.25, 55, 270); foe('sunk-2', 'sunk', 325.8, -90.25, 55, 270); item('paving-shield', 'paving-shield', 322.8, -90, 55); /* folded, before the bed that was made for the last time */ item('quilt', 'quilt', 331.6, -90, 58.9); item('crumbs-2', 'crumb', 264, -90, 60, { count: 6 });
 cliff(262, 61.4, 350, 61.4, BED, -90.5);
 
 // ───── 5. Under the props: a roof on posts, on it a street, on that a roof. South along the east side, always a little lower.
