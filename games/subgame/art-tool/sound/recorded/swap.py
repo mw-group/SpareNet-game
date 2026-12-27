@@ -21,6 +21,8 @@ BODY = {'swing': ('swing', 6, OWN), 'swing-heavy': ('swing-heavy', 4, OWN), 'hit
 FLOORS = {'stone': 'stone', 'earth': 'earth', 'wood': 'wood', 'water': 'water', 'iron': 'iron', 'junk': 'junk', 'link': 'link', 'felt': 'felt', 'straw': 'straw', 'grass': 'grass', 'mud': 'earth', 'rope': 'earth', 'slate': 'stone', 'chalk': 'stone', 'paper': 'earth'}; LIKE = {}
 for f, like in FLOORS.items():
     for gait, n in ('walk', 6), ('run', 6), ('laden', 4): name = f'step-{f}' + ('' if gait == 'walk' else '-' + gait); BODY[name] = (f"step-{'wood2' if f == 'wood' else f}-{gait}", n, FOE); LIKE[name] = 'step-' + like
+# What is heard many times within a few seconds has more variants than it had: each further one is made after the envelope of one of the old ones, out of other recordings.
+MORE = {'drop-fall': 3, 'drop-loose': 3, 'rummage-runs': 6, 'knot-walks': 4, 'hung-slides': 5, 'weigh-walks': 5}
 NOTE = '// Since then real recordings have taken the place of most of them: art-tool/sound/recorded/swap.py (`new`, `old`, `sizes`). Run install.mjs only after `swap.py old`.\n'
 fam = lambda n: re.sub(r'\d+$', '', n)
 
@@ -52,6 +54,7 @@ def write(s, name, files, after=None):
 def sources(name):
     """The recorded files of a family and how they are stored."""
     if name in BODY: src, n, how = BODY[name]; l = [p for q in src.split() for p in sorted(glob.glob(os.path.join(NEW, q + '[0-9].wav')) + glob.glob(os.path.join(NEW, q + '.wav')))][:n]; return l, how, True
+    if name in MORE: return [os.path.join(MADE, f'{name}{i + 1}.wav') for i in range(MORE[name])], FOE, False
     l = sorted((p for p in glob.glob(os.path.join(MADE, '*.wav')) if os.path.basename(p)[:-4] in NAMES.get(name, ())), key=lambda p: os.path.basename(p)); return l, FOE, False
 
 
@@ -89,7 +92,7 @@ def new(which):
     dirty = git('status', '--porcelain', '--', 'assets/sfx').decode(); assert not dirty or done, 'something in assets/sfx is not committed:\n' + dirty[:300]
     for name in todo:
         src, how, level = sources(name); had = now.get(name, [])
-        if not src or not level and len(src) != len(had): print('nothing recorded for', name); continue
+        if not src or not level and len(src) != MORE.get(name, len(had)): print('nothing recorded for', name); continue
         gain = 1
         if level: like = done.get(LIKE.get(name, name), {}).get('loud') or statistics.median(pool.map(loudness, [os.path.join(GAME, 'assets', f) for _, f in now[LIKE.get(name, name)]])); gain = like / statistics.median(pool.map(loudness, src))
         else: like = 0
@@ -129,7 +132,12 @@ if __name__ == '__main__':
     if what == 'make':
         # Today's files as they were before the first swap, whatever is in the game now.
         t = os.path.join(HERE, 'made/.before'); os.makedirs(t, exist_ok=True); at_ = book()['before'] or 'HEAD'
-        for l in git('ls-tree', '--name-only', at_, './assets/sfx/').decode().split(): open(os.path.join(t, os.path.basename(l)), 'wb').write(git('show', f'{at_}:./{l}'))
+        there = [os.path.basename(l) for l in git('ls-tree', '--name-only', at_, './assets/sfx/').decode().split()]
+        for l in there: open(os.path.join(t, l), 'wb').write(git('show', f'{at_}:./assets/sfx/{l}'))
+        for n, k in MORE.items():
+            had = sorted(l for l in there if re.fullmatch(re.escape(n) + r'\d*\.\w+', l)); more = [f'{n}{i + 1}{os.path.splitext(had[0])[1]}' for i in range(k)]
+            for i, l in enumerate(more):
+                if l not in had: open(os.path.join(t, l), 'wb').write(open(os.path.join(t, had[i % len(had)]), 'rb').read())
         for p in 'remake.py', 'loops.py': subprocess.run([sys.executable, os.path.join(HERE, p), t, MADE, *rest], check=True)
     elif what == 'music': tunes(rest)
     elif what == 'new': new(rest or ['body'])

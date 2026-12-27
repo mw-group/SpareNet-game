@@ -2367,37 +2367,6 @@
 ],
 "loud": 0
 },
-"rummage-runs": {
-"old": [
-[
-"rummage-runs1",
-"sfx/rummage-runs1.wav"
-],
-[
-"rummage-runs2",
-"sfx/rummage-runs2.wav"
-],
-[
-"rummage-runs3",
-"sfx/rummage-runs3.wav"
-]
-],
-"new": [
-[
-"rummage-runs1",
-"sfx/rummage-runs1.mp3"
-],
-[
-"rummage-runs2",
-"sfx/rummage-runs2.mp3"
-],
-[
-"rummage-runs3",
-"sfx/rummage-runs3.mp3"
-]
-],
-"loud": 0
-},
 "rummage-lands": {
 "old": [
 [
@@ -2863,29 +2832,6 @@
 [
 "invert-walks3",
 "sfx/invert-walks3.mp3"
-]
-],
-"loud": 0
-},
-"knot-walks": {
-"old": [
-[
-"knot-walks1",
-"sfx/knot-walks1.wav"
-],
-[
-"knot-walks2",
-"sfx/knot-walks2.wav"
-]
-],
-"new": [
-[
-"knot-walks1",
-"sfx/knot-walks1.mp3"
-],
-[
-"knot-walks2",
-"sfx/knot-walks2.mp3"
 ]
 ],
 "loud": 0
@@ -5518,37 +5464,6 @@
 ],
 "loud": 0
 },
-"weigh-walks": {
-"old": [
-[
-"weigh-walks1",
-"sfx/weigh-walks1.mp3"
-],
-[
-"weigh-walks2",
-"sfx/weigh-walks2.mp3"
-],
-[
-"weigh-walks3",
-"sfx/weigh-walks3.mp3"
-]
-],
-"new": [
-[
-"weigh-walks1",
-"sfx/weigh-walks1.mp3"
-],
-[
-"weigh-walks2",
-"sfx/weigh-walks2.mp3"
-],
-[
-"weigh-walks3",
-"sfx/weigh-walks3.mp3"
-]
-],
-"loud": 0
-},
 "weigh-near": {
 "old": [
 [
@@ -5704,37 +5619,6 @@
 [
 "hung-covers",
 "sfx/hung-covers.mp3"
-]
-],
-"loud": 0
-},
-"hung-slides": {
-"old": [
-[
-"hung-slides1",
-"sfx/hung-slides1.mp3"
-],
-[
-"hung-slides2",
-"sfx/hung-slides2.mp3"
-],
-[
-"hung-slides3",
-"sfx/hung-slides3.mp3"
-]
-],
-"new": [
-[
-"hung-slides1",
-"sfx/hung-slides1.mp3"
-],
-[
-"hung-slides2",
-"sfx/hung-slides2.mp3"
-],
-[
-"hung-slides3",
-"sfx/hung-slides3.mp3"
 ]
 ],
 "loud": 0
@@ -10284,36 +10168,6 @@
 ],
 "loud": 0
 },
-"drop-loose": {
-"old": [
-[
-"drop-loose",
-"sfx/drop-loose.mp3"
-]
-],
-"new": [
-[
-"drop-loose",
-"sfx/drop-loose.mp3"
-]
-],
-"loud": 0
-},
-"drop-fall": {
-"old": [
-[
-"drop-fall",
-"sfx/drop-fall.mp3"
-]
-],
-"new": [
-[
-"drop-fall",
-"sfx/drop-fall.mp3"
-]
-],
-"loud": 0
-},
 "drop-wardrobe": {
 "old": [
 [
@@ -12626,6 +12480,204 @@
 [
 "maul-bite3",
 "sfx/maul-bite3.mp3"
+]
+],
+"loud": 0
+},
+"drop-fall": {
+"old": [
+[
+"drop-fall",
+"sfx/drop-fall.mp3"
+]
+],
+"new": [
+[
+"drop-fall1",
+"sfx/drop-fall1.mp3"
+],
+[
+"drop-fall2",
+"sfx/drop-fall2.mp3"
+],
+[
+"drop-fall3",
+"sfx/drop-fall3.mp3"
+]
+],
+"loud": 0
+},
+"drop-loose": {
+"old": [
+[
+"drop-loose",
+"sfx/drop-loose.mp3"
+]
+],
+"new": [
+[
+"drop-loose1",
+"sfx/drop-loose1.mp3"
+],
+[
+"drop-loose2",
+"sfx/drop-loose2.mp3"
+],
+[
+"drop-loose3",
+"sfx/drop-loose3.mp3"
+]
+],
+"loud": 0
+},
+"rummage-runs": {
+"old": [
+[
+"rummage-runs1",
+"sfx/rummage-runs1.wav"
+],
+[
+"rummage-runs2",
+"sfx/rummage-runs2.wav"
+],
+[
+"rummage-runs3",
+"sfx/rummage-runs3.wav"
+]
+],
+"new": [
+[
+"rummage-runs1",
+"sfx/rummage-runs1.mp3"
+],
+[
+"rummage-runs2",
+"sfx/rummage-runs2.mp3"
+],
+[
+"rummage-runs3",
+"sfx/rummage-runs3.mp3"
+],
+[
+"rummage-runs4",
+"sfx/rummage-runs4.mp3"
+],
+[
+"rummage-runs5",
+"sfx/rummage-runs5.mp3"
+],
+[
+"rummage-runs6",
+"sfx/rummage-runs6.mp3"
+]
+],
+"loud": 0
+},
+"knot-walks": {
+"old": [
+[
+"knot-walks1",
+"sfx/knot-walks1.wav"
+],
+[
+"knot-walks2",
+"sfx/knot-walks2.wav"
+]
+],
+"new": [
+[
+"knot-walks1",
+"sfx/knot-walks1.mp3"
+],
+[
+"knot-walks2",
+"sfx/knot-walks2.mp3"
+],
+[
+"knot-walks3",
+"sfx/knot-walks3.mp3"
+],
+[
+"knot-walks4",
+"sfx/knot-walks4.mp3"
+]
+],
+"loud": 0
+},
+"hung-slides": {
+"old": [
+[
+"hung-slides1",
+"sfx/hung-slides1.mp3"
+],
+[
+"hung-slides2",
+"sfx/hung-slides2.mp3"
+],
+[
+"hung-slides3",
+"sfx/hung-slides3.mp3"
+]
+],
+"new": [
+[
+"hung-slides1",
+"sfx/hung-slides1.mp3"
+],
+[
+"hung-slides2",
+"sfx/hung-slides2.mp3"
+],
+[
+"hung-slides3",
+"sfx/hung-slides3.mp3"
+],
+[
+"hung-slides4",
+"sfx/hung-slides4.mp3"
+],
+[
+"hung-slides5",
+"sfx/hung-slides5.mp3"
+]
+],
+"loud": 0
+},
+"weigh-walks": {
+"old": [
+[
+"weigh-walks1",
+"sfx/weigh-walks1.mp3"
+],
+[
+"weigh-walks2",
+"sfx/weigh-walks2.mp3"
+],
+[
+"weigh-walks3",
+"sfx/weigh-walks3.mp3"
+]
+],
+"new": [
+[
+"weigh-walks1",
+"sfx/weigh-walks1.mp3"
+],
+[
+"weigh-walks2",
+"sfx/weigh-walks2.mp3"
+],
+[
+"weigh-walks3",
+"sfx/weigh-walks3.mp3"
+],
+[
+"weigh-walks4",
+"sfx/weigh-walks4.mp3"
+],
+[
+"weigh-walks5",
+"sfx/weigh-walks5.mp3"
 ]
 ],
 "loud": 0

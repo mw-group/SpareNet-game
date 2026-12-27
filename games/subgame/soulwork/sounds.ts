@@ -270,6 +270,9 @@ export const SOUNDS: Record<string, string> = {
   'rummage-runs1': 'sfx/rummage-runs1.mp3',
   'rummage-runs2': 'sfx/rummage-runs2.mp3',
   'rummage-runs3': 'sfx/rummage-runs3.mp3',
+  'rummage-runs4': 'sfx/rummage-runs4.mp3',
+  'rummage-runs5': 'sfx/rummage-runs5.mp3',
+  'rummage-runs6': 'sfx/rummage-runs6.mp3',
   'rummage-lands1': 'sfx/rummage-lands1.mp3',
   'rummage-lands2': 'sfx/rummage-lands2.mp3',
   'rummage-lands3': 'sfx/rummage-lands3.mp3',
@@ -376,6 +379,8 @@ export const SOUNDS: Record<string, string> = {
   'invert-walks3': 'sfx/invert-walks3.mp3',
   'knot-walks1': 'sfx/knot-walks1.mp3',
   'knot-walks2': 'sfx/knot-walks2.mp3',
+  'knot-walks3': 'sfx/knot-walks3.mp3',
+  'knot-walks4': 'sfx/knot-walks4.mp3',
   'gather-hauls': 'sfx/gather-hauls.wav',
   'air-link': 'sfx/air-link.wav',
   'air-padded': 'sfx/air-padded.wav',
@@ -608,8 +613,12 @@ export const SOUNDS: Record<string, string> = {
   'gust-doors2': 'sfx/gust-doors2.mp3',
   'home-in': 'sfx/home-in.mp3',
   'home-out': 'sfx/home-out.mp3',
-  'drop-loose': 'sfx/drop-loose.mp3',
-  'drop-fall': 'sfx/drop-fall.mp3',
+  'drop-loose1': 'sfx/drop-loose1.mp3',
+  'drop-loose2': 'sfx/drop-loose2.mp3',
+  'drop-loose3': 'sfx/drop-loose3.mp3',
+  'drop-fall1': 'sfx/drop-fall1.mp3',
+  'drop-fall2': 'sfx/drop-fall2.mp3',
+  'drop-fall3': 'sfx/drop-fall3.mp3',
   'drop-wardrobe': 'sfx/drop-wardrobe.mp3',
   'drop-bed': 'sfx/drop-bed.mp3',
   'drop-chairs': 'sfx/drop-chairs.mp3',
@@ -867,6 +876,8 @@ export const SOUNDS: Record<string, string> = {
   'weigh-walks1': 'sfx/weigh-walks1.mp3',
   'weigh-walks2': 'sfx/weigh-walks2.mp3',
   'weigh-walks3': 'sfx/weigh-walks3.mp3',
+  'weigh-walks4': 'sfx/weigh-walks4.mp3',
+  'weigh-walks5': 'sfx/weigh-walks5.mp3',
   'weigh-near1': 'sfx/weigh-near1.mp3',
   'weigh-near2': 'sfx/weigh-near2.mp3',
   'weigh-dies': 'sfx/weigh-dies.mp3',
@@ -882,6 +893,8 @@ export const SOUNDS: Record<string, string> = {
   'hung-slides1': 'sfx/hung-slides1.mp3',
   'hung-slides2': 'sfx/hung-slides2.mp3',
   'hung-slides3': 'sfx/hung-slides3.mp3',
+  'hung-slides4': 'sfx/hung-slides4.mp3',
+  'hung-slides5': 'sfx/hung-slides5.mp3',
   'hung-near1': 'sfx/hung-near1.mp3',
   'hung-near2': 'sfx/hung-near2.mp3',
   'hung-dies': 'sfx/hung-dies.mp3',
@@ -1164,13 +1177,13 @@ export const MUSIC: Record<string, string> = {
 };
 
 /** Sounds that come often and so exist in several variants: name1, name2 and so on. */
-const SEVERAL: Record<string, number> = { 'swing': 6, 'swing-heavy': 4, 'hit': 6, 'hit-heavy': 4, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 6, 'step-earth': 6, 'step-wood': 6, 'step-water': 6, 'step-iron': 6, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 4, 'gate-slam': 3, 'gate-swipe': 3, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'shove-windup': 2, 'rake-windup': 3, 'gust': 3, 'gust-doors': 2, 'step-junk': 6, 'beat': 3, 'shut-near': 2, 'shut-walks': 3, 'catch-near': 2, 'rummage': 4, 'rummage-runs': 3, 'rummage-lands': 4, 'count-': 6, 'tread-': 6, 'house-walks': 3, 'house-stamps': 2, 'ring-swings': 2, 'above': 4, 'below': 2, 'props-creak': 3, 'lean-near': 2, 'carve-near': 2, 'carve-strikes': 2, 'call-near': 2, 'call-': 4, 'ruler-steps': 2, 'ruler-falls': 2, 'ruler-sweeps': 2, 'ruler-counts': 2, 'anchor-rope': 2, 'drop-far': 3, 'plumb-swing': 3, 'hit-plumb': 4, 'ui-page': 3, 'ui-move': 4, 'ui-slip': 2, 'guide-cord': 3, 'guide-turns': 2, 'guide-lifts': 2, 'strike-lifts': 2, 'strike-high': 2, 'strike-low': 2, 'strike-dies': 2, 'ladle-walks': 3, 'ladle-near': 2, 'mis-gathers': 2, 'mis-steps-low': 2, 'mis-steps-high': 2, 'mis-steps-long': 2, 'mis-near': 2, 'trim-opens': 2, 'trim-cuts': 3, 'trim-circles': 3, 'trim-near': 2, 'lead-drips': 4, 'lead-step': 6, 'lead-cracks': 2, 'press-far': 3, 'below-lives': 3, 'pave-walks': 2, 'turn-walks': 3, 'turn-near': 2, 'sunk-moves': 3, 'home-stops': 3, 'home-again': 2, 'street-far': 2, 'door-scale': 2, 'window-shuts': 2, 'weigh-lands-pan': 2, 'weigh-walks': 3, 'weigh-near': 2, 'under-near': 3, 'hung-slides': 3, 'hung-near': 2, 'bear-walks': 2, 'bear-props': 2, 'bear-drags': 2, 'bear-quakes': 2, 'bear-shifts': 4, 'above-walks': 4, 'rope-hums': 3, 'morning': 3, 'invert-walks': 3, 'invert-near': 2, 'sweep-walks': 3, 'knot-near': 2, 'knot-walks': 2, 'gather-near': 2, 'gather-gives': 2, 'gather-ties': 3, 'chain-bears': 2, 'chain-drags': 2, 'joint-padded': 2, 'joint-bare': 2, 'step-link': 6, 'step-felt': 6, 'step-straw': 6, 'wall-answer': 3, 'listen-near': 2, 'linked-sways': 3, 'scrape-near': 2, 'scrape-walks': 2, 'hit-ladle': 3, 'hit-spike': 3, 'hit-pan': 3, 'hit-flat': 3, 'hit-post': 3, 'hit-board': 3, 'hit-spool': 3, 'hit-rust': 3, 'quilt-takes': 2, 'step-grass': 6, 'bed-water': 3, 'far-iron': 2, 'rest-near': 2, 'rest-walks': 2, 'plant-near': 2, 'copy-near': 2, 'copy-walks': 2, 'shade-cuts': 3, 'great-swing': 2, 'hit-great': 2, 'axe-swing': 2, 'hit-axe': 2, 'on-stone': 3, 'on-wood': 3, 'on-lead': 3, 'on-iron': 3, 'on-soft': 3, 'pole-air': 3, 'maul-air': 3, 'pole-bite': 3, 'maul-bite': 3, 'small-hammer-air': 3, 'step-stone-run': 6, 'step-stone-laden': 4, 'step-earth-run': 6, 'step-earth-laden': 4, 'step-wood-run': 6, 'step-wood-laden': 4, 'step-water-run': 6, 'step-water-laden': 4, 'step-iron-run': 6, 'step-iron-laden': 4, 'step-junk-run': 6, 'step-junk-laden': 4, 'step-link-run': 6, 'step-link-laden': 4, 'step-felt-run': 6, 'step-felt-laden': 4, 'step-straw-run': 6, 'step-straw-laden': 4, 'step-grass-run': 6, 'step-grass-laden': 4, 'step-mud': 6, 'step-mud-run': 6, 'step-mud-laden': 4, 'step-rope': 6, 'step-rope-run': 6, 'step-rope-laden': 4, 'step-slate': 6, 'step-slate-run': 6, 'step-slate-laden': 4, 'step-chalk': 6, 'step-chalk-run': 6, 'step-chalk-laden': 4, 'step-paper': 6, 'step-paper-run': 6, 'step-paper-laden': 4 };
-const last: Record<string, number> = {};
+const SEVERAL: Record<string, number> = { 'swing': 6, 'swing-heavy': 4, 'hit': 6, 'hit-heavy': 4, 'hit-iron': 3, 'block': 4, 'block-heavy': 2, 'parry': 3, 'riposte': 2, 'roll': 3, 'roll-heavy': 3, 'step-stone': 6, 'step-earth': 6, 'step-wood': 6, 'step-water': 6, 'step-iron': 6, 'gear': 4, 'land': 2, 'spent': 2, 'hurt': 4, 'drink': 2, 'foe-down': 3, 'opened': 2, 'stagger': 3, 'far-chain': 3, 'far-fall': 2, 'far-rope': 4, 'paper': 3, 'scale-small': 3, 'weight': 3, 'weight-left': 2, 'door-shut': 2, 'tied-near': 3, 'tied-windup': 2, 'tied-stone': 3, 'tied-dies': 2, 'laden-step': 4, 'laden-windup': 2, 'laden-blow': 2, 'laden-topple': 2, 'laden-dies': 2, 'hook-windup': 2, 'hook-throw': 2, 'hook-dies': 2, 'notice': 4, 'gate-voice': 4, 'gate-step': 4, 'gate-slam': 3, 'gate-swipe': 3, 'gate-spill': 3, 'gate-drift': 3, 'swoop-windup': 2, 'slap-windup': 3, 'slap': 3, 'reap-windup': 2, 'heave-knees': 2, 'tied-drag': 2, 'thrown-lead': 2, 'shove-windup': 2, 'rake-windup': 3, 'gust': 3, 'gust-doors': 2, 'step-junk': 6, 'beat': 3, 'shut-near': 2, 'shut-walks': 3, 'catch-near': 2, 'rummage': 4, 'rummage-runs': 6, 'rummage-lands': 4, 'count-': 6, 'tread-': 6, 'house-walks': 3, 'house-stamps': 2, 'ring-swings': 2, 'above': 4, 'below': 2, 'props-creak': 3, 'lean-near': 2, 'carve-near': 2, 'carve-strikes': 2, 'call-near': 2, 'call-': 4, 'ruler-steps': 2, 'ruler-falls': 2, 'ruler-sweeps': 2, 'ruler-counts': 2, 'anchor-rope': 2, 'drop-far': 3, 'plumb-swing': 3, 'hit-plumb': 4, 'ui-page': 3, 'ui-move': 4, 'ui-slip': 2, 'guide-cord': 3, 'guide-turns': 2, 'guide-lifts': 2, 'strike-lifts': 2, 'strike-high': 2, 'strike-low': 2, 'strike-dies': 2, 'ladle-walks': 3, 'ladle-near': 2, 'mis-gathers': 2, 'mis-steps-low': 2, 'mis-steps-high': 2, 'mis-steps-long': 2, 'mis-near': 2, 'trim-opens': 2, 'trim-cuts': 3, 'trim-circles': 3, 'trim-near': 2, 'lead-drips': 4, 'lead-step': 6, 'lead-cracks': 2, 'press-far': 3, 'below-lives': 3, 'pave-walks': 2, 'turn-walks': 3, 'turn-near': 2, 'sunk-moves': 3, 'home-stops': 3, 'home-again': 2, 'street-far': 2, 'door-scale': 2, 'window-shuts': 2, 'weigh-lands-pan': 2, 'weigh-walks': 5, 'weigh-near': 2, 'under-near': 3, 'hung-slides': 5, 'hung-near': 2, 'bear-walks': 2, 'bear-props': 2, 'bear-drags': 2, 'bear-quakes': 2, 'bear-shifts': 4, 'above-walks': 4, 'rope-hums': 3, 'morning': 3, 'invert-walks': 3, 'invert-near': 2, 'sweep-walks': 3, 'knot-near': 2, 'knot-walks': 4, 'gather-near': 2, 'gather-gives': 2, 'gather-ties': 3, 'chain-bears': 2, 'chain-drags': 2, 'joint-padded': 2, 'joint-bare': 2, 'step-link': 6, 'step-felt': 6, 'step-straw': 6, 'wall-answer': 3, 'listen-near': 2, 'linked-sways': 3, 'scrape-near': 2, 'scrape-walks': 2, 'hit-ladle': 3, 'hit-spike': 3, 'hit-pan': 3, 'hit-flat': 3, 'hit-post': 3, 'hit-board': 3, 'hit-spool': 3, 'hit-rust': 3, 'quilt-takes': 2, 'step-grass': 6, 'bed-water': 3, 'far-iron': 2, 'rest-near': 2, 'rest-walks': 2, 'plant-near': 2, 'copy-near': 2, 'copy-walks': 2, 'shade-cuts': 3, 'great-swing': 2, 'hit-great': 2, 'axe-swing': 2, 'hit-axe': 2, 'on-stone': 3, 'on-wood': 3, 'on-lead': 3, 'on-iron': 3, 'on-soft': 3, 'pole-air': 3, 'maul-air': 3, 'pole-bite': 3, 'maul-bite': 3, 'small-hammer-air': 3, 'step-stone-run': 6, 'step-stone-laden': 4, 'step-earth-run': 6, 'step-earth-laden': 4, 'step-wood-run': 6, 'step-wood-laden': 4, 'step-water-run': 6, 'step-water-laden': 4, 'step-iron-run': 6, 'step-iron-laden': 4, 'step-junk-run': 6, 'step-junk-laden': 4, 'step-link-run': 6, 'step-link-laden': 4, 'step-felt-run': 6, 'step-felt-laden': 4, 'step-straw-run': 6, 'step-straw-laden': 4, 'step-grass-run': 6, 'step-grass-laden': 4, 'step-mud': 6, 'step-mud-run': 6, 'step-mud-laden': 4, 'step-rope': 6, 'step-rope-run': 6, 'step-rope-laden': 4, 'step-slate': 6, 'step-slate-run': 6, 'step-slate-laden': 4, 'step-chalk': 6, 'step-chalk-run': 6, 'step-chalk-laden': 4, 'step-paper': 6, 'step-paper-run': 6, 'step-paper-laden': 4, 'drop-fall': 3, 'drop-loose': 3 };
+const last: Record<string, number[]> = {};
 let calls = 0;
-/** Plays an effect; of one with variants never the same twice in a row. */
+/** Plays an effect; of one with variants one that has rested: half of the others have been heard since. */
 export function hear(ctx: Ctx, name: string, options?: { volume?: number; rate?: number }): void {
   const n = SEVERAL[name];
-  if (n) { last[name] = ((last[name] ?? 0) + 1 + ((calls++ * 5) >> 2) % Math.max(1, n - 1)) % n; name += last[name] + 1; }
+  if (n) { const q = last[name] ??= Array.from({ length: n }, (_, i) => i + 1), one = q.splice(((calls++ * 5) >> 2) % Math.ceil(n / 2), 1)[0]; q.push(one); name += one; }
   // The menus and the notes are not in the place he stands in.
   ctx.audio.play(name, name.startsWith('ui-') ? { ...options, echo: 0 } : options);
 }

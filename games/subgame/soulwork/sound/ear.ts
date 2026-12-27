@@ -158,7 +158,10 @@ const LEVEL: Record<string, number> = {
   'strike-dies': 0.54, 'ladle-dies': 0.6, 'mis-dies': 0.54, 'trim-dies': 0.85, 'hung-dies': 0.56, 'mis-scatters': 0.55, 'strike-ring': 0.72, 'strike-amiss': 0.85, 'ladle-pours': 0.8, 'mis-hit-high': 0.85, 'pave-slams': 0.58, 'invert-drops': 0.8, 'listen-strikes': 0.8,
   'bear-knee': 0.8, 'floor-goes': 0.85, 'bear-sinks': 0.85, 'bear-lump': 0.85, 'bear-crushes': 0.9, 'weigh-returns': 0.8, 'weigh-lands-pan': 0.85,
   // In the Mud Bed the blow that felled it covered its fall, and wading was no louder than grass.
-  'plant-falls': 1.6, 'step-water': 1.4 };
+  'plant-falls': 1.6,
+  // His steps against the airs, measured over their loudest tenth of a second in all ten areas (art-tool/build/p08/ten.py): most floors were no louder than the wind, the plate of the chain fifteen decibels above the others. A run and a load as at a walk.
+  'step-stone': 1.5, 'step-slate': 1.5, 'step-chalk': 1.4, 'step-wood': 1.55, 'step-iron': 1.33, 'step-link': 0.52, 'step-water': 1.6, 'step-straw': 0.7, 'step-felt': 0.57, 'step-earth': 1.7, 'step-mud': 1.65, 'step-rope': 1.7, 'step-paper': 1.7 };
+const level = (name: string): number => LEVEL[name] ?? LEVEL[name.replace(/^(step-\w+)-(run|laden)$/, '$1')] ?? 1;
 /** What answers when his weapon bites: stone, wood, lead, iron; everybody else is cloth and body. A figure of lead that is still soft is told by its phase (`made`). */
 const MADE: Record<string, string> = { leadback: 'lead', striker: 'lead', shutin: 'wood', household: 'wood', paving: 'stone' };
 /** The same for what stands in the way, by the look of the wall; what is not here is stone. */
@@ -255,8 +258,8 @@ const FINER: Record<string, Record<string, string>> = { '': { mud: 'mud', cord: 
 /** Every sound by its name without the number of its variant. */
 const HAVE = new Set(Object.keys(SOUNDS).map((n) => n.replace(/\d+$/, '')));
 /** How far a kind of place is heard, and how loud. */
-const AIR: Record<string, number> = { 'air-pit': 0.95, 'air-gate': 0.45, 'air-hall': 0.7, 'air-cliff': 0.36, 'air-field': 0.8, 'air-heap-top': 0.9, 'air-heap-in': 1, 'air-below-pan': 1, 'air-shaft': 0.6, 'air-stairs': 0.68, 'air-foundry': 0.62, 'air-outside': 0.65, 'air-leadway': 0.68, 'air-press': 0.6, 'air-porch': 0.65, 'air-old': 1, 'air-street': 0.65, 'air-under': 0.65, 'air-well': 0.65, 'air-turn': 0.65,
-  'air-float': 0.75, 'air-rooms': 0.85, 'air-court': 0.65, 'air-dome': 0.85, 'air-ropes': 0.85, 'air-link': 0.7, 'air-padded': 0.9, 'air-gap': 0.6, 'air-bed': 0.8, 'air-paper': 0.8, 'air-beam': 0.9 };
+const AIR: Record<string, number> = { 'air-pit': 0.95, 'air-gate': 0.45, 'air-hall': 0.7, 'air-cliff': 0.36, 'air-field': 1, 'air-heap-top': 0.75, 'air-heap-in': 1, 'air-below-pan': 1, 'air-shaft': 0.72, 'air-stairs': 0.85, 'air-foundry': 0.62, 'air-outside': 0.65, 'air-leadway': 0.68, 'air-press': 0.6, 'air-porch': 0.65, 'air-old': 1, 'air-street': 0.65, 'air-under': 0.56, 'air-well': 0.65, 'air-turn': 0.52,
+  'air-float': 0.75, 'air-rooms': 0.85, 'air-court': 0.65, 'air-dome': 0.68, 'air-ropes': 0.64, 'air-link': 0.7, 'air-padded': 0.9, 'air-gap': 0.6, 'air-bed': 1, 'air-paper': 1, 'air-beam': 1 };
 /** What answers a sound there: stone, a well, iron, a small room, mist. Levels measured with his own steps and blows (docs/ECHO.md). */
 const ECHO = { hall: { seconds: 2, bright: 3500, level: 0.55 }, well: { seconds: 3, bright: 2200, level: 0.5, wait: 0.06 }, iron: { seconds: 1.4, bright: 6000, level: 0.6 }, room: { seconds: 0.4, bright: 3500, level: 0.9 }, mist: { seconds: 0.25, bright: 1200, level: 0.55 } };
 /** Where that is. A place that is not here does not answer: under the open sky, on felt and straw, between paper. */
@@ -600,7 +603,7 @@ export class Ear {
       // Many at once are each a little softer, else the sum breaks.
       // More than seven in a quarter of a second no ear can tell apart: what was heard a moment ago is left out then, unless it is a sign or his own.
       this.lately = this.lately.filter((t) => this.clockT - t < 0.25); if (this.lately.length >= 5 && soon && !this.signs.has(name) && !OWN_NEWS.test(name)) continue; this.lately.push(this.clockT);
-      const first = this.signs.has(name), v = Math.min(1, o.volume * (LEVEL[name] ?? 1) * (first ? SIGN.lifts : this.signT > 0 && !OWN_NEWS.test(name) && !this.falls.has(name) ? SIGN.softer : 1)), room = first ? 1 : Math.max(0.65, Math.min(1, CROWD / (this.crowd + v))); this.crowd += v;
+      const first = this.signs.has(name), v = Math.min(1, o.volume * level(name) * (first ? SIGN.lifts : this.signT > 0 && !OWN_NEWS.test(name) && !this.falls.has(name) ? SIGN.softer : 1)), room = first ? 1 : Math.max(0.65, Math.min(1, CROWD / (this.crowd + v))); this.crowd += v;
       hear(this.ctx, name, { volume: v * room, rate: soon ? o.rate * (1 + (Math.random() * 2 - 1) * BENDS) : o.rate });
     }
     this.now.clear(); this.signs.clear(); this.falls.clear(); this.kept.clear(); this.signT -= dt;
@@ -799,7 +802,7 @@ export class Ear {
     const line = this.w.rope, draws = !!line?.hauls && line.taut && this.w.hero.stance !== 'dead';
     if (draws && !this.reel) { this.reel = this.ctx.audio.loop('gather-hauls', { volume: 0.8 }); } else if (!draws && this.reel) { this.reel.stop(0.12); this.reel = null; }
     // The drums are his wish to strike. While it holds up its hands, and once it sits, there are none.
-    const s = this.w.boss; if (this.drums && s?.sort === 'shadow') { if (s.stance === 'act' && ['asks', 'goes-down', 'waits'].includes(s.move)) this.stills = 0.3; else this.stills -= dt; const calm = this.stills > 0; this.music(calm || this.w.hero.stance === 'dead' ? '' : SONGS.shadow[s.hp / s.hpMax < 0.5 ? 1 : 0], calm ? 1 : 0.3, BATTLE); return; }
+    const s = this.w.boss; if (this.drums && s?.sort === 'shadow') { if (s.stance === 'act' && ['asks', 'goes-down', 'waits'].includes(s.move)) this.stills = 0.3; else this.stills -= dt; const calm = this.stills > 0; this.music(calm || this.w.hero.stance === 'dead' ? '' : SONGS.shadow[s.hp / s.hpMax < 0.5 ? 1 : 0], calm ? 0.12 : 0.3, BATTLE); return; }
     const b = this.w.boss; if (!b || b.stance === 'dead' || !GREAT.has(this.song)) return; const own = SONGS[b.sort];
     if (own && ENDS[b.sort]) { this.music(own[this.phase(b)] ?? own[own.length - 1], 2.5, BATTLE); if ((this.voiceT -= dt) <= 0) { this.voiceT = 8 + Math.random() * 7; if (b.stance === 'idle') this.play(b.sort === 'gatherer' ? 'gather-near' : 'bear-shifts', b, 0.8, 1, 60); } return; }
     if (own && b.sort !== 'swallower') { this.music(own[this.second ? 1 : 0], 2.5, BATTLE); return; }

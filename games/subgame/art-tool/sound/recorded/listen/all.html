@@ -5,10 +5,18 @@ main{max-width:860px;margin:0 auto;padding:36px 20px 80px}h1{font-size:26px;marg
 details{border-top:1px solid #2a2b2e}summary{padding:12px 0;font-size:18px;cursor:pointer}summary small{color:#9b978e;font-size:13px;margin-left:10px}
 .r{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #222326}.r span{overflow-wrap:anywhere;color:#b9b5ac}
 button{font:inherit;font-size:15px;color:#d9d6cf;background:#26282b;border:1px solid #3a3c40;border-radius:6px;padding:7px 14px;cursor:pointer;min-width:76px;min-height:40px}button:hover{background:#303236}button.new{border-color:#80683c;color:#ecd3a0}button:disabled{visibility:hidden}
-</style><main><h1>整套新声音</h1><p>游戏里现在的每一个声音，左边是换之前的，右边是真实录音。每点一次换一个变化。同一时间只放一个，再点一下“停”。<a href="./">回到对照页</a></p><p><button id="stop">停</button></p><div id="all"></div></main>
+h2{font-size:20px;margin:26px 0 4px;font-weight:600}#whole p{display:flex;flex-wrap:wrap;gap:8px}#whole p:first-of-type,#now{display:block!important}button.on{background:#4a3d22;border-color:#ecd3a0;color:#ecd3a0}
+</style><main><h1>整套新声音</h1><p>游戏里现在的每一个声音，左边是换之前的，右边是真实录音。每点一次换一个变化。同一时间只放一个，再点一下“停”。<a href="./">回到对照页</a></p><p><button id="stop">停</button></p><section id="whole" hidden><h2>整条混音</h2><p>十片各走一段：脚步、怪、环境声、曲子、出招提示都在一起，和游戏里一样响。两条是同一段路，点片名跳到那一片；换“调前”“调后”时接着同一处放。</p><p id="tw"></p><p id="pl"></p><p id="now"></p></section><div id="all"></div></main>
 <script type="module">
 const G=await(await fetch('all.json')).json(),A=new Audio(),at={};document.getElementById('stop').onclick=()=>A.pause()
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 const btn=(x,c,l,k)=>{const b=el('button',c,x);if(!l){b.disabled=true;return b}b.onclick=()=>{const i=at[k]=((at[k]??-1)+1)%l.length;A.src=l[i];A.play()};return b}
+// The whole mixes: both are fetched entirely, because this small server cannot begin in the middle of a file.
+fetch('whole.json').then(r=>r.ok?r.json():null).then(w=>{if(!w)return;const $=i=>document.getElementById(i),M=new Audio(),url={};let which='after',go=0;$('whole').hidden=false
+const put=async(k,t)=>{const n=++go;A.pause();M.pause();which=k;mark();if(!url[k]){$('now').textContent='正在取这一条……';url[k]=URL.createObjectURL(await(await fetch(w[k])).blob())}if(n!==go)return;M.src=url[k];M.currentTime=t;M.play();mark()}
+const T=[['before','调前'],['after','调后']].map(([k,x])=>{const b=el('button',k==='after'?'new':'',x);b.onclick=()=>put(k,M.currentTime||0);$('tw').append(b);return[k,b]}),h=el('button','','停');h.onclick=()=>{go++;M.pause()};$('tw').append(h)
+const P=w.places.map(([x,t])=>{const b=el('button','',x);b.onclick=()=>put(which,t);$('pl').append(b);return[t,b,x]})
+const mark=()=>{const t=M.currentTime,i=P.findLastIndex(q=>q[0]<=t+.01);T.forEach(([k,b])=>b.classList.toggle('on',k===which));P.forEach((q,j)=>q[1].classList.toggle('on',j===i&&!M.paused));$('now').textContent=M.paused?'':`${which==='after'?'调后':'调前'}，${P[i]?.[2]??''}，${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`}
+M.ontimeupdate=mark;M.onpause=mark;A.addEventListener('play',()=>{go++;M.pause()});document.getElementById('stop').addEventListener('click',()=>{go++;M.pause()});mark()}).catch(()=>{})
 for(const g of G){const d=el('details'),s=el('summary','',g.name);s.append(el('small','',g.rows.length+' 种'));d.append(s);d.addEventListener('toggle',()=>{if(d.children.length>1)return;for(const r of g.rows){const q=el('div','r');q.append(el('span','',r.n),btn('旧','',r.old,r.n+'o'),btn('新','new',r.new,r.n+'n'));d.append(q)}});document.getElementById('all').append(d)}
 </script></html>
