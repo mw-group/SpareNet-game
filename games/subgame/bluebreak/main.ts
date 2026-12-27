@@ -54,6 +54,7 @@ async function overScene(ctx: Ctx, data?: unknown): Promise<void> {
 const key = (label: string, keys: string[], player: 1 | 2 = 1): ActionDef => ({ kind: 'button', label: label, keys: keys, player: player });
 const LOOKS = Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['b' + i, { frames: [i], fps: 60, loop: false }]));
 export default defineGame({
+  musicFade: true,
   screen: { width: W, height: H, orientation: 'portrait' },
   assets: { later: LATER, images: IMAGES, sheets: { bullets: { file: 'bullets.png', frameWidth: 64, frameHeight: 64, anims: LOOKS } }, sounds: SOUNDS, music: MUSIC, fonts: { sign: 'sign.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' } },
   actions: {
