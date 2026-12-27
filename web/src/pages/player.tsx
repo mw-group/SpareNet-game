@@ -575,7 +575,8 @@ function Player({ game, onScore, onGate, onRoom, actions, watch, onWatch, onShow
       }
       // The game asks whether advertising is off for this player (a subscriber). See engine/cocos/ads.ts.
       // That question is also the sign that the game has (re)started: a show that is on is handed to it again.
-      if (e.data.mw === 'ads_ask') { frame.current?.contentWindow?.postMessage({ mw: 'ads_off', on: !!me?.plus }, '*'); showRef.current.again(); return; }
+      // A game that is not listed yet is somebody's work being tried out (the studio's preview): no advertising there either.
+      if (e.data.mw === 'ads_ask') { frame.current?.contentWindow?.postMessage({ mw: 'ads_off', on: !!me?.plus || game.status !== 'listed' }, '*'); showRef.current.again(); return; }
       // Showing live: the game says how many watch; a frame that watches says whether the picture is there.
       if (e.data.mw === 'live_state') { showRef.current.heard(Number(e.data.watching) || 0); return; }
       if (e.data.mw === 'live_watch') { if (e.data.state === 'waiting' || e.data.state === 'on' || e.data.state === 'end') onWatch?.(e.data.state); return; }
@@ -592,7 +593,7 @@ function Player({ game, onScore, onGate, onRoom, actions, watch, onWatch, onShow
     };
     window.addEventListener('message', on);
     return () => window.removeEventListener('message', on);
-  }, [t, me, game.id]);
+  }, [t, me, game.id, game.status]);
 
   const portrait = game.orientation === 'portrait';
   const playing = (started || (!!watch && !game.gate)) && state === 'ready';
@@ -667,7 +668,7 @@ function Player({ game, onScore, onGate, onRoom, actions, watch, onWatch, onShow
   const closeSettings = () => { setSettings(false); tell({ mw: 'pause', on: false }); frame.current?.focus(); };
   useEffect(() => { setSettings(false); }, [round, started, game.id]);
 
-  const sideAds = portrait && !full && !me?.plus;
+  const sideAds = portrait && !full && !me?.plus && game.status === 'listed';
   // The frame has the game's own shape, so the game fills it and nothing is left beside it.
   const [gw, gh] = game.screen?.[0] > 0 && game.screen?.[1] > 0 ? game.screen : portrait ? [540, 960] : [960, 540];
   const home = <IconButton label={t('player.backToHome')} onClick={() => { leaveFull(); navigate('/'); }}><Home size={19} /></IconButton>;
@@ -968,8 +969,8 @@ export function GamePage({ id }: { id: string }) {
         {!listed && <div className="mb-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-[14px] text-warn">{t('player.onlyYouAndThe')}</div>}
         {watch && <WatchStrip gameId={game.id} show={watch} state={watchState} />}
         <Player game={game} onScore={() => setScored((n) => n + 1)} onGate={page.reload} onRoom={setGameRoom} actions={actions} watch={watch} onWatch={setWatchState} onShow={setMyShow} />
-        <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>
-        <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>
+        {listed && <div className="mt-3 hidden sm:block"><AdSlot place="game-below" size="728x90" /></div>}
+        {listed && <div className="mt-3 sm:hidden"><AdSlot place="game-below" size="320x50" /></div>}
         <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight">{game.title}</h1>
@@ -998,7 +999,7 @@ export function GamePage({ id }: { id: string }) {
         {/* In a call, or invited to one, this side belongs to the friends: their pictures stand where the board and other games were. */}
         <LiveList gameId={game.id} mine={myShow} watching={watch} />
         {beside && <CallPanel call={call} gameId={game.id} gameRoom={gameRoom} />}
-        {!beside && <AdSlot place="game-aside" size="300x250" />}
+        {!beside && listed && <AdSlot place="game-aside" size="300x250" />}
         {!beside && <RankCard gameId={game.id} turn={scored} />}
         {!beside && !!more.length && (
           <div>
