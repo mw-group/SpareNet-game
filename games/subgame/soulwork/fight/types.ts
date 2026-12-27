@@ -173,6 +173,8 @@ export interface Build {
   moves: Record<string, Move>;
   shield: Shield | null;
   drinks: number; heal: number;
+  /** With the flask empty he swallows this much of the weight he carries instead. */
+  tongue?: number;
   /** A light blow does not spill the drink. */
   sip?: boolean;
   /** Hooks and hands find no hold. */

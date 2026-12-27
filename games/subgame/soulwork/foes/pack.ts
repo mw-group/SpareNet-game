@@ -46,7 +46,9 @@ interface Mind {
   /** Seconds since the hero left its room. */
   away: number;
   /** Something fell there: it goes to look. `t`: seconds since it heard it, `there`: seconds it has stood and looked. */
-  lure: { x: number; z: number; t: number; there: number } | null;
+  lure: { x: number; z: number; t: number; there: number; star?: boolean } | null;
+  /** The beam star called it away: back to its place it looks for the way too, whatever the area. */
+  led?: boolean;
   /** A blind one: where it heard him last, and seconds since. */
   heard: { x: number; z: number; ago: number } | null;
   /** Legs broken, and whether it stood open a step ago; pieces lost that it has not yet looked after. */
@@ -90,6 +92,10 @@ interface Mind {
 }
 /** How far a falling piece of lead is heard, and how long one stands over it. */
 const DROP = 8, LOOK = 3;
+/** The same for the weight he lays down while he wears the beam star. Longer than most of them see, or it would only call those who have found him anyway. */
+const STAR = 14, STARES = 5;
+/** Something came down. `star`: the hero's own heap, laid down with the beam star on him. */
+interface Thud { at: { x: number; y: number; z: number }; who: Body | null; star?: boolean }
 /** Metres within which a blind one hears somebody land, and seconds of silence after which it has lost him. */
 /** From this many seconds before it lands a blow counts as a slow one (only for the one that fights like him). */
 const SLOW = 0.36;
@@ -127,9 +133,9 @@ export class Pack {
   /** Pieces it has lost: lumps, broken legs, those who stood in the ring. */
   shed(id: number): number { const m = this.minds.get(id); return m ? m.shed + m.broken : 0; }
   private born: { sort: string; count: number; x: number; y: number; z: number; face: number; lie: number }[] = [];
-  private fell: { at: { x: number; y: number; z: number }; who: Body | null }[] = [];
+  private fell: Thud[] = [];
   /** Something was thrown and came down here; `who`: the one it struck. That one wakes, the others near by go and look. Bosses do not care. */
-  hear(at: { x: number; y: number; z: number }, who: Body | null = null): void { this.fell.push({ at, who }); }
+  hear(at: { x: number; y: number; z: number }, who: Body | null = null, star = false): void { this.fell.push({ at, who, star }); }
   wake(id: number): void { const m = this.minds.get(id); if (m) m.awake = true; }
 
   step(dt: number, hero: HeroBody, foes: Body[], field?: Field): Map<number, Order> {
@@ -168,22 +174,22 @@ export class Pack {
   /** The height from which the hero is falling just now. */
   private high: number | null = null;
   /** A blind one: steps, blows, somebody who lands, something that falls. The nearest noise wins, and a loud one over a soft one. */
-  private listens(dt: number, f: Body, hero: HeroBody, noise: number, down: number, thuds: { at: { x: number; y: number; z: number }; who: Body | null }[], field?: Field): void {
+  private listens(dt: number, f: Body, hero: HeroBody, noise: number, down: number, thuds: Thud[], field?: Field): void {
     const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(hero.x - f.x, hero.z - f.z), level = Math.abs(hero.y - f.y) < 3;
     if (m.heard) m.heard.ago += dt;
     const moves = Math.hypot(hero.vx, hero.vz) > 0.3 || hero.busy === 'swing' || hero.busy === 'roll' || hero.busy === 'drink';
     let at: { x: number; z: number } | null = null;
     if (hero.stance !== 'dead' && ((level && moves && d < s.hears * noise) || (level && f.stance === 'hurt') || (down > 1 && d < THUD))) at = hero;
-    for (const n of thuds) if (n.who === f || (Math.hypot(n.at.x - f.x, n.at.z - f.z) < THUD && Math.abs(n.at.y - f.y) < 3)) at = n.at;
+    for (const n of thuds) if (n.star && m.awake) continue; else if (n.who === f || (Math.hypot(n.at.x - f.x, n.at.z - f.z) < THUD && Math.abs(n.at.y - f.y) < 3)) at = n.at;
     if (at) { m.heard = { x: at.x, z: at.z, ago: 0 }; if (!m.awake) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }
     else if (m.awake && (!m.heard || m.heard.ago > SILENCE || hero.stance === 'dead')) { m.awake = false; m.heard = null; field?.tell({ t: 'lost', who: f }); }
   }
 
   /** Only what rings on its own sheet of iron: the last noise counts. */
-  private harks(dt: number, f: Body, hero: HeroBody, thuds: { at: { x: number; y: number; z: number } }[], field?: Field): void {
+  private harks(dt: number, f: Body, hero: HeroBody, thuds: Thud[], field?: Field): void {
     const m = this.minds.get(f.id) as Mind, q = this.sorts[f.sort].rings as NonNullable<Sort['rings']>, mine = field?.plate?.(f) ?? null; if (m.heard) m.heard.ago += dt; if (!field || mine === null) return;
     const r = field.rung; let at: { x: number; z: number } | null = r && r.plate === mine && field.now - r.now < this.dt * 1.5 && hero.stance !== 'dead' ? r : null;
-    for (const n of thuds) if (field.plate?.(n.at) === mine) at = n.at;
+    for (const n of thuds) if (field.plate?.(n.at) === mine && !(n.star && m.awake)) at = n.at;
     if (at) { m.heard = { x: at.x, z: at.z, ago: 0 }; if (!m.awake) { m.awake = true; m.wait = 0.15; field.tell({ t: 'notice', who: f }); } }
     else if (m.awake && (!m.heard || m.heard.ago > q.quiet || hero.stance === 'dead')) { m.awake = false; m.heard = null; field.tell({ t: 'lost', who: f }); }
   }
@@ -205,10 +211,11 @@ export class Pack {
       if (this.sorts[f.sort].blind || this.sorts[f.sort].rings) continue;
       const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], d = Math.hypot(n.at.x - f.x, n.at.z - f.z);
       if (s.hangs && n.who === f) m.cut = true;
+      if (n.star && m.awake) continue;
       if (m.awake && s.tidies && d < s.tidies.far && Math.abs(n.at.y - f.y) < 1.5 && this.now > m.tidied + s.tidies.cool) { m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 }; continue; }
       if (m.awake || s.boss) continue;
       if (n.who === f) { m.awake = true; m.lure = null; field?.tell({ t: 'notice', who: f }); }
-      else if (d < DROP && Math.abs(n.at.y - f.y) < 3) m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0 };
+      else if (d < (n.star ? STAR : DROP) && Math.abs(n.at.y - f.y) < 3) { m.lure = { x: n.at.x, z: n.at.z, t: 0, there: 0, star: n.star }; if (n.star) m.led = true; }
     }
     for (const f of alive) {
       if (this.sorts[f.sort].blind || this.sorts[f.sort].rings) continue;
@@ -307,6 +314,7 @@ export class Pack {
       if (p0 && back <= 0.4) m.leg++;
       if (back > 0.4) { o.face = bearing(f, goal); o.turn = s.turn; walk(o, o.face, p.speed * 0.6); }
       else { o.face = m.home.face; o.turn = s.turn * 0.5; }
+      if (back <= 0.4) m.led = false;
       return o;
     }
 
@@ -797,9 +805,11 @@ export class Pack {
     const l = m.lure as NonNullable<Mind['lure']>, far = Math.hypot(l.x - f.x, l.z - f.z), to = bearing(f, l);
     l.t += dt; o.turn = s.turn; if (far > 0.2) o.face = to;
     const x = f.x + Math.sin(to / DEG) * (s.radius + 0.5), z = f.z + Math.cos(to / DEG) * (s.radius + 0.5), floor = field ? field.ground.floorAt(x, z, f.y + 0.5) : f.y;
-    const goes = far > s.radius + 0.5 && l.t < 1.5 + DROP / pace && floor !== null && Math.abs(floor - f.y) < 0.6;
+    const goes = far > s.radius + 0.5 && (l.star ? l.t < 2 + STAR * 1.5 / pace && !(m.path && m.path.not > this.now) : l.t < 1.5 + DROP / pace) && floor !== null && Math.abs(floor - f.y) < 0.6;
     if (l.t < 0.5) return;
-    if (goes && !l.there) { if (Math.abs(angle(to - f.face)) < 40) walk(o, to, pace); } else if ((l.there += dt) > LOOK) m.lure = null;
+    // On its way round something: `goes` says where to.
+    if (l.star && !l.there && m.path?.way.length && far > s.radius + 0.5 && l.t < 2 + STAR * 1.5 / pace) { walk(o, to, pace); return; }
+    if (goes && !l.there) { if (Math.abs(angle(to - f.face)) < 40) walk(o, to, pace); } else if ((l.there += dt) > (l.star ? STARES : LOOK)) m.lure = null;
   }
 
   /** Those of the first three areas, and whatever came out of them. */
@@ -833,7 +843,7 @@ export class Pack {
   }
   /** Who walks against a wall, a box, a stair looks for the way round it; who finds none stands still, and after a while lets him go. */
   private goes(dt: number, f: Body, hero: HeroBody, o: Order, field: Field): void {
-    const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], how = this.ways(f); if (!how || s.under || s.rings || s.paves || (how < 2 && s.boss)) return;
+    const m = this.minds.get(f.id) as Mind, s = this.sorts[f.sort], led = !!m.led && !m.awake, how = led ? 2 : this.ways(f); if (!how || (s.under && !led) || s.rings || s.paves || (how < 2 && s.boss)) return;
     const w = m.path ??= { held: 0, x: f.x, z: f.z, v: 0, way: [], to: { x: f.x, z: f.z }, not: 0, looked: 0, flip: -9, none: 0, bored: 0 }, v = Math.hypot(o.vx, o.vz), on = Math.hypot(f.x - w.x, f.z - w.z);
     const free = f.stance === 'idle' && f.way === 'ground' && f.stop <= 0; if (!free) { w.held = 0; w.v = 0; w.x = f.x; w.z = f.z; if (f.stance === 'act') w.none = 0; return; }
     w.held = w.v > 0.3 && on < w.v * dt * 0.3 ? w.held + dt : Math.max(0, w.held - dt * 2); w.x = f.x; w.z = f.z;

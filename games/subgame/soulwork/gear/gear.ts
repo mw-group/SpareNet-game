@@ -201,6 +201,7 @@ export function build(d: Deeds, hot = false): Worn {
     // Without a shield the weapon itself is held up.
     shield: B.shields[w?.both ? 'blade' : worn.left ?? 'blade'] ?? null,
     ...flaskHolds(flask(d)),
+    ...(traits.has('lead-tongue') ? { tongue: T.traits['lead-tongue'] } : {}),
     sip: traits.has('sure-drink'), slick: traits.has('no-hook'),
     ghost: load === 'light' && traits.has('empty-pan') && d.weight === 0 ? T.traits['empty-pan'] : 0,
     firm: traits.has('rooted') ? T.traits.rooted : 0,

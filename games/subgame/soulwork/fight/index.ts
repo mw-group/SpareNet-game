@@ -276,7 +276,7 @@ function walking(f: Field, w: Wish, dt: number): void {
 function answer(f: Field, w: Wish): boolean {
   const h = f.hero, m = mind(h), want = m.want;
   if (want === 'roll') { m.want = ''; return roll(f, w); }
-  if (want === 'drink') { m.want = ''; if ((m.build as Build).drinks <= 0) return false; if (h.drinks <= 0) { f.tell({ t: 'empty', who: h }); return false; } stance(h, 'act', 'drink'); m.mv = null; m.bitten = false; h.busy = 'drink'; h.running = false; return true; }
+  if (want === 'drink') { m.want = ''; if ((m.build as Build).drinks <= 0) return false; if (h.drinks <= 0 && !swallows(f)) { f.tell({ t: 'empty', who: h }); return false; } stance(h, 'act', 'drink'); m.mv = null; m.bitten = false; h.busy = 'drink'; h.running = false; return true; }
   if (want === 'toss') { m.want = ''; stance(h, 'act', 'toss'); m.mv = null; m.bitten = false; h.busy = 'free'; h.running = false; m.gx = m.gz = 0; return true; }
   if (want !== 'light' && want !== 'heavy') return false;
   m.want = '';
@@ -312,6 +312,8 @@ function roll(f: Field, w: Wish): boolean {
   if (!spend(f, back ? C.cost.backstep : C.cost.roll)) return false;
   away(f, w, back); return true;
 }
+/** What he can swallow of the weight he carries when the flask is empty; 0: he has not the tongue for it, or not enough on him. */
+function swallows(f: Field): number { const n = mind(f.hero).build?.tongue ?? 0; return f.weight >= n ? n : 0; }
 /** What he laid down no longer holds him: one step back, if what he wears lets him. */
 export function yields(f: Field): void { const h = f.hero; if (mind(h).build?.yields && h.stance === 'idle' && h.way === 'ground') away(f, { x: 0, z: 0 }, true); }
 function away(f: Field, w: { x: number; z: number }, back: boolean): void {
@@ -360,7 +362,7 @@ function busy(f: Field, w: Wish, dt: number): void {
   const a = act(h), T = a?.time ?? 0.5;
   if (h.move === 'drink') {
     const n = Math.min(1, Math.hypot(w.x, w.z)); if (n > 0.1) { h.vx += w.x / Math.max(1, n) * C.speed.drink; h.vz += w.z / Math.max(1, n) * C.speed.drink; face(h, h.target ? bearing(h, h.target) : Math.atan2(w.x, w.z) * DEG, 300, dt); }
-    if (!m.bitten && h.t >= C.gulp) { m.bitten = true; h.drinks--; h.hp = Math.min(h.hpMax, h.hp + (m.build as Build).heal); f.tell({ t: 'drank', who: h }); }
+    if (!m.bitten && h.t >= C.gulp) { m.bitten = true; const n = h.drinks > 0 ? 0 : swallows(f); if (h.drinks > 0 || n) { if (n) f.weight -= n; else h.drinks--; h.hp = Math.min(h.hpMax, h.hp + (m.build as Build).heal); f.tell({ t: 'drank', who: h }); } else f.tell({ t: 'empty', who: h }); }
   }
   if (h.move === 'toss' && !m.bitten) {
     const to = h.target ?? m.aim; if (to) face(h, bearing(h, to), 720, dt);
