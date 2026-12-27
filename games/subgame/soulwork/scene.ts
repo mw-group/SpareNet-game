@@ -602,7 +602,8 @@ export class Scene {
   }
   /** Coming down from a height is seen in the knees. */
   landed(b: Body): void { const p = b === this.world.hero ? this.hero : this.bodies.get(b.id); if (p instanceof Figure) p.show('land'); }
-  /** The hero does this once, if he is left the time. */
+  /** Metres from where it is up to the ceiling, 0 where there is none within its reach. As the foes themselves count it (foes/pack.ts). */
+  private roof(b: Body): number { const k = this.world.ground.ray({ x: b.x, y: b.y + 1.6, z: b.z }, { x: b.x, y: b.y + 6, z: b.z }), h = 1.6 + 4.4 * k; return k >= 1 || h > 4.2 ? 0 : h; }
   /** A foe that swells or shrinks does so before the eye, within a second. */
   private sizes = new Map<number, number>();
   private swell(b: Body, p: Puppet | BoxFoe | Figure | Family, dt: number): void {
@@ -612,6 +613,7 @@ export class Scene {
   }
   /** He takes the shadow off the scale (lift-down.ts). */
   lift: LiftDown | null = null;
+  /** The hero does this once, if he is left the time. */
   shows(clip: 'take' | 'push' | 'wake'): void { if (this.hero instanceof Figure) this.hero.show(clip); }
   seat(): void { if (this.hero instanceof Figure) this.hero.seat(); }
   /** How far it is to the wall before him and to the one behind, breast-high, at most two metres. */
@@ -722,7 +724,7 @@ export class Scene {
       const near = f !== target || d < f.r + 0.5 ? f.r + (p.visible ? 0.55 : 0.85) : 0; if (d < near && look.eye.y < f.y + f.lift + f.tall + 0.3) { p.visible = false; continue; }
       if (f !== target && this.hides(f, look, p.visible)) { p.visible = false; continue; }
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
-      const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, home: w.place(f)?.yaw, shed: w.parts.shed(f), now: w.now };
+      const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, home: w.place(f)?.yaw, shed: w.parts.shed(f), now: w.now, roof: FIGURES[f.sort]?.foe?.ceils ? this.roof(f) : 0, hauls: w.rope?.held === f && w.rope.since < 0.3 };
       if (f.tall > 3) this.spout(f, dt);
       if (p instanceof Family) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), mood); } else if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; if (FIGURES[f.sort]?.ink) { p.copies(this.arms.right); p.dress(show); p.down = this.lift?.it === f ? this.lift : null; } p.update(this.lift ? Math.max(dt, real) : dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }

@@ -402,9 +402,9 @@ export class Pack {
     m.away = d > 4.5 ? m.away + dt : 0; if (m.away > 1.6) { m.away = 0; this.begin(o, f, m, s, q.shell, 1); return true; }
     return false;
   }
-  /** Metres from the ground here to the ceiling, 0 where there is none that it could reach. */
+  /** Metres from the ground here to the ceiling, 0 where there is none that it could reach. From one of more than 4.2 metres its arms do not come down to him. */
   private roof(x: number, y: number, z: number, field?: Field): number {
-    if (!field) return 0; const k = field.ground.ray({ x, y: y + 1.6, z }, { x, y: y + 6, z }); return k >= 1 ? 0 : 1.6 + 4.4 * k;
+    if (!field) return 0; const k = field.ground.ray({ x, y: y + 1.6, z }, { x, y: y + 6, z }), h = 1.6 + 4.4 * k; return k >= 1 || h > 4.2 ? 0 : h;
   }
   /** How high it hangs. In its own blows it comes down as far as its arms need, and struck off its hold it lies on the ground. */
   private ceils(f: Body, m: Mind, s: Sort, q: NonNullable<Sort['ceils']>, o: Order, field?: Field): void {

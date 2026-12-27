@@ -10,7 +10,7 @@ import { DEG } from './types';
 type V = [number, number, number];
 const COLORS: Record<string, string> = { skin: '#a59f94', cloth: '#57524c', lead: '#3f3d3c', stone: '#6d6963', iron: '#85827c', face: '#d8d2c5' };
 /** What of its state only the pack knows. */
-export interface Mood { phase: number; awake: boolean; pose?: string; home?: number; shed: number; now?: number }
+export interface Mood { phase: number; awake: boolean; pose?: string; home?: number; roof?: number; hauls?: boolean; shed: number; now?: number }
 
 /** boxes.ts turns round z first, then x, then y. */
 const spin = (v: V, r: V): V => {
