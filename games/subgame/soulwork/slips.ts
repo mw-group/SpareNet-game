@@ -154,13 +154,13 @@ function japanese(c: string[], room: number): number[] {
     if (!kana(p) || p === 'っ') return 10; if (p === 'を') return 2; if (kana(q)) return 'おご'.includes(q) && !kana(c[i + 1] ?? 'あ') ? 3 : 'はがにでともへ'.includes(p) ? 7 : 9; return 'おごこ'.includes(p) ? 8 : /[こそあど]の$/.test(c.slice(0, i).join('')) ? 5 : 'のはがにでともへやたてるいな'.includes(p) ? 3 : 5;
   }, (from) => (n - from < Math.min(5, room / 4) ? 5 : 0));
 }
-/** English: only between words, so that no quotation mark is left behind and nothing is parted at its hyphen; rather after a full stop; and no short word stands alone in the last line. `middle`: the lines are set around the middle and come out about as long as each other. `room`: heights of a sign in a line. */
+/** English: only between words, so that no quotation mark is left behind and nothing is parted at its hyphen; rather after a full stop; and no short word stands alone in the last line. `middle`: the lines are set around the middle and come out about as long as each other. `room`: heights of a sign in a line. What is set apart by wide spaces is only parted there. */
 export function parted(text: string, room: number, face: keyof typeof LATIN, middle: boolean): string {
-  const w = LATIN[face], long = (t: string): number => [...t].reduce((n, q) => n + (w[q.charCodeAt(0) - 32] ?? 100), 0) / 100, gap = w[0] / 100; room *= 0.996;
+  const w = LATIN[face], long = (t: string): number => [...t].reduce((n, q) => n + (w[q.charCodeAt(0) - 32] ?? 100), 0) / 100; room *= 0.996;
   return text.split('\n').map((line) => {
-    const c = line.split(' '), at = [0], ends = (i: number): boolean => /[.?!]"?$/.test(c[i] ?? ''); for (const q of c) at.push(at[at.length - 1] + long(q) + gap); if (at[c.length] - gap <= room) return line;
+    const by = line.includes('　') ? '　' : ' ', gap = long(by), c = line.split(by), at = [0], ends = (i: number): boolean => /[.?!]"?$/.test(c[i] ?? ''); for (const q of c) at.push(at[at.length - 1] + long(q) + gap); if (at[c.length] - gap <= room) return line;
     const cuts = turns(at, gap, room, (i) => (ends(i - 1) ? 0 : (/[,:;]"?$/.test(c[i - 1]) ? 0.7 : 1.6) + (ends(i) ? 2 : 0) + (ends(i - 2) ? 1.5 : 0)), (from) => (c.slice(from).join(' ').length < 12 ? 4 : 0), middle ? 12 : 0);
-    return [0, ...cuts].map((k, i) => c.slice(k, cuts[i] ?? c.length).join(' ')).join('\n');
+    return [0, ...cuts].map((k, i) => c.slice(k, cuts[i] ?? c.length).join(by)).join('\n');
   }).join('\n');
 }
 /** Chinese and Japanese: a closing mark never stands alone at the head of a line; the sign before it goes down with it. `room`: signs in a line. Text without the fault stays as it is. */
