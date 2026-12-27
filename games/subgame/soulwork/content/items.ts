@@ -32,7 +32,7 @@ const items: Record<string, Item> = {
     ] },
   maul: {
     name: ['Weight Maul', '分銅槌', '砣锤'],
-    use: ['Very heavy, slow to recover. The more weight you carry with you, the harder it breaks their footing.', 'とても重い。空振りの隙も大きい。重みを多く抱えるほど、相手の構えを深く崩す。', '非常重，挥空了很难收回来。你身上带的重量越多，它砸得越狠。'],
+    use: ['Very heavy, slow to recover. The more weight you carry with you, the harder it breaks their footing.', 'とても重く、隙も大きい。重みを多く抱えるほど、相手の構えを深く崩す。', '非常重，挥空了很难收回来。你身上带的重量越多，它砸得越狠。'],
     text: [
       'A scale weight lashed to a wooden handle.\nThe bearers beat other people\'s lead flat with it. Flat, there is room for one more.',
       '木の柄に分銅をくくりつけた槌。\n鉛負いたちは、これで他人の鉛を平たく叩いた。薄ければ、もう一枚背負える。',
@@ -102,7 +102,7 @@ const items: Record<string, Item> = {
     name: ["Traveller's Boots", '旅の長靴', '旅人的靴子'],
     use: ['Light.', '軽い。', '很轻。'],
     text: [
-      'The soles are worn through from the road, and patched, and worn through again.\nFrom the gate to the city door it is two hundred steps.',
+      'Worn through from the road, patched, and worn through again.\nFrom the gate to the city door it is two hundred steps.',
       '底は歩いて抜け、つぎを当て、また抜けている。\n関から都の門までは、二百歩しかない。',
       '鞋底走穿了，补过，又走穿了。\n从关口到城门，只有两百步。',
     ] },
@@ -118,7 +118,7 @@ const items: Record<string, Item> = {
     name: ["Weigher's Apron", '量り役の前掛け', '验重吏的皮围裙'],
     use: ['Of middling weight. Hooks find no hold on it.', 'ほどほどの重さ。鉤が引っかからない。', '不轻不重。钩子勾不住你。'],
     text: [
-      'Thick oxhide, one board in front and one behind. A weight hangs at the breast on a cord.\nIt is the smallest of the set. The cord has been replaced more than once.',
+      'Thick oxhide. On the breast hangs the smallest weight of the set.\nIts cord has been replaced more than once.',
       '厚い牛革が、前と後ろに一枚ずつ。胸に、分銅がひとつ下がっている。\nいちばん小さい分銅だ。紐は、何度も替えてある。',
       '厚牛皮，前后各一片。胸前用细绳挂着一个砝码。\n是最小的那一个。绳子换过不止一次。',
     ] },
@@ -126,7 +126,7 @@ const items: Record<string, Item> = {
     name: ["Weigher's Cuffs", '量り役の腕貫', '验重吏的袖套'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
-      'Long leather cuffs. They were lengthened once, then again, then a third time.\nThe last piece is not even the same leather.',
+      'Leather cuffs, lengthened once, then again, then a third time.\nThe last piece is not even the same leather.',
       '革の長い腕貫。一度継ぎ足し、二度継ぎ足し、三度目の継ぎがある。\n最後の革は、もう色が違う。',
       '长长的皮袖套，接长过一次，又接过两次。\n最后那一截，连皮子都不一样了。',
     ] },
@@ -150,8 +150,8 @@ const items: Record<string, Item> = {
     name: ['Lead Coat', '鉛の衣', '铅板衣'],
     use: ['Very heavy. Small blows push you back but never stagger you. When you run, everyone hears it.', 'とても重い。小さな攻撃では、押されてもひるまない。走ると遠くまで音が響く。', '非常重。挨小招只会后退，不会被打断。跑起来，很远都听得见。'],
     text: [
-      'Sheets of lead sewn edge to edge. Each one carries a name, and no name comes twice.\nThe sheet over the heart was left blank.',
-      '鉛の板を縫い合わせてある。一枚ごとに、違う名前。\n胸の真ん中の一枚だけ、何も書かれていない。',
+      'Sheets of lead, each with a name. No name comes twice.\nThe sheet over the heart is blank.',
+      '鉛の板を縫い合わせてある。一枚ごとに、違う名前。\n胸の真ん中の一枚だけ、名前がない。',
       '一片片铅缝成的衣服。每片上都有名字，没有一个重复。\n只有心口那一片是空着的。',
     ] },
   'plate-arms': {
@@ -347,7 +347,7 @@ const items: Record<string, Item> = {
   // ───────── The left hand ─────────
   umbrella: {
     name: ['Umbrella', '雨傘', '雨伞'],
-    use: ['Very light. Open, it stops small blows from the front and from above. While you are light, it lets you down slowly.', 'とても軽い。開けば正面と頭上の軽い攻撃を防ぐ。身が軽ければ、ゆっくり降りられる。', '非常轻。撑开能挡正面和头顶的小招。身上轻的时候，可以撑着它慢慢落下。'],
+    use: ['Very light. Open, it stops small blows from front and above. While light, you come down slowly.', 'とても軽い。開けば正面と頭上の軽い攻撃を防ぐ。身が軽ければ、ゆっくり降りられる。', '非常轻。撑开能挡正面和头顶的小招。身上轻的时候，可以撑着它慢慢落下。'],
     text: [
       'It never rains above the clouds. The cloth has never been wet.\nThe tip is worn down from walks.',
       '雲の上に雨は降らない。布は一度も濡れていない。\n石突きは、散歩で短くなっている。',
@@ -628,9 +628,9 @@ const items: Record<string, Item> = {
     ] },
   'lined-body': {
     name: ['Lined Coat', '綿入れの上着', '夹衣'],
-    use: ['Of middling weight. When you fall, a little of what you carry stays sewn in the hem.', 'ほどほどの重さ。倒れても、裾に縫いこんだぶんの重みは落とさずにすむ。', '不轻不重。倒下的时候，缝在衣摆里的那一点重量不会掉。'],
+    use: ['Of middling weight. When you fall, the hem keeps a little of what you carry.', 'ほどほどの重さ。倒れても、裾に縫いこんだぶんの重みは落とさずにすむ。', '不轻不重。倒下的时候，缝在衣摆里的那一点重量不会掉。'],
     text: [
-      'Everyone on the street wears one, in summer too.\nThe hem has been resewn more often than the elbows.',
+      'Worn on this street in summer too.\nThe hem has been resewn more often than the elbows.',
       'この通りの者は、夏でもこれを着る。\n肘よりも、裾のほうが、何度もほどいて縫いなおしてある。',
       '这条街上人人一件，夏天也穿。\n衣摆拆了又缝的次数，比手肘还多。',
     ] },
@@ -699,7 +699,7 @@ const items: Record<string, Item> = {
     ] },
   ladle: {
     name: ['Long Ladle', '長柄の柄杓', '长柄勺'],
-    use: ['Rather heavy. Heavy blow: pours out lead that slows whoever steps in it. One ladleful; fills again at a pool or a lamp.', 'やや重い。強攻撃で鉛をまき、踏んだ者を鈍らせる。一杯ぶん。池か灯でまた満ちる。', '有点重。重击泼出一勺冷铅，谁踩谁慢。只有一勺，在池边或灯旁再满。'],
+    use: ['Rather heavy. Heavy blow: pours out lead that slows whoever steps in it. One ladleful; fills again at a pool or a lamp.', 'やや重い。強攻撃で鉛をまき、踏んだ者を鈍らせる。池か灯で、また一杯満ちる。', '有点重。重击泼出一勺冷铅，谁踩谁慢。只有一勺，在池边或灯旁再满。'],
     text: [
       'Tilt it as you like, the lead inside lies level.\nA hand has left its shape in the handle.',
       'どう傾けても、中の鉛は水平のまま。\n柄に、握った手の形が残っている。',
@@ -717,7 +717,7 @@ const items: Record<string, Item> = {
     name: ['Half a Mould', '片側の鋳型', '半只模子'],
     use: ['Keeps the print of the last blow it stopped. While it does, that same blow is far easier to stop.', '最後に防いだ一撃の形が残る。同じ一撃なら、ほとんど疲れずに防げる。', '印着最近挡过的那一招。同一招再来，挡得几乎不费力。换一招，就重新印过。'],
     text: [
-      'For casting blocks. The other half is missing.\nThe inside is not quite square. Somebody has rounded one corner with a thumb.',
+      'For casting blocks.\nSomebody has rounded one corner with a thumb.',
       '四角い鉛を鋳る型。もう片側はない。\n内側は、あまり四角くない。角がひとつ、親指でまるめてある。',
       '铸方铅用的，另一半不见了。\n里面不算太方。有一个角，被人拿拇指抹圆了。',
     ] },
@@ -786,7 +786,7 @@ const items: Record<string, Item> = {
     ] },
   'paving-shield': {
     name: ['Paving Slab', '敷石の盾', '铺路石'],
-    use: ['Heavy. Keep it raised and you crouch beneath it: no blow gets in from any side, but you cannot move.', '重い。構えつづけると、下に身を縮める。どこからの攻撃も通さないが、動けない。', '很沉。一直举着就趴到底下，四面和头顶都打不进来，可是动不了。'],
+    use: ['Heavy. Held up, it covers you from every side, but you cannot move.', '重い。構えつづけると、下に身を縮める。どこからの攻撃も通さないが、動けない。', '很沉。一直举着就趴到底下，四面和头顶都打不进来，可是动不了。'],
     text: [
       'One side has been worn smooth by shoes.\nSo has the other.',
       '片面は、靴に踏まれて、つるつるになっている。\nもう片面も、つるつるだ。',
@@ -872,7 +872,7 @@ const items: Record<string, Item> = {
     ] },
   'rope-spool': {
     name: ['Spool of Rope', '綱の糸巻き', '一轴绳子'],
-    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手は、遠くまで動けない。大物は、少し鈍るだけ。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
+    use: ['Light. Heavy blow: throws a loop. Whatever it catches cannot get far for a while. A giant only slows.', '軽い。強攻撃で輪を投げる。かかった相手は遠くへ行けず、大物は少し鈍る。', '很轻。重击抛出一个圈，套住的几秒里走不远。大怪套不住，只慢一下。'],
     text: [
       'Two hundred yards, wound without one crossing.\nThe last arm\'s length has been tied and untied until it is soft.',
       '百尋あまり、一度も重ならずに巻いてある。\n端のひと尋だけ、結んではほどいたらしく、柔らかい。',
@@ -890,7 +890,7 @@ const items: Record<string, Item> = {
     name: ['White Day-Gown', '白い普段着', '白常服'],
     use: ['Weighs almost nothing. Carry no weight and stand still, and your breath comes back faster.', 'ほとんど重さがない。重みを何も持たずに立ち止まれば、息が早く整う。', '几乎没有重量。身上一点重量都不带，站着不动，力气回得更快。'],
     text: [
-      'There were pockets. They are sewn shut, with very small stitches.\nRound the waist, a rope has worn the cloth.',
+      'The pockets are sewn shut.\nA rope has worn the cloth round the waist.',
       'ポケットがあったらしい。とても細かい針目で、縫い閉じてある。\n腰のまわりだけ、綱に擦れている。',
       '本来有口袋，用很细的针脚缝死了。\n腰上一圈，是绳子磨的。',
     ] },
@@ -953,7 +953,7 @@ const items: Record<string, Item> = {
     name: ['Folded Quilt', '畳んだ布団', '叠起来的棉被'],
     use: ['Stops hammers and tremors, but no blade points. Held up, you make no noise, even on iron.', '槌も揺れも防ぐが、刃先は通す。構えていれば、鉄の上でも足音がしない。', '左手拿。挡得住砸和震，挡不住刀尖。举着走，踩在铁上也没有声音。'],
     text: [
-      'Good for one more night. A ring is pressed into the middle.\nThe corners are embroidered, each by a different hand.',
+      'A ring is pressed into the middle.\nThe corners were embroidered by four different hands.',
       'あとひと晩は、もちそうだ。真ん中に、輪の跡がついている。\n四隅に刺繍。どの隅も、違う人の針だ。',
       '大概还能垫一夜。中间压着一个圆印。\n四个角都绣了花，是四个人绣的。',
     ] },
