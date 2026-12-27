@@ -26,6 +26,8 @@ interface Pad {
   /** False while the current scene does not use this control. */
   shown: boolean;
   touch: number | null; value: Vec2; down: boolean; pressed: boolean; released: boolean; letGo: boolean;
+  /** Its place on the design screen. It cannot be found again from where it lies: one just below the middle may come up above it. */
+  own: Vec2;
 }
 
 const LAYOUT_KEY = 'mw.controls.' + GAME_ID;
@@ -71,9 +73,27 @@ export class Controls {
   fit(room: { left: number; right: number; bottom: number; top: number }): void {
     const r = this.room;
     if (r.left === room.left && r.right === room.right && r.bottom === room.bottom && r.top === room.top) return;
-    const at = this.pads.map((p) => this.designed(p.x, p.y));
     this.room = { ...room };
-    this.pads.forEach((p, i) => { const s = this.shown(at[i].x, at[i].y); p.x = s.x; p.y = s.y; p.node.setPosition(s.x, s.y, 0); });
+    this.lay();
+  }
+  /**
+   * Every pad where it belongs on this screen. Where the screen takes room at the lower edge only, the pads below the
+   * middle come up and those above it stay: the two rows beside the middle can then lie on each other. Only where two
+   * pads on screen really do, and do not in their own places, the upper ones of that side go up until the rows are as
+   * far apart as they were made, or as far as the screen lets them. In every other case nothing is moved.
+   */
+  private lay(): void {
+    for (const side of [-1, 1]) {
+      const all = this.pads.filter((p) => (p.own.x < 0 ? -1 : 1) === side).map((p) => ({ p, ...this.shown(p.own.x, p.own.y) }));
+      const high = all.filter((q) => q.p.own.y >= 0), seen = high.filter((q) => q.p.shown);
+      let need = 0;
+      for (const a of all) if (a.p.shown && a.p.own.y < 0) for (const b of seen) {
+        const touching = a.p.r + b.p.r, apart = b.p.own.y - a.p.own.y;
+        if (Math.hypot(a.x - b.x, a.y - b.y) < touching && Math.hypot(a.p.own.x - b.p.own.x, apart) >= touching) need = Math.max(need, apart - (b.y - a.y));
+      }
+      const free = Math.min(...seen.map((q) => this.screen.height / 2 + this.room.top - q.y - q.p.r)), lift = need ? Math.max(0, Math.min(need, free)) : 0;
+      for (const q of all) { const y = q.p.own.y >= 0 ? q.y + lift : q.y; if (q.p.x === q.x && q.p.y === y) continue; q.p.x = q.x; q.p.y = y; q.p.node.setPosition(q.x, y, 0); }
+    }
   }
   private shown(x: number, y: number): Vec2 { return { x: x < 0 ? x - this.room.left : x + this.room.right, y: y < 0 ? y - this.room.bottom : y + this.room.top }; }
   private designed(x: number, y: number): Vec2 { return { x: x < 0 ? Math.min(-0.001, x + this.room.left) : Math.max(0, x - this.room.right), y: y < 0 ? Math.min(-0.001, y + this.room.bottom) : Math.max(0, y - this.room.top) }; }
@@ -86,7 +106,7 @@ export class Controls {
     node.addComponent(UIOpacity);
     this.root.addChild(node);
     // Its picture is made when it first comes on screen: see refresh().
-    const pad: Pad = { name, label, kind, x, y, r, node, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false, letGo: false, stale: true };
+    const pad: Pad = { name, label, kind, x, y, r, node, home, shown: true, touch: null, value: { x: 0, y: 0 }, down: false, pressed: false, released: false, letGo: false, stale: true, own: { x, y } };
     return pad;
   }
 
@@ -159,6 +179,8 @@ export class Controls {
       // A finger still resting on a control that goes away must not keep it pressed.
       if (!p.shown) this.let(p, tell);
     }
+    // With none on screen the last places stay, so that nothing jumps when they come back.
+    if (!this.editing && this.pads.some((p) => p.shown)) this.lay();
     this.refresh();
   }
 
@@ -240,12 +262,13 @@ export class Controls {
   private move(pad: Pad, x: number, y: number) {
     const hw = this.screen.width / 2 - pad.r, hh = this.screen.height / 2 - pad.r, m = this.room;
     pad.x = Math.max(-hw - m.left, Math.min(hw + m.right, x)); pad.y = Math.max(-hh - m.bottom, Math.min(hh + m.top, y));
+    pad.own = this.designed(pad.x, pad.y);
     pad.node.setPosition(pad.x, pad.y, 0);
   }
 
   private store() {
     const saved: Record<string, { x: number; y: number }> = {};
-    for (const p of this.pads) { const at = this.designed(p.x, p.y); saved[p.name] = { x: Math.round(at.x), y: Math.round(at.y) }; }
+    for (const p of this.pads) saved[p.name] = { x: Math.round(p.own.x), y: Math.round(p.own.y) };
     sys.localStorage.setItem(LAYOUT_KEY, JSON.stringify(saved));
   }
 
@@ -276,7 +299,8 @@ export class Controls {
 
   /** Put every control back where it was made, and forget the saved layout. */
   reset(): void {
-    for (const p of this.pads) { const s = this.shown(p.home.x, p.home.y); this.move(p, s.x, s.y); }
+    for (const p of this.pads) { const s = this.shown(p.home.x, p.home.y); this.move(p, s.x, s.y); if (p.x === s.x && p.y === s.y) p.own = { ...p.home }; }
+    this.lay();
     sys.localStorage.removeItem(LAYOUT_KEY);
   }
 }
