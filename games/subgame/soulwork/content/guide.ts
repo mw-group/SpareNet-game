@@ -128,7 +128,7 @@ const talks: Talk[] = [
   { id: 'guide-by-rummager', by: 'rummager', lines: [
     ['It never meant to hit you. It throws things behind it, and there you stood.', 'あなたを狙ったんじゃないの。後ろへ放った先に、あなたがいた。', '翻东西的不是要打你。它往后扔，你正好站在后面。'],
     ['Strike the bundle on its back.', '背中の包みを、狙って。', '打它背上那包。'],
-    ['When that bursts, it sits down and sorts it all again. It has no time for you.', '包みが破けると、座りこんで、はじめから選り分ける。あなたどころじゃなくなる。', '包一散，它就坐下来从头拣，顾不上你了。'],
+    ['When that bursts, it sits down and sorts it all again. It has no time for you.', '包みが破けると、座りこんで、また選り分ける。あなたどころじゃなくなる。', '包一散，它就坐下来从头拣，顾不上你了。'],
   ] },
   { id: 'guide-by-leaner', by: 'leaner', lines: [
     ['The one who pushes cannot stop.', '肩で押してくる人は、自分では止まれないの。', '顶着的，自己停不下来。'],
@@ -308,7 +308,7 @@ const talks: Talk[] = [
     ['There are receipts on the floor of the weighing hall.', '量りの間の床に、預かり証が落ちているの。', '称重厅的地上，掉着几张收条。'],
     ['I wanted to pick one up. When I bend down, my feet go up.', '一枚、拾おうとしたの。かがむと、足が上がってしまう。', '我想捡一张。一弯腰，脚就上去了。'],
     ['So I have only read the ones that lie face up.', 'だから、表を向いているのしか、読んでいない。', '所以只看过正面朝上的那几张。'],
-    ['They all say thank you.', 'どれも、「ありがとうございました」で終わっている。', '每张最后都写着“多谢光临”。'],
+    ['They all say thank you.', '「ありがとうございました」。どれも、そう終わっている。', '每张最后都写着“多谢光临”。'],
   ] },
   // Her feet: they come down with every lamp that burns.
   { id: 'guide-sand', lamps: 5, lines: [
@@ -378,7 +378,7 @@ const talks: Talk[] = [
     ['You ducked just now, coming here. There is no tree.', 'さっき、頭を下げて来たでしょう。ここに、木はないのに。', '你刚才走过来，低了一下头。这里没有树。'],
   ] },
   { id: 'guide-sorry', carries: true, lines: [
-    ['You are carrying a sorry. It came too late.', 'あなたの中に、ごめんなさい、がひとつ。間に合わなかったの。', '你身上有一声对不起。说晚了。'],
+    ['You are carrying a sorry. It came too late.', '「ごめんなさい」を、ひとつ抱えているのね。間に合わなかったの。', '你身上有一声对不起。说晚了。'],
     ['Beside it lies one that was waiting to hear it.', 'その隣に、それを待っていたのがいる。', '旁边还有一份，是在等这一声的。'],
     ['So close together, and neither knows.', 'あんなに近くにいて、どちらも知らない。', '挨得这么近，谁都不知道。'],
   ] },

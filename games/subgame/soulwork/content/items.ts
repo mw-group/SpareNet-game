@@ -951,7 +951,7 @@ const items: Record<string, Item> = {
     ] },
   quilt: {
     name: ['Folded Quilt', '畳んだ布団', '叠起来的棉被'],
-    use: ['For the left hand. Stops hammers and tremors, but no blade points. Held up, you make no noise, even on iron.', '左手に持つ。槌も揺れも受けとめるが、刃先は通す。構えていれば、鉄の上でも足音がしない。', '左手拿。挡得住砸和震，挡不住刀尖。举着走，踩在铁上也没有声音。'],
+    use: ['For the left hand. Stops hammers and tremors, but no blade points. Held up, you make no noise, even on iron.', '左手に持つ。槌も揺れも防ぐが、刃先は通す。構えていれば、鉄の上でも足音がしない。', '左手拿。挡得住砸和震，挡不住刀尖。举着走，踩在铁上也没有声音。'],
     text: [
       'Good for one more night. A ring has been pressed into the middle of it.\nThe corners are embroidered, each by a different hand.',
       'あとひと晩は、もちそうだ。真ん中に、輪の跡がついている。\n四隅に刺繍。どの隅も、違う人の針だ。',
