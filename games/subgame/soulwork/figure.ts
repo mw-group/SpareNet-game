@@ -197,7 +197,7 @@ export class Figure {
   /** The height of a seat he rides on, over what he stands on; 0: none. */
   perch = 0;
   // What is in its hand is an area's model: going only along with the body, it would count as still there in this frame, and the area could not let the model go.
-  remove(): void { for (const pair of this.junk) for (const it of pair) it.remove(); for (const q of Object.values(this.garb)) q?.it.remove(); this.garb = {}; this.root.remove(); this.shadow.remove(); }
+  remove(): void { for (const pair of this.junk) for (const it of pair) it.remove(); if (this.shape.arms) { this.tool.right?.remove(); this.line?.remove(); this.line = this.tool.right = null; } for (const q of Object.values(this.garb)) q?.it.remove(); this.garb = {}; this.root.remove(); this.shadow.remove(); }
 
   /** What he wears, slot by slot: a piece that has a file of its own (art/wear.py) hangs on his bones in place of what his body is made with there. */
   private clad: Record<string, string> = {}; private garb: Record<string, Faint | null> = {};
