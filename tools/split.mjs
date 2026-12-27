@@ -1,0 +1,119 @@
+// Takes the middle engine out of a built game (docs/引擎保护方案.md, step 2). Used by tools/build.mjs:
+// `--engine-pack` writes the engine as one file of its own, `--split` builds a game without it.
+//
+// A built game keeps all its scripts in assets/main/index.js: one named module per source file, which find each
+// other by name only. The names are given by the bundler after the file names, with a number where two files are
+// called the same, so they change with what a game calls its own files. Here every engine module gets a fixed
+// name after its path instead ("mw.cocos.runtime.js"), and the same engine file then fits every game.
+
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const AT = 'chunks:///_virtual/';
+/** Engine files that are written for each game, or lead to the game: they stay with the game. */
+const WITH_GAME = new Set(['engine/cocos/boot.ts', 'engine/cocos/gameid.ts', 'engine/cocos/extras.ts']);
+const sha = (text) => createHash('sha1').update(text).digest('hex');
+
+/** The short form in which a built script carries the id of its source file. */
+function shortId(uuid) {
+  const B = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', hex = uuid.replace(/-/g, '');
+  let out = hex.slice(0, 5);
+  for (let i = 5; i < 32; i += 3) {
+    const a = parseInt(hex[i], 16), b = parseInt(hex[i + 1], 16), c = parseInt(hex[i + 2], 16);
+    out += B[(a << 2) | (b >> 2)] + B[((b & 3) << 4) | c];
+  }
+  return out;
+}
+
+/**
+ * Gives every engine script in a build folder (`dir` is its assets/engine) an id that follows from its path alone.
+ * The files that stay with the game keep theirs.
+ */
+export function fixIds(dir) {
+  const walk = (at, rel) => {
+    for (const entry of readdirSync(at, { withFileTypes: true })) {
+      const path = rel + '/' + entry.name;
+      if (entry.isDirectory()) { walk(join(at, entry.name), path); continue; }
+      if (!entry.name.endsWith('.ts') || WITH_GAME.has(path)) continue;
+      const h = sha('mw:' + path), uuid = `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+      const file = join(at, entry.name + '.meta');
+      const meta = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { ver: '4.0.25', importer: 'typescript', imported: true, uuid: '', files: ['.json'], subMetas: {}, userData: {} };
+      if (meta.uuid === uuid) continue;
+      meta.uuid = uuid;
+      writeFileSync(file, JSON.stringify(meta, null, 2) + '\n');
+    }
+  };
+  walk(dir, 'engine');
+}
+
+/** id → path below assets ("engine/cocos/runtime.ts") of every script of the project the game was built in. */
+function sourcesById(project) {
+  const found = new Map();
+  const walk = (dir, rel) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = rel ? rel + '/' + entry.name : entry.name;
+      if (entry.isDirectory()) walk(join(dir, entry.name), path);
+      else if (entry.name.endsWith('.ts.meta')) found.set(shortId(JSON.parse(readFileSync(join(dir, entry.name), 'utf8')).uuid), path.slice(0, -5));
+    }
+  };
+  walk(join(project, 'assets'), '');
+  return found;
+}
+
+/** The modules of a built game, engine modules under their fixed names, and what follows them in the file. */
+function read(built, project) {
+  const file = join(built, 'assets', 'main', 'index.js'), text = readFileSync(file, 'utf8');
+  const starts = [...text.matchAll(/System\.register\("chunks:\/\/\/_virtual\//g)].map((m) => m.index);
+  const end = text.lastIndexOf('(function(r) {');
+  if (!starts.length || starts[0] !== 0 || end < starts[starts.length - 1]) throw new Error(`${file} is not laid out as expected: nothing was cut`);
+  const sources = sourcesById(project);
+  const modules = starts.map((at, i) => {
+    const part = text.slice(at, starts[i + 1] ?? end);
+    const head = /^System\.register\("chunks:\/\/\/_virtual\/([^"]+)",(\[[^\]]*\])/.exec(part);
+    if (!head) throw new Error(`${file}: a module does not begin as expected: ${part.slice(0, 80)}`);
+    const id = /\._RF\.push\(\{\},"([^"]+)"/.exec(part)?.[1];
+    const source = (id && sources.get(id)) || null;
+    const engine = !!source && source.startsWith('engine/');
+    return { was: head[1], name: engine ? 'mw.' + source.slice(7, -3).replace(/\//g, '.') + '.js' : head[1], deps: JSON.parse(head[2]), rest: part.slice(head[0].length), id, source, pack: engine && !WITH_GAME.has(source) };
+  });
+  const named = new Map(modules.map((m) => ['./' + m.was, './' + m.name]));
+  for (const m of modules) {
+    m.deps = m.deps.map((d) => named.get(d) ?? d);
+    m.text = `System.register("${AT}${m.name}",${JSON.stringify(m.deps)}${m.rest}`;
+    // The id differs from one build folder to the next and nothing outside the module reads it.
+    m.sum = sha(m.id ? m.text.replace(`"${m.id}"`, '""') : m.text);
+  }
+  const clash = modules.filter((m) => !m.pack).map((m) => m.name).find((n) => modules.some((m) => m.pack && m.name === n));
+  if (clash) throw new Error(`a module of the game is called like one of the engine: ${clash}`);
+  return { file, modules, tail: text.slice(end) };
+}
+
+/** Writes the engine of a built game (one that uses all of it) as `<dir>/<hash>.js`, with the list `<hash>.json` beside it. */
+export function writeEnginePack(built, project, hash, dir) {
+  const mine = read(built, project).modules.filter((m) => m.pack).sort((a, b) => (a.name < b.name ? -1 : 1));
+  const text = mine.map((m) => m.text).join('');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, hash + '.js'), text);
+  writeFileSync(join(dir, hash + '.json'), JSON.stringify({ hash, bytes: Buffer.byteLength(text), modules: Object.fromEntries(mine.map((m) => [m.name, m.sum])) }, null, 2) + '\n');
+  return { file: join(dir, hash + '.js'), bytes: Buffer.byteLength(text), modules: mine.length };
+}
+
+/**
+ * Takes the engine out of a built game and lets its page fetch the engine file from `url` instead. Every module that
+ * is taken out must be in the engine file `<dir>/<hash>.js`, letter for letter: otherwise nothing is changed and this throws.
+ */
+export function splitGame(built, project, hash, dir, url) {
+  const list = join(dir, hash + '.json');
+  if (!existsSync(list)) throw new Error(`there is no engine file for this engine yet (${list}). Make it first: node tools/build.mjs --engine-pack`);
+  const pack = JSON.parse(readFileSync(list, 'utf8')).modules;
+  const { file, modules, tail } = read(built, project);
+  const out = modules.filter((m) => m.pack), wrong = out.filter((m) => pack[m.name] !== m.sum);
+  if (wrong.length) throw new Error(`the engine file ${hash}.js does not hold what this game was built with: ${wrong.map((m) => m.name + (pack[m.name] ? ' (differs)' : ' (missing)')).join(', ')}`);
+  const page = join(built, 'index.html'), html = readFileSync(page, 'utf8');
+  const tag = /<script src="src\/system\.bundle\.js"[^>]*>\s*<\/script>/.exec(html);
+  if (!tag) throw new Error('index.html has no place to fetch the engine from');
+  writeFileSync(file, modules.filter((m) => !m.pack).map((m) => m.text).join('') + tail);
+  writeFileSync(page, html.replace(tag[0], `${tag[0]}\n<script src="${url}" charset="utf-8"> </script>`));
+  return { hash, url, taken: out.length, kept: modules.length - out.length };
+}

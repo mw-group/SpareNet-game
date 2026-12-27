@@ -36,15 +36,25 @@ const opt = (name) => {
   const i = args.indexOf('--' + name);
   return i >= 0 ? args.splice(i, 2)[1] : undefined;
 };
-const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets');
+const flag = (name) => {
+  const i = args.indexOf('--' + name);
+  return i >= 0 && !!args.splice(i, 1);
+};
+const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), engineDirArg = opt('engine-dir'), engineUrlArg = opt('engine-url');
+// The middle engine apart from the games (tools/split.mjs): --engine-pack writes the engine as a file of its own,
+// --split builds a game without the engine, whose page fetches that file. Without either a game holds its engine, as always.
+const packOnly = flag('engine-pack'), split = flag('split');
+if (packOnly && !args[0]) args[0] = join(root, 'tools', 'enginepack.ts');
 const gameFile = args[0] && resolve(args[0]);
-if (!gameFile || !existsSync(gameFile)) fail('usage: node tools/build.mjs <game.ts> [--out <dir>] [--work <dir>] [--assets <dir>]');
+if (!gameFile || !existsSync(gameFile)) fail('usage: node tools/build.mjs <game.ts> [--out <dir>] [--work <dir>] [--assets <dir>] [--split [--engine-dir <dir>] [--engine-url <address>]]\n       node tools/build.mjs --engine-pack [--engine-dir <dir>]');
 
 // games/<name>/main.ts is named after its folder; examples/<name>.ts after the file.
 const isMain = basename(gameFile) === 'main.ts';
 const name = isMain ? basename(dirname(resolve(gameFile))) : basename(gameFile).replace(/\.ts$/, '');
-const out = resolve(outArg ?? join(root, 'dist', name));
 const work = resolve(workArg ?? join(root, '.work', name));
+// The build that only serves to get the engine out of it is not a game to keep.
+const out = resolve(outArg ?? (packOnly ? join(work, 'built') : join(root, 'dist', name)));
+const engineDir = resolve(engineDirArg ?? (packOnly ? join(root, 'dist', '.engine') : join(dirname(out), '.engine')));
 const cliDir = resolve(process.env.COCOS_CLI ?? join(root, '.tools', 'cocos-cli'));
 const cli = join(cliDir, 'dist', 'entry', 'cli.js');
 if (!existsSync(cli)) fail(`Cocos CLI not found at ${cli}. Run "node tools/setup-cocos.mjs" first, or set COCOS_CLI to a cocos-cli folder.`);
@@ -203,6 +213,13 @@ cpSync(join(root, 'engine', 'cocos'), join(assets, 'engine', 'cocos'), { recursi
 // because Cocos compiles every script of a project, imported or not.
 const extras = { stage3d: uses3d, physics: usesPhysics, kit: usesPhysics, physics3d: usesPhysics3d };
 for (const [file, used] of Object.entries(extras)) if (!used) for (const f of [file + '.ts', file + '.ts.meta']) rmSync(join(assets, 'engine', 'cocos', f), { force: true });
+// A built script carries the id of its source file, and the names the compressor gives inside a module follow the
+// letters it finds there. For the engine apart from the games every build must give the same engine modules letter
+// for letter, so their ids are fixed here after their paths instead of being drawn anew in each build folder.
+if (packOnly || split) {
+  const { fixIds } = await import('./split.mjs');
+  fixIds(join(assets, 'engine'));
+}
 const imports = Object.entries(extras).filter(([, used]) => used).map(([file]) => `import './${file}';\n`).join('');
 writeFileSync(join(assets, 'engine', 'cocos', 'extras.ts'), imports || 'export {};\n');
 
@@ -319,7 +336,21 @@ if (isMain && existsSync(cover)) {
 }
 // The manual players read on the game's page. A listed game should have one.
 if (isMain && (await import('./manual.mjs')).copyManual(dirname(gameFile), next) === 'missing') console.warn(`build: WARNING, ${name} has no manual.json (see tools/manual.mjs)`);
-writeFileSync(join(next, 'build.json'), JSON.stringify({ game: name, built: new Date().toISOString(), engine, checked }, null, 2) + '\n');
+// The engine apart from the game. A fault here leaves the old build as it is, like every fault before.
+let enginePack;
+if (packOnly || split) {
+  const { writeEnginePack, splitGame } = await import('./split.mjs');
+  try {
+    if (packOnly) {
+      const made = writeEnginePack(next, project, engine.hash, engineDir);
+      console.log(`build: engine file ${made.file} (${made.modules} modules, ${(made.bytes / 1024).toFixed(0)} KB)`);
+    } else {
+      enginePack = splitGame(next, project, engine.hash, engineDir, (engineUrlArg ?? '../.engine/{hash}.js').replace('{hash}', engine.hash));
+      console.log(`build: the engine was taken out (${enginePack.taken} modules); the page fetches ${enginePack.url}`);
+    }
+  } catch (e) { rmSync(next, { recursive: true, force: true }); fail(e.message); }
+}
+writeFileSync(join(next, 'build.json'), JSON.stringify({ game: name, built: new Date().toISOString(), engine, checked, ...(enginePack ? { enginePack } : {}) }, null, 2) + '\n');
 // The change itself: two renames, so there is no moment in which half a game is served.
 rmSync(old, { recursive: true, force: true });
 if (existsSync(out)) renameSync(out, old);
