@@ -1141,6 +1141,7 @@ const areas: Area[] = [
       {"id":"look-path","at":[-174,0,-111],"yaw":270},
     ],
     props: [
+...([
       {"model":"p-chair","at":[-62,0.31,9],"yaw":104,"scale":1,"lean":-90},
       {"model":"p-chair","at":[-65,0.31,13],"yaw":191,"scale":1,"lean":-90},
       {"model":"p-chair","at":[-69,0.31,8],"yaw":271,"scale":1,"lean":-90},
@@ -1641,6 +1642,7 @@ const areas: Area[] = [
       {"model":"p-path-b","at":[-164.4,0.019,-112],"yaw":180,"scale":1},
       {"model":"p-path","at":[-160.4,0.015,-112],"yaw":180,"scale":1},
       {"model":"p-path-b","at":[-156.4,0.019,-112],"yaw":180,"scale":1},
+    ] as NonNullable<Area['props']>), ...([
       {"model":"p-path","at":[-152.4,0.015,-112],"yaw":180,"scale":1},
       {"model":"p-path-b","at":[-148.4,0.019,-112],"yaw":180,"scale":1},
       {"model":"p-path","at":[-144.46,0.015,-112.31],"yaw":-171,"scale":1},
@@ -1665,6 +1667,7 @@ const areas: Area[] = [
       {"model":"p-leaf","at":[-46.25,0,28],"yaw":90,"scale":1},
       {"model":"p-mat","at":[-47.1,0,28],"yaw":90,"scale":1},
       {"model":"p-clock","at":[-120.4,0,-44],"yaw":200,"scale":1},
+    ] as NonNullable<Area['props']>),
     ],
     lamps: [
       {"at":[-50,1.76,3],"radius":10},
@@ -6021,11 +6024,11 @@ const areas: Area[] = [
       {"id":"chain-link","at":[302,76.4,8.4],"yaw":180,"guide":[303.6,76.4,8.6,210]},
     ],
     foes: [
-      {"id":"chain-listen-1","kind":"listener","at":[300,28.8,-16.6],"yaw":0},
+      {"id":"chain-listen-1","kind":"listener","at":[300,28.8,-18.15],"yaw":0},
       {"id":"chain-scrape-1","kind":"scraper","at":[321,52.6,4],"yaw":180},
       {"id":"chain-linked-1","kind":"linked","at":[312.5,100.2,0],"yaw":270,"carry":[307.9,109.125,-0.8]},
       {"id":"chain-scrape-2","kind":"scraper","at":[288,100.2,2],"yaw":90},
-      {"id":"chain-listen-2","kind":"listener","at":[301,124,-16.6],"yaw":0},
+      {"id":"chain-listen-2","kind":"listener","at":[301,124,-18.15],"yaw":0},
       {"id":"chain-scrape-3","kind":"scraper","at":[297,124,-9],"yaw":0},
       {"id":"chain-scrape-4","kind":"scraper","at":[303.6,124,4.6],"yaw":180},
       {"id":"chain-linked-2","kind":"linked","at":[300,124,12.5],"yaw":180,"carry":[304.5,132.925,8]},

@@ -29,8 +29,10 @@ for (const a of AREAS) {
   if (a.seams) a.seams = a.seams?.filter((s) => AREAS.some((b) => b.id === s.to)); a.next = a.next.filter((id) => AREAS.some((b) => b.id === id)); a.links = a.links.filter((l) => !l.to || AREAS.some((b) => b.id === l.to));
 }
 
+// A list of thousands is more than the type check can look through at once: it is given in pieces.
+const PIECE = 500, listed = (l) => l.map((o) => '      ' + JSON.stringify(o)).join(',\n');
 const lines = AREAS.map((a) => {
-  const rows = Object.entries(a).map(([key, v]) => (Array.isArray(v) && v.length && typeof v[0] === 'object' ? `    ${key}: [\n${v.map((o) => '      ' + JSON.stringify(o)).join(',\n')},\n    ],` : `    ${key}: ${JSON.stringify(v)},`));
+  const rows = Object.entries(a).map(([key, v]) => (Array.isArray(v) && v.length > PIECE ? `    ${key}: [\n${Array.from({ length: Math.ceil(v.length / PIECE) }, (_, i) => `...([\n${listed(v.slice(i * PIECE, (i + 1) * PIECE))},\n    ] as NonNullable<Area['${key}']>)`).join(', ')},\n    ],` : Array.isArray(v) && v.length && typeof v[0] === 'object' ? `    ${key}: [\n${listed(v)},\n    ],` : `    ${key}: ${JSON.stringify(v)},`));
   return `  {\n${rows.join('\n')}\n  },`;
 });
 writeFileSync(OUT ?? new URL('../content/areas.ts', import.meta.url), `// Made by map/make-areas.mjs from map/areas/. Change it there, not here.

@@ -550,7 +550,7 @@ export class World implements Field {
       if (calm && this.guest) see('talk', 'guide', this.guest, 1.9, 'guide');
       if (calm) for (const p of a.people) if (this.there(p) && !this.folk?.silent(p.who, d)) see('talk', p.id, p.at, 2.2, p.who);
       for (const q of a.signs ?? []) see('read', q.id, q.at, 1.8);
-      for (const l of a.links) if (!l.self && (!l.door || this.did(l.door))) for (const at of [l.low, l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
+      for (const l of a.links) if (!l.self && (!l.door || this.did(l.door))) for (const at of !l.one ? [l.low, l.high] : /* it goes one way and once */ this.did(l.id) ? [] : [l.first === 'low' ? l.low : l.high]) see(l.kind, l.id, at, l.kind === 'lift' ? 1.6 : 1.3);
     }
   }
   /** Where the lamplighter is to be spoken to; null while she is away (lamplighter.ts). */

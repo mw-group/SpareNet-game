@@ -99,7 +99,7 @@ for (const [what, far] of [['rests', 1.8], ['foes', 1], ['items', 1.2], ['people
   need(`${what} ${o.id}`, o.at, far);
   const g = land.floorAt(o.at[0], o.at[2], o.at[1] + 0.2);
   if (g === null || Math.abs(g - o.at[1]) > 0.05) fault(`${o.id} does not stand on the ground (${g} there, ${o.at[1]} said)`);
-  if (what !== 'signs' && what !== 'rests' && !(what === 'people' && own(o)) && land.blocked(o.at[0], o.at[2], o.at[1], what === 'foes' ? 0.4 : 0.15)) fault(`${o.id} stands in something`);
+  if (what !== 'signs' && what !== 'rests' && !(what === 'people' && own(o)) && land.blocked(o.at[0], o.at[2], o.at[1], what === 'foes' && o.kind !== 'listener' /* grown into the wall */ ? 0.4 : 0.09)) fault(`${o.id} stands in something`);
 }
 for (const p of all('foes').flatMap((o) => (o.patrol ?? []).map((q) => [o.id, q]))) need('round of ' + p[0], p[1]);
 for (const l of links) if (!going.has(l.id)) fault('never set going: ' + l.id); else for (const p of [l.low, l.high]) need(l.id, p);

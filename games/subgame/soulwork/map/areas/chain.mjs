@@ -82,7 +82,7 @@ a.pad(OUT, 0, 24, 5, 0, 'ironstairs', { thick: 0.3 }); a.low(OUT, 0, 24, 0, 0); 
 // Under the stairs stands what they carried out: whoever moved away left the bed, a board without anything soft.
 a.bare(13.9, -5.2);
 // ───── 2. Iron and felt, for the first time. At the far end one who listens; at the door scraps of lead to throw.
-const b = build(2); item('crumbs-1', 'crumb', ...b.p(-4.2, -4.2 * 1), { count: 5 }); b.soft(-6, -5.6, -1, -2); b.soft(-10, 1.6, -5, 4.6, 'straw'); b.soft(-14.4, -3, -11, 0.4); b.soft(1, -1.6, 5.4, 2); foe('listen-1', 'listener', ...b.p(-16.6, 0), b.yaw(90));
+const b = build(2); item('crumbs-1', 'crumb', ...b.p(-4.2, -4.2 * 1), { count: 5 }); b.soft(-6, -5.6, -1, -2); b.soft(-10, 1.6, -5, 4.6, 'straw'); b.soft(-14.4, -3, -11, 0.4); b.soft(1, -1.6, 5.4, 2); foe('listen-1', 'listener', ...b.p(-18.15, 0), b.yaw(90));
 sign('board-noise', ...b.p(2, 5.2), b.yaw(180)); item('crumbs-2', 'crumb', ...b.p(-17, 4.6), { count: 4 });
 
 b.bare(13.9, -5.2); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
@@ -111,7 +111,7 @@ foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); prop('p-scrapings', ...e.
 // The sill where a flower stood in the last home; here nothing stands on it, and it is wiped.
 e.block(-18.1, -2.4, -17.3, 0, 0, 1, 'counter'); e.bare(-16.8, 3.1);
 // ───── 6. Nobody lives here any more. All of them together: iron to stand on, a little felt, and one who drives you off it.
-const f = build(6); f.soft(-3.4, -1.6, 0, 1.6); f.soft(-12, 2.4, -8.6, 5.4, 'straw'); f.soft(3, -5.4, 6, -2.4); foe('listen-2', 'listener', ...f.p(-16.6, 1), f.yaw(90)); foe('scrape-3', 'scraper', ...f.p(-9, -3), f.yaw(90)); foe('scrape-4', 'scraper', ...f.p(4.6, 3.6), f.yaw(270)); foe('linked-2', 'linked', ...f.p(IN + 6, 0), f.yaw(270), { carry: f.p(IN + 1.5, 4.5, RISE * 3) }); f.block(IN, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron'); prop('p-grips', ...f.p(IN + 6, 0, 8.85), f.yaw(0)); prop('p-scrapings', ...f.p(-8, -5.1), 70); prop('p-scrapings', ...f.p(5.5, 5.1), 300);
+const f = build(6); f.soft(-3.4, -1.6, 0, 1.6); f.soft(-12, 2.4, -8.6, 5.4, 'straw'); f.soft(3, -5.4, 6, -2.4); foe('listen-2', 'listener', ...f.p(-18.15, 1), f.yaw(90)); foe('scrape-3', 'scraper', ...f.p(-9, -3), f.yaw(90)); foe('scrape-4', 'scraper', ...f.p(4.6, 3.6), f.yaw(270)); foe('linked-2', 'linked', ...f.p(IN + 6, 0), f.yaw(270), { carry: f.p(IN + 1.5, 4.5, RISE * 3) }); f.block(IN, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron'); prop('p-grips', ...f.p(IN + 6, 0, 8.85), f.yaw(0)); prop('p-scrapings', ...f.p(-8, -5.1), 70); prop('p-scrapings', ...f.p(5.5, 5.1), 300);
 item('first-creak', 'first-creak', ...f.p(-17.4, -4.6)); item('crumbs-3', 'crumb', ...f.p(-13, -5), { count: 8 });
 
 // ───── 7. The broken place (docs/PEOPLE.md, part thirteen). Its other end has gone: where the outer wall opens, there is a floor, and in the floor a hole.

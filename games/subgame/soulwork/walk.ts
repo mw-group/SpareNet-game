@@ -123,7 +123,10 @@ export class Walk {
     const near = Math.min(1, 0.25 + Math.min(b.wayT, (r.up ? 1 - r.k : r.k) * long(l) / v) * 1.5 * LIFT / v);
     r.k = Math.min(1, Math.max(0, r.k + (r.up ? 1 : -1) * v * near * dt / long(l)));
     b.x = l.low[0] + (l.high[0] - l.low[0]) * r.k; b.y = l.low[1] + (l.high[1] - l.low[1]) * r.k; b.z = l.low[2] + (l.high[2] - l.low[2]) * r.k;
-    if (r.k === (r.up ? 1 : 0)) this.off(b, r.up ? l.high : l.low);
+    if (r.k !== (r.up ? 1 : 0)) return;
+    this.off(b, r.up ? l.high : l.low);
+    // What one sits in stays where it is: he stands up out of it, a step forward.
+    if (l.one) { const s = r.up ? 1 : -1, x = (l.high[0] - l.low[0]) * s, z = (l.high[2] - l.low[2]) * s, n = Math.hypot(x, z) || 1, to = this.field.ground.move(b.x, b.z, b.y, x / n, z / n, b.r); b.x = to.x; b.z = to.z; b.face = Math.atan2(x, z) * DEG; }
   }
   private off(b: Body, at: [number, number, number]): void {
     this.ride = null; b.x = at[0]; b.y = this.field.ground.floorAt(at[0], at[2], at[1] + 0.3) ?? at[1]; b.z = at[2]; b.vx = b.vz = 0; this.go(b, 'ground');
