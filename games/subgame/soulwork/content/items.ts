@@ -199,7 +199,7 @@ const items: Record<string, Item> = {
     ] },
   'lead-tongue': {
     name: ['Lead Tongue', '鉛の舌', '铅舌头'],
-    use: ['When the flask is empty you can still drink: you swallow some of the weight you carry, and it is spent.', '瓶が空でも、飲むことができる。抱えた重みをひと塊のみこんで、傷を癒やす。のんだぶんは戻らない。', '瓶子空了还能再“喝”：吞下一份身上带的重量来疗伤。吞掉的就没有了。'],
+    use: ['When the flask is empty, swallow weight you carry to heal. Each swallow costs twice the last, until you rest at a lamp.', '瓶が空でも、抱えた重みをのみこんで傷を癒やせる。のむたびに倍の重みが要る。灯で休めば、もとに戻る。', '瓶子空了还能再“喝”：吞下身上带的重量来疗伤。每吞一次，下一次贵一倍，到秤灯旁休息为止。'],
     text: [
       'A piece of lead shaped like a tongue, to be held in the mouth.\nBearers get one on their first day, so as not to say whose it is they carry.',
       '舌の形をした鉛。口に含んで使う。\n鉛負いは初日に渡される。誰のぶんを背負っているか、言わないように。',
