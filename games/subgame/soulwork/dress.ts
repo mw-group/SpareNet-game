@@ -731,6 +731,8 @@ function banks(a: Area, of: NonNullable<Kit['banks']>, out: Dressed): void {
   for (const q of sides) {
     out.gone.add(q.w); const l = rows.get(key(q.a))!, r = rows.get(key(q.b))!;
     of.steps.forEach(([, , look], i) => { for (const p of [[l[i], r[i], r[i + 1]], [l[i], r[i + 1], l[i + 1]]]) { const size = Math.hypot((p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0])); if (size > 0.05) out.more.push({ p, look, thick: 0.1 }); } });
+    // Behind its crest it goes down again, or from across the land one would look in under it.
+    const look = of.steps[of.steps.length - 1][2], [back, side] = [l, r].map((m): [number, number, number] => { const e = m[m.length - 1], o = m[0], d = Math.hypot(e[0] - o[0], e[1] - o[1]), k = Math.min(4, d * 0.4) / (d || 1); return [e[0] + (e[0] - o[0]) * k, e[1] + (e[1] - o[1]) * k, e[2] - Math.min(7, e[2] - o[2] + 1.5)]; }); if (Math.min(...[l, r].map((m) => Math.hypot(m[m.length - 1][0] - m[0][0], m[m.length - 1][1] - m[0][1]))) > 1) out.more.push({ p: [l[l.length - 1], r[r.length - 1], side], look, thick: 0.1 }, { p: [l[l.length - 1], side, back], look, thick: 0.1 });
   }
 }
 

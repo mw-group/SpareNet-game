@@ -184,6 +184,9 @@ put('block', 95.2, 8, 37.4, 12, 0.6, 0.6, 0.9); item('crumbs-7', 'crumb', 96.6, 
 squares(95.4, -8, 63.2, FEW); put('ladle', 124.2, -8, 64, 70, 1.2, 1.2, 2);
 // Out on the boards: set down where the wind is least, and never fetched. And a chair from which one sees nothing but the way out.
 pigs(105, -24, 21.1, 7); seat(141.2, -24, 13.2, 135);
+// At the foot of the long stairs one sits down before going up again. And in the low passage, where two cannot pass, whoever could not go on has let one bar down at the wall.
+seat(136.7, -8, 78.6, 230); pigs(135.2, -8, 79, 3);
+for (const [x, y, z, yaw] of [[58.4, -52, 29.1, 84], [77.2, -52, 27.9, 97], [98.6, -52, 29.12, 88], [130.05, -46, 27.95, 40], [130.1, -45.55, 27.95, 122]]) t.prop('p-burden', x, y, z, yaw);
 // What has gone over the edge of the balcony lies in the pool, square, as ordered.
 squares(102.2, -50, 38, HEAP); squares(102.4, -50, 66, HEAP); item('crumbs-8', 'crumb', 102, -50, 39.8, { count: 4 });
 t.soffits();

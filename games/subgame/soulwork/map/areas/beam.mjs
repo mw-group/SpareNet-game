@@ -108,7 +108,7 @@ sight([-60, TOP + 1.7, 0], [-9, TOP + 1.6, 0], 'who sits in the pan, from the do
 
 // ───── 5. From outside: the pillar goes on up as it is, under the beam. In it that one window, and the hole for the stairs.
 {
-  const O = 35.3, y0 = 126, y1 = 247.4, OUT = { look: 'shaft', t: 0.4 }; wall(-O, O, O, O, y0, y1 - y0, OUT); wall(-O, -O, O, -O, y0, y1 - y0, OUT); wall(O, -O, O, O, y0, y1 - y0, OUT);
+  const O = 35.3, y0 = 126, y1 = 246.4, OUT = { look: 'shaft', t: 0.4 }; wall(-O, O, O, O, y0, y1 - y0, OUT); wall(-O, -O, O, -O, y0, y1 - y0, OUT); wall(O, -O, O, O, y0, y1 - y0, OUT);
   wall(-O, -O, -O, O, y0, 6, { ...OUT, gaps: [[O + 26.47, O + 29.53, 3.2]] }); wall(-O, -O, -O, O, y0 + 6, Y - y0 - 6.6, OUT); wall(-O, -O, -O, O, Y - 0.6, y1 - Y + 0.6, { ...OUT, gaps: [[O - 8.7, O - 5.3, 5.6]] });
   for (const z of [26.3, 29.7]) wall(-O, z, -33.5, z, y0 - 0.2, 3.8, OUT); pad(-O, 26.3, -33.5, 29.7, y0, 'stone', SLAB); pad(-O, 26.1, -33.4, 29.9, y0 + 3.5, 'roof', { thick: 0.3 }); low(-O + 0.1, 26.5, -O + 0.1, 29.5, y0);
 }

@@ -257,7 +257,9 @@ pad(-60.6, -5.8, -57.3, -2.7, 0.08, 'planks', { thick: 0.08 });
 
 // ───── At the ends of the plain, where one would turn back with nothing. Someone has set his door against the foot of the pillar, and a chair before it: from here it looks like home.
 prop('p-leaf', -46.25, 0, 28, 90); wall(-46.25, 27.45, -46.25, 28.55, 0, 2.3, { t: 0.16, look: 'unseen' }); prop('p-mat', -47.1, 0, 28, 90); item('crumbs-7', 'crumb', -48, 0, 29.4, { count: 2 });
-for (const [what, x, z, yaw, w, d, h] of [['clock', -120.4, -44, 200, 0.35, 0.35, 2]]) { prop('p-' + what, x, 0, z, yaw); block(x - w, z - d, x + w, z + d, 0, h, 'unseen'); }
+// And where one walked a long way past nothing: somebody has timed what falls, somebody has made himself fit to be seen, and two have sat out the noise under the edge.
+prop('p-mat', -94.3, 0, -62, 88); prop('p-mat', -94, 0, -22.2, 4);
+for (const [what, x, z, yaw, w, d, h] of [['clock', -120.4, -44, 200, 0.35, 0.35, 2], ['chair', -93.1, -62, 272, 0.4, 0.4, 1], ['clock', -93.2, -63.4, 266, 0.32, 0.32, 2], ['mirror', -94.1, -20.7, 183, 0.36, 0.26, 1.7], ['chair', -92.6, -21.4, 240, 0.42, 0.42, 1], ['chair', -135.4, -82.9, 96, 0.4, 0.4, 1], ['chair', -133.6, -82.8, 262, 0.4, 0.4, 1]]) { prop('p-' + what, x, 0, z, yaw); block(x - w, z - d, x + w, z + d, 0, h, 'unseen'); }
 item('crumbs-8', 'crumb', -118.6, 0, -43.6, { count: 3 }); item('crumbs-9', 'crumb', -177, 0, -85, { count: 3 });
 
 t.soffits(); banks();

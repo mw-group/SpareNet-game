@@ -169,6 +169,8 @@ for (const side of [0, SIDES]) for (let i = 0; i + 1 < net.length; i++) {
 { const a = net[0][0], b = net[0][SIDES], c = net.at(-1)[0], d = net.at(-1)[SIDES]; wall(a[0], a[1], b[0], b[1], -214, 214 - 206.75, { ...EARTH, look: 'unseen' }); wall(c[0], c[1], d[0], d[1], -214, 214 - 206.75, { look: 'unseen', t: 0.8 });
   // Only its western part hangs over the first meadow. East of it lies nothing but the back of a bank: there the bank goes on, and ends in a low lip at the open part.
   const [p, q] = net.at(-1).slice(1), e = [r3(q[0] + (d[0] - q[0]) * 0.25), r3(q[1] + (d[1] - q[1]) * 0.25)]; for (const [u, v] of [[c, p], [p, q]]) { const l = Math.hypot(v[0] - u[0], v[1] - u[1]), dx = (v[0] - u[0]) / l * 0.5, dz = (v[1] - u[1]) / l * 0.5; wall(r3(u[0] - dx), r3(u[1] - dz), r3(v[0] + dx), r3(v[1] + dz), -207.5, 7.5, { ...EARTH, look: 'unseen' }); } wall(q[0], q[1], ...e, -207.5, 2.3, { look: 'unseen', t: 0.8 });
+  // West of it the first meadow would reach in under the way: shut, from the end of the brow to the bank at its side.
+  { const w = net[1][SIDES], dx = d[0] - c[0], dz = d[1] - c[1], ex = w[0] - b[0], ez = w[1] - b[1], k = ((b[0] - d[0]) * ez - (b[1] - d[1]) * ex) / (dx * ez - dz * ex); if (process.env.MUD) console.log('mud: the brow meets the bank', k.toFixed(2)); wall(d[0], d[1], r3(d[0] + dx * k), r3(d[1] + dz * k), -214, 12, { look: 'unseen', t: 0.8 }); }
 }
 
 // ───── 1. Out of the shaft under the great pan: brick, then clay, then roots, then nothing at all.
@@ -333,6 +335,8 @@ for (const l of SHORE) for (let i = 0; i < l.length; i += 2) {
     });
     n += skin(2, [8, -208, -178], lines[0].map((_, j) => lines.map((l) => l[j])), false);
   }
+  // Below the edge of all the ground hangs a hem: from the low parts one looks across to the high ones, and would see the white under them.
+  { const l = [...net.map((q) => q[0]), ...net.map((q) => q[SIDES]).reverse()], area = l.reduce((m, p, i) => { const q = l[(i + 1) % l.length]; return m + p[0] * q[1] - q[0] * p[1]; }, 0); if (area < 0) l.reverse(); n += skin(3, [-60, -220, -110], [l.map(([x, z, y]) => [x, y - 9, z]), l.map(([x, z, y]) => [x, y - 0.02, z])], true, (a, b) => [a, b].some((q) => q[0] > -16 && q[2] < -156)); /* not where both ends lie over each other */ }
   if (process.env.MUD) console.log(`mud: ${n} triangles of clay`);
 }
 t.soffits();
