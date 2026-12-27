@@ -11,7 +11,7 @@ const { fighter, rnd } = await import('./check-play.mjs');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts'), gear = await import('./gear.ts');
 const { Eye } = await import('../camera.ts'), { asOf } = await import('../borders.ts'), her = await import('../guide.ts'), { Folk } = await import('../talk.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
-// DONE=beam-shadow,beam-out: these lie behind him already. HITS=1 tells every blow that lands on him.
+// NOSHIELD=1: he never takes one up. DONE=beam-shadow,beam-out: these lie behind him already. HITS=1 tells every blow that lands on him.
 const DONE = (process.env.DONE ?? '').split(',').filter(Boolean);
 // HIGH=1: he would rather not go down into the dark under the heap.
 // AREA=field plays the second one, with what one has who comes out of the first: LEVELS, UP and WEAR change that.
@@ -140,7 +140,7 @@ export function journey(who, seed, weapon, { minutes = 90, style = 'roll', log =
     let d = w.deeds; const bag = d.bag;
     const want = bag[weapon] ? weapon : ['sword', 'hook', 'pole', 'maul', 'shears'].find((k) => bag[k]);
     const put = (slot, id) => { if (id && bag[id] && d.worn[slot] !== id) { const n = gear.wear(d, slot, id); if (n) d = n; } };
-    put('right', want); if (want && !T.gear.weapons[want].both) put('left', 'lid');
+    put('right', want); if (want && !T.gear.weapons[want].both && !process.env.NOSHIELD) put('left', 'lid');
     // Better clothes only as long as he stays in the same grade with some room to carry.
     for (const [id, c] of Object.entries(T.gear.clothes)) if (bag[id] && c.less > (T.gear.clothes[d.worn[c.slot]]?.less ?? -1)) { const n = gear.wear(d, c.slot, id); if (n && (gear.wornWeight(n) + 15) / gear.bears(n) < 0.7) d = n; }
     if (d !== w.deeds) { w.deeds = d; w.changed(); say('wears', JSON.stringify(d.worn)); } build = gear.build(w.deeds);
@@ -273,7 +273,7 @@ if (process.argv[1].endsWith('check-way.mjs')) {
   for (const who of whos) {
     const l = Array.from({ length: runs }, (_, i) => journey(who, 501 + i * 91, weapon, { style: process.env.STYLE ?? 'roll', minutes: +(process.env.MIN ?? 90), log: !!process.env.LOG })), mid = (f) => { const q = l.map(f).filter((v) => v !== undefined && v !== null && !Number.isNaN(v)).sort((a, b) => a - b); return q.length ? q[q.length >> 1] : NaN; }, m = (s) => (s / 60).toFixed(1);
     const g = [0, 1, 2, 3].map((k) => l.reduce((n, x) => n + x.grades[k], 0)), sum = g.reduce((a, b) => a + b, 0);
-    console.log(`\n${who} with ${weapon}: ${l.filter((x) => x.won).length}/${runs} reach the end, middle ${m(mid((x) => x.s))} min, deaths ${mid((x) => x.deaths.length)}, boss tries ${mid((x) => x.bossTries)}, boss first met at ${m(mid((x) => x.bossFrom))} min after ${mid((x) => x.bossDeaths)} deaths with ${mid((x) => x.bossLevels)} levels, weapon +${mid((x) => x.bossUp)}`);
+    console.log(`\n${who} with ${weapon}: ${l.filter((x) => x.won).length}/${runs} reach the end, middle ${m(mid((x) => x.s))} min, deaths ${mid((x) => x.deaths.length)}, boss tries ${mid((x) => x.bossTries)} (mean ${(l.reduce((n, x) => n + x.bossTries, 0) / runs).toFixed(1)}, most ${Math.max(...l.map((x) => x.bossTries))}), boss first met at ${m(mid((x) => x.bossFrom))} min after ${mid((x) => x.bossDeaths)} deaths with ${mid((x) => x.bossLevels)} levels, weapon +${mid((x) => x.bossUp)}`);
     console.log('  grades light/even/heavy/pressed %:', g.map((v) => Math.round(v / sum * 100)).join(' / '), ' lost for good', mid((x) => x.lost));
     console.log('  first found at min:', (AREA === 'gate' ? ['gate-lamp', 'sword', 'hook', 'lid', 'maul', 'pole', 'coat-body', 'apron-body', 'shears', 'gate-lamp2'] : [...all('rests').map((q) => q.id), ...(AREA === 'pillar' ? ['dial', 'robe-body', 'plumb'] : ['umbrella', 'coat-stand', 'beam-star', 'pendulum', 'mover-body', 'gown-body'])]).map((k) => `${k} ${m(mid((x) => x.times[k]))}`).join(', '));
     console.log('  deaths by:', count(l.flatMap((x) => x.deaths.map((d) => d.by))));
