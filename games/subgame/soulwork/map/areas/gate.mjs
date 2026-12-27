@@ -11,8 +11,8 @@ import { existsSync } from 'node:fs';
 import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 
-/** MUD=1: with the Mud Bed (mud.mjs). The great pan hangs over its shaft, and out of the pit a hatch opens, from the inside, on the way up from there. */
-const MUD = !!process.env.MUD;
+/** MUD=0 leaves out; otherwise with the Mud Bed (mud.mjs). The great pan hangs over its shaft, and out of the pit a hatch opens, from the inside, on the way up from there. */
+const MUD = process.env.MUD !== '0';
 const t = area('gate', MUD ? ['field', 'pillar', 'mud'] : ['field', 'pillar']);
 const { pad, slope, wall, walls, low, rail, cliff, block, foe, item, person, prop, sight, sign } = t;
 /** A part has a body only once it can be seen: until its file is there the place stays as it was. ALL=1 tries them all. */

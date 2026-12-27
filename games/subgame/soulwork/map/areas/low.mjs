@@ -12,8 +12,8 @@
 import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 
-/** MUD=1: with the Mud Bed (mud.mjs), from where the dead wall is opened. */
-const MUD = !!process.env.MUD;
+/** MUD=0 leaves out; otherwise with the Mud Bed (mud.mjs), from where the dead wall is opened. */
+const MUD = process.env.MUD !== '0';
 const t = area('low', ['foundry', 'chain', 'street', ...(MUD ? ['mud'] : [])]);
 const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, prop } = t;
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;

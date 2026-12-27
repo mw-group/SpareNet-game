@@ -15,8 +15,8 @@ import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 import gear from '../../content/gear.ts';
 
-/** BEAM=1: with the top of the pillar (beam.mjs), to which the long stairs lead once the scale stands level. */
-const BEAM = !!process.env.BEAM;
+/** BEAM=0 leaves out; otherwise with the top of the pillar (beam.mjs), to which the long stairs lead once the scale stands level. */
+const BEAM = process.env.BEAM !== '0';
 const t = area('street', ['pillar', 'foundry', 'high', 'chain', 'low', ...(BEAM ? ['beam'] : [])]);
 const { pad, slope, wall, low, rail, block, item, sign, sight } = t;
 t.data.sees = []; t.data.airs = [];
