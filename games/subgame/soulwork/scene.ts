@@ -772,8 +772,10 @@ export class Scene {
     if (this.hero instanceof Figure) { const l = w.hero.way === 'lift' ? w.walk.ride?.link : undefined; this.hero.perch = l && MODELS['p-ropechair'] && glides(l) ? SEAT : 0; }
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
+    // Of those who are seen for the first time one is made in a frame: two together would halt it.
+    let born = 0;
     for (const f of w.foes) {
-      if (!this.near.has(filesOf(f.sort))) continue; const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z); this.swell(f, p, dt);
+      if (!this.near.has(filesOf(f.sort)) || !this.bodies.has(f.id) && !this.spare.some((q) => q.sort === f.sort) && born++) continue; const p = this.puppet(f), d = Math.hypot(f.x - look.eye.x, f.z - look.eye.z); this.swell(f, p, dt);
       // Behind the eye nobody is posed.
       if (d > 5 && (f.x - look.eye.x) * (look.at.x - look.eye.x) + (f.z - look.eye.z) * (look.at.z - look.eye.z) < 0) { p.visible = false; continue; }
       if (d > 26 && this.away(f)) { p.visible = false; continue; }

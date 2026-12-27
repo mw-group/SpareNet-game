@@ -72,7 +72,7 @@ export class Near {
     try {
       await this.ctx.load([file]); await this.ctx.time.wait(0.01); if (this.over) return;
       // A file that did not come is only missed here. It is forgotten, and asked for again later.
-      try { this.stage.add(file, { visible: false }).remove(); this.have.add(file); this.last.set(file, this.time); this.wait = 0; } catch { this.ctx.release([file]); this.again.set(file, this.time + 4); }
+      try { this.stage.add(file, { visible: false }).remove(); await this.ctx.time.wait(0.01); if (this.over) return; this.have.add(file); this.last.set(file, this.time); this.wait = 0; } catch { this.ctx.release([file]); this.again.set(file, this.time + 4); }
     } finally { this.busy = false; this.getting = ''; }
   }
 }
