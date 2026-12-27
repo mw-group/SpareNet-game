@@ -53,6 +53,7 @@ const woke: [deaths: number, line: Words][] = [
   [30, ['I used to count. Now I only catch.', '数えていたの。もうやめた。受けとめるだけ。', '我数过。后来不数了，只管接。']],
 ];
 const lies: Words = ['Your weight still lies where you fell.', 'あなたの重みは、まだ、倒れたところにある。', '你的重量，还在倒下的地方。'];
+const ship: Words = ['Over in the Cold Foundry, somebody is still waiting for a ship.', '冷たい鋳場で、まだ船を待っている人がいるの。', '冷铸坊那边，还有人在等船。'];
 const talks: Talk[] = [
   // He has thrown down one of the great ones. The weight may be gone from him by now, so she speaks of what she heard as he came.
   { id: 'guide-swallower', after: 'gate-swallower', lines: [
@@ -388,4 +389,4 @@ const idle: Words[] = [
     ['Go on. I will mind the lamp.', '行きなさい。灯は見ているから。', '去吧。灯我看着。'],
   ];
 
-export default { meet, lit, flask, took, takes, woke, lies, talks, idle };
+export default { meet, lit, flask, took, takes, woke, lies, ship, talks, idle };

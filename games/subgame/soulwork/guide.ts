@@ -8,12 +8,12 @@ import type { Area, Deeds, Rest } from './types';
 type Words = [en: string, ja: string, zh: string];
 interface Talk { id: string; after?: string; at?: string; area?: string; by?: string; deaths?: number; lamps?: number; carries?: true; pressed?: true; empty?: true; road?: true; lines: Words[] }
 /** content/guide.ts. */
-export interface GuideWords { meet: Words[]; lit: Words[]; flask: Words[]; took: Words; takes: Record<'more' | 'better', { first: Words; then: Words[]; last: Words }>; woke: [deaths: number, line: Words][]; lies: Words; talks: Talk[]; idle: Words[] }
+export interface GuideWords { meet: Words[]; lit: Words[]; flask: Words[]; took: Words; takes: Record<'more' | 'better', { first: Words; then: Words[]; last: Words }>; woke: [deaths: number, line: Words][]; lies: Words; ship: Words; talks: Talk[]; idle: Words[] }
 /** Where he meets her, and how laden he is. */
 export interface Seen { at: string; area: string; load: number }
 
 /** NOW: she is there ('1') or not ('0'), as he sees it. NEXT: the same from the moment he does not look. MISSED: rests without her. LUCK: something happened that brings her sooner. */
-const NOW = 'guide', NEXT = 'guide-next', MISSED = 'guide-missed', LUCK = 'guide-luck', BY = 'guide-by', ROAD = 'guide-road', WOKE = 'guide-woke', IDLE = 'guide-idle', HALF = 'half-guide';
+const NOW = 'guide', NEXT = 'guide-next', MISSED = 'guide-missed', LUCK = 'guide-luck', BY = 'guide-by', ROAD = 'guide-road', WOKE = 'guide-woke', IDLE = 'guide-idle', HALF = 'half-guide', SHIP = 'guide-ship';
 /** Until there is a figure of her nobody hears of her. */
 const MADE = !!MODELS.guide;
 /** One rest in three, twice as likely after a lamp was lit or a boss is down; never twice running, and at the latest after so many without her. */
@@ -28,7 +28,7 @@ export const turns = (d: Deeds): boolean => (d.people[NEXT] ?? d.people[NOW] ?? 
 export function turned(d: Deeds): void { if (d.people[NEXT] !== undefined) d.people[NOW] = d.people[NEXT]; }
 /** He has sat down, or woken after a death: settled once each time. */
 export function roll(d: Deeds, chance: () => number = Math.random): void {
-  if (!MADE) return; const was = d.people[NEXT] ?? d.people[NOW] ?? '1', missed = count(d, MISSED), here = was !== '1' && (missed >= MOST || chance() < CHANCE * (d.people[LUCK] ? 2 : 1));
+  if (!MADE) return; delete d.people[SHIP]; const was = d.people[NEXT] ?? d.people[NOW] ?? '1', missed = count(d, MISSED), here = was !== '1' && (missed >= MOST || chance() < CHANCE * (d.people[LUCK] ? 2 : 1));
   d.people[NOW] ??= '1'; d.people[NEXT] = here ? '1' : '0'; if (was === '1') d.people[MISSED] = '1'; else if (here) { d.people[MISSED] = '0'; delete d.people[LUCK]; } else d.people[MISSED] = String(missed + 1);
 }
 export function lucky(d: Deeds): void { d.people[LUCK] = '1'; }
@@ -70,6 +70,9 @@ export class Guide {
   tells(d: Deeds): boolean { const by = d.people[BY]; return !!by && this.all.talks.some((o) => o.by === by && !d.done.includes(o.id)); }
   /** Said once, when he wakes and what he carried lies where he fell. */
   get lies(): Words { return this.all.lies; }
+  /** Somebody waits at the foundry with words the end needs. She says so each time he meets her, until he has heard them. */
+  ships(d: Deeds): boolean { return !d.people[SHIP] && d.done.includes('low-bearer') && !d.done.includes('ahead-foundry-ship'); }
+  ship(d: Deeds): Words[] { d.people[SHIP] = '1'; return [this.all.ship]; }
   /** Something broke in, or he went, while the last `left` lines had not been read to their end. */
   broke(d: Deeds, left: number): void { const t = this.all.talks.find((o) => o.id === this.now); this.now = ''; if (t && left > 0) d.people[HALF] = `${t.id}:${Math.max(0, t.lines.length - left)}`; }
   /** She hands him the flask. */

@@ -82,10 +82,10 @@ export class Play {
     return null;
   }
 
-  /** He comes to the first lamp and has not touched it yet. */
+  /** He comes to the first lamp and has not touched it yet; or she has something to remind him of. */
   private meets(): void {
-    const w = this.world, h = w.hero; if (w.deeds.done.includes('guide-met') || !present(w.deeds) || h.way !== 'ground' || w.foes.some((f) => w.parts.awake(f))) return;
-    for (const a of w.areas) for (const r of a.rests) if (waits(a, r, w.deeds)) { const [x, y, z] = stand(r); if (Math.hypot(h.x - x, h.z - z) < 5 && Math.abs(h.y - y) < 1.5) { this.aside(this.guide.meet(w.deeds)); return; } }
+    const w = this.world, h = w.hero, met = w.deeds.done.includes('guide-met'); if ((met && (!this.guide.ships(w.deeds) || this.hud.unsaid.length)) || !present(w.deeds) || h.way !== 'ground' || w.foes.some((f) => w.parts.awake(f))) return;
+    for (const a of w.areas) for (const r of a.rests) if (waits(a, r, w.deeds)) { const [x, y, z] = stand(r); if (Math.hypot(h.x - x, h.z - z) < 5 && Math.abs(h.y - y) < 1.5) { this.aside(met ? this.guide.ship(w.deeds) : this.guide.meet(w.deeds)); return; } }
   }
 
   constructor(ctx: Ctx, world: World, t: menu.Texts, known: Known[], folk: Folk, guide: Guide, raw: Area[], now: Now) {

@@ -53,7 +53,7 @@ export class Hud {
   /** Said when what is being shown has gone. */
   private then: [text: string, seconds: number] | null = null;
   after(text: string, seconds: number): void { this.then = [text, seconds]; }
-  tell(text: string, seconds = 2.6): void { this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
+  tell(text: string, seconds = 2.6): void { if (this.over) return; this.told.set(text); this.saidT = seconds; this.s.hear('ui-slip', 0.8); }
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
   private found(id: string, text: string, file: string): void {
@@ -78,14 +78,14 @@ export class Hud {
   quiet(): void { this.offer(null); this.voice('', '', null); this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
   /** Before the last pictures all of it goes, and does not come back. */
   private over = false;
-  leave(): void { this.over = true; this.quiet(); for (const q of [this.p, this.stop]) { q.x = 9999; q.all(); } }
+  leave(): void { this.over = true; this.then = null; this.next = []; this.quiet(); this.told.slip?.go(); for (const q of [this.p, this.stop]) { q.x = 9999; q.all(); } }
   learned(what: string): boolean { if (this.known.has(what)) return false; this.known.add(what); this.tries = this.tries.filter((t) => t !== what); return true; }
   get lessons(): string[] { return [...this.known]; }
 
   /** How long the one on the screen still stands, and those that wait for it. */
   private bigT = 0; private next: [word: string, long: number, y: number, veil: number][] = [];
   /** Large handwriting, slowly there and slowly gone; one after the other. */
-  big(word: string, long = 3, y = 40, veil = 0): void { if (word === 'dead') this.next = []; else if (this.bigT > 0) { this.next.push([word, long, y, veil]); return; } this.bigT = long; const f = `word-${this.s.lang}-${word}`; void this.s.take(f).then(() => this.write(f, long, y, veil)); }
+  big(word: string, long = 3, y = 40, veil = 0): void { if (word === 'dead') this.next = []; else if (this.bigT > 0) { this.next.push([word, long, y, veil]); return; } this.bigT = long; const f = `word-${this.s.lang}-${word}`; void this.s.take(f).then(() => (this.over ? this.s.give(f) : this.write(f, long, y, veil))); }
   private write(file: string, long: number, y: number, veil: number): void {
     const s = this.s, touch = s.touch; if (touch) y = Math.min(y, 128); const q = new Slip(s, 0, y, 10, 10, 0, L.big); if (veil) q.pic('dark', -1400, -900, 2800, 1800, veil, 0, -1); const a = s.ctx.world.spawn({ x: 0, y, image: file, layer: L.big }); a.scaleX = a.scaleY = Math.min(0.5, 590 / a.width) * (touch ? 0.8 : 1); const v = q.bits[0]?.a;
     a.alpha = 0; if (v) v.alpha = 0; s.run(long, (k) => { const o = Math.max(0, Math.min(1, k * long * 1.6, (1 - k) * long * 1.3)); a.alpha = o; if (v) v.alpha = o * veil; if (k >= 1) { a.kill(); q.clear(); s.give(file); } });
