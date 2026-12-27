@@ -17,7 +17,7 @@ const LARGE = 1.2;
 const LIFTED: Record<string, number> = { swallower: 11 };
 /** In to a wall: metres a second. Out again: seconds it waits (on a lift the next gallery comes soon), and how it goes. */
 const IN = 40, WAIT = 0.7, WAIT_LIFT = 1, OUT = 3, OUT_MOST = 5;
-/** So near that he fills the picture or is not drawn at all, it waits only this long as soon as the wall is really behind it again: at every corner of a tower's stairs. */
+/** So near that he fills the picture or is not drawn at all, it waits only this long as soon as he walks straight away from the wall: at every corner of a tower's stairs. Not when he goes along it, or the eye would come and go at every post. */
 const SOON = 0.15;
 /** Nearer than this the point it hangs on goes up a little, by RAISE at the most. */
 const CLOSE = 1.5, RAISE = 0.35;
@@ -50,6 +50,8 @@ export class Eye {
     this.x = soft(this.x, h.x, 14, dt); this.z = soft(this.z, h.z, 14, dt); this.y = soft(this.y, up, Math.max(Math.abs(up - this.y) > 2 ? 16 : 8, h.way === 'fall' ? h.vy * 1.6 : 0, h.way === 'lift' ? 40 : 0), dt);
     if (foe) this.towards(dt, h, foe, high);
     else { this.yaw += look.x; this.pitch = Math.max(LOWEST, Math.min(HIGHEST, this.pitch - look.y)); if (touch) this.follow(dt, h); }
+    // How fast he goes the way it looks, and that he does so more than sideways: then what lies behind the eye is left behind for good.
+    const w = this.yaw / DEG, mx = h.x - this.hx, mz = h.z - this.hz, ahead = mx * Math.sin(w) + mz * Math.cos(w), leaves = ahead > 1.5 * dt && ahead > Math.abs(mx * Math.cos(w) - mz * Math.sin(w)) * 1.5;
     this.hx = h.x; this.hz = h.z;
     this.far = soft(this.far, FAR + (large || (foe && foe.tall > 2.6) ? LARGE : 0), 1.6, dt);
 
@@ -57,7 +59,7 @@ export class Eye {
     // Asked from where he really is: the point it hangs on comes a little after him and may lie in the corner he has just gone round.
     const clear = ground.ray({ x: h.x, y: this.y, z: h.z }, { x: this.x + dx * this.far, y: this.y + dy * this.far, z: this.z + dz * this.far }, SKIN, true) * this.far;
     if (clear < this.room) { this.room = Math.max(clear, this.room - IN * dt); this.wait = h.way === 'lift' ? WAIT_LIFT : WAIT; }
-    else if ((this.wait -= dt) <= 0 || (this.room < CLOSE && this.wait < WAIT - SOON && clear > this.room + 0.3)) this.room = Math.min(clear, this.room + Math.min(OUT_MOST * dt, (clear - this.room) * (1 - Math.exp(-OUT * dt))));
+    else if ((this.wait -= dt) <= 0 || (leaves && this.room < CLOSE && this.wait < WAIT - SOON && clear > this.room + 0.3)) this.room = Math.min(clear, this.room + Math.min(OUT_MOST * dt, (clear - this.room) * (1 - Math.exp(-OUT * dt))));
 
     const eye = { x: this.x + dx * this.room, y: this.y + dy * this.room, z: this.z + dz * this.room }, raise = RAISE * Math.max(0, 1 - this.room / CLOSE);
     if (raise > 0) eye.y += raise * ground.ray(eye, { x: eye.x, y: eye.y + raise, z: eye.z }, 0.15, true);
