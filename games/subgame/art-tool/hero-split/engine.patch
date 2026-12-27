@@ -1,0 +1,145 @@
+diff --git a/engine/api/stage3d.ts b/engine/api/stage3d.ts
+--- a/engine/api/stage3d.ts
++++ b/engine/api/stage3d.ts
+@@ -312,6 +312,14 @@
+    * simply say every frame what the figure does.
+    */
+   play(clip: string, opts?: PlayOptions): void;
++  /**
++   * Take the clips of another loaded model (assets.models) as well, so that a figure's motions can come in more
++   * than one file: the first small, the rest once the game runs. Both files must have the same objects and bones
++   * in the same order, else it throws and says which one differs. A clip whose name is known already is replaced;
++   * the one that is running runs on. All figures placed from the same model share their clips, those placed later too.
++   * Afterwards the other file may be released.
++   */
++  learn(model: string): void;
+   /** The clip that is running or ran last; '' before the first. */
+   readonly clip: string;
+   /** False once a clip that does not repeat has reached its end; the figure keeps its last pose. */
+diff --git a/engine/cocos/stage3d.ts b/engine/cocos/stage3d.ts
+--- a/engine/cocos/stage3d.ts
++++ b/engine/cocos/stage3d.ts
+@@ -385,6 +385,7 @@
+   get time(): number { return 0; } set time(_v: number) { /* nothing to set */ }
+   get speed(): number { return 1; } set speed(_v: number) { /* nothing to set */ }
+   play(clip: string, _opts?: PlayOptions): void { throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}": only models from assets.models have clips`); }
++  learn(model: string): void { throw new Error(`stage3d: "${this.node.name}" cannot learn the clips of "${model}": only models from assets.models have clips`); }
+   joint(bone: string, _axes?: 'bone' | 'figure'): Thing { throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}": only models from assets.models have bones`); }
+   show(part: string, _on: boolean): void { throw new Error(`stage3d: "${this.node.name}" has no part "${part}": only models from assets.models have named parts`); }
+   feet(_plan: FeetPlan | null): void { throw new Error(`stage3d: "${this.node.name}" has no feet: only models from assets.models have bones`); }
+@@ -528,6 +529,18 @@
+     this.dirty = true;
+   }
+ 
++  learn(model: string): void { this.owner.teach(this.kit, this.node.name, model); }
++  /** The model's list of moved nodes has grown: both poses keep what they hold, and the new nodes start at rest. */
++  wider(from: Int32Array): void {
++    const kit = this.kit, over = (was: Pose): Pose => {
++      const now = new Float32Array(kit.rest);
++      from.forEach((slot, node) => { if (slot >= 0) now.set(was.subarray(slot * 10, slot * 10 + 10), kit.slots[node] * 10); });
++      return now;
++    };
++    this.pose = over(this.pose); this.from = over(this.from);
++    this.dirty = true;
++  }
++
+   /** Move the clip on and put the pose on the nodes. */
+   step(dt: number): void {
+     const clip = this.now;
+@@ -1017,6 +1030,24 @@
+     return (this.kits[name] = { file, meshes, skeletons, slots: slotsOf(file), rest: restPose(file), pictures: this.rt.modelPictures[name] ?? [] });
+   }
+ 
++  /** Thing.learn: the clips of the file `model` for every figure of this kit. */
++  teach(kit: Kit, name: string, model: string): void {
++    const file = kit.file, more = this.rt.models[model];
++    if (!more) throw new Error(`stage3d: "${name}" cannot learn from "${model}": no such model is loaded`);
++    const count = Math.max(file.nodes.length, more.nodes.length);
++    for (let i = 0; i < count; i++) {
++      const a = file.nodes[i], b = more.nodes[i];
++      if (!a || !b || a.name !== b.name || a.parent !== b.parent) throw new Error(`stage3d: "${name}" cannot learn from "${model}": its object ${i} is "${b?.name ?? 'missing'}", not "${a?.name ?? 'missing'}"`);
++    }
++    // The file itself stays as it was loaded: the game may place it again after a drop.
++    const clips = { ...file.clips, ...more.clips }, moved = [...new Set([...file.moved, ...more.moved])].sort((a, b) => a - b);
++    const slots = kit.slots, grown = moved.length > file.moved.length;
++    kit.file = { ...file, clips, moved };
++    if (!grown) return;
++    kit.slots = slotsOf(kit.file); kit.rest = restPose(kit.file);
++    for (const f of this.figures) if (f.uses(kit)) f.wider(slots);
++  }
++
+   private addFigure(name: string, def: ThingDef): Thing {
+     const kit = this.kit(name), file = kit.file;
+     const node = new Node(name);
+diff --git a/games/modelcheck/main.ts b/games/modelcheck/main.ts
+--- a/games/modelcheck/main.ts
++++ b/games/modelcheck/main.ts
+@@ -13,7 +13,7 @@
+ 
+ export default defineGame({
+   screen: { width: 960, height: 540, orientation: 'landscape' },
+-  assets: { models: { figure: 'figure.glb', crate: 'crate.glb' } },
++  assets: { models: { figure: 'figure.glb', more: 'figure-more.glb', crate: 'crate.glb' } },
+   actions: { move: { kind: 'stick', label: 'Move', keys: 'wasd' } },
+   start: 'hall',
+   scenes: {
+@@ -110,6 +110,15 @@
+             say('back', { file: tried(() => { v.crates = [v.stage.add('crate', { x: 4.5, z: 5 })]; }), built: tried(() => { v.stage.add('spare', { x: 5.4, y: 0.2, z: 5 }); }) });
+           });
+         }
++        // Motions out of a second file, while everybody is in full motion.
++        if (v.t > 3.2 && v.step === 3) {
++          v.step = 4;
++          const w = v.crowd[0], was = { clip: w.clip, time: w.time }, wrong = tried(() => w.learn('crate')), none = tried(() => w.learn('nobody')), box = tried(() => v.crates[0].learn('more')), plain = tried(() => v.stage.add(null).learn('more'));
++          w.learn('more'); const same = w.clip === was.clip && w.time === was.time && w.playing;
++          say('learned', { clips: w.clips, others: v.crowd[5].clips.length, later: v.stage.add('figure', { x: 6, z: 9 }).clips.length, same, wrong, none, box, plain, let: tried(() => ctx.release(['more'])) });
++          v.striker.play('tip'); v.crowd[1].play('tip', { flow: true, fade: 0.3 });
++        }
++        if (v.t > 3.8 && v.step === 4) { v.step = 5; say('plays what it learned', { clip: v.striker.clip, time: v.striker.time > 0, old: tried(() => v.striker.play('attack', { loop: false })) }); }
+         if (v.t > 0.5 && !v.told) { v.told = true; ctx.platform.event('ready'); say('running', { walker: v.walker.clip, time: v.walker.time > 0, crowd: v.crowd.length }); }
+       },
+     },
+diff --git a/games/modelcheck/make-models.py b/games/modelcheck/make-models.py
+--- a/games/modelcheck/make-models.py
++++ b/games/modelcheck/make-models.py
+@@ -119,9 +119,7 @@
+ picture = f.view(png(64, 64, stripes))
+ inverse = f.acc([[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -y, 0, 1] for y in (0.0, 0.6, 1.2)], 'f', 'MAT4', 5126)
+ wave = lambda k: math.sin(2 * math.pi * k)
+-f.write(os.path.join(here, 'figure.glb'), {
+-    'scene': 0, 'scenes': [{'name': 'figure', 'nodes': [0, 1]}],
+-    'nodes': [
++NODES = [
+         {'name': 'body', 'mesh': 0, 'skin': 0},
+         {'name': 'root', 'children': [2]},
+         {'name': 'spine', 'translation': [0, 0.6, 0], 'children': [3, 6]},
+@@ -129,7 +127,10 @@
+         {'name': 'hold_top', 'translation': [0, 0.9, 0]},
+         {'name': 'hat', 'translation': [0, 0.62, 0], 'mesh': 1},
+         {'name': 'hold_slant', 'translation': [0.45, 0.3, 0], 'rotation': SLANT},
+-    ],
++]
++f.write(os.path.join(here, 'figure.glb'), {
++    'scene': 0, 'scenes': [{'name': 'figure', 'nodes': [0, 1]}],
++    'nodes': NODES,
+     'meshes': [{'name': 'body', 'primitives': [body, lamp]}, {'name': 'hat', 'primitives': [hat]}],
+     'skins': [{'joints': [1, 2, 3], 'inverseBindMatrices': inverse}],
+     'materials': [
+@@ -146,6 +147,17 @@
+     ],
+ })
+ 
++# figure-more.glb: motions only, for the same bones (Thing.learn). 'tip' moves the hat, which no clip of figure.glb does; 'walk' takes the place of the other one.
++m = File()
++m.write(os.path.join(here, 'figure-more.glb'), {
++    'scene': 0, 'scenes': [{'name': 'figure', 'nodes': [0, 1]}],
++    'nodes': [{k: v for k, v in n.items() if k not in ('mesh', 'skin')} for n in NODES],
++    'animations': [
++        clip(m, 'tip', 1.0, [(5, 'translation', lambda k: (0, 0.62 + 0.5 * math.sin(math.pi * k), 0)), (2, 'rotation', lambda k: turn_z(0.3 * wave(k)))]),
++        clip(m, 'walk', 1.2, [(2, 'rotation', lambda k: turn_x(0.5 * wave(k))), (3, 'rotation', lambda k: turn_x(-0.3 * wave(k)))]),
++    ],
++})
++
+ # crate.glb. One box, a different colour on every side, on a node that is moved up and turned a quarter round y.
+ c = File()
+ sides = ['#b5651d', '#8c4a12', '#5a3410', '#d9a05b', '#a0561a', '#c47a2c']
