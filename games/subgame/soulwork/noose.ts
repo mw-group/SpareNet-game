@@ -13,7 +13,7 @@ const WAIST = 0.55;
 /** Where the spool is while he throws: seconds into the blow, metres before him, metres above the ground. It follows the clip he throws with; another clip wants other numbers. */
 const SPOOL: [t: number, out: number, up: number][] = [[0.5, 1.04, 1.39], [0.7, 1.04, 1.39], [0.8, 0.91, 1.26], [0.95, 0.23, 0.94], [1.05, 0.23, 0.94], [1.2, 0.58, 0.99], [1.35, 0.61, 0.91], [1.5, 0.58, 0.83]];
 /** Where the hand is that a foe holds its rope with: between which seconds of which move, metres before it, metres above the ground; '' at any other time. It follows the clips; one that is not here holds it before its body. */
-const HOLDS: Record<string, Record<string, [from: number, to: number, out: number, up: number]>> = { gatherer: { noose: [1.27, 3.35, 4.5, 1.3], tether: [1.04, 1.45, 4.07, 0.57], '': [0, 0, 2.18, 1.5] } };
+const HOLDS: Record<string, Record<string, [from: number, to: number, out: number, up: number]>> = { gatherer: { noose: [1.27, 3.35, 4.5, 1.3], tether: [1.04, 1.45, 4.07, 0.57], '': [0, 0, 2.18, 1.5] }, knotter: { noose: [1.04, 1.8, 1.09, 0.65], '': [0, 0, 0.6, 0.65] } };
 const PAINT = '#4b453d', THICK = 0.02, PIECES = 4;
 
 /** How far from the hand the empty noose is, or -1 while it is in the hand. */
