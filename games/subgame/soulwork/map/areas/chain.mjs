@@ -50,21 +50,22 @@ const FLIGHTS = [[3, -6, 9, -3, 'a', 0], [9, -3, 12, 3, 'b', 0], [3, 3, 9, 6, 'a
 /** Builds one. `flights`: how many of the eight there are. `gone`: one that has broken off. `outer`: openings in the outer wall of the stairs, `side`: in its wall at b 6, `home`: in the far wall of the home. All [from, to, y, height]. */
 const build = (k, { flights = 8, gone = -1, outer = [], side = [], home = [], floor = 'iron' } = {}) => {
   // Where the link lets the day in: a lying oval behind the home, a round one beside the foot of the stairs. Nobody and nothing gets through. Not where one listens at that wall, nor where there is a door.
-  const oval = [4, 5, 7].includes(k) && made('oval'), round = k > 1 && k < 7 && made('round'); if (oval) home = [...home, [1, 11, 0.7, 4.1]]; if (round) outer = [...outer, [6.6, 11.4, 0.7, 4.2]];
+  const oval = [4, 5, 7].includes(k) && made('oval'), round = k > 1 && k < 7 && made('round');
   const q = links[k] = link(k), T = (a) => IN + a;
   q.pad(-OUT, -W, OUT, W, 0, floor, { thick: 0.6 }); q.pad(-OUT, -W, IN, W, HIGH + 0.3, 'roof', { thick: 0.3 });
+  /** The wall behind such an opening: whole from corner to corner, or the iron at the corners lies double; the sill stands in the gap by itself. */
+  const window = (a, b0, b1, high, h1, part, yaw) => { q.wall(a, -W, a, side.length ? b1 : W, 0, h1, { ...IRON, gaps: [[b0 + W, b1 + W, 0.7 + high]] }); if (side.length) q.wall(a, b1, a, W, 0, h1, IRON); /* beside a door out of the long side the corner stands by itself, or both walls end in one plane */ q.wall(a, b0, a, b1, 0, 0.7, { ...IRON, t: 0.44 }); q.wall(a, b0, a, b1, 0.7, high, { t: 0.5, look: 'unseen' }); prop(part, ...q.p(a, (b0 + b1) / 2, 0.7), q.yaw(yaw)); };
   /** A wall with openings that begin at any height: between two of them it is cut into storeys. */
-  if (oval) { q.wall(-OUT, -5, -OUT, 5, 0.7, 4.1, { t: 0.5, look: 'unseen' }); prop('p-oval', ...q.p(-OUT, 0, 0.7), q.yaw(90)); } if (round) { q.wall(OUT, 0.6, OUT, 5.4, 0.7, 4.2, { t: 0.5, look: 'unseen' }); prop('p-round', ...q.p(OUT, 3, 0.7), q.yaw(270)); }
   const holed = (a0, b0, a1, b1, h0, h1, holes) => { let h = h0; for (const [from, to, y, high] of [...holes].sort((m, n) => m[2] - n[2])) { if (y > h) q.wall(a0, b0, a1, b1, h, y - h, IRON); q.wall(a0, b0, a1, b1, y, high + 0.6, { ...IRON, gaps: [[from, to, high]] }); h = y + high + 0.6; } if (h1 > h) q.wall(a0, b0, a1, b1, h, h1 - h, IRON); };
   // The room: its long walls between the towers. On one of them, from the second link on, is the door one comes in by.
   const from = k > 1 ? SIDE[k - 1] : 0;
   for (const b of [-W - 0.25, W + 0.25]) { const world = k % 2 ? b : b, mine = k > 1 && Math.sign(world) === from; q.wall(-IN, b, IN, b, 0, HIGH, { ...IRON, gaps: mine ? [doorway(k)] : [] }); }
   // The home: a room as wide as the tower, and above it nothing but iron.
-  q.wall(-OUT, -W, -IN, -W, 0, HIGH, IRON); q.wall(-OUT, W, -IN, W, 0, HIGH, IRON); holed(-OUT, -W, -OUT, W, 0, HIGH, home); q.block(-OUT, -W, -IN, W, HIGH + 0.3, UP + 6.1, 'iron');
+  q.wall(-OUT, -W, -IN, -W, 0, HIGH, IRON); q.wall(-OUT, W, -IN, W, 0, HIGH, IRON); if (oval) window(-OUT, -5, 5, 4.1, HIGH, 'p-oval', 90); else holed(-OUT, -W, -OUT, W, 0, HIGH, home); q.block(-OUT, -W, -IN, W, HIGH + 0.3, UP + 6.1, 'iron');
   // The bow on top: it lies on the next room.
   q.block(-IN, -W, IN, W, UP + 6, 5.8, 'iron');
   // The stairs, twice round an open shaft.
-  const top = UP + 11.6; holed(T(12), -W, T(12), W, 0, top, outer); q.wall(IN, -W, OUT, -W, 0, top, IRON); holed(IN, W, OUT, W, 0, top, side); q.pad(IN, -W, OUT, W, top + 0.3, 'roof', { thick: 0.3 });
+  const top = UP + 11.6; if (round) window(OUT, side.length ? 0 : 0.6, side.length ? 4.8 : 5.4, 4.2, top, 'p-round', 270); else holed(T(12), -W, T(12), W, 0, top, outer); q.wall(IN, -W, OUT, -W, 0, top, IRON); holed(IN, W, OUT, W, 0, top, side); q.pad(IN, -W, OUT, W, top + 0.3, 'roof', { thick: 0.3 });
   if (flights === 8) { q.pad(IN - 0.5, -6, IN, -3, UP, 'ironstairs', { thick: 0.3 }); /* the sill of the door into the next room */ q.wall(IN, -W, IN, W, HIGH, UP - HIGH, { ...IRON }); q.wall(IN, -W, IN, W, UP, 11.6, { ...IRON, gaps: [[0.2, 2.8, 3.2]] }); } else q.wall(IN, -W, IN, W, HIGH, top - HIGH, IRON);
   for (let i = 0; i < flights; i++) {
     const [a0, b0, a1, b1, along, back] = FLIGHTS[i % 4], h = RISE * i; if (i > 0) { const [a, b] = CORNERS[i % 4]; q.pad(T(a), b, T(a + 3), b + 3, h, 'ironstairs', { thick: 0.3 }); }
