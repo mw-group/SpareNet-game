@@ -292,7 +292,7 @@ export const landOf = (area: string): string[] => [...new Set(Object.values(LAND
 /** Floors of stone and rock that look carved near by: how high each point lies, six centimetres from the joints up to the slabs. Walls, boards and earth stay flat. The numbers stand here in full, so that a change in the engine does not change this ground. */
 export const CARVED: Record<string, ModelLook['relief']> = Object.fromEntries(['stone', 'rock', 'ledge', 'masonry', 'crag', 'oldstone', 'whitelead', 'slabs'].map((n) => [n, { height: n + '-h', depth: 0.06, reach: 14, steps: 16, shade: /^(masonry|oldstone)$/.test(n) ? 0.55 : n === 'crag' ? 0.4 : 0.3 }]));
 /** How many metres wide a picture is laid. */
-const TILE: Record<string, number | [number, number]> = { white: 8.5, plain: 6, meadow: 4, whitelead: 8, crag: 10, oldstone: 5, runs: 20, 'runs-old': 20, well: 20, iron: 6, 'low-paving': [5, 6.5], };
+const TILE: Record<string, number | [number, number]> = { white: [10, 5], plain: 6, meadow: 4, whitelead: 8, crag: 10, oldstone: 5, runs: 20, 'runs-old': 20, well: 20, iron: 6, 'low-paving': [5, 6.5], };
 export const tileOf = (pic: string): number | [number, number] => TILE[pic] ?? 4;
 
 

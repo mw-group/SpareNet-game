@@ -94,7 +94,7 @@ export interface Kit {
 export interface Single { name: string; size: [number, number, number]; from?: [number, number]; tall?: boolean; thin?: boolean; turn?: number; walls?: boolean }
 const made = (name: string | undefined): name is string => !!name && !!MODELS[name];
 
-export interface Dressed { /** Flat faces of walls and parts on which a picture that repeats is laid. */ faces: { x: number; z: number; part: Part; pic: string; /** Drawn with the floors of this look. */ look?: string; /** The picture is a sheet on which the part has its own place. */ sheet?: boolean; /** Only drawn while one is in this area, or only while one is not. */ side?: 'near' | 'far' }[]; parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
+export interface Dressed { /** Flat faces of walls and parts on which a picture that repeats is laid. */ faces: { x: number; z: number; part: Part; pic: string; /** Drawn with the floors of this look. */ look?: string; /** The picture is a sheet on which the part has its own place. */ sheet?: boolean; /** Small, and only drawn near by. */ fine?: boolean; /** Only drawn while one is in this area, or only while one is not. */ side?: 'near' | 'far' }[]; parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
 
 /** Parts are stretched by no more than this, so that the brush strokes keep their size. */
 const LEAST = 0.48, MOST = 1.5;
@@ -689,7 +689,7 @@ function irons(out: Dressed): void {
   }
   out.faces.push(...more);
 }
-/** The whitewashed walls of the city on the pan, where one walks beside them: the whitewash does not reach down to the floor, there the stones are bare; and at the height of the hands it is rubbed bright, in stretches. The stones are drawn with the floor. */
+/** The whitewashed walls of the city on the pan, where one walks beside them: the whitewash does not reach down to the floor, there the stones are bare; and at the height of the hands it is rubbed bright, in stretches. */
 function limed(out: Dressed): void {
   const more: Dressed['faces'] = [], WASH = 0.88, feet = new Map<string, { on: [number, number, string][]; y: number; yaw: number; off: number }>();
   for (const q of out.faces) {
@@ -697,7 +697,7 @@ function limed(out: Dressed): void {
     const was = p.color, [x, y, z] = p.at, [wide, high] = p.scale as [number, number, number]; p.color = dimmed(was, WASH);
     const kind = ({ 'p-face-0011': '', 'p-face-0010': '-l', 'p-face-0001': '-r' } as Record<string, string>)[p.name]; if (kind === undefined || p.turn?.[0] || p.turn?.[2] || Math.abs(high - 1.7) > 0.35 || wide < 0.3) continue;
     const yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), die = (n: number): number => { const v = Math.sin(x * 12.9898 + z * 78.233 + yaw + n * 37.719) * 43758.5453; return v - Math.floor(v); };
-    if (wide > 1.2 && die(1) < 0.5) more.push({ x: x + s * 0.006, z: z + c * 0.006, pic: 'white', side: 'near', part: { kind: 'glb', name: 'p-wipe' + kind, at: [x + s * 0.006, y, z + c * 0.006], turn: [0, yaw, 0], scale: [wide, high / 1.7, 1], color: dimmed(p.color, 1.14) } });
+    if (wide > 1.2 && die(1) < 0.5) more.push({ x: x + s * 0.006, z: z + c * 0.006, pic: 'white', side: 'near', fine: true, part: { kind: 'glb', name: 'p-wipe' + kind, at: [x + s * 0.006, y, z + c * 0.006], turn: [0, yaw, 0], scale: [wide, high / 1.7, 1], color: dimmed(p.color, 1.14) } });
     if (y < 125) continue; // down at the winch it is dark, and nobody ever whitewashed there
     const u = x * c - z * s, off = x * s + z * c, key = [Math.round(yaw), off.toFixed(2), y.toFixed(1)].join(), own = feet.get(key) ?? { on: [], y, yaw, off }; feet.set(key, own); own.on.push([u - wide / 2, u + wide / 2, dimmed(was, 0.96)]);
   }
@@ -705,7 +705,7 @@ function limed(out: Dressed): void {
   const stood: [yaw: number, off: number, y: number, u0: number, u1: number][] = [];
   for (const { on, y, yaw, off } of feet.values()) {
     const s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), runs: [number, number, string][] = []; for (const q of on.sort((p, r) => p[0] - r[0])) { const l = runs[runs.length - 1]; if (l && q[0] < l[1] + 0.02) l[1] = Math.max(l[1], q[1]); else runs.push([...q]); }
-    for (const [u0, u1, color] of runs) { const long = u1 - u0, n = Math.max(1, Math.round(long / 4.4)); if (long < 1.2) continue; stood.push([yaw, off, y, u0, u1]); for (let i = 0; i < n; i++) { const u = u0 + (i + 0.5) / n * long, x = c * u + s * off, z = c * off - s * u, d = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1; more.push({ x, z, pic: 'whitestone', look: 'stone', side: 'near', part: { kind: 'glb', name: 'p-plinth-' + (d < 0.5 ? 'a' : 'b'), at: [x, y, z], turn: [0, yaw, 0], scale: [long / n, 0.85 + 0.3 * (d * 7 % 1), 1], color } }); } }
+    for (const [u0, u1, color] of runs) { const long = u1 - u0, n = Math.max(1, Math.round(long / 4.4)); if (long < 1.2) continue; stood.push([yaw, off, y, u0, u1]); for (let i = 0; i < n; i++) { const u = u0 + (i + 0.5) / n * long, x = c * u + s * off, z = c * off - s * u, d = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1; more.push({ x, z, pic: 'whitestone', side: 'near', fine: true, part: { kind: 'glb', name: 'p-plinth-' + (d < 0.5 ? 'a' : 'b'), at: [x, y, z], turn: [0, yaw, 0], scale: [long / n, 0.85 + 0.3 * (d * 7 % 1), 1], color } }); } }
   }
   // Behind them nobody sees the dark strip at the foot of the wall.
   out.faces = out.faces.filter(({ part: p }) => { if (p.kind !== 'glb' || !p.name.startsWith('p-band-') || !p.at) return true; const yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), [x, y, z] = p.at, u = x * c - z * s, off = x * s + z * c; return !stood.some((q) => Math.abs(q[1] - off) < 0.02 && u > q[3] && u < q[4] && Math.abs(q[2] - y) < 0.1 && Math.abs(q[0] - yaw) < 0.5); });
