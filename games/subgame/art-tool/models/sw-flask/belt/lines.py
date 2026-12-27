@@ -7,8 +7,8 @@ def put(a,b):
 if p.endswith('faint.ts'): put("'held-pillow': ['sw-pillow'],","'held-pillow': ['sw-pillow'], 'held-flask': ['full', 'dry', 'full-cord', 'dry-cord'],")
 if p.endswith('models.ts'): put("'held-pillow': 'models/pillow.glb',","'held-pillow': 'models/pillow.glb', 'held-flask': 'models/flask.glb',")
 if p.endswith('scene.ts'):
-    put("w.parts.pads().length ? 'pillow' : '', ...this.leads.needs(w)","w.parts.pads().length ? 'pillow' : '', w.deeds.flask ? 'flask' : '', ...this.leads.needs(w)")
-    put("this.hero.dress(show); this.hero.tend(","this.hero.dress(show); this.hero.bottle(w.deeds.flask && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(")
+    put("w.parts.pads().length ? 'pillow' : '', ...this.leads.needs(w)","w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)")
+    put("this.hero.dress(show); this.hero.tend(","this.hero.dress(show); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(")
 if p.endswith('figure.ts'):
     put("poke: RAISED, drink: RAISED,","poke: RAISED, drink: BACK_OF_ARM,")
     put("BENT = [0, 0, -45], OVER = [-45, 0, 0];","BENT = [0, 0, -45], OVER = [-45, 0, 0], BACK_OF_ARM = [63, 90, 0];\n/** While he drinks it is pushed up on the back of his forearm, so that the fingers are free: metres from the grip. The large ones go lower; the umbrella is put away. */\nconst PUSHED: Record<string, number[]> = { 'paving-shield': [0.125, -0.219, -0.429], casement: [0.125, -0.246, -0.483] }, PUSH = [0.095, -0.155, -0.305];\n/** The bottle on its cord behind his left hip, and in his fingers between these seconds of the drink (art-tool/models/sw-flask/belt). */\nconst BELT = { x: 0.125, y: 0.0789, z: 0.0526, rx: 176 }, FINGERS = { y: 0.0059, z: 0.0116, rx: -27 }, SIP = [0.26, 0.97];")
