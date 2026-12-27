@@ -291,6 +291,14 @@ export interface ThingDef {
    * It is drawn over everything else of the stage, so it never sinks into a wall however close the viewer stands.
    */
   held?: boolean;
+  /**
+   * Clothes: a model from a file whose parts hang on bones, put on a figure from another file that has bones of the same
+   * names, standing alike at rest. It hangs on that figure's bones and so goes with every clip, fade and `feet` of it, in the
+   * same picture; it moves, hides and leaves the stage with the figure (`parent` is not used), and can be taken off alone with
+   * remove(). It has no clips and no bones of its own: only show() of its parts, and `visible`. Whoever changes clothes shows
+   * the new ones and hides the old ones in the same frame.
+   */
+  on?: Thing;
 }
 export interface Thing {
   x: number; y: number; z: number;

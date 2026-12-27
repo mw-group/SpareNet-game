@@ -493,13 +493,15 @@ class FigureImpl extends ThingImpl {
   readonly partsOn: Record<string, boolean> = {};
   clipNow(): [string, number, number, number, number] { return [this.now?.name ?? '', r3(this.at), this.rate, this.running ? 1 : 0, this.loop ? 1 : 0]; }
 
-  constructor(private owner: StageImpl, node: Node, def: ThingDef, private kit: Kit, private made: Node[], private parts: Record<string, Node[]>, born: Born = {}) {
+  /** `stand` is the node the file's objects hang on. `made` is empty for clothes (ThingDef.on), which go by the bones of another figure. */
+  constructor(private owner: StageImpl, node: Node, def: ThingDef, private kit: Kit, private made: Node[], private parts: Record<string, Node[]>, readonly stand: Node, born: Born = {}) {
     super(owner, node, null, def, born);
     this.pose = new Float32Array(kit.rest);
     this.from = new Float32Array(kit.rest);
   }
 
-  get clips(): string[] { return Object.keys(this.kit.file.clips); }
+  /** Clothes go with the clips of whoever wears them. */
+  get clips(): string[] { return this.made.length ? Object.keys(this.kit.file.clips) : []; }
   get clip(): string { return this.now?.name ?? ''; }
   get playing(): boolean { return this.running; }
   get time(): number { return this.at; }
@@ -508,7 +510,7 @@ class FigureImpl extends ThingImpl {
   model(): void { throw new Error(`stage3d: "${this.node.name}" comes from a file; place another model instead of changing this one`); }
 
   play(clip: string, opts: PlayOptions = {}): void {
-    const next = this.kit.file.clips[clip];
+    const next = this.made.length ? this.kit.file.clips[clip] : undefined;
     if (!next) throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}". It has: ${this.clips.join(', ') || 'none'}`);
     this.beat++;
     if (opts.speed !== undefined) this.rate = opts.speed;
@@ -583,6 +585,7 @@ class FigureImpl extends ThingImpl {
     const known = this.joints[key];
     if (known) return known;
     const index = this.kit.file.nodes.findIndex((n) => n.name === bone);
+    if (index >= 0 && !this.made[index]) throw new Error(`stage3d: "${this.node.name}" is worn by a figure and has no bones of its own; ask the figure for "${bone}"`);
     if (index < 0) throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}". It has: ${this.kit.file.nodes.map((n) => n.name).join(', ')}`);
     // The file's objects stand half a turn round inside the thing; this turns what hangs here back.
     const back = new Node('back');
@@ -1017,10 +1020,18 @@ class StageImpl implements Stage3D {
     return (this.kits[name] = { file, meshes, skeletons, slots: slotsOf(file), rest: restPose(file), pictures: this.rt.modelPictures[name] ?? [] });
   }
 
+  /** ThingDef.on: the figure that is to wear the clothes `name`, if it can. */
+  private wearer(name: string, kit: Kit, on: Thing): FigureImpl {
+    if (!(on instanceof FigureImpl) || !on.node.isValid || !on.clips.length) throw new Error(`stage3d: "${name}" can only be put on a figure that comes from a file with clips and is on the stage`);
+    if (kit.file.nodes.some((g) => g.mesh >= 0 && g.skin < 0)) throw new Error(`stage3d: "${name}" cannot be worn: a part of it hangs on no bones`);
+    for (const s of kit.skeletons) for (const path of s.joints) if (!on.stand.getChildByPath(path)) throw new Error(`stage3d: "${name}" cannot be worn by "${on.node.name}", which has no bone "${path}"`);
+    return on;
+  }
+
   private addFigure(name: string, def: ThingDef): Thing {
     const kit = this.kit(name), file = kit.file;
-    const node = new Node(name);
-    const parent = def.held ? this.inHand() : def.parent ? (def.parent as ThingImpl).node : this.root;
+    const node = new Node(name), on = def.on ? this.wearer(name, kit, def.on) : null;
+    const parent = on ? on.stand : def.held ? this.inHand() : def.parent ? (def.parent as ThingImpl).node : this.root;
     // The file has z towards the viewer and the stage away from it: its objects hang on a node turned half round,
     // so a figure that looks along -Y in Blender looks along the stage's z.
     const turned = new Node('file');
@@ -1036,13 +1047,16 @@ class StageImpl implements Stage3D {
       made[i] = n;
       for (const c of g.children) grow(c, n);
     };
-    for (const r of file.roots) grow(r, turned);
+    // Clothes need no bones of their own: their parts hang on the thing itself, moved by the bones of the figure. A part with bones has to stand
+    // below them when it is told of them, or Cocos takes it for one with a baked motion; switched off, it is not made ready before it has everything.
+    if (on) { node.active = false; parent.addChild(node); } else for (const r of file.roots) grow(r, turned);
     const parts: Record<string, Node[]> = {};
     file.nodes.forEach((g, i) => {
-      if (g.mesh < 0 || !made[i]) return;
+      const under = on ? node : made[i];
+      if (g.mesh < 0 || !under) return;
       file.meshes[g.mesh].prims.forEach((p, k) => {
         const holder = new Node(g.name + '#' + k);
-        made[i].addChild(holder);
+        under.addChild(holder);
         const m = file.materials[p.material];
         const picture = m && m.image >= 0 ? kit.pictures[m.image] ?? undefined : undefined;
         const material = this.material(m?.paint ?? 'solid', picture ? `file:${name}:${m!.image}` : undefined, picture, m?.twoSided, m?.color ?? [1, 1, 1, 1]);
@@ -1050,7 +1064,7 @@ class StageImpl implements Stage3D {
           const r = holder.addComponent(SkinnedMeshRenderer);
           r.mesh = kit.meshes[g.mesh][k];
           r.skeleton = kit.skeletons[g.skin];
-          r.skinningRoot = turned;
+          r.skinningRoot = on ? on.stand : turned;
           r.setSharedMaterial(material, 0);
         } else {
           const r = holder.addComponent(MeshRenderer);
@@ -1062,8 +1076,8 @@ class StageImpl implements Stage3D {
     });
     // What hangs on something held is held too.
     node.walk((n) => { n.layer = parent.layer; });
-    parent.addChild(node);
-    const figure = new FigureImpl(this, node, def, kit, made, parts, { m: name, g: 1, p: def.held || !def.parent ? 0 : (def.parent as ThingImpl).id, h: def.held ? 1 : undefined, f: def.face });
+    if (on) node.active = true; else parent.addChild(node);
+    const figure = new FigureImpl(this, node, def, kit, made, parts, turned, on ? { m: name, g: 1, p: on.id, o: 1 } : { m: name, g: 1, p: def.held || !def.parent ? 0 : (def.parent as ThingImpl).id, h: def.held ? 1 : undefined, f: def.face });
     this.figures.push(figure);
     return figure;
   }
@@ -1110,6 +1124,7 @@ class StageImpl implements Stage3D {
   add(model: string | null, def: ThingDef = {}): Thing {
     // A name built with model() or card() comes first; then the files of assets.models.
     if (model !== null && !this.models[model] && this.rt.models[model]) return this.addFigure(model, def);
+    if (def.on) throw new Error(`stage3d: "${model}" cannot be worn: only models from assets.models can`);
     const node = new Node(model ?? 'joint');
     const parent = def.held ? this.inHand() : def.parent ? (def.parent as ThingImpl).node : this.root;
     // What hangs on something held is held too.
@@ -1433,7 +1448,7 @@ registerModule('stage3d', (rt, opts) => {
 let stages = 0;
 
 /** How a thing came onto the stage: its model, the number of its parent, held, facing, a figure from a file, or a bone of a figure. */
-interface Born { m?: string | null; p?: number; h?: 1; f?: 'upright' | 'viewer'; g?: 1; j?: [number, string, string] }
+interface Born { m?: string | null; p?: number; h?: 1; /** Clothes worn by `p`. */ o?: 1; f?: 'upright' | 'viewer'; g?: 1; j?: [number, string, string] }
 
 /** One reading of a stage. */
 interface Told {
@@ -1537,7 +1552,11 @@ class Mirror {
         attempt('joint', () => { if (figure) things.set(id, figure.joint(j[1], j[2] as 'bone' | 'figure') as ThingImpl); });
       } else {
         if (how.g && how.m) await rt.fetchNames([how.m]);
-        attempt('thing ' + how.m, () => things.set(id, stage.add(how.m ?? null, { parent: how.p ? things.get(how.p) : undefined, held: !!how.h, face: how.f }) as ThingImpl));
+        attempt('thing ' + how.m, () => {
+          const at = how.p ? things.get(how.p) : undefined;
+          if (how.o) { if (at) things.set(id, stage.add(how.m!, { on: at }) as ThingImpl); return; }
+          things.set(id, stage.add(how.m ?? null, { parent: at, held: !!how.h, face: how.f }) as ThingImpl);
+        });
       }
       born.add(id);
     }
