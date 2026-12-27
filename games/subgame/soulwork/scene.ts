@@ -65,6 +65,8 @@ const HANDFUL = 24;
 const FEW = 4;
 /** The heaps of furniture lie close together and are all relief: in smaller cells, so that fewer of them are near. */
 const sizeOf = (sheet: string): number => (sheet === 'drop' ? WIDE / 2 : WIDE);
+/** What of an area's lays is the ground itself, with the picture of the grass; the others are skins on it, each with a picture of its own. */
+const GROWN = /^p-mudland-/, skinOf = (n: string): string => ({ 'p-nestskins': 'pressed', 'p-mudshores': 'shore' })[n] ?? n.slice(2);
 /** The cells of the white city and of the chain are twice as wide: things stand far apart there. */
 const cellOf = (area: string, sheet: string): number => (area === 'high' || area === 'chain' ? WIDE * 2 : sizeOf(sheet));
 /** The share of its distance at which the great pan is drawn. */
@@ -162,7 +164,7 @@ export function needs(a: Area, flat = false): string[] {
   for (const n of landOf(a.id)) out.add(n); for (const q of KITS[kitOf(a)]?.prints ?? []) out.add(q.image); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
-  if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow'); for (const q of a.lays ?? []) { out.add(q.model); if (q.model !== 'p-lair') out.add(q.model.slice(2)); }
+  if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow'); for (const q of a.lays ?? []) { out.add(q.model); if (!GROWN.test(q.model)) out.add(skinOf(q.model)); }
   if (a.ropes?.some((q) => !q.iron)) for (const n of ['p-robe-a', 'p-robe-b', 'p-knot-taut', 'p-knot-slack']) part(n);
   if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
   { const n = KITS[kitOf(a)]?.board; if (n && a.signs?.some((q) => q.id.startsWith('board-'))) part(n); }
@@ -343,7 +345,7 @@ export class Scene {
       else if (bed) { lay({ ...f, thick: BOARD }); lay({ ...f, look: 'rock', thick: thick - BOARD, p: f.p.map(([x, z, y]): [number, number, number] => [x, z, y - BOARD]) }); } else lay(f);
     }
     // The hollows: the ground itself, but a mesh, in the light of the slab it lies in.
-    for (const q of a.lays ?? []) if (q.model === 'p-lair') { const [n, m, o] = q.turn.map((v) => v / DEG), up = [-Math.sin(o) * Math.cos(n), Math.cos(o) * Math.cos(n), Math.sin(n)], x = up[0] * Math.cos(m) + up[2] * Math.sin(m), z = up[2] * Math.cos(m) - up[0] * Math.sin(m), p: Part = { kind: 'glb', name: q.model, at: [...q.at] as V, turn: [...q.turn] as V, scale: [...q.size] as V }; put(q.at[0], q.at[2], p, 'grass', true); if (kit?.even) p.color = dimmed(p.color ?? '#ffffff', evened({ p: [[0, 0, 0], [1, 0, -x / up[1]], [0, 1, -z / up[1]]], look: 'grass' }, kit.even.share)); }
+    for (const q of a.lays ?? []) if (GROWN.test(q.model)) { const [n, m, o] = q.turn.map((v) => v / DEG), up = [-Math.sin(o) * Math.cos(n), Math.cos(o) * Math.cos(n), Math.sin(n)], x = up[0] * Math.cos(m) + up[2] * Math.sin(m), z = up[2] * Math.cos(m) - up[0] * Math.sin(m), p: Part = { kind: 'glb', name: q.model, at: [...q.at] as V, turn: [...q.turn] as V, scale: [...q.size] as V }; put(q.at[0], q.at[2], p, 'grass', true); if (kit?.even) p.color = dimmed(p.color ?? '#ffffff', evened({ p: [[0, 0, 0], [1, 0, -x / up[1]], [0, 1, -z / up[1]]], look: 'grass' }, kit.even.share)); }
     if (kit) for (const q of COVERS.get(a) ?? []) if (q.part?.kind !== 'glb') { const p = q.floor ? slab(q.floor) : q.part!; put(q.x, q.z, p, q.look, false, q.far ? 'far' : q.near ? 'near' : ''); if (q.dim) p.color = dimmed(p.color ?? '#ffffff', q.dim); }
     // Blocks under a stair and beams under a gallery are as dark as the slabs they carry, and reach a hair into each other, so that no light comes through between them.
     // The posts under one flight stand side by side: all of them in one plane and a little into one another, or the narrow side of each shows as a bright thread. Those of another flight lie in another plane.
@@ -408,7 +410,7 @@ export class Scene {
       s.model('underglow', panes.map((q): Part => ({ kind: 'glb', name: 'p-underglow', at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0], bright: true, color: '#f4f0b870' })), { image: 'lit', fit: 'file', paint: 'clear', twoSided: true });
       const mid = [0, 2].map((i) => panes.reduce((n, q) => n + q.at[i], 0) / panes.length); this.swaps.push({ x: mid[0], z: mid[1], near: s.add('underglow'), far: s.add(null), plain: false, to: Infinity, from: 170 });
     }
-    for (const n of new Set((a.lays ?? []).map((q) => q.model))) if (n !== 'p-lair') { const name = `lays-${a.id}-${n}`; s.model(name, a.lays!.filter((q) => q.model === n).map((q): Part => ({ kind: 'glb', name: n, at: [...q.at] as V, turn: [...q.turn] as V, scale: [...q.size] as V, color: kit?.tints?.grass })), { image: n.slice(2), fit: 'file', paint: 'clear' }); s.add(name); }
+    for (const n of new Set((a.lays ?? []).map((q) => q.model))) if (!GROWN.test(n)) { const name = `lays-${a.id}-${n}`; s.model(name, a.lays!.filter((q) => q.model === n).map((q): Part => ({ kind: 'glb', name: n, at: [...q.at] as V, turn: [...q.turn] as V, scale: [...q.size] as V, color: kit?.tints?.grass })), { image: skinOf(n), fit: 'file', paint: 'clear' }); s.add(name); }
     for (const q of kit?.prints ?? []) { stage.card('print-' + q.image, { image: q.image, height: q.size, width: q.size, origin: 'middle', paint: 'clear' }); s.add('print-' + q.image, { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw }); }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.

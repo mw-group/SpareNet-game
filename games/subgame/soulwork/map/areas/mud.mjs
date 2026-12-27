@@ -10,13 +10,14 @@
 //   -4, -112   the broad hollow and the one beside it; the shaft up to the pit. From the brow behind it one looks down on where one began
 import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
+import { refine, writePart } from '../mesh.mjs';
 
 const t = area('mud', ['gate', 'low']);
 const { pad, wall, block, foe, item, sign, sight, ladder } = t;
 t.data.sees = []; t.data.airs = [];
 const r3 = (v) => Math.round(v * 1000) / 1000, EARTH = { look: 'earth', t: 1.6 };
 
-// ───── The ground: a band along a line that bends, a net of three-cornered slabs, higher towards its sides. x, z, half its width, height.
+// ───── The ground: a band along a line that bends, higher towards its sides: first a coarse net, which is also its border, then finer ones in it (map/mesh.mjs), round and close where it bends. x, z, half its width, height.
 const WAY = [[9, -180, 11, -210], [-4, -208, 20, -210.6], [-36, -240, 26, -212], [-84, -256, 30, -214.5], [-124, -226, 31, -218], [-140, -172, 29, -221], [-126, -118, 28, -226], [-134, -66, 28, -228], [-112, -14, 26, -225], [-62, 10, 25, -221], [-4, 2, 27, -216], [16, -44, 21, -212], [0, -84, 20, -209], [-4, -112, 20, -207.4], [-4, -140, 16, -206.6], [2, -166, 12, -206.4], [8, -177.5, 10, -206.6]];
 /** Knolls on it, so that one sees one mound at a time: x, z, how far, how high. */
 const KNOLLS = [[-122, -34, 15, 3.4], [-96, 8, 14, 3], [-72, -8, 13, 2.8], [-44, 22, 13, 2.6], [-112, -176, 14, 1.6], [-150, -196, 13, 1.8], [-60, -238, 16, 1.6], [6, -96, 11, 1.4]];
@@ -25,98 +26,115 @@ const LEVEL = [[-112, -238, 9], [-118, -104, 9], [-142, -80, 9], [-118, -58, 9],
 /** Where the great pan comes to rest: map/areas/gate.mjs has the same number. */
 const DOWN = -210.4;
 const POOL = -228.15, STEP = 11, SIDES = 4;
-/** The pools: x, z, how far. The ground goes down for them, so that they have a shore. */
-const WET = [[-124, -92, 15], [-134, -72, 14], [-121, -62, 10]];
+/** The pools: x, z, how far. The ground goes down for them, and where they end the shore runs in and out. */
+const WET = [[-124, -92, 14.5], [-134, -72, 13.5], [-121, -62, 10]];
 /** One sheet of water under all of them: it is seen where the ground lies lower, and ends nowhere in the open. */
-const LAKE = [-128, -79, 34];
+const LAKE = [-128, -79, 37];
 const spline = (p, q, r, s, k) => p.map((_, i) => 0.5 * (2 * q[i] + (r[i] - p[i]) * k + (2 * p[i] - 5 * q[i] + 4 * r[i] - s[i]) * k * k + (3 * q[i] - p[i] - 3 * r[i] + s[i]) * k * k * k));
 const line0 = [];
 for (let i = 0; i + 1 < WAY.length; i++) { const n = Math.max(1, Math.round(Math.hypot(WAY[i + 1][0] - WAY[i][0], WAY[i + 1][1] - WAY[i][1]) / STEP)); for (let j = 0; j < n; j++) line0.push(spline(WAY[Math.max(0, i - 1)], WAY[i], WAY[i + 1], WAY[Math.min(WAY.length - 1, i + 2)], j / n)); }
 line0.push(WAY.at(-1));
 const middle = (x, z) => line0.reduce((a, q) => { const d = Math.hypot(q[0] - x, q[1] - z); return d < a[0] ? [d, q[3]] : a; }, [1e9, 0])[1];
+/** How far from the water, in metres; below nought in it. */
+const shore = (x, z) => { let sum = 0; for (const [a, b, r] of WET) sum += Math.exp((r * 1.12 - Math.hypot(x - a, z - b)) / 2.5); return -2.5 * Math.log(sum) + 2.9 * Math.sin(x * 0.34 + 1.4 * Math.sin(z * 0.19)) * Math.cos(z * 0.31 + 0.8) + 0.8 * Math.sin(x * 0.72 + z * 0.55) + 0.3 * Math.sin(z * 1.1 - x * 0.45); };
+const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
+/** Hollows somebody has lain in: x, z, how much larger than one for a grown person, who lies there on the side (2.4 long, 1.5 wide), which way the head, how much deeper. They are the ground's own: the feet go down into them as well. */
+const NEST = {
+  first: [-34, -236, 1, 150], lamp: [-106.6, -232.6, 1.05, 125], pair1: [-127.2, -207.9, 0.86, 100, 1.4], pair2: [-124.8, -208.1, 0.86, 260],
+  table1: [-154.05, -178.4, 0.5, 30], table2: [-153.15, -180.2, 0.5, 95], table3: [-154.4, -181.75, 0.5, 160], table4: [-156.3, -181.3, 0.5, 225],
+  swept: [-150, -150, 0.93, 0], lone: [-126, -160, 0.95, 47], rest1: [-137, -186, 1.05, 300], rest2: [-92, -22, 0.92, 140], rest3: [-22, -16, 0.92, 20], rest4: [22, -24, 0.92, 250],
+  'field-household': [-132, -28, 1.75, 20], 'pillar-straightener': [-104, -12, 1.35, 95], 'low-bearer': [-80, 6, 1.4, 330], 'high-gatherer': [-52, 4, 1.35, 250], 'gate-swallower': [-14, -106, 1.7, 15], yours: [-10.4, -104.2, 0.6, 15],
+};
+/** From the middle outwards: where, in shares of the way to its rim, and how high. A rim one hardly sees, a slope the grass lies down on, nearly level inside. */
+const RINGS = [[1.42, 0], [1.08, 0.045], [0.86, -0.02], [0.56, -0.1]], FLOOR = -0.115;
+/** The rim, wider at the head than at the feet and not drawn with a compass: how far out it is in the direction w (0 the head). */
+const rimOf = (w) => { const x = 0.75 * Math.sin(w) * (1 + 0.13 * Math.cos(w)), z = 1.2 * Math.cos(w); return Math.hypot(x, z) * (1 + 0.035 * Math.sin(2 * w + 0.7) + 0.03 * Math.sin(3 * w + 2)); };
+/** In the nest: to its side and towards its head, and in shares of the way to its rim. */
+const inNest = ([a, b, size, yaw], x, z) => { const c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578), u = ((x - a) * c - (z - b) * n) / size, v = ((x - a) * n + (z - b) * c) / size, d = Math.hypot(u, v); return { u, v, k: d < 1e-6 ? 0 : d / rimOf(Math.atan2(u, v)) }; };
+const press = (x, z) => {
+  let h = 0; for (const q of Object.values(NEST)) {
+    if (Math.hypot(q[0] - x, q[1] - z) > 2.2 * q[2]) continue; const { k } = inNest(q, x, z), l = [[0, FLOOR], ...[...RINGS].reverse()]; let y = 0;
+    for (let i = 0; i + 1 < l.length; i++) if (k >= l[i][0] && k < l[i + 1][0]) y = l[i][1] + (l[i + 1][1] - l[i][1]) * ease((k - l[i][0]) / (l[i + 1][0] - l[i][0]));
+    y *= Math.min(1.35, 0.35 + 0.65 * q[2]) * (y < 0 ? q[4] ?? 1 : 1); h = Math.abs(y) > Math.abs(h) ? y : h;
+  }
+  return h;
+};
+/** Where one stands and looks for a while the ground has more of a shape: round the lamp and at the near shore. 0 to 1. Not under the lamp itself and not under a hollow. */
+const closeBy = (x, z) => Math.max(0, Math.min(1, ease((25 - Math.min(Math.hypot(x + 110, z + 236), Math.hypot(x + 113, z + 106))) / 7), ease((Math.hypot(x + 112, z + 238) - 2) / 2.5), ...Object.values(NEST).map((q) => ease((Math.hypot(q[0] - x, q[1] - z) - 1.4 * q[2]) / 2.2))));
+/** The height of the ground at x, z, there where the way is at its point `i`, and `v` of the way to its side. */
+const lie = (X, Z, i, v) => {
+  // On the inner side of a bend the sections lie close together: there the height is that of all of them.
+  let sum = 0, all = 0; for (let k = 0; k < line0.length; k++) { const far = Math.abs(k - i); if (far > 5) continue; const g = Math.exp(-((line0[k][0] - X) ** 2 + (line0[k][1] - Z) ** 2) / 260) * (far > 4 ? 5 - far : 1) + 1e-9; sum += line0[k][3] * g; all += g; }
+  let h = sum / all + 0.35 * Math.sin(X * 0.13 + Z * 0.05) + 0.3 * Math.sin(Z * 0.17 - X * 0.07) + 1.9 * Math.abs(v) ** 3;
+  for (const [kx, kz, r, up] of KNOLLS) h += up * Math.exp(-(((X - kx) ** 2 + (Z - kz) ** 2) / (r * r)) * 1.6);
+  for (const [kx, kz, r] of LEVEL) { const d = Math.hypot(X - kx, Z - kz) / r; if (d < 1.6) { const k = Math.min(1, Math.max(0, (1.6 - d) / 0.7)); h += (middle(kx, kz) - h) * k; } }
+  // Low swells between, as wind and sleepers leave them; none where somebody has to stand well.
+  h += 0.13 * Math.sin(X * 0.41 + 1.7 * Math.sin(Z * 0.23)) * Math.sin(Z * 0.47 - 0.6) + 0.12 * closeBy(X, Z) * Math.sin(X * 0.55 - Z * 0.95 + 1.1 * Math.sin(X * 0.31 + Z * 0.2));
+  const d = shore(X, Z); if (d < 0) h = POOL - 0.34 * ease(-d / 4) - 0.02 * Math.min(1, -d); else if (d < 11) h = POOL + 0.05 * Math.min(2, d) + Math.max(0.12, h - POOL) * ease(d / 11);
+  return h;
+};
 const net = line0.map(([x, z, wide], i) => {
   const [px, pz] = line0[Math.max(0, i - 1)], [qx, qz] = line0[Math.min(line0.length - 1, i + 1)], l = Math.hypot(qx - px, qz - pz), ux = (qz - pz) / l, uz = -(qx - px) / l;
-  return Array.from({ length: SIDES + 1 }, (_, j) => {
-    const v = j / SIDES * 2 - 1, w = wide * (1 + 0.09 * Math.sin(i * 1.7 + j)), X = r3(x + ux * v * w), Z = r3(z + uz * v * w);
-    // On the inner side of a bend the sections lie close together: there the height is that of all of them.
-    let sum = 0, all = 0; for (let k = Math.max(0, i - 4); k <= Math.min(line0.length - 1, i + 4); k++) { const g = Math.exp(-((line0[k][0] - X) ** 2 + (line0[k][1] - Z) ** 2) / 260) + 1e-9; sum += line0[k][3] * g; all += g; }
-    let h = sum / all + 0.35 * Math.sin(X * 0.13 + Z * 0.05) + 0.3 * Math.sin(Z * 0.17 - X * 0.07) + 1.9 * Math.abs(v) ** 3;
-    for (const [kx, kz, r, up] of KNOLLS) h += up * Math.exp(-(((X - kx) ** 2 + (Z - kz) ** 2) / (r * r)) * 1.6);
-    for (const [kx, kz, r] of LEVEL) { const d = Math.hypot(X - kx, Z - kz) / r; if (d < 1.6) { const k = Math.min(1, Math.max(0, (1.6 - d) / 0.7)); h += (middle(kx, kz) - h) * k; } }
-    for (const [kx, kz, r] of WET) { const k = Math.min(1, Math.max(0, (1.65 - Math.hypot(X - kx, Z - kz) / r) / 0.7)); h += Math.min(0, POOL - 0.32 - h) * k; }
-    return [X, Z, r3(h)];
-  });
+  return Array.from({ length: SIDES + 1 }, (_, j) => { const v = j / SIDES * 2 - 1, w = wide * (1 + 0.09 * Math.sin(i * 1.7 + j)), X = r3(x + ux * v * w), Z = r3(z + uz * v * w); return [X, Z, r3(lie(X, Z, i, v)), i, v]; });
 });
-const tris = [];
-for (let i = 0; i + 1 < net.length; i++) for (let j = 0; j < SIDES; j++) {
-  const a = net[i][j], b = net[i][j + 1], c = net[i + 1][j + 1], d = net[i + 1][j]; tris.push(...((i + j) % 2 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]]));
+const cross = ([ax, az], [bx, bz], x, z) => (bx - ax) * (z - az) - (bz - az) * (x - ax), N = SIDES + 1, coarse = [];
+for (let i = 0; i + 1 < net.length; i++) for (let j = 0; j < SIDES; j++) { const a = i * N + j, b = a + 1, c = b + N, d = a + N; coarse.push(...((i + j) % 2 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]])); }
+const corners = net.flat(), folded = Math.sign(cross(corners[coarse[0][0]], corners[coarse[0][1]], ...corners[coarse[0][2]]));
+for (const [a, b, c] of coarse) if (Math.sign(cross(corners[a], corners[b], ...corners[c])) !== folded) throw new Error('the band folds over itself near ' + corners[a]);
+/** The outermost line of the ground stays as it is: beyond it the banks begin. */
+const EDGE = [0, SIDES].flatMap((j) => net.slice(1).map((l, i) => [net[i][j], l[j]])), fromEdge = (x, z) => Math.min(...EDGE.map(([a, b]) => { const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(a[0] + dx * k - x, a[1] + dz * k - z); }));
+const inCoarse = (x, z) => coarse.find((q) => [0, 1, 2].every((i) => cross(corners[q[i]], corners[q[(i + 1) % 3]], x, z) * folded >= -1e-9));
+const more = [], round0 = (v) => Math.round(v * 1000) / 1000;
+/** Every point of the finer nets asks the coarse one where along the way it is. */
+const point = (x, z) => { const q = inCoarse(x, z); if (!q) return; const [a, b, c] = q.map((i) => corners[i]), n = cross(a, b, ...c), u = cross(b, c, x, z) / n, v = cross(c, a, x, z) / n, w = 1 - u - v, h = lie(x, z, a[3] * u + b[3] * v + c[3] * w, a[4] * u + b[4] * v + c[4] * w); more.push([round0(x), round0(z), round0(h + press(x, z))]); };
+// Round every hollow: its rings, no two corners of two rings in one line.
+for (const q of Object.values(NEST)) {
+  const [a, b, size, yaw] = q, c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578), many = 14; point(a, b);
+  [...RINGS].reverse().forEach(([k], r) => { for (let i = 0; i < many; i++) { const w = (i + (r % 2) / 2) / many * 2 * Math.PI, d = rimOf(w) * k * size, u = Math.sin(w) * d, v = Math.cos(w) * d; point(a + u * c + v * n, b - u * n + v * c); } });
 }
-const cross = ([ax, az], [bx, bz], x, z) => (bx - ax) * (z - az) - (bz - az) * (x - ax), turn = Math.sign(cross(tris[0][0], tris[0][1], ...tris[0][2]));
-for (const q of tris) { if (Math.sign(cross(q[0], q[1], ...q[2])) !== turn) throw new Error('the band folds over itself near ' + q[0]); const y = (q[0][2] + q[1][2] + q[2][2]) / 3; t.floor(q, y < POOL + 1.2 ? 'mud' : 'grass', { thick: 1 }); }
-const under = (x, z) => tris.find((q) => [0, 1, 2].every((i) => cross(q[i], q[(i + 1) % 3], x, z) * turn >= -1e-6));
+// Along the shore three lines of points: on it, in the water, and on the land.
+/** The shore itself, a point every metre and a tenth, each with the way that leads out of the water. */
+const SHORE = (() => {
+  const G = 0.8, at = new Map(), [cx, cz, r] = LAKE, n = Math.ceil(r / G) + 2, links = new Map();
+  const cut = (x, z, X, Z) => { const k = `${Math.round((x + X) / G * 2)},${Math.round((z + Z) / G * 2)}`; if (!at.has(k)) { let a = 0, b = 1; const s0 = shore(x, z) < 0; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (shore(x + (X - x) * m, z + (Z - z) * m) < 0 === s0) a = m; else b = m; } at.set(k, [x + (X - x) * a, z + (Z - z) * a]); links.set(k, []); } return k; };
+  for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) {
+    const p = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([u, v]) => [cx + u * G, cz + v * G]), wet = p.map((q) => shore(...q) < 0), e = [0, 1, 2, 3].filter((k) => wet[k] !== wet[(k + 1) % 4]).map((k) => cut(...p[k], ...p[(k + 1) % 4])); for (let k = 0; k + 1 < e.length; k += 2) { links.get(e[k]).push(e[k + 1]); links.get(e[k + 1]).push(e[k]); }
+  }
+  const lines = [], done = new Set();
+  for (const k0 of at.keys()) if (!done.has(k0)) {
+    const l = []; let k = k0; while (k !== undefined) { done.add(k); l.push(at.get(k)); k = links.get(k).find((q) => !done.has(q)); }
+    const out = []; let left = 0; for (let i = 0; i < l.length; i++) { const p = l[i], q = l[(i + 1) % l.length], d = Math.hypot(q[0] - p[0], q[1] - p[1]); while (left < d) { const x = p[0] + (q[0] - p[0]) * left / d, z = p[1] + (q[1] - p[1]) * left / d, gx = shore(x + 0.05, z) - shore(x - 0.05, z), gz = shore(x, z + 0.05) - shore(x, z - 0.05), g = Math.hypot(gx, gz); out.push([x, z, gx / g, gz / g]); left += 1.1; } left -= d; }
+    if (out.length > 5) lines.push(out);
+  }
+  return lines;
+})();
+for (const l of SHORE) for (const [x, z, a, b] of l) { point(x, z); point(x - a * 0.9 + b * 0.5, z - b * 0.9 - a * 0.5); point(x + a * 1.1 + b * 0.5, z + b * 1.1 - a * 0.5); }
+// And everywhere else a wide one, a little uneven, half as wide where it is closeBy.
+for (const [step, fine] of [[1, false], [0.5, true]]) for (let i = 0; i < 60 / step; i++) for (let j = 0; j < 80 / step; j++) {
+  const x = -190 + (i * 6.4 + (j % 2) * 3.2 + 1.1 * Math.sin(i * 5.3 + j * 2.9)) * step, z = -290 + (j * 5.5 + 1.1 * Math.sin(i * 3.1 - j * 4.7)) * step; if (closeBy(x, z) > 0 !== fine || !inCoarse(x, z) || fromEdge(x, z) < (fine ? 1.6 : 2.4) || Object.values(NEST).some((q) => Math.hypot(q[0] - x, q[1] - z) < 2.4 * q[2] + (fine ? 0 : 0.6)) || Math.abs(shore(x, z)) < 2.4) continue; point(x, z);
+}
+const LAND = refine(corners.map((c) => c.slice(0, 3)), coarse, more), tris = LAND.tris.map((q) => q.map((i) => LAND.points[i])), turn = 1;
+for (const q of tris) { const x = (q[0][0] + q[1][0] + q[2][0]) / 3, z = (q[0][1] + q[1][1] + q[2][1]) / 3; t.floor(q, shore(x, z) < 1.2 ? 'mud' : 'grass', { thick: 1, felt: true }); if (shore(x, z) < -0.4 && Math.hypot(LAKE[0] - x, LAKE[1] - z) > LAKE[2]) throw new Error('water where no sheet lies: ' + [x, z]); }
+const GRID = new Map(); for (const q of tris) for (let i = Math.floor(Math.min(...q.map((c) => c[0])) / 5); i <= Math.max(...q.map((c) => c[0])) / 5; i++) for (let j = Math.floor(Math.min(...q.map((c) => c[1])) / 5); j <= Math.max(...q.map((c) => c[1])) / 5; j++) { const k = i * 1000 + j; if (!GRID.has(k)) GRID.set(k, []); GRID.get(k).push(q); }
+const under = (x, z) => GRID.get(Math.floor(x / 5) * 1000 + Math.floor(z / 5))?.find((q) => [0, 1, 2].every((i) => cross(q[i], q[(i + 1) % 3], x, z) * turn >= -1e-6));
 const plane = (q, x, z) => { const [a, b, c] = q, n = cross(a, b, ...c), u = cross(b, c, x, z) / n, v = cross(c, a, x, z) / n; return a[2] * u + b[2] * v + c[2] * (1 - u - v); };
 /** How high the ground is there, water and all. */
-const top = (x, z) => { const q = under(x, z); if (!q) throw new Error(`no ground at ${x}, ${z}`); return r3(Math.max(plane(q, x, z), Math.hypot(LAKE[0] - x, LAKE[1] - z) < LAKE[2] ? POOL : -1e9)); };
+const top = (x, z) => { const q = under(x, z); if (!q) throw new Error(`no ground at ${x}, ${z}`); return r3(Math.max(plane(q, x, z), shore(x, z) < 1 ? POOL : -1e9)); };
 const P = (x, z) => [x, top(x, z), z];
-/** The middle of the largest round that lies in one slab, near x and z: a hollow is drawn on it and does not bend. */
-const snug = (x, z) => {
-  const of = (q) => { const l = [0, 1, 2].map((i) => Math.hypot(q[(i + 1) % 3][0] - q[(i + 2) % 3][0], q[(i + 1) % 3][1] - q[(i + 2) % 3][1])), s = l[0] + l[1] + l[2]; return [0, 1].map((k) => (q[0][k] * l[0] + q[1][k] * l[1] + q[2][k] * l[2]) / s); };
-  return tris.map((q) => { const m = of(q); return { q, x: m[0], z: m[1], d: Math.hypot(m[0] - x, m[1] - z) }; }).reduce((a, b) => (b.d < a.d ? b : a));
-};
 const round = (x, z, a, b, yaw, n = 14) => Array.from({ length: n }, (_, i) => { const k = (i + 0.5) / n * Math.PI * 2, r = yaw / 57.29578, p = Math.sin(k) * a, q = Math.cos(k) * b; return [r3(x + p * Math.cos(r) + q * Math.sin(r)), r3(z - p * Math.sin(r) + q * Math.cos(r))]; });
-/** Pressed into the grass: `a` half as wide, `b` half as long, lying towards `yaw`. A wreath of bent grass, and in it the paler ground. */
-const hollow = (s, a, b, yaw, dx = 0, dz = 0, more = {}) => {
-  const x = s.x + dx, z = s.z + dz; for (const [k, up, look] of [[1.35, 0.014, 'grass'], [1, 0.034, 'mud']]) /* its corners lie close together: the plane is taken from the first three, so the height is written finer than elsewhere */ t.data.floors.push({ p: round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, Math.round((plane(s.q, X, Z) + up) * 1e6) / 1e6]), look, thick: 0.04, ...more });
-  return [r3(x), r3(plane(s.q, x, z) + 0.034), r3(z)];
-};
-/** The rim of a deep one: bent grass that rises round it, so that it holds something. */
-const rim = (s, a, b, yaw, dx, dz, high) => { const x = s.x + dx, z = s.z + dz, l = [[1.02, high], [1.42, 0.02]].map(([k, up]) => round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)])); for (let i = 0; i < 14; i++) { const j = (i + 1) % 14; t.floor([l[1][i], l[1][j], l[0][j]], 'grass', { thick: 0.04 }); t.floor([l[1][i], l[0][j], l[0][i]], 'grass', { thick: 0.04 }); } };
-/** A hollow the ground itself has: its rim swells up by three centimetres, inside it goes down by fifteen, and so do the feet. The slab it lies in gets a hole for it (`pierce`, at the end),
- *  and over it lies its skin, a finger higher: the wet line inside the rim and the pressed grass. What one sees of it is a rounder mesh of the same shape (art/hollow.py); the floors here are for the feet. `dx` and `dz` move it away from the middle of the slab. */
-const RINGS = [[1.7, 0], [1.08, 0.026], [0.95, 0.008], [0.72, -0.093], [0.5, -0.13]], AROUND = 12, holes = new Map(); t.data.lays = [];
-const fine = (n) => Math.round(n * 1e6) / 1e6, laid = (p, more) => t.data.floors.push({ p: p.map((q) => q.map(fine)), look: 'grass', ...more }), slopes = (q, x, z) => [plane(q, x + 1, z) - plane(q, x, z), plane(q, x, z + 1) - plane(q, x, z)];
-const bed = (s, a, b, yaw, dx = 0, dz = 0) => {
-  const x = s.x + dx, z = s.z + dz, hole = round(x, z, a * 1.6, b * 1.6, yaw, 24).map(([X, Z]) => [X, Z, fine(plane(s.q, X, Z))]), rings = RINGS.map(([k, up]) => round(x, z, a * k, b * k, yaw, AROUND).map(([X, Z]) => [X, Z, fine(plane(s.q, X, Z) + up)])), [gx, gz] = slopes(s.q, x, z), c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578);
-  for (const [X, Z] of rings[0]) if (under(X, Z) !== s.q) throw new Error(`the hollow at ${r3(x)}, ${r3(z)} reaches beyond its slab`);
-  if (!holes.has(s.q)) holes.set(s.q, []); holes.get(s.q).push(hole);
-  for (let k = 1; k < rings.length; k++) for (let i = 0; i < AROUND; i++) { const j = (i + 1) % AROUND; laid([rings[k - 1][i], rings[k - 1][j], rings[k][j], rings[k][i]], { thick: 0.05, felt: true }); } laid(rings.at(-1), { thick: 0.05, felt: true });
-  // First tipped forward and to the side as the slab leans along and across it, then turned.
-  for (const model of ['p-lair', 'p-pressed']) t.data.lays.push({ model, at: [x, plane(s.q, x, z), z].map(r3), turn: [r3(-Math.atan(gx * n + gz * c) * 57.29578), r3(yaw), r3(Math.atan(gx * c - gz * n) * 57.29578)], size: [a, 1, b] });
-  return [r3(x), r3(plane(s.q, x, z) - 0.13), r3(z)];
-};
-/** Cuts the holes: each is joined to the outline by a slit, and what is left is cut off ear by ear. All pieces lie in the plane of the slab. */
-const pierce = () => {
-  const area2 = (l) => l.reduce((n, p, i) => { const q = l[(i + 1) % l.length]; return n + p[0] * q[1] - q[0] * p[1]; }, 0), side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-  const cuts = (a, b, c, d) => side(a, b, c) * side(a, b, d) < -1e-12 && side(c, d, a) * side(c, d, b) < -1e-12;
-  for (const [q, list] of holes) {
-    let l = area2(q) > 0 ? [...q] : [...q].reverse(); const left = list.map((h) => (area2(h) < 0 ? h : [...h].reverse()));
-    while (left.length) {
-      let best = null; for (const [n, h] of left.entries()) for (const [i, p] of h.entries()) for (const [j, o] of l.entries()) {
-        const d = Math.hypot(p[0] - o[0], p[1] - o[1]); if (best && d >= best.d || [l, ...left].some((r) => r.some((u, k) => cuts(p, o, u, r[(k + 1) % r.length])))) continue; best = { d, n, i, j };
-      }
-      const h = left.splice(best.n, 1)[0]; l = [...l.slice(0, best.j + 1), ...h.slice(best.i), ...h.slice(0, best.i + 1), ...l.slice(best.j)];
-    }
-    const out = [], inside = (a, b, c, p) => side(a, b, p) >= 0 && side(b, c, p) >= 0 && side(c, a, p) >= 0, same = (a, b) => a[0] === b[0] && a[1] === b[1];
-    while (l.length > 3) {
-      // Of all ears the one that is least of a splinter.
-      let best = null; for (let i = 0; i < l.length; i++) {
-        const a = l[(i + l.length - 1) % l.length], b = l[i], c = l[(i + 1) % l.length], w = side(a, b, c); if (w < 1e-6 || l.some((p) => !same(p, a) && !same(p, b) && !same(p, c) && inside(a, b, c, p))) continue;
-        const k = w / Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(b[0] - c[0], b[1] - c[1]), Math.hypot(c[0] - a[0], c[1] - a[1])) ** 2; if (!best || k > best.k) best = { k, i, t: [a, b, c] };
-      }
-      if (!best) throw new Error('no ear left near ' + l[0]); out.push(best.t); l.splice(best.i, 1);
-    }
-    out.push(l); const sum = out.reduce((n, p) => n + Math.abs(area2(p)), 0), want = Math.abs(area2(q)) - list.reduce((n, h) => n + Math.abs(area2(h)), 0); if (Math.abs(sum - want) > 1e-3) throw new Error(`a slab was cut wrongly: ${sum} for ${want}`);
-    const n = tris.indexOf(q), { look } = t.data.floors[n]; for (const [i, p] of out.entries()) { const f = { p: p.map((c) => c.map(fine)), look, thick: 1 }; if (i) t.data.floors.push(f); else t.data.floors[n] = f; }
-  }
-};
-/** A tuft: a few blades that lean apart. One walks through it. */
-const tuft = (x, z, high = 0.3) => { const y = top(x, z); for (let i = 0; i < 5; i++) { const a = i * 2.4 + x, r = 0.07 + (i % 3) * 0.05, X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r; block(r3(X - 0.02), r3(Z - 0.03), r3(X + 0.02), r3(Z + 0.03), r3(y - 0.02), r3(high * (0.6 + (i % 3) * 0.2)), 'blade'); } };
+/** The middle of a hollow, for whoever lies or reads there. */
+const nest = (n) => P(...NEST[n]);
+t.data.lays = [];
+/** Grass in a patch: a few tufts close together, no two alike. `lean`: where to it bends. One walks through it. */
+const tuft = (x, z, size = 1.3, many = 4, wide = 0.55, lean = null) => { for (let i = 0; i < many; i++) { const a = i * 2.4 + x * 3, r = wide * Math.sqrt((i + 0.4) / many), X = r3(x + Math.sin(a) * r), Z = r3(z + Math.cos(a) * r); if (under(X, Z)) t.prop(i % 3 === 1 ? 'p-tuft-b' : 'p-tuft-a', ...P(X, Z), r3((lean ?? a * 57.3) + 26 * Math.sin(i * 4.1 + z)), r3(size * (0.82 + 0.36 * Math.abs(Math.sin(i * 2.7 + x))))); } };
+/** The heading a tuft has to have to bend towards dx, dz. */
+const WIND = 28, bends = (dx, dz) => Math.atan2(dz, -dx) * 57.29578;
 /** The hollow of somebody who has been beaten: full, and grown over. Till then it lies there empty. */
-const mound = (mark, x, z, a, b, yaw, high = 0.85, [lx, lz] = [0, 0]) => {
-  const s = snug(x, z), at = hollow(s, a, b, yaw, 0, 0, { when: ['!' + mark] }), ring = round(s.x, s.z, a * 1.25, b * 1.25, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) - 0.1)]), crest = round(s.x, s.z, a * 0.5, b * 0.5, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, s.x, s.z) + high + (X - s.x) * lx + (Z - s.z) * lz)]);
-  // Its flanks: each is halved, so that every slab is even.
-  for (let i = 0; i < 14; i++) { const j = (i + 1) % 14; t.floor([ring[i], ring[j], crest[j]], 'grass', { thick: 0.3, when: [mark] }); t.floor([ring[i], crest[j], crest[i]], 'grass', { thick: 0.3, when: [mark] }); }
-  t.floor(crest, 'grass', { thick: 0.3, when: [mark] }); return at;
+const mound = (mark, high = 0.85, [lx, lz] = [0, 0]) => {
+  const [x, z, size, yaw] = NEST[mark], a = 0.75 * size, b = 1.2 * size, y = top(x, z) + 0.1, ring = round(x, z, a * 1.2, b * 1.2, yaw).map(([X, Z]) => [X, Z, r3(top(X, Z) - 0.1)]), crest = round(x, z, a * 0.5, b * 0.5, yaw).map(([X, Z]) => [X, Z, r3(y + high + (X - x) * lx + (Z - z) * lz)]);
+  // For the feet; what one sees is a part.
+  for (let i = 0; i < 14; i++) { const j = (i + 1) % 14; t.floor([ring[i], ring[j], crest[j]], 'grass', { thick: 0.3, when: [mark], felt: true }); t.floor([ring[i], crest[j], crest[i]], 'grass', { thick: 0.3, when: [mark], felt: true }); }
+  t.floor(crest, 'grass', { thick: 0.3, when: [mark], felt: true }); t.prop('p-mound', x, r3(y - 0.06), z, yaw, [r3(a * 1.28 / 0.8), r3((high + 0.06) / 0.52), r3(b * 1.28 / 1.1)]); t.data.props.at(-1).when = [mark]; return nest(mark);
 };
 
 // ───── The water: so shallow that it hides nothing, and it shows nobody.
@@ -137,27 +155,24 @@ t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { t
   // Where the clay ends its own thin roots hang down.
   for (const [a, b, yaw] of [[-5.3, -2.6, 20], [-5.4, 1.9, 200], [5.4, 0.4, 95], [5.3, -4, 310], [-1.7, 5.4, 150], [2.8, 5.3, 40], [0.6, -5.4, 260]]) t.prop('p-root-fine', x + a, -201, z + b, yaw);
 }
-const first = snug(-34, -236); sign('look-hollows', ...bed(first, 0.8, 1.2, 40), 220); for (const [a, b, yaw, lean] of [[0.3, -2.1, 20, 6]]) { const [x, y, z] = P(first.x + a, first.z + b); t.prop('p-find-scrap', x, y, z, yaw, 1, lean); }
-// Grass has come up at the edge of it, as it does where nobody steps.
-for (const [k, a, b, yaw, size] of [['a', -0.7, 1.75, 70, 1.5], ['a', -0.42, 1.95, 110, 1.3], ['b', -0.95, 1.5, 40, 1.4], ['a', -1.02, 1.92, 85, 1.2], ['b', 1.45, -0.7, 200, 1.5], ['a', 1.62, -0.42, 165, 1.4], ['b', 1.75, -0.95, 230, 1.3]]) { const [x, y, z] = P(r3(first.x + a), r3(first.z + b)); t.prop('p-tuft-' + k, x, y, z, yaw, size); }
-
+sign('look-hollows', ...nest('first'), 220); t.prop('p-find-scrap', ...P(-32.6, -238.4), 20, 1, 6);
 // ───── 2. The meadow, and the only lamp.
-t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); t.prop('p-lampfoot', ...P(-112, -238), 60); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });
+t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); t.prop('p-lampfoot', ...P(-112, -238), 60); for (const [a, b, n, w] of [[-0.55, -0.5, 7, 0.55], [0.65, -0.45, 6, 0.5], [1.6, -1.15, 5, 0.5], [-1.5, 0.75, 4, 0.45], [0.3, 0.75, 3, 0.35]]) tuft(-112 + a, -238 + b, 1.35, n, w); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });
 
 // ───── 3. Scattered, each lying its own way: whose they are one has to find out.
-sign('look-pairbed', ...hollow(snug(-126, -208), 0.62, 1.05, 100, -1.15, 0.1), 180); hollow(snug(-126, -208), 0.62, 1.05, 80, 1.15, -0.1);
+sign('look-pairbed', ...nest('pair1'), 180);
 // One of the two lay deeper; and between them runs a narrow furrow.
-{ const s = snug(-126, -208); rim(s, 0.62, 1.05, 100, -1.15, 0.1, 0.13); t.floor([[-0.06, -0.85], [0.07, -0.8], [0.05, 0.9], [-0.08, 0.85]].map(([a, b]) => [r3(s.x + a), r3(s.z + b), r3(plane(s.q, s.x + a, s.z + b) + 0.035)]), 'mud', { thick: 0.03 }); }
-{ const s = snug(-155, -180); for (const k of [30, 95, 160, 225]) hollow(s, 0.4, 0.55, k, Math.sin(k / 57.3) * 1.75, Math.cos(k / 57.3) * 1.75); /* round a table that is not there; one place is left */ }
-sign('look-sweptbed', ...hollow(snug(-150, -150), 0.7, 1.1, 0), 90); hollow(snug(-126, -160), 0.6, 1.3, 47);
-{ const s = snug(-137, -186), at = hollow(s, 0.8, 1.25, 300); foe('rest-1', 'unsettled', ...at, 300); } item('green-leaf', 'green-leaf', ...P(-152, -148.4)); item('farewell', 'farewell', ...P(-116, -158));
+t.floor([[-0.06, -0.85], [0.07, -0.8], [0.05, 0.9], [-0.08, 0.85]].map(([a, b]) => { const [X, Z] = [r3(-126 + a), r3(-208 + b)]; return [X, Z, r3(top(X, Z) + 0.03)]; }), 'mud', { thick: 0.03 });
+// Round a table that is not there lie four; one place is left (NEST, table1 to 4).
+sign('look-sweptbed', ...nest('swept'), 90);
+foe('rest-1', 'unsettled', ...nest('rest1'), 300); item('green-leaf', 'green-leaf', ...P(-152, -148.4)); item('farewell', 'farewell', ...P(-116, -158));
 
 // ───── 4. The water. Three who went in as far as the waist. Before the last one the spade stands, just out of its use and within its reach.
-foe('plant-1', 'planted', ...P(-118, -104), 200); foe('plant-2', 'planted', ...P(-142, -80), 110); foe('plant-3', 'planted', ...P(-118, -58), 230); item('spade', 'spade', ...P(-120.2, -59.8)); for (const [x, z, h] of [[-120.75, -59.5, 0.34], [-119.7, -59.3, 0.3], [-120.5, -60.4, 0.32], [-119.6, -60.2, 0.36], [-121.2, -60.1, 0.28]]) tuft(x, z, h);
+foe('plant-1', 'planted', ...P(-118, -104), 200); foe('plant-2', 'planted', ...P(-142, -80), 110); foe('plant-3', 'planted', ...P(-118, -58), 230); item('spade', 'spade', ...P(-120.2, -59.8)); for (const [x, z, h] of [[-120.75, -59.5, 1.4], [-119.6, -60.3, 1.2]]) tuft(x, z, h);
 
 // ───── 5. The knolls. Whom he has beaten lies here, one behind each.
-mound('field-household', -132, -28, 1.7, 1.9, 20, 1.1); mound('pillar-straightener', -104, -12, 0.8, 2.1, 95); mound('low-bearer', -80, 6, 1.3, 1.6, 330, 1); mound('high-gatherer', -52, 4, 1.0, 1.7, 250);
-foe('rest-2', 'unsettled', ...hollow(snug(-92, -22), 0.7, 1.1, 140), 140); item('crumbs-2', 'crumb', ...P(-66, 26), { count: 8 });
+mound('field-household', 1.1); mound('pillar-straightener'); mound('low-bearer', 1); mound('high-gatherer');
+foe('rest-2', 'unsettled', ...nest('rest2'), 140); item('crumbs-2', 'crumb', ...P(-66, 26), { count: 8 });
 
 // ───── 6. The foot of the pillar, stone, let into the mud. The door gives from this side; behind it a passage with two bends.
 {
@@ -172,12 +187,12 @@ foe('rest-2', 'unsettled', ...hollow(snug(-92, -22), 0.7, 1.1, 140), 140); item(
   }
   sight([-34, top(-34, 0) + 1.7, 0], [-15.8, -195, 0], 'the foot of the pillar, from the knolls');
 }
-foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('rest-4', 'unsettled', ...hollow(snug(22, -24), 0.7, 1.1, 250), 250);
+foe('rest-3', 'unsettled', ...nest('rest3'), 20); foe('rest-4', 'unsettled', ...nest('rest4'), 250);
 
 // ───── 7. Under the pit. The broad one, and close beside it one that would not hold a cup of water.
 {
-  const s = snug(-14, -106), wide = mound('gate-swallower', -14, -106, 1.5, 1.5, 15, 0.9, /* higher towards the small one: it keeps the wind off */ [0.3, 0.14]); t.data.signs.push({ id: 'look-wide', at: wide, yaw: 60, when: ['!gate-swallower'] }, { id: 'look-widefull', at: wide, yaw: 60, when: ['gate-swallower'] });
-  const n = snug(s.x + 3.4, s.z + 1.6); sign('look-yours', ...hollow(n, 0.35, 0.8, 15), 60); item('flask-better', 'flask-better', ...P(s.x - 2.6, s.z - 1));
+  const wide = mound('gate-swallower', 0.9, /* higher towards the small one: it keeps the wind off */ [0.3, 0.14]); t.data.signs.push({ id: 'look-wide', at: wide, yaw: 60, when: ['!gate-swallower'] }, { id: 'look-widefull', at: wide, yaw: 60, when: ['gate-swallower'] });
+  sign('look-yours', ...nest('yours'), 60); item('flask-better', 'flask-better', ...P(-16.6, -107));
 }
 {
   // The shaft: a chimney of clay, open below. Foot holes, a ledge half way, foot holes, and through its wall a passage that comes out in the pit.
@@ -201,7 +216,7 @@ for (const [k, a, b, yaw] of [['a', -128.6, -206.4, 35], ['b', -155.2, -180.3, 8
   for (let i = 0; i < 34; i++) {
     const k = 3 + Math.floor(some(i) * (net.length - 6)), side = i % 3 ? (i % 2 ? 0.05 + some(i + 0.3) * 0.12 : 0.83 + some(i + 0.3) * 0.12) : 0.2 + some(i + 0.3) * 0.6, a = net[k][0], b = net[k][SIDES], x = r3(a[0] + (b[0] - a[0]) * side), z = r3(a[1] + (b[1] - a[1]) * side);
     if (!under(x, z) || free.some((q) => Math.hypot(q[0] - x, q[2] - z) < 3) || WET.some((w) => Math.hypot(w[0] - x, w[1] - z) < w[2] + 0.5) || Math.hypot(x, z) < 17 || Math.hypot(x - 10.5, z + 114) < 6) continue;
-    const s = some(i + 0.7); tuft(x, z, 0.24 + s * 0.2); if (s > 0.4) tuft(r3(x + 0.45), r3(z + 0.3 - s), 0.2 + s * 0.12);
+    const s = some(i + 0.7); tuft(x, z, 1.15 + s * 0.35, 3 + Math.round(s * 3), 0.45 + s * 0.4);
   }
   // Those who came too early dug for themselves. Beside each of their hollows lies what they took out, and nothing has grown on it.
   for (const [n, a, d] of [['rest-1', 1.1, 1.75], ['rest-2', 2.4, 1.7], ['rest-3', 4.3, 1.7], ['rest-4', 5.6, 1.7]]) {
@@ -211,13 +226,43 @@ for (const [k, a, b, yaw] of [['a', -128.6, -206.4, 35], ['b', -155.2, -180.3, 8
 }
 sight([6, top(6, -174) + 1.7, -174], [-6, -208.6, -206], 'where one came down, from the brow');
 t.data.ways = [{ to: 'gate', at: [-4, -210.4, -208] }]; // Where one stands down here: from it the scale is brought, or it neither lies there nor ever rises again.
-// Where the water ends the ground is wet: a line along every shore, darkest at its edge.
-for (const q of tris) if (q.some((c) => c[2] < POOL) && q.some((c) => c[2] >= POOL) && Math.hypot(q[0][0] - LAKE[0], q[0][1] - LAKE[1]) < LAKE[2] * 1.4) {
-  let [a, b] = [0, 1, 2].flatMap((k) => { const p = q[k], o = q[(k + 1) % 3], m = (POOL - p[2]) / (o[2] - p[2]); return (p[2] < POOL) === (o[2] < POOL) ? [] : [[p[0] + (o[0] - p[0]) * m, p[1] + (o[1] - p[1]) * m]]; });
-  const [gx, gz] = slopes(q, a[0], a[1]), g = Math.hypot(gx, gz), long = Math.hypot(b[0] - a[0], b[1] - a[1]); if (long < 0.3) continue; if ((b[0] - a[0]) * gz - (b[1] - a[1]) * gx < 0) [a, b] = [b, a];
-  // Strokes of a brush that reach into each other, no two alike: x along the shore, z up out of the water; `yaw` is the way z looks.
-  const ux = gx / g, uz = gz / g, n = Math.max(1, Math.round(long / 2)), dx = (b[0] - a[0]) / long, dz = (b[1] - a[1]) / long; for (let k = 0; k < n; k++) { const s = Math.sin(a[0] * 7 + k * 2.3), d = long * k / n - 0.4, o = 0.14 + 0.06 * s, p = [a[0] + dx * d - ux * o, a[1] + dz * d - uz * o]; t.data.lays.push({ model: 'p-shore', at: [p[0], Math.max(plane(q, ...p), POOL) + 0.012, p[1]].map(r3), turn: [r3(-Math.atan(g) * 57.29578), r3(Math.atan2(ux, uz) * 57.29578), 0], size: [r3(long / n + 0.8), 1, r3(0.75 + 0.15 * s)] }); }
+// Two places to look at first (order from 00): the hollow by the lamp, and the shore opposite the first of the planted. The grass of a rim lies down into the hollow.
+{
+  const q = NEST.lamp, [a, b, size, yaw] = q, c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578);
+  for (let i = 0; i < 30; i++) { const w = i / 30 * 2 * Math.PI + 0.12 * Math.sin(i * 5), far = 1.02 + 0.1 * Math.sin(i * 3.3); if (Math.sin(i * 1.9) < -0.72) continue; const d = rimOf(w) * far * size, u = Math.sin(w) * d, v = Math.cos(w) * d, x = r3(a + u * c + v * n), z = r3(b - u * n + v * c); t.prop(i % 4 ? 'p-tuft-b' : 'p-tuft-a', ...P(x, z), r3(bends(a - x, b - z) + 22 * Math.sin(i * 2.3)), r3(1.15 + 0.3 * Math.abs(Math.sin(i * 1.7)))); }
+  // Along the shore they stand in drifts, all bent the way the wind went that no longer blows; between two of them the bare wet edge.
+  for (const l of SHORE) l.forEach(([x, z, gx, gz], i) => { if (Math.hypot(x + 114, z + 104) > 19 || Math.sin(i * 0.42 + 1) + 0.5 * Math.sin(i * 1.13) < 0) return; const far = 0.55 + 0.5 * Math.abs(Math.sin(i * 2.2)); tuft(x + gx * far, z + gz * far, 1.75, 5, 0.75, WIND); });
+  for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 4 + i * 0.62, x = -110 + Math.sin(a) * r * 1.2, z = -108 + Math.cos(a) * r; if (shore(x, z) < 1.6) continue; for (let k = -2; k <= 2; k++) tuft(x + k * 0.62, z + k * 0.34 + 0.2 * Math.sin(k * 4 + i), 1.6 - 0.16 * Math.abs(k), 4, 0.42, WIND); }
+  for (let i = 0; i < 13; i++) { const a = i * 2.4 + 0.7, r = 3.6 + i * 1.1, x = -111 + Math.sin(a) * r * 1.15, z = -236 + Math.cos(a) * r; if (Object.values(NEST).some((o) => Math.hypot(o[0] - x, o[1] - z) < 2.9 * o[2]) || !under(x, z)) continue; for (let k = -2; k <= 2; k++) tuft(x + k * 0.6, z + k * 0.36 + 0.2 * Math.sin(k * 4 + i), 1.65 - 0.17 * Math.abs(k), 3, 0.4, WIND); }
 }
-pierce();
+// Where the water ends the ground is wet: a line along every shore, darkest at its edge. Strokes of a brush that reach into each other, no two alike, and bend with it.
+const SHORES = { rows: [], faces: [] };
+for (const l of SHORE) for (let i = 0; i < l.length; i += 2) {
+  const s = Math.sin(i * 2.3), wide = 0.8 + 0.16 * s, back = 0.15 + 0.05 * s, first = SHORES.rows.length;
+  for (let k = 0; k <= 4; k++) for (let m = 0; m <= 2; m++) { const [x, z, a, b] = l[(i + k + l.length - 1) % l.length], d = m / 2 * wide - back, X = x + a * d, Z = z + b * d; if (Math.hypot(X - x, Z - z) > 2) continue; SHORES.rows.push([-X, Math.max(plane(under(X, Z), X, Z), POOL) + 0.016, Z, 0, 1, 0, k / 4, 0.99 - 0.98 * m / 2]); }
+  for (let k = 0; k < 4; k++) for (let m = 0; m < 2; m++) { const o = first + k * 3 + m; SHORES.faces.push([o, o + 3, o + 4], [o, o + 4, o + 1]); }
+}
+// The ground as one sees it: the same net, its corners rounded by the light. In pieces, so that what lies behind him need not be drawn.
+{
+  const PARTS = new URL('../../assets/parts/', import.meta.url), up = LAND.points.map(() => [0, 0, 0]), CUT = 80, chunks = new Map(), skin = { rows: [], faces: [] };
+  LAND.tris.forEach((q) => { const [a, b, c] = q.map((i) => LAND.points[i]), n = [(b[2] - a[2]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[2] - a[2]), (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]), (b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0])], s = n[1] < 0 ? -1 : 1; for (const i of q) for (let k = 0; k < 3; k++) up[i][k] += n[k] * s; });
+  /** As soft as painted: only half of what the slope would take from the light. */
+  const lit = up.map(([x, y, z]) => { const v = [x / y * 0.55, 1, z / y * 0.55], l = Math.hypot(...v); return v.map((q) => q / l); });
+  LAND.tris.forEach((q) => { const [x, z] = [0, 1].map((k) => (LAND.points[q[0]][k] + LAND.points[q[1]][k] + LAND.points[q[2]][k]) / 3), k = `${Math.floor(x / CUT)},${Math.floor(z / CUT)}`; if (!chunks.has(k)) chunks.set(k, []); chunks.get(k).push(q); });
+  if (chunks.size !== 17) throw new Error('models.ts knows mudland-0 to 16, here are ' + chunks.size);
+  let n = 0; for (const [k, list] of chunks) {
+    const [x, z] = k.split(',').map((v) => (Number(v) + 0.5) * CUT), at = new Map(), rows = [], of = (i) => { if (!at.has(i)) { at.set(i, rows.length); const [X, Z, Y] = LAND.points[i], [a, b, c] = lit[i]; rows.push([-(X - x), Y + 220, Z - z, -a, b, c, 0, 0]); } return at.get(i); };
+    writePart(new URL(`mudland-${n}.glb`, PARTS), rows, list.map((q) => q.map(of))); t.data.lays.push({ model: 'p-mudland-' + n, at: [x, -220, z], turn: [0, 0, 0], size: [1, 1, 1] }); n++;
+  }
+  // The pressed grass of every hollow lies on it, a finger higher: a picture 3.2 metres square, its middle in the middle, its top at the head.
+  for (const q of Object.values(NEST)) {
+    const near = LAND.tris.filter((o) => o.every((i) => Math.hypot(LAND.points[i][0] - q[0], LAND.points[i][1] - q[1]) < 2.3 * q[2])), at = new Map();
+    const of = (i) => { if (!at.has(i)) { const [X, Z, Y] = LAND.points[i], { u, v } = inNest(q, X, Z); at.set(i, skin.rows.length); skin.rows.push([-X, Y + 220.012, Z, -lit[i][0], lit[i][1], lit[i][2], 0.5 + u / 3.2, 0.5 - v / 3.2]); } return at.get(i); };
+    for (const o of near) if (o.every((i) => { const { u, v } = inNest(q, ...LAND.points[i]); return Math.abs(u) < 1.6 && Math.abs(v) < 1.6; })) skin.faces.push(o.map(of));
+  }
+  writePart(new URL('nestskins.glb', PARTS), skin.rows, skin.faces); writePart(new URL('mudshores.glb', PARTS), SHORES.rows.map((r) => r.map((v, i) => (i === 1 ? v + 220 : v))), SHORES.faces);
+  for (const model of ['p-nestskins', 'p-mudshores']) t.data.lays.push({ model, at: [0, -220, 0], turn: [0, 0, 0], size: [1, 1, 1] });
+  if (process.env.MUD) console.log(`mud: ${LAND.tris.length} triangles of ground in ${n} pieces, ${skin.faces.length} of skins, ${SHORES.faces.length} of shore`);
+}
 t.soffits();
 export default t.data;
