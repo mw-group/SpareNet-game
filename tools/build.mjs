@@ -165,6 +165,10 @@ function copyAssets(from, to) {
 // The 3D stage needs the 3D part of the base engine, so it is only built in for games that ask for it.
 const usesPhysics3d = [...sources.values()].some((file) => /engine\/api\/physics3d['"]/.test(readFileSync(file, 'utf8')));
 const uses3d = usesPhysics3d || [...sources.values()].some((file) => /engine\/api\/stage3d['"]/.test(readFileSync(file, 'utf8')));
+// A game may keep its sounds at a lower rate (GameDef.soundRate). The page has to know before the base engine
+// makes its sound output, long before the game's own code runs, so the number is read from the source.
+const soundRate = Number([...sources.values()].map((file) => /\bsoundRate:\s*(\d+)\b/.exec(readFileSync(file, 'utf8'))?.[1]).find(Boolean) ?? 0);
+if (soundRate && (soundRate < 22050 || soundRate > 48000)) fail(`soundRate must lie between 22050 and 48000, not ${soundRate}`);
 // The same for real physics (Box2D). The general layer stands on it, so a game that imports the kit gets it too.
 const usesPhysics = [...sources.values()].some((file) => /engine\/api\/(physics|kit)['"]/.test(readFileSync(file, 'utf8')));
 
@@ -283,7 +287,9 @@ cpSync(built, next, { recursive: true });
 {
   const page = join(next, 'index.html'), html = readFileSync(page, 'utf8');
   if (!html.includes('<body>')) fail('build finished but its index.html has no <body> to put the loading screen into');
-  writeFileSync(page, html.replace('<body>', '<body>\n' + readFileSync(join(root, 'engine', 'loading', 'loading.html'), 'utf8')));
+  // Every sound output the page makes from here on is made at the game's rate, unless its maker names one.
+  const rate = soundRate ? `<script>(function(r){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;function W(o){o=Object.assign({},o);if(!o.sampleRate)o.sampleRate=r;try{return new A(o)}catch(e){return new A()}}W.prototype=A.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W})(${soundRate})</script>\n` : '';
+  writeFileSync(page, html.replace('<body>', '<body>\n' + rate + readFileSync(join(root, 'engine', 'loading', 'loading.html'), 'utf8')));
   cpSync(join(root, 'engine', 'loading', 'mark.webp'), join(next, 'loading.webp'));
 }
 // Pictures leave the build as large PNG files; in dist they become much smaller WebP files that look the same.

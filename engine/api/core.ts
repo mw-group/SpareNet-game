@@ -30,6 +30,14 @@ export interface GameDef {
    * on a taller one the camera opens so that nothing the design screen showed is lost.
    */
   screen: { width: number; height: number; orientation: 'landscape' | 'portrait' | 'any'; fill?: boolean };
+  /**
+   * The rate, in Hz, at which the page keeps its sounds once they are unpacked; without it the device's own (44100
+   * or 48000). A lower rate takes less memory in the same measure (a third less at 32000 than at 48000) and loses
+   * what lies above half of it, which few sound effects have. Between 22050 and 48000, written here as a plain
+   * number: the build reads it from the source, because the page must know it before the game starts. It holds for
+   * everything the game plays. A browser that cannot do it keeps its own rate.
+   */
+  soundRate?: number;
   /** Assets used by the game, referenced by name. The engine loads them and shows progress. */
   assets: AssetList;
   /** Actions used by the game. A game knows action names only, never physical keys. */
