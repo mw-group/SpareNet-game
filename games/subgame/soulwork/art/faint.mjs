@@ -10,6 +10,8 @@ const LEFT = [0.62, 0.33];
 
 /** Parts of the hero's own file that he holds. */
 const HELD = new Set(['sword']);
+/** Clothes in files of their own (art/wear.py) are drawn like the hero himself. */
+const WORN = /^[a-z]+-(head|body|arms|legs)$/;
 
 for (const name of process.argv.slice(2)) {
   const file = readFileSync(name), size = file.readUInt32LE(12), g = JSON.parse(file.subarray(20, 20 + size)), rest = file.subarray(20 + size);
@@ -17,7 +19,7 @@ for (const name of process.argv.slice(2)) {
   if (had) { g.nodes.length = had.nodes; g.meshes.length = had.meshes; g.materials.length = had.materials; for (const n of g.nodes) if (n.children) { n.children = n.children.filter((c) => c < had.nodes); if (!n.children.length) delete n.children; } }
   const own = { nodes: g.nodes.length, meshes: g.meshes.length, materials: g.materials.length };
   LEFT.forEach((left, k) => {
-    const made = new Map(), hero = g.nodes.some((n) => n.name === 'part-body');
+    const made = new Map(), hero = g.nodes.some((n) => n.name === 'part-body' || (n.skin !== undefined && WORN.test(n.name)));
     const paint = (i, near) => {
       const key = i + (near ? 'n' : ''); if (made.has(key)) return made.get(key); const m = g.materials[i], p = m.pbrMetallicRoughness ?? {}, c = p.baseColorFactor ?? [1, 1, 1, 1]; made.set(key, g.materials.length);
       g.materials.push({ ...m, name: `${m.name}~${k + 1}${near ? '_veilnear' : '_veil'}`, alphaMode: 'BLEND', alphaCutoff: undefined, doubleSided: false, pbrMetallicRoughness: { ...p, baseColorFactor: [c[0], c[1], c[2], c[3] * left] } }); return g.materials.length - 1;
