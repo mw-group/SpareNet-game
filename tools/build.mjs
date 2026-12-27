@@ -40,10 +40,12 @@ const flag = (name) => {
   const i = args.indexOf('--' + name);
   return i >= 0 && !!args.splice(i, 1);
 };
-const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), engineDirArg = opt('engine-dir'), engineUrlArg = opt('engine-url');
+const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), engineDirArg = opt('engine-dir'), engineUrlArg = opt('engine-url'), seedArg = opt('seed');
 // The middle engine apart from the games (tools/split.mjs): --engine-pack writes the engine as a file of its own,
 // --split builds a game without the engine, whose page fetches that file. Without either a game holds its engine, as always.
-const packOnly = flag('engine-pack'), split = flag('split');
+// --short-names (with --engine-pack) also writes the engine file with its inner names replaced by short ones
+// (tools/names.mjs, tools/rename.mjs): <hash>.m.js, and the table <hash>.m.json that must never be handed out.
+const packOnly = flag('engine-pack'), split = flag('split'), shortNames = flag('short-names');
 if (packOnly && !args[0]) args[0] = join(root, 'tools', 'enginepack.ts');
 const gameFile = args[0] && resolve(args[0]);
 if (!gameFile || !existsSync(gameFile)) fail('usage: node tools/build.mjs <game.ts> [--out <dir>] [--work <dir>] [--assets <dir>] [--split [--engine-dir <dir>] [--engine-url <address>]]\n       node tools/build.mjs --engine-pack [--engine-dir <dir>]');
@@ -344,6 +346,14 @@ if (packOnly || split) {
     if (packOnly) {
       const made = writeEnginePack(next, project, engine.hash, engineDir);
       console.log(`build: engine file ${made.file} (${made.modules} modules, ${(made.bytes / 1024).toFixed(0)} KB)`);
+      if (shortNames) {
+        const { internalNames } = await import('./names.mjs'), { shortNames: replace } = await import('./rename.mjs');
+        const names = internalNames({ cliDir }), seed = Number(seedArg ?? Date.now() % 2147483647);
+        const done = replace(readFileSync(made.file, 'utf8'), names.names, seed, { cliDir });
+        writeFileSync(join(engineDir, engine.hash + '.m.js'), done.text);
+        writeFileSync(join(engineDir, engine.hash + '.m.json'), JSON.stringify({ hash: engine.hash, seed, names: done.table }, null, 2) + '\n');
+        console.log(`build: engine file with short names ${engine.hash}.m.js (${names.names.length} of ${names.declared} names replaced in ${done.places} places, seed ${seed})`);
+      }
     } else {
       enginePack = splitGame(next, project, engine.hash, engineDir, (engineUrlArg ?? '../.engine/{hash}.js').replace('{hash}', engine.hash));
       console.log(`build: the engine was taken out (${enginePack.taken} modules); the page fetches ${enginePack.url}`);

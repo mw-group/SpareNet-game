@@ -15,6 +15,18 @@ const AT = 'chunks:///_virtual/';
 const WITH_GAME = new Set(['engine/cocos/boot.ts', 'engine/cocos/gameid.ts', 'engine/cocos/extras.ts']);
 const sha = (text) => createHash('sha1').update(text).digest('hex');
 
+/**
+ * What a module is made of, whatever the build called its inner variables. Two builds of the same source need not
+ * give the same letters: the id of the source file differs between build folders, and the order in which a module
+ * takes the shared helpers follows what else is in the build, so one calls `r` what the other calls `a`. The mark
+ * leaves the short names and the order out and keeps everything else: the same words, numbers, texts and signs, each
+ * as often. Another version of the engine does not pass for this one.
+ */
+function mark(text) {
+  const parts = text.match(/[A-Za-z_$][\w$]*|\d[\w.]*|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\S/g) ?? [];
+  return sha(parts.map((p) => (/^[A-Za-z_$][\w$]?$/.test(p) ? '_' : p)).sort().join('\n'));
+}
+
 /** The short form in which a built script carries the id of its source file. */
 function shortId(uuid) {
   const B = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', hex = uuid.replace(/-/g, '');
@@ -81,8 +93,7 @@ function read(built, project) {
   for (const m of modules) {
     m.deps = m.deps.map((d) => named.get(d) ?? d);
     m.text = `System.register("${AT}${m.name}",${JSON.stringify(m.deps)}${m.rest}`;
-    // The id differs from one build folder to the next and nothing outside the module reads it.
-    m.sum = sha(m.id ? m.text.replace(`"${m.id}"`, '""') : m.text);
+    m.sum = mark(m.id ? m.text.replace(`"${m.id}"`, '""') : m.text);
   }
   const clash = modules.filter((m) => !m.pack).map((m) => m.name).find((n) => modules.some((m) => m.pack && m.name === n));
   if (clash) throw new Error(`a module of the game is called like one of the engine: ${clash}`);
@@ -101,7 +112,7 @@ export function writeEnginePack(built, project, hash, dir) {
 
 /**
  * Takes the engine out of a built game and lets its page fetch the engine file from `url` instead. Every module that
- * is taken out must be in the engine file `<dir>/<hash>.js`, letter for letter: otherwise nothing is changed and this throws.
+ * is taken out must be in the engine file `<dir>/<hash>.js` and be made of the same there (see `mark`): otherwise nothing is changed and this throws.
  */
 export function splitGame(built, project, hash, dir, url) {
   const list = join(dir, hash + '.json');
@@ -109,6 +120,8 @@ export function splitGame(built, project, hash, dir, url) {
   const pack = JSON.parse(readFileSync(list, 'utf8')).modules;
   const { file, modules, tail } = read(built, project);
   const out = modules.filter((m) => m.pack), wrong = out.filter((m) => pack[m.name] !== m.sum);
+  // For whoever looks into such a fault: MW_SPLIT_KEEP names a folder that gets the game's copy of each module that differs.
+  if (wrong.length && process.env.MW_SPLIT_KEEP) { mkdirSync(process.env.MW_SPLIT_KEEP, { recursive: true }); for (const m of wrong) writeFileSync(join(process.env.MW_SPLIT_KEEP, m.name), m.text); }
   if (wrong.length) throw new Error(`the engine file ${hash}.js does not hold what this game was built with: ${wrong.map((m) => m.name + (pack[m.name] ? ' (differs)' : ' (missing)')).join(', ')}`);
   const page = join(built, 'index.html'), html = readFileSync(page, 'utf8');
   const tag = /<script src="src\/system\.bundle\.js"[^>]*>\s*<\/script>/.exec(html);
