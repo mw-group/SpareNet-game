@@ -26,6 +26,7 @@ import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
 import { Figure, JUNK, MOVES, movesOf } from './figure';
 import { FILL, bands, dimmed, dressing, inked, LIGHT, shadeOf, tone, type Dressed } from './dress';
+import { alone, hang, joined, SLAB, STILL, turn, type Hung, type Leaf } from './doors';
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
@@ -184,13 +185,13 @@ const UP = 1.9;
 /** The files an area is made of, besides those that always stay. */
 export function needs(a: Area, flat = false): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
-  if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (AIRS[a.id]) out.add('p-face-1111'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-pitdoor'); if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) { if (WALLPICS[kitOf(a)]) { out.add('p-holes'); if (a.id === 'gate') out.add('p-holes-far'); } else part('p-holes'); } }
+  if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (AIRS[a.id]) out.add('p-face-1111'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-pitdoor'); if (a.doors.some((d) => d.id === SLAB.door)) { part(SLAB.part); out.add(sheetOf(kitOf(a), SLAB.part)); } if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) { if (WALLPICS[kitOf(a)]) { out.add('p-holes'); if (a.id === 'gate') out.add('p-holes-far'); } else part('p-holes'); } }
   for (const n of landOf(a.id)) out.add(n); for (const q of KITS[kitOf(a)]?.prints ?? []) out.add(q.image); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
   if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow'); for (const q of a.lays ?? []) { out.add(q.model); if (!GROWN.test(q.model)) out.add(skinOf(q.model)); }
   if (a.ropes?.some((q) => !q.iron)) for (const n of ['p-robe-a', 'p-robe-b', 'p-knot-taut', 'p-knot-slack']) part(n);
-  if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.id === 'low') { part('p-sinkfloor'); out.add('pan-rim'); out.add('panwall'); } if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.links.some((l) => l.alone)) out.add('plummet'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
+  if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.id === 'low') { part('p-sinkfloor'); out.add('pan-rim'); out.add('panwall'); } if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.links.some((l) => l.alone)) out.add('plummet'); if (a.doors.some((d) => d.id === 'high-farwindow')) { part('p-window-shut-l'); part('p-window-shut-r'); out.add(sheetOf(kitOf(a), 'p-window-shut')); }
   { const n = KITS[kitOf(a)]?.board; if (n && a.signs?.some((q) => q.id.startsWith('board-'))) part(n); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
@@ -229,7 +230,7 @@ const SPLASH: [x: number, y: number, z: number, size: number, long: number, turn
 const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, ink: 9, bead: 20, flash: 2 };
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
-  private boards: { it: Thing; floor: Floor; fell?: number; mat?: Link }[] = []; private doors: (Shown & { /** Too small to be seen from afar. */ near?: [number, number] })[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[]; post?: Thing })[] = []; private mists: Shown[] = []; private lifts: Shown[] = []; private cables: Shown[] = [];
+  private boards: { it: Thing; floor: Floor; fell?: number; mat?: Link }[] = []; private doors: (Shown & { /** Too small to be seen from afar. */ near?: [number, number] })[] = []; private hung: Hung[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[]; post?: Thing })[] = []; private mists: Shown[] = []; private lifts: Shown[] = []; private cables: Shown[] = [];
   /** What is seen in his hands. */
   private step = 0; private arms = { right: '', left: '' }; /** What he is seen in: what he has put on, once its file is there. */ clothes: Record<string, string> = {}; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private chain: ChainLink; private cords: Cords; private breeze: Breeze; private nooses: Nooses; private far: Far; private slope: Thing | null = null; private mist: { near: number; far: number; color?: string } | null = null; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
@@ -299,7 +300,7 @@ export class Scene {
   drop(id: string): void {
     const b = this.built.get(id); if (!b) return; this.built.delete(id); this.paths = null;
     const w = this.world, stays = (q: { it: Thing }): boolean => !b.things.has(q.it), kinds = new Set(w.areas.flatMap((a) => a.foes.map((f) => f.kind)));
-    this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.cables = this.cables.filter(stays); for (const q of this.people) if (!stays(q)) q.man?.remove(); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays); this.warmths = this.warmths.filter(stays);
+    this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.hung = this.hung.filter((q) => !b.things.has(q.whole)); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.cables = this.cables.filter(stays); for (const q of this.people) if (!stays(q)) q.man?.remove(); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays); this.warmths = this.warmths.filter(stays);
     this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.cords.forget((q) => b.things.has(q)); this.breeze.forget((q) => b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.loose = this.loose.filter((q) => q.own !== b); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
     // Bodies of foes that no area here has any more.
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
@@ -474,20 +475,31 @@ export class Scene {
     } else for (const r of a.rests) { s.add('lamp-post', { x: r.at[0], y: r.at[1], z: r.at[2] }); const it = s.add('flame', { x: r.at[0], y: r.at[1], z: r.at[2] }); this.lamps.push({ it, id: r.id, at: r.at }); s.add('glow', { x: 0, y: 1.98, z: 0, scale: 0.9, parent: it }); }
     for (const q of a.walls) if (q.door && q.look !== 'unseen' && !a.floors.some((f) => f.door === q.door)) {
       const name = `d-${a.id}-${own.models.length}`; const wide = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), high = q.y1 - q.y0, turn = Math.atan2(q.a[1] - q.b[1], q.b[0] - q.a[0]) * DEG;
-      // Two leaves, one hung at each side.
-      const leaf = (at: [number, number], ry: number): Part => ({ kind: 'glb', name: 'p-door', at: [at[0], q.y0, at[1]], turn: [0, ry, 0], scale: [wide / 2, high / 3, 1], bright: true });
-      // The gate to the lead stands a little open on one side, where it can be pushed: he may have tried it before.
-      const it = a.doors.find((d) => d.id === q.door), ajar = it?.to === 'foundry' && !it.side ? 24 : 0;
-      const half = (at: [number, number], ry: number, which: string): Part => ({ kind: 'glb', name: which, at: [at[0], q.y0, at[1]], turn: [0, ry + (which === 'p-gateleaf' ? 0 : ajar), 0], scale: [wide / 6, (high + 0.35) / 6, 1] });
-      if (kit && MODELS['p-gateleaf'] && wide > 3.9 && high > 3.9) s.model(name, [half(q.a, turn + 180, 'p-gateleaf'), half(q.b, turn + 180, 'p-gateleaf-b')], { image: 'parts', fit: 'file' });
-      else if (kit && MODELS['p-pitdoor'] && q.door === 'gate-pitdoor') s.model(name, [{ kind: 'glb', name: 'p-pitdoor', at: [(q.a[0] + q.b[0]) / 2, q.y0, (q.a[1] + q.b[1]) / 2], turn: [0, 270, 0], scale: [wide / 2, high / 1.95, 1] }], { image: sheetOf(kitOf(a), 'p-pitdoor'), fit: 'file' });
-      else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file', twoSided: true }); else s.model(name, [upright(q, kit ? '#ffffff' : undefined)], kit ? { image: 'planks', tile: tileOf('planks') } : {}); const door = s.add(name); this.doors.push({ it: door, id: q.door });
+      // Two leaves, one hung at each side, or a single one. A picture from a file looks the other way along the wall.
+      const paint = (n: string): ModelLook => ({ image: sheetOf(kitOf(a), n), fit: 'file', twoSided: true }), two = (l: (which: number) => Part): Leaf[] => [{ at: [q.a[0], q.y0, q.a[1]], shut: turn, long: wide / 2, parts: [l(0)] }, { at: [q.b[0], q.y0, q.b[1]], shut: turn + 180, long: wide / 2, parts: [l(1)] }], one = (p: Part): Leaf[] => [{ at: [q.a[0], q.y0, q.a[1]], shut: turn, long: wide, parts: [p] }];
+      const it = a.doors.find((d) => d.id === q.door), round = q.door === 'high-farwindow' && !!MODELS['p-window-shut-l'];
+      let look: ModelLook | Paint = {}, leaves: Leaf[], whole: Part[] | undefined;
+      if (kit && MODELS['p-gateleaf'] && wide > 3.9 && high > 3.9) { look = { image: 'parts', fit: 'file' }; leaves = two((k) => ({ kind: 'glb', name: k ? 'p-gateleaf-b' : 'p-gateleaf', turn: [0, k ? 0 : 180, 0], scale: [wide / 6, (high + 0.35) / 6, 1] })); }
+      else if (kit && MODELS['p-pitdoor'] && q.door === 'gate-pitdoor') { look = { image: sheetOf(kitOf(a), 'p-pitdoor'), fit: 'file' }; leaves = one({ kind: 'glb', name: 'p-pitdoor', at: [wide / 2, 0, 0], scale: [wide / 2, high / 1.95, 1] }); }
+      else if (round) { look = paint('p-window-shut'); leaves = two((k) => ({ kind: 'glb', name: k ? 'p-window-shut-l' : 'p-window-shut-r', at: [wide / 2, 0, 0], turn: [0, k ? 180 : 0, 0], scale: [wide / 2.82, high / 3.3, 1] })); }
+      else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) { look = paint('p-door'); leaves = two(() => ({ kind: 'glb', name: 'p-door', turn: [0, 180, 0], scale: [wide / 2, high / 3, 1], bright: true })); }
+      else { look = kit ? { image: 'planks', tile: tileOf('planks') } : {}; const p = upright(q, kit ? '#ffffff' : undefined); whole = [p]; leaves = one({ ...p, at: [wide / 2, high / 2, 0], turn: [0, 0, 0] } as Part); }
+      s.model(name, whole ?? joined(leaves), look); const door = s.add(name), turns = !!it && !STILL.has(a.id);
+      const hung = turns ? hang(q.door, door, leaves, (l, i) => { s.model(name + '-' + i, alone(l), look); return s.add(name + '-' + i, { x: l.at[0], y: l.at[1], z: l.at[2], visible: false }); }, it!.at, it!.yaw, it!.side, this.world.did(q.door)) : null;
+      if (hung) this.hung.push(hung); else this.doors.push({ it: door, id: q.door });
       // The window towards the street: boards nailed across it from this side, and painted over.
-      if (q.door === 'high-farwindow' && MODELS['p-window-shut']) {
-        const x = q.a[0], z = (q.a[1] + q.b[1]) / 2, r = 1.32, my = 1.65; s.model(name, [{ kind: 'glb', name: 'p-window-shut', at: [x, q.y0, z], turn: [0, 270, 0], scale: [wide / 2.82, high / 3.3, 1] }], { image: sheetOf(kitOf(a), 'p-window-shut'), fit: 'file', twoSided: true });
+      if (q.door === 'high-farwindow') {
+        const x = q.a[0], z = (q.a[1] + q.b[1]) / 2, r = 1.32, my = 1.65, boards = (list: [number, number][], thick: number, tall: number, off: number, color: string): Part[] => list.flatMap(([y, tilt]): Part[] => [{ kind: 'box', size: [thick, tall, wide + 0.3], at: [x - off, q.y0 + y, z], turn: [tilt, 0, 0], color }, ...[-1, 1].map((d): Part => ({ kind: 'box', size: [0.03, 0.08, 0.08], at: [x - off - thick / 2 - 0.01, q.y0 + y - d * Math.sin(tilt / DEG) * (wide / 2 - 0.05), z + d * (wide / 2 - 0.05)], color: '#3b3733' }))]);
         // The frame is round and the hole is not: what is left of it in the corners.
-        s.model(name + '-nailed', [-1, 1].flatMap((d) => [0, 1].map((up): Part => { const w = wide / 2, points: [number, number][] = [[w, up ? high - my : my], ...Array.from({ length: 7 }, (_, i): [number, number] => { const c = i / 6 * Math.PI / 2; return [Math.cos(c) * r * w / 1.41, Math.sin(c) * (up ? high - my : my) * r / 1.41]; })]; return { kind: 'plate', points: points.map(([u, v]): [number, number] => [u * d, up ? v : -v]), depth: 0.3, at: [x, q.y0 + my, z], turn: [0, 90, 0], color: '#c3c0b9' }; })).concat([[0.62, 4], [1.6, -5], [2.6, 3]].flatMap(([y, tilt]): Part[] => [{ kind: 'box', size: [0.06, 0.26, wide + 0.3], at: [x - 0.3, q.y0 + y, z], turn: [tilt, 0, 0], color: '#b5afa3' }, ...[-1, 1].map((d): Part => ({ kind: 'box', size: [0.03, 0.08, 0.08], at: [x - 0.34, q.y0 + y - d * Math.sin(tilt / DEG) * (wide / 2 - 0.05), z + d * (wide / 2 - 0.05)], color: '#3b3733' }))]))); this.doors.push({ it: s.add(name + '-nailed'), id: q.door, near: [x, z] });
-      } else if (q.door === 'high-farwindow') { const x = q.a[0], z = (q.a[1] + q.b[1]) / 2; s.model(name + '-nailed', [[0.7, 4], [1.5, -5], [2.3, 3]].flatMap(([y, tilt]): Part[] => [{ kind: 'box', size: [0.05, 0.24, wide + 0.3], at: [x - 0.2, q.y0 + y, z], turn: [tilt, 0, 0], color: '#a39c90' }, ...[-1, 1].map((d): Part => ({ kind: 'box', size: [0.03, 0.07, 0.07], at: [x - 0.235, q.y0 + y - d * Math.sin(tilt / DEG) * (wide / 2 - 0.05), z + d * (wide / 2 - 0.05)], color: '#3b3733' }))])); this.doors.push({ it: s.add(name + '-nailed'), id: q.door, near: [x, z] }); }
+        if (round) { s.model(name + '-frame', [-1, 1].flatMap((d) => [0, 1].map((up): Part => { const w = wide / 2, points: [number, number][] = [[w, up ? high - my : my], ...Array.from({ length: 7 }, (_, i): [number, number] => { const c = i / 6 * Math.PI / 2; return [Math.cos(c) * r * w / 1.41, Math.sin(c) * (up ? high - my : my) * r / 1.41]; })]; return { kind: 'plate', points: points.map(([u, v]): [number, number] => [u * d, up ? v : -v]), depth: 0.3, at: [x, q.y0 + my, z], turn: [0, 90, 0], color: '#c3c0b9' }; }))); this.doors.push({ it: s.add(name + '-frame'), id: '', near: [x, z] }); }
+        s.model(name + '-nailed', round ? boards([[0.62, 4], [1.6, -5], [2.6, 3]], 0.06, 0.26, 0.3, '#b5afa3') : boards([[0.7, 4], [1.5, -5], [2.3, 3]], 0.05, 0.24, 0.2, '#a39c90')); const nailed = s.add(name + '-nailed');
+        if (hung) hung.nailed = nailed; else this.doors.push({ it: nailed, id: q.door, near: [x, z] });
+      }
+    }
+    // The dead wall is pushed open from behind, all of it in one piece.
+    for (const it of a.doors) if (it.id === SLAB.door && MODELS[SLAB.part]) {
+      const look: ModelLook = { image: sheetOf(kitOf(a), SLAB.part), fit: 'file' }, leaf: Leaf = { at: [it.at[0] + 0.01, it.at[1], it.at[2] - SLAB.wide / 2], shut: -90, long: SLAB.wide, deep: SLAB.deep, parts: [{ kind: 'glb', name: SLAB.part, at: [SLAB.wide / 2, 0, 0], turn: [0, 180, 0], bright: true, color: '#484644' }] };
+      s.model('slab', joined([leaf]), look); s.model('slab-0', alone(leaf), look); this.hung.push(hang(it.id, s.add('slab'), [leaf], (l) => s.add('slab-0', { x: l.at[0], y: l.at[1], z: l.at[2], visible: false }), it.at, it.yaw, it.side, this.world.did(it.id)));
     }
     // A ladder let down from above hangs short until somebody has done it.
     if (kit?.ladder && MODELS[kit.ladder]) for (const l of a.links) if (l.kind === 'ladder' && l.first === 'high' && !l.look) {
@@ -781,6 +793,7 @@ export class Scene {
       if (w.did(q.id) && q.t < 1) { q.t = Math.min(1, q.t + dt / TOPPLE); if (q.t === 1) for (const u of [-0.4, -0.15, 0.15, 0.4]) this.burst('dust', { x: q.mid[0] + q.dz * u * q.wide, y: q.mid[1] + 0.3, z: q.mid[2] + q.dx * u * q.wide }, 1, 2, 3); }
       const lies = q.t === 1; on(q.slope, lies && !q.whole); on(q.wall, !lies || q.whole); if (!lies || q.whole) { const k = q.t * q.t * q.turn; q.wall.rx = q.dz * k; q.wall.rz = -q.dx * k; }
     }
+    for (const d of this.hung) turn(d, w.did(d.id), dt, w.hero.x, w.hero.z, Math.hypot(d.x - look.eye.x, d.z - look.eye.z));
     for (const d of this.doors) on(d.it, !w.did(d.id) && (!d.near || Math.hypot(d.near[0] - look.eye.x, d.near[1] - look.eye.z) < 36)); for (const d of this.let) on(d.it, w.did(d.id));
     // What the eye itself runs into is left out.
     for (const i of this.items) {
