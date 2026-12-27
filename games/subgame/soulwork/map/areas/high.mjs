@@ -170,5 +170,5 @@ t.soffits();
 }
 // The bridge meets the street's west window; the basket from the plain (map/areas/field.mjs) comes up among the coils of rope.
 t.data.ways = [{ to: 'field', at: [-197.6, 126, -65] }];
-t.data.seams = [{ to: 'street', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4 }];
+t.data.seams = [{ to: 'street', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, near: 24 }];
 export default t.data;

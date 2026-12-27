@@ -168,7 +168,7 @@ slope(36, 49.4, 77.4, 54.6, 14.9, 47.2, 'w', 'roof');
 wall(36, 50, 36, 54, 47.2, 1.8, HOUSE);
 for (const [x, z, q] of [[41.2, 41.6, 1], [39.3, 44.2, 0], [37.2, 46.9, 1], [34.4, 47.3, 0], [33.2, 49.4, 1], [34.7, 51.3, 0], [35.3, 53.1, 0]]) block(x - (q ? 0.2 : 0.38), z - (q ? 0.38 : 0.2), x + (q ? 0.2 : 0.38), z + (q ? 0.38 : 0.2), 44, 0.262, 'pan');
 t.data.ways = [{ to: 'chain', at: [40, 92, 3.4], when: [2, 3] }]; // The rope comes down from the broken link: it is written down there. Said high up on it, so that at the third step the berth beside its foot is the nearer one.
-t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100, near: 14 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }, { to: 'high', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, when: [2, 3] }, ...(BEAM ? [{ to: 'beam', a: [23.2, 34.6], b: [26, 34.6], y0: 112, y1: 115.3, when: [3] }] : [])];
+t.data.seams = [{ to: 'pillar', a: [-3, 21], b: [3, 21], y0: 96, y1: 100, near: 14 }, { to: 'foundry', a: [77.6, 50], b: [77.6, 54], y0: 11.2, y1: 14.6, one: true }, { to: 'high', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4, near: 24, when: [2, 3] }, ...(BEAM ? [{ to: 'beam', a: [23.2, 34.6], b: [26, 34.6], y0: 112, y1: 115.3, when: [3] }] : [])];
 
 // ───── Behind the lit windows. The last one speaks only once the great one in the low pan is down, and is the first on the way back into the street.
 lit('lighter', -23, 97.6, 43.8); lit('steps', -41.5, 93.6, 43.8); lit('coat', -43.8, 93.4, 28); lit('same', -43.8, 93.6, 16); lit('sum', -32, 75.6, -44.2); lit('paint', -8, 69.6, -44.2); lit('horn', 41, 59.6, -23.8);
