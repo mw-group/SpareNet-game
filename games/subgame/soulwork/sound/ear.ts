@@ -352,12 +352,13 @@ export class Ear {
   private idle = new Map<string, number>(LONG.map((n) => [n, 0])); private idleT = 0;
 
   /** The song of the title ends here. */
-  constructor(ctx: Ctx, w: Heard) { this.ctx = ctx; this.w = w; this.scale = stage(w.deeds); ctx.audio.music(null); }
+  constructor(ctx: Ctx, w: Heard) { this.ctx = ctx; this.w = w; this.scale = stage(w.deeds); ctx.audio.music(null, { fade: 1.5 }); }
 
   private at = ''; private paid = -1; private sunk = 0;
   private did = ''; private didT = 0;
   private stone: Loop | null = null; private stoneV = 0; private stoneT = 0; private bellT = 25; private cartT = 12;
-  private endT = 0; private end = ENDS.allbearer; private scale: number;
+  /** `endBy`: the same end by the clock on the wall, since a halted or slow game must not let the tune begin again. */
+  private endT = 0; private endBy = 0; private end = ENDS.allbearer; private scale: number;
   private lived = new Map<string, { air: string; loop: Loop | null; v: number; wait: number; tried: boolean }>();
   private creep: Loop | null = null; private dripT = 5; private beamT = 12; private livesT = 20;
   private lies: { b: Body; t: number; heart: Loop | null }[] = []; private snips = 2; private beats: Loop | null = null; private beatsV = 0;
@@ -732,7 +733,7 @@ export class Ear {
     const w = this.w, b = this.bed; if (w.here !== 'mud' || !this.got.has('mud') || this.song || w.foes.some((f) => f.stance === 'act')) return;
     if ((b.water -= dt) <= 0) { b.water = BED.water[0] + Math.random() * BED.water[1]; this.play('bed-water', null, 0.7); }
     if ((b.iron -= dt) <= 0) { b.iron = BED.iron[0] + Math.random() * BED.iron[1]; this.play('far-iron', null, 0.7); }
-    if (b.whole >= 0 && this.air === 'air-bed' && (b.whole += dt) > BED.whole) { b.whole = -1; this.end = ['whole', 0, BED.long]; this.music('whole', 0.05, 0.5); this.endT = -BED.long; }
+    if (b.whole >= 0 && this.air === 'air-bed' && (b.whole += dt) > BED.whole) { b.whole = -1; this.end = ['whole', 0, BED.long]; this.music('whole', 0.05, 0.5); this.endT = -BED.long; this.endBy = performance.now() + BED.long * 1000; }
   }
   /** A shop is a window and a hand: it comes out to him, the weight sinks it, what he bought is pushed over the sill; the house goes down by a little, and goes up one night. */
   private sells(): void {
@@ -797,7 +798,7 @@ export class Ear {
   /** The music of the great fight gets lighter as he does; in between he mumbles. */
   private fight(dt: number): void {
     // When he has straightened his back, his tune is heard whole, once.
-    if (this.endT > 0) { this.endT -= dt; if (this.song === '' && this.endT <= 0) { this.music(this.end[0], 0.05, 0.6); this.endT = -this.end[2]; } } else if (this.endT < 0 && (this.endT = Math.min(0, this.endT + dt)) === 0 && this.song === this.end[0]) this.music('', 0.1);
+    if (this.endT > 0) { this.endT -= dt; if (this.song === '' && this.endT <= 0) { this.music(this.end[0], 0.05, 0.6); this.endT = -this.end[2]; this.endBy = performance.now() + this.end[2] * 1000; } } else if (this.endT < 0 && (this.endT = performance.now() >= this.endBy ? 0 : Math.min(0, this.endT + dt)) === 0 && this.song === this.end[0]) this.music('', 0.1);
     // As long as he draws somebody in, his drum turns.
     const line = this.w.rope, draws = !!line?.hauls && line.taut && this.w.hero.stance !== 'dead';
     if (draws && !this.reel) { this.reel = this.ctx.audio.loop('gather-hauls', { volume: 0.8 }); } else if (!draws && this.reel) { this.reel.stop(0.12); this.reel = null; }
