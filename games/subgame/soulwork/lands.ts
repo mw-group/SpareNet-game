@@ -249,6 +249,9 @@ export const HEWN: Blocks = [
   ...[[23.9, 25.1], [46.9, 48.1]].flatMap(([a, b]) => [slab(164.5, -40.2, a, 165.02, -31.1, b), slab(164.5, -40.2, a - 0.12, 165.22, -38.9, b + 0.12)]),
   // From the side rooms of the well.
   ...framed('z', 94, 0.5, 50, 56, 8, 5), ...framed('z', 94, 0.5, 42, 48, -16, 5.5), ...framed('z', 94, 0.5, 51, 57, -16, 5.5), ...framed('x', 68, 0.5, 97, 105, -8, 5), ...framed('x', 68, 0.5, 113, 121, -8, 5),
+  // The way in from the street, and the small doors through the rock.
+  ...framed('z', 78, 0.6, 50, 54, 11.2, 3.4), ...framed('z', 126, 0.6, 60.6, 62.4, -24, 3.4), ...framed('z', 140, 0.6, 41.6, 43.4, -40, 2.8),
   // Where their rock runs against its wall.
+  slab(125.2, -8, 68.3, 125.8, 0, 68.98, 'beam'), slab(131.2, 8, 36.3, 131.8, 14, 36.98, 'beam'),
   ...[[44.55, 45.15], [58.85, 59.45]].map(([a, b]) => slab(92.95, 8, a, 93.55, 17, b, 'beam')), slab(92.95, -16, 40.55, 93.55, -7, 41.1, 'beam'),
 ];

@@ -165,7 +165,7 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 /** Areas where one walks over and under the same spot. */
 const STOREYS = new Set(['high', 'chain', 'beam']);
 /** Ends of rock walls that the eye comes right up to: x, z. So close the rock is a smooth grey board; they are built up of stones, like the low wall that meets them there. */
-const CLOSE: [area: string, x: number, z: number][] = [['gate', 20, -154]];
+const CLOSE: [area: string, x: number, z: number][] = [['gate', 20, -154], ['foundry', 125.44, 60], ['foundry', 125.44, 63]];
 /** No row of a wall may be lighter or darker than the next one by more than this: a change of tone between two rows is a straight line. */
 const SOFT = 1.035;
 /** Everything the painted parts make of an area. `dressing` does it a little at a time, so that a play that is running does not stand still. */

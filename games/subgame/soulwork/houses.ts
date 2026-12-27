@@ -117,6 +117,11 @@ export function* houses(a: Area, k: Houses, put: Put): Generator<void, { gone: S
       const [ox, oz] = at(0.3, -0.1), [qx, qz] = at(long - 0.3, -0.1), higher = solid.some((o) => Math.abs(o.w.y0 - w.y1) < 0.05 && [[ox, oz], [qx, qz]].some(([x, z]) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1));
       if (open && !higher && !covers.some((f) => over(f, ex, ez) && mean(f) > w.y1 - 0.6 && mean(f) < w.y1 + 1)) for (const [from, to] of cut(long, WIDE)) { const [x, z] = at((from + to) / 2, 0); put(k.eave, x, w.y1 - 0.4, z, turn, [(to - from) / WIDE, 1, 1]); }
     }
+    // A pier that is as short as it is thick has no front, only a post at each corner that stands free.
+    if (thin && Math.max(x1 - x0, z1 - z0) < THIN) for (const [sx, sz] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+      const x = sx < 0 ? x0 : x1, z = sz < 0 ? z0 : z1, y = (w.y0 + w.y1) / 2, corner = [x - sx * DEEP, z - sz * DEEP].map((v) => Math.round(v * 50)).join();
+      if (!filled(x + sx * 0.1, y, z + sz * 0.1, b) && !filled(x + sx * 0.1, y, z - sz * 0.1, b) && !filled(x - sx * 0.1, y, z + sz * 0.1, b) && seen(x + sx * 0.2, y, z + sz * 0.2, sx * 0.7, sz * 0.7, b, CLOSE)) lone.set(corner, [x - sx * DEEP, z - sz * DEEP]);
+    }
     for (const [corner, [x, z]] of lone) if (!storeyed.has(corner)) put(k.post, x, w.y0, z, 0, [1, (w.y1 - w.y0) / HIGH, 1]);
     // Its flat top, for whoever walks over the roofs.
     if (front && !thin && !covers.some((f) => over(f, (x0 + x1) / 2, (z0 + z1) / 2) && mean(f) > w.y1 - 0.6 && mean(f) < w.y1 + 1.2)) more.push({ p: [[x0, z0, w.y1 + 0.05], [x1, z0, w.y1 + 0.05], [x1, z1, w.y1 + 0.05], [x0, z1, w.y1 + 0.05]], look: 'roof', thick: 0.09 });
