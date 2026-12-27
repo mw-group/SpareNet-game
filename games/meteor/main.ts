@@ -100,6 +100,7 @@ function bookScene(ctx: Ctx, data?: unknown): void {
 }
 
 export default defineGame({
+  musicFade: true,
   screen: { width: 720, height: 1360, orientation: 'portrait' },
   assets: { images: IMAGES, sheets: SHEETS, sounds: SOUNDS, music: MUSIC, fonts: { sign: 'sign.ttf', 'sign-ja': 'sign-ja.ttf', 'sign-zh': 'sign-zh.ttf', body: 'body.ttf' } },
   actions: {
