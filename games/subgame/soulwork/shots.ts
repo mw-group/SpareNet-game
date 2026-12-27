@@ -120,10 +120,10 @@ const PAN: V = [215, -75, 0], RINGS = 6, DEEP = 7;
 const house = (x: number, z: number, yaw: number, wide: number, high: number, i: number): Part[] => {
   // Its outline from the side, the way out of the pan to the right.
   const d = DEEP / 2, e = d + 1, low = high - 1.6, up = high + 1.6, over = 3.2 / DEEP, side = (points: [number, number][], long: number, color: string): Part => ({ kind: 'plate', points, depth: long, at: [x, 0, z], turn: [0, yaw, 0], color });
-  return [side([[-d, 0], [d, 0], [d, up], [-d, low]], wide - 1.4, ['#6b655c', '#5f594f', '#746e64'][i % 3]), side([[-e, low - over], [e, up + over], [e, up + over + 0.7], [-e, low - over + 0.7]], wide, ['#a29b8f', '#958e83', '#aea79b', '#8b847a'][(i * 3) % 4])];
+  return [side([[-d, 0], [d, 0], [d, up], [-d, low]], wide - 1.4, ['#453f38', '#3d3831', '#4d4740'][i % 3]), side([[-e, low - over], [e, up + over], [e, up + over + 0.7], [-e, low - over + 0.7]], wide, ['#b3ab9e', '#a29a8d', '#c2baad', '#928a7e'][(i * 3) % 4])];
 };
 const pan = (falls: boolean) => (s: Stage3D): Extra => {
-  const [ex, ey, ez] = CORNER.eye, root = s.add(null), lamps: { it: Thing; ring: number }[] = [], dark = '#6f6a62', town: Part[] = [];
+  const [ex, ey, ez] = CORNER.eye, root = s.add(null), lamps: { it: Thing; ring: number }[] = [], dark = '#5a544c', town: Part[] = [];
   s.model('end-lamp', [{ kind: 'sphere', radius: 1, detail: 6, color: '#ffb850', bright: true }], 'shine');
   for (let ring = 0; ring < RINGS; ring++) for (let i = 0, n = 7 + ring * 8; i < n; i++) {
     const a = (i + (ring % 2) * 0.5) / n * Math.PI * 2, r = 10.5 + ring * 13.6 + Math.sin(i * 3.1 + ring * 2) * 1.3, x = Math.cos(a) * r, z = Math.sin(a) * r, wide = 2 * Math.PI * r / n * (0.8 + 0.12 * Math.sin(i * 2.3 + ring));
