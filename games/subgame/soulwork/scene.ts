@@ -26,7 +26,7 @@ import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
 import { Figure, JUNK, MOVES, movesOf } from './figure';
 import { FILL, bands, dimmed, dressing, inked, LIGHT, shadeOf, tone, type Dressed, type Tread } from './dress';
-import { alone, hang, joined, SLAB, STILL, turn, veil, type Hung, type Leaf } from './doors';
+import { alone, hang, joined, SLAB, turn, veil, type Hung, type Leaf } from './doors';
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
@@ -496,7 +496,7 @@ export class Scene {
       else if (round) { look = paint('p-window-shut'); leaves = two((k) => ({ kind: 'glb', name: k ? 'p-window-shut-l' : 'p-window-shut-r', at: [wide / 2, 0, 0], turn: [0, k ? 180 : 0, 0], scale: [wide / 2.82, high / 3.3, 1] })); }
       else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) { look = paint('p-door'); leaves = two(() => ({ kind: 'glb', name: 'p-door', turn: [0, 180, 0], scale: [wide / 2, high / 3, 1], bright: true })); }
       else { look = kit ? { image: 'planks', tile: tileOf('planks') } : {}; const p = upright(q, kit ? '#ffffff' : undefined); whole = [p]; leaves = one({ ...p, at: [wide / 2, high / 2, 0], turn: [0, 0, 0] } as Part); }
-      s.model(name, whole ?? joined(leaves), look); const door = s.add(name), turns = !!it && !STILL.has(a.id);
+      s.model(name, whole ?? joined(leaves), look); const door = s.add(name), turns = !!it;
       const hung = turns ? hang(q.door, door, leaves, (l, i) => leafOf(name + '-' + i, l, look), it!.at, it!.yaw, it!.side, this.world.did(q.door)) : null;
       if (hung) this.hung.push(hung); else this.doors.push({ it: door, id: q.door });
       // The window towards the street: boards nailed across it from this side, and painted over.

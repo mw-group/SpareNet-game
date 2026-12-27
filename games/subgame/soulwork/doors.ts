@@ -4,8 +4,6 @@ import type { Part, Thing } from '../../../engine/api/stage3d';
 
 type V3 = [number, number, number];
 const DEG = 180 / Math.PI;
-/** In these areas a door is simply gone once it is open, as it was: nothing changes there before the user has said so. */
-export const STILL = new Set(['gate', 'field', 'pillar']);
 /** The dead wall at the foot of the pillar is a slab before the opening, wider than it: how wide, and half as thick as it is. */
 export const SLAB = { door: 'low-root', part: 'p-deadwall', wide: 4, deep: 0.3 };
 /** The hatch in the middle of the well sinks into the floor, so far: behind it hangs the scale, before it stands he, so there is no room to turn. */
@@ -20,6 +18,8 @@ const BODY = 0.42, GIVES = 420;
 const DRIFTS = 20;
 /** From so far on the boards nailed across it are not drawn, and from so far on nor is a leaf that stands open: one sees it from its edge. */
 const SMALL = 36, STANDS = 60;
+/** A leaf shorter than this counts as small. */
+const SLIGHT = 1.5;
 /** A leaf the eye is as near to as this, or that is between the eye and him, is seen through; nearer than INSIDE it is not drawn. It stays so for HOLDS seconds at least. */
 const CLOSE = 0.6, INSIDE = 0.3, HOLDS = 0.3;
 /** How much is left of a leaf that is seen through. */
@@ -78,7 +78,7 @@ export function turn(d: Hung, did: boolean, dt: number, x: number, z: number, fa
   // Both leaves are seen through together: one alone would still stand before half the picture.
   const rooms = d.leaves.map((l) => l.veil && !d.sinks && far < SMALL ? room(l.leaf, l.way * d.to * d.open, ex, ez, x, z) : 9); d.veiled = Math.min(...rooms) < CLOSE ? HOLDS : Math.max(0, d.veiled - dt);
   d.leaves.forEach((l, i) => { if (d.sinks) { show(l.it, d.open < WIDE); l.it.y = l.leaf.at[1] - DOWN * d.open / WIDE; } else {
-    const ry = l.way * d.to * d.open; show(l.it, far < STANDS && !d.veiled); l.it.ry = ry;
+    const ry = l.way * d.to * d.open; show(l.it, far < (l.leaf.long < SLIGHT ? SMALL : STANDS) && !d.veiled); l.it.ry = ry;
     if (l.veil) { show(l.veil, !!d.veiled && (rooms[i] === 0 || rooms[i] > INSIDE)); l.veil.ry = ry; }
   } });
 }
