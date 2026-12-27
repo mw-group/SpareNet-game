@@ -45,9 +45,12 @@ interface Sitter { who: string; at: [along: number, across: number]; turn: numbe
 interface Bowl { at: [along: number, across: number]; over?: boolean; steams?: boolean }
 /** Things that are only in the picture: made when it comes, moved by `move` with its seconds. */
 interface Extra { things: Thing[]; move?(t: number): void }
+/** Her place in the land and which way she looks; `up`: metres her toes are above the ground; `out`: neither her lamp nor the one on the post burns; `cord`: tied to the post, or hanging from it, its end on the ground. */
+interface Keeper { file: 'guide' | 'guide-out' | 'guide-up'; at: [x: number, z: number]; yaw: number; clip: string; up?: number; out?: boolean; cord?: 'tied' | 'empty' }
 interface Side {
   long: number; /** The ink takes the picture in three pieces, the left one first, a second apart. */ sweep?: boolean; asks?: boolean; extra?(stage: Stage3D, world: World): Extra; /** The area is as it is with these marks besides those of the shot. */ marks?: string[];
   /** People who stand somewhere: the place in the land. */ cast?: { who: string; at: V; yaw: number; clip: string; /** Stays in the clip at this second. */ holds?: number; less?: string[] }[]; /** The hero is seen, and sits at the table; `washes`: he turns over the last bowl. */ hero?: [along: number, across: number, turn: number]; washes?: boolean; /** The hero is seen, and stands somewhere in the land. */ stands?: [...at: V, yaw: number];
+  /** The lamplighter, only in the last picture of an ending (the user's yes, 12-27): she says nothing, and nothing is said of her. */ keeper?: Keeper;
   bowls?: Bowl[]; sit?: (d: Deeds) => Sitter[]; /** The great scale far off. */ scale?: 'level' | 'cut' | 'stood';
   /** From this second on nothing steams any more. */ cools?: number;
   /** What is said, from the second second on. */ says?: string;
@@ -79,7 +82,8 @@ function met(d: Deeds): Sitter[] {
   const all: string[] = []; for (const m of d.done) { const g = GUESTS.find(([mark]) => mark === m); if (g && !all.includes(g[1])) all.push(g[1]); }
   return all.slice(0, SEATS.length).map((who, i) => ({ who, at: [SEATS[i][0], SEATS[i][1]], turn: SEATS[i][2], less: LESS[who] }));
 }
-const table = (sides: Side[]): Shot => ({ area: 'gate', eye: [8.6, 1.5, -137.2], yaw: 85, pitch: -14, fov: 45, sides });
+/** She, her lamp and the post are all to be seen past the table; with guests around it from a little further to the side, else one of them hides her. */
+const table = (sides: Side[], guests = false): Shot => ({ area: 'gate', parts: ['p-lamp-out'], ...(guests ? { eye: [13.9, 1.55, -133.7] as V, yaw: 211, table: 55 } : { eye: [10.9, 1.5, -133.4] as V, yaw: 186, table: 30 }), pitch: -12, fov: 45, sides });
 
 /** A painted part by itself, on the sheet of this land. */
 function part(s: Stage3D, land: string, name: string, at: { x: number; y: number; z: number; rx?: number; ry?: number; rz?: number }, twoSided = false): Thing { s.model('end-' + name, [{ kind: 'glb', name }], { image: sheetOf(land, name), fit: 'file', twoSided }); return s.add('end-' + name, at); }
@@ -174,22 +178,22 @@ export const REEL: Record<End, (Shot | null)[]> = {
     { area: 'high', eye: [-303.4, 126.5, -62], yaw: 270, pitch: 0, fov: 58, sides: [{ long: 2 }, { long: 4, extra: foot([-304.9, 126.02, -62.1], 250) }] },
     { area: 'mud', noBoards: true, marks: ['!gate-swallower'], eye: [-10.6, -205.4, -96.5], yaw: 184, pitch: -14, fov: 45, parts: ['p-mound'], sides: [{ long: 1.8, extra: nests(false) }, { long: 4.2, extra: nests(true) }] },
     table([
-    { long: 7.6, bowls: SEVEN, sit: () => [HER], says: 'given' },
-    { long: 6.2, hero: [0, -0.62, 0], washes: true, bowls: [{ at: [0.42, 0], over: true }, { at: [0.24, 0], over: true }, { at: [-0.1, -0.07], over: true }] },
+    { long: 7.6, bowls: SEVEN, sit: () => [HER], says: 'given', keeper: { file: 'guide', at: [9.3, -140.4], yaw: 30, clip: 'ground-idle', cord: 'tied' } },
+    { long: 6.2, hero: [0, -0.62, 0], washes: true, bowls: [{ at: [0.42, 0], over: true }, { at: [0.24, 0], over: true }, { at: [-0.1, -0.07], over: true }], keeper: { file: 'guide-out', at: [10.2, -139.2], yaw: 20, clip: 'ground-idle', out: true, cord: 'empty' } },
   ])],
   cut: [
     { area: 'beam', marks: ['end-cut'], eye: [287.5, 256.2, -7.5], yaw: 52, pitch: -24, fov: 45, parts: ['end-link', 'p-chain'], sides: [{ long: 1.8, extra: chain(false) }, { long: 4.2, extra: chain(true) }] },
     { ...CORNER, sides: [{ long: 6.4, extra: pan(true) }] },
     { area: 'gate', eye: [-17, 1.7, -108], yaw: 285, pitch: 22, fov: 58, sides: [{ long: 2.2, scale: 'level' }, { long: 3.8, scale: 'cut' }] }, { area: 'street', eye: DOORS, yaw: 145, pitch: 4, fov: 45, bare: true, parts: ['p-housescale'], sides: [{ long: 6.6, extra: scales(DOORS, 0.42) }] }, table([
-    { long: 11, bowls: [...SEVEN, { at: [0.02, 0.14], steams: true }], sit: (d) => [HER, ...met(d)], says: 'cut' },
-  ])],
+    { long: 11, bowls: [...SEVEN, { at: [0.02, 0.14], steams: true }], sit: (d) => [HER, ...met(d)], says: 'cut', keeper: { file: 'guide', at: [9.3, -140.4], yaw: 35, clip: 'ground-look', cord: 'tied' } },
+  ], true)],
   stood: [
     /* Turned so that the pointer stands behind them. */ { area: 'beam', eye: [-2.2, 255.6, 3.6], yaw: 172, pitch: 0, fov: 45, sides: [{ long: 6, asks: true, stands: [-1.15, 254, 1.75, 178], cast: [{ who: 'ahead-field', at: [-2.25, 254, -2.68], yaw: 358, clip: 'stand', holds: 2, less: ['sword', 'case'] }] }] },
     { area: 'beam', marks: ['end-needle'], eye: [1.4, 255.5, -4.6], yaw: 180, pitch: 8, fov: 45, parts: ['p-horn', 'p-pointer', 'p-panrim'], sides: [{ long: 7.2, extra: pointer }] },
     { ...CORNER, sides: [{ long: 6, extra: pan(false) }] },
-    { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', table: 150, eye: [14.8, 1.6, -138.6], yaw: 320, pitch: -13, fov: 45, sides: [
+    { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', table: 152, eye: [13.4, 1.6, -143], yaw: 323, pitch: -9, fov: 45, sides: [
     // Seen from here the table would show its narrow end and look like a board on edge: it is turned, so that it lies across the picture.
-    { long: 11, hero: [-1.25, 0.25, 165], bowls: [...[-0.66, -0.53, -0.39, -0.27, -0.13, 0].map((v): Bowl => ({ at: [v, -0.09] })), { at: [0.34, 0.13], steams: true }], sit: () => [HER], says: 'stood', cools: SAID + STAYS },
+    { long: 11, hero: [-1.25, 0.25, 165], bowls: [...[-0.66, -0.53, -0.39, -0.27, -0.13, 0].map((v): Bowl => ({ at: [v, -0.09] })), { at: [0.34, 0.13], steams: true }], sit: () => [HER], says: 'stood', cools: SAID + STAYS, keeper: { file: 'guide-up', at: [8.3, -138.5], yaw: 320, clip: 'up-ground', cord: 'tied' } },
   ] }],
 };
 
@@ -228,6 +232,19 @@ class Steam {
   update(dt: number): void { this.t += dt; this.puffs.forEach((p, i) => { const k = (this.t / 3.2 + i / 5) % 1, s = Math.sin(Math.PI * k) * this.force; p.x = this.at[0] + Math.sin(this.t * 0.7 + i * 2) * 0.03 * k; p.y = this.at[1] + 0.06 + k * 0.42; p.scale(Math.max(0.001, s * (0.13 + 0.2 * k)), Math.max(0.001, s * (0.24 + 0.26 * k)), 1); }); }
   remove(): void { for (const p of this.puffs) p.remove(); }
 }
+/** She, her shadow and her cord. She rises and sinks a little as long as anything lifts her, as at her lamps (lamplighter.ts). */
+const LAMP = 'gate-lamp', POST = { x: 8, y: 1.02, z: -140 }, WAIST = 1.08, LIES = [0.85, -0.3];
+function keeper(s: Stage3D, ground: World['ground'], k: Keeper): Extra {
+  const [x, z] = k.at, y = ground.floorAt(x, z, 1) ?? 0, up = k.up ?? 0, it = s.add(k.file, { x, y: y + up, z, ry: k.yaw }), shade = s.add('shadow', { x, y: y + 0.03, z }), things = [it, shade]; shade.scale(0.34 - 0.8 * up, 1, 0.34 - 0.8 * up);
+  it.play(k.clip, { loop: true, fade: 0 }); if (!k.out) s.add('glow', { parent: it.joint('flame'), scale: 0.13 });
+  if (k.out) things.push(part(s, 'gate', 'p-lamp-out', { x: POST.x, y, z: POST.z, ry: 200 }, true));
+  let tie = (_: number, __: number): void => undefined;
+  if (k.cord) {
+    const root = s.add(null), bent = s.add('guide-cord', { parent: root }); things.push(root); root.x = POST.x; root.y = y + POST.y; root.z = POST.z;
+    tie = (h, t) => { const own = k.cord === 'tied', dx = own ? x - POST.x : LIES[0], dz = own ? z - POST.z : LIES[1], dy = own ? h + WAIST - POST.y : 0.02 - POST.y, flat = Math.hypot(dx, dz), way = Math.hypot(flat, dy); root.ry = Math.atan2(dx, dz) * DEG; root.rx = -Math.atan2(dy, flat) * DEG; bent.rz = own ? 14 * Math.sin(t * 0.74 - 0.9) : 0; bent.scale(1, (own ? Math.sqrt(0.064 * way) : 0.2) / 0.25, way); };
+  }
+  const move = (t: number): void => { const h = up ? up + 0.04 * Math.sin(t * 1.2) : 0; it.y = y + h; tie(h, t); }; move(0); return { things, move };
+}
 /** From the table's own measure to the land's. */
 const spot = (yaw: number, along: number, across: number, y = 0): V => { const a = yaw / DEG; return [TABLE.x + Math.cos(a) * along + Math.sin(a) * across, TABLE.y + y, TABLE.z - Math.sin(a) * along + Math.cos(a) * across]; };
 
@@ -235,7 +252,7 @@ interface Body { man: Thing; shadow: Underfoot; remove(): void }
 /** What the reel reaches for past what the scene shows to others. */
 /** The painted scale stands before the eye smaller and nearer than it is, by this share (far.ts). Where it is what one looks at, it comes nearer still: just as large, but the haze no longer lies on its ink. */
 const SHARE = 0.42, CLOSE = 0.14;
-interface Inner { people: { it: Thing }[]; lamps: { it: Thing }[]; pools: { it: Thing }[]; hero: { visible: boolean }; heap: Thing; items: { it: Thing }[]; guide: { root: Thing; shade: Thing; cord: Thing }; far: { root: Thing; lead?: Thing; last?(kind: string | null): void } }
+interface Inner { people: { it: Thing }[]; lamps: { it: Thing; id: string; post?: Thing }[]; pools: { it: Thing; x: number; z: number }[]; hero: { visible: boolean }; heap: Thing; items: { it: Thing }[]; guide: { root: Thing; shade: Thing; cord: Thing }; far: { root: Thing; lead?: Thing; last?(kind: string | null): void } }
 
 export class Reel {
   done = false; readonly end: End; readonly seen: boolean;
@@ -288,11 +305,11 @@ export class Reel {
   private async boards(all: boolean, bring: () => Promise<boolean>): Promise<boolean> {
     if (all) return bring(); const { scene } = this.q, own = scene.bring; scene.bring = (a) => own.call(scene, { ...a, signs: [] }); try { return await bring(); } finally { scene.bring = own; }
   }
-  private built = new Map<string, string>(); private nowIn = ''; private extra: Extra | null = null;
+  private built = new Map<string, string>(); private nowIn = ''; private extra: Extra | null = null; private her: Extra | null = null;
   private leave(keep: (string | undefined)[]): void { for (const a of this.q.world.areas.map((o) => o.id)) if (!keep.includes(a)) this.q.part(a); }
   private files(shot: Shot): string[] { const near = shot.sides.some((s) => s.bowls); return [...(near ? ['end-table', 'end-bowl'] : []), ...(shot.parts ?? []).filter((n) => MODELS[n]), ...new Set(shot.sides.flatMap((s) => this.sitters(s)))]; }
   private sheets(shot: Shot): string[] { return [...new Set((shot.parts ?? []).flatMap((n) => [sheetOf('foundry', n), ...(MODELS[n] ? [n] : [])]))]; }
-  private sitters(side: Side): string[] { return (side.sit?.(this.q.world.deeds) ?? []).concat((side.cast ?? []) as never[]).map((p) => PEOPLE[p.who].model); }
+  private sitters(side: Side): string[] { return (side.sit?.(this.q.world.deeds) ?? []).concat((side.cast ?? []) as never[]).map((p) => PEOPLE[p.who].model).concat(side.keeper ? [side.keeper.file] : []); }
 
   /** What was seen last lies over it, the land behind is made ready, and then the ink runs. */
   private async change(shot: Shot, side: Side): Promise<void> {
@@ -316,7 +333,7 @@ export class Reel {
     // The land shows itself by where he is: he stands where the eye is, unseen. Who is seen at the table is a second one, who only sits.
     w.foes = []; w.here = shot.area; h.vx = h.vz = 0; h.stance = 'idle'; h.move = ''; h.guard = false; h.lying = false; h.way = 'still'; h.stop = 0;
     h.x = x; h.y = y - 1.6; h.z = z; this.in.hero.visible = false; this.in.far.last?.(side.scale ?? null); this.in.far.root.scale(side.scale ? CLOSE : SHARE); if (this.in.far.lead) this.in.far.lead.visible = shot.eye !== CORNER.eye;
-    this.extra = side.extra?.(scene.stage, w) ?? null; if (this.extra) this.set.push(...this.extra.things);
+    this.extra = side.extra?.(scene.stage, w) ?? null; if (this.extra) this.set.push(...this.extra.things); this.her = null;
     if (side.stands) { const [x, y, z, yaw] = side.stands; this.shows([x, y, z], yaw, ['idle']); }
     if (!side.bowls) return; const s = scene.stage, lies = this.lies = shot.table ?? TABLE.yaw, at = spot(lies, 0, -0.62); this.set.push(s.add('end-table', { x: at[0], y: at[1], z: at[2], ry: lies }));
     if (side.hero) { const [along, across, turn] = side.hero; this.shows(spot(lies, along, across), lies + turn, ['sit-table', 'rest'], side.washes); }
@@ -325,6 +342,7 @@ export class Reel {
   /** Which way her table stands in this picture. */
   private lies = TABLE.yaw;
   private people(side: Side): void {
+    if (side.keeper) { this.her = keeper(this.q.scene.stage, this.q.world.ground, side.keeper); this.set.push(...this.her.things); }
     for (const p of side.sit?.(this.q.world.deeds) ?? []) { const [x, y, z] = spot(this.lies, ...p.at), it = this.q.scene.stage.add(PEOPLE[p.who].model, { x, y, z, ry: this.lies + p.turn }); for (const m of p.less ?? []) { it.show(m, false); } it.play(it.clips.includes('table') ? 'table' : 'stay', { fade: 0 }); this.set.push(it); }
     for (const p of side.cast ?? []) { const it = this.q.scene.stage.add(PEOPLE[p.who].model, { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw }); for (const m of p.less ?? []) it.show(m, false); it.play(p.clip, { loop: p.holds === undefined, fade: 0 }); if (p.holds !== undefined) { it.time = p.holds; it.speed = 0; } this.set.push(it); }
   }
@@ -338,7 +356,7 @@ export class Reel {
   private washing(): void {
     const m = this.man?.man; if (!m || !this.inHand) return; const t = Math.max(0, this.t - LATE); m.time = Math.min(5, t); const held = t < LET_GO; this.inHand.visible = held; if (this.last) this.last.visible = !held;
   }
-  private clear(): void { /* By itself and first: what only goes with the hand still counts as shown when its file is let go. */ this.inHand?.remove(); this.man?.remove(); this.man = this.last = this.inHand = null; this.wanted = []; for (const it of this.set) it.remove(); for (const s of this.steam) s.remove(); this.set = []; this.steam = []; this.extra = null; this.slip?.go(); this.slip = null; }
+  private clear(): void { /* By itself and first: what only goes with the hand still counts as shown when its file is let go. */ this.inHand?.remove(); this.man?.remove(); this.man = this.last = this.inHand = null; this.wanted = []; for (const it of this.set) it.remove(); for (const l of this.in.lamps) if (l.post) l.post.visible = true; for (const s of this.steam) s.remove(); this.set = []; this.steam = []; this.extra = this.her = null; this.slip?.go(); this.slip = null; }
 
   /** Her one line: it comes when one has looked at the picture, stays as long as it takes, and goes by itself. */
   private async words(key: string): Promise<void> {
@@ -349,9 +367,9 @@ export class Reel {
 
   private draw(dt: number): void {
     const { scene, world } = this.q; if (!this.look) return; scene.update(dt, this.look, 9, null, { ...world.deeds.worn, right: '', left: '' }, dt); if (this.side?.scale) { const { eye } = this.look, r = this.in.far.root, k = 1 - CLOSE; r.x = eye.x * k; r.y = eye.y * k; r.z = eye.z * k; }
-    if (this.wanted.length) scene.near.there(this.wanted); this.washing(); this.extra?.move?.(Math.max(0, this.t - LATE));
+    if (this.wanted.length) scene.near.there(this.wanted); this.washing(); this.extra?.move?.(Math.max(0, this.t - LATE)); this.her?.move?.(this.t);
     // Neither the lamplighter nor anybody else who has his place here; whoever is in the picture sits there by himself.
-    const { people, items, lamps, pools, heap, guide } = this.in; for (const l of [...lamps, ...pools]) l.it.visible = false; for (const p of [...people, ...items]) p.it.visible = false; heap.visible = guide.root.visible = guide.shade.visible = guide.cord.visible = false;
+    const { people, items, lamps, pools, heap, guide } = this.in; const k = this.side?.keeper, burns = !!k && !k.out; for (const l of lamps) { const mine = l.id === LAMP; l.it.visible = burns && mine; if (mine && l.post) l.post.visible = !k?.out; } for (const l of pools) l.it.visible = burns && l.x === POST.x && l.z === POST.z; for (const p of [...people, ...items]) p.it.visible = false; heap.visible = guide.root.visible = guide.shade.visible = guide.cord.visible = false;
     const cools = this.side?.cools; for (const s of this.steam) { if (cools !== undefined) s.force = Math.max(0, Math.min(1, 1 - (this.t - cools) / 3)); s.update(dt); }
   }
   update(dt: number): void {
