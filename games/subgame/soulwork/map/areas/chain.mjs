@@ -84,7 +84,7 @@ const dx = 251.5, dy = 65, dz = 2.5, a = build(1, { floor: 'wood', home: [[4.5, 
 berth(t, dx, dy, dz, 'e'); door('way', 281.5, -1.4, 281.5, 1.4, 5, 3.1, null);
 sign('board-count', ...a.p(-16, -5.4), a.yaw(0)); item('night-notes', 'night-notes', ...a.p(-2, 5)); sign('look-joint1', ...a.p(3.1, 4.7), a.yaw(180)); a.block(-14, 3.6, -11.4, 5.4, 0, 0.8, 'table');
 // Outside, under the stairs, a landing: here the basket from the third link comes down.
-a.pad(OUT, 0, 24, 5, 0, 'ironstairs', { thick: 0.3 }); a.low(OUT, 0, 24, 0, 0); a.low(24, 0, 24, 5, 0); a.low(OUT, 5, 24, 5, 0);
+a.pad(OUT, 0, 24, 5, 0, 'wood', { thick: 0.3 }); /* boards like the room behind it, which no other landing has: who comes down in the basket knows where he is */ a.low(OUT, 0, 24, 0, 0); a.low(24, 0, 24, 5, 0); a.low(OUT, 5, 24, 5, 0);
 
 // Under the stairs stands what they carried out: whoever moved away left the bed, a board without anything soft.
 a.bare(13.9, -5.2);
