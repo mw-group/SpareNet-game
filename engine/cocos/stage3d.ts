@@ -1137,6 +1137,8 @@ class StageImpl implements Stage3D {
     node.addComponent(UITransform).setContentSize(width, height);
     const sprite = node.addComponent(Sprite), frame = new SpriteFrame();
     frame.texture = tex;
+    // With a material of its own the sprite shows such a picture upside down, so it is turned here.
+    frame.flipUVY = true;
     sprite.sizeMode = Sprite.SizeMode.CUSTOM;
     sprite.spriteFrame = frame;
     // The picture is laid down as it is: what was see-through in it must not let the screen behind show.
