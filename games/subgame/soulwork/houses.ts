@@ -111,8 +111,9 @@ export function* houses(a: Area, k: Houses, put: Put): Generator<void, { gone: S
         // Nothing above it to hang from: it goes on up, thinner and thinner, until the eye loses it.
         if (free > w.y1 + 8.99) { const lid = covers.reduce((n, f) => (over(f, x, z) && mean(f) > free ? Math.min(n, mean(f) - (f.thick ?? 0.4)) : n), free + 28); if (lid > free + 0.5) put('p-rope-up', x, free, z, turn, [stout, (lid - free) / 4, stout]); }
       }
-      // The edge of the roof, where no floor lies on the house.
-      if (open && !covers.some((f) => over(f, ex, ez) && mean(f) > w.y1 - 0.6 && mean(f) < w.y1 + 1)) for (const [from, to] of cut(long, WIDE)) { const [x, z] = at((from + to) / 2, 0); put(k.eave, x, w.y1 - 0.4, z, turn, [(to - from) / WIDE, 1, 1]); }
+      // The edge of the roof, where no floor lies on the house and no wall goes on above it.
+      const [ox, oz] = at(0.3, -0.1), [qx, qz] = at(long - 0.3, -0.1), higher = solid.some((o) => Math.abs(o.w.y0 - w.y1) < 0.05 && [[ox, oz], [qx, qz]].some(([x, z]) => x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1));
+      if (open && !higher && !covers.some((f) => over(f, ex, ez) && mean(f) > w.y1 - 0.6 && mean(f) < w.y1 + 1)) for (const [from, to] of cut(long, WIDE)) { const [x, z] = at((from + to) / 2, 0); put(k.eave, x, w.y1 - 0.4, z, turn, [(to - from) / WIDE, 1, 1]); }
     }
     for (const [corner, [x, z]] of lone) if (!storeyed.has(corner)) put(k.post, x, w.y0, z, 0, [1, (w.y1 - w.y0) / HIGH, 1]);
     // Its flat top, for whoever walks over the roofs.
