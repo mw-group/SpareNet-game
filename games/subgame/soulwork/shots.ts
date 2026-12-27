@@ -338,7 +338,7 @@ export class Reel {
   private washing(): void {
     const m = this.man?.man; if (!m || !this.inHand) return; const t = Math.max(0, this.t - LATE); m.time = Math.min(5, t); const held = t < LET_GO; this.inHand.visible = held; if (this.last) this.last.visible = !held;
   }
-  private clear(): void { this.man?.remove(); this.man = this.last = this.inHand = null; this.wanted = []; for (const it of this.set) it.remove(); for (const s of this.steam) s.remove(); this.set = []; this.steam = []; this.extra = null; this.slip?.go(); this.slip = null; }
+  private clear(): void { /* By itself and first: what only goes with the hand still counts as shown when its file is let go. */ this.inHand?.remove(); this.man?.remove(); this.man = this.last = this.inHand = null; this.wanted = []; for (const it of this.set) it.remove(); for (const s of this.steam) s.remove(); this.set = []; this.steam = []; this.extra = null; this.slip?.go(); this.slip = null; }
 
   /** Her one line: it comes when one has looked at the picture, stays as long as it takes, and goes by itself. */
   private async words(key: string): Promise<void> {

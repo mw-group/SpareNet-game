@@ -129,7 +129,7 @@ export class Last {
   private q: Stand; private reel: Reel; private people: People; private end: End; private home: () => void; private seen: boolean; private paused = false; private sheet: Receipt | null = null; /** The small pictures on the receipt. */ private there = false;
   /** The journey is kept with this ending in it before the first picture: whoever leaves in the middle stands at the last lamp again. */
   constructor(q: Stand, end: End, people: People, save: () => void, home: () => void) {
-    void q.s.take('ui-things').then(() => { this.there = true; }); const d = q.world.deeds, mark = 'ended-' + end; this.q = q; this.end = end; this.people = people; this.home = home; this.seen = d.done.includes(mark); if (!this.seen) d.done.push(mark); save(); this.reel = new Reel({ ...q, ask: q.ask ?? (() => asks(q.s, q.ends, d)) }, end, this.seen);
+    void q.s.take('ui-things').then(() => { this.there = true; }); const d = q.world.deeds, mark = 'ended-' + end; this.q = q; this.end = end; this.people = people; this.home = home; this.seen = d.done.includes(mark); if (!this.seen) d.done.push(mark); save(); this.reel = new Reel({ ...q, ask: q.ask ?? (async () => { while (this.paused) await q.ctx.time.wait(0.1); /* Never on top of the slip he has halted it with. */ await asks(q.s, q.ends, d); }) }, end, this.seen);
   }
   update(dt: number): void {
     if (this.sheet || this.paused) return; const { s, ctx } = this.q;
