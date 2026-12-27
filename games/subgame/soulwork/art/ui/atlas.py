@@ -177,7 +177,7 @@ for n in things:
     i.paste(fit(cut('t-' + n), 320, 320), ((BIG - 320) // 2, 0))
     write(i, 'big/' + n + '.png', 128)
 for f in sorted(os.listdir(CUT)):
-    if not f.startswith('w-') or '-' not in f[2:]:
+    if not f.startswith('w-') or '-' not in f[2:] or f == 'w-en-title.png':
         continue
     word = cut(f[:-4])
     k = min(1100 / word.width, 250 / word.height)

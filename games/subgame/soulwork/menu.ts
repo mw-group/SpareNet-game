@@ -53,7 +53,7 @@ export function title(s: Screen, has: boolean, go: (fresh: boolean) => void): vo
   const rows: Row[] = []; if (has) rows.push({ label: s.say('goOn'), fn: () => go(false) });
   rows.push({ label: s.say(has ? 'anew' : 'begin'), fn: () => { if (!has) go(true); else ask(s, s.say('sure'), () => go(true)); } }, { label: s.say('how'), fn: () => controls(s) });
   const e = s.edge, back = new Slip(s, 0, 0, 2800, 1700, 0, 10, [0, 0, 0]); back.pic('blank', 0, 0, 2800, 1700); const w = Math.max(1280, e.r - e.l + 80), f = back.own('far-hills', 1400 - w / 2, 850 + 360 - w * 0.125, w, w * 0.125, 1); f.o = 0.9; back.all();
-  const sheet = new Rows(s, rows, null, { w: 420, y: s.touch ? -98 : -118, high: s.touch ? 70 : 58, veil: 0, bare: true, sound: '' }), t = s.ctx.world.spawn({ x: 0, y: 150, image: `word-${s.lang}-title`, layer: 40 }), k = Math.min(1, 900 / t.width) * 0.86; t.scaleX = t.scaleY = k; void sheet;
+  const sheet = new Rows(s, rows, null, { w: 420, y: s.touch ? -98 : -118, high: s.touch ? 70 : 58, veil: 0, bare: true, sound: '' }), t = s.ctx.world.spawn({ x: 0, y: 150, image: `word-${s.lang}-title`, layer: 40 }), k = Math.min(1, (s.lang === 'en' ? 1000 : 900) / t.width) * 0.86; t.scaleX = t.scaleY = k; void sheet;
 }
 export function ask(s: Screen, text: string, yes: () => void): void {
   const w = 620, sheet: Rows = new Rows(s, [{ label: s.say('no'), fn: () => sheet.close() }, { label: s.say('yes'), fn: () => { sheet.close(''); yes(); } }], () => sheet.close(), { w, topH: 126, top: (p) => { const b = p.fit(w / 2, 34, w - 80, 80, text, s.touch ? 30 : 25, INK, { at: 1 }); b.y = 70; p.lay(b); }, veil: 0.45 });

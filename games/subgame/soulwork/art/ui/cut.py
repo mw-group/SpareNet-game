@@ -49,7 +49,7 @@ for (y0, y1), n in zip([(120, 300), (310, 470), (520, 620), (660, 760)], ['red',
 for n in ['dead', 'lit', 'place']:
     save(ink(read('ui-words/' + n + '.png')), 'w-' + n)
 # The large words of the game: <language>-<word>. The pillar is written alike in Chinese and Japanese.
-for l, names in [('zh', 'field pillar won title'), ('ja', 'place field dead lit won title'), ('en', 'place field pillar dead lit won title')]:
+for l, names in [('zh', 'field pillar won title'), ('ja', 'place field dead lit won title'), ('en', 'place field pillar dead lit won')]:  # the English title: art/name-en.py
     for n in names.split():
         save(ink(read('ui-words-%s/%s.png' % (l, n))), 'w-%s-%s' % (l, n))
 for n, f in [('zh-end', 'ui-words-end/zh'), ('ja-end', 'ui-words-end/ja'), ('en-end', 'ui-words-end/en'), ('zh-place', 'ui-words/place'), ('zh-dead', 'ui-words/dead'), ('zh-lit', 'ui-words/lit'), ('ja-pillar', 'ui-words-zh/pillar')]:
