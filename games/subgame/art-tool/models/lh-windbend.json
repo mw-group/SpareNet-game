@@ -1,0 +1,13 @@
+{
+  "game": "windbend",
+  "what": "A racer with the motorbike: one figure and one machine. Wheels are other files and are not part of it: leave their places free. Render refs/rider-haru.glb first, from all sides, and look at it: it is the figure the players know. Keep WHO it is: the same person or thing, the same clothes, the same main colours in the same places, the same height. Make it as if a very good artist had designed it from the beginning: a real face with well shaped eyes, brows and mouth, hair in a few sculpted locks, hands with fingers, cloth with folds, painted light and material. The design is original.",
+  "size": "Seen from behind at 3 to 5 metres for the whole race, eight at once.",
+  "thin": "8 mm",
+  "gap": "4 mm",
+  "triangles": 4000,
+  "keep": "- refs/rider-haru.glb holds the present figure with its skeleton and all its motions. Import it, KEEP the armature, the names and rest pose of all bones and all motions exactly as they are, and bind the new meshes to that skeleton (at most 4 weights per corner, smooth weights at every joint; nothing tears or collapses in any motion). Same total height, joints where the bones are. The new mesh objects have the same names as the old ones and each does the same work (frame, frame-light); materials keep the names of the old ones for the same parts. What the old figure holds, sits on or rides stays at the same place and the same size, because hands and feet meet it in the motions. Export all motions as actions, sampled: at the end compare names and lengths of the motions, names of bones and names of meshes with the reference by reading both files, and write the result into notes.md.",
+  "sheet": ", and below it six moments of its motions",
+  "refs": [
+    "windbend/assets/rider-haru.glb"
+  ]
+}

@@ -20,7 +20,9 @@ const args = process.argv.slice(2), at = args.indexOf('--again');
 const again = at >= 0 ? args.splice(at, 2)[1] : undefined;
 if (!args.length) { console.error('Usage: node model.mjs <brief ...> [--again "..."]'); process.exit(2); }
 
-const ALLOWED = ['bramblepost', 'rooftop-encore', 'night-porter', 'soulwork'];
+const ALLOWED = ['bramblepost', 'rooftop-encore', 'night-porter', 'soulwork',
+  // 12-28 04:16: the leading model of each of these, made and kept only (models/listed-heroes.py).
+  'tidelight', 'snowball-run', 'six-sided-town', 'paper-boats', 'tallow-hollow', 'saltwind', 'windbend', 'rumble-alley', 'upstairs-billiards', 'bathhouse-rally', 'market-kickabout', 'ebb-court', 'blotter-rally', 'swell-supper', 'answer-isle'];
 const brief = (name) => ({ name, ...JSON.parse(readFileSync(join(here, 'models', name + '.json'), 'utf8')) });
 for (const a of args) if (!ALLOWED.includes(brief(a).game)) { console.error('Not allowed by the owner yet: ' + a); process.exit(2); }
 

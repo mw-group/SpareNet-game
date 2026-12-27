@@ -1,0 +1,13 @@
+{
+  "game": "saltwind",
+  "what": "A small friendly mail aeroplane of a flying club among islands. Wheels and propeller are other files and are not part of it: leave their places free. Render refs/clover.glb first, from all sides, and look at it: keep what it is, its colours and its measures, and make it as if a very good artist had designed it from the beginning, with real parts, painted light and material. The design is original.",
+  "size": "Seen from behind and above at 12 to 20 metres for the whole game, and close by in the hangar.",
+  "thin": "4 cm",
+  "gap": "2 cm",
+  "triangles": 4000,
+  "keep": "- The new file has the same mesh object names (hull, hull-light), the same material names for the same parts, the same origin, the same direction and the same outer size within 2 percent as refs/clover.glb, because other files of the game are set on it or move around it.",
+  "sheet": "",
+  "refs": [
+    "saltwind/assets/clover.glb"
+  ]
+}

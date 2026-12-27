@@ -1,0 +1,15 @@
+{
+  "game": "upstairs-billiards",
+  "what": "The billiard table of a small hall on the second floor: dark polished wood with worn edges, brass, leather pockets, turned legs. The cloth is another file, refs/felt-green.glb, and the lamp above it too, refs/lamp.glb: they are only there to show what must fit; the balls roll on the old measures, so rails, pockets and height stay exactly where they are. Render refs/table.glb first, from all sides, and look at it: keep what it is, its colours and its measures, and make it as if a very good artist had designed it from the beginning, with real parts, painted light and material. The design is original.",
+  "size": "Seen from above and at the height of the cue at 0.5 to 3 metres: the wood fills half of the screen.",
+  "thin": "8 mm",
+  "gap": "4 mm",
+  "triangles": 12000,
+  "keep": "- The new file has the same mesh object names (frame), the same material names for the same parts, the same origin, the same direction and the same outer size within 2 percent as refs/table.glb, because other files of the game are set on it or move around it.",
+  "sheet": "",
+  "refs": [
+    "upstairs-billiards/assets/table.glb",
+    "upstairs-billiards/assets/felt-green.glb",
+    "upstairs-billiards/assets/lamp.glb"
+  ]
+}
