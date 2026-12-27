@@ -12,7 +12,7 @@ export const L = { hud: 30, big: 60, shade: 80, sheet: 90 };
 /** Keys, buttons of a gamepad and places on the glass, by what they do. */
 const KEYS: Record<string, [keys: string, pad: string, touch: string]> = {
   move: ['wasd', 'stickL', 'ring'], look: ['mouse', 'stickR', 'drag'], light: ['mouseL', 'RB', 't-light'], heavy: ['shiftL', 'RT', 't-heavy'], guard: ['mouseR', 'LB', 't-guard'], roll: ['space', 'B', 't-roll'],
-  lock: ['mouseM', 'LT', 't-lock'], drink: ['R', 'X', 't-drink'], use: ['E', 'A', 't-use'], toss: ['Q', 'LB + Y', 't-toss'], lay: ['G', 'Y', 'II'], menu: ['esc', 'Start', 'II'],
+  lock: ['mouseM', 'LT', 't-lock'], drink: ['R', 'X', 't-drink'], use: ['E', 'A', 't-use'], toss: ['Q', 'LB + Y', 't-toss'], lay: ['G', 'Y', 'II'], menu: ['esc', 'Start', 'Ⅱ'],
 };
 /** The words on the round buttons of a touch screen; the hints in words.ts (t-…) call them by the same names. The faces are paper with a ring of ink. */
 const word = (k: string): { label: Record<string, string> } => { const [en, ja, zh] = WORDS['t-' + k]; return { label: { en, ja, zh } }; };
@@ -25,14 +25,24 @@ export class Screen {
   readonly ctx: Ctx; readonly lang: Lang; readonly body: string; readonly head: string; readonly skin: Skin;
   private sheets: Lying[] = []; private anims: { t: number; wait: number; span: number; fn: (k: number) => void }[] = [];
   constructor(ctx: Ctx) { this.ctx = ctx; this.skin = skin(ctx, TOUCH); const l = ctx.platform.lang.slice(0, 2); this.lang = l === 'ja' || l === 'zh' ? l : 'en'; this.body = l === 'ja' ? 'body-ja' : 'body'; this.head = l === 'zh' ? 'title-zh' : 'title'; }
-  say(key: string, a: string | number = '', b: string | number = ''): string { return pick(WORDS[key] ?? [key, key, key], this.lang).replace('#', String(a)).replace('@', String(b)); }
+  say(key: string, a: string | number = '', b: string | number = ''): string {
+    const text = pick(WORDS[key] ?? [key, key, key], this.lang).replace('#', String(a)).replace('@', String(b)), again = typeof a === 'string' ? this.again.get(a) : undefined; return again ? this.names(text, () => this.say(key, again(), b)) : text;
+  }
+  /** Words that name a key, and how they are said anew for whoever takes up the gamepad, the keyboard or the glass while they are read: see Slip.rename. */
+  readonly again = new Map<string, () => string>(); readonly slips = new Set<{ rename(): void }>(); private hands = '';
+  private names(text: string, again: () => string): string { this.again.set(text, again); return text; }
   pick(l: Line | readonly string[]): string { return pick(l as Line, this.lang); }
   /** What it is called where it is pressed. The round buttons bear words that also stand in the sentence, so they are quoted. */
-  key(what: string): string { const k = KEYS[what][{ keys: 0, pad: 1, touch: 2 }[this.ctx.input.device]]; if (!WORDS[k]) return k; const word = this.say(k); return !k.startsWith('t-') ? word : this.lang === 'ja' ? `「${word}」` : `“${word}”`; }
+  key(what: string): string {
+    const k = KEYS[what][{ keys: 0, pad: 1, touch: 2 }[this.ctx.input.device]], word = WORDS[k] ? this.say(k) : k;
+    return this.names(!WORDS[k] || !k.startsWith('t-') ? word : this.lang === 'ja' ? `「${word}」` : `“${word}”`, () => this.key(what));
+  }
   /** Small and held in the hand: letters and places to press are larger. */
   get touch(): boolean { const d = this.ctx.input.device, g = globalThis as { innerWidth?: number; innerHeight?: number }; return d === 'touch' || (d === 'pad' && Math.min(g.innerWidth ?? 999, g.innerHeight ?? 999) < 500); }
-  /** What a press does now, and with what it is pressed; a finger presses the word itself. */
-  press(text: string): string { return this.ctx.input.device === 'touch' ? text : `${this.key('use')}　${text}`; }
+  /** What a press does now, and with what it is pressed; a finger presses the word itself, which ends in a blank to be told from the same word on another place. */
+  press(text: string): string { return this.names(this.ctx.input.device === 'touch' ? text + ' ' : `${this.key('use')}　${text}`, () => this.press(text)); }
+  /** What leads back from a sheet. */
+  leave(): string { const d = this.ctx.input.device, back = this.say('back'); return this.names(d === 'touch' ? back + ' ' : `${d === 'pad' ? 'B' : 'Esc'}  ${back}`, () => this.leave()); }
   /** The edges of what is seen, inside notch and home bar. */
   get edge(): { l: number; r: number; t: number; b: number } { const { full: f, safe: a } = this.ctx.screen; return { l: -f.width / 2 + a.left, r: f.width / 2 - a.right, t: f.height / 2 - a.top, b: -f.height / 2 + a.bottom }; }
   hear(name: string, volume = 1): void { hear(this.ctx, name, { volume }); }
@@ -53,6 +63,7 @@ export class Screen {
   shut(s: Lying): void { const top = this.sheets[this.sheets.length - 1] === s; this.sheets = this.sheets.filter((q) => q !== s); s.kill(); if (top) this.sheets[this.sheets.length - 1]?.show(true); }
   shutAll(): void { for (const s of this.sheets) s.kill(); this.sheets = []; }
   update(dt: number): void {
+    const d = this.ctx.input.device; if (d !== this.hands) { if (this.hands) for (const q of this.slips) q.rename(); this.hands = d; }
     const all = this.anims; this.anims = []; for (const a of all) { if (a.wait > 0) { a.wait -= dt; this.anims.push(a); continue; } a.t = Math.min(1, a.t + dt / a.span); a.fn(a.t); if (a.t < 1) this.anims.push(a); }
     this.sheets[this.sheets.length - 1]?.steer(dt);
   }

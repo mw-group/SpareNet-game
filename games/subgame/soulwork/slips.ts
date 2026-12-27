@@ -17,7 +17,7 @@ export const UI_LATER: Record<string, string> = {
 export const large = (id: string): string => 'big-' + (THINGS.includes(id) ? id : 'blank-slips');
 
 /** A picture or words on a slip: where its middle lies from the upper left corner of the slip, y downwards. */
-export interface Bit { a: Actor; x: number; y: number; w: number; h: number; turn: number; o: number; off?: boolean }
+export interface Bit { a: Actor; x: number; y: number; w: number; h: number; turn: number; o: number; off?: boolean; /** Says what it says anew, and stays within so much. */ again?: () => string; room?: number; at?: number }
 type Words = Partial<TextDef> & { /** 0: x is the left edge, 1: the middle, 2: the right edge. */ at?: 0 | 1 | 2; w?: number; head?: boolean; o?: number };
 
 /** Some things that lie, turn, come and go together. Measures from its upper left corner, y downwards, in pixels of the screen of 1280 x 720. */
@@ -25,7 +25,7 @@ export class Slip {
   readonly bits: Bit[] = []; w: number; h: number; x: number; y: number; turn: number; layer: number; alive = true;
   /** How far it has come: 0 not there yet, 1 lies still. */
   private k = 1; private seen = true; private s: Screen; private from: [number, number, number];
-  constructor(s: Screen, x: number, y: number, w: number, h: number, turn = 0, layer = L.sheet, from: [x: number, y: number, turn: number] = [0, -26, 1.5]) { this.s = s; this.x = x; this.y = y; this.w = w; this.h = h; this.turn = turn; this.layer = layer; this.from = from; }
+  constructor(s: Screen, x: number, y: number, w: number, h: number, turn = 0, layer = L.sheet, from: [x: number, y: number, turn: number] = [0, -26, 1.5]) { this.s = s; this.x = x; this.y = y; this.w = w; this.h = h; this.turn = turn; s.slips.add(this); this.layer = layer; this.from = from; }
 
   private put(a: Actor, x: number, y: number, w: number, h: number, turn: number, o: number): Bit { const b: Bit = { a, x, y, w, h, turn, o }; this.bits.push(b); this.lay(b); return b; }
   /** A piece of the common file. For a paper the measures are those of the paper; its shadow reaches beyond. */
@@ -46,10 +46,17 @@ export class Slip {
     const m = 20 * 0.6; return this.put(this.s.skin.panel({ x: 0, y: 0, width: w + 2 * m, height: h + 2 * m, layer: this.layer, style: { image: 'ui-card', inset: 72, scale: 0.6 } }), l + w / 2, t + h / 2, w, h, 0, 1);
   }
   word(x: number, t: number, text: string, size: number, color = INK, m: Words = {}): Bit {
-    const { at = 0, w, head, o = 1, ...more } = m;
+    const { at = 0, w, head, o = 1, ...more } = m, again = this.s.again.get(text);
     if (w && this.s.lang !== 'en') text = held(text, w / size);
     const a = this.s.text(0, 0, text, size, color, this.layer + 1, { align: (['left', 'center', 'right'] as const)[at], ...(w ? { width: w } : {}), ...(head ? { font: this.s.head } : {}), ...more });
-    const W = w ?? a.width; return this.put(a, w || at === 1 ? (w ? (at === 0 ? x + W / 2 : at === 1 ? x : x - W / 2) : x) : at === 0 ? x + W / 2 : x - W / 2, t + a.height / 2, W, a.height, 0, o);
+    const W = w ?? a.width, b = this.put(a, w || at === 1 ? (w ? (at === 0 ? x + W / 2 : at === 1 ? x : x - W / 2) : x) : at === 0 ? x + W / 2 : x - W / 2, t + a.height / 2, W, a.height, 0, o); if (again) { b.again = again; b.at = w ? 1 : at; if (w) b.room = w; } return b;
+  }
+  /** He has taken up something else to play with: keys are called by their names there. */
+  rename(): void {
+    for (const b of this.bits) if (b.again) {
+      const text = b.again(); this.s.again.set(text, b.again); b.a.scaleX = b.a.scaleY = 1; b.a.setText(text);
+      const w = b.a.width; if (b.at !== 1) { b.x += (b.at ? -1 : 1) * (w - b.w) / 2; b.w = w; } if (b.room && w > b.room) b.a.scaleX = b.a.scaleY = b.room / w; this.lay(b);
+    }
   }
   /** The same, made smaller until it is no higher than `h` and no line is wider than `w`. */
   fit(x: number, t: number, w: number, h: number, text: string, size: number, color = INK, m: Words = {}): Bit {
@@ -63,7 +70,7 @@ export class Slip {
   /** One line in the middle of a field. */
   mid(l: number, t: number, w: number, h: number, text: string, size: number, color = INK, m: Words = {}): Bit {
     let b = this.word(l + w / 2, t, text, size, color, { ...m, at: 1 }); if (b.w > w) { const z = /[\s　]/.test(text) ? Math.min(this.whole(text, size, w, m), Math.max(size * 0.7, size * w / b.w)) : size * w / b.w; this.drop(b); b = this.word(l + w / 2, t, text, z, color, { ...m, at: 1, ...(b.w * z / size > w + 1 ? { w } : {}) }); }
-    b.y = t + h / 2; this.lay(b); return b;
+    b.y = t + h / 2; b.room = w; this.lay(b); return b;
   }
   /** Digits out of the common file: they cost no draw of their own. */
   number(x: number, t: number, n: number, size: number, right = false): Bit[] {
@@ -79,7 +86,7 @@ export class Slip {
     const a = this.s.ctx.world.spawn({ x: 0, y: 0, hit: { kind: 'rect', width: w, height: h }, layer: this.layer + 3 }); a.onTap(() => { if (this.alive && this.seen) fn(); }); return this.put(a, l + w / 2, t + h / 2, w, h, 0, 1);
   }
   drop(...bits: Bit[]): void { for (const b of bits) { b.a.kill(); const i = this.bits.indexOf(b); if (i >= 0) this.bits.splice(i, 1); } }
-  clear(): void { this.drop(...[...this.bits]); }
+  clear(): void { this.drop(...[...this.bits]); if (!this.alive) this.s.slips.delete(this); }
 
   lay(b: Bit): void {
     const e = 1 - (1 - this.k) ** 3, r = (this.turn + this.from[2] * (1 - e)) / 57.29578, c = Math.cos(r), n = Math.sin(r), x = b.x - this.w / 2, y = this.h / 2 - b.y;
@@ -95,6 +102,22 @@ export class Slip {
   go(span = 0.11): void { if (!this.alive) return; this.alive = false; if (!this.seen) { this.clear(); this.gone?.(); return; } this.s.run(span, (k) => { this.k = 1 - k; this.all(); if (k >= 1) { this.clear(); this.gone?.(); } }); }
   /** Told when it has been taken away. */
   gone: (() => void) | null = null;
+}
+
+/** Says that files are on their way, after `wait` seconds, with a stroke that grows if one knows how far they are. */
+export class Fetching {
+  private s: Screen; private slip: Slip | null = null; private stroke: Bit | null = null; private share = 0; private over = false; private up: number;
+  /** `up`: how far above the lower edge. */
+  constructor(s: Screen, wait: number, up = s.touch ? 92 : 80) {
+    this.s = s; this.up = up; s.run(0.01, () => { if (!this.over && !this.slip) this.show(); }, wait);
+  }
+  private show(): void {
+    const s = this.s, touch = s.touch, w = 340, h = touch ? 66 : 54, p = this.slip = new Slip(s, 0, s.edge.b + this.up, w, h, 0, L.big, [0, -6, 0]);
+    p.mid(0, 0, w, h - 12, s.say('fetching'), touch ? 28 : 21, INK, { head: true }); p.pic('line', 0, h - 9, w, 5, 0.16); this.stroke = p.pic('line', 0, h - 9, w, 5, 0.85, 0, 1); this.far(this.share); p.come(0, 0.4);
+  }
+  /** How much of it is there, 0 to 1. It never goes back. */
+  far(share: number): void { this.share = Math.max(this.share, share); const b = this.stroke; if (!b || !this.slip) return; b.off = this.share < 0.01; b.a.scaleX = Math.max(0.01, this.share); b.x = 170 * this.share; this.slip.lay(b); }
+  gone(): void { this.over = true; this.slip?.go(0.2); this.slip = null; }
 }
 
 /** What must not begin a line, and what must not end one. The engine knows the first five of them only. */
@@ -167,7 +190,7 @@ export class Leaf implements Lying {
   wayOf(p: Slip): void { this.way(p.x + p.w / 2 + 45, p.y + p.h / 2 - 60); }
   /** The slip that leads back, at the upper right of a paper. */
   way(x: number, y: number, back = this.back): void {
-    if (!back) return; const t = this.s.touch, w = t ? 118 : 104, h = t ? 62 : 44, p = this.slip(x, y, w, h, 1.2, [24, 0, 2]); p.pic('tab', 0, 0, w, h); p.mid(6, 0, w - 12, h - 4, this.s.ctx.input.device === 'touch' ? this.s.say('back') : `${this.s.ctx.input.device === 'pad' ? 'B' : 'Esc'}  ${this.s.say('back')}`, t ? 26 : 17); p.zone(-8, -12, w + 16, h + 24, () => { if (this.shown) back(); });
+    if (!back) return; const t = this.s.touch, w = t ? 118 : 104, h = t ? 62 : 44, p = this.slip(x, y, w, h, 1.2, [24, 0, 2]); p.pic('tab', 0, 0, w, h); p.mid(6, 0, w - 12, h - 4, this.s.leave(), t ? 26 : 17); p.zone(-8, -12, w + 16, h + 24, () => { if (this.shown) back(); });
   }
   show(on: boolean): void { this.shown = on; for (const p of this.slips) p.show(on); this.born = true; }
   protected step(dx: number, dy: number): void {
