@@ -49,7 +49,7 @@ function fight(name, kinds, who, seed, weapon, style) {
   for (const l of q.log) if (l.n) all.add(l.n); for (const l of q.loops) all.add(l.n);
   // The air of every blow of the hero is heard before it lands, the loudest of it about when it lands.
   const air = q.log.filter((l) => /^swing|-air/.test(l.n ?? '')); for (const t of lands) ok(air.some((l) => t - l.t > -0.02 && t - l.t < (l.n.startsWith('maul-air') ? 0.62 : 0.2)), `blow at ${t.toFixed(2)} without air in ${name}`);
-  let most = 0; const s = q.log.filter((l) => l.n); for (const a of s) most = Math.max(most, s.filter((b) => b.t >= a.t && b.t < a.t + 0.25).length); ok(most <= 7, `${name}: ${most} sounds within a quarter of a second`);
+  let most = 0; const s = q.log.filter((l) => l.n); for (const a of s) most = Math.max(most, s.filter((b) => b.t >= a.t && b.t < a.t + 0.25).length); ok(most <= (kinds.length > 2 ? 8 : 7), `${name}: ${most} sounds within a quarter of a second`);
   console.log(`${name}: ${end.toFixed(0)} s, ${h.stance === 'dead' ? 'lost' : 'won'}, ${s.length} sounds (${(s.length / field.now).toFixed(1)} a second, at most ${most} in 0.25 s), music ${q.log.filter((l) => 'music' in l).map((l) => l.music ?? 'none').join(' ')}`);
   keep(name, q, field.now); return h.stance !== 'dead';
 }

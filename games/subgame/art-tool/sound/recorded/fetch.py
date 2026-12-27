@@ -13,6 +13,8 @@ IA = {'Red_Library_Footsteps_1': 'R10-07 R10-09 R10-18 R10-21 R10-24 R10-25 R10-
   'SSE_Library_FOOTSTEPS': 'FEETHmn', 'SSE_Library_FIGHT': 'FGHTBf', 'SSE_Library_WEAPONS': 'WHIP WEAPSwrd_Hitting', 'SSE_Library_ROCKS': 'ROCKCrsh', 'SSE_Library_DIRT_SAND': 'DIRT',
   'Red_Library_Foley_Props_1': 'R04-33 R10-52 R17-15 R17-17 R17-26', 'Red_Library_Foley_Props_2': 'R17-42 R17-48 R18-06 R18-13 R18-38 R18-58 R19-10 R21-42', 'Red_Library_Foley_Props_3': 'R15-08 R22-38 R22-42 R26-07 R26-10',
   'Red_Library_Foley_Props_4': 'R20-12 R22-35 R26-19 R26-22 R27-08', 'Red_Library_Foley_Props_5': 'R27-14 R27-41 R27-43 R29-08 R29-30', 'Red_Library_Metal': 'R04-50 R08-55 R09-22 R15-07 R16-30 R16-33 R16-35 R16-43 R19-46 R26-14 R27-37',
+  'Red_Library_Nature_Wind': 'R03-03 R22-11 R22-15 R27-28', 'SSE_Library_WIND': 'WIND_Steady WIND_Cold WIND_Jim WIND_Whistling WIND_Gusty', 'Red_Library_Fire': 'R09-61 R09-65 R09-67 R09-68', 'Red_Library_Ambience_1': 'R05-18 R09-21', 'Red_Library_Ambience_2': 'R10-03 R17-12 R21-47',
+  'Red_Library_Carts': 'R17-36 R20-26', 'Red_Library_Bells_Horns_Whistles': 'R04-35 R04-36 R04-42 R04-62 R12-46 R30-18', 'Red_Library_Doors': 'R09-23 R26-04 R27-47 R30-22', 'SSE_Library_CLOCKS': 'CLOCK', 'SSE_Library_WATER': 'WATRFlow_Slow', 'SSE_Library_CERAMICS': 'CERM', 'SSE_Library_WOOD': 'WOODImpt_Gallows WOODImpt_Wooden WOODHandl',
   'Red_Library_Creaks': 'R04-51 R17-09 R27-16 R28-03 R29-31', 'Red_Library_Tools': 'R08-57 R17-56 R26-21', 'SSE_Library_CHAINS': 'CHAINMvmt_Hitting CHAINMvmt_Rattling'}
 def curl(url, out=None):
   # A cut-off file goes on where it stopped; what never came whole keeps its .part name and is not used.
