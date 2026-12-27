@@ -12,6 +12,9 @@ for k, names in V.items():
     else: left += l
 top = []
 for name, pat in KINDS: l = [n for n in left if re.match(pat, n)]; left = [n for n in left if n not in l]; l and top.append(dict(name=name, rows=[row(n) for n in l]))
+TUNES = {'title': '标题曲', 'lamp': '灯边', 'boss1': '吞砝码的，第一段', 'boss2': '吞砝码的，第二段', 'boss3': '吞砝码的，第三段', 'house1': '一家子，走着', 'house2': '一家子，围着桌子转', 'ruler1': '扶正的，歪着', 'ruler2': '扶正的，站直了', 'bear1': '替众人背的，第一段', 'bear2': '替众人背的，第二段', 'bear3': '替众人背的，第三段', 'bear-end': '替众人背的，放下', 'gather1': '收绳的，第一段', 'gather2': '收绳的，第二段', 'gather-end': '收绳的，都松了', 'whole': '泥床，完整的一遍', 'shade1': '秤上的影子，第一段', 'shade2': '秤上的影子，第二段'}
+music = [dict(n=t, old=[f'before/{n}.mp3'], new=[f'game/{n}.mp3']) for n, t in TUNES.items() if n in swap.book().get('music', {})]
+if music: top.insert(0, dict(name='音乐', rows=music))
 json.dump(top + o, open(os.path.join(L, 'all.json'), 'w'), ensure_ascii=False)
 for n, to in ('game', os.path.relpath(swap.SFX, L)), ('before', '../made/.before'):
     p = os.path.join(L, n); os.path.islink(p) or os.symlink(to, p)
