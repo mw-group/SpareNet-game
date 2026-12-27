@@ -219,7 +219,7 @@ export class Scene {
     s.card('halo', { image: 'halo', height: 1, width: 1, origin: 'middle', paint: 'clear' });
     this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
     const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
-    this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero);
+    this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero); if (this.hero instanceof Figure) this.hero.onGround((x, z, y) => world.ground.floorAt(x, z, y));
     this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.chain = new ChainLink(s); this.cords = new Cords(s); this.nooses = new Nooses(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
     ctx.release(COPIED);

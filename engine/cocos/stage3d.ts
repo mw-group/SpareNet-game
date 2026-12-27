@@ -12,7 +12,7 @@ import {
   builtinResMgr, director, gfx, isValid, utils, view, Vec4, RenderTexture, Sprite, UITransform, game,
 } from 'cc';
 import type { Color as HexColor, Vec2 } from '../api/core';
-import type { CardDef, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Torch, TorchDef, Vec3 as V3, View3D } from '../api/stage3d';
+import type { CardDef, FeetPlan, Lamp, ModelLook, Mood, Paint, Part, PlayOptions, Stage3D, Stage3DOptions, Thing, ThingDef, Torch, TorchDef, Vec3 as V3, View3D } from '../api/stage3d';
 import { mixPose, restMatrices, restPose, sample, slotsOf, type GlbClip, type GlbModel, type Pose } from './glb';
 import { parseColor, registerModule, type Runtime } from './runtime';
 import { liveParts } from './live';
@@ -387,6 +387,66 @@ export class ThingImpl implements Thing {
   play(clip: string, _opts?: PlayOptions): void { throw new Error(`stage3d: "${this.node.name}" has no clip "${clip}": only models from assets.models have clips`); }
   joint(bone: string, _axes?: 'bone' | 'figure'): Thing { throw new Error(`stage3d: "${this.node.name}" has no bone "${bone}": only models from assets.models have bones`); }
   show(part: string, _on: boolean): void { throw new Error(`stage3d: "${this.node.name}" has no part "${part}": only models from assets.models have named parts`); }
+  feet(_plan: FeetPlan | null): void { throw new Error(`stage3d: "${this.node.name}" has no feet: only models from assets.models have bones`); }
+}
+
+/** Shared by all feet: worked with and forgotten within one call. */
+const V = Array.from({ length: 9 }, () => new Vec3()), Q = [new Quat(), new Quat(), new Quat()];
+/** Turns a bone so that what lay in the direction `from` lies in the direction `to`, both in the world. */
+function swing(bone: Node, from: Vec3, to: Vec3): void {
+  Vec3.normalize(from, from); Vec3.normalize(to, to);
+  Quat.rotationTo(Q[0], from, to);
+  bone.setWorldRotation(Quat.multiply(Q[1], Q[0], bone.worldRotation));
+}
+
+/** Thing.feet: bends the legs of a figure after its pose, so that its feet are on the ground that is there. */
+class Feet {
+  private legs: { thigh: Node; shin: Node; foot: Node; off: number }[];
+  private hips: Node;
+  private drop = 0;
+  constructor(private plan: FeetPlan, private figure: Node, bone: (name: string) => Node) {
+    this.legs = plan.legs.map(([a, b, c]) => ({ thigh: bone(a), shin: bone(b), foot: bone(c), off: 0 }));
+    this.hips = bone(plan.hips);
+  }
+  /** The nodes hold the clean pose of the clip. */
+  step(dt: number): void {
+    const { plan, legs, hips } = this, sole = plan.sole ?? 0.08, reach = plan.reach ?? 0.45, base = this.figure.worldPosition.y;
+    // A step comes at once under a moving foot; the legs follow it within a few pictures, the whole body slower.
+    const quick = 1 - Math.exp(-35 * dt), slow = 1 - Math.exp(-4 * dt);
+    let low = 0, moved = Math.abs(this.drop) > 1e-4;
+    for (const l of legs) {
+      const at = l.foot.worldPosition, y = plan.floor(at.x, -at.z), to = y === null ? 0 : Math.max(-reach, Math.min(reach, y - base));
+      l.off += (to - l.off) * quick;
+      // Only a foot that stands pulls the body down, not one in the air over the next step.
+      if (at.y - base - sole < 0.12) low = Math.min(low, l.off);
+      if (Math.abs(l.off) > 1e-4) moved = true;
+    }
+    this.drop += (Math.max(-(plan.sink ?? 0.08), low) - this.drop) * slow;
+    if (!moved) return;
+    const [hip, knee, foot, goal, way, bend, a, b, c] = V;
+    // Where the feet were before the hips went down.
+    const was = legs.map((l) => l.foot.worldPosition.y);
+    hip.set(hips.worldPosition); hip.y += this.drop; hips.setWorldPosition(hip);
+    legs.forEach((l, i) => {
+      hip.set(l.thigh.worldPosition); knee.set(l.shin.worldPosition); foot.set(l.foot.worldPosition); Q[2].set(l.foot.worldRotation);
+      goal.set(foot.x, was[i] + l.off, foot.z);
+      const upper = Vec3.distance(hip, knee), lower = Vec3.distance(knee, foot), most = (upper + lower) * 0.999;
+      Vec3.subtract(way, goal, hip);
+      const far = Math.max(1e-4, way.length()), d = Math.min(far, most);
+      way.multiplyScalar(1 / far); Vec3.scaleAndAdd(goal, hip, way, d);
+      // The knee stays in the plane it is in, and goes on bending to the same side.
+      Vec3.subtract(a, knee, hip); Vec3.scaleAndAdd(bend, a, way, -Vec3.dot(a, way));
+      if (bend.length() < 1e-4) { Vec3.transformQuat(bend, Vec3.FORWARD, this.figure.worldRotation); Vec3.scaleAndAdd(bend, bend, way, -Vec3.dot(bend, way)); }
+      bend.normalize();
+      const along = (upper * upper - lower * lower + d * d) / (2 * d), out = Math.sqrt(Math.max(0, upper * upper - along * along));
+      Vec3.multiplyScalar(b, way, along); Vec3.scaleAndAdd(b, b, bend, out);
+      swing(l.thigh, a, b);
+      c.set(l.shin.worldPosition);
+      Vec3.subtract(a, l.foot.worldPosition, c); Vec3.subtract(b, goal, c);
+      swing(l.shin, a, b);
+      l.foot.setWorldRotation(Q[2]);
+    });
+  }
 }
 
 /** What all placed copies of one .glb file share. */
@@ -418,6 +478,7 @@ class FigureImpl extends ThingImpl {
   /** A pose has to be written to the nodes once more. */
   private dirty = false;
   private joints: Record<string, ThingImpl> = {};
+  private plant: Feet | null = null;
 
   uses(kit: Kit): boolean { return this.kit === kit; }
 
@@ -486,7 +547,7 @@ class FigureImpl extends ThingImpl {
       }
     } else this.old = null;
     // A figure that is hidden keeps its time running but costs nothing more.
-    if (this.dirty && this.node.activeInHierarchy) {
+    if ((this.dirty || this.plant) && this.node.activeInHierarchy) {
       this.dirty = false;
       const pose = this.pose, moved = this.kit.file.moved;
       pose.set(this.kit.rest);
@@ -507,6 +568,7 @@ class FigureImpl extends ThingImpl {
         n.setRotation(pose[o + 3], pose[o + 4], pose[o + 5], pose[o + 6]);
         n.setScale(pose[o + 7], pose[o + 8], pose[o + 9]);
       }
+      this.plant?.step(dt);
     }
     if (ended) { const f = this.then; this.then = null; f?.(); }
   }
@@ -532,6 +594,15 @@ class FigureImpl extends ThingImpl {
     this.made[index].addChild(back);
     back.addChild(node);
     return (this.joints[key] = new ThingImpl(this.owner, node, null, {}, { j: [this.id, bone, axes] }));
+  }
+
+  feet(plan: FeetPlan | null): void {
+    this.dirty = true;
+    this.plant = plan && new Feet(plan, this.node, (name) => {
+      const i = this.kit.file.nodes.findIndex((n) => n.name === name);
+      if (i < 0) throw new Error(`stage3d: "${this.node.name}" has no bone "${name}". It has: ${this.kit.file.nodes.map((n) => n.name).join(', ')}`);
+      return this.made[i];
+    });
   }
 
   show(part: string, on: boolean): void {

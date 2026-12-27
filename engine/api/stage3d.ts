@@ -334,6 +334,31 @@ export interface Thing {
   joint(bone: string, axes?: 'bone' | 'figure'): Thing;
   /** Show or hide one mesh object of the file by its Blender name: a helmet, a shell, a second weapon. */
   show(part: string, on: boolean): void;
+  /**
+   * Feet that stand on what is really under them: on stairs and slopes the legs are bent after every pose, so that no
+   * foot goes into a step or hangs beside it. Clips are made for flat ground, and there nothing changes. Off until it is
+   * called; null switches it off again. Costs a few turns of bones a figure and picture: for the hero, not for a crowd.
+   */
+  feet(plan: FeetPlan | null): void;
+}
+
+/** Thing.feet: which bones the legs are and where the ground is. */
+export interface FeetPlan {
+  /** The bones of each leg from above: thigh, shin, foot, as they are named in Blender. */
+  legs: [thigh: string, shin: string, foot: string][];
+  /** The bone that carries the whole body. It goes down a little when one foot stands lower than the figure. */
+  hips: string;
+  /**
+   * How high the ground is at this place, asked for each foot in every picture. null: no ground that counts (in the air,
+   * on a ladder, lying): the leg eases back to what the clip says.
+   */
+  floor(x: number, z: number): number | null;
+  /** How high the foot bone stands over the sole, default 0.08. */
+  sole?: number;
+  /** A foot is moved up or down at most so far, default 0.45. */
+  reach?: number;
+  /** The hips go down at most so far, default 0.08. */
+  sink?: number;
 }
 
 export interface PlayOptions {

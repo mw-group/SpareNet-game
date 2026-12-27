@@ -137,6 +137,10 @@ export class Figure {
   /** What it carries lies about in rags. */
   /** How far he has lain down under his slab, 0 to 1. */
   private prone = 0;
+  /** His feet stand on the steps and slopes that are there: `floor` gives the height at a place, near that height. */
+  onGround(floor: (x: number, z: number, y: number) => number | null): void {
+    this.man.feet({ legs: [['legL', 'shinL', 'footL'], ['legR', 'shinR', 'footR']], hips: 'hips', floor: (x, z) => { const b = this.body; return !b || b.way !== 'ground' || b.stance === 'dead' || b.stance === 'down' ? null : floor(x, z, b.y + 0.6); } });
+  }
   /** So many times as large as it came. */
   grow(k: number): void { this.root.scale(this.size * k); }
   /** The bones of the lower legs, for what sticks to them. */
