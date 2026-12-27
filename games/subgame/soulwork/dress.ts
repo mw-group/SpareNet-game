@@ -256,7 +256,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     for (const w of row) out.gone.add(w);
   }
 
-  yield* flats(a, kit, out, under); if (a.id === 'chain') irons(out);
+  yield* flats(a, kit, out, under); if (a.id === 'chain') irons(out); if (a.id === 'high') limed(out);
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -666,7 +666,7 @@ function teeth(out: Dressed): void {
 }
 
 /** Each link of the chain has its own iron, from below: oily, eaten by rust, mended with boards, rubbed bright at the height of the shoulders, grey, rust under boards, and one that nobody has lived in yet. */
-const LINK = ['#aba498', '#ecc4aa', '#dedad2', '#9a958d', '#bcc4c2', '#d8b39c', '#ffffff'];
+const LINK = ['#a09a90', '#cdb2a3', '#cfcbc3', '#968f86', '#b0b5b2', '#c3a596', '#e2d5cb'];
 function irons(out: Dressed): void {
   const more: Dressed['faces'] = [], die = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
   // A wall that goes through several links is cut at every floor, so that the iron changes there and nowhere else.
@@ -687,6 +687,28 @@ function irons(out: Dressed): void {
     if (wide < 2.4 || high < 2.5 || foot > 2) continue;
     if (k === 2 || k === 5) { const n = Math.max(1, Math.floor(wide / 5)); for (let i = 0; i < n; i++) { const u = (i + 0.3 + 0.4 * die(x + z + i)) / n * wide - wide / 2, up = 0.8 - foot + die(z - x + i) * 1.4; for (let b = 0; b < 3; b++) if (Math.abs(u) < wide / 2 - 0.9) on(u + (die(i * 3 + b) - 0.5) * 0.2, up + b * 0.27, 1.3 + die(i + b * 7) * 0.4, 0.25, 0.012 + b * 0.003, (die(b + x) - 0.5) * 7, 'planks', dimmed(was, 0.85 + 0.2 * die(b + i))); } }
   }
+  out.faces.push(...more);
+}
+/** The whitewashed walls of the city on the pan, where one walks beside them: the whitewash does not reach down to the floor, there the stones are bare; and at the height of the hands it is rubbed bright, in stretches. The stones are drawn with the floor. */
+function limed(out: Dressed): void {
+  const more: Dressed['faces'] = [], WASH = 0.88, feet = new Map<string, { on: [number, number, string][]; y: number; yaw: number; off: number }>();
+  for (const q of out.faces) {
+    const p = q.part; if (q.pic !== 'white' || p.kind !== 'glb' || !/^p-(face|band)-/.test(p.name) || !p.at || !p.scale || !p.color) continue;
+    const was = p.color, [x, y, z] = p.at, [wide, high] = p.scale as [number, number, number]; p.color = dimmed(was, WASH);
+    const kind = ({ 'p-face-0011': '', 'p-face-0010': '-l', 'p-face-0001': '-r' } as Record<string, string>)[p.name]; if (kind === undefined || p.turn?.[0] || p.turn?.[2] || Math.abs(high - 1.7) > 0.35 || wide < 0.3) continue;
+    const yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), die = (n: number): number => { const v = Math.sin(x * 12.9898 + z * 78.233 + yaw + n * 37.719) * 43758.5453; return v - Math.floor(v); };
+    if (wide > 1.2 && die(1) < 0.5) more.push({ x: x + s * 0.006, z: z + c * 0.006, pic: 'white', side: 'near', part: { kind: 'glb', name: 'p-wipe' + kind, at: [x + s * 0.006, y, z + c * 0.006], turn: [0, yaw, 0], scale: [wide, high / 1.7, 1], color: dimmed(p.color, 1.14) } });
+    if (y < 125) continue; // down at the winch it is dark, and nobody ever whitewashed there
+    const u = x * c - z * s, off = x * s + z * c, key = [Math.round(yaw), off.toFixed(2), y.toFixed(1)].join(), own = feet.get(key) ?? { on: [], y, yaw, off }; feet.set(key, own); own.on.push([u - wide / 2, u + wide / 2, dimmed(was, 0.96)]);
+  }
+  // Where a wall is drawn in several pieces side by side, the stones run on through all of them.
+  const stood: [yaw: number, off: number, y: number, u0: number, u1: number][] = [];
+  for (const { on, y, yaw, off } of feet.values()) {
+    const s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), runs: [number, number, string][] = []; for (const q of on.sort((p, r) => p[0] - r[0])) { const l = runs[runs.length - 1]; if (l && q[0] < l[1] + 0.02) l[1] = Math.max(l[1], q[1]); else runs.push([...q]); }
+    for (const [u0, u1, color] of runs) { const long = u1 - u0, n = Math.max(1, Math.round(long / 4.4)); if (long < 1.2) continue; stood.push([yaw, off, y, u0, u1]); for (let i = 0; i < n; i++) { const u = u0 + (i + 0.5) / n * long, x = c * u + s * off, z = c * off - s * u, d = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1; more.push({ x, z, pic: 'whitestone', look: 'stone', side: 'near', part: { kind: 'glb', name: 'p-plinth-' + (d < 0.5 ? 'a' : 'b'), at: [x, y, z], turn: [0, yaw, 0], scale: [long / n, 0.85 + 0.3 * (d * 7 % 1), 1], color } }); } }
+  }
+  // Behind them nobody sees the dark strip at the foot of the wall.
+  out.faces = out.faces.filter(({ part: p }) => { if (p.kind !== 'glb' || !p.name.startsWith('p-band-') || !p.at) return true; const yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), [x, y, z] = p.at, u = x * c - z * s, off = x * s + z * c; return !stood.some((q) => Math.abs(q[1] - off) < 0.02 && u > q[3] && u < q[4] && Math.abs(q[2] - y) < 0.1 && Math.abs(q[0] - yaw) < 0.5); });
   out.faces.push(...more);
 }
 /** Open ground that goes up at its sides (Kit.banks): every corner of the walls there gets a row of points outwards, no two rows alike, and the skin between them is drawn. */

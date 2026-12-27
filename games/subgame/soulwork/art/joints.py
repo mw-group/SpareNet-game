@@ -49,12 +49,12 @@ for name, ends, mids in (('band-a', (1, 1), ()), ('band-b', (1, 1), ()), ('band-
     tops = np.interp(xs, [-0.5, 0.5], [TOP if e else DARK for e in ends]); hs = [0.5, *mids, 0.5]
     grid(m, xs, [[(0, 0, t * (0.16 + 0.24 * abs(h - 0.36))), (1, 0, t)] for t, h in zip(tops, hs)], FRONT, FRONT); m.save(name)
 
-# Iron rubbed bright at the height of the shoulders, on the lowest 1.7 m of a wall: at its edges, which waver, as light as the wall is there, between them up to 1.33 times its colour (irons in dress.ts).
-SAME = 1.33 ** -2.2
-for name, (l, r) in (('rub', (1, 1)), ('rub-l', (0, 1)), ('rub-r', (1, 0))):
+# Iron rubbed bright at the height of the shoulders, on the lowest 1.7 m of a wall: at its edges, which waver, as light as the wall is there, between them up to 1.33 times its colour (irons in dress.ts). On whitewash (wipe) up to 1.14 times (limed).
+for name, (l, r), SAME in (('rub', (1, 1), 1.33 ** -2.2), ('rub-l', (0, 1), 1.33 ** -2.2), ('rub-r', (1, 0), 1.33 ** -2.2), ('wipe', (1, 1), 1.14 ** -2.2), ('wipe-l', (0, 1), 1.14 ** -2.2), ('wipe-r', (1, 0), 1.14 ** -2.2)):
     m = Mesh(); xs = [-0.5, -0.22, 0.12, 0.5]; there = lambda x, y: SAME * (DARK + ((l + (r - l) * (x + 0.5)) * (1 - DARK)) * y / 1.7); rows = []
     for x, low, high, most in zip(xs, (0.84, 0.72, 0.95, 0.84), (1.6, 1.66, 1.5, 1.6), (0.86, 0.95, 0.72, 0.86)):
-        k = min(1, (l + (r - l) * (x + 0.5)) * 1.6); mids = [low + (high - low) * q for q in (0.4, 0.68)]; rows.append([(low, 0, there(x, low)), *[(y, 0, there(x, y) + max(0, most - there(x, y)) * k) for y in mids], (high, 0, there(x, high))])
+        k = min(1, (l + (r - l) * (x + 0.5)) * 1.6); mids = [low + (high - low) * q for q in (0.4, 0.68)]; rows.append([(low, 0, there(x, low)), *([(low + 0.13, 0, there(x, low + 0.13) * (1 - 0.16 * k))] if name[0] == 'w' else []), *[(y, 0, there(x, y) + max(0, 1 - there(x, y)) * k) for y in mids[1:] if name[0] == 'w'], *[(y, 0, there(x, y) + max(0, most - there(x, y)) * k) for y in mids if name[0] == 'r'], (high, 0, there(x, high))])
+    if name[0] == 'w': del xs[2], rows[2]
     grid(m, xs, rows, FRONT, FRONT); m.save(name)
 
 # The ground along it, dark at the wall, its own colour at the outer edge.
@@ -116,6 +116,11 @@ for name in ('bar', 'slab'):
     for y, l in ((-0.5, 0.24), (0.5, 0.9)): m.poly([(-0.5, y, 0), (0.5, y, 0), (0.5, y, 1), (-0.5, y, 1)], (0, y, 0), l, n=FRONT)
     if name == 'slab':
         for x in (-0.5, 0.5): m.poly([(x, -0.5, 0), (x, 0.5, 0), (x, 0.5, 1), (x, -0.5, 1)], (x, 0, 0), 0.6, n=FRONT)
+    m.save(name)
+# The bare stones at the foot of a whitewashed wall, no two alike: X -0.5..0.5 to be drawn about 4.4 m long, in metres up and outwards. Nothing but fronts and tops: there are hundreds of them.
+for name, stones in (('plinth-a', ((-0.5, -0.24, 0.42, 0.06), (-0.24, 0.12, 0.33, 0.05), (0.12, 0.5, 0.5, 0.07))), ('plinth-b', ((-0.5, -0.08, 0.36, 0.05), (-0.08, 0.17, 0.52, 0.07), (0.17, 0.5, 0.4, 0.06)))):
+    m = Mesh()
+    for a, b, h, z in stones: a += 0.003; b -= 0.003; m.poly([(a, 0, z), (b, 0, z), (b - 0.004, h - 0.02, z), (a + 0.005, h, z)], FRONT, [0.3, 0.3, 0.86, 0.86], n=FRONT); m.poly([(a + 0.005, h, z), (b - 0.004, h - 0.02, z), (b, h + 0.01, 0), (a, h + 0.02, 0)], (0, 1, 0.2), [1, 1, 0.3, 0.3], n=FRONT)
     m.save(name)
 # The broken upper edge of rock: a half of it for each side, up to the middle of the wall (Z -1).
 for name, xs, hs in (('brow-a', [-0.5, -0.24, 0.03, 0.27, 0.5], [0.3, 0.82, 0.42, 1, 0.3]), ('brow-b', [-0.5, -0.31, -0.02, 0.33, 0.5], [0.3, 0.55, 1, 0.38, 0.3])):
