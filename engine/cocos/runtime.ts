@@ -552,6 +552,11 @@ export class Runtime {
   private musicVolume = 1;
   /** How much of its volume the music keeps: it plays on during a pause, but softer. Moves there over a moment. */
   private musicShare = 1;
+  /** How far the music has come in, 0 to 1, and in how many seconds it does; and the pieces on their way out, each in a player of its own. */
+  private musicIn = 1;
+  private musicFade = 0;
+  private leaving: { player: AudioSource; volume: number; left: number; long: number }[] = [];
+  private spare: AudioSource[] = [];
   private clips: Record<string, AudioClip | null> = {};
   /** How to fetch each asset, by "kind:name"; `fetched` holds those that are there, `fetching` who waits for one on its way. */
   private loaders = new Map<string, (next: (ok?: boolean) => void) => void>();
@@ -792,6 +797,8 @@ export class Runtime {
         delete this.clips[key];
         if (clip) {
           if (this.music.clip === clip) { this.music.stop(); this.music.clip = null; }
+          for (const old of this.leaving) if (old.player.clip === clip) old.left = 0;
+          this.fadeMusic(0);
           // Repeating sounds and songs keep their own decoded copy.
           this.loops.drop(clip.nativeUrl);
         }
@@ -1115,6 +1122,8 @@ export class Runtime {
       this.adHeld = { paused: this.paused, music: this.music.playing };
       this.paused = true;
       this.music.pause();
+      for (const old of this.leaving) old.left = 0;
+      this.fadeMusic(0);
     } else {
       const was = this.adHeld!;
       this.adHeld = null;
@@ -1254,6 +1263,8 @@ export class Runtime {
         play: (name, opts) => rt.clip('sounds', name, (c) => { if (!rt.ownShot(c, opts)) rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.sound); rt.live.sound(c, opts?.volume ?? 1); }),
         echo: (place, fade) => { rt.loops.levels(rt.bindings.sound, rt.bindings.music); rt.loops.echo(place, fade); },
         music: (name, opts) => {
+          if (rt.def.musicFade && opts?.fade && opts.fade > 0) { rt.crossTo(name, opts.fade, opts.volume ?? 1, !!opts.join); return; }
+          rt.musicIn = 1;
           rt.music.stop();
           rt.musicWanted = name;
           if (!name) { rt.live.song(null, 0); return; }
@@ -1338,7 +1349,58 @@ export class Runtime {
     return () => { t.dead = true; };
   }
 
-  private tuneMusic() { this.music.volume = this.musicVolume * this.bindings.music * this.musicShare; }
+  private tuneMusic() {
+    const all = this.bindings.music * this.musicShare;
+    this.music.volume = this.musicVolume * Math.sin(this.musicIn * Math.PI / 2) * all;
+    for (const old of this.leaving) old.player.volume = old.volume * Math.sin(old.left / old.long * Math.PI / 2) * all;
+  }
+
+  /** Other music, or none, over `fade` seconds. What plays now plays on until the new piece is there. */
+  private crossTo(name: string | null, fade: number, volume: number, join: boolean): void {
+    this.musicWanted = name;
+    if (!name) { this.musicOut(fade); this.live.song(null, 0); return; }
+    this.fetch('music:' + name, () => {
+      if (this.musicWanted !== name) return;
+      const clip = this.clips['music:' + name], long = clip ? clip.getDuration() : 0, at = join && this.music.playing && long > 0 ? this.music.currentTime % long : 0;
+      this.musicOut(fade);
+      if (!clip) return;
+      this.music.clip = clip;
+      this.musicVolume = volume;
+      this.musicIn = 0;
+      this.musicFade = fade;
+      this.tuneMusic();
+      if (at > 0) this.music.currentTime = at;
+      this.music.play();
+      this.live.song(clip, volume);
+    });
+  }
+
+  /** The piece that plays goes out by itself; `music` is an empty player afterwards. */
+  private musicOut(fade: number): void {
+    const player = this.music;
+    if (!player.clip || !player.playing) { player.stop(); return; }
+    this.leaving.push({ player, volume: this.musicVolume * Math.sin(this.musicIn * Math.PI / 2), left: fade, long: fade });
+    // Two on their way out are enough: of three the softest ends now.
+    if (this.leaving.length > 2) {
+      const soft = this.leaving.reduce((a, b) => (b.volume * b.left / b.long < a.volume * a.left / a.long ? b : a));
+      soft.left = 0;
+      this.fadeMusic(0);
+    }
+    this.music = this.spare.pop() ?? this.audio.node.addComponent(AudioSource);
+    this.music.loop = true;
+    this.music.volume = 0;
+  }
+  private hush(player: AudioSource): void { player.stop(); player.clip = null; this.spare.push(player); }
+
+  /** One frame of what comes in and goes out. */
+  private fadeMusic(dt: number): void {
+    if (this.musicIn >= 1 && this.leaving.length === 0) return;
+    if (this.musicIn < 1) this.musicIn = Math.min(1, this.musicIn + dt / this.musicFade);
+    for (const old of this.leaving) old.left -= dt;
+    for (const old of this.leaving) if (old.left <= 0) this.hush(old.player);
+    this.leaving = this.leaving.filter((old) => old.left > 0);
+    this.tuneMusic();
+  }
 
   private clip(kind: 'sounds' | 'music', name: string, use: (c: AudioClip) => void) {
     const c = this.clips[kind + ':' + name];
@@ -1650,6 +1712,7 @@ export class Runtime {
       this.musicShare = Math.abs(share - this.musicShare) <= step ? share : this.musicShare + Math.sign(share - this.musicShare) * step;
       this.tuneMusic();
     }
+    this.fadeMusic(rawDt);
     // What turned the view since the last frame: mouse and fingers as they came, the stick by time.
     const stick = this.bindings.padLook();
     this.lookNow = this.paused ? { x: 0, y: 0 } : { x: this.lookSum.x + stick.x * STICK_DEGREES.x * rawDt, y: this.lookSum.y + stick.y * STICK_DEGREES.y * rawDt };

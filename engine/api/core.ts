@@ -44,6 +44,11 @@ export interface GameDef {
    * `ctx.audio.loop` follows its rate in every game.
    */
   soundPitch?: boolean;
+  /**
+   * `fade` and `join` of ctx.audio.music do what they say. Off by default: `fade` was in the interface before the engine
+   * did anything with it, and a game that wrote it then keeps the hard change it was heard with.
+   */
+  musicFade?: boolean;
   /** Assets used by the game, referenced by name. The engine loads them and shows progress. */
   assets: AssetList;
   /** Actions used by the game. A game knows action names only, never physical keys. */
@@ -387,7 +392,12 @@ export interface Audio {
    * long and the same on both sides. It ends with the scene.
    */
   echo(place: Echo | null, fade?: number): void;
-  music(name: string | null, opts?: { volume?: number; fade?: number }): void;
+  /**
+   * The music, which repeats until other music or `null` is asked for. In a game with `GameDef.musicFade`: with `fade` the piece before goes out over so many
+   * seconds while the new one comes in, and plays on until the new one has been fetched; without it the piece before stops
+   * at once. `join` lets the new piece begin at the place where the one before is, for pieces that share their bars.
+   */
+  music(name: string | null, opts?: { volume?: number; fade?: number; join?: boolean }): void;
   /**
    * Starts a sound that repeats without a gap until it is stopped, and can be changed while it runs:
    * `const e = ctx.audio.loop('engine'); e.rate = 1.4; e.volume = 0.6; e.stop();`
