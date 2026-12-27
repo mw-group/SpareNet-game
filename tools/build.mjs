@@ -46,7 +46,8 @@ const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), eng
 // --short-names (with --engine-pack) also writes the engine file with its inner names replaced by short ones
 // (tools/names.mjs, tools/rename.mjs): <hash>.m.js, and the table <hash>.m.json that must never be handed out.
 // --engine-gate (with --split): the page asks the platform's gate for the engine file instead of fetching it by a plain address.
-const packOnly = flag('engine-pack'), split = flag('split'), shortNames = flag('short-names'), engineGate = flag('engine-gate'), heldArg = flag('held');
+// --boxes: the small files of the game go into a few large ones, in the order of the game's boxes.json (tools/boxes.mjs).
+const packOnly = flag('engine-pack'), split = flag('split'), shortNames = flag('short-names'), engineGate = flag('engine-gate'), heldArg = flag('held'), boxes = flag('boxes');
 if (packOnly && !args[0]) args[0] = join(root, 'tools', 'enginepack.ts');
 const gameFile = args[0] && resolve(args[0]);
 if (!gameFile || !existsSync(gameFile)) fail('usage: node tools/build.mjs <game.ts> [--out <dir>] [--work <dir>] [--assets <dir>] [--split [--engine-dir <dir>] [--engine-url <address>]]\n       node tools/build.mjs --engine-pack [--engine-dir <dir>]');
@@ -376,7 +377,13 @@ if (packOnly || split) {
     }
   } catch (e) { rmSync(next, { recursive: true, force: true }); fail(e.message); }
 }
-writeFileSync(join(next, 'build.json'), JSON.stringify({ game: name, built: new Date().toISOString(), engine, checked, ...(enginePack ? { enginePack } : {}) }, null, 2) + '\n');
+// Thousands of small files put into a few boxes, for a game that asks for it.
+let boxed;
+if (boxes) {
+  const { boxUp } = await import('./boxes.mjs');
+  try { boxed = boxUp(next, dirname(gameFile)); console.log(`build: ${boxed.boxed} of ${boxed.before} small files → ${boxed.boxes} boxes`); } catch (e) { rmSync(next, { recursive: true, force: true }); fail(e.message); }
+}
+writeFileSync(join(next, 'build.json'), JSON.stringify({ game: name, built: new Date().toISOString(), engine, checked, ...(enginePack ? { enginePack } : {}), ...(boxed ? { boxes: boxed } : {}) }, null, 2) + '\n');
 // The change itself: two renames, so there is no moment in which half a game is served.
 rmSync(old, { recursive: true, force: true });
 if (existsSync(out)) renameSync(out, old);
