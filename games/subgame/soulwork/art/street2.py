@@ -74,6 +74,8 @@ for file in sorted(os.listdir(SRC)):
         P, N, U = join(~front, P, N, U, [(flat(-3, 0, -2.55, 3.52), post((10, 434, 65, 1009))), (flat(2.55, 0, 3, 3.52), post((10, 434, 65, 1009))), *[(flat(x, 3.52, x + 3, 4), [[85, 1009], [85, 434], [143, 434], [143, 1009]]) for x in (-3, 0)], (flat(-2.55, 0, 0, 3.52), leafuv()), (flat(0, 0, 2.55, 3.52), leafuv())])
         # The foot and the top came to a point in the middle, 5 cm before the front.
         P[..., 2] = np.where(P[..., 2] > 0.26, 0.25, P[..., 2]); P = P.round(3)
+    if name == 'lasts-far':  # the simple shape had lost the lasts: the near one without what faces the wall and the floor
+        g, picture, P, N, U = read(os.path.join(SRC, 'sw-lasts.glb')); n = N.mean(1); k = (n[:, 2] > -0.5) & (n[:, 1] > -0.5); P, N, U = P[k], N[k], U[k]
     if base == 'lasts':
         pale = within(U, (300, 425, 412, 1016)); wide = np.ptp(P[..., 0], 1) > 4; shift(U, pale & wide, PALE, DARK); shift(U, pale & ~wide, PALE, GREY); shift(U, within(U, (536, 820, 752, 1016)), (536, 824, 752, 1016), (320, 620, 392, 720))
     if name == 'horn-far':
