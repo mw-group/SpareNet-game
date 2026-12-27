@@ -42,7 +42,7 @@ export class Near {
 
   has(files: string[]): boolean { return files.every((n) => ALWAYS.includes(n) || this.have.has(n)); }
   /** He has been set down elsewhere: what is not needed there goes at once. Waits until everything near him is there, or could not be had; not for ever. */
-  async settle(): Promise<void> { for (const n of this.have) this.last.set(n, this.time - STAYS - 1); this.calm = false; this.wait = 0; this.look = null; for (let i = 0; i < 60 && !this.calm; i++) await this.ctx.time.wait(0.05); }
+  async settle(): Promise<void> { for (const n of this.have) this.last.set(n, this.time - STAYS - 1); this.calm = false; this.wait = 0; this.look = null; for (let i = 0; i < 240 && !this.calm; i++) await this.ctx.time.wait(0.05); }
   /** Notes down files that were loaded with the play. */
   there(files: string[]): void { for (const n of files) { this.have.add(n); this.last.set(n, this.time); } }
   /** Whether an area that goes has to leave this file alone. */
