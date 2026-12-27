@@ -20,6 +20,7 @@ import { MUSIC, SOUNDS } from "./sounds";
 
 export default defineGame({
   screen: { width: 1280, height: 720, orientation: "landscape" },
+  musicFade: true,
   assets: { effects: ["ground"], images: IMAGES, models: MODELS, sounds: SOUNDS, music: MUSIC, later: LATER, fonts: { sign: "sign.ttf", "sign-zh": "sign-zh.ttf", body: "body.ttf" } },
   // The order gives the buttons of a gamepad: A, X, B, Y, RB, LB, RT, LT.
   actions: {
