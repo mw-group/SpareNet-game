@@ -11,7 +11,14 @@ import { area } from '../build.mjs';
 import { berth, line } from './berth.mjs';
 
 const t = area('chain', ['low', 'street']);
-const { pad, slope, wall, low, block, foe, item, sign, sight, door, ladder, lift } = t;
+const { pad, slope, wall, block, foe, item, sign, sight, door, ladder, lift, prop } = t;
+/** The railing here is of iron, and one sees through it. */
+const low = (x0, z0, x1, z1, y, more = {}) => wall(x0, z0, x1, z1, y - 0.2, 1.2, { t: 0.2, look: 'rail', ...more });
+/** Something soft is laid out of many pieces, each brought by somebody: as many as go in, `long` by `wide` metres, a little apart. */
+const laid = (what, long, wide, x0, z0, x1, z1, y) => {
+  const fit = (l, w) => [Math.max(1, Math.floor((x1 - x0 + 0.05) / (l + 0.05))), Math.max(1, Math.floor((z1 - z0 + 0.05) / (w + 0.05)))], one = fit(long, wide), two = fit(wide, long), across = two[0] * two[1] > one[0] * one[1], [n, m] = across ? two : one;
+  for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) prop(what, x0 + (i + 0.5) * (x1 - x0) / n, y, z0 + (k + 0.5) * (z1 - z0) / m, (across ? 90 : 0) + ((i + k) % 2) * 180 + ((i * 3 + k * 5) % 5 - 2) * 0.8);
+};
 t.data.when = [2, 3]; t.data.sees = []; t.data.airs = [];
 const CX = 300, UP = 23.8, RISE = UP / 8, HIGH = 5.4, OUT = 18.5, IN = 6.5, W = 6;
 const IRON = { look: 'iron', t: 0.5 }, base = (k) => 5 + UP * (k - 1);
@@ -26,12 +33,14 @@ const link = (k) => {
     s, y, at, yaw, pad: box((x, z, X, Z, h, look, more) => pad(x, z, X, Z, y + h, look, more)), block: box((x, z, X, Z, h, high, look) => block(x, z, X, Z, y + h, high, look)),
     /** A wall from a0, b0 to a1, b1; `gaps` are measured from its first end. */
     wall: (a0, b0, a1, b1, h, high, more) => wall(...at(a0, b0), ...at(a1, b1), y + h, high, more), low: (a0, b0, a1, b1, h, more) => low(...at(a0, b0), ...at(a1, b1), y + h, more),
-    rail: (a0, b0, a1, b1, h0, h1) => t.rail(...at(a0, b0), ...at(a1, b1), y + h0, y + h1, 'low'),
+    rail: (a0, b0, a1, b1, h0, h1) => t.rail(...at(a0, b0), ...at(a1, b1), y + h0, y + h1, 'unseen'), // the railing that is seen belongs to the stairs
     /** A flight of stairs over the box, h0 at its end p (a or b, whichever `along` says) and h1 at the other. */
     stairs: (a0, b0, a1, b1, along, h0, h1) => t.floor([[a0, b0], [a1, b0], [a1, b1], [a0, b1]].map(([a, b]) => [...at(a, b), y + ((along === 'a' ? a === a0 : b === b0) ? h0 : h1)]), 'ironstairs', { thick: 0.3 }),
     p: (a, b, h = 0) => { const [x, z] = at(a, b); return [x, y + h, z]; },
     /** Something soft on the iron: here one is not heard. */
-    soft: box((x, z, X, Z, look = 'felt') => pad(x, z, X, Z, y + 0.03, look, { thick: 0.05 })),
+    soft: box((x, z, X, Z, look = 'felt') => { pad(x, z, X, Z, y + 0.02, look, { thick: 0.04 }); if (look === 'straw') laid('p-strawmat', 1.9, 0.8, x, z, X, Z, y + 0.012); else laid('p-felt', 2, 1.4, x, z, X, Z, y + 0.012); }),
+    /** A bed nothing soft is left on, 2 by 0.9, its middle at a, b. */
+    bare: (a, b) => { const [x, z] = at(a, b); prop('p-bareboards', x, y, z, k % 2 ? 0 : 90); const l = k % 2 ? 1 : 0.45, w = k % 2 ? 0.45 : 1; block(x - l, z - w, x + l, z + w, y, 0.5, 'unseen'); },
   };
 };
 const FLIGHTS = [[3, -6, 9, -3, 'a', 0], [9, -3, 12, 3, 'b', 0], [3, 3, 9, 6, 'a', 1], [0, -3, 3, 3, 'b', 1]], CORNERS = [[0, -6], [9, -6], [9, 3], [0, 3]], links = [null];
@@ -68,29 +77,29 @@ const dx = 251.5, dy = 65, dz = 2.5, a = build(1, { floor: 'wood', home: [[4.5, 
 berth(t, dx, dy, dz, 'e'); door('way', 281.5, -1.4, 281.5, 1.4, 5, 3.1, null);
 sign('board-count', ...a.p(-16, -5.4), a.yaw(0)); item('night-notes', 'night-notes', ...a.p(-2, 5)); sign('look-joint1', ...a.p(5.6, 5), a.yaw(180)); a.block(-14, 3.6, -11.4, 5.4, 0, 0.8, 'table');
 // Outside, under the stairs, a landing: here the basket from the third link comes down.
-a.pad(OUT, 0, 24, 5, 0, 'ironstairs', { thick: 0.3 }); a.low(OUT, -0.1, 24, -0.1, 0); a.low(24.1, 0, 24.1, 5, 0); a.low(OUT, 5.1, 24, 5.1, 0);
+a.pad(OUT, 0, 24, 5, 0, 'ironstairs', { thick: 0.3 }); a.low(OUT, 0, 24, 0, 0); a.low(24, 0, 24, 5, 0); a.low(OUT, 5, 24, 5, 0);
 
 // Under the stairs stands what they carried out: whoever moved away left the bed, a board without anything soft.
-a.block(12.9, -5.7, 14.9, -4.7, 0, 0.6, 'unseen');
+a.bare(13.9, -5.2);
 // ───── 2. Iron and felt, for the first time. At the far end one who listens; at the door scraps of lead to throw.
 const b = build(2); item('crumbs-1', 'crumb', ...b.p(-4.2, -4.2 * 1), { count: 5 }); b.soft(-6, -5.6, -1, -2); b.soft(-10, 1.6, -5, 4.6, 'straw'); b.soft(-14.4, -3, -11, 0.4); b.soft(1, -1.6, 5.4, 2); foe('listen-1', 'listener', ...b.p(-16.6, 0), b.yaw(90));
 sign('board-noise', ...b.p(2, 5.2), b.yaw(180)); item('crumbs-2', 'crumb', ...b.p(-17, 4.6), { count: 4 });
 
-b.block(12.9, -5.7, 14.9, -4.7, 0, 0.6, 'unseen'); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
+b.bare(13.9, -5.2); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
 // ───── 3. The gallery outside, and the wind. The first scraper. From the end of it a basket goes back down to the first link.
 const c = build(3, { home: [[4.6, 7.4, 0, 3.2]] }); c.soft(-5, 1, -1, 5); c.pad(-24, -6, -OUT, 6, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, 6, -8, 9, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, -9, -8, -6, 0, 'ironstairs', { thick: 0.3 });
-c.low(-24.1, -9, -24.1, 9, 0); c.low(-24, 9.1, -8, 9.1, 0); c.low(-24, -9.1, -8, -9.1, 0); c.low(-7.9, 6.3, -7.9, 9, 0); c.low(-7.9, -9, -7.9, -6.3, 0);
+c.low(-24, -9, -24, 9, 0); c.low(-24, 9, -8, 9, 0); c.low(-24, -9, -8, -9, 0); c.low(-8, 6.3, -8, 9, 0); c.low(-8, -9, -8, -6.3, 0);
 foe('scrape-1', 'scraper', ...c.p(-21, 4), c.yaw(180)); item('flask-more', 'flask-more', ...c.p(-9, 7.6)); item('rust-knife', 'rust-knife', ...c.p(-9, -7.6)); sign('look-joint3', ...c.p(4.4, 5), c.yaw(180));
 lift('basket', [CX + 21.6, 5, 2.4], [CX + 21.6, base(3), 2.4], 90, { first: 'high' });
 
 // ───── 4. The one that is most like a home. A bed that is a board, a flower, a lamp.
-const d = build(4, { floor: 'wood' }); t.rest('link', ...d.p(-8.4, 2), d.yaw(90), [...d.p(-8.6, 3.6), d.yaw(120)]); d.block(-17.8, -5.6, -15.6, -2, 0, 0.6, 'unseen'); sign('look-bareboards', ...d.p(-14.8, -3.6), d.yaw(270)); d.block(-18, 1.6, -17.2, 4, 0, 1, 'counter'); sign('look-flower', ...d.p(-16.4, 2.6), d.yaw(270)); item('flask-better', 'flask-better', ...d.p(-16.4, 4.8));
+const d = build(4, { floor: 'wood' }); t.rest('link', ...d.p(-8.4, 2), d.yaw(90), [...d.p(-8.6, 3.6), d.yaw(120)]); d.bare(-16.8, -4.6); sign('look-bareboards', ...d.p(-14.8, -3.6), d.yaw(270)); d.block(-18, 1.6, -17.2, 4, 0, 1, 'counter'); prop('p-flower', ...d.p(-17.55, 2.6, 1.04), d.yaw(90)); sign('look-flower', ...d.p(-16.4, 2.6), d.yaw(270)); item('flask-better', 'flask-better', ...d.p(-16.4, 4.8));
 d.block(-12.6, 3.8, -10.8, 5.2, 0, 0.8, 'table'); item('escort-order', 'escort-order', ...d.p(-11.7, 3.2));
 
 // ───── 5. A flight has broken off. Outside, along the wall; or, for the light, up in the hands of those who hold on to each other.
 const e = build(5, { gone: 3, side: [[0.3, 2.7, RISE * 3, 3.2], [9.3, 11.7, RISE * 6, 3.2]] }); e.soft(-6, -5, -2, -1.4); e.soft(2, 1.6, 5.8, 5); e.soft(8, 3.4, 11, 5.6);
-e.pad(IN, 6, OUT, 9, RISE * 3, 'ironstairs', { thick: 0.3 }); e.low(IN, 9.1, OUT, 9.1, RISE * 3); e.low(IN - 0.1, 6.3, IN - 0.1, 9, RISE * 3); e.low(OUT + 0.1, 6.3, OUT + 0.1, 9, RISE * 3);
-e.pad(IN + 9, 6, OUT, 9, RISE * 6, 'ironstairs', { thick: 0.3 }); e.low(IN + 9, 9.1, OUT, 9.1, RISE * 6); e.low(OUT + 0.1, 6.3, OUT + 0.1, 9, RISE * 6); e.block(IN + 8.4, 6.3, IN + 9, 8.8, RISE * 3, RISE * 3, 'iron');
+e.pad(IN, 6, OUT, 9, RISE * 3, 'ironstairs', { thick: 0.3 }); e.low(IN, 9, OUT, 9, RISE * 3); e.low(IN, 6.3, IN, 9, RISE * 3); e.low(OUT, 6.3, OUT, 9, RISE * 3);
+e.pad(IN + 9, 6, OUT, 9, RISE * 6, 'ironstairs', { thick: 0.3 }); e.low(IN + 9, 9, OUT, 9, RISE * 6); e.low(OUT, 6.3, OUT, 9, RISE * 6); e.block(IN + 8.4, 6.3, IN + 9, 8.8, RISE * 3, RISE * 3, 'iron');
 { const [x, z] = e.at(IN + 7.9, 7.5), [X, Z] = e.at(IN + 10.2, 7.5); ladder('outside', [x, e.y + RISE * 3, z], [X, e.y + RISE * 6, Z], e.yaw(90)); }
 // What is left of the flight hangs in the middle of nothing: no way leads up to it but the hands of the four who hang from the bar. From it one lets down a
 // ladder that somebody drew up after them, and so has gone round the outside way for good.
@@ -100,7 +109,7 @@ e.pad(IN, -3, IN + 3, 0.6, RISE * 3, 'wood', { thick: 0.3 }); e.low(IN, 0.5, IN 
 foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); sign('look-joint5', ...e.p(4.4, -5), e.yaw(0));
 
 // The sill where a flower stood in the last home; here nothing stands on it, and it is wiped.
-e.block(-18.1, -2.4, -17.3, 0, 0, 1, 'counter'); e.block(-17.8, 2.6, -15.8, 3.6, 0, 0.6, 'unseen');
+e.block(-18.1, -2.4, -17.3, 0, 0, 1, 'counter'); e.bare(-16.8, 3.1);
 // ───── 6. Nobody lives here any more. All of them together: iron to stand on, a little felt, and one who drives you off it.
 const f = build(6); f.soft(-3.4, -1.6, 0, 1.6); f.soft(-12, 2.4, -8.6, 5.4, 'straw'); f.soft(3, -5.4, 6, -2.4); foe('listen-2', 'listener', ...f.p(-16.6, 1), f.yaw(90)); foe('scrape-3', 'scraper', ...f.p(-9, -3), f.yaw(90)); foe('scrape-4', 'scraper', ...f.p(4.6, 3.6), f.yaw(270)); foe('linked-2', 'linked', ...f.p(IN + 6, 0), f.yaw(270), { carry: f.p(IN + 1.5, 4.5, RISE * 3) }); f.block(IN, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron');
 item('first-creak', 'first-creak', ...f.p(-17.4, -4.6)); item('crumbs-3', 'crumb', ...f.p(-13, -5), { count: 8 });
@@ -115,7 +124,7 @@ const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(
   for (const [u, v] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) t.floor([[X + u * R, Z + v * r, y], [X + u * R, Z + v * R, y], [X + u * r, Z + v * R, y]], 'iron', IR);
   // A railing round it, all but where one sits down to talk to them.
   low(X - 1.95, Z - 1.95, X + 1.95, Z - 1.95, y); low(X - 1.95, Z + 1.95, X + 1.95, Z + 1.95, y); low(X - 1.95, Z - 1.95, X - 1.95, Z + 1.95, y); low(X + 1.95, Z - 1.95, X + 1.95, Z + 1.95, y, { gaps: [[1.35, 2.55]] });
-  low(267, -2.6, 281, -2.6, y); low(267, 6.6, 281.4, 6.6, y); for (const [x, z] of [[267.2, -2.4], [267.2, 6], [280.6, -2.4]]) block(x, z, x + 0.4, z + 0.3, y, 9, 'iron');
+  low(267, -2.5, 281, -2.5, y); low(267, 6.5, 281.4, 6.5, y); for (const [x, z] of [[267.2, -2.4], [267.2, 6], [280.6, -2.4]]) block(x, z, x + 0.4, z + 0.3, y, 9, 'iron');
   // The fourth is worn as thin as a wrist where one stands before it, and bright.
   for (const [w, h0, h1, look] of [[0.2, 0, 0.9, 'iron'], [0.12, 0.9, 1.15, 'iron'], [0.04, 1.15, 1.95, 'bright'], [0.12, 1.95, 2.2, 'iron'], [0.2, 2.2, 9, 'iron']]) block(272 - w, 6.45 - w * 0.75, 272 + w, 6.45 + w * 0.75, y + h0, h1 - h0, look);
   pad(266.6, -3, 281.2, 7, y + 9.4, 'roof', { thick: 0.4 }); wall(281.3, -2.6, 281.3, 2.6, y, 9, IRON); wall(281.2, 6.2, 281.2, 6.6, y, 9, IRON);
@@ -130,8 +139,13 @@ const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(
   // The room of the inspectors, the hatch to the beam, and a chair that slides.
   pad(258, -2.5, 267, 6.5, y, 'wood', IR); wall(267, -2.5, 267, 6.5, y, 4, { ...IRON, gaps: [[0.4, 3, 3.2]] }); wall(258, 6.5, 267, 6.5, y, 4, IRON); wall(258, -2.5, 267, -2.5, y, 4, IRON); wall(258, -2.5, 258, 6.5, y, 4, { ...IRON, gaps: [[2.8, 6.2, 3.4]] }); low(258, 0.3, 258, 3.7, y); pad(257.6, -2.9, 266.7, 6.9, y + 4.3, 'roof', { thick: 0.3 });
   block(265, 5, 266.4, 6.2, y, 0.8, 'table'); /* Three studs for whoever goes to the end of the rooms (docs/NUMBERS.md 18). */ item('rivet-1', 'rivet', 282.5, 52.6, -5); item('rivet-2', 'rivet', 295, 76.4, -14.5); item('rivet-3', 'rivet', 282.5, 147.8, -5);
-item('check-book', 'check-book', 264.2, y, 5.4); sign('look-hatch', 264.6, y, -1.4, 180); block(263.8, -2.2, 265.6, -1.9, y, 3.4, 'iron');
+item('check-book', 'check-book', 264.2, y, 5.4); sign('look-hatch', 264.6, y, -1.4, 180); block(263.8, -2.2, 265.6, -1.9, y, 3.4, 'iron'); prop('p-hatch', 264.7, y + 0.5, -1.81); prop('p-hatchleaf', 265.32, y + 0.5, -1.84);
   lift('cable', [40, 56, 3.4], [260, y, 2], 270, { first: 'high', one: true, to: 'street', when: [2, 3] });
+}
+// What they stuffed in where iron rubs on iron, right over the heads of those below: rags, work clothes, coats, a quilt, a dress. In the last link there is nothing.
+for (const [k, what, tint] of [[2, 'a', '#b5ab95'], [3, 'b', '#8f8b82'], [4, 'b', '#96826c'], [5, 'c', '#cbbfa6'], [6, 'a', '#b5ab95']]) for (const q of [-1, 1]) for (let i = 0; i < 6; i++) {
+  const n = (i * 7 + k * 3 + (q > 0 ? 2 : 0)) % 5; if (!n && i % 2) continue; const l = links[k];
+  prop('p-pad-' + (n === 1 ? 'a' : what), ...l.p(q * 5.8, -4.9 + i * 1.95 + n * 0.07, 5.08 - n * 0.012), l.yaw(q > 0 ? 90 : 270) + (n - 2) * 5); t.data.props.at(-1).tint = tint;
 }
 // What one is to hear (sound/README.md): the joint one walks over, dull where somebody has put something in it, shrill in the last one.
 for (const q of [a, b, c, d, e, f]) t.data.airs.push({ air: 'joint-padded', at: q.p(3, 0, 1), r: 4 });

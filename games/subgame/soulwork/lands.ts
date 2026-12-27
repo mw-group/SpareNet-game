@@ -52,11 +52,6 @@ const CX = 300, UP = 23.8, OUT = 18.75, W = 6;
 const SIDE = [0, 1, 1, -1, -1, 1, 1, -1];
 /** From x0, y0, where it stands upright, to x1, y1, where it lies level. */
 const arc = (x0: number, y0: number, x1: number, y1: number, n = 6): [number, number][] => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI / 2; return [x0 + (x1 - x0) * (1 - Math.cos(a)), y0 + (y1 - y0) * Math.sin(a)]; });
-/** A bed with nothing soft left on it: two boards at its ends, two along its sides, and bare slats. From x0, z0 to x1, z1, on the floor y; its long side is the longer one. */
-const bare = (x0: number, z0: number, x1: number, z1: number, y: number): Blocks => {
-  const long = x1 - x0 > z1 - z0, l = long ? x1 - x0 : z1 - z0, w = long ? z1 - z0 : x1 - x0, put = (u: number, v: number, h: number, a: number, b: number, c: number): Blocks[number] => ({ look: 'wood', size: long ? [a, c, b] : [b, c, a], at: long ? [x0 + u, y + h + c / 2, z0 + v] : [x0 + v, y + h + c / 2, z0 + u] });
-  return [put(0.04, w / 2, 0, 0.08, w, 0.95), put(l - 0.04, w / 2, 0, 0.08, w, 0.62), put(l / 2, 0.04, 0.3, l - 0.16, 0.06, 0.16), put(l / 2, w - 0.04, 0.3, l - 0.16, 0.06, 0.16), ...Array.from({ length: 6 }, (_, i) => put(0.08 + (l - 0.16) * (i + 0.5) / 6, w / 2, 0.4, (l - 0.16) / 6 * 0.72, w - 0.15, 0.03))];
-};
 export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
   const y = 5 + UP * (k - 1), turn: V = [0, k % 2 ? 0 : -90, 0], at = (a: number, h: number, b: number): V => (k % 2 ? [CX + a, y + h, b] : [CX - b, y + h, a]);
   const bow = (foot: number, top: number): Blocks[number] => { const one = [...arc(-OUT, foot, 0, top), ...arc(OUT, foot, 0, top).reverse().slice(1)]; return { look: 'iron', plate: [top > foot ? one.reverse() : one, W * 2 + 0.5], at: at(0, 0, 0), turn }; };
@@ -65,13 +60,12 @@ export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
   if (k < 7) l.push(bow(UP + 11.92, UP + 15.4));
   // Ribs along the walls of the home and under its ceiling: the bar was bent hot, and drawn together with bands.
   for (const a of [7.4, 11.4, 15.4]) { const u = -SIDE[k] * a; for (const b of [-5.88, 5.88]) l.push({ look: 'bright', size: k % 2 ? [0.42, 5.3, 0.24] : [0.24, 5.3, 0.42], at: at(u, 2.66, b) }); l.push({ look: 'bright', size: k % 2 ? [0.42, 0.24, 11.6] : [11.6, 0.24, 0.42], at: at(u, 5.27, 0) }); }
-  // Where the link below comes through the roof: its iron, bright from rubbing, and what is stuffed in beside it: rags, work clothes, coats, a quilt, a new dress, paper (their colours are in models.ts). In the last one there is nothing.
+  // Where the link below comes through the roof: its iron, bright from rubbing. What is stuffed in beside it lies in the map (chain.mjs).
   if (k > 1) {
     l.push({ look: 'bright', size: [11.3, 0.36, 11.3], at: at(0, 5.4, 0) });
-    if (k < 7) for (const q of [-1, 1]) for (let i = 0; i < 5; i++) { const n = (i * 7 + k * 3 + (q > 0 ? 2 : 0)) % 5; const w = 0.52 - n * 0.04, h = 0.3 + n * 0.11; l.push({ look: `rag-${k - 2}`, plate: [[[-w, 0.14], [w, 0.17], [w * 0.92, -h * 0.55], [w * 0.4, -h * (0.8 + n * 0.05)], [-w * 0.1, -h * 0.62], [-w * 0.55, -h], [-w * 1.04, -h * 0.5]], 0.05], at: at(q * 5.72, 5.3 - n * 0.04, -4.6 + i * 2.25 + n * 0.1), turn: [0, (k % 2 ? 90 : 0), (n - 2) * 3] }); }
   }
   return l;
-}).concat(bare(312.9, -5.7, 314.9, -4.7, 5), bare(294.3, 12.9, 295.3, 14.9, 28.8), bare(294.4, 15.6, 298, 17.8, 76.4), bare(282.2, 2.6, 284.2, 3.6, 100.2));
+}).concat({ look: 'felt', round: [0.17, 0.15, 0.04], at: [302.6, 77.42, 17.55] }); // the saucer of the flower, wrapped in the last of the felt
 
 /** A slab lying flat: its outline seen from above, so thick, its middle here. */
 const flat = (color: string, outline: [number, number][], thick: number, at: [number, number, number], yaw = 0): Blocks[number] => ({ look: 'cloth', color, plate: [outline, thick], at, turn: [90, yaw, 0] });

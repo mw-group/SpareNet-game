@@ -81,6 +81,10 @@ export interface Kit {
   slide?: string;
   /** The post something written stands on, if it is not that of area one. */
   board?: string;
+  /** Open stairs of iron, 1.8 wide, with their railings: 1.8 up over 3 metres a piece, for the long flights of look `ironstairs`. */
+  flight?: string;
+  /** How long a piece of `rail` is, if not 4 metres. */
+  span?: number;
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
@@ -181,6 +185,10 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
       for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) put(kit.road, b.x0 + (i + 0.5) * wx, y, b.z0 + (k + 0.5) * wz, ((i * 7 + k * 5) % 3) % 2 * 180, [wx / tile, 1, wz / tile]);
       // A little less than the plate is thick, or one would look in between the two at the edge.
       out.lower.set(f, thick > 0.1 ? thick - 0.08 : thick);
+    } else if (made(kit.flight) && f.look === 'ironstairs' && Math.min(Math.abs(ex), Math.abs(ez)) < 0.01 && Math.max(Math.abs(ex), Math.abs(ez)) > 1.5) {
+      const long = Math.abs(ex) > Math.abs(ez), up = long ? ex : ez, along = long ? b.x1 - b.x0 : b.z1 - b.z0, across = long ? b.z1 - b.z0 : b.x1 - b.x0, n = Math.max(1, Math.round(along / 3)), low = Math.min(y, y + up);
+      for (let i = 0; i < n; i++) { const u = (long ? b.x0 : b.z0) + (i + 0.5) * along / n, v = long ? (b.z0 + b.z1) / 2 : (b.x0 + b.x1) / 2; put(kit.flight, long ? u : v, low + (up > 0 ? i : n - 1 - i) * Math.abs(up) / n, long ? v : u, long ? (up > 0 ? 270 : 90) : up > 0 ? 180 : 0, [across / 1.8, Math.abs(up) / n / 1.8, along / n / 3]); }
+      out.gone.add(f);
     } else if (kit.treads && (f.look === 'steps' || f.look === 'ironstairs') && Math.min(Math.abs(ex), Math.abs(ez)) < 0.01 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
       // Whole slabs, one behind the other, half a step above and below the slope one walks on. They are floors like the paving they lead to, so the same stones go on over them.
       const long = Math.abs(ex) > Math.abs(ez), up = long ? ex : ez, n = Math.max(2, Math.round(Math.abs(up) / kit.treads)), low = Math.min(y, y + up), [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1];
@@ -224,8 +232,8 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     if (w.look === 'counter' && made(kit.counter)) { put(kit.counter, x, w.y0, z, turn, [long / 4.2, (w.y1 - w.y0) / 1.1, w.t]); out.gone.add(w); }
     if (w.look !== 'rail' || !made(kit.rail)) continue;
     // It stands on the floor, 0.2 above the foot of the wall. Beside stairs the wall is as high as its lower end and its upper end together (from a up to b): there the rail leans.
-    const n = Math.max(1, Math.round(long / 4)), foot = w.y0 + 0.2, up = Math.max(0, w.y1 - 1 - foot), rise = up > 0.3 ? up : 0, lean = Math.atan2(rise, long) * DEG, l = Math.hypot(long, rise) / n;
-    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n; put(kit.rail, w.a[0] + dx * u, foot + rise * u, w.a[1] + dz * u, turn, [l / 4, 1.02, 1], undefined, lean); }
+    const span = kit.span ?? 4, n = Math.max(1, Math.round(long / span)), foot = w.y0 + 0.2, up = Math.max(0, w.y1 - 1 - foot), rise = up > 0.3 ? up : 0, lean = Math.atan2(rise, long) * DEG, l = Math.hypot(long, rise) / n;
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n; put(kit.rail, w.a[0] + dx * u, foot + rise * u, w.a[1] + dz * u, turn, [l / span, 1.02, 1], undefined, lean); }
     out.gone.add(w);
   }
 
@@ -372,7 +380,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     }
     out.gone.add(w);
   }
-  for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1], undefined, p.lean ?? 0); }
+  for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, [1, 1, 1], undefined, p.lean ?? 0); if (p.tint && MODELS[p.model]) (out.parts[out.parts.length - 1].part as { color?: string }).color = p.tint; }
   // No two clocks tell the same time.
   let clocks = 0; for (const { part } of out.parts) { const p = part as { name: string }; if (p.name === 'p-clock') { const c = ' bcdefghi'[clocks++ % 9]; if (c !== ' ' && made('p-clock-' + c)) p.name = 'p-clock-' + c; } }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !p.turn[2] && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }

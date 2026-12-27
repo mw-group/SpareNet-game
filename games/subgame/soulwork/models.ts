@@ -203,8 +203,8 @@ const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: []
   tints: { roof: '#e2e0da', worn: '#8f897f', 'tread-0': '#d6d0c5', 'tread-1': '#b4ac9f', 'tread-2': '#f6f1e8', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
   things: { wardrobe: FIELD.things!.wardrobe, bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The chain: nothing but iron, and boards where somebody lives. */
-const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: LINKS,
-  tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#8d8272', straw: '#eed8ac', 'rag-0': '#b5ab95', 'rag-1': '#8f8b82', 'rag-2': '#96826c', 'rag-3': '#cbbfa6', 'rag-4': '#ece2d6', 'rag-5': '#f4eede' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
+const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: LINKS, flight: 'p-ironsteps', rail: 'p-irongallery', span: 2,
+  tints: { roof: '#b8b4ae', bright: '#ffffff', iron: '#e6e2dc', low: '#a8a49c', felt: '#8d8272', straw: '#eed8ac' }, things: { bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The Mud Bed: brown and wet, never black. Only the tips of the grass are green. */
 const MUD: Kit = { ...GATE, walls: {}, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, blocks: ROOTS,
   even: { looks: ['grass', 'bank'], share: 0.6 }, banks: { look: 'earth', t: 1.6, steps: [[2.5, 1.1, 'grass'], [7, 4.2, 'bank-1'], [14, 7.4, 'bank-2'], [26, 9.4, 'bank-3']] },
