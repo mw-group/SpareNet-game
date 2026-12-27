@@ -1,73 +1,15 @@
 // Playing together over the network: the engine side of engine/api/net.ts.
 //
-// The module is split in two. `Carrier` moves bytes and knows nothing about rooms on screen;
-// today there is one, speaking plain HTTP to the relay (server/relay.ts). Everything else here
-// (peers, rounds, clock, handlers) is carrier-independent, so another carrier can replace it.
+// The module is split in two. A `Carrier` moves bytes and knows nothing about rooms on screen
+// (engine/cocos/netline.ts: a WebSocket, and plain HTTP where there is none). Everything here
+// (peers, rounds, clock, handlers) is carrier-independent.
 
 import type { Off } from '../api/core';
 import type { Net, NetError, Peer, Room, Round } from '../api/net';
 import { GAME_ID } from './gameid';
+import { playConfig } from './config';
+import { httpCarrier, socketCarrier, type Carrier, type Item, type Snapshot, type Wire, type WirePeer, type WireRound } from './netline';
 import { registerModule } from './runtime';
-
-// ───── carrier ─────
-
-/** What the relay tells: one JSON object per event. Ordered ones carry `n`. */
-type Wire = Record<string, unknown> & { k: string; n?: number };
-type Snapshot = { code: string; max: number; me: string; token: string; peers: WirePeer[]; phase: 'lobby' | 'playing'; round: WireRound | null; n: number; now: number; taken?: number; replay?: Wire[] };
-type WirePeer = { id: string; seat: number; name: string; ready: boolean; host: boolean; here: boolean };
-type WireRound = { seed: number; at: number; data: unknown; players: WirePeer[] };
-type Item = Record<string, unknown> & { k: string; c?: number };
-
-interface Carrier {
-  create(game: string, name: string, max: number): Promise<Snapshot>;
-  join(game: string, code: string, name: string, token: string | null): Promise<Snapshot>;
-  /** Opens the down line. `after` is the last ordered event already known. */
-  listen(code: string, token: string, after: number, on: { event(e: Wire): void; line(state: 'down' | 'back' | 'lost'): void }): void;
-  /** Posts items upward. Resolves to the relay's clock, rejects when it did not get through. */
-  post(code: string, token: string, items: Item[]): Promise<number>;
-  close(): void;
-}
-
-function fail(reason: NetError['reason']): NetError {
-  const e = new Error('net: ' + reason) as NetError;
-  e.reason = reason;
-  return e;
-}
-
-function httpCarrier(base: string): Carrier {
-  let source: EventSource | null = null;
-  const ask = async (path: string, value: unknown) => {
-    let r: Response;
-    try { r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(value) }); }
-    catch { throw fail('offline'); }
-    const v = await r.json().catch(() => ({}));
-    if (!r.ok) throw fail((v as { reason?: NetError['reason'] }).reason ?? 'offline');
-    return v;
-  };
-  return {
-    create: (game, name, max) => ask('/create', { game, name, max }) as Promise<Snapshot>,
-    join: (game, code, name, token) => ask('/join', { game, code, name, token }) as Promise<Snapshot>,
-    listen(code, token, after, on) {
-      source?.close();
-      const s = new EventSource(`${base}/stream?code=${encodeURIComponent(code)}&token=${encodeURIComponent(token)}&after=${after}`);
-      source = s;
-      let wasDown = false;
-      s.onopen = () => { if (wasDown) { wasDown = false; on.line('back'); } };
-      s.onmessage = (m) => { try { on.event(JSON.parse(m.data) as Wire); } catch { /* not ours */ } };
-      s.onerror = () => {
-        if (source !== s) return;
-        // CLOSED means the relay refused for good (the seat is gone); otherwise the browser keeps trying by itself.
-        if (s.readyState === EventSource.CLOSED) on.line('lost');
-        else if (!wasDown) { wasDown = true; on.line('down'); }
-      };
-    },
-    post: async (code, token, items) => {
-      const v = await ask(`/send?code=${encodeURIComponent(code)}&token=${encodeURIComponent(token)}`, { m: items }) as { now: number };
-      return v.now;
-    },
-    close() { source?.close(); source = null; },
-  };
-}
 
 // ───── room ─────
 
@@ -82,7 +24,9 @@ class PeerImpl implements Peer {
 }
 
 class Core {
-  carrier: Carrier = httpCarrier(location.origin + '/net');
+  carrier: Carrier = socketCarrier(location.origin + '/net');
+  /** The place the game is served from may ask for plain HTTP only (config.json: { "net": { "socket": false } }). */
+  private plain = false;
   room: RoomImpl | null = null;
   /** A room that just ended still has its last events to hand out. */
   ending: RoomImpl | null = null;
@@ -110,6 +54,7 @@ class Core {
 
   async open(code: string | null, name: string, max: number): Promise<Room> {
     this.room?.leave();
+    if (!this.plain && (await playConfig()).net?.socket === false) { this.plain = true; this.carrier = httpCarrier(location.origin + '/net'); }
     const snap = code === null ? await this.carrier.create(GAME_ID, name, max) : await this.carrier.join(GAME_ID, code, name, this.remembered(code));
     this.remember(snap);
     this.ending = null;

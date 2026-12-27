@@ -8,6 +8,8 @@ export interface PlayConfig {
   analytics?: { url?: string };
   /** Where a running game asks the platform (engine/cocos/gate.ts). Without it games ask nobody. */
   gate?: { url?: string };
+  /** Playing together: `socket: false` keeps the games on plain HTTP instead of a WebSocket (engine/cocos/netline.ts). */
+  net?: { socket?: boolean };
 }
 
 let asked: Promise<PlayConfig> | null = null;
