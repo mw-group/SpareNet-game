@@ -44,7 +44,7 @@ export function deeds(weapon, { shield = 'lid', weight = 0, clothes = 'rags', st
 
 /** One who plays: is asked every step what he does now. `up`: the foes he has to do with. */
 export function fighter(who, style, r) {
-  const p = WHO[who], plans = new Map(); let side = 1, bound = 9, round = 0, seen = null, waited = 0, blood = 0; const beat = { t: 9, err: 0 };
+  const p = WHO[who], plans = new Map(), knowers = new Map(); let side = 1, bound = 9, round = 0, seen = null, waited = 0, blood = 0; const beat = { t: 9, err: 0 };
   return ({ field, h, up, build, lumps, cords = [] }) => {
     const mv = (b) => (b.stance === 'act' ? SORTS[b.sort].moves[b.move] : null);
     const dist = (b) => Math.hypot(b.x - h.x, b.z - h.z) - b.r - h.r;
@@ -84,6 +84,19 @@ export function fighter(who, style, r) {
       if (range && (!danger || left < danger.left)) danger = { b, m, left, plan: plans.get(key) };
     }
     // Tied: a heavy blow as soon as the rope is tight. Slack, he pulls it tight first, unless it leads to the one he wants to strike anyway.
+    // One that has grown into the ground turns slowly: whoever knows that walks round behind it, close by, and strikes from there.
+    if (t.sort === 'planted' && who !== 'masher') {
+      if (!knowers.has(t.id)) knowers.set(t.id, (r(), r(), r(), r(), r() < p.knows)); // the first draws of a seed are always small
+      if (knowers.get(t.id)) {
+        const m = mv(t), at = bearing(t, h), out = angle(at - t.face), from = m?.path ? Math.sign(m.path[0]) : 0, turn = m && from && t.t < m.miss ? -from : out < 0 ? -1 : 1, R = Math.hypot(h.x - t.x, h.z - t.z);
+        if (h.hp < h.hpMax * 0.5 && h.drinks > 0) { if (R > 4.3) w.drink = able; else go(to + Math.PI); return w; }
+        if (danger && danger.plan.read && danger.left < 0.18 + danger.plan.err && danger.left > -0.1 && Math.abs(out) < 100 && !danger.plan.done) { w.roll = true; go((at + 90 * turn) / DEG); if (able) danger.plan.done = true; return w; }
+        if (R > 4.4 && !m) { go(to); return w; }
+        if (R > 2.1) { if (m && t.t < m.miss && Math.abs(out) < 100) go(to + Math.PI); else go(to); return w; }
+        if (Math.abs(out) > 65 && h.stamina > (first.cost ?? 18) + 4 && R < reach + t.r + h.r) { w.light = true; go(to, 0.05); return w; }
+        go((at + 90 * turn) / DEG + (R > 1.75 ? turn * 0.6 : R < 1.35 ? -turn * 0.5 : 0), 1); return w;
+      }
+    }
     const tie = F.rope(h), pressed = danger && danger.plan.read && danger.left < 0.5; if (!tie) bound = 9;
     if (tie && bound > 8) bound = r() < p.knows ? p.late * 2 : 0.6;
     // Ropes of others: he goes to the next one whenever nothing comes, and strikes it through.

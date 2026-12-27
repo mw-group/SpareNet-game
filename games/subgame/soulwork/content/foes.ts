@@ -601,8 +601,8 @@ const inverted: Sort = {
   phases: [phase(1, 2.7, [0, 0.4], [1.0, 2.0])],
   moves: table([
     // The shadow stands still on him: both hands let go, a breath, and it hangs down to his shoulders. The hands are at his height then, and they stay there.
-    move('drop', 0.95, 1.1, 2.9, 0.95, 180, 38, { shape: 'burst', grab: true, hold: 1.0, turn: 0, lock: 0, soft: 1.12, taken: 1.25 }),
-    move('leap', 0.9, 1.15, 1.7, 1.2, 60, 33, { grab: true, hold: 0.8, step: 2.4, from: 0.62, to: 1.0, turn: 120, lock: 0.6 }),
+    move('drop', 0.95, 1.1, 2.9, 0.95, 180, 57, { shape: 'burst', grab: true, hold: 1.0, turn: 0, lock: 0, soft: 1.12, taken: 1.25 }),
+    move('leap', 0.9, 1.15, 1.7, 1.2, 60, 50, { grab: true, hold: 0.8, step: 2.4, from: 0.62, to: 1.0, turn: 120, lock: 0.6 }),
     // No ceiling: it lies in the air and holds on to whatever stands there.
     move('cling', 0.2, 0.2, 3.6, 0, 0, 0, { turn: 0, lock: 0, soft: 0.1, taken: 1.4, open: true }),
     move('climb', 1.0, 1.0, 1.7, 0, 0, 0, { turn: 0, lock: 0, taken: 1.1 }),
@@ -629,14 +629,15 @@ const sweeper: Sort = {
 
 /** 打结的. Ties up everybody so that nobody gets lost. Its answer: aside while its hand goes round; tied, pull the rope tight and strike it. */
 const knotter: Sort = {
-  id: 'knotter', hp: 65, radius: 0.45, poise: 35, tall: 1.25, firm: 0, mass: 1, taken: 1, weight: 2, sight: 13, view: 80, hears: 4, turn: 220, back: true,
+  id: 'knotter', hp: 65, radius: 0.45, poise: 60, tall: 1.25, firm: 0, mass: 1, taken: 1, weight: 2, sight: 13, view: 80, hears: 4, turn: 220, back: true,
   phases: [phase(1, 2.2, [3.6, 6.4], [0.9, 1.8])],
   moves: table([
     // The hand goes round twice above its head, then once more, and it flies.
     move('noose', 1.0, 1.05, 2.2, 0, 0, 0, { force: 1, push: 0, guard: 0, turn: 200, lock: 0.9, soft: 1.1, taken: 1.1, lob: { what: 'noose', speed: 9, r: 0.35 }, ropes: { long: 4, stays: 8 } }),
-    move('slap', 0.6, 0.74, 1.7, 1.6, 50, 22, { parry: true, turn: 200, lock: 0.42, soft: 0.8 }),
+    // It begins while he is still coming, and takes one step: whoever is already striking would only break it.
+    move('slap', 0.6, 0.74, 1.7, 1.7, 50, 34, { parry: true, step: 1.0, from: 0.3, to: 0.58, turn: 200, lock: 0.42, soft: 0.8 }),
   ]),
-  choices: [{ do: 'noose', gap: [1.1, 9], side: [0, 40], weight: 3, cool: 11.5, open: true, seen: 100 }, { do: 'slap', gap: [0, 1.2], side: [0, 60], weight: 2, cool: 2.2 }],
+  choices: [{ do: 'noose', gap: [1.1, 9], side: [0, 40], weight: 3, cool: 11.5, open: true, seen: 100 }, { do: 'slap', gap: [0, 2.2], side: [0, 60], weight: 4, cool: 2.2 }],
   links: [],
 };
 
