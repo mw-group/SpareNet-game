@@ -192,8 +192,9 @@ export class Figure {
     if (flies) { l.play(clip, { loop: false, fade: 0, restart: anew, flow: false }); l.speed = 0; l.time = t; }
   }
 
-  /** What his weapon shows of its state: whether there is lead in the ladle, whether the iron is hot, whether the noose is on the spool, and the pan of the scale, which stands out straight while it strikes. */
-  tend(full: boolean, hot: boolean, cut: Cut | null): void {
+  /** What his weapon shows of its state: whether there is lead in the ladle, whether the iron is hot, whether the noose is on the spool, whether the mould has the print of a blow, and the pan of the scale, which stands out straight while it strikes. */
+  tend(full: boolean, hot: boolean, cut: Cut | null, printed = false): void {
+    if (this.held.left === 'half-mold' && MODELS['held-half-mold']) this.in.left?.show('print', printed);
     const t = this.in.right, b = this.body; if (!t || !b || !MODELS['held-' + this.held.right]) return;
     if (this.held.right === 'ladle') t.show('lead', full);
     if (this.held.right === 'smoothing-iron') t.show('sole', hot);

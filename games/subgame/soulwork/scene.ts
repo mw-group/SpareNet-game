@@ -271,7 +271,7 @@ export class Scene {
     if ([...this.built.values()].some((b) => b.needs.includes(file))) return false;
     const of = (p: { sort: string }): boolean => p !== this.hero && filesOf(p.sort).includes(file), off = (p: Puppet | BoxFoe | Figure | Family): void => { if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); };
     for (const [i, p] of this.bodies) if (of(p)) { off(p); this.bodies.delete(i); } this.spare = this.spare.filter((p) => { if (of(p)) off(p); return !of(p); });
-    for (const p of this.people) if (p.man && folkOf(p.place.who).includes(file)) { p.man.remove(); p.man = null; }
+    for (const p of this.people) if (p.man && folkOf(p.place.who).includes(file)) { p.man.remove(); p.man = null; } if (file === 'pair') this.chain.strip();
     this.guide.strip(file); this.leads.strip(file); if (file === 'held-pillow') { for (const it of this.soft) it.remove(); this.soft = []; } return true;
   }
   /** Everybody whose file may be needed here. */
@@ -514,7 +514,8 @@ export class Scene {
     for (const p of this.people) {
       const w = this.world, who = p.place.who; if (w.folk?.gone(who, w.deeds)) { if (this.seenOnce && !p.it.visible) w.unseen.add(who); } else if (w.unseen.has(who) && (!this.seenOnce || !this.inView(p.it, look))) w.unseen.delete(who);
       const it = p.it, of = PEOPLE[p.place.who], there = (this.world.there(p.place) && (!of || this.shown(p, look, dt))) || (it.visible && this.seenOnce && this.inView(it, look)); if (it.visible !== there) it.visible = there;
-      if (of && !p.man && this.near.has([of.model])) p.man = this.stage.add(of.model, { parent: it }); const man = p.man; if (!there || !man?.clips.length) continue;
+      if (of && !p.man && this.near.has([of.model])) { if (of.hung) { this.chain.men(it, true, this.speaker === who, dt); continue; } p.man = this.stage.add(of.model, { parent: it }); if (of.stands) this.chain.short(it); } const man = p.man; if (!there || !man?.clips.length) continue;
+      if (of?.stands) { man.play(of.stands, { loop: true, fade: 0.25 }); continue; }
       const far = Math.hypot(it.x - h.x, it.z - h.z), b = of?.bears; if (b && !p.given && !p.clip && w.did(b.after) && Math.abs(it.y - h.y) < 1.5 && (this.speaker === who || (far < 7 && this.inView(it, look)))) { p.given = true; p.clip = b.clip; p.t = 0; }
       if (!p.clip && blade && !(b && p.given) && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }
       if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
@@ -661,7 +662,7 @@ export class Scene {
     const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', ...this.leads.needs(w)]), w.ground);
-    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) ? '' : this.arms.right, w.hero.lying ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.dress(show); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) ? '' : this.arms.right, w.hero.lying ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.dress(show); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     for (const f of w.foes) {

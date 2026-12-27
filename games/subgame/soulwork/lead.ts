@@ -17,7 +17,7 @@ const LAYER = 0.007;
 const COVERS = 0.3;
 
 export class Lead {
-  private stage: Stage3D; private strips: Thing[] = []; private lying: Thing[] = []; private flies: Thing[] = []; private stuck = new Map<number, Thing[]>(); private blocks: { it: Thing; dark: Thing }[] = []; private legs: Thing[] = []; private post: Thing | null = null; private slab: Thing | null = null; private over = 0; private made = new Set<string>();
+  private stage: Stage3D; private strips: Thing[] = []; private lying: Thing[] = []; private flies: Thing[] = []; private stuck = new Map<number, Thing[]>(); private blocks: { it: Thing; dark: Thing }[] = []; private legs: Thing[] = []; private post: Thing | null = null; private slab: Thing | null = null; private over = 0; /** The slab is still the plain one, for its file had not come. */ private bare = false; private made = new Set<string>();
   private shins: () => Thing[]; private there: (file: string) => boolean;
   /** `shins`: the bones of his lower legs. `there`: whether that file has been fetched. */
   constructor(stage: Stage3D, shins: () => Thing[], there: (file: string) => boolean) { this.stage = stage; this.shins = shins; this.there = there; }
@@ -26,6 +26,7 @@ export class Lead {
   /** That file goes: whatever is made of it is taken off, and made anew when it is wanted. */
   strip(file: string): void {
     if (file === 'held-prop-post') { this.post?.remove(); this.post = null; }
+    if (file === 'held-paving-shield') { this.slab?.remove(); this.slab = null; }
     if (file === 'held-casting-spike') { for (const it of [...this.lying, ...this.flies, ...[...this.stuck.values()].flat()]) it.remove(); this.lying = []; this.flies = []; this.stuck.clear(); }
   }
 
@@ -34,9 +35,9 @@ export class Lead {
 
   /** Shapes are made the first time that somebody needs them. */
   private add(name: 'cold' | 'nail' | 'block' | 'coat' | 'post' | 'slab' | 'shade', at?: Thing): Thing {
-    const s = this.stage, own = name === 'nail' ? 'held-casting-spike' : name === 'post' ? 'held-prop-post' : '';
+    const s = this.stage, own = name === 'nail' ? 'held-casting-spike' : name === 'post' ? 'held-prop-post' : name === 'slab' ? 'held-paving-shield' : '';
     // The weapon itself, which runs along its y from the hand.
-    if (own && MODELS[own] && this.there(own)) { const it = s.add(null, at ? { parent: at } : {}); solid(s.add(own, name === 'nail' ? { parent: it, rx: 90, z: -0.11 } : { parent: it, y: 0.6 }), own); return it; }
+    if (own && MODELS[own] && this.there(own)) { const it = s.add(null, at ? { parent: at } : {}); if (name === 'slab') { solid(s.add(own, { parent: it, rx: -90 }), own).scale(1.1, 1.9, 1); return it; } solid(s.add(own, name === 'nail' ? { parent: it, rx: 90, z: -0.11 } : { parent: it, y: 0.6 }), own); return it; }
     if (name !== 'shade' && !this.made.has(name)) {
       this.made.add(name);
       if (name === 'cold') s.model('cold-lead', [{ kind: 'box', size: [1, 0.03, 1], at: [0, 0, 0.5], color: '#4d4b47' }, { kind: 'box', size: [0.84, 0.03, 0.96], at: [0, 0.012, 0.5], color: '#b9b6af' }]);
@@ -56,7 +57,7 @@ export class Lead {
     const h = w.hero, p = w.parts;
     // The post he drove into the ground, standing or fallen over; the slab over him while he lies.
     const post = p.post(h); if (post || this.post?.visible) { const it = this.post ??= this.add('post'); if (it.visible !== !!post) it.visible = !!post; if (post) { it.x = post.x; it.z = post.z; it.y = post.y + (post.down ? 0.1 : -0.15); it.rx = post.down ? 90 : 0; it.ry = post.x * 50; } }
-    this.over = Math.max(0, Math.min(1, this.over + (h.lying ? dt : -dt) / COVERS)); if (this.over || this.slab?.visible) { const it = this.slab ??= this.add('slab'), on = this.over > 0; if (it.visible !== on) it.visible = on; it.x = h.x; it.z = h.z; it.y = h.y + 0.42 + (1 - this.over) * 0.5; it.ry = h.face; it.rx = (1 - this.over) * -60; }
+    this.over = Math.max(0, Math.min(1, this.over + (h.lying ? dt : -dt) / COVERS)); if (this.slab && this.bare && this.there('held-paving-shield')) { this.slab.remove(); this.slab = null; } if (this.over || this.slab?.visible) { if (!this.slab) this.bare = !this.there('held-paving-shield'); const it = this.slab ??= this.add('slab'), on = this.over > 0; if (it.visible !== on) it.visible = on; it.x = h.x; it.z = h.z; it.y = h.y + 0.42 + (1 - this.over) * 0.5; it.ry = h.face; it.rx = (1 - this.over) * -60; }
     this.row(p.pools(h), this.strips, () => this.add('cold'), (it, q) => { const k = Math.min(1, q.left / DRIES); it.x = q.x; it.y = q.y + 0.01 + (q.id % 6) * LAYER; it.z = q.z; it.ry = q.face; it.scale(Math.max(0.05, q.wide * k), 1, q.long); });
     this.row(p.nails(h).flatMap((n) => Array.from({ length: Math.min(3, n.count) }, (_, i) => ({ ...n, i }))), this.lying, () => this.add('nail'), (it, q) => { it.x = q.x + (q.i - 1) * 0.13; it.y = q.y + 0.05; it.z = q.z + (q.i % 2) * 0.1; it.ry = q.x * 200 + q.i * 70; });
     this.row((p.flying() as readonly Shot[]).filter((s) => s.what === 'casting-spike'), this.flies, () => this.add('nail'), (it, s) => { it.x = s.x; it.y = s.y; it.z = s.z; it.ry = Math.atan2(s.vx, s.vz) * DEG; it.rx = -Math.atan2(s.vy, Math.hypot(s.vx, s.vz)) * DEG; });

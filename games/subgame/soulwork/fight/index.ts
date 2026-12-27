@@ -433,6 +433,8 @@ export function nails(h: HeroBody): readonly { x: number; y: number; z: number; 
 export function stuckIn(b: Body): number { return mind(b).stuck; }
 /** Whether his ladle still has something in it. */
 export function ladleful(h: HeroBody): boolean { return !mind(h).poured; }
+/** Whether his shield has the print of a blow. */
+export function printed(h: HeroBody): boolean { return !!mind(h).print; }
 /** Whether a thing makes no sound where it falls, and lies there. */
 export function soft(what: string): boolean { return !!C.toss.things?.[what]?.lies; }
 /** What lies about and will break a fall. */
