@@ -140,7 +140,7 @@ const g = build(7, { flights: 6, outer: [[9.2, 11.8, RISE * 6, 3.4]] }); g.soft(
   pad(258, -2.5, 267, 6.5, y, 'wood', IR); wall(267, -2.5, 267, 6.5, y, 4, { ...IRON, gaps: [[0.4, 3, 3.2]] }); wall(258, 6.5, 267, 6.5, y, 4, IRON); wall(258, -2.5, 267, -2.5, y, 4, IRON); wall(258, -2.5, 258, 6.5, y, 4, { ...IRON, gaps: [[2.8, 6.2, 3.4]] }); low(258, 0.3, 258, 3.7, y); pad(257.6, -2.9, 266.7, 6.9, y + 4.3, 'roof', { thick: 0.3 });
   block(265, 5, 266.4, 6.2, y, 0.8, 'table'); /* Three studs for whoever goes to the end of the rooms (docs/NUMBERS.md 18). */ item('rivet-1', 'rivet', 282.5, 52.6, -5); item('rivet-2', 'rivet', 295, 76.4, -14.5); item('rivet-3', 'rivet', 282.5, 147.8, -5);
 item('check-book', 'check-book', 264.2, y, 5.4); sign('look-hatch', 264.6, y, -1.4, 180); block(263.8, -2.2, 265.6, -1.9, y, 3.4, 'iron'); prop('p-hatch', 264.7, y + 0.5, -1.81); prop('p-hatchleaf', 265.32, y + 0.5, -1.84);
-  lift('cable', [40, 56, 3.4], [260, y, 2], 270, { first: 'high', one: true, to: 'street', when: [2, 3] });
+  lift('cable', [40, 56, 3.4], [258.9, y, 2], 270, { first: 'high', one: true, to: 'street', when: [2, 3] });
 }
 // What they stuffed in where iron rubs on iron, right over the heads of those below: rags, work clothes, coats, a quilt, a dress. In the last link there is nothing.
 for (const [k, what, tint] of [[2, 'a', '#b5ab95'], [3, 'b', '#8f8b82'], [4, 'b', '#96826c'], [5, 'c', '#cbbfa6'], [6, 'a', '#b5ab95']]) for (const q of [-1, 1]) for (let i = 0; i < 6; i++) {
