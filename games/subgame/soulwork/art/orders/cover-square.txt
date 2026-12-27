@@ -1,6 +1,8 @@
-THE ORDER: make a finished picture taller. refs/cover.png is the accepted cover of the game, 1672 x 941. refs/canvas.png is the same picture laid on a square sheet; the grey field above it and the grey field below it are still empty.
+THE ORDER: make a finished picture taller. refs/cover.png is the accepted cover of the game, 1680 x 945. refs/canvas.png is its larger part laid on a square sheet; the grey field above it and the grey field below it are still empty.
 Paint square.png: refs/canvas.png with both empty fields filled, square, at least 1024 x 1024. EDIT refs/canvas.png with the image tool, do not compose anything new. The accepted picture in the middle must stay where it is and as it is, in every shape: the
-scale, the iron weight, the person on the raised pan, the lamp. (A program lays the original over your picture afterwards, so nothing may be moved, made larger or smaller, or go on beyond the edge of the original.)
-ABOVE: nothing but the same empty, pale, faintly grained paper-mist, the same light as at the upper edge of the original; quiet and even, a title is written there later. No birds, no clouds with edges, no beam, no ropes, nothing hangs from above.
-BELOW: the same soft low mist as at the lower edge of the original, a little denser downwards, in which the foot of the wooden post and the sunken pan are lost. No ground, no water, no rocks, no reflections, no new things.
-At the two seams there must be no line and no change of tone. No writing, no frame, no signature. Look at square.png beside refs/canvas.png before you finish: is everything in the middle in its place, are both seams invisible?
+great beam, the white city on its bowl, the pillar of rock, the person, the lamp, the ledge. (A program lays the original over your picture afterwards, so nothing may be moved, made larger or smaller.)
+ABOVE: nothing but the same empty, pale, faintly grained paper-mist, the same light as at the upper edge of the original; quiet and even, a title is written there later. The tip of the beam ends inside the original: nothing goes on above it, no chains, no
+ropes, no clouds with edges, no birds.
+BELOW: what is cut off at the lower edge goes on naturally: the dark painted rock of the ledge runs on downwards with the same dry brush, wider and calmer, and is lost a little in mist at the very bottom; at the left the one great chain and the mist go on
+downwards and fade away. No ground, no water, no new things, nobody else.
+At the two seams there must be no line, no change of tone and no shape that breaks off. No writing, no frame, no signature. Look at square.png beside refs/canvas.png before you finish: is everything in the middle in its place, are both seams invisible?

@@ -1,12 +1,12 @@
 """The cover of the game in its shapes and languages: python3 art/cover.py
-The painting the owner chose is art/cover/cover.png, 1672 x 941: nobody paints over it. art/cover/square.png is the same painting with more sky and more mist (orders/cover-square.txt);
+The painting the owner chose is art/cover/cover.png, 1680 x 945: nobody paints over it. art/cover/square.png is the same painting with more sky and more mist (orders/cover-square.txt);
 the first is laid back over it here, so that every shape and light in it stays what it was. The titles are those of the title screen, art/cover/title-{zh,ja,en}.png, black on white.
 Writes art/cover/out/{wide,square}-{zh,ja,en}.jpg and icon.png."""
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 HERE = Path(__file__).resolve().parent / 'cover'; OUT = HERE / 'out'; OUT.mkdir(exist_ok=True)
-LEFT, TOP, SIDE = 96, 360, 1480  # where the painting lies on the square: from its point LEFT on, TOP points down
+LEFT, TOP, SIDE = 240, 330, 1440  # where the painting lies on the square: from its point LEFT on, TOP points down
 SEAM = 60                        # over so many points at its upper and lower edge it goes over into the added part
 
 def title(lang):
@@ -37,9 +37,9 @@ wide = Image.open(HERE / 'cover.png').convert('RGB'); part = wide.crop((LEFT, 0,
 ramp = np.full(wide.height, 255.0); edge = np.linspace(0, 255, SEAM); ramp[:SEAM] = edge; ramp[-SEAM:] = edge[::-1]
 square = more.copy(); square.paste(part, (0, TOP), Image.fromarray(np.repeat(ramp[:, None], SIDE, 1).astype(np.uint8)))
 same = np.abs(np.asarray(square)[TOP + SEAM:TOP + wide.height - SEAM].astype(int) - np.asarray(part)[SEAM:-SEAM].astype(int)).max(); assert same == 0, same
-WIDE = {'zh': (84, 56, 702, 1), 'ja': (84, 56, 702, 1), 'en': (84, 48, 620, 2)}; SQUARE = {'zh': (110, 96, 1260, 1), 'ja': (110, 96, 1260, 1), 'en': (110, 90, 960, 2)}
+WIDE = {'zh': (84, 56, 702, 1), 'ja': (84, 56, 702, 1), 'en': (84, 48, 620, 2)}; SQUARE = {'zh': (84, 68, 1040, 1), 'ja': (84, 68, 1040, 1), 'en': (84, 68, 860, 2)}
 for lang in ('zh', 'ja', 'en'):
     t = title(lang)
     for name, base, (x, y, w, rows) in (('wide', wide, WIDE[lang]), ('square', square, SQUARE[lang])): p = base.copy(); lay(p, t, x, y, w, rows); p.save(OUT / f'{name}-{lang}.jpg', quality=92, subsampling=0)
-# The icon: the person on the raised pan, the ropes running together above; no words. It must still be read at 48 points.
-wide.crop((1061, 122, 1561, 622)).resize((512, 512), Image.LANCZOS).save(OUT / 'icon.png')
+# The icon: the person and the lamp; no words. It must still be read at 48 points.
+wide.crop((960, 476, 1340, 856)).resize((512, 512), Image.LANCZOS).save(OUT / 'icon.png')
