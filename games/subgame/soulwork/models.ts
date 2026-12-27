@@ -252,10 +252,10 @@ const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [
 /** The Mud Bed: brown and wet, never black. Only the tips of the grass are green. */
 const MUD: Kit = { ...GATE, walls: {}, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, blocks: ROOTS,
   even: { looks: ['grass', 'mud', 'bank'], share: 0.6, flat: ['bank', 'water'] }, banks: { look: 'earth', t: 1.6, steps: [[2.5, 1.1, 'bank-0'], [7, 4.2, 'bank-1'], [14, 7.4, 'bank-2'], [26, 9.4, 'bank-3']] },
-  tints: { grass: '#f4efef', 'bank-0': '#e6e0dc', 'bank-1': '#eeeae9', 'bank-2': '#f7f4f3', 'bank-3': '#ffffff', mud: '#e2dddb', earth: '#bfb3a2', water: '#eae6e0', shaft: '#cfc9be', cliff: '#a99a86', beam: '#a08c76', root: '#94826e', blade: '#a3a274', stone: '#c9c4ba', lead: '#a8a7a5' } };
+  tints: { grass: '#f4efef', 'bank-0': '#e6e0dc', 'bank-1': '#eeeae9', 'bank-2': '#f7f4f3', 'bank-3': '#ffffff', mud: '#e2dddb', earth: '#bfb3a2', water: '#fbf7f0', shaft: '#cfc9be', cliff: '#a99a86', beam: '#a08c76', root: '#94826e', blade: '#a3a274', stone: '#c9c4ba', lead: '#a8a7a5' } };
 /** The top of the pillar, and the beam: old stone, paper up to the ceiling, then wood in iron and nothing else. */
 const BEAM: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, treads: TREAD, blocks: BEAMS,
-  tints: { shaft: '#dcd8d0', roof: '#8f8a82', planks: '#cdc6ba', steps: '#d9d5cd', paper: '#fffaf0', beam: '#a39a90', pan: '#f2efea', iron: '#cfcac3', ironstairs: '#cfcac3', low: '#b4b0a9', wood: '#a89d90', bright: '#ffffff', worn: '#c9c3b8', 'page-0': '#f6f0e4', 'page-1': '#e6ddcc', 'page-2': '#fffbf2', 'page-3': '#d8cebc' } };
+  tints: { shaft: '#dcd8d0', roof: '#8f8a82', planks: '#cdc6ba', steps: '#d9d5cd', paper: '#fffaf0', beam: '#a39a90', pan: '#e2e8ec', iron: '#bfc6cb', ironstairs: '#c6cbce', low: '#b4b0a9', wood: '#a89d90', bright: '#ffffff', worn: '#c9c3b8', 'page-0': '#f6f0e4', 'page-1': '#e6ddcc', 'page-2': '#fffbf2', 'page-3': '#d8cebc' } };
 export const KITS: Record<string, Kit> = { street: STREET, high: HIGH, chain: CHAIN, mud: MUD, beam: BEAM,
   // The corner between the end of the shed's wall and the post before it is broken: in the shade it looked like a gap.
   gate: { ...GATE, blocks: [{ look: 'wall', size: [0.22, 3.6, 0.22], at: [11.105, 3.8, -187.755], turn: [0, 45, 0] },

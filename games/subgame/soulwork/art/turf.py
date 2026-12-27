@@ -15,7 +15,7 @@ def toned(p):
 
 Image.fromarray(np.clip(toned(m) + 0.5, 0, 255).astype(np.uint8)).save(f'{DST}/meadow.jpg', quality=88, subsampling=0)
 # The hollow lies on the meadow without an edge: outside its ring it fades away.
-h = toned(read('hollow', 512)); y, x = np.mgrid[:512, :512] / 511 - 0.5; r = np.hypot(x / 0.25, (y - 0.01) / 0.385); a = np.clip((1.3 - r) / 0.24, 0, 1); a = a * a * (3 - 2 * a)
+h = toned(read('hollow', 512)); h = MEAN + (h - MEAN) * np.where(h.mean(2, keepdims=True) < MEAN.mean(), 1.12, 1); y, x = np.mgrid[:512, :512] / 511 - 0.5; r = np.hypot(x / 0.25, (y - 0.01) / 0.385); a = np.clip((1.3 - r) / 0.24, 0, 1); a = a * a * (3 - 2 * a)
 Image.fromarray(np.clip(np.dstack([h, a * 255]) + 0.5, 0, 255).astype(np.uint8)).save(f'{DST}/hollow.png')
 # The line along the water is wet earth, not black.
 s = np.asarray(Image.open(f'{DST}/shore.png').convert('RGBA')).copy(); s[..., :3] = (112, 99, 88); Image.fromarray(s).save(f'{DST}/shore.png')
