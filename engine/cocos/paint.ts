@@ -124,5 +124,8 @@ registerModule('paint', (rt: Runtime) => ({
       rt.imageChanged(name);
       m.frame.destroy(); m.texture.destroy();
     },
+    screen(width: number, height: number): Promise<PixelData | null> {
+      return rt.still(whole(width, 'paint.screen: width'), whole(height, 'paint.screen: height'));
+    },
   },
 }));

@@ -593,6 +593,30 @@ export class Runtime {
     });
   }
 
+  /** The next frame as it is drawn, all of `full`, scaled to width x height and without the on-screen controls. Null when it cannot be read. */
+  still(width: number, height: number): Promise<{ width: number; height: number; data: Uint8ClampedArray } | null> {
+    return new Promise((done) => {
+      const canvas = game.canvas;
+      if (!canvas || typeof document === 'undefined') { done(null); return; }
+      const shown = this.controlsNode.active;
+      this.controlsNode.active = false;
+      // As in snapshot: only safe to read in the moment after it was made.
+      director.once(Director.EVENT_AFTER_DRAW, () => {
+        this.controlsNode.active = shown;
+        try {
+          const k = Math.min(canvas.width / this.def.screen.width, canvas.height / this.def.screen.height);
+          const w = Math.min(canvas.width, this.full.width * k), h = Math.min(canvas.height, this.full.height * k);
+          const out = document.createElement('canvas');
+          out.width = width; out.height = height;
+          const pen = out.getContext('2d', { willReadFrequently: true })!;
+          pen.imageSmoothingQuality = 'high';
+          pen.drawImage(canvas, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h, 0, 0, width, height);
+          done({ width, height, data: pen.getImageData(0, 0, width, height).data });
+        } catch { done(null); }
+      });
+    });
+  }
+
   private unloaders = new Map<string, () => void>();
   /** Modules that keep something made from a file are told before the file goes. A throw stops the release. */
   readonly releasing = new Set<(name: string) => void>();

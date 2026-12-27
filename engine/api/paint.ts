@@ -36,4 +36,11 @@ export interface Paint {
   write(name: string, pixels: PixelData, size?: { width: number; height: number }): void;
   /** Gives the memory of a picture made with write back. Actors that still show it keep what they show. */
   drop(name: string): void;
+  /**
+   * The picture of the next frame, all of `ctx.screen.full`, scaled to width x height; without the on-screen
+   * controls. For one picture that has to go over into another: lay it over everything with pixels.ts, change what
+   * is behind it, and let it go bit by bit. Reading it back stops the machine for a moment, so ask once and not
+   * every frame. Null where it cannot be read; nothing comes while the page is hidden.
+   */
+  screen(width: number, height: number): Promise<PixelData | null>;
 }
