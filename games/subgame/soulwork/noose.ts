@@ -11,7 +11,7 @@ export const LEAVES = 0.5; const THERE = 0.64, BACK = 0.95, WOUND = 1.45, FAR = 
 /** How high it sits on whom it holds, as a part of his height. */
 const WAIST = 0.55;
 /** Where the spool is while he throws: seconds into the blow, metres before him, metres above the ground. It follows the clip he throws with; another clip wants other numbers. */
-const SPOOL: [t: number, out: number, up: number][] = [[0.5, 0.2, 2.15], [0.56, 0.3, 1.9], [0.62, 1, 0.7], [0.7, 1.05, 0.6], [0.8, 1.05, 0.6], [1.05, 0.55, 0.95], [1.5, 0.45, 1]];
+const SPOOL: [t: number, out: number, up: number][] = [[0.5, 1.04, 1.39], [0.7, 1.04, 1.39], [0.8, 0.91, 1.26], [0.95, 0.23, 0.94], [1.05, 0.23, 0.94], [1.2, 0.58, 0.99], [1.35, 0.61, 0.91], [1.5, 0.58, 0.83]];
 const PAINT = '#4b453d', THICK = 0.02, PIECES = 4;
 
 /** How far from the hand the empty noose is, or -1 while it is in the hand. */
