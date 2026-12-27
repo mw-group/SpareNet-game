@@ -5,7 +5,7 @@
 | 目录 | 名字 | 做什么 | 地址 |
 |---|---|---|---|
 | `site/` | sparenets-game-site | 网站页面（`web/dist`）和接口（`server/app.ts`），上线前要输密码 | nendory.com |
-| `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），围观直播（`/live/`），关口（`/gate/`），给游戏的设置（`config.json`）；不带登录和付款 | 买域名之前用免费的 workers.dev 地址 |
+| `play/` | sparenets-game-play | 运行游戏，联机房间（`/net/`），围观直播（`/live/`），关口（`/gate/`），给游戏的设置（`config.json`）；不带登录和付款 | play.nendory.com（旧的 workers.dev 地址还能用） |
 | `builder/` | sparenets-game-builder | 生成服务：在容器里跑完整的生成流程（`gen/`），包括编译 | 没有对外地址 |
 
 用到的资源：R2 桶 `game-projects`（私有，工作台里每个游戏的工程文件）、`game-builds`（编译好的游戏），D1 数据库 `game-db`。
@@ -132,5 +132,4 @@ node release.mjs --site --builder
 - 给 App 发通知：在 `deploy/site` 里运行 `wrangler secret put FIREBASE_SERVICE_KEY < 服务账号文件.json`（Firebase 的服务账号 JSON，整份），由本人放。不放时管理页显示“还没开通”。
 - 素材上传：接口还没有。头像存在 D1 里，不需要 R2。
 - 线上管理员：`server/config.ts` 的 `SUPER_ADMINS` 里的账号，登录后自动成为超级管理员。
-- 游戏运行域名：买好以后在 `play/wrangler.jsonc` 加 `routes`，把 `workers_dev` 改成 `false`。
 - 游戏运行地址没有密码：浏览器不允许在内嵌页面里弹密码框。不能被搜索引擎收录，也只能嵌在我们的网站里，但知道地址的人可以直接打开。

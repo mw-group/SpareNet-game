@@ -270,8 +270,16 @@ const gameConfig = {
 say('address for playing games');
 console.log(adsense ? `advertising: AdSense ${ad.VITE_ADSENSE_CLIENT}${ad.VITE_AD_TEST === 'on' ? ', test ads' : ''}` : 'advertising: none');
 console.log(gated ? 'gate: on' : 'gate: off, GATE_MASTER is not set');
-const play = /https:\/\/sparenets-game-play\.[a-z0-9.-]+\.workers\.dev/.exec(wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: join(here, 'play') }).out)?.[0];
-if (!play) fail('wrangler did not print the workers.dev address of sparenets-game-play.');
+const play = 'https://' + /"pattern": "([a-z0-9.-]+)"/.exec(readFileSync(join(here, 'play', 'wrangler.jsonc'), 'utf8'))[1];
+wrangler(['deploy', '--var', `CONFIG:${JSON.stringify(gameConfig)}`], { cwd: join(here, 'play') });
+// The website sends every player there, so it is built only once the address answers. A new one needs some minutes for its name and certificate.
+let answers = '';
+for (let i = 0; i < 60; i++) {
+  try { const r = await fetch(`${play}/config.json`); await r.json(); answers = r.ok ? 'yes' : ''; } catch { answers = ''; }
+  if (answers) break;
+  await new Promise((r) => setTimeout(r, 10_000));
+}
+if (!answers) fail(`${play} does not answer yet. The website was not changed and still uses the address it had. Start again in some minutes.`);
 console.log(play);
 
 say('website');

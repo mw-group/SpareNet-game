@@ -1,10 +1,11 @@
-// Serves built games from R2, on a domain of its own: games never share a domain with login or payment.
+// Serves built games from R2, on an address of its own: games never share an address with login or payment.
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "sparenets-game-play",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  // Until a play domain is bought, games run on the free workers.dev address, which is already a separate site.
+  "routes": [{ "pattern": "play.nendory.com", "custom_domain": true }],
+  // The address before play.nendory.com still answers.
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
