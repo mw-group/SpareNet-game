@@ -41,3 +41,19 @@ for name, game, f, tri, nodes, what, seen in M:
              triangles=tri, keep=(STILL if still else RIG).format(f=file, nodes=nodes), sheet='' if still else ', and below it six moments of its motions', refs=refs)
     json.dump(b, open(os.path.join(here, name + '.json'), 'w'), indent=2, ensure_ascii=False)
 print(len(M))
+
+# The others of the same games, after the first one of each was made: its sheet goes with the brief, so that all come from one hand.
+# (first one, files, triangles of the first are kept)
+MORE = [('lh-tallow', 'walker1 walker2 walker3 wick drip crust'), ('lh-windbend', 'rider-olle rider-marta rider-nagi rider-pepa rider-goro rider-kit rider-suzu'),
+        ('lh-saltwind', 'pepper walnut'), ('lh-supper', 'cook1 cook2 cook3'), ('lh-bathhouse', 'man1 man2 man3'), ('lh-rumble', 'club1 club2 club3'),
+        ('lh-paperboats', 'crew1 crew2 crew3'), ('lh-blotter', 'kart-wata kart-pim kart-moku kart-nib kart-gomu kart-stub kart-orizu'), ('lh-ebbcourt', 'man1a man2a man3a man4a man5a')]
+for first, others in MORE:
+    old = json.load(open(os.path.join(here, first + '.json'))); was = os.path.basename(old['refs'][0])
+    for f in others.split():
+        b = json.loads(json.dumps(old).replace(was, f + '.glb')); ref = f"{b['game']}/assets/{f}.glb"
+        assert os.path.exists(os.path.join(here, '../..', ref)), ref
+        b['what'] = 'One of a family of figures of the same game; refs/sheet.png shows a finished one: the same hand, the same finish, the same kind of proportions, but another person or thing, which must be told apart at a glance. ' \
+            + ('What the family is: ' + b['what'])
+        b['keep'] = b['keep'].replace('The new mesh objects have', 'It may have other mesh objects than named here: the reference decides. The new mesh objects have')
+        b['refs'] = [ref, f'art-tool/build/codex-model/{first}/out/sheet.png']
+        json.dump(b, open(os.path.join(here, f'{first}-{f}.json'), 'w'), indent=2, ensure_ascii=False)
