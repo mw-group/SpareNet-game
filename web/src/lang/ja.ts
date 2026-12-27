@@ -88,6 +88,7 @@ export const ja: Texts = {
   'account.password': 'パスワード',
   'account.atLeast8Characters': '8 文字以上。',
   'account.continueWithGoogle': 'Google で続ける',
+  'account.continueWithApple': 'Apple で続ける',
   'account.continueWithLine': 'LINE で続ける',
   'account.alreadyHaveAnAccount': 'アカウントをお持ちですか？',
   'account.noAccountYet': 'アカウントをお持ちでないですか？',

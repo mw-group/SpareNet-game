@@ -87,6 +87,7 @@ export const en = {
   'account.password': 'Password',
   'account.atLeast8Characters': 'At least 8 characters.',
   'account.continueWithGoogle': 'Continue with Google',
+  'account.continueWithApple': 'Continue with Apple',
   'account.continueWithLine': 'Continue with LINE',
   'account.alreadyHaveAnAccount': 'Already have an account?',
   'account.noAccountYet': 'No account yet?',

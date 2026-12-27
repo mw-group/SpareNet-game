@@ -33,7 +33,7 @@ async function enter(token: string) {
   }
 }
 
-/** Asks the server once who the visitor is, takes the token when they come back from Google or LINE, and shows the sign-in dialog. */
+/** Asks the server once who the visitor is, takes the token when they come back from Google, Apple or LINE, and shows the sign-in dialog. */
 export function SessionHost() {
   const t = useT();
   const site = useSessionStore((s) => s.site);
@@ -42,7 +42,7 @@ export function SessionHost() {
   const close = useSessionStore((s) => s.closeSignIn);
 
   useEffect(() => {
-    // Coming back from Google or LINE, the account system puts the token after the # of the address.
+    // Coming back from Google, Apple or LINE, the account system puts the token after the # of the address.
     const hash = new URLSearchParams(location.hash.slice(1));
     const token = hash.get('access_token');
     const problem = hash.get('error_description');
@@ -196,8 +196,9 @@ function SignInModal({ site, onClose, onDone }: { site: Site; onClose: () => voi
               <LegalLinks className="mt-2.5" />
             </div>
           )}
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="mt-4 grid gap-2">
             <Button onClick={() => withProvider('google')} disabled={busy || (up && !agreed)}>{t('account.continueWithGoogle')}</Button>
+            <Button onClick={() => withProvider('apple')} disabled={busy || (up && !agreed)} data-provider="apple">{t('account.continueWithApple')}</Button>
             <Button onClick={() => withProvider('custom:line')} disabled={busy || (up && !agreed)}>{t('account.continueWithLine')}</Button>
           </div>
           <p className="mt-4 text-center text-[14px] text-dim">

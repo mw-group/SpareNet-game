@@ -88,6 +88,7 @@ export const zh: Texts = {
   'account.password': '密码',
   'account.atLeast8Characters': '至少 8 位。',
   'account.continueWithGoogle': '用 Google 继续',
+  'account.continueWithApple': '用 Apple 继续',
   'account.continueWithLine': '用 LINE 继续',
   'account.alreadyHaveAnAccount': '已经有账号了？',
   'account.noAccountYet': '还没有账号？',

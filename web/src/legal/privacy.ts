@@ -11,7 +11,7 @@ export const ja = `# プライバシーポリシー
 
 ## 2. 取得する情報
 
-（1）アカウントの情報：メールアドレス、表示名。Google または LINE でログインする場合は、その外部サービスから表示名、プロフィール画像、アカウントの識別子を受け取ります。パスワードは当社のアカウント基盤で管理し、本サービスのサーバーは受け取りません。
+（1）アカウントの情報：メールアドレス、表示名。Google、Apple または LINE でログインする場合は、その外部サービスから表示名、プロフィール画像、アカウントの識別子を受け取ります。パスワードは当社のアカウント基盤で管理し、本サービスのサーバーは受け取りません。
 
 （2）プロフィール：ユーザーが任意で入力する表示名、アイコン画像、自己紹介。年齢区分のあるゲームを遊ぶ場合は、生まれた年と月（日は取得しません）。
 
@@ -66,6 +66,8 @@ export const ja = `# プライバシーポリシー
 ・Stripe, Inc.（米国）：クレジットカード決済
 
 ・Google LLC（米国）：Google アカウントでのログイン
+
+・Apple Inc.（米国）：Apple アカウントでのログイン
 
 ・LINEヤフー株式会社（日本）：LINE アカウントでのログイン
 
@@ -139,7 +141,7 @@ export const zh = `# 隐私政策
 
 ## 2. 取得的信息
 
-（1）账号信息：邮箱、显示名。用 Google 或 LINE 登录时，从该外部服务取得显示名、头像、账号标识。密码由本公司的账号系统管理，本服务的服务器不接收。
+（1）账号信息：邮箱、显示名。用 Google、Apple 或 LINE 登录时，从该外部服务取得显示名、头像、账号标识。密码由本公司的账号系统管理，本服务的服务器不接收。
 
 （2）个人资料：用户自愿填写的显示名、头像、自我介绍。玩有年龄分级的游戏时，取得出生的年和月（不取得日）。
 
@@ -194,6 +196,8 @@ export const zh = `# 隐私政策
 ・Stripe, Inc.（美国）：信用卡支付
 
 ・Google LLC（美国）：用 Google 账号登录
+
+・Apple Inc.（美国）：用 Apple 账号登录
 
 ・LINEヤフー株式会社（日本）：用 LINE 账号登录
 
@@ -267,7 +271,7 @@ Metaware Inc. (株式会社Ｍｅｔａｗａｒｅ), 〒150-0001 東京都渋�
 
 ## 2. Information we obtain
 
-(1) Account: e-mail address and display name. When you sign in with Google or LINE we receive the display name, profile picture and account identifier from that service. Passwords are managed in our account system; the servers of the Service do not receive them.
+(1) Account: e-mail address and display name. When you sign in with Google, Apple or LINE we receive the display name, profile picture and account identifier from that service. Passwords are managed in our account system; the servers of the Service do not receive them.
 
 (2) Profile: the display name, picture and short text about yourself that you choose to enter. For games with an age rating, the year and month of your birth (not the day).
 
@@ -322,6 +326,8 @@ To run the Service we entrust the handling of information to the following compa
 - Stripe, Inc. (United States): credit card payment
 
 - Google LLC (United States): sign-in with a Google account
+
+- Apple Inc. (United States): sign-in with an Apple account
 
 - LY Corporation (Japan): sign-in with a LINE account
 
