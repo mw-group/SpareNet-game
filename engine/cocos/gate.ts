@@ -117,6 +117,21 @@ function put(name: string, text: string): void {
   try { store()?.setItem(name, text); } catch { /* a full or closed storage must not stop the game */ }
 }
 
+// An engine that the platform hands out by itself (docs/引擎保护方案.md, step 6) runs only where the platform let
+// it: the start of a play must be answered, and the answer must be made out to this page. tools/mix.mjs turns
+// that on by changing this text in the file it writes; in every other build the text stays and nothing here
+// changes. When it is not let, the player is told and can try again: nothing is ever broken on purpose.
+const BOUND = ['mw:engine:free'];
+const held = (): boolean => BOUND[0].charCodeAt(10) === 104;
+/** Whether what the platform signed at the start is for this game on this page. Its signature is the platform's to check. */
+function ours(proof: unknown): boolean {
+  try {
+    if (typeof proof !== 'string') return false;
+    const c = JSON.parse(atob(proof.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))) as { g?: string; o?: string };
+    return c.g === GAME_ID && typeof c.o === 'string' && c.o === location.origin.toLowerCase();
+  } catch { return false; }
+}
+
 export class Gate {
   /** Settles when the start of the play has been answered, or given up on. It never fails. */
   readonly ready: Promise<void>;
@@ -130,6 +145,9 @@ export class Gate {
   private times: Record<string, number> = {};
   private url = '';
   private token = '';
+  /** In an engine the platform hands out: whether the platform let this page play, and whether it said no. */
+  private let = false;
+  private foreign = false;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private sending = false;
   /** Set by the runtime: stops and starts the game's clock while the waiting screen is up. */
@@ -152,7 +170,7 @@ export class Gate {
     this.times = readTimes(GUEST_TIMES) ?? {};
     const asked = this.start().then(() => this.ahead()).catch((e) => { console.warn('[mw] the platform could not be asked, the game runs with what this device has', e); });
     // A game that keeps content on the platform cannot begin without it; any other begins after a short wait at the latest.
-    this.ready = CONTENT_SETS.length ? asked : Promise.race([asked, new Promise<void>((done) => setTimeout(done, READY_WAIT))]);
+    this.ready = CONTENT_SETS.length || held() ? asked : Promise.race([asked, new Promise<void>((done) => setTimeout(done, READY_WAIT))]);
     if (typeof window !== 'undefined') {
       const leaving = () => { this.sendLast(); this.reportLast(); };
       window.addEventListener('pagehide', leaving);
@@ -183,9 +201,23 @@ export class Gate {
   private async start(): Promise<void> {
     if (typeof window === 'undefined' || typeof fetch === 'undefined') return;
     const said = (await playConfig()).gate?.url;
-    if (typeof said !== 'string' || !said) { await this.ownContent(); return; }
+    if (typeof said !== 'string' || !said) { if (held()) { this.foreign = true; await this.admit(); } await this.ownContent(); return; }
     this.url = new URL(said, location.href).href.replace(/\/+$/, '');
-    if (!(await this.open()) && CONTENT_SETS.length) await this.ask('', {});
+    const opened = await this.open();
+    if (held() && !this.let) await this.admit();
+    else if (!opened && CONTENT_SETS.length) await this.ask('', {});
+  }
+
+  /** Waits, with a word to the player and a button, until the platform lets this page play. */
+  private async admit(): Promise<void> {
+    this.hold(true);
+    try {
+      while (!this.let) {
+        await new Promise<void>((go) => this.cover.show(word(this.foreign ? 'closed' : 'fail'), go));
+        this.cover.show(word('wait'));
+        if (this.url) await this.open();
+      }
+    } finally { this.hold(false); this.cover.hide(); }
   }
 
   /** One start of a play: ticket, token, saves. Also used when a token was refused in the middle of a play. */
@@ -194,6 +226,11 @@ export class Gate {
     // Online the address is /<game>/<version>/; the version tells the platform which build is asking.
     const version = new RegExp(`/${GAME_ID}/([a-z0-9][a-z0-9-]*)/(?:index\\.html)?$`).exec(location.pathname)?.[1] ?? '';
     const r = await this.post('/start', { game: GAME_ID, version, ticket, device: deviceId() }, START_WAIT);
+    if (held()) {
+      this.let = !!r && r.status === 200 && ours(r.body.token ?? r.body.pass);
+      this.foreign = !this.let && !!r && (r.status === 200 || r.status === 403);
+      if (!this.let) { this.token = ''; return false; }
+    }
     if (!r || r.status !== 200) return false;
     const b = r.body as { level?: Gate['level']; token?: string; user?: string | null; saves?: SaveRow[]; content?: Record<string, SetInfo>; progress?: Progress };
     this.level = b.level ?? 'none';

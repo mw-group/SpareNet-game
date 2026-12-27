@@ -46,7 +46,7 @@ const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), eng
 // --short-names (with --engine-pack) also writes the engine file with its inner names replaced by short ones
 // (tools/names.mjs, tools/rename.mjs): <hash>.m.js, and the table <hash>.m.json that must never be handed out.
 // --engine-gate (with --split): the page asks the platform's gate for the engine file instead of fetching it by a plain address.
-const packOnly = flag('engine-pack'), split = flag('split'), shortNames = flag('short-names'), engineGate = flag('engine-gate');
+const packOnly = flag('engine-pack'), split = flag('split'), shortNames = flag('short-names'), engineGate = flag('engine-gate'), heldArg = flag('held');
 if (packOnly && !args[0]) args[0] = join(root, 'tools', 'enginepack.ts');
 const gameFile = args[0] && resolve(args[0]);
 if (!gameFile || !existsSync(gameFile)) fail('usage: node tools/build.mjs <game.ts> [--out <dir>] [--work <dir>] [--assets <dir>] [--split [--engine-dir <dir>] [--engine-url <address>]]\n       node tools/build.mjs --engine-pack [--engine-dir <dir>]');
@@ -354,13 +354,14 @@ if (packOnly || split) {
         writeFileSync(join(engineDir, engine.hash + '.m.js'), done.text);
         writeFileSync(join(engineDir, engine.hash + '.m.json'), JSON.stringify({ hash: engine.hash, seed, names: done.table }, null, 2) + '\n');
         console.log(`build: engine file with short names ${engine.hash}.m.js (${names.names.length} of ${names.declared} names replaced in ${done.places} places, seed ${seed})`);
+        // --held (with --mixes): the engine in the mixed files runs only where the platform let it (engine/cocos/gate.ts).
         // --mixes N: N more files, each with other short names and the heavier layers on top (tools/mix.mjs), for the
         // platform to hand out in turn. Their tables (<hash>.m<n>.json) must never be handed out either.
         const count = Math.floor(Number(mixesArg ?? 0));
         if (count > 0) {
           const { mix } = await import('./mix.mjs'), plain = readFileSync(made.file, 'utf8'), files = [];
           for (let n = 0; n < count; n++) {
-            const own = seed + 1 + n, short = replace(plain, names.names, own, { cliDir }), mixed = mix(short.text, own, { toolDir: join(root, '.tools', 'obfuscator') });
+            const own = seed + 1 + n, short = replace(plain, names.names, own, { cliDir }), mixed = mix(short.text, own, { toolDir: join(root, '.tools', 'obfuscator'), held: heldArg });
             writeFileSync(join(engineDir, `${engine.hash}.m${n}.js`), mixed.text);
             writeFileSync(join(engineDir, `${engine.hash}.m${n}.json`), JSON.stringify({ hash: engine.hash, seed: own, names: short.table }, null, 2) + '\n');
             files.push(`${engine.hash}.m${n}.js`);

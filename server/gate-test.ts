@@ -164,7 +164,12 @@ test('staff: a new key on request, a key taken out of use, the level of a game, 
   assert.ok(!JSON.stringify(list).includes('secret'));
   assert.equal(list.runs.day, 2);
   assert.equal((await site('POST', '/api/admin/games/meteor/gate', { level: 'none' }, boss)).status, 200);
-  assert.deepEqual((await ask('/start', { game: 'meteor' })).body, { level: 'none' });
+  // No token, no saves, no content: only a word that this page was let, which opens nothing.
+  const none = (await ask('/start', { game: 'meteor' })).body;
+  assert.deepEqual(Object.keys(none), ['level', 'pass']);
+  assert.equal(none.level, 'none');
+  assert.equal((await ask('/renew', { token: none.pass })).status, 401);
+  assert.equal((await ask('/save', { token: none.pass, saves: [] })).status, 401);
   assert.equal((await site('POST', '/api/admin/games/meteor/gate', { level: 'x' }, boss)).status, 400);
   const player = await login('player@dev.local');
   assert.equal((await site('GET', '/api/admin/gate', undefined, player)).status, 403);

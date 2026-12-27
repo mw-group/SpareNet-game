@@ -404,7 +404,9 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       const row = await db.get<{ gate: string }>(`select gate from game_games where id = ?`, game);
       if (!row) throw new Refuse(404, 'no_game');
       const level = (GATE_LEVELS as readonly string[]).includes(row.gate) ? (row.gate as GateLevel) : 'weak';
-      if (level === 'none') return json(200, { level }, cors);
+      // A game that never asks gets no token. An engine that the platform hands out still wants to see that the
+      // platform let this page play: `pass` says so, and opens nothing.
+      if (level === 'none') return json(200, { level, pass: await fresh({ g: game, v: '', p: '', u: '', d: '', o: origin, l: 'none' }) }, cors);
       let user = '';
       if (typeof b.ticket === 'string' && b.ticket) {
         const t = await db.get<{ user_id: string }>(`select t.user_id from game_tickets t join game_users u on u.id = t.user_id where t.ticket = ? and t.game_id = ? and t.expires_at > ? and u.banned_at is null`, b.ticket.slice(0, 80), game, now.toISOString());
@@ -440,7 +442,7 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
 
     const claims = await verify(deps, b.token, nowMs);
     game = claims.g;
-    if (claims.l === 'engine') throw new Refuse(401, 'bad_token');
+    if (claims.l === 'engine' || claims.l === 'none') throw new Refuse(401, 'bad_token');
     if (claims.o !== origin) throw new Refuse(403, 'bad_origin');
     // Past half of its time a token is replaced on the way, so a running game never meets an expired one.
     const again = async () => {

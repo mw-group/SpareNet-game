@@ -32,6 +32,8 @@ const BOTH = {
 const COLDER = { ...BOTH, stringArrayEncoding: ['base64'], stringArrayWrappersCount: 1, stringArrayWrappersType: 'function', stringArrayCallsTransform: true, stringArrayCallsTransformThreshold: 0.5,
   deadCodeInjection: true, deadCodeInjectionThreshold: 0.3, controlFlowFlattening: true, controlFlowFlatteningThreshold: 0.75 };
 
+const FREE = '"mw:engine:free"', HELD = '"mw:engine:held"';
+
 /** The modules of an engine file, in order: [{ name, text }]. Joined again they are the file. */
 export function modulesOf(text) {
   const starts = [...text.matchAll(/System\.register\("chunks:\/\/\/_virtual\/([^"]+)"/g)].map((m) => ({ at: m.index, name: m[1] }));
@@ -40,10 +42,17 @@ export function modulesOf(text) {
 }
 
 /** `text` (an engine file) with the two layers on, by `seed`. `toolDir` is where the tool was installed. */
-export function mix(text, seed, { toolDir }) {
+export function mix(text, seed, { toolDir, held = false }) {
   if (!existsSync(join(toolDir, 'node_modules', 'javascript-obfuscator'))) throw new Error(`the tool is not installed. Run: npm i --prefix ${toolDir} javascript-obfuscator@5.12.3`);
   const tool = createRequire(join(toolDir, 'package.json'))('javascript-obfuscator');
-  const parts = modulesOf(text).map((m, i) => {
+  const all = modulesOf(text);
+  // `held`: the engine in this file runs only where the platform let it (engine/cocos/gate.ts, BOUND).
+  if (held) {
+    const gate = all.find((m) => m.name === 'mw.cocos.gate.js');
+    if (!gate || gate.text.split(FREE).length !== 2) throw new Error('the engine file does not hold the mark of engine/cocos/gate.ts exactly once: it cannot be bound to the platform');
+    gate.text = gate.text.replace(FREE, HELD);
+  }
+  const parts = all.map((m, i) => {
     const cold = COLD.has(m.name);
     // Each module keeps its list under names of its own; all of them live inside one function, not in the page.
     return { name: m.name, cold, text: cold ? tool.obfuscate(m.text, { ...COLDER, seed: seed * 1000 + i, identifiersPrefix: 'q' + i.toString(36) }).getObfuscatedCode() : m.text };
