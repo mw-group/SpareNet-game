@@ -59,13 +59,14 @@ for (const image of json.images ?? []) if (image.bufferView !== undefined) image
 for (const mesh of json.meshes) for (const p of mesh.primitives) { p.indices = moved.get(p.indices); for (const k in p.attributes) p.attributes[k] = moved.get(p.attributes[k]); }
 for (const s of json.skins ?? []) if (s.inverseBindMatrices !== undefined) s.inverseBindMatrices = moved.get(s.inverseBindMatrices);
 
-const known = new Map(), all = [];
+// Straight lines between keys are what a file means when it says nothing, and eight digits are all a number has: the text gets a tenth shorter.
+const short = (x) => +Math.fround(x).toPrecision(8), known = new Map(), all = [];
 const track = (list, type) => {
   const bytes = Buffer.from(new Float32Array(list).buffer), key = type + bytes.toString('base64');
-  if (!known.has(key)) { known.set(key, accessors.length); all.push(bytes); accessors.push({ bufferView: -1, byteOffset: all.slice(0, -1).reduce((n, b) => n + b.length, 0), componentType: 5126, count: list.length / WIDE[type], type, ...(type === 'SCALAR' ? { min: [list[0]], max: [list.at(-1)] } : {}) }); }
+  if (!known.has(key)) { known.set(key, accessors.length); all.push(bytes); accessors.push({ bufferView: -1, byteOffset: all.slice(0, -1).reduce((n, b) => n + b.length, 0), componentType: 5126, count: list.length / WIDE[type], type, ...(type === 'SCALAR' ? { min: [short(list[0])], max: [short(list.at(-1))] } : {}) }); }
   return known.get(key);
 };
-json.animations = [...clips].map(([name, list]) => ({ name, samplers: list.map((c) => ({ input: track(c.times, 'SCALAR'), output: track(c.values, c.path === 'rotation' ? 'VEC4' : 'VEC3'), interpolation: 'LINEAR' })), channels: list.map((c, i) => ({ sampler: i, target: { node: c.node, path: c.path } })) }));
+json.animations = [...clips].map(([name, list]) => ({ name, samplers: list.map((c) => ({ input: track(c.times, 'SCALAR'), output: track(c.values, c.path === 'rotation' ? 'VEC4' : 'VEC3') })), channels: list.map((c, i) => ({ sampler: i, target: { node: c.node, path: c.path } })) }));
 const view = put(Buffer.concat(all), {});
 for (const a of accessors) if (a.bufferView === -1) a.bufferView = view;
 while (size % 4) { chunks.push(Buffer.alloc(1)); size++; }
