@@ -111,6 +111,9 @@ function over(f: Floor, x: number, z: number): boolean {
   let side = 0; for (let i = 0; i < f.p.length; i++) { const a = f.p[i], b = f.p[(i + 1) % f.p.length], s = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]); if (s && side && s > 0 !== side > 0) return false; if (s) side = s; } return true;
 }
 
+/** The rectangle round a floor: whether x, z lies on it is asked for thousands of spots, and most floors are far off. */
+function rimOf(f: Floor): { x0: number; x1: number; z0: number; z1: number } { const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]); return { x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }; }
+
 /** The rectangle of a floor along the axes, or null. */
 function box(f: Floor): { x0: number; z0: number; x1: number; z1: number } | null {
   if (f.p.length !== 4) return null; const xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
@@ -174,7 +177,8 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
   const storeys = STOREYS.has(a.id);
   const out: Dressed = { faces: [], parts: [], gone: new Set(), lower: new Map(), more: [], body: new Map() }, o = kit.only, inside = (x: number, z: number): boolean => !o || (x >= o[0] && x <= o[2] && z >= o[1] && z <= o[3]);
   /** Under a roof or an upper floor it is dark. */
-  const under = (x: number, y: number, z: number): boolean => a.floors.some((f) => { const h = f.p.reduce((n, c) => n + c[2], 0) / f.p.length; return h > y + 2.5 && h < y + 14 && over(f, x, z); });
+  const lids = a.floors.map((f) => ({ f, h: f.p.reduce((n, c) => n + c[2], 0) / f.p.length, ...rimOf(f) }));
+  const under = (x: number, y: number, z: number): boolean => lids.some((l) => l.h > y + 2.5 && l.h < y + 14 && x >= l.x0 && x <= l.x1 && z >= l.z0 && z <= l.z1 && over(l.f, x, z));
   /** Pieces whose ends are open, and which end (-1 or 1). */
   type Blunt = { name: string; at: [number, number, number]; turn: [number, number, number]; scale: [number, number, number]; color?: string }; const blunt: [Blunt, number][] = [];
   const lit = new Set(kit.own?.names.flatMap((n) => [n, n + '-far']));
@@ -345,11 +349,11 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     const ends = open || !!s.back; if (s.pier || ends) for (const i of [0, 1]) pier(ax + dx * i, az + dz * i, ends ? { ...w, y1: w.y1 - (cap ? 0.9 : 0.1), t: w.t * 0.7 } : w, turn, { w, ix: i ? -ux : ux, iz: i ? -uz : uz, long: l0 });
     if (s.bare) out.body.set(w, { ...w, y0: w.y1 - 0.25, y1: w.y1 + 0.02, t: w.t - 0.02 }); else out.gone.add(w);
   }
-  for (const w of a.walls) {
+  for (const w of a.walls) { yield;
     const s = kit.stand?.[w.look]; if (!s || !made(s.name) || w.door || w.when || w.y1 - w.y0 > s.to) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2;
     put(s.name, x, w.y0, z, Math.atan2(-dz, dx) * DEG + (s.flat ? 0 : Math.sin(x * 37 + z * 91) * 5), [Math.hypot(dx, dz), w.y1 - w.y0, s.flat ? 1 : w.t]); out.gone.add(w);
   }
-  if (made(kit.pillar) && !wallpics(a)?.looks.pillar) for (const w of a.walls) {
+  if (made(kit.pillar) && !wallpics(a)?.looks.pillar) for (const w of a.walls) { yield;
     const long = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (w.look !== 'pillar' || Math.abs(long - w.t) > 0.3) continue; const m = Math.max(1, Math.round((w.y1 - w.y0) / 4)), k = (w.y1 - w.y0) / m;
     for (let q = 0; q < m; q++) put(kit.pillar, (w.a[0] + w.b[0]) / 2, w.y0 + q * k, (w.a[1] + w.b[1]) / 2, 0, [w.t / 0.9, k / 4, w.t / 0.9]); out.gone.add(w);
     // Where nothing lies on it, it has broken off: the break is rock, and a lump of the core still stands on a low one.
@@ -360,7 +364,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2, wide = w.t * 0.97 / 1.4; if (made('p-low') && !a.floors.some((f) => f.look !== 'unseen' && over(f, x, z) && ground(f, x, z) > w.y1 - 0.5 && ground(f, x, z) < w.y1 + 1.5)) put(plain('p-low'), x, w.y1 - 0.03, z - 0.4 * wide, 0, [w.t * 0.97 / 4, wide, 0.02], undefined, 0, false, 90);
   }
   // A little higher and thicker than its walls, so that no two faces lie in one plane.
-  if (made(kit.pier)) for (const p of piers.values()) {
+  if (made(kit.pier)) for (const p of piers.values()) { yield;
     const high = p.y1 - p.y0 + 0.05, m = Math.max(1, Math.round(high / 4)), wide = Math.max(1, p.t / 0.6);
     // Where one wall ends and nothing goes on, the pier stands within its length: beyond it one walks, and a doorway keeps its width. A lintel that goes on over the opening does not count, a wall round the corner does. How far it stands out goes by its width, so that two side by side are not in one plane.
     const feet = p.ends.filter((q) => q.w.y0 < p.y0 + 1), one = feet.length === 1 && p.ends.every((q) => q === feet[0] || q.ix * feet[0].ix + q.iz * feet[0].iz < -0.9) ? feet[0] : null;
@@ -376,7 +380,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     }
   }
   // Heaps of crates: as many as fit side by side, behind and on each other.
-  if (made(kit.crates)) for (const w of a.walls) {
+  if (made(kit.crates)) for (const w of a.walls) { yield;
     if (w.look !== 'crate' || w.door) continue; const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], long = Math.hypot(dx, dz), n = times(long, 2.6), m = times(w.y1 - w.y0, 1.5), r = times(w.t, 1.6); if (!n || !m || !r) continue;
     const turn = Math.atan2(-dz, dx) * DEG, nx = -dz / long, nz = dx / long;
     for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) for (let q = 0; q < r; q++) {
@@ -384,19 +388,19 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     }
     out.gone.add(w);
   }
-  for (const [kind, x, y, z, yaw, size] of a.tufts ?? []) put('p-tuft-' + kind, x, y, z, yaw, [size, size, size], undefined, 0);
-  for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, Array.isArray(p.scale) ? p.scale : /^p-(pad|tuft)-/.test(p.model) ? [p.scale ?? 1, p.scale ?? 1, p.scale ?? 1] : [1, 1, 1], undefined, p.lean ?? 0); if (p.tint && MODELS[p.model]) (out.parts[out.parts.length - 1].part as { color?: string }).color = p.tint; }
+  for (const [kind, x, y, z, yaw, size] of a.tufts ?? []) { yield; put('p-tuft-' + kind, x, y, z, yaw, [size, size, size], undefined, 0); }
+  for (const q of a.props) { yield; const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, Array.isArray(p.scale) ? p.scale : /^p-(pad|tuft)-/.test(p.model) ? [p.scale ?? 1, p.scale ?? 1, p.scale ?? 1] : [1, 1, 1], undefined, p.lean ?? 0); if (p.tint && MODELS[p.model]) (out.parts[out.parts.length - 1].part as { color?: string }).color = p.tint; }
   // No two clocks tell the same time.
   let clocks = 0; for (const { part } of out.parts) { const p = part as { name: string }; if (p.name === 'p-clock') { const c = ' bcdefghi'[clocks++ % 9]; if (c !== ' ' && made('p-clock-' + c)) p.name = 'p-clock-' + c; } }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !p.turn[2] && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }
   if (kit.houses && made(kit.houses.post)) { const q = yield* houses(a, kit.houses, (name, x, y, z, turn, scale) => { if (made(name)) put(name, x, y, z, turn, scale); }); for (const w of q.gone) out.gone.add(w); out.more.push(...q.more); }
-  unglued(out.parts);
+  yield; unglued(out.parts); yield;
   // Only now is it settled how thick each piece is: a thin one across, leaning with it, shuts the open end.
   for (const [p, d] of blunt) {
     const yaw = p.turn[1] / DEG, lean = p.turn[2] / DEG, l = (p.scale[0] * 2 + 0.0006) * d, at: [number, number, number] = [p.at[0] + Math.cos(yaw) * Math.cos(lean) * l, p.at[1] + Math.sin(lean) * l, p.at[2] - Math.sin(yaw) * Math.cos(lean) * l];
     const cap: Part = { kind: 'glb', name: plain(p.name), at, turn: [-p.turn[2], p.turn[1] + 90, 0], scale: [p.scale[2] * 0.5 / 4 * 1.001, p.scale[1], 0.002], ...(p.color ? { color: p.color } : {}) }; shuts.set(cap, d); out.parts.push({ x: at[0], z: at[2], part: cap });
   }
-  lays(a, out);
+  yield; lays(a, out); yield;
   if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q; if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
   return out;
 }
@@ -652,14 +656,14 @@ function rows(a: Area, kit: Kit, out: Dressed): void {
 /** The joints between the courses of oldstone.jpg, metres above a multiple of its five. */
 const COURSES = [0.2, 0.86, 1.17, 2.07, 2.7, 3.09, 3.63, 3.98, 4.79];
 /** Where masonry goes over into rock in one plane, whole stones of it reach over the rock, in some courses far and in some hardly: as if it had been built up against it. */
-function teeth(out: Dressed): void {
+function* teeth(out: Dressed): Generator<void> {
   type Seen = { x: number; z: number; yaw: number; off: number; from: number; to: number; y0: number; y1: number; color?: string };
   const all: Record<string, Seen[]> = { oldstone: [], crag: [] };
   for (const q of out.faces) {
     const p = q.part; if (q.side === 'far' || !all[q.pic] || p.kind !== 'glb' || !p.name.startsWith('p-face-') || !p.at || p.turn?.[0]) continue;
     const yaw = p.turn?.[1] ?? 0, t = yaw / DEG, u = p.at[0] * Math.cos(t) - p.at[2] * Math.sin(t), [wide, high] = p.scale as [number, number, number]; all[q.pic].push({ x: p.at[0], z: p.at[2], yaw: ((yaw % 360) + 360) % 360, off: p.at[0] * Math.sin(t) + p.at[2] * Math.cos(t), from: u - wide / 2, to: u + wide / 2, y0: p.at[1], y1: p.at[1] + high, color: p.color });
   }
-  for (const s of all.oldstone) for (const side of [-1, 1]) {
+  for (const s of all.oldstone) for (const side of [-1, 1]) { yield;
     const end = side > 0 ? s.to : s.from, met = all.crag.filter((r) => Math.abs(r.yaw - s.yaw) < 1 && Math.abs(r.off - s.off) < 0.35 && Math.abs((side > 0 ? r.from : r.to) - end) < 0.7 && r.to - r.from > 0.9 && Math.min(r.y1, s.y1) - Math.max(r.y0, s.y0) > 0.4); if (!met.length) continue;
     const y0 = Math.max(s.y0, Math.min(...met.map((r) => r.y0))), y1 = Math.min(s.y1, Math.max(...met.map((r) => r.y1))), front = Math.max(s.off, ...met.map((r) => r.off)), t = s.yaw / DEG;
     for (let five = Math.floor(y0 / 5) * 5; five < y1; five += 5) COURSES.forEach((c, i) => {
@@ -739,20 +743,20 @@ function limed(a: Area, out: Dressed): void {
   out.faces.push(...more);
 }
 /** Open ground that goes up at its sides (Kit.banks): every corner of the walls there gets a row of points outwards, no two rows alike, and the skin between them is drawn. */
-function banks(a: Area, of: NonNullable<Kit['banks']>, out: Dressed): void {
-  const land = a.floors.filter((f) => f.p.length === 3 && !f.when && f.felt), points = land.flatMap((f) => f.p);
+function* banks(a: Area, of: NonNullable<Kit['banks']>, out: Dressed): Generator<void> {
+  const land = a.floors.filter((f) => f.p.length === 3 && !f.when && f.felt), rims = land.map((f) => ({ f, ...rimOf(f) })), on = (x: number, z: number): boolean => rims.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1 && over(r.f, x, z)), points = land.flatMap((f) => f.p);
   const near = (x: number, z: number): [number, number, number] | null => { let best: [number, number, number] | null = null, d = 1.2; for (const p of points) { const q = Math.hypot(p[0] - x, p[1] - z); if (q < d) { d = q; best = p; } } return best; };
-  const sides = a.walls.filter((w) => w.look === of.look && w.t === of.t).map((w) => ({ w, a: near(...w.a), b: near(...w.b) })).filter((q): q is { w: Wall; a: [number, number, number]; b: [number, number, number] } => !!q.a && !!q.b && q.a !== q.b);
+  const sides: { w: Wall; a: [number, number, number]; b: [number, number, number] }[] = []; for (const w of a.walls) if (w.look === of.look && w.t === of.t) { yield; const p = near(...w.a), q = near(...w.b); if (p && q && p !== q) sides.push({ w, a: p, b: q }); }
   const key = (p: [number, number, number]): string => `${p[0]},${p[1]}`, ways = new Map<string, [number, number]>(), edge = new Map<string, [number, number, number]>();
-  for (const q of sides) {
-    const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], l = Math.hypot(dx, dz), mx = (q.a[0] + q.b[0]) / 2, mz = (q.a[1] + q.b[1]) / 2, s = land.some((f) => over(f, mx - dz / l * 0.5, mz + dx / l * 0.5)) ? -1 : 1;
+  for (const q of sides) { yield;
+    const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], l = Math.hypot(dx, dz), mx = (q.a[0] + q.b[0]) / 2, mz = (q.a[1] + q.b[1]) / 2, s = on(mx - dz / l * 0.5, mz + dx / l * 0.5) ? -1 : 1;
     for (const p of [q.a, q.b]) { const n = ways.get(key(p)) ?? [0, 0]; ways.set(key(p), [n[0] - dz / l * s, n[1] + dx / l * s]); edge.set(key(p), p); }
   }
   const rim = [...edge.values()], rows = new Map<string, [number, number, number][]>();
-  for (const [k, p] of edge) {
+  for (const [k, p] of edge) { yield;
     const n = ways.get(k)!, l = Math.hypot(...n) || 1, die = (i: number): number => { const v = Math.sin(p[0] * 12.9898 + p[1] * 78.233 + i * 37.7) * 43758.5453; return v - Math.floor(v); }; let last = 0;
     // On the inner side of a bend they stay so close that they do not lie on the ground across.
-    let high = 0; rows.set(k, [p, ...of.steps.map(([d, up], i): [number, number, number] => { const before = last; for (let m = d * (0.85 + 0.3 * die(i)); m > Math.max(last, 0.4); m *= 0.8) { const x = p[0] + n[0] / l * m, z = p[1] + n[1] / l * m; if (rim.every((q) => Math.hypot(q[0] - x, q[1] - z) > m * 0.8) && !land.some((f) => over(f, x, z))) { last = m; break; } } high = last > before ? Math.max(high, Math.min(up * (0.8 + 0.4 * die(i + 9)), high + (last - before) * 0.75)) : high; return [p[0] + n[0] / l * last, p[1] + n[1] / l * last, p[2] + high]; })]);
+    let high = 0; rows.set(k, [p, ...of.steps.map(([d, up], i): [number, number, number] => { const before = last; for (let m = d * (0.85 + 0.3 * die(i)); m > Math.max(last, 0.4); m *= 0.8) { const x = p[0] + n[0] / l * m, z = p[1] + n[1] / l * m; if (rim.every((q) => Math.hypot(q[0] - x, q[1] - z) > m * 0.8) && !on(x, z)) { last = m; break; } } high = last > before ? Math.max(high, Math.min(up * (0.8 + 0.4 * die(i + 9)), high + (last - before) * 0.75)) : high; return [p[0] + n[0] / l * last, p[1] + n[1] / l * last, p[2] + high]; })]);
   }
   for (const q of sides) {
     out.gone.add(q.w); const l = rows.get(key(q.a))!, r = rows.get(key(q.b))!;
@@ -767,7 +771,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
   if (a.id === 'street') ceilings(a, out);
   if (a.id === 'pillar') { nought(a, kit, out); dial(out); rows(a, kit, out); }
   if (kit.tints?.felt) felts(a, out);
-  if (kit.banks) banks(a, kit.banks, out);
+  if (kit.banks) yield* banks(a, kit.banks, out);
   const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
   const sides: Side[] = [];
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
@@ -907,6 +911,6 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
   }
   const small = yield* joints(a, sides, { over, ground, apart, groundOf, under, deep, lit: (nx, nz, by) => { const [lx, ly, lz] = LIGHT.dir, sun = -(nx * lx + nz * lz) / Math.hypot(lx, ly, lz), k = LIGHT.ambient + LIGHT.sun * Math.max(0, sun) + FILL.power * (0.25 + 0.75 * Math.max(0, -sun)); return hex(Math.max(SHADED, Math.min(1, k * 1.02)) * by / k); } });
   // Hewn rock is not split: no loose slabs lean on its edges, and what lies at its foot is as dark as it is.
-  if (hewn) teeth(out);
+  yield; if (hewn) yield* teeth(out);
   if (hewn) for (const q of small) { if (q.part.kind === 'glb' && q.part.name.startsWith('p-knag')) continue; out.faces.push({ ...q, part: { ...q.part, color: dimmed(q.part.color ?? '#ffffff', 0.8 * deep(q.part.at![1])) } }); } else out.faces.push(...small);
 }
