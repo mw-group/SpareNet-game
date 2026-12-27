@@ -1,5 +1,6 @@
 # Adds single things behind the others, so that no other picture moves: python3 art/ui/add.py <folder with name.png on white> <name ...>
 # things.png grows by a row when it is full; assets/ui/big gets one picture each, ui-atlas.ts the names and places. Run once for each thing.
+# Out of a sheet of equal cells, row by row: add.py <folder/sheet.png> 4x3 <name ...>
 import os
 import re
 import sys
@@ -10,8 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UI, TABLE = os.path.join(HERE, '../../assets/ui'), os.path.join(HERE, '../../ui-atlas.ts')
 
 
-def cut(path):
-    a = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
+def cut(i):
+    a = np.asarray(i.convert('RGB')).astype(np.float32)
     al = 1 - a.min(2) / 255
     al = np.where(al < 0.02, 0, al)
     k = np.maximum(al, 1e-3)[..., None]
@@ -36,7 +37,10 @@ def fit(i, w, h):
 table = open(TABLE).read()
 bag = Image.open(os.path.join(UI, 'things.png'))
 assert bag.mode == 'RGBA', bag.mode
-for name in sys.argv[2:]:
+names, sheet = sys.argv[2:], None
+if sys.argv[1].endswith('.png'):
+    sheet, (cols, rows), names = Image.open(sys.argv[1]), map(int, names[0].split('x')), names[1:]
+for at, name in enumerate(names):
     if "'t-%s'" % name in table:
         print(name, 'is there already')
         continue
@@ -46,7 +50,12 @@ for name in sys.argv[2:]:
         more = Image.new('RGBA', (bag.width, high))
         more.paste(bag, (0, 0))
         bag = more
-    thing = cut(os.path.join(sys.argv[1], name + '.png'))
+    if sheet:
+        w, h = sheet.width / cols, sheet.height / rows
+        one = sheet.crop((round(at % cols * w), round(at // cols * h), round((at % cols + 1) * w), round((at // cols + 1) * h)))
+    else:
+        one = Image.open(os.path.join(sys.argv[1], name + '.png'))
+    thing = cut(one)
     bag.paste(fit(thing, 140, 140), (n % 7 * 144 + 2, n // 7 * 144 + 2))
     one = Image.new('RGBA', (1040, 320))
     one.paste(fit(thing, 320, 320), (360, 0))
