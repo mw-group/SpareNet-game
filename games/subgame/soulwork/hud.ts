@@ -109,7 +109,10 @@ export class Hud {
   aside(lines: string[]): void { this.lines = [...lines]; this.byT = 0; if (!lines.length) { this.by?.go(); this.by = null; } else this.passing(0); }
   /** Those of them that nobody has seen yet. */
   get unsaid(): string[] { return this.lines.slice(this.byT > 0 ? 1 : 0); }
+  /** The eyes are still shut: what is said now waits until it can be read. */
+  shut = false;
   private passing(dt: number): void {
+    if (this.shut) return;
     if (!this.lines.length || (this.bigT > 0 && !this.by)) return; const s = this.s, text = this.lines[0];
     if (this.by && this.byT > 0) { this.byT -= dt; if (this.byT <= 0) { this.lines.shift(); this.by.go(0.25); this.by = null; this.byT = 0; } else if (this.byOpen !== s.open) this.beside(text, false); return; }
     this.byT = Math.min(7.5, Math.max(3.5, 1.4 + [...text].reduce((n, c) => n + (c > '\u2e80' ? 0.17 : 0.062), 0))); this.beside(text, true); s.hear('ui-slip', 0.5);

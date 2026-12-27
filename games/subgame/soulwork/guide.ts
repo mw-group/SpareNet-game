@@ -60,7 +60,9 @@ export class Guide {
     const has = (m: string): boolean => d.done.includes(m), holds = (o: Talk): boolean => (!o.at || o.at === q.at) && (!o.area || o.area === q.area) && (!o.carries || d.weight > 0) && (!o.pressed || q.load >= 3) && (!o.empty || d.weight === 0);
     // What was left unsaid the last time comes first, if it still holds here.
     const [id, from] = (d.people[HALF] ?? '').split(':'), half = id ? this.all.talks.find((o) => o.id === id) : undefined; delete d.people[HALF]; if (half && holds(half) && Number(from) < half.lines.length) { this.now = half.id; return half.lines.slice(Number(from)); }
-    const t = this.all.talks.find((o) => !has(o.id) && (!o.after || has(o.after)) && (!o.by || o.by === d.people[BY]) && (!o.deaths || d.deaths >= o.deaths) && (!o.lamps || d.lit.length >= o.lamps) && (!o.road || !!d.people[ROAD]) && holds(o));
+    const may = (o: Talk): boolean => !has(o.id) && (!o.after || has(o.after)) && (!o.by || o.by === d.people[BY]) && (!o.deaths || d.deaths >= o.deaths) && (!o.lamps || d.lit.length >= o.lamps) && (!o.road || !!d.people[ROAD]) && holds(o);
+    // How to get past what struck him down comes before all the rest.
+    const t = this.all.talks.find((o) => !!o.by && may(o)) ?? this.all.talks.find(may);
     this.now = t?.id ?? ''; if (t) { d.done.push(t.id); if (t.by) delete d.people[BY]; if (t.road) delete d.people[ROAD]; return t.lines; }
     const n = count(d, IDLE); d.people[IDLE] = String(n + 1); return this.all.idle.slice(n % this.all.idle.length, (n % this.all.idle.length) + 1);
   }

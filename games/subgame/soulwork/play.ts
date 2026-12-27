@@ -360,12 +360,12 @@ export class Play {
     await this.scene.near.settle(); this.lidTo = 0; this.waking = false;
   }
   private async wake(): Promise<void> {
-    if (this.waking) return; this.waking = true; this.lidTo = 1; await this.ctx.time.wait(0.8);
+    if (this.waking) return; this.waking = true; this.hud.shut = true; this.lidTo = 1; await this.ctx.time.wait(0.8);
     const w = this.world, home = w.deeds.restArea || this.known[0].id; while (this.tending) await this.ctx.time.wait(0.05); if (!this.ready) return;
     for (const id of this.shifts(false)) this.part(id);
     while (this.ready && !w.has(home)) if (this.tending || !(await this.bring(home))) await this.ctx.time.wait(this.tending ? 0.05 : 2);
     if (!this.ready) return;
-    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero, this.beside()); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false; this.scene.guide.does('raise');
+    this.target = null; roll(w.deeds); turned(w.deeds); w.wake(); for (const id of w.stale(true)) this.part(id); this.eye.behind(this.world.hero, this.beside()); this.save(); await this.scene.near.settle(); this.lidTo = 0; this.waking = false; this.hud.shut = false; this.scene.guide.does('raise');
   }
 
   // ───────── First steps ─────────
