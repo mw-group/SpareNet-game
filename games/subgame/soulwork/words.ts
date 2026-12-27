@@ -20,7 +20,7 @@ export const WORDS: Record<string, Line> = {
   after: ['You carry # → @', '所持 # → @', '身上 # → @'], into: ['# go into the @ for good', '#は@に沈み、もう重くない', '# 沉进@里，不再压秤'], notHere: ['Not here.', 'ここではできない。', '这里不行。'],
   // At the lamp
   go: ['Other lamps', '別の灯へ', '去别的灯'], here: ['here', '今ここ', '在这里'], handOver: ['Give it to her', '渡す', '交给她'], noMore: ['Full', 'もう入らない', '满了'], 'flask-more': ['Draughts', '飲める回数', '能喝几次'], 'flask-better': ['Healing', 'ひと口の回復', '一口的疗效'],
-  lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce weapons', '武器を鍛える', '强化武器'], undo: ['Take apart', 'ばらす', '拆开'], weighing: ['weight @', '重み @', '重量 @'], lackStud: ['Studs short: #', '鋲があと # 足りない', '铜钉还差 # 个'], lackWeight: ['Weight short: #', '重みがあと # 足りない', '重量还差 #'],
+  lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce weapons', '武器を鍛える', '强化武器'], undo: ['Take apart', 'ばらす', '拆开'], weighing: ['Weight @', '重み @', '重量 @'], lackStud: ['Studs short: #', '鋲があと # 足りない', '铜钉还差 # 个'], lackWeight: ['Weight short: #', '重みがあと # 足りない', '重量还差 #'],
   'w-less': ['Protects', '軽減', '减伤'], 'w-keeps': ['Guard', '防御', '防御'], 'w-pace': ['Pace', '歩み', '脚步'],
   'd-share': ['@#%', '@#%', '@#%'], 'd-metre': ['@# m', '@# m', '@# 米'], 'd-more': ['+', '+', '+'], 'd-less': ['−', '−', '−'], 'd-same': ['same', '同じ', '一样'],
   cutLead: ['+#, filled with lead', '+#　鉛を詰める', '+#，灌铅'], cutLeadT: ['Half as heavy again, a little slower. Foes lose their footing sooner.', '五割重く、少し遅い。相手を崩しやすくなる。', '重一半，慢一点，更容易打破对方的架势。'],
@@ -28,7 +28,7 @@ export const WORDS: Record<string, Line> = {
   cutUndo: ['One or the other, not both. Take it apart, and it is as it was.', '選べるのは、どちらか一つ。ばらせば、もとに戻る。', '两样只能选一样。拆掉就还原。'], isLead: ['leaded', '鉛入り', '灌铅'], isHollow: ['hollow', '肉抜き', '镂空'],
   rivets: ['Studs #, weight @', '鋲 #　重み @', '铜钉 # 个，重量 @'], full: ['As good as it gets.', 'これ以上は鍛えられない。', '已经不能再强化了。'],
   bone: ['Bone', '骨', '骨'], breath: ['Breath', '息', '息'], shoulder: ['Shoulder', '肩', '肩'], arm: ['Arm', '腕', '臂'], hand: ['Hand', '手', '手'],
-  boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy weapons hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light weapons, openings and backs', '軽い武器、隙と背後', '轻武器，以及背后和破绽上的一击'],
+  boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy weapon damage', '重い武器の威力', '重武器更疼'], handT: ['Light weapons, openings and backs', '軽い武器、隙と背後', '轻武器，以及背后和破绽上的一击'],
   // The five kinds of weapons
   swap: ['Swap upgrades', '鍛えの入れ替え', '把强化换过来'], goThere: ['Go', '行く', '过去'], 'w-quick': ['Speed', '速さ', '快慢'], 'w-far': ['Reach', '間合い', '远近'], 'w-hard': ['Damage', '威力', '伤害'], 'w-heavy': ['Weight', '重さ', '重量'], 'w-now': ['Thin line: # in your hand', '細い線は、手にある「#」', '细线是手上的“#”'],
   'sort-short': ['Short sword', '短剣', '短剑'], 'sort-great': ['Greatsword', '大剣', '大剑'], 'sort-axe': ['Axe', '斧', '斧子'], 'sort-hammer': ['Hammer', '槌', '锤子'], 'sort-spear': ['Spear', '槍', '长枪'],
@@ -54,7 +54,7 @@ export const WORDS: Record<string, Line> = {
   // When all the great ones of these three areas are down. The three small lines stand each by itself: a line may be left out.
   // ───────── The end of the journey (last.ts) ─────────
   holdOn: ['Hold', '長押し', '按住'], 'hold-release': ['Pull it out', '抜く', '拔出来'], 'hold-lastpin': ['Knock it loose', 'はずす', '敲开'], 'hold-ahead': ['Let him step up', 'ゆずる', '让给他'], holdRead: ['Tap to read it again', '短く押すと、もう一度読む', '点一下，再看一遍'],
-  lookOn: ['Go on looking', '続きを見る', '接着看'], skip: ['Skip', '飛ばす', '跳过'], ours: ['Lighter Than the Dead', '死者より軽く', '比死者更轻'], thanks: ['Thank you for playing this far', 'ここまで遊んでくれて、ありがとう', '谢谢玩到这里'], receipt: ['Receipt', '受取証', '收条'], signed: ['Signed', '受取人', '签收'], keep: ['Keep it', 'しまう', '收好'],
+  lookOn: ['Go on looking', '続きを見る', '接着看'], skip: ['Skip', '飛ばす', '跳过'], ours: ['Lighter Than the Dead', '死者より軽く', '比死者更轻'], thanks: ['Thank you for playing to the end', 'ここまで遊んでくれて、ありがとう', '谢谢玩到这里'], receipt: ['Receipt', '受取証', '收条'], signed: ['Signed', '受取人', '签收'], keep: ['Keep it', 'しまう', '收好'],
   'who-bowls': ['The bowl setter', '椀を並べる人', '摆碗的'], 'who-keeper': ['The parcel keeper', '荷を預かる人', '看柜子的'], 'who-scribe': ['The letter writer', '手紙を書く人', '写信的'], 'who-ahead': ['The one who went ahead', '先を行く人', '先走一步的'], 'who-boaster': ['The one who has seen it all', '何でも見てきた人', '什么都见过的'],
   'who-measurer': ['The road measurer', '道を測る人', '量路的'], 'who-grinder': ['The knife grinder', '刃物を研ぐ人', '磨刀的'], 'who-claimer': ['The one who came to claim', '引き取りに来た人', '来认领的'], 'who-pair': ['The two on one chain', '鎖でつながった二人', '拴在一起的两个'],
   end: ['The road ahead has not been laid yet.', 'この先の道は、まだ敷かれていない。', '前面的路，还没有铺好。'],
