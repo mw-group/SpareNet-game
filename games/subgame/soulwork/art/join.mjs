@@ -1,5 +1,5 @@
 // Joins files that share one skeleton into one: the first keeps its meshes, of the others only the clips are taken, bone by bone by name.
-//   node art/join.mjs assets/models/hero.glb <body.glb> [<moves.glb> ...]
+//   node art/join.mjs art/hero.glb <body.glb> [<moves.glb> ...]
 // A clip that comes twice is taken from the later file. The files must have the same bones in the same resting pose; that is checked.
 import { readFileSync, writeFileSync } from 'node:fs';
 

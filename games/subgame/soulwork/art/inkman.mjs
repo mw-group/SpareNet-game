@@ -17,7 +17,7 @@ function copy(from, to, change) {
   const h = Buffer.from(f.subarray(0, 20)); h.writeUInt32LE(20 + j.length + rest.length, 8); h.writeUInt32LE(j.length, 12); writeFileSync(to, Buffer.concat([h, j, rest]));
 }
 const plain = join(dir, 'plain.glb'), own = join(dir, 'own.glb'), all = join(dir, 'all.glb'); let names = [];
-copy(here('../assets/models/hero.glb'), plain, (g) => {
+copy(here('hero.glb'), plain, (g) => {
   const had = g.asset.extras?.faint; if (!had) return; for (const k of ['nodes', 'meshes', 'materials']) g[k].length = had[k]; delete g.asset.extras;
   for (const q of g.nodes) if (q.children) { q.children = q.children.filter((c) => c < had.nodes); if (!q.children.length) delete q.children; }
 });

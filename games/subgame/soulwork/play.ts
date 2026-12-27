@@ -14,6 +14,7 @@ import type { Cut } from './puppet';
 import { due, ending } from './ending';
 import { flatGround, needs, Scene } from './scene';
 import { asOf, differs, nowOf, renew, type Now } from './borders';
+import { movesOf } from './figure';
 import { ALWAYS, LATER } from './models';
 import { held as offered, pay, sill, Voices } from './street';
 import { first } from './near';
@@ -490,7 +491,8 @@ export async function ahead(ctx: Ctx, there: () => boolean, anew = false, far: (
   try {
     const c = ctx.content, old = anew ? null : ctx.save.get<Deeds | null>('deeds', null), place = old ? (old.at ? old.area : old.restArea) : '', i = Math.max(0, Array.from({ length: c.count('areas') }, (_, n) => c.info<Known>('areas', n)?.id).indexOf(place));
     const a = asOf(await c.get<Area>('areas', i), nowOf({ ...fresh(''), ...old })), rest = a.rests.find((r) => r.id === old?.rest) ?? a.rests[0], at = old ? old.at ?? rest?.at : a.start ?? rest?.at; if (!there()) return;
-    const files = [...new Set([...ALWAYS, ...needs(a, flatGround(ctx)).filter(soundless), ...(at ? first([a], { x: at[0], y: at[1], z: at[2] }, (old ?? (await c.get<gear.GearTables>('gear')).start).worn) : [])])];
+    const { worn } = old ?? (await c.get<gear.GearTables>('gear')).start;
+    const files = [...new Set([...ALWAYS, ...needs(a, flatGround(ctx)).filter(soundless), ...(at ? first([a], { x: at[0], y: at[1], z: at[2] }, worn) : []), ...movesOf(worn.right)])];
     // How much of it is there, by a rough guess at how large each file is: he himself is by far the largest.
     const size = (n: string): number => (n === 'hero' ? 160 : /^p-|-far$/.test(n) ? 1 : 12), all = files.reduce((n, f) => n + size(f), 0); let got = 0;
     await Promise.all(files.map((n) => ctx.load([n]).then(() => { got += size(n); far(got / all); })));
@@ -513,8 +515,8 @@ export function playScene(): SceneDef {
       const need = new Set([deeds.at ? deeds.area : deeds.restArea, deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
       for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));
       // What an earlier play has left behind goes first.
-      const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, flatGround(ctx))), ...first(areas, world.hero, deeds.worn)], heard = files.filter((n) => !soundless(n)); ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files.filter(soundless));
-      play = new Play(ctx, world, texts, known, folk, guide, raw, now); play.voices = new Voices(people.voices, people.later); play.start(); void ctx.load(heard).then(() => ctx.load(PLAIN));
+      const world = new World(all, areas, deeds), files = [...ALWAYS, ...areas.flatMap((q) => needs(q, flatGround(ctx))), ...first(areas, world.hero, deeds.worn), ...movesOf(deeds.worn.right)], heard = files.filter((n) => !soundless(n)); ctx.release([...LATER, ...VOICED, ...Object.keys(UI_LATER)].filter((n) => !files.includes(n))); await ctx.load(files.filter(soundless));
+      play = new Play(ctx, world, texts, known, folk, guide, raw, now); play.voices = new Voices(people.voices, people.later); play.start(); { const { scene } = play; void ctx.load(heard).then(() => ctx.load(PLAIN)).then(() => scene.learn()); }
     },
     update(_ctx, dt) { play?.update(dt); },
     leave() { play?.stop(); play = null; },

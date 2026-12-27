@@ -15,6 +15,6 @@
     "art-tool/models/sw-body/publish.py",
     "art-tool/models/sw-body/quality.py",
     "art-tool/models/sw-body/validate.py",
-    "soulwork/assets/models/hero.glb"
+    "soulwork/art/hero.glb"
   ]
 }

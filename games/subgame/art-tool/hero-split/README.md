@@ -1,8 +1,9 @@
-# 主角的动作分份：还没进游戏的补丁
+# 主角的动作分份：已经进游戏（12-27 18:35）
 
-- `node games/subgame/soulwork/art/hero-split.mjs <hero.glb> <文件夹>` 按名字切出六份。
-- `wire.patch` 改 figure.ts、scene.ts、play.ts；`fix.py` 给私下的包用：把补丁和六份文件放进去，改 models.ts 的名单。先把切出的六份放在它旁边。
-- 量到的数和查过的顶替在 `soulwork/docs/FAULTS.md`“主角的文件分开下”一节。
+- 整份的主角在 `soulwork/art/hero.glb`。换了以后跑 `node games/subgame/soulwork/art/hero-split.mjs games/subgame/soulwork/art/hero.glb games/subgame/soulwork/assets/models`，按名字切出六份。
+- 游戏那一头：figure.ts 的 `MOVES`、`movesOf`、`learns`，scene.ts 的 `learn`，play.ts 里先下手上那件兵器的，其余的进场以后再下。
+- 引擎那一头：`Thing.learn`（91fc08ab）。下面是当时开口子的说明，留着备查。
+- 量到的数和查过的顶替在 `soulwork/docs/FAULTS.md`“主角的文件分开下”一节。01 在 18:27 把学动作的那一帧和换衣、变淡叠在一起逐帧比过，骨头差 0。
 
 ## 引擎要开的口子
 

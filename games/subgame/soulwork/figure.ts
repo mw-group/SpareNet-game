@@ -40,7 +40,7 @@ const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
 const ELSE: Record<string, string> = {
   light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', take: 'ready', push: 'ready', wake: 'ready', dragged: 'caught', 'sit-down': 'rest', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
   'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', glide: 'guard', ward: 'guard', land: 'ready', rest: 'ready', climb: 'fall',
-  idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', jogL: 'strafeL', jogR: 'strafeR', 'jog-back': 'back', guard: 'ready', 'guard-walk': 'walk',
+  idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', jogL: 'strafeL', jogR: 'strafeR', 'jog-back': 'back', guard: 'ready', 'guard-walk': 'walk', lifts: 'take',
 };
 /** Hands that hold something the file has itself: the item and the name of its mesh. */
 const OWN: Record<string, string> = { sword: 'sword' };
@@ -67,6 +67,11 @@ const LENT: Record<string, Record<string, string>> = {
   'hand-scale': { ...SMALL, light3: 'maul-light1', 'run-hit': 'maul-light1' }, 'smoothing-iron': { ...SMALL, light1: 'axe-light1' },
   'push-board': { light1: 'pole-light1', heavy: 'pole-poke', 'run-hit': 'pole-run-hit' }, 'rope-spool': { ...SMALL, light1: 'axe-light1', light3: 'axe-light3', heavy: 'axe-light3', 'run-hit': 'axe-run-hit', 'roll-hit': 'axe-roll-hit' },
 };
+
+/** The hero's motions with other weapons may lie in files of their own (art/hero-split.mjs): one for each kind, and one for the rest. While his file holds all of them there are none. */
+export const MOVES = Object.keys(MODELS).filter((n) => /^hero-/.test(n) && n !== 'hero-far');
+/** Those he needs with this weapon in his hand. */
+export const movesOf = (weapon?: string | null): string[] => { if (!weapon || OWN[weapon]) return []; const of = new Set([MODELS['hero-' + weapon] ? weapon : KIN[weapon] ?? 'more', ...Object.values(LENT[weapon] ?? {}).map((c) => c.split('-')[0])]); return MOVES.filter((n) => of.has(n.slice(5))); };
 
 /** The places he wears something, and what each shows without it. */
 const COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
@@ -104,6 +109,8 @@ export class Figure {
   down: LiftDown | null = null;
   /** The shadow has the motions of whatever he holds, and nothing in its own hands. */
   copies(name: string): void { if (this.held.right !== name) { this.held.right = name; this.known.clear(); } }
+  /** Takes the motions out of a file that has nothing but motions, for the same bones. Until then he moves as with the sword. */
+  learns(file: string): void { this.man.learn(file); this.known.clear(); }
   /** Caught by a hook it is pulled over the ground, else held. */
   dragged = false;
   /** Its blow has got somebody and holds him. */

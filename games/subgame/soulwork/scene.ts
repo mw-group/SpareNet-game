@@ -23,7 +23,7 @@ import { Nooses } from './noose';
 import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
-import { Figure, JUNK } from './figure';
+import { Figure, JUNK, MOVES, movesOf } from './figure';
 import { FILL, bands, dimmed, dressing, LIGHT, shadeOf, tone, type Dressed } from './dress';
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
@@ -243,6 +243,7 @@ export class Scene {
     this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero); if (this.hero instanceof Figure) this.hero.onGround((x, z, y) => world.ground.floorAt(x, z, y));
     this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.chain = new ChainLink(s); this.cords = new Cords(s); this.nooses = new Nooses(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
     for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
+    for (const n of movesOf(world.deeds.worn.right)) this.learns(n);
     ctx.release(COPIED);
   }
   /** The play is left: what is still on its way is not built any more. */
@@ -263,6 +264,10 @@ export class Scene {
   }
   /** What only the foes of an area are heard with comes after it, and nobody waits for it. If its area is gone by then, it goes too: a file on its way cannot be let go. */
   private still = new Set<string>();
+  /** The hero's motions with other weapons: those of the one in his hand are there from the start, all others come when the rest is done, or at once when he takes one up. */
+  private known = new Set<string>();
+  private learns(file: string): void { if (this.known.has(file) || !(this.hero instanceof Figure)) return; this.known.add(file); this.hero.learns(file); }
+  async learn(files: string[] = MOVES): Promise<void> { for (const n of files) if (!this.known.has(n)) { await this.ctx.load([n]); if (this.over) return; this.learns(n); } }
   private async voices(files: string[]): Promise<void> {
     for (const n of files) this.still.add(n); await this.ctx.load(files); for (const n of files) this.still.delete(n); if (this.over) return;
     const used = new Set([...this.coming, ...[...this.built.values()].flatMap((q) => q.needs)]), free = files.filter((n) => !used.has(n)); if (free.length) this.ctx.release(free);
@@ -721,7 +726,7 @@ export class Scene {
     const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)]).concat(wearOf(show), wearOf(this.clothes)), w.ground);
-    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; for (const n of ['head', 'body', 'arms', 'legs']) { const id = show[n] ?? ''; if (this.near.has(wearOf({ [n]: id }))) this.clothes[n] = id; } this.hero.dress(this.clothes); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) { if (side === 'right' && this.arms.right !== n) void this.learn(movesOf(n)); this.arms[side] = n; } } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; for (const n of ['head', 'body', 'arms', 'legs']) { const id = show[n] ?? ''; if (this.near.has(wearOf({ [n]: id }))) this.clothes[n] = id; } this.hero.dress(this.clothes); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     if (this.hero instanceof Figure) { const l = w.hero.way === 'lift' ? w.walk.ride?.link : undefined; this.hero.perch = l && MODELS['p-ropechair'] && glides(l) ? SEAT : 0; }
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }

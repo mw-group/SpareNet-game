@@ -1,6 +1,6 @@
 # The clip 'drink' of hero.glb: hand to the left back of the hip, the bottle in the fingers at the chin, head back, home again. Same length, same moments. Only arm, hand, neck and head are new.
 import sys; sys.path.insert(0,'.'); from g import *
-SRC='../../../../soulwork/assets/models/hero.glb'; j,b=load(SRC); r=Rig(j,b).clip('drink'); LEN=1.1; F=33; X=lambda t:unit
+SRC='../../../../soulwork/art/hero.glb'; j,b=load(SRC); r=Rig(j,b).clip('drink'); LEN=1.1; F=33; X=lambda t:unit
 np.set_printoptions(precision=3,suppress=True)
 def smooth(x): x=np.clip(x,0,1); return x*x*(3-2*x)
 def env(t,a,b_,c,d): return smooth((t-a)/(b_-a))*(1-smooth((t-c)/(d-c)))

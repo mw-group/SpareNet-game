@@ -14,7 +14,7 @@
     "art-tool/models/style-sw-swallower.jpg",
     "art-tool/build/sw-third/sw-hero.glb",
     "art-tool/build/sw-third/sw-robe.glb",
-    "soulwork/assets/models/hero.glb",
+    "soulwork/art/hero.glb",
     "soulwork/assets/models/flask.glb",
     "art-tool/models/sw-robe/bind.py",
     "art-tool/models/sw-robe/catalogue.py",

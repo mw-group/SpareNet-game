@@ -15,7 +15,7 @@
     "art-tool/build/sw-third/sw-hero.glb",
     "art-tool/build/sw-third/sw-robe.glb",
     "art-tool/build/sw-third/sw-plate.glb",
-    "soulwork/assets/models/hero.glb",
+    "soulwork/art/hero.glb",
     "soulwork/assets/models/flask.glb",
     "art-tool/models/sw-robe/bind.py",
     "art-tool/models/sw-robe/catalogue.py",

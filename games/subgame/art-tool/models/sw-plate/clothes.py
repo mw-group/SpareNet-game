@@ -7,7 +7,7 @@ SHOTS=[('ready',.5,172,3.4,'sl'),('ready',.5,12,3.4,'sl'),('ready',.5,90,3.4,'sl
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; sc.render.fps=60
 def load(p):
     old=set(sc.objects); bpy.ops.import_scene.gltf(filepath=p); return [o for o in sc.objects if o not in old]
-objs=load(S+'soulwork/assets/models/hero.glb'); arm=next(o for o in objs if o.type=='ARMATURE')
+objs=load(S+'soulwork/art/hero.glb'); arm=next(o for o in objs if o.type=='ARMATURE')
 for t in list(arm.animation_data.nla_tracks): arm.animation_data.nla_tracks.remove(t)
 P={o.name.split('.')[0]:o for o in objs if o.type=='MESH' and o.name.startswith('part-') and '~' not in o.name}
 new=load(B+'codex-model/sw-plate/out/sw-plate.glb'); objs+=new

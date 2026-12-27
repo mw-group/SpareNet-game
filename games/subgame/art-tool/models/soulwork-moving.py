@@ -19,6 +19,6 @@ d['keep'] = head + """- THESE ARE LOOPS, no blows. He keeps his eyes, breast and
   4 to 15: the same three for the other four kinds of weapon: great-jogL, great-jogR, great-jog-back, and so with axe-, maul- and pole-. Hips and legs are THE SAME KEYS as in 1 to 3, copied by your script; trunk, arms and hands are those of '<kind>-ready' with the small swing of '<kind>-jog'. Nothing long goes into the ground or through the legs.
 """ + tail
 # The game's own file has all old clips of all five kinds on the same bones: 'jog', 'ready', 'great-ready' and so on are to be read there.
-d['refs'] = d['refs'] + ['soulwork/assets/models/hero.glb']; d['keep'] += "\n- The clips named here ('jog', 'ready', 'great-jog' ...) are in refs/hero.glb, on the same bones."
+d['refs'] = d['refs'] + ['soulwork/art/hero.glb']; d['keep'] += "\n- The clips named here ('jog', 'ready', 'great-jog' ...) are in refs/hero.glb, on the same bones."
 d['size'] = 'The player sees him from behind at 3 to 4 metres nearly all the time, and most of all while he circles round a foe.'
 json.dump(d, open(os.path.join(here, 'sw-moves-sidejog.json'), 'w'), ensure_ascii=False, indent=2)

@@ -1,5 +1,6 @@
 // Cuts the hero's file into the one he begins with (his body, the sword's motions and all that is done with any weapon) and one for the motions
-// of every other kind of weapon. Nothing in the file itself changes; run it again whenever hero.glb has changed.
+// of every other kind of weapon. Nothing in the file itself changes; run it again whenever art/hero.glb has changed:
+//   node art/hero-split.mjs art/hero.glb assets/models
 //   node art/hero-split.mjs <hero.glb> <folder>      writes hero-now.glb, hero-great.glb, hero-axe.glb, hero-maul.glb, hero-pole.glb, hero-more.glb
 // Which weapon has the motions of which kind is written in figure.ts (KIN); a motion of a weapon that has no kind goes into hero-more.
 import { readFileSync, writeFileSync } from 'node:fs';
