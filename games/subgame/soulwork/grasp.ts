@@ -48,8 +48,8 @@ export class Grasp {
     const busy = wish.light || wish.heavy || wish.roll || wish.drink || wish.guard || !!wish.toss;
     if (this.going) {
       const q = this.going; q.t += STEP; const d = Math.hypot(q.goal.x - h.x, q.goal.z - h.z), stuck = q.t > 0.15 && q.was - d < 0.004; q.was = d;
-      // Whatever comes between, he still gets what he asked for, there and then.
-      if (!free || !still || busy || d < 0.12 || stuck || q.t >= GOES || this.fight(w) || !this.steer(w, wish, q.goal, d)) { this.going = null; w.prefers = q.near.id; if (free) wish.use = true; this.reached(w, q.near, q.goal.to, still && !busy); return; }
+      // Whatever comes between, he still gets what he asked for, there and then; only a blow, a roll or a drink takes the place of it.
+      if (!free || !still || busy || d < 0.12 || stuck || q.t >= GOES || this.fight(w) || !this.steer(w, wish, q.goal, d)) { this.going = null; if (busy) return; w.prefers = q.near.id; if (free) wish.use = true; this.reached(w, q.near, q.goal.to, still); return; }
       wish.use = w.wantUse = false; return;
     }
     if (wish.use || w.wantUse) {
