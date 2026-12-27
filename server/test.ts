@@ -75,6 +75,19 @@ test('filters: category, search, featured', async () => {
   assert.equal((await call('GET', '/api/games/nope')).status, 404);
 });
 
+test('on https the session cookie is bound to the host; a plain-named one is not taken', async () => {
+  const { db } = await world();
+  const ask = (method: string, path: string, cookie?: string, body?: unknown) => handle(new Request('https://site.test' + path, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) } }), { devLogin: true, db });
+  const set = (await ask('POST', '/api/auth/dev-login', undefined, { email: 'player@dev.local' })).headers.get('set-cookie') ?? '';
+  assert.match(set, /^__Host-mw_session=[0-9a-f]{64}; Path=\/; HttpOnly; SameSite=Lax; Max-Age=\d+; Secure$/);
+  const token = set.split(';')[0].split('=')[1];
+  assert.equal(((await (await ask('GET', '/api/me', `__Host-mw_session=${token}`)).json()) as any).user.role, 'player');
+  // What a page on a sister address could plant for the whole domain.
+  assert.equal(((await (await ask('GET', '/api/me', `mw_session=${token}`)).json()) as any).user, null);
+  const out = (await ask('POST', '/api/auth/logout', `__Host-mw_session=${token}`, {})).headers.get('set-cookie') ?? '';
+  assert.match(out, /^__Host-mw_session=; Path=\/; HttpOnly; SameSite=Lax; Max-Age=0; Secure$/);
+});
+
 test('sign in, me, sign out', async () => {
   const { call, login } = await world();
   assert.equal((await call('GET', '/api/me')).body.user, null);

@@ -470,7 +470,11 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     need(!origin || origin === url.origin || /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(origin) && deps.devLogin, 403, 'bad_origin', 'This request did not come from the site.');
   }
 
-  const sessionToken = cookie(req, 'mw_session');
+  // On https the name starts with __Host-: a browser takes such a cookie only from this very host, with Secure and
+  // Path=/ and without Domain. The games live on a sister address of the same domain (play.…); a script there could
+  // otherwise plant a session cookie for the whole domain and put a visitor into somebody else's session.
+  const sessionName = url.protocol === 'https:' ? '__Host-mw_session' : 'mw_session';
+  const sessionToken = cookie(req, sessionName);
   const me = sessionToken
     ? await db.get<User>(`select u.id, u.email, u.name, u.role, u.admin_level, u.banned_at, u.birth, u.bio, u.can_upload, u.can_sell, u.hide_plays from game_sessions s join game_users u on u.id = s.user_id where s.token = ? and s.expires_at > ?`, sessionToken, now)
     : undefined;
@@ -520,7 +524,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     const until = new Date(Date.parse(now) + SESSION_DAYS * 86_400_000).toISOString();
     await db.run(`insert into game_sessions(token, user_id, created_at, expires_at) values (?, ?, ?, ?)`, t, userId, now, until);
     const secure = url.protocol === 'https:' ? '; Secure' : '';
-    return { 'set-cookie': `mw_session=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86_400}${secure}` };
+    return { 'set-cookie': `${sessionName}=${t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_DAYS * 86_400}${secure}` };
   };
   /** Find the local user for an account, creating it on first sign-in. */
   const enter = async (account: { id: string; email: string; name: string }, agreed = false) => {
@@ -885,7 +889,7 @@ async function route(req: Request, deps: Deps): Promise<Response> {
   }
   if (is('POST', '/api/auth/logout')) {
     if (sessionToken) await db.run(`delete from game_sessions where token = ?`, sessionToken);
-    return json({ ok: true }, 200, { 'set-cookie': 'mw_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' });
+    return json({ ok: true }, 200, { 'set-cookie': `${sessionName}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${url.protocol === 'https:' ? '; Secure' : ''}` });
   }
   if (is('POST', '/api/invites/redeem')) {
     const u = signedIn();
