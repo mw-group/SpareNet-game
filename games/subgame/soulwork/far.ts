@@ -14,6 +14,8 @@ const WHITE: V = [-400, 0, -172], LEAD: V = [190, 0, 170], TALL = 125, WIDE = 10
 const UNDER = 254 - TALL, EAST: V = [400, 0, 270], WEST: V = [-400, 0, -270];
 /** In the low pan, where the mist is thinner (BOWL in scene.ts), the clouds hang so much further off: they look as they do everywhere. */
 const THIN = 1.9;
+/** Where the mist is thicker (GORGE) they hang so much nearer, and keep their strength. Coming closer takes so many seconds, like the mist. */
+const THICK = 0.78, SETTLE = 4;
 /** From there they are drawn nearer still, with less mist before them, and deeper: they are what one has come from. */
 const CLOSE = 0.24, DEEP = { white: '#c9c4ba', lead: '#a39d94' };
 /** So many seconds the scale takes to come to another state while one looks on. */
@@ -34,7 +36,7 @@ const BELOW: V = [-162, 88, -316], PALM = 78;
 export const PICTURES = ['white', 'lead', 'beam', 'pillar', 'hills', 'below'].map((n) => 'far-' + n);
 
 export class Far {
-  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private within = false; private close: Thing; private told = false; private rise: Thing; private veil: Thing; private below: Thing;
+  private root: Thing; private hills: Thing; private pillar: Thing; private beam: Thing; private white: Thing; private lead: Thing; private at: [number, number]; private to: [number, number]; private from: [number, number]; private k = 1; private puff = 1; private thick = false; private long: number; private sky: Thing; private stage: Stage3D; private ending: { cut: Thing; man: Thing } | null = null; private above = false; private within = false; private close: Thing; private told = false; private rise: Thing; private veil: Thing; private below: Thing;
   /** `state`: 0 to 3, how far the scale has come back to level. */
   constructor(stage: Stage3D, state: number) {
     const s = this.stage = stage, [white, lead] = PANS[state], paint = 'clear' as const; this.at = this.to = this.from = PANS[state]; this.root = s.add(null); this.root.scale(SHARE); this.hills = s.add(null);
@@ -76,7 +78,7 @@ export class Far {
     s.model('far-man', [{ kind: 'box', size: [0.42, 0.95, 0.3], at: [0, 0.48, 0], color: '#171512', bright: true }, { kind: 'box', size: [0.62, 0.75, 0.34], at: [0, 1.25, 0], color: '#171512', bright: true }, { kind: 'box', size: [0.3, 0.32, 0.3], at: [0, 1.8, 0], color: '#171512', bright: true }]);
     return { cut, man: s.add('far-man', { parent: this.root, x: this.beam.x, y: PANS[3][0] + TALL + 32, z: this.beam.z, visible: false }) };
   }
-  step(dt: number): void { this.sky.ry = (this.sky.ry + DRIFT * dt) % 360; if (this.k >= 1) return; this.k = Math.min(1, this.k + dt / TURNS); const e = this.k * this.k * (3 - 2 * this.k), [a, b] = this.from, [c, d] = this.to; this.hang([a + (c - a) * e, b + (d - b) * e]); }
+  step(dt: number): void { const to = this.thick ? THICK : 1; if (this.puff !== to) { const by = dt * (1 - THICK) / SETTLE; this.puff = to < this.puff ? Math.max(to, this.puff - by) : Math.min(to, this.puff + by); if (!this.within) this.sky.scale(this.puff); } this.sky.ry = (this.sky.ry + DRIFT * dt) % 360; if (this.k >= 1) return; this.k = Math.min(1, this.k + dt / TURNS); const e = this.k * this.k * (3 - 2 * this.k), [a, b] = this.from, [c, d] = this.to; this.hang([a + (c - a) * e, b + (d - b) * e]); }
   /** Both pans at these heights, and the beam from the one to the other: it was made as long as it was at first, and is drawn out a little. */
   private hang(at: [number, number]): void {
     this.at = at; const flat = Math.hypot(LEAD[0] - WHITE[0], LEAD[2] - WHITE[2]), mid = (at[0] + at[1]) / 2 + TALL, lean = (q: [number, number]): number => Math.hypot(flat, q[1] - q[0]);
@@ -85,7 +87,9 @@ export class Far {
   /** The eye is on the beam itself, and no ending is being shown. */
   on(beam: boolean): void { const up = beam && !this.told; if (this.above === up) return; this.above = this.close.visible = up; this.white.visible = this.lead.visible = !up; }
   /** Down in the low pan: its own slope stands all round, and the painting of it goes. */
-  inside(on: boolean): void { if (this.within === on) return; this.within = on; this.lead.visible = this.hills.visible = !on; this.sky.scale(on ? THIN : 1); }
+  inside(on: boolean): void { if (this.within === on) return; this.within = on; this.lead.visible = this.hills.visible = !on; this.sky.scale(on ? THIN : this.puff); }
+  /** In the thicker mist of the first area, or out of it. */
+  hazy(on: boolean): void { this.thick = on; }
   /** Only the hills: the scale itself hangs above. */
   alone(on: boolean): void { if (this.root.visible === on) this.root.visible = !on; }
   /** At its foot: the pillar goes on above the rock. It is drawn as much nearer and smaller as it takes to lie wholly before the mist. */

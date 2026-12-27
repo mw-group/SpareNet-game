@@ -142,6 +142,8 @@ export function bands(kit: Kit | undefined, w: Wall): Wall[] {
   const behind: Wall = { ...w, a: [w.a[0] + x - dx * e, w.a[1] + z - dz * e], b: [w.b[0] + x + dx * e, w.b[1] + z + dz * e], t: 0.08 };
   return [behind, ...at.slice(1).map((y, i) => ({ ...w, y0: at[i], y1: y, look: s.old && y <= s.old ? w.look + '-old' : w.look }))];
 }
+/** In the first area rock and wood are full of ink, built walls less; the ground stays pale, so that whoever stands on it is seen. */
+export const inked = (pic: string, look = ''): number => (pic === 'crag' ? 0.77 : pic === 'planks' && look !== 'steps' ? 0.83 : pic === 'masonry' ? 0.89 : pic === '' ? 0.84 : 1);
 /** How light it is there (Kit.tones); round a lamp it stays as light as the lamp makes it. */
 export function tone(a: Area, kit: Kit, x: number, y: number, z: number): number {
   const l = kit.tones, s = kit.skin && Object.values(kit.skin)[0]; if (!l || !s || Math.hypot(x - s.at[0], z - s.at[1]) > s.out) return 1;
@@ -401,6 +403,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     const cap: Part = { kind: 'glb', name: plain(p.name), at, turn: [-p.turn[2], p.turn[1] + 90, 0], scale: [p.scale[2] * 0.5 / 4 * 1.001, p.scale[1], 0.002], ...(p.color ? { color: p.color } : {}) }; shuts.set(cap, d); out.parts.push({ x: at[0], z: at[2], part: cap });
   }
   yield; lays(a, out); yield;
+  if (a.id === 'gate') for (const { part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { name?: string; color?: string }, q = pic || !/^p-(steps|low)/.test(p.name ?? '') ? inked(pic) : 0.94; if (q !== 1) p.color = dimmed(p.color ?? '#ffffff', q); }
   if (kit.tones) for (const { x, z, part, pic } of [...out.parts.map((o) => ({ ...o, pic: '' })), ...out.faces]) { const p = part as { at: [number, number, number]; color?: string }, q = tone(a, kit, x, p.at[1] + 1.5, z), t = pic && q < 1 ? 0.45 + 0.55 * q : q; if (t !== 1) p.color = dimmed(p.color ?? '#ffffff', t); }
   return out;
 }
