@@ -284,7 +284,7 @@ export class Scene {
   drop(id: string): void {
     const b = this.built.get(id); if (!b) return; this.built.delete(id);
     const w = this.world, stays = (q: { it: Thing }): boolean => !b.things.has(q.it), kinds = new Set(w.areas.flatMap((a) => a.foes.map((f) => f.kind)));
-    this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.cables = this.cables.filter(stays); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays); this.warmths = this.warmths.filter(stays);
+    this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.cables = this.cables.filter(stays); for (const q of this.people) if (!stays(q)) q.man?.remove(); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays); this.warmths = this.warmths.filter(stays);
     this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.cords.forget((q) => b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.loose = this.loose.filter((q) => q.own !== b); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
     // Bodies of foes that no area here has any more.
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
