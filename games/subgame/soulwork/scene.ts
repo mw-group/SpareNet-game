@@ -38,7 +38,7 @@ const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: 
 /** The sky is the paper itself, and what is far away fades into it. */
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
 /** A cell of painted parts, near by and in its simple form, and the wider cell that stands for it when all around it is far off. */
-interface Swap { x: number; z: number; near: Thing; far: Thing; plain: boolean; /** Nearer to its middle than this along both x and z, it is not drawn at once with others: that form has no posts and ties. */ alone?: number; /** Farther off than `to` it is not drawn at all. */ to: number; gone?: boolean; /** From how many metres on it is the simple form. */ from: number; wide?: Wide }
+interface Swap { x: number; z: number; /** The middle of its storey, where rooms stand one above the other. */ y?: number; near: Thing; far: Thing; plain: boolean; /** Nearer to its middle than this along both x and z, it is not drawn at once with others: that form has no posts and ties. */ alone?: number; /** Farther off than `to` it is not drawn at all. */ to: number; gone?: boolean; /** From how many metres on it is the simple form. */ from: number; wide?: Wide }
 interface Wide { /** Every one of its cells shows its simple form, or none at all. */ plain?: boolean; gone?: boolean; it: Thing; of: Swap[] }
 const CELL = 20;
 /** What lies at the foot of the walls, in cells of its own: farther off than FOOTNEAR, from the middle of the cell, it is not drawn. */
@@ -65,6 +65,8 @@ const HANDFUL = 24;
 const FEW = 4;
 /** The heaps of furniture lie close together and are all relief: in smaller cells, so that fewer of them are near. */
 const sizeOf = (sheet: string): number => (sheet === 'drop' ? WIDE / 2 : WIDE);
+/** The cells of the white city and of the chain are twice as wide: things stand far apart there. */
+const cellOf = (area: string, sheet: string): number => (area === 'high' || area === 'chain' ? WIDE * 2 : sizeOf(sheet));
 /** The share of its distance at which the great pan is drawn. */
 const PAN = 0.4;
 /** What is read there is a sheet of paper under a stone. */
@@ -75,6 +77,10 @@ const EDGE = 0.04, OLD = 1.2;
 const SHADE: Record<string, string> = { path: '#c6c0b4', 'earth-back': '#4d4a46', roof: '#8a867f', crate: '#e4e0d8', low: '#d8d4cb', under: '#8f8c86', counter: '#b5afa4', berth: '#9c968e', rail: '#dedad2' };
 /** From here on a cell of the land shows its simple forms; what is painted on `cast` half as far again: chain and ladles hang in one open well and would be seen changing. */
 const PLAIN = 32;
+/** The same for the cells twice as wide: from the middle to a corner it is 45 m, and nothing close by may be simple. */
+const BROAD = 58;
+/** The links of the chain stand one above the other, this far apart, from here on. */
+const LINK = 23.8, LINK0 = 4;
 /** From here on a thing that lies about shows its simple form. */
 const SMALL = 14;
 /** How high the warm light hangs over what is taller than the rest. */
@@ -358,7 +364,7 @@ export class Scene {
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(q.part); fills.add(k); if (near) lit.add(k); if (q.side !== 'near' && !shutIn(a.id, q.x, q.z) && !(q.part.kind === 'glb' && turnedAway(a.id, q.part.name, q.part.at![0], q.part.at![2], q.part.turn?.[1] ?? 0))) afar(q.pic, q.part);
     }
     if (low) {
-      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (['field', 'high', 'chain'].includes(a.id) ? 3 : 2) : a.id === 'high' || a.id === 'chain' ? WIDE * 2 : sizeOf(pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
+      const drawn = new Map<string, Part[]>(), lay = (x: number, z: number, p: Part): void => { const pic = sheetOf(kitOf(a), (p as { name: string }).name.replace('-far', '')), w = pic === 'parts' ? WIDE * (['field', 'high', 'chain'].includes(a.id) ? 3 : 2) : cellOf(a.id, pic), k = `${pic}:${Math.floor(x / w)},${Math.floor(z / w)}${a.id === 'chain' ? ',' + Math.floor(((p as { at: V }).at[1] - LINK0) / LINK) : ''}`; let c = drawn.get(k); if (!c) drawn.set(k, c = []); c.push(p); };
       for (const p of low.parts) lay(p.x, p.z, p.part);
       // What the eye does not make way for (map/ground.ts, slim) is left out while it hides him, and so it is not one with the rest.
       const thin = a.walls.filter((q) => slim(q) && q.look !== 'rail' && q.y1 - q.y0 > 1.3 && q.y1 - q.y0 < 14), alone = new Map<Part, Loose['pieces'][0]>();
@@ -376,8 +382,8 @@ export class Scene {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.
         // The small things of the sheet `parts` are light enough to stay as they are, in wider cells.
         const rest = parts.filter((p) => !alone.has(p)); if (k.startsWith('parts:')) { if (rest.length) { s.model(`k-${a.id}-${k}`, rest, { image: 'parts', fit: 'file', twoSided: true }); s.add(`k-${a.id}-${k}`); } yield; yield* apart(k, parts, null, 'parts', true); continue; }
-        const name = `k-${a.id}-${k}`, plain = parts.filter((p) => p.kind !== 'glb' || !NIGH.has(p.name)).map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far', ...(p.name.startsWith('p-roof-') ? { color: dimmed(p.color ?? '#ffffff', 0.85) } : {}) } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * sizeOf(pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic), ...(soft ? { lamps: [soft] } : {}) };
-        if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const swap: Swap = { x: cx, z: cz, near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, to: a.id === 'street' && pic === 'drop' ? 60 : kit?.hides ?? Infinity, from: PLAIN * (sizeOf(pic) < WIDE ? 0.6 : pic === 'cast' ? 1.5 : pic === 'lane' ? 0.5 : a.id === 'street' && pic === 'gate' ? 0.75 : 1), ...(pic === 'lane' ? { alone: sizeOf(pic) / 2 + 6 } : {}) }; this.swaps.push(swap); yield; yield* apart(k, parts, swap, pic, look.twoSided);
+        const name = `k-${a.id}-${k}`, plain = parts.filter((p) => p.kind !== 'glb' || !NIGH.has(p.name)).map((p) => (p.kind === 'glb' && MODELS[p.name + '-far'] ? { ...p, name: p.name + '-far', ...(p.name.startsWith('p-roof-') ? { color: dimmed(p.color ?? '#ffffff', 0.85) } : {}) } : p)), [pic, cell] = k.split(':'), [cx, cz] = cell.split(',').map((q) => (Number(q) + 0.5) * cellOf(a.id, pic)), look = { image: pic, fit: 'file' as const, twoSided: !CLOSED.has(pic), ...(soft ? { lamps: [soft] } : {}) };
+        if (rest.length) s.model(name, rest, look); yield; s.model(name + '-far', plain, look); const storey = cell.split(',')[2], swap: Swap = { x: cx, z: cz, ...(storey ? { y: LINK0 + (Number(storey) + 0.5) * LINK } : {}), near: s.add(rest.length ? name : null), far: s.add(name + '-far', { visible: false }), plain: false, to: a.id === 'street' && pic === 'drop' ? 60 : kit?.hides ?? Infinity, from: cellOf(a.id, pic) > WIDE ? BROAD : PLAIN * (sizeOf(pic) < WIDE ? 0.6 : pic === 'cast' ? 1.5 : pic === 'lane' ? 0.5 : a.id === 'street' && pic === 'gate' ? 0.75 : 1), ...(pic === 'lane' ? { alone: sizeOf(pic) / 2 + 6 } : {}) }; this.swaps.push(swap); yield; yield* apart(k, parts, swap, pic, look.twoSided);
         const wk = `${pic}:${cell.split(',').map((q) => Math.floor(Number(q) * sizeOf(pic) / WIDE / 2))}`; let g = wide.get(wk); if (!g) wide.set(wk, g = { parts: [], look, of: [] }); g.parts.push(...(a.id === 'street' ? plain.filter((p) => p.kind !== 'glb' || !/^p-((tie|post|roof-verge|roof-ridge)-far|rope-up)$/.test(p.name)) : plain)); g.of.push(swap); if (pic === 'walls') afar('walls', ...plain.filter((p) => p.kind === 'glb' && /^p-(wall|cliff|earth|corner)/.test(p.name) && !shutIn(a.id, p.at![0], p.at![2]) && !turnedAway(a.id, p.name, p.at![0], p.at![2], p.turn?.[1] ?? 0)).map((p) => (p.kind === 'glb' && p.name === 'p-cliff-b-far' ? { ...p, name: 'p-cliff-far' } : p))); yield;
       }
       // Four cells that are all far off are drawn at once.
@@ -665,7 +671,7 @@ export class Scene {
     for (const q of this.pools) { const k = Math.max(0, Math.min(1, (34 - Math.hypot(q.x - look.eye.x, q.z - look.eye.z)) / 8)); on(q.it, k > 0); if (k > 0) q.it.scale(k / 0.6); }
     // Hundreds of cells, every frame: counted once for each strip, not once for each of its cells.
     const { swaps } = this, { x: ex, z: ez } = look.eye; for (let i = 0; i < swaps.length; i++) { const q = swaps[i]; if (q.wide) q.wide.plain = q.wide.gone = true; }
-    for (let i = 0; i < swaps.length; i++) { const q = swaps[i], dx = q.x - ex, dz = q.z - ez, d = Math.sqrt(dx * dx + dz * dz); const m = q.alone ? q.alone - 6 + (q.plain ? 0 : 1.5) : 0; /* What stands alone may lie in a corner, far from the middle: never the simple form of the piece one is in. */ q.plain = d > q.from + (q.plain ? -2 : 2) && !(Math.abs(dx) < m && Math.abs(dz) < m); q.gone = d > q.to; if (q.wide) { if (!q.plain || q.alone && Math.abs(dx) < q.alone && Math.abs(dz) < q.alone) q.wide.plain = false; if (!q.gone) q.wide.gone = false; } }
+    for (let i = 0; i < swaps.length; i++) { const q = swaps[i], dx = q.x - ex, dz = q.z - ez, dy = q.y === undefined ? 0 : Math.max(0, Math.abs(q.y - look.eye.y) - LINK / 2) * 4, d = Math.sqrt(dx * dx + dz * dz + dy * dy); const m = q.alone ? q.alone - 6 + (q.plain ? 0 : 1.5) : 0; /* What stands alone may lie in a corner, far from the middle: never the simple form of the piece one is in. */ q.plain = d > q.from + (q.plain ? -2 : 2) && !(Math.abs(dx) < m && Math.abs(dz) < m); q.gone = d > q.to; if (q.wide) { if (!q.plain || q.alone && Math.abs(dx) < q.alone && Math.abs(dz) < q.alone) q.wide.plain = false; if (!q.gone) q.wide.gone = false; } }
     for (let i = 0; i < swaps.length; i++) { const q = swaps[i], all = !!q.wide && !!q.wide.plain; on(q.near, !q.plain); on(q.far, q.plain && !all && !q.gone); if (q.wide) on(q.wide.it, all && !q.wide.gone); }
     this.clear(look, target, real); for (const b of this.boards) this.stays(b, w.gone.has(b.floor), dt);
     for (const q of this.topples) {

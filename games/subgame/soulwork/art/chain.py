@@ -12,4 +12,7 @@ new = np.where(light < 135, 135 - (135 - light) * 0.7, np.where(light > 165, 165
 strong = np.clip((np.ptp(p, 2)[..., None] - 25) / 40, 0, 1)  # rust; wood and straw stay under 25
 out = new + colour * (1 - 0.35 * strong)
 out[688:, 512:] = 168 + (p[688:, 512:] - 172) * 0.62
+# Felt and straw lie on iron and boards that are lit: as painted they were black holes in the floor.
+out[432:688, 512:880] = 124 + (out[432:688, 512:880] - 90) * 0.85
+out[224:432, 512:] = 146 + (out[224:432, 512:] - 125) * 0.9
 Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8)).save(sys.argv[2], quality=92, subsampling=0)
