@@ -76,8 +76,8 @@ export class Answers extends Leaf {
   steer(dt: number): void { this.t += dt; const { input } = this.s.ctx, x = input.stick('move').x; if (this.chosen || this.t < 1) return; if (Math.abs(x) > 0.5) { const i = x > 0 ? 1 : 0; if (i !== this.at) this.mark(i); } if (input.pressed('use') && this.at >= 0) this.press(); }
 }
 /** Asked, answered, and what is said to it read. The answer is kept as a mark and is of no use anywhere. */
-export async function asks(s: Screen, ends: Stand['ends'], d: Deeds): Promise<void> {
-  const i = await new Promise<0 | 1>((then) => { new Answers(s, s.pick(ends.ask), [s.pick(ends.no), s.pick(ends.little)], then); }), mark = i ? 'said-little' : 'said-no', size = s.touch ? 34 : 27; if (!d.done.includes(mark)) d.done.push(mark);
+export async function asks(s: Screen, ends: Stand['ends'], d: Deeds, save: () => void): Promise<void> {
+  const i = await new Promise<0 | 1>((then) => { new Answers(s, s.pick(ends.ask), [s.pick(ends.no), s.pick(ends.little)], then); }), mark = i ? 'said-little' : 'said-no', size = s.touch ? 34 : 27; if (!d.done.includes(mark)) { d.done.push(mark); save(); }
   const q = new Slip(s, 0, 0, 200, size * 2 + 30, -0.4, L.big, [0, -20, 0.8]), text = s.pick(ends[i ? 'littleThen' : 'noThen']), b = q.word(0, 0, text, size, INK, { at: 1, head: true }), w = b.w + 110; q.drop(b); q.w = w; q.y = s.edge.b + 24 + q.h / 2; q.pic('slip', 0, 0, w, q.h); q.mid(30, 0, w - 60, q.h - 6, text, size, INK, { head: true }); q.come(); s.hear('ui-slip', 0.6);
   // In the time of the slips, so that it waits with them.
   await new Promise<void>((then) => { s.run(3, (k) => { if (k >= 1) then(); }); }); q.go();
@@ -129,7 +129,7 @@ export class Last {
   private q: Stand; private reel: Reel; private people: People; private end: End; private home: () => void; private seen: boolean; private paused = false; private sheet: Receipt | null = null; /** The small pictures on the receipt. */ private there = false;
   /** The journey is kept with this ending in it before the first picture: whoever leaves in the middle stands at the last lamp again. */
   constructor(q: Stand, end: End, people: People, save: () => void, home: () => void) {
-    void q.s.take('ui-things').then(() => { this.there = true; }); const d = q.world.deeds, mark = 'ended-' + end; this.q = q; this.end = end; this.people = people; this.home = home; this.seen = d.done.includes(mark); if (!this.seen) d.done.push(mark); save(); this.reel = new Reel({ ...q, ask: q.ask ?? (async () => { while (this.paused) await q.ctx.time.wait(0.1); /* Never on top of the slip he has halted it with. */ await asks(q.s, q.ends, d); }) }, end, this.seen);
+    void q.s.take('ui-things').then(() => { this.there = true; }); const d = q.world.deeds, mark = 'ended-' + end; this.q = q; this.end = end; this.people = people; this.home = home; this.seen = d.done.includes(mark); if (!this.seen) d.done.push(mark); save(); this.reel = new Reel({ ...q, ask: q.ask ?? (async () => { while (this.paused) await q.ctx.time.wait(0.1); /* Never on top of the slip he has halted it with. */ await asks(q.s, q.ends, d, save); }) }, end, this.seen);
   }
   update(dt: number): void {
     if (this.sheet || this.paused) return; const { s, ctx } = this.q;

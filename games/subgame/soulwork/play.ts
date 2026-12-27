@@ -7,6 +7,7 @@ import { Hud } from './hud';
 import { Hold, Last, type Spot3 } from './last';
 import { H, L, PAPER, Screen, W } from './kit';
 import { Fetching, UI_LATER } from './slips';
+import { holds, mended, unkept } from './keep';
 import * as menu from './menu';
 import { parts, type Tables } from './parts';
 import { probe, type Probe } from './probe';
@@ -303,7 +304,7 @@ export class Play {
       if (this.talk) { this.hears(); } else { this.hands(dt); this.ends(dt); this.trade(dt); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();
-      if ((this.saveT -= dt) <= 0 && h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) { this.saveT = 15; this.save(); }
+      if ((this.saveT -= dt) <= 0 && h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) { this.saveT = 15; this.save(); if (unkept() && !told) { told = true; this.hud.aside([this.s.say('unsaved')]); } }
       // A page that is closed while he lies there does not give him back what he has lost.
       if (!w.dead) this.lost = false; else if (!this.lost && w.dead > STEP) { this.lost = true; this.save(); }
       this.second(dt);
@@ -466,7 +467,7 @@ export class Play {
       case 'picked-up': this.took = true; u.tell(say('regained'), 2.6); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
       case 'laid-down': laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
       case 'passed': this.eye.pass(n.from, n.at, n.turn); this.target = null; break;
-      case 'lit': lucky(w.deeds); if (!gear.flask(w.deeds)) this.receives(n.rest); else { u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); this.save(); } break;
+      case 'lit': lucky(w.deeds); if (!gear.flask(w.deeds)) { this.receives(n.rest); this.save(); } else { u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); this.save(); } break;
       case 'flask-given': s.guide.does('raise'); s.shows('take'); u.got('flask', name('flask')); this.ctx.input.controls(this.buttons()); break;
       case 'flask-raised': s.guide.does('nod'); s.burst('lead', chest(h), 6, 1, 0.6, 0.6); break;
       case 'arrived': s.guide.does('raise'); break;
@@ -507,7 +508,7 @@ export class Play {
 /** While the title is up: what the play begins with is sent for, so that it is there when the button is pressed. Nothing waits for it, and what does not come is fetched again by the play itself. */
 export async function ahead(ctx: Ctx, there: () => boolean, anew = false, far: (share: number) => void = () => undefined): Promise<void> {
   try {
-    const c = ctx.content, old = anew ? null : ctx.save.get<Deeds | null>('deeds', null), place = old ? (old.at ? old.area : old.restArea) : '', i = Math.max(0, Array.from({ length: c.count('areas') }, (_, n) => c.info<Known>('areas', n)?.id).indexOf(place));
+    const c = ctx.content, kept = anew ? null : ctx.save.get<Deeds | null>('deeds', null), old = kept && typeof kept === 'object' && (!kept.at || Array.isArray(kept.at)) ? kept : null, place = old ? (old.at ? old.area : old.restArea) : '', i = Math.max(0, Array.from({ length: c.count('areas') }, (_, n) => c.info<Known>('areas', n)?.id).indexOf(place));
     const a = asOf(await c.get<Area>('areas', i), nowOf({ ...fresh(''), ...old })), rest = a.rests.find((r) => r.id === old?.rest) ?? a.rests[0], at = old ? old.at ?? rest?.at : a.start ?? rest?.at; if (!there()) return;
     const { worn } = old ?? (await c.get<gear.GearTables>('gear')).start;
     const files = [...new Set([...ALWAYS, ...needs(a, flatGround(ctx)).filter(soundless), ...(at ? first([a], { x: at[0], y: at[1], z: at[2] }, worn) : []), ...movesOf(worn.right)])];
@@ -518,15 +519,18 @@ export async function ahead(ctx: Ctx, there: () => boolean, anew = false, far: (
 }
 
 let play: Play | null = null;
+/** He has been told that this browser keeps nothing. */
+let told = false;
 export function playScene(): SceneDef {
   return {
     async enter(ctx, data) {
-      probe?.save(ctx); play = null; const c = ctx.content, old = (data as { fresh?: boolean } | undefined)?.fresh ? null : ctx.save.get<Deeds | null>('deeds', null);
+      probe?.save(ctx); holds(ctx); play = null; const c = ctx.content;
       const all = parts({ gear: await c.get<gear.GearTables>('gear'), blows: await c.get<gear.BlowTables>('blows'), foes: await c.get<Tables['foes']>('foes') });
+      const old = (data as { fresh?: boolean } | undefined)?.fresh ? null : mended(ctx.save.get<unknown>('deeds', null)); // After the numbers of the gear are known.
       const texts = { items: await c.get<menu.Texts['items']>('items'), places: await c.get<menu.Texts['places']>('places') };
       const people = await c.get<People>('people'), folk = new Folk(people), guide = new Guide(await c.get<GuideWords>('guide'));
       const known = Array.from({ length: c.count('areas') }, (_, i): Known => c.info<Known>('areas', i) ?? { id: '', next: [], rests: [] });
-      const deeds: Deeds = old ? { ...fresh(''), ...old } : { ...fresh(''), ...gear.freshGear(), flask: null };
+      const deeds: Deeds = old ?? { ...fresh(''), ...gear.freshGear(), flask: null };
       // What is swung with both hands now was carried with a shield in older games.
       if (gear.tables().weapons[deeds.worn.right ?? '']?.both && deeds.worn.left) { deeds.worn = { ...deeds.worn }; delete deeds.worn.left; }
       // The one he stands in and the one he would wake in.

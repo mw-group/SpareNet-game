@@ -9,6 +9,7 @@
 
 import { defineGame } from '../../../engine/api/core';
 import { Screen } from './kit';
+import { holds } from './keep';
 import { title } from './menu';
 import { IMAGES, LATER, MODELS } from './models';
 import { UI_LATER, UI_NOW } from './slips';
@@ -50,7 +51,7 @@ export default defineGame({
     title: {
       controls: 'none',
       async enter(ctx) {
-        probe?.save(ctx); page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const s = new Screen(ctx); ctx.release(Object.keys(UI_LATER)); await ctx.load(['far-hills', `word-${s.lang}-title`]);
+        probe?.save(ctx); holds(ctx); page = null; ctx.audio.music('title', { volume: 0.5, fade: 2 }); const s = new Screen(ctx); ctx.release(Object.keys(UI_LATER)); await ctx.load(['far-hills', `word-${s.lang}-title`]);
         // Whoever has pressed waits here, where there is something to see, and is told that something is on its way.
         let begun = false; const there = (): boolean => page === s;
         title(s, !!ctx.save.get<Deeds | null>('deeds', null), (fresh) => {
