@@ -35,6 +35,7 @@ export default defineGame({
     book: { kind: 'button', label: 'book', keys: ['KeyB'] }, hour: { kind: 'button', label: 'sun', keys: ['KeyT'] }, rain: { kind: 'button', label: 'rain', keys: ['KeyR'] }, snow: { kind: 'button', label: 'snow', keys: ['KeyF'] },
     pause: { kind: 'button', label: 'II', keys: ['Escape', 'KeyP'] },
   },
+  musicFade: true,
   start: 'title',
   scenes: {
     title: {
