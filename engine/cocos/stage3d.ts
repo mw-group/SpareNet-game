@@ -277,16 +277,20 @@ function restOf(file: GlbModel): Float32Array {
 }
 
 /** A picture that can repeat: the build draws with WebGL 1, where only sizes that are powers of two may. */
-function repeating(frame: SpriteFrame, most = 1024): Texture2D {
-  const src = frame.texture as Texture2D;
-  const pow = (v: number): number => Math.min(most, 2 ** Math.round(Math.log2(Math.max(2, v))));
-  const canvas = document.createElement('canvas');
-  canvas.width = pow(src.width); canvas.height = pow(src.height);
-  canvas.getContext('2d')!.drawImage(src.image!.data as CanvasImageSource, 0, 0, canvas.width, canvas.height);
+function repeating(image: ImageAsset, most = 1024): Texture2D {
+  const pow = (v: number): number => Math.min(most, 2 ** Math.round(Math.log2(Math.max(2, v)))), w = pow(image.width), h = pow(image.height);
+  let data = image.data as unknown as HTMLCanvasElement | ImageBitmap;
+  // An unpacked picture of the right size goes as it is.
+  if (!(typeof ImageBitmap !== 'undefined' && data instanceof ImageBitmap && data.width === w && data.height === h)) {
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d')!.drawImage(data as CanvasImageSource, 0, 0, w, h);
+    data = canvas;
+  }
   const t = new Texture2D();
   // Smaller copies for the distance are made by the graphics card; set before the picture goes in.
   t.setMipFilter(Texture2D.Filter.LINEAR);
-  t.image = new ImageAsset(canvas);
+  t.image = new ImageAsset(data);
   t.setWrapMode(Texture2D.WrapMode.REPEAT, Texture2D.WrapMode.REPEAT);
   t.setFilters(Texture2D.Filter.LINEAR, Texture2D.Filter.LINEAR);
   return t;
@@ -644,6 +648,8 @@ class StageImpl implements Stage3D {
   private models: Record<string, { mesh: Mesh; paint: Paint; picture?: string; texture?: Texture2D; twoSided?: boolean; facing?: boolean }> = {};
   private paints: Record<string, Material> = {};
   private textures: Record<string, Texture2D> = {};
+  /** What a model is painted with (its `picture`), and the images that lie in it. */
+  private wears = new Map<string, string[]>();
   private facing: ThingImpl[] = [];
   private kits: Record<string, Kit> = {};
   private figures: FigureImpl[] = [];
@@ -775,6 +781,13 @@ class StageImpl implements Stage3D {
     this.frame(true);
   }
 
+  /** The stage's own copy of a picture, made the first time that a model wears it. */
+  private laid(name: string, most?: number): Texture2D {
+    const image = this.rt.laid[name] ?? (this.rt.images[name]?.texture as Texture2D | undefined)?.image;
+    if (!image) throw new Error(`stage3d: there is no image "${name}"`);
+    return this.textures[name] ??= repeating(image, most);
+  }
+
   model(name: string, parts: Part[], look: Paint | ModelLook = 'solid'): void {
     if (this.models[name]) return;
     this.defs.set(name, { n: ++this.defCount, call: ['m', parts, look] });
@@ -783,18 +796,19 @@ class StageImpl implements Stage3D {
     // Torches ask which way a face looks.
     if (l.ground || l.relief || this.torching) maker.normals = [];
     for (const p of parts) maker.add(p);
-    if (l.ground) { this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.groundPaint(l.ground, !!l.twoSided) }; return; }
+    if (l.ground) { const picture = this.groundPaint(l.ground, !!l.twoSided); this.wears.set(picture, l.ground.images); this.models[name] = { mesh: maker.build(), paint: 'solid', picture }; return; }
     let texture: Texture2D | undefined;
     if (l.image) {
-      const frame = this.rt.images[l.image];
-      if (!frame) throw new Error(`stage3d: there is no image "${l.image}"`);
-      texture = this.textures[l.image] ??= repeating(frame, l.fit === 'file' ? 2048 : 1024);
+      texture = this.laid(l.image, l.fit === 'file' ? 2048 : 1024);
     }
     if (l.relief) {
       if (!l.image || l.fit === 'file') throw new Error("stage3d: relief needs an image that is laid flat (fit 'lay')");
-      this.models[name] = { mesh: maker.build(), paint: 'solid', picture: this.reliefPaint(l.image, texture!, l.relief, typeof l.tile === 'number' ? l.tile : (l.tile?.[0] ?? 1), !!l.twoSided) };
+      const picture = this.reliefPaint(l.image, texture!, l.relief, typeof l.tile === 'number' ? l.tile : (l.tile?.[0] ?? 1), !!l.twoSided);
+      this.wears.set(picture, [l.image, l.relief.height]);
+      this.models[name] = { mesh: maker.build(), paint: 'solid', picture };
       return;
     }
+    if (l.image) this.wears.set('tile:' + l.image, [l.image]);
     this.models[name] = { mesh: maker.build(), paint: l.paint ?? 'solid', picture: l.image && 'tile:' + l.image, texture, twoSided: l.twoSided || undefined, facing: this.torching || undefined };
   }
 
@@ -809,6 +823,7 @@ class StageImpl implements Stage3D {
       delete this.models[name];
       this.defs.delete(name);
       this.trash[0].push(built.mesh);
+      if (built.picture) this.bare(built.picture);
     }
     if (kit) {
       if (this.figures.some((f) => f.uses(kit))) still();
@@ -824,6 +839,16 @@ class StageImpl implements Stage3D {
       }
     }
   }
+  /** A model is gone that was painted with this. When it was the last one, the paint goes too, and with it the stage's copies of pictures of assets.laid that lie in no other. */
+  private bare(picture: string): void {
+    const names = this.wears.get(picture);
+    if (!names?.some((n) => this.rt.isLaid(n)) || Object.values(this.models).some((m) => m.picture === picture)) return;
+    this.wears.delete(picture);
+    for (const key of Object.keys(this.paints)) if (key.split('|')[1] === picture) { this.trash[0].push(this.paints[key]); delete this.paints[key]; delete this.factors[key]; }
+    const left = new Set([...this.wears.values()].flat());
+    for (const n of names) if (this.textures[n] && !left.has(n) && this.rt.isLaid(n)) { this.trash[0].push(this.textures[n]); delete this.textures[n]; }
+  }
+
   private emptyTrash(all = false): void {
     for (const item of this.trash[1]) item.destroy();
     this.trash = [[], this.trash[0]];
@@ -883,9 +908,7 @@ class StageImpl implements Stage3D {
     const m = (this.paints['solid|' + picture] = new Material());
     m.initialize({ effectAsset: this.rt.effects.ground, states: twoSided ? { rasterizerState: { cullMode: gfx.CullMode.NONE } } : undefined });
     (['grass', 'earth', 'rock', 'sand'] as const).forEach((slot, i) => {
-      const frame = this.rt.images[g.images[i]];
-      if (!frame) throw new Error(`stage3d: there is no image "${g.images[i]}"`);
-      const t = (this.textures[g.images[i]] ??= repeating(frame));
+      const t = this.laid(g.images[i]);
       // Ground is seen at a flat angle: without this it turns into one soft tone a few steps away.
       t.setAnisotropy(4);
       m.setProperty(slot, t);
@@ -902,9 +925,7 @@ class StageImpl implements Stage3D {
     const picture = `relief:${image}:${r.height}:${tile}:${depth}:${reach}:${steps}:${shade}${bumpKey}${twoSided ? ':2' : ''}`;
     if (this.paints['solid|' + picture]) return picture;
     if (!this.rt.effects.relief) throw new Error("stage3d: relief needs effects: ['relief'] in the game's assets");
-    const frame = this.rt.images[r.height];
-    if (!frame) throw new Error(`stage3d: there is no image "${r.height}"`);
-    const height = (this.textures[r.height] ??= repeating(frame));
+    const height = this.laid(r.height);
     // With torches only where they reach, every carved paint has a twin that no torch is ever told to; light reckoned
     // only under lamps has nothing to do there and is left out of it.
     for (const twin of this.torchNear ? [false, true] : [false]) {

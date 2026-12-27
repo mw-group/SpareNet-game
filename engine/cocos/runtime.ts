@@ -3,7 +3,7 @@
 
 import {
   AudioClip, AudioSource, BufferAsset, Color, Component, Graphics, HorizontalTextAlignment, Input, JsonAsset, KeyCode, Label, Node,
-  Rect as CcRect, ResolutionPolicy, Size, screen, settings, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, view,
+  Rect as CcRect, ResolutionPolicy, Size, screen, settings, ImageAsset, Sprite, SpriteFrame, TTFFont, Texture2D, UIOpacity, UITransform, Vec2 as CcVec2, game, input, resources, view, assetManager,
   type EventKeyboard, type EventTouch, EffectAsset, director, Director, isValid,
 } from 'cc';
 import { Sender } from './live';
@@ -630,6 +630,19 @@ export class Runtime {
   private loops = new Loops();
   /** Loaded assets by the names the game gave them. Filled before the first scene starts. */
   images: Record<string, SpriteFrame> = {};
+  /** Pictures that are only laid over models (assets.laid): unpacked, but not on the graphics card. */
+  laid: Record<string, ImageAsset> = {};
+  /** Whether the game says so of this picture, loaded or not. */
+  isLaid(name: string): boolean { return !!this.def.assets.laid?.includes(name); }
+  /** Large pictures that wait for their frame, and whether one goes in the next. */
+  private queue: (() => void)[] = [];
+  /** One picture a frame goes to the graphics card; before the first scene, when nothing moves yet, all at once. */
+  private inTurn(send: () => void) {
+    if (this.shownFrames === 0) { send(); return; }
+    this.queue.push(send); if (this.queue.length > 1) return;
+    const next = (): void => { try { this.queue[0](); } finally { this.queue.shift(); if (this.queue.length) requestAnimationFrame(next); } };
+    requestAnimationFrame(next);
+  }
   sheets: Record<string, SpriteFrame[]> = {};
   /** Models read from .glb files, and for each the pictures packed into its file (null where one could not be read). */
   models: Record<string, GlbModel> = {};
@@ -755,7 +768,11 @@ export class Runtime {
     for (const name of a.effects ?? []) add('effects', name, (next) => {
       resources.load('effects/' + name, EffectAsset, (err, effect) => { if (err) failed('effect', name, 'engine/effects'); else this.effects[name] = effect; next(); });
     });
+    // With this the browser unpacks pictures beside the game, not in the frame that first uses them.
+    const laid = new Set(a.laid ?? []), aside = laid.size > 0 && typeof createImageBitmap === 'function';
+    if (aside) assetManager.allowImageBitmap = true;
     for (const [name, file] of Object.entries(a.images ?? {})) add('images', name, (next) => {
+      if (laid.has(name)) { resources.load(bare(file), ImageAsset, (err, image) => { if (err) failed('image', name, file); else this.laid[name] = image; next(); }); return; }
       resources.load(bare(file) + '/spriteFrame', SpriteFrame, (err, frame) => {
         if (err) failed('image', name, file); else { wholePictures.add(frame); this.images[name] = frame; }
         next();
@@ -825,6 +842,7 @@ export class Runtime {
       resources.release(bare(file), JsonAsset);
     });
     for (const [name, file] of Object.entries(a.images ?? {})) this.unloaders.set('images:' + name, () => {
+      if (laid.has(name)) { delete this.laid[name]; resources.release(bare(file), ImageAsset); return; }
       delete this.images[name];
       resources.release(bare(file) + '/spriteFrame', SpriteFrame);
     });
@@ -846,10 +864,8 @@ export class Runtime {
         let open = model.images.length;
         if (open === 0) { next(); return; }
         model.images.forEach((im, i) => {
-          const url = URL.createObjectURL(new Blob([im.bytes as BlobPart], { type: im.mime }));
-          const picture = new Image();
-          const settle = () => { URL.revokeObjectURL(url); if (--open === 0) next(); };
-          picture.onload = () => {
+          const blob = new Blob([im.bytes as BlobPart], { type: im.mime });
+          const take = (picture: HTMLImageElement | ImageBitmap): void => {
             const t = new Texture2D();
             // Sizes that are powers of two get smaller copies for the distance; the build draws with WebGL 1, where others cannot.
             const pow = (v: number) => (v & (v - 1)) === 0;
@@ -857,9 +873,17 @@ export class Runtime {
             t.image = new ImageAsset(picture);
             t.setFilters(Texture2D.Filter.LINEAR, Texture2D.Filter.LINEAR);
             pictures[i] = t;
-            settle();
           };
-          picture.onerror = () => { console.error(`[mw] a picture inside model "${name}" could not be read`); settle(); };
+          const bad = (): void => console.error(`[mw] a picture inside model "${name}" could not be read`);
+          if (aside) {
+            const settle = () => { if (--open === 0) next(); };
+            createImageBitmap(blob, { premultiplyAlpha: 'none' }).then((picture) => this.inTurn(() => { take(picture); settle(); }), () => { bad(); settle(); });
+            return;
+          }
+          const url = URL.createObjectURL(blob), picture = new Image();
+          const settle = () => { URL.revokeObjectURL(url); if (--open === 0) next(); };
+          picture.onload = () => { take(picture); settle(); };
+          picture.onerror = () => { bad(); settle(); };
           picture.src = url;
         });
       });

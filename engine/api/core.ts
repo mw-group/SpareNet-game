@@ -95,6 +95,15 @@ export interface AssetList {
    */
   later?: string[];
   /**
+   * Names of images that are only ever laid over models of the 3D stage (ModelLook.image, ground, relief.height), never shown
+   * by an actor, a card or a button. The stage makes a copy of its own of such a picture, so without this its bytes go to the
+   * graphics card twice, the first time for nothing. With it they go once; and all pictures of the game, those inside its
+   * .glb files too, are unpacked beside the game and handed over one large one a frame, so that a land that comes in while
+   * somebody walks does not hold up the picture. The stage's copy goes with the last model that wears it (stage.drop), and is
+   * made again with the next one, for which the picture must be loaded as always. Default: none, and everything as before.
+   */
+  laid?: string[];
+  /**
    * Ways of painting that only few games need: 'ground' for ModelLook.ground, 'relief' for ModelLook.relief, 'lit' for torches
    * and for model files with materials called *_veil or *_veilnear. The build adds what is named here.
    */
