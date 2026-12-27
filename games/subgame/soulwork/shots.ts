@@ -9,7 +9,7 @@
 // Not in the game yet: play.ts has to hold it (10), the slip of the pause is 09's.
 
 import type { Actor, Ctx } from '../../../engine/api/core';
-import type { PixelData } from '../../../engine/api/paint';
+import { paint, type PixelData } from '../../../engine/api/paint';
 import { pixels, type Pixels } from '../../../engine/api/pixels';
 import type { Part, Stage3D, Thing } from '../../../engine/api/stage3d';
 import type { Look } from './camera';
@@ -34,7 +34,7 @@ export interface Stand {
   ask?(): Promise<void>;
   /** The last words of content/people.ts. */
   ends: Record<string, Words>;
-  /** The next frame as it is drawn, so large. The engine has nothing for this yet: without it paper lies between two pictures for a moment. */
+  /** The next frame as it is drawn, so large. Without it the engine is asked; where it cannot be read, paper lies between two pictures for a moment. */
   still?(width: number, height: number): Promise<PixelData | null>;
 }
 
@@ -58,7 +58,9 @@ const LET_GO = 3.7;
 /** How the bowl lies in his left hand (07's notes.md): its foot, and its turn. */
 const IN_HAND = { x: -0.0241, y: 0.0968, z: 0.0676, rx: -136.77, ry: -148.4, rz: -64.34 };
 /** Seconds the ink takes to come loose; after which a slip comes, and how long it stays. */
-const RUN = 1.2, SAID = 2, STAYS = 5;
+const RUN = 2, SAID = 2, STAYS = 5;
+/** So much later than the picture itself begins what moves in it, and so much longer it stays: by then one sees it through the ink. */
+const LATE = 0.8;
 /** How often a land is asked for, a second apart, before its picture is left out. */
 const TRIES = 12;
 /** Her table beside the first lamp: its middle, and the way she looks over it. The map has her at 12, -136. */
@@ -236,18 +238,18 @@ interface Inner { people: { it: Thing }[]; lamps: { it: Thing }[]; pools: { it: 
 
 export class Reel {
   done = false; readonly end: End; readonly seen: boolean;
-  private q: Stand; private in: Inner; private sound: Shots; private ink: Ink | null = null; private paper: Actor; private paperTo = 0; private over = false;
+  private q: Stand; private in: Inner; private sound: Shots; private still: NonNullable<Stand['still']>; private ink: Ink; private paper: Actor; private paperTo = 0; private over = false;
   private look: Look | null = null; private side: Side | null = null; private t = 0; private dt = 0; private waits: { left: number; then: () => void }[] = [];
   private set: Thing[] = []; private man: Body | null = null; private last: Thing | null = null; private inHand: Thing | null = null; private steam: Steam[] = []; private slip: Slip | null = null; private mine = new Set<string>();
 
   constructor(q: Stand, end: End, seen: boolean) {
-    this.q = q; this.end = end; this.seen = seen; this.in = q.scene as unknown as Inner; this.sound = new Shots(q.ctx); const { full } = q.ctx.screen; if (q.still) this.ink = new Ink(q.ctx, full.width, full.height);
+    this.q = q; this.end = end; this.seen = seen; this.in = q.scene as unknown as Inner; this.sound = new Shots(q.ctx); const { full } = q.ctx.screen; this.still = q.still ?? ((w, h) => paint(q.ctx).screen(w, h)); this.ink = new Ink(q.ctx, full.width, full.height);
     this.paper = q.s.box(0, 0, full.width * 1.5, full.height * 1.5, PAPER, L.big - 1); this.paper.alpha = 0; void this.run();
   }
   /** Straight to the receipt, if this ending is known. */
   skip(): boolean { if (!this.seen || this.done) return false; this.close(); return true; }
   /** Everything of it goes. */
-  stop(): void { this.close(); if (this.gone) return; this.gone = true; this.clear(); this.in.far.root.scale(SHARE); this.ink?.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
+  stop(): void { this.close(); if (this.gone) return; this.gone = true; this.clear(); this.in.far.root.scale(SHARE); this.ink.hide(); this.paper.kill(); this.q.ctx.release([...this.mine]); }
   private gone = false;
   /** The reel is over. Its last picture stays as it is, for the receipt to come down on. */
   private close(): void { if (this.over) return; this.over = this.done = true; Object.assign(KITS, this.kits); this.sound.stop(); this.slip?.go(); this.slip = null; }
@@ -262,7 +264,7 @@ export class Reel {
       const there = await next; if (this.over) return; if (!there) { if (all[i + 1]) next = this.land(all[i + 1].shot); continue; }
       for (const side of shot.sides) {
         await this.change(shot, side); if (this.over) return; if (side === shot.sides[0]) { this.sound.show(this.end, n); this.leave([shot.area, all[i + 1]?.shot.area]); if (all[i + 1]) next = this.land(all[i + 1].shot); } else this.sound.turns();
-        if (side.says) void this.words(side.says); if (side.asks && this.q.ask) await this.q.ask(); else await this.wait(side.long); this.leave([shot.area, all[i + 1]?.shot.area]); if (this.over) return;
+        if (side.says) void this.words(side.says); if (side.asks && this.q.ask) await this.q.ask(); else await this.wait(side.long + LATE); this.leave([shot.area, all[i + 1]?.shot.area]); if (this.over) return;
       }
     }
     this.close();
@@ -293,8 +295,8 @@ export class Reel {
 
   /** What was seen last lies over it, the land behind is made ready, and then the ink runs. */
   private async change(shot: Shot, side: Side): Promise<void> {
-    const old = this.ink && this.q.still ? await this.q.still(this.ink.cols, this.ink.rows).catch(() => null) : null; if (this.over) return;
-    if (old) this.ink!.lay(old, side.sweep); else { this.paperTo = 1; await this.wait(RUN / 2); }
+    const old = await this.still(this.ink.cols, this.ink.rows).catch(() => null); if (this.over) return;
+    if (old) this.ink.lay(old, side.sweep); else { this.paperTo = 1; await this.wait(RUN / 2); }
     if (old) this.hold = true; if (this.look && !(await this.raise(shot, side))) { this.hold = false; this.paperTo = 0; return; } if (this.over) return;
     // The scene lets go of its sheets once the land is built; whatever is made of parts needs its own once more, and the parts too.
     const sheets = this.sheets(shot); if (sheets.length) await this.q.ctx.load(sheets).catch(() => undefined); if (this.over) return;
@@ -333,7 +335,7 @@ export class Reel {
   }
   /** The bowl goes with his hand until it lies on the table; his moments are those of the picture. */
   private washing(): void {
-    const m = this.man?.man; if (!m || !this.inHand) return; m.time = Math.min(5, this.t); const held = this.t < LET_GO; this.inHand.visible = held; if (this.last) this.last.visible = !held;
+    const m = this.man?.man; if (!m || !this.inHand) return; const t = Math.max(0, this.t - LATE); m.time = Math.min(5, t); const held = t < LET_GO; this.inHand.visible = held; if (this.last) this.last.visible = !held;
   }
   private clear(): void { this.man?.remove(); this.man = this.last = this.inHand = null; this.wanted = []; for (const it of this.set) it.remove(); for (const s of this.steam) s.remove(); this.set = []; this.steam = []; this.extra = null; this.slip?.go(); this.slip = null; }
 
@@ -346,14 +348,14 @@ export class Reel {
 
   private draw(dt: number): void {
     const { scene, world } = this.q; if (!this.look) return; scene.update(dt, this.look, 9, null, { ...world.deeds.worn, right: '', left: '' }, dt); if (this.side?.scale) { const { eye } = this.look, r = this.in.far.root, k = 1 - CLOSE; r.x = eye.x * k; r.y = eye.y * k; r.z = eye.z * k; }
-    if (this.wanted.length) scene.near.there(this.wanted); this.washing(); this.extra?.move?.(this.t);
+    if (this.wanted.length) scene.near.there(this.wanted); this.washing(); this.extra?.move?.(Math.max(0, this.t - LATE));
     // Neither the lamplighter nor anybody else who has his place here; whoever is in the picture sits there by himself.
     const { people, items, lamps, pools, heap, guide } = this.in; for (const l of [...lamps, ...pools]) l.it.visible = false; for (const p of [...people, ...items]) p.it.visible = false; heap.visible = guide.root.visible = guide.shade.visible = guide.cord.visible = false;
     const cools = this.side?.cools; for (const s of this.steam) { if (cools !== undefined) s.force = Math.max(0, Math.min(1, 1 - (this.t - cools) / 3)); s.update(dt); }
   }
   update(dt: number): void {
     if (this.over) return; const d = this.paperTo - this.paper.alpha; this.paper.alpha += Math.sign(d) * Math.min(Math.abs(d), dt * 2 / RUN);
-    this.sound.update(dt); if (!this.hold) this.ink?.update(dt); this.t += dt; if (!this.hold) this.draw(dt);
+    this.sound.update(dt); if (!this.hold) this.ink.update(dt); this.t += dt; if (!this.hold) this.draw(dt);
     const due = this.waits.filter((q) => (q.left -= dt) <= 0); this.waits = this.waits.filter((q) => q.left > 0); for (const q of due) q.then();
   }
 }
