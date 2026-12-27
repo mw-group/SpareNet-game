@@ -33,7 +33,7 @@ const TOE = 0.13;
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2, jogL: 4.7, jogR: 4.7, 'jog-back': 4.7 };
 /** How long the clips are that are seen through once while nothing else is done; `land` is left a little early. */
-const ONCE: Record<string, number> = { land: 0.65, take: 0.9, push: 1.8, wake: 2.6, notice: 0.9, shed: 1.1, 'form-low': 0.9, 'form-tall': 0.9, 'form-long': 0.9 };
+const ONCE: Record<string, number> = { land: 0.65, take: 0.9, push: 1.8, wake: 2.6, notice: 0.9, shed: 1.1, 'form-low': 0.9, 'form-tall': 0.9, 'form-long': 0.9, fallen: 1.3 };
 /** Seconds it takes to sit down, seconds and metres of one round of climbing. */
 const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
 /** What to show instead while a clip is not made yet. */
@@ -163,7 +163,7 @@ export class Figure {
   private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); if (q.hides) this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; if (this.shape.foe?.falls) this.show(this.shape.foe.falls); }
   /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
   nudge(to: number, by: number, back = 14): void { this.nod = by; this.nodTo = to; this.nodBack = back; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
@@ -390,7 +390,7 @@ export class Figure {
     const along = go ? this.gait(b, v, dt) : 1;
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
-      const by = way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.face += by; if (dt > 0) { const k = 1 - Math.exp(-12 * dt); this.turns += (Math.abs(by) / dt - this.turns) * k; this.spin += (by / dt - this.spin) * k; } this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
+      const by = this.shape.foe?.fixed ? way(this.face, mood.home ?? this.face) : way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.face += by; if (dt > 0) { const k = 1 - Math.exp(-12 * dt); this.turns += (Math.abs(by) / dt - this.turns) * k; this.spin += (by / dt - this.spin) * k; } this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
       const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
     }
     const over = this.shape.foe?.gone; if (over) { const at = over.from[b.stance === 'dead' ? 'die' : b.stance === 'act' ? b.move : ''], off = at !== undefined && b.t >= at; if (off !== this.without) { this.without = off; this.man.show(over.mesh, !off); } }

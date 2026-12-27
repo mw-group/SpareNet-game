@@ -718,7 +718,7 @@ export class Scene {
       const near = f !== target || d < f.r + 0.5 ? f.r + (p.visible ? 0.55 : 0.85) : 0; if (d < near && look.eye.y < f.y + f.lift + f.tall + 0.3) { p.visible = false; continue; }
       if (f !== target && this.hides(f, look, p.visible)) { p.visible = false; continue; }
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
-      const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, shed: w.parts.shed(f), now: w.now };
+      const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, home: w.place(f)?.yaw, shed: w.parts.shed(f), now: w.now };
       if (f.tall > 3) this.spout(f, dt);
       if (p instanceof Family) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), mood); } else if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; if (FIGURES[f.sort]?.ink) { p.copies(this.arms.right); p.dress(show); p.down = this.lift?.it === f ? this.lift : null; } p.update(this.lift ? Math.max(dt, real) : dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
