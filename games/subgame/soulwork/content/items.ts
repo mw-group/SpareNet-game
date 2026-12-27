@@ -139,12 +139,12 @@ const items: Record<string, Item> = {
       '木头鞋底上烙着尺码，旁边烙着鞋的重量。\n每次称东西，都要把它减掉。',
     ] },
   'plate-head': {
-    name: ['Lead Hood', '鉛の頭巾', '铅头罩'],
+    name: ['Lead Cap', '鉛張りの帽子', '铅皮盔'],
     use: ['Heavy.', '重い。', '很重。'],
     text: [
-      'It bends the head forward, and the neck learns to stay that way.\nThe eyeholes are cut low, to see the next step.',
-      'かぶると首が前に折れる。やがて、そのまま戻らなくなる。\n目の穴は低い。次の一段が見えるように。',
-      '戴上头就垂下去，日子久了，再也抬不起来。\n眼孔开得很低，刚好看见下一级台阶。',
+      'It bends the head forward, and the neck learns to stay that way.\nA flap guards the nape. The face is left bare: nobody looks there.',
+      'かぶると首が前に折れる。やがて、そのまま戻らなくなる。\nうなじには垂れがある。顔はむき出しだ。そこを見る者はいない。',
+      '戴上头就垂下去，日子久了，再也抬不起来。\n后颈有一片护着。脸露在外面，反正没有人往那里看。',
     ] },
   'plate-body': {
     name: ['Lead Coat', '鉛の衣', '铅板衣'],
