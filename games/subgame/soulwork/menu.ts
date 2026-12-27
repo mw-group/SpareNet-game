@@ -60,7 +60,7 @@ export function ask(s: Screen, text: string, yes: () => void): void {
 export function controls(s: Screen): void {
   const touch = s.touch, w = touch ? 1040 : 1020, foot = touch ? 92 : 84, h = (touch ? 600 : 470) + foot, sheet = new Leaf(s, () => sheet.close(), 0.45), p = sheet.slip(0, 0, w, h, -0.4); p.card(0, 0, w, h); head(s, s.say('how'), w)(p);
   const all = ['move', 'look', 'light', 'heavy', 'guard', 'roll', 'lock', 'drink', 'use', 'toss', 'lay', 'menu'].filter((k) => s.key(k)), n = Math.ceil(all.length / 2), rh = (h - foot - 120) / n;
-  all.forEach((k, i) => { const l = i < n ? 36 : w / 2 + 14, t = 96 + (i % n) * rh, cw = touch ? 190 : 178; p.pic('tab-dim', l, t + 5, cw, rh - 14); p.mid(l + 8, t + 3, cw - 16, rh - 16, s.key(k), touch ? 26 : 19); const b = p.fit(l + cw + 16, t, w / 2 - cw - 66, rh, s.say('h-' + k), touch ? 26 : 20); b.y = t + rh / 2 - 3; p.lay(b); });
+  all.forEach((k, i) => { const l = i < n ? 36 : w / 2 + 14, t = 96 + (i % n) * rh, cw = touch ? 190 : 178; p.pic('tab-dim', l, t + 5, cw, rh - 14); p.mid(l + 14, t + 3, cw - 28, rh - 16, s.key(k), touch ? 26 : 19); const b = p.fit(l + cw + 16, t, w / 2 - cw - 66, rh, s.say('h-' + k), touch ? 26 : 20); b.y = t + rh / 2 - 3; p.lay(b); });
   // Turning a blow aside is the one thing a key alone does not tell.
   p.pic('line', 36, h - foot - 14, w - 72, 4, 0.5); p.fit(40, h - foot, w - 80, foot - 18, s.say('h-parry', s.key('guard')), touch ? 25 : 20, DARK);
   sheet.wayOf(p); sheet.come();
