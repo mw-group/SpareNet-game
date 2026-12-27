@@ -41,7 +41,7 @@ const WALLS: Record<string, string> = { wall: '#7d7972', low: '#8d8981', cliff: 
 /** Areas whose floor by the lamps is pale. */
 const PALE = new Set(['pillar', 'beam']);
 /** A weak white light on the sides the sun does not reach, where the pictures of the area are paler there than the sun alone leaves them. */
-const SOFT: Record<string, Partial<typeof FILL>> = { street: { at: [5e3, -3e3, 8e3], power: 0.45 }, high: { power: 0.5 }, chain: { power: 0.95 } };
+const SOFT: Record<string, Partial<typeof FILL>> = { street: { at: [5e3, -3e3, 8e3], power: 0.45 }, high: { power: 0.5 }, foundry: { power: 0.4 }, chain: { power: 0.95 } };
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
 const TINT = '#cfccc6';
 /** Down in the low pan no mist drifts in from outside: one sees across to the streets on the other side. */
