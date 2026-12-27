@@ -7,6 +7,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionOf } from './engine-version.mjs';
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Every source file (.ts, or a shader of our own) under a folder, sorted, as paths from the repository root with forward slashes. */
@@ -26,7 +28,8 @@ function sourcesOf(dir) {
 /**
  * The engine as it lies on disk now: `hash` changes whenever any file of engine/api, engine/cocos or engine/effects changes,
  * `commit` is the last commit that touched the engine and `dirty` says whether it has changes that are not
- * committed (both null when git cannot say).
+ * committed (both null when git cannot say). `version` is the number this hash goes by on the platform (tools/engine-version.mjs),
+ * null for an engine that no release has used.
  */
 export function engineState() {
   const sum = createHash('sha1');
@@ -40,7 +43,8 @@ export function engineState() {
   };
   const commit = git(['log', '-1', '--format=%h', '--', 'engine'])?.trim() || null;
   const changed = git(['status', '--porcelain', '--', 'engine']);
-  return { hash: sum.digest('hex').slice(0, 12), commit, dirty: changed === null ? null : changed.trim() !== '' };
+  const hash = sum.digest('hex').slice(0, 12);
+  return { hash, commit, dirty: changed === null ? null : changed.trim() !== '', version: versionOf(hash) };
 }
 
 /**
