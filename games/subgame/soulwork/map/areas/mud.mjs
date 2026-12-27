@@ -134,13 +134,15 @@ t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { t
 {
   const [x, z] = [-4, -208], R = 5.4; for (const [y0, y1, look] of [[-70, 0.9, 'shaft'], [-140, -70, 'earth'], [-201, -140, 'cliff']]) for (const [a, b, c, d] of [[-R, -R, R, -R], [-R, R, R, R], [-R, -R, -R, R], [R, -R, R, R]]) wall(x + a, z + b, x + c, z + d, y0, y1 - y0, { look, t: 0.8 });
   for (const [a, b, w, y] of [[-7, -4, 0.7, -206], [6.6, 5, 0.5, -207.4], [2, -8, 0.4, -205]]) block(x + a - w, z + b - w, x + a + w, z + b + w, y, 40, 'beam');
+  // Where the clay ends its own thin roots hang down.
+  for (const [a, b, yaw] of [[-5.3, -2.6, 20], [-5.4, 1.9, 200], [5.4, 0.4, 95], [5.3, -4, 310], [-1.7, 5.4, 150], [2.8, 5.3, 40], [0.6, -5.4, 260]]) t.prop('p-root-fine', x + a, -201, z + b, yaw);
 }
 const first = snug(-34, -236); sign('look-hollows', ...bed(first, 0.8, 1.2, 40), 220); for (const [a, b, yaw, lean] of [[0.3, -2.1, 20, 6]]) { const [x, y, z] = P(first.x + a, first.z + b); t.prop('p-find-scrap', x, y, z, yaw, 1, lean); }
 // Grass has come up at the edge of it, as it does where nobody steps.
 for (const [k, a, b, yaw, size] of [['a', -0.7, 1.75, 70, 1.5], ['a', -0.42, 1.95, 110, 1.3], ['b', -0.95, 1.5, 40, 1.4], ['a', -1.02, 1.92, 85, 1.2], ['b', 1.45, -0.7, 200, 1.5], ['a', 1.62, -0.42, 165, 1.4], ['b', 1.75, -0.95, 230, 1.3]]) { const [x, y, z] = P(r3(first.x + a), r3(first.z + b)); t.prop('p-tuft-' + k, x, y, z, yaw, size); }
 
 // ───── 2. The meadow, and the only lamp.
-t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });
+t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); t.prop('p-lampfoot', ...P(-112, -238), 60); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });
 
 // ───── 3. Scattered, each lying its own way: whose they are one has to find out.
 sign('look-pairbed', ...hollow(snug(-126, -208), 0.62, 1.05, 100, -1.15, 0.1), 180); hollow(snug(-126, -208), 0.62, 1.05, 80, 1.15, -0.1);
@@ -163,6 +165,11 @@ foe('rest-2', 'unsettled', ...hollow(snug(-92, -22), 0.7, 1.1, 140), 140); item(
   // The passage lies in its middle: floor at the height of the mud before the door.
   const Y = r3(top(-15.6, -10) + 0.12), dx = -13.3 - 14, dz = 2.5; berth(t, dx, Y + 60, dz, 'w'); t.data.joins = [{ id: 'mud-rootporch', to: 'low', at: 'low-rootporch', ...line(dx, Y + 60, dz) }]; pad(-15.4, -11.9, -13.3, -8.1, Y, 'stone', { thick: 2 });
   for (const [a, b, w, d] of [[-15.2, -2, 0.7, 2.2], [-15.6, 7, 0.8, 1.4], [6, -15.4, 1.8, 0.8], [15.4, 4, 0.8, 2.4], [-3, 15.4, 2, 0.8]]) block(a - w, b - d, a + w, b + d, -222, 16, 'rock');
+  // Round its foot lie the first stones, rough, half sunk, each turned a little otherwise, with room between them here and there.
+  for (const [side, l] of [[270, [-5.2, -0.9, 3.8, 9.6, 13.7]], [0, [-12.4, -8.1, -2.6, 2.1, 9.3]], [90, [-13, -7.4, -3, 1.6, 8.8]], [180, [-13.6, -6.9, -2.2, 3.1, 12.2]]]) for (const [n, u] of l.entries()) {
+    const a = side / 57.29578, d = 15.75 + 0.35 * Math.sin(u * 2.1 + side), x = r3(Math.sin(a) * d + Math.cos(a) * u), z = r3(Math.cos(a) * d - Math.sin(a) * u), g = [[1.6, 0], [-1.6, 0], [0, 1], [0, -1]].map(([p, q]) => (under(x + p, z + q) ? top(x + p, z + q) : null)); if (g.includes(null)) continue;
+    const Y = r3(Math.min(...g) - 0.1 - 0.25 * (n % 3)), yaw = side + 11 * Math.sin(u * 3.7 + side); t.prop('p-footstone', x, Y, z, r3(yaw)); t.body(x, Y - 0.4, z, yaw, 3.9, -1.2, 1.2, 1.85);
+  }
   sight([-34, top(-34, 0) + 1.7, 0], [-15.8, -195, 0], 'the foot of the pillar, from the knolls');
 }
 foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('rest-4', 'unsettled', ...hollow(snug(22, -24), 0.7, 1.1, 250), 250);
@@ -175,7 +182,7 @@ foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('re
 {
   // The shaft: a chimney of clay, open below. Foot holes, a ledge half way, foot holes, and through its wall a passage that comes out in the pit.
   const x = 10.5, z = -114, y = top(x, z), L = r3(y + 12), T = r3(y + 24), W = 2.2, CLAY = { look: 'earth', t: 0.8 };
-  wall(x - W, z - W, x + W, z - W, y - 2, 36, CLAY); wall(x - W, z + W, x + W, z + W, y - 2, 36, CLAY); wall(x - W, z - W, x - W, z + W, y, 34, { ...CLAY, gaps: [[1, 3.6, 3.6]] });
+  wall(x - W, z - W, x + W, z - W, y - 2, 36, CLAY); wall(x - W, z + W, x + W, z + W, y - 2, 36, CLAY); wall(x - W, z - W, x - W, z + W, y, 34, { ...CLAY, gaps: [[1, 3.6, 3.6]] }); /* the ground falls away before it */ wall(x - W, z - W, x - W, z - W + 1, y - 2, 2, CLAY); wall(x - W, z - W + 3.6, x - W, z + W, y - 2, 2, CLAY);
   wall(x + W, z - W, x + W, z + W, y - 2, 26, CLAY); wall(x + W, z - W, x + W, z + W, T, 10, { ...CLAY, gaps: [[0.4, 2.2, 3.2]] });
   pad(x - W, z - W, x + W, z - 0.4, L, 'earth', { thick: 0.5 }); wall(x - W, z - 0.8, x + W, z - 0.8, y - 1, 12.6, CLAY); ladder('shaft-1', [x - 0.6, y, z + 0.1], [x - 0.6, L, z - 1.3], 180, { look: 'holes' }); /* a lip, so that nobody steps off it backwards; and trodden clay under the second row of holes */ wall(x - 0.05, z - 0.42, x + W, z - 0.42, L - 0.1, 0.52, { look: 'earth', t: 0.24 }); pad(x + W - 1.5, z - 1.65, x + W - 0.4, z - 0.6, L + 0.012, 'mud', { thick: 0.03 });
   item('flask-more', 'flask-more', x - 1.45, L, z - 1.5);
@@ -184,6 +191,10 @@ foe('rest-3', 'unsettled', ...hollow(snug(-22, -16), 0.7, 1.1, 20), 20); foe('re
   // Round the passage the clay goes on: from outside it is one lump.
   const a = x + W + 0.4, b = a + 17.4, c = dz - 15.4, d = dz + 0.6; for (const [p, q, u, v] of [[a, c, b, c], [a, d, b, d], [b, c, b, d]]) wall(p, q, u, v, y - 8, 40, CLAY); wall(a, z + W, a, d, y - 8, 40, CLAY);
 }
+// What they had carried this far, and put down before they lay down. Few, and each beside somebody's place.
+for (const [k, a, b, yaw] of [['a', -128.6, -206.4, 35], ['b', -155.2, -180.3, 80], ['a', -146.9, -151.2, 160], ['b', -16.9, -103.2, 20], ['a', -113.2, -103.1, 300], ['b', -90.1, -23.8, 250]]) t.prop('p-sunklead-' + k, ...P(a, b), yaw);
+// Two roots have found their way through the clay of the shaft.
+{ const y = top(10.5, -114); t.prop('p-root-thick', 7.9, r3(y + 3.75), -113.8, 270); t.prop('p-root-thick', 11.2, r3(y - 0.2), -111.4, 0); }
 // ───── 8. Grass that stands where nobody has lain for long: thin near the hollows, thicker at the foot of the banks, never in a row.
 {
   const free = [...t.data.foes, ...t.data.rests, ...t.data.items, ...t.data.signs].map((q) => q.at), some = (n) => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
