@@ -691,7 +691,7 @@ function irons(out: Dressed): void {
 }
 /** Open ground that goes up at its sides (Kit.banks): every corner of the walls there gets a row of points outwards, no two rows alike, and the skin between them is drawn. */
 function banks(a: Area, of: NonNullable<Kit['banks']>, out: Dressed): void {
-  const land = a.floors.filter((f) => f.p.length === 3 && !f.when && (f.thick ?? 0) === 1), points = land.flatMap((f) => f.p);
+  const land = a.floors.filter((f) => f.p.length === 3 && !f.when && f.felt), points = land.flatMap((f) => f.p);
   const near = (x: number, z: number): [number, number, number] | null => { let best: [number, number, number] | null = null, d = 1.2; for (const p of points) { const q = Math.hypot(p[0] - x, p[1] - z); if (q < d) { d = q; best = p; } } return best; };
   const sides = a.walls.filter((w) => w.look === of.look && w.t === of.t).map((w) => ({ w, a: near(...w.a), b: near(...w.b) })).filter((q): q is { w: Wall; a: [number, number, number]; b: [number, number, number] } => !!q.a && !!q.b && q.a !== q.b);
   const key = (p: [number, number, number]): string => `${p[0]},${p[1]}`, ways = new Map<string, [number, number]>(), edge = new Map<string, [number, number, number]>();
