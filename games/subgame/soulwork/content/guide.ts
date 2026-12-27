@@ -54,6 +54,7 @@ const woke: [deaths: number, line: Words][] = [
 ];
 const lies: Words = ['Your weight still lies where you fell.', 'あなたの重みは、まだ、倒れたところにある。', '你的重量，还在倒下的地方。'];
 const ship: Words = ['Over in the Cold Foundry, somebody is still waiting for a ship.', '冷たい鋳場で、まだ船を待っている人がいるの。', '冷铸坊那边，还有人在等船。'];
+const basket: Words = ['There is a basket by the great rope in the Dropfields. It only lifts the light.', '落とし野の太い綱のそばの籠、軽い人しか上げないの。', '坠物原的大绳子旁边有只篮子，只提得动轻的人。'];
 const talks: Talk[] = [
   // He has thrown down one of the great ones. The weight may be gone from him by now, so she speaks of what she heard as he came.
   { id: 'guide-swallower', after: 'gate-swallower', lines: [
@@ -77,11 +78,15 @@ const talks: Talk[] = [
   // How he died last.
   { id: 'guide-allbearer', after: 'low-bearer', lines: [
     ['The great scale went a long way. I held on to the lamp.', '大秤が、大きく動いた。灯に、しがみついていたの。', '大秤走了好大一段。我抱着灯，没松手。'],
+    ['The white end hangs lower now.', '白いほうが、低くなったの。', '白的那边，低下来了。'],
+    ['Beside the great rope in the Dropfields, a basket has come down.', '落とし野の太い綱のそばに、籠がひとつ、下りてきている。', '坠物原的大绳子旁边，垂下来一只篮子。'],
     ['What you brought was not one part. There were many.', 'あなたが持ってきたのは、ひとつじゃなかった。たくさん。', '你带来的不是一份，是很多份。'],
     ['All neatly stacked. A careful person.', 'どれも、きちんと積んであった。ていねいな人ね。', '码得整整齐齐。是个仔细的人。'],
   ] },
   { id: 'guide-gatherer', after: 'high-gatherer', lines: [
     ['It is level. My lamp hangs straight, for once.', '水平になった。灯が、はじめてまっすぐ下がっている。', '平了。我的灯头一回挂得直。'],
+    ['The topmost door on Morning Scale Street was always barred.', '朝秤通りのいちばん上の戸は、ずっと閂がかかっていた。', '早秤街最高的那扇门，一直闩着。'],
+    ['When the scale came level, I heard the bar drop.', '水平になったとき、閂の落ちる音がしたの。', '秤平的时候，我听见那边门闩掉了。'],
     ['There was rope in what you brought. Every end was tied off.', 'あなたが持ってきたなかに、綱があった。端は、ぜんぶ留めてあった。', '你带来的里面有绳子。绳头全都系好了。'],
     ['One person should not have to hold that many.', 'あんなに、ひとりで持つものじゃない。', '一个人，不该拉那么多根。'],
   ] },
@@ -255,6 +260,7 @@ const talks: Talk[] = [
   ] },
   { id: 'guide-foot', at: 'pillar-foot', lines: [
     ['Look down and you feel you weigh something. I look down often.', '下を見ると、重くなった気がする。わたしは、よく下を見る。', '往下看，会觉得自己有分量。我常往下看。'],
+    ['Wind comes in at the west opening. When a chair falls, it sounds there first.', '西の口から、風が入るの。椅子が落ちると、まずあそこで音がする。', '西边那个口子有风。椅子掉下来，那边先响。'],
     ['They call "as before" up there, floor after floor.', '上では、「変わりなし」と呼んでいる。一階ずつ、上へ。', '上面有人喊“照旧”。一层一层，喊上去。'],
     ['I have never heard them call anything else.', 'ほかの言葉は、聞いたことがない。', '我没有听他们喊过别的。'],
     ['Go up behind them, softly, and they will not call at all.', '後ろから、そっと上がれば、呼ばれもしない。', '轻轻地从背后上去，他们连这一句也不喊。'],
@@ -389,4 +395,4 @@ const idle: Words[] = [
     ['Go on. I will mind the lamp.', '行きなさい。灯は見ているから。', '去吧。灯我看着。'],
   ];
 
-export default { meet, lit, flask, took, takes, woke, lies, ship, talks, idle };
+export default { meet, lit, flask, took, takes, woke, lies, ship, basket, talks, idle };
