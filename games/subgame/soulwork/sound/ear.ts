@@ -419,7 +419,9 @@ export class Ear {
   /** Whoever rolls or lands in the shallow water strikes it with more than a foot, and it falls back. */
   private splashes(): void { this.play('step-water', null, 1, 0.72); this.after(0.28, 'step-water', 0.8); }
   private after(seconds: number, name: string, volume = 1): void { this.later.push({ in: seconds, name, volume }); }
-  private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade }); }
+  private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade });
+    // Of a great fight's pieces only the next one is fetched beside the one that is heard: a minute and a half takes 37 MB of memory.
+    const q = Object.values(SONGS).find((l) => l.includes(name)), next = q?.[q.indexOf(name) + 1]; if (next) { this.idle.set(next, 0); void this.ctx.load([next]); } }
   private get bite(): (typeof BITES)[string] { return BITES[this.w.deeds.worn.right ?? ''] ?? BITES.sword; }
   /** The iron of the Chain rings through the whole link. */
   private floor(b: Body): string { const look = this.w.ground.under?.(b.x, b.z, b.y + 0.1)?.floor.look ?? '', here = this.w.here; if (look === 'iron' && here === 'chain' && this.got.has('chain')) return 'link'; return (look === 'roof' && here && ROOFS[here]) || (UNDER[look] ?? 'stone'); }
@@ -546,7 +548,7 @@ export class Ear {
       case 'beat': this.play('beat' + Math.max(1, Math.min(3, n.row)), null, 0.8); break;
       case 'shattered': this.play('shattered'); break;
       case 'burst': this.play('burst'); break;
-      case 'room': { const own = SONGS[n.boss.sort] ?? SONGS.swallower, rest = own.slice(1); this.play('mist'); this.voiceT = 2; this.second = false; this.drums = n.boss.sort === 'shadow'; this.music(own[0], 1.2, BATTLE); for (const q of rest) this.idle.set(q, 0); void this.ctx.load([...rest, ...SCALE]); break; }
+      case 'room': { const own = SONGS[n.boss.sort] ?? SONGS.swallower; this.play('mist'); this.voiceT = 2; this.second = false; this.drums = n.boss.sort === 'shadow'; this.music(own[0], 1.2, BATTLE); void this.ctx.load(SCALE); break; }
       // The Household counts itself once more, to the empty place; nothing may cover that.
       case 'won': this.music('', 2.5); if (n.boss.sort === 'shadow') { this.drums = false; break; } if (ENDS[n.boss.sort]) { const [name, wait] = this.end = ENDS[n.boss.sort]; this.endT = wait; void this.ctx.load([name]); this.idle.set(name, 0); break; } if (n.boss.sort !== 'swallower') this.after(n.boss.sort === 'household' ? 11 : 7.5, 'scale-moves'); break;
       default: break;
@@ -816,8 +818,8 @@ export class Ear {
   private rests(dt: number): void {
     if ((this.idleT += dt) < 1) return;
     const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? this.liftOf : '', ...[...this.hold.keys()].map((id) => HELD[id][0]), ...(this.reel ? ['gather-hauls'] : []), ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...(this.beats ? ['strike-far'] : []), ...(this.creep ? ['lead-runs'] : []), ...(this.stone ? ['grind'] : []), ...[...this.lived.values()].filter((q) => q.loop).map((q) => q.air), ...this.old.map((o) => o.name)]);
-    // All pieces of a great fight stay to its end.
-    for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song)))) this.idle.set(n, 0);
+    // Of a great fight's pieces the ones before and after the present one stay.
+    for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song) && Math.abs(q.indexOf(n) - q.indexOf(this.song)) < 2))) this.idle.set(n, 0);
     for (const [n, t] of this.idle) if (t < RESTS) this.idle.set(n, t + this.idleT); else { this.idle.delete(n); this.ctx.release([n]); }
     this.idleT = 0;
   }
