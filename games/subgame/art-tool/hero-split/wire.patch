@@ -23,14 +23,12 @@ index 73f8ff01..4e3bddef 100644
  /** Sets of clothes that are parts of the hero's file, and what each place shows without them. */
  const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
  
-@@ -104,6 +109,10 @@ export class Figure {
+@@ -104,6 +109,8 @@ export class Figure {
    down: LiftDown | null = null;
    /** The shadow has the motions of whatever he holds, and nothing in its own hands. */
    copies(name: string): void { if (this.held.right !== name) { this.held.right = name; this.known.clear(); } }
-+  /** Takes the motions out of a file that has nothing but motions, for the same bones. Until then he moves as with the sword. The engine has no door for this: it is asked for what it keeps with a placed model. */
-+  learns(file: string): void {
-+    const of = (t: Thing): Record<string, unknown> => (t as unknown as { kit: { file: { clips: Record<string, unknown> } } }).kit.file.clips, t = this.stage.add(file, { visible: false }); Object.assign(of(this.man), of(t)); t.remove(); this.known.clear();
-+  }
++  /** Takes the motions out of a file that has nothing but motions, for the same bones. Until then he moves as with the sword. */
++  learns(file: string): void { this.man.learn(file); this.known.clear(); }
    /** Caught by a hook it is pulled over the ground, else held. */
    dragged = false;
    /** Its blow has got somebody and holds him. */

@@ -1,0 +1,27 @@
+--- a/engine/cocos/controls.ts
++++ b/engine/cocos/controls.ts
+@@ -173,16 +173,14 @@
+       return true;
+     }
+     if (!this.enabled) return false;
+-    for (const pad of this.pads) {
+-      // A little slack around the drawn circle makes the controls easier to hit.
+-      const reach = pad.r * 1.35;
+-      if (!pad.shown || pad.touch !== null || Math.hypot(p.x - pad.x, p.y - pad.y) > reach) continue;
+-      pad.touch = id;
+-      if (pad.kind === 'button') { pad.down = true; pad.pressed = true; pad.press?.(true); }
+-      else this.moveStick(pad, p);
+-      return true;
+-    }
+-    return false;
++    // A little slack around the drawn circle makes the controls easier to hit. Where the slack of two overlaps, the nearer one is meant.
++    const far = (q: Pad): number => Math.hypot(p.x - q.x, p.y - q.y) / q.r;
++    const pad = this.pads.filter((q) => q.shown && q.touch === null && far(q) <= 1.35).sort((a, b) => far(a) - far(b))[0];
++    if (!pad) return false;
++    pad.touch = id;
++    if (pad.kind === 'button') { pad.down = true; pad.pressed = true; pad.press?.(true); }
++    else this.moveStick(pad, p);
++    return true;
+   }
+ 
+   touchMove(id: number, p: Vec2): boolean {
