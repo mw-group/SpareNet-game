@@ -8,6 +8,7 @@ import type { Ctx, Loop } from '../../../../engine/api/core';
 import { hear, MUSIC, soundless, SOUNDS } from '../sounds';
 import type { Area, Body, Deeds, Field, News, Spot } from '../types';
 import { floats } from '../guide';
+import { Lastings } from './lasting';
 import { sill } from '../street';
 
 /** What of the world is looked at. World in world.ts has all of it. */
@@ -224,6 +225,8 @@ export const VOICES: Record<string, string[]> = {
 /** The files of a kind of foe, with all their variants. */
 export function voices(kind: string): string[] { const of = VOICES[kind] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); }
 /** The long ones, by far the biggest: each is fetched when it begins and let go RESTS seconds after it was last heard. */
+/** Seconds between two looks whether everything has come; milliseconds after which a song may have failed (the base engine tries three times more, two seconds apart). */
+const ASKS = 15, LATE = 4000;
 const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower' || n === 'clocks' || n === 'street-behind' || n === 'guide-cloth' || n === 'guide-flame' || n === 'strike-far' || n === 'lead-runs' || n === 'grind' || n === 'rope-down' || n === 'two-chain' || n === 'mat-goes' || n === 'gather-hauls' || n === 'cable-slide' || /^home-[a-f]$/.test(n))], RESTS = 10;
 /** What is only heard in one area: fetched when the area comes, let go when it goes. */
 const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-in', 'home-out', 'drop-loose', 'drop-fall', 'drop-wardrobe', 'drop-bed', 'drop-chairs', 'drop-mattress', 'drop-clock', 'junk-breaks', 'step-junk', 'step-mud', 'bolt-soft', 'anchor-rope', 'home-cup', 'home-chair', 'home-page', 'drop-far', 'far-chain', 'far-fall'],
@@ -351,8 +354,22 @@ export class Ear {
   /** Seconds since each long one was last heard; one that has been let go is not on it. */
   private idle = new Map<string, number>(LONG.map((n) => [n, 0])); private idleT = 0;
 
+  private long: Lastings;
+  /** What was asked for and did not come, because the network was gone: seconds until all that is needed now is asked for once more. What is there costs nothing. */
+  private askT = ASKS; private lost = false; private songV = 0.5;
+  private asks(dt: number): void {
+    if ((this.askT -= dt) > 0) return; this.askT = ASKS; if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    void this.ctx.load([...new Set([...PLAIN, ...[...this.got].flatMap(local), ...[...this.worn].flatMap((it) => every(ITEMS[it])), ...new Set(this.w.areas.flatMap((q) => q.foes ?? []).flatMap((f) => voices(f.kind)))])]);
+    if (this.lost && this.song) this.sure(this.song, true);
+  }
+  /** The engine does not say that a song did not come. One that took long may be missing: it is fetched again, and once it is there it begins, or goes on where it is. */
+  private sure(name: string, again = false): void {
+    const from = performance.now(); this.lost = false;
+    void this.ctx.load([name]).then(() => { if (this.over || this.song !== name) return; if (performance.now() - from > LATE) this.lost = true; else if (again) this.ctx.audio.music(name, { volume: this.songV, fade: 1.5, join: true }); });
+  }
+
   /** The song of the title ends here. */
-  constructor(ctx: Ctx, w: Heard) { this.ctx = ctx; this.w = w; this.scale = stage(w.deeds); ctx.audio.music(null, { fade: 1.5 }); }
+  constructor(ctx: Ctx, w: Heard) { this.long = new Lastings(ctx); this.ctx = ctx; this.w = w; this.scale = stage(w.deeds); ctx.audio.music(null, { fade: 1.5 }); }
 
   private at = ''; private paid = -1; private sunk = 0;
   private did = ''; private didT = 0;
@@ -367,7 +384,7 @@ export class Ear {
   private over = false;
   private reel: Loop | null = null; private hold = new Map<string, Loop>(); private bed = { water: 5, iron: 25, whole: 0 }; private drums = false; private void = false; private laid = new Set<number>(); private hangT = { rope: 6, walks: 5, bears: 12, drags: 22 };
   /** Everything running ends: the scene is left. */
-  stop(): void { this.over = true; this.echoAt = ''; this.rings(0.3); for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart), ...this.hold.values(), this.reel]) l?.stop(0.4); this.hold.clear(); this.reel = null; for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
+  stop(): void { this.over = true; this.long.end(); this.echoAt = ''; this.rings(0.3); for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart), ...this.hold.values(), this.reel]) l?.stop(0.4); this.hold.clear(); this.reel = null; for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
 
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
@@ -425,7 +442,7 @@ export class Ear {
   /** Whoever rolls or lands in the shallow water strikes it with more than a foot, and it falls back. */
   private splashes(): void { this.play('step-water', null, 1, 0.72); this.after(0.28, 'step-water', 0.8); }
   private after(seconds: number, name: string, volume = 1): void { this.later.push({ in: seconds, name, volume }); }
-  private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; const join = name !== '' && !JOINLESS.has(name) && Object.values(SONGS).some((l) => l.includes(name) && l.includes(this.song)); this.song = name; if (name) this.idle.set(name, 0); this.ctx.audio.music(name || null, { volume, fade, join });
+  private music(name: string, fade: number, volume = 0.5): void { if (this.song === name) return; const join = name !== '' && !JOINLESS.has(name) && Object.values(SONGS).some((l) => l.includes(name) && l.includes(this.song)); this.song = name; if (name) this.idle.set(name, 0); this.songV = volume; this.ctx.audio.music(name || null, { volume, fade, join }); if (name) this.sure(name);
     // Of a great fight's pieces only the next one is fetched beside the one that is heard: a minute and a half takes 37 MB of memory.
     const q = Object.values(SONGS).find((l) => l.includes(name)), next = q?.[q.indexOf(name) + 1]; if (next) { this.idle.set(next, 0); void this.ctx.load([next]); } }
   private get bite(): (typeof BITES)[string] { return BITES[this.w.deeds.worn.right ?? ''] ?? BITES.sword; }
@@ -578,7 +595,7 @@ export class Ear {
   // ───────── All the time ─────────
   /** Once a frame, after the news. `still`: a sheet lies on the screen and the world stands. */
   update(dt: number, still: boolean): void {
-    const w = this.w, h = w.hero;
+    const w = this.w, h = w.hero; this.long.update(dt); this.asks(dt);
     for (const l of this.later) if ((l.in -= dt) <= 0) this.play(l.name, null, l.volume); this.later = this.later.filter((l) => l.in > 0);
     if (!still) {
       if (this.resting) { this.resting = false; this.music('', 3); }
@@ -633,12 +650,12 @@ export class Ear {
   /** The one that cannot stop is heard for as long as it runs. */
   private runs(): void {
     const f = this.w.foes.find((q) => q.sort === 'leaner' && q.stance === 'act' && q.move === 'lean' && !!q.loose);
-    if (f) { this.rush ??= this.ctx.audio.loop('lean-rush', { volume: 0 }); this.rush.volume = this.loud(f); } else if (this.rush) { this.rush.stop(0.08); this.rush = null; }
+    if (f) { this.rush ??= this.long.loop('lean-rush', { volume: 0 }); this.rush.volume = this.loud(f); } else if (this.rush) { this.rush.stop(0.08); this.rush = null; }
   }
   /** The Cold Foundry: what lies in pieces and hums in the middle, shears that find nothing to cut, two hammers far away. */
   private cast(dt: number): void {
     for (const q of this.lies) {
-      q.t += dt; if (q.b.stance === 'open') { if (q.t > 0.25 && !q.heart) q.heart = this.ctx.audio.loop('mis-heart', { volume: 0 }); if (q.heart) q.heart.volume = this.loud(q.b); continue; }
+      q.t += dt; if (q.b.stance === 'open') { if (q.t > 0.25 && !q.heart) q.heart = this.long.loop('mis-heart', { volume: 0 }); if (q.heart) q.heart.volume = this.loud(q.b); continue; }
       q.heart?.stop(0.12); if (q.b.stance !== 'dead') this.play('mis-gathers', q.b); q.t = -1;
     }
     this.lies = this.lies.filter((q) => q.t >= 0); let hammers = 0, busy = false;
@@ -646,7 +663,7 @@ export class Ear {
       if (f.sort === 'striker') { if (f.stance !== 'idle' || this.aware.has(f.id)) busy ||= f.stance !== 'dead'; else hammers = Math.max(hammers, this.loud(f, HAMMERS)); }
       if (f.sort === 'trimmer' && f.stance === 'idle' && this.aware.has(f.id) && (this.snips -= dt) <= 0) { this.snips = 2.2 + Math.random() * 2.2; this.play('trim-circles', f, 0.8); }
     }
-    if (busy) hammers = 0; if (hammers > 0.03 && !this.beats) { this.idle.set('strike-far', 0); this.beats = this.ctx.audio.loop('strike-far', { volume: 0 }); this.beatsV = 0; }
+    if (busy) hammers = 0; if (hammers > 0.03 && !this.beats) { this.idle.set('strike-far', 0); this.beats = this.long.loop('strike-far', { volume: 0 }); this.beatsV = 0; }
     if (this.beats) { this.beatsV += (hammers - this.beatsV) * Math.min(1, dt * (busy ? 8 : 1.5)); this.beats.volume = this.beatsV; if (hammers <= 0.03 && this.beatsV < 0.03) { this.beats.stop(0.2); this.beats = null; } }
   }
   /** What one only notices when nothing else happens: a sign near by, the neighbours, a bell in the pocket. */
@@ -654,12 +671,12 @@ export class Ear {
     const w = this.w, h = w.hero, sign = (id: string): number => { for (const a of w.areas) for (const q of a.signs ?? []) if (q.id === id && Math.abs(q.at[1] - h.y) < 6) return Math.hypot(q.at[0] - h.x, q.at[2] - h.z); return Infinity; };
     this.hush = w.here === 'field' && h.x > PATH.x[0] && h.x < PATH.x[1] && h.z > PATH.z[0] && h.z < PATH.z[1];
     // Beneath the open umbrella.
-    const hangs = h.way === 'fall' && h.guard && w.deeds.worn.left === 'umbrella'; if (hangs && !this.cloth) { this.play('umbrella-opens', null, 0.4); this.cloth = this.ctx.audio.loop('umbrella-falls', { volume: 0.7 }); } else if (!hangs && this.cloth) { this.cloth.stop(0.12); this.cloth = null; }
+    const hangs = h.way === 'fall' && h.guard && w.deeds.worn.left === 'umbrella'; if (hangs && !this.cloth) { this.play('umbrella-opens', null, 0.4); this.cloth = this.long.loop('umbrella-falls', { volume: 0.7 }); } else if (!hangs && this.cloth) { this.cloth.stop(0.12); this.cloth = null; }
     const ticks = this.got.has('field') ? Math.max(0, 1 - sign('look-clocks') / CLOCKS) ** 1.2 * 0.8 : 0;
-    if (ticks > 0.02) { if (!this.clock) { this.idle.set('clocks', 0); this.clock = this.ctx.audio.loop('clocks', { volume: 0 }); } this.clock.volume = ticks; } else if (this.clock) { this.clock.stop(0.3); this.clock = null; }
+    if (ticks > 0.02) { if (!this.clock) { this.idle.set('clocks', 0); this.clock = this.long.loop('clocks', { volume: 0 }); } this.clock.volume = ticks; } else if (this.clock) { this.clock.stop(0.3); this.clock = null; }
     this.lamplighter(dt);
     const [sx, sy, sz] = STREET.at, far = w.here === 'pillar' && w.deeds.done.includes(STREET.after) && !GREAT.has(this.song) && Math.abs(h.y - sy) < 4 ? Math.hypot(h.x - sx, h.z - sz) : Infinity, lives = Math.max(0, Math.min(1, (STREET.near - far) / (STREET.near - STREET.full))) ** 1.5 * 0.9;
-    if (lives > 0 && !this.street) { this.idle.set('street-behind', 0); this.street = this.ctx.audio.loop('street-behind', { volume: 0 }); this.streetV = 0; }
+    if (lives > 0 && !this.street) { this.idle.set('street-behind', 0); this.street = this.long.loop('street-behind', { volume: 0 }); this.streetV = 0; }
     if (this.street) { this.streetV += (lives - this.streetV) * Math.min(1, dt * 1.5); this.street.volume = this.streetV; if (!lives && this.streetV < 0.01) { this.street.stop(0.3); this.street = null; } }
     if (Object.values(w.deeds.worn).includes('doorbell')) for (const f of w.foes) {
       const key = `bell ${f.id}`; if (f.stance === 'idle' && HIDE.has(f.sort) && !this.aware.has(f.id) && !this.rung.has(key) && Math.hypot(f.x - h.x, f.z - h.z) < BELL && Math.abs(f.y - h.y) < 4) { this.rung.add(key); this.play('doorbell', null, 0.4); }
@@ -677,7 +694,7 @@ export class Ear {
   private lamplighter(dt: number): void {
     const w = this.w, h = w.hero, g = w.guest; if (!g && !this.linen) { this.facing = false; this.lowers = Math.max(0, this.lowers - dt); return; }
     const far = g && Math.abs(g[1] - h.y) < 4 && !GREAT.has(this.song) ? Math.hypot(g[0] - h.x, g[2] - h.z) : Infinity, up = floats(w.deeds), near = (m: number): number => Math.max(0, 1 - far / m);
-    const to = [near(GUIDE.cloth) ** 1.2, near(GUIDE.flame) ** 1.2]; if (to[0] > 0 && !this.linen) { for (const n of ['guide-cloth', 'guide-flame']) this.idle.set(n, 0); this.linen = this.ctx.audio.loop('guide-cloth', { volume: 0 }); this.wick = this.ctx.audio.loop('guide-flame', { volume: 0 }); this.guideV = [0, 0]; }
+    const to = [near(GUIDE.cloth) ** 1.2, near(GUIDE.flame) ** 1.2]; if (to[0] > 0 && !this.linen) { for (const n of ['guide-cloth', 'guide-flame']) this.idle.set(n, 0); this.linen = this.long.loop('guide-cloth', { volume: 0 }); this.wick = this.long.loop('guide-flame', { volume: 0 }); this.guideV = [0, 0]; }
     if (this.linen && this.wick) { for (const i of [0, 1]) this.guideV[i] += (to[i] - this.guideV[i]) * Math.min(1, dt * 1.2); this.linen.volume = this.guideV[0]; this.wick.volume = this.guideV[1]; if (!to[0] && this.guideV[0] < 0.01) { this.linen.stop(0.3); this.wick.stop(0.3); this.linen = this.wick = null; } }
     // The wind pulls at her as long as she floats.
     const does = w.guestDoes; if (does !== undefined) {
@@ -692,7 +709,7 @@ export class Ear {
   /** The two regions far down: the slow clock of the foundry, its shelves, the creeping slope; the weight over the buried streets and those who live beneath. */
   private sinks(dt: number): void {
     const w = this.w, h = w.hero, cast = w.here === 'foundry' && this.got.has('foundry'), slope = cast ? Math.max(0, 1 - Math.hypot(h.x - SLOPE.at[0], (h.y - SLOPE.at[1]) * 2, h.z - SLOPE.at[2]) / SLOPE.near) ** 1.3 * 0.8 : 0;
-    if (slope > 0.02) { if (!this.creep) { this.idle.set('lead-runs', 0); this.creep = this.ctx.audio.loop('lead-runs', { volume: 0 }); } this.creep.volume = slope; } else if (this.creep) { this.creep.stop(0.3); this.creep = null; }
+    if (slope > 0.02) { if (!this.creep) { this.idle.set('lead-runs', 0); this.creep = this.long.loop('lead-runs', { volume: 0 }); } this.creep.volume = slope; } else if (this.creep) { this.creep.stop(0.3); this.creep = null; }
     if (this.song) return;
     if (cast) {
       if ((this.dripT -= dt) <= 0) { this.dripT = DRIP[0] + Math.random() * DRIP[1]; this.play('lead-drips', null, this.air === 'air-outside' ? 0.25 : 0.7); }
@@ -712,7 +729,7 @@ export class Ear {
     this.below(dt); this.answers(dt); this.swept(dt); if (!of && !this.hold.size) return;
     for (const [sign, [name, near, after]] of Object.entries(HELD)) {
       const at = of?.signs?.find((q) => q.id === sign)?.at, there = at && (!after || w.deeds.done.some((d) => d.endsWith(after))) && !(name === 'two-chain' && w.deeds.done.some((d) => d === 'chain-cut' || d === 'chain-pulled')), v = there ? Math.max(0, 1 - far(at) / near) ** 1.2 * 0.9 : 0, l = this.hold.get(sign);
-      if (v > 0.02) { if (l) l.volume += (v - l.volume) * Math.min(1, dt * 3); else { this.idle.set(name, 0); this.hold.set(sign, this.ctx.audio.loop(name, { volume: 0 })); } } else if (l) { l.stop(0.4); this.hold.delete(sign); }
+      if (v > 0.02) { if (l) l.volume += (v - l.volume) * Math.min(1, dt * 3); else { this.idle.set(name, 0); this.hold.set(sign, this.long.loop(name, { volume: 0 })); } } else if (l) { l.stop(0.4); this.hold.delete(sign); }
     }
     if (!of || GREAT.has(this.song)) return;
     for (const q of (of as { airs?: Air[] }).airs ?? []) {
@@ -748,7 +765,7 @@ export class Ear {
     const w = this.w, h = w.hero, on = w.here === 'street' && this.got.has('street'), far = (at: readonly number[]): number => Math.hypot(at[0] - h.x, (at[1] - h.y) * 1.5, at[2] - h.z), of = w.areas.find((a) => a.id === 'street');
     const man = on ? of?.people.find((p) => p.who === 'grinder') : undefined, d = man ? far(man.at) : Infinity, turns = d < LANE.grind && !this.song;
     if (this.stone && (!turns || d < LANE.stops)) { this.stone.stop(turns ? 0.05 : 0.4); this.stone = null; if (turns) this.play('grind-stop', null, 0.7); this.stoneT = 2.5; }
-    else if (!this.stone && turns && d > LANE.stops + 1 && (this.stoneT -= dt) <= 0) { this.idle.set('grind', 0); this.stone = this.ctx.audio.loop('grind', { volume: 0 }); this.stoneV = 0; }
+    else if (!this.stone && turns && d > LANE.stops + 1 && (this.stoneT -= dt) <= 0) { this.idle.set('grind', 0); this.stone = this.long.loop('grind', { volume: 0 }); this.stoneV = 0; }
     if (this.stone) { this.stoneV += (Math.max(0, 1 - d / LANE.grind) ** 1.2 * 0.9 - this.stoneV) * Math.min(1, dt * 2.5); this.stone.volume = this.stoneV; }
     if (!on || !of || this.song) return;
     if ((this.bellT -= dt) <= 0) { this.bellT = LANE.bell[0] + Math.random() * LANE.bell[1]; const at = of.walls.find((q) => q.look === 'bell'); this.play('bell-morning', null, at ? Math.max(0.16, 1 - far([(at.a[0] + at.b[0]) / 2, at.y0 ?? 0, (at.a[1] + at.b[1]) / 2]) / 70) ** 1.3 * 0.9 : 0.2); }
@@ -766,7 +783,7 @@ export class Ear {
       if (q.d < HOMES.near) { if (s.loop) { s.loop.stop(0.05); s.loop = null; s.v = 0; this.play('home-stops' + STOPS[s.air.slice(-1)], null, 0.8 * loud); } s.wait = HOMES.waits[0] + Math.random() * HOMES.waits[1]; s.tried = false; continue; }
       if (!s.loop) {
         if (q.d < HOMES.far) continue; s.wait -= dt; if (!s.tried && s.wait <= 0) { s.tried = true; s.wait = 1.5; this.play('home-again', null, 0.8 * loud); }
-        if (s.tried && s.wait <= 0) { this.idle.set(s.air, 0); s.loop = this.ctx.audio.loop(s.air, { volume: 0 }); s.v = 0; } continue;
+        if (s.tried && s.wait <= 0) { this.idle.set(s.air, 0); s.loop = this.long.loop(s.air, { volume: 0 }); s.v = 0; } continue;
       }
       s.v += (loud - s.v) * Math.min(1, dt * 2.5); s.loop.volume = s.v;
     }
@@ -778,7 +795,7 @@ export class Ear {
       for (const n of ['needle', 'tower']) this.idle.set(n, 0);
       // Both begin in the same moment, else they would not be one at the foot.
       if (this.toned !== 'there') { if (!this.toned) { this.toned = 'coming'; void this.ctx.load(['needle', 'tower']).then(() => { this.toned = 'there'; }).catch(() => { this.toned = ''; }); } return; }
-      this.needle = this.ctx.audio.loop('needle', { volume: 0 }); this.tower = this.ctx.audio.loop('tower', { volume: 0 });
+      this.needle = this.long.loop('needle', { volume: 0 }); this.tower = this.long.loop('tower', { volume: 0 });
     }
     const y = this.w.hero.y; let bent = 0; for (let i = 1; i < CROOKED.length; i++) { const [a, from] = CROOKED[i - 1], [b, to] = CROOKED[i]; if (y > a) bent = from + (to - from) * Math.min(1, (y - a) / (b - a)); }
     const to = on ? (this.song === 'lamp' ? 0.5 : 0.9) : 0; for (const l of [this.needle, this.tower]) l.volume += (to - l.volume) * Math.min(1, dt * 0.6); this.tower.rate = 1 + bent * OFF;
@@ -801,7 +818,7 @@ export class Ear {
     if (this.endT > 0) { this.endT -= dt; if (this.song === '' && this.endT <= 0) { this.music(this.end[0], 0.05, 0.6); this.endT = -this.end[2]; this.endBy = performance.now() + this.end[2] * 1000; } } else if (this.endT < 0 && (this.endT = performance.now() >= this.endBy ? 0 : Math.min(0, this.endT + dt)) === 0 && this.song === this.end[0]) this.music('', 0.1);
     // As long as he draws somebody in, his drum turns.
     const line = this.w.rope, draws = !!line?.hauls && line.taut && this.w.hero.stance !== 'dead';
-    if (draws && !this.reel) { this.reel = this.ctx.audio.loop('gather-hauls', { volume: 0.8 }); } else if (!draws && this.reel) { this.reel.stop(0.12); this.reel = null; }
+    if (draws && !this.reel) { this.reel = this.long.loop('gather-hauls', { volume: 0.8 }); } else if (!draws && this.reel) { this.reel.stop(0.12); this.reel = null; }
     // The drums are his wish to strike. While it holds up its hands, and once it sits, there are none.
     const s = this.w.boss; if (this.drums && s?.sort === 'shadow') { if (s.stance === 'act' && ['asks', 'goes-down', 'waits'].includes(s.move)) this.stills = 0.3; else this.stills -= dt; const calm = this.stills > 0; this.music(calm || this.w.hero.stance === 'dead' ? '' : SONGS.shadow[s.hp / s.hpMax < 0.5 ? 1 : 0], calm ? 0.12 : 0.3, BATTLE); return; }
     const b = this.w.boss; if (!b || b.stance === 'dead' || !GREAT.has(this.song)) return; const own = SONGS[b.sort];
@@ -816,7 +833,7 @@ export class Ear {
     const id = this.liftAt; if (!id) return;
     const at = this.w.lifts.get(id) ?? 0, on = at > 0.001 && at < 0.999; this.liftT += dt;
     // On the High Pan it is a mat on four cords.
-    if (on && !this.lift) { const mat = this.slab && this.w.here === 'high', cable = id === CABLE; this.liftOf = cable ? 'cable-slide' : mat ? 'mat-goes' : 'lift'; this.idle.set(this.liftOf, 0); this.lift = this.ctx.audio.loop(this.liftOf, cable ? { volume: 0.75 } : mat ? { volume: 0.7 } : this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
+    if (on && !this.lift) { const mat = this.slab && this.w.here === 'high', cable = id === CABLE; this.liftOf = cable ? 'cable-slide' : mat ? 'mat-goes' : 'lift'; this.idle.set(this.liftOf, 0); this.lift = this.long.loop(this.liftOf, cable ? { volume: 0.75 } : mat ? { volume: 0.7 } : this.slab ? { volume: 0.45, rate: 0.75 } : { volume: 0.8 }); }
     if (!on && (this.lift || this.liftT > 1)) { if (this.lift) this.play(this.liftOf === 'mat-goes' ? 'mat-stops' : 'lift-stop'); this.lift?.stop(0.15); this.lift = null; this.liftAt = ''; this.liftT = 0; }
   }
 
@@ -901,7 +918,7 @@ export class Ear {
       if (this.over || this.airLoading !== to) return; this.airLoading = '';
       const long = !this.air ? 1.5 : this.w.here !== this.land ? 5 : 2.5, was = this.wind;
       if (was) this.old.push({ l: was, v: was.volume, name: this.air, t: 0, long });
-      this.air = to; this.land = this.w.here ?? ''; this.airV = was ? this.airV : 0; this.turn = { t: 0, long }; this.idle.set(to, 0); this.wind = this.ctx.audio.loop(to, { volume: 0 });
+      this.air = to; this.land = this.w.here ?? ''; this.airV = was ? this.airV : 0; this.turn = { t: 0, long }; this.idle.set(to, 0); this.wind = this.long.loop(to, { volume: 0 });
     }).catch(() => { if (this.airLoading === to) this.airLoading = ''; });
   }
   /** Is there furniture above his head, or the boards that were laid over it? */
@@ -931,7 +948,7 @@ export class Ear {
     if (this.wind) { this.wind.volume = this.airV * Math.sin(q.t / q.long * Math.PI / 2); if (this.air === 'air-link') { const foot = this.w.areas.find((a) => a.id === 'chain')?.start?.[1] ?? 0, up = 1 + LINK.up * Math.max(0, Math.min(6, (this.w.hero.y - foot) / LINK.high)); this.wind.rate += (up - this.wind.rate) * Math.min(1, dt * 0.5); } }
     for (const o of this.old) { o.t += dt; if (o.t >= o.long) o.l.stop(0.1); else o.l.volume = o.v * Math.cos(o.t / o.long * Math.PI / 2); } this.old = this.old.filter((o) => o.t < o.long);
     let near = 0; for (const a of this.w.areas) for (const l of a.lamps) near = Math.max(near, this.loud({ x: l.at[0], y: l.at[1] - 1.7, z: l.at[2] }, 14));
-    const v = near * 0.8; if (v > 0.02) { this.flame ??= this.ctx.audio.loop('lamp-near', { volume: 0 }); this.flame.volume = v; } else if (this.flame) { this.flame.stop(0.2); this.flame = null; }
+    const v = near * 0.8; if (v > 0.02) { this.flame ??= this.long.loop('lamp-near', { volume: 0 }); this.flame.volume = v; } else if (this.flame) { this.flame.stop(0.2); this.flame = null; }
   }
   /** Single sounds from far away, when nothing else happens. */
   private far(dt: number): void {
