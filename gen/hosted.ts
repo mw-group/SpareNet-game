@@ -31,6 +31,12 @@ const db = remoteDb(base, secret), store = remoteStore(base, secret), builds = r
 const models = process.env.GEN_MODELS === 'fake' ? (await import('./fake.ts')).fakeModels() : await (await import('./models.ts')).realModels();
 if (!models) { console.error('[gen] ANTHROPIC_BASE_URL is not set and there is no key file'); process.exit(2); }
 const warm = process.env.GEN_WARM ?? join(root, 'warm');
+// With GEN_ENGINE_DIR (a folder that holds the engine file of this image, made by "tools/build.mjs --engine-pack") games
+// leave here without their engine, like the listed ones: the platform hands it out at the gate (docs/引擎保护方案.md).
+// The release that brings this image online must have put the same engine's files where the gate finds them.
+const engines = process.env.GEN_ENGINE_DIR ?? '';
+if (engines && !existsSync(engines)) { console.error(`[gen] GEN_ENGINE_DIR names ${engines}, which is not there`); process.exit(2); }
+const withoutEngine = engines ? ['--split', '--engine-gate', '--engine-dir', engines] : [];
 
 /** Builds the game on this disk, then hands every file of the result to the play address under a new version name. */
 async function build(id: string, dir: string, tell?: BuildTold): Promise<{ ok: boolean; log: string }> {
@@ -41,7 +47,7 @@ async function build(id: string, dir: string, tell?: BuildTold): Promise<{ ok: b
   rmSync(out, { recursive: true, force: true });
   // The tool's own count fills most of the bar; handing the files over is the rest.
   const TOOL = 0.88;
-  const made = await runBuildTool(root, [join(dir, 'main.ts'), '--out', out, '--work', work], (percent, stage) => tell?.(percent * TOOL, stage));
+  const made = await runBuildTool(root, [join(dir, 'main.ts'), '--out', out, '--work', work, ...withoutEngine], (percent, stage) => tell?.(percent * TOOL, stage));
   if (!made.ok) return made;
   try {
     // A name of its own each time: what is played is switched only when every file is there.
