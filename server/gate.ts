@@ -20,6 +20,11 @@ export interface GateDeps {
   now?: () => Date;
   /** Where the content of games is read from. Without it: the table game_content. */
   content?: ContentSource;
+  /**
+   * The engine files that games without an engine of their own fetch (docs/引擎保护方案.md): the text of
+   * "<hash>.js", or of "<hash>.m.js", the one with short names; null when there is none. Without it no engine is given here.
+   */
+  engine?: (file: string) => Promise<string | null>;
 }
 
 /** What a set of content is, without its entries: the part of it a game may know from the start. */
@@ -44,6 +49,13 @@ export const GATE_SETTINGS: Record<string, { kind: 'number' | 'origins' | 'text'
   // A new signing key every so many hours, counted from 0:00 Japan time, and how long the one before stays good.
   gate_rotate_hours: { kind: 'number', value: '24', min: 1, max: 720 },
   gate_overlap_hours: { kind: 'number', value: '24', min: 1, max: 720 },
+  // The engine file of games that have none of their own. How long one pass for it is good for; a page keeps its
+  // pass and asks with the same address until then, so the browser fetches the file once in that time.
+  gate_engine_minutes: { kind: 'number', value: '120', min: 10, max: 1440 },
+  // Two ways back when something is wrong with it: "plain" gives the file as it was built, without short names;
+  // "off" gives the file to whoever asks, without looking at the pass. Anything else: "short" and "on".
+  gate_engine_form: { kind: 'text', value: 'short' },
+  gate_engine_pass: { kind: 'text', value: 'on' },
 };
 
 /** How much a game leans on the platform. 'none' is a game that never asks. */
@@ -228,7 +240,7 @@ async function signer(deps: GateDeps, nowMs: number): Promise<{ n: number; key: 
 // ───── tokens ─────
 
 /** What a token says. Times are in seconds. */
-export interface Claims { k: number; g: string; v: string; p: string; u: string; /** A guest's device, so that what a guest reached is still there next time. */ d: string; o: string; l: GateLevel; i: number; e: number }
+export interface Claims { k: number; g: string; v: string; p: string; u: string; /** A guest's device, so that what a guest reached is still there next time. */ d: string; o: string; /** 'engine': a pass for the engine file `v`, good for nothing else. */ l: GateLevel | 'engine'; i: number; e: number }
 
 async function sign(deps: GateDeps, claims: Omit<Claims, 'k'>, nowMs: number): Promise<string> {
   const { n, key } = await signer(deps, nowMs);
@@ -314,6 +326,27 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
       const rows = (await keyRows(db, nowMs)).filter((r) => !r.voided_at && Date.parse(r.until) >= nowMs);
       return json(200, { keys: rows.map((r) => ({ n: r.n, public: r.public, until: r.until })) }, { ...cors, 'cache-control': 'public, max-age=300' });
     }
+    // The engine file itself. A page fetches it with a script tag, which can say nothing but an address: the pass
+    // rides in the address, and holds which page asked for it and which file it is for.
+    const file = req.method === 'GET' ? /^\/engine\/([a-f0-9]{8,40})\.js$/.exec(path) : null;
+    if (file) {
+      if (!deps.engine) throw new Refuse(404, 'no_engine');
+      let left = 300;
+      if (s.gate_engine_pass !== 'off') {
+        const claims = await verify(deps, url.searchParams.get('t'), nowMs);
+        game = claims.g;
+        if (claims.l !== 'engine' || claims.v !== file[1]) throw new Refuse(401, 'bad_token');
+        // A script tag of the same address sends no origin; what it sends instead is where the page is.
+        let from = origin;
+        if (!from) { try { from = new URL(req.headers.get('referer') ?? '').origin.toLowerCase(); } catch { from = ''; } }
+        const dest = req.headers.get('sec-fetch-dest');
+        if ((from && from !== claims.o) || (dest && dest !== 'script')) throw new Refuse(403, 'bad_origin');
+        left = Math.max(0, claims.e - Math.floor(nowMs / 1000));
+      }
+      const text = (s.gate_engine_form !== 'plain' ? await deps.engine(file[1] + '.m.js') : null) ?? (await deps.engine(file[1] + '.js'));
+      if (text === null) throw new Refuse(404, 'no_engine');
+      return new Response(text, { status: 200, headers: { ...cors, 'content-type': 'text/javascript; charset=utf-8', 'x-content-type-options': 'nosniff', 'cache-control': `private, max-age=${left}` } });
+    }
     if (req.method !== 'POST') throw new Refuse(405, 'bad_method');
 
     const b = await read(req);
@@ -332,6 +365,17 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
     }
     const minutes = Number(s.gate_token_minutes);
     const fresh = (claims: Omit<Claims, 'k' | 'i' | 'e'>) => sign(deps, { ...claims, i: Math.floor(nowMs / 1000), e: Math.floor(nowMs / 1000) + minutes * 60 }, nowMs);
+
+    // A pass for the engine file, for the page of a game that has no engine of its own. It starts no play.
+    if (path === '/engine') {
+      const hash = typeof b.hash === 'string' ? b.hash : '';
+      if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(game)) throw new Refuse(400, 'bad_game');
+      if (!deps.engine || !/^[a-f0-9]{8,40}$/.test(hash)) throw new Refuse(404, 'no_engine');
+      if (!(await db.get(`select id from game_games where id = ?`, game))) throw new Refuse(404, 'no_game');
+      const sec = Math.floor(nowMs / 1000), good = Number(s.gate_engine_minutes);
+      const t = await sign(deps, { g: game, v: hash, p: '', u: '', d: '', o: origin, l: 'engine', i: sec, e: sec + good * 60 }, nowMs);
+      return json(200, { t, minutes: good, path: `/engine/${hash}.js` }, cors);
+    }
 
     if (path === '/start') {
       if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(game)) throw new Refuse(400, 'bad_game');
@@ -374,6 +418,7 @@ export async function gate(req: Request, deps: GateDeps, path = new URL(req.url)
 
     const claims = await verify(deps, b.token, nowMs);
     game = claims.g;
+    if (claims.l === 'engine') throw new Refuse(401, 'bad_token');
     if (claims.o !== origin) throw new Refuse(403, 'bad_origin');
     // Past half of its time a token is replaced on the way, so a running game never meets an expired one.
     const again = async () => {

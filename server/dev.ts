@@ -130,7 +130,7 @@ export async function devApi(file?: string) {
   // The gate's master secret on this machine: made once, kept beside the database, never in the repository.
   const masterFile = resolve(here, '..', '.data', 'gate-master.key');
   if (!existsSync(masterFile)) { mkdirSync(dirname(masterFile), { recursive: true }); writeFileSync(masterFile, randomId(32) + '\n', { mode: 0o600 }); }
-  const gateDeps: GateDeps = { db, master: readFileSync(masterFile, 'utf8').trim(), local: true, ip: () => null, content: localContent(resolve(here, '..', '.data', 'content')) };
+  const gateDeps: GateDeps = { db, master: readFileSync(masterFile, 'utf8').trim(), local: true, ip: () => null, content: localContent(resolve(here, '..', '.data', 'content')), engine: localEngine(resolve(here, '..', 'dist', '.engine')) };
 
   await generation(db, resolve(here, '..'));
 
@@ -148,4 +148,9 @@ export async function devApi(file?: string) {
     out.headers.forEach((v, k) => res.setHeader(k, v));
     res.end(Buffer.from(await out.arrayBuffer()));
   };
+}
+
+/** The engine files on this machine, as `node tools/build.mjs --engine-pack` writes them. */
+export function localEngine(dir: string): (file: string) => Promise<string | null> {
+  return async (file) => (/^[a-f0-9]+(\.m)?\.js$/.test(file) && existsSync(join(dir, file)) ? readFileSync(join(dir, file), 'utf8') : null);
 }

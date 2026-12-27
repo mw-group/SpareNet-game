@@ -366,3 +366,69 @@ test('signing in on a device takes along what its guest had reached; the further
   assert.deepEqual((await mine()).progress, merged);
   assert.deepEqual((await ask('/start', { game: 'meteor', version: 'v1', device: 'abcdefgh12345678' })).body.progress.b.levels, { 0: 300, 1: 200 });
 });
+
+// ───── the engine file ─────
+
+const HASH = 'abcdef123456';
+async function engineWorld() {
+  const w = await world();
+  w.gateDeps.engine = async (file) => (file === HASH + '.js' ? 'plain();' : file === HASH + '.m.js' ? 'short();' : null);
+  const file = async (pass: string | null, headers: Record<string, string> = { origin: PLAY }, hash = HASH) => {
+    const res = await gate(new Request(`${PLAY}/gate/engine/${hash}.js${pass === null ? '' : '?t=' + encodeURIComponent(pass)}`, { headers }), w.gateDeps);
+    return { status: res.status, text: await res.text(), headers: res.headers };
+  };
+  const pass = async () => (await w.ask('/engine', { game: 'meteor', hash: HASH })).body.t as string;
+  return { ...w, file, pass };
+}
+
+test('the engine file is given against a pass, with short names, and may be kept as long as the pass is good', async () => {
+  const { ask, file } = await engineWorld();
+  const p = await ask('/engine', { game: 'meteor', hash: HASH });
+  assert.equal(p.status, 200);
+  assert.deepEqual({ minutes: p.body.minutes, path: p.body.path }, { minutes: 120, path: `/engine/${HASH}.js` });
+  const f = await file(p.body.t);
+  assert.equal(f.status, 200);
+  assert.equal(f.text, 'short();');
+  assert.equal(f.headers.get('content-type'), 'text/javascript; charset=utf-8');
+  assert.equal(f.headers.get('cache-control'), 'private, max-age=7200');
+  // A script tag of the same address says where its page is instead of an origin; one that says nothing is not a browser.
+  assert.equal((await file(p.body.t, { referer: PLAY + '/meteor/', 'sec-fetch-dest': 'script' })).status, 200);
+});
+
+test('no engine file without a pass, with another one, from another page, or after its time', async () => {
+  const { db, ask, file, pass, hours } = await engineWorld();
+  const p = await pass();
+  assert.equal((await file(null)).status, 401);
+  assert.equal((await file('x.y')).status, 401);
+  assert.equal((await file(p, { origin: 'https://other.test' })).status, 403);
+  assert.equal((await file(p, { referer: 'https://other.test/a' })).status, 403);
+  assert.equal((await file(p, { origin: PLAY, 'sec-fetch-dest': 'document' })).status, 403);
+  // A pass is for one engine file, and a play's token is not a pass.
+  assert.equal((await file(p, { origin: PLAY }, '123456abcdef')).status, 401);
+  const token = (await ask('/start', { game: 'meteor', version: 'v1' })).body.token;
+  assert.equal((await file(token)).status, 401);
+  // Nor does a pass open what a token opens.
+  assert.equal((await ask('/content', { token: p, set: 'levels', i: 0 })).status, 401);
+  assert.equal((await ask('/renew', { token: p })).status, 401);
+  assert.equal((await ask('/engine', { game: 'meteor', hash: HASH }, null)).status, 403);
+  assert.equal((await ask('/engine', { game: 'no-such-game', hash: HASH })).status, 404);
+  assert.equal((await ask('/engine', { game: 'meteor', hash: '../x' })).status, 404);
+  hours(3);
+  assert.equal((await file(p)).status, 401);
+  // What was refused is counted, as for every other question at the gate.
+  const seen = (await db.all(`select reason from game_gate_reports`)).map((r: any) => r.reason);
+  assert.ok(seen.includes('bad_token') && seen.includes('bad_origin') && seen.includes('token_expired'));
+});
+
+test('the two ways back: the file as it was built, and the file without a pass', async () => {
+  const { db, file, pass, gateDeps } = await engineWorld();
+  const p = await pass();
+  await db.run(`insert into game_settings(key, value, updated_at) values ('gate_engine_form', 'plain', '2026-12-25')`);
+  assert.equal((await file(p)).text, 'plain();');
+  await db.run(`insert into game_settings(key, value, updated_at) values ('gate_engine_pass', 'off', '2026-12-25')`);
+  assert.equal((await file(null, {})).status, 200);
+  // A file that is not there, and a service that keeps no engine files.
+  assert.equal((await file(null, {}, '0123456789ab')).status, 404);
+  gateDeps.engine = undefined;
+  assert.equal((await file(p)).status, 404);
+});

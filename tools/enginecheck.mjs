@@ -1,6 +1,7 @@
 // Runs built games that have no engine of their own (tools/build.mjs --split) in a headless Chrome and tells which
 // of them start, go on running after a few clicks and keys, and stay free of errors: once with the plain engine
-// file and once with the one whose inner names were replaced (docs/引擎保护方案.md, step 3).
+// file and once with the one whose inner names were replaced (docs/引擎保护方案.md, step 3), and once the way the
+// platform is to hand the engine out: by the gate, against a pass (step 4).
 //
 //   node tools/enginecheck.mjs <folder of built games> [game ...]      (no game named: the listed games, server/games.json)
 //
@@ -25,10 +26,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // results (the real rules of server/gate.ts over a database in memory, with what the builds put into .data/content).
 // Below /short/ the engine file is answered with the one that has short names.
 const { gate } = await import('../server/gate.ts'), { handle } = await import('../server/app.ts');
-const { localContent } = await import('../server/dev.ts'), { openLocal } = await import('../server/local.ts'), { seed } = await import('../server/first.ts');
+const { gatedPage } = await import('./split.mjs');
+const { localContent, localEngine } = await import('../server/dev.ts'), { openLocal } = await import('../server/local.ts'), { seed } = await import('../server/first.ts');
 const db = openLocal(':memory:');
 await seed(db, { demo: true });
-const gateDeps = { db, master: 'check', local: true, ip: () => null, content: localContent(join(root, '.data', 'content')) };
+const gateDeps = { db, master: 'check', local: true, ip: () => null, content: localContent(join(root, '.data', 'content')), engine: localEngine(join(dist, '.engine')) };
 const server = createServer(async (req, res) => {
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -43,8 +45,16 @@ const server = createServer(async (req, res) => {
     res.end(Buffer.from(await out.arrayBuffer()));
     return;
   }
-  const short = path.startsWith('/short/');
-  path = normalize(path.replace(/^\/(short|plain)\//, '/'));
+  const short = path.startsWith('/short/'), gated = path.startsWith('/gated/');
+  path = normalize(path.replace(/^\/(short|plain|gated)\//, '/'));
+  // Below /gated/ the engine files are not lying about: only the gate has them, and the page is the one that asks it.
+  if (gated && path.startsWith('/.engine/')) { res.writeHead(404).end(); return; }
+  const page = gated ? /^\/([a-z0-9-]+)\/(index\.html)?$/.exec(path) : null;
+  if (page && existsSync(join(dist, page[1], 'build.json'))) {
+    const build = JSON.parse(readFileSync(join(dist, page[1], 'build.json'), 'utf8'));
+    res.writeHead(200, { 'content-type': 'text/html', 'cache-control': 'no-store' }).end(gatedPage(readFileSync(join(dist, page[1], 'index.html'), 'utf8'), build.enginePack.hash, build.game, build.enginePack.url));
+    return;
+  }
   if (path === '/config.json') { res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ gate: { url: '/gate' } })); return; }
   if (short && /^\/\.engine\/[0-9a-f]+\.js$/.test(path)) path = path.replace(/\.js$/, '.m.js');
   let file = join(dist, path);
@@ -102,10 +112,11 @@ try {
   for (const game of games) {
     if (!existsSync(join(dist, game, 'index.html'))) { console.log(`${game}: NOT BUILT`); failed++; continue; }
     const plain = await run(game, 'plain'), short = existsSync(join(dist, '.engine')) ? await run(game, 'short') : null;
-    const bad = !plain.ok || (short && !short.ok);
+    const gated = short ? await run(game, 'gated') : null;
+    const bad = !plain.ok || (short && !short.ok) || (gated && !gated.ok);
     if (bad) failed++;
-    console.log(`${game}: plain ${plain.ok ? 'ok' : 'FAILED (' + plain.why + ')'}${short ? ', short names ' + (short.ok ? 'ok' : 'FAILED (' + short.why + ')') : ''}`);
-    for (const [name, r] of [['plain', plain], ['short', short]]) for (const e of r?.errors.slice(0, 4) ?? []) console.log(`    ${name}: ${e.slice(0, 260)}`);
+    console.log(`${game}: plain ${plain.ok ? 'ok' : 'FAILED (' + plain.why + ')'}${short ? ', short names ' + (short.ok ? 'ok' : 'FAILED (' + short.why + ')') : ''}${gated ? ', by the gate ' + (gated.ok ? 'ok' : 'FAILED (' + gated.why + ')') : ''}`);
+    for (const [name, r] of [['plain', plain], ['short', short], ['gated', gated]]) for (const e of r?.errors.slice(0, 4) ?? []) console.log(`    ${name}: ${e.slice(0, 260)}`);
   }
 } finally { ws.close(); chrome.kill(); server.close(); }
 console.log(failed ? `${failed} of ${games.length} failed` : `all ${games.length} passed`);

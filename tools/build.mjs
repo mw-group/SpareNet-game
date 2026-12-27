@@ -45,7 +45,8 @@ const outArg = opt('out'), workArg = opt('work'), assetsArg = opt('assets'), eng
 // --split builds a game without the engine, whose page fetches that file. Without either a game holds its engine, as always.
 // --short-names (with --engine-pack) also writes the engine file with its inner names replaced by short ones
 // (tools/names.mjs, tools/rename.mjs): <hash>.m.js, and the table <hash>.m.json that must never be handed out.
-const packOnly = flag('engine-pack'), split = flag('split'), shortNames = flag('short-names');
+// --engine-gate (with --split): the page asks the platform's gate for the engine file instead of fetching it by a plain address.
+const packOnly = flag('engine-pack'), split = flag('split'), shortNames = flag('short-names'), engineGate = flag('engine-gate');
 if (packOnly && !args[0]) args[0] = join(root, 'tools', 'enginepack.ts');
 const gameFile = args[0] && resolve(args[0]);
 if (!gameFile || !existsSync(gameFile)) fail('usage: node tools/build.mjs <game.ts> [--out <dir>] [--work <dir>] [--assets <dir>] [--split [--engine-dir <dir>] [--engine-url <address>]]\n       node tools/build.mjs --engine-pack [--engine-dir <dir>]');
@@ -355,8 +356,8 @@ if (packOnly || split) {
         console.log(`build: engine file with short names ${engine.hash}.m.js (${names.names.length} of ${names.declared} names replaced in ${done.places} places, seed ${seed})`);
       }
     } else {
-      enginePack = splitGame(next, project, engine.hash, engineDir, (engineUrlArg ?? '../.engine/{hash}.js').replace('{hash}', engine.hash));
-      console.log(`build: the engine was taken out (${enginePack.taken} modules); the page fetches ${enginePack.url}`);
+      enginePack = splitGame(next, project, engine.hash, engineDir, (engineUrlArg ?? '../.engine/{hash}.js').replace('{hash}', engine.hash), engineGate ? name : null);
+      console.log(`build: the engine was taken out (${enginePack.taken} modules); the page ${engineGate ? 'asks the gate for it, and without a gate fetches' : 'fetches'} ${enginePack.url}`);
     }
   } catch (e) { rmSync(next, { recursive: true, force: true }); fail(e.message); }
 }

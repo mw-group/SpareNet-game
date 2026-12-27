@@ -114,7 +114,7 @@ export function writeEnginePack(built, project, hash, dir) {
  * Takes the engine out of a built game and lets its page fetch the engine file from `url` instead. Every module that
  * is taken out must be in the engine file `<dir>/<hash>.js` and be made of the same there (see `mark`): otherwise nothing is changed and this throws.
  */
-export function splitGame(built, project, hash, dir, url) {
+export function splitGame(built, project, hash, dir, url, gated = null) {
   const list = join(dir, hash + '.json');
   if (!existsSync(list)) throw new Error(`there is no engine file for this engine yet (${list}). Make it first: node tools/build.mjs --engine-pack`);
   const pack = JSON.parse(readFileSync(list, 'utf8')).modules;
@@ -127,6 +127,22 @@ export function splitGame(built, project, hash, dir, url) {
   const tag = /<script src="src\/system\.bundle\.js"[^>]*>\s*<\/script>/.exec(html);
   if (!tag) throw new Error('index.html has no place to fetch the engine from');
   writeFileSync(file, modules.filter((m) => !m.pack).map((m) => m.text).join('') + tail);
-  writeFileSync(page, html.replace(tag[0], `${tag[0]}\n<script src="${url}" charset="utf-8"> </script>`));
-  return { hash, url, taken: out.length, kept: modules.length - out.length };
+  writeFileSync(page, gated ? gatedPage(html, hash, gated, url) : html.replace(tag[0], `${tag[0]}\n<script src="${url}" charset="utf-8"> </script>`));
+  return { hash, url, taken: out.length, kept: modules.length - out.length, ...(gated ? { gated: true } : {}) };
+}
+
+/**
+ * The page of a game without an engine, made to ask the platform for it (docs/引擎保护方案.md, step 4): it gets a pass
+ * from the gate named in ../config.json, fetches the engine file with it, and only then starts the game. A page that
+ * already fetches the engine by a plain tag has that tag taken away. Where no gate is named (a build looked at on
+ * its own machine) the file comes from `plain`. When the engine does not arrive the player is told once and can try again.
+ */
+export function gatedPage(html, hash, game, plain) {
+  const tag = /<script src="src\/system\.bundle\.js"[^>]*>\s*<\/script>/.exec(html), start = "System.import('./index.js')";
+  if (!tag || html.split(start).length !== 2) throw new Error('index.html is not laid out as expected: the engine cannot be fetched before the game starts');
+  const loader = readFileSync(new URL('./engineloader.js', import.meta.url), 'utf8')
+    .replace('"__HASH__"', JSON.stringify(hash)).replace('"__GAME__"', JSON.stringify(game)).replace('"__PLAIN__"', JSON.stringify(plain));
+  return html.replace(new RegExp(`\\n?<script src="[^"]*${hash}\\.js"[^>]*>\\s*</script>`), '')
+    .replace(tag[0], () => `${tag[0]}\n<script>\n${loader}</script>`)
+    .replace(start, `window.__mwEngine.then(function () { return ${start}; })`);
 }
