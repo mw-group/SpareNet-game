@@ -51,7 +51,7 @@ interface Side {
   /** From this second on nothing steams any more. */ cools?: number;
   /** What is said, from the second second on. */ says?: string;
 }
-interface Shot { area: string; marks?: string[]; /** Painted parts its extras are made of. */ parts?: string[]; /** Painted parts its area leaves out. */ without?: string[]; /** Its houses have the doors without the small scale beside them: the picture hangs its own there. */ bare?: boolean; /** Nothing that is written up stands in it. */ noBoards?: boolean; eye: V; yaw: number; pitch: number; fov: number; sides: Side[] }
+interface Shot { area: string; marks?: string[]; /** Painted parts its extras are made of. */ parts?: string[]; /** Painted parts its area leaves out. */ without?: string[]; /** Its houses have the doors without the small scale beside them: the picture hangs its own there. */ bare?: boolean; /** Nothing that is written up stands in it. */ noBoards?: boolean; /** Her table stands another way than in the land. */ table?: number; eye: V; yaw: number; pitch: number; fov: number; sides: Side[] }
 
 /** When the last bowl leaves his hand and lies there (07: 3.6 its rim is down, 3.7 it is let go). */
 const LET_GO = 3.7;
@@ -175,8 +175,9 @@ export const REEL: Record<End, (Shot | null)[]> = {
     { area: 'beam', eye: [-3.4, 255.6, 1.5], yaw: 104, pitch: 0, fov: 45, sides: [{ long: 6, asks: true, stands: [-1.4, 254, 1.5, 110], cast: [{ who: 'ahead-field', at: [2.4, 254, -0.9], yaw: 290, clip: 'stand', holds: 2, less: ['sword', 'case'] }] }] },
     { area: 'beam', marks: ['end-needle'], eye: [1.4, 255.5, -4.6], yaw: 180, pitch: 8, fov: 45, parts: ['p-horn'], sides: [{ long: 7.2, extra: pointer }] },
     { ...CORNER, sides: [{ long: 6, extra: pan(false) }] },
-    { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', eye: [14.8, 1.6, -138.6], yaw: 320, pitch: -13, fov: 45, sides: [
-    { long: 11, hero: [-0.85, 0.62, 80], bowls: [...SEVEN.slice(0, 6), { at: [-0.3, 0.16], steams: true }], sit: () => [HER], says: 'stood', cools: SAID + STAYS },
+    { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', table: 150, eye: [14.8, 1.6, -138.6], yaw: 320, pitch: -13, fov: 45, sides: [
+    // Seen from here the table would show its narrow end and look like a board on edge: it is turned, so that it lies across the picture.
+    { long: 11, hero: [-1.25, 0.25, 165], bowls: [...[-0.66, -0.53, -0.39, -0.27, -0.13, 0].map((v): Bowl => ({ at: [v, -0.09] })), { at: [0.34, 0.13], steams: true }], sit: () => [HER], says: 'stood', cools: SAID + STAYS },
   ] }],
 };
 
@@ -216,7 +217,7 @@ class Steam {
   remove(): void { for (const p of this.puffs) p.remove(); }
 }
 /** From the table's own measure to the land's. */
-const spot = (along: number, across: number, y = 0): V => { const a = TABLE.yaw / DEG; return [TABLE.x + Math.cos(a) * along + Math.sin(a) * across, TABLE.y + y, TABLE.z - Math.sin(a) * along + Math.cos(a) * across]; };
+const spot = (yaw: number, along: number, across: number, y = 0): V => { const a = yaw / DEG; return [TABLE.x + Math.cos(a) * along + Math.sin(a) * across, TABLE.y + y, TABLE.z - Math.sin(a) * along + Math.cos(a) * across]; };
 
 interface Body { man: Thing; shadow: Thing; remove(): void }
 /** What the reel reaches for past what the scene shows to others. */
@@ -303,12 +304,14 @@ export class Reel {
     h.x = x; h.y = y - 1.6; h.z = z; this.in.hero.visible = false; this.in.far.last?.(side.scale ?? null); if (this.in.far.lead) this.in.far.lead.visible = shot.eye !== CORNER.eye;
     this.extra = side.extra?.(scene.stage, w) ?? null; if (this.extra) this.set.push(...this.extra.things);
     if (side.stands) { const [x, y, z, yaw] = side.stands; this.shows([x, y, z], yaw, ['idle']); }
-    if (!side.bowls) return; const s = scene.stage, at = spot(0, -0.62); this.set.push(s.add('end-table', { x: at[0], y: at[1], z: at[2], ry: TABLE.yaw }));
-    if (side.hero) { const [along, across, turn] = side.hero; this.shows(spot(along, across), TABLE.yaw + turn, ['sit-table', 'rest'], side.washes); }
-    for (const b of side.bowls) { const [bx, by, bz] = spot(...b.at, TABLE.top + (b.over ? 0.07 : 0)); this.set.push(s.add('end-bowl', { x: bx, y: by, z: bz, ry: b.at[0] * 900, rx: b.over ? 180 : 0 })); this.last = this.set[this.set.length - 1]; if (b.steams) this.steam.push(new Steam(s, [bx, by + 0.07, bz])); }
+    if (!side.bowls) return; const s = scene.stage, lies = this.lies = shot.table ?? TABLE.yaw, at = spot(lies, 0, -0.62); this.set.push(s.add('end-table', { x: at[0], y: at[1], z: at[2], ry: lies }));
+    if (side.hero) { const [along, across, turn] = side.hero; this.shows(spot(lies, along, across), lies + turn, ['sit-table', 'rest'], side.washes); }
+    for (const b of side.bowls) { const [bx, by, bz] = spot(lies, ...b.at, TABLE.top + (b.over ? 0.07 : 0)); this.set.push(s.add('end-bowl', { x: bx, y: by, z: bz, ry: b.at[0] * 900, rx: b.over ? 180 : 0 })); this.last = this.set[this.set.length - 1]; if (b.steams) this.steam.push(new Steam(s, [bx, by + 0.07, bz])); }
   }
+  /** Which way her table stands in this picture. */
+  private lies = TABLE.yaw;
   private people(side: Side): void {
-    for (const p of side.sit?.(this.q.world.deeds) ?? []) { const [x, y, z] = spot(...p.at), it = this.q.scene.stage.add(PEOPLE[p.who].model, { x, y, z, ry: TABLE.yaw + p.turn }); for (const m of p.less ?? []) { it.show(m, false); } it.play(it.clips.includes('table') ? 'table' : 'stay', { fade: 0 }); this.set.push(it); }
+    for (const p of side.sit?.(this.q.world.deeds) ?? []) { const [x, y, z] = spot(this.lies, ...p.at), it = this.q.scene.stage.add(PEOPLE[p.who].model, { x, y, z, ry: this.lies + p.turn }); for (const m of p.less ?? []) { it.show(m, false); } it.play(it.clips.includes('table') ? 'table' : 'stay', { fade: 0 }); this.set.push(it); }
     for (const p of side.cast ?? []) { const it = this.q.scene.stage.add(PEOPLE[p.who].model, { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw }); for (const m of p.less ?? []) it.show(m, false); it.play(p.clip, { loop: p.holds === undefined, fade: 0 }); if (p.holds !== undefined) { it.time = p.holds; it.speed = 0; } this.set.push(it); }
   }
   /** He is in his own clothes and has nothing in his hands; the first of these moves that he has. */
