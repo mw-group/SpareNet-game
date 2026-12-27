@@ -279,13 +279,16 @@ for (const [from, to] of [['gate', 'field'], ['gate', 'pillar'], ['field', 'pill
   const load = q.ctx.load; q.ctx.load = (ns) => new Promise((done) => late.push([t + 1.5, () => { void load(ns); done(); }]));
   const ear = new Ear(q.ctx, w), sum = [], names = new Set(); w.all = []; w.foes = [];
   const loud = () => Math.sqrt(q.loops.filter((l) => l.to === null && l.n.startsWith('air-')).reduce((s, l) => s + l.volume ** 2, 0));
-  let heard = 0, least = 9, leap = 0, was = null; const lands = new Set(), side = back ? -1 : 1;
+  let heard = 0, echoes = 0, least = 9, leap = 0, was = null; const lands = new Set(), side = back ? -1 : 1;
   for (let i = 0; i < 50 * 60; i++) {
     const d = Math.max(-26, Math.min(26, (i / 60 - 14) * 2.2)) * side, x = X + (along ? d : 0), z = Z + (along ? 0 : d), y = w.ground.floorAt(x, z, h.y + 0.5) ?? [seam.y0, seam.y0 + 1].map((v) => w.ground.floorAt(x, z, v + 0.6)).find((v) => v !== null && v !== undefined);
     if (y !== null && y !== undefined) { h.x = x; h.z = z; h.y = y; h.way = 'ground'; } w.here = w.areaAt(h.x, h.y, h.z, 6) || w.here; lands.add(w.here);
     t += DT; for (const l of late.filter((l) => l[0] <= t)) { late.splice(late.indexOf(l), 1); l[1](); } await null; await null;
     h.stance = 'idle'; q.at(t); ear.update(DT, false); const v = loud(); if (ear.air) names.add(ear.air); if (was !== null) leap = Math.max(leap, Math.abs(v - was)); was = v; if (t > 8) { heard++; least = Math.min(least, v); }
+    // Whatever he came through, by a lamp or on foot: soon the echo is that of the air he stands in.
+    if (t > 8 && ear.echoAt === ear.air) echoes++;
   }
+  ok(echoes > 0, `${from} to ${to}: the echo never is that of the air`); { const air = ear.air; ear.echoAt = air === 'air-hall' ? 'air-bed' : 'air-hall'; for (let i = 0; i < 180; i++) ear.update(DT, false); ok(ear.echoAt === ear.air, `${from} to ${to}: he stands in ${ear.air} with the echo of ${ear.echoAt}`); }
   ok(lands.size === 2, `${from} to ${to}: he comes from one land into the other: ${[...lands]}`); ok(least > 0.2, `${from} to ${to}: the air breaks off (${least.toFixed(2)})`); ok(leap < 0.02, `${from} to ${to}: the air leaps by ${leap.toFixed(3)} in one frame`);
   console.log(`  ${back ? to + ' to ' + from : from + ' to ' + to}: ${[...names].join(', ')}; never below ${least.toFixed(2)}, at most ${leap.toFixed(3)} a frame`);
 }

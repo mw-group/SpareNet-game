@@ -874,7 +874,7 @@ export class Ear {
       if (this.over || this.airLoading !== to) return; this.airLoading = '';
       const long = !this.air ? 1.5 : this.w.here !== this.land ? 5 : 2.5, was = this.wind;
       if (was) this.old.push({ l: was, v: was.volume, name: this.air, t: 0, long });
-      this.air = this.echoAt = to; this.land = this.w.here ?? ''; this.airV = was ? this.airV : 0; this.turn = { t: 0, long }; this.idle.set(to, 0); this.wind = this.ctx.audio.loop(to, { volume: 0 });
+      this.air = to; this.land = this.w.here ?? ''; this.airV = was ? this.airV : 0; this.turn = { t: 0, long }; this.idle.set(to, 0); this.wind = this.ctx.audio.loop(to, { volume: 0 });
     }).catch(() => { if (this.airLoading === to) this.airLoading = ''; });
   }
   /** Is there furniture above his head, or the boards that were laid over it? */
@@ -893,8 +893,9 @@ export class Ear {
     this.rings();
     if ((this.airT -= dt) <= 0) {
       this.airT = 0.7; const s = this.shape();
-      // Only a place one stays in changes the air.
+      // Only a place one stays in changes the air and the echo; the echo has no file to wait for.
       this.airFor = s === this.airNext ? this.airFor + 1 : 0; this.airNext = s;
+      if ((this.airFor >= 2 && !GREAT.has(this.song)) || !this.echoAt) this.echoAt = s;
       if (s !== this.air && (this.airFor >= 2 && !GREAT.has(this.song) || !this.air)) this.changes(s);
     }
     const quiet = this.song === '' ? 1 : this.song === 'lamp' ? 0.5 : 0.35, to = (AIR[this.air] ?? 0.5) * quiet * (this.void ? 0 : this.home ? 0.2 : this.hush ? 0.45 : 1), q = this.turn;
