@@ -521,7 +521,7 @@ export class Ear {
       case 'settled': this.play('earth-takes', n.who, 0.7); break;
       case 'slid': this.play('ink-slips', null, 0.9); break;
       // He lifts it down, the empty pan rings once, and then nothing is heard at all, no air either, until he takes a step.
-      case 'lifted': this.drums = false; this.music('', 0.5); this.after(2.1, 'shade-lifted'); this.after(5.6, 'pan-last'); this.void = true; break;
+      case 'lifted': this.drums = false; this.music('', 0.5); this.after(2.6, 'shade-lifted'); this.after(5.6, 'pan-last'); this.void = true; break;
       case 'beat': this.play('beat' + Math.max(1, Math.min(3, n.row)), null, 0.8); break;
       case 'shattered': this.play('shattered'); break;
       case 'burst': this.play('burst'); break;
