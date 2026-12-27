@@ -263,7 +263,7 @@ export class World implements Field {
     const mine = new Set(a.foes), off = this.all.filter((f) => mine.has(this.places.get(f.id)!)), ids = off.map((f) => f.id);
     this.areas = this.areas.filter((q) => q !== a); this.all = this.all.filter((f) => !off.includes(f)); this.foes = this.foes.filter((f) => !off.includes(f));
     for (const f of off) this.repaid(f);
-    for (const i of ids) { this.places.delete(i); if (this.bearer?.id === i) this.bearer = null; } this.parts.forget(ids); if (a.falls?.length) this.parts.clear();
+    for (const i of ids) { this.places.delete(i); if (this.bearer?.id === i) this.bearer = null; } this.parts.forget(ids); if (a.falls?.length) { this.parts.clear(); /* The scene may draw before the next step, and its model is gone by then. */ this.falls = []; }
     for (const f of a.floors) this.gone.delete(f);
     for (const l of a.links) { const to = this.called.get(l.id); if (to !== undefined) { this.lifts.set(l.id, to); this.called.delete(l.id); } }
     this.near = null; this.held = null; this.lay();
