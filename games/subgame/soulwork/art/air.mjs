@@ -24,12 +24,12 @@ for (const { repeat, turn, rows } of [{ repeat: 2, turn: 75, rows: [[178, 60, 0.
     sky.i.push(at, at + 2, at + 1, at + 1, at + 2, at + 3);
   }
 save('sky', sky, [1, 1, 1, 1]);
-// Radius, height, place in the picture. The files come in with left and right changed over: the berth, west of it, lies at a quarter turn. Towards it the slope sinks from step to step, as a bowl does at its lip.
-const rim = { p: [], n: [], t: [], i: [] }, ROUND = 16, EACH = 4, SLOPE = [[118, 0, 0.998], [133, 34, 0.6], [160, 77, 0.002]], SINKS = [12, 38, 61, 74];
+// Radius, height, place in the picture. The files come in with left and right changed over: the berth, west of it, lies at a quarter turn. Towards it the slope sinks from step to step, as a bowl does at its lip, and the picture slides down with it: its roofs are the rim everywhere.
+const rim = { p: [], n: [], t: [], i: [] }, ROUND = 16, EACH = 4, SLOPE = [[118, 0, 0.8], [133, 34, 0.46], [160, 77, 0.04]], SINKS = [12, 38, 61, 74];
 const upTo = (h) => { const [a, b] = h < SLOPE[1][1] ? SLOPE : SLOPE.slice(1), k = (h - a[1]) / (b[1] - a[1]); return a.map((v, i) => v + (b[i] - v) * k); };
 for (let k = 1; k < ROUND - 1; k++) {
   const at = rim.p.length / 3, high = [0, 1].map((e) => SINKS[Math.min(k + e - 1, ROUND - 1 - k - e)] ?? SLOPE[2][1]);
-  for (let q = 0; q < 3; q++) for (const e of [0, 1]) { const [r, y, v] = upTo(q === 2 ? high[e] : q * Math.min(SLOPE[1][1], high[e] / 2)), w = (k + e) / ROUND * Math.PI * 2 + Math.PI / 2; rim.p.push(Math.sin(w) * r, y, Math.cos(w) * r); rim.n.push(0, 1, 0); rim.t.push(((k % EACH) + e) / EACH * 0.998 + 0.001, v); }
+  for (let q = 0; q < 3; q++) for (const e of [0, 1]) { const [r, y, v] = upTo(q === 2 ? high[e] : q * Math.min(SLOPE[1][1], high[e] / 2)), w = (k + e) / ROUND * Math.PI * 2 + Math.PI / 2; rim.p.push(Math.sin(w) * r, y, Math.cos(w) * r); rim.n.push(0, 1, 0); rim.t.push(((k % EACH) + e) / EACH * 0.998 + 0.001, v - upTo(high[e])[2] + SLOPE[2][2]); }
   for (const q of [at, at + 2]) rim.i.push(q, q + 1, q + 2, q + 1, q + 3, q + 2);
 }
 save('pan-rim', rim, [1, 1, 1, 1]);

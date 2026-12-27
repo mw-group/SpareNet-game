@@ -1,0 +1,15 @@
+One picture: the inside of an immense shallow pan, and a leaden city built up its slope all the way round, seen from its bottom, 100 to 250 metres away. refs/lowpan.jpg is the picture of this place: what is wanted is its
+background. refs/before.png is an earlier try whose hand, tones and size of the houses are right, but WHICH FAILED: made small it looked like one sheet of corrugated iron, nothing but even level lines. This one must read as
+HUNDREDS OF SEPARATE HOMES even when the picture is only 400 pixels wide: make it that small yourself and look before you call it done.
+panwall.png - LANDSCAPE 2:1, as wide as the tool gives. It is bent round the whole horizon and repeated side by side: what leaves on the right comes in again on the left, at the same height, in the same tone.
+THE HOMES: crowded, crooked, piled up over generations: small houses of one, two or three floors, narrow and broad, some standing forward, some set back, no two neighbours equally high. Low roofs of slate slabs, but SHORT ones: no roof
+line goes on for longer than two or three houses before it breaks, steps up or down, or turns its gable to us. No row that can be followed from one side to the other. Neighbours differ clearly in tone: a pale roof beside a dark front, a
+light plaster wall beside a black doorway; four or five clearly different greys, spread unevenly, a few larger pale and a few larger dark places so that the eye finds groups of houses, quarters.
+BETWEEN THEM twenty or more dark clefts: narrow lanes and stairs climbing up the slope, crooked, of different length, the darkest thing in the picture; a few small yards, propped balconies, a wall that leans.
+WINDOWS: about forty small lit panes, dull amber (#c08a3e), each as large as half a door, unevenly: here three together, there none for a long way. No halo.
+SIZE: the picture shows 200 metres in width and 100 in height; a house in the lower part is about a twentieth of the width, a little smaller further up. From the lower to the upper part they grow somewhat smaller and paler.
+THE UPPER EDGE: the city ends in a broken skyline of roofs, gables and corners of walls, uneven, rising and falling by a tenth of the picture's height, at one or two places dipping lower where a lane reaches the top. Above the skyline
+nothing but ONE flat pure magenta (#ff00ff), for a program to cut away; crisp edge, no magenta anywhere else, no glow of it on the roofs. The skyline lies between 4 and 16 percent below the upper border and is equally high at the left and the
+right border. Below, the houses go down to the lower border.
+Dry brush, ink on paper, warm dark grey, on average 38 percent paper, 62 percent ink. No chimneys, no smoke, no tower, no church, no figures, no writing, no crosses, no light from one side, no vignette, no frame, no mist, no perspective towards
+a point: every part is seen straight from the front, slightly from below.

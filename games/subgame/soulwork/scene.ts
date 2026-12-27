@@ -44,7 +44,7 @@ const SOFT: Record<string, Partial<typeof FILL>> = { street: { at: [5e3, -3e3, 8
 export const WARM = '#f0a040', SKY = { top: '#fffcf4', horizon: '#fffcf4', bottom: '#fffcf4' }, FOG = { color: '#fffcf4', near: 26, far: 330 };
 const TINT = '#cfccc6';
 /** Down in the low pan no mist drifts in from outside: one sees across to the streets on the other side. */
-const BOWL = { near: 90, far: 600 };
+const BOWL = { near: 90, far: 850 };
 /** A cell of painted parts, near by and in its simple form, and the wider cell that stands for it when all around it is far off. */
 interface Swap { x: number; z: number; /** The middle of its storey, where rooms stand one above the other. */ y?: number; near: Thing; far: Thing; plain: boolean; /** Nearer to its middle than this along both x and z, the wider form is not drawn. */ edge?: number; /** Nearer to its middle than this along both x and z, it is not drawn at once with others: that form has no posts and ties. */ alone?: number; /** Farther off than `to` it is not drawn at all. */ to: number; gone?: boolean; /** From how many metres on it is the simple form. */ from: number; wide?: Wide }
 interface Wide { /** Every one of its cells shows its simple form, or none at all. */ plain?: boolean; gone?: boolean; it: Thing; of: Swap[] }
@@ -487,7 +487,7 @@ export class Scene {
     }
     for (const q of a.props) if (q.model === 'p-highpan' && MODELS[q.model]) { s.model('pan', [{ kind: 'glb', name: q.model, bright: true, color: '#c8c5c0' }], { image: 'highpan', fit: 'file' }); this.pan = { it: s.add('pan', { visible: false, scale: PAN, ry: (q.yaw ?? 0) + 60 }), at: [...q.at] as V }; }
     // The slope of the pan with the rest of the town, for whoever is down in it. Seen from anywhere else it would stand before the pan.
-    if (a.id === 'low') { s.model('pan-rim-all', [{ kind: 'glb', name: 'pan-rim', bright: true, color: '#ffffff' }], { image: 'panwall', fit: 'file', twoSided: true }); this.slope = s.add('pan-rim-all', { x: PIT[0], y: PIT[1], z: PIT[2], visible: false }); }
+    if (a.id === 'low') { s.model('pan-rim-all', [{ kind: 'glb', name: 'pan-rim', bright: true, color: '#ffffff' }], { image: 'panwall', fit: 'file', twoSided: true, paint: 'cut' }); this.slope = s.add('pan-rim-all', { x: PIT[0], y: PIT[1], z: PIT[2], visible: false }); }
     for (const p of a.people) {
       const it = s.add(PEOPLE[p.who] ? null : 'person', { x: p.at[0], y: p.at[1], z: p.at[2], ry: p.yaw ?? 0 }), lays = PEOPLE[p.who]?.lays; this.people.push({ clip: '', t: 0, it, place: p, given: [PEOPLE[p.who]?.gift?.talk, PEOPLE[p.who]?.bears?.heard].some((m) => !!m && this.world.did(m)) });
       if (lays) for (let i = 0; i < lays[1]; i++) s.add(lays[0], { parent: it, y: 0.02, z: lays[2] + 2 * i });
