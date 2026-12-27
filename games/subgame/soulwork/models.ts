@@ -288,7 +288,7 @@ const LAND: Record<string, Record<string, string>> = { street: { house: 'plaster
 /** The picture for a look in an area, if there is one. */
 export const groundOf = (area: string, look: string): string => { const one = look.split('-')[0]; return LAND[area]?.[look] ?? LAND[area]?.[one] ?? GROUND[look] ?? GROUND[one] ?? ''; };
 /** The pictures that only this area lies on. */
-export const landOf = (area: string): string[] => [...new Set(Object.values(LAND[area] ?? {}))];
+export const landOf = (area: string): string[] => [...new Set(Object.values(LAND[area] ?? {}))].filter(Boolean);
 /** Floors of stone and rock that look carved near by: how high each point lies, six centimetres from the joints up to the slabs. Walls, boards and earth stay flat. The numbers stand here in full, so that a change in the engine does not change this ground. */
 export const CARVED: Record<string, ModelLook['relief']> = Object.fromEntries(['stone', 'rock', 'ledge', 'masonry', 'crag', 'oldstone', 'whitelead', 'slabs'].map((n) => [n, { height: n + '-h', depth: 0.06, reach: 14, steps: 16, shade: /^(masonry|oldstone)$/.test(n) ? 0.55 : n === 'crag' ? 0.4 : 0.3 }]));
 /** How many metres wide a picture is laid. */

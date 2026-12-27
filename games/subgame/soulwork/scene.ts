@@ -219,6 +219,8 @@ export class Scene {
     s.model('flame', [{ kind: 'sphere', radius: 0.17, scale: [1, 1.5, 1], at: [0, 1.98, 0], color: '#ffc05a', bright: true }], 'shine');
     s.model('glow', [{ kind: 'sphere', radius: 0.34, detail: 10, color: '#f0a04040', bright: true }, { kind: 'sphere', radius: 0.6, detail: 12, color: '#f0a04022', bright: true }, { kind: 'sphere', radius: 0.95, detail: 12, color: '#f0a04014', bright: true }], 'clear');
     s.model('mist', [{ kind: 'box', size: [1, 1, 0.25], at: [0, 0.5, 0], color: '#f4f1eacc', bright: true }], 'clear');
+    // Out in the open it only lies along the edge, thinner towards the top: a wall of it would hide whoever stands before the sky.
+    s.model('mist-low', (['b4', '8c', '64', '3c', '1c'] as const).map((k, i) => ({ kind: 'box' as const, size: [1, 0.2, 0.25] as V, at: [0, 0.1 + i * 0.2, 0] as V, color: '#f4f1ea' + k, bright: true })), 'clear');
     if (!this.painted('heap', 'burden')) s.model('heap', [{ kind: 'box', size: [0.34, 0.2, 0.28], at: [0, 0.1, 0], color: '#3f3c39', bevel: 0.05 }, { kind: 'box', size: [0.24, 0.18, 0.22], at: [0.05, 0.29, 0.02], turn: [0, 30, 0], color: '#55514c', bevel: 0.05 }, { kind: 'sphere', radius: 0.1, at: [0.02, 0.5, 0], color: WARM, bright: true }], 'shine');
     for (const n of new Set(['find', ...Object.values(FINDS)])) if (n.startsWith('find')) for (const q of [n, n + '-far']) s.model(q, [{ kind: 'glb', name: 'p-' + q }], { image: 'parts', fit: 'file' });
     // A little warm light over everything that may be taken: it is seen from afar where the thing itself is only a stroke.
@@ -467,7 +469,7 @@ export class Scene {
       const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 }));
     }
     for (const r of a.rooms) for (const m of r.mist) {
-      const dx = m.b[0] - m.a[0], dz = m.b[1] - m.a[1], it = s.add('mist', { x: (m.a[0] + m.b[0]) / 2, y: m.y0, z: (m.a[1] + m.b[1]) / 2, ry: Math.atan2(-dz, dx) * DEG, visible: false }); it.scale(Math.hypot(dx, dz), m.y1 - m.y0, 1); this.mists.push({ it, id: r.id });
+      const dx = m.b[0] - m.a[0], dz = m.b[1] - m.a[1], open = a.id === 'beam', it = s.add(open ? 'mist-low' : 'mist', { x: (m.a[0] + m.b[0]) / 2, y: m.y0, z: (m.a[1] + m.b[1]) / 2, ry: Math.atan2(-dz, dx) * DEG, visible: false }); it.scale(Math.hypot(dx, dz), open ? 1.5 : m.y1 - m.y0, 1); this.mists.push({ it, id: r.id });
     }
   }
 
