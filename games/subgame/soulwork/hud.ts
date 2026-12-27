@@ -52,6 +52,7 @@ export class Hud {
   /** Something was picked up: its picture and its name. */
   got(id: string, text: string): void { const f = large(id); void this.s.take(f).then(() => this.found(id, text, f)); }
   private found(id: string, text: string, file: string): void {
+    if (this.over) { this.s.give(file); return; }
     const s = this.s, z = s.touch ? 74 : 60, size = s.touch ? 30 : 24, q = new Slip(s, 0, this.low + 6, 200, z + 14, -0.8, L.hud, [0, -30, 2]), b = q.word(0, 0, text, size, INK, { at: 1 }), sort = gearSort(id), of = sort ? s.say('sort-' + sort) : '', c = of ? q.word(0, 0, of, size - 5, FAINT, { at: 1 }) : null, more = c ? c.w + 26 : 0, w = b.w + z + 80 + more; q.drop(b); if (c) q.drop(c); q.w = w; q.pic('slip', 0, 0, w, q.h); q.big(id, 22, 5, z); q.gone = () => s.give(file); q.mid(z + 34, 0, w - z - 58 - more, q.h - 4, text, size); if (c) q.mid(w - more - 30, 0, more, q.h - 3, of, size - 5, FAINT);
     this.told.set(''); this.told.slip = q.come(); this.told.said = text + id; this.saidT = 3.2; s.hear('ui-slip');
   }
@@ -71,7 +72,8 @@ export class Hud {
   /** A sheet lies over it: nothing asks to be read. */
   quiet(): void { this.offer(null); this.voice('', '', null); this.lesson.set(''); this.hint.set(''); this.told.set(''); this.mood.set(''); }
   /** Before the last pictures all of it goes, and does not come back. */
-  leave(): void { this.quiet(); for (const q of [this.p, this.stop]) { q.x = 9999; q.all(); } }
+  private over = false;
+  leave(): void { this.over = true; this.quiet(); for (const q of [this.p, this.stop]) { q.x = 9999; q.all(); } }
   learned(what: string): boolean { if (this.known.has(what)) return false; this.known.add(what); this.tries = this.tries.filter((t) => t !== what); return true; }
   get lessons(): string[] { return [...this.known]; }
 

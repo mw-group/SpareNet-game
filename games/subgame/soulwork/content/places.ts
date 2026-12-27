@@ -70,7 +70,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   ] },
   'look-crates': { text: ['Every label is in a different hand. They all name the same goods.', '札の字は、どれも違う。書いてある品は、どれも同じだ。', '签条上的字各不相同。写的都是同一种货。'] },
   'look-receipts': { text: ['Receipts, lying where they were let go.', '預かり証が、落ちたままになっている。', '收条，掉在哪里，就还在哪里。'] },
-  'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは、白い。低いほうには、灯がともっている。あいだに、梁が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
+  'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは、白い。低いほうには、灯がともっている。あいだに、竿が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
 
   // ═════════ The second area, the Dropfields: docs/FIELD.md ═════════
   'rest-porch': { name: ['The West Porch', '西の軒先', '西门檐下'] },
@@ -135,7 +135,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
     '扉の向こうで、店を並べる音がする。人が住んでいる。\n今日は、まだ開けていないだけだ。',
     '门里面有人在摆摊，听得见推车声、敲锅声。里面住着人。\n只是今天还没有开门。',
   ] },
-  'look-corner': { text: ['Buttons, a pencil, three marbles. They have all ended up in the same corner.', '釦、鉛筆、ビー玉が三つ。みな、同じ隅に寄っている。', '扣子、铅笔、三颗玻璃珠，都在同一个墙角里。'] },
+  'look-corner': { text: ['Buttons, a pencil, three marbles. They have all ended up in the same corner.', 'ボタン、鉛筆、ビー玉が三つ。みな、同じ隅に寄っている。', '扣子、铅笔、三颗玻璃珠，都在同一个墙角里。'] },
   'look-wedges': { text: ['A chip of wood under the bowl. Bricks under two legs of the bed.', '椀の下に、木の切れ端。寝台の脚の二本には、煉瓦。', '碗底垫着木片，床有两只脚垫着砖。'] },
 
   // ═════════ The fourth area, Morning Scale Street: docs/STREET.md ═════════

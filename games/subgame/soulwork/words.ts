@@ -14,22 +14,22 @@ export const WORDS: Record<string, Line> = {
   putAll: ['All of it (#)', 'ぜんぶ（#）', '全部（#）'], putHalf: ['Half of it (#)', '半分（#）', '一半（#）'], nothing: ['You carry no weight.', '重みは持っていない。', '身上没有重量。'],
   loses: ['What you left before (#) will be gone.', '前に残した重み（#）は消えます。', '之前留下的那一堆（#）会消失。'], cries: ['Words of the foes', '敵のことば', '怪物的话'], shown: ['Shown', '表示', '显示'], hidden: ['Hidden', '非表示', '不显示'], saved: ['Your journey is saved.', '旅は記録されています。', '进度已经保存。'],
   // On the papers
-  'cat-all': ['All', 'すべて', '全部'], 'cat-arms': ['Arms', '武器', '武器'], 'cat-shields': ['Shields', '盾', '盾'], 'cat-clothes': ['Clothes', '衣', '衣'], 'cat-charms': ['Charms', '下げ物', '挂件'], 'cat-things': ['Things', '品物', '杂物'], 'cat-papers': ['Papers', '紙', '纸'],
+  'cat-all': ['All', 'すべて', '全部'], 'cat-arms': ['Weapons', '武器', '武器'], 'cat-shields': ['Shields', '盾', '盾'], 'cat-clothes': ['Clothes', '衣', '衣'], 'cat-charms': ['Charms', '下げ物', '挂件'], 'cat-things': ['Things', '品物', '杂物'], 'cat-papers': ['Papers', '紙', '纸'],
   weighs: ['Weight #', '重さ #', '重量 #'], hold: ['Hold', '持つ', '拿上'], putOn: ['Put on', '着る', '穿上'], hang: ['Hang on', '下げる', '挂上'], putOff: ['Take off', 'はずす', '取下'], change: ['Change', '替える', '换'], choose: ['Choose', '選ぶ', '选'], nail: ['Drive in', '打つ', '钉上'],
   empty: ['Nothing here yet.', 'まだ何もない。', '还什么都没有。'], nextPage: ['Next', '次へ', '下一页'], next: ['Go on', '続ける', '继续'], sealIt: ['Seal it', '印を押す', '按印'], carry: ['You carry #', '所持 #', '身上有 #'],
   after: ['You carry # → @', '所持 # → @', '身上 # → @'], into: ['# go into the @ for good', '#は@に沈み、もう重くない', '# 沉进@里，不再压秤'], notHere: ['Not here.', 'ここではできない。', '这里不行。'],
   // At the lamp
   go: ['Other lamps', '別の灯へ', '去别的灯'], here: ['here', '今ここ', '在这里'], handOver: ['Give it to her', '渡す', '交给她'], noMore: ['Full', 'もう入らない', '满了'], 'flask-more': ['Draughts', '飲める回数', '能喝几次'], 'flask-better': ['Healing', 'ひと口の回復', '一口的疗效'],
-  lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce arms', '武器を鍛える', '强化武器'], undo: ['Take apart', 'ばらす', '拆开'], weighing: ['weight @', '重み @', '重量 @'], lackStud: ['Studs short: #', '鋲があと # 足りない', '铜钉还差 # 个'], lackWeight: ['Weight short: #', '重みがあと # 足りない', '重量还差 #'],
+  lamp: ['Scale Lamp', '秤灯', '秤灯'], level: ['Take it in', '身に沈める', '沉进身体'], stand: ['Stand up', '立ち上がる', '起身'], price: ['Needs #, you carry @', '必要 #　所持 @', '需要 #，身上有 @'], mend: ['Reinforce weapons', '武器を鍛える', '强化武器'], undo: ['Take apart', 'ばらす', '拆开'], weighing: ['weight @', '重み @', '重量 @'], lackStud: ['Studs short: #', '鋲があと # 足りない', '铜钉还差 # 个'], lackWeight: ['Weight short: #', '重みがあと # 足りない', '重量还差 #'],
   'd-share': ['@#%', '@#%', '@#%'], 'd-metre': ['@# m', '@# m', '@# 米'], 'd-more': ['+', '+', '+'], 'd-less': ['−', '−', '−'], 'd-same': ['same', '同じ', '一样'],
   cutLead: ['+#, filled with lead', '+#　鉛を詰める', '+#，灌铅'], cutLeadT: ['Half as heavy again, a little slower. Foes lose their footing sooner.', '五割重く、少し遅い。相手を崩しやすくなる。', '重一半，慢一点，更容易打破对方的架势。'],
   cutHollow: ['+#, hollowed out', '+#　肉を抜く', '+#，镂空'], cutHollowT: ['Half the weight, a little quicker. Foes keep their footing longer.', '重さは半分、少し速い。相手を崩しにくくなる。', '轻一半，快一点，不容易打破对方的架势。'],
   cutUndo: ['One or the other, not both. Take it apart, and it is as it was.', '選べるのは、どちらか一つ。ばらせば、もとに戻る。', '两样只能选一样。拆掉就还原。'], isLead: ['leaded', '鉛入り', '灌铅'], isHollow: ['hollow', '肉抜き', '镂空'],
   rivets: ['Studs #, weight @', '鋲 #　重み @', '铜钉 # 个，重量 @'], full: ['As good as it gets.', 'これ以上は鍛えられない。', '已经不能再强化了。'],
   bone: ['Bone', '骨', '骨'], breath: ['Breath', '息', '息'], shoulder: ['Shoulder', '肩', '肩'], arm: ['Arm', '腕', '臂'], hand: ['Hand', '手', '手'],
-  boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy arms hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light arms, openings and backs', '軽い武器、隙と背後', '轻武器，以及背后和破绽上的一击'],
+  boneT: ['Life', '生命', '生命'], breathT: ['Stamina', '体力', '体力'], shoulderT: ['What you can bear', '担げる重さ', '能扛多重'], armT: ['Heavy weapons hurt more', '重い武器の威力', '重武器更疼'], handT: ['Light weapons, openings and backs', '軽い武器、隙と背後', '轻武器，以及背后和破绽上的一击'],
   // The five kinds of weapons
-  swap: ['Swap the work', '鍛えの入れ替え', '把强化换过来'], goThere: ['Go', '行く', '过去'], 'w-quick': ['Speed', '速さ', '快慢'], 'w-far': ['Reach', '間合い', '远近'], 'w-hard': ['Damage', '威力', '伤害'], 'w-heavy': ['Weight', '重さ', '重量'], 'w-now': ['Thin line: # in your hand', '細い線は、手にある「#」', '细线是手上的“#”'],
+  swap: ['Swap upgrades', '鍛えの入れ替え', '把强化换过来'], goThere: ['Go', '行く', '过去'], 'w-quick': ['Speed', '速さ', '快慢'], 'w-far': ['Reach', '間合い', '远近'], 'w-hard': ['Damage', '威力', '伤害'], 'w-heavy': ['Weight', '重さ', '重量'], 'w-now': ['Thin line: # in your hand', '細い線は、手にある「#」', '细线是手上的“#”'],
   'sort-short': ['Short sword', '短剣', '短剑'], 'sort-great': ['Greatsword', '大剣', '大剑'], 'sort-axe': ['Axe', '斧', '斧子'], 'sort-hammer': ['Hammer', '槌', '锤子'], 'sort-spear': ['Spear', '槍', '长枪'],
   // Slots
   right: ['Right', '右手', '右手'], left: ['Left', '左手', '左手'], head: ['Head', '頭', '头'], body: ['Body', '胴', '身'], arms: ['Arms', '腕', '手臂'], legs: ['Legs', '脚', '腿'], ring1: ['Charm', '下げ物', '挂件'], ring2: ['Charm', '下げ物', '挂件'], none: ['Nothing', 'なし', '空着'],
@@ -57,13 +57,13 @@ export const WORDS: Record<string, Line> = {
   end: ['The road ahead has not been laid yet.', 'この先の道は、まだ敷かれていない。', '前面的路，还没有铺好。'],
   endTime: ['Time on the road: # h @ min', '旅した時間　#時間@分', '走了 # 小时 @ 分'], endFalls: ['Times fallen: #', '倒れた回数　#', '倒下 # 次'], endWeight: ['Weight you carry now: #', 'いま抱えている重み　#', '现在身上 # 斤'], endOn: ['Press to go on', '押して続ける', '按一下继续'],
   // Learning
-  'try-lay': ['Loaded like this, you roll short and tire fast. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
+  'try-lay': ['Loaded like this, you roll short and tire fast. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを下ろせる', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   // The same once more, after he took up what he lost.
   'buy': ['Buy', '買う', '买'], 'short': ['# short', 'あと #', '还差 #'],
-  'just-lay': ['# to set weight down', '# で重みを置く', '# 放下重量'],
-  'now-lay': ['Loaded like this, you roll short and tire fast. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを置ける', '身上太沉，滚不远，也容易累。# 可以放下重量'],
+  'just-lay': ['# to set weight down', '# で重みを下ろす', '# 放下重量'],
+  'now-lay': ['Loaded like this, you roll short and tire fast. # lays weight down', '重いと転がりが短く、息も切れる。# で重みを下ろせる', '身上太沉，滚不远，也容易累。# 可以放下重量'],
   'try-toss': ['# to throw lead: they go and look where it falls', '# で鉛くずを投げる。落ちた所へ敵が見に行く', '# 扔碎铅，敌人会走去看'],
-  'try-move': ['# to walk', '# で歩く', '# 走动'], 'try-look': ['# to look round', '# で見まわす', '# 看四周'], 'try-light': ['# to strike', '# で攻撃', '# 攻击'], 'try-heavy': ['# to strike hard', '# で強攻撃', '# 重击'], 'try-guard': ['# to guard, pressed at the last moment it throws the blow back', '# で防御。当たる瞬間に押せば弾き返す', '# 防御，挨打的一瞬间按下可以弹开'], 'try-roll': ['Tap # to roll, hold it to run', '# を短く押して転がる、押し続けて走る', '轻按 # 躲开，按住就是跑'], 'try-lock': ['# to fix your eyes on one', '# で狙いを定める', '# 盯住一个敌人'], 'try-drink': ['# to drink from the flask', '# で瓶の露を飲む', '# 喝瓶子里的'],
+  'try-move': ['# to walk', '# で歩く', '# 走动'], 'try-look': ['# to look round', '# で見まわす', '# 看四周'], 'try-light': ['# to strike', '# で攻撃', '# 攻击'], 'try-heavy': ['# to strike hard', '# で強攻撃', '# 重击'], 'try-guard': ['# to guard, pressed at the last moment it throws the blow back', '# で防御。当たる瞬間に押せば弾き返す', '# 防御，挨打的一瞬间按下可以弹开'], 'try-roll': ['Tap # to roll, hold it to run', '# を短く押して転がる、押し続けて走る', '轻按 # 翻滚，按住就是跑'], 'try-lock': ['# to fix your eyes on one', '# で狙いを定める', '# 盯住一个敌人'], 'try-drink': ['# to drink from the flask', '# で瓶の露を飲む', '# 喝瓶子里的'],
   click: ['Click to go on', 'クリックで続ける', '点一下继续'],
   // Names of keys
   wasd: ['W A S D', 'W A S D', 'W A S D'], mouse: ['Move the mouse', 'マウス', '移动鼠标'], mouseL: ['Left button', '左クリック', '鼠标左键'], mouseR: ['Right button', '右クリック', '鼠标右键'], mouseM: ['Middle button', '中クリック', '鼠标中键'], shiftL: ['Shift + left button', 'Shift＋左クリック', 'Shift + 鼠标左键'], space: ['Space', 'スペース', '空格'], esc: ['Esc', 'Esc', 'Esc'],

@@ -127,7 +127,7 @@ const people: Record<string, Person> = {
         again: [['Mind the step.', '段差に、お気をつけください。', '慢走，当心台阶。']] },
       { id: 'keeper-recall', after: ['keeper-first'], holds: 'recall-slip',
         lines: [
-          ['A receipt. Not one of ours.', '預かり証でございますね。当方のものではございません。', '是收条。不是我们开的。'],
+          ['A receipt. Not one of ours.', '受取証でございますね。当方のものではございません。', '是收条。不是我们开的。'],
           ['We have never taken all of it from anybody.', 'すべてをお預かりしたことは、一度もございません。', '我们从来没有收过谁的全部。'],
         ],
         again: [['Mind the step.', '段差に、お気をつけください。', '慢走，当心台阶。']] },

@@ -79,7 +79,7 @@ const talks: Talk[] = [
     ['All neatly stacked. A careful person.', 'どれも、きちんと積んであった。ていねいな人ね。', '码得整整齐齐。是个仔细的人。'],
   ] },
   { id: 'guide-gatherer', after: 'high-gatherer', lines: [
-    ['It is level. My lamp hangs straight, for once.', '水平になった。灯が、はじめてまっすぐ下がってる。', '平了。我的灯头一回挂得直。'],
+    ['It is level. My lamp hangs straight, for once.', '水平になった。灯が、はじめてまっすぐ下がっている。', '平了。我的灯头一回挂得直。'],
     ['There was rope in what you brought. Every end was tied off.', 'あなたが持ってきたなかに、綱があった。端は、ぜんぶ留めてあった。', '你带来的里面有绳子。绳头全都系好了。'],
     ['One person should not have to hold that many.', 'あんなに、ひとりで持つものじゃない。', '一个人，不该拉那么多根。'],
   ] },
@@ -124,13 +124,13 @@ const talks: Talk[] = [
     ['Carry a lot, and he can hardly move you. But then there are the stairs.', '重くしていれば、押されにくい。そのかわり、階段がつらい。', '身上沉一点，他就推不动你。可是上楼梯也累。'],
   ] },
   { id: 'guide-by-recarver', by: 'recarver', lines: [
-    ['He draws first. Then he strikes.', 'あの人は、先に線を引く。それから打つの。', '他先画线，再下凿子。'],
+    ['The one with the chisel draws first. Then he strikes.', 'のみを持つ人は、先に線を引く。それから打つの。', '拿凿子的先画线，再下手。'],
     ['Do not look at him. Look at the line.', '人を見ないで。線を見て。', '别看他，看线。'],
     ['He depends on a rope, as I do. A bit of lead, well thrown, and he is down.', 'わたしと同じで、綱だけが頼り。鉛くずをうまく当てれば、落ちる。', '他和我一样，全靠绳子。碎铅打中了，他就掉下来。'],
   ] },
   // What she sees of the weight on him.
   { id: 'guide-by-weigher', by: 'weigher', lines: [
-    ['That one weighs first and strikes after.', 'あれは、まず量って、それから打つの。', '收早秤的先称人，再打人。'],
+    ['The one with the hand scale weighs first and strikes after.', '手秤を持った者は、まず量って、それから打つの。', '收早秤的先称人，再打人。'],
     ['Set down what you carry. It bends to weigh the heap, and does not look at you.', '持っているものを置いて。山のほうを量ろうと、かがむから。あなたを見ていない。', '把身上的放在地上。它弯腰去称，就不看你了。'],
     ['Go past with nothing, and it nods.', '何も持たずに通れば、うなずいてくれる。', '空着走过去，它还会点头。'],
   ] },
@@ -155,7 +155,7 @@ const talks: Talk[] = [
     ['Strike that. The rest is only lead.', 'そこを。ほかは、ただの鉛。', '打那一块。别的都只是铅。'],
   ] },
   { id: 'guide-by-trimmer', by: 'trimmer', lines: [
-    ['That one cannot bear anything that sticks out.', 'あれは、はみだしたものが、がまんできないの。', '修边的，见不得有东西多出来。'],
+    ['The one who trims cannot bear anything that sticks out.', '縁を切りそろえる者は、はみだしたものが、がまんできないの。', '修边的，见不得有东西多出来。'],
     ['Hold up a shield, and it goes for the shield. Keep your arms in.', '盾を上げれば、盾を切りにくる。腕は、引いておいて。', '你举着盾，它就剪盾。把手收起来。'],
     ['Lead on your legs? Let it trim you.', '足に鉛がついた？　なら、切ってもらえばいい。', '腿上沾了铅？那就让它来剪。'],
   ] },
@@ -170,7 +170,7 @@ const talks: Talk[] = [
     ['Carry enough, and it cannot. Then stay where you are.', '重ければ、起きられない。そのまま、踏んでいて。', '身上够重，它就起不来。踩着别动。'],
   ] },
   { id: 'guide-by-turntaker', by: 'turntaker', lines: [
-    ['There are two of them. Count both.', 'あれは、ふたり。両方、数えて。', '那是两个人。两个都要数。'],
+    ['What comes along so bent is two people. Count both.', '背負って歩いてくるのは、ふたり。両方、数えて。', '背着走来的，是两个人。两个都要数。'],
     ['When the lower one is done, it kneels, and they change.', '下のほうが力つきると、ひざをついて、入れかわる。', '底下的没力气了，就跪下来，两个人换。'],
     ['After that it is slower, and heavier.', 'そのあとは、遅くて、重い。', '换过以后，走得慢，也更重。'],
   ] },
@@ -192,23 +192,23 @@ const talks: Talk[] = [
     ['Then strike once, hard.', 'そこで、一度、強く。', '然后重重砍一下。'],
   ] },
   { id: 'guide-by-listener', by: 'listener', lines: [
-    ['It listens to iron. Keep to the felt.', '鉄の音を聞いているの。毛氈の上を歩いて。', '它听的是铁。走毡子上。'],
+    ['The one with its ear to the iron is listening. Keep to the felt.', '鉄に耳をあてた者は、音を聞いているの。毛氈の上を歩いて。', '耳朵贴着铁的，听的是响声。走毡子上。'],
     ['Come up to it quietly, and there is nothing it can do.', 'そっとそばまで行けば、もう何もできない。', '轻轻走到它跟前，它就没办法了。'],
   ] },
   { id: 'guide-by-linked', by: 'linked', lines: [
-    ['If you are light, it lifts you. If you are heavy, down it comes.', '軽ければ、引きあげられる。重ければ、引きずりおろしてしまう。', '你轻，它提你上去。你重，它被你拽下来。'],
-    ['Where it sets you down, look about you.', '下ろされた所で、まわりを見てみて。', '它把你放下的地方，四处看看。'],
+    ['Those who hold hands lift you if you are light. If heavy, you bring them down.', '手をつないだ者たちは、あなたが軽ければ引きあげる。重ければ、落ちてくる。', '手拉着手的，你轻就提你上去，你重就被你拽下来。'],
+    ['Where they set you down, look about you.', '下ろされた所で、まわりを見てみて。', '把你放下的地方，四处看看。'],
   ] },
   { id: 'guide-by-scraper', by: 'scraper', lines: [
     ['In the red dust, it cannot see you either.', '赤い粉の中では、向こうも、あなたが見えていない。', '红粉里面，它也看不见你。'],
     ['The bag is on its back.', '粉の袋は、背中にある。', '粉袋子在它背上。'],
   ] },
   { id: 'guide-by-unsettled', by: 'unsettled', lines: [
-    ['It only wants something heavy on top of it.', '重いものに、乗っていてほしいだけなの。', '它只是想有个重的压着。'],
+    ['The one that cannot lie still only wants something heavy on top of it.', '眠れない者は、重いものに乗っていてほしいだけなの。', '躺不住的，只是想有个重的压着。'],
     ['You can also let it sleep.', 'そのまま、寝かせておいてもいい。', '也可以让它睡。'],
   ] },
   { id: 'guide-by-planted', by: 'planted', lines: [
-    ['Set a little weight down in front of it.', '目の前に、重みを少し置いてあげて。', '在它面前放下一点重量。'],
+    ['The one planted in the ground: set a little weight down in front of it.', '土に植わった者には、目の前に、重みを少し置いてあげて。', '栽在土里的，在它面前放下一点重量。'],
     ['It will keep still after that.', 'そうすれば、もう動かないから。', '它就不再动了。'],
   ] },
   { id: 'guide-by-copyist', by: 'copyist', lines: [
@@ -283,7 +283,7 @@ const talks: Talk[] = [
     ['I stood there a long while. I am still up here.', 'わたしも、長いこと立ってみた。まだ、上にいる。', '我也站上去过，站了很久。我还在上面。'],
   ] },
   { id: 'guide-high', area: 'high', lines: [
-    ['It is worn very bright, up there.', '上のほうが、よく光ってる。', '上面磨得很亮。'],
+    ['It is worn very bright, up there.', '上のほうが、よく光っている。', '上面磨得很亮。'],
   ] },
   { id: 'guide-chain', area: 'chain', lines: [
     ['Somebody has just changed the padding.', '誰か、詰めものを替えたばかりね。', '有人刚换过垫的。'],
@@ -292,7 +292,7 @@ const talks: Talk[] = [
     ['It is soft.', 'やわらかい。', '是软的。'],
   ] },
   { id: 'guide-receipts', area: 'gate', lamps: 2, lines: [
-    ['There are receipts on the floor of the weighing hall.', '量りの間の床に、預かり証が落ちています。', '称重厅的地上，掉着几张收条。'],
+    ['There are receipts on the floor of the weighing hall.', '量りの間の床に、預かり証が落ちているの。', '称重厅的地上，掉着几张收条。'],
     ['I wanted to pick one up. When I bend down, my feet go up.', '一枚、拾おうとしたの。かがむと、足が上がってしまう。', '我想捡一张。一弯腰，脚就上去了。'],
     ['So I have only read the ones that lie face up.', 'だから、表を向いているのしか、読んでいない。', '所以只看过正面朝上的那几张。'],
     ['They all say thank you.', 'どれも、「ありがとうございました」で終わっている。', '每张最后都写着“多谢光临”。'],

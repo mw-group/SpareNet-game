@@ -87,7 +87,7 @@ const items: Record<string, Item> = {
     use: ['Light. A small blow will not make you spill your drink.', '軽い。飲んでいる最中に軽く打たれても、こぼさない。', '比较轻。喝的时候挨一下小的，不会洒。'],
     text: [
       'All the pockets have been turned out, all but the innermost.\nThat one was sewn shut afterwards, badly. There is a button inside.',
-      'ポケットはどれも裏返されている。いちばん内側のひとつを除いて。\nそこだけ、あとから縫い閉じてある。下手な針目だ。中に、釦がひとつ。',
+      'ポケットはどれも裏返されている。いちばん内側のひとつを除いて。\nそこだけ、あとから縫い閉じてある。下手な針目だ。中に、ボタンがひとつ。',
       '口袋全都翻在外面，只有最里面那个没有。\n它是后来缝上的，针脚很笨。里面有一粒扣子。',
     ] },
   'coat-arms': {
@@ -175,9 +175,9 @@ const items: Record<string, Item> = {
     name: ['Kept Shoes', '預けられた靴', '寄存的鞋'],
     use: ['No weight at all, and no protection. Foes hear you from only half as far. They still see you.', '重さがなく、守りにもならない。足音が敵に届く距離が半分になる。姿は見える。', '没有重量，也挡不住什么。脚步很轻，敌人要近一半才听得见，但还是看得见。'],
     text: [
-      'The slip lists twenty-six pairs. The first would fit in your palm.',
-      '預かり証には二十六足とある。最初の一足は、手のひらに載る大きさだ。',
-      '收条上记着二十六双。第一双只有巴掌长。',
+      'The claim tag says twenty-six pairs. The first would fit in your palm.',
+      '預かり札には二十六足とある。最初の一足は、手のひらに載る大きさだ。',
+      '寄存牌上写着二十六双。第一双只有巴掌长。',
     ] },
 
   // ───────── Charms ─────────
@@ -306,7 +306,7 @@ const items: Record<string, Item> = {
     name: ['Zeroing Sheet', '零合わせの記録', '对零单'],
     text: [
       '"Before opening. On the pan: one, empty. Reading: nought." The same line, every day.\nBeside one, a word was added, then crossed out so hard that the paper tore.',
-      '「開門の前。皿の上、空がひとつ。目盛り、零」毎日、同じ一行。\n一行の脇に何か書き足され、消されている。紙が破れるほど強く。',
+      '「開門の前。皿の上、空がひとつ。目盛り、零」。毎日、同じ一行。\n一行の脇に何か書き足され、消されている。紙が破れるほど強く。',
       '“开关之前。盘上：空的一个。读数：零。”天天都是这一行。\n有一行旁边添过一个词，又涂掉了，纸都涂破了。',
     ] },
   'bare-weight': {
@@ -444,7 +444,7 @@ const items: Record<string, Item> = {
     use: ['Rings once, softly, when something hidden is close by.', '隠れているものが近くにいると、一度だけ小さく鳴る。', '附近有东西躲着的时候，会轻轻响一声。'],
     text: [
       'The button has been pressed hollow.\nThere was never a wire behind it.',
-      '釦は、押されてくぼんでいる。\n裏の線は、はじめからつながっていない。',
+      'ボタンは、押されてくぼんでいる。\n裏の線は、はじめからつながっていない。',
       '按钮被按得凹下去了。\n后面从来没有接过线。',
     ] },
   thimble: {
@@ -583,7 +583,7 @@ const items: Record<string, Item> = {
     name: ['Three Reports', '三枚の報告', '三张报告'],
     text: [
       '"This morning the needle stands a hair to one side." "Look again." The second sheet is the same.\nThe third: "This morning the needle stands true." "Good."',
-      '「今朝、針が髪一本ぶん傾いております」「見なおせ」二枚めも、同じ。\n三枚め。「今朝、針は正しく零」「よし」',
+      '「今朝、針が髪一本ぶん傾いております」「見なおせ」。二枚めも、同じ。\n三枚め。「今朝、針は正しく零」「よし」',
       '“今早，指针偏了一根头发。”批：“再看。”第二张也一样。\n第三张：“今早，指针正中。”批：“好。”',
     ] },
   'prop-orders': {
@@ -615,7 +615,7 @@ const items: Record<string, Item> = {
     use: ['Short and heavy. Hot for a while after you rest at a lamp: strike then. Once cold it is only a lump of lead.', '短くて重い。灯で休んだあと、しばらく熱い。熱いうちに打つこと。冷めれば、ただの鉛。', '又短又沉。在灯旁歇过，会烫一阵子，趁热打才疼。凉了就是一块铅。'],
     text: [
       'For pressing a hem flat, until nothing shows.\nA button has left its ring on the underside.',
-      '裾を平らに伸ばす道具。中に何か入っていても、わからなくなるまで。\n底に、釦の跡がひとつ、丸く残っている。',
+      '裾を平らに伸ばす道具。中に何か入っていても、わからなくなるまで。\n底に、ボタンの跡がひとつ、丸く残っている。',
       '用来熨衣摆，熨到看不出里面有东西。\n底面上，印着一颗扣子的圆痕。',
     ] },
   'lined-head': {
@@ -741,7 +741,7 @@ const items: Record<string, Item> = {
     name: ['Intake Book, a Page', '受け入れ帳の一枚', '收料账的一页'],
     text: [
       '"From the Weighing Gate: short again." The same line, every day.\nThe last one reads: "Never mind. Leave him be."',
-      '「量り関より。また足りない」毎日、同じ一行。\n最後の行。「もういい。あの人には訊くな」',
+      '「量り関より。また足りない」。毎日、同じ一行。\n最後の行。「もういい。あの人には訊くな」',
       '“验重口送来的，又少了。”天天都是这一句。\n最后一句：“算了，别问他了。”',
     ] },
   'square-order': {
@@ -755,7 +755,7 @@ const items: Record<string, Item> = {
     name: ['Recasting Slip', '鋳直しの札', '重铸的单子'],
     text: [
       '"Jug. Cast again." Seventeen lines, each with its date. The spout is still a spout.\nUnder them, in another hand: "Keep it."',
-      '「水差し、鋳直し」日付をつけて、十七行。注ぎ口は、まだ注ぎ口のままだ。\nその下に、別の筆跡で。「とっておけ」',
+      '「水差し、鋳直し」。日付をつけて、十七行。注ぎ口は、まだ注ぎ口のままだ。\nその下に、別の筆跡で。「とっておけ」',
       '“水壶，重铸。”一共十七行，行行有日子。壶嘴还是壶嘴。\n底下是另一个人的字：“留着吧。”',
     ] },
 
@@ -895,7 +895,7 @@ const items: Record<string, Item> = {
       '鞋底和新的一样。\n磨坏的是鞋尖，朝上的那一面。',
     ] },
   'loose-end': {
-    name: ['Loose End', '綱の端', '线头'],
+    name: ['Loose End', '綱の端', '绳头'],
     use: ['Roped, hooked or seized, you struggle free sooner.', '縛られても、鉤にかかっても、つかまれても、早く抜け出せる。', '被套住、钩住、抓住的时候，挣得更快。'],
     text: [
       'A hand\'s length of rope, frayed at one end.\nThe other end still has the shape of a knot in it.',
@@ -917,7 +917,7 @@ const items: Record<string, Item> = {
       '一整页名字。手按过的地方，墨洇开了。\n每一张的最后一行都一样。“我自己。下星期。”',
     ] },
   'recall-slip': {
-    name: ['Receipt', '受け取り証', '收条'],
+    name: ['Receipt', '受取証', '收条'],
     text: [
       '"Received: all of it."\n"The bearer says he suddenly feels like telling a story."',
       '「受領。すべて」\n「本人いわく、急に、話がしたくなったとのこと」',
@@ -981,7 +981,7 @@ const items: Record<string, Item> = {
   // ═════════ The ninth area, the Mud Bed: docs/MUD.md ═════════
   spade: {
     name: ['Spade', 'シャベル', '铲子'],
-    use: ['Long, of middling weight. A common foe finished with it never comes back. One for each rest at a lamp.', '長くて、重さはほどほど。これでとどめを刺した雑魚は、二度と戻らない。灯で休むごとに一体まで。', '很长，不轻不重。最后一下用它打倒的小怪，再也不会回来。每在灯旁歇一次，只管一只。'],
+    use: ['Long, of middling weight. An ordinary foe finished off with it never comes back. One for each rest at a lamp.', '長くて、重さはほどほど。これでとどめを刺した雑魚は、二度と戻らない。灯で休むごとに一体まで。', '很长，不轻不重。最后一下用它打倒的小怪，再也不会回来。每在灯旁歇一次，只管一只。'],
     text: [
       'Somebody left it standing in the ground.\nThe grass has grown up round it, and not over it.',
       '誰かが、地面に立てたままにしていった。\n草は、まわりに伸びている。上には、かかっていない。',
