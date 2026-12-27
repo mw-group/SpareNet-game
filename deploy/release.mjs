@@ -268,6 +268,13 @@ if (!process.argv.includes('--site')) {
     const hashes = [...new Set(GAMES.map((game) => madeOf(game).engine.hash))];
     say(`engine file for the gate: ${hashes.join(', ')}`);
     run(process.execPath, [join(here, 'upload-engine.mjs'), ENGINES, ...hashes]);
+    // Into our own database only: with these the staff's page turns the short names in reported errors back into words.
+    const names = run(process.execPath, [join(root, 'tools', 'names-sql.mjs'), ENGINES, ...hashes]).text;
+    if (names.split('\n').filter((line) => line.startsWith('insert ')).length !== hashes.length * MIXES) fail('the names of the mixed engine files are not complete. No game was changed; the other parts are online.');
+    const namesFile = join(mkdtempSync(join(tmpdir(), 'game-names-')), 'names.sql');
+    writeFileSync(namesFile, names);
+    wrangler(['d1', 'execute', 'game-db', '--remote', '--yes', '--file', namesFile], { cwd: siteDir });
+    rmSync(dirname(namesFile), { recursive: true });
     // The new Worker may take a moment to be everywhere.
     for (const hash of hashes) {
       let fault = '';
