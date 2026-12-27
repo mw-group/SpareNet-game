@@ -283,7 +283,7 @@ const FROM: Record<string, [x: number, z: number][]> = { gate: [[-230, -160], [-
 export const turnedAway = (area: string, name: string, x: number, z: number, yaw: number): boolean => !!FROM[area] && /^p-((cliff|earth)(-b)?-far$|face-)/.test(name) && FROM[area].every((q) => (q[0] - x) * Math.sin(yaw * Math.PI / 180) + (q[1] - z) * Math.cos(yaw * Math.PI / 180) < 0);
 export const sheetOf = (area: string, part: string): string => OTHER[part] ?? SHEETS[area];
 /** How things look that lie about, by their name in content/items.ts; all others are a small bundle. Names with held- are the weapons themselves. */
-export const FINDS: Record<string, string> = { sword: 'find-sword', lid: 'find-lid', maul: 'held-maul', pole: 'find-pole', crumb: 'find-scrap', rivet: 'find-stud', 'slip-baker': 'find-paper', 'slip-last': 'find-paper', 'bearer-terms': 'find-paper', 'weigher-rules': 'find-paper', 'zero-sheet': 'find-paper' };
+export const FINDS: Record<string, string> = { sword: 'find-sword', lid: 'find-lid', maul: 'held-maul', 'lead-cutter': 'held-lead-cutter', 'kindling-axe': 'held-kindling-axe', pole: 'find-pole', crumb: 'find-scrap', rivet: 'find-stud', 'slip-baker': 'find-paper', 'slip-last': 'find-paper', 'bearer-terms': 'find-paper', 'weigher-rules': 'find-paper', 'zero-sheet': 'find-paper' };
 /** What stays from the beginning to the end of a play. Everything else comes and goes with the areas that use it, see needs() in scene.ts. */
 const STAYS = ['sky', 'cord-bent', 'link', 'lead-coat', 'blot', 'hero', 'parts', 'lit', 'halo', 'stone', 'earth', 'rock', 'planks'];
 export const ALWAYS = LATER.filter((n) => STAYS.includes(n) || n.startsWith('far-') || OTHER[n.replace(/-far$/, '')] === 'parts');

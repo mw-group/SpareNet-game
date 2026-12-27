@@ -81,6 +81,9 @@ cliff(84, 24.7, 100, 24.7, -90, -32); cliff(100, 24.7, 108, 24.7, -90, -36); cli
 block(110, 28.6, 116, 30.4, -36, 1, 'counter'); block(118, 28.6, 122, 30.4, -36, 1, 'counter'); block(88, 29, 94, 31, -32, 1, 'counter');
  item('rivet-2', 'rivet', 130, -8, 78); item('caster-body', 'caster-body', 85.4, -32, 26); item('seventeen', 'seventeen', 96, -32, 34.8); item('caster-arms', 'caster-arms', 109.4, -36, 34.8); item('caster-head', 'caster-head', 122.6, -36, 34.8); item('caster-legs', 'caster-legs', 139, -40, 25.4);
 
+// The blade of the bench itself, taken out and given a grip, leans against the end of it.
+item('lead-cutter', 'lead-cutter', 94.4, -32, 30, { yaw: 0 });
+
 // ───── 7. The loading mouth. The last hard fight of this place.
 pad(140, 24, 164, 48, -40, 'stone', THICK); wall(140, 36, 140, 48, -40, 9.8, { ...ROCK, gaps: [[5, 8, 2.8]] }); wall(140, 48, 164, 48, -40, 9.8, ROCK); wall(164, 24, 164, 48, -40, 9.8, { ...ROCK, gaps: [[7, 17, 6]] }); wall(140, 24, 164, 24, -40, 9.8, { ...ROCK, gaps: [[3, 9, 6], [14, 20, 6]] }); low(143, 24, 149, 24, -40); low(154, 24, 160, 24, -40);
 pad(139.4, 23.4, 164.6, 48.6, -30.2, 'roof', { thick: 0.6 }); cliff(163.4, 24, 163.4, 48, -90, -40);

@@ -120,7 +120,8 @@ pad(258, -1.5, 285.54, 1.5, -116, 'ledge', THICK); pad(255, -26, 258, 1.5, -116,
 wall(258, 1.5, 285.6, 1.5, -116, 3, ROCK); wall(258, -1.5, 285.6, -1.5, -116, 3, ROCK); wall(254.4, 1.5, 258, 1.5, -116, 3, ROCK); wall(255, -26, 255, 1.5, -116, 3, ROCK); wall(258, -26, 258, -1.5, -116, 3, ROCK); wall(255, -26, 258, -26, -116, 3, ROCK);
 pad(258, -2.1, 285, 2.1, -113, 'roof'); pad(254.4, -21.6, 258.6, 2.1, -113, 'roof');
 t.door('bottom', 283.6, -0.95, 283.6, 0.95, -116, 2.9, [286.2, -116, 0], { key: 'shoe-tag' });
-wall(255, -26, 255, -21.6, -113, 14.4, ROCK); wall(258, -26, 258, -21.6, -113, 14.4, ROCK); wall(255, -26, 258, -26, -113, 14.4, ROCK); wall(255, -21.6, 258, -21.6, -113, 14.4, ROCK);
+// Above the passage the shaft is wider by its walls: room for the eye behind whoever rides.
+wall(253.8, -27.2, 253.8, -20.4, -113, 14.4, ROCK); wall(259.2, -27.2, 259.2, -20.4, -113, 14.4, ROCK); wall(253.8, -27.2, 259.2, -27.2, -113, 14.4, ROCK); wall(253.8, -20.4, 259.2, -20.4, -113, 14.4, ROCK);
 t.lift('out', [256.5, -116, -23.6], [256.5, -98, -23.6], 0, { first: 'low' });
 // Over the shaft the frame its rope runs over: two posts and a bar, as over any well.
 for (const x of [254.1, 258.6]) block(x, -23.75, x + 0.3, -23.45, -98, 4.75, 'beam'); block(253.8, -23.72, 259.2, -23.48, -93.5, 0.28, 'beam');
@@ -246,6 +247,8 @@ put('clock', 345.1, -98, -46.95, 180, 0.32, 0.32, 2); prop('p-mat', 339, -98, -5
 fronts([['halfdoor', 222.5, -98, -31.6, 90], ['lowwindow', 222.5, -98, -22, 90], ['halfdoor', 243.4, -98, -14.5, 180], ['lowwindow', 253.6, -98, -14.5, 180], ['halfdoor', 238.4, -98.25, -59.5, 0], ['lowwindow', 246.6, -98.25, -59.5, 0], ['lowwindow', 222.5, -98.25, -51, 90]]);
 for (const [x, z, yaw] of [[229, -22, 4], [236.4, -31.4, 88], [228.6, -39.6, 0], [257, -32.6, 92]]) prop('p-pane', x, -98, z, yaw); prop('p-pane-dark', 252.8, -98, -48.6, 0); prop('p-pane-dark', 244.6, -98, -47.4, 90);
 put('bed', 224, -98, -27, 0, 1, 1.5, 0.9); prop('p-mat', 223.25, -98, -31.6, 90); put('mirror', 245, -98, -15.1, 180, 0.36, 0.26, 1.7);
+// The neighbours' axe stands on its head beside their door.
+item('kindling-axe', 'kindling-axe', 242.3, -98, -14.75, { yaw: 90 });
 // "Put it with me": so they did, beginning beside the board, and it goes on all the way down to him. Bars at first, whole things nearer to him.
 load(260.6, -98, -18.8, 90, 2); pigs(260.2, -98, -21.6, 2); load(268.6, -98, -44.6); load(290, -104, -43.6, 0, 2); load(292.8, -104, -43.7); load(296.6, -104, -43.6, 0, 3); load(299.4, -104, -43.7, 0, 2); load(303.2, -104, -43.6); load(289.4, -104, -34.4, 90);
 load(296.1, -106, -18.6, 90, 2); load(304, -106, -18.4, 90); seat(304.2, -106, -16.2, 260); put('clock', 296, -106, -16.2, 90, 0.32, 0.32, 2);

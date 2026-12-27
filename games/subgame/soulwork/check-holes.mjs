@@ -43,9 +43,9 @@ class Soup {
       const n = p.sides ?? 12, h = p.height / 2, r = p.radius, r1 = p.top ?? r, at2 = (i, k, y) => { const a = i / n * 2 * Math.PI; return [Math.cos(a) * k, y, Math.sin(a) * k]; };
       for (let i = 0; i < n; i++) { const a = put(at2(i, r, -h)), b = put(at2(i + 1, r, -h)), c = put(at2(i + 1, r1, h)), d = put(at2(i, r1, h)), N = t(at2(i + 0.5, 1, (r - r1) / p.height)); this.face(a, b, c, N, id); this.face(a, c, d, N, id); this.face(put([0, -h, 0]), a, b, t([0, -1, 0]), id); this.face(put([0, h, 0]), c, d, t([0, 1, 0]), id); }
     } else if (p.kind === 'plate') {
-      const z = p.depth / 2, q = p.points, m = q.reduce((o, c) => [o[0] + c[0] / q.length, o[1] + c[1] / q.length], [0, 0]);
-      for (const s of [-1, 1]) for (let i = 1; i + 1 < q.length; i++) this.face(put([...q[0], s * z]), put([...q[i], s * z]), put([...q[i + 1], s * z]), t([0, 0, s]), id);
-      q.forEach((a, i) => { const b = q[(i + 1) % q.length], n = [b[1] - a[1], a[0] - b[0]], k = n[0] * (a[0] - m[0]) + n[1] * (a[1] - m[1]) < 0 ? -1 : 1, N = t([k * n[0], k * n[1], 0]), [A, B, C, D] = [put([...a, -z]), put([...b, -z]), put([...b, z]), put([...a, z])]; this.face(A, B, C, N, id); this.face(A, C, D, N, id); });
+      const z = p.depth / 2, q = p.points, way = turning(q);
+      for (const s of [-1, 1]) for (const c of ears(way < 0 ? [...q].reverse() : q)) this.face(...c.map((v) => put([...v, s * z])), t([0, 0, s]), id);
+      q.forEach((a, i) => { const b = q[(i + 1) % q.length], n = [b[1] - a[1], a[0] - b[0]], k = way < 0 ? -1 : 1, N = t([k * n[0], k * n[1], 0]), [A, B, C, D] = [put([...a, -z]), put([...b, -z]), put([...b, z]), put([...a, z])]; this.face(A, B, C, N, id); this.face(A, C, D, N, id); });
     }
   }
 }
@@ -64,6 +64,14 @@ function drawn(a) {
 }
 
 // ───── Rays. A tree of boxes over the triangles.
+/** Above nought when the outline runs against the clock. */
+const turning = (q) => q.reduce((o, a, i) => { const b = q[(i + 1) % q.length]; return o + a[0] * b[1] - b[0] * a[1]; }, 0);
+/** An outline that runs against the clock, cut into triangles as the engine does it: a hollow side stays hollow. */
+function ears(outline) {
+  const q = [...outline], out = [], side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  while (q.length > 3) { const n = q.length, i = q.findIndex((b, k) => { const a = q[(k + n - 1) % n], c = q[(k + 1) % n]; return side(a, b, c) > 1e-9 && !q.some((p) => p !== a && p !== b && p !== c && side(a, b, p) >= 0 && side(b, c, p) >= 0 && side(c, a, p) >= 0); }); if (i < 0) break; out.push([q[(i + n - 1) % n], q[i], q[(i + 1) % n]]); q.splice(i, 1); }
+  if (q.length === 3) out.push([q[0], q[1], q[2]]); return out;
+}
 class Tree {
   constructor(soups) {
     this.names = []; let n = 0; for (const s of soups) n += s.of.length; const T = this.T = new Float32Array(n * 9), of = this.of = new Int32Array(n), two = this.two = new Uint8Array(n); let k = 0;

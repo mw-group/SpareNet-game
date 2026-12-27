@@ -32,10 +32,12 @@ export function area(id, next = []) {
      * Shuts the undersides of all walls that begin above an opening: painted walls are hollow, and from below one would look into them.
      * Neighbours lie a little higher or lower, so that they never share a plane.
      * Called at the very end of an area, because floors are only ever added behind the others.
+     * `round`: parts that fill the top of an opening themselves; over those nothing is laid.
      */
-    soffits() {
+    soffits(round = []) {
       for (const [i, [w, y]] of lintels.entries()) {
         const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), u = (w.b[0] - w.a[0]) / l, v = (w.b[1] - w.a[1]) / l, h = w.t / 2 - 0.02, at = (p, k, s) => [p[0] + u * k * 0.05 - v * h * s, p[1] + v * k * 0.05 + u * h * s, y + 0.1 + (i % 4) * 0.006];
+        if (a.props.some((p) => round.includes(p.model) && Math.hypot(p.at[0] - (w.a[0] + w.b[0]) / 2, p.at[2] - (w.a[1] + w.b[1]) / 2) < 0.3 && p.at[1] < y && p.at[1] > y - 9)) continue;
         t.floor([at(w.a, -1, 1), at(w.a, -1, -1), at(w.b, 1, -1), at(w.b, 1, 1)], 'roof', { thick: 0.14 });
       }
     },

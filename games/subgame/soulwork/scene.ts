@@ -108,8 +108,8 @@ const TIMBER = 20;
 const SMALL = 14;
 /** How high the warm light hangs over what is taller than the rest. */
 const GLEAM: Record<string, number> = { 'find-lid': 0.66, 'find-pole': 0.5 };
-/** How a weapon lies on the ground: across the way, its middle at the spot, the heavy head a little higher. */
-const LYING: Record<string, ThingDef> = { 'held-maul': { x: -0.63, y: 0.06, rx: 85.7, ry: 90 } };
+/** How a weapon lies on the ground: across the way, its middle at the spot, the heavy head a little higher. Two lean: the cutter with its grip on the ground, back towards -x; the axe on its head, its handle against the wall. */
+const LYING: Record<string, ThingDef> = { 'held-maul': { x: -0.63, y: 0.06, rx: 85.7, ry: 90 }, 'held-lead-cutter': { x: -0.116, y: 0.32, rz: 20 }, 'held-kindling-axe': { x: -0.18, y: 0.464, rz: 195 } };
 /** For so many seconds a floor that gave way is seen to fall. */
 const DOWN = 1.4;
 /** The boards one stands on where a mat floats up to: they are not drawn while it is so near below them, or he would come up through them. */

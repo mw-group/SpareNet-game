@@ -169,6 +169,8 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 
 /** Areas where one walks over and under the same spot. */
 const STOREYS = new Set(['high', 'chain', 'beam']);
+/** Areas where the sides of walls that look into the ground are left out: the height of the bed under that ground, and between which heights such a wall ends. Higher ones can be seen from outside, through the slits at their corners. */
+const BLIND: Record<string, [bed: number, from: number, to: number]> = { low: [-121, -100, -88] };
 /** Ends of rock walls that the eye comes right up to: x, z. So close the rock is a smooth grey board; they are built up of stones, like the low wall that meets them there. */
 const CLOSE: [area: string, x: number, z: number][] = [['gate', 20, -154], ['foundry', 125.44, 60], ['foundry', 125.44, 63]];
 /** No row of a wall may be lighter or darker than the next one by more than this: a change of tone between two rows is a straight line. */
@@ -746,23 +748,32 @@ function arches(a: Area, out: Dressed): void {
     const f = FRAMES[p.model]; if (!f) continue; const [x, y, z] = p.at, yaw = p.yaw ?? 0, [sx, sy] = Array.isArray(p.scale) ? p.scale : [p.scale ?? 1, p.scale ?? 1], { half, high, mid, line: [w, h] } = f;
     const beside = out.faces.flatMap((q) => (q.pic === 'white' && q.part.kind === 'glb' && q.part.name.startsWith('p-face-') && q.part.at && q.part.color && Math.abs(q.part.at[1] - y) < 6 && !q.part.turn?.[0] && Math.abs(Math.sin(((q.part.turn?.[1] ?? 0) - yaw) / DEG)) < 0.1 ? [{ d: Math.hypot(q.x - x, q.z - z), color: q.part.color }] : [])).sort((p, q) => p.d - q.d)[0]?.color ?? '#c8c6c2';
     const lay = (points: [number, number][], depth: number, off: number, color: string): void => { out.faces.push({ x, z, pic: 'white', part: { kind: 'plate', points: points.map(([u, v]) => [u * sx, v * sy]), depth, at: [x + Math.sin(yaw / DEG) * off, y, z + Math.cos(yaw / DEG) * off], turn: [0, yaw, 0], color } }); };
-    if (f.blind) { lay([...Array.from({ length: 13 }, (_, i): [number, number] => { const t = Math.PI * i / 12; return [Math.cos(t) * w, mid + Math.sin(t) * h]; }), [-w, 0], [w, 0]], 0.03, 0.02, dimmed(beside, 0.62)); continue; }
+    if (f.blind) { lay([...Array.from({ length: 9 }, (_, i): [number, number] => { const t = Math.PI * i / 8; return [Math.cos(t) * w, mid + Math.sin(t) * h]; }), [-w, 0], [w, 0]], 0.03, 0.02, dimmed(beside, 0.62)); continue; }
     for (const side of [1, -1]) for (const up of mid * 2 > high + 0.1 ? [1] : [1, -1]) {
       const from = w > half ? Math.acos(half / w) : 0, to = mid + h > high ? Math.asin((high - mid) / h) : Math.PI / 2, edge = up > 0 ? high : 0;
-      const arc = Array.from({ length: 7 }, (_, i): [number, number] => { const t = from + (to - from) * i / 6; return [side * Math.cos(t) * w, mid + up * Math.sin(t) * h]; });
-      const all: [number, number][] = [...arc, ...(Math.abs(arc[6][1] - edge) > 0.02 ? [[arc[6][0], edge] as [number, number]] : []), [side * half, edge], ...(Math.abs(Math.abs(arc[0][0]) - half) > 0.02 ? [[side * half, arc[0][1]] as [number, number]] : [])];
+      const arc = Array.from({ length: 5 }, (_, i): [number, number] => { const t = from + (to - from) * i / 4; return [side * Math.cos(t) * w, mid + up * Math.sin(t) * h]; });
+      const all: [number, number][] = [...arc, ...(Math.abs(arc[4][1] - edge) > 0.02 ? [[arc[4][0], edge] as [number, number]] : []), [side * half, edge], ...(Math.abs(Math.abs(arc[0][0]) - half) > 0.02 ? [[side * half, arc[0][1]] as [number, number]] : [])];
       lay(side * up > 0 ? all : all.reverse(), 0.8, 0, beside);
     }
   }
 }
+/** Sides of the houses on the pan that look into the narrow gaps between them, where nobody ever is and into which no window opens (looked for with rays from everywhere one can stand): which way they look, how far out they lie that way, from and to which height. They are drawn for whoever looks up from far off, and not from close by. */
+const BURIED: [yaw: number, off: number, y0: number, y1: number][] = [[270, 290.4, 0, 999], [90, -294, 0, 999], [90, -293.6, 113, 152], [90, -293.6, 156, 999], [0, 20.4, 0, 145], [180, 20.4, 0, 150], [0, 4, 0, 999], [180, -2.8, 0, 999], [0, 12.8, 0, 999], [180, 12.8, 0, 999], [0, 14.4, 0, 999], [180, 6.4, 0, 999], [0, -7.6, 0, 999], [90, -257.2, 0, 999]];
 /** The whitewashed walls of the city on the pan, where one walks beside them: the whitewash does not reach down to the floor, there the stones are bare; and at the height of the hands it is rubbed bright, in stretches. */
 function limed(a: Area, out: Dressed): void {
+  /** Whether one can walk along the foot of this piece of wall: there is a floor before it at that height, and no other wall right in front. */
+  const beside = (x: number, y: number, z: number, s: number, c: number, wide: number): boolean => [-0.4, 0, 0.4].some((u) => {
+    const at = (d: number): [number, number] => [x + s * d + c * u * wide, z + c * d - s * u * wide], [px, pz] = at(0.7), [qx, qz] = at(0.3);
+    return a.floors.some((f) => f.look !== 'unseen' && over(f, px, pz) && Math.abs(ground(f, px, pz) - y) < 0.7) && !a.walls.some((w) => w.look !== 'unseen' && w.y0 < y + 0.6 && w.y1 > y + 1.5 && Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) > 1 && inside(w, qx, qz));
+  });
+  const inside = (w: Wall, x: number, z: number): boolean => { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), dx = (w.b[0] - w.a[0]) / l, dz = (w.b[1] - w.a[1]) / l, u = (x - w.a[0]) * dx + (z - w.a[1]) * dz; return u > 0 && u < l && Math.abs((x - w.a[0]) * -dz + (z - w.a[1]) * dx) < w.t / 2; };
   const more: Dressed['faces'] = [], WASH = 0.88, feet = new Map<string, { on: [number, number, string][]; y: number; yaw: number; off: number }>();
   for (const q of out.faces) {
     const p = q.part; if (q.pic !== 'white' || p.kind !== 'glb' || !/^p-(face|band)-/.test(p.name) || !p.at || !p.scale || !p.color) continue;
     const was = p.color, [x, y, z] = p.at, [wide, high] = p.scale as [number, number, number]; p.color = dimmed(was, WASH);
     const kind = ({ 'p-face-0011': '', 'p-face-0010': '-l', 'p-face-0001': '-r' } as Record<string, string>)[p.name]; if (kind === undefined || p.turn?.[0] || p.turn?.[2] || Math.abs(high - 1.7) > 0.35 || wide < 0.3) continue;
     const yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), die = (n: number): number => { const v = Math.sin(x * 12.9898 + z * 78.233 + yaw + n * 37.719) * 43758.5453; return v - Math.floor(v); };
+    if (!beside(x, y, z, s, c, wide)) continue;
     if (wide > 1.2 && die(1) < 0.5) more.push({ x: x + s * 0.006, z: z + c * 0.006, pic: 'white', side: 'near', fine: true, part: { kind: 'glb', name: 'p-wipe' + kind, at: [x + s * 0.006, y, z + c * 0.006], turn: [0, yaw, 0], scale: [wide, high / 1.7, 1], color: dimmed(p.color, 1.14) } });
     if (y < 125) continue; // down at the winch it is dark, and nobody ever whitewashed there
     const u = x * c - z * s, off = x * s + z * c, key = [Math.round(yaw), off.toFixed(2), y.toFixed(1)].join(), own = feet.get(key) ?? { on: [], y, yaw, off }; feet.set(key, own); own.on.push([u - wide / 2, u + wide / 2, dimmed(was, 0.96)]);
@@ -775,6 +786,11 @@ function limed(a: Area, out: Dressed): void {
   }
   // The camera looks down on the wardrobes along the road, and under this sky their light boards on top do not belong to the black sides.
   for (const w of a.walls) if (w.look === 'wardrobe' && out.gone.has(w)) { const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; more.push({ x, z, pic: 'planks', side: 'near', part: { kind: 'glb', name: 'p-face-1111', at: [x + (w.b[1] - w.a[1]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) * -w.t / 2, w.y1 + 0.006, z + (w.b[0] - w.a[0]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) * w.t / 2], turn: [-90, Math.atan2(-(w.b[1] - w.a[1]), w.b[0] - w.a[0]) * DEG, 0], scale: [Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), w.t, 1], color: '#6a6660' } }); }
+  for (const q of out.faces) {
+    const p = q.part; if (q.pic !== 'white' || q.side || p.kind !== 'glb' || !/^p-(face|band)-/.test(p.name) || !p.at || p.turn?.[0] || p.turn?.[2]) continue;
+    const yaw = p.turn?.[1] ?? 0, [x, y, z] = p.at, off = x * Math.sin(yaw / DEG) + z * Math.cos(yaw / DEG);
+    if (BURIED.some((b) => Math.abs(Math.sin((b[0] - yaw) / DEG / 2)) < 0.01 && Math.abs(b[1] - off) < 0.06 && y >= b[2] && y < b[3])) q.side = 'far';
+  }
   // Behind them nobody sees the dark strip at the foot of the wall.
   out.faces = out.faces.filter(({ part: p }) => { if (p.kind !== 'glb' || !p.name.startsWith('p-band-') || !p.at) return true; const yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), [x, y, z] = p.at, u = x * c - z * s, off = x * s + z * c; return !stood.some((q) => Math.abs(q[1] - off) < 0.02 && u > q[3] && u < q[4] && Math.abs(q[2] - y) < 0.1 && Math.abs(q[0] - yaw) < 0.5); });
   out.faces.push(...more);
@@ -815,6 +831,12 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
   const lamps = [...a.rests.map((r) => r.at), ...a.lamps.map((l) => l.at)], flat = a.walls.filter((q) => !q.door && !out.body.has(q) && !out.gone.has(q) && !kit.skin?.[q.look] && (pics[q.look] || gloom && q.look === 'low' && q.y1 - q.y0 < 0.6)), ends = endsOf(flat, (q) => pics[q.look] === 'crag');
   /** Whether a point lies in one of the walls beside this one. */
   const filled = (w: Wall, x: number, y: number, z: number): boolean => flat.some((q) => { if (q === w || y < q.y0 - 0.01 || y > q.y1 + 0.01) return false; const e = ends.get(q); if (!e) return false; const l = Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]), dx = (q.b[0] - q.a[0]) / l, dz = (q.b[1] - q.a[1]) / l, u = (x - q.a[0]) * dx + (z - q.a[1]) * dz, v = (x - q.a[0]) * -dz + (z - q.a[1]) * dx, j = v > 0 ? 0 : 1; return Math.abs(v) < q.t / 2 + 0.005 && u > -e.a[j] - 0.005 && u < l + e.b[j] + 0.005; });
+  /** Whether this side of a wall looks into the ground: the pavement lies right over it, and nowhere before it, down to the bed, is there a floor. Nobody ever sees it. */
+  const blind = (w: Wall, x: number, z: number, ox: number, oz: number, size: number): boolean => BLIND[a.id] !== undefined && w.y1 > BLIND[a.id][1] && w.y1 < BLIND[a.id][2] && [0.06, 0.5, 0.94].every((u) => [0.12, 0.75, 2, 5].every((q) => {
+    const px = x - oz * (u - 0.5) * size + ox * q, pz = z + ox * (u - 0.5) * size + oz * q; let lid = false;
+    for (const f of a.floors) if (f.look !== 'unseen' && over(f, px, pz)) { const y = ground(f, px, pz); if (y > w.y1 - 0.1 && y < w.y1 + 1.2) lid = true; else if (y > BLIND[a.id][0] + 1 && y < w.y1) return false; }
+    return lid;
+  }));
   for (const w of a.walls) { yield;
     const rock = pics[w.look] ?? (gloom && w.look === 'low' && w.y1 - w.y0 < 0.6 ? 'oldstone' : undefined); if (!rock || w.door || out.gone.has(w) || out.body.has(w) || kit.skin?.[w.look]) continue;
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], bare = Math.hypot(dx, dz); if (bare < 0.05) continue;
@@ -909,7 +931,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
       }
     };
     const nx = -uz, nz = ux, h = w.t / 2, eb = Math.max(...own.b), ea = Math.max(...own.a), mx = (w.a[0] + w.b[0] + ux * (eb - ea)) / 2, mz = (w.a[1] + w.b[1] + uz * (eb - ea)) / 2;
-    for (const j of [0, 1]) { yield; const k = j ? -1 : 1, off = (own.b[j] - trim[1][j] - own.a[j] + trim[0][j]) / 2; face((w.a[0] + w.b[0]) / 2 + ux * off + nx * h * k, (w.a[1] + w.b[1]) / 2 + uz * off + nz * h * k, nx * k, nz * k, reach[j], turn + j * 180, true); }
+    for (const j of [0, 1]) { yield; const k = j ? -1 : 1, off = (own.b[j] - trim[1][j] - own.a[j] + trim[0][j]) / 2; if (blind(w, (w.a[0] + w.b[0]) / 2 + ux * off + nx * h * k, (w.a[1] + w.b[1]) / 2 + uz * off + nz * h * k, nx * k, nz * k, reach[j])) continue; face((w.a[0] + w.b[0]) / 2 + ux * off + nx * h * k, (w.a[1] + w.b[1]) / 2 + uz * off + nz * h * k, nx * k, nz * k, reach[j], turn + j * 180, true); }
     // Half of the turn round each outer corner belongs to this rock: from where it leaves the straight line to a dark cleft in the middle.
     for (const i of [0, 1]) for (const j of [0, 1]) { const to = own.bend[i][j]; if (!to) continue; const p = i ? w.b : w.a, d = i ? 1 : -1, k = j ? -1 : 1, e = (i ? own.b : own.a)[j], x = p[0] + nx * h * k + ux * d * e, z = p[1] + nz * h * k + uz * d * e, bx = to[0] - ux * d, bz = to[1] - uz * d, l = Math.hypot(bx, bz), c = -(bx * ux + bz * uz) * d / l, m = BEND * (1 / c - Math.sqrt(1 / (c * c) - 1)), px = x - ux * d * BEND, pz = z - uz * d * BEND, qx = x + bx / l * m, qz = z + bz / l * m, size = Math.hypot(qx - px, qz - pz); let ox = -(qz - pz) / size, oz = (qx - px) / size; if (ox * nx * k + oz * nz * k < 0) { ox = -ox; oz = -oz; } face((px + qx) / 2, (pz + qz) / 2, ox, oz, size, Math.atan2(ox, oz) * DEG, false, (qx - px) * -oz + (qz - pz) * ox > 0 ? 1 : 0); }
     yield;

@@ -82,8 +82,8 @@ export const WHITE: Blocks = [
   // From the winch house along the street of cupboards, up over its stairs, and so on to the best families.
   ...trodden([[63, -67, 31.6], [63, -73.6, 31.6], [60.6, -74, 31.6]]), ...trodden([[-49.4, -69.6, 31.5], [-49.4, -62.6, 31.5], [-46.2, -62, 31.5], [-30, -62, 31.5], [-22, -62, 35.5], [-2, -62, 35.5], [5.6, -62, 39.3]]),
   ...trodden([[31, -37.6, 46.6], [31, -30.6, 46.6], [24.4, -30.4, 46.6]]), ...trodden([[15.6, -30.4, 52.6], [-3.6, -30.4, 52.6]]), ...trodden([[-12.4, -30.4, 57.6], [-34, -29.6, 57.6], [-34, -9, 57.6], [-24.6, -4, 57.6]]), ...trodden([[0, 20.6, 54.6], [0, 39.8, 54.6]]), ...trodden([[0.4, 30.6, 54.6], [2.7, 30.6, 54.6]]), ...trodden([[3.4, 30.6, 54.5], [12.6, 30.6, 54.5]]),
-  // Every opening the wrong way round.
-  ...upside(60, -74, 29, 2.8, false), ...upside(60, -59.8, 29, 2.4, false), ...upside(-49, -71, 29, 2.8, true), ...upside(44, -56.5, 37, 3, false), ...upside(24, -30.5, 48.4, 7, false), ...upside(16, -30.5, 49, 7, false), ...upside(-4, -30.5, 52.4, 7, false), ...upside(-12, -30.5, 53, 7, false), ...upside(-24, -4, 53, 4, false), ...upside(0, 20, 53.6, 3.2, true), ...upside(0, 40, 53.6, 3, true),
+  // Every square opening the wrong way round; the arches of the good families have none (docs/ARCHES.md).
+  ...upside(60, -74, 29, 2.8, false), ...upside(60, -59.8, 29, 2.4, false), ...upside(-49, -71, 29, 2.8, true), ...upside(44, -56.5, 37, 3, false), ...upside(16, -30.5, 49, 7, false), ...upside(-12, -30.5, 53, 7, false), ...upside(0, 20, 53.6, 3.2, true), ...upside(0, 40, 53.6, 3, true),
 ];
 
 // ───── The chain (map/areas/chain.mjs): links of 37 by 12 metres, 23.8 apart, one along x, the next along z.
