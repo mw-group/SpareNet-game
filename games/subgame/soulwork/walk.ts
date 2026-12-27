@@ -84,11 +84,11 @@ export class Walk {
   }
 
   private falls(b: Body, dt: number): void {
-    const g = this.field.ground, was = b.y;
+    const g = this.field.ground, was = b.y, x = b.x, z = b.z;
     b.vy = Math.min(FASTEST, b.vy + PULL * dt); b.y -= b.vy * dt;
     const to = g.move(b.x, b.z, b.y, b.vx * dt, b.vz * dt, b.r); b.x = to.x; b.z = to.z;
-    // The highest floor below where the feet were.
-    const y = g.floorAt(b.x, b.z, was - 0.5);
+    // The highest floor below where the feet were. Against a slope it may lie a little higher than they were: else one sinks into it.
+    const y = g.floorAt(b.x, b.z, was - 0.5 + Math.min(0.5, Math.hypot(b.x - x, b.z - z) * 1.3));
     if (y !== null && b.y <= y) {
       b.y = y; b.vx = b.vz = b.vy = 0; const deep = b.from - y; this.go(b, 'ground');
       if (deep > 0.9) this.field.tell({ t: 'landed', who: b, deep });

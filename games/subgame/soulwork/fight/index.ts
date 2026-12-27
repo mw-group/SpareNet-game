@@ -550,6 +550,8 @@ export function foeStep(f: Field, b: Body, o: Order, dt: number): void {
   const slow = (deep ? WADES : 1) * (1 - m.stuck * (s.big ? nailsOf(f).boss : nailsOf(f).slow)); if (slow < 1) { b.vx *= slow; b.vz *= slow; }
   shoved(f, b, dt); rams(f, b); if (b.stance !== 'dead') { apart(f, b, dt); beside(f, b, dt); }
   if (m.tied) held(f, b, dt);
+  // The one that listens has grown into its wall: nobody who comes near squeezes it out.
+  if (s.rings) b.vx = b.vz = 0;
 }
 /** What he holds up swallows every sound of his; how far he hears through walls when he stands still. */
 export const muffled = (h: Body): boolean => !!(h as HeroBody).guard && !!mind(h).build?.shield?.hush, ears = (h: Body): number => mind(h).build?.ears ?? 0;

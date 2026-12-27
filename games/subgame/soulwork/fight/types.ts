@@ -223,6 +223,8 @@ export interface Sort {
   /** What it leaves when it is struck down. */
   weight?: number;
   /** 0 every blow interrupts it, 1 only real ones, 2 only crushing ones, 3 none. */
+  /** Has grown into its wall and listens: it never leaves its place. What it hears is for whoever thinks for it. */
+  rings?: object;
   firm: number;
   /** Against 1: how easily it is driven back. 0 stands like a house. */
   mass?: number;

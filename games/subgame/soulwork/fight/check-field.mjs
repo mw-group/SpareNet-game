@@ -27,6 +27,12 @@ for (const [load, z] of [['light', 11], ['even', 9], ['heavy', 4.5], ['pressed',
 }
 // Down onto a board from above: one grade heavier, and at once.
 for (const [load, breaks] of [['light', false], ['even', true]]) { const w = world(hero('sword', load), land(9)); w.walk.put(w.hero, 20, 9, 0, 0); const n = go(w, 4, (i, w) => (w.hero.y > 8.9 ? { z: 0.7 } : {})), h = w.hero; ok(`landing on a board ${load}`, n.some((q) => q.t === 'broke') === breaks && h.y === (breaks ? 0 : 7), `${h.y} ${h.z}`); }
+// Knocked against a slope that rises, one lands on it and never sinks into it.
+{ const hill = { id: 'hill', next: [], start: [0, 0, 0, 0], floors: [floor(-40, 0, -9, 9, 0), { p: [[0, -9, 0], [40, -9, 28], [40, 9, 28], [0, 9, 0]], look: 'earth', thick: 0.4 }], walls: [], rests: [], foes: [], items: [], people: [], doors: [], links: [], rooms: [], props: [] }, g = new Land([hill]); let lost = 0;
+  for (let x = -4; x < 12; x += 0.37) for (const v of [3, 6, 11]) for (const up of [0.05, 0.3, 0.8, 1.6]) for (const dt of [DT, 0.05]) { const b = { x, y: g.floorAt(x, 0, 99) + up, z: 0, vx: v, vz: 0.4, vy: 0, r: 0.35, face: 0, way: 'fall', wayT: 0, from: up, stance: 'idle' }, k = new Walk({ ground: g, hero: b, tell() {} }); for (let t = 0; t < 2 && b.way === 'fall'; t += dt) k.step(b, dt); if (b.way !== 'ground') lost++; }
+  ok('lands on a slope', lost === 0, lost); }
+// What listens in its wall stays there, however near he comes.
+{ const y = new Yard(hero(), { ear: { hp: 95, radius: 0.55, poise: 40, firm: 0, mass: 0, rings: { do: 'knock', quiet: 6 }, moves: {} } }), b = y.call('ear', { x: 0, y: 0, z: 0 }, 0); y.hero.z = 0.8; for (let i = 0; i < 180; i++) y.step({ ...still(), z: -1 }, new Map()); ok('nobody pushes it out', b.x === 0 && b.z === 0 && Math.hypot(y.hero.x, y.hero.z) > 0.8, `${b.x} ${b.z} ${y.hero.z}`); }
 // An ordinary fall is as deep as it is.
 { const w = world(hero()), n = []; w.walk.put(w.hero, 20, 10, 0, 0); n.push(...go(w, 4, (i, w) => (w.hero.y > 9.9 ? { x: 1 } : {}))); const l = n.find((q) => q.t === 'landed'); ok('a fall keeps its depth', l && Math.abs(l.deep - 10) < 0.1 && w.hero.hp < 100, l?.deep); }
 // The umbrella: only the light one, only held, only in time.
