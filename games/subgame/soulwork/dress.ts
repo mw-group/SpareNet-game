@@ -189,7 +189,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
   /** Pieces whose ends are open, and which end (-1 or 1). */
   type Blunt = { name: string; at: [number, number, number]; turn: [number, number, number]; scale: [number, number, number]; color?: string }; const blunt: [Blunt, number][] = [];
   const lit = new Set(kit.own?.names.flatMap((n) => [n, n + '-far']));
-  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade = lit.has(name) ? kit.own!.light : undefined, lean = 0, below = under(x, y, z), tilt = 0): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [tilt, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: UNDER } : {}) } }); };
+  const put = (name: string, x: number, y: number, z: number, turn: number, scale: [number, number, number], shade = lit.has(name) ? kit.own!.light : undefined, lean = 0, below = under(x, y, z), tilt = 0): void => { out.parts.push({ x, z, part: { kind: 'glb', name, at: [x, y, z], turn: [tilt, turn, lean], scale, ...(shade ? { bright: true, color: shade } : below ? { color: FRAMES[name] ? RING : UNDER } : {}) } }); };
 
   for (const f of a.floors) { yield;
     const b = f.bears === undefined ? box(f) : null; if (!b || !inside((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2)) continue;
@@ -747,6 +747,8 @@ function irons(out: Dressed): void {
 const FRAMES: Record<string, { half: number; high: number; mid: number; line: [number, number]; blind?: boolean }> = { 'p-higharch': { half: 3.5, high: 8.4, mid: 4.9, line: [3.6, 3.6] }, 'p-highround': { half: 2.5, high: 5.9, mid: 2.95, line: [2.4, 2.85] }, 'p-highblind': { half: 2, high: 5, mid: 3, line: [1.8, 1.8], blind: true } };
 /** How far the corners reach into the wall: edge to edge a line of light shows between them. */
 const CORNER = 0.02;
+/** Under a roof the frames are as light as the wall beside them, and as grey: their own picture is a little green. */
+const RING = '#dadbdf';
 /** The hole in the wall stays square, the part is only the ring of stones: the corners between them are wall, as thick, in its picture and tone. Behind a walled-up arch the wall is darker. */
 function arches(a: Area, out: Dressed): void {
   for (const p of a.props) {

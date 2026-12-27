@@ -55,8 +55,8 @@ const corbels = (along: 'x' | 'z', off: number, side: 1 | -1, a: number, b: numb
 /** The railings that are one smooth block get a slab on top. */
 const slabbed = (x0: number, z0: number, x1: number, z1: number, y: number): Blocks => trimmed(x0 === x1 ? { along: 'z', off: x0 + 0.2, side: 1, a: z0 - 0.2, b: z1 + 0.2, y0: y, y1: y + 1.1, deep: 0.4 } : { along: 'x', off: z0 + 0.2, side: 1, a: x0 - 0.2, b: x1 + 0.2, y0: y, y1: y + 1.1, deep: 0.4 });
 const PLAIN: Blocks = [
-  // Outside, along the rim: the back of the first houses, sixty metres of it.
-  ...trimmed({ along: 'x', off: -71, side: -1, a: -46, b: 44, y0: 26, y1: 32.6, band: 30.4 }), ...trimmed({ along: 'x', off: -71.4, side: -1, a: 44, b: 60, y0: 26, y1: 31, band: 29.6 }),
+  // Outside, along the rim: the back of the first houses, sixty metres of it. No pier stands before one of the walled-up arches (p-highblind), and the band ends at their stones.
+  ...trimmed({ along: 'x', off: -71, side: -1, a: -46, b: 44, y0: 26, y1: 32.6, band: 30.4, gaps: [-32, -18, -4, 10, 24, 38].flatMap((x): [number, number, number][] => [[x - 2, x + 2, 0.1], [x - 1.45, x + 1.45, 5]]).sort((p, q) => p[0] - q[0]) }), ...trimmed({ along: 'x', off: -71.4, side: -1, a: 44, b: 60, y0: 26, y1: 31, band: 29.6 }),
   // The winch house, inside. The piers stand clear of the door and of the baskets.
   ...trimmed({ along: 'z', off: 77.6, side: -1, a: -77.6, b: -56.4, y0: 26, y1: 32, band: 30.3, deep: 0 }), ...trimmed({ along: 'x', off: -56.4, side: -1, a: 60.4, b: 77.6, y0: 26, y1: 32, band: 30.3, deep: 0 }), ...trimmed({ along: 'x', off: -77.6, side: 1, a: 60.4, b: 77.6, y0: 26, y1: 32, band: 30.3, deep: 0 }),
   // The yard, all round: its western wall, the one with the stairs, and the front of the arcade, which rests on stones that stick out.
