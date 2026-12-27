@@ -98,9 +98,13 @@ for n in ['plate-head', 'plate-legs', 'coat-head']:
     save(ink(read('ui-' + n + '/things.png')), 't-' + n)
 for n in ['coat-body', 'coat-legs', 'apron-body', 'apron-arms', 'apron-legs']:
     save(ink(read('ui-%s/%s.png' % (n.split('-')[0], n))), 't-' + n)
+for n, o in {'caster-head': 'caster', 'caster-body': 'caster', 'caster-legs': 'caster', 'bearer-body': 'bearer', 'robe-head': 'hoods'}.items():
+    save(ink(read('ui-%s/%s.png' % (o, n))), 't-' + n)
 # The bare lead over the heart is as white as the ground and would be a hole: whatever white lies inside the outline becomes pale paint.
-a = ink(read('ui-plate-body/things.png'))
-m = Image.fromarray(((a[..., 3] > 24) * 255).astype(np.uint8))
-ImageDraw.floodfill(m, (0, 0), 128)
-k = a[..., 3:] / 255
-save(np.where(np.asarray(m)[..., None] != 128, np.dstack([a[..., :3] * k + np.array([226, 222, 212]) * (1 - k), np.full(k.shape, 255.)]), a), 't-plate-body')
+# The same for the pale leg wrappings and the pale felt hood.
+for n, p in {'plate-body': 'ui-plate-body/things.png', 'bearer-legs': 'ui-bearer/bearer-legs.png', 'mover-head': 'ui-hoods/mover-head.png'}.items():
+    a = ink(read(p))
+    m = Image.fromarray(((a[..., 3] > 24) * 255).astype(np.uint8))
+    ImageDraw.floodfill(m, (0, 0), 128)
+    k = a[..., 3:] / 255
+    save(np.where(np.asarray(m)[..., None] != 128, np.dstack([a[..., :3] * k + np.array([226, 222, 212]) * (1 - k), np.full(k.shape, 255.)]), a), 't-' + n)
