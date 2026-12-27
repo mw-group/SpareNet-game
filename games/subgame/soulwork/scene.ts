@@ -30,7 +30,7 @@ import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landO
 import { Puppet, type Cut } from './puppet';
 import { voices } from './sound/ear';
 import { soundless } from './sounds';
-import type { Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
+import type { Link, Area, Body, Floor, PersonPlace, Spot, Wall } from './types';
 import { DEG } from './types';
 import type { World } from './world';
 
@@ -112,6 +112,9 @@ const GLEAM: Record<string, number> = { 'find-lid': 0.66, 'find-pole': 0.5 };
 const LYING: Record<string, ThingDef> = { 'held-maul': { x: -0.63, y: 0.06, rx: 85.7, ry: 90 } };
 /** For so many seconds a floor that gave way is seen to fall. */
 const DOWN = 1.4;
+/** The boards one stands on where a mat floats up to: they are not drawn while it is so near below them, or he would come up through them. */
+const LID = 2.4;
+const lidOf = (a: Area, f: Floor): Link | undefined => f.look !== 'planks' ? undefined : a.links.find((l) => l.kind === 'lift' && !!l.floats && Math.abs(f.p[0][2] - l.high[1]) < 0.01 && f.p.every((p) => Math.hypot(p[0] - l.high[0], p[1] - l.high[2]) < 2));
 /** How thick the boards of a wooden floor are. */
 const BOARD = 0.1;
 
@@ -226,7 +229,7 @@ const SPLASH: [x: number, y: number, z: number, size: number, long: number, turn
 const MOST: Record<string, number> = { chip: 11, dust: 5, lead: 7, spark: 10, ink: 9, bead: 20, flash: 2 };
 export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
-  private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: (Shown & { /** Too small to be seen from afar. */ near?: [number, number] })[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[]; post?: Thing })[] = []; private mists: Shown[] = []; private lifts: Shown[] = []; private cables: Shown[] = [];
+  private boards: { it: Thing; floor: Floor; fell?: number; mat?: Link }[] = []; private doors: (Shown & { /** Too small to be seen from afar. */ near?: [number, number] })[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[]; post?: Thing })[] = []; private mists: Shown[] = []; private lifts: Shown[] = []; private cables: Shown[] = [];
   /** What is seen in his hands. */
   private step = 0; private arms = { right: '', left: '' }; /** What he is seen in: what he has put on, once its file is there. */ clothes: Record<string, string> = {}; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private chain: ChainLink; private cords: Cords; private breeze: Breeze; private nooses: Nooses; private far: Far; private slope: Thing | null = null; private mist: { near: number; far: number; color?: string } | null = null; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
@@ -368,15 +371,15 @@ export class Scene {
       if (only === 'far') { afar(pic, p); return; }
       let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(p); if (near) lit.add(k); if (only !== 'near' && !shutIn(a.id, x, z) && (pic || half(p) > 6)) afar(pic, p);
     };
-    for (const f of a.floors) if (f.bears !== undefined || f.door || f.layer) {
+    for (const f of a.floors) if (f.bears !== undefined || f.door || f.layer || lidOf(a, f)) {
       const name = `f-${a.id}-${own.models.length}`, xs = f.p.map((p) => p[0]), zs = f.p.map((p) => p[1]), long = Math.max(...zs) - Math.min(...zs), wide = Math.max(...xs) - Math.min(...xs);
       // A narrow bridge of boards on ropes, laid from pieces of two metres.
       if (kit && MODELS['p-bridge'] && f.look === 'planks' && Math.abs(wide - 1.8) < 0.3 && f.p.every((p) => p[2] === f.p[0][2])) {
         const n = Math.max(1, Math.round(long / 2)); s.model(name, Array.from({ length: n }, (_, i): Part => ({ kind: 'glb', name: 'p-bridge', at: [(Math.max(...xs) + Math.min(...xs)) / 2, f.p[0][2], Math.min(...zs) + (i + 1) * long / n], scale: [wide / 1.8, 1, long / n / 2] })), { image: 'parts', fit: 'file', twoSided: true }); this.boards.push({ it: s.add(name), floor: f }); continue;
       }
-      const pic = kit ? groundOf(a.id, f.look) : ''; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: tileOf(pic) } : {}); const it = s.add(name, { visible: !f.door }); if (!f.door) this.boards.push({ it, floor: f }); else this.leans(a, f, it, name); yield; }
+      const pic = kit ? groundOf(a.id, f.look) : ''; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: tileOf(pic) } : {}); const it = s.add(name, { visible: !f.door }); if (!f.door) this.boards.push({ it, floor: f, mat: lidOf(a, f) }); else this.leans(a, f, it, name); yield; }
     const bare = kit ? roofed(a) : new Set<Floor>();
-    for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (!bare.has(f0) && f0.bears === undefined && !f0.door && !f0.layer && f0.look !== 'unseen' && !f0.felt && !low?.gone.has(f0)) {
+    for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (!bare.has(f0) && f0.bears === undefined && !f0.door && !f0.layer && !lidOf(a, f0) && f0.look !== 'unseen' && !f0.felt && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
       const one = (q: Floor, over = 0): void => { const p = slab(q, over) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); if (kit?.even?.flat?.some((l) => l === q.look || l === q.look.split('-')[0])) { p.bright = true; p.color = kit.tints?.[q.look] ?? p.color; } else if (kit?.even?.looks.includes(q.look.split('-')[0])) p.color = dimmed(p.color ?? '#ffffff', evened(q, kit.even.share)); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
@@ -773,7 +776,7 @@ export class Scene {
     const { swaps } = this, { x: ex, z: ez } = look.eye; for (let i = 0; i < swaps.length; i++) { const q = swaps[i]; if (q.wide) q.wide.plain = q.wide.gone = true; }
     for (let i = 0; i < swaps.length; i++) { const q = swaps[i], dx = q.x - ex, dz = q.z - ez, dy = q.y === undefined ? 0 : Math.max(0, Math.abs(q.y - look.eye.y) - LINK / 2) * 4, d = Math.sqrt(dx * dx + dz * dz + dy * dy); const m = q.alone ? q.alone - 6 + (q.plain ? 0 : 1.5) : 0; /* What stands alone may lie in a corner, far from the middle: never the simple form of the piece one is in. */ q.plain = d > q.from + (q.plain ? -2 : 2) && !(Math.abs(dx) < m && Math.abs(dz) < m); q.gone = d > q.to; if (q.wide) { if (!q.plain || q.edge && Math.max(Math.abs(dx), Math.abs(dz)) < q.edge || q.alone && Math.abs(dx) < q.alone && Math.abs(dz) < q.alone) q.wide.plain = false; if (!q.gone) q.wide.gone = false; } }
     for (let i = 0; i < swaps.length; i++) { const q = swaps[i], all = !!q.wide && !!q.wide.plain; on(q.near, !q.plain); on(q.far, q.plain && !all && !q.gone); if (q.wide) on(q.wide.it, all && !q.wide.gone); }
-    this.clear(look, target, real); for (const b of this.boards) this.stays(b, w.gone.has(b.floor), dt);
+    this.clear(look, target, real); for (const b of this.boards) this.stays(b, w.gone.has(b.floor) || (!!b.mat && (1 - (w.lifts.get(b.mat.id) ?? 0)) * (b.mat.high[1] - b.mat.low[1]) < LID), dt);
     for (const q of this.topples) {
       if (w.did(q.id) && q.t < 1) { q.t = Math.min(1, q.t + dt / TOPPLE); if (q.t === 1) for (const u of [-0.4, -0.15, 0.15, 0.4]) this.burst('dust', { x: q.mid[0] + q.dz * u * q.wide, y: q.mid[1] + 0.3, z: q.mid[2] + q.dx * u * q.wide }, 1, 2, 3); }
       const lies = q.t === 1; on(q.slope, lies && !q.whole); on(q.wall, !lies || q.whole); if (!lies || q.whole) { const k = q.t * q.t * q.turn; q.wall.rx = q.dz * k; q.wall.rz = -q.dx * k; }
