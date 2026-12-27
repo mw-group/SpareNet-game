@@ -46,8 +46,12 @@ const ELSE: Record<string, string> = {
 const OWN: Record<string, string> = { sword: 'sword' };
 
 /** How a shield sits on the left hand, as turns in degrees: before a raised arm, along the leg on a hanging one, upright on a bent one. */
-const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-45, 0, 0];
-const BEARING: Record<string, number[]> = { ...Object.fromEntries(['slab-down', 'slab-lie', 'slab-hit', 'slab-up'].map((n) => [n, [0, 0, 0]])), glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: RAISED, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
+const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-45, 0, 0], BACK_OF_ARM = [63, 90, 0];
+/** While he drinks it is pushed up on the back of his forearm, so that the fingers are free: metres from the grip. The large ones go lower; the umbrella is put away. */
+const PUSHED: Record<string, number[]> = { 'paving-shield': [0.125, -0.219, -0.429], casement: [0.125, -0.246, -0.483] }, PUSH = [0.095, -0.155, -0.305];
+/** The bottle on its cord behind his left hip, and in his fingers between these seconds of the drink (art-tool/models/sw-flask/belt). */
+const BELT = { x: 0.125, y: 0.0789, z: 0.0526, rx: 176 }, FINGERS = { y: 0.0059, z: 0.0116, rx: -27 }, SIP = [0.26, 0.97];
+const BEARING: Record<string, number[]> = { ...Object.fromEntries(['slab-down', 'slab-lie', 'slab-hit', 'slab-up'].map((n) => [n, [0, 0, 0]])), glide: OVER, guard: RAISED, 'guard-walk': RAISED, 'guard-hit': RAISED, poke: RAISED, drink: BACK_OF_ARM, roll: RAISED, 'roll-light': RAISED, 'roll-heavy': RAISED, idle: HANGING, walk: HANGING, jog: HANGING, run: HANGING };
 
 /** What is thrown out of a heap of furniture, how large; when it is taken up, let go and down, and how high the hands are then. */
 export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-clock', 0.24]]; const LAIN = 0.7, TAKEN = 0.3, GONE = 0.62, DOWN = 0.9, HANDS = 1.49;
@@ -55,7 +59,7 @@ export const JUNK: [part: string, size: number][] = [['p-chair', 0.42], ['p-cloc
 /** Whose clips a weapon has where it has none of its own: those of its kind (docs/ARMS.md). A sword's are without a name before them. */
 const KIN: Record<string, string> = { rule: 'great', 'minute-hand': 'great', 'lead-cutter': 'great', hook: 'axe', 'kindling-axe': 'axe', pendulum: 'maul', plumb: 'maul', 'smoothing-iron': 'maul', 'hand-scale': 'maul', 'push-board': 'maul', 'rope-spool': 'maul', 'coat-stand': 'pole', 'prop-post': 'pole', ladle: 'pole' };
 /** What is small and hangs in one hand is carried like the sword, however it strikes. */
-const SMALL = Object.fromEntries(['idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'jogL', 'jogR', 'jog-back', 'guard', 'guard-walk', 'toss', 'roll', 'roll-light', 'roll-heavy'].map((n) => [n, n]));
+const SMALL = Object.fromEntries(['drink', 'idle', 'ready', 'walk', 'jog', 'run', 'strafeL', 'strafeR', 'back', 'jogL', 'jogR', 'jog-back', 'guard', 'guard-walk', 'toss', 'roll', 'roll-light', 'roll-heavy'].map((n) => [n, n]));
 /** Blows that go another way than those of their kind, and the clip that goes theirs. */
 const LENT: Record<string, Record<string, string>> = {
   plumb: SMALL,
@@ -183,7 +187,7 @@ export class Figure {
   /** The same things as their files know them: they grow faint together when the eye is close behind him. */
   private whole: Faint; private in: Record<string, Faint | null> = { right: null, left: null }; private thrown: Faint | null = null; private step = 0;
   private faded(it: Thing, model: string): Faint { const f = new Faint(it, model); f.at(this.step); return f; }
-  faint(step: number): void { if (step === this.step) return; this.step = step; for (const f of [this.whole, this.in.right, this.in.left, this.thrown]) f?.at(step); }
+  faint(step: number): void { if (step === this.step) return; this.step = step; for (const f of [this.whole, this.in.right, this.in.left, this.thrown, this.flask?.belt, this.flask?.hand]) f?.at(step); }
 
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {
@@ -229,8 +233,18 @@ export class Figure {
   private forms = false;
   /** It lay on the ground before it died. */
   private lain = false;
-  private bears = [...BENT]; private plate: Thing | null = null;
-  private bear(): void { const t = this.tool.left, b = this.bears; if (t && this.plate) { t.rx = b[0]; t.rz = b[2]; this.plate.ry = b[1]; } }
+  private flask: { belt: Faint; hand: Faint } | null = null;
+  /** What hangs at his belt: a bottle with something in it, an empty one, or null as long as he has none. */
+  bottle(full: boolean | null): void {
+    if (full === null) { if (this.flask) { this.flask.belt.it.remove(); this.flask.hand.it.remove(); this.flask = null; } return; }
+    const add = (joint: string, at: object): Faint => this.faded(this.stage.add('held-flask', { parent: this.man.joint(joint), ...at }), 'held-flask'), f = this.flask ??= { belt: add('skirtB', BELT), hand: add('gripL', FINGERS) };
+    const b = this.body, sips = !!b && b.stance === 'act' && b.move === 'drink' && b.t > SIP[0] && b.t < SIP[1];
+    // The last sip is still in it until it is back at the belt.
+    const wet = full || (!!b && b.stance === 'act' && b.move === 'drink');
+    for (const [q, cord, on] of [[f.belt, '-cord', !sips], [f.hand, '', sips]] as const) { q.it.visible = on; for (const c of ['', '-cord']) { q.show('full' + c, c === cord && wet); q.show('dry' + c, c === cord && !wet); } }
+  }
+  private pushed = 0; private bears = [...BENT]; private plate: Thing | null = null;
+  private bear(): void { const t = this.tool.left, b = this.bears; if (t && this.plate) { t.rx = b[0]; t.rz = b[2]; this.plate.ry = b[1]; const at = PUSHED[this.held.left] ?? PUSH, k = this.pushed; t.x = at[0] * k; t.y = at[1] * k; t.z = at[2] * k; } }
 
   private clip(name: string): string {
     let c = this.known.get(name); if (c !== undefined) return c;
@@ -382,7 +396,7 @@ export class Figure {
     const fade = b.stance === 'dead' && this.lain ? (this.shape.foe?.rises ? 0.8 : 0.35) : timed ? (b.stance === 'act' && !rolls ? (foe && this.ran ? 0.15 : 0.09) : foe && (this.once || b.stance === 'dead' || b.stance === 'open') || (!foe && this.once && this.once !== 'land') ? 0.14 : w.name === 'climb' ? 0.2 : rolls ? 0.08 : 0.05) : this.pivot > 0 ? (foe ? Math.max(0.6, Math.min(2, (this.shape.foe!.pace[foot] ?? 1) * 0.55)) : 0.6) : still ? 0.3 : foe && !this.ran ? 0.28 : 0.18;
     this.man.play(clip, { loop: !timed, fade, restart: anew, flow: !timed }); if (!timed && clip !== from) this.enter(b, w.name, from, at, still); this.ran = !timed;
     const pace = w.speed ?? 1; this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(QUICK.includes(w.name) ? 2 : 1.7, Math.abs(pace))) * (pace < 0 ? -1 : 1);
-    if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
+    if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); const sips = !this.shape.foe && w.name === 'drink'; this.pushed += ((sips ? 1 : 0) - this.pushed) * k; const away = sips && this.held.left === 'umbrella'; if (this.plate.visible === away) this.plate.visible = !away; this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
     if (timed) this.man.time = w.at as number; this.swing(timed ? clip : '', w.at ?? 0, anew); this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && !this.hung && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
     // He leans far into a blow. Close before a wall he is drawn a little further back, so that his head does not go into the stone; the rules know nothing of it.

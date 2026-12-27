@@ -9,7 +9,7 @@ const PARTS: Record<string, string[]> = {
   'held-lid': ['shield'], 'held-maul': ['sw-maul'], 'held-ladle': ['ladle', 'lead'], 'held-casting-spike': ['spike'], 'held-hand-scale': ['still', 'swung'], 'held-smoothing-iron': ['iron', 'sole'], 'held-prop-post': ['prop'],
   'held-lead-cutter': ['great'], 'held-kindling-axe': ['axe'], 'held-push-board': ['board'], 'held-rope-spool': ['spool', 'end'], 'held-rust-knife': ['knife'], 'held-quilt': ['quilt'], 'held-half-mold': ['mold', 'print'], 'held-paving-shield': ['slab'],
   'held-pole': ['sw-pole'], 'held-rule': ['great'], 'held-minute-hand': ['great'], 'held-hook': ['axe'], 'held-shears': ['knife'], 'held-dial': ['sw-dial'], 'held-plumb': ['held', 'line', 'bob'], 'held-pendulum': ['sw-pendulum'], 'held-coat-stand': ['sw-coatstand'], 'held-umbrella': ['closed', 'open'],
-  'held-casement': ['frame', 'glass', 'shards'], 'held-pillow': ['sw-pillow'],
+  'held-casement': ['frame', 'glass', 'shards'], 'held-pillow': ['sw-pillow'], 'held-flask': ['full', 'dry', 'full-cord', 'dry-cord'],
 };
 /** Metres between the eye and his head at which each step begins, how far it must go back before the step ends, and nearer than what the eye is inside him. */
 const STEPS = [1.2, 0.8], BACK = 0.1, INSIDE = 0.25;
