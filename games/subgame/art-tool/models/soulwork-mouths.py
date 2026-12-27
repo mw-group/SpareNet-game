@@ -1,4 +1,4 @@
-# Writes the briefs of the two round openings of the chain and of the high rack of the foundry (docs/BESIDE.md, chapters 8 and 5): python3 art-tool/models/soulwork-holes.py
+# Writes the briefs of the two round openings of the chain and of the high rack of the foundry (docs/BESIDE.md, chapters 8 and 5): python3 art-tool/models/soulwork-mouths.py
 import json, os
 here = os.path.dirname(os.path.abspath(__file__))
 def brief(n): return json.load(open(f'{here}/{n}.json'))
@@ -12,7 +12,7 @@ lip = 'Round the opening the iron is bent over into a thick round lip: on both f
 b['models'] = [
  {'name': 'sw-oval', 'triangles': 420, 'what': 'An iron plate x -5..5, y -0.3..0.3, height 0..4.1 with a lying oval opening in the middle, 9.0 wide and 3.5 high (inside the lip), its middle at height 2.05, from 0.3 to 3.8, so that the lip just fits below and above. At least 40 steps round the oval, finer at the two narrow ends. ' + lip, 'far': FAR.format(90)},
  {'name': 'sw-round', 'triangles': 300, 'what': 'The same made as a circle: a plate x -2.4..2.4, y -0.3..0.3, height 0..4.2, a round opening 3.7 across (inside the lip), its middle at height 2.1, from 0.25 to 3.95. At least 28 even steps round the circle. ' + lip, 'far': FAR.format(70)}]
-save('sw-holes', b)
+save('sw-ironmouth', b)
 
 b = brief('sw-cast-2'); b['size'] = 'The player, 1.8 m tall with real human proportions, walks right along it and also sees it across a well 30 metres wide. In the game it is also set up narrower, x multiplied by 0.75: nothing may look wrong then. Everything must stay calm when the camera moves: ink strokes at least 3 cm broad.'
 b['what'] += '\nTHIS TIME ONE THING: the high rack at the right side of refs/foundry.jpg, three boards one above the other, taller than two men, where the castings stand one by one. The castings themselves exist already and are put on it by the engine: MAKE THE RACK EMPTY, without any casting.'
