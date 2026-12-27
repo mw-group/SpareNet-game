@@ -124,6 +124,8 @@ export function upright(w: Wall, color = hue(WALLS, w.look, '#7d7972')): Part {
   return { kind: 'box', size: [Math.hypot(dx, dz), w.y1 - w.y0, w.t], at: [(w.a[0] + w.b[0]) / 2, (w.y0 + w.y1) / 2, (w.a[1] + w.b[1]) / 2], turn: [0, Math.atan2(-dz, dx) * DEG, 0], color };
 }
 
+interface Walks { way: number; rest: number; pace: number; halt: boolean; talks: boolean; chain: (walks: boolean) => void }
+const FIRST = { way: 1, rest: 0, pace: 0, halt: false, talks: false };
 /** How long what people do once takes, in seconds. */
 const ONCE: Record<string, number> = { flinch: 1.2, read: 2.6, give: 2.4, bow: 1.8, gives: 2.8, lifts: 3 };
 const kitOf = (a: Area): string => a.kit ?? a.id;
@@ -494,7 +496,7 @@ export class Scene {
   private ropes: Thing[] = []; private lead: { it: Thing; rope: Thing } | null = null; private leadOf = ''; private leadAt = 0;
   /** The plumb on its way down beside the lift `id`: 1 above, 0 in its hollow. Without a name it is over. */
   plumb(id: string, k: number): void { this.leadOf = id; this.leadAt = k; }
-  private people: { /** The place he sits or stands at, and himself, once his file is there. */ it: Thing; man?: Thing | null; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number; /** The gift is out of the house: he sits otherwise from then on. */ given?: boolean }[] = [];
+  private people: { /** The place he sits or stands at, and himself, once his file is there. */ it: Thing; man?: Thing | null; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number; /** Those who walk up and down: which way, how long they still rest, how fast they are, and whether they stand because of him. */ walks?: Walks; /** The gift is out of the house: he sits otherwise from then on. */ given?: boolean }[] = [];
   /** Who is speaking with the hero now, '' if nobody. */
   speaker = '';
   /** The talk is over, to its last word. */
@@ -514,8 +516,8 @@ export class Scene {
     for (const p of this.people) {
       const w = this.world, who = p.place.who; if (w.folk?.gone(who, w.deeds)) { if (this.seenOnce && !p.it.visible) w.unseen.add(who); } else if (w.unseen.has(who) && (!this.seenOnce || !this.inView(p.it, look))) w.unseen.delete(who);
       const it = p.it, of = PEOPLE[p.place.who], there = (this.world.there(p.place) && (!of || this.shown(p, look, dt))) || (it.visible && this.seenOnce && this.inView(it, look)); if (it.visible !== there) it.visible = there;
-      if (of && !p.man && this.near.has([of.model])) { if (of.hung) { this.chain.men(it, true, this.speaker === who, dt); continue; } p.man = this.stage.add(of.model, { parent: it }); if (of.stands) this.chain.short(it); } const man = p.man; if (!there || !man?.clips.length) continue;
-      if (of?.stands) { man.play(of.stands, { loop: true, fade: 0.25 }); continue; }
+      if (of && !p.man && this.near.has([of.model])) { if (of.hung) { this.chain.men(it, true, this.speaker === who, dt); continue; } p.man = this.stage.add(of.model, { parent: it }); p.walks = of.strolls ? { ...FIRST, chain: this.chain.short(p.man) } : undefined; } const man = p.man; if (of?.strolls && man?.clips.length) this.strolls(p, man, of.strolls, dt); if (!there || !man?.clips.length) continue;
+      if (of?.strolls) continue;
       const far = Math.hypot(it.x - h.x, it.z - h.z), b = of?.bears; if (b && !p.given && !p.clip && w.did(b.after) && Math.abs(it.y - h.y) < 1.5 && (this.speaker === who || (far < 7 && this.inView(it, look)))) { p.given = true; p.clip = b.clip; p.t = 0; }
       if (!p.clip && blade && !(b && p.given) && h.t < 0.3 && Math.hypot(it.x - h.x, it.z - h.z) < 2.6 && Math.abs(it.y - h.y) < 1.5) { p.clip = 'flinch'; p.t = 0; }
       if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
@@ -525,6 +527,15 @@ export class Scene {
       const g = of?.gift; if (g) man.show(g.mesh, p.clip === g.clip && p.t > g.seen[0] && p.t < g.seen[1]);
       if (b) { const up = !!p.given && (p.clip !== b.clip || p.t >= b.at); man.show(b.block, !up); man.show(b.load, up); }
     }
+  }
+  /** Up and down a straight way between two x, one metre a second, with a rest at each end. They stand while he is close or talks to them, and he talks to them wherever they are. */
+  private strolls(p: Scene['people'][number], man: Thing, [from, to]: readonly [number, number], dt: number): void {
+    const g = p.walks, it = p.it, h = this.world.hero; if (!g) return; const far = Math.hypot(it.x - h.x, it.z - h.z) + Math.abs(it.y - h.y) * 2;
+    g.halt = this.speaker === p.place.who || far < (g.halt ? 4.5 : 3); g.talks = far < (g.talks ? 9 : 8); const turn = (((g.way * 90 - it.ry) % 360) + 540) % 360 - 180, still = g.halt || g.rest > 0, turns = !still && Math.abs(turn) > 1;
+    if (!g.halt && g.rest > 0) g.rest -= dt; g.pace = still ? 0 : Math.min(turns ? 0.6 : 1, g.pace + dt * 2);
+    if (turns) it.ry += Math.sign(turn) * Math.min(Math.abs(turn), 90 * dt);
+    else if (!still) { it.x += g.way * g.pace * dt; if (g.way > 0 ? it.x >= to : it.x <= from) { it.x = g.way > 0 ? to : from; g.way = -g.way; g.rest = 5; } p.place.at[0] = it.x; }
+    man.speed = still ? 1 : Math.max(0.4, g.pace); man.play(still ? 'stand' : g.talks ? 'walk-talk' : 'walk', { loop: true, fade: 0.3 }); g.chain(!still);
   }
   /** Not in the first moment of a play or after waking: nobody has seen them there yet. */
   private seenOnce = false;

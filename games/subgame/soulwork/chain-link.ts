@@ -20,6 +20,8 @@ const LIGHT = 3.66, HEAVY = -1.75, LOOK = 90;
 const BENT = 2, LANDS: [t: number, light: V, heavy: V][] = [[2, [0, 3.16, 0], [0, -1.25, 0]], [2.25, [-0.02, 3.12, 0.22], [0.01, -1.22, 0.29]], [2.5, [-0.08, 3.07, 0.76], [0.02, -1.17, 0.84]], [2.75, [-0.14, 3.01, 1.46], [0.01, -1.08, 1.54]], [3, [-0.18, 2.77, 1.99], [-0.05, -0.57, 1.85]], [3.25, [-0.17, 2.34, 2.17], [-0.08, 0.19, 1.92]], [3.5, [-0.12, 1.67, 1.79], [-0.08, 1, 1.74]], [3.75, [-0.11, 1.16, 1.36], [-0.08, 0.9, 1.39]], [4, [-0.11, 0.92, 1.09], [-0.09, 0.81, 1.14]]];
 /** Their cuffs as they stand in the street, and how far the chain between them hangs down. */
 const STAND: [V, V] = [[-0.03, 1.04, 0.23], [0.06, 1.07, 0.16]], SAG = 0.42;
+/** The same while they walk: farther apart, so it hangs less deep. */
+const WALK: [V, V] = [[-0.17, 1, 0.29], [0.165, 0.96, 0.005]], LESS = 0.34;
 /** Metres at which the two first look at him. */
 const NOTICE = 7;
 /** How far off it is seen. */
@@ -37,8 +39,8 @@ function links(from: number, to: number): Part[] {
 
 type V = [number, number, number];
 /** A short piece that hangs down between two hands. */
-function loop(a: V, b: V): Part[] {
-  const n = 9, at = (k: number): V => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - SAG * 4 * k * (1 - k), a[2] + (b[2] - a[2]) * k];
+function loop(a: V, b: V, sag: number): Part[] {
+  const n = 9, at = (k: number): V => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - sag * 4 * k * (1 - k), a[2] + (b[2] - a[2]) * k];
   return Array.from({ length: n }, (_, i): Part => { const p = at(i / n), q = at((i + 1) / n), x = q[0] - p[0], y = q[1] - p[1], z = q[2] - p[2], long = Math.hypot(x, y, z); return { kind: 'box', size: i % 2 ? [WIDE * 0.55, long * 1.1, THICK * 0.8] : [THICK * 0.8, long * 1.1, WIDE * 0.55], at: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], turn: [Math.asin(z / long) * 180 / Math.PI, 0, Math.atan2(-x, y) * 180 / Math.PI], color: PAINT[i % PAINT.length] }; });
 }
 
@@ -52,8 +54,11 @@ export class ChainLink {
   men(it: Thing, seen: boolean, talks: boolean, dt: number): void { const s = this.stands ??= { talks, seen, near: false, looks: 9, it }; s.talks = talks; s.it = it; s.looks += dt; }
   /** Their file goes. */
   strip(): void { this.two?.light.remove(); this.two?.heavy.remove(); this.two = null; this.stands = null; }
-  /** What hangs between them where they stand on the ground. */
-  short(at: Thing): void { this.stage.model('chain-short', loop(...STAND)); this.stage.add('chain-short', { parent: at }); }
+  /** What hangs between them where they are on the ground; it goes with `man`. The answer sets which of the two it is. */
+  short(man: Thing): (walks: boolean) => void {
+    this.stage.model('chain-short', loop(...STAND, SAG)); this.stage.model('chain-walks', loop(...WALK, LESS)); const a = this.stage.add('chain-short', { parent: man }), b = this.stage.add('chain-walks', { parent: man, visible: false });
+    return (walks) => { if (b.visible !== walks) { b.visible = walks; a.visible = !walks; } };
+  }
   private pose(q: One, h: World['hero'], k: number, fall: number, rise: number, up: boolean, down: boolean): void {
     const s = this.stands; if (!s) return; const make = (own: string, other: string): Thing => { const t = this.stage.add('pair', { x: q.x, z: q.z, ry: LOOK }); t.show(other, false); t.show(own, true); return t; }, { light, heavy } = this.two ??= { light: make('light', 'heavy'), heavy: make('heavy', 'light') };
     const near = Math.hypot(h.x - q.x, h.z - q.z) < NOTICE && Math.abs(h.y - q.y) < 2; if (near && !s.near && !q.end) s.looks = 0; s.near = near;
