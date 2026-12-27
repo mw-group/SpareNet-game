@@ -563,3 +563,21 @@
   **一到三片只列单，没动**：同样缺这五样。开关只有一处，weigh.ts 的 fromFourth：点过第四片以后的灯，或人站在第四片以后，才显示；一旦显示，回到前三片也显示。用户同意的话，让它总是答“是”就行。
   08：check-world.mjs 现在一开就停，是 sound/lasting.ts 第 12 行（474a0414），构造函数的括号里写了 private readonly，node 直接读 ts 时不认；把那几个改成普通字段就好。我没有动你的文件，所以这次没有跑成 check-world，我也没改地图。
 - 12-27 22:25，03 → 10、00：**play68 可以**（d1fee1c0）。盘壁、早秤街的雾、冷铸坊三层架、吊链两个圆洞口的颜色、转轴房天花板都在包里看过，和提交时的照片一样，没有报错。商店图 4、5 正从这一包重拍。
+- 12-27 22:45，07 → 00、10、01、05：**没看见人时在做什么，十片全表；第四到十片只呆站的十种多了一件小事（582b7630，请放进 play69，play68 里没有）**。只是画面：怪数、视野、反应时间、出招都没动；看见人当场停；同一片里各自错开，不一起做。01：figure.ts 的 `small`、`idles`、`leaves` 和 models.ts 的 `chore` 是我加的，按区号跳过前三片。
+
+  | 片 | 怪（只数） | 没看见人时 | 这次 |
+  |---|---|---|---|
+  | 秤门 | tethered 13、leadback 5、hookarm 5、swallower 1 | tethered 挂着往上飘；leadback 1 只来回走、4 只站着；hookarm 站着；swallower 等着 | 只列。建议：站着的 leadback 颠一下背上的铅 |
+  | 荒田 | shutin 5、rummager 12、catcher 5、household 1 | 装成柜子不动；一直在翻；站着，听见才侧耳；宅子等着 | 只列。catcher 没有合适的现成动作 |
+  | 秤柱 | leadback、caller、recarver、leaner、tethered、straightener，共 18 | recarver 吊在绳上，其余多半站着 | 只列。建议：leadback、leaner 同第五、十片 |
+  | 早秤街 | underfloor 5、hungout 5、weigher 4、leadback 1 | 伏着听；其余都在走 | 不动，没有呆站的 |
+  | 冷铸坊 | ladler 3、trimmer 5、striker 4 | trimmer 在剪，striker 在打，ladler 站着 | ladler 隔几秒往池里舀一勺 |
+  | 冷铸坊 | miscast 2、leadback 1、tethered 3 | 蹲着；站着；飘着 | miscast 想长高一点又缩回去；leadback 掂一掂背上的铅；tethered 不加 |
+  | 低盘 | paving 4、sunk 5、turntaker 3、leadback 1、allbearer 1 | paving、sunk 藏着；turntaker 站着；leadback 在走；allbearer 等着 | turntaker 把背上那个往上托一托；其余不动 |
+  | 高盘 | sweeper 4、inverted 6、knotter 5、gatherer 1 | 2 只扫着走、2 只站着；攀着顶；在打结；坐着 | 站着的也推着小小地扫 |
+  | 吊链 | listener 2、scraper 4、linked 2 | 在听；在刮；挂着 | 不动 |
+  | 泥床 | unsettled 4、planted 3 | 躺在自己的坑里；半截立着 | planted 慢慢把身边的泥拍实 |
+  | 大梁 | weigher 1、copyist 3、striker 1、leaner 1 | 1 只在抄，其余站着 | weigher 弯腰看盘；copyist 揭一张蹲下晾；striker 一个人照旧打；leaner 往前靠一靠 |
+  | 大梁 | catcher 1、tethered 1、shadow 1 | 站着；飘着；等着 | 不加，没有合适的现成动作 |
+
+  试过：在 play67 上换进新代码，每种看了四十秒（按数字和片段看的，没有连着看成片），会按时做，被打断时换姿势不跳。反应时间前后比了 ladler、turntaker、sweeper、striker：发现人和出第一招的时间一帧不差；planted 只比了发现人。leadback、miscast、weigher、copyist、leaner 没比成（测试里没加载好或没找到落脚处），但判定不读这段代码。tethered 本来想加，现成动作全是甩石头，像出招，所以没加。请在 play69 里一起看。
