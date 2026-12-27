@@ -164,6 +164,8 @@ slope(35, -178, 38.6, -164, 9, 16, 's', 'steps', { thick: 0.8 }); wall(35, -178,
 pad(34.4, -164, 40, -154, 9, 'rock', THICK); wall(34.4, -164, 34.4, -154, 9, 5.8, ROCK); low(40, -164, 40, -154, 9); low(38.6, -164, 40, -164, 9); low(34.4, -154, 36, -154, 9); low(37.8, -154, 40, -154, 9); cliff(39.2, -164, 39.2, -154, -60, 9);
 foe('under-1', 'tethered', 38.4, 9, -158, 190);
 sign('board-bridge', 38.8, 9, -155.2, 180);
+// Two ends of long ways round that had nothing: the corner outside the gallery, and the top of the wall beside the stairs, from where one sees the low pan.
+sign('look-slip', 17.4, 8, -210.8); sign('look-pansight', 35, 15.6, -164.9);
 pad(36, -154, 37.8, -138, 9, 'planks', { thick: 0.2, bears: 0 });
 pad(33.4, -138, 42, -126, 9, 'rock', THICK); wall(33.4, -138, 33.4, -126, 9, 5.8, ROCK); low(42, -138, 42, -126, 9); low(33.4, -126, 42, -126, 9); low(37.8, -138, 42, -138, 9); low(33.4, -138, 36, -138, 9); cliff(41.2, -138, 41.2, -126, -60, 9);
 person('scribe', 'scribe', 39.5, 9, -129, 250); t.body(39.5, 9, -129, 250, 0.82, -0.24, 0.4, 1.3); // one may walk over the papers

@@ -286,8 +286,8 @@ for (const l of SHORE) for (let i = 0; i < l.length; i += 2) {
 {
   const PARTS = new URL('../../assets/parts/', import.meta.url), up = LAND.points.map(() => [0, 0, 0]), CUT = 80, chunks = new Map(), skin = { rows: [], faces: [] };
   LAND.tris.forEach((q) => { const [a, b, c] = q.map((i) => LAND.points[i]), n = [(b[2] - a[2]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[2] - a[2]), (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]), (b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0])], s = n[1] < 0 ? -1 : 1; for (const i of q) for (let k = 0; k < 3; k++) up[i][k] += n[k] * s; });
-  /** As soft as painted: only half of what the slope would take from the light. */
-  const lit = up.map(([x, y, z]) => { const v = [x / y * 0.55, 1, z / y * 0.55], l = Math.hypot(...v); return v.map((q) => q / l); });
+  /** As soft as painted: only half of what the slope would take from the light. The outermost line is as light as the banks (models.ts, bank-0), which have no light and shade: leaning that far away from the sun, every point of it is; or a straight edge shows where they meet. */
+  const RIM = [0.08, 1, 0.03], lit = up.map(([x, y, z], i) => { const v = i < corners.length && (i % N === 0 || i % N === SIDES) ? RIM : [x / y * 0.55, 1, z / y * 0.55], l = Math.hypot(...v); return v.map((q) => q / l); });
   LAND.tris.forEach((q) => { const [x, z] = [0, 1].map((k) => (LAND.points[q[0]][k] + LAND.points[q[1]][k] + LAND.points[q[2]][k]) / 3), k = `${Math.floor(x / CUT)},${Math.floor(z / CUT)}`; if (!chunks.has(k)) chunks.set(k, []); chunks.get(k).push(q); });
   if (chunks.size !== 16) throw new Error('models.ts knows mudland-0 to 15, here are ' + chunks.size);
   let n = 0; for (const [k, list] of chunks) {

@@ -208,6 +208,7 @@ block(-197, -93.2, -195, -89.8, 0, 0.8, 'table'); // The one that is drawn back 
 for (const [x, z, yaw] of [[-200.3, -95.8, 290], [-201, -87.4, 215], [-193.9, -91.6, 250]]) { block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0, 0.8, 'chair'); prop('p-chair', x, 0, z, yaw); } sign('look-seat', -193.2, 0, -91.6, 90);
 walls(-196, -103, -190, -97, 0, 0.7, { look: 'chairs', t: 0.2 }); pad(-195.8, -102.8, -190.2, -97.2, 0.04, 'mud', { thick: 0.1 }); block(-191.05, -100.2, -190.95, -99.8, 0, 1.2, 'wood'); sign('look-plot', -189, 0, -100, 90);
 sign('look-path', -174, 0, -111, 270);
+sign('look-doornumber', -88.9, 0, 46.5, 0); sign('look-onechair', -159, 0, -0.5, 270);
 // One person wide to the eye, four metres to the feet. It is straight; the plain lies on both sides, and nobody has walked there.
 // What stops the feet is not seen; what is seen is a soft bank of earth, trodden up and slumped, nowhere as high as a knee for long.
 wall(-176, -109.6, -24.4, -109.6, 0, 1.2, { t: 0.8, look: 'unseen' }); wall(-198, -114.4, -24.4, -114.4, 0, 1.2, { t: 0.8, look: 'unseen' });

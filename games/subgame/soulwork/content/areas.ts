@@ -533,6 +533,8 @@ const areas: Area[] = [
       {"id":"look-pan","at":[14.4,2,-224.4],"yaw":0},
       {"id":"board-cliff","at":[24,8,-199],"yaw":180},
       {"id":"board-bridge","at":[38.8,9,-155.2],"yaw":180},
+      {"id":"look-slip","at":[17.4,8,-210.8],"yaw":0},
+      {"id":"look-pansight","at":[35,15.6,-164.9],"yaw":0},
       {"id":"look-view","at":[35.1,24,-112],"yaw":90},
       {"id":"look-stool","at":[-1.6,24,-96.6],"yaw":180},
       {"id":"board-leaving","at":[-7,24,-62],"yaw":90},
@@ -1145,6 +1147,8 @@ const areas: Area[] = [
       {"id":"look-seat","at":[-193.2,0,-91.6],"yaw":90},
       {"id":"look-plot","at":[-189,0,-100],"yaw":90},
       {"id":"look-path","at":[-174,0,-111],"yaw":270},
+      {"id":"look-doornumber","at":[-88.9,0,46.5],"yaw":0},
+      {"id":"look-onechair","at":[-159,0,-0.5],"yaw":270},
     ],
     props: [
 ...([
