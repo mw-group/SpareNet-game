@@ -1228,6 +1228,7 @@ export class Runtime {
       },
       audio: {
         play: (name, opts) => rt.clip('sounds', name, (c) => { if (!rt.ownShot(c, opts)) rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.sound); rt.live.sound(c, opts?.volume ?? 1); }),
+        echo: (place, fade) => { rt.loops.levels(rt.bindings.sound, rt.bindings.music); rt.loops.echo(place, fade); },
         music: (name, opts) => {
           rt.music.stop();
           rt.musicWanted = name;
@@ -1321,16 +1322,17 @@ export class Runtime {
   }
 
   /** Plays a one-shot sound without Cocos, in a game that asks for what Cocos cannot do. False: Cocos is to play it. */
-  private ownShot(c: AudioClip, opts?: { volume?: number; rate?: number }): boolean {
-    if (!this.def.soundPitch) return false;
+  private ownShot(c: AudioClip, opts?: { volume?: number; rate?: number; echo?: number }): boolean {
+    const pitch = !!this.def.soundPitch;
+    if (!pitch && !this.loops.echoes) return false;
     const buffer = decoded(c);
     if (!buffer) {
-      if (!this.toldShot) console.warn('[mw] audio.play: the decoded sound was not found in the clip of this Cocos version; Cocos plays the sounds, without pitch');
+      if (!this.toldShot) console.warn('[mw] audio.play: the decoded sound was not found in the clip of this Cocos version; Cocos plays the sounds, without pitch and echo');
       this.toldShot = true;
       return false;
     }
     this.loops.levels(this.bindings.sound, this.bindings.music);
-    return this.loops.once(buffer, opts?.volume ?? 1, opts?.rate ?? 1);
+    return this.loops.once(buffer, opts?.volume ?? 1, pitch ? opts?.rate ?? 1 : 1, opts?.echo ?? 1);
   }
   private toldShot = false;
 

@@ -365,9 +365,28 @@ export interface Track {
   stop(fade?: number): void;
 }
 
+/** How a place answers a sound. */
+export interface Echo {
+  /** Seconds until nothing is left of a sound: 0.4 a small room, 2 a hall of stone, 3 a well. */
+  seconds: number;
+  /** Hz above which the echo is dull; it grows duller as it dies. 1500 muffled, 3500 stone, 6000 iron. Default 3500. */
+  bright?: number;
+  /** How loud it is beside the sound itself, 0 to 4. */
+  level: number;
+  /** Seconds before it begins, up to 0.2: the far wall of a wide place. Default 0. */
+  wait?: number;
+}
+
 export interface Audio {
-  /** Plays a sound once. `rate` (0.25 to 4) is its pitch and speed, only in a game with `GameDef.soundPitch`. */
-  play(sound: string, opts?: { volume?: number; rate?: number }): void;
+  /** Plays a sound once. `rate` (0.25 to 4) is its pitch and speed, only in a game with `GameDef.soundPitch`. `echo` (0 to 1, default 1) is how much of it goes into the echo of the place. */
+  play(sound: string, opts?: { volume?: number; rate?: number; echo?: number }): void;
+  /**
+   * The echo of the place the player is in, for the sounds of `play`; `null` for none. Until a game calls this there is
+   * none and nothing of it is made. It changes over `fade` seconds (default 1.5), and what still rings in the old place
+   * rings out there. Music, `loop` and `track` stay as they are. On a device played with fingers it is at most a second
+   * long and the same on both sides. It ends with the scene.
+   */
+  echo(place: Echo | null, fade?: number): void;
   music(name: string | null, opts?: { volume?: number; fade?: number }): void;
   /**
    * Starts a sound that repeats without a gap until it is stopped, and can be changed while it runs:

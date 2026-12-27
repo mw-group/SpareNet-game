@@ -1,9 +1,9 @@
 // Sounds that keep running and can be changed while they run (an engine tone, wind, tyres).
 // They go through the browser's Web Audio directly, because that is what gives a loop without
 // a gap and a pitch that can follow the game. Short one-shot sounds and music stay with Cocos, except in a game
-// that asks for something Cocos cannot do with them (GameDef.soundPitch).
+// that asks for something Cocos cannot do with them (GameDef.soundPitch, audio.echo).
 
-import type { Loop, Track } from '../api/core';
+import type { Echo, Loop, Track } from '../api/core';
 
 /** More voices than this at once are not started; the extra ones stay silent. */
 const MAX_VOICES = 8;
@@ -188,8 +188,13 @@ const NO_SONG: Track = { time: -1, length: 0, state: 'ended', volume: 0, stop() 
 /** A voice that makes no sound: returned when the sound is unknown or too many are running. */
 const SILENT: Loop = { playing: false, volume: 0, rate: 1, stop() {} };
 
-/** A one-shot sound on its way out. */
-interface Shot { src: AudioBufferSourceNode; gain: GainNode }
+/** A one-shot sound on its way out, and what of it goes into the echo. */
+interface Shot { src: AudioBufferSourceNode; gain: GainNode; send: GainNode | null }
+
+/** The echo of one place: what goes in at `into` comes out of `out`, drawn out over so many seconds. */
+interface Place { into: GainNode; wait: DelayNode; room: ConvolverNode; out: GainNode; seconds: number }
+/** The longest echo on a device played with fingers. */
+const SHORT = 1;
 
 export class Loops {
   private ac: AudioContext | null = null;
@@ -234,7 +239,7 @@ export class Loops {
    * A sound once, at its own pitch. False if it cannot be played here just now (no sound output, the player has not
    * touched the page yet, the game is paused): Cocos plays it then.
    */
-  once(buffer: AudioBuffer, volume: number, rate: number): boolean {
+  once(buffer: AudioBuffer, volume: number, rate: number, echo = 1): boolean {
     const ac = this.context();
     if (!ac || !this.out || this.held || ac.state !== 'running') return false;
     if (this.shots.length >= MAX_ONCE) this.hush(this.shots[0]);
@@ -244,9 +249,16 @@ export class Loops {
     gain.gain.value = clamp(volume, 0, 1);
     src.connect(gain);
     gain.connect(this.out);
-    const shot: Shot = { src, gain };
+    let send: GainNode | null = null;
+    if (this.place && echo > 0) {
+      send = ac.createGain();
+      send.gain.value = clamp(echo, 0, 1);
+      gain.connect(send);
+      send.connect(this.place.into);
+    }
+    const shot: Shot = { src, gain, send };
     this.shots.push(shot);
-    src.onended = () => { this.shots = this.shots.filter((s) => s !== shot); src.disconnect(); gain.disconnect(); };
+    src.onended = () => { this.shots = this.shots.filter((s) => s !== shot); src.disconnect(); gain.disconnect(); send?.disconnect(); };
     src.start();
     return true;
   }
@@ -257,6 +269,67 @@ export class Loops {
     const now = s.gain.context.currentTime;
     s.gain.gain.setTargetAtTime(0, now, 0.005);
     s.src.stop(now + 0.03);
+  }
+
+  /** True from the first echo a game asks for. */
+  echoes = false;
+  private place: Place | null = null;
+  /** The shapes made so far. */
+  private tails = new Map<string, AudioBuffer>();
+
+  /** Another place, over `fade` seconds: new sounds go into the new one, and what rings in the old one rings out by itself. */
+  echo(e: Echo | null, fade = 1.5) {
+    if (!e && !this.place) return;
+    const ac = this.context();
+    if (!ac || !this.out) return;
+    this.echoes = true;
+    const now = ac.currentTime, slow = Math.max(0.05, fade) / 3, old = this.place;
+    this.place = null;
+    if (old) {
+      old.into.gain.cancelScheduledValues(now);
+      old.into.gain.setTargetAtTime(0, now, slow);
+      // On the clock of the sound output, which stands still while the game is paused.
+      const over = now + fade + old.seconds + 0.5;
+      const look = () => {
+        if (ac.currentTime < over) { setTimeout(look, 500); return; }
+        for (const n of [old.into, old.wait, old.room, old.out]) n.disconnect();
+      };
+      setTimeout(look, 500);
+    }
+    if (!e) return;
+    const into = ac.createGain(), wait = ac.createDelay(0.2), room = ac.createConvolver(), out = ac.createGain();
+    const tail = this.tail(ac, e);
+    room.buffer = tail;
+    wait.delayTime.value = clamp(e.wait ?? 0, 0, 0.2);
+    out.gain.value = clamp(e.level, 0, 4);
+    into.gain.setValueAtTime(0, now);
+    into.gain.setTargetAtTime(1, now, slow);
+    into.connect(wait);
+    wait.connect(room);
+    room.connect(out);
+    out.connect(this.out);
+    this.place = { into, wait, room, out, seconds: tail.duration + wait.delayTime.value };
+  }
+
+  /** How a sound dies away there: a hiss that sinks and grows dull. It is never heard, it only gives what is heard its shape. */
+  private tail(ac: AudioContext, e: Echo): AudioBuffer {
+    const small = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    const seconds = clamp(e.seconds, 0.05, small ? SHORT : 6), bright = clamp(e.bright ?? 3500, 200, 12000), key = `${seconds} ${bright}`;
+    const had = this.tails.get(key);
+    if (had) return had;
+    const n = Math.round(seconds * ac.sampleRate), tail = ac.createBuffer(small ? 1 : 2, n, ac.sampleRate);
+    for (let c = 0; c < tail.numberOfChannels; c++) {
+      const data = tail.getChannelData(c);
+      let y = 0;
+      for (let i = 0; i < n; i++) {
+        const k = i / n;
+        y += (Math.random() * 2 - 1 - y) * (1 - Math.exp(-2 * Math.PI * bright * (1 - 0.7 * k) / ac.sampleRate));
+        // Down by 60 dB at the end, and the last tenth down to nothing.
+        data[i] = y * Math.exp(-6.9 * k) * Math.min(1, (1 - k) * 10);
+      }
+    }
+    this.tails.set(key, tail);
+    return tail;
   }
 
   private songs = new Set<Song>();
@@ -272,7 +345,7 @@ export class Loops {
   /** Lets the decoded sound of this file go. The next voice or song that wants it fetches and decodes it again. */
   drop(url: string) { this.buffers.delete(url); }
 
-  stopAll() { for (const v of [...this.live]) v.stop(0.05); for (const s of [...this.songs]) s.stop(0.05); }
+  stopAll() { this.echo(null, 0.3); for (const v of [...this.live]) v.stop(0.05); for (const s of [...this.songs]) s.stop(0.05); }
 
   /** The player's settings, 0 to 1 each: `sound` for repeating sounds, `music` for songs. */
   levels(sound: number, music: number) {
