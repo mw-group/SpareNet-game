@@ -25,6 +25,15 @@ Future<void> main() async {
   final state = AppState(deviceLang: Platform.localeName);
   await state.load();
   final notes = await startNotes();
+  // Notices follow the language the app is read in.
+  var followed = '';
+  void follow() {
+    if (state.lang == followed) return;
+    followed = state.lang;
+    notes.follow(followed);
+  }
+  follow();
+  state.addListener(follow);
   runApp(NendoryApp(state: state, api: Api(), ads: startAds(), notes: notes));
 }
 

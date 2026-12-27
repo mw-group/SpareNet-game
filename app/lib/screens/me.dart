@@ -89,7 +89,7 @@ class _PushState extends State<_Push> {
   }
 
   Future<void> _ask() async {
-    final ok = await widget.notes.askPush();
+    final ok = await widget.notes.askPush(Scope.of(context).lang);
     if (mounted) setState(() { _allowed = ok; _asked = true; });
   }
 

@@ -32,12 +32,36 @@ class Notes {
 
   /// Asks the player, with the system's own question, to allow notifications. The system asks only once:
   /// after a "no" the answer stays false until the player changes it in the phone's settings.
-  Future<bool> askPush() async {
+  /// With `lang` a "yes" also starts following the notices in that language.
+  Future<bool> askPush([String? lang]) async {
     if (!_on) return false;
     try {
-      return _granted(await FirebaseMessaging.instance.requestPermission());
+      final ok = _granted(await FirebaseMessaging.instance.requestPermission());
+      if (ok && lang != null) await follow(lang);
+      return ok;
     } catch (_) {
       return false;
+    }
+  }
+
+  /// The topics a notice can be sent to: everyone, and everyone reading one language.
+  static const String everyone = 'all';
+  static String readers(String lang) => 'lang_$lang';
+
+  /// Follows the notices for everyone and for the readers of `lang`, and no other language's. Does nothing
+  /// until the phone allows notifications. Notices are sent to these topics, so no list of devices is kept anywhere.
+  Future<void> follow(String lang, {List<String> langs = const ['en', 'ja', 'zh']}) async {
+    if (!_on) return;
+    try {
+      final m = FirebaseMessaging.instance;
+      if (!_granted(await m.getNotificationSettings())) return;
+      await m.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
+      await m.subscribeToTopic(everyone);
+      for (final l in langs) {
+        l == lang ? await m.subscribeToTopic(readers(l)) : await m.unsubscribeFromTopic(readers(l));
+      }
+    } catch (_) {
+      // Tried again at the next start.
     }
   }
 

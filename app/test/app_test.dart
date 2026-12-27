@@ -29,11 +29,12 @@ class FakeNotes extends Notes {
   FakeNotes() : super.none();
   bool allowed = false;
   int asked = 0;
+  String? askedIn;
 
   @override
   Future<bool?> pushAllowed() async => allowed;
   @override
-  Future<bool> askPush() async { asked++; return allowed = true; }
+  Future<bool> askPush([String? lang]) async { asked++; askedIn = lang; return allowed = true; }
 }
 
 /// A player who lives where the choice about advertising must stay within reach.
