@@ -404,7 +404,7 @@ export interface Audio {
   /**
    * The music, which repeats until other music or `null` is asked for. In a game with `GameDef.musicFade`: with `fade` the piece before goes out over so many
    * seconds while the new one comes in, and plays on until the new one has been fetched; without it the piece before stops
-   * at once. `join` lets the new piece begin at the place where the one before is, for pieces that share their bars.
+   * at once. The piece that plays already is not begun again when it is asked for with `fade`: only its volume moves. `join` lets the new piece begin at the place where the one before is, for pieces that share their bars.
    */
   music(name: string | null, opts?: { volume?: number; fade?: number; join?: boolean }): void;
   /**

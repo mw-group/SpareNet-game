@@ -555,6 +555,8 @@ export class Runtime {
   /** How far the music has come in, 0 to 1, and in how many seconds it does; and the pieces on their way out, each in a player of its own. */
   private musicIn = 1;
   private musicFade = 0;
+  /** The piece that plays was asked for again at another volume: where that goes, how much of it in a second, and where it is now. */
+  private musicMove: { to: number; speed: number; now: number } | null = null;
   private leaving: { player: AudioSource; volume: number; left: number; long: number }[] = [];
   private spare: AudioSource[] = [];
   private clips: Record<string, AudioClip | null> = {};
@@ -1385,6 +1387,12 @@ export class Runtime {
     if (!name) { this.musicOut(fade); this.live.song(null, 0); return; }
     this.fetch('music:' + name, () => {
       if (this.musicWanted !== name) return;
+      // The piece that plays already plays on. One that is on its way out is not in `music` any more, so it does begin again.
+      if (this.music.playing && this.music.clip && this.music.clip === this.clips['music:' + name]) {
+        this.musicMove = volume === this.musicVolume ? null : { to: volume, speed: Math.abs(volume - this.musicVolume) / fade, now: this.musicVolume };
+        this.live.song(this.music.clip, volume);
+        return;
+      }
       const clip = this.clips['music:' + name], long = clip ? clip.getDuration() : 0, at = join && this.music.playing && long > 0 ? this.music.currentTime % long : 0;
       this.musicOut(fade);
       if (!clip) return;
@@ -1401,6 +1409,7 @@ export class Runtime {
 
   /** The piece that plays goes out by itself; `music` is an empty player afterwards. */
   private musicOut(fade: number): void {
+    this.musicMove = null;
     const player = this.music;
     if (!player.clip || !player.playing) { player.stop(); return; }
     this.leaving.push({ player, volume: this.musicVolume * Math.sin(this.musicIn * Math.PI / 2), left: fade, long: fade });
@@ -1418,7 +1427,17 @@ export class Runtime {
 
   /** One frame of what comes in and goes out. */
   private fadeMusic(dt: number): void {
-    if (this.musicIn >= 1 && this.leaving.length === 0) return;
+    if (this.musicIn >= 1 && this.leaving.length === 0 && !this.musicMove) return;
+    const move = this.musicMove;
+    if (move) {
+      // Another piece has set a volume of its own since then: this move is over.
+      if (this.musicVolume !== move.now) this.musicMove = null;
+      else {
+        const step = move.speed * dt, left = move.to - move.now;
+        this.musicVolume = move.now = Math.abs(left) <= step ? move.to : move.now + Math.sign(left) * step;
+        if (move.now === move.to) this.musicMove = null;
+      }
+    }
     if (this.musicIn < 1) this.musicIn = Math.min(1, this.musicIn + dt / this.musicFade);
     for (const old of this.leaving) old.left -= dt;
     for (const old of this.leaving) if (old.left <= 0) this.hush(old.player);
