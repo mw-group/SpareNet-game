@@ -12642,6 +12642,14 @@
 "ruler1": -18.4,
 "ruler2": -18.4,
 "shade1": -20.5,
-"shade2": -20.4
+"shade2": -20.4,
+"bear1": -18.4,
+"bear2": -18.4,
+"bear3": -18.4,
+"bear-end": -18.4,
+"gather1": -18.4,
+"gather2": -18.4,
+"gather-end": -20.4,
+"whole": -22.4
 }
 }
