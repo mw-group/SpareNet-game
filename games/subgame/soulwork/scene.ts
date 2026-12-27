@@ -171,7 +171,7 @@ export function needs(a: Area, flat = false): string[] {
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
   if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow'); for (const q of a.lays ?? []) { out.add(q.model); if (!GROWN.test(q.model)) out.add(skinOf(q.model)); }
   if (a.ropes?.some((q) => !q.iron)) for (const n of ['p-robe-a', 'p-robe-b', 'p-knot-taut', 'p-knot-slack']) part(n);
-  if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.id === 'low') part('p-sinkfloor'); if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
+  if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.id === 'low') part('p-sinkfloor'); if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.links.some((l) => l.alone)) out.add('plummet'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
   { const n = KITS[kitOf(a)]?.board; if (n && a.signs?.some((q) => q.id.startsWith('board-'))) part(n); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
@@ -480,6 +480,7 @@ export class Scene {
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
     this.cords?.dress(s, a); // a check builds an area without them
     for (const l of a.links) if (l.kind === 'lift') {
+      if (l.alone) s.model('plummet', [{ kind: 'glb', name: 'plummet', color: '#d8dade' }], { image: sheetOf(kitOf(a), 'plummet'), fit: 'file' });
       const sinks = !!l.self && a.id === 'low', own = l.floats ? 'p-floatmat' : sinks ? 'p-sinkfloor' : glides(l) ? 'p-ropechair' : '';
       if (own && MODELS[own]) {
         s.model('plate-' + l.id, [{ kind: 'glb', name: own, ...(l.floats || sinks ? {} : { scale: [CHAIR, CHAIR, CHAIR] }) }], { image: sheetOf(kitOf(a), own), fit: 'file', twoSided: true }); /* What glides from one area into another is there on all of its way, whichever of them he is in. */ const free = l.floats || sinks ? {} : { parent: undefined }, it = s.add('plate-' + l.id, { ry: l.yaw, ...free }); this.lifts.push({ it, id: l.id }); this.ropes.push(s.add(null));
@@ -763,7 +764,7 @@ export class Scene {
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; const cable = this.cables.find((c) => c.id === l.id); on(l.it, l.id !== this.leadOf && (!cable || cable.it.visible)); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + (q.floats ? 0.05 : 0.02); l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });
     if (this.leadOf || this.lead) {
       const l = w.areas.flatMap((a) => a.links).find((q) => q.id === this.leadOf);
-      if (!this.lead) { s.model('plummet', [{ kind: 'cylinder', radius: 0.02, top: 0.3, height: 0.7, at: [0, 0.35, 0], color: '#33312f' }, { kind: 'cylinder', radius: 0.3, top: 0.12, height: 0.24, at: [0, 0.82, 0], color: '#474441' }]); this.lead = { it: s.add('plummet'), rope: s.add('rope') }; }
+      this.lead ??= { it: s.add('plummet'), rope: s.add('rope') };
       const { it, rope } = this.lead; on(it, !!l); on(rope, !!l);
       if (l) { const [x, z] = [l.low[0], l.low[2]]; it.x = rope.x = x; it.z = rope.z = z; it.y = l.low[1] + (l.high[1] - l.low[1]) * this.leadAt - 0.25; rope.y = it.y + 0.94; rope.scale(1, Math.max(0.1, l.high[1] + 6 - rope.y), 1); } else { it.remove(); rope.remove(); this.lead = null; }
     }
