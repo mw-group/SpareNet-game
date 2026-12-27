@@ -38,6 +38,8 @@ export class Ledger extends Leaf {
     const d = this.w.deeds, fits = (id: string): boolean => { const q = gear.slotOf(id); return !this.slot || q === this.slot || (q === 'ring1' && this.slot === 'ring2'); };
     if (kind === 'worn') this.list = SLOTS.map((k) => ({ id: d.worn[k] ?? '', slot: k }));
     else { const order = (id: string): number => KINDS.indexOf(kindOf(id) as (typeof KINDS)[number]) * 10 + SLOTS.indexOf(gear.slotOf(id) ?? 'ring2'), rank = (id: string): number => gear.SORTS.indexOf(gear.tables().weapons[id]?.sort ?? 'spear'); this.list = held(d).filter((id) => (kind === 'cat-all' || (kind === 'smith' ? !!gear.tables().weapons[id] : kindOf(id) === kind)) && fits(id)).sort((a, b) => order(a) - order(b) || rank(a) - rank(b)).map((id) => ({ id })); }
+    // Fingers where there were keys, or the other way round: fewer pictures go on a page, and the one he had stays marked.
+    const side = this.s.touch ? 4 : 5; if (side !== this.cols) { const i = this.page * this.cols * this.rows + Math.max(0, at); this.cols = this.rows = side; if (kind !== 'worn') { this.page = Math.floor(i / side ** 2); if (at >= 0) at = i % side ** 2; } }
     const per = this.cols * this.rows; if (at >= 0) this.page = Math.min(this.page, Math.max(0, Math.ceil(this.list.length / per) - 1)); this.draw(); const n = this.places.findIndex((p) => p.loose), to = Math.min(n + at, this.places.length - 1);
     if (n >= 0) this.mark(to, true); else { this.mark(Math.max(0, KINDS.indexOf(this.kind as 'worn')), true); this.about(null); }
   }
@@ -92,8 +94,9 @@ export class Ledger extends Leaf {
     const weighed = this.slot === 'right' && this.kind !== 'worn' && !!kind;
     const use = i?.use ? p.fit(x, touch ? 208 : 218, w, weighed ? (touch ? 88 : 78) : touch ? 120 : 108, s.pick(i.use), touch ? 27 : 20) : null, y = use ? Math.max(use.y + use.h / 2 + 14, touch ? 290 : weighed ? 300 : 312) : touch ? 214 : 226;
     // In the bag there is room for one line: what would change for him, above the steelyard.
-    const low = touch ? 482 : 484, tells = !weighed && this.kind !== 'worn' && q && own ? p.fit(x, 0, w, touch ? 36 : 50, weigh(s, d, q.deeds, { heavy: !up }), touch ? 24 : 18, INK) : null; if (tells) { tells.y = low - 4 - tells.h / 2; p.lay(tells); }
-    p.pic('line', x, y, w, 4, 0.5); if (weighed) this.against(id, x, y + (touch ? 9 : 14), w); else if (i) p.fit(x, y + 14, w, (tells ? low - tells.h - 10 : own ? low : 600) - y - 16, s.pick(i.text), touch ? 25 : 19, DARK, {});
+    // On a phone one short word goes to the right of the steelyard, so that the tale above keeps its size.
+    const low = touch ? 482 : 484, right = touch && (up || own === 'ring1'), tells = !weighed && this.kind !== 'worn' && q && own ? p.fit(right ? x + w : x, 0, right ? w - 262 : w, touch ? 36 : 50, weigh(s, d, q.deeds, { heavy: !up }), touch ? 24 : 18, INK, right ? { at: 2 } : {}) : null; if (tells) { tells.y = right ? 528 : low - 4 - tells.h / 2; p.lay(tells); }
+    p.pic('line', x, y, w, 4, 0.5); if (weighed) this.against(id, x, y + (touch ? 9 : 14), w); else if (i) p.fit(x, y + 14, w, (tells && !right ? low - tells.h - 10 : own ? low : 600) - y - 16, s.pick(i.text), touch ? 25 : 19, DARK, {});
     if (!own || !q) return;
     const now = gear.burden(d), to = gear.burden(q.deeds), a = gradeOf(d), b = gradeOf(q.deeds), yw = touch ? 250 : 280, yd = new Yard(p, x, touch ? 492 : 494, yw, true); yd.set(to, now);
     p.fit(x, touch ? 574 : 584, 256, 42, (a === b ? s.say('b' + a) : `${s.say('b' + a)} → ${s.say('b' + b)}`) + (this.kind !== 'worn' ? '　' + pace(s, d, q.deeds) : ''), touch ? 26 : 20, a === b ? DARK : INK); this.button(x, w, q.word);
