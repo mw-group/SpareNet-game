@@ -838,7 +838,12 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
   if (a.id === 'pillar') { nought(a, kit, out); dial(out); rows(a, kit, out); }
   if (kit.tints?.felt) felts(a, out);
   if (kit.banks) yield* banks(a, kit.banks, out);
-  const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {}; if (!pics) return;
+  const pics = wallpics(a)?.looks, { hewn, gloom, rubbed } = wallpics(a) ?? {};
+  if (a.id === 'street') out.faces.push(...yield* joints(a, a.walls.filter((w) => !w.door && (w.look === 'house' || w.look === 'wall') && w.y1 - w.y0 > 1.5).flatMap((w) => {
+    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz); if (l < 1) return [];
+    return [1, -1].map((k): Side => { const n: [number, number] = [-dz / l * k, dx / l * k], at = (p: [number, number]): [number, number] => [p[0] + n[0] * w.t / 2, p[1] + n[1] * w.t / 2]; return { w, main: true, ends: [at(w.a), at(w.b)], n, yaw: Math.atan2(n[0], n[1]) * DEG, y0: w.y0, y1: w.y1, pic: '', wild: false }; });
+  }), { over, ground, apart, groundOf, under, deep: () => 1, lit: () => '#ffffff' }));
+  if (!pics) return;
   const sides: Side[] = [];
   const deep = (y: number): number => { if (!gloom) return 1; let k = gloom[0][1]; for (let i = 1; i < gloom.length; i++) if (y > gloom[i - 1][0]) k = gloom[i - 1][1] + (gloom[i][1] - gloom[i - 1][1]) * Math.min(1, (y - gloom[i - 1][0]) / (gloom[i][0] - gloom[i - 1][0])); return k; };
   const lamps = [...a.rests.map((r) => r.at), ...a.lamps.map((l) => l.at)], flat = a.walls.filter((q) => !q.door && !out.body.has(q) && !out.gone.has(q) && !kit.skin?.[q.look] && (pics[q.look] || gloom && q.look === 'low' && q.y1 - q.y0 < 0.6)), ends = endsOf(flat, (q) => pics[q.look] === 'crag');

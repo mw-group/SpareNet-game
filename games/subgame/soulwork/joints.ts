@@ -70,8 +70,8 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
     const [z, x] = along[0] * n[1] - along[1] * n[0] > 0 ? [n, along] : [along, n]; void x; shade('shade-i', c[0], f.y + 0.014, c[1], Math.atan2(z[0], z[1]) * DEG, [0.76, 1, 0.76], f.look); return 0.76;
   };
   // ───── The ground along the walls ─────
-  /** The pillar has its triangles used up by what hangs in it. */
-  const few = a.id === 'pillar';
+  /** The pillar has its triangles used up by what hangs in it, the street by its houses. */
+  const few = a.id === 'pillar' || a.id === 'street';
   // In the white city and in the chain the low walls stand on bare floors too: they get the same dark ground on both sides.
   const kerbs: Side[] = !['high', 'chain', 'beam'].includes(a.id) ? [] : a.walls.filter((w) => w.look === 'low' && !w.door).flatMap((w) => {
     const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], l = Math.hypot(dx, dz), h = Math.max(LOW, w.t) / 2; if (l < 1) return [];
@@ -79,11 +79,11 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
   });
   const footed = new Set<string>();
   for (const s of [...sides, ...kerbs]) {
-    const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / 4.2)), part = long / n, set: number[] = [];
+    const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / (a.id === 'street' ? 7 : 4.2))), part = long / n, set: number[] = [];
     for (let i = 0; i < n; i++) { yield;
       const u = (i + 0.5) * part, x = ax + ux * u, z = az + uz * u, at = (q: number, v: number): [number, number] => [x + ux * q + nx * v, z + uz * q + nz * v], mid = at(0, 0.3), f = floorAt(...mid, s.y0 - 0.6, s.y1); if (!f || inWall(mid[0], f.y + 0.3, mid[1])) continue;
       const seed = dice(x, z, f.y), same = (q: number, v: number): boolean => { const p = at(q, v), g = floorAt(...p, s.y0 - 0.6, s.y1); return !!g && g.look === f.look && Math.abs(g.y - f.y) < 0.02; };
-      const e = part / 2 - 0.05, wide = [-e, 0, e].every((q) => same(q, 1.16)) ? 0.76 : same(-e, 0.3) && same(e, 0.3) ? 0.24 : 0; if (!wide) continue;
+      const e = part / 2 - 0.05, wide = [-e, 0, e].every((q) => same(q, 1.16)) ? 0.76 : same(-e, 0.3) && same(e, 0.3) ? 0.24 : 0; if (!wide || a.id === 'street' && (wide < 0.7 || part < 1.6 || footed.has(`${x.toFixed(1)},${z.toFixed(1)},${f.y},${s.yaw.toFixed()}`))) continue; if (a.id === 'street') footed.add(`${x.toFixed(1)},${z.toFixed(1)},${f.y},${s.yaw.toFixed()}`);
       // A wall that stands on the edge of a slab hangs a little over the lower ground: the shade begins under it.
       const hangs = f.y < s.y0 - 0.4, u0 = hangs ? -s.w.t / 2 : 0, [sx, sz] = at(0, u0);
       const [l, r] = wide < 0.7 || hangs || part < 1.8 ? [0, 0] : [i ? 0 : nook(at(-part / 2, 0), [ux, uz], s.n, f), i < n - 1 ? 0 : nook(at(part / 2, 0), [-ux, -uz], s.n, f)];
@@ -102,6 +102,8 @@ export function* joints(a: Area, sides: Side[], t: Tools): Generator<void, Piece
     } }
   }
 
+  // The fronts of the street are painted houses (houses.ts): the dark ground is all they get.
+  if (a.id === 'street') return out;
   if (storeys) for (const s of [...sides, ...kerbs]) {
     const [[ax, az], [bx, bz]] = s.ends, long = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / long, uz = (bz - az) / long, [nx, nz] = s.n, n = Math.max(1, Math.round(long / 4.2)), part = long / n; if (s.y1 - s.y0 < 2.5) continue;
     for (let i = 0; i < n; i++) { yield;
