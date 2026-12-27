@@ -26,7 +26,7 @@ export const wanted = (q: Who, h: Spot): boolean => Math.hypot(q.at.x - h.x, q.a
 const BESIDE = 25, RIM = 7;
 export function seen(q: Who, h: Spot, ground: Ground): boolean {
   const dx = q.at.x - h.x, dz = q.at.z - h.z, d = Math.hypot(dx, dz) || 1; if (!q.folk || (d < BESIDE && Math.abs(q.at.y - h.y) < 8)) return true;
-  const at = (x: number, y: number, z: number): Spot => ({ x, y, z }), free = (a: Spot, b: Spot): boolean => ground.ray(a, b) >= 1;
+  const at = (x: number, y: number, z: number): Spot => ({ x, y, z }), free = (a: Spot, b: Spot): boolean => ground.ray(a, b, 0, false, true) >= 1;
   return [[0, 0], [RIM, 0], [-RIM, 0], [0, RIM], [0, -RIM]].some(([x, z]) => ((!x && !z) || free(at(h.x, h.y + 1.2, h.z), at(h.x + x, h.y + 1.2, h.z + z)))
     && [0, -2.5, 2.5].some((k) => [0.4, 2.4].some((y) => free(at(h.x + x, h.y + 2.2, h.z + z), at(q.at.x + dz / d * k, q.at.y + y, q.at.z - dx / d * k)))));
 }

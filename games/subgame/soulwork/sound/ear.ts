@@ -776,10 +776,14 @@ export class Ear {
     if (b.whole >= 0 && this.air === 'air-bed' && (b.whole += dt) > BED.whole) { b.whole = -1; this.end = ['whole', 0, BED.long]; this.music('whole', 0.05, 0.5); this.endT = -BED.long; this.endBy = performance.now() + BED.long * 1000; }
   }
   /** A shop is a window and a hand: it comes out to him, the weight sinks it, what he bought is pushed over the sill; the house goes down by a little, and goes up one night. */
+  private deals: { done: readonly string[] | null; long: number; of: string; paid: number; sunk: number } = { done: null, long: 0, of: '', paid: 0, sunk: 0 };
   private sells(): void {
     const w = this.w, h = w.hero; if (w.here !== 'street' || !this.got.has('street')) { this.at = ''; this.paid = -1; return; }
     const at = h.stance === 'dead' ? '' : sill(w.areas, h, this.at); if (at !== this.at) { this.play(at ? 'hand-out' : 'window-shuts', null, at ? 0.7 : 0.4); this.at = at; }
-    let paid = 0, sunk = 0; for (const n of w.deeds.done) { if (n.startsWith('sold-')) paid++; for (const a of w.areas) for (const q of a.shops ?? []) if (n.startsWith(q.id + '-')) sunk++; }
+    // Counted anew only when something was done or an area came or went.
+    const { done } = w.deeds, c = this.deals; let of = ''; for (const a of w.areas) of += a.id + ' ';
+    if (c.done !== done || c.long !== done.length || c.of !== of) { c.done = done; c.long = done.length; c.of = of; c.paid = c.sunk = 0; for (const n of done) { if (n.startsWith('sold-')) c.paid++; for (const a of w.areas) for (const q of a.shops ?? []) if (n.startsWith(q.id + '-')) c.sunk++; } }
+    const { paid, sunk } = c;
     if (this.paid >= 0 && paid > this.paid) { this.play('hand-takes', null, 0.9); this.after(0.9, 'hand-gives', 0.9); if (sunk > this.sunk) this.after(2, 'house-sinks', 0.8); }
     this.paid = paid; this.sunk = sunk;
   }
@@ -796,9 +800,16 @@ export class Ear {
     for (const q of of.signs ?? []) { const [near, name] = q.id === 'look-horn' ? [LANE.horn, 'horn'] : q.id === 'look-doorscale' ? [LANE.scale, 'door-scale'] : [0, '']; if (near && !this.rung.has(name) && far(q.at) < near) { this.rung.add(name); this.play(name, null, 0.9); } }
   }
   /** Every house has its day; whoever comes near makes it stop, in the middle of what it does, and it goes on when he has passed. The places are the `home-a` to `home-f` in the airs of the area. */
+  private lie: { of: string; all: { key: string; air: string; at: Air['at'] }[] } = { of: '', all: [] };
+  /** Where they are: looked up once, until an area comes or goes. */
+  private homes(): Ear['lie']['all'] {
+    let of = ''; for (const a of this.w.areas) of += a.id + ' ';
+    if (of !== this.lie.of) this.lie = { of, all: this.w.areas.flatMap((a) => (a as { airs?: Air[] }).airs ?? []).filter((q) => /^home-[a-f]$/.test(q.air)).map((q) => ({ key: q.at.join(' '), air: q.air, at: q.at })) };
+    return this.lie.all;
+  }
   private houses(dt: number): void {
     const w = this.w, h = w.hero, on = w.here === 'street' && this.got.has('street') && !this.song, near = new Map<string, { air: string; d: number }>();
-    if (on) { const all = w.areas.flatMap((a) => (a as { airs?: Air[] }).airs ?? []).filter((q) => /^home-[a-f]$/.test(q.air)).map((q) => ({ key: q.at.join(' '), air: q.air, d: Math.hypot(q.at[0] - h.x, (q.at[1] - h.y) * 1.5, q.at[2] - h.z) })).filter((q) => q.d < HOMES.heard).sort((a, b) => a.d - b.d); for (const q of all.slice(0, HOMES.most)) near.set(q.key, q); }
+    if (on) { const all = this.homes(), by: { key: string; air: string; d: number }[] = []; for (const q of all) { const d = Math.hypot(q.at[0] - h.x, (q.at[1] - h.y) * 1.5, q.at[2] - h.z); if (d < HOMES.heard) by.push({ key: q.key, air: q.air, d }); } by.sort((a, b) => a.d - b.d); for (const q of by.slice(0, HOMES.most)) near.set(q.key, q); }
     for (const [key, q] of near) if (!this.lived.has(key)) this.lived.set(key, { air: q.air, loop: null, v: 0, wait: q.d < HOMES.near ? HOMES.waits[0] : 0, tried: true });
     for (const [key, s] of this.lived) {
       const q = near.get(key); if (!q) { s.v = Math.max(0, s.v - dt); if (s.loop) s.loop.volume = s.v; if (s.v <= 0) { s.loop?.stop(0.1); this.lived.delete(key); } continue; }

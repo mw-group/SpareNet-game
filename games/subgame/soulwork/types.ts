@@ -123,8 +123,9 @@ export interface Ground {
   blocked(x: number, z: number, y: number, r: number, tall?: number): boolean;
   /** Where a step ends that slides along what is in the way. Never steps over an edge deeper than `drop` (default: any). */
   move(x: number, z: number, y: number, dx: number, dz: number, r: number, drop?: number): { x: number; z: number };
-  /** How far one sees from a to b: 1 all the way, 0.4 when something stands at two fifths. `r` keeps that far from what is hit. `past`: narrow things (map/ground.ts, slim) do not count. */
-  ray(a: Spot, b: Spot, r?: number, past?: boolean): number;
+  /** How far one sees from a to b: 1 all the way, 0.4 when something stands at two fifths. `r` keeps that far from what is hit. `past`: narrow things (map/ground.ts, slim) do not count.
+   * `any`: only whether it is less than 1 matters, not where; that takes much less time. */
+  ray(a: Spot, b: Spot, r?: number, past?: boolean, any?: boolean): number;
   open(door: string): void;
   /** The slab one stands on with the feet at y. */
   /** This slab is gone until the areas are laid anew. */

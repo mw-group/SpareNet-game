@@ -476,7 +476,7 @@ export function fly(f: Field, dt: number): Drop[] {
 /** Whether o lies open right now. */
 export function isOpen(o: Body): boolean { const m = mind(o); return o.stance === 'open' || (o.stance === 'act' && !!m.mv?.open && o.t >= (m.mv.soft ?? 0)); }
 /** Whether a wall stands between the two, at the height of the breast. */
-const hides = (f: Field, a: Body, b: Body): boolean => f.ground.ray({ x: a.x, y: a.y + 1.1, z: a.z }, { x: b.x, y: b.y + 1.1, z: b.z }) < 1;
+const hides = (f: Field, a: Body, b: Body): boolean => f.ground.ray({ x: a.x, y: a.y + 1.1, z: a.z }, { x: b.x, y: b.y + 1.1, z: b.z }, 0, false, true) < 1;
 /** Whom a light blow would finish now, or stab in the back. The picture may show it. */
 export function victim(f: Field, h: HeroBody): { foe: Body; how: 'kill' | 'backstab' } | null {
   const m = mind(h); let best: { foe: Body; how: 'kill' | 'backstab' } | null = null, near = NEAR;

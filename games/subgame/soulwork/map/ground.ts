@@ -57,6 +57,10 @@ export class Land implements Ground {
   private cells = new Map<number, Cell>();
   private uprights: Upright[] = [];
   private round = 0;
+  /** The cell that was asked for last: feet and the ink under them ask for the same one again and again. */
+  private lastKey = NaN; private last: Cell | undefined;
+  /** What closed the last line that was only asked whether it is free: most likely it does so again. */
+  private shut: Slab | Upright | null = null;
   private opened: Set<string>;
 
   /** `opened`: the doors that stand open already. The set is kept and written to by open(). */
@@ -67,7 +71,7 @@ export class Land implements Ground {
 
   /** Put other areas in place of those that were there. Open doors stay open, mists are gone. */
   load(areas: readonly Area[]): void {
-    this.cells.clear(); this.uprights = [];
+    this.cells.clear(); this.uprights = []; this.lastKey = NaN; this.last = undefined; this.shut = null;
     const put = (b: Block, to: (c: Cell) => void): void => {
       for (let i = Math.floor(b.x0 / CELL); i <= Math.floor(b.x1 / CELL); i++) for (let j = Math.floor(b.z0 / CELL); j <= Math.floor(b.z1 / CELL); j++) {
         const key = (i + SPAN) * SPAN * 2 + j + SPAN;
@@ -97,29 +101,29 @@ export class Land implements Ground {
 
   /** Takes a floor out of the ground: a bridge that broke. It is there again after load(). */
   fall(floor: Floor): void {
+    this.shut = null;
     for (const c of this.cells.values()) if (c.slabs.some((s) => s.of === floor)) c.slabs = c.slabs.filter((s) => s.of !== floor);
   }
 
   /** The slab one stands on with the feet at y: what floorAt measures, with its look and what it bears. */
-  under(x: number, z: number, y: number): { floor: Floor; y: number } | null {
-    const cell = this.at(x, z);
-    let best: Slab | null = null, high = -Infinity;
-    if (cell) for (const s of cell.slabs) {
-      if (s.gone || !over(s, x, z)) continue;
-      const h = s.a * x + s.b * z + s.c;
-      if (h <= y + STEP_UP && h > high) { high = h; best = s; }
-    }
-    return best && { floor: best.of, y: high };
-  }
+  under(x: number, z: number, y: number): { floor: Floor; y: number } | null { const s = this.top(x, z, y); return s && { floor: s.of, y: s.a * x + s.b * z + s.c }; }
 
-  floorAt(x: number, z: number, y: number): number | null { return this.under(x, z, y)?.y ?? null; }
+  floorAt(x: number, z: number, y: number): number | null { const s = this.top(x, z, y); return s && s.a * x + s.b * z + s.c; }
+
+  /** Asked a hundred times a frame for everybody in sight. The height is compared first: that is cheaper than the outline. */
+  private top(x: number, z: number, y: number): Slab | null {
+    const cell = this.at(x, z); if (!cell) return null;
+    const { slabs } = cell, most = y + STEP_UP; let best: Slab | null = null, high = -Infinity;
+    for (let i = 0; i < slabs.length; i++) { const s = slabs[i], h = s.a * x + s.b * z + s.c; if (h <= most && h > high && !s.gone && over(s, x, z)) { high = h; best = s; } }
+    return best;
+  }
 
   blocked(x: number, z: number, y: number, r: number, tall = 1.8): boolean {
     // Walls: the round body against the upright block. A rim no higher than a finger does not count.
     for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) {
       const cell = this.cells.get((i + SPAN) * SPAN * 2 + j + SPAN);
-      if (cell) for (const w of cell.walls) {
-        if (w.gone || w.y1 <= y + 0.1 || w.y0 >= y + tall) continue;
+      if (cell) for (let n = 0; n < cell.walls.length; n++) {
+        const w = cell.walls[n]; if (w.gone || w.y1 <= y + 0.1 || w.y0 >= y + tall) continue;
         const dx = x - w.mx, dz = z - w.mz;
         const u = Math.max(0, Math.abs(dx * w.ux + dz * w.uz) - w.half), v = Math.max(0, Math.abs(dz * w.ux - dx * w.uz) - w.deep);
         if (u * u + v * v < r * r) return true;
@@ -175,13 +179,13 @@ export class Land implements Ground {
     return { x, z };
   }
 
-  ray(a: Spot, b: Spot, r = 0, past = false): number {
+  ray(a: Spot, b: Spot, r = 0, past = false, any = false): number {
     const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, parts = Math.max(1, Math.ceil(Math.hypot(dx, dz) / (CELL / 2)));
     const y0 = Math.min(a.y, b.y) - r, y1 = Math.max(a.y, b.y) + r;
     const x0 = r ? -Infinity : Math.min(a.x, b.x), x1 = r ? Infinity : Math.max(a.x, b.x), z0 = r ? -Infinity : Math.min(a.z, b.z), z1 = r ? Infinity : Math.max(a.z, b.z);
     let best = 1;
     this.round++;
-    const test = (s: Block): void => {
+    const test = (s: Slab | Upright): void => {
       if (s.seen === this.round) return;
       s.seen = this.round;
       if (s.y0 > y1 || s.y1 < y0 || s.x0 > x1 || s.x1 < x0 || s.z0 > z1 || s.z1 < z0) return;
@@ -197,8 +201,9 @@ export class Land implements Ground {
         if (t0 > t1) return;
       }
       // What one already stands in or leans on does not hide the rest.
-      if (!inside && t0 < best) best = t0;
+      if (!inside && t0 < best) { best = t0; if (any) this.shut = s; }
     };
+    if (any && this.shut) { const s = this.shut; if (s.gone || (past && 'slim' in s && s.slim)) this.shut = null; else { test(s); if (best < 1) return best; } }
     let li = NaN, lj = NaN;
     for (let k = 0; k <= parts; k++) {
       const x = a.x + dx * k / parts, z = a.z + dz * k / parts, i = Math.floor(x / CELL), j = Math.floor(z / CELL);
@@ -212,17 +217,22 @@ export class Land implements Ground {
         cell.seen = this.round; const { slabs, walls } = cell;
         for (let n = 0; n < slabs.length; n++) if (!slabs[n].gone) test(slabs[n]);
         for (let n = 0; n < walls.length; n++) { const w = walls[n]; if (!w.gone && !(past && w.slim)) test(w); }
+        if (any && best < 1) return best;
       }
     }
     return best;
   }
 
-  private at(x: number, z: number): Cell | undefined { return this.cells.get((Math.floor(x / CELL) + SPAN) * SPAN * 2 + Math.floor(z / CELL) + SPAN); }
+  private at(x: number, z: number): Cell | undefined {
+    const key = (Math.floor(x / CELL) + SPAN) * SPAN * 2 + Math.floor(z / CELL) + SPAN;
+    if (key !== this.lastKey) { this.lastKey = key; this.last = this.cells.get(key); }
+    return this.last;
+  }
 
   private ledge(x: number, z: number, y: number, tall: number): boolean {
     const cell = this.at(x, z);
-    if (cell) for (const s of cell.slabs) {
-      if (s.gone || s.y1 <= y + STEP_UP || s.y0 >= y + tall || !over(s, x, z)) continue;
+    if (cell) for (let i = 0; i < cell.slabs.length; i++) {
+      const s = cell.slabs[i]; if (s.gone || s.y1 <= y + STEP_UP || s.y0 >= y + tall || !over(s, x, z)) continue;
       const h = s.a * x + s.b * z + s.c;
       if (h > y + STEP_UP && h - s.thick < y + tall) return true;
     }

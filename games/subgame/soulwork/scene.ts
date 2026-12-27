@@ -290,7 +290,7 @@ export class Scene {
   }
   /** Takes an area away that the world has let go, with every file no other area uses. */
   drop(id: string): void {
-    const b = this.built.get(id); if (!b) return; this.built.delete(id);
+    const b = this.built.get(id); if (!b) return; this.built.delete(id); this.paths = null;
     const w = this.world, stays = (q: { it: Thing }): boolean => !b.things.has(q.it), kinds = new Set(w.areas.flatMap((a) => a.foes.map((f) => f.kind)));
     this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.cables = this.cables.filter(stays); for (const q of this.people) if (!stays(q)) q.man?.remove(); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays); this.warmths = this.warmths.filter(stays);
     this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.cords.forget((q) => b.things.has(q)); this.breeze.forget((q) => b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.loose = this.loose.filter((q) => q.own !== b); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
@@ -332,7 +332,7 @@ export class Scene {
 
   /** Builds an area; it may be interrupted at every yield. */
   private *raise(a: Area): Generator<void> {
-    const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a, this.flat), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own);
+    const stage = this.stage, fine = stage.add(null), shell = stage.add(null, { visible: false }), own: Built = { needs: needs(a, this.flat), things: new Set([fine, shell]), models: [], area: a, fine, shell }, cells = new Map<string, Part[]>(), kit = KITS[kitOf(a)], low = laid(a); this.built.set(a.id, own); this.paths = null;
     const s = { add: (name: string | null, def?: ThingDef): Thing => { const t = stage.add(name, { parent: fine, ...def }); own.things.add(t); return t; }, model: (name: string, parts: Part[], look?: Paint | ModelLook): void => { for (const q of this.going) { const i = q.models.indexOf(name); if (i >= 0) { q.models.splice(i, 1); stage.drop(name); } } stage.model(name, parts, look); own.models.push(name); } };
     const lamps: Lamp[] = [...a.rests.map((r): Lamp => ({ at: [r.at[0], r.at[1] + 2, r.at[2]], color: WARM, radius: 9, power: a.id === 'street' ? 0.4 : 0.9 })), ...a.lamps.map((l): Lamp => ({ at: l.at, color: l.color ?? WARM, radius: l.radius, power: a.id === 'street' ? 0.3 : 0.75 }))];
     // Right beside a lamp a corner has all the red it can take, and more light would only add green: a stone there turned the colour of moss. So much green and blue is taken away again that it stays as warm as a little further off.
@@ -737,10 +737,13 @@ export class Scene {
     let c = this.cover.get(f.id); if (!c) this.cover.set(f.id, c = { wait: 0, hid: false }); if (d < 9) return c.hid = false;
     if ((c.wait -= dt) > 0) return c.hid; c.wait = 0.08 + Math.random() * 0.04;
     const side = f.r + 1, nx = (f.z - look.eye.z) / d * side, nz = -(f.x - look.eye.x) / d * side;
-    return c.hid = [-1, 0, 1].every((k) => [0.4, f.tall + 0.5].every((y) => this.world.ground.ray(look.eye, { x: f.x + nx * k, y: f.y + f.lift + y, z: f.z + nz * k }) < 1));
+    return c.hid = [-1, 0, 1].every((k) => [0.4, f.tall + 0.5].every((y) => this.world.ground.ray(look.eye, { x: f.x + nx * k, y: f.y + f.lift + y, z: f.z + nz * k }, 0, false, true) < 1));
   }
   /** The great scale far off comes to this step: slowly, once he stands up again, or at once. */
   turn(step: number, slow: boolean): void { this.far.turn(step, slow); }
+  /** The ways between the areas that are built, and the scales that carry him from one into the other: found once, until an area comes or goes. */
+  private paths: { ways: { of: string; q: NonNullable<Area['seams']>[number] }[]; scales: { of: string; l: Area['links'][number] }[] } | null = null;
+  private linkOf(id: string): Area['links'][number] | undefined { for (const a of this.world.areas) for (const q of a.links) if (q.id === id) return q; return undefined; }
   update(dt: number, look: Look, room: number, target: Body | null, show: Record<string, string>, real = dt): void {
     const w = this.world, s = this.stage; this.time += dt; if (this.going.length) this.sweep(this.going[0], 4);
     s.view.fov = look.fov; s.view.look(look.eye, look.at); const open = w.here === 'field', buried = look.eye.y < BURIED; const pit = w.here === 'low' && look.eye.x > 150; if (this.slope && this.slope.visible !== pit) this.slope.visible = pit; const mist = pit ? BOWL : w.here === 'street' ? MORNING : null; if (this.mist !== mist) { /* The pan's rim stands or is gone at once; in and out of the street it changes while one walks. */ const slow = mist !== BOWL && this.mist !== BOWL; this.mist = mist; s.mood({ sky: SKY, fog: { ...FOG, ...mist }, tint: TINT }, slow ? 4 : 0); } this.far.inside(pit); this.far.alone(open || buried); this.far.buried(buried); this.far.on(w.here === 'beam'); this.far.rises(open, look.eye); this.far.gate(w.here === 'high' && look.eye.z < -70); this.far.step(dt); if (this.pan) { const k = PAN, { it, at } = this.pan; if (it.visible !== open) it.visible = open; it.x = look.eye.x + (at[0] - look.eye.x) * k; it.y = look.eye.y + (at[1] - look.eye.y) * k; it.z = look.eye.z + (at[2] - look.eye.z) * k; } this.far.update(look.eye, w.here === 'field' || w.has('pillar'), Object.keys(SHUT).some((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)) || w.here === 'high' && (look.eye.x < -249.5 || look.eye.z < 5));
@@ -751,9 +754,9 @@ export class Scene {
     // Of the other areas only ground and rock, except close to the way that leads there.
     const den = Object.keys(SHUT).find((id) => this.built.has(id) && shutIn(id, look.eye.x, look.eye.z)), hall = den && SHUT[den], home = den ?? w.here, inside = !!hall && (look.eye.y < hall.window[0] || look.eye.y > hall.window[1]) && !(hall.gap && through(look, hall.gap));
     // A way between two areas may be written down in either of them.
-    const ways = [...this.built.values()].flatMap((b) => (b.area.seams ?? []).filter((q) => this.built.has(q.to)).map((q) => ({ of: b.area.id, q })));
+    const { ways, scales } = this.paths ??= { ways: [...this.built.values()].flatMap((b) => (b.area.seams ?? []).filter((q) => this.built.has(q.to)).map((q) => ({ of: b.area.id, q }))), scales: [...this.built.values()].flatMap((b) => b.area.links.filter((l) => l.self && l.to && this.built.has(l.to)).map((l) => ({ of: b.area.id, l }))) };
     // The scale that carries him from one into the other, and the hole it goes through, are written down in two areas: on the way both are there, and at its foot what lies ready to take him up again.
-    const rides = new Set([...this.built.values()].flatMap((b) => b.area.links.flatMap((l) => (l.self && l.to && this.built.has(l.to) && (w.walk.ride?.link === l || (w.here === l.to && Math.hypot(l.low[0] - look.eye.x, l.low[1] - look.eye.y, l.low[2] - look.eye.z) < 30)) ? [b.area.id, l.to] : []))));
+    const rides = new Set(scales.flatMap(({ of, l }) => ((w.walk.ride?.link === l || (w.here === l.to && Math.hypot(l.low[0] - look.eye.x, l.low[1] - look.eye.y, l.low[2] - look.eye.z) < 30)) ? [of, l.to!] : [])));
     for (const [id, b] of this.built) {
       const near = id === home || rides.has(id) || ways.some(({ of, q }) => (of === id || q.to === id) && Math.hypot((q.a[0] + q.b[0]) / 2 - look.eye.x, Math.max(0, Math.abs(q.y0 + 1 - look.eye.y) - LEVEL) * 3, (q.a[1] + q.b[1]) / 2 - look.eye.z) < (q.near ?? SEAM) + (b.fine.visible ? 2 : -2));
       on(b.fine, near && !!b.whole); on(b.shell, !near && !inside && buried === (id === 'mud') && (!hall || id === hall.sees) && !!b.whole);
@@ -782,10 +785,10 @@ export class Scene {
     // A light that walls hide wholly is not drawn.
     this.lamps.forEach((l, i) => { const [x, y, z] = l.at; on(l.it, w.deeds.lit.includes(l.id) && !this.covered({ id: -600 - i, r: 0.4, x, y, z, lift: 1.1, tall: 0.6 }, Math.hypot(x - look.eye.x, z - look.eye.z), look, dt)); });
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
-    for (const c of this.cables) { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === c.id), e = look.eye, near = (q: readonly number[]): boolean => Math.hypot(q[0] - e.x, q[1] - e.y, q[2] - e.z) < 45; on(c.it, !!l && (w.walk.ride?.link === l || near(l.low) || near(l.high))); }
+    for (const c of this.cables) { const l = this.linkOf(c.id), e = look.eye, near = (q: readonly number[]): boolean => Math.hypot(q[0] - e.x, q[1] - e.y, q[2] - e.z) < 45; on(c.it, !!l && (w.walk.ride?.link === l || near(l.low) || near(l.high))); }
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; const cable = this.cables.find((c) => c.id === l.id); on(l.it, l.id !== this.leadOf && (!cable || cable.it.visible)); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + (q.floats ? 0.05 : 0.02); l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });
     if (this.leadOf || this.lead) {
-      const l = w.areas.flatMap((a) => a.links).find((q) => q.id === this.leadOf);
+      const l = this.linkOf(this.leadOf);
       this.lead ??= { it: s.add('plummet'), rope: s.add('rope') };
       const { it, rope } = this.lead; on(it, !!l); on(rope, !!l);
       if (l) { const [x, z] = [l.low[0], l.low[2]]; it.x = rope.x = x; it.z = rope.z = z; it.y = l.low[1] + (l.high[1] - l.low[1]) * this.leadAt - 0.25; rope.y = it.y + 0.94; rope.scale(1, Math.max(0.1, l.high[1] + 6 - rope.y), 1); } else { it.remove(); rope.remove(); this.lead = null; }

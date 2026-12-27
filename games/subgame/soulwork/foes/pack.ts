@@ -236,7 +236,7 @@ export class Pack {
       const told = (this.called.get(f.id)?.until ?? 0) > this.now ? 1.5 : 1;
       const seen = d < s.sight * told && Math.abs(angle(bearing(f, hero) - f.face)) < s.view;
       const woken = f.stance === 'hurt' || m.poked.n >= 3 || d < s.hears * told * (field?.loud ?? 1) * noise;
-      if (woken || (seen && (!field || field.ground.ray(eye(f), eye(hero)) >= 1))) { m.awake = true; field?.tell({ t: 'notice', who: f }); continue; }
+      if (woken || (seen && (!field || field.ground.ray(eye(f), eye(hero), 0, false, true) >= 1))) { m.awake = true; field?.tell({ t: 'notice', who: f }); continue; }
       // A comrade that fights nearby is heard, a moment later.
       const same = !field || !this.ways(f); if (alive.some((o) => o !== f && (same || Math.abs(o.y - f.y) < 3) && (this.minds.get(o.id) as Mind).awake && !this.sorts[o.sort].boss && Math.hypot(o.x - f.x, o.z - f.z) < 6)) { m.startle += dt; if (m.startle > 0.8) { m.awake = true; field?.tell({ t: 'notice', who: f }); } }
     }
@@ -805,7 +805,7 @@ export class Pack {
       && side >= (c.side?.[0] ?? 0) && side <= (c.side?.[1] ?? 35)
       && (c.seen === undefined || off <= c.seen) && (c.flank === undefined || turned * c.flank > 0)
       && (!c.when || c.when === (hero.guard ? 'guard' : hero.busy === 'swing' ? 'swing' : 'still'))
-      && (!c.waits || hero.stance !== 'hurt') && (!c.lane || up.every((e) => e === f || e.sort !== f.sort || (e.stance === 'act' && e.move === c.do ? Math.abs(angle(bearing(hero, e) - bearing(hero, f))) > c.lane! : Math.hypot(e.x - f.x, e.z - f.z) > 2))) && (!c.open || !field || field.ground.ray(eye(f), eye(hero)) >= 1));
+      && (!c.waits || hero.stance !== 'hurt') && (!c.lane || up.every((e) => e === f || e.sort !== f.sort || (e.stance === 'act' && e.move === c.do ? Math.abs(angle(bearing(hero, e) - bearing(hero, f))) > c.lane! : Math.hypot(e.x - f.x, e.z - f.z) > 2))) && (!c.open || !field || field.ground.ray(eye(f), eye(hero), 0, false, true) >= 1));
     // Not the same three times running, unless there is nothing else to do from here.
     const other = list.filter((c) => m.last !== c.do || m.again < 1 || s.choices.length <= 2), may = other.length ? other : list;
     const open = s.boss ? may : may.filter((c) => this.clear(f, up, s.moves[c.do]));

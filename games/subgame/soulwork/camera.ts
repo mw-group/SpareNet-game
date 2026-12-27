@@ -84,7 +84,7 @@ export function closest(h: Body, foes: readonly Body[], ground: Ground, reach = 
   let best: Body | null = null, least = reach;
   for (const f of foes) {
     const d = Math.hypot(f.x - h.x, f.z - h.z) - f.r; if (f.stance === 'dead' || d > least || Math.abs(f.y - h.y) > 3) continue;
-    if (ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: f.x, y: f.y + f.tall * 0.7, z: f.z }) >= 1) { least = d; best = f; }
+    if (ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: f.x, y: f.y + f.tall * 0.7, z: f.z }, 0, false, true) >= 1) { least = d; best = f; }
   }
   return best;
 }
@@ -97,7 +97,7 @@ export function aim(h: Body, foes: readonly Body[], ground: Ground, yaw: number,
     const d = Math.hypot(f.x - h.x, f.z - h.z); if (d > 17 + f.r || Math.abs(f.y - h.y) > 7) continue;
     const a = turn(at, Math.atan2(f.x - h.x, f.z - h.z) * DEG);
     if (side ? Math.sign(a) !== side || Math.abs(a) > 100 : Math.abs(a) > 62) continue;
-    if (ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: f.x, y: f.y + f.tall * 0.7, z: f.z }) < 1) continue;
+    if (ground.ray({ x: h.x, y: h.y + 1.5, z: h.z }, { x: f.x, y: f.y + f.tall * 0.7, z: f.z }, 0, false, true) < 1) continue;
     const v = d + Math.abs(a) * (side ? 0.25 : 0.13); if (v < least) { least = v; best = f; }
   }
   return best;

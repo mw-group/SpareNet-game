@@ -99,7 +99,7 @@ export function within(p: readonly (readonly number[])[], x: number, z: number):
   for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], s = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]); if (s && side && s > 0 !== side > 0) return false; if (s) side = s; }
   return true;
 }
-const heightOf = (f: Floor): [number, number] => { const y = f.p.map((c) => c[2]); return [Math.min(...y), Math.max(...y)]; };
+const heightOf = (f: Floor): [number, number] => { let lo = Infinity, hi = -Infinity; for (let i = 0; i < f.p.length; i++) { const y = f.p[i][2]; if (y < lo) lo = y; if (y > hi) hi = y; } return [lo, hi]; };
 
 /** So long the hero must be in another area before one that is no longer next to him is let go: he may turn round at the seam. */
 const LINGER = 8;
@@ -324,8 +324,8 @@ export class World implements Field {
   /** The area of the nearest floor above or below this place, no farther than `far` metres. */
   private areaAt(x: number, y: number, z: number, far: number): string {
     let best = '', gap = far;
-    for (const a of this.areas) for (const f of a.floors) {
-      const [lo, hi] = heightOf(f), d = y < lo ? lo - y : y > hi ? y - hi : 0;
+    for (const a of this.areas) for (let i = 0; i < a.floors.length; i++) {
+      const f = a.floors[i], [lo, hi] = heightOf(f), d = y < lo ? lo - y : y > hi ? y - hi : 0;
       if (d < gap && within(f.p, x, z)) { gap = d; best = a.id; }
     }
     return best;
@@ -336,7 +336,7 @@ export class World implements Field {
     const h = this.hero, far = this.parts.ears?.(h) ?? 0; if (!far || h.stance !== 'idle' || h.way !== 'ground' || Math.hypot(h.vx, h.vz) > 0.1) { this.quietT = this.now; return; }
     if (this.now - this.quietT < 0.8 || this.now - this.heardT < 2.2) return;
     let best: Body | null = null, near = far; const eye = { x: h.x, y: h.y + 1.5, z: h.z };
-    for (const f of this.foes) { const d = Math.hypot(f.x - h.x, f.y - h.y, f.z - h.z); if (d < near && f.stance !== 'dead' && f.way !== 'fall' && this.ground.ray(eye, { x: f.x, y: f.y + 1, z: f.z }) < 1) { best = f; near = d; } }
+    for (const f of this.foes) { const d = Math.hypot(f.x - h.x, f.y - h.y, f.z - h.z); if (d < near && f.stance !== 'dead' && f.way !== 'fall' && this.ground.ray(eye, { x: f.x, y: f.y + 1, z: f.z }, 0, false, true) < 1) { best = f; near = d; } }
     if (best) { this.heardT = this.now; this.tell({ t: 'overheard', at: { x: best.x, y: best.y + 1, z: best.z }, far: near }); }
   }
   private quietT = 0; private heardT = -9;
