@@ -3,6 +3,7 @@
     python3 swap.py make            makes what is not there yet (remake.py, loops.py) into made/; run `node ../../heavy.mjs` around it
     python3 swap.py sizes           how big the game's sounds are now, by kind
     python3 swap.py new <batch>     batch: body (his steps and blows, all foes), world (all the rest that is no music), or names of families
+    python3 swap.py music <pieces>  pieces of score.py, e.g. boss1 boss2 boss3 title; `old music` or `old <piece>` takes them out
     python3 swap.py old [batch]     everything back as it was before
 
 A family is a name of ear.ts with all its variants. Each new family is as loud as the one it replaces, so no volume in ear.ts has to change.
@@ -61,6 +62,19 @@ def encode(q):
     af = f'volume={gain:.5f},alimiter=limit=0.95:attack=1:release=30:level=0'; subprocess.run([FF, '-v', 'error', '-y', '-i', src, '-af', af, *how, '-c:a', 'libmp3lame', '-write_xing', '1', '-id3v2_version', '0', '-map_metadata', '-1', '-fflags', '+bitexact', out], check=True, stdin=subprocess.DEVNULL)
 
 
+def lufs(p): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run([FF, '-hide_banner', '-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, stdin=subprocess.DEVNULL).stderr)[-1])
+
+
+def tunes(names):
+    """Music: the file changes, its name stays. As loud as the piece it replaces, out of listen/music (score.py)."""
+    b = book(); b['before'] = b['before'] or git('rev-parse', 'HEAD').decode().strip()
+    for n in names:
+        src = os.path.join(HERE, 'listen/music', n + '.wav'); to = os.path.join(SFX, n + '.mp3'); like = b.setdefault('music', {}).get(n)
+        if like is None: like = lufs(to)
+        encode((src, to, ('-ac', '2', '-ar', '44100', '-b:a', '96k'), 10 ** ((like - lufs(src)) / 20))); b['music'][n] = like; print(n, like, 'LUFS, now', lufs(to))
+    store(b)
+
+
 def loudness(p): return R.loud(R.read(p))
 git = lambda *a: subprocess.run(['git', '-C', GAME, *a], capture_output=True, check=True).stdout
 book = lambda: json.load(open(BOOK)) if os.path.exists(BOOK) else {'before': '', 'families': {}}
@@ -98,7 +112,8 @@ def old(which):
         for _, f in q['old']: open(os.path.join(GAME, 'assets', f), 'wb').write(git('show', f"{b['before']}:./assets/{f}"))
         s = write(s, name, [tuple(x) for x in q['old']])
     open(LIST, 'w').write(s if done else s.replace(NOTE, ''))
-    if not done: os.remove(BOOK)
+    for n in [n for n in b.get('music', {}) if not which or n in which or which == ['music']]: del b['music'][n]; open(os.path.join(SFX, n + '.mp3'), 'wb').write(git('show', f"{b['before']}:./assets/sfx/{n}.mp3")); print(n, 'back')
+    if not done and not b.get('music'): os.remove(BOOK)
     else: store(b)
     print(len(todo), 'families back')
 
@@ -116,6 +131,7 @@ if __name__ == '__main__':
         t = os.path.join(HERE, 'made/.before'); os.makedirs(t, exist_ok=True); at_ = book()['before'] or 'HEAD'
         for l in git('ls-tree', '--name-only', at_, './assets/sfx/').decode().split(): open(os.path.join(t, os.path.basename(l)), 'wb').write(git('show', f'{at_}:./{l}'))
         for p in 'remake.py', 'loops.py': subprocess.run([sys.executable, os.path.join(HERE, p), t, MADE, *rest], check=True)
+    elif what == 'music': tunes(rest)
     elif what == 'new': new(rest or ['body'])
     elif what == 'old': old(rest)
     else: sizes()
