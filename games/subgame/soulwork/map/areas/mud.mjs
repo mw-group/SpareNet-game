@@ -166,7 +166,10 @@ for (const side of [0, SIDES]) for (let i = 0; i + 1 < net.length; i++) {
   const a = net[i][side], b = net[i + 1][side], y = Math.min(a[2], b[2]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (b[0] - a[0]) / l * 0.3, v = (b[1] - a[1]) / l * 0.3;
   t.data.walls.push({ a: [r3(a[0] - u), r3(a[1] - v)], b: [r3(b[0] + u), r3(b[1] + v)], y0: r3(y - 4), y1: r3(Math.max(a[2], b[2]) + 5.5 + 1.8 * Math.sin(i * 1.3 + side)), t: 1.6, look: 'earth' });
 }
-{ const a = net[0][0], b = net[0][SIDES], c = net.at(-1)[0], d = net.at(-1)[SIDES]; wall(a[0], a[1], b[0], b[1], -214, 214 - 206.75, EARTH); wall(c[0], c[1], d[0], d[1], -214, 214 - 206.75, { look: 'earth', t: 0.8 }); }
+{ const a = net[0][0], b = net[0][SIDES], c = net.at(-1)[0], d = net.at(-1)[SIDES]; wall(a[0], a[1], b[0], b[1], -214, 214 - 206.75, EARTH); wall(c[0], c[1], d[0], d[1], -214, 214 - 206.75, { look: 'earth', t: 0.8 });
+  // Only its western part hangs over the first meadow. East of it lies nothing but the back of a bank: there the bank goes on, and ends in a low lip at the open part.
+  const [p, q] = net.at(-1).slice(1), e = [r3(q[0] + (d[0] - q[0]) * 0.25), r3(q[1] + (d[1] - q[1]) * 0.25)]; for (const [u, v] of [[c, p], [p, q]]) { const l = Math.hypot(v[0] - u[0], v[1] - u[1]), dx = (v[0] - u[0]) / l * 0.5, dz = (v[1] - u[1]) / l * 0.5; wall(r3(u[0] - dx), r3(u[1] - dz), r3(v[0] + dx), r3(v[1] + dz), -207.5, 7.5, EARTH); } wall(q[0], q[1], ...e, -207.5, 2.3, { look: 'earth', t: 0.8 });
+}
 
 // ───── 1. Out of the shaft under the great pan: brick, then clay, then roots, then nothing at all.
 t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { thick: 1.4 });
