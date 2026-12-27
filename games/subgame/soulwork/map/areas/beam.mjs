@@ -41,15 +41,24 @@ const at = (k, dx, dz) => { const [x, y, z] = middleOf(k); return [x + dx, y, z 
 foe('last-1', 'tethered', ...at(1, -2, -2), 90); foe('last-2', 'catcher', ...at(2, -2, -2), 0); foe('last-3', 'leaner', ...at(3, 2.4, 1), 270); foe('last-4', 'weigher', ...at(4, 1.6, 2), 180); foe('last-5', 'striker', ...at(5, -1, -1), 90);
 foe('copy-1', 'copyist', ...at(6, -2.4, -2.4), 45); foe('copy-2', 'copyist', ...at(7, 2.6, -2), 300);
 // One of them sits beside what it has written, and it is not what the others write.
-foe('copy-3', 'copyist-still', ...at(8, 2.6, 2.4), 225); { const [x, y, z] = at(8, 4, 4); block(x - 1.2, z - 1.2, x + 1.2, z + 1.2, y, 2.6, 'paper'); }
-for (const [k, dx, dz, h] of [[6, 4.4, -4.4, 1.1], [7, 4.4, 4.2, 1.7], [7, -4.4, -4.4, 1.2], [8, -4.4, 4.2, 2.2]]) { const [x, y, z] = at(k, dx, dz); block(x - 0.8, z - 0.8, x + 0.8, z + 0.8, y, h, 'paper'); }
+foe('copy-3', 'copyist-still', ...at(8, 2.6, 2.4), 225);
+/** Reports, sheet on sheet, as the walls in the last room: only the sides that `sides` names are ever seen. */
+const pile = (x0, z0, x1, z1, y, high, sides) => {
+  block(x0 + 0.28, z0 + 0.28, x1 - 0.28, z1 - 0.28, y, r3(high - 0.06), 'paper'); block(x0, z0, x1, z1, y, high, 'unseen');
+  for (const s of sides) { const run = s === 'n' || s === 's', [a, b] = run ? [x0, x1] : [z0 + 0.3, z1 - 0.3], n = Math.max(1, Math.round((b - a) / 2.6)), w = (b - a) / n, at = s === 'n' ? z1 - 0.3 : s === 's' ? z0 + 0.3 : s === 'e' ? x1 - 0.3 : x0 + 0.3; for (let i = 0; i < n; i++) { const c = a + w * (i + 0.5); t.prop('p-paperwall', r3(run ? c : at), y, r3(run ? at : c), { n: 0, e: 90, s: 180, w: 270 }[s], [r3(w / 4), r3(high / 3.2 * (1 - 0.05 * ((i + sides.length) % 2))), 1]); } }
+};
+// Where they write it goes up in all the corners, in steps, higher in every room; only the way through stays free.
+for (const [k, tall] of [[6, 2.7], [7, 4], [8, 5.3]]) for (const [i, [dx, dz]] of [[1, 1], [-1, 1], [-1, -1], [1, -1]].entries()) {
+  const [x, y, z] = middleOf(k), W = 5.22, u = 'ew'[dx > 0 ? 1 : 0], v = 'ns'[dz > 0 ? 1 : 0], put = (a, b, c, d, h, sides) => pile(r3(x + Math.min(dx * a, dx * b)), r3(z + Math.min(dz * c, dz * d)), r3(x + Math.max(dx * a, dx * b)), r3(z + Math.max(dz * c, dz * d)), y, r3(h), sides), far = 1 - 0.12 * ((i * 3 + k) % 4);
+  put(3.6, W, 3.6, W, tall * far, u + v); put(3.9, W, 2.1 + 0.3 * (i % 2), 3.6, tall * far * 0.62, u + v); put(2.2 + 0.25 * (k % 2), 3.6, 4.05, W, tall * far * 0.4, u + v);
+}
 item('crumbs-1', 'crumb', ...at(3, -3.6, -3.6), { count: 8 }); item('crumbs-2', 'crumb', ...at(5, 3.8, 3.8), { count: 10 }); sign('board-under', ...at(8, -4.6, 0), 90);
 sight([-27, level(1) + 1.7, 28], [-60, level(1) + 1, 28], 'the plain, through the one window');
 
 // ───── 2. The last door. So far they all came, and here they knelt.
 const Y = level(RUNS), PX = -28;
 t.rest('lastdoor', PX - 3.4, Y, 30.6, 130, [PX - 4.2, Y, 29, 100]); sign('look-kneel', PX, Y, 24.7, 0); sign('board-silence', PX + 2.2, Y, 23.2, 0); item('flask-better', 'flask-better', PX - 1.6, Y, 23.8);
-block(PX + 2.6, 31.4, PX + 4.8, 33, Y, 1.5, 'paper'); item('flask-more', 'flask-more', PX + 2, Y, 31);
+pile(PX + 2.6, 31.4, PX + 5.2, 33.2, Y, 2.3, 'sw'); pile(PX + 3.4, 30, PX + 5.2, 31.4, Y, 1.2, 'sw'); item('flask-more', 'flask-more', PX + 2, Y, 31);
 door('paper', PX - 1, 22.25, PX + 1, 22.25, Y, 2.9, null); t.prop('p-doorpaper', PX, Y, 22.39); t.prop('p-kneelstone', PX, Y, 23.9); pad(PX - 0.7, 23.4, PX + 0.7, 24.4, Y + 0.17, 'worn', { thick: 0.15, felt: true });
 // The room: paper on both sides up to the ceiling, and a way through no wider than one who had come in would have trodden. Nobody has.
 pad(PX - HALF, 6, PX + HALF, 22.5, Y, 'planks', SLAB); walls(PX - HALF, 6, PX + HALF, 22, Y, 5, { ...SHAFT, gaps: { n: [[PX - 1, PX + 1, 2.9]], /* the wall of the room south of it */ s: false } }); pad(PX - HALF - 0.3, 5.9, PX + HALF + 0.3, 22.3, Y + 5.2, 'roof', { thick: 0.4 });
@@ -104,7 +113,7 @@ sight([-60, TOP + 1.7, 0], [-9, TOP + 1.6, 0], 'who sits in the pan, from the do
   for (const z of [26.3, 29.7]) wall(-O, z, -33.5, z, y0 - 0.2, 3.8, OUT); pad(-O, 26.3, -33.5, 29.7, y0, 'stone', SLAB); pad(-O, 26.1, -33.4, 29.9, y0 + 3.5, 'roof', { thick: 0.3 }); low(-O + 0.1, 26.5, -O + 0.1, 29.5, y0);
 }
 // Its roof, under the beam: four slopes that meet at the axle. Whoever steps off the beam here lands on it, and finds the rungs up to the pin.
-{ const O = 35.2, e = 246.5, m = 249.4; for (const [a, b, c, d] of [[-O, -O, O, -O], [O, -O, O, O], [O, O, -O, O], [-O, O, -O, -O]]) t.floor([[a, b, e], [c, d, e], [0, 0, m]], 'roof', { thick: 0.5 }); const z = 20.1; wall(-0.8, 19.4, 0.8, 19.4, 247.2, 3.35, { look: 'iron', t: 0.36 }); t.ladder('roof', [0, Math.round((m - (m - e) * z / O) * 1000) / 1000, z], [0, TOP - 3, 18.7], 180); }
+{ const O = 35.2, e = 246.5, m = 249.4; for (const [a, b, c, d] of [[-O, -O, O, -O], [O, -O, O, O], [O, O, -O, O], [-O, O, -O, -O]]) t.floor([[a, b, e], [c, d, e], [0, 0, m]], 'roof-mist', { thick: 0.5 }); const z = 20.1; wall(-0.8, 19.4, 0.8, 19.4, 247.2, 3.35, { look: 'iron', t: 0.36 }); t.ladder('roof', [0, Math.round((m - (m - e) * z / O) * 1000) / 1000, z], [0, TOP - 3, 18.7], 180); }
 t.data.seams = [{ to: 'street', a: [23.2, 34.6], b: [26, 34.6], y0: FIRST, y1: FIRST + 3.3 }];
 t.soffits();
 // What is over an opening lies a finger behind the wall on both sides of it: painted walls reach a little past their ends, and would lie in one plane there.

@@ -166,9 +166,9 @@ for (const side of [0, SIDES]) for (let i = 0; i + 1 < net.length; i++) {
   const a = net[i][side], b = net[i + 1][side], y = Math.min(a[2], b[2]), l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = (b[0] - a[0]) / l * 0.3, v = (b[1] - a[1]) / l * 0.3;
   t.data.walls.push({ a: [r3(a[0] - u), r3(a[1] - v)], b: [r3(b[0] + u), r3(b[1] + v)], y0: r3(y - 4), y1: r3(Math.max(a[2], b[2]) + 5.5 + 1.8 * Math.sin(i * 1.3 + side)), t: 1.6, look: 'earth' });
 }
-{ const a = net[0][0], b = net[0][SIDES], c = net.at(-1)[0], d = net.at(-1)[SIDES]; wall(a[0], a[1], b[0], b[1], -214, 214 - 206.75, EARTH); wall(c[0], c[1], d[0], d[1], -214, 214 - 206.75, { look: 'earth', t: 0.8 });
+{ const a = net[0][0], b = net[0][SIDES], c = net.at(-1)[0], d = net.at(-1)[SIDES]; wall(a[0], a[1], b[0], b[1], -214, 214 - 206.75, { ...EARTH, look: 'unseen' }); wall(c[0], c[1], d[0], d[1], -214, 214 - 206.75, { look: 'unseen', t: 0.8 });
   // Only its western part hangs over the first meadow. East of it lies nothing but the back of a bank: there the bank goes on, and ends in a low lip at the open part.
-  const [p, q] = net.at(-1).slice(1), e = [r3(q[0] + (d[0] - q[0]) * 0.25), r3(q[1] + (d[1] - q[1]) * 0.25)]; for (const [u, v] of [[c, p], [p, q]]) { const l = Math.hypot(v[0] - u[0], v[1] - u[1]), dx = (v[0] - u[0]) / l * 0.5, dz = (v[1] - u[1]) / l * 0.5; wall(r3(u[0] - dx), r3(u[1] - dz), r3(v[0] + dx), r3(v[1] + dz), -207.5, 7.5, EARTH); } wall(q[0], q[1], ...e, -207.5, 2.3, { look: 'earth', t: 0.8 });
+  const [p, q] = net.at(-1).slice(1), e = [r3(q[0] + (d[0] - q[0]) * 0.25), r3(q[1] + (d[1] - q[1]) * 0.25)]; for (const [u, v] of [[c, p], [p, q]]) { const l = Math.hypot(v[0] - u[0], v[1] - u[1]), dx = (v[0] - u[0]) / l * 0.5, dz = (v[1] - u[1]) / l * 0.5; wall(r3(u[0] - dx), r3(u[1] - dz), r3(v[0] + dx), r3(v[1] + dz), -207.5, 7.5, { ...EARTH, look: 'unseen' }); } wall(q[0], q[1], ...e, -207.5, 2.3, { look: 'unseen', t: 0.8 });
 }
 
 // ───── 1. Out of the shaft under the great pan: brick, then clay, then roots, then nothing at all.
@@ -299,6 +299,41 @@ for (const l of SHORE) for (let i = 0; i < l.length; i += 2) {
   writePart(new URL('nestskins.glb', PARTS), skin.rows, skin.faces); writePart(new URL('mudshores.glb', PARTS), SHORES.rows.map((r) => r.map((v, i) => (i === 1 ? v + 220 : v))), SHORES.faces);
   for (const model of ['p-nestskins', 'p-mudshores']) t.data.lays.push({ model, at: [0, -220, 0], turn: [0, 0, 0], size: [1, 1, 1] });
   if (process.env.MUD) console.log(`mud: ${FEET.length} for the feet, ${LAND.tris.length} triangles of ground in ${n} pieces, ${skin.faces.length} of skins, ${SHORES.faces.length} of shore`);
+}
+// What stands upright here is clay, and clay has no edges: over the plain walls lies a skin, uneven, thicker at the foot.
+{
+  const PARTS = new URL('../../assets/parts/', import.meta.url), rough = (x, y, z, by) => by * (0.5 * Math.sin(x * 0.83 + y * 0.41 + 1.3) + 0.35 * Math.sin(z * 1.07 - y * 0.63) + 0.3 * Math.sin((x + z) * 0.47 + y * 1.13) + 0.2 * Math.sin(y * 1.9 + x * 1.6 - z * 1.3));
+  /** Rows of points from below upwards, each running the same way; `round`: the last joins the first. Whoever stands to the right of a row sees it. `gone`: quads left out. */
+  const skin = (n, [X, Y, Z], grid, closed, gone = () => false) => {
+    const wide = grid[0].length, many = closed ? wide : wide - 1, up = grid.map((l) => l.map(() => [0, 0, 0])), faces = [];
+    for (let j = 0; j + 1 < grid.length; j++) for (let i = 0; i < many; i++) { const k = (i + 1) % wide; if (gone(grid[j][i], grid[j][k], grid[j + 1][i])) continue; for (const q of [[[j, i], [j, k], [j + 1, k]], [[j, i], [j + 1, k], [j + 1, i]]]) {
+      const [a, b, c] = q.map(([r, s]) => grid[r][s]), u = [0, 1, 2].map((m) => b[m] - a[m]), v = [0, 1, 2].map((m) => c[m] - a[m]), o = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; if (Math.hypot(...o) < 1e-4) continue; for (const [r, s] of q) for (let m = 0; m < 3; m++) up[r][s][m] += o[m]; faces.push(q.map(([r, s]) => r * wide + s)); } }
+    const rows = grid.flatMap((l, j) => l.map(([x, y, z], i) => { const [a, b, c] = up[j][i], d = Math.hypot(a, b, c) || 1; return [-(x - X), y - Y, z - Z, a / d, -b / d, -c / d, 0, 0]; }));
+    writePart(new URL(`mudclay-${n}.glb`, PARTS), rows, faces, true); t.data.lays.push({ model: 'p-mudclay-' + n, at: [X, Y, Z], turn: [0, 0, 0], size: [1, 1, 1] }); return faces.length;
+  };
+  /** Points along a closed line of corners, about `step` apart, with the way outwards. */
+  const along = (p, step) => p.flatMap(([x, z], i) => { const [u, v] = p[(i + 1) % p.length], l = Math.hypot(u - x, v - z), m = Math.max(1, Math.round(l / step)); return Array.from({ length: m }, (_, k) => { const [a, b] = p[(i + p.length - 1) % p.length], n0 = [(v - z) / l, -(u - x) / l], l1 = Math.hypot(x - a, z - b), n1 = [(z - b) / l1, -(x - a) / l1], o = k ? n0 : [n0[0] + n1[0], n0[1] + n1[1]]; return [x + (u - x) * k / m, z + (v - z) * k / m, ...o]; }); });
+  // The brick, the clay, the rock under the great pan, broken off below, each stretch at another height.
+  const well = along([[-9.8, -213.8], [1.8, -213.8], [1.8, -202.2], [-9.8, -202.2]], 1.5), ys = [-201, -199.6, -197.5, -194.5, -190, -184, -177, -168, -156, -140];
+  let n = skin(0, [-4, -200, -208], [well.map(([x, z]) => [x + (-4 - x) * 0.1, -200.6, z + (-208 - z) * 0.1]), ...ys.map((y, j) => well.map(([x, z, u, v], i) => { const d = Math.max(0.1, 0.35 + 0.45 * Math.sin(Math.min(1, j / 3) * 1.6) + rough(x, y, z, 0.55)), low = j === 0 ? -0.5 - 1.3 * Math.abs(Math.sin(i * 1.7 + 0.4) * Math.sin(i * 0.9)) : j === 1 ? -0.5 * Math.abs(Math.sin(i * 1.7 + 0.4)) : 0; return [x + u * d, y + low, z + v * d]; }))], true);
+  // The shaft up to the pit and the passage beside it, one lump that goes up out of sight. Round the opening it lies close to the wall.
+  const y = top(10.5, -114), x0 = 10.5 - 2.6, x1 = 10.5 + 2.6, foot = [[x0, -116.6], [x1 - 0.4, -116.6], [x1 - 0.4, -118.4], [x1 + 17.8, -118.4], [x1 + 17.8, -101.6], [x1 - 0.4, -101.6], [x1 - 0.4, -111.4], [x0, -111.4]], pit = along(foot, 1.4), hs = [-3, 0, 1.2, 2.6, 4.2, 6, 8.5, 12, 16.5, 22, 29, 38, 50, 66, 88, 116];
+  const door = (x, z) => x < x0 + 0.1 && z > -115.8 && z < -111.6;
+  n += skin(1, [18, y, -110], hs.map((h) => pit.map(([x, z, u, v]) => { const near = x < x0 + 0.2 && h < 6 ? 0.02 : x < x0 + 1.5 && h < 6 ? 0.04 : 1, d = near * Math.max(0.12, 0.55 + 1.1 * Math.exp(-(h + 1) / 2.2) + 0.012 * h + rough(x, h, z, 0.75 + h * 0.008)); return [x + u * d, y + h, z + v * d]; })), true, (a, b, c) => c[1] < y + 4.3 && (door(a[0] + 0.12, a[2]) || door(b[0] + 0.12, b[2])));
+  // The brow: from the last of the way over a crest and down to the first meadow; east of that, where there is no ground, down to its edge.
+  {
+    const [a, b] = [net[0][0], net[0][SIDES]], end = net.at(-1), [c, d] = [end[0], end[SIDES]], mix = (p, q, k) => p.map((v, i) => v + (q[i] - v) * k), long = Math.hypot(d[0] - c[0], d[1] - c[1]), nx = -(d[1] - c[1]) / long, nz = (d[0] - c[0]) / long, side = nz > 0 ? 1 : -1;
+    const den = (d[0] - c[0]) * (b[1] - a[1]) - (d[1] - c[1]) * (b[0] - a[0]), cut = ((a[0] - c[0]) * (b[1] - a[1]) - (a[1] - c[1]) * (b[0] - a[0])) / den, over = ((a[0] - c[0]) * (d[1] - c[1]) - (a[1] - c[1]) * (d[0] - c[0])) / den;
+    /** How the banks on both sides of the way go up from its edge (models.ts, MUD). */ const bank = (m) => { const l = [[0, 0], [2.5, 1.1], [7, 4.2], [14, 7.4], [26, 9.4]], i = Math.max(0, Math.min(3, l.findIndex((q) => q[0] > m) - 1)); return l[i][1] + (l[i + 1][1] - l[i][1]) * (m - l[i][0]) / (l[i + 1][0] - l[i][0]); };
+    const cols = [...[25, 14, 7, 2.5].map((m) => -m / long), ...Array.from({ length: 16 }, (_, i) => i / 15), ...[2.5, 7, 14, 25].map((m) => 1 + m / long)], lines = cols.map((u) => {
+      const k = Math.min(SIDES - 1, Math.max(0, Math.floor(u * SIDES))), p = mix(end[k], end[k + 1], Math.min(1.2, u * SIDES - k)), out = bank(Math.max(0, -u, u - 1) * long), way = (u < 0 ? c[2] : u > 1 ? d[2] : p[2]) + out * (u > 1 ? 1.02 : 0.8), [x, z] = u < 0 || u > 1 ? mix(c, d, u) : p, high = 0.05 + 5.2 * ease((0.62 - u) / 0.62) + (u > 0.42 && u < 0.62 ? 0.9 : 0) * ease((0.62 - u) / 0.06), at = (o, y) => [x + nx * side * o, y, z + nz * side * o];
+      let foot; if (u > cut) { const q = at(-1.3, 0), g = under(q[0], q[2]) ? top(q[0], q[2]) : b[2] - 0.5; foot = [q[0], g - 0.3, q[2]]; } else { const m = over * (u / cut), q = mix(a, b, m), e = net[0], j = Math.min(SIDES - 1, Math.max(0, Math.floor(m * SIDES))); foot = [q[0], (m < 0 ? a[2] : mix(e[j], e[j + 1], m * SIDES - j)[2]) - 0.15 + out * 0.8, q[1]]; }
+      const crest = at(0, way + high), first = at(-0.75, way + high - 0.35 - 0.12 * high), l = [at(0.75 + high * 0.12, way - 0.2), at(0.35, way + high * 0.75 - 0.05), crest, first];
+      for (const m of [0.25, 0.5, 0.75]) { const q = mix(first, foot, m), w = rough(...q, 0.35); l.push([q[0] - nx * side * w, q[1] + 0.5 * w - 0.6 * Math.sin(m * Math.PI) * Math.min(1, (first[1] - foot[1]) / 8), q[2] - nz * side * w]); } l.push(foot); return l;
+    });
+    n += skin(2, [8, -208, -178], lines[0].map((_, j) => lines.map((l) => l[j])), false);
+  }
+  if (process.env.MUD) console.log(`mud: ${n} triangles of clay`);
 }
 t.soffits();
 export default t.data;

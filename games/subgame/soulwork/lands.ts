@@ -130,7 +130,7 @@ const bundles = (x0: number, z0: number, x1: number, z1: number, y: number, high
   // What stands in the middle of a heap nobody sees.
   for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) if (i === 0 || j === 0 || i === a - 1 || j === b - 1) for (let k = 0, up = 0; up < high; k++) {
     const q = x0 * 7 + z0 * 3 + i * 31 + j * 17 + k * 5.3, s = some(q), t = some(q + 1), u = some(q + 2), left = high - up, h = left < 0.62 ? left : 0.2 + some(q + 3) * 0.25;
-    l.push({ look: `page-${Math.floor(u * 4)}`, size: [w * (1.02 + s * 0.05), h * 0.95, d * (1.02 + t * 0.05)], at: [x0 + w * (i + 0.5) + (t - 0.5) * 0.08, y + up + h * 0.475, z0 + d * (j + 0.5) + (s - 0.5) * 0.08], turn: [0, (u - 0.5) * 5, 0] });
+    l.push({ look: `page-${u < 0.5 ? 0 : 2}`, size: [w * (1.02 + s * 0.05), h * 0.95, d * (1.02 + t * 0.05)], at: [x0 + w * (i + 0.5) + (t - 0.5) * 0.08, y + up + h * 0.475, z0 + d * (j + 0.5) + (s - 0.5) * 0.08], turn: [0, (u - 0.5) * 5, 0] });
     up += h;
   }
   return l;
@@ -174,8 +174,6 @@ export const BEAMS: Blocks = [
   }).flat(),
   // What was pushed under it, and what waits before it. As the heaps in the map.
   ...([[-5.2, 6.4, -1.5, 13], [-5.2, 13.2, -2.2, 21.6], [1.4, 6.4, 5.2, 11], [2.3, 11.2, 5.2, 16.6], [1.6, 16.8, 5.2, 21.6]] as const).flatMap(([a, b, c, d]) => { const p = a < 0 ? c - 0.3 : a, q = a < 0 ? c : a + 0.3; return [...bundles(-28 + (a < 0 ? a : q), b, -28 + (a < 0 ? p : c), d, 238, 4.85), ...bundles(-28 + p, b, -28 + q, b + 0.32, 238, 3.4), ...bundles(-28 + p, d - 0.32, -28 + q, d, 238, 3)]; }),
-  ...bundles(-25.4, 31.4, -23.2, 33, 238, 1.5, 0.8), ...bundles(30.8, 30.8, 33.2, 33.2, 224, 2.6, 0.8),
-  ...([[-23.6, -32.4, 196, 1.1], [32.4, -23.8, 210, 1.7], [23.6, -32.4, 210, 1.2], [23.6, 32.2, 224, 2.2]] as const).flatMap(([x, z, y, h]) => bundles(x - 0.8, z - 0.8, x + 0.8, z + 0.8, y, h, 0.8)),
   // The axle house: ribs of iron.
   ...[-71.5, -67.5, -63.5].flatMap((x): Blocks => [{ look: 'bright', size: [0.3, 0.3, 11.8], at: [x, ON + 4.68, -3] }, { look: 'bright', size: [0.26, 4.9, 0.3], at: [x, ON + 2.4, -8.7] }, { look: 'bright', size: [0.26, 4.9, 0.3], at: [x, ON + 2.4, 2.7] }]),
   // The stairs outside hang on it: two stringers under them, and rods up to the beam.

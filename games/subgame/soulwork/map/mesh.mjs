@@ -32,9 +32,9 @@ export function refine(points, coarse, more, least = 0.12) {
   return { points: pts, tris };
 }
 
-/** Writes a part: `rows` are [x, y, z, nx, ny, nz, u, v], x already turned over as the engine turns it back. The corners of each triangle in `faces` are put so that it looks upwards. */
-export function writePart(file, rows, faces) {
-  const f32 = (l) => Buffer.from(new Float32Array(l).buffer), index = Buffer.from(new Uint16Array(faces.flatMap(([a, b, c]) => { const [p, q, r] = [a, b, c].map((i) => rows[i]); return (r[0] - p[0]) * (q[2] - p[2]) - (r[2] - p[2]) * (q[0] - p[0]) > 0 ? [a, b, c] : [a, c, b]; })).buffer);
+/** Writes a part: `rows` are [x, y, z, nx, ny, nz, u, v], x already turned over as the engine turns it back. The corners of each triangle in `faces` are put so that it looks upwards, unless they are to stay `asis`. */
+export function writePart(file, rows, faces, asis = false) {
+  const f32 = (l) => Buffer.from(new Float32Array(l).buffer), index = Buffer.from(new Uint16Array(faces.flatMap(([a, b, c]) => { const [p, q, r] = [a, b, c].map((i) => rows[i]); return asis || (r[0] - p[0]) * (q[2] - p[2]) - (r[2] - p[2]) * (q[0] - p[0]) > 0 ? [a, b, c] : [a, c, b]; })).buffer);
   if (rows.length > 65535) throw new Error(file + ': too many points');
   const parts = [f32(rows.flatMap((r) => r.slice(0, 3))), f32(rows.flatMap((r) => r.slice(3, 6))), f32(rows.flatMap((r) => r.slice(6, 8))), Buffer.concat([index, Buffer.alloc(-index.length & 3)])]; let at = 0;
   const views = parts.map((p, i) => { const v = { buffer: 0, byteOffset: at, byteLength: i < 3 ? p.length : index.length }; at += p.length; return v; }), of = (k, m) => [0, 1, 2].map((i) => Math.fround(rows.reduce((n, r) => m(n, r[i]), rows[0][i])));
