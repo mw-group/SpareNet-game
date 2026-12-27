@@ -87,8 +87,12 @@ export class Walk {
     const g = this.field.ground, was = b.y, x = b.x, z = b.z;
     b.vy = Math.min(FASTEST, b.vy + PULL * dt); b.y -= b.vy * dt;
     const to = g.move(b.x, b.z, b.y, b.vx * dt, b.vz * dt, b.r); b.x = to.x; b.z = to.z;
-    // The highest floor below where the feet were. Against a slope it may lie a little higher than they were: else one sinks into it.
-    const y = g.floorAt(b.x, b.z, was - 0.5 + Math.min(0.5, Math.hypot(b.x - x, b.z - z) * 1.3));
+    // The highest floor below where the feet were.
+    let y = g.floorAt(b.x, b.z, was - 0.5);
+    // Going against a slope or a low step the floor there may lie a little higher than the feet were: else one sinks into it. Over an
+    // edge there is no floor so near below, and what the edge pushes back out does not count: he falls.
+    const dx = b.x - x, dz = b.z - z, up = dx * b.vx + dz * b.vz > 0 ? g.floorAt(b.x, b.z, was) : null, low = up === null || up === y ? null : g.floorAt(x, z, was - 0.5);
+    if (low !== null && up !== null && up - low <= Math.max(0.5, Math.hypot(dx, dz) * 1.3)) y = up;
     if (y !== null && b.y <= y) {
       b.y = y; b.vx = b.vz = b.vy = 0; const deep = b.from - y; this.go(b, 'ground');
       if (deep > 0.9) this.field.tell({ t: 'landed', who: b, deep });
