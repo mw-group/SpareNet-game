@@ -1,14 +1,16 @@
 """Cut and drape the lead. Distances are millimetres, X right on the page, Y up, Z anterior."""
 from core import *
 charts={'chest':(5,5,285,390),'back':(300,5,310,390),'seat':(620,331,143,64),
-        'veil':(5,405,208,160),'fold':(223,405,208,160)}
+        'face':(5,405,222,160),'tiles':(237,405,194,52),
+        'crown':(237,467,82,98),'nape':(329,467,102,98)}
 for i,(s,k) in enumerate(sides):
  charts.update({'bracer'+k:(620,5+i*163,143,153),'yoke'+k:(5+i*218,575,208,110),
  'hand'+k:(5+i*110,695,100,68),'palm'+k:(225+40*i,695,30,30),
  'post'+k:(441+166*i,405,156,233),'shoe'+k:(441+166*i,648,156,115),
- 'sole'+k:(225+40*i,735,30,28),'eye'+k:(305+35*i,695,25,27)})
-charts['crown']=(375,695,56,68)
-charts['lining']=(305,732,60,31)
+ 'sole'+k:(225+40*i,735,30,28),
+ 'ear'+k:(305,695+i*29,19,19),'lobe'+k:(305+i*19,754,9,9),
+ 'jaw'+k:(365+i*38,695,28,68)})
+charts['lining']=(334,695,21,49)
 class Cut:
  def __init__(m,n):
     m.name='plate-'+n;m.p=[];m.w=[];m.f=[];m.uv=[];m.tag=[];m.label=[]
@@ -163,146 +165,6 @@ def legs():
     cap(m,last,'sole'+k,s>0)
  return m.final()
 
-def hood():
- m=Cut('head')
- # Longitudinal folds cut across the crown. Two holes with independently cut returns.
- N=16
- hood_weight=blend(blend('chest','neck',.75),'head',.68)
- rims={}
- for side in [1,-1]:
-    key='veil' if side>0 else 'fold'
-    rows=[]
-    # width, depth, elevation, unfold, fold scale
-    for i,(w,d,y,v,amp) in enumerate([(37,49,1792,0,3),(72,76,1776,.078,5),(92,94,1755,.163,8),(102,109,1721,.266,9),(109,123,1682,.384,12),(116,135,1646,.49,14),(123,141,1624,.556,17),(126,145,1610,.599,18),(129,150,1596,.642,19),(127,154,1579,.70,20),(120,155,1551,.79,22),(106,140,1557,.844,18),(47,55,1551,.929,0),(46,53,1477,1,0)]):
-        a=[]
-        for j in range(N+1):
-            if side==-1 and j in (0,N):
-                a.append(rims[i,j]);continue
-            t=(j-8)*pi/16;u=sin(t);l=cos(t);h=abs(u);jj=abs(j-8)
-            X=w*sp(u,.97)+mix(-7,0,min(v*1.5,1))
-            Y=y
-            Z=side*d*sp(l,.84)
-            if i<=11:
-                X+=amp*u*(.32*sin(t*6+saf(i)*.24)+.16*cos(t*11+.4*i))
-                Y+=2*sin(t*3+i*.43)+h*3*sin(5*t+i*.2)
-                if side==1:
-                    Z+=amp*l*([.75,-.28,-.51,.015,.61,-.15,-.5,.20,0][jj]+.16*sin(i*.6+t*5))
-                    Y+=h**3*[0,0,1,2,6,12,18,22,29,36,57,56][i]
-                    Y+=([12,7,-2,-8,-5,3,3,0,0][jj]+4*sin(t*4)) * smooth((i-8)/2)
-                else:
-                    Z-=amp*l*([1.68,-.4,-.74,.1,.45,.06,-.71,.12,0][jj]+sin(6*t+.2*i)*.18)
-                    Y+=h**2*[0,0,1,2,6,12,18,22,29,36,57,56][i]
-                    Y-=smooth((i-7)/3)*[14,4,0,0,-3,0,0,0,0][jj]
-                    X+=smooth((i-3)/5)*[2,4,7,9,14,8,3,1,0][jj]*np.sign(u)
-                if i in (10,11):
-                    Y-=h**3*11
-                    X-=h**2*u*(4 if i==10 else 11)
-                if i==11: Y+=10
-                if side<0 and jj<4 and i in (8,9,10,11):
-                    Z-=[[0,6,9,4],[11,17,17,9],[23,44,20,12],[23,34,15,8]][i-8][jj]
-                    Y-=[[0,0,0,0],[7,6,5,1],[23,10,3,1],[15,8,1,0]][i-8][jj]
-                    if i==11 and jj==0:
-                        Z+=6; Y+=2
-                if side<0:
-                    Z+=max(0,1-jj/7)*[0,0,0,2,4,8,12,16,14,11,0,0][i]
-                    Y+=max(0,1-jj/6)*[0,0,0,0,0,0,0,0,0,3,0,1][i]
-                if side>0 and i in (9,10,11):
-                    Y+=4*(1-h)
-                    X+=u*5
-                if i in (9,10,11): Y+=6*h**2
-                if i in (4,5,6,7,8,9):Y+=h**3*[7,5,4,1,-3,-8][i-4]
-                if side>0 and i in (8,9,10,11):
-                    Z+=l**2*[0,0,0,0,0,0,0,0,3,9,17,16][i]
-                    Y-=l**3*[0,0,0,0,0,0,0,0,1,4,8,9][i]
-                if i<6:
-                    X-=10*(1-smooth(i/6))
-                    Y+=min(1800-Y,5*sin(t*3+.6))*smooth((5-i)/4)
-                if side<0 and i>3 and i<=11 and jj<4:
-                    X-=10*(i-3)/8*(1-jj/4)
-                    Z-=17*smooth((i-4)/5)*(1-jj/4)
-                    Y-=min(2,abs(i-7))*1.5
-            else:
-                Z-=1
-            if i<12:
-                # Lowered mouth of the sheet. The folds fan out from the pitched crown.
-                if i<=4:
-                    X*= [ .51,.79,.83,.92,.98][i]
-                    Z*= [ .54,.83,.85,.92,.99][i]
-                    Y-= [6,6,7,6,3][i]
-                X+=np.sign(u)*[0,0,1,0,9,-2,-8,4,1][jj]*smooth(i/6)
-                if side>0:
-                    Z+=l**2*[10,12,14,14,13,14,15,17,19,23,28,30][i]
-                    if i>6:
-                        Y-=smooth((i-6)/4)*(l**2*(13+9*min(1,jj/2))+h**4*10)
-                        Z+=([0,0,1,2,17,9,-6,0,0][jj])*smooth((i-6)/3)
-                        if i==9:Y-=4*l**2
-                        if jj==0:Y+=smooth((i-7)/3)*3
-                    if i in (8,9) and jj==0:Y-=5
-                    if i==10 and jj in (2,3):Y-=4
-                    if i==9 and jj in (1,2,3):Y=1562-2*jj+sin(t*5)*2
-                    if i==8 and jj==0:Y=1583
-                else:
-                    Z-=smooth((i-1)/5)*[15,-3,-3,3,10,2,-8,1,0][jj]
-                    if i in (9,10,11):
-                        Y-=smooth((i-8)/2)*([53,29,3,1,4,7,8,7,6] if i!=11 else [1,2,0,1,2,3,4,4,5])[jj]
-                        Z-=smooth((i-8)/2)*([36,61,9,2,0,0,0,0,0] if i!=11 else [-6,3,5,0,0,0,0,0,0])[jj]
-                        X+=np.sign(u)*[0,-8,3,1,0,0,0,0,0][jj]
-                if i in (9,10,11):
-                    X+=u*h**2*[1,10,14][i-9]
-            if side==1 and i in (6,7,8) and jj in (1,2,3):
-                # Unequal, pinched apertures low on the hanging sheet.
-                idx=jj-1
-                X=np.sign(u)*[[30,35,45],[27,41,56],[34,48,54]][i-6][idx]+(2 if j<8 else 0)
-                Y=[[1609,1618,1610],[1593,1597,1593],[1583,1576,1583]][i-6][idx]+(-2 if j>8 else 2)
-                if j<8:Y+=(-2,2,2)[idx]
-                if j<8 and i==7:Y+=4
-                if j>8 and i==8:Y-=2
-                Z=167+(8-i)*-7-idx*2
-                if i==7 and jj==2:a.append(-1);continue
-            wgt=blend(blend('chest','neck',.38),'head',smooth((Y-1518)/85))
-            if i<12:wgt=hood_weight
-            if i==13:wgt='neck'
-            a.append(m.pt((X,Y,Z),wgt))
-            if j in (0,N):rims[i,j]=a[-1]
-        if i==11 and side<0:
-            rim=[]
-            for j,id0 in enumerate(last):
-                q=abs(j-8)
-                if q>=3:rim.append(id0);continue
-                pt=m.p[id0].copy()
-                pt[2]+=13;pt[1]+=8
-                rim.append(m.pt(pt,hood_weight))
-            for j in range(5,11):
-                inds=[last[j],rim[j],rim[j+1],last[j+1]]
-                st=[(j/N,prev),(j/N,.811),((j+1)/N,.811),((j+1)/N,prev)]
-                if j==5:inds.pop(1);st.pop(1)
-                if j==10:inds.pop(2);st.pop(2)
-                m.face(inds,st,key,True,'turn')
-                m.face(inds:=[rim[j],a[j],a[j+1],rim[j+1]],[(j/N,.811 if j>5 else prev),(j/N,v),((j+1)/N,v),((j+1)/N,.811 if j<10 else prev)],key,True,'turn')
-            m.strip(last,a,key,prev,v,True,'turn',range(5,11))
-        elif i:m.strip(last,a,key,prev,v,side<0,'hood' if i<=10 else 'turn', [5,6,9,10] if side==1 and i in (7,8) else [])
-        last=a;prev=v;rows.append(a)
-    if side>0:
-        front=rows
-        for mid,k in [(6,'R'),(10,'L')]:
-            arc=[rows[r][mid+dx] for r,dx in [(6,-1),(6,0),(6,1),(7,1),(8,1),(8,0),(8,-1),(7,-1)]]
-            c=np.mean(np.array(m.p)[arc],axis=0)
-            inner=[m.pt(c+(m.p[h]-c)*.83-[0,0,17],hood_weight) for h in arc]
-            iris=m.pt(c-[0,0,29],hood_weight)
-            for j in range(8):
-                jp=(j+1)%8
-                def coord(x,r):return (.5+r*sin((x-1)*pi/4),.5-r*cos((x-1)*pi/4))
-                m.face([arc[j],inner[j],inner[jp],arc[jp]],[coord(j,.5),coord(j,.31),coord(jp,.31),coord(jp,.5)],'eye'+k)
-                m.face([inner[j],iris,inner[jp]],[coord(j,.31),(.5,.5),coord(jp,.31)],'eye'+k)
-    else:
-        a=front[0]+rows[0][-2:0:-1]
-        c=m.pt((-10,1800,5),hood_weight)
-        for j,idx in enumerate(a):
-            f=[idx,a[(j+1)%len(a)],c]
-            m.face(f,[(.625+m.p[b][0]/59,.39+m.p[b][2]/83) for b in f],'crown',False)
- return m.final()
-def saf(i):return min(i,9)
-
 # front and back patterns. Each row is a physical break in the cut, not a separate cylinder.
 stations=[
 # level   width   front    back     developed length
@@ -442,7 +304,8 @@ def body():
  ease(m)
  return m.final()
 def build():
- M=[hood(),body(),arms(),legs()]
+ from headpiece import head
+ M=[head(),body(),arms(),legs()]
  from darts import refit
  from laps import gusset
  gusset(M[3])
@@ -464,6 +327,10 @@ def build():
  returns(M[1])
  # Small local displacements on the finished coat, retaining the fitted weights.
  for i,d in json.loads(Path("ease.json").read_text()).items():M[1].p[int(i)]+=d
+ from seam import square,panel,clearance
+ square(M[1])
+ panel(M[1])
+ clearance(M)
  return M
 if __name__=='__main__':
  from collections import Counter

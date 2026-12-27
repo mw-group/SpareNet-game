@@ -49,11 +49,12 @@ def shot(clip,t,back,D,held,plates,out):
         for data,mw in T[k]:
             c=bpy.data.objects.new('t',data); c.matrix_world=av.matrix_world@av.pose.bones[bone].matrix@(at or Matrix.Identity(4))@UP@mw; made.append(c)
     for c in made: sc.collection.objects.link(c)
-    r=math.radians(back); co.location=(-math.sin(r)*D,-math.cos(r)*D,1.75); d=Vector((0,0,.92))-co.location; co.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
+    r=math.radians(back); co.location=(-math.sin(r)*D,-math.cos(r)*D,1.75); d=Vector((0,0,1.42 if D<2 else .92))-co.location; co.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
     sc.render.filepath=OUT+out; bpy.ops.render.render(write_still=True)
     for c in made: bpy.data.objects.remove(c)
 ALL=['head','body','arms','legs']
 for i,(c,t,b,D,h) in enumerate(SHOTS):
     shot(c,t,b,D,h,[],'%02d-a.jpg'%i); shot(c,t,b,D,h,ALL,'%02d-b.jpg'%i)
 for i,s in enumerate(ALL): shot('ready',.5,25,3.4,'sl',[s],'one-%d.jpg'%i)
+for i,b in enumerate((12,60,172,220)): shot('ready',.5,b,1.5,'sl',ALL,'near-%d.jpg'%i)
 print('all pictures done')

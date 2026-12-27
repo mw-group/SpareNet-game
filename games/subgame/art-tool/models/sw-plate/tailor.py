@@ -81,7 +81,7 @@ def pack(models):
     sk['inverseBindMatrices']=acc(hero.fetch(hero.skin['inverseBindMatrices']),'MAT4')
     jpg=Path('tmp/ink.jpg').read_bytes()
     g['images']=[dict(name='Lead wash',mimeType='image/jpeg',bufferView=chunk(jpg))]
-    for m,limit in zip(models,[1000,2900,900,1100]):
+    for m,limit in zip(models,[1350,2900,900,1100]):
         assert len(m.f)<=limit
         g['nodes'][root]['children'].append(len(copied))
         copied.append(dict(name=m.name,mesh=len(g['meshes']),skin=0))

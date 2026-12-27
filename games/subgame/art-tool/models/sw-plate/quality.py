@@ -20,18 +20,32 @@ def integrity(m):
     def rigdata(f):
         return {n['name']:({k:v for k,v in n.items() if k!='children'},[f.nodes[j]['name'] for j in n.get('children',[]) if 'mesh' not in f.nodes[j]]) for n in f.nodes if 'mesh' not in n}
     assert rigdata(dst)==rigdata(hero)
+    photo=g['images'][0]
+    assert photo['mimeType']=='image/jpeg'
+    jpg=dst.raw(photo['bufferView'])
+    frame=jpg.index(b'\xff\xc0')
+    assert struct.unpack_from('>HH',jpg,frame+5)==(768,768)
     cover=0;boxes=[];counts=[]
-    for i,limit in enumerate([1000,2900,900,1100]):
+    for i,limit in enumerate([1350,2900,900,1100]):
         q=dst.mesh(i)
         assert set(q)==set('f POSITION TEXCOORD_0 NORMAL JOINTS_0 WEIGHTS_0'.split())
         assert max(q['JOINTS_0'].ravel())<32 and np.allclose(q['WEIGHTS_0'].sum(1),1) and q['WEIGHTS_0'].shape[1]==4
         assert np.allclose(np.linalg.norm(q['NORMAL'],axis=1),1,atol=1.e-5)
         f=q['f'];assert len(f)<=limit
+        if i==0:
+            # Compare every retained triangle of the portrait, including both ears.
+            ref=hero.mesh(0)
+            inds=np.r_[0:712,1096:1172]
+            assert np.array_equal(q['POSITION'][f[:len(inds)]],ref['POSITION'][ref['f'][inds]])
+            assert q['POSITION'][:,1].max()<=ref['POSITION'][:,1].max()+.04
         # Run the contact tests on the actual exported float32 positions and
         # joint weights, welding the UV splits back to the tailoring pattern.
         model=m[i]
         w=np.zeros((len(q['POSITION']),len(bones)))
         np.add.at(w,(np.arange(len(w))[:,None],q['JOINTS_0']),q['WEIGHTS_0'])
+        if i==0:
+            _,weights,tri=old(0)
+            assert np.allclose(w[f[:len(inds)]],weights[tri[inds]],atol=1.e-6)
         pos=q['POSITION'].astype(float)*1000
         assert np.allclose(model.w[model.f],w[f],atol=1.e-6)
         assert np.allclose(model.p[model.f],pos[f],atol=1e-3)
@@ -54,6 +68,7 @@ def integrity(m):
     gap=min(max(np.max(a-d),np.max(c-b)) for (a,b),(c,d) in combinations(boxes,2))
     assert gap>7.999
     assert sum(c for _,_,c in counts)==5
+    assert sum(n for _,n,_ in counts)<=6150
     print(len(boxes),'islands, UV coverage',round(cover*100,2),'%, separation',round(gap,2))
     ref=hero.mesh(2);q=dst.mesh(2)
     for offset in (0,442):
@@ -64,7 +79,7 @@ def integrity(m):
             j=ids[tuple(pt)]
             def bone(m,i):return dict((k,v) for k,v in zip(m['JOINTS_0'][i],m['WEIGHTS_0'][i]) if v>0)
             assert bone(ref,i)==bone(q,j)
-    print('Verified reference fists, joint hierarchy and inverse binds.')
+    print('Verified original portrait, fists, joint hierarchy and inverse binds.')
     return counts,cover
 def mixtures(M):
     import csv
@@ -84,25 +99,35 @@ def mixtures(M):
     with open('tmp/mixtures.csv','w') as f:
         wr=csv.writer(f);wr.writerow(['pose','H+2B+4A+8L','contact pairs and counts']);wr.writerows(rows)
     return rows
-def summary(counts,coverage,stats,contacts):
+def summary(counts,coverage,stats,contacts,extra):
     lines='\n'.join(f'| {k} | {n:,} | {c} |' for k,n,c in counts)
     rolls=np.repeat([n.startswith('roll') for n in clips],8)
-    n=int(sum(r[1] for r in counts))
-    maxs=stats.max(0)
-    peak=clips[stats[:,8].argmax()//8]
-    great=clips.index('great-heavy')*8
-    great_ratio=1+stats[great:great+8,8].max()/100
-    flask_result=f'The flask touched the coat in {len(contacts)} samples.' if contacts else 'The flask stayed clear in all samples.'
+    legs=stats[:,[0,9]].max(axis=1)
+    arm=stats[:,[1,3]].max()
+    cap=stats[:,2].max()
+    n=sum(r[1] for r in counts)
+    shells=sum(r[2] for r in counts)
+    takes=[a['name'] for a in game.g['animations']]
+    h=extra[takes.index('hurt-big')*8+4,0]
+    s=extra[takes.index('shears-heavy')*8+1,3]
+    high=extra[:,[0,1,2,3,9]].max(1)
+    k=high.argmax()
+    flask_result=f'The flask touched the coat in {len(contacts)} samples.' if contacts else 'The flask stayed clear.'
     Path('out/notes.md').write_text(f"""# Twenty-four pounds
 
 | Piece | Triangles | Connected shells |
 | --- | ---: | ---: |
 {lines}
-| **Total** | **{n:,}** | **5** |
+| **Total** | **{n:,}** | **{shells}** |
 
-One unlit 768 × 768 JPEG, {coverage:.1%} UV coverage and a 10 px gap between islands. The arms have one shell each. All 32 sw-human joints and the original fists are intact. No clips are embedded.
+One unlit 768 × 768 JPEG. UV coverage is {coverage:.1%} with 10 px between islands. The two sleeves account for the extra shell. The 32 joints of `sw-human`, face, neck, ears and fists match the hero. No animations are embedded.
 
-All 16 swaps cleared the bind and standing intersection tests. I tested the full outfit at eight moments in each of 18 clips. Estimated maximum penetration was {stats[~rolls,0].max():.1f} mm for leg against coat ({stats[rolls,0].max():.1f} mm in rolls), {max(maxs[1],maxs[3]):.1f} mm for arm against breast and {maxs[2]:.1f} mm for slab against hood. {flask_result} Lead edges stretched at most {max(maxs[4:8]):.1f}%. Every edge stayed below {great_ratio+.005:.2f}× in `great-heavy`. The largest ratio across all clips was {1+maxs[8]/100:.2f}× in `{peak}`. Contact between samples remains possible.
+All 16 outfits cleared the bind and standing intersection checks. Across eight samples of each of the 18 requested motions, estimated penetration peaked at {legs[~rolls].max():.1f} mm for legs against coat or lining ({legs[rolls].max():.1f} mm in rolls), {arm:.1f} mm for arms against chest and {cap:.1f} mm for shoulder against cap. {flask_result} Peak lead stretch was {stats[:,4:8].max():.1f}% here and {extra[:,4:8].max():.1f}% across all {len(takes)} clips.
 
-The hem sits about 3 cm lower, at the upper knees. A 12 cm drop would cover the pale wear. I’d still like less taper beneath the arms. The front split opens wide in deep strides, and some lap edges thicken near cloth joins.
+I reproduced the reported contacts at frames 15.43 and 5.14 at 30 fps. They now measure {h:.1f} mm in `hurt-big` and {s:.1f} mm in `shears-heavy`. At 15.4% and 5.1% of the clips the corresponding depths are {extra[-4,0]:.1f} and {extra[-3,3]:.1f} mm.
+
+I widened the outer panels by up to 24 mm per side and kept some taper inside the arm openings. Some contacts increased locally, including a new 17 mm upper-arm contact in `maul-ready`. The pleat stretches on wide strides and the original wrist pinches in `run`. Other clips still reach {high[k]:.1f} mm in `{takes[k//8]}`. Sampling can miss contact between frames.
 """)
+    assert legs[~rolls].max()<20 and legs[rolls].max()<40 and arm<20 and cap<20
+    assert max(h,s,extra[-4,0],extra[-3,3],extra[-2,0],extra[-1,3])<30
+    assert extra[:,4:8].max()<12 and not contacts

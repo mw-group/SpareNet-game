@@ -26,10 +26,11 @@ counts,coverage=integrity(M)
 if stage('check'):
     rest(M,None,True)
     rest(M,stand(-2),True)
-    mixtures(M)
+    assert not any(hits for _,_,hits in mixtures(M))
 if stage('audit'):
     stats=audit(M,True)
     contacts=carry(M)
-    summary(counts,coverage,stats,contacts)
+    from fitcheck import extended
+    summary(counts,coverage,stats,contacts,extended(M))
 if stage('render'):render(M)
 if stage('sheet'):run('show','4')
