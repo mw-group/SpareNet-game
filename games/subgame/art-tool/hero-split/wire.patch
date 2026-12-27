@@ -1,8 +1,6 @@
-diff --git a/games/subgame/soulwork/figure.ts b/games/subgame/soulwork/figure.ts
-index 73f8ff01..4e3bddef 100644
 --- a/games/subgame/soulwork/figure.ts
 +++ b/games/subgame/soulwork/figure.ts
-@@ -40,7 +40,7 @@ const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
+@@ -40,7 +40,7 @@
  const ELSE: Record<string, string> = {
    light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', take: 'ready', push: 'ready', wake: 'ready', dragged: 'caught', 'sit-down': 'rest', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
    'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', glide: 'guard', ward: 'guard', land: 'ready', rest: 'ready', climb: 'fall',
@@ -11,7 +9,7 @@ index 73f8ff01..4e3bddef 100644
  };
  /** Hands that hold something the file has itself: the item and the name of its mesh. */
  const OWN: Record<string, string> = { sword: 'sword' };
-@@ -68,6 +68,11 @@ const LENT: Record<string, Record<string, string>> = {
+@@ -68,6 +68,11 @@
    'push-board': { light1: 'pole-light1', heavy: 'pole-poke', 'run-hit': 'pole-run-hit' }, 'rope-spool': { ...SMALL, light1: 'axe-light1', light3: 'axe-light3', heavy: 'axe-light3', 'run-hit': 'axe-run-hit', 'roll-hit': 'axe-roll-hit' },
  };
  
@@ -20,10 +18,10 @@ index 73f8ff01..4e3bddef 100644
 +/** Those he needs with this weapon in his hand. */
 +export const movesOf = (weapon?: string | null): string[] => { if (!weapon || OWN[weapon]) return []; const of = new Set([MODELS['hero-' + weapon] ? weapon : KIN[weapon] ?? 'more', ...Object.values(LENT[weapon] ?? {}).map((c) => c.split('-')[0])]); return MOVES.filter((n) => of.has(n.slice(5))); };
 +
- /** Sets of clothes that are parts of the hero's file, and what each place shows without them. */
- const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
+ /** The places he wears something, and what each shows without it. */
+ const COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
  
-@@ -104,6 +109,8 @@ export class Figure {
+@@ -104,6 +109,8 @@
    down: LiftDown | null = null;
    /** The shadow has the motions of whatever he holds, and nothing in its own hands. */
    copies(name: string): void { if (this.held.right !== name) { this.held.right = name; this.known.clear(); } }
@@ -32,11 +30,9 @@ index 73f8ff01..4e3bddef 100644
    /** Caught by a hook it is pulled over the ground, else held. */
    dragged = false;
    /** Its blow has got somebody and holds him. */
-diff --git a/games/subgame/soulwork/play.ts b/games/subgame/soulwork/play.ts
-index a7f62a80..c5db7661 100644
 --- a/games/subgame/soulwork/play.ts
 +++ b/games/subgame/soulwork/play.ts
-@@ -14,6 +14,7 @@ import type { Cut } from './puppet';
+@@ -14,6 +14,7 @@
  import { due, ending } from './ending';
  import { flatGround, needs, Scene } from './scene';
  import { asOf, differs, nowOf, renew, type Now } from './borders';
@@ -44,7 +40,7 @@ index a7f62a80..c5db7661 100644
  import { ALWAYS, LATER } from './models';
  import { held as offered, pay, sill, Voices } from './street';
  import { first } from './near';
-@@ -488,7 +489,8 @@ export async function ahead(ctx: Ctx, there: () => boolean, anew = false, far: (
+@@ -488,7 +489,8 @@
    try {
      const c = ctx.content, old = anew ? null : ctx.save.get<Deeds | null>('deeds', null), place = old ? (old.at ? old.area : old.restArea) : '', i = Math.max(0, Array.from({ length: c.count('areas') }, (_, n) => c.info<Known>('areas', n)?.id).indexOf(place));
      const a = asOf(await c.get<Area>('areas', i), nowOf({ ...fresh(''), ...old })), rest = a.rests.find((r) => r.id === old?.rest) ?? a.rests[0], at = old ? old.at ?? rest?.at : a.start ?? rest?.at; if (!there()) return;
@@ -54,7 +50,7 @@ index a7f62a80..c5db7661 100644
      // How much of it is there, by a rough guess at how large each file is: he himself is by far the largest.
      const size = (n: string): number => (n === 'hero' ? 160 : /^p-|-far$/.test(n) ? 1 : 12), all = files.reduce((n, f) => n + size(f), 0); let got = 0;
      await Promise.all(files.map((n) => ctx.load([n]).then(() => { got += size(n); far(got / all); })));
-@@ -511,8 +513,8 @@ export function playScene(): SceneDef {
+@@ -511,8 +513,8 @@
        const need = new Set([deeds.at ? deeds.area : deeds.restArea, deeds.restArea].map((id) => Math.max(0, known.findIndex((q) => q.id === id)))), raw: Area[] = [], now = nowOf(deeds);
        for (const i of need) raw.push(await c.get<Area>('areas', i)); const areas = raw.map((a) => asOf(a, now));
        // What an earlier play has left behind goes first.
@@ -65,11 +61,9 @@ index a7f62a80..c5db7661 100644
      },
      update(_ctx, dt) { play?.update(dt); },
      leave() { play?.stop(); play = null; },
-diff --git a/games/subgame/soulwork/scene.ts b/games/subgame/soulwork/scene.ts
-index bc38e50d..1fb7314c 100644
 --- a/games/subgame/soulwork/scene.ts
 +++ b/games/subgame/soulwork/scene.ts
-@@ -23,7 +23,7 @@ import { Nooses } from './noose';
+@@ -23,7 +23,7 @@
  import { slim } from './map/ground';
  import { BOXES } from './foes/boxes';
  import { solid, stepAt } from './faint';
@@ -78,7 +72,7 @@ index bc38e50d..1fb7314c 100644
  import { FILL, bands, dimmed, dressing, LIGHT, shadeOf, tone, type Dressed } from './dress';
  import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
  import { Puppet, type Cut } from './puppet';
-@@ -241,6 +241,7 @@ export class Scene {
+@@ -241,6 +241,7 @@
      this.heap = s.add('heap', { visible: false }); s.add('glow', { parent: this.heap, y: 0.36, scale: 0.42 }); s.model('rope', [{ kind: 'cylinder', radius: 0.035, height: 1, at: [0, 0.5, 0], color: '#4b453d' }]); this.lock = s.add('mark', { visible: false, face: 'viewer' });
      const h = world.hero; this.near = new Near(ctx, s, (n) => this.strip(n)); this.near.there(first(world.areas, h, world.deeds.worn));
      this.hero = this.make('hero', world.hero.tall) as Puppet | Figure; this.hero.wear(world.hero); if (this.hero instanceof Figure) this.hero.onGround((x, z, y) => world.ground.floorAt(x, z, y));
@@ -86,7 +80,7 @@ index bc38e50d..1fb7314c 100644
      this.swish = new Swish(s); this.guide = new Lamplighter(s, this.near); this.lines = new Lines(s); this.chain = new ChainLink(s); this.cords = new Cords(s); this.nooses = new Nooses(s); this.far = new Far(s, stepOf(world.deeds)); this.leads = new Lead(s, () => (this.hero instanceof Figure ? this.hero.shins() : []), (n) => this.near.has([n]));
      for (const a of world.areas) { for (const _ of this.raise(a)) void _; this.built.get(a.id)!.whole = true; }
      ctx.release(COPIED);
-@@ -261,6 +262,10 @@ export class Scene {
+@@ -261,6 +262,10 @@
      try { for (const _ of this.raise(a)) { void _; if (Date.now() - from < 5) continue; await breath(); if (this.over) return false; from = Date.now(); } } catch { this.coming = []; await breath(); if (!this.over) { this.drop(a.id); this.ctx.release(COPIED); } return false; }
      void this.voices(this.coming.filter((n) => !soundless(n))); this.coming = []; this.built.get(a.id)!.whole = true; this.ctx.release(COPIED); return true;
    }
@@ -97,12 +91,12 @@ index bc38e50d..1fb7314c 100644
    /** What only the foes of an area are heard with comes after it, and nobody waits for it. If its area is gone by then, it goes too: a file on its way cannot be let go. */
    private still = new Set<string>();
    private async voices(files: string[]): Promise<void> {
-@@ -719,7 +724,7 @@ export class Scene {
+@@ -723,7 +728,7 @@
      const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
      // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
-     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)]), w.ground);
--    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; this.hero.dress(show); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
-+    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) { if (side === 'right' && this.arms.right !== n) void this.learn(movesOf(n)); this.arms[side] = n; } } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; this.hero.dress(show); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)]).concat(wearOf(show), wearOf(this.clothes)), w.ground);
+-    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; for (const n of ['head', 'body', 'arms', 'legs']) { const id = show[n] ?? ''; if (this.near.has(wearOf({ [n]: id }))) this.clothes[n] = id; } this.hero.dress(this.clothes); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
++    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) { if (side === 'right' && this.arms.right !== n) void this.learn(movesOf(n)); this.arms[side] = n; } } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; for (const n of ['head', 'body', 'arms', 'legs']) { const id = show[n] ?? ''; if (this.near.has(wearOf({ [n]: id }))) this.clothes[n] = id; } this.hero.dress(this.clothes); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
      if (this.hero instanceof Figure) { const l = w.hero.way === 'lift' ? w.walk.ride?.link : undefined; this.hero.perch = l && MODELS['p-ropechair'] && glides(l) ? SEAT : 0; }
      const here = new Set(w.foes.map((f) => f.id));
      for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
