@@ -71,7 +71,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-crates': { text: ['Every label is in a different hand. They all name the same goods.', '札の字は、どれも違う。書いてある品は、どれも同じだ。', '签条上的字各不相同。写的都是同一种货。'] },
   'look-receipts': { text: ['Receipts, lying where they were let go.', '預かり証が、落ちたままになっている。', '收条，掉在哪里，就还在哪里。'] },
   'look-view': { text: ['The high end is white. The low end has its lamps lit. Between them, a single beam.', '高いほうは、白い。低いほうには、灯がともっている。あいだに、竿が一本。', '高的那头是白的，低的那头亮着灯。中间只有一根梁。'] },
-  'look-slip': { text: ['A slip of paper under the stones. "I am leaving it here. I will come back for it when I am light enough."\nThere is nothing under the paper.', '石の下に、紙が一枚。「ここに置いていきます。軽くなったら、取りに来ます」\n紙の下には、何もない。', '碎石底下压着一张纸：“先放在这里。等我够轻了，就回来拿。”\n纸底下什么也没有。'] },
+  'look-slip': { text: ['A slip of paper under the stones. "I am leaving it here. I will come back for it when I am light enough."\nThere is nothing under the paper.', '石の下に、紙が一枚。「ここに置いていきます。軽くなったら、取りに来ます」\n紙の下には、何もない。', '碎石底下一张纸：“先放在这里。等我轻了，再来拿。”\n纸底下什么也没有。'] },
   'look-pansight': { text: ['From here one sees the whole of the pan.\nIt is too far to tell whether there is anyone in it.', 'ここからは、皿がまるごと見える。\n人がいるかどうかは、遠くてわからない。', '从这里看得见整只秤盘。\n太远了，看不出上面有没有人。'] },
 
   // ═════════ The second area, the Dropfields: docs/FIELD.md ═════════
