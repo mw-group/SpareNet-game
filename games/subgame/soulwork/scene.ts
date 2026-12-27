@@ -8,7 +8,7 @@ import { stepOf } from './borders';
 import { BoxFoe } from './boxfoe';
 import { Family, FAMILY } from './family';
 import type { LiftDown } from './lift-down';
-import { filesOf, first, folkOf, heldOf, Near, type Who } from './near';
+import { filesOf, first, folkOf, heldOf, Near, wearOf, type Who } from './near';
 import { Far } from './far';
 import { broad, fewer } from './fewer';
 import { roofed, roofs } from './roof';
@@ -208,7 +208,7 @@ export class Scene {
   readonly stage: Stage3D; private world: World; private ctx: Ctx; private built = new Map<string, Built>(); private over = false;
   private boards: { it: Thing; floor: Floor; fell?: number }[] = []; private doors: (Shown & { /** Too small to be seen from afar. */ near?: [number, number] })[] = []; private items: Item[] = []; private lamps: (Shown & { at: readonly number[] })[] = []; private mists: Shown[] = []; private lifts: Shown[] = []; private cables: Shown[] = [];
   /** What is seen in his hands. */
-  private step = 0; private arms = { right: '', left: '' }; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
+  private step = 0; private arms = { right: '', left: '' }; /** What he is seen in: what he has put on, once its file is there. */ clothes: Record<string, string> = {}; private bodies = new Map<number, Puppet | BoxFoe | Figure | Family>(); private spare: (Puppet | BoxFoe | Figure | Family)[] = []; private hero: Puppet | Figure; private heap: Thing; private lock: Thing; private sparks: Spark[] = []; private spill = 0; private pool: Record<string, Spark[]> = {}; private marks = new Map<number, Thing>();
   readonly near: Near; readonly guide: Lamplighter; private time = 0; private swish: Swish; private lines: Lines; private chain: ChainLink; private cords: Cords; private nooses: Nooses; private far: Far; private leads: Lead; private steam = 0; private cut: (b: Body) => Cut | null;
 
   constructor(ctx: Ctx, world: World, cut: (b: Body) => Cut | null) {
@@ -298,6 +298,8 @@ export class Scene {
     const of = (p: { sort: string }): boolean => p !== this.hero && filesOf(p.sort).includes(file), off = (p: Puppet | BoxFoe | Figure | Family): void => { if (p instanceof Figure) { this.halos.get(p)?.it.remove(); this.halos.delete(p); } p.remove(); };
     for (const [i, p] of this.bodies) if (of(p)) { off(p); this.bodies.delete(i); } this.spare = this.spare.filter((p) => { if (of(p)) off(p); return !of(p); });
     for (const p of this.people) if (p.man && folkOf(p.place.who).includes(file)) { p.man.remove(); p.man = null; } if (file === 'pair') this.chain.strip();
+    // It is never let go while he has it on; if it were, he would stand there in his own clothes and not with none.
+    if (file.startsWith('wear-')) { for (const n of Object.keys(this.clothes)) if ('wear-' + this.clothes[n] === file) this.clothes[n] = ''; if (this.hero instanceof Figure) this.hero.dress(this.clothes); }
     this.guide.strip(file); this.leads.strip(file); if (file === 'held-pillow') { for (const it of this.soft) it.remove(); this.soft = []; } return true;
   }
   /** Everybody whose file may be needed here. */
@@ -718,8 +720,8 @@ export class Scene {
     // Carried off, it rides on somebody's back, and its light is seen from afar.
     const h = w.deeds.drop, c = w.bearer; on(this.heap, !!h); if (h) { this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale(0.8 + Math.min(1, h.weight / 60)); }
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
-    this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)]), w.ground);
-    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; this.hero.dress(show); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+    this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)]).concat(wearOf(show), wearOf(this.clothes)), w.ground);
+    for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; for (const n of ['head', 'body', 'arms', 'legs']) { const id = show[n] ?? ''; if (this.near.has(wearOf({ [n]: id }))) this.clothes[n] = id; } this.hero.dress(this.clothes); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
     if (this.hero instanceof Figure) { const l = w.hero.way === 'lift' ? w.walk.ride?.link : undefined; this.hero.perch = l && MODELS['p-ropechair'] && glides(l) ? SEAT : 0; }
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
@@ -735,7 +737,7 @@ export class Scene {
       if (!(f.stance === 'dead' && f.t > 4)) p.visible = true;
       const mood = { phase: w.parts.phase(f), awake: w.parts.awake(f), pose: w.place(f)?.pose, home: w.place(f)?.yaw, shed: w.parts.shed(f), now: w.now, roof: FIGURES[f.sort]?.foe?.ceils ? this.roof(f) : 0, hauls: w.rope?.held === f && w.rope.since < 0.3 };
       if (f.tall > 3) this.spout(f, dt);
-      if (p instanceof Family) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), mood); } else if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; if (FIGURES[f.sort]?.ink) { p.copies(this.arms.right); p.dress(show); p.down = this.lift?.it === f ? this.lift : null; } p.update(this.lift ? Math.max(dt, real) : dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
+      if (p instanceof Family) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; p.update(dt, this.cut(f), mood); } else if (p instanceof BoxFoe) p.update(dt, this.cut(f), mood); else if (p instanceof Figure) { p.holds = w.hero.stance === 'hurt' && w.hero.move === 'caught'; if (FIGURES[f.sort]?.ink) { p.copies(this.arms.right); p.down = this.lift?.it === f ? this.lift : null; } p.update(this.lift ? Math.max(dt, real) : dt, this.cut(f), 'swing', mood); } else p.update(dt, this.cut(f), f.stance === 'act' ? 'swing' : '');
     }
     this.bare(look, dt);
     this.swish.update(dt, [w.hero, ...w.foes], this.cut); this.lines.update(w.foes, w.ground); this.chain.update(dt, w); this.cords.update(dt, w, look.eye); this.nooses.update(w, this.arms.right === 'rope-spool');
