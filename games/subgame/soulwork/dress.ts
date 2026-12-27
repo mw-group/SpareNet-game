@@ -745,6 +745,8 @@ function irons(out: Dressed): void {
 }
 /** The round frames of the high pan (docs/ARCHES.md): half the width and the height of the square hole they stand in, and the line under the middle of the ring: its middle and its half axes. */
 const FRAMES: Record<string, { half: number; high: number; mid: number; line: [number, number]; blind?: boolean }> = { 'p-higharch': { half: 3.5, high: 8.4, mid: 4.9, line: [3.6, 3.6] }, 'p-highround': { half: 2.5, high: 5.9, mid: 2.95, line: [2.4, 2.85] }, 'p-highblind': { half: 2, high: 5, mid: 3, line: [1.8, 1.8], blind: true } };
+/** How far the corners reach into the wall: edge to edge a line of light shows between them. */
+const REACH = 0.02;
 /** The hole in the wall stays square, the part is only the ring of stones: the corners between them are wall, as thick, in its picture and tone. Behind a walled-up arch the wall is darker. */
 function arches(a: Area, out: Dressed): void {
   for (const p of a.props) {
@@ -753,10 +755,10 @@ function arches(a: Area, out: Dressed): void {
     const lay = (points: [number, number][], depth: number, off: number, color: string): void => { out.faces.push({ x, z, pic: 'white', part: { kind: 'plate', points: points.map(([u, v]) => [u * sx, v * sy]), depth, at: [x + Math.sin(yaw / DEG) * off, y, z + Math.cos(yaw / DEG) * off], turn: [0, yaw, 0], color } }); };
     if (f.blind) { lay([...Array.from({ length: 9 }, (_, i): [number, number] => { const t = Math.PI * i / 8; return [Math.cos(t) * w, mid + Math.sin(t) * h]; }), [-w, 0], [w, 0]], 0.03, 0.02, dimmed(beside, 0.62)); continue; }
     for (const side of [1, -1]) for (const up of mid * 2 > high + 0.1 ? [1] : [1, -1]) {
-      const from = w > half ? Math.acos(half / w) : 0, to = mid + h > high ? Math.asin((high - mid) / h) : Math.PI / 2, edge = up > 0 ? high : 0;
+      const from = w > half ? Math.acos(half / w) : 0, to = mid + h > high ? Math.asin((high - mid) / h) : Math.PI / 2, edge = up > 0 ? high + REACH : -REACH, rim = half + REACH;
       const arc = Array.from({ length: 5 }, (_, i): [number, number] => { const t = from + (to - from) * i / 4; return [side * Math.cos(t) * w, mid + up * Math.sin(t) * h]; });
-      const all: [number, number][] = [...arc, ...(Math.abs(arc[4][1] - edge) > 0.02 ? [[arc[4][0], edge] as [number, number]] : []), [side * half, edge], ...(Math.abs(Math.abs(arc[0][0]) - half) > 0.02 ? [[side * half, arc[0][1]] as [number, number]] : [])];
-      lay(side * up > 0 ? all : all.reverse(), 0.8, 0, beside);
+      const all: [number, number][] = [...arc, ...(Math.abs(arc[4][1] - edge) > 0.02 ? [[arc[4][0], edge] as [number, number]] : []), [side * rim, edge], ...(Math.abs(Math.abs(arc[0][0]) - rim) > 0.001 ? [[side * rim, arc[0][1]] as [number, number]] : [])];
+      lay(side * up > 0 ? all : all.reverse(), 0.79, 0, beside);
     }
   }
 }
