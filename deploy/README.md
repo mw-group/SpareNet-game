@@ -129,6 +129,7 @@ node release.mjs --site --builder
 
 - 发布时会自动给线上已有的表补上 `schema.sql` 里新增的列和新表（`shared/migrate.mjs`）。改名、删除或修改已有的列不会处理，要另外写步骤。
 - 银行卡充值：在 `deploy/site` 里用 `wrangler secret put` 放 `STRIPE_KEY`（Stripe 的 secret key）和 `STRIPE_NOTICE_SECRET`（webhook 签名密钥）后开通，不放就显示“尚未开通”。通知地址 `https://nendory.com/api/pay/notice` 不经网站密码，只认 Stripe 的签名。
+- 给 App 发通知：在 `deploy/site` 里运行 `wrangler secret put FIREBASE_SERVICE_KEY < 服务账号文件.json`（Firebase 的服务账号 JSON，整份），由本人放。不放时管理页显示“还没开通”。
 - 素材上传：接口还没有。头像存在 D1 里，不需要 R2。
 - 线上管理员：`server/config.ts` 的 `SUPER_ADMINS` 里的账号，登录后自动成为超级管理员。
 - 游戏运行域名：买好以后在 `play/wrangler.jsonc` 加 `routes`，把 `workers_dev` 改成 `false`。

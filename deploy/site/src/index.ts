@@ -5,6 +5,7 @@ import { supabaseAccounts } from '../../../server/accounts';
 import { ACCOUNTS } from '../../../server/config';
 import { stripePay } from '../../../server/stripe';
 import { livekitCalls } from '../../../server/call';
+import { firebaseNotices } from '../../../server/push';
 import { openD1 } from '../../shared/d1';
 import { fileStore } from '../../shared/store';
 import { gate, type GateEnv } from './gate';
@@ -24,6 +25,8 @@ interface Env extends GateEnv {
   LIVEKIT_URL?: string;
   LIVEKIT_API_KEY?: string;
   LIVEKIT_API_SECRET?: string;
+  /** The service account key of the Firebase project, the whole JSON file. Without it notices to the app are not open. */
+  FIREBASE_SERVICE_KEY?: string;
 }
 
 export default {
@@ -37,7 +40,7 @@ export default {
     const refused = notice || owner ? null : await gate(req, env);
     if (refused) return refused;
     if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    const { STRIPE_KEY: payKey, STRIPE_NOTICE_SECRET: noticeSecret, LIVEKIT_URL: callUrl, LIVEKIT_API_KEY: callKey, LIVEKIT_API_SECRET: callSecret } = env;
+    const { STRIPE_KEY: payKey, STRIPE_NOTICE_SECRET: noticeSecret, LIVEKIT_URL: callUrl, LIVEKIT_API_KEY: callKey, LIVEKIT_API_SECRET: callSecret, FIREBASE_SERVICE_KEY: phoneKey } = env;
     return handle(req, {
       db: openD1(env.DB),
       // devLogin stays unset: signing in without a password must not exist in production.
@@ -49,6 +52,7 @@ export default {
       wake: () => ctx.waitUntil(env.BUILDER.wake().catch((e) => console.error('the generation service was not woken:', e))),
       pay: payKey ? stripePay(() => payKey, noticeSecret ? () => noticeSecret : undefined) : undefined,
       calls: callUrl && callKey && callSecret ? livekitCalls(() => ({ url: callUrl, key: callKey, secret: callSecret })) : undefined,
+      notices: phoneKey ? firebaseNotices(() => JSON.parse(phoneKey)) : undefined,
     });
   },
 } satisfies ExportedHandler<Env>;
