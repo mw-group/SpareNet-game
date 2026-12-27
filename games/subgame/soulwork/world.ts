@@ -273,8 +273,12 @@ export class World implements Field {
   private left = new Set<string>();
   private leaves(): void { for (const a of this.areas) for (const p of a.people) if (!this.left.has(p.who) && this.folk?.gone(p.who, this.deeds)) { this.left.add(p.who); this.ground.open('left-' + p.who); } }
   has(id: string): boolean { return this.areas.some((a) => a.id === id); }
-  /** Ids of areas that should be fetched now; for a dead hero first the one he will wake in. While there are as many as there is room for, one has to go first. */
-  wanted(): string[] { const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; if (this.going) return this.has(r) ? [] : [r]; return [...(this.dead && r ? [r] : []), ...(a && this.areas.length <= BESIDE ? this.about(a) : [])].filter((id) => !this.has(id)); }
+  /** Ids of areas that should be fetched now; for a dead hero first the one he will wake in, then the one behind the door he has his hand on, then the nearest. While there are as many as there is room for, one has to go first. */
+  wanted(): string[] {
+    const a = this.areas.find((q) => q.id === this.here), r = this.deeds.restArea; if (this.going) return this.has(r) ? [] : [r];
+    const first = (id: string): number => (this.dead && id === r ? -2 : id === this.held?.to ? -1 : a ? this.wayTo(a, id) : 0);
+    return [...new Set([...(this.dead && r ? [r] : []), ...(a && this.areas.length <= BESIDE ? this.about(a) : [])])].filter((id) => !this.has(id)).sort((p, q) => first(p) - first(q));
+  }
   /** The neighbours that have to be there: those one sees, and as many of the others as there is room for, the nearest first. */
   private about(a: Area): string[] {
     const { next } = a; if (!a.sees && next.length <= BESIDE) return next; const sees = a.sees ?? [], far = (id: string, less: number): number => this.wayTo(a, id) - (this.has(id) ? less : 0);
