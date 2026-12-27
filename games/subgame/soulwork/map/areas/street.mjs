@@ -130,7 +130,7 @@ foe('weigh-1', 'weigher', 34.5, 62, -39.4, 0, { patrol: [[33.4, 62, -38.2], [36.
 // A second row of houses hangs farther out, and between them there is a yard. Here all three are together for the first time: he who weighs walks along
 // the far side, two hang on their lines across the middle, and there is no way round the boards.
 boards(32, -50, 37, -44, 62, 0.5); steps(32, -58, 37, -50, 58, 62, 'n'); wall(31.6, -58, 31.6, -44.4, 58, 9, HOUSE); wall(37.4, -58, 37.4, -44.4, 58, 9, HOUSE);
-boards(18, -78, 40, -58, 58, 0.5); house(18, -57.9, 31.2, -51, 58, 7, 'e', 0.5); house(14, -78, 18, -58, 58, 8, '', 0.5); wall(18, -78.4, 28, -78.4, 57.5, 5.5, HOUSE); low(28, -78, 40, -78, 58); low(40, -78, 40, -76, 58);
+boards(18, -78, 40, -58, 58, 0.5); house(18, -57.9, 31.2, -51, 58, 7, 'e', 0.5); for (const [q, r, w, h] of [[-78, -71.5, 14, 8.7], [-71.25, -64.4, 14.6, 6.8], [-64.15, -58, 14, 9.2]]) house(w, q, 18, r, 58, h, '', 0.5); wall(18, -78.4, 28, -78.4, 57.5, 5.5, HOUSE); low(28, -78, 40, -78, 58); low(40, -78, 40, -76, 58);
 for (const [n, z, x, a, b] of [[4, -63, 34, 26, 39], [5, -67, 24, 19, 33]]) { block(18.4, z + 0.05, 39.8, z + 0.09, 60.4, 0.04, 'rope'); foe(`hung-${n}`, 'hungout', x, 58, z, 0, { patrol: [[a, 58, z], [b, 58, z]] }); }
 for (const [x, z] of [[19.4, -63], [22, -63], [35, -67], [37.4, -67]]) { block(x, z - 0.04, x + 2.2, z + 0.04, 58.3, 2.1, 'unseen'); linen('sheet-short', x, 58.3, z); }
 // He walks as far as the corner round which the way goes on: from where one comes in it cannot be seen.
@@ -147,7 +147,7 @@ steps(44, -36, 50, -24, 56, 62, 's'); road(36, -24, 50, 0, 56); rail(50, -36, 50
 low(50, -24, 50, -12, 56); wall(50, -12, 50, -4, 56, 5, HOUSE); block(50.1, -11, 50.6, -5, 56, 4, 'door'); sign('look-landgate', 48.6, 56, -8, 90);
 // Once the scale stands level the low pan lies before it: the third berth (berth.mjs).
 block(49.3, -11, 49.6, -5, 56, 4, 'unseen'); t.prop('p-landgate', 49.59, 56, -8, 270); for (const q of [...t.data.walls.slice(-3), t.data.signs.at(-1), t.data.props.at(-1)]) q.when = [0, 1, 2]; { const n = t.data.walls.length; wall(50, -12, 50, -4, 56, 5, { ...HOUSE, gaps: [[2.5, 5.5, 3.4]] }); for (const q of t.data.walls.slice(n)) q.when = [3]; }
-pad(50, -9.5, 50.8, -6.5, 56, 'planks', { thick: 1 }); t.data.floors.at(-1).when = [3]; berth(t, ...GATE, 'w', [3]); low(50, -4, 50, 0, 56); wall(36, -24, 38, -24, 56, 5, HOUSE); wall(36, -24, 36, 2, 56, 7, HOUSE);
+pad(50, -9.5, 50.8, -6.5, 56, 'planks', { thick: 1 }); t.data.floors.at(-1).when = [3]; berth(t, ...GATE, 'w', [3]); low(50, -4, 50, 0, 56); wall(36, -24, 38, -24, 56, 5, HOUSE); for (const [q, r, h] of [[-24, -16.4, 7.7], [-16.4, -7.2, 5.8], [-7.2, 2, 7.2]]) wall(36, q, 36, r, 56, h, HOUSE);
 for (const [x, z] of [[39, -15], [39, -10]]) block(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 56, 5, 'unseen'); t.prop('p-bellframe', 39, 56, -12.5); block(38.7, -15.3, 39.3, -9.7, 61, 0.5, 'unseen'); block(38.2, -13.4, 39.8, -11.6, 58.4, 2, 'unseen'); sign('board-bell', 40.8, 56, -16.6, 270); block(36.5, -4.5, 39.5, -2.5, 56, 3, 'unseen'); t.prop('p-hornstand', 38, 56, -3.5, 90); sign('look-horn', 40.7, 56, -3.5, 270);
 foe('weigh-2', 'weigher', 42, 56, -8, 180, { patrol: [[42, 56, -8], [42, 56, -18]] }); foe('weigh-3', 'weigher', 46, 56, -14, 180, { patrol: [[46, 56, -14], [46, 56, -4]] }); item('hand-scale', 'hand-scale', 37.2, 56, -21); item('crumbs-4', 'crumb', 48.8, 56, -2, { count: 6 });
 // The house of the rope, for one day.

@@ -198,6 +198,11 @@ const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [
 const fronts = (l) => { for (const [what, x, y, z, yaw] of l) prop('p-' + what, x, y, z, yaw); };
 // The edge of the old roofs one walks over, seen from the fourth street below.
 for (const [x0, x1, z, y] of [[308, 322, 53, -79], [308, 322, 59, -79], [292, 302, 54, -81], [292, 302, 58, -81]]) { const n = Math.round((x1 - x0) / 3.6), long = (x1 - x0) / n; for (let i = 0; i < n; i++) prop('p-eaves', Math.round((x0 + long * (i + 0.5)) * 1000) / 1000, y - 0.17, z, z < 56 ? 180 : 0, [long / 4, 1, 1]); }
+// The long walls have an edge as well, and halfway up runs that of the street before, broken where doors were cut through it. [along x or z, face, looks to, from, to, height, how many of ten are missing]
+for (const [dir, off, yaw, from, to, y, gone] of [['z', 226.5, 90, 14, 59.4, -70, 0], ['z', 226.5, 90, 31, 53, -73.4, 4], ['x', 59.5, 180, 226.6, 292, -72, 0], ['x', 59.5, 180, 245, 292, -76.6, 4], ['z', 218.5, 90, -14, 14, -68, 0],
+  ['z', 222.5, 90, -60, -14, -93, 0], ['x', -59.5, 0, 222.6, 262, -93, 0], ['x', -14.5, 180, 238, 262, -93, 0]]) {
+  const n = Math.max(1, Math.round((to - from) / 5.8)), long = (to - from) / n; for (let i = 0; i < n; i++) { if ((i * 7 + Math.round(-y) * 3) % 10 < gone) continue; const u = r3(from + long * (i + 0.5)), v = r3(y - 0.17 - ((i * 5) % 3) * 0.05); prop('p-eaves', dir === 'x' ? u : off, v, dir === 'x' ? off : u, yaw, [r3(long / 4 - 0.004), 1, 1]); }
+}
 // What two posts carry together: over the street, and under each floor between.
 for (const [z, y] of [[40, -83.4], [24, -83.4], [-50, -83.4], [12, -88.4], [4, -88.4], [-20, -89.4], [-30, -89.4], [-40, -89.4]]) prop('p-crossbeam', 357, y - 0.43, z + 0.3, z % 20 ? 0 : 180);
 const seat = (x, y, z, yaw) => put('chair', x, y, z, yaw, 0.35, 0.35, 1);

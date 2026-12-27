@@ -34,7 +34,41 @@ const trodden = (l: [x: number, z: number, y: number][], wide = 1.5): Blocks => 
 };
 /** A doorway made for people who walk on the ceiling: the sill is on top. */
 const upside = (x: number, z: number, y: number, wide: number, alongX: boolean): Blocks => { const a = wide / 2 + 0.3, d = 0.62; return [alongX ? box('worn', x - a, y - 0.2, z - d, x + a, y - 0.01, z + d) : box('worn', x - d, y - 0.2, z - a, x + d, y - 0.01, z + a)]; };
+/** What keeps a long whitewashed wall from being one empty sheet, all of it stone and none of it solid: flat piers with a cap, a band that runs along over them, and on top coping stones of which no two are the same.
+ *  The wall's face lies at `off`, looks to `side` along the other axis, and goes from `a` to `b`, `y0` up to `y1`. `gaps`: openings, up to that height. `deep`: the coping lies over a wall so thick; 0: it has none, for there is a ceiling. */
+interface Face { along: 'x' | 'z'; off: number; side: 1 | -1; a: number; b: number; y0: number; y1: number; band?: number; every?: number; gaps?: [from: number, to: number, up: number][]; deep?: number }
+const trimmed = ({ along, off, side, a, b, y0, y1, band = 0, every = 7.4, gaps = [], deep = 0.8 }: Face): Blocks => {
+  const die = (n: number): number => { const v = Math.sin(n * 12.9898 + off * 7.13 + a * 3.7 + y0) * 43758.5453; return v - Math.floor(v); }, l: Blocks = [];
+  /** From u0 to u1 along the wall, from `back` behind its face to `out` before it. */
+  const lay = (look: string, u0: number, u1: number, back: number, out: number, low: number, high: number): void => { const p = off - side * back, q = off + side * out; l.push(along === 'x' ? box(look, u0, low, Math.min(p, q), u1, high, Math.max(p, q)) : box(look, Math.min(p, q), low, u0, Math.max(p, q), high, u1)); };
+  const open = (u: number, wide: number, up: number): boolean => gaps.some((g) => u + wide > g[0] && u - wide < g[1] && up < y0 + g[2]);
+  if (band) {
+    const n = Math.max(1, Math.round((b - a) / every)), long = (b - a) / n;
+    for (let i = 0; i < n; i++) { const u = a + (i + 0.5) * long + (die(i) - 0.5) * 0.9, half = 0.42 + die(i + 40) * 0.14, out = 0.12 + die(i + 80) * 0.07; if (open(u, half + 0.3, y0)) continue; lay('house', u - half, u + half, 0.05, out, y0, band - 0.2); lay('pillar', u - half - 0.1, u + half + 0.1, 0.05, out + 0.07, band - 0.21, band + 0.01); }
+    const cuts = [a, ...gaps.filter((g) => y0 + g[2] > band).flatMap((g) => [g[0], g[1]]), b]; for (let i = 0; i < cuts.length; i += 2) if (cuts[i + 1] - cuts[i] > 0.4) lay('pillar', cuts[i], cuts[i + 1], 0.05, 0.1, band, band + 0.17);
+  }
+  if (deep) for (let u = a, i = 0; u < b - 0.01; i++) { const e = b - u < 6 ? b : Math.min(b, u + 3.2 + die(i + 120) * 2.4), up = 0.07 + die(i + 160) * 0.13; lay('pillar', u + 0.012, e - 0.012, deep + 0.1 + die(i + 200) * 0.06, 0.13 + die(i + 240) * 0.09, y1 - 0.16, y1 + up); u = e; }
+  return l;
+};
+/** Under the front of a gallery: the ends of the stones that carry it. */
+const corbels = (along: 'x' | 'z', off: number, side: 1 | -1, a: number, b: number, y: number, apart = 1.9): Blocks => Array.from({ length: Math.max(1, Math.floor((b - a) / apart)) }, (_, i, l = Math.max(1, Math.floor((b - a) / apart))) => { const u = a + (i + 0.5) * (b - a) / l, p = off - side * 0.05, q = off + side * 0.24; return along === 'x' ? box('pillar', u - 0.13, y - 0.3, Math.min(p, q), u + 0.13, y, Math.max(p, q)) : box('pillar', Math.min(p, q), y - 0.3, u - 0.13, Math.max(p, q), y, u + 0.13); });
+/** The railings that are one smooth block get a slab on top. */
+const slabbed = (x0: number, z0: number, x1: number, z1: number, y: number): Blocks => trimmed(x0 === x1 ? { along: 'z', off: x0 + 0.2, side: 1, a: z0 - 0.2, b: z1 + 0.2, y0: y, y1: y + 1.1, deep: 0.4 } : { along: 'x', off: z0 + 0.2, side: 1, a: x0 - 0.2, b: x1 + 0.2, y0: y, y1: y + 1.1, deep: 0.4 });
+const PLAIN: Blocks = [
+  // Outside, along the rim: the back of the first houses, sixty metres of it.
+  ...trimmed({ along: 'x', off: -71, side: -1, a: -46, b: 44, y0: 26, y1: 32.6, band: 30.4 }), ...trimmed({ along: 'x', off: -71.4, side: -1, a: 44, b: 60, y0: 26, y1: 31, band: 29.6 }),
+  // The winch house, inside. The piers stand clear of the door and of the baskets.
+  ...trimmed({ along: 'z', off: 77.6, side: -1, a: -77.6, b: -56.4, y0: 26, y1: 32, band: 30.3, deep: 0 }), ...trimmed({ along: 'x', off: -56.4, side: -1, a: 60.4, b: 77.6, y0: 26, y1: 32, band: 30.3, deep: 0 }), ...trimmed({ along: 'x', off: -77.6, side: 1, a: 60.4, b: 77.6, y0: 26, y1: 32, band: 30.3, deep: 0 }),
+  // The yard, all round: its western wall, the one with the stairs, and the front of the arcade, which rests on stones that stick out.
+  ...trimmed({ along: 'z', off: 6.4, side: 1, a: -57.6, b: -38.4, y0: 34, y1: 43, band: 40.2 }), ...trimmed({ along: 'x', off: -38.4, side: -1, a: 6.4, b: 24, y0: 34, y1: 39.8, band: 37.8 }), ...trimmed({ along: 'x', off: -38.4, side: -1, a: 24, b: 44, y0: 34, y1: 47, band: 43.8, gaps: [[29, 32.6, 9.4], [39.4, 42.6, 9.4]] }),
+  ...corbels('x', -61, 1, 6.6, 39, 38.52), ...corbels('z', 39, -1, -60.6, -38.6, 38.52),
+  // Round the second lamp, inside: twelve metres of wall over one's head.
+  ...trimmed({ along: 'x', off: -19.6, side: 1, a: -19.6, b: 19.6, y0: 50, y1: 66, band: 54.6, every: 13, deep: 0 }), ...trimmed({ along: 'x', off: 19.6, side: -1, a: -19.6, b: 19.6, y0: 50, y1: 66, band: 54.6, every: 13, deep: 0, gaps: [[-1.6, 1.6, 3.6]] }),
+  ...trimmed({ along: 'z', off: -19.6, side: 1, a: -19.6, b: 19.6, y0: 50, y1: 66, band: 54.6, every: 13, deep: 0, gaps: [[-6, -2, 4.4]] }), ...trimmed({ along: 'z', off: 19.6, side: -1, a: -19.6, b: 19.6, y0: 50, y1: 66, band: 54.6, every: 13, deep: 0, gaps: [[14.5, 17.5, 3.4]] }),
+  ...slabbed(28, -80, 38, -80, 26), ...slabbed(28, -79.5, 28, -75.8, 26), ...slabbed(38, -79.5, 38, -75.8, 26), ...slabbed(44, -53, 60, -53, 26),
+];
 export const WHITE: Blocks = [
+  ...PLAIN,
   // The great dome over the well of the ropes, open on top, and the small ones on the houses nobody goes into.
   ...dome(0, 66, 0, 20.2, 5, true),
   ...([[69, 32, -67, 7.6], [34, 47, -29.5, 7.4], [6, 53, -29.5, 7.6], [-28, 58, -29, 7.6], [-34, 58, -8, 8.6], [9.6, 55, 31, 4.6], [52, 31, -66.2, 4.2],
@@ -194,3 +228,18 @@ export const ROOTS: Blocks = HANG.flatMap(([x, y, z, thick, way, lean], i) => {
   }
   return l;
 });
+
+// ───── The foundry (map/areas/foundry.mjs)
+const slab = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): Blocks[number] => ({ look: 'under', size: [x1 - x0, y1 - y0, z1 - z0], at: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2] });
+/** An opening hewn into the rock is set in stone: two uprights that stand out a little on both sides, a lintel that lies on them and is longer. `off`: the middle of the wall, `t`: half its thickness, from `a` to `b`, `h` high over `y`. */
+const framed = (along: 'x' | 'z', off: number, t: number, a: number, b: number, y: number, h: number): Blocks => ([[a - 0.42, a + 0.05, 0, h - 0.04, 0.13], [b - 0.05, b + 0.42, 0, h - 0.04, 0.13], [a - 0.72, b + 0.72, h - 0.05, h + 0.52, 0.2]] as const).map(([p, q, low, high, out]) => along === 'z' ? slab(off - t - out, y + low, p, off + t + out, y + high, q) : slab(p, y + low, off - t - out, q, y + high, off + t + out));
+export const HEWN: Blocks = [
+  // The way out over the bridge, and the two windows beside it.
+  ...framed('z', 164, 0.6, 31, 41, -40, 6), ...framed('x', 24, 0.6, 143, 149, -40, 6), ...framed('x', 24, 0.6, 154, 160, -40, 6),
+  // Above it, outside: the stones the roof lies on, none as deep as the next, and at both ends of the wall a pier that grows out of it.
+  ...[24.2, 27.4, 31.3, 34.1, 37.9, 41.2, 44.6, 47.9].flatMap((z, i, l) => i ? [slab(164.5, -30.98 + (i * 5 % 3) * 0.07, l[i - 1] + 0.02, 164.86 + (i * 3 % 4) * 0.06, -30.32, z - 0.02)] : []),
+  ...[[23.9, 25.1], [46.9, 48.1]].flatMap(([a, b]) => [slab(164.5, -40.2, a, 165.02, -31.1, b), slab(164.5, -40.2, a - 0.12, 165.22, -38.9, b + 0.12)]),
+  // Where the rock of the side rooms runs against the wall of the well.
+  ...framed('z', 94, 0.5, 50, 56, 8, 5), ...framed('z', 94, 0.5, 42, 48, -16, 5.5), ...framed('z', 94, 0.5, 51, 57, -16, 5.5), ...framed('x', 68, 0.5, 97, 105, -8, 5), ...framed('x', 68, 0.5, 113, 121, -8, 5),
+  ...[[44.55, 45.15], [58.85, 59.45]].map(([a, b]) => slab(92.95, 8, a, 93.55, 17, b)), slab(92.95, -16, 40.55, 93.55, -7, 41.1),
+];

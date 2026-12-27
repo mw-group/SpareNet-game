@@ -5,7 +5,7 @@ import type { ModelLook } from '../../../engine/api/stage3d';
 import type { Kit, Single } from './dress';
 import { PICTURES } from './far';
 import { HOUSES } from './houses';
-import { BEAMS, ROOTS, TREAD, LINKS, SPOKEN, WHITE } from './lands';
+import { BEAMS, HEWN, ROOTS, TREAD, LINKS, SPOKEN, WHITE } from './lands';
 
 /** Files under assets/models. */
 export const MODELS: Record<string, string> = {
@@ -185,7 +185,7 @@ const chain = (from: number, to: number): NonNullable<Kit['set']> => { const n =
 const CAST = 'ladle chain rack six-1 six-2 six-3 six-4 six-5 six-gap basin trim block molds groove';
 const FOUNDRY: Kit = {
   // The beams of the outer way in the casting hall lie on a long timber that goes from post to post.
-  blocks: [{ look: 'beam', size: [26.6, 0.5, 0.72], at: [126, -26.26, 23.3] }],
+  blocks: [{ look: 'beam', size: [26.6, 0.5, 0.72], at: [126, -26.26, 23.3] }, ...HEWN],
   // The rock is one smooth picture, hewn: only the parapets are parts.
   stand: { lead: { name: 'p-ingot', to: 0.3 } },
   ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined,
