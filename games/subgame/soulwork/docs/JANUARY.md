@@ -109,7 +109,7 @@
 | 序 | 做什么 | 编号 | 谁 | 次数 | 约占 | 说明写好没有 | 好了 |
 |---|---|---|---|---|---|---|---|
 | 26 | 泥床、大梁的样子图，00 先看 | 03 定 | 03 | 2 | 2.6% | 要写 | |
-| 27 | 影子自己的四段动作（身体用 `art-tool/shade.mjs` 从主角来，不用 Codex） | `sw-moves-shadow` | 07 | 1 | 1.3% | 好了 | |
+| 27 | 影子自己的四段动作（身体用 `art-tool/shade.mjs` 从主角来，不用 Codex） | `sw-moves-shadow` | 07 | 1 | 1.3% | 好了 | 220eba4d，等 01 接上 |
 | 28 | 躺不住的、栽下去的、抄写的，三个身体 | `sw-unsettled`、`sw-planted`、`sw-copyist` | 04 | 3 | 3.9% | 好了 | |
 | 29 | 这三种的动作 | `sw-moves-unsettled`、`-planted`、`-copyist` | 04 | 3 | 3.9% | 好了（`soulwork-mudfoes.py`） | |
 | 30 | 泥床、大梁的零件 | `sw-mud-1`、`sw-beam-1` | 06 | 2 | 2.6% | 说明已写好（`art-tool/models/`），等 03 看过 | |
