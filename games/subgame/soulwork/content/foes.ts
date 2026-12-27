@@ -552,10 +552,10 @@ const allbearer: Sort = {
   id: 'allbearer', hp: 1900, radius: 1.15, poise: 200, calm: 8, tall: 3.6, firm: 3, mass: 0.05, big: true, wary: true, taken: 0.75, weight: 100, sight: 20, view: 180, hears: 20, turn: 60, boss: true,
   stays: true, open: 3, edge: { ahead: 60, side: 60, near: 4 },
   bears: { offer: 'offer', empty: 'empty', gaze: 'gaze', stoop: 'stoop', most: 3, more: 0.06, grown: [1, 1.2, 1.2], shed: 'shed', lump: { r: 0.8, secs: 1, damage: 42, push: 40 }, rush: 'shoulder', stub: 'stub', press: 'press', spare: 'spare' },
-  // Bent and then on all fours his head and arms reach farther out: he is thicker then, or whoever strikes stands inside them (check/seen.mjs).
+  // Bent and then on all fours his head and arms reach farther out: he is thicker to the front then, or whoever strikes stands under them unseen (check/seen.mjs).
   phases: [
-    phase(1, 1.9, [0.6, 2.4], [0.4, 1.1], { pace: [1, 1] }), phase(0.65, 1.6, [0.6, 2.2], [0.35, 0.9], { pace: [0.92, 0.92], enter: 'sink', tall: 3.2, radius: 1.35 }),
-    phase(0.3, 1.1, [0.4, 2], [0.3, 0.8], { pace: [0.84, 0.84], enter: 'sink', tall: 2.4, radius: 1.55 }),
+    phase(1, 1.9, [0.6, 2.4], [0.4, 1.1], { pace: [1, 1] }), phase(0.65, 1.6, [0.6, 2.2], [0.35, 0.9], { pace: [0.92, 0.92], enter: 'sink', tall: 3.2, radius: 1.15, front: 1.8 }),
+    phase(0.3, 1.1, [0.4, 2], [0.3, 0.8], { pace: [0.84, 0.84], enter: 'sink', tall: 2.4, radius: 1.2, front: 2.4 }),
   ],
   moves: table([
     // One shoulder goes down, and then all of him.

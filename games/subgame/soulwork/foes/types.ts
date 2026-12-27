@@ -86,6 +86,8 @@ export interface Phase {
   lift: number;
   /** Its size from now on, and how much less for every piece that is gone (`sheds`). */
   radius?: number; less?: number;
+  /** Its size towards whoever stands straight before it, where head and arms reach out farther than the rest: from there to its sides it grows less. */
+  front?: number;
   /** How tall it is from now on. */
   tall?: number;
 }

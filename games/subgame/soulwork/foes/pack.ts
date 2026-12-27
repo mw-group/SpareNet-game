@@ -257,6 +257,7 @@ export class Pack {
     }
     if (m.phase && s.phases[m.phase].tall) f.tall = s.phases[m.phase].tall as number;
     if (m.phase && s.phases[m.phase].radius) f.r = (s.phases[m.phase].radius as number) - m.shed * (s.phases[m.phase].less ?? 0);
+    if (m.phase && s.phases[m.phase].front) { const at = Math.max(0, Math.cos((bearing(f, him) - f.face) / DEG)); const own = s.phases[m.phase].radius ?? s.radius; f.r = own + ((s.phases[m.phase].front as number) - own) * at * at; }
     if (s.shapes) this.shape(f, m, s);
     if (s.paves) { const lies = m.phase === 0 && f.move !== s.paves.heave; o.shell = lies ? { taken: 0.05, plate: f.move === s.paves.pinned ? null : { back: 180, front: 180, taken: 0.05 } } : {}; f.tall = p.tall ?? f.tall; f.r = p.radius ?? f.r; }
     if (s.weighs) { const n = Math.round((f.holds ?? 0) / 5); m.grade = n; if (n) o.pace = f.pace > 0 ? 1 - s.weighs.slower * Math.min(3, n) : 1; if (m.struck && m.weighed === 2) m.weighed = 1; if (m.struck && !m.weighed) m.weighed = 1; }
