@@ -401,9 +401,9 @@ const items: Record<string, Item> = {
     name: ["Mover's Hood", '運び手の頭巾', '搬运工的头套'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
-      'Felt, with holes for the eyes and none for the mouth.',
-      '毛氈の頭巾。目の穴はある。口の穴はない。',
-      '毡子做的头套，留了眼睛的洞，没有留嘴的。',
+      'Thick felt, open at the face.\nEven against a door frame it makes no sound.',
+      '厚い毛氈。顔は出ている。\n鴨居にぶつけても、音がしない。',
+      '厚毡子做的，脸露在外面。\n撞在门框上，也没有声音。',
     ] },
   'mover-body': {
     name: ["Mover's Coat", '運び手の上着', '搬运工的棉衣'],
