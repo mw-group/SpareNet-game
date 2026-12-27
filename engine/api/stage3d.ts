@@ -355,7 +355,7 @@ export interface FeetPlan {
   floor(x: number, z: number): number | null;
   /** How high the foot bone stands over the sole, default 0.08. */
   sole?: number;
-  /** A foot is moved up or down at most so far, default 0.45. */
+  /** A foot is moved up or down at most so far, default 0.45. Who runs up steep slopes with long steps needs more, about 0.8. */
   reach?: number;
   /** The hips go down at most so far, default 0.08. */
   sink?: number;

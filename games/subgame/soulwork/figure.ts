@@ -28,6 +28,8 @@ const EVEN: Record<string, readonly (readonly [number, number])[]> = {
 const evened = (clip: string, t: number): number => { const q = EVEN[clip]; if (!q) return t; const i = q.findIndex((e) => t < e[0]); if (i < 1) return t; const [a, c] = q[i - 1], [b, d] = q[i]; return c + (t - a) / (b - a) * (d - c); };
 /** The roll of every load, how long its clip is, and how long the rules let it take (content/blows.ts, grades): with far too much on him it is shorter than its clip, and has to be over in time. With something long in his hands there is one clip for every load. */
 const ROLLS = ['roll-light', 'roll', 'roll-heavy'], LONG: Record<string, number> = { 'roll-light': 0.55, roll: 0.62, 'roll-heavy': 0.78 }, GRADES = [0.55, 0.62, 0.78, 0.6];
+/** Metres from his ankle to the ball of the foot. */
+const TOE = 0.13;
 /** Metres a second at which the feet of a clip do not slide. */
 const PACE: Record<string, number> = { walk: 1.6, jog: 4.4, run: 6.6, strafeL: 2.2, strafeR: 2.2, back: 2, 'guard-walk': 2.2, jogL: 4.7, jogR: 4.7, 'jog-back': 4.7 };
 /** How long the clips are that are seen through once while nothing else is done; `land` is left a little early. */
@@ -144,7 +146,11 @@ export class Figure {
   private prone = 0;
   /** His feet stand on the steps and slopes that are there: `floor` gives the height at a place, near that height. */
   onGround(floor: (x: number, z: number, y: number) => number | null): void {
-    this.man.feet({ legs: [['legL', 'shinL', 'footL'], ['legR', 'shinR', 'footR']], hips: 'hips', floor: (x, z) => { const b = this.body; return !b || b.way !== 'ground' || b.stance === 'dead' || b.stance === 'down' ? null : floor(x, z, b.y + 0.6); } });
+    this.man.feet({ legs: [['legL', 'shinL', 'footL'], ['legR', 'shinR', 'footR']], hips: 'hips', reach: 0.8, floor: (x, z) => {
+      const b = this.body, y = !b || b.way !== 'ground' || b.stance === 'dead' || b.stance === 'down' ? null : floor(x, z, b.y + 0.6); if (!b || y === null) return null;
+      // The toes stand before the ankle: uphill the ground is higher there, and the foot goes by them.
+      const a = this.root.ry / DEG, toe = floor(x + Math.sin(a) * TOE, z + Math.cos(a) * TOE, b.y + 0.6); return toe === null ? y : y + Math.max(0, Math.min(TOE, toe - y));
+    } });
   }
   /** So many times as large as it came. */
   grow(k: number): void { this.root.scale(this.size * k); }

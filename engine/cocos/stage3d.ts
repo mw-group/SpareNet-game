@@ -401,22 +401,27 @@ function swing(bone: Node, from: Vec3, to: Vec3): void {
 
 /** Thing.feet: bends the legs of a figure after its pose, so that its feet are on the ground that is there. */
 class Feet {
-  private legs: { thigh: Node; shin: Node; foot: Node; off: number }[];
+  private legs: { thigh: Node; shin: Node; foot: Node; off: number; at: number | null }[];
   private hips: Node;
   private drop = 0;
   constructor(private plan: FeetPlan, private figure: Node, bone: (name: string) => Node) {
-    this.legs = plan.legs.map(([a, b, c]) => ({ thigh: bone(a), shin: bone(b), foot: bone(c), off: 0 }));
+    this.legs = plan.legs.map(([a, b, c]) => ({ thigh: bone(a), shin: bone(b), foot: bone(c), off: 0, at: null }));
     this.hips = bone(plan.hips);
   }
   /** The nodes hold the clean pose of the clip. */
   step(dt: number): void {
     const { plan, legs, hips } = this, sole = plan.sole ?? 0.08, reach = plan.reach ?? 0.45, base = this.figure.worldPosition.y;
     // A step comes at once under a moving foot; the legs follow it within a few pictures, the whole body slower.
-    const quick = 1 - Math.exp(-35 * dt), slow = 1 - Math.exp(-4 * dt);
+    const quick = 1 - Math.exp(-90 * dt), back = 1 - Math.exp(-35 * dt), slow = 1 - Math.exp(-4 * dt);
     let low = 0, moved = Math.abs(this.drop) > 1e-4;
     for (const l of legs) {
-      const at = l.foot.worldPosition, y = plan.floor(at.x, -at.z), to = y === null ? 0 : Math.max(-reach, Math.min(reach, y - base));
-      l.off += (to - l.off) * quick;
+      const at = l.foot.worldPosition, y = plan.floor(at.x, -at.z);
+      if (y === null) { l.off -= l.off * back; l.at = null; }
+      else {
+        // The height under it is followed in the world, not from the figure: who runs up a steep slope rises himself, and the foot that stands must not rise with him.
+        const was = l.at === null ? base + l.off : Math.abs(y - l.at) > reach ? y : l.at;
+        l.off = Math.max(-reach, Math.min(reach, was + (y - was) * quick - base)); l.at = base + l.off;
+      }
       // Only a foot that stands pulls the body down, not one in the air over the next step.
       if (at.y - base - sole < 0.12) low = Math.min(low, l.off);
       if (Math.abs(l.off) > 1e-4) moved = true;
