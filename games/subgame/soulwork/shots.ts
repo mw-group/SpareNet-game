@@ -91,10 +91,10 @@ const foot = (at: V, yaw: number) => (s: Stage3D): Extra => {
 const NEST: [x: number, z: number, wide: number, long: number, yaw: number][] = [[-7.4, -109.6, 0.75, 1.5, 70], [-3.2, -105.4, 0.85, 1.7, 330], [-17.2, -112.4, 0.7, 1.6, 200], [-11.6, -115.6, 0.9, 1.4, 110], [-4.6, -116.8, 0.75, 1.7, 20], [2.4, -111.2, 0.8, 1.6, 145], [-15.2, -121.5, 0.8, 1.6, 290]];
 const nests = (full: boolean) => (s: Stage3D, world: World): Extra => {
   if (!full) s.card('end-nest', { image: 'pressed', height: 3.2, width: 3.2, origin: 'middle', paint: 'clear' });
-  // Each lies as the slope lies under it. An empty one is only its skin, flat on the grass.
+  // Each lies as the slope lies under it. An empty one is only its skin, flat, and a hand above the grass: the slope is not, and would cut through it.
   return { things: NEST.map(([x, z, wide, long, yaw]) => {
     const h = (a: number, b: number): number => world.ground.floorAt(x + a, z + b, -200) ?? -207, gx = (h(0.8, 0) - h(-0.8, 0)) / 1.6, gz = (h(0, 0.8) - h(0, -0.8)) / 1.6, n = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG);
-    const at = { x, y: h(0, 0) + (full ? -0.02 : 0.05), z, rx: -Math.atan(gx * n + gz * c) * DEG, ry: yaw, rz: Math.atan(gx * c - gz * n) * DEG }, it = full ? part(s, 'mud', 'p-mound', at) : s.add(null, at); if (!full) s.add('end-nest', { parent: it, rx: -90 });
+    const at = { x, y: h(0, 0) + (full ? -0.02 : 0.12), z, rx: -Math.atan(gx * n + gz * c) * DEG, ry: yaw, rz: Math.atan(gx * c - gz * n) * DEG }, it = full ? part(s, 'mud', 'p-mound', at) : s.add(null, at); if (!full) s.add('end-nest', { parent: it, rx: -90 });
     if (full) it.scale(wide * 1.35, 1, long); else it.scale(long / 1.6); return it;
   }) };
 };
