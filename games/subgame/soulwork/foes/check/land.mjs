@@ -23,7 +23,7 @@ for(const id of process.argv[2].split(',')){const A=ALL.find(a=>a.id===id);if(!A
     if(path.length){const p=path[0],dx=p.x-h.x,dz=p.z-h.z,d=Math.hypot(dx,dz);if(d<.3){path.shift();far=0}else{wish.x=dx/d;wish.z=dz/d;if(++far>240){path=[];far=0}}}
     ord.clear();const y0=b.y;if(h.way==='ground'&&h.stance!=='dead')safe=[h.x,h.y,h.z];w.step(wish);if(h.stance==='dead'){say('HERO DIED',h.move);break}if(h.way!=='ground'){w.walk.put(h,safe[0],safe[1]+.02,safe[2],0);h.vx=h.vz=h.vy=0;path=[]}
     const o=ord.get(b.id)??[0,0],v=Math.hypot(o[0],o[1]),mv=Math.hypot(b.x-was.x,b.z-was.z),dh=Math.hypot(b.x-h.x,b.z-h.z),up=w.parts.awake(b);was={x:b.x,z:b.z};if(up)chased++;
-    if(b.stance==='idle'&&v>.4&&mv<v/60*.25){st++;if(!sat)sat=[b.x,b.y,b.z,h.x,h.y,h.z]}else if(mv>v/60*.5||b.stance!=='idle'){st=0;sat=null}
+    if(b.stance==='idle'&&v>.4&&mv<v/60*.25){st++;if(!sat)sat=[b.x,b.y,b.z,h.x,h.y,h.z]}else if(v<=.4||mv>v/60*.5||b.stance!=='idle'){st=0;sat=null}
     if(st===120)say(up?'stuck':'stuck-home',`${sat.map(q=>q.toFixed(1)).join(' ')} t${(t/60).toFixed(0)}`);
     if(b.way==='fall'&&y0-b.y>0&&b.from-b.y>1.2&&!b.told){b.told=1;say('falls',[b.x,b.from,b.z].map(q=>q.toFixed(1)).join(' ')+' '+b.move)}
     for(const q of w.foes)if(q!==b&&q.stance!=='dead'&&b.stance!=='dead'&&Math.abs(q.y+q.lift-b.y-b.lift)<1&&!q.hidden&&!b.hidden){const d=Math.hypot(q.x-b.x,q.z-b.z),n=d<(q.r+b.r)*.65?(lap.get(q.id)??0)+1:0;lap.set(q.id,n);if(n===60)say('overlap',`${b.stance} ${b.move} ${b.t.toFixed(1)} v${v.toFixed(1)} | ${q.stance} ${q.move} | ${q.sort} ${d.toFixed(2)} at ${b.x.toFixed(1)} ${b.y.toFixed(1)} ${b.z.toFixed(1)}`)}
