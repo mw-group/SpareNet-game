@@ -83,7 +83,7 @@ if (BEAM) {
   t.data.walls.at(-1).when = [0, 1, 2]; t.door('attic', 23, 43.6, 25.6, 43.6, 104, 3.2, null, { when: [3] }); t.data.walls.at(-1).when = [3];
   block(16.5, 38, 27.4, 44, 95.2, 8.1, 'house'); block(16.5, 38, 21.8, 44, 103.3, 7.6, 'house'); pad(21.8, 36.3, 27.4, 44, 104, 'planks', { thick: 0.6 });
   wall(22, 36.2, 22, 44, 104, 13.6, { look: 'house', t: 0.5 }); wall(27.2, 36.2, 27.2, 44, 104, 13.6, { look: 'house', t: 0.5 }); wall(21.8, 43.6, 27.4, 43.6, 104, 13.6, { look: 'house', t: 0.8, gaps: [[1.2, 3.8, 3.2]] });
-  wall(21.8, 36.15, 27.4, 36.15, 103.4, 7.95, { look: 'house', t: 0.5 }); pad(21.6, 35.7, 27.6, 44.2, 117.8, 'roof', { thick: 0.4 }); t.ladder('skylight', [24.6, 104, 36.85], [24.6, 112, 35.2], 180, { when: [3] });
+  wall(21.8, 36.15, 27.4, 36.15, 103.4, 7.95, { look: 'house', t: 0.5 }); pad(21.6, 35.7, 27.6, 44.2, 117.8, 'roof', { thick: 0.4 }); t.ladder('skylight', [24.6, 104, 36.85], [24.6, 112, 35.2], 180, { to: 'beam', when: [3] });
 }
 // The first shop: one small window, breast-high.
 shop('a', -20, 35.6, -16.4, 41, 96, 6, [[1, 0], 37.6, 39.4]);
@@ -191,6 +191,8 @@ t.person('measurer', 'measurer-street', -22, 96, 47.4, 120); t.body(-22, 96, 47.
   own('leaf', -42.7, 92, 44.16, 0, 0.55, 0.12, 2.2); own('chair', -44.7, 92, 40.7, 250, 0.42, 0.42, 1); own('mat', -45.4, 92, 30.05, 90);
   // The floor in there is up: the wardrobe has had to go out for so long.
   own('wardrobe', -44.4, 92, 23.35, 270, 0.32, 0.56, 2.1);
+  // Where the gallery ends nobody passes: here one can sleep outside without being asked for anything, and somebody does.
+  own('strawmat', -38.2, 96, -23.6, 90); own('chair', -36.2, 96, -25.2, 300, 0.42, 0.42, 1); own('mirror', -35.85, 96, -9.4, 270, 0.26, 0.36, 1.7); own('mat', -36.5, 96, -9.4, 90);
   // The chair she rocks him in stands inside (home-f); outside stands the one for whoever used to sit beside it.
   own('chair', -44.6, 92, 19.1, 290, 0.42, 0.42, 1); own('clock', -44.05, 92, 12.75, 270, 0.32, 0.32, 2);
   own('leaf', -44.04, 92, 5.2, 90, 0.12, 0.55, 2.2); own('leaf', -44.3, 92, 5.0, 94, 0.12, 0.55, 2.2);

@@ -20,6 +20,10 @@ const teleport = (w, at, face = 0) => { w.walk.put(w.hero, at[0], at[1], at[2], 
   ok(w.here === areas[0].id, 'knows its area'); ok(h.hp === h.hpMax && h.drinks > 0, 'is whole');
   run(w, 1, () => ({ z: 1 })); ok(Math.hypot(h.x - s[0], h.z - s[2]) > 2, 'walks');
 }
+{ // Where a ladder or a lift ends on the ground of another area it has to say which (`to`), or he gets there before that ground does and falls
+  const { Land } = await import('./map/ground.ts');
+  for (const a of areas) { const own = new Land([a], []); for (const l of a.links) if (!l.to) for (const [x, y, z] of [l.low, l.high]) ok([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(([u, v]) => Math.abs((own.floorAt(x + u, z + v, y + 0.5) ?? 1e9) - y) < 1), `${l.id} ends at ${[x, y, z]} on no ground of ${a.id} and has no 'to'`); }
+}
 { // A ladder, up and down
   const w = begin(), h = w.hero, l = areas[0].links.find((q) => q.kind === 'ladder' && !q.first); w.all = []; teleport(w, [l.low[0], l.low[1], l.low[2]]); ok(w.near?.what === 'ladder', 'sees the ladder');
   run(w, 1 / 60, () => ({ use: true })); ok(h.way === 'climb', 'is on the ladder');
