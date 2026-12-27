@@ -8,8 +8,8 @@ const DEG = 180 / Math.PI;
 export const STILL = new Set(['gate', 'field', 'pillar']);
 /** The dead wall at the foot of the pillar is a slab before the opening, wider than it: how wide, and half as thick as it is. */
 export const SLAB = { door: 'low-root', part: 'p-deadwall', wide: 4, deep: 0.3 };
-/** The hatch in the middle of the well opens towards him: behind it stands the scale that comes up. */
-export const PULLED = new Set(['pillar-hatch']);
+/** The hatch in the middle of the well sinks into the floor, so far: behind it hangs the scale, before it stands he, so there is no room to turn. */
+const SUNK = new Set(['pillar-hatch']), DOWN = 1.2;
 /** When the leaves set out after the latch, and how long they take: the creak in the sound of a door. Where a bar is pushed back first, the door is heard so much later. */
 const LATCH = 0.3, TURNS = 1.6, BAR = 0.9;
 /** How far a leaf stands open: a little less than square, or it would lie inside the wall of a passage as wide as the door. */
@@ -26,7 +26,7 @@ const FALLS = 0.55;
 /** One leaf: where it hangs, how it lies when shut (degrees round the upright axis), how long it is, and what it is made of, seen from its hinge. */
 export interface Leaf { at: V3; shut: number; long: number; parts: Part[]; /** Half as thick as it is, where that counts. */ deep?: number }
 /** A door that turns. `nx, nz` points straight through it; the leaves open that way (`to` is 1) or the other (-1). */
-export interface Hung { id: string; whole: Thing; leaves: { leaf: Leaf; it: Thing; way: number }[]; nx: number; nz: number; x: number; z: number; bar: boolean; nailed?: Thing; /** Always to this side, wherever he stands. */ fixed: boolean; /** The side the leaves open to; 0 while nobody has opened it. */ to: number; /** The side it is taken to have been opened to when nobody saw it. */ usual: number; t: number; open: number }
+export interface Hung { id: string; whole: Thing; leaves: { leaf: Leaf; it: Thing; way: number }[]; nx: number; nz: number; x: number; z: number; bar: boolean; nailed?: Thing; /** It goes down instead of round. */ sinks: boolean; /** The side the leaves open to; 0 while nobody has opened it. */ to: number; /** The side it is taken to have been opened to when nobody saw it. */ usual: number; t: number; open: number }
 
 /** One leaf as a model that hangs from its hinge, shut: its light is reckoned as it lies there, so that nothing changes when it sets out. */
 export const alone = (l: Leaf): Part[] => l.parts.map((p) => set(p, { ...l, at: [0, 0, 0] }));
@@ -54,17 +54,17 @@ export function turn(d: Hung, did: boolean, dt: number, x: number, z: number, fa
   const near = far < SMALL;
   const show = (it: Thing, v: boolean): void => { if (it.visible !== v) it.visible = v; };
   if (!did) { if (d.to) { d.to = 0; d.t = 0; d.open = 0; } show(d.whole, true); if (d.nailed) { show(d.nailed, near); if (d.nailed.y) d.nailed.y = 0; } for (const l of d.leaves) show(l.it, false); return; }
-  if (!d.to) d.to = d.fixed ? d.usual : Math.sign((d.x - x) * d.nx + (d.z - z) * d.nz) || 1;
+  if (!d.to) d.to = Math.sign((d.x - x) * d.nx + (d.z - z) * d.nz) || 1;
   if (d.open < WIDE || d.t < FALLS) {
     d.t += dt; let most = Math.max(swing(d.t, d.bar) * WIDE, d.open && d.open + DRIFTS * dt);
-    if (d.t > 0.1) for (const l of d.leaves) most = Math.max(most, Math.min(needs(l.leaf, d.nx * d.to, d.nz * d.to, x, z), d.open + GIVES * dt));
+    if (d.t > 0.1) for (const l of d.leaves) most = Math.max(most, Math.min(d.sinks ? (Math.hypot(x - d.x, z - d.z) < l.leaf.long / 2 + BODY && Math.abs((x - d.x) * d.nx + (z - d.z) * d.nz) < BODY + 0.12 ? WIDE : 0) : needs(l.leaf, d.nx * d.to, d.nz * d.to, x, z), d.open + GIVES * dt));
     d.open = Math.min(WIDE, Math.max(d.open, most)); if (d.nailed) d.nailed.y = -9 * d.t * d.t;
   }
   show(d.whole, false); if (d.nailed) show(d.nailed, near && d.t < FALLS);
-  for (const l of d.leaves) { show(l.it, far < STANDS); l.it.ry = l.way * d.to * d.open; }
+  for (const l of d.leaves) if (d.sinks) { show(l.it, d.open < WIDE); l.it.y = l.leaf.at[1] - DOWN * d.open / WIDE; } else { show(l.it, far < STANDS); l.it.ry = l.way * d.to * d.open; }
 }
 /** A new door, shut; or, where `did`, one that has stood open for long. */
 export function hang(id: string, whole: Thing, leaves: Leaf[], add: (l: Leaf, i: number) => Thing, at: readonly number[], yaw: number, side: readonly number[] | undefined, did: boolean): Hung {
-  const nx = Math.sin(yaw / DEG), nz = Math.cos(yaw / DEG), usual = (side && Math.sign((at[0] - side[0]) * nx + (at[2] - side[2]) * nz) || 1) * (PULLED.has(id) ? -1 : 1);
-  return { id, whole, leaves: leaves.map((leaf, i) => ({ leaf, it: add(leaf, i), way: wayOf(leaf, nx, nz) })), nx, nz, x: at[0], z: at[2], bar: !!side, fixed: PULLED.has(id), usual, ...(did ? { to: usual, t: 99, open: WIDE } : { to: 0, t: 0, open: 0 }) };
+  const nx = Math.sin(yaw / DEG), nz = Math.cos(yaw / DEG), usual = (side && Math.sign((at[0] - side[0]) * nx + (at[2] - side[2]) * nz) || 1);
+  return { id, whole, leaves: leaves.map((leaf, i) => ({ leaf, it: add(leaf, i), way: wayOf(leaf, nx, nz) })), nx, nz, x: at[0], z: at[2], bar: !!side, sinks: SUNK.has(id), usual, ...(did ? { to: usual, t: 99, open: WIDE } : { to: 0, t: 0, open: 0 }) };
 }
