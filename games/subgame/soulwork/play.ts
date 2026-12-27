@@ -27,6 +27,7 @@ import { chips, drives, feel, gives } from './fight/weight';
 import { hear, soundless } from './sounds';
 import { Shots, type End } from './sound/shots';
 import { LiftDown } from './lift-down';
+import { Midway } from './midway';
 import { Folk, type People } from './talk';
 import { DEG, STEP, type Area, type Body, type Deeds, type Link, type News, type Spot, type Wish } from './types';
 import { fresh, still, World } from './world';
@@ -116,6 +117,8 @@ export class Play {
     this.lid = this.s.box(0, 0, W * 2, H * 2, PAPER, L.big - 2); this.eye.behind(world.hero, world.deeds.rest && !world.deeds.at ? this.beside() : 0);
   }
   private probe: Probe | null = null;
+  /** For the time of a picture all that moves stands between two steps of the rules. */
+  private midway = new Midway();
   stop(): void { this.watch(false); this.probe?.stop(); this.probe = null; this.ready = false; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
   start(): void { this.ctx.save.set('page', this.page); this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; this.watch(true); if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   /** The page is hidden or closed: what he has just thrown or taken is kept now, not at the next quiet moment. Before the platform's own last word, which sends what was kept: hence `capture`. */
@@ -298,14 +301,14 @@ export class Play {
   private lighter(): void { if (this.again) { this.again = false; this.hud.learned('now-lay'); } }
 
   update(dt: number): void {
-    this.probe?.tick(dt); if (!this.ready) return;
+    this.midway.back(); this.probe?.tick(dt); if (!this.ready) return;
     if (this.last) { if (this.lid.alpha) this.lid.alpha = Math.max(0, this.lid.alpha - dt * 1.4); this.last.update(dt); this.s.update(dt); return; }
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {
       if (this.s.pulled()) { this.hush(); this.pause(); }
       if (this.talk) { this.hears(); } else { this.hands(dt); this.ends(dt); this.trade(dt); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
-      while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
+      while (this.left >= STEP && !this.open) { this.left -= STEP; this.midway.before(w); w.step(this.wish); this.midway.after(w); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();
       if ((this.saveT -= dt) <= 0 && h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) { this.saveT = 15; this.save(); if (unkept() && !told) { told = true; this.hud.aside([this.s.say('unsaved')]); } }
       // A page that is closed while he lies there does not give him back what he has lost.
@@ -317,7 +320,8 @@ export class Play {
     if ((this.later -= dt) <= 0 && !this.tending && !this.waking) void this.tend();
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     const f = feel(w.deeds.worn.right);
-    if (!this.view) this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0);
+    this.midway.show(w, this.left / STEP);
+    if (!this.view) this.eye.update(dt, h, w.ground, held, this.open ? { x: 0, y: 0 } : input.look, input.device === 'touch', held ? this.scene.high(held) : 0, w.boss && w.boss.stance !== 'dead' && w.parts.phase(w.boss) ? 1 : 0, w.walk.ride);
     this.ear.update(dt, this.open); this.sit = Math.max(0, Math.min(1, this.sit + (this.talk && this.scene.speaker === 'guide' ? dt : -dt) / 0.9));
     const k = this.sit * this.sit * (3 - 2 * this.sit), sight = this.view ?? (k && this.face ? between(this.eye.look, this.face, k) : this.eye.look);
     if (w.rope?.drawn) this.scene.drag(true); // on a rope his feet go over the ground
@@ -328,7 +332,7 @@ export class Play {
     if (this.took) { this.took = false; if (grade >= 2 && this.hud.lessons.includes('try-lay')) { this.again = true; this.hud.teach('now-lay'); } }
     // Whoever has sat down is not fought any more: no name and no stroke of blood.
     this.hud.update(dt, w.boss && w.boss.stance !== 'dead' && !w.parts.lain?.(w.boss) ? { body: w.boss, name: menu.placed(this.s, this.t, 'foe-' + w.boss.sort) } : null, !this.open && !w.dead && !this.talk && !this.view, this.open || !!this.talk);
-    this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
+    this.midway.back(); this.s.update(dt); const a = this.lid.alpha, d = this.lidTo - a; this.lid.alpha = a + Math.sign(d) * Math.min(Math.abs(d), dt * 1.4);
     // Whoever looks at nothing for longer than this is told what he waits for.
     if (this.lidTo && a > 0.95 && !w.dead) this.shut += dt; else if (!this.lidTo) this.shut = 0;
     if (this.shut > PATIENCE) this.note ??= new Fetching(this.s, 0); else if (this.note) { this.note.gone(); this.note = null; }

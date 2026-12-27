@@ -1,6 +1,7 @@
 // A body from a file (assets.models): it plays the clips of 07 to the clock of the rules. The rules decide when a blow bites; the clip is
 // stretched between its own marks so that the edge passes exactly then. It is used like Puppet and BoxFoe.
 
+import { after } from './camera';
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
 import { flown } from './noose';
@@ -189,7 +190,7 @@ export class Figure {
   private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); if (q.hides) this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; this.top = this.hop = this.ahead = 0; this.wasTop = false; this.armed = 0; if (this.shape.foe?.falls) this.show(this.shape.foe.falls); }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.stood = NaN; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; this.top = this.hop = this.ahead = 0; this.wasTop = false; this.armed = 0; if (this.shape.foe?.falls) this.show(this.shape.foe.falls); }
   /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
   nudge(to: number, by: number, back = 14): void { this.nod = by; this.nodTo = to; this.nodBack = back; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
@@ -431,6 +432,8 @@ export class Figure {
     else if ((this.fromT += dt) >= 0.1) { const real = Math.hypot(b.x - this.from[0], b.z - this.from[1]) / this.fromT; this.blocked = real < v * 0.6 ? 1 - real / v : 0; this.from = [b.x, b.z]; this.fromT = 0; }
     this.lost += (this.blocked - this.lost) * (1 - Math.exp(-12 * dt)); return v * (1 - this.lost);
   }
+  /** How high the ground under it was a frame ago. */
+  private stood = NaN;
   update(dt: number, cut: Cut | null, busy = '', mood: Mood = CALM): void {
     const b = this.body; if (!b) return; const go = b.stop <= 0, v = this.gets(b, Math.hypot(b.vx, b.vz), go ? dt : 0), rolls = busy === 'roll' && b.stance === 'act';
     if (b.stance === 'idle' && !b.target) this.calm += dt; else this.calm = 0;
@@ -440,7 +443,7 @@ export class Figure {
     if (go) {
       const face = rolls && v > 0.5 && b.move !== 'backstep' ? Math.atan2(b.vx, b.vz) * DEG : b.face;
       const by = this.shape.foe?.fixed ? way(this.face, mood.home ?? this.face) : way(this.face, face) * (rolls ? 1 : 1 - Math.exp(-22 * dt)); this.face += by; if (dt > 0) { const k = 1 - Math.exp(-12 * dt); this.turns += (Math.abs(by) / dt - this.turns) * k; this.spin += (by / dt - this.spin) * k; } this.lift += ((this.shape.foe && (this.shape.foe.rises || this.lies(b)) && !this.hung ? 0 : b.lift) - this.lift) * (1 - Math.exp(-(b.move === 'drop' ? 14 : 5) * dt));
-      const dy = b.y - this.y; this.y += b.way !== 'ground' || Math.abs(dy) > 0.8 ? dy : dy * (1 - Math.exp(-18 * dt));
+      this.y = b.way !== 'ground' || Math.abs(b.y - this.y) > 0.8 ? b.y : after(this.y, this.stood, b.y, 18, dt); this.stood = b.y;
     }
     const over = this.shape.foe?.gone; if (over) { const at = over.from[b.stance === 'dead' ? 'die' : b.stance === 'act' ? b.move : ''], off = at !== undefined && b.t >= at; if (off !== this.without) { this.without = off; this.man.show(over.mesh, !off); } }
     if (this.junk.length) this.tossing(b); const rent = this.shape.foe?.swaps, on = !!rent && b.stance === 'act' && b.move === rent.move && b.t < rent.until; if (rent && on !== this.tear) this.torn(on);
