@@ -38,6 +38,12 @@ export interface GameDef {
    * everything the game plays. A browser that cannot do it keeps its own rate.
    */
   soundRate?: number;
+  /**
+   * With true, `rate` of `ctx.audio.play` is followed: 2 is an octave higher and half as long. Without it `rate`
+   * does nothing there, as it always was, so that a game that names one sounds the same as before.
+   * `ctx.audio.loop` follows its rate in every game.
+   */
+  soundPitch?: boolean;
   /** Assets used by the game, referenced by name. The engine loads them and shows progress. */
   assets: AssetList;
   /** Actions used by the game. A game knows action names only, never physical keys. */
@@ -360,6 +366,7 @@ export interface Track {
 }
 
 export interface Audio {
+  /** Plays a sound once. `rate` (0.25 to 4) is its pitch and speed, only in a game with `GameDef.soundPitch`. */
   play(sound: string, opts?: { volume?: number; rate?: number }): void;
   music(name: string | null, opts?: { volume?: number; fade?: number }): void;
   /**

@@ -1,6 +1,7 @@
 // Sounds that keep running and can be changed while they run (an engine tone, wind, tyres).
 // They go through the browser's Web Audio directly, because that is what gives a loop without
-// a gap and a pitch that can follow the game. Short one-shot sounds and music stay with Cocos.
+// a gap and a pitch that can follow the game. Short one-shot sounds and music stay with Cocos, except in a game
+// that asks for something Cocos cannot do with them (GameDef.soundPitch).
 
 import type { Loop, Track } from '../api/core';
 
@@ -8,6 +9,9 @@ import type { Loop, Track } from '../api/core';
 const MAX_VOICES = 8;
 /** Seconds a change of volume or rate takes to arrive, so that it never clicks. */
 const GLIDE = 0.03;
+
+/** One-shot sounds at once, as many as Cocos allows; one more and the oldest gives way. */
+const MAX_ONCE = 24;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, Number.isFinite(v) ? v : lo));
 
@@ -64,6 +68,18 @@ class Voice implements Loop {
     src.stop(now + t + 0.02);
     src.onended = () => { src.disconnect(); gain.disconnect(); };
   }
+}
+
+/**
+ * The decoded sound inside a Cocos clip, so that it need not lie in memory twice: clip, its player, the player of the
+ * platform. Found by its kind and by how a name ends, because the build puts letters before the names. Null if it is not there.
+ */
+export function decoded(o: unknown, deep = 3): AudioBuffer | null {
+  if (typeof AudioBuffer === 'undefined' || !o || typeof o !== 'object') return null;
+  if (o instanceof AudioBuffer) return o;
+  if (!deep) return null;
+  const parts = Object.entries(o), own = parts.find(([, v]) => v instanceof AudioBuffer);
+  return own ? own[1] as AudioBuffer : decoded(parts.find(([k]) => k.endsWith('_player'))?.[1], deep - 1);
 }
 
 /** Seconds between a song being ready and its first sample, so that the start can be scheduled exactly. */
@@ -172,6 +188,9 @@ const NO_SONG: Track = { time: -1, length: 0, state: 'ended', volume: 0, stop() 
 /** A voice that makes no sound: returned when the sound is unknown or too many are running. */
 const SILENT: Loop = { playing: false, volume: 0, rate: 1, stop() {} };
 
+/** A one-shot sound on its way out. */
+interface Shot { src: AudioBufferSourceNode; gain: GainNode }
+
 export class Loops {
   private ac: AudioContext | null = null;
   /** Where repeating sounds go, and where songs go: the player sets the two apart. */
@@ -211,6 +230,35 @@ export class Loops {
     void Promise.resolve(url).then((u) => (u ? this.buffer(ac, u, s) : null)).then((b) => { if (b) s.begin(ac, out, b); else s.stop(); });
     return s;
   }
+  /**
+   * A sound once, at its own pitch. False if it cannot be played here just now (no sound output, the player has not
+   * touched the page yet, the game is paused): Cocos plays it then.
+   */
+  once(buffer: AudioBuffer, volume: number, rate: number): boolean {
+    const ac = this.context();
+    if (!ac || !this.out || this.held || ac.state !== 'running') return false;
+    if (this.shots.length >= MAX_ONCE) this.hush(this.shots[0]);
+    const src = ac.createBufferSource(), gain = ac.createGain();
+    src.buffer = buffer;
+    src.playbackRate.value = clamp(rate, 0.25, 4);
+    gain.gain.value = clamp(volume, 0, 1);
+    src.connect(gain);
+    gain.connect(this.out);
+    const shot: Shot = { src, gain };
+    this.shots.push(shot);
+    src.onended = () => { this.shots = this.shots.filter((s) => s !== shot); src.disconnect(); gain.disconnect(); };
+    src.start();
+    return true;
+  }
+  private shots: Shot[] = [];
+  /** The oldest one gives way, quickly but without a click. */
+  private hush(s: Shot) {
+    this.shots = this.shots.filter((q) => q !== s);
+    const now = s.gain.context.currentTime;
+    s.gain.gain.setTargetAtTime(0, now, 0.005);
+    s.src.stop(now + 0.03);
+  }
+
   private songs = new Set<Song>();
   forgetSong(s: Song) { this.songs.delete(s); this.using.delete(s); }
   /** True while the game is paused. */

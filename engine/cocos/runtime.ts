@@ -14,7 +14,7 @@ import type {
 import { Bindings } from './bindings';
 import { parseGlb, type GlbModel } from './glb';
 import { Controls } from './controls';
-import { Loops } from './loops';
+import { decoded, Loops } from './loops';
 import { canVibrate, vibrate } from './vibrate';
 import { adsOff } from './ads';
 import { createPlatform } from './platform';
@@ -1227,7 +1227,7 @@ export class Runtime {
         vibrate: (strength) => { if (rt.bindings.vibrate) vibrate(strength ?? 'light'); },
       },
       audio: {
-        play: (name, opts) => rt.clip('sounds', name, (c) => { rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.sound); rt.live.sound(c, opts?.volume ?? 1); }),
+        play: (name, opts) => rt.clip('sounds', name, (c) => { if (!rt.ownShot(c, opts)) rt.audio.playOneShot(c, (opts?.volume ?? 1) * rt.bindings.sound); rt.live.sound(c, opts?.volume ?? 1); }),
         music: (name, opts) => {
           rt.music.stop();
           rt.musicWanted = name;
@@ -1319,6 +1319,20 @@ export class Runtime {
     const c = this.clips[kind + ':' + name];
     if (c) use(c);
   }
+
+  /** Plays a one-shot sound without Cocos, in a game that asks for what Cocos cannot do. False: Cocos is to play it. */
+  private ownShot(c: AudioClip, opts?: { volume?: number; rate?: number }): boolean {
+    if (!this.def.soundPitch) return false;
+    const buffer = decoded(c);
+    if (!buffer) {
+      if (!this.toldShot) console.warn('[mw] audio.play: the decoded sound was not found in the clip of this Cocos version; Cocos plays the sounds, without pitch');
+      this.toldShot = true;
+      return false;
+    }
+    this.loops.levels(this.bindings.sound, this.bindings.music);
+    return this.loops.once(buffer, opts?.volume ?? 1, opts?.rate ?? 1);
+  }
+  private toldShot = false;
 
   // ───── UI ─────
 
