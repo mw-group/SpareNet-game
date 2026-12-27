@@ -28,8 +28,10 @@ function missing(n) {
 const made = (n) => files(brief(n), n).every((f) => existsSync(join(out(n), f))), kept = (n) => existsSync(join(here, 'models', n, 'out'));
 const busy = () => run('/bin/ps', ['-axo', 'command']).split('\n').filter((l) => /^\/\S*codex exec /.test(l)).length;
 const surfaces = () => +(run('/usr/sbin/ioclasscount', ['IOSurfaceRootUserClient']).match(/= (\d+)/)?.[1] ?? 0); // Blender leaks these; at 1020 it crashes until the computer starts again
+/** Written down in a file, so that it holds at once for those that wait already. */
+const most = () => { try { return Math.min(PLACES, +readFileSync(own + 'places.txt', 'utf8') || PLACES); } catch { return PLACES; } };
 /** How many may run in the whole project: fewer when the computer is short of memory. */
-const places = () => (+(run('/usr/bin/memory_pressure', ['-Q']).match(/free percentage: (\d+)/)?.[1] ?? 100) < 15 ? FEWER : PLACES);
+const places = () => (+(run('/usr/bin/memory_pressure', ['-Q']).match(/free percentage: (\d+)/)?.[1] ?? 100) < 15 ? Math.min(FEWER, most()) : most());
 /** Percent of the week that is used, or null when the program does not answer. */
 const used = () => { const m = [...run(process.execPath, [join(here, 'build/x/quota.mjs')]).matchAll(/(\d+(?:\.\d+)?) %/g)].map((x) => +x[1]); return m.length ? Math.max(...m) : null; };
 
