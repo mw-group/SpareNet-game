@@ -193,7 +193,7 @@ const FOUNDRY: Kit = {
   // The rock is one smooth picture, hewn: only the parapets are parts.
   stand: { lead: { name: 'p-ingot', to: 0.3 } },
   ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined,
-  tints: { stone: '#969592', ledge: '#969592', steps: '#8b8a87', roof: '#84837f', under: '#84837f' },
+  tints: { stone: '#969592', ledge: '#969592', steps: '#8b8a87', roof: '#64635f', under: '#64635f' },
   // Where one great back has leaned for years.
   prints: [{ image: 'backprint', at: [163.37, -38, 45.8], yaw: -90, size: 4 }],
   own: { names: (CAST + ' ingot').split(' ').map((n) => 'p-' + n), light: '#ebe9e5' },
@@ -305,7 +305,7 @@ export const tileOf = (pic: string): number | [number, number] => TILE[pic] ?? 4
 /** The new walls: which picture lies on a wall of that look, and on the parts that keep their shape. */
 const STONES = { corner: 'masonry', low: 'masonry', pillar: 'masonry', 'wall-top': 'masonry', 'cliff-top': 'crag', cliff: 'crag', 'cliff-b': 'crag', buttress: 'masonry', 'buttress-high': 'masonry', earth: 'crag' };
 export const WALLPICS: Record<string, { looks: Record<string, string>; parts: Record<string, string>; /** The picture for rock that somebody has hewn: where there is a roof over it. */ hewn?: string; /** How light the rock is, from one height to the next. */ gloom?: [y: number, light: number][]; /** A road too narrow for two: x0, z0, x1, z1 and the height of its floor. At the height of the shoulders its walls are rubbed pale. */ rubbed?: [number, number, number, number, number] }> = {
-  foundry: { looks: { shaft: 'crag', cliff: 'crag', pillar: 'oldstone', under: 'oldstone' }, parts: { low: 'oldstone' }, hewn: 'oldstone', gloom: [[-50, 0.92], [-34, 0.8], [-8, 0.7], [24, 0.72], [60, 0.85]], rubbed: [45, 6, 128, 31, -52] },
+  foundry: { looks: { shaft: 'crag', cliff: 'crag', pillar: 'oldstone', under: 'oldstone' }, parts: { low: 'oldstone' }, hewn: 'oldstone', gloom: [[-50, 0.85], [-34, 0.66], [-8, 0.5], [24, 0.42], [60, 0.5]], rubbed: [45, 6, 128, 31, -52] },
   // Street under street: the deeper, the darker, and the walls below the houses are the oldest.
   low: { looks: { house: 'masonry', wall: 'masonry', cliff: 'oldstone', pillar: 'oldstone', shaft: 'oldstone' }, parts: { low: 'masonry' }, gloom: [[-121, 0.5], [-106, 0.7], [-98, 0.8], [-82, 0.95], [-68, 1]] },
   street: { looks: {}, parts: { low: 'oldstone' } },
