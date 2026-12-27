@@ -93,3 +93,6 @@ for f, (rows, names) in THINGS.items():
     h, w = a.shape[:2]
     for i, n in enumerate(names.split()):
         part(a, 't-' + n, round(i % 5 * w / 5), round(i // 5 * h / rows), round((i % 5 + 1) * w / 5), round((i // 5 + 1) * h / rows))
+# Painted anew when the garment itself was made: each a picture of its own, in place of the one in the sheet.
+for n in ['plate-head', 'plate-legs']:
+    save(ink(read('ui-' + n + '/things.png')), 't-' + n)
