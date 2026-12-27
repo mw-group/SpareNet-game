@@ -97,7 +97,9 @@ export interface Kit {
 export interface Single { name: string; size: [number, number, number]; from?: [number, number]; tall?: boolean; thin?: boolean; turn?: number; walls?: boolean }
 const made = (name: string | undefined): name is string => !!name && !!MODELS[name];
 
-export interface Dressed { /** Flat faces of walls and parts on which a picture that repeats is laid. */ faces: { x: number; z: number; part: Part; pic: string; /** Drawn with the floors of this look. */ look?: string; /** Metres one repeat of the picture is wide, where it is not as wide as elsewhere. */ tile?: number; /** The picture is a sheet on which the part has its own place. */ sheet?: boolean; /** Small, and only drawn near by. */ fine?: boolean; /** Only drawn while one is in this area, or only while one is not. */ side?: 'near' | 'far' }[]; parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: Floor[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
+/** Of a step of stone one sees the top, the edge towards whoever comes up, and its ends where no wall stands: `down` the way the stairs go down, `ends` which ways it is open. */
+export interface Tread { down: [x: number, z: number]; ends: [x: number, z: number][] }
+export interface Dressed { /** Flat faces of walls and parts on which a picture that repeats is laid. */ faces: { x: number; z: number; part: Part; pic: string; /** Drawn with the floors of this look. */ look?: string; /** Metres one repeat of the picture is wide, where it is not as wide as elsewhere. */ tile?: number; /** The picture is a sheet on which the part has its own place. */ sheet?: boolean; /** Small, and only drawn near by. */ fine?: boolean; /** Only drawn while one is in this area, or only while one is not. */ side?: 'near' | 'far' }[]; parts: { x: number; z: number; part: Part }[]; /** These need no block. */ gone: Set<Floor | Wall>; /** These keep it, so much lower, as the body under the part. */ lower: Map<Floor, number>; /** Floors that are only drawn. */ more: (Floor & { tread?: Tread })[]; /** These are drawn with another body, a little back behind the part. */ body: Map<Wall, Wall> }
 
 /** Parts are stretched by no more than this, so that the brush strokes keep their size. */
 const LEAST = 0.48, MOST = 1.5;
@@ -209,7 +211,11 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
       const long = Math.abs(ex) > Math.abs(ez), up = long ? ex : ez, n = Math.max(2, Math.round(Math.abs(up) / kit.treads)), low = Math.min(y, y + up), [u0, u1] = long ? [b.x0, b.x1] : [b.z0, b.z1];
       // Iron stairs hang free: their treads stand out a little at both sides, or they would lie in one plane with the slab under them.
       const side = f.look === 'ironstairs' ? 0.015 : 0, [v0, v1] = long ? [b.z0 - side, b.z1 + side] : [b.x0 - side, b.x1 + side];
-      for (let i = 0; i < n; i++) { const p = u0 + (u1 - u0) * i / n, q = u0 + (u1 - u0) * (i + 1) / n, h = low + (up > 0 ? i + 0.5 : n - i - 0.5) * Math.abs(up) / n; out.more.push({ ...f, thick: 0.6, p: long ? [[p, v0, h], [q, v0, h], [q, v1, h], [p, v1, h]] : [[v0, p, h], [v1, p, h], [v1, q, h], [v0, q, h]] }); }
+      const down: [number, number] = long ? [-Math.sign(up), 0] : [0, -Math.sign(up)], ways: [number, number][] = long ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]];
+      for (let i = 0; i < n; i++) { const p = u0 + (u1 - u0) * i / n, q = u0 + (u1 - u0) * (i + 1) / n, h = low + (up > 0 ? i + 0.5 : n - i - 0.5) * Math.abs(up) / n, ends = ways.filter((_, k) => { const v = k ? v1 + 0.05 : v0 - 0.05; return !a.walls.some((w) => !w.when && !w.door && !/^(unseen|rail)/.test(w.look) && w.y0 < h - 0.6 && w.y1 > h && [p, q].every((u) => within(w, long ? u : v, long ? v : u))); });
+        // Under the landing the back of the uppermost one shows as well.
+        if (i === (up > 0 ? n - 1 : 0)) ends.push([-down[0], -down[1]]);
+        out.more.push({ ...f, thick: 0.6, ...(f.look === 'steps' ? { tread: { down, ends } } : {}), p: long ? [[p, v0, h], [q, v0, h], [q, v1, h], [p, v1, h]] : [[v0, p, h], [v1, p, h], [v1, q, h], [v0, q, h]] }); }
       out.lower.set(f, 0.4);
     } else if (kit.steps && f.look === 'steps' && Math.min(Math.abs(ex), Math.abs(ez)) < 0.4 && Math.max(Math.abs(ex), Math.abs(ez)) > 0.4) {
       // In a house that leans the stairs lean a little to one side as well.

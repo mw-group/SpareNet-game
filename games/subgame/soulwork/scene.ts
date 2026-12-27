@@ -25,7 +25,7 @@ import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
 import { Figure, JUNK, MOVES, movesOf } from './figure';
-import { FILL, bands, dimmed, dressing, inked, LIGHT, shadeOf, tone, type Dressed } from './dress';
+import { FILL, bands, dimmed, dressing, inked, LIGHT, shadeOf, tone, type Dressed, type Tread } from './dress';
 import { alone, hang, joined, SLAB, STILL, turn, veil, type Hung, type Leaf } from './doors';
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
 import { Puppet, type Cut } from './puppet';
@@ -123,6 +123,13 @@ const hue = (table: Record<string, string>, look: string, other: string): string
 type V = [number, number, number];
 const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
+/** What one sees of a step: its top, its edge and its open ends, each a flat face with the slab's colour. */
+function shown(f: Floor & { tread?: Tread }, slab: Part): Part[] {
+  const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), y = f.p[0][2], thick = f.thick ?? 0.4, { down, ends } = f.tread!, paint = { color: slab.color, ...(slab.bright ? { bright: true } : {}) };
+  const face = ([nx, nz]: [number, number], flat: boolean): Part => ({ kind: 'glb', name: 'p-face-1111', at: [(x0 + x1) / 2 + nx * (x1 - x0) / 2, flat ? y : y - thick, (z0 + z1) / 2 + nz * (z1 - z0) / 2], turn: [flat ? -90 : 0, Math.atan2(nx, nz) * DEG, 0], scale: [nx ? z1 - z0 : x1 - x0, flat ? (nx ? x1 - x0 : z1 - z0) : thick, 1], ...paint });
+  return [face(down, true), face(down, false), ...ends.map((n) => face(n, false))];
+}
+
 /** A slab as one part: its outline laid into its own slope, every corner `over` metres farther out. */
 export function slab(f: Floor, over = 0): Part {
   const n = f.p.length, mid: V = [0, 0, 0]; for (const [x, z, y] of f.p) { mid[0] += x / n; mid[1] += y / n; mid[2] += z / n; }
@@ -187,6 +194,7 @@ export function needs(a: Area, flat = false): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
   if (low) { for (const n of new Set(low.parts.map((p) => (p.part as { name: string }).name.replace(/-far$/, '')))) part(n); part('p-door'); part('p-lamp'); if (AIRS[a.id]) out.add('p-face-1111'); if (a.doors.some((d) => d.id === 'gate-pitdoor')) part('p-pitdoor'); if (a.doors.some((d) => d.id === SLAB.door)) { part(SLAB.part); out.add(sheetOf(kitOf(a), SLAB.part)); } if (a.props.some((q) => q.model === 'p-highpan')) part('p-highpan'); if (KITS[kitOf(a)].gable && a.floors.some((f) => f.door)) part(KITS[kitOf(a)].gable!); if (a.links.some((l) => l.look === 'holes')) { if (WALLPICS[kitOf(a)]) { out.add('p-holes'); if (a.id === 'gate') out.add('p-holes-far'); } else part('p-holes'); } }
   for (const n of landOf(a.id)) out.add(n); for (const q of KITS[kitOf(a)]?.prints ?? []) out.add(q.image); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
+  if (low?.more.some((q) => q.tread)) out.add('p-face-1111');
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
   if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow'); for (const q of a.lays ?? []) { out.add(q.model); if (!GROWN.test(q.model)) out.add(skinOf(q.model)); }
@@ -379,10 +387,10 @@ export class Scene {
         const n = Math.max(1, Math.round(long / 2)); s.model(name, Array.from({ length: n }, (_, i): Part => ({ kind: 'glb', name: 'p-bridge', at: [(Math.max(...xs) + Math.min(...xs)) / 2, f.p[0][2], Math.min(...zs) + (i + 1) * long / n], scale: [wide / 1.8, 1, long / n / 2] })), { image: 'parts', fit: 'file', twoSided: true }); this.boards.push({ it: s.add(name), floor: f }); continue;
       }
       const pic = kit ? groundOf(a.id, f.look) : ''; s.model(name, [pic ? { ...slab(f), color: '#ffffff' } : slab(f)], pic ? { image: pic, tile: tileOf(pic) } : {}); const it = s.add(name, { visible: !f.door }); if (!f.door) this.boards.push({ it, floor: f, mat: lidOf(a, f) }); else this.leans(a, f, it, name); yield; }
-    const bare = kit ? roofed(a) : new Set<Floor>();
+    const bare = kit ? roofed(a) : new Set<Floor>(), treads = new Map<Part, Floor & { tread?: Tread }>();
     for (const f0 of [...a.floors, ...(low?.more ?? [])]) if (!bare.has(f0) && f0.bears === undefined && !f0.door && !f0.layer && !lidOf(a, f0) && f0.look !== 'unseen' && !f0.felt && !low?.gone.has(f0)) {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
-      const one = (q: Floor, over = 0): void => { const p = slab(q, over) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); if (kit?.even?.flat?.some((l) => l === q.look || l === q.look.split('-')[0])) { p.bright = true; p.color = kit.tints?.[q.look] ?? p.color; } else if (kit?.even?.looks.includes(q.look.split('-')[0])) p.color = dimmed(p.color ?? '#ffffff', evened(q, kit.even.share)); };
+      const one = (q: Floor, over = 0): void => { const p = slab(q, over) as Part & { at: V }; if ((q as { tread?: Tread }).tread) treads.set(p, q); put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); if (kit?.even?.flat?.some((l) => l === q.look || l === q.look.split('-')[0])) { p.bright = true; p.color = kit.tints?.[q.look] ?? p.color; } else if (kit?.even?.looks.includes(q.look.split('-')[0])) p.color = dimmed(p.color ?? '#ffffff', evened(q, kit.even.share)); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       // Where light falls down a shaft, only the upper edge of a slab takes it.
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { one({ ...f, thick: EDGE }); const n = f.p.length, mx = f.p.reduce((q, c) => q + c[0], 0) / n, mz = f.p.reduce((q, c) => q + c[1], 0) / n, wide = 1.006; one({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [mx + (x - mx) * wide, mz + (z - mz) * wide, y - EDGE]) }); }
@@ -456,6 +464,8 @@ export class Scene {
     // Cells with hardly anything in them are one draw for the whole area and not one each: what goes into them costs less than asking for it.
     const heads = new Map<string, string[]>(); for (const [k, parts] of cells) if (parts.length <= (shaft || a.id === 'high' ? FEW * 4 : a.id === 'gate' ? FEW * 5 : a.id === 'pillar' ? FEW / 2 : FEW) && !k.includes(':small')) { const h = k.replace(/-?\d+,-?\d+$/, ''); heads.set(h, [...(heads.get(h) ?? []), k]); }
     for (const [h, ks] of heads) if (ks.length > 1) { const all = ks.flatMap((k) => cells.get(k)!), one = h + 'few', bright = lit.has(ks[0]); for (const k of ks) { cells.delete(k); lit.delete(k); } cells.set(one, all); if (bright) lit.add(one); }
+    // Of the steps only what one sees: hundreds of whole slabs one behind the other weigh three times as much.
+    if (treads.size) for (const [k, l] of cells) if (l.some((p) => treads.has(p))) cells.set(k, l.flatMap((p) => (treads.has(p) ? shown(treads.get(p)!, p) : [p])));
     for (const [k, parts] of cells) { const name = `a-${a.id}-${k}`; const pic = k.split(':')[0], far: (typeof FILL)[] = glow?.pics.includes(pic) ? [glow] : []; if (soft) far.push(lit.has(k) ? { ...soft, power: soft.power * (a.id === 'chain' ? 1 : 0.55) } : soft); else if (fills.has(k)) far.push(FILL); const look: ModelLook = { ...(lit.has(k) ? { cut: shaft ? 6 : a.id === 'high' && k.startsWith('white:') ? 9 : 4, lamps: [...(fills.has(k) ? (k.includes('dim') ? lamps : lights).map((l) => ({ ...l, power: (l.power ?? 1) * 0.55 })) : k.includes('dim') ? lamps : [...lights, ...ground]), ...far] } : far.length ? { lamps: far } : {}), ...(k.includes('sheet') ? { image: pic, fit: 'file' as const } : pic ? { image: pic, tile: Number(/tile([\d.]+) /.exec(k)?.[1]) || tileOf(pic) } : {}), ...(k.includes(':carved') ? { relief: CARVED[pic] } : {}) }; s.model(name, parts, look); const thing = s.add(name);
       // The edge of the high court, the holes in the climbing wall and the low walls of the foundry are full stones near by; the cell with them has a second form for whoever stands more than forty metres off, so that it stays one draw.
       const some = (a.id === 'gate' || a.id === 'foundry') && /:carved-?\d/.test(k) ? parts.filter((p) => p.kind === 'glb' && (p.name === 'p-holes' || p.name === 'p-low' && (a.id === 'foundry' || p.at![1] > 22))) : [];
