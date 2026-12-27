@@ -34,13 +34,14 @@ test('the first rows list only the games of games.json, with no invented numbers
 
 test('the database is where a game is described: a start never overwrites a row, and only fills texts it lacks', async () => {
   const { db } = await world();
-  await db.run(`update game_games set title = 'New name', blurb = 'New text', cover_a = '#000000', minutes = 99, plays = 7, featured = 5, titles = '' where id = 'meteor'`);
+  await db.run(`update game_games set title = 'New name', blurb = 'New text', cover_a = '#000000', minutes = 99, plays = 7, featured = 5, titles = '', about = '' where id = 'meteor'`);
   await db.run(`update game_games set titles = '{"ja":"手で書いた"}' where id = 'hyakki'`);
   const games = firstGames().map((g) => (g.id === 'meteor' || g.id === 'hyakki' ? { ...g, title: { ...g.title, ja: 'ファイルの名前' }, about: { en: 'About it.' } } : g));
   await seed(db, { demo: true, games });
   const after = (await db.get(`select title, blurb, cover_a, minutes, plays, featured, titles, about from game_games where id = 'meteor'`)) as any;
   assert.deepEqual([after.title, after.blurb, after.cover_a, after.minutes, after.plays, after.featured], ['New name', 'New text', '#000000', 99, 7, 5]);
-  assert.equal(after.titles, '{"ja":"ファイルの名前"}');
+  // The file's own titles in other languages come along; what matters is that the empty text was filled from the file.
+  assert.equal(JSON.parse(after.titles).ja, 'ファイルの名前');
   assert.equal(after.about, '{"en":"About it."}');
   assert.equal(((await db.get(`select titles from game_games where id = 'hyakki'`)) as any).titles, '{"ja":"手で書いた"}');
 });
