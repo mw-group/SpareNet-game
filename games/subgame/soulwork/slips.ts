@@ -133,6 +133,8 @@ export function held(text: string, room: number): string {
       let j = i; while (j > from + 1 && (CLOSE.includes(c[j]) || OPEN.includes(c[j - 1]) || (/[!-~]/.test(c[j]) && /[!-~]/.test(c[j - 1])))) j--;
       // A lone kana before its mark ("…くる / の。") does not begin a line either: the clause since the last comma goes down whole, if it has room there.
       if (CLOSE.includes(c[j + 1] ?? '') && c[j] > '\u3040' && c[j] < '\u3100') { let k = j - 1; while (k > from && !KNOWN.includes(c[k])) k--; if (k - from >= 4 && c.length - k - 1 <= room) { j = k + 1; bad = true; } }
+      // Japanese: rather after the last mark than in the middle of a word, if no line more comes of it and the first is not much shorter.
+      if (/[\u3040-\u30ff]/.test(line) && !KNOWN.includes(c[j - 1])) { let k = j - 1; while (k > from && !KNOWN.includes(c[k])) k--; if (k - from >= room * 0.4 && c.length - k - 1 <= room) { j = k + 1; bad = true; } }
       if (j !== i && CLOSE.includes(c[i]) && !KNOWN.includes(c[i])) bad = true;
       out += c.slice(from, j).join('') + '\n'; from = j; sum = 0; i = j - 1;
     }
