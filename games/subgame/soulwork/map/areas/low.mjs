@@ -27,7 +27,7 @@ t.walls(-14, -34, 14, -6, -60, 12, { look: 'shaft', t: 1.2, gaps: { e: [[-26, -2
 wall(14.6, -26, 22, -26, -60, 2.8, ROCK); wall(14.6, -23, 22, -23, -60, 2.8, ROCK); pad(14.6, -26.6, 22, -22.4, -57.2, 'roof');
 for (const [x, z] of [[-7, -27], [7, -27], [-7, -13], [7, -13]]) block(x - 1.2, z - 1.2, x + 1.2, z + 1.2, -60, 12, 'pillar');
 // The dead wall: it will be opened from the mud, one day.
-if (MUD) t.door('root', -13.1, -21.5, -13.1, -18.5, -60, 3.4, [-15.4, -60, -20]); else block(-13.4, -22, -12.8, -18, -60, 3.6, 'stone'); sign('look-root', -11.6, -60, -20, 270); if (MUD) t.data.signs.at(-1).when = ['!low-root'];
+if (MUD) { t.door('root', -13.1, -21.5, -13.1, -18.5, -60, 3.4, [-15.4, -60, -20]); t.data.walls.at(-1).look = 'unseen'; } else block(-13.4, -22, -12.8, -18, -60, 3.6, 'unseen'); prop('p-deadwall', -13.09, -60, -20, 90); if (MUD) t.data.props.at(-1).when = ['!low-root']; sign('look-root', -11.6, -60, -20, 270); if (MUD) t.data.signs.at(-1).when = ['!low-root'];
 foe('foot-1', 'leadback', 0, -60, -20, 90, { patrol: [[0, -60, -20], [10, -60, -20]] });
 berth(t, ...HERE, 'w');
 
@@ -46,7 +46,7 @@ sign('look-halfdoor', 234.8, -75, 22, 90); sign('board-roof', 227.2, -75, 20, 27
 foe('pave-1', 'paving', 240, -78, 52, 270); foe('pave-2', 'paving', 262, -81, 51, 270);
 // The sinking floor: three metres square, in the middle of the way. Whoever is heavy goes down with it to the fourth street.
 pad(256, 48, 271, 60, -81, 'stone', THICK); pad(271, 48, 275, 52, -81, 'stone', THICK); pad(271, 56, 275, 60, -81, 'stone', THICK); pad(275, 48, 292, 60, -81, 'ledge', THICK);
-pad(271, 52, 275, 56, -81, 'planks', { thick: 0.3 }); t.lift('sink-1', [273, -90, 54], [273, -81, 54], 90, { needs: 2, self: true });
+pad(271, 52, 275, 56, -81, 'planks', { thick: 0.3, felt: true }); /* what is seen there is the plate that sinks (scene.ts) */ t.lift('sink-1', [273, -90, 54], [273, -81, 54], 90, { needs: 2, self: true });
 low(262, 48, 292, 48, -81); low(292, 48, 292, 54, -81); low(292, 58, 292, 60, -81);
 
 // ───── 4. For the light: from roof to roof, boards between, the whole pan in sight.
@@ -123,7 +123,7 @@ wall(255, -26, 255, -21.6, -113, 14.4, ROCK); wall(258, -26, 258, -21.6, -113, 1
 t.lift('out', [256.5, -116, -23.6], [256.5, -98, -23.6], 0, { first: 'low' });
 // Over the shaft the frame its rope runs over: two posts and a bar, as over any well.
 for (const x of [254.1, 258.6]) block(x, -23.75, x + 0.3, -23.45, -98, 4.75, 'beam'); block(253.8, -23.72, 259.2, -23.48, -93.5, 0.28, 'beam');
-sign('look-oldcast', 293, -116, 5, 0); sign('look-firstlead', 306, -116, -4, 90);
+sign('look-oldcast', 293, -116, 5, 0); /* The first things that were ever cast; somebody has given each a place of its own. */ prop('p-firstcast-left', 298.3, -116, 4.6, 285); prop('p-firstcast-mid', 305.4, -116, -6.4, 40); prop('p-firstcast-right', 294.3, -116, -3.6, 60); prop('p-firstlead', 306.9, -116, -4, 20); sign('look-firstlead', 306, -116, -4, 90);
 // The bed of the pan, for whoever looks over a railing.
 for (const [x0, z0, x1, z1] of [[222, -84, 262, 84], [262, 16, 380, 84], [262, -84, 380, -16], [316, -16, 380, 16]]) pad(x0, z0, x1, z1, BED, 'lead', THICK);
 // The houses between the ways: low enough that the middle is seen from the first lamp.
@@ -183,6 +183,10 @@ const load = (x, y, z, yaw = 0, up = 1) => { // More than one: the lower ones ha
 const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [-0.06, 0.45, 0.04, 64], [0.2, 0, -0.44, 80]].slice(turn % 2, 4).forEach(([u, h, v, yaw]) => prop('p-burden', x + u, y + h, z + v, yaw + turn * 37)); block(x - 0.5, z - 0.5, x + 0.5, z + 0.5, y, 0.8, 'unseen'); };
 /** Doors and windows of the buried houses: [what, x, y, z, yaw]. */
 const fronts = (l) => { for (const [what, x, y, z, yaw] of l) prop('p-' + what, x, y, z, yaw); };
+// The edge of the old roofs one walks over, seen from the fourth street below.
+for (const [x0, x1, z, y] of [[308, 322, 53, -79], [308, 322, 59, -79], [292, 302, 54, -81], [292, 302, 58, -81]]) { const n = Math.round((x1 - x0) / 3.6), long = (x1 - x0) / n; for (let i = 0; i < n; i++) prop('p-eaves', Math.round((x0 + long * (i + 0.5)) * 1000) / 1000, y - 0.17, z, z < 56 ? 180 : 0, [long / 4, 1, 1]); }
+// What two posts carry together: over the street, and under each floor between.
+for (const [z, y] of [[40, -83.4], [24, -83.4], [-50, -83.4], [12, -88.4], [4, -88.4], [-20, -89.4], [-30, -89.4], [-40, -89.4]]) prop('p-crossbeam', 357, y - 0.43, z + 0.3, z % 20 ? 0 : 180);
 const seat = (x, y, z, yaw) => put('chair', x, y, z, yaw, 0.35, 0.35, 1);
 
 // The foot of the pillar: they rest their backs before the last stretch, and some leave it at that.

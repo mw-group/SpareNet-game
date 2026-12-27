@@ -450,11 +450,11 @@ export class Scene {
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
     this.cords?.dress(s, a); // a check builds an area without them
     for (const l of a.links) if (l.kind === 'lift') {
-      const own = l.floats ? 'p-floatmat' : glides(l) ? 'p-ropechair' : '';
+      const sinks = !!l.self && a.id === 'low', own = l.floats ? 'p-floatmat' : sinks ? 'p-sinkfloor' : glides(l) ? 'p-ropechair' : '';
       if (own && MODELS[own]) {
-        s.model('plate-' + l.id, [{ kind: 'glb', name: own, ...(l.floats ? {} : { scale: [CHAIR, CHAIR, CHAIR] }) }], { image: sheetOf(kitOf(a), own), fit: 'file', twoSided: true }); /* What glides from one area into another is there on all of its way, whichever of them he is in. */ const free = l.floats ? {} : { parent: undefined }, it = s.add('plate-' + l.id, { ry: l.yaw, ...free }); this.lifts.push({ it, id: l.id }); this.ropes.push(s.add(null));
+        s.model('plate-' + l.id, [{ kind: 'glb', name: own, ...(l.floats || sinks ? {} : { scale: [CHAIR, CHAIR, CHAIR] }) }], { image: sheetOf(kitOf(a), own), fit: 'file', twoSided: true }); /* What glides from one area into another is there on all of its way, whichever of them he is in. */ const free = l.floats || sinks ? {} : { parent: undefined }, it = s.add('plate-' + l.id, { ry: l.yaw, ...free }); this.lifts.push({ it, id: l.id }); this.ropes.push(s.add(null));
         // The cable itself, a little beyond either end.
-        if (!l.floats) { const u = [0, 1, 2].map((i) => l.high[i] - l.low[i]), long = Math.hypot(...u), e = u.map((q) => q / long), flat = Math.hypot(e[0], e[2]), [m, n] = [4.2, 4.4]; s.model('cable-' + l.id, [{ kind: 'cylinder', radius: 0.045, height: long + m + n, at: [0, 1, 2].map((i) => (l.high[i] + l.low[i]) / 2 + e[i] * (n - m) / 2 + (i === 1 ? CABLE : 0)) as V, turn: [0, Math.atan2(e[0], e[2]) * DEG - 90, -Math.atan2(flat, e[1]) * DEG], color: '#38342f' }]); this.cables.push({ it: s.add('cable-' + l.id, free), id: l.id }); }
+        if (!l.floats && !sinks) { const u = [0, 1, 2].map((i) => l.high[i] - l.low[i]), long = Math.hypot(...u), e = u.map((q) => q / long), flat = Math.hypot(e[0], e[2]), [m, n] = [4.2, 4.4]; s.model('cable-' + l.id, [{ kind: 'cylinder', radius: 0.045, height: long + m + n, at: [0, 1, 2].map((i) => (l.high[i] + l.low[i]) / 2 + e[i] * (n - m) / 2 + (i === 1 ? CABLE : 0)) as V, turn: [0, Math.atan2(e[0], e[2]) * DEG - 90, -Math.atan2(flat, e[1]) * DEG], color: '#38342f' }]); this.cables.push({ it: s.add('cable-' + l.id, free), id: l.id }); }
         continue;
       }
       const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 }));
