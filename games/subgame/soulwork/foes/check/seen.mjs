@@ -1,0 +1,51 @@
+// How much of a whole fight against something large nobody can follow: he himself, or the large one, hidden by a wall, a pillar or its own body, or
+// outside the picture. From the way in until one of the two falls, in the real land, with the real eye, locked on, by a player who dodges and strikes:
+//   node foes/check/seen.mjs [place of the foe ...] [--fights 12] [--who usual] [--where 1]
+// --where 1: also the squares of 2 m he stood in while it was so, the worst first, and which wall was in the way.
+// What it does not know: pictures that stand where the land has nothing (props without a block), fog, a player who does not lock on.
+import { registerHooks } from 'node:module'; import { existsSync, rmSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { tmpdir } from 'node:os';
+registerHooks({ resolve(spec, ctx, next) { if (!spec.startsWith('.') || /\.(ts|mjs|json|mts)$/.test(spec)) return next(spec, ctx); const at = fileURLToPath(new URL(spec, ctx.parentURL)); return next(existsSync(at + '.ts') ? spec + '.ts' : spec + '/index.ts', ctx); } });
+const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args.splice(i, 2)[1]; }, FIGHTS = +flag('fights', 12), WHO = flag('who', 'usual'), WHERE = +flag('where', 0), DEG = 180 / Math.PI, DT = 1 / 60;
+Object.assign(process.env, { MUD: '1', BEAM: '1', OUT: `${tmpdir()}/seen-${process.pid}.ts` }); const say = console.log; console.log = () => {}; const { AREAS: ALL } = await import('../../map/make-areas.mjs'); console.log = say; rmSync(process.env.OUT);
+const { parts } = await import('../../parts.ts'), { World, fresh, within, still } = await import('../../world.ts'), { Eye } = await import('../../camera.ts'), { asOf } = await import('../../borders.ts'), { skin } = await import('./skin.mjs'), { MODELS, FIGURES } = await import('../../models.ts');
+const { deeds, fighter, rnd } = await import('../../gear/check-play.mjs'), G = await import('../../gear/gear.ts'), get = async (n) => (await import(`../../content/${n}.ts`)).default, T = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
+// Which step of the great scale it is fought at, and what he is by then.
+const PLACES = { 'gate-swallower': [0, 1, 4], 'field-household': [1, 2, 6], 'pillar-straightener': [1, 3, 8], 'low-bearer': [1, 5, 14], 'high-gatherer': [2, 5, 18], 'beam-shadow': [3, 5, 24] }, ARMS = ['sword', 'maul', 'pole', 'hook'];
+const FORM = new Map(); function body(sort, phase, id, t) {
+  const file = FIGURES[sort]?.model ?? sort, at = fileURLToPath(new URL(`../../assets/${MODELS[file] ?? 'none'}`, import.meta.url)); if (!existsSync(at)) return null;
+  const m = FORM.get(file) ?? skin(at, 700); FORM.set(file, m); const own = FIGURES[sort]?.foe?.phases?.[phase] ?? { show: '', prefix: '' }, show = own.show ? [own.show] : Object.keys(m.meshes).filter((n) => !/^stub|faint|^ink/.test(n)).slice(0, 1 + 9 * !own.show), clip = id && m.clips[(own.prefix ?? '') + id] ? own.prefix + id : id && m.clips[id] ? id : own.idle ?? 'idle';
+  const u = Math.round(t * 12) / 12, k = file + phase + clip + u; if (!FORM.has(k)) FORM.set(k, m.at(clip, u, show)); return FORM.get(k);
+}
+const HERO = [[0, 0.35], [0, 0.8], [0, 1.15], [0, 1.6], [0.22, 1.35], [-0.22, 1.35]], WHY = ['seen', 'outside', 'behind land', 'behind its body'];
+for (const place of args.length ? args : Object.keys(PLACES)) {
+  const [step, up, bone] = PLACES[place], beaten = Object.keys(PLACES).slice(0, Object.keys(PLACES).indexOf(place)), all = ALL.map((a) => asOf(a, { step, done: beaten })), A = all.find((a) => a.foes.some((f) => f.id === place)), spot = A.foes.find((f) => f.id === place), room = A.rooms.find((r) => r.id === spot.room) ?? A.rooms.find((r) => r.boss === spot.kind);
+  const near = [A, ...all.filter((a) => a !== A && A.next.includes(a.id))], sum = { n: 0, him: [0, 0, 0, 0], it: [0, 0, 0, 0], none: 0, faint: 0, runs: [], tell: [0, 0], spots: {}, walls: {}, far: 0, won: 0, secs: 0 };
+  const gate = room.mist?.[0], [gx, gz] = gate ? [(gate.a[0] + gate.b[0]) / 2, (gate.a[1] + gate.b[1]) / 2] : room.p[0], mx = room.p.reduce((s, p) => s + p[0], 0) / room.p.length, mz = room.p.reduce((s, p) => s + p[1], 0) / room.p.length;
+  for (let n = 0; n < FIGHTS; n++) {
+    const arm = ARMS[n % ARMS.length], base = { ...fresh(''), ...deeds(arm, { up, clothes: 'coat', stats: { bone: bone / 3 | 0, arm: bone / 3 | 0, breath: bone / 3 | 0 } }), flask: { more: Math.min(7, up + 1), better: Math.min(8, up + 1) }, done: [...beaten] }, w = new World(parts(T), near, base, 100 + n * 37), h = w.hero, b = w.all.find((f) => w.place(f)?.id === place), eye = new Eye(), mind = fighter(WHO, n % 8 < 4 ? 'roll' : 'guard', rnd(500 + n * 13)); if (!b) { say('no', place); break; }
+    // In at the mist, two metres on.
+    const l = Math.hypot(mx - gx, mz - gz) || 1; let x, z, y = null; for (let d = 1.6; d < l && y === null; d += 0.4) { x = gx + (mx - gx) / l * d; z = gz + (mz - gz) / l * d; if (!within(room.p, x, z)) continue; y = w.ground.floorAt(x, z, b.y + 1.2); if (y !== null && w.ground.blocked(x, z, y, 0.4)) y = null; }
+    w.walk.put(h, x, y ?? b.y, z, Math.atan2(b.x - x, b.z - z) * DEG); eye.behind(h); w.parts.rouse(b); const build = G.build(base); let run = 0, blind = 0, k = 0;
+    for (; k < 240 * 60; k++) {
+      const wish = w.foes.includes(b) && b.stance !== 'dead' ? mind({ field: w, h, up: w.foes.filter((q) => q.stance !== 'dead' && (q === b || Math.hypot(q.x - h.x, q.z - h.z) < 12)), build, lumps: [], cords: w.cords }) : still(), pace = Math.hypot(wish.x, wish.z);
+      if (pace > 0.1) { const a = Math.atan2(wish.x, wish.z), holds = (u) => { for (let q = 0.5; q <= (wish.roll ? 4.2 : 1); q += 0.5) { const f = w.ground.floorAt(h.x + Math.sin(u) * q, h.z + Math.cos(u) * q, h.y + 0.3); if (f === null || h.y - f > 1.2) return false; } return true; }, to = [0, 0.6, -0.6, 1.2, -1.2, 1.9, -1.9, 2.6, -2.6, Math.PI].find((q) => holds(a + q)); if (to === undefined) { wish.roll = false; wish.x = wish.z = 0; } else { wish.x = Math.sin(a + to) * pace; wish.z = Math.cos(a + to) * pace; } }
+      wish.target = b; w.step(wish); const news = w.take(); if (news.some((e) => e.t === 'sat' || (e.t === 'died' && e.who === b))) { sum.won++; break; } if (h.stance === 'dead' || b.stance === 'dead' || b.hp <= 1) break;
+      eye.update(DT, h, w.ground, b, { x: 0, y: 0 }, false, b.lift ?? 0, w.boss && w.parts.phase(b) ? 1 : 0); if (k < 60 || k % 5) continue;
+      const pts = body(b.sort, w.parts.phase(b) || 0, b.stance === 'act' ? b.move : null, b.t); if (!pts) { say('no model of', b.sort); process.exit(1); }
+      const { eye: q, at: t, fov } = eye.look, f = [t.x - q.x, t.y - q.y, t.z - q.z], fl = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= fl; const s = Math.hypot(f[0], f[2]) || 1, side = [f[2] / s, 0, -f[0] / s], upw = [f[1] * side[2], f[2] * side[0] - f[0] * side[2], -f[1] * side[0]], tan = Math.tan(fov / 2 / DEG), dot = (v, d) => v[0] * d[0] + v[1] * d[1] + v[2] * d[2];
+      const flat = (p) => { const d = [p[0] - q.x, p[1] - q.y, p[2] - q.z], e = dot(f, d); return [dot(side, d) / Math.max(e, 0.05), dot(upw, d) / Math.max(e, 0.05), e]; }, out = (v) => v[2] < 0.1 || Math.abs(v[0]) > tan * 16 / 9 || Math.abs(v[1]) > tan, land = (p) => w.ground.ray(q, { x: p[0], y: p[1], z: p[2] }, 0, true) < 0.97;
+      const c = Math.cos(b.face / DEG), sn = Math.sin(b.face / DEG), its = pts.map((p) => [b.x + p[0] * c + p[2] * sn, b.y + (b.lift ?? 0) + p[1], b.z + p[2] * c - p[0] * sn]), seenIt = its.map(flat);
+      const hc = Math.cos(h.face / DEG), hs = Math.sin(h.face / DEG), low = h.stance === 'down' || h.busy === 'roll' ? 0.55 : 1, him = [0, 0, 0, 0], it = [0, 0, 0, 0];
+      for (const [u, y] of HERO) { const p = [h.x + u * hc, h.y + y * low, h.z - u * hs], v = flat(p); him[out(v) ? 1 : land(p) ? 2 : seenIt.some((g) => g[2] > 0.1 && g[2] < v[2] - 0.25 && Math.hypot(g[0] - v[0], g[1] - v[1]) * g[2] < 0.12) ? 3 : 0]++; }
+      its.forEach((p, i) => { if (i % 7 === 0) it[out(seenIt[i]) ? 1 : land(p) ? 2 : 0]++; });
+      const lost = (a, need) => { const m = a.reduce((x, y) => x + y, 0); return a[0] / m >= need ? 0 : a.indexOf(Math.max(...a.slice(1)), 1); }, x1 = lost(him, 0.34), x2 = lost(it, 0.25);
+      sum.n++; sum.him[x1]++; sum.it[x2]++; if (x1 && x2) sum.none++; if (eye.room < 1.6) sum.faint++; if (eye.room < 2.5) sum.far++;
+      if (b.stance === 'act') { sum.tell[0]++; if (x2) sum.tell[1]++; }
+      if (x1 === 1 && eye.room < 1.6) sum.wall = (sum.wall ?? 0) + 1; if (x1 || x2) { run += 5 / 60; const at = `${Math.round(h.x / 2) * 2},${Math.round(h.z / 2) * 2}`; const e = (sum.spots[at] ??= [0, 0, 0, 0]); e[x1 || x2]++; if ((x1 || x2) === 2) { let best = '', least = 1; const p = x1 === 2 ? [h.x, h.y + 1.15, h.z] : [b.x, b.y + b.tall * 0.6, b.z]; const keep = w.ground.ray(q, { x: p[0], y: p[1], z: p[2] }, 0, true); best = `${Math.round(q.x + (p[0] - q.x) * keep)},${Math.round(q.y + (p[1] - q.y) * keep)},${Math.round(q.z + (p[2] - q.z) * keep)}`; void least; sum.walls[best] = (sum.walls[best] ?? 0) + 1; } } else { if (run >= 0.5) sum.runs.push(run); run = 0; }
+    }
+    sum.secs += k / 60;
+  }
+  const pc = (v) => `${(100 * v / sum.n).toFixed(1)} %`, part = (a) => `${pc(a[1] + a[2] + a[3])} (${WHY.slice(1).map((n, i) => `${n} ${pc(a[i + 1])}`).join(', ')})`;
+  say(`${place}: ${FIGHTS} fights, ${Math.round(sum.secs / FIGHTS)} s each, won ${sum.won}; he not to be seen ${part(sum.him)}; it not to be seen ${part(sum.it)}, while it strikes ${(100 * sum.tell[1] / Math.max(1, sum.tell[0])).toFixed(1)} %; both at once ${pc(sum.none)}; the eye nearer than 2.5 m ${pc(sum.far)}, than 1.6 m (he is faint) ${pc(sum.faint)}, he outside the picture for that alone ${pc(sum.wall ?? 0)}; longer than half a second ${(sum.runs.length / FIGHTS).toFixed(1)} times a fight, longest ${Math.max(0, ...sum.runs).toFixed(1)} s`);
+  if (WHERE) { say('   he stood at', Object.entries(sum.spots).sort((a, b) => b[1].reduce((x, y) => x + y) - a[1].reduce((x, y) => x + y)).slice(0, 8).map(([k, e]) => `${k}: out ${pc(e[1])} land ${pc(e[2])} body ${pc(e[3])}`).join(' | ')); say('   in the way at', Object.entries(sum.walls).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k}: ${pc(n)}`).join(' | ')); }
+}
