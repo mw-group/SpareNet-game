@@ -2,7 +2,7 @@
 import os
 import sys
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
@@ -96,3 +96,11 @@ for f, (rows, names) in THINGS.items():
 # Painted anew when the garment itself was made: each a picture of its own, in place of the one in the sheet.
 for n in ['plate-head', 'plate-legs']:
     save(ink(read('ui-' + n + '/things.png')), 't-' + n)
+for n in ['coat-head', 'coat-body', 'coat-legs', 'apron-body', 'apron-arms', 'apron-legs']:
+    save(ink(read('ui-%s/%s.png' % (n.split('-')[0], n))), 't-' + n)
+# The bare lead over the heart is as white as the ground and would be a hole: whatever white lies inside the outline becomes pale paint.
+a = ink(read('ui-plate-body/things.png'))
+m = Image.fromarray(((a[..., 3] > 24) * 255).astype(np.uint8))
+ImageDraw.floodfill(m, (0, 0), 128)
+k = a[..., 3:] / 255
+save(np.where(np.asarray(m)[..., None] != 128, np.dstack([a[..., :3] * k + np.array([226, 222, 212]) * (1 - k), np.full(k.shape, 255.)]), a), 't-plate-body')

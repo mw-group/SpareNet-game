@@ -1,0 +1,7 @@
+THE ORDER: one small picture of a thing one carries, for the list of belongings. refs/things.png is a sheet of this set, already accepted: the same brush, the same blackness, the same view. Black ink with grey washes on PURE WHITE (#ffffff), perfectly flat white ground, no shadow
+on the ground, no frame, no writing, no colour at all. Readable when only 60 pixels high: clear outline, light and dark parts well apart, no fine clutter.
+refs/front.jpg and refs/back.jpg show the made garment on a man, from the front and from behind: this is what it looks like in the game, and the picture must agree with it in shape, length and parts. Paint only the thing named, by itself, NOBODY in it, no head, no hands, no legs.
+Each picture is square, 1024 x 1024, with one thing (or one pair) alone in the middle, about 80 percent of the picture along its longer side.
+things.png: the BODY of the lead coat, upright, seen from the front and a little from the side. Overlapping rows of dull, dented lead sheets like shingles, sewn on with short stitches of dark cord. The front is CLOSED. A thick BLACK rope is wound round the waist. It reaches to the knee and
+ends in an even, level hem. Over the heart, on the wearer's left breast (right in the picture), the sheets are missing in ONE place the size of a hand: there a smooth, PALE, almost white patch lies bare. This patch must be the first thing one sees, also at 60 pixels.
+NO sleeves at all: it ends at the shoulders with short stubs. No collar with points, no open front, no buckles.
