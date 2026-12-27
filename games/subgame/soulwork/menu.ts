@@ -74,7 +74,7 @@ export function pause(s: Screen, w: World, t: Texts, on: Doings): void {
     { label: s.say('put'), dead: !w.deeds.weight ? s.say('nothing') : w.hero.way !== 'ground' ? s.say('notHere') : undefined, fn: () => lay(s, w, (done) => { if (done) { sheet.close(''); on.changed('weight-left'); on.resume(); } }) },
     { label: s.say('how'), fn: () => controls(s) }, { label: s.say('cries'), note: s.say(on.cries(false) ? 'shown' : 'hidden'), fn: () => { on.cries(true); s.hear('ui-move'); sheet.fill(rows()); } }, { label: s.say('toTitle'), fn: () => { s.shutAll(); on.leave(); } },
   ];
-  const sheet: Rows = new Rows(s, rows(), back, { w: W, high: s.touch ? 71 : 58, topH: s.finger > 71 ? 70 : 88, top: head(s, s.say('pause'), W, s.finger > 71 ? 14 : 0), footH: s.finger > 71 ? 18 : s.touch ? 38 : 34, foot: (p, y) => { p.fit(W / 2, y - (s.finger > 71 ? 8 : 0), W - 50, 34, s.say(unkept() ? 'unsaved' : 'saved'), s.touch ? 23 : 18, FAINT, { at: 1 }); } }); void sheet.hold('ui-ledger'); void s.take('ui-things');
+  const sheet: Rows = new Rows(s, rows(), back, { w: W, high: s.touch ? 71 : 58, topH: s.finger > 71 ? 70 : 88, top: head(s, s.say('pause'), W, s.finger > 71 ? 14 : 0), footH: s.finger > 71 ? 18 : s.touch ? 38 : 34, foot: (p, y) => { p.fit(W / 2, y - (s.finger > 71 ? 8 : 0), W - 50, 34, s.say(unkept() ? 'notSaved' : 'saved'), s.touch ? 23 : 18, FAINT, { at: 1 }); } }); void sheet.hold('ui-ledger'); void s.take('ui-things');
 }
 
 /** All or half of what one carries, and what the steelyard would show then. */
