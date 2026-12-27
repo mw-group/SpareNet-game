@@ -119,7 +119,7 @@ export class Hud {
   }
   private beside(text: string, fresh: boolean): void {
     const s = this.s, e = s.edge, touch = s.touch, open = (this.byOpen = s.open), l = e.l + 664, most = open ? Math.min(560, e.r - 20 - l) : touch ? 800 : 640, size = touch ? 31 : 24; this.by?.go(); this.by = null;
-    const q = new Slip(s, 0, 0, most, 100, 0.5, open ? L.sheet + 5 : L.hud, [0, -14, 0.6]), one = q.word(0, 0, text, size, INK, { at: 1, head: true }), rows = Math.ceil(one.w / (most - 80)), w = (q.w = Math.min(most, rows > 1 ? (one.w / rows) * 1.18 + 84 : one.w + 84)); q.drop(one);
+    const q = new Slip(s, 0, 0, most, 100, 0.5, open ? L.sheet + 5 : L.hud, [0, -14, 0.6]), one = q.word(0, 0, text, size, INK, { at: 1, head: true }), rows = Math.ceil(one.w / (most - 80)), w = (q.w = Math.min(most, rows > 1 ? (one.w / rows) * (s.lang === 'zh' ? 1.18 : 1.3) + 84 : one.w + 84)); q.drop(one);
     const b = q.word(w / 2, 0, text, size, INK, { at: 1, w: w - 72, head: true }), h = (q.h = b.h + (touch ? 34 : 30)); b.y = h / 2 - 3; q.x = open ? (l + e.r - 20) / 2 : touch ? -26 : 0; q.y = open ? e.b + 30 + h / 2 : (this.told.said ? this.low + 44 : this.sale?.slip.alive ? this.sale.y + this.sale.slip.h / 2 + 14 : this.boss ? (this.hint.said ? this.hintY + (touch ? 38 : 31) : e.b + 116) : Math.max(e.b + 76, touch ? this.hintY + 38 : e.b)) + h / 2;
     q.pic('slip', 0, 0, w, h); this.by = fresh ? q.come(0, 0.25) : q; q.all();
   }

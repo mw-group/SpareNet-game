@@ -48,9 +48,8 @@ export class Slip {
   }
   word(x: number, t: number, text: string, size: number, color = INK, m: Words = {}): Bit {
     const { at = 0, w, head, o = 1, ...more } = m, again = this.s.again.get(text);
-    if (w && this.s.lang !== 'en') text = held(text, w / size);
+    if (w) text = this.s.lang === 'en' ? parted(text, w / size, head ? 'title' : 'body', at === 1) : held(text, w / size);
     const a = this.s.text(0, 0, text, size, color, this.layer + 1, { align: (['left', 'center', 'right'] as const)[at], ...(w ? { width: w } : {}), ...(head ? { font: this.s.head } : {}), ...more });
-    if (w && !again && this.s.lang === 'en' && a.height > size * 2) even(a, text);
     const W = w ?? a.width, b = this.put(a, w || at === 1 ? (w ? (at === 0 ? x + W / 2 : at === 1 ? x : x - W / 2) : x) : at === 0 ? x + W / 2 : x - W / 2, t + a.height / 2, W, a.height, 0, o); if (again) { b.again = again; b.at = w ? 1 : at; if (w) b.room = w; } return b;
   }
   /** He has taken up something else to play with: keys are called by their names there. */
@@ -124,18 +123,55 @@ export class Fetching {
 
 /** What must not begin a line, and what must not end one. The engine knows the first five of them only. */
 const CLOSE = '。，、？！”’』」）…：；', KNOWN = '。，、？！', OPEN = '“‘『「（';
+/** How wide a sign is, measured in whole ones. */
+const wide = (q: string): number => (q > '\u2e80' || '“”…—'.includes(q) ? 1 : 0.58);
+/** The same for Latin letters, in hundredths, from the space to the tilde, as the engine measures them: the two faces English is written in. */
+const LATIN = {
+  body: [22,34,52,57,57,94,71,30,36,36,44,57,30,36,30,39,57,57,57,57,57,57,57,57,57,57,30,30,57,57,57,48,97,62,67,65,70,60,54,70,74,31,55,66,56,83,73,75,65,75,66,61,52,73,55,89,60,48,61,36,39,36,57,56,62,57,63,52,63,57,35,58,62,29,29,57,30,94,62,62,63,63,41,48,40,62,55,83,53,54,49,36,28,36,57],
+  title: [25,40,39,78,70,89,76,28,45,45,45,75,35,40,35,50,59,59,59,59,59,59,59,59,59,59,39,39,78,75,78,56,90,77,69,72,82,67,61,78,84,41,46,72,67,95,78,82,62,82,71,59,69,76,75,100,76,69,64,45,50,45,56,50,39,54,61,54,61,55,39,55,64,34,38,59,35,92,63,62,61,61,44,45,37,63,57,85,57,59,48,45,25,45,70],
+};
+/** Where the lines turn, hardly more of them than there must be: the way that costs least. `at`: how far each piece reaches, `gap`: what is not seen at the end of a line, `cost`: of a turn before that piece, `alone`: of a last line that begins there, `loose`: of a line left empty. */
+function turns(at: readonly number[], gap: number, room: number, cost: (i: number) => number, alone: (from: number) => number, loose = 12): number[] {
+  interface Way { at: number; sum: number; cuts: number[] }
+  const n = at.length - 1; let ways: Way[] = [{ at: 0, sum: 0, cuts: [] }], few: Way | null = null;
+  for (let row = 0; row < 12 && ways.length; row++) {
+    const next = new Map<number, Way>(); let best: Way | null = null;
+    for (const w of ways) for (let i = w.at + 1; i <= n && at[i] - at[w.at] - gap <= room; i++) {
+      const slack = 1 - (at[i] - at[w.at] - gap) / room, sum = w.sum + (i === n ? slack * slack * loose / 3 + alone(w.at) : slack * slack * 12 + cost(i)); if (sum === Infinity) continue;
+      if (i === n) { if (!best || sum < best.sum) best = { at: i, sum, cuts: w.cuts }; } else if (!((next.get(i)?.sum ?? Infinity) <= sum)) next.set(i, { at: i, sum, cuts: [...w.cuts, i] });
+    }
+    // One line more only where a word would be torn otherwise.
+    if (few) return best && best.sum + 3 < few.sum ? best.cuts : few.cuts; if (best && best.sum < 9) return best.cuts; few = best; ways = [...next.values()];
+  }
+  return few?.cuts ?? [];
+}
+/** Japanese: best after a mark, else before a word that begins with a kanji, never inside a word if that can be helped. */
+function japanese(c: string[], room: number): number[] {
+  const kana = (q: string): boolean => q >= '\u3041' && q <= '\u309f', at = [0], n = c.length; for (const q of c) at.push(at[at.length - 1] + wide(q)); if (at[n] <= room) return [];
+  return turns(at, 0, room, (i) => {
+    const p = c[i - 1], q = c[i]; if (CLOSE.includes(q) || OPEN.includes(p) || (/[!-~]/.test(p) && /[!-~]/.test(q))) return Infinity;
+    if ('。？！　'.includes(p)) return 0; if (p === '、') return 1.5; if (CLOSE.includes(p)) return kana(q) ? 8 : 3; if (OPEN.includes(q)) return 2;
+    if (!kana(p) || p === 'っ') return 10; if (p === 'を') return 2; if (kana(q)) return 'おご'.includes(q) && !kana(c[i + 1] ?? 'あ') ? 3 : 'はがにでともへ'.includes(p) ? 7 : 9; return 'おごこ'.includes(p) ? 8 : /[こそあど]の$/.test(c.slice(0, i).join('')) ? 5 : 'のはがにでともへやたてるいな'.includes(p) ? 3 : 5;
+  }, (from) => (n - from < Math.min(5, room / 4) ? 5 : 0));
+}
+/** English: only between words, so that no quotation mark is left behind and nothing is parted at its hyphen; rather after a full stop; and no short word stands alone in the last line. `middle`: the lines are set around the middle and come out about as long as each other. `room`: heights of a sign in a line. */
+export function parted(text: string, room: number, face: keyof typeof LATIN, middle: boolean): string {
+  const w = LATIN[face], long = (t: string): number => [...t].reduce((n, q) => n + (w[q.charCodeAt(0) - 32] ?? 100), 0) / 100, gap = w[0] / 100; room *= 0.996;
+  return text.split('\n').map((line) => {
+    const c = line.split(' '), at = [0], ends = (i: number): boolean => /[.?!]"?$/.test(c[i] ?? ''); for (const q of c) at.push(at[at.length - 1] + long(q) + gap); if (at[c.length] - gap <= room) return line;
+    const cuts = turns(at, gap, room, (i) => (ends(i - 1) ? 0 : (/[,:;]"?$/.test(c[i - 1]) ? 0.7 : 1.6) + (ends(i) ? 2 : 0) + (ends(i - 2) ? 1.5 : 0)), (from) => (c.slice(from).join(' ').length < 12 ? 4 : 0), middle ? 12 : 0);
+    return [0, ...cuts].map((k, i) => c.slice(k, cuts[i] ?? c.length).join(' ')).join('\n');
+  }).join('\n');
+}
 /** Chinese and Japanese: a closing mark never stands alone at the head of a line; the sign before it goes down with it. `room`: signs in a line. Text without the fault stays as it is. */
 export function held(text: string, room: number): string {
   let out = '', bad = false;
   for (const [n, line] of text.split('\n').entries()) {
-    const c = [...line], wide = (q: string): number => (q > '\u2e80' || '“”…—'.includes(q) ? 1 : 0.58); let from = 0, sum = 0; if (n) out += '\n';
+    const c = [...line]; let from = 0, sum = 0; if (n) out += '\n';
+    if (/[\u3041-\u309f]/.test(line)) { for (const j of japanese(c, room)) { out += c.slice(from, j).join('') + '\n'; from = j; bad = true; } out += c.slice(from).join(''); continue; }
     for (let i = 0; i < c.length; i++) {
       sum += wide(c[i]); if (sum <= room || i === from) continue;
       let j = i; while (j > from + 1 && (CLOSE.includes(c[j]) || OPEN.includes(c[j - 1]) || (/[!-~]/.test(c[j]) && /[!-~]/.test(c[j - 1])))) j--;
-      // A lone kana before its mark ("…くる / の。") does not begin a line either: the clause since the last comma goes down whole, if it has room there.
-      if (CLOSE.includes(c[j + 1] ?? '') && c[j] > '\u3040' && c[j] < '\u3100') { let k = j - 1; while (k > from && !KNOWN.includes(c[k])) k--; if (k - from >= 4 && c.length - k - 1 <= room) { j = k + 1; bad = true; } }
-      // Japanese: rather after the last mark than in the middle of a word, if no line more comes of it and the first is not much shorter.
-      if (/[\u3040-\u30ff]/.test(line) && !KNOWN.includes(c[j - 1])) { let k = j - 1; while (k > from && !KNOWN.includes(c[k])) k--; if (k - from >= room * 0.4 && c.length - k - 1 <= room) { j = k + 1; bad = true; } }
       if (j !== i && CLOSE.includes(c[i]) && !KNOWN.includes(c[i])) bad = true;
       out += c.slice(from, j).join('') + '\n'; from = j; sum = 0; i = j - 1;
     }
@@ -144,13 +180,6 @@ export function held(text: string, room: number): string {
     out += c.slice(from).join('');
   }
   return bad ? out : text;
-}
-
-/** English: one short word is never left alone in the last line; those before it go down with it, if that makes no line more. */
-function even(a: Actor, text: string): void {
-  const from = text.lastIndexOf('\n') + 1, words = text.slice(from).split(' '); let n = 1; while (n < words.length && words.slice(-n).join(' ').length < 12) n++;
-  if (n < 2 || words.length < n + 2) return; const h = a.height, first = text.slice(0, from) + words.slice(0, -n).join(' ');
-  a.setText(first + ' ' + words[words.length - n]); const alone = a.height < h - 1; a.setText(alone ? first + '\n' + words.slice(-n).join(' ') : text); if (a.height > h + 1) a.setText(text);
 }
 
 /** A stroke that has dried out from the right. */
