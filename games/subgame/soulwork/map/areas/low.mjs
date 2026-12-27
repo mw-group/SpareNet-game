@@ -42,7 +42,7 @@ t.rest('mooring', 224, -75, -7, 60, [222.4, -75, -6.8, 60]); sign('board-mooring
 // ───── 3. The fifth street, laid on the roofs of the fourth: half doors, signs at one's knees, windows in the ground.
 pad(226, 14, 236, 30, -75, 'stone', THICK); slope(226, 30, 236, 42, -78, -75, 's', 'steps', THICK); pad(226, 42, 244, 60, -78, 'stone', THICK); slope(244, 48, 256, 60, -81, -78, 'w', 'steps', THICK);
 wall(226, 14, 226, 60, -78, 8, { look: HOUSE, t: 1 }); wall(226, 60, 292, 60, -81, 9, { look: HOUSE, t: 1 }); wall(236, 14, 236, 42, -78, 4.1, { look: HOUSE, t: 1 }); wall(236, 42, 244, 42, -78, 1.1, { look: 'low', t: 0.4 }); wall(244, 42, 244, 48, -78, 1.1, { look: 'low', t: 0.4 }); wall(244, 48, 262, 48, -81, 4.1, { look: HOUSE, t: 1 });
-for (const [a, b, c, d, y] of [[226.6, 14, 226.6, 60, -76], [226, 59.4, 262, 59.4, -79], [235.4, 14, 235.4, 42, -76], [236, 42.6, 244, 42.6, -78], [243.4, 42, 243.4, 48, -78], [244, 48.6, 262, 48.6, -79]]) cliff(a, b, c, d, BED, y);
+for (const [a, b, c, d, y] of [[226.6, 14, 226.6, 60, -78], [226, 59.4, 262, 59.4, -81], [235.4, 14, 235.4, 42, -78], [236, 42.6, 244, 42.6, -78], [243.4, 42, 243.4, 48, -78], [244, 48.6, 262, 48.6, -81]]) cliff(a, b, c, d, BED, y);
 sign('look-halfdoor', 234.8, -75, 22, 90); sign('board-roof', 227.2, -75, 20, 270); sign('look-pane', 235, -78, 50, 0); item('rivet-1', 'rivet', 242.6, -78, 43.4); item('fifth-street', 'fifth-street', 227.4, -75, 27);
 foe('pave-1', 'paving', 240, -78, 52, 270); foe('pave-2', 'paving', 262, -81, 51, 270);
 // The sinking floor: three metres square, in the middle of the way. Whoever is heavy goes down with it to the fourth street.
@@ -200,7 +200,8 @@ const fronts = (l) => { for (const [what, x, y, z, yaw] of l) prop('p-' + what, 
 for (const [x0, x1, z, y] of [[308, 322, 53, -79], [308, 322, 59, -79], [292, 302, 54, -81], [292, 302, 58, -81]]) { const n = Math.round((x1 - x0) / 3.6), long = (x1 - x0) / n; for (let i = 0; i < n; i++) prop('p-eaves', Math.round((x0 + long * (i + 0.5)) * 1000) / 1000, y - 0.17, z, z < 56 ? 180 : 0, [long / 4, 1, 1]); }
 // The long walls have an edge as well. [along x or z, face, looks to, from, to, height]
 for (const [dir, off, yaw, from, to, y] of [['z', 226.5, 90, 14, 59.4, -70], ['x', 59.5, 180, 226.6, 292, -72], ['z', 218.5, 90, -14, 7.4, -68],
-  ['z', 222.5, 90, -60, -14, -93], ['x', -59.5, 0, 222.6, 262, -93], ['x', -14.5, 180, 238, 262, -93]]) {
+  ['z', 222.5, 90, -60, -14, -93], ['x', -59.5, 0, 222.6, 262, -93], ['x', -14.5, 180, 238, 262, -93],
+  ['x', 47.9, 0, 292.4, 349.4, -85], ['x', 47.9, 0, 262.6, 292, -82], ['x', -46.5, 180, 288.4, 349.4, -93], ['x', -59.5, 0, 262.4, 349.4, -89]]) {
   const n = Math.max(1, Math.round((to - from) / 7)), long = (to - from) / n; for (let i = 0; i < n; i++) { const u = r3(from + long * (i + 0.5)), v = r3(y - 0.17 - ((i * 5) % 3) * 0.05); prop('p-eaves', dir === 'x' ? u : off, v, dir === 'x' ? off : u, yaw, [r3(long / 4 - 0.004), 1, 1]); }
 }
 // What two posts carry together: over the street, and under each floor between.
