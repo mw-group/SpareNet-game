@@ -18,7 +18,7 @@ import { asOf, differs, nowOf, renew, type Now } from './borders';
 import { movesOf } from './figure';
 import { ALWAYS, LATER } from './models';
 import { held as offered, pay, sill, Voices } from './street';
-import { fromFourth, weigh } from './weigh';
+import { weigh } from './weigh';
 import { first } from './near';
 import { fell, Guide, laid, lucky, present, roll, stand, turned, waits, type GuideWords } from './guide';
 import { Ear, PLAIN, VOICED } from './sound/ear';
@@ -241,7 +241,7 @@ export class Play {
   /** The window he stands before, and how often he has come to it. */
   private shop = ''; private came = new Map<string, number>(); /** Seconds since he bought something and let go of the key: a second press right after the first buys nothing. */ private sold = 1; voices = new Voices();
   /** What a piece of clothing in a window would change for him if he put it on. */
-  private would(id: string): string { const w = this.world, d = w.deeds, slot = gear.slotOf(id); return slot && fromFourth(d, w.here) ? weigh(this.s, d, gear.wear(d, slot === 'ring1' && d.worn.ring1 && !d.worn.ring2 ? 'ring2' : slot, id), { walk: true }) : ''; }
+  private would(id: string): string { const d = this.world.deeds, slot = gear.slotOf(id); return slot ? weigh(this.s, d, gear.wear(d, slot === 'ring1' && d.worn.ring1 && !d.worn.ring2 ? 'ring2' : slot, id), { walk: true }) : ''; }
   private trade(dt: number): void {
     const w = this.world, h = w.hero, shops = gear.tables().shops ?? {}, calm = h.way === 'ground' && h.stance !== 'dead' && !this.talk && !w.near, id = calm ? sill(w.areas, h, this.shop) : '';
     if (id !== this.shop) { if (id) this.came.set(id, (this.came.get(id) ?? -1) + 1); this.shop = id; }

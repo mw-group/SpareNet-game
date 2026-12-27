@@ -5,9 +5,6 @@ import * as gear from './gear/gear';
 import type { Screen } from './kit';
 import type { Deeds } from './types';
 
-/** Shown from the fourth area on, and from then on everywhere. For the first three it waits for the user's word (docs/CONTRACT.md, 12-27). */
-export const fromFourth = (d: Deeds, here: string): boolean => [here, ...d.lit].some((id) => !!id && !/^(gate|pillar|field)(-|$)/.test(id));
-
 /** What a thing keeps off by itself: clothes of every blow, a shield while it is held up. In hundredths; null for all else. */
 export function keepsOff(d: Deeds, id: string): { word: 'w-less' | 'w-keeps'; n: number } | null {
   const slot = gear.slotOf(id), cloth = gear.tables().clothes[id];
