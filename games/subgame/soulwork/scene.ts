@@ -510,7 +510,7 @@ export class Scene {
     }
     // The dead wall is pushed open from behind, all of it in one piece.
     for (const it of a.doors) if (it.id === SLAB.door && MODELS[SLAB.part]) {
-      const look: ModelLook = { image: sheetOf(kitOf(a), SLAB.part), fit: 'file' }, leaf: Leaf = { at: [it.at[0] + 0.01, it.at[1], it.at[2] - SLAB.wide / 2], shut: -90, long: SLAB.wide, deep: SLAB.deep, parts: [{ kind: 'glb', name: SLAB.part, at: [SLAB.wide / 2, 0, 0], turn: [0, 180, 0], bright: true, color: '#484644' }] };
+      const look: ModelLook = { image: sheetOf(kitOf(a), SLAB.part), fit: 'file', twoSided: true }, leaf: Leaf = { at: [it.at[0] + 0.01, it.at[1], it.at[2] - SLAB.wide / 2], shut: -90, long: SLAB.wide, deep: SLAB.deep, parts: [{ kind: 'glb', name: SLAB.part, at: [SLAB.wide / 2, 0, 0], turn: [0, 180, 0], bright: true, color: '#484644' }] };
       s.model('slab', joined([leaf]), look); this.hung.push(hang(it.id, s.add('slab'), [leaf], (l) => leafOf('slab-0', l, look), it.at, it.yaw, it.side, this.world.did(it.id)));
     }
     // A ladder let down from above hangs short until somebody has done it.
