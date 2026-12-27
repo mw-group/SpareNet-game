@@ -37,6 +37,7 @@ const upside = (x: number, z: number, y: number, wide: number, alongX: boolean):
 /** What keeps a long whitewashed wall from being one empty sheet, all of it stone and none of it solid: flat piers with a cap, a band that runs along over them, and on top coping stones of which no two are the same.
  *  The wall's face lies at `off`, looks to `side` along the other axis, and goes from `a` to `b`, `y0` up to `y1`. `gaps`: openings, up to that height. `deep`: the coping lies over a wall so thick; 0: it has none, for there is a ceiling. */
 interface Face { along: 'x' | 'z'; off: number; side: 1 | -1; a: number; b: number; y0: number; y1: number; band?: number; every?: number; gaps?: [from: number, to: number, up: number][]; deep?: number }
+/** Under a ceiling there is no sun, but the light that stands for the sky still has a direction: the narrow side of a pier that looks at it would be a white line from the floor to the ceiling. It gets a darker skin, look `pierside`. */
 const trimmed = ({ along, off, side, a, b, y0, y1, band = 0, every = 7.4, gaps = [], deep = 0.8 }: Face): Blocks => {
   const die = (n: number): number => { const v = Math.sin(n * 12.9898 + off * 7.13 + a * 3.7 + y0) * 43758.5453; return v - Math.floor(v); }, l: Blocks = [];
   /** From u0 to u1 along the wall, from `back` behind its face to `out` before it. */
@@ -44,7 +45,7 @@ const trimmed = ({ along, off, side, a, b, y0, y1, band = 0, every = 7.4, gaps =
   const open = (u: number, wide: number, up: number): boolean => gaps.some((g) => u + wide > g[0] && u - wide < g[1] && up < y0 + g[2]);
   if (band) {
     const n = Math.max(1, Math.round((b - a) / every)), long = (b - a) / n;
-    for (let i = 0; i < n; i++) { const u = a + (i + 0.5) * long + (die(i) - 0.5) * 0.9, half = 0.42 + die(i + 40) * 0.14, out = 0.12 + die(i + 80) * 0.07; if (open(u, half + 0.3, y0)) continue; lay('house', u - half, u + half, 0.05, out, y0, band - 0.2); lay('pillar', u - half - 0.1, u + half + 0.1, 0.05, out + 0.07, band - 0.21, band + 0.01); }
+    for (let i = 0; i < n; i++) { const u = a + (i + 0.5) * long + (die(i) - 0.5) * 0.9, half = 0.42 + die(i + 40) * 0.14, out = 0.12 + die(i + 80) * 0.07; if (open(u, half + 0.3, y0)) continue; lay('house', u - half, u + half, 0.05, out, y0, band - 0.2); if (!deep && along === 'x') lay('pierside', u - half - 0.004, u - half, 0.05, out + 0.002, y0, band - 0.2); lay('pillar', u - half - 0.1, u + half + 0.1, 0.05, out + 0.07, band - 0.21, band + 0.01); }
     const cuts = [a, ...gaps.filter((g) => y0 + g[2] > band).flatMap((g) => [g[0], g[1]]), b]; for (let i = 0; i < cuts.length; i += 2) if (cuts[i + 1] - cuts[i] > 0.4) lay('pillar', cuts[i], cuts[i + 1], 0.05, 0.1, band, band + 0.17);
   }
   if (deep) for (let u = a, i = 0; u < b - 0.01; i++) { const e = b - u < 6 ? b : Math.min(b, u + 3.2 + die(i + 120) * 2.4), up = 0.07 + die(i + 160) * 0.13; lay('pillar', u + 0.012, e - 0.012, deep + 0.1 + die(i + 200) * 0.06, 0.13 + die(i + 240) * 0.09, y1 - 0.16, y1 + up); u = e; }

@@ -253,7 +253,7 @@ const HIGH: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: []
   // The one rope that stays taut: out from under the winch, along the floor, over a worn roller and down.
   // Where his chair stood, facing the window: the floor under it has stayed whiter, with a rim of dirt round it. Seat, back, four feet.
   blocks: [...WHITE, ...ROPES, ...[[0.05, '#a8a298', 150.004], [0, '#fffefa', 150.008]].flatMap(([m, color, y]) => [[-258.1, 31, 0.6, 0.62], [-258.54, 31, 0.13, 0.74], ...[-1, 1].flatMap((d) => [[-257.76, 31 + d * 0.29, 0.1, 0.1]])].map(([x, z, w, d]) => ({ look: 'mark', color: color as string, size: [w + 2 * (m as number), 0.012, d + 2 * (m as number)] as [number, number, number], at: [x, y as number, z] as [number, number, number] }))), { look: 'rope', color: '#5f574b', size: [33.4, 0.09, 0.09], at: [-251.65, 100.06, 0] }, { look: 'beam', size: [0.3, 0.3, 6], at: [-234.98, 99.86, 0] }],
-  tints: { roof: '#e2e0da', worn: '#8f897f', 'tread-0': '#d6d0c5', 'tread-1': '#b4ac9f', 'tread-2': '#f6f1e8', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
+  tints: { roof: '#e2e0da', pierside: '#858585', worn: '#8f897f', 'tread-0': '#d6d0c5', 'tread-1': '#b4ac9f', 'tread-2': '#f6f1e8', shaft: '#c9c6bf', cliff: '#d5d2cb', low: '#f2f0ea', steps: '#e6e3dc', planks: '#d2cec5', rope: '#b9b2a5' },
   things: { wardrobe: FIELD.things!.wardrobe, bed: [(FIELD.things!.bed as Single[])[0]], table: FIELD.things!.table } };
 /** The chain: nothing but iron, and boards where somebody lives. */
 const CHAIN: Kit = { ...GATE, walls: { low: GATE.walls.low }, props: {}, pale: [], dim: [], counter: undefined, pan: undefined, wide: 2, treads: 0.3, blocks: [...LINKS, ...HUT], flight: 'p-ironsteps', rail: 'p-irongallery', span: 2,
@@ -314,7 +314,7 @@ export const WALLPICS: Record<string, { looks: Record<string, string>; parts: Re
   low: { looks: { house: 'masonry', wall: 'masonry', cliff: 'oldstone', pillar: 'oldstone', shaft: 'oldstone' }, parts: { low: 'masonry' }, gloom: [[-121, 0.5], [-106, 0.7], [-98, 0.8], [-82, 0.95], [-68, 1]] },
   street: { looks: {}, parts: { low: 'oldstone' } },
   gate: { looks: { wall: 'masonry', cliff: 'crag', earth: 'crag' }, parts: STONES }, field: { looks: { wall: 'masonry', cliff: 'crag', earth: 'crag' }, parts: STONES },
-  high: { looks: { house: 'white', shaft: 'white', cliff: 'white' }, parts: { low: 'white' } }, chain: { looks: { iron: 'iron' }, parts: { low: 'iron' } },
+  high: { looks: { house: 'white', pierside: 'white', shaft: 'white', cliff: 'white' }, parts: { low: 'white' } }, chain: { looks: { iron: 'iron' }, parts: { low: 'iron' } },
   mud: { looks: { shaft: 'oldstone', cliff: 'crag', earth: 'earth' }, parts: {} }, beam: { looks: { shaft: 'oldstone' }, parts: { low: 'iron' } },
   pillar: { looks: { wall: 'oldstone', cliff: 'oldstone', shaft: 'oldstone', 'shaft-old': 'oldstone', under: 'oldstone' }, parts: Object.fromEntries(Object.keys(STONES).map((n) => [n, 'oldstone'])) },
 };
