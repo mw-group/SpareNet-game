@@ -363,10 +363,10 @@ export class Figure {
     if (this.shape.foe) { if (mood.awake && !this.woke && this.man.clips.includes('notice') && b.stance === 'idle' && w.name !== 'lies') this.show('notice'); else if (this.shed >= 0 && mood.shed > this.shed && !mood.phase) this.show('shed'); this.woke = mood.awake; this.shed = mood.shed; }
     if (this.forms && b.stance === 'idle') { this.forms = false; this.show('form' + (this.shape.foe?.phases?.[this.phase]?.suffix ?? '')); }
     if (this.once) w = { name: this.once, at: this.onceT };
-    const foe = !!this.shape.foe, still = v <= 0.3 && b.stance === 'idle' && b.way === 'ground' && w.at === undefined, own = foe && this.man.clips.includes('turn'), foot = !still ? '' : own ? 'turn' : this.treads(b, w.name); this.pivot = !foot ? 0 : this.turns > PIVOT ? STEPS : Math.max(0, this.pivot - dt);
+    const foe = !!this.shape.foe, still = v <= 0.3 && b.stance === 'idle' && b.way === 'ground' && w.at === undefined, part = this.shape.foe?.phases?.[Math.max(0, this.phase)], own = foe ? [(part?.prefix ?? '') + 'turn' + (part?.suffix ?? ''), 'turn'].find((c) => this.man.clips.includes(c)) : undefined, foot = !still ? '' : own ?? this.treads(b, w.name); this.pivot = !foot ? 0 : this.turns > PIVOT ? STEPS : Math.max(0, this.pivot - dt);
     // Nobody turns like a top: the feet go along, as fast as the rim of the body does.
     // One that sits has a clip for it, to its left at 60 degrees a second; backwards it is the other way.
-    if (this.pivot > 0) w = own ? { name: 'turn', speed: this.spin / 60 } : { name: foot, speed: Math.max(0.5, Math.min(1.1, this.turns / DEG * b.r * 1.5 / ((this.shape.foe?.pace ?? PACE)[foot] ?? 1.6))) };
+    if (this.pivot > 0) w = own ? { name: own, speed: this.spin / 60 } : { name: foot, speed: Math.max(0.5, Math.min(1.1, this.turns / DEG * b.r * 1.5 / ((this.shape.foe?.pace ?? PACE)[foot] ?? 1.6))) };
     const clip = this.shape.foe ? w.name : this.clip(w.name), timed = w.at !== undefined, anew = timed && b.way !== 'climb' && (w.name !== this.last || (w.at as number) < this.lastT - 0.05);
     const from = this.man.clip, at = this.man.time;
     // Who takes long strides gets into them more slowly while it turns: at full length on the spot they look like the start of a blow.
