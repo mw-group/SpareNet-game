@@ -183,7 +183,7 @@ export const REEL: Record<End, (Shot | null)[]> = {
     { long: 11, bowls: [...SEVEN, { at: [0.02, 0.14], steams: true }], sit: (d) => [HER, ...met(d)], says: 'cut' },
   ])],
   stood: [
-    { area: 'beam', eye: [-3.4, 255.6, 1.5], yaw: 104, pitch: 0, fov: 45, sides: [{ long: 6, asks: true, stands: [-1.4, 254, 1.5, 110], cast: [{ who: 'ahead-field', at: [2.4, 254, -0.9], yaw: 290, clip: 'stand', holds: 2, less: ['sword', 'case'] }] }] },
+    /* Turned so that the pointer stands behind them. */ { area: 'beam', eye: [-2.2, 255.6, 3.6], yaw: 172, pitch: 0, fov: 45, sides: [{ long: 6, asks: true, stands: [-1.15, 254, 1.75, 178], cast: [{ who: 'ahead-field', at: [-2.25, 254, -2.68], yaw: 358, clip: 'stand', holds: 2, less: ['sword', 'case'] }] }] },
     { area: 'beam', marks: ['end-needle'], eye: [1.4, 255.5, -4.6], yaw: 180, pitch: 8, fov: 45, parts: ['p-horn', 'p-pointer', 'p-panrim'], sides: [{ long: 7.2, extra: pointer }] },
     { ...CORNER, sides: [{ long: 6, extra: pan(false) }] },
     { area: 'gate', eye: [-46, 4, -130], yaw: 330, pitch: 30, fov: 45, sides: [{ long: 6, scale: 'stood' }] }, { area: 'gate', table: 150, eye: [14.8, 1.6, -138.6], yaw: 320, pitch: -13, fov: 45, sides: [
