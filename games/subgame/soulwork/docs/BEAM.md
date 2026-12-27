@@ -123,6 +123,7 @@ The Shadow on the Scale ／ 秤の影，编号 `shadow`。用户同意过方向�
 - 光身子 4.3 万个面，连全部衣服一共 8.3 万，同时看见的大约一半。整张画面的上限是十万，大梁上没有别的怪，应该够，进了游戏要再量；手机上没有试过。
 - 两张样子：纸白前的正面、背面、抬手 `art-tool/build/x/shade/paper.jpg`，秤盘灰前的 `dark.jpg`，换了衣服的 `robe.jpg`。抬手是临时掰的，所以手还是拳头。
 - **四段动作和主角抱下它的一段**：任务单 `art-tool/models/sw-moves-shadow.json`（`asks` 停下来抬手，`asks-on` 接着抬，`goes-down` 坐下，`waits` 坐着抬手，`lifts` 主角抱下来）。手是张开的。清零以后再跑。
+- **接进游戏了（01，12-27）**：文件是 `assets/models/inkman.glb`，主角的文件一改，跑一遍 `node art/inkman.mjs` 就是新的。招用主角手上那件兵器的动作，衣服跟着主角换。抱它下来的一段在 `lift-down.ts`，从按下到化掉 6.1 秒。
 - 给 10：外面几层的材质叫 `ink_clear`，走透明那条路，不写深度；它要最后画。
 
 **远景**：第三档的全世界，从正中往四面看。

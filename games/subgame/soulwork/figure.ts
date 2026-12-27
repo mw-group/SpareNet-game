@@ -5,6 +5,7 @@ import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
 import { flown } from './noose';
 import type { Mood } from './boxfoe';
+import type { LiftDown } from './lift-down';
 import { Faint } from './faint';
 import { MODELS, sheetOf, type Shape } from './models';
 import { DEG, type Body } from './types';
@@ -36,7 +37,7 @@ const SIT = 1.4, ROUND = 0.9, RISE = 0.72;
 /** What to show instead while a clip is not made yet. */
 const ELSE: Record<string, string> = {
   light1: 'light', light2: 'light', light3: 'light', 'run-hit': 'light', 'roll-hit': 'light', poke: 'light', toss: 'light3', take: 'ready', push: 'ready', wake: 'ready', dragged: 'caught', 'sit-down': 'rest', 'fall-hit': 'heavy', kill: 'heavy', backstab: 'heavy', 'roll-light': 'roll', 'roll-heavy': 'roll', backstep: 'hurt',
-  'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', glide: 'guard', land: 'ready', rest: 'ready', climb: 'fall',
+  'hurt-big': 'hurt', killed: 'down', stabbed: 'down', clang: 'bounce', caught: 'hurt-big', down: 'hurt', rise: 'hurt', die: 'down', 'guard-hit': 'guard', 'guard-broken': 'hurt', bounce: 'hurt', parry: 'guard', drink: 'ready', fall: 'ready', glide: 'guard', ward: 'guard', land: 'ready', rest: 'ready', climb: 'fall',
   idle: 'ready', walk: 'jog', jog: 'run', strafeL: 'walk', strafeR: 'walk', back: 'walk', jogL: 'strafeL', jogR: 'strafeR', 'jog-back': 'back', guard: 'ready', 'guard-walk': 'walk',
 };
 /** Hands that hold something the file has itself: the item and the name of its mesh. */
@@ -91,6 +92,10 @@ export class Figure {
   private tool: Record<string, Thing | null> = { right: null, left: null }; private held: Record<string, string> = { right: '-', left: '-' };
 
   private shape: Shape; private phase = -1; private woke = true; private shed = 0; private sit = -1;
+  /** He takes the shadow off the scale: on him and on it. */
+  down: LiftDown | null = null;
+  /** The shadow has the motions of whatever he holds, and nothing in its own hands. */
+  copies(name: string): void { if (this.held.right !== name) { this.held.right = name; this.known.clear(); } }
   /** Caught by a hook it is pulled over the ground, else held. */
   dragged = false;
   /** Its blow has got somebody and holds him. */
@@ -231,6 +236,7 @@ export class Figure {
   }
   /** Which clip, and at which of its moments; without one it runs by itself at `speed`. */
   private which(b: Body, cut: Cut | null, busy: string, v: number): { name: string; at?: number; speed?: number } {
+    if (this.down) { const { t, pace } = this.down; if (b.sort !== 'hero') return this.down.carried?.stands ? { name: 'ready', speed: 1 } : { name: 'waits', at: b.t % 5 }; return t >= 0 ? { name: 'lifts', at: t } : Math.abs(pace) > 0.15 ? { name: pace > 0 ? 'walk' : 'back', speed: Math.abs(pace) / 1.6 } : { name: 'ready', speed: 1 }; }
     if (b.stance === 'dead') return { name: 'die', at: b.t };
     // Flat on the ground under his slab.
     if (this.prone > 0) return { name: 'down', at: this.prone * LAIN };
@@ -246,6 +252,8 @@ export class Figure {
         if (b.move === 'backstep') return { name: 'backstep', at: b.t };
         const name = ROLLS[Math.min(2, b.load)], clip = this.clip(name).endsWith('-roll') ? 'roll' : name; return { name, at: evened(clip, b.t / GRADES[b.load] * LONG[clip]) };
       }
+      // The shadow sits on the scale until he lifts it.
+      if (b.move === 'waits') return { name: 'waits', at: b.t % 5 };
       return { name: b.move, at: this.along(b.move, b.t, cut) };
     }
     if (b.stance === 'open') return { name: 'guard-broken', at: b.t };
@@ -377,5 +385,7 @@ export class Figure {
     const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; q.x = r.x; q.z = r.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
     const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall' && !this.still; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
+    // Carried, it is where his hands are; then it runs out on the ground, and nothing of it stays.
+    if (this.shape.ink) { const c = this.down?.carried, out = c ? c.out : b.stance === 'dead' ? 1 : 0; if (c) { r.x = c.x; r.y = c.y; r.z = c.z; r.ry = c.face; q.x = c.x; q.z = c.z; } r.scale(this.size * (1 + 0.25 * out), this.size * Math.max(0.004, 1 - out), this.size * (1 + 0.25 * out)); q.scale(b.r * 1.35 * (1 - out) + 0.001); if (out >= 1) this.visible = false; }
   }
 }

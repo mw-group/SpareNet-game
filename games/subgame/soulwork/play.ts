@@ -23,6 +23,7 @@ import { SOFT } from './fight/index';
 import { chips, drives, feel, gives } from './fight/weight';
 import { hear } from './sounds';
 import { Shots, type End } from './sound/shots';
+import { LiftDown } from './lift-down';
 import { Folk, type People } from './talk';
 import { DEG, STEP, type Area, type Body, type Deeds, type Link, type News, type Spot, type Wish } from './types';
 import { fresh, still, World } from './world';
@@ -42,8 +43,6 @@ function between(a: Look, b: Look, k: number): Look {
   const m = (p: number, q: number): number => p + (q - p) * k, way = (l: Look): number[] => { const x = l.at.x - l.eye.x, y = l.at.y - l.eye.y, z = l.at.z - l.eye.z, n = Math.hypot(x, y, z); return [x / n, y / n, z / n]; }, p = way(a), q = way(b), eye = { x: m(a.eye.x, b.eye.x), y: m(a.eye.y, b.eye.y), z: m(a.eye.z, b.eye.z) };
   return { eye, at: { x: eye.x + m(p[0], q[0]) * 4, y: eye.y + m(p[1], q[1]) * 4, z: eye.z + m(p[2], q[2]) * 4 }, fov: m(a.fov, b.fov) };
 }
-/** Seconds until the one on the last pan stands on the ground, and is no more: the pan rings just then (sound/ear.ts). */
-const LIFTED = 2.6;
 /** Which of the endings each of the three deeds leads to. */
 const LEADS: Record<Spot3, End> = { release: 'given', lastpin: 'cut', ahead: 'stood' };
 /** What is known of an area before it is fetched. */
@@ -231,8 +230,6 @@ export class Play {
   }
   private view: Look | null = null;
   // ───────── The end of the journey (last.ts) ─────────
-  /** Whom he is lifting down from the last pan, and for how long already. */
-  private lifts: { who: Body; t: number } | null = null;
   /** The pan is empty: what can be done at three places by holding, once he has read or heard there what it is. */
   private read = new Set<string>(); private shots: Shots | null = null; private hold: Hold | null = null; private last: Last | null = null;
   private spot(): Spot3 | '' {
@@ -271,7 +268,7 @@ export class Play {
       if ((this.saveT -= dt) <= 0) { this.saveT = 15; if (h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) this.save(); }
       if (w.dead > 3.4) void this.wake();
     }
-    if (this.lifts && !this.open && (this.lifts.t += dt) >= LIFTED) { w.released(this.lifts.who); this.lifts = null; } if (this.at) w.near = null;
+    const down = this.scene.lift; if (down && !this.open && down.step(dt)) { w.released(down.it); this.scene.lift = null; } if (this.at) w.near = null;
     if ((this.later -= dt) <= 0 && !this.tending && !this.waking) void this.tend();
     const held = this.target && this.target.stance !== 'dead' ? this.target : null, { input } = this.ctx;
     const f = feel(w.deeds.worn.right);
@@ -447,7 +444,7 @@ export class Play {
         this.save(); break;
       }
       case 'sat': this.save(); break;
-      case 'lifted': this.lifts = { who: n.who, t: 0 }; this.target = null; u.quiet(); s.shows('take'); break;
+      case 'lifted': s.lift = new LiftDown(w.hero, n.who); this.target = null; u.quiet(); break;
       case 'read': { this.read.add(n.id); const p = this.t.places[n.id]?.text; if (p) { this.halt(); menu.reading(this.s, this.s.pick(p), this.go); } break; }
       case 'talk': this.listen(n.who); break;
       case 'room': this.target ??= n.boss; break;
