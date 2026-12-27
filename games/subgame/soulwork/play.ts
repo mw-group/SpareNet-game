@@ -16,6 +16,7 @@ import { due, ending } from './ending';
 import { flatGround, needs, Scene } from './scene';
 import { asOf, differs, nowOf, renew, type Now } from './borders';
 import { movesOf } from './figure';
+import { Grasp, roped } from './grasp';
 import { ALWAYS, LATER } from './models';
 import { held as offered, pay, sill, Voices } from './street';
 import { weigh } from './weigh';
@@ -120,7 +121,7 @@ export class Play {
   /** For the time of a picture all that moves stands between two steps of the rules. */
   private midway = new Midway();
   stop(): void { this.watch(false); this.probe?.stop(); this.probe = null; this.ready = false; this.s.over = true; this.ear.stop(); this.hold?.kill(); this.last?.stop(); this.scene.stop(); }
-  start(): void { this.ctx.save.set('page', this.page); this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; this.watch(true); if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
+  start(): void { this.scene.grasp = this.grasp; this.ctx.save.set('page', this.page); this.probe = probe?.on({ play: this, ctx: this.ctx, world: this.world, scene: this.scene, hud: this.hud, s: this.s, known: this.known, halt: () => this.halt(), go: this.go, changed: () => this.changed(''), travel: (id) => { void this.travel(id); }, busy: () => this.open || !this.ready || !!this.world.dead }) ?? null; this.ready = true; this.watch(true); if (this.world.deeds.lit.length) this.world.handFlask(); const d = this.world.deeds; if (!d.rest && !d.deaths && !d.done.length) this.scene.shows('wake'); this.ctx.input.controls(this.buttons()); this.ctx.input.capture(true); this.hud.teach('try-move'); this.hud.teach('try-look'); }
   /** The page is hidden or closed: what he has just thrown or taken is kept now, not at the next quiet moment. Before the platform's own last word, which sends what was kept: hence `capture`. */
   private leaving = (e: Event): void => { if ((e.type === 'pagehide' || document.visibilityState === 'hidden') && this.ready && !this.waking && !this.last && !this.sinks) this.save(); };
   private watch(on: boolean): void {
@@ -190,6 +191,7 @@ export class Play {
   }
 
   // ───────── Hands ─────────
+  private grasp = new Grasp();
   private hands(dt: number): void {
     const { input } = this.ctx, w = this.wish, h = this.world.hero, st = input.stick('move'), a = this.eye.yaw / DEG, l = Math.hypot(st.x, st.y), k = l > 0.15 ? Math.min(1, l) / l : 0;
     w.x = (st.x * Math.cos(a) + st.y * Math.sin(a)) * k; w.z = (st.y * Math.cos(a) - st.x * Math.sin(a)) * k;
@@ -308,7 +310,7 @@ export class Play {
     else if (!this.open) {
       if (this.s.pulled()) { this.hush(); this.pause(); }
       if (this.talk) { this.hears(); } else { this.hands(dt); this.ends(dt); this.trade(dt); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
-      while (this.left >= STEP && !this.open) { this.left -= STEP; this.midway.before(w); w.step(this.wish); this.midway.after(w); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
+      while (this.left >= STEP && !this.open) { this.left -= STEP; this.grasp.before(w, this.wish); this.midway.before(w); w.step(this.wish); this.midway.after(w); this.grasp.after(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();
       if ((this.saveT -= dt) <= 0 && h.way === 'ground' && !w.dead && !w.foes.some((f) => w.parts.awake(f))) { this.saveT = 15; this.save(); if (unkept() && !told) { told = true; this.hud.aside([this.s.say('unsaved')]); } }
       // A page that is closed while he lies there does not give him back what he has lost.
@@ -472,19 +474,20 @@ export class Play {
       case 'dropped': this.scene.drops(); break;
       case 'lost-weight': u.tell(say('lost', n.count), 3.2); break;
       case 'picked-up': this.took = true; u.tell(say('regained'), 2.6); s.burst('lead', chest(h), 12, 1.8, 0.8); s.shows('take'); this.save(); break;
-      case 'laid-down': laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
+      case 'laid-down': this.grasp.lays(); s.shows('lay'); laid(w.deeds, n.count, gear.levelPrice(w.deeds)); u.learned('try-lay'); this.lighter(); u.tell(say('laid', n.count)); this.save(); break;
       case 'passed': this.eye.pass(n.from, n.at, n.turn); this.target = null; break;
-      case 'lit': lucky(w.deeds); if (!gear.flask(w.deeds)) { this.receives(n.rest); this.save(); } else { u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); this.save(); } break;
-      case 'flask-given': s.guide.does('raise'); s.shows('take'); u.got('flask', name('flask')); this.ctx.input.controls(this.buttons()); break;
+      case 'lit': this.grasp.lights(n.rest); s.shows('kindle'); lucky(w.deeds); if (!gear.flask(w.deeds)) { this.receives(n.rest); this.save(); } else { u.big('lit', 2.8, 170); this.aside(this.guide.lit(w.deeds)); this.save(); } break;
+      case 'flask-given': s.guide.does('raise'); if (w.guest) this.grasp.faces({ x: w.guest[0], y: w.guest[1], z: w.guest[2] }); s.shows('receive', 0, true); u.got('flask', name('flask')); this.ctx.input.controls(this.buttons()); break;
       case 'flask-raised': s.guide.does('nod'); s.burst('lead', chest(h), 6, 1, 0.6, 0.6); break;
       case 'arrived': s.guide.does('raise'); break;
       case 'caught': s.drag(n.by.sort === 'hookarm' || n.by.sort === 'unsettled'); break;
       case 'woke': s.shows('wake'); this.aside([...this.guide.woke(w.deeds), ...(w.deeds.drop && u.learned('first-heap') ? [this.guide.lies] : [])]); this.save(); break;
       case 'rested': s.seat(); s.guide.does('nod'); this.target = null; this.halt(); roll(w.deeds); this.save(); { const rest = (): void => menu.rest(this.s, w, this.t, this.doings()); void this.settle(() => { const lands = this.known.map((q) => q.id); if (due(w.deeds, lands)) ending(this.s, w.deeds, lands, () => { this.save(); rest(); }); else rest(); }); } break;
-      case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } if (w.areas.some((a) => a.doors.some((d) => d.id === n.id))) s.shows('push'); this.save(); break;
-      case 'locked': { const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
+      case 'opened': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l?.alone) { this.sinks = { link: l, t: 0 }; this.target = null; this.save(); break; } } const door = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id); if (door) s.shows(door.side ? 'push' : 'shove'); this.save(); break;
+      case 'locked': { s.shows('try'); const key = w.areas.flatMap((a) => a.doors).find((d) => d.id === n.id)?.key; u.tell(key ? `${say('locked')}  ${say('key', name(key))}` : say('locked')); break; }
       case 'slow': s.shows('push'); break;
-      case 'other-side': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); u.tell(say(l ? `other-${l.kind}` : n.t)); break; }
+      case 'other-side': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (!l) s.shows('try'); u.tell(say(l ? `other-${l.kind}` : n.t)); break; }
+      case 'moved': { const l = w.areas.flatMap((a) => a.links).find((q) => q.id === n.id); if (l && h.way === 'ground' && roped(l)) s.shows('haul'); break; }
       case 'too-light': case 'too-heavy': u.tell(say(n.t)); break;
       case 'sunk-in': { const h = this.world.hero; for (const [x, z] of [[2.5, 1], [-2, 2.5], [-1.5, -3], [3, -2.5], [0, 5], [-5, 0]]) { const at = { x: h.x + x, y: h.y, z: h.z + z }; s.burst('chip', at, 5, 3.4, 1, 2); s.burst('dust', at, 2, 1.6, 0.9, 2.2); } break; }
       case 'broke': s.burst('chip', n.at, 11, 3, 0.8, 1.6); s.burst('dust', n.at, 5, 1.6, 0.7, 1.4); break;
@@ -492,7 +495,7 @@ export class Play {
       case 'shattered': s.burst('spark', n.at, 10, 5, 0.5, 0.7); break;
       case 'burst': s.burst('dust', n.at, 5, 1.8, 0.9, 1.3); break;
       case 'found': {
-        s.shows('take');
+        { const up = this.grasp.took(w); s.shows(up === null ? 'receive' : 'take', up ?? 0); }
         if (n.item === 'crumb' || n.item === 'pillow') { if (n.item === 'crumb') u.teach('try-toss'); u.counted(); this.ctx.input.controls(this.buttons()); }
         u.got(n.item, name(n.item) + (n.count > 1 ? ' × ' + n.count : ''));
         // An empty hand takes it at once.

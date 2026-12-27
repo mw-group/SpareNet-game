@@ -25,6 +25,7 @@ import { slim } from './map/ground';
 import { BOXES } from './foes/boxes';
 import { solid, stepAt } from './faint';
 import { Figure, JUNK, MOVES, movesOf } from './figure';
+import { cord, roped } from './grasp';
 import { FILL, bands, dimmed, dressing, inked, LIGHT, shadeOf, tone, type Dressed, type Tread } from './dress';
 import { alone, hang, joined, SLAB, turn, veil, type Hung, type Leaf } from './doors';
 import { WALLPICS, ALWAYS, CARVED, COPIED, FIGURES, FINDS, groundOf, KITS, landOf, MODELS, sheetOf, tileOf, PEOPLE, SHUT, shutIn, turnedAway } from './models';
@@ -647,6 +648,7 @@ export class Scene {
   }
   /** The great pan right above the plain. The haze would swallow it where it hangs: it is drawn nearer and as much smaller, seen from the eye. */
   private pan: { it: Thing; at: V } | null = null;
+  private pulls = new Map<string, Thing>();
   /** The rope of each lift, from its ring up to where the wheel is. */
   private ropes: Thing[] = []; private lead: { it: Thing; rope: Thing } | null = null; private leadOf = ''; private leadAt = 0;
   /** The plumb on its way down beside the lift `id`: 1 above, 0 in its hollow. Without a name it is over. */
@@ -739,7 +741,9 @@ export class Scene {
   /** He takes the shadow off the scale (lift-down.ts). */
   lift: LiftDown | null = null;
   /** The hero does this once, if he is left the time. */
-  shows(clip: 'take' | 'push' | 'wake'): void { if (this.hero instanceof Figure) this.hero.show(clip); }
+  shows(clip: 'take' | 'push' | 'wake' | 'lay' | 'try' | 'shove' | 'receive' | 'kindle' | 'haul', up = 0, bottle = false): void { if (this.hero instanceof Figure) { this.hero.given = bottle; this.hero.show(clip, up); } }
+  /** What is still seen as it was until his hand is there (grasp.ts). */
+  grasp: { has(id: string): boolean } = { has: () => false };
   seat(): void { if (this.hero instanceof Figure) this.hero.seat(); }
   /** How far it is to the wall before him and to the one behind, breast-high, at most two metres. */
   private room(h: Body): readonly [number, number] { const x = Math.sin(h.face / DEG) * 2, z = Math.cos(h.face / DEG) * 2, y = h.y + 1.1, far = (k: number): number => this.world.ground.ray({ x: h.x, y, z: h.z }, { x: h.x + x * k, y, z: h.z + z * k }) * 2; return [far(1), far(-1)]; }
@@ -821,15 +825,18 @@ export class Scene {
     for (const d of this.doors) on(d.it, !w.did(d.id) && (!d.near || Math.hypot(d.near[0] - look.eye.x, d.near[1] - look.eye.z) < 36)); for (const d of this.let) on(d.it, w.did(d.id));
     // What the eye itself runs into is left out.
     for (const i of this.items) {
-      const d = Math.hypot(i.it.x - look.eye.x, i.it.y + 0.3 - look.eye.y, i.it.z - look.eye.z); on(i.it, !w.did(i.id) && d > 0.8 && d < 62); if (!i.near || !i.it.visible) continue;
+      const d = Math.hypot(i.it.x - look.eye.x, i.it.y + 0.3 - look.eye.y, i.it.z - look.eye.z); on(i.it, (!i.near || !w.did(i.id) || this.grasp.has(i.id)) && d > 0.8 && d < 62); if (!i.near || !i.it.visible) continue;
       if (i.far) { const far = d > SMALL + (i.far.visible ? -1 : 1); on(i.near, !far); on(i.far, far && d < 25); }
       if (i.turn && d < 40) { i.turn = false; i.it.ry = this.open(i.it); }
     }
     this.folk(dt, look); this.guide.update(real, w, look, this.speaker === 'guide', (b, d) => this.covered(b, d, look, real)); this.seenOnce = !w.dead;
     // A light that walls hide wholly is not drawn.
-    this.lamps.forEach((l, i) => { const [x, y, z] = l.at; on(l.it, w.deeds.lit.includes(l.id) && !this.covered({ id: -600 - i, r: 0.4, x, y, z, lift: 1.1, tall: 0.6 }, Math.hypot(x - look.eye.x, z - look.eye.z), look, dt)); });
+    this.lamps.forEach((l, i) => { const [x, y, z] = l.at; on(l.it, w.deeds.lit.includes(l.id) && !this.grasp.has(l.id) && !this.covered({ id: -600 - i, r: 0.4, x, y, z, lift: 1.1, tall: 0.6 }, Math.hypot(x - look.eye.x, z - look.eye.z), look, dt)); });
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
     for (const c of this.cables) { const l = this.linkOf(c.id), e = look.eye, near = (q: readonly number[]): boolean => Math.hypot(q[0] - e.x, q[1] - e.y, q[2] - e.z) < 45; on(c.it, !!l && (w.walk.ride?.link === l || near(l.low) || near(l.high))); }
+    // The rope a lift is called with, from within reach at the lower end up to the wheel; it goes down with his hand.
+    for (const a of w.areas) for (const l of a.links) if (roped(l)) { const x = l.low[0] - look.eye.x, z = l.low[2] - look.eye.z, y = Math.max(l.low[1] - look.eye.y, look.eye.y - l.high[1] - 5, 0), near = Math.hypot(x, z, y) < 18; let q = this.pulls.get(l.id); if (!q) { if (!near) continue; const c = cord(w.ground, l); this.pulls.set(l.id, q = s.add('rope', c)); } on(q, near); if (!near) continue; const mine = Math.hypot(q.x - w.hero.x, q.z - w.hero.z) < 1.2 && this.hero instanceof Figure ? this.hero.pulls : 0; q.y = l.low[1] + 0.92 - mine; q.scale(0.55, l.high[1] + 4.6 - q.y, 0.55); }
+    for (const id of this.pulls.keys()) if (!w.areas.some((a) => a.links.some((l) => l.id === id))) { this.pulls.get(id)!.remove(); this.pulls.delete(id); }
     this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; const cable = this.cables.find((c) => c.id === l.id); on(l.it, l.id !== this.leadOf && (!cable || cable.it.visible)); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + (q.floats ? 0.05 : 0.02); l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });
     if (this.leadOf || this.lead) {
       const l = this.linkOf(this.leadOf);
@@ -838,11 +845,11 @@ export class Scene {
       if (l) { const [x, z] = [l.low[0], l.low[2]]; it.x = rope.x = x; it.z = rope.z = z; it.y = l.low[1] + (l.high[1] - l.low[1]) * this.leadAt - 0.25; rope.y = it.y + 0.94; rope.scale(1, Math.max(0.1, l.high[1] + 6 - rope.y), 1); } else { it.remove(); rope.remove(); this.lead = null; }
     }
     // Carried off, it rides on somebody's back, and its light is seen from afar.
-    const h = w.deeds.drop, c = w.bearer; const come = this.falls(real, h); on(this.heap, !!h && come > 0); if (h) { if (come !== this.heapCome) this.heapGlow.scale(0.42 * Math.max(0.01, this.heapCome = come)); this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale((0.8 + Math.min(1, h.weight / 60)) * (0.4 + 0.6 * Math.min(1, come / 0.4))); }
+    const h = w.deeds.drop, c = w.bearer; const come = this.grasp.has('heap') ? 0 : this.falls(real, h); on(this.heap, !!h && come > 0); if (h) { if (come !== this.heapCome) this.heapGlow.scale(0.42 * Math.max(0.01, this.heapCome = come)); this.heap.x = c ? c.x - Math.sin(c.face / DEG) * c.r * 0.7 : h.at[0]; this.heap.y = c ? c.y + this.high(c) + c.tall * 0.62 : h.at[1]; this.heap.z = c ? c.z - Math.cos(c.face / DEG) * c.r * 0.7 : h.at[2]; this.heap.scale((0.8 + Math.min(1, h.weight / 60)) * (0.4 + 0.6 * Math.min(1, come / 0.4))); }
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', w.parts.flask?.of(w.deeds) ? 'flask' : '', ...this.leads.needs(w)]).concat(wearOf(show), wearOf(this.clothes)), w.ground);
     for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) { if (side === 'right' && this.arms.right !== n) void this.learn(movesOf(n)); this.arms[side] = n; } } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; for (const n of ['head', 'body', 'arms', 'legs']) { const id = show[n] ?? ''; if (this.near.has(wearOf({ [n]: id }))) this.clothes[n] = id; } this.hero.dress(this.clothes); this.hero.bottle(w.parts.flask?.of(w.deeds) && this.near.has(heldOf(['flask'])) ? w.hero.drinks > 0 : null); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
-    if (this.hero instanceof Figure) { const l = w.hero.way === 'lift' ? w.walk.ride?.link : undefined; this.hero.perch = l && MODELS['p-ropechair'] && glides(l) ? SEAT : 0; }
+    if (this.hero instanceof Figure) { const l = w.hero.way === 'lift' ? w.walk.ride?.link : undefined; this.hero.perch = l && !(w.walk.ride!.step && w.hero.wayT < w.walk.ride!.step.long) && MODELS['p-ropechair'] && glides(l) ? SEAT : 0; }
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     // Of those who are seen for the first time one is made in a frame: two together would halt it.

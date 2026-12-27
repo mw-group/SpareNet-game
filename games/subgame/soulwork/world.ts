@@ -135,6 +135,8 @@ export class World implements Field {
   folk: Folk | null = null;
   /** The hint was touched. */
   wantUse = false;
+  /** What he goes up to just now (grasp.ts): it stays at hand, whatever else he comes by. */
+  prefers = '';
   readonly parts: Parts; private news: News[] = []; private seed: number; private ids = 1; private places = new Map<number, FoePlace>();
   /** A lift that comes because it was called. */
   private called = new Map<string, number>();
@@ -546,7 +548,7 @@ export class World implements Field {
     const see = (what: Near['what'], id: string, at: readonly number[], far: number, name?: string): void => {
       const d = flat(h, at[0], at[2]); if (d > far || Math.abs(at[1] - h.y) > 1.6) return;
       // Rather what lies ahead than what lies behind; and what can be taken before what stays: once it is taken, the other is at hand.
-      const a = Math.abs((((Math.atan2(at[0] - h.x, at[2] - h.z) * DEG - h.face) % 360) + 540) % 360 - 180), k = d + (d > 0.5 ? a / 90 : 0) - (what === 'item' ? 0.8 : name === 'guide' && this.eager ? 2 : 0);
+      const a = Math.abs((((Math.atan2(at[0] - h.x, at[2] - h.z) * DEG - h.face) % 360) + 540) % 360 - 180), k = d + (d > 0.5 ? a / 90 : 0) - (this.prefers === id ? 4 : 0) - (what === 'item' ? 0.8 : name === 'guide' && this.eager ? 2 : 0);
       if (k < best) { best = k; this.near = { what, id, at: [at[0], at[1], at[2]], name }; }
     };
     const d = this.deeds; if (d.drop && !this.bearer) see('weight', 'weight', d.drop.at, 1.5);
@@ -597,11 +599,14 @@ export class World implements Field {
         if (low && l.floats && l.needs !== undefined && this.pressing(l) >= l.needs) { this.tell({ t: 'too-heavy', id: l.id }); return; }
         if (!low && !l.floats && l.needs !== undefined && this.pressing(l) < l.needs) { this.tell({ t: 'too-light', id: l.id }); return; }
         if (this.waitsFor(l.to, n)) return;
-        this.called.delete(l.id); this.tell({ t: 'moved', id: l.id });
+        this.called.delete(l.id); this.sets = l.id;
       } else if (this.waitsFor(l.to, n)) return;
-      this.walk.mount(h, l); this.near = null;
+      this.walk.mount(h, l); this.near = null; this.setsOut();
     }
   }
+  /** The lift he has stepped onto: it is heard when it sets out, once he stands on it. */
+  private sets = '';
+  private setsOut(): void { const r = this.walk.ride; if (!this.sets || (r?.step && r.link.id === this.sets && this.hero.wayT < r.step.long)) return; this.tell({ t: 'moved', id: this.sets }); this.sets = ''; }
   /** Whether the hand is at a lift that stands at its other end: there is nothing here to step on, only the rope. */
   away(n: Near): boolean { if (n.what !== 'lift') return false; const l = this.find((a) => a.links, n.id), low = Math.abs(this.hero.y - l.low[1]) < Math.abs(this.hero.y - l.high[1]); return Math.abs((this.lifts.get(l.id) ?? 0) - (low ? 0 : 1)) > 0.02; }
   /** What lies behind is not there yet: the hand stays on it, and it opens by itself. */
@@ -628,6 +633,7 @@ export class World implements Field {
     if (!on) this.stood = 0;
   }
   private liftsMove(dt: number): void {
+    this.setsOut();
     this.feels(dt);
     const r = this.walk.ride; if (r && r.link.kind === 'lift') this.lifts.set(r.link.id, r.k);
     for (const [id, to] of this.called) {

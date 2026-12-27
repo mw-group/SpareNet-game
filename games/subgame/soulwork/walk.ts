@@ -17,7 +17,7 @@ const OVER = 0.9;
 const RUNGS = 1.7, SLIDE = 4.2, LIFT = 2.4, SINKS = 1.2;
 
 /** What a body does that hangs on a ladder or stands on a lift. */
-export interface Ride { link: Link; up: boolean; /** 0 at the foot, 1 at the top. */ k: number }
+export interface Ride { link: Link; up: boolean; /** 0 at the foot, 1 at the top. */ k: number; /** From where he steps onto it, seen from its middle, and how long that takes. */ step?: { x: number; y: number; z: number; long: number } }
 
 export const long = (l: Link): number => Math.hypot(l.high[0] - l.low[0], l.high[1] - l.low[1], l.high[2] - l.low[2]);
 /** Metres a second of a lift: a long one goes faster, so that nobody stands on it for more than some twelve seconds. */
@@ -38,7 +38,10 @@ export class Walk {
     const up = Math.abs(b.y - link.low[1]) < Math.abs(b.y - link.high[1]);
     this.ride = { link, up, k: up ? 0 : 1 };
     this.go(b, link.kind === 'ladder' ? 'climb' : 'lift'); b.vx = b.vz = 0; b.running = false;
-    if (link.kind === 'ladder') b.face = link.yaw;
+    if (link.kind === 'ladder') { b.face = link.yaw; return; }
+    // Two steps to the middle of it. Only then it sets out, and is there no later for that.
+    const at = up ? link.low : link.high, x = b.x - at[0], z = b.z - at[2], d = Math.hypot(x, z); if (d < 0.15 || d > 2) return;
+    this.ride.step = { x, y: b.y - at[1], z, long: Math.min(0.6, 0.12 + d / 3.2) }; if (d > 0.5) b.face = Math.atan2(-x, -z) * DEG;
   }
   private go(b: Body, way: Body['way']): void { b.way = way; b.wayT = 0; b.over = undefined; }
 
@@ -122,11 +125,14 @@ export class Walk {
   }
   private rides(b: Body, dt: number): void {
     const r = this.ride; if (!r) { this.go(b, 'ground'); return; }
-    const l = r.link, v = pace(l);
+    const l = r.link, s = r.step, off = s ? Math.max(0, 1 - b.wayT / s.long) : 0, since = Math.max(0, b.wayT - (s?.long ?? 0));
+    // Only a slow one makes up for the steps, little by little: a fast one would pull the eye along.
+    const most = s && pace(l) <= LIFT ? Math.min(1.4, 1 / Math.max(0.1, 1 - s.long * LIFT / long(l))) : 1, v = pace(l) * (1 + (most - 1) * Math.min(1, since));
     // It starts and stops softly, a fast one over a longer way.
-    const near = Math.min(1, 0.25 + Math.min(b.wayT, (r.up ? 1 - r.k : r.k) * long(l) / v) * 1.5 * LIFT / v);
-    r.k = Math.min(1, Math.max(0, r.k + (r.up ? 1 : -1) * v * near * dt / long(l)));
+    const near = Math.min(1, 0.25 + Math.min(since, (r.up ? 1 - r.k : r.k) * long(l) / v) * 1.5 * LIFT / v);
+    if (!off) r.k = Math.min(1, Math.max(0, r.k + (r.up ? 1 : -1) * v * near * dt / long(l)));
     b.x = l.low[0] + (l.high[0] - l.low[0]) * r.k; b.y = l.low[1] + (l.high[1] - l.low[1]) * r.k; b.z = l.low[2] + (l.high[2] - l.low[2]) * r.k;
+    if (s) { b.x += s.x * off; b.y += s.y * off; b.z += s.z * off; b.vx = off ? -s.x / s.long : 0; b.vz = off ? -s.z / s.long : 0; }
     if (r.k !== (r.up ? 1 : 0)) return;
     this.off(b, r.up ? l.high : l.low);
     // What one sits in stays where it is: he stands up out of it, a step forward.
