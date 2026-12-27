@@ -249,6 +249,10 @@ const ROOFS: Record<string, string> = { street: 'stone', foundry: 'stone', low: 
 /** How far a kind of place is heard, and how loud. */
 const AIR: Record<string, number> = { 'air-pit': 0.95, 'air-gate': 0.45, 'air-hall': 0.7, 'air-cliff': 0.36, 'air-field': 0.8, 'air-heap-top': 0.9, 'air-heap-in': 1, 'air-below-pan': 1, 'air-shaft': 0.6, 'air-stairs': 0.68, 'air-foundry': 0.62, 'air-outside': 0.65, 'air-leadway': 0.68, 'air-press': 0.6, 'air-porch': 0.65, 'air-old': 1, 'air-street': 0.65, 'air-under': 0.65, 'air-well': 0.65, 'air-turn': 0.65,
   'air-float': 0.75, 'air-rooms': 0.85, 'air-court': 0.65, 'air-dome': 0.85, 'air-ropes': 0.85, 'air-link': 0.7, 'air-padded': 0.9, 'air-gap': 0.6, 'air-bed': 0.8, 'air-paper': 0.8, 'air-beam': 0.9 };
+/** What answers a sound there: stone, a well, iron, a small room, mist. Levels measured with his own steps and blows (docs/ECHO.md). */
+const ECHO = { hall: { seconds: 2, bright: 3500, level: 0.55 }, well: { seconds: 3, bright: 2200, level: 0.5, wait: 0.06 }, iron: { seconds: 1.4, bright: 6000, level: 0.6 }, room: { seconds: 0.4, bright: 3500, level: 0.9 }, mist: { seconds: 0.25, bright: 1200, level: 0.55 } };
+/** Where that is. A place that is not here does not answer: under the open sky, on felt and straw, between paper. */
+const ANSWERS: Record<string, keyof typeof ECHO> = { 'air-hall': 'hall', 'air-stairs': 'hall', 'air-dome': 'hall', 'air-press': 'hall', 'air-old': 'hall', 'air-leadway': 'hall', 'air-pit': 'well', 'air-shaft': 'well', 'air-well': 'well', 'air-ropes': 'well', 'air-foundry': 'iron', 'air-link': 'iron', 'air-porch': 'room', 'air-under': 'room', 'air-rooms': 'room', 'air-heap-in': 'room', 'air-bed': 'mist', 'air-beam': 'mist' };
 /** The pieces of a great fight; it goes from one to the next and never back to the first. All of one fight have the same bars. */
 const SONGS: Record<string, string[]> = { swallower: ['boss1', 'boss2', 'boss3'], household: ['house1', 'house2'], straightener: ['ruler1', 'ruler2'], allbearer: ['bear1', 'bear2', 'bear3'], gatherer: ['gather1', 'gather2'], shadow: ['shade1', 'shade2'] }, GREAT = new Set(Object.values(SONGS).flat());
 /** Some have one piece more, heard once when they are down: seconds until it begins, its length. */
@@ -349,7 +353,7 @@ export class Ear {
   private over = false;
   private reel: Loop | null = null; private hold = new Map<string, Loop>(); private bed = { water: 5, iron: 25, whole: 0 }; private drums = false; private void = false; private laid = new Set<number>(); private hangT = { rope: 6, walks: 5, bears: 12, drags: 22 };
   /** Everything running ends: the scene is left. */
-  stop(): void { this.over = true; for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart), ...this.hold.values(), this.reel]) l?.stop(0.4); this.hold.clear(); this.reel = null; for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
+  stop(): void { this.over = true; this.echoAt = ''; this.rings(0.3); for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart), ...this.hold.values(), this.reel]) l?.stop(0.4); this.hold.clear(); this.reel = null; for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
 
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
@@ -501,8 +505,8 @@ export class Ear {
       case 'flask-raised': n.what === 'more' ? this.play('flask-holds-more', null, 0.9, 0.94 + 0.015 * n.level) : this.play('flask-does-more', null, 0.9, 0.94 + 0.015 * n.level); break;
       // The flame takes him away and he breathes at another one.
       case 'travelled': this.play('way-goes', null, 0.9); this.due = []; this.liftAt = ''; break;
-      case 'arrived': this.play('way-comes', null, 0.9); this.moves(4); this.walks.clear(); this.aware.clear(); break;
-      case 'woke': this.play('wake'); this.moves(4); this.walks.clear(); this.aware.clear(); break;
+      case 'arrived': this.echoAt = this.shape(); this.rings(0.3); this.play('way-comes', null, 0.9); this.moves(4); this.walks.clear(); this.aware.clear(); break;
+      case 'woke': this.echoAt = this.shape(); this.rings(0.3); this.play('wake'); this.moves(4); this.walks.clear(); this.aware.clear(); break;
       case 'opened': { if (n.id === 'pillar-plumb') { this.play('plumb-falls'); break; }
         // A wall that turns over and lies as a slope lands after a little more than a second.
         if (w.areas.some((a) => a.floors.some((f) => f.door === n.id))) { this.play('drop-loose'); this.after(1.1, 'drop-wardrobe'); break; }
@@ -870,7 +874,7 @@ export class Ear {
       if (this.over || this.airLoading !== to) return; this.airLoading = '';
       const long = !this.air ? 1.5 : this.w.here !== this.land ? 5 : 2.5, was = this.wind;
       if (was) this.old.push({ l: was, v: was.volume, name: this.air, t: 0, long });
-      this.air = to; this.land = this.w.here ?? ''; this.airV = was ? this.airV : 0; this.turn = { t: 0, long }; this.idle.set(to, 0); this.wind = this.ctx.audio.loop(to, { volume: 0 });
+      this.air = this.echoAt = to; this.land = this.w.here ?? ''; this.airV = was ? this.airV : 0; this.turn = { t: 0, long }; this.idle.set(to, 0); this.wind = this.ctx.audio.loop(to, { volume: 0 });
     }).catch(() => { if (this.airLoading === to) this.airLoading = ''; });
   }
   /** Is there furniture above his head, or the boards that were laid over it? */
@@ -881,7 +885,12 @@ export class Ear {
       let left = 0, right = 0; f.p.forEach(([x, z], i) => { const [X, Z] = f.p[(i + 1) % f.p.length], side = (X - x) * (h.z - z) - (Z - z) * (h.x - x); if (side > 0) left++; else if (side < 0) right++; }); return !left || !right;
     }));
   }
+  /** The place whose echo it is, and what answers now. */
+  private echoAt = ''; private echo = '';
+  /** Nothing answers in the silence after the shadow. */
+  private rings(fade = 1.5): void { const k = this.void ? undefined : ANSWERS[this.echoAt]; if ((k ?? '') === this.echo) return; this.echo = k ?? ''; this.ctx.audio.echo(k ? ECHO[k] : null, fade); }
   private place(dt: number): void {
+    this.rings();
     if ((this.airT -= dt) <= 0) {
       this.airT = 0.7; const s = this.shape();
       // Only a place one stays in changes the air.

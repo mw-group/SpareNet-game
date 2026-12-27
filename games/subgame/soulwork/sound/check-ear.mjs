@@ -17,6 +17,7 @@ function listener(kinds = []) {
     play: (n, o = {}) => { ok(SOUNDS[n], 'no sound ' + n); ok(!gone.has(n), 'played, but not in memory: ' + n); ok(!(o.volume > 1) && o.volume > 0, `volume of ${n}: ${o.volume}`); log.push({ t, n, v: o.volume ?? 1, r: o.rate ?? 1 }); },
     music: (n, o = {}) => { song = n; gone.delete(n); ok(n === null || MUSIC[n], 'no music ' + n); log.push({ t, music: n, v: o.volume ?? 1, fade: o.fade ?? 0 }); },
     loop: (n, o = {}) => { gone.delete(n); ok(SOUNDS[n], 'no loop ' + n); const l = { n, from: t, to: null, line: [], volume: o.volume ?? 1, rate: 1, playing: true, stop() { l.to ??= t; } }; loops.push(l); ok(loops.filter((q) => q.to === null).length <= 8, 'more than 8 loops'); return l; },
+    echo: (e, fade = 1.5) => { ok(!e || e.seconds > 0 && e.level > 0 && e.level <= 4, 'echo'); log.push({ t, echo: e, fade }); },
   } };
   return { ctx, log, loops, gone, at: (now) => { t = now; for (const l of loops) if (l.to === null && (!l.line.length || Math.abs(l.line.at(-1)[1] - l.volume) > 0.01)) l.line.push([+t.toFixed(2), +l.volume.toFixed(3)]); } };
 }

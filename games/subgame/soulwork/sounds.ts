@@ -961,5 +961,6 @@ let calls = 0;
 export function hear(ctx: Ctx, name: string, options?: { volume?: number; rate?: number }): void {
   const n = SEVERAL[name];
   if (n) { last[name] = ((last[name] ?? 0) + 1 + ((calls++ * 5) >> 2) % Math.max(1, n - 1)) % n; name += last[name] + 1; }
-  ctx.audio.play(name, options);
+  // The menus and the notes are not in the place he stands in.
+  ctx.audio.play(name, name.startsWith('ui-') ? { ...options, echo: 0 } : options);
 }
