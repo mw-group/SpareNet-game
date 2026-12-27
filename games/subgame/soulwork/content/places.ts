@@ -219,7 +219,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   // ═════════ The eighth area, the Chain: docs/CHAIN.md ═════════
   'rest-link': { name: ['The Fourth Link', '四つめの輪', '第四环'] },
   'foe-listener': { name: ['The Listener', '聞き耳', '贴着听的'] },
-  'foe-linked': { name: ['The Hand-over-Hand', '手つなぎ', '一个拉一个的'] },
+  'foe-linked': { name: ['The Hand-over-Hand', '人つなぎ', '一个拉一个的'] },
   'foe-scraper': { name: ['The Rust-Scraper', '錆落とし', '刮锈的'] },
   'board-noise': { text: ['The chain makes no noise. Residents who hear one are asked to sleep.', '鎖は、鳴っていない。聞こえた住民は、眠ること', '链子没有响。听见响声的居民，请睡觉。'] },
   'board-count': { text: ['This chain has seven links. Please do not count them from below.', 'この鎖の輪は、七つである。下から数えないこと', '本链共七环。请不要从下往上数。'] },
@@ -250,7 +250,7 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'board-under': { text: ['Reports go under the door. There is no need to knock.', '報告は、戸の下から入れること。叩くには及ばない', '报告请从门缝塞进去。不必敲门。'] },
   'board-silence': { text: ['No answer means that all is well.', '返事のないのは、無事のしるしである', '没有回话，就是没有事。'] },
   'look-kneel': { text: ['Two hollows in the stone before the door, side by side.\nThey are the width of a pair of knees.', '戸の前の石に、くぼみが二つ並んでいる。\n両膝の幅だ。', '门前的石头上，并排两个凹。\n是跪出来的。'] },
-  'look-heap': { text: ['Paper, from the floor to the ceiling.\nNot one sheet has been unfolded.', '床から天井まで、紙。\n開かれたものは、一枚もない。', '从地上堆到天花板，全是纸。\n没有一张打开过。'] },
+  'look-heap': { text: ['Paper, from the floor to the ceiling.\nNot one sheet has ever been turned.', '床から天井まで、紙。\nめくられたものは、一枚もない。', '从地上堆到天花板，全是纸。\n一张也没有翻动过。'] },
   'look-lastline': { text: ['Small letters, cut into the rim of the pan. "One, empty."\nIt has not been struck out.', '皿の縁に、小さな字が彫ってある。「空、ひとつ」\n消されては、いない。', '盘沿上刻着一行小字：“空的一个。”\n没有划掉。'] },
   'look-release': { text: ['An iron pin through the axle, with a plate beside it.\n"Once drawn, everything goes back where it came from."', '軸を貫く、鉄の留め栓。脇に、銘板がある。\n「抜けば、すべて、もとの所へ帰る」', '转轴上插着一根铁销，旁边一块小铜牌。\n“拔出以后，各归各处。”'] },
   'look-lastpin': { text: ['The whole chain hangs from this one nail.', '鎖は、ぜんぶ、この釘一本に掛かっている。', '整条链子，都挂在这一颗钉上。'] },
