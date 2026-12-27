@@ -14,7 +14,7 @@ const AHEAD = 13, AWAY = 34, FOLK = 60;
 const EVERY = 0.2, STAYS = 6, FEW = 2;
 
 /** The files of a foe. */
-export const filesOf = (kind: string): string[] => (kind === 'household' ? FAMILY.filter((n) => MODELS[n]) : FIGURES[kind] ? [FIGURES[kind].model, FIGURES[kind].twin].filter((n): n is string => !!n) : []);
+export const filesOf = (kind: string): string[] => (kind === 'household' ? FAMILY.filter((n) => MODELS[n]) : FIGURES[kind] ? [FIGURES[kind].model, FIGURES[kind].twin, ...(FIGURES[kind].arms ?? [])].filter((n): n is string => !!n) : []);
 export const folkOf = (who: string): string[] => (PEOPLE[who] ? [PEOPLE[who].model] : []);
 export const heldOf = (names: (string | undefined)[]): string[] => names.map((n) => 'held-' + n).filter((n) => MODELS[n]);
 /** The files of the clothes he has on, of those that have one. */

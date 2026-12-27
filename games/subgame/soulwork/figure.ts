@@ -45,6 +45,8 @@ const ELSE: Record<string, string> = {
 };
 /** Hands that hold something the file has itself: the item and the name of its mesh. */
 const OWN: Record<string, string> = { sword: 'sword' };
+/** The weapons that are in the shadow's file of weapons. */
+const INKED = ['sword', 'hook', 'pole', 'maul', 'shears', 'pendulum', 'coat-stand', 'rule', 'minute-hand', 'plumb', 'ladle', 'casting-spike', 'hand-scale', 'hand-scale-swung', 'smoothing-iron', 'prop-post', 'push-board', 'rope-spool', 'rust-knife', 'lead-cutter', 'kindling-axe'];
 
 /** How a shield sits on the left hand, as turns in degrees: before a raised arm, along the leg on a hanging one, upright on a bent one. */
 const RAISED = [45, 0, 0], HANGING = [-90, 90, 0], BENT = [0, 0, -45], OVER = [-45, 0, 0], BACK_OF_ARM = [63, 90, 0];
@@ -108,8 +110,20 @@ export class Figure {
   private shape: Shape; private phase = -1; private woke = true; private shed = 0; private sit = -1;
   /** He takes the shadow off the scale: on him and on it. */
   down: LiftDown | null = null;
-  /** The shadow has the motions of whatever he holds, and nothing in its own hands. */
-  copies(name: string): void { if (this.held.right !== name) { this.held.right = name; this.known.clear(); } }
+  /** The shadow has whatever he holds: its motions, and the thing itself in ink (art/inkarms.mjs). Of a weapon that is not among them it has the motions alone. */
+  copies(name: string): void {
+    if (this.held.right === name) return; this.held.right = name; this.known.clear(); const files = this.shape.arms; if (!files) return;
+    const arm = this.tool.right ??= this.stage.add(files[0], { parent: this.man.joint('gripR') }), line = this.line; for (const n of INKED) arm.show('ink-' + n, n === name); arm.visible = true;
+    if (name === 'plumb') this.line ??= this.stage.add(files[1], { parent: this.root, visible: false }); else if (line) { line.remove(); this.line = null; }
+  }
+  /** How much of its weapon is there, 0 to 1. While it lifts up its hands they are empty: the weapon has run out like ink, and comes back as they go down. */
+  private armed = 0;
+  private bares(b: Body, dt: number, cut: Cut | null): void {
+    const arm = this.tool.right; if (!arm) return;
+    const bare = !!this.down || b.stance === 'dead' || (b.stance === 'act' && (b.move === 'asks' ? b.t < 4.2 : b.move === 'goes-down' || b.move === 'waits')), k = this.armed = Math.max(0, Math.min(1, this.armed + (bare ? -dt : dt) / 0.4));
+    arm.scale(Math.max(0.001, k), Math.max(0.001, k * (2 - k)), Math.max(0.001, k));
+    if (this.held.right === 'hand-scale') { const out = b.stance === 'act' && !!cut && cut.reach > 0 && b.t > cut.hit - 0.04 && b.t < cut.hit + 0.08; arm.show('ink-hand-scale-swung', out); arm.show('ink-hand-scale', !out); }
+  }
   /** Takes the motions out of a file that has nothing but motions, for the same bones. Until then he moves as with the sword. */
   learns(file: string): void { this.man.learn(file); this.known.clear(); }
   /** Caught by a hook it is pulled over the ground, else held. */
@@ -173,7 +187,7 @@ export class Figure {
   private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); if (q.hides) this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; this.top = this.hop = this.ahead = 0; this.wasTop = false; if (this.shape.foe?.falls) this.show(this.shape.foe.falls); }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; this.top = this.hop = this.ahead = 0; this.wasTop = false; this.armed = 0; if (this.shape.foe?.falls) this.show(this.shape.foe.falls); }
   /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
   nudge(to: number, by: number, back = 14): void { this.nod = by; this.nodTo = to; this.nodBack = back; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
@@ -460,6 +474,7 @@ export class Figure {
     const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall' && !this.still && !this.perch; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
     // Carried, it is where his hands are; then it runs out on the ground, and nothing of it stays.
+    if (this.shape.arms) this.bares(b, dt, cut);
     if (this.shape.ink) { if (c) { r.x = c.x; r.y = c.y; r.z = c.z; r.ry = c.face; } r.scale(this.size * (1 + 0.25 * out), this.size * Math.max(0.004, 1 - out), this.size * (1 + 0.25 * out)); if (out >= 1) this.visible = false; }
   }
 }
