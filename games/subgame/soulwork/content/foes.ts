@@ -816,4 +816,7 @@ const shadow: Sort = {
 };
 
 const foes: Record<string, Sort> = { tethered, leadback, hookarm: hooker, swallower, shutin, catcher, rummager, household, leaner, recarver, caller, straightener, striker, ladler, miscast, trimmer, weigher, underfloor, hungout, paving, turntaker, sunk, allbearer, inverted, sweeper, knotter, gatherer, listener, linked, 'linked-one': linkedOne, scraper, unsettled, planted, copyist, 'copyist-still': still, shadow };
+/** The foes first met in areas four to six: by then he has grown faster than they have (docs/NUMBERS.md 19), so each of their blows takes this much more. Only the damage: what a blow does to his footing and what it costs to hold it off stay as they are written above. */
+const HARDER = 1.25;
+for (const id of ['weigher', 'hungout', 'underfloor', 'paving', 'turntaker', 'ladler', 'miscast', 'trimmer', 'striker', 'sunk']) for (const m of Object.values(foes[id].moves)) m.damage = Math.round(m.damage * HARDER);
 export default foes;
