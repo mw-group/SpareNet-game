@@ -1,5 +1,5 @@
 // Whose files are there. A body from a file keeps a large picture on the graphics card, so only those are fetched that the hero can come upon soon or
-// that can be seen from here; the others are let go after a while. Weapons are there only while they are in his hands.
+// that can be seen from here; the others are let go after a while. Weapons and clothes are there only while he has them on.
 
 import type { Ctx } from '../../../engine/api/core';
 import type { Stage3D } from '../../../engine/api/stage3d';
@@ -17,6 +17,8 @@ const EVERY = 0.2, STAYS = 6, FEW = 2;
 export const filesOf = (kind: string): string[] => (kind === 'household' ? FAMILY.filter((n) => MODELS[n]) : FIGURES[kind] ? [FIGURES[kind].model, FIGURES[kind].twin].filter((n): n is string => !!n) : []);
 export const folkOf = (who: string): string[] => (PEOPLE[who] ? [PEOPLE[who].model] : []);
 export const heldOf = (names: (string | undefined)[]): string[] => names.map((n) => 'held-' + n).filter((n) => MODELS[n]);
+/** The files of the clothes he has on, of those that have one. */
+export const wearOf = (worn: Record<string, string | null | undefined>): string[] => ['head', 'body', 'arms', 'legs'].map((n) => 'wear-' + worn[n]).filter((n) => MODELS[n]);
 /** Somebody who may be needed: `far` for a foe of whose area one sees only the rock, `folk` for people, who are seen from any height. */
 export interface Who { files: string[]; at: Spot; far?: boolean; folk?: boolean }
 export const wanted = (q: Who, h: Spot): boolean => Math.hypot(q.at.x - h.x, q.at.z - h.z) < (q.folk ? FOLK : q.far ? AWAY : AWAKE) + AHEAD && (!!q.folk || Math.abs(q.at.y - h.y) < STOREY + 3);
@@ -33,7 +35,7 @@ const close = (q: Who, h: Spot): boolean => wanted(q, h) && Math.hypot(q.at.x - 
 export function first(areas: Area[], hero: Spot, worn: Record<string, string | null | undefined>): string[] {
   const at = (a: readonly number[]): Spot => ({ x: a[0], y: a[1], z: a[2] });
   const all = areas.flatMap((a): Who[] => [...a.foes.map((f) => ({ files: filesOf(f.kind), at: at(f.at) })), ...a.people.map((p) => ({ files: folkOf(p.who), at: at(p.at), folk: true }))]);
-  return [...new Set([...all.filter((q) => close(q, hero)).flatMap((q) => q.files), ...heldOf([worn.right ?? undefined, worn.left ?? undefined])])];
+  return [...new Set([...all.filter((q) => close(q, hero)).flatMap((q) => q.files), ...heldOf([worn.right ?? undefined, worn.left ?? undefined]), ...wearOf(worn)])];
 }
 
 export class Near {

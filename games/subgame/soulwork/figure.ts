@@ -68,8 +68,8 @@ const LENT: Record<string, Record<string, string>> = {
   'push-board': { light1: 'pole-light1', heavy: 'pole-poke', 'run-hit': 'pole-run-hit' }, 'rope-spool': { ...SMALL, light1: 'axe-light1', light3: 'axe-light3', heavy: 'axe-light3', 'run-hit': 'axe-run-hit', 'roll-hit': 'axe-roll-hit' },
 };
 
-/** Sets of clothes that are parts of the hero's file, and what each place shows without them. */
-const SETS = ['robe'], COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
+/** The places he wears something, and what each shows without it. */
+const COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
 
 /** Clips whose ground is the ceiling. */
 const UPSIDE = new Set(['clings', 'crawls', 'notice', 'drop', 'drop-hold', 'hurt', 'arrives']);
@@ -175,21 +175,22 @@ export class Figure {
   /** The height of a seat he rides on, over what he stands on; 0: none. */
   perch = 0;
   // What is in its hand is an area's model: going only along with the body, it would count as still there in this frame, and the area could not let the model go.
-  remove(): void { for (const pair of this.junk) for (const it of pair) it.remove(); this.root.remove(); this.shadow.remove(); }
+  remove(): void { for (const pair of this.junk) for (const it of pair) it.remove(); for (const q of Object.values(this.garb)) q?.it.remove(); this.garb = {}; this.root.remove(); this.shadow.remove(); }
 
-  /** What it wears, slot by slot: a set that its file holds as parts of their own stands in for the clothes of that place. */
-  private clad: Record<string, string> = {};
+  /** What he wears, slot by slot: a piece that has a file of its own (art/wear.py) hangs on his bones in place of what his body is made with there. */
+  private clad: Record<string, string> = {}; private garb: Record<string, Faint | null> = {};
+  /** The files must be there. The new piece comes and the old one goes in the same frame. */
   dress(worn: Record<string, string>): void {
     for (const [slot, own] of COVERS) {
-      const id = worn[slot] ?? '', set = id.slice(0, id.lastIndexOf('-')), now = SETS.includes(set) && this.parts.has(set) ? set : ''; if (this.clad[slot] === now) continue; this.clad[slot] = now;
-      this.whole.show(own, !now); for (const q of SETS) if (this.parts.has(q)) this.whole.show(`${q}-${slot}`, q === now);
+      const file = MODELS['wear-' + worn[slot]] ? 'wear-' + worn[slot] : ''; if (this.clad[slot] === file) continue; this.clad[slot] = file;
+      const old = this.garb[slot]; this.garb[slot] = file ? this.faded(this.stage.add(file, { on: this.man }), file) : null; old?.it.remove(); this.whole.show(own, !file);
     }
   }
 
   /** The same things as their files know them: they grow faint together when the eye is close behind him. */
   private whole: Faint; private in: Record<string, Faint | null> = { right: null, left: null }; private thrown: Faint | null = null; private step = 0;
   private faded(it: Thing, model: string): Faint { const f = new Faint(it, model); f.at(this.step); return f; }
-  faint(step: number): void { if (step === this.step) return; this.step = step; for (const f of [this.whole, this.in.right, this.in.left, this.thrown, this.flask?.belt, this.flask?.hand]) f?.at(step); }
+  faint(step: number): void { if (step === this.step) return; this.step = step; for (const f of [this.whole, this.in.right, this.in.left, this.thrown, this.flask?.belt, this.flask?.hand, ...Object.values(this.garb)]) f?.at(step); }
 
   hold(right: string, left: string): void {
     for (const [side, name] of [['right', right], ['left', left]] as const) {

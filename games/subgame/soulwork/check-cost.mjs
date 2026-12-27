@@ -7,7 +7,7 @@ registerHooks({ resolve(spec, ctx, next) { return next(spec.startsWith('.') && !
 /** The most a picture may have. SCREEN: what the bars, words and buttons on the screen draw, counted in the game. FIGHT: kept free for foes that have come together, blows, sparks and dust. MEMORY: megabytes of pictures on the graphics card, among them PAGES for the interface and LEFT for files that go only some seconds after he has left. */
 const PAGES = 15, LEFT = 6, TRIS = { gate: 100000, field: 95000, pillar: 95000, street: 95000, foundry: 95000, low: 95000, high: 95000, chain: 95000, mud: 95000, beam: 95000 }, DRAWS = 150, MEMORY = 150, SCREEN = 22, FIGHT = { tris: 4000, draws: 7 };
 const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args.splice(i, 2)[1]; }, all = args.includes('--all'); if (all) args.splice(args.indexOf('--all'), 1); const STEP = Number(flag('step', 8));
-const { parts } = await import('./parts.ts'), { World, fresh } = await import('./world.ts'), gear = await import('./gear/gear.ts'), { Scene } = await import('./scene.ts'), { Eye } = await import('./camera.ts'), { MODELS, IMAGES, ALWAYS } = await import('./models.ts'), { needs } = await import('./scene.ts'), { filesOf, folkOf, wanted, seen: sent } = await import('./near.ts');
+const { parts } = await import('./parts.ts'), { World, fresh } = await import('./world.ts'), gear = await import('./gear/gear.ts'), { Scene } = await import('./scene.ts'), { Eye } = await import('./camera.ts'), { MODELS, IMAGES, ALWAYS } = await import('./models.ts'), { needs } = await import('./scene.ts'), { filesOf, folkOf, wearOf, wanted, seen: sent } = await import('./near.ts');
 const get = async (n) => (await import(`./content/${n}.ts`)).default, areas = process.env.AREAS ? (await import(process.env.AREAS)).default : await get('areas'), tables = { gear: await get('gear'), blows: await get('blows'), foes: await get('foes') };
 const RAD = Math.PI / 180;
 
@@ -42,12 +42,14 @@ function weigh(name) {
   if (MODELS[name]) { const d = asset(MODELS[name]), size = d.readUInt32LE(12), j = JSON.parse(d.subarray(20, 20 + size)); for (const q of j.images ?? []) { const v = j.bufferViews[q.bufferView], at = 28 + size + (v.byteOffset ?? 0), s = measure(d.subarray(at, at + v.byteLength)); add(s, s.every(two)); } }
   weights.set(name, n); return n;
 }
+/** What he wears is the first there is, or WORN=plate-head,plate-body,... */
+const WORN = Object.fromEntries((process.env.WORN ?? '').split(',').filter(Boolean).map((n) => [n.slice(n.lastIndexOf('-') + 1), n]));
 /** What stays, what the areas need, and whoever may be met or seen from here. */
 const landOf = (l) => [...new Set([...ALWAYS, ...l.flatMap((q) => needs(q))])];
 const whoIn = (l) => l.flatMap((a) => { const at = (q) => ({ x: q.at[0], y: q.at[1], z: q.at[2] }); return [...a.foes.map((f) => ({ files: filesOf(f.kind), at: at(f) })), ...a.people.map((p) => ({ files: folkOf(p.who), at: at(p), folk: true }))]; });
 /** Who can be there together with this one: its neighbours that are always there, and one of the others at a time (World.about). */
 const mates = (a) => { const by = (l) => l.map((id) => areas.find((q) => q.id === id)).filter(Boolean); if (!a.sees) { const [p, q, ...more] = a.next; return [by([p, q].filter(Boolean)), ...more.flatMap((m) => [[p, m], [q, m]].map(by))].filter((l, i) => !i || l.length === 2); } const more = by(a.next.filter((id) => !a.sees.includes(id))); return more.length ? more.map((q) => [...by(a.sees), q]) : [by(a.sees)]; };
-const card = (hero, ground, land, who) => { const l = [...new Set([...land, 'held-maul', 'held-lid', 'held-pillow', ...who.filter((q) => wanted(q, hero) && sent(q, hero, ground)).flatMap((q) => q.files)])]; return { mb: l.reduce((n, q) => n + weigh(q), PAGES + LEFT), l }; };
+const card = (hero, ground, land, who) => { const l = [...new Set([...land, 'held-maul', 'held-lid', 'held-pillow', ...wearOf(WORN), ...who.filter((q) => wanted(q, hero) && sent(q, hero, ground)).flatMap((q) => q.files)])]; return { mb: l.reduce((n, q) => n + weigh(q), PAGES + LEFT), l }; };
 
 // ───────── What a built model holds ─────────
 /** How many pieces a triangle is cut into, by the rule of the stage: the longest side is halved until it is short enough. */
@@ -72,7 +74,7 @@ function built(list, look) {
 // ───────── The stage that counts ─────────
 class Thing {
   x = 0; y = 0; z = 0; rx = 0; ry = 0; rz = 0; visible = true; clip = ''; playing = false; time = 0; speed = 1; size = [1, 1, 1]; kids = new Set(); hidden = new Set(); clips = [];
-  constructor(stage, name, def = {}) { this.stage = stage; for (const k of ['x', 'y', 'z', 'rx', 'ry', 'rz']) if (def[k] !== undefined) this[k] = def[k]; if (def.scale !== undefined) this.scale(def.scale); if (def.visible === false) this.visible = false; this.held = !!def.held; this.up = def.parent ?? stage.root; this.up?.kids.add(this); if (name) this.model(name); }
+  constructor(stage, name, def = {}) { this.stage = stage; for (const k of ['x', 'y', 'z', 'rx', 'ry', 'rz']) if (def[k] !== undefined) this[k] = def[k]; if (def.scale !== undefined) this.scale(def.scale); if (def.visible === false) this.visible = false; this.held = !!def.held; this.up = def.on ?? def.parent ?? stage.root; this.up?.kids.add(this); if (name) this.model(name); }
   model(name) { this.name = name; const m = this.stage.models.get(name); if (m) this.meshes = [m]; else { const f = file(name); this.meshes = f.meshes; this.clips = f.clips; } }
   scale(x, y = x, z = x) { this.size = [x, y, z]; } remove() { this.up?.kids.delete(this); } play(clip) { this.clip = clip; } show(part, on) { if (on) this.hidden.delete(part); else this.hidden.add(part); }
   joint() { return new Thing(this.stage, null, { parent: this }); } feet() {}
@@ -96,13 +98,12 @@ const ctx = { use: () => stage, time: { wait: async () => {} }, load: async () =
 const doors = areas.flatMap((a) => a.doors.map((d) => d.id)); let faults = 0;
 for (const area of areas) if (!args.length || args.includes(area.id)) for (const with_ of mates(area)) {
   const here = [area, ...with_], land = landOf(here), who = whoIn(here), name = here.map((a) => a.id).join(' + ');
-  // What he wears is the first there is.
-  const world = new World(parts(tables), here, { ...fresh(''), ...gear.freshGear(), done: doors, lit: areas.flatMap((a) => a.rests.map((r) => r.id)), area: area.id, restArea: area.id, bag: { sword: 1, lid: 1, 'rags-body': 1 }, worn: { right: 'sword', left: 'lid', body: 'rags-body' } }), hero = world.hero;
+  const world = new World(parts(tables), here, { ...fresh(''), ...gear.freshGear(), done: doors, lit: areas.flatMap((a) => a.rests.map((r) => r.id)), area: area.id, restArea: area.id, bag: { sword: 1, lid: 1, 'rags-body': 1 }, worn: { right: 'sword', left: 'lid', body: 'rags-body', ...WORN } }), hero = world.hero;
   stage.root.kids.clear(); stage.models.clear(); const scene = new Scene(ctx, world, () => null), /* Nothing is fetched here: whoever would be sent for is there. */ _ = Object.assign(scene.near, { has: () => true, update() {} }), eye = new Eye(), spots = [], had = new Set();
   const put = (x, z, top) => { const y = world.ground.floorAt(x, z, top + 0.3); if (y === null || y === undefined || y < top - 3) return; const k = [x, y, z].map((v) => Math.round(v / 2)).join(); if (!had.has(k)) { had.add(k); spots.push([x, y, z]); } };
   for (const f of area.floors) { const xs = f.p.map((q) => q[0]), zs = f.p.map((q) => q[1]), top = Math.max(...f.p.map((q) => q[2])), x0 = Math.min(...xs), z0 = Math.min(...zs), x1 = Math.max(...xs), z1 = Math.max(...zs); for (let x = Math.ceil(x0 / STEP) * STEP; x <= x1; x += STEP) for (let z = Math.ceil(z0 / STEP) * STEP; z <= z1; z += STEP) put(x, z, top); put((x0 + x1) / 2, (z0 + z1) / 2, top); }
   /** What the scene draws has to be among the files that are fetched for these areas, or the game stops where one enters. */
-  const missing = () => { const l = [...drawn].filter((n) => !land.includes(n) && !ALWAYS.includes(n) && !who.some((q) => q.files.includes(n)) && !/^held-/.test(n)); if (l.length) { faults += l.length; console.log(`FAULT ${name}: drawn but never fetched: ${l.join(' ')}`); } drawn.clear(); };
+  const missing = () => { const l = [...drawn].filter((n) => !land.includes(n) && !ALWAYS.includes(n) && !who.some((q) => q.files.includes(n)) && !/^(held|wear)-/.test(n)); if (l.length) { faults += l.length; console.log(`FAULT ${name}: drawn but never fetched: ${l.join(' ')}`); } drawn.clear(); };
   const rows = []; let full = { mb: 0 };
   for (const s of spots) { world.walk.put(hero, ...s, 0); world.look(); world.take(); if (world.here !== area.id || (!area.sees && area.next.length > 2 && !with_.every((q) => world.about(area).includes(q.id)))) continue; /* not all of these are there together at this place */ const c = card(hero, world.ground, land, who); if (c.mb > full.mb) full = { ...c, s };
     for (let k = 0; k < 8; k++) { hero.face = k * 45; eye.behind(hero); eye.yaw = k * 45; for (let i = 0; i < 4; i++) { eye.update(1 / 60, hero, world.ground, null, { x: 0, y: 0 }, false); scene.update(0.05, eye.look, eye.room, null, world.deeds.worn, 0.05); } const l = seen(); rows.push({ s, way: k * 45, tris: l.reduce((n, q) => n + q[1], 0) + FIGHT.tris, draws: l.length + SCREEN + FIGHT.draws, l }); } }

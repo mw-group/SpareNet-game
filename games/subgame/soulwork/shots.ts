@@ -325,7 +325,7 @@ export class Reel {
   }
   /** He is in his own clothes and has nothing in his hands; the first of these moves that he has. */
   private shows([x, y, z]: V, yaw: number, clips: string[], washes = false): void {
-    const { scene, world } = this.q, f = new Figure(scene.stage, 'hero', FIGURES.hero, world.hero.tall), own = f as unknown as Body, m = own.man; this.man = own; f.hold('', ''); f.dress(world.deeds.worn as Record<string, string>);
+    const { scene, world } = this.q, f = new Figure(scene.stage, 'hero', FIGURES.hero, world.hero.tall), own = f as unknown as Body, m = own.man; this.man = own; f.hold('', ''); f.dress(scene.clothes);
     f.root.x = x; f.root.y = y; f.root.z = z; f.root.ry = yaw; own.shadow.x = x; own.shadow.y = y + 0.03; own.shadow.z = z; own.shadow.scale(0.45, 1, 0.45); const turns = washes && m.clips.includes('wash');
     m.play(turns ? 'wash' : clips.find((c) => m.clips.includes(c)) ?? m.clips[0], { loop: !turns, fade: 0 }); if (turns) { this.inHand = scene.stage.add('end-bowl', { parent: m.joint('gripL'), ...IN_HAND }); m.speed = 0; }
   }
