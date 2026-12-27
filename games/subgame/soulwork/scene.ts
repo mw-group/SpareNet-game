@@ -551,7 +551,7 @@ export class Scene {
       if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
       if (of?.now && !p.clip) { p.idle = this.speaker === p.place.who ? 0 : (p.idle ?? 0) + dt; if (p.idle > of.now[1]) { p.idle = 0; p.clip = of.now[0]; p.t = 0; } }
       if (p.clip && (p.t += dt) > (ONCE[p.clip] ?? 2.4)) p.clip = '';
-      const clip = p.clip || (this.speaker === p.place.who ? 'talk' : b && p.given ? 'holds' : 'stay') + (p.given && !(b && this.speaker !== p.place.who) ? '2' : ''), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: 0.25 });
+      const clip = p.clip || (of?.rises && w.did(of.rises) ? 'stand' : this.speaker === p.place.who ? 'talk' : b && p.given ? 'holds' : 'stay') + (p.given && !(b && this.speaker !== p.place.who) ? '2' : ''), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: name === 'stand' ? 1 : 0.25 });
       const g = of?.gift; if (g) man.show(g.mesh, p.clip === g.clip && p.t > g.seen[0] && p.t < g.seen[1]);
       if (b) { const up = !!p.given && (p.clip !== b.clip || p.t >= b.at); man.show(b.block, !up); man.show(b.load, up); }
     }

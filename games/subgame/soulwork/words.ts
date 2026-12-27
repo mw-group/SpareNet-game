@@ -36,7 +36,7 @@ export const WORDS: Record<string, Line> = {
   burden: ['Burden', '重さ', '负担'], b0: ['Light', '軽い', '轻'], b1: ['Steady', '安定', '稳'], b2: ['Heavy', '重い', '沉'], b3: ['Pressed down', '潰れそう', '压住了'],
   // What the hand can do
   'do-raise': ['Lift it down', '抱き下ろす', '抱下来'],
-  'do-rest': ['Rest', '休む', '休息'], 'do-light': ['Light the lamp', '灯をともす', '点亮秤灯'], 'do-door': ['Open', '開ける', '打开'], 'do-ladder': ['Climb', 'はしご', '爬梯子'], 'do-lift': ['Step on', '乗る', '站上去'], 'do-call': ['Pull the rope', '縄を引く', '拉绳子'], 'do-item': ['Take', '拾う', '拾取'], 'do-chest': ['Open', '開ける', '打开'], 'do-talk': ['Speak', '話す', '交谈'], 'do-read': ['Look closer', 'よく見る', '细看'], 'do-weight': ['Take up your weight', '重みを拾う', '捡回重量'],
+  'do-rest': ['Rest', '休む', '休息'], 'do-light': ['Light the lamp', '灯をともす', '点亮秤灯'], 'do-door': ['Open', '開ける', '打开'], 'do-ladder': ['Climb', 'はしご', '爬梯子'], 'do-lift': ['Step on', '乗る', '站上去'], 'do-seat': ['Sit down', '座る', '坐上去'], 'do-call': ['Pull the rope', '縄を引く', '拉绳子'], 'do-item': ['Take', '拾う', '拾取'], 'do-chest': ['Open', '開ける', '打开'], 'do-talk': ['Speak', '話す', '交谈'], 'do-read': ['Look closer', 'よく見る', '细看'], 'do-weight': ['Take up your weight', '重みを拾う', '捡回重量'],
   // What is told
   lit: ['The lamp burns', '灯がともった', '秤灯亮了'], locked: ['Locked.', '鍵がかかっている。', '锁着。'], 'other-side': ['It does not open from this side.', 'こちら側からは開かない。', '从这一边打不开。'],
   // The same of a ladder nobody has let down yet, and of a basket that is still tied up.

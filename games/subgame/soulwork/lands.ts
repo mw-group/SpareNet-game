@@ -52,6 +52,9 @@ const CX = 300, UP = 23.8, OUT = 18.75, W = 6;
 const SIDE = [0, 1, 1, -1, -1, 1, 1, -1];
 /** From x0, y0, where it stands upright, to x1, y1, where it lies level. */
 const arc = (x0: number, y0: number, x1: number, y1: number, n = 6): [number, number][] => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI / 2; return [x0 + (x1 - x0) * (1 - Math.cos(a)), y0 + (y1 - y0) * Math.sin(a)]; });
+/** Three joints one can reach (map/areas/chain.mjs lays what is between the iron): a bar along the foot of the wall, and one that comes out of the wall and rests across it. Where it stands, which wall, how high the upper one lies. */
+const JOINTS: Blocks = ([[304.4, 5, 1, 0.9], [299.2, 5 + 2 * UP, 1, 1.46], [304.4, 5 + 4 * UP, -1, 0.87]] as const).flatMap(([x, y, d, h]): Blocks => [
+  { look: 'iron', round: [0.42, 0.42, 2.6], at: [x, y, d * 5.62], turn: [0, 0, 90] }, { look: 'iron', round: [0.27, 0.27, 1.3], at: [x, y + h, d * 5.5], turn: [90, 0, 0] }, { look: 'bright', round: [0.29, 0.29, 0.12], at: [x, y + h, d * 5.0], turn: [90, 0, 0] }]);
 export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
   const y = 5 + UP * (k - 1), turn: V = [0, k % 2 ? 0 : -90, 0], at = (a: number, h: number, b: number): V => (k % 2 ? [CX + a, y + h, b] : [CX - b, y + h, a]);
   const bow = (foot: number, top: number): Blocks[number] => { const one = [...arc(-OUT, foot, 0, top), ...arc(OUT, foot, 0, top).reverse().slice(1)]; return { look: 'iron', plate: [top > foot ? one.reverse() : one, W * 2 + 0.5], at: at(0, 0, 0), turn }; };
@@ -65,7 +68,7 @@ export const LINKS: Blocks = [1, 2, 3, 4, 5, 6, 7].flatMap((k) => {
     l.push({ look: 'bright', size: [11.3, 0.36, 11.3], at: at(0, 5.4, 0) });
   }
   return l;
-}).concat({ look: 'felt', round: [0.17, 0.15, 0.04], at: [302.6, 77.42, 17.55] }); // the saucer of the flower, wrapped in the last of the felt
+}).concat({ look: 'felt', round: [0.17, 0.15, 0.04], at: [302.6, 77.42, 17.55] }, JOINTS); // the saucer of the flower, wrapped in the last of the felt
 
 /** A slab lying flat: its outline seen from above, so thick, its middle here. */
 const flat = (color: string, outline: [number, number][], thick: number, at: [number, number, number], yaw = 0): Blocks[number] => ({ look: 'cloth', color, plate: [outline, thick], at, turn: [90, yaw, 0] });

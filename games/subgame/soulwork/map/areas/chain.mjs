@@ -75,7 +75,7 @@ function doorway(k) { const below = SIDE[k - 1], mine = SIDE[k], c = -4.5 * mine
 // ───── 1. Out of the dark of the first ladder: a window, and in it all of the low pan underfoot. Nobody. Overhead something is dragged along.
 const dx = 251.5, dy = 65, dz = 2.5, a = build(1, { floor: 'wood', home: [[4.5, 7.5, 0, 3.2]], outer: [[7.6, 10, 0, 2.5]] });
 berth(t, dx, dy, dz, 'e'); door('way', 281.5, -1.4, 281.5, 1.4, 5, 3.1, null);
-sign('board-count', ...a.p(-16, -5.4), a.yaw(0)); item('night-notes', 'night-notes', ...a.p(-2, 5)); sign('look-joint1', ...a.p(5.6, 5), a.yaw(180)); a.block(-14, 3.6, -11.4, 5.4, 0, 0.8, 'table');
+sign('board-count', ...a.p(-16, -5.4), a.yaw(0)); item('night-notes', 'night-notes', ...a.p(-2, 5)); sign('look-joint1', ...a.p(3.1, 4.7), a.yaw(180)); a.block(-14, 3.6, -11.4, 5.4, 0, 0.8, 'table');
 // Outside, under the stairs, a landing: here the basket from the third link comes down.
 a.pad(OUT, 0, 24, 5, 0, 'ironstairs', { thick: 0.3 }); a.low(OUT, 0, 24, 0, 0); a.low(24, 0, 24, 5, 0); a.low(OUT, 5, 24, 5, 0);
 
@@ -89,7 +89,7 @@ b.bare(13.9, -5.2); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
 // ───── 3. The gallery outside, and the wind. The first scraper. From the end of it a basket goes back down to the first link.
 const c = build(3, { home: [[4.6, 7.4, 0, 3.2]] }); c.soft(-5, 1, -1, 5); c.pad(-24, -6, -OUT, 6, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, 6, -8, 9, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, -9, -8, -6, 0, 'ironstairs', { thick: 0.3 });
 c.low(-24, -9, -24, 9, 0); c.low(-24, 9, -8, 9, 0); c.low(-24, -9, -8, -9, 0); c.low(-8, 6.3, -8, 9, 0); c.low(-8, -9, -8, -6.3, 0);
-foe('scrape-1', 'scraper', ...c.p(-21, 4), c.yaw(180)); prop('p-scrapings', ...c.p(-19.3, 4.9), 40); item('flask-more', 'flask-more', ...c.p(-9, 7.6)); item('rust-knife', 'rust-knife', ...c.p(-9, -7.6)); sign('look-joint3', ...c.p(4.4, 5), c.yaw(180));
+foe('scrape-1', 'scraper', ...c.p(-21, 4), c.yaw(180)); prop('p-scrapings', ...c.p(-19.3, 4.9), 40); item('flask-more', 'flask-more', ...c.p(-9, 7.6)); item('rust-knife', 'rust-knife', ...c.p(-9, -7.6)); sign('look-joint3', ...c.p(-0.5, 4.7), c.yaw(180));
 lift('basket', [CX + 21.6, 5, 2.4], [CX + 21.6, base(3), 2.4], 90, { first: 'high' });
 
 // ───── 4. The one that is most like a home. A bed that is a board, a flower, a lamp.
@@ -106,7 +106,7 @@ e.pad(IN + 9, 6, OUT, 9, RISE * 6, 'ironstairs', { thick: 0.3 }); e.low(IN + 9, 
 e.pad(IN, -3, IN + 3, 0.6, RISE * 3, 'wood', { thick: 0.3 }); e.low(IN, 0.5, IN + 3, 0.5, RISE * 3); e.block(IN + 3, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron'); e.block(IN + 0.02, -3.3, IN + 2.98, -3.02, RISE * 3, RISE - 0.3, 'iron');
 { const u = e.at(IN + 2.45, -2.5), v = e.at(IN + 2.45, -3.75); ladder('drawn', [u[0], e.y + RISE * 3, u[1]], [v[0], e.y + RISE * 4, v[1]], e.yaw(180), { first: 'low' }); }
  foe('linked-1', 'linked', ...e.p(IN + 6, 0), e.yaw(270), { carry: e.p(IN + 1.4, -0.8, RISE * 3) }); item('ear-tube', 'ear-tube', ...e.p(IN + 0.6, -0.6, RISE * 3)); item('quilt', 'quilt', ...e.p(IN + 0.6, -1.8, RISE * 3));
-foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); prop('p-scrapings', ...e.p(-12.6, 5.1), 200); prop('p-grips', ...e.p(IN + 6, 0, 8.85), e.yaw(0)); sign('look-joint5', ...e.p(4.4, -5), e.yaw(0));
+foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); prop('p-scrapings', ...e.p(-12.6, 5.1), 200); prop('p-grips', ...e.p(IN + 6, 0, 8.85), e.yaw(0)); sign('look-joint5', ...e.p(3.1, -4.7), e.yaw(0));
 
 // The sill where a flower stood in the last home; here nothing stands on it, and it is wiped.
 e.block(-18.1, -2.4, -17.3, 0, 0, 1, 'counter'); e.bare(-16.8, 3.1);
@@ -146,6 +146,10 @@ item('check-book', 'check-book', 264.2, y, 5.4); sign('look-hatch', 264.6, y, -1
 for (const [k, what, tint] of [[2, 'a', '#b5ab95'], [3, 'b', '#8f8b82'], [4, 'b', '#96826c'], [5, 'c', '#cbbfa6'], [6, 'a', '#b5ab95']]) for (const q of [-1, 1]) for (let i = 0; i < 6; i++) {
   const n = (i * 7 + k * 3 + (q > 0 ? 2 : 0)) % 5; if (!n && i % 2) continue; const l = links[k];
   prop('p-pad-' + (n === 1 ? 'a' : what), ...l.p(q * 5.8, -4.9 + i * 1.95 + n * 0.07, 5.08 - n * 0.012), l.yaw(q > 0 ? 90 : 270) + (n - 2) * 5); t.data.props.at(-1).tint = tint;
+}
+// And three of these joints within reach, at the foot of a wall, where one reads of them: iron along the wall, iron across it (JOINTS in models.ts), and what lies between.
+for (const [q, A, d, high, soft] of [[a, 4.4, 1, 1.4, [['a', -0.5, 0.4, 0.86, 12], ['a', 0.5, 0.41, 0.82, -14], ['a', 0, 0.44, 0.9, 3]]], [c, 0.8, 1, 1.9, [['b', 0, 0.42, 1.15, 2], ['b', 0.03, 0.66, 0.98, -4], ['b', -0.02, 0.86, 0.8, 5], ['b', 0.02, 1.03, 0.62, -3]]], [e, 4.4, -1, 1.4, [['c', -0.4, 0.36, 1.25, 8], ['c', 0.42, 0.36, 1.2, -9]]]]) {
+  q.block(A - 1.3, d > 0 ? 5.5 : -6, A + 1.3, d > 0 ? 6 : -5.5, 0, high, 'unseen'); for (const [n, u, h, size, yaw] of soft) { prop('p-pad-' + n, ...q.p(A + u, d * 5.62, h), q.yaw(d > 0 ? 180 : 0) + yaw, size); t.data.props.at(-1).tint = { a: ['#e9dcc3', '#d9cbb0', '#f3e9d6'], b: ['#cdc0ab', '#a5a09a', '#bfb3a1', '#e2dacb'], c: ['#fff8ec', '#fff8ec'] }[n][soft.findIndex((s) => s[1] === u)]; }
 }
 // What one is to hear (sound/README.md): the joint one walks over, dull where somebody has put something in it, shrill in the last one.
 for (const q of [a, b, c, d, e, f]) t.data.airs.push({ air: 'joint-padded', at: q.p(3, 0, 1), r: 4 });
