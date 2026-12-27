@@ -72,16 +72,16 @@ const hollow = (s, a, b, yaw, dx = 0, dz = 0, more = {}) => {
 /** The rim of a deep one: bent grass that rises round it, so that it holds something. */
 const rim = (s, a, b, yaw, dx, dz, high) => { const x = s.x + dx, z = s.z + dz, l = [[1.02, high], [1.42, 0.02]].map(([k, up]) => round(x, z, a * k, b * k, yaw).map(([X, Z]) => [X, Z, r3(plane(s.q, X, Z) + up)])); for (let i = 0; i < 14; i++) { const j = (i + 1) % 14; t.floor([l[1][i], l[1][j], l[0][j]], 'grass', { thick: 0.04 }); t.floor([l[1][i], l[0][j], l[0][i]], 'grass', { thick: 0.04 }); } };
 /** A hollow the ground itself has: its rim swells up by three centimetres, inside it goes down by fifteen, and so do the feet. The slab it lies in gets a hole for it (`pierce`, at the end),
- *  and over it lies its skin, a finger higher: the wet line inside the rim and the pressed grass (art/hollow.py, which has the same RINGS). `dx` and `dz` move it away from the middle of the slab. */
-const RINGS = [[1.6, 0], [1, 0.03], [0.82, -0.05], [0.55, -0.13]], AROUND = 16, holes = new Map(); t.data.lays = [];
+ *  and over it lies its skin, a finger higher: the wet line inside the rim and the pressed grass. What one sees of it is a rounder mesh of the same shape (art/hollow.py); the floors here are for the feet. `dx` and `dz` move it away from the middle of the slab. */
+const RINGS = [[1.7, 0], [1.08, 0.026], [0.95, 0.008], [0.72, -0.093], [0.5, -0.13]], AROUND = 12, holes = new Map(); t.data.lays = [];
 const fine = (n) => Math.round(n * 1e6) / 1e6, laid = (p, more) => t.data.floors.push({ p: p.map((q) => q.map(fine)), look: 'grass', ...more }), slopes = (q, x, z) => [plane(q, x + 1, z) - plane(q, x, z), plane(q, x, z + 1) - plane(q, x, z)];
 const bed = (s, a, b, yaw, dx = 0, dz = 0) => {
-  const x = s.x + dx, z = s.z + dz, rings = RINGS.map(([k, up]) => round(x, z, a * k, b * k, yaw, AROUND).map(([X, Z]) => [X, Z, fine(plane(s.q, X, Z) + up)])), [gx, gz] = slopes(s.q, x, z), c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578);
+  const x = s.x + dx, z = s.z + dz, hole = round(x, z, a * 1.6, b * 1.6, yaw, 24).map(([X, Z]) => [X, Z, fine(plane(s.q, X, Z))]), rings = RINGS.map(([k, up]) => round(x, z, a * k, b * k, yaw, AROUND).map(([X, Z]) => [X, Z, fine(plane(s.q, X, Z) + up)])), [gx, gz] = slopes(s.q, x, z), c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578);
   for (const [X, Z] of rings[0]) if (under(X, Z) !== s.q) throw new Error(`the hollow at ${r3(x)}, ${r3(z)} reaches beyond its slab`);
-  if (!holes.has(s.q)) holes.set(s.q, []); holes.get(s.q).push(rings[0]);
-  for (let k = 1; k < rings.length; k++) for (let i = 0; i < AROUND; i++) { const j = (i + 1) % AROUND; laid([rings[k - 1][i], rings[k - 1][j], rings[k][j], rings[k][i]], { thick: 0.05 }); } laid(rings.at(-1), { thick: 0.05 });
+  if (!holes.has(s.q)) holes.set(s.q, []); holes.get(s.q).push(hole);
+  for (let k = 1; k < rings.length; k++) for (let i = 0; i < AROUND; i++) { const j = (i + 1) % AROUND; laid([rings[k - 1][i], rings[k - 1][j], rings[k][j], rings[k][i]], { thick: 0.05, felt: true }); } laid(rings.at(-1), { thick: 0.05, felt: true });
   // First tipped forward and to the side as the slab leans along and across it, then turned.
-  t.data.lays.push({ model: 'p-pressed', at: [x, plane(s.q, x, z), z].map(r3), turn: [r3(-Math.atan(gx * n + gz * c) * 57.29578), r3(yaw), r3(Math.atan(gx * c - gz * n) * 57.29578)], size: [a, 1, b] });
+  for (const model of ['p-lair', 'p-pressed']) t.data.lays.push({ model, at: [x, plane(s.q, x, z), z].map(r3), turn: [r3(-Math.atan(gx * n + gz * c) * 57.29578), r3(yaw), r3(Math.atan(gx * c - gz * n) * 57.29578)], size: [a, 1, b] });
   return [r3(x), r3(plane(s.q, x, z) - 0.13), r3(z)];
 };
 /** Cuts the holes: each is joined to the outline by a slit, and what is left is cut off ear by ear. All pieces lie in the plane of the slab. */
@@ -137,7 +137,7 @@ t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { t
 }
 const first = snug(-34, -236); sign('look-hollows', ...bed(first, 0.8, 1.2, 40), 220); for (const [a, b, yaw, lean] of [[1.3, 0.4, 20, 14], [1.6, -0.3, 130, -9], [1.0, 1.1, 255, 6]]) { const [x, y, z] = P(first.x + a, first.z + b); t.prop('p-find-scrap', x, y, z, yaw, 1, lean); }
 // Grass has come up at the edge of it, as it does where nobody steps.
-for (const [k, a, b, yaw] of [['a', -0.55, 1.5, 70], ['b', 1.05, -0.75, 200]]) { const [x, y, z] = P(r3(first.x + a), r3(first.z + b)); t.prop('p-tuft-' + k, x, y, z, yaw); }
+for (const [k, a, b, yaw, size] of [['a', -0.7, 1.75, 70, 1.5], ['a', -0.42, 1.95, 110, 1.3], ['b', -0.95, 1.5, 40, 1.4], ['a', -1.02, 1.92, 85, 1.2], ['b', 1.45, -0.7, 200, 1.5], ['a', 1.62, -0.42, 165, 1.4], ['b', 1.75, -0.95, 230, 1.3]]) { const [x, y, z] = P(r3(first.x + a), r3(first.z + b)); t.prop('p-tuft-' + k, x, y, z, yaw, size); }
 
 // ───── 2. The meadow, and the only lamp.
 t.rest('meadow', ...P(-112, -238), 60, [...P(-113.4, -238.9), 40]); item('crumbs-1', 'crumb', ...P(-98, -268), { count: 6 });

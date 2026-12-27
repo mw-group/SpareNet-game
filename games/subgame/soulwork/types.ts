@@ -17,6 +17,8 @@ export interface Iron { ground: string; blows: number; slips: string; at: [numbe
 /** Only while this holds, see borders.ts: steps of the great scale (0 to 3), any of them, and marks in the deeds, all of them, or with a `!` before it not. */
 interface Timed { when?: (number | string)[] }
 export interface Floor extends Timed { p: [number, number, number][]; look: string; thick?: number;
+  /** Only for the feet: what one sees there is a mesh of its own (Area.lays). */
+  felt?: true;
   /** A bridge or board: gives way under a hero more laden than this (0 to 3). */
   bears?: number;
   /** In the room of a boss that breaks through: the first or the second floor that goes (Order.sinks). */
