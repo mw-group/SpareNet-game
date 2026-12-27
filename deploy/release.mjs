@@ -56,8 +56,10 @@ const inside = process.argv.includes('--engine-inside');
 const BUILDS = inside ? join(root, 'dist') : join(root, '.work', 'online');
 const ENGINES = join(BUILDS, '.engine');
 /** The tools that shape an engine file and the page asking for it. What is older than them is made again. */
-const toolsAt = Math.max(...['split', 'names', 'rename'].map((f) => `${f}.mjs`).concat('engineloader.js').map((f) => statSync(join(root, 'tools', f)).mtimeMs));
-const engineFiles = (hash) => [`${hash}.js`, `${hash}.m.js`, `${hash}.json`].map((f) => join(ENGINES, f));
+const toolsAt = Math.max(...['split', 'names', 'rename', 'mix'].map((f) => `${f}.mjs`).concat('engineloader.js').map((f) => statSync(join(root, 'tools', f)).mtimeMs));
+/** So many differently mixed files of one engine; the gate gives them in turn, a week each (tools/mix.mjs). */
+const MIXES = 12;
+const engineFiles = (hash) => [`${hash}.js`, `${hash}.m.js`, `${hash}.json`, ...Array.from({ length: MIXES }, (_, n) => `${hash}.m${n}.js`), `${hash}.mixes.json`].map((f) => join(ENGINES, f));
 const hasEngine = (hash) => engineFiles(hash).every((f) => existsSync(f) && statSync(f).mtimeMs > toolsAt);
 const madeOf = (game) => { try { return JSON.parse(readFileSync(join(BUILDS, game, 'build.json'), 'utf8')); } catch { return null; } };
 
@@ -126,7 +128,7 @@ function prepare() {
     if (engine.dirty) fail('engine/ has changes that are not committed. Commit them and start again; finished games are kept. Nothing online was changed.');
     if (!hasEngine(engine.hash)) {
       say(`engine file ${engine.hash}`);
-      run(process.execPath, [join(root, 'tools', 'build.mjs'), '--engine-pack', '--short-names', '--engine-dir', ENGINES], { cwd: root });
+      run(process.execPath, [join(root, 'tools', 'build.mjs'), '--engine-pack', '--short-names', '--mixes', String(MIXES), '--held', '--engine-dir', ENGINES], { cwd: root });
       if (!hasEngine(engine.hash)) fail('engine/ was changed while its file was made. Start again. Nothing online was changed.');
     }
     if (isFresh(game, dir, engine)) continue;
@@ -158,8 +160,8 @@ async function engineFault(play, game, hash) {
     if (!pass.ok) return `no pass for it (${pass.status} ${await pass.text()})`;
     const { t, path } = await pass.json();
     const file = await fetch(`${play}/gate${path}?t=${encodeURIComponent(t)}`, { headers: { origin: play } });
-    if (!file.ok || !(await file.text()).startsWith('System.register(')) return `the gate did not give it (${file.status})`;
-    for (const at of [`/.engine/${hash}.js`, `/.engine/${hash}.m.js`, `/${game}/.engine/${hash}.js`]) { const r = await fetch(play + at); if (r.status !== 404) return `${at} answers ${r.status}, it must not be reachable`; }
+    if (!file.ok || !(await file.text()).includes('System.register(')) return `the gate did not give it (${file.status})`;
+    for (const at of [`/.engine/${hash}.js`, `/.engine/${hash}.m.js`, `/.engine/${hash}.m0.js`, `/.engine/${hash}.mixes.json`, `/${game}/.engine/${hash}.js`]) { const r = await fetch(play + at); if (r.status !== 404) return `${at} answers ${r.status}, it must not be reachable`; }
     return '';
   } catch (e) { return e.cause?.message ?? e.message; }
 }

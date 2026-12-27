@@ -37,9 +37,9 @@ const engines = new Map<string, string>();
 async function engineFile(env: Env, file: string): Promise<string | null> {
   const have = engines.get(file);
   if (have !== undefined) return have;
-  if (!/^[a-f0-9]{8,40}(\.m)?\.js$/.test(file)) return null;
+  if (!/^[a-f0-9]{8,40}((\.m\d*)?\.js|\.mixes\.json)$/.test(file)) return null;
   const text = (await (await env.BUILDS.get(`.engine/${file}`))?.text()) ?? null;
-  if (text !== null) { if (engines.size >= 4) engines.clear(); engines.set(file, text); }
+  if (text !== null) { if (engines.size >= 6) engines.clear(); engines.set(file, text); }
   return text;
 }
 
