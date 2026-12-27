@@ -55,7 +55,6 @@ export class Lead {
       if (name === 'nail') s.model('lead-nail', [{ kind: 'box', size: [0.045, 0.045, 0.34], color: '#3a3733' }, { kind: 'box', size: [0.12, 0.12, 0.05], at: [0, 0, -0.17], color: '#8d8981' }]);
       if (name === 'block' && !MODELS['p-load']) s.model('lead-block', [{ kind: 'box', size: [1.5, 1.5, 1.5], at: [0, 0.75, 0], color: '#5b5852' }, { kind: 'box', size: [1.3, 0.1, 1.3], at: [0, 1.52, 0], color: '#a5a199' }]);
       if (name === 'post') s.model('lead-post', [{ kind: 'box', size: [0.17, 2.1, 0.17], at: [0, 1.05, 0], color: '#5a4836' }, { kind: 'box', size: [0.21, 0.16, 0.21], at: [0, 1.95, 0], color: '#55585c' }]);
-      if (name === 'coat') s.model('lead-coat', [{ kind: 'cylinder', radius: 0.085, top: 0.07, height: 0.3, sides: 8, at: [0, 0.2, 0], color: '#c4c1ba' }]);
     }
     return s.add(name === 'shade' ? 'shade' : 'lead-' + name, at ? { parent: at } : {});
   }
