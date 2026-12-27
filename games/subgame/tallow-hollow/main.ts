@@ -77,6 +77,7 @@ function afresh(s: Screen, begin: () => void, done: () => void): Panel {
 }
 
 export default defineGame({
+  musicFade: true,
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: {
     images: IMAGES,
