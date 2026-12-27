@@ -380,6 +380,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     }
     out.gone.add(w);
   }
+  for (const [kind, x, y, z, yaw, size] of a.tufts ?? []) put('p-tuft-' + kind, x, y, z, yaw, [size, size, size], undefined, 0);
   for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, Array.isArray(p.scale) ? p.scale : /^p-(pad|tuft)-/.test(p.model) ? [p.scale ?? 1, p.scale ?? 1, p.scale ?? 1] : [1, 1, 1], undefined, p.lean ?? 0); if (p.tint && MODELS[p.model]) (out.parts[out.parts.length - 1].part as { color?: string }).color = p.tint; }
   // No two clocks tell the same time.
   let clocks = 0; for (const { part } of out.parts) { const p = part as { name: string }; if (p.name === 'p-clock') { const c = ' bcdefghi'[clocks++ % 9]; if (c !== ' ' && made('p-clock-' + c)) p.name = 'p-clock-' + c; } }

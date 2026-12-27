@@ -126,7 +126,7 @@ const FEET = (() => {
     }
     if (!worst.size) break; const now = [...worst.values()].map((q) => q[1]); net = refine(net.points, net.tris, now); const taken = new Set(now); left = left.filter((p) => !taken.has(p));
   }
-  return net.tris.map((q) => q.map((i) => net.points[i].map((v, k) => (i < corners.length ? v : k < 2 && !Object.values(NEST).some((q) => Math.hypot(q[0] - net.points[i][0], q[1] - net.points[i][1]) < 2.5) ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100))));
+  return net.tris.map((q) => q.map((i) => net.points[i].map((v, k) => (i < corners.length ? (k < 2 ? v : Math.round(v * 100) / 100) : k < 2 && !Object.values(NEST).some((q) => Math.hypot(q[0] - net.points[i][0], q[1] - net.points[i][1]) < 2.5) ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100))));
 })();
 for (const q of FEET) { const x = (q[0][0] + q[1][0] + q[2][0]) / 3, z = (q[0][1] + q[1][1] + q[2][1]) / 3; t.floor(q, shore(x, z) < 1.2 ? 'mud' : 'grass', { felt: true }); }
 for (const q of tris) { const x = (q[0][0] + q[1][0] + q[2][0]) / 3, z = (q[0][1] + q[1][1] + q[2][1]) / 3; if (shore(x, z) < -0.4 && Math.hypot(LAKE[0] - x, LAKE[1] - z) > LAKE[2]) throw new Error('water where no sheet lies: ' + [x, z]); }
@@ -141,9 +141,14 @@ const round = (x, z, a, b, yaw, n = 14) => Array.from({ length: n }, (_, i) => {
 const nest = (n) => P(...NEST[n]);
 t.data.lays = [];
 const r2 = (v) => Math.round(v * 100) / 100;
+/** One tuft; the list is short in the file, there are a thousand of them (Area.tufts). */
+t.data.tufts = [];
+const blade = (kind, x, z, yaw, size) => { if (under(x, z)) t.data.tufts.push([kind, r2(x), r2(top(x, z)), r2(z), ((Math.round(yaw) % 360) + 360) % 360, r2(size)]); };
 /** Grass in a patch: a few tufts close together, no two alike. `lean`: where to it bends. One walks through it. */
-const tuft = (x, z, size = 1.3, many = 4, wide = 0.55, lean = null) => { for (let i = 0; i < many; i++) { const a = i * 2.4 + x * 3, r = wide * Math.sqrt((i + 0.4) / many), X = r3(x + Math.sin(a) * r), Z = r3(z + Math.cos(a) * r); if (under(X, Z)) t.prop(i % 3 === 1 ? 'p-tuft-b' : 'p-tuft-a', ...P(X, Z).map(r2), Math.round((lean ?? a * 57.3) + 26 * Math.sin(i * 4.1 + z)), r2(size * (0.82 + 0.36 * Math.abs(Math.sin(i * 2.7 + x))))); } };
+const tuft = (x, z, size = 1.3, many = 4, wide = 0.55, lean = null) => { for (let i = 0; i < many; i++) { const a = i * 2.4 + x * 3, r = wide * Math.sqrt((i + 0.4) / many), X = r3(x + Math.sin(a) * r), Z = r3(z + Math.cos(a) * r); blade(i % 3 === 1 ? 'b' : 'a', X, Z, (lean ?? a * 57.3) + 26 * Math.sin(i * 4.1 + z), size * (0.82 + 0.36 * Math.abs(Math.sin(i * 2.7 + x)))); } };
 /** The heading a tuft has to have to bend towards dx, dz. */
+/** Metres from one drift of the open ground to the next. */
+const WIDE = 15;
 const WIND = 28, bends = (dx, dz) => Math.atan2(dz, -dx) * 57.29578;
 /** The hollow of somebody who has been beaten: full, and grown over. Till then it lies there empty. */
 const mound = (mark, high = 0.85, [lx, lz] = [0, 0]) => {
@@ -242,14 +247,26 @@ for (const [k, a, b, yaw] of [['a', -128.6, -206.4, 35], ['b', -155.2, -180.3, 8
 }
 sight([6, top(6, -174) + 1.7, -174], [-6, -208.6, -206], 'where one came down, from the brow');
 t.data.ways = [{ to: 'gate', at: [-4, -210.4, -208] }]; // Where one stands down here: from it the scale is brought, or it neither lies there nor ever rises again.
-// Two places to look at first (order from 00): the hollow by the lamp, and the shore opposite the first of the planted. The grass of a rim lies down into the hollow.
+// The grass of a rim lies down into its hollow, thicker on one side than on the other: by that ring one finds it from afar.
 {
-  const q = NEST.lamp, [a, b, size, yaw] = q, c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578);
-  for (let i = 0; i < 30; i++) { const w = i / 30 * 2 * Math.PI + 0.12 * Math.sin(i * 5), far = 1.02 + 0.1 * Math.sin(i * 3.3); if (Math.sin(i * 1.9) < -0.72) continue; const d = rimOf(w) * far * size, u = Math.sin(w) * d, v = Math.cos(w) * d, x = r3(a + u * c + v * n), z = r3(b - u * n + v * c); t.prop(i % 4 ? 'p-tuft-b' : 'p-tuft-a', ...P(x, z), r3(bends(a - x, b - z) + 22 * Math.sin(i * 2.3)), r3(1.15 + 0.3 * Math.abs(Math.sin(i * 1.7)))); }
-  // Along the shore they stand in drifts, all bent the way the wind went that no longer blows; between two of them the bare wet edge.
-  for (const l of SHORE) l.forEach(([x, z, gx, gz], i) => { if (Math.hypot(x + 114, z + 104) > 19 || Math.sin(i * 0.42 + 1) + 0.5 * Math.sin(i * 1.13) < 0) return; const far = 0.55 + 0.5 * Math.abs(Math.sin(i * 2.2)); tuft(x + gx * far, z + gz * far, 1.75, 5, 0.75, WIND); });
-  for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 4 + i * 0.62, x = -110 + Math.sin(a) * r * 1.2, z = -108 + Math.cos(a) * r; if (shore(x, z) < 1.6) continue; for (let k = -2; k <= 2; k++) tuft(x + k * 0.62, z + k * 0.34 + 0.2 * Math.sin(k * 4 + i), 1.6 - 0.16 * Math.abs(k), 4, 0.42, WIND); }
-  for (let i = 0; i < 13; i++) { const a = i * 2.4 + 0.7, r = 3.6 + i * 1.1, x = -111 + Math.sin(a) * r * 1.15, z = -236 + Math.cos(a) * r; if (Object.values(NEST).some((o) => Math.hypot(o[0] - x, o[1] - z) < 2.9 * o[2]) || !under(x, z)) continue; for (let k = -2; k <= 2; k++) tuft(x + k * 0.6, z + k * 0.36 + 0.2 * Math.sin(k * 4 + i), 1.65 - 0.17 * Math.abs(k), 3, 0.4, WIND); }
+  for (const [name, q] of Object.entries(NEST)) {
+    const [a, b, size, yaw] = q, c = Math.cos(yaw / 57.29578), n = Math.sin(yaw / 57.29578), many = Math.round(30 * Math.max(0.5, Math.min(1.25, size))), turn = a * 0.7 + b * 0.3;
+    for (let i = 0; i < many; i++) {
+      const w = i / many * 2 * Math.PI + 0.12 * Math.sin(i * 5 + turn), far = 1.02 + 0.1 * Math.sin(i * 3.3 + turn); if (Math.sin(i * 1.9 + turn) < -0.72) continue; const d = rimOf(w) * far * size, u = Math.sin(w) * d, v = Math.cos(w) * d, x = a + u * c + v * n, z = b - u * n + v * c;
+      // Between the two that lie head to head runs a furrow, and nothing stands in it.
+      if (name.startsWith('pair') && Math.abs(x + 126) < 0.45 && Math.abs(z + 208) < 0.9) continue;
+      blade(i % 4 ? 'b' : 'a', x, z, bends(a - x, b - z) + 22 * Math.sin(i * 2.3 + turn), (1.15 + 0.3 * Math.abs(Math.sin(i * 1.7 + turn))) * (size < 0.7 ? 0.8 : 1));
+    }
+  }
+  // Along the shore it stands in drifts, all bent the way the wind went that no longer blows; between two of them the bare wet edge.
+  for (const l of SHORE) l.forEach(([x, z, gx, gz], i) => { if (Math.sin(i * 0.42 + 1) + 0.5 * Math.sin(i * 1.13) < 0) return; const far = 0.55 + 0.5 * Math.abs(Math.sin(i * 2.2)), here = Math.hypot(x + 114, z + 104) < 19; tuft(x + gx * far, z + gz * far, here ? 1.75 : 2, here ? 4 : 2, 0.75, WIND); });
+  /** One drift: long, thick in the middle. */
+  const drift = (x, z, size, many) => { for (let k = -2; k <= 2; k++) tuft(x + k * 0.62, z + k * 0.35 + 0.2 * Math.sin(k * 4 + x), size - 0.16 * Math.abs(k), many, 0.42, WIND); };
+  const keep = [...t.data.foes, ...t.data.rests, ...t.data.items, ...t.data.signs].map((q) => q.at), free = (x, z) => under(x, z) && shore(x, z) > 1.6 && fromEdge(x, z) > 1.5 && Math.hypot(x, z) > 17 && Math.hypot(x - 10.5, z + 114) > 6 && !keep.some((q) => Math.hypot(q[0] - x, q[2] - z) < 2.6) && !Object.values(NEST).some((o) => Math.hypot(o[0] - x, o[1] - z) < 2.9 * o[2]);
+  for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 4 + i * 0.62, x = -110 + Math.sin(a) * r * 1.2, z = -108 + Math.cos(a) * r; if (free(x, z)) drift(x, z, 1.7, 3); }
+  for (let i = 0; i < 13; i++) { const a = i * 2.4 + 0.7, r = 3.6 + i * 1.1, x = -111 + Math.sin(a) * r * 1.15, z = -236 + Math.cos(a) * r; if (free(x, z)) drift(x, z, 1.65, 3); }
+  // And over all the open ground, wide apart, so that no large piece of it is only ground.
+  for (let i = 0; i < 30; i++) for (let j = 0; j < 36; j++) { const x = -200 + i * WIDE + (j % 2) * WIDE / 2 + 3 * Math.sin(i * 5.3 + j * 2.9), z = -300 + j * WIDE * 0.87 + 3 * Math.sin(i * 3.1 - j * 4.7); if (Math.hypot(x + 111, z + 236) < 17 || Math.hypot(x + 110, z + 108) < 20 || !free(x, z)) continue; drift(x, z, 1.85 + 0.25 * Math.sin(i * 7 + j), 1); }
 }
 // Where the water ends the ground is wet: a line along every shore, darkest at its edge. Strokes of a brush that reach into each other, no two alike, and bend with it.
 const SHORES = { rows: [], faces: [] };

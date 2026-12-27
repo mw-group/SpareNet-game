@@ -107,6 +107,8 @@ export interface Area {
   airs?: { air: string; at: [number, number, number]; r: number }[];
   /** Only for the eye, never in the way: model, place, turn, size. */
   props: { when?: (number | string)[]; model: string; at: [number, number, number]; yaw?: number; scale?: number | [number, number, number]; /** Fallen over sideways, in degrees. */ lean?: number; /** The colour of a part that is painted pale so that it can take one. */ tint?: string }[];
+  /** Grass that stands in tufts, for the eye only: which of the two (a or b), x, y, z, turn, size. */
+  tufts?: [kind: string, x: number, y: number, z: number, yaw: number, size: number][];
   /** Painted over the ground, half to be seen through, a finger above it: a part (its picture has the same name without the p-), where it lies, how it is turned, how large it is. */
   lays?: { model: string; at: [number, number, number]; turn: [number, number, number]; size: [number, number, number] }[];
   lamps: { when?: (number | string)[]; at: [number, number, number]; color?: string; radius: number }[];
