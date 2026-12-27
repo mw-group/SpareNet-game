@@ -17,7 +17,7 @@ const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, door,
 const AT = [-270, 100, 0], THICK = { thick: 1 }, SLAB = { thick: 0.5 }, HOUSE = { look: 'house', t: 0.8 }, SHAFT = { look: 'shaft', t: 0.8 }, THIN = { look: 'house', t: 0.5 };
 t.data.when = [2, 3]; t.data.sees = []; t.data.rings = []; t.data.ropes = []; t.data.airs = [];
 /** An iron ring in the ground, and the rope that stands straight up from it: tied round somebody who floats, never hanging down. */
-const tied = (n, x, y, z, high) => { t.data.rings.push([x, y, z]); t.data.ropes.push({ id: `high-${n}`, at: [x, y, z], high }); };
+const tied = (n, x, y, z, high, more = {}) => { t.data.rings.push([x, y, z]); t.data.ropes.push({ id: `high-${n}`, at: [x, y, z], high, ...more }); };
 /** The wall of a house under a roof that rises from y0 to y1 along x: a piece to every metre of it, from `base` up to just under its edge. */
 const under = (x0, x1, z, base, y0, y1, thick = 0.4) => { const n = Math.max(1, Math.round(Math.abs(y1 - y0))); for (let i = 0; i < n; i++) { const a = y0 + (y1 - y0) * i / n, b = y0 + (y1 - y0) * (i + 1) / n; wall(x0 + (x1 - x0) * i / n, z, x0 + (x1 - x0) * (i + 1) / n, z, base, Math.min(a, b) - 0.15 - base, { look: 'house', t: thick }); } };
 /** A mat with a rope at each corner: whoever is light it carries up, whoever is not it leaves where he stands. */
@@ -81,6 +81,7 @@ slope(16, -42, 28, -38, 34, 40, 'e', 'steps', THICK); pad(28, -42, 34, -38, 40, 
 // ───── 5. The good families. A room with a table, a hall with a bed, a hall with nothing; and the best of all.
 pad(24, -38, 44, -21, 40, 'stone', THICK); wall(6, -38, 24, -38, 34, 5.8, HOUSE); wall(24, -38, 44, -38, 34, 13, { ...HOUSE, gaps: [[5, 8.6, 9.4], [15.4, 18.6, 9.4]] });
 wall(24, -21, 44, -21, 40, 7, HOUSE); wall(44, -38, 44, -21, 40, 7, { ...HOUSE, gaps: [[6, 11, 4.4]] }); low(44, -32, 44, -27, 40); wall(24, -38, 24, -21, 40, 14, { ...HOUSE, gaps: [[4, 11, 8.4]] }); pad(24, -38.4, 44.6, -20.6, 47, 'roof'); cliff(43.4, -38, 43.4, -21, 0, 40); cliff(24, -21.6, 44, -21.6, 0, 40); cliff(24.6, -36.5, 24.6, -21, 0, 40); cliff(16, -33.4, 24, -33.4, 0, 40.4); cliff(16, -27.6, 24, -27.6, 0, 40.4);
+/* Somebody sleeps over the bed that is no longer there; and in every room a lamp was taken down. */ tied('house', 40.6, 40, -35.4, 5.4, { lid: true }); for (const [x, y, z] of [[34, 46.6, -29.5], [6, 52.6, -29.5], [-28, 57.6, -29.5], [-34, 57.6, -13]]) prop('p-lamphook', x, y, z, (x * 31 + 360) % 360);
 block(38, -26, 41, -23.4, 40, 0.8, 'table'); block(25, -23, 27, -21.8, 40, 2.4, 'wardrobe'); foe('sweep-3', 'sweeper', 30, 40, -29, 90);
 slope(16, -34, 24, -27, 40, 44, 'w', 'steps', THICK); wall(16, -34.2, 24, -34.2, 40, 13, THIN); wall(16, -26.8, 24, -26.8, 40, 13, THIN);
 pad(-4, -38, 16, -21, 44, 'stone', THICK); wall(-4, -38, 16, -38, 44, 9, HOUSE); wall(-4, -21, 16, -21, 44, 9, HOUSE); wall(16, -38, 16, -21, 44, 9, { ...HOUSE, gaps: [[4, 11, 5]] }); wall(-4, -38, -4, -21, 44, 9, { ...HOUSE, gaps: [[4, 11, 8.4]] }); pad(-12, -38.6, 24, -20.4, 53, 'roof'); cliff(-4, -21.6, 16, -21.6, 0, 44); cliff(-4, -37.4, 16, -37.4, 0, 44); cliff(15.4, -38, 15.4, -21, 0, 44); cliff(-3.4, -38, -3.4, -21, 0, 44); cliff(-12, -33.4, -4, -33.4, 0, 44.4); cliff(-12, -27.6, -4, -27.6, 0, 44.4); cliff(-12.6, -38, -12.6, -21, 0, 48);
@@ -92,7 +93,7 @@ pad(-44, -38, -12, -21, 48, 'stone', THICK); wall(-44, -38, -12, -38, 48, 10, { 
 cliff(-44, -37.4, -12, -37.4, 0, 48); cliff(-43.4, -38, -43.4, 4, 0, 48); cliff(-24.6, -21, -24.6, 4, 0, 48); cliff(-44, 3.4, -24, 3.4, 0, 48); cliff(-24, -21.6, -12, -21.6, 0, 48);
 foe('sweep-4', 'sweeper', -17, 48, -33, 180); pad(-25, -27, -13, -21.3, 51.8, 'planks', { thick: 0.2 }); foe('knot-3', 'knotter', -38, 48, -29.6, 90); foe('up-5', 'inverted', -19, 48, -24, 90); for (const [n, x, z] of [[1, -24, -30], [2, -36, -25]]) t.data.rings.push([x, 48, z]); prop('p-broom', -28.6, 48, -21.82, 180); item('plain-body', 'plain-body', -42, 48, -36); item('plain-arms', 'plain-arms', -14, 48, -36.4); item('crumbs-3', 'crumb', -13.6, 48, -22.6, { count: 8 });
 // The best of all: an iron ring.
-pad(-44, -21, -24, 4, 48, 'stone', THICK); wall(-44, 4, -24, 4, 48, 10, HOUSE); wall(-24, -21, -24, 4, 48, 10, { ...HOUSE, gaps: [[15, 19, 5]] }); tied('best', -34, 48, -7, 10); sign('look-bareroom', -34, 48, -8.4, 0);
+pad(-44, -21, -24, 4, 48, 'stone', THICK); wall(-44, 4, -24, 4, 48, 10, HOUSE); wall(-24, -21, -24, 4, 48, 10, { ...HOUSE, gaps: [[15, 19, 5]] }); tied('best', -34, 48, -7, 9, { lid: true }); sign('look-bareroom', -34, 48, -8.4, 0);
 slope(-24, -6, -20, -2, 48, 50, 'e', 'steps', THICK); wall(-24, -6.2, -20, -6.2, 44, 10.4, THIN); wall(-24, -1.8, -20, -1.8, 44, 10.4, THIN); pad(-23.6, -6.6, -20.4, -1.4, 54.4, 'roof');
 
 // ───── 6. Under the dome. Nobody. From all sides the ropes come in, and all of them go down.
@@ -132,7 +133,7 @@ item('own-line', 'own-line', -21.6, 8, -8.8);
 pad(-15, -15, 15, 15, 0, 'stone', THICK); const OCT = [[-15, -10], [-10, -15], [10, -15], [15, -10], [15, 10], [10, 15], [-10, 15], [-15, 10]];
 for (const [i, [x, z]] of OCT.entries()) { const [X, Z] = OCT[(i + 1) % 8]; if (i === 7) { wall(-15.4, 10, -15.4, -10.2, 0, 6.6, { ...SHAFT, gaps: [[0.4, 3.6, 4]] }); continue; } if (i === 3) { wall(15.4, -10.2, 15.4, 10.2, 0, 6.6, { ...SHAFT, gaps: [[8.6, 11.8, 4]] }); continue; } wall(x, z, X, Z, 0, 6.6, SHAFT); }
 for (const [a, b, c, d] of [[-15.8, -15.8, 15.8, -8], [-15.8, 8, 15.8, 15.8], [-15.8, -8, -8, 8], [8, -8, 15.8, 8]]) pad(a, b, c, d, 7, 'roof', { thick: 0.4 });
-foe('gatherer', 'gatherer', 0, 0, 0, 270, { room: 'high-middle' }); for (const [i, [x, z]] of [[-9, -6], [-9.6, 1], [9, -7], [10.4, 3.4], [-3, 11], [4, -11]].entries()) tied(`other-${i + 1}`, x, 0, z, 6.6);
+foe('gatherer', 'gatherer', 0, 0, 0, 270, { room: 'high-middle' }); for (const [i, [x, z]] of [[-9, -6], [-9.6, 1], [9, -7], [10.4, 3.4], [-3, 11], [4, -11]].entries()) tied(`other-${i + 1}`, x, 0, z, 5.9, { out: [Math.max(-6.5, Math.min(6.5, x)), Math.max(-6.5, Math.min(6.5, z))] });
 t.room('middle', 'gatherer', [[-14.6, -9.8], [-9.8, -14.6], [9.8, -14.6], [14.6, -9.8], [14.6, 9.8], [9.8, 14.6], [-9.8, 14.6], [-14.6, 9.8]], -1, 7, [{ a: [-15.4, 6.4], b: [-15.4, 9.6], y0: 0, y1: 4 }, { a: [15.4, -1.6], b: [15.4, 1.6], y0: 0, y1: 4 }]);
 // One rope goes out from under him and on, through a hole in the floor of the city, down to those who hold it.
 pad(15, -3, 32, 3, 0, 'stone', THICK); wall(15.8, -3, 38, -3, 0, 5, SHAFT); wall(15.8, 3, 38, 3, 0, 5, SHAFT); wall(38, -3, 38, 3, 0, 5, SHAFT); pad(15.8, -3.4, 38.4, 3.4, 5, 'roof'); wall(32, -3, 32, -0.2, 0, 0.35, { look: 'beam', t: 0.3 }); wall(32, 0.2, 32, 3, 0, 0.35, { look: 'beam', t: 0.3 }); cliff(31.4, -3, 31.4, 3, -3, 0, 0.8); sign('look-tautrope', 31, 0, 0, 90); t.data.signs.at(-1).when = ['high-gatherer']; block(34.9, -0.12, 35.15, 0.12, -100, 100.1, 'rope');
@@ -162,6 +163,7 @@ t.soffits();
   for (const f of d.floors) f.p = f.p.map(([x, z, y]) => [r(x + X), r(z + Z), r(y + Y)]);
   for (const w of d.walls) { w.a = p2(w.a); w.b = p2(w.b); h(w); }
   for (const key of ['rests', 'foes', 'items', 'people', 'doors', 'signs', 'props', 'lamps', 'ropes', 'airs']) for (const o of d[key]) { o.at = p3(o.at); if (o.guide) o.guide = p3(o.guide); if (o.side) o.side = p3(o.side); if (o.patrol) o.patrol = o.patrol.map(p3); }
+  for (const r of d.ropes) if (r.out) r.out = p2(r.out);
   for (const l of d.links) { l.low = p3(l.low); l.high = p3(l.high); } d.rings = d.rings.map(p3);
   for (const o of d.rooms) { o.p = o.p.map(p2); h(o); for (const m of o.mist) { m.a = p2(m.a); m.b = p2(m.b); h(m); } }
   for (const s of d.sights) { s.from = p3(s.from); s.to = p3(s.to); }

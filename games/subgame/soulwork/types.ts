@@ -85,7 +85,7 @@ export interface Area {
   /** `one`: a slide that is only gone down. true: from here, false: here one arrives. */
   seams?: ({ to: string; a: [number, number]; b: [number, number]; y0: number; y1: number; one?: boolean; /** Metres from it at which the other area is shown whole, where the way has bends and one sees nothing of it before; else SEAM in scene.ts. */ near?: number; when?: (number | string)[] } & Timed)[];
   /** Iron rings in the ground, for who throws ropes; and the ropes that stand up from some of them, somebody floating at the other end, `high` metres up: a blow cuts them. In a boss's room they are there again with him; anywhere else a cut one stays cut, and its id opens what it held shut, like a door's. */
-  rings?: [number, number, number][]; ropes?: { id: string; at: [number, number, number]; high: number; iron?: Iron }[];
+  rings?: [number, number, number][]; ropes?: { id: string; at: [number, number, number]; high: number; iron?: Iron; /** Where the robe at its end slides to under the ceiling before it can rise. */ out?: [number, number]; /** A ceiling with no way out: cut, the robe stays under it and the rest of the rope hangs down. */ lid?: true }[];
   /** Lines across the middle of a porch: whoever steps over one goes on in the porch `at` of the area `to`, which has just the same shape and may lie anywhere (docs/SCALE.md, part two). `a` and `b` are the same two corners in both. */
   joins?: { id: string; to: string; at: string; a: [number, number]; b: [number, number]; y0: number; when?: (number | string)[] }[];
   /** Where a new journey begins, in the first area. */

@@ -62,7 +62,7 @@ const build = (k, { flights = 8, gone = -1, outer = [], side = [], home = [], fl
   if (flights === 8) { q.pad(IN - 0.5, -6, IN, -3, UP, 'ironstairs', { thick: 0.3 }); /* the sill of the door into the next room */ q.wall(IN, -W, IN, W, HIGH, UP - HIGH, { ...IRON }); q.wall(IN, -W, IN, W, UP, 11.6, { ...IRON, gaps: [[0.2, 2.8, 3.2]] }); } else q.wall(IN, -W, IN, W, HIGH, top - HIGH, IRON);
   for (let i = 0; i < flights; i++) {
     const [a0, b0, a1, b1, along, back] = FLIGHTS[i % 4], h = RISE * i; if (i > 0) { const [a, b] = CORNERS[i % 4]; q.pad(T(a), b, T(a + 3), b + 3, h, 'ironstairs', { thick: 0.3 }); }
-    if (i === gone) { const [m, n] = CORNERS[i % 4], [u, v] = CORNERS[(i + 1) % 4]; if (along === 'b') { q.low(T(m), b1 - 0.1, T(m + 3), b1 - 0.1, h); q.low(T(u), b0 + 0.1, T(u + 3), b0 + 0.1, h + RISE, { gaps: [[0.9, 2.1]] }); } continue; }
+    if (i === gone) { const [m, n] = CORNERS[i % 4], [u, v] = CORNERS[(i + 1) % 4]; if (along === 'b') { q.low(T(m), b1 - 0.1, T(m + 3), b1 - 0.1, h); q.low(T(u), b0 + 0.1, T(u + 3), b0 + 0.1, h + RISE, { gaps: [[1.9, 3]] }); /* What is left of it, at either end. */ prop('p-brokensteps-low', ...q.p(T(m) + 1.5, b1 - 1.7, h), q.yaw(0)); prop('p-brokensteps-high', ...q.p(T(u) + 1.05, b0 + 1.5, h + RISE - 1.8), q.yaw(0)); } continue; }
     q.stairs(T(a0), b0, T(a1), b1, along, back ? h + RISE : h, back ? h : h + RISE);
     if (i > 0) { const e = [[3, -2.8, 9, -2.8], [8.8, -3, 8.8, 3], [9, 2.8, 3, 2.8], [3.2, 3, 3.2, -3]][i % 4]; q.rail(T(e[0]), e[1], T(e[2]), e[3], h, h + RISE); } else q.rail(T(3), -2.8, T(9), -2.8, 0, RISE);
   }
@@ -89,7 +89,7 @@ b.bare(13.9, -5.2); b.block(15.4, -5.6, 16.9, -4.7, 0, 0.8, 'table');
 // ───── 3. The gallery outside, and the wind. The first scraper. From the end of it a basket goes back down to the first link.
 const c = build(3, { home: [[4.6, 7.4, 0, 3.2]] }); c.soft(-5, 1, -1, 5); c.pad(-24, -6, -OUT, 6, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, 6, -8, 9, 0, 'ironstairs', { thick: 0.3 }); c.pad(-24, -9, -8, -6, 0, 'ironstairs', { thick: 0.3 });
 c.low(-24, -9, -24, 9, 0); c.low(-24, 9, -8, 9, 0); c.low(-24, -9, -8, -9, 0); c.low(-8, 6.3, -8, 9, 0); c.low(-8, -9, -8, -6.3, 0);
-foe('scrape-1', 'scraper', ...c.p(-21, 4), c.yaw(180)); item('flask-more', 'flask-more', ...c.p(-9, 7.6)); item('rust-knife', 'rust-knife', ...c.p(-9, -7.6)); sign('look-joint3', ...c.p(4.4, 5), c.yaw(180));
+foe('scrape-1', 'scraper', ...c.p(-21, 4), c.yaw(180)); prop('p-scrapings', ...c.p(-19.3, 4.9), 40); item('flask-more', 'flask-more', ...c.p(-9, 7.6)); item('rust-knife', 'rust-knife', ...c.p(-9, -7.6)); sign('look-joint3', ...c.p(4.4, 5), c.yaw(180));
 lift('basket', [CX + 21.6, 5, 2.4], [CX + 21.6, base(3), 2.4], 90, { first: 'high' });
 
 // ───── 4. The one that is most like a home. A bed that is a board, a flower, a lamp.
@@ -104,14 +104,14 @@ e.pad(IN + 9, 6, OUT, 9, RISE * 6, 'ironstairs', { thick: 0.3 }); e.low(IN + 9, 
 // What is left of the flight hangs in the middle of nothing: no way leads up to it but the hands of the four who hang from the bar. From it one lets down a
 // ladder that somebody drew up after them, and so has gone round the outside way for good.
 e.pad(IN, -3, IN + 3, 0.6, RISE * 3, 'wood', { thick: 0.3 }); e.low(IN, 0.5, IN + 3, 0.5, RISE * 3); e.block(IN + 3, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron'); e.block(IN + 0.02, -3.3, IN + 2.98, -3.02, RISE * 3, RISE - 0.3, 'iron');
-{ const u = e.at(IN + 1.5, -2.5), v = e.at(IN + 1.5, -3.75); ladder('drawn', [u[0], e.y + RISE * 3, u[1]], [v[0], e.y + RISE * 4, v[1]], e.yaw(180), { first: 'low' }); }
+{ const u = e.at(IN + 2.45, -2.5), v = e.at(IN + 2.45, -3.75); ladder('drawn', [u[0], e.y + RISE * 3, u[1]], [v[0], e.y + RISE * 4, v[1]], e.yaw(180), { first: 'low' }); }
  foe('linked-1', 'linked', ...e.p(IN + 6, 0), e.yaw(270), { carry: e.p(IN + 1.4, -0.8, RISE * 3) }); item('ear-tube', 'ear-tube', ...e.p(IN + 0.6, -0.6, RISE * 3)); item('quilt', 'quilt', ...e.p(IN + 0.6, -1.8, RISE * 3));
-foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); sign('look-joint5', ...e.p(4.4, -5), e.yaw(0));
+foe('scrape-2', 'scraper', ...e.p(-12, 2), e.yaw(90)); prop('p-scrapings', ...e.p(-12.6, 5.1), 200); prop('p-grips', ...e.p(IN + 6, 0, 8.85), e.yaw(0)); sign('look-joint5', ...e.p(4.4, -5), e.yaw(0));
 
 // The sill where a flower stood in the last home; here nothing stands on it, and it is wiped.
 e.block(-18.1, -2.4, -17.3, 0, 0, 1, 'counter'); e.bare(-16.8, 3.1);
 // ───── 6. Nobody lives here any more. All of them together: iron to stand on, a little felt, and one who drives you off it.
-const f = build(6); f.soft(-3.4, -1.6, 0, 1.6); f.soft(-12, 2.4, -8.6, 5.4, 'straw'); f.soft(3, -5.4, 6, -2.4); foe('listen-2', 'listener', ...f.p(-16.6, 1), f.yaw(90)); foe('scrape-3', 'scraper', ...f.p(-9, -3), f.yaw(90)); foe('scrape-4', 'scraper', ...f.p(4.6, 3.6), f.yaw(270)); foe('linked-2', 'linked', ...f.p(IN + 6, 0), f.yaw(270), { carry: f.p(IN + 1.5, 4.5, RISE * 3) }); f.block(IN, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron');
+const f = build(6); f.soft(-3.4, -1.6, 0, 1.6); f.soft(-12, 2.4, -8.6, 5.4, 'straw'); f.soft(3, -5.4, 6, -2.4); foe('listen-2', 'listener', ...f.p(-16.6, 1), f.yaw(90)); foe('scrape-3', 'scraper', ...f.p(-9, -3), f.yaw(90)); foe('scrape-4', 'scraper', ...f.p(4.6, 3.6), f.yaw(270)); foe('linked-2', 'linked', ...f.p(IN + 6, 0), f.yaw(270), { carry: f.p(IN + 1.5, 4.5, RISE * 3) }); f.block(IN, -0.15, IN + 12, 0.15, 8.86, 0.3, 'iron'); prop('p-grips', ...f.p(IN + 6, 0, 8.85), f.yaw(0)); prop('p-scrapings', ...f.p(-8, -5.1), 70); prop('p-scrapings', ...f.p(5.5, 5.1), 300);
 item('first-creak', 'first-creak', ...f.p(-17.4, -4.6)); item('crumbs-3', 'crumb', ...f.p(-13, -5), { count: 8 });
 
 // ───── 7. The broken place (docs/PEOPLE.md, part thirteen). Its other end has gone: where the outer wall opens, there is a floor, and in the floor a hole.

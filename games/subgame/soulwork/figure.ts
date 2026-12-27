@@ -160,6 +160,8 @@ export class Figure {
   show(clip: string): void { if (this.man.clips.includes(clip)) { this.once = clip; this.onceT = 0; } }
   /** Down at a rest point: it stays so until it may walk again. */
   seat(): void { this.sit = 0; }
+  /** The height of a seat he rides on, over what he stands on; 0: none. */
+  perch = 0;
   // What is in its hand is an area's model: going only along with the body, it would count as still there in this frame, and the area could not let the model go.
   remove(): void { for (const pair of this.junk) for (const it of pair) it.remove(); this.root.remove(); this.shadow.remove(); }
 
@@ -245,6 +247,7 @@ export class Figure {
     // Hands and feet go with the rungs, up and down.
     if (b.way === 'climb' && b.over !== undefined && this.man.clips.includes('climb-off')) return { name: 'climb-off', at: b.over };
     if (b.way === 'climb') return { name: 'climb', at: (((b.y / RISE) % 1) + 1) % 1 * ROUND };
+    if (this.perch) return { name: 'rest', speed: 1 };
     if (b.way === 'still' && this.sit >= 0) return this.sit < SIT ? { name: 'sit-down', at: this.sit } : { name: 'rest', speed: 1 };
     if (b.way === 'still' && b.move !== 'caught') return { name: 'ready', speed: 1 };
     if (b.stance === 'act') {
@@ -376,7 +379,7 @@ export class Figure {
     if (b.stance === 'dead' && !this.hung && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
     // He leans far into a blow. Close before a wall he is drawn a little further back, so that his head does not go into the stone; the rules know nothing of it.
     const lean = b.stance === 'act' && cut && busy === 'swing' ? Math.max(0, Math.min((b.move === 'heavy' ? 1.1 : 0.85) - this.walls[0], this.walls[1] - 0.4, 0.7)) : 0; if (go) this.away += (lean - this.away) * (1 - Math.exp(-(lean > this.away ? 9 : 5) * dt));
-    const r = this.root; r.x = b.x - Math.sin(b.face / DEG) * this.away; r.z = b.z - Math.cos(b.face / DEG) * this.away; r.y = this.y + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face + this.aside;
+    const r = this.root; r.x = b.x - Math.sin(b.face / DEG) * this.away; r.z = b.z - Math.cos(b.face / DEG) * this.away; r.y = this.y + this.perch + this.lift - (this.shape.foe?.rises ? 0 : this.sink * 1.2 * this.size); r.ry = this.face + this.aside;
     if (go) this.nod *= Math.exp(-this.nodBack * dt); this.bent += (this.nod - this.bent) * (1 - Math.exp(-45 * dt)); const push = (this.nodTo - this.face) / DEG; r.rx = this.bent * Math.cos(push); r.rz = -this.bent * Math.sin(push);
     // One whose clip stands like a post sways a little, each in its own time.
     const sways = this.shape.foe?.sways; if (sways) { if (go && b.stance === 'idle') this.swayed += dt; const s = this.swayed + b.id * 1.7; this.calms += ((still ? 1 : 0) - this.calms) * (1 - Math.exp(-4 * dt)); r.rx += Math.sin(s * 1.3) * sways * this.calms; r.rz += Math.sin(s * 0.83 + 1) * sways * this.calms; }

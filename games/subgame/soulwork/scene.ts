@@ -145,6 +145,8 @@ function laid(a: Area): Dressed | null { const g = laying(a); for (;;) { const q
 const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge', 'lead', 'street', 'tread']);
 /** Whether no ground is carved: on a phone, and where the address says ?flat=1, for a machine that finds it heavy. */
 export const flatGround = (ctx: Ctx): boolean => ctx.input?.device === 'touch' || /[?&]flat=1(&|$)/.test((globalThis as { location?: { search: string } }).location?.search ?? '');
+/** A lift that goes aslant hangs from a cable, and one sits in it. Its chair is drawn so much larger than its file; the seat, and the groove of the wheel, are so high. */
+const glides = (l: { kind: string; low: readonly number[]; high: readonly number[]; self?: boolean }): boolean => l.kind === 'lift' && !l.self && Math.hypot(l.high[0] - l.low[0], l.high[2] - l.low[2]) > 20, CHAIR = 1.25, SEAT = 0.55, CABLE = 1.6 * CHAIR;
 /** The files an area is made of, besides those that always stay. */
 export function needs(a: Area, flat = false): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
@@ -153,6 +155,8 @@ export function needs(a: Area, flat = false): string[] {
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
   if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow');
+  if (a.ropes?.some((q) => !q.iron)) for (const n of ['p-robe-a', 'p-robe-b', 'p-knot-taut', 'p-knot-slack']) part(n);
+  if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
   { const n = KITS[kitOf(a)]?.board; if (n && a.signs?.some((q) => q.id.startsWith('board-'))) part(n); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
@@ -249,7 +253,7 @@ export class Scene {
     const b = this.built.get(id); if (!b) return; this.built.delete(id);
     const w = this.world, stays = (q: { it: Thing }): boolean => !b.things.has(q.it), kinds = new Set(w.areas.flatMap((a) => a.foes.map((f) => f.kind)));
     this.boards = this.boards.filter(stays); this.doors = this.doors.filter(stays); this.let = this.let.filter(stays); this.items = this.items.filter(stays); this.lamps = this.lamps.filter(stays); this.mists = this.mists.filter(stays); this.lifts = this.lifts.filter(stays); this.people = this.people.filter(stays); this.pools = this.pools.filter(stays);
-    this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.loose = this.loose.filter((q) => q.own !== b); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
+    this.ropes = this.ropes.filter((q) => !b.things.has(q)); this.cords.forget((q) => b.things.has(q)); this.swaps = this.swaps.filter((q) => !b.things.has(q.near)); this.loose = this.loose.filter((q) => q.own !== b); this.topples = this.topples.filter((q) => !b.things.has(q.wall));
     // Bodies of foes that no area here has any more.
     for (const [i, p] of this.bodies) if (!w.all.some((f) => f.id === i)) { p.visible = false; this.bodies.delete(i); this.cover.delete(i); this.spare.push(p); }
     for (const i of this.cover.keys()) if (i < 0 || !w.all.some((f) => f.id === i)) this.cover.delete(i);
@@ -411,7 +415,11 @@ export class Scene {
       else if (kit && MODELS['p-lowdoor'] && q.door === 'gate-pitdoor') s.model(name, [{ kind: 'glb', name: 'p-lowdoor', at: [(q.a[0] + q.b[0]) / 2, q.y0, (q.a[1] + q.b[1]) / 2], turn: [0, 270, 0], scale: [wide / 2, high / 1.95, 1] }], { image: sheetOf(kitOf(a), 'p-lowdoor'), fit: 'file' });
       else if (kit && MODELS['p-door'] && wide < 3.1 && high > 2) s.model(name, [leaf(q.a, turn + 180), leaf(q.b, turn)], { image: sheetOf(kitOf(a), 'p-door'), fit: 'file', twoSided: true }); else s.model(name, [upright(q, kit ? '#ffffff' : undefined)], kit ? { image: 'planks', tile: tileOf('planks') } : {}); const door = s.add(name); this.doors.push({ it: door, id: q.door });
       // The window towards the street: boards nailed across it, from this side.
-      if (q.door === 'high-farwindow') { const x = q.a[0], z = (q.a[1] + q.b[1]) / 2; s.model(name + '-nailed', [[0.7, 4], [1.5, -5], [2.3, 3]].flatMap(([y, tilt]): Part[] => [{ kind: 'box', size: [0.05, 0.24, wide + 0.3], at: [x - 0.2, q.y0 + y, z], turn: [tilt, 0, 0], color: '#a39c90' }, ...[-1, 1].map((d): Part => ({ kind: 'box', size: [0.03, 0.07, 0.07], at: [x - 0.235, q.y0 + y - d * Math.sin(tilt / DEG) * (wide / 2 - 0.05), z + d * (wide / 2 - 0.05)], color: '#3b3733' }))])); this.doors.push({ it: s.add(name + '-nailed'), id: q.door, near: [x, z] }); }
+      if (q.door === 'high-farwindow' && MODELS['p-window-shut']) {
+        const x = q.a[0], z = (q.a[1] + q.b[1]) / 2, r = 1.32, my = 1.65; s.model(name, [{ kind: 'glb', name: 'p-window-shut', at: [x, q.y0, z], turn: [0, 270, 0], scale: [wide / 2.82, high / 3.3, 1] }], { image: sheetOf(kitOf(a), 'p-window-shut'), fit: 'file', twoSided: true });
+        // The frame is round and the hole is not: what is left of it in the corners.
+        s.model(name + '-nailed', [-1, 1].flatMap((d) => [0, 1].map((up): Part => { const w = wide / 2, points: [number, number][] = [[w, up ? high - my : my], ...Array.from({ length: 7 }, (_, i): [number, number] => { const c = i / 6 * Math.PI / 2; return [Math.cos(c) * r * w / 1.41, Math.sin(c) * (up ? high - my : my) * r / 1.41]; })]; return { kind: 'plate', points: points.map(([u, v]): [number, number] => [u * d, up ? v : -v]), depth: 0.3, at: [x, q.y0 + my, z], turn: [0, 90, 0], color: '#dcd9d2' }; }))); this.doors.push({ it: s.add(name + '-nailed'), id: q.door, near: [x, z] });
+      } else if (q.door === 'high-farwindow') { const x = q.a[0], z = (q.a[1] + q.b[1]) / 2; s.model(name + '-nailed', [[0.7, 4], [1.5, -5], [2.3, 3]].flatMap(([y, tilt]): Part[] => [{ kind: 'box', size: [0.05, 0.24, wide + 0.3], at: [x - 0.2, q.y0 + y, z], turn: [tilt, 0, 0], color: '#a39c90' }, ...[-1, 1].map((d): Part => ({ kind: 'box', size: [0.03, 0.07, 0.07], at: [x - 0.235, q.y0 + y - d * Math.sin(tilt / DEG) * (wide / 2 - 0.05), z + d * (wide / 2 - 0.05)], color: '#3b3733' }))])); this.doors.push({ it: s.add(name + '-nailed'), id: q.door, near: [x, z] }); }
     }
     // A ladder let down from above hangs short until somebody has done it.
     if (kit?.ladder && MODELS[kit.ladder]) for (const l of a.links) if (l.kind === 'ladder' && l.first === 'high' && !l.look) {
@@ -429,7 +437,17 @@ export class Scene {
       if (lays) for (let i = 0; i < lays[1]; i++) s.add(lays[0], { parent: it, y: 0.02, z: lays[2] + 2 * i });
     }
     if (!kit || !MODELS['p-sign']) for (const q of a.signs ?? []) s.add('sign', { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw ?? 0 });
-    for (const l of a.links) if (l.kind === 'lift') { const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 })); }
+    this.cords?.dress(s, a); // a check builds an area without them
+    for (const l of a.links) if (l.kind === 'lift') {
+      const own = l.floats ? 'p-floatmat' : glides(l) ? 'p-ropechair' : '';
+      if (own && MODELS[own]) {
+        s.model('plate-' + l.id, [{ kind: 'glb', name: own, ...(l.floats ? {} : { scale: [CHAIR, CHAIR, CHAIR] }) }], { image: sheetOf(kitOf(a), own), fit: 'file', twoSided: true }); this.lifts.push({ it: s.add('plate-' + l.id, { ry: l.yaw }), id: l.id }); this.ropes.push(s.add(null));
+        // The cable itself, a little beyond either end.
+        if (!l.floats) { const u = [0, 1, 2].map((i) => l.high[i] - l.low[i]), long = Math.hypot(...u), e = u.map((q) => q / long), flat = Math.hypot(e[0], e[2]), [m, n] = [4.2, 4.4]; s.model('cable-' + l.id, [{ kind: 'cylinder', radius: 0.045, height: long + m + n, at: [0, 1, 2].map((i) => (l.high[i] + l.low[i]) / 2 + e[i] * (n - m) / 2 + (i === 1 ? CABLE : 0)) as V, turn: [0, Math.atan2(e[0], e[2]) * DEG - 90, -Math.atan2(flat, e[1]) * DEG], color: '#38342f' }]); s.add('cable-' + l.id); }
+        continue;
+      }
+      const it = s.add('plate', { ry: l.yaw }); this.lifts.push({ it, id: l.id }); if (MODELS['p-basket']) this.ropes.push(s.add('rope', { parent: it, y: 4 }));
+    }
     for (const r of a.rooms) for (const m of r.mist) {
       const dx = m.b[0] - m.a[0], dz = m.b[1] - m.a[1], it = s.add('mist', { x: (m.a[0] + m.b[0]) / 2, y: m.y0, z: (m.a[1] + m.b[1]) / 2, ry: Math.atan2(-dz, dx) * DEG, visible: false }); it.scale(Math.hypot(dx, dz), m.y1 - m.y0, 1); this.mists.push({ it, id: r.id });
     }
@@ -665,7 +683,7 @@ export class Scene {
     // A light that walls hide wholly is not drawn.
     this.lamps.forEach((l, i) => { const [x, y, z] = l.at; on(l.it, w.deeds.lit.includes(l.id) && !this.covered({ id: -600 - i, r: 0.4, x, y, z, lift: 1.1, tall: 0.6 }, Math.hypot(x - look.eye.x, z - look.eye.z), look, dt)); });
     for (const m of this.mists) on(m.it, w.room?.id === m.id);
-    this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; on(l.it, l.id !== this.leadOf); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + 0.02; l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });
+    this.lifts.forEach((l, i) => { const k = w.lifts.get(l.id) ?? 0; on(l.it, l.id !== this.leadOf); for (const a of w.areas) for (const q of a.links) if (q.id === l.id) { l.it.x = q.low[0] + (q.high[0] - q.low[0]) * k; l.it.y = q.low[1] + (q.high[1] - q.low[1]) * k + (q.floats ? 0.05 : 0.02); l.it.z = q.low[2] + (q.high[2] - q.low[2]) * k; const rope = this.ropes[i], { x, y, z } = l.it; if (rope) rope.scale(1, Math.max(0.05, q.high[1] + 4.6 - y - 4), 1); if (rope && l.id !== this.leadOf) { const h = w.hero, rides = Math.hypot(h.x - x, h.z - z) < 1.6 && Math.abs(h.y - y) < 1; on(l.it, rides || !this.before(look, target, x, z, y, y + 4, 0.9, 5)); on(rope, !this.before(look, target, x, z, y + 4, q.high[1] + 4.6, 0.1)); } } });
     if (this.leadOf || this.lead) {
       const l = w.areas.flatMap((a) => a.links).find((q) => q.id === this.leadOf);
       if (!this.lead) { s.model('plummet', [{ kind: 'cylinder', radius: 0.02, top: 0.3, height: 0.7, at: [0, 0.35, 0], color: '#33312f' }, { kind: 'cylinder', radius: 0.3, top: 0.12, height: 0.24, at: [0, 0.82, 0], color: '#474441' }]); this.lead = { it: s.add('plummet'), rope: s.add('rope') }; }
@@ -677,6 +695,7 @@ export class Scene {
     // A weapon whose file is still on its way: he keeps the one he has in his hand until it is there.
     this.near.update(real, this.all, w.hero, heldOf([show.right, show.left, this.arms.right, this.arms.left, w.deeds.bag.pillow || w.parts.pads().length ? 'pillow' : '', ...this.leads.needs(w)]), w.ground);
     for (const side of ['right', 'left'] as const) { const n = show[side] ?? ''; if (this.near.has(heldOf([n]))) this.arms[side] = n; } this.hero.hold(w.parts.post(w.hero) || this.lift ? '' : this.arms.right, w.hero.lying || this.lift ? '' : this.arms.left); if (this.hero instanceof Figure) { this.hero.down = this.lift; this.hero.dress(show); this.hero.tend(w.parts.ladleful(w.hero), w.hot, this.cut(w.hero), w.parts.printed(w.hero)); if (w.hero.stance === 'act') this.hero.walls = this.room(w.hero); } this.step = stepAt(room, this.step); if (this.hero instanceof Figure) this.hero.faint(this.step); else on(this.hero.root, this.step < 3); this.hero.update(w.hero.way === 'still' ? real : dt, this.cut(w.hero), w.hero.busy);
+    if (this.hero instanceof Figure) { const l = w.hero.way === 'lift' ? w.walk.ride?.link : undefined; this.hero.perch = l && MODELS['p-ropechair'] && glides(l) ? SEAT : 0; }
     const here = new Set(w.foes.map((f) => f.id));
     for (const [id, p] of this.bodies) if (!here.has(id)) { p.visible = false; this.bodies.delete(id); this.spare.push(p); }
     for (const f of w.foes) {
