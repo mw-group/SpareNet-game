@@ -299,6 +299,7 @@ export class Play {
     const w = this.world, h = w.hero;
     if (this.sinks && !this.open) this.sink(dt);
     else if (!this.open) {
+      if (this.s.pulled()) { this.hush(); this.pause(); }
       if (this.talk) { this.hears(); } else { this.hands(dt); this.ends(dt); this.trade(dt); } this.overhear(dt); this.left = Math.min(0.1, this.left + dt);
       while (this.left >= STEP && !this.open) { this.left -= STEP; w.step(this.wish); const q = this.wish; q.light = q.heavy = q.guardPress = q.roll = q.drink = q.use = false; q.toss = ''; for (const n of w.take()) this.tell(n); }
       this.learn(dt); this.meets();

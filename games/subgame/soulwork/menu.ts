@@ -104,6 +104,8 @@ class Rest extends Leaf {
     this.draw(); this.mark(TAGS.length, true); this.come(); void this.hold('ui-ledger'); void s.take('ui-things');
   }
   private tags: [Slip, Bit, Bit][] = [];
+  /** The five lines belong to the first tag. */
+  protected turnTo(by: number): void { const n = this.names.length, i = this.at < n ? this.at : 0, to = (i + by + n) % n; this.mark(to || n + this.row); }
   /** The tag of what lies open is the light one. */
   mark(i: number, quiet = false): void { super.mark(i, quiet); this.tags.forEach(([p, a, b], n) => { a.off = n === this.at || (n === 0 && this.at >= this.names.length); b.off = !a.off; p.lay(a); p.lay(b); }); }
   show(v: boolean): void { super.show(v); if (v) { this.draw(); this.mark(this.at, true); } }

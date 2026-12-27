@@ -37,6 +37,9 @@ export class Screen {
     const k = KEYS[what][{ keys: 0, pad: 1, touch: 2 }[this.ctx.input.device]], word = WORDS[k] ? this.say(k) : k;
     return this.names(!WORDS[k] || !k.startsWith('t-') ? word : this.lang === 'ja' ? `「${word}」` : this.lang === 'en' ? `"${word}"` : `“${word}”`, () => this.key(what));
   }
+  private pads = 0;
+  /** The gamepad he plays with has just gone: pulled out, or its battery is flat. Asked once in every frame of play. */
+  pulled(): boolean { const { pads, device } = this.ctx.input, gone = pads < this.pads && device === 'pad'; this.pads = pads; return gone; }
   /** Small and held in the hand: letters and places to press are larger. */
   get touch(): boolean { const d = this.ctx.input.device, g = globalThis as { innerWidth?: number; innerHeight?: number }; return d === 'touch' || (d === 'pad' && Math.min(g.innerWidth ?? 999, g.innerHeight ?? 999) < 500); }
   /** The least a finger needs: 44 points of the glass, in the measures of the papers. Nothing for a mouse, keys and a gamepad. */

@@ -133,7 +133,7 @@ export class Last {
   }
   update(dt: number): void {
     if (this.sheet || this.paused) return; const { s, ctx } = this.q;
-    if (ctx.input.pressed('menu')) { this.pause(); return; }
+    if (s.pulled() || ctx.input.pressed('menu')) { this.pause(); return; }
     this.reel.update(dt); if (this.reel.done && this.there) this.sheet = new Receipt(s, this.people, this.q.world.deeds, this.end, () => { s.shutAll(); s.give('ui-things'); this.home(); });
   }
   private pause(): void {
