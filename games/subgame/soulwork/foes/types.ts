@@ -185,8 +185,8 @@ export interface Sort extends Kind {
   /** It is he himself: his weight two seconds later, the blows of the weapon in his hand, no quicker than they can be read. `kinds`: what he has done often enough it does as well. `asks`: at these shares
    *  of its life it stops and lifts up its hands, for so many seconds. At the last point of life it goes back to its place, `down`, and `waits`; nothing touches it any more. */
   mirrors?: { grades: { speed: number; pace: number; damage: number; taken: number }[]; harm: { light: number; heavy: number }; /** A slow weapon hurts at most so many times as much; so much quicker than he it is on its feet again after a blow, with weapons up to three metres. */ most: number; back: number; kinds: Record<Kin, string[]>; asks: [below: number, secs: number][]; ask: string; down: string; waits: string;
-    /** What it has learnt beyond his blows, 0: nothing. `holds`: so often it stops with the weapon drawn back, so many seconds, before it lets go. `turns`: so often it breaks off a blow he has rolled away from too soon, and goes after him. `leaps`: so often it comes for him when he lifts the flask. `presses`: by this share it waits less after every time it has asked, and goes on more often. */
-    tricks?: { holds: number; hold: [number, number]; turns: number; leaps: number; presses: number } };
+    /** What it has learnt beyond his blows, 0: nothing. `holds`: so often it stops with the weapon drawn back, so many seconds, before it lets go; `seen`: from then on it is at least so many seconds till the blow lands. `turns`: so often it breaks off a blow he has rolled away from too soon, and goes after him. `leaps`: so often it comes for him when he lifts the flask. `presses`: by this share it waits less after every time it has asked, and goes on more often. */
+    tricks?: { holds: number; hold: [number, number]; seen: number; turns: number; leaps: number; presses: number } };
   /** After a piece fell off it. */
   mends?: string;
   /** A boss does not follow beyond this: metres ahead of its place, to the sides, and how near he is fought all the same. */

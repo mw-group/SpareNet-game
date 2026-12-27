@@ -803,7 +803,7 @@ const shadow: Sort = {
     kinds: { far: ['run-hit'], near: ['roll-hit'], light: ['light1'], heavy: ['heavy'], parry: ['ward'] },
     most: 1.25, back: 1.25,
     asks: [[0.85, 1.35], [0.68, 1.6], [0.5, 1.9], [0.32, 2.25], [0.16, 2.7]], ask: 'asks', down: 'goes-down', waits: 'waits',
-    tricks: { holds: 0.65, hold: [0.35, 0.7], turns: 1, leaps: 0.8, presses: 0.2 },
+    tricks: { holds: 0.65, hold: [0.35, 0.7], seen: 0.37, turns: 1, leaps: 0.8, presses: 0.2 },
   },
   phases: [phase(1, 3.7, [1.4, 3.0], [0.4, 0.9])],
   moves: table([

@@ -527,8 +527,12 @@ export class Pack {
     o.shell = w.over ? { hidden: true } : { taken: g.taken, plate: wards ? { back: 0, front: 70, taken: 0.1 } : null };
     // Drawn back slowly, let loose as quickly as his own; on its feet again sooner than he, but not with the long ones, or nobody comes near it.
     if (f.stance === 'act' && q.kinds.parry[0] !== f.move && s.moves[f.move].reach > 0 && f.t >= s.moves[f.move].hit - 0.03) o.pace = f.t < s.moves[f.move].miss ? 0.9 : g.pace * ((field?.blows?.light1?.reach ?? 0) > 3 ? 1 : q.back);
-    // Drawn back, and it does not come: who goes by the clock and not by his eyes has rolled already.
-    if (f.stance === 'act' && w.holds > 0 && f.t >= s.moves[f.move].hit * 0.5) { w.holds -= dt; o.pace = w.holds > 0 ? 0.06 : w.pace; }
+    // Drawn back, and it does not come: who goes by the clock and not by his eyes has rolled already. From when it lets go he has `seen` seconds, so
+    // that his eyes are enough: a short blow is stopped earlier, and what is left of it comes no faster than that. (The last 0.03 always go at 0.9.)
+    if (f.stance === 'act' && w.holds > 0) {
+      const hit = s.moves[f.move].hit, left = Math.max(0.05, (q.tricks?.seen ?? 0) - 0.034), from = Math.max(hit * 0.35, Math.min(hit * 0.5, hit - 0.03 - w.pace * left - w.holds * 0.06));
+      if (f.t >= from) { w.holds -= dt; o.pace = w.holds > 0 ? 0.06 : Math.min(w.pace, (hit - 0.03 - f.t) / left); }
+    }
     if (f.stance !== 'act' && w.holds) w.holds = 0;
     if (f.stance === 'act' && f.move === q.ask) o.pace = f.t > 1.2 && f.t < 4.2 ? 3 / q.asks[Math.min(q.asks.length, Math.max(1, w.asked)) - 1][1] : 1;
   }
