@@ -64,6 +64,12 @@ for name, xs, mids, outs in (('shade-a', [-0.5, -0.12, 0.5], (0.6,), (1.5,)), ('
 m = Mesh(); a = [(1, 0), (0.62, 0.62), (0, 1)]  # round an outer corner: X and Z are both outside
 for p, q in zip(a, a[1:]): m.poly([(0, 0, 0), (p[0] * 0.36, 0, p[1] * 0.36), (q[0] * 0.36, 0, q[1] * 0.36)], UP, [0.13, 0.42, 0.42], n=UP); m.poly([(p[0] * 0.36, 0, p[1] * 0.36), (p[0], 0, p[1]), (q[0], 0, q[1]), (q[0] * 0.36, 0, q[1] * 0.36)], UP, [0.42, 1, 1, 0.42], n=UP)
 m.save('shade-c')
+m = Mesh(); q, L = [0, 0.36, 1], [0.13, 0.42, 1]  # in the corner of a room: as dark as the darker of the two walls makes it
+for i in range(2):
+    for k in range(2):
+        a, b, c, d = [(q[i + u], 0, q[k + v], L[min(i + u, k + v)]) for u, v in ((0, 0), (1, 0), (1, 1), (0, 1))]
+        for t in ((a, b, c), (a, c, d)): m.poly([w[:3] for w in t], UP, [w[3] for w in t], n=UP)
+m.save('shade-i')
 
 # What lies at the foot and what sticks out of the ends of cliffs is made by falls.py.
 NAMES += ['fall-a', 'fall-b', 'fall-c', 'fall-k']
@@ -190,16 +196,16 @@ for (z0, y0), (z1, y1), k in zip(ROLL, ROLL[1:], (0.7, 0.95, 1, 0.55)): m.poly([
 for side in (-0.5, 0.5): m.poly([(side, y, z) for z, y in ROLL], (side, 0, 0), 0.45)
 m.save('roll')
 
-def white(m, name): m.c = [[{0.2: 0.3, 0.72: 0.66}.get(c[0], min(1, 1 - (EVEN - c[0]) * 2.4))] * 3 + [1] for c in m.c]; m.save(name + '-w')
+def white(m, name): m.c = [[{0.14: 0.16, 0.36: 0.3, 0.44: 0.52}.get(c[0], min(1, 1 - (EVEN - c[0]) * 2.4))] * 3 + [1] for c in m.c]; m.save(name + '-w')
 def shore(name, gaps, highs, wides):
     """`gaps`: how far from the wall it stopped; `highs`: how thick its edge is; `wides`: where it is level again. Both ends are alike in all of them."""
     m = Mesh(); xs = np.linspace(-2, 2, len(gaps) + 2); g, h, w = [0.16, *gaps, 0.16], [0.045, *highs, 0.045], [1.3, *wides, 1.3]
-    grid(m, xs, [[(0, 0, 0.2), (b * 0.9, a + 0.04 + b * 0.5, 0.72), (b, a + 0.2 + b, 0.93), (-0.012, c, EVEN)] for a, b, c in zip(g, h, w)], UP, UP); m.save(name); white(m, name)
+    grid(m, xs, [[(0, 0, 0.14), (b * 0.9, a + 0.04 + b * 0.5, 0.36), (b * 0.8, a + 0.5 + b, 0.44), (-0.012, c + 0.3, EVEN)] for a, b, c in zip(g, h, w)], UP, UP); m.save(name); white(m, name)
 shore('shore-a', (0.06, 0.02, 0.2, 0.34, 0.1), (0.07, 0.09, 0.05, 0.03, 0.06), (1.05, 1.5, 1.9, 1.35, 0.9))
 shore('shore-b', (0.3, 0.42, 0.24, 0.03, 0.05), (0.03, 0.035, 0.05, 0.085, 0.07), (1.7, 1.45, 0.95, 1.1, 1.6))
 shore('shore-c', (0.05, 0.22, 0.1, 0.3, 0.02), (0.06, 0.04, 0.075, 0.035, 0.08), (1.6, 1.1, 1.4, 2.0, 1.55))
 # The same for a pool seen from high above.
-m = Mesh(); grid(m, [-2, -1.1, 0.2, 1, 2], [[(0, 0, 0.22), (b, a, 0.85), (-0.012, c, EVEN)] for a, b, c in ((0.2, 0.05, 1.3), (0.08, 0.08, 1.8), (0.4, 0.04, 1.1), (0.12, 0.07, 1.6), (0.2, 0.05, 1.3))], UP, UP); m.save('shore-big')
+m = Mesh(); grid(m, [-2, -1.1, 0.2, 1, 2], [[(0, 0, 0.16), (b, a, 0.44), (-0.012, c, EVEN)] for a, b, c in ((0.2, 0.05, 1.3), (0.08, 0.08, 1.8), (0.4, 0.04, 1.1), (0.12, 0.07, 1.6), (0.2, 0.05, 1.3))], UP, UP); m.save('shore-big')
 # Where it ran over a kerb it hangs down in front of it.
 m = Mesh(); grid(m, [-2, -1.2, -0.3, 0.8, 2], [[(0.262, 0, EVEN), (0.2, a, 0.9), (0.05, a + 0.08 + b * 0.3, 0.5), (-0.012, b, EVEN)] for a, b in ((0.1, 0.5), (0.2, 0.85), (0.07, 0.4), (0.24, 1), (0.1, 0.5))], UP, UP); m.save('shore-k')
 # At the foot of a slope 6 m wide it ran on over the ground (towards +Z) in tongues, thickest at its edge.
