@@ -12681,6 +12681,64 @@
 ]
 ],
 "loud": 0
+},
+"hole-wind": {
+"old": [],
+"new": [
+[
+"hole-wind",
+"sfx/hole-wind.wav"
+]
+],
+"loud": 0
+},
+"folk-far": {
+"old": [],
+"new": [
+[
+"folk-far1",
+"sfx/folk-far1.mp3"
+],
+[
+"folk-far2",
+"sfx/folk-far2.mp3"
+],
+[
+"folk-far3",
+"sfx/folk-far3.mp3"
+],
+[
+"folk-far4",
+"sfx/folk-far4.mp3"
+],
+[
+"folk-far5",
+"sfx/folk-far5.mp3"
+]
+],
+"loud": 0
+},
+"shutter-far": {
+"old": [],
+"new": [
+[
+"shutter-far1",
+"sfx/shutter-far1.mp3"
+],
+[
+"shutter-far2",
+"sfx/shutter-far2.mp3"
+],
+[
+"shutter-far3",
+"sfx/shutter-far3.mp3"
+],
+[
+"shutter-far4",
+"sfx/shutter-far4.mp3"
+]
+],
+"loud": 0
 }
 },
 "music": {

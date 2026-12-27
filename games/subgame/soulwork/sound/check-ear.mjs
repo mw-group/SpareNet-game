@@ -182,11 +182,22 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
       h.mired = 2; ear.tell({ t: 'mired', who: h }); ear.tell({ t: 'step', who: h }); ear.update(DT, false); ok(had('lead-clings') === 1 && had('lead-step') === 1, 'in the lead'); h.mired = 0; ear.tell({ t: 'cracked', who: h }); ear.update(DT, false); ok(had('lead-cracks') === 1, 'it cracks');
       console.log(`  foundry: slope ${slope.toFixed(2)}, ${drops} drops in a minute and a half, hammers ${far.toFixed(2)} at 28 m, ${near.toFixed(2)} at 12 m`);
     } else {
-      await at(land.foes[0].at, 120); ok(had('press-far') >= 2 && had('press-far') <= 6, 'beams: ' + had('press-far')); ok(had('below-lives') >= 1, 'somebody lives below'); ok(!had('far-chain') && !had('far-rope'), 'nothing of the first area'); const sink = land.links.find((l) => l.self); if (sink) { ear.tell({ t: 'moved', id: sink.id }); ear.update(DT, false); ok(had('street-sinks') === 1, 'the street sinks'); }
+      await at(land.foes[0].at, 120); ok(had('press-far') >= 2 && had('press-far') <= 6, 'beams: ' + had('press-far')); ok(had('below-lives') >= 1, 'somebody lives below'); const folk = had('folk-far') + had('shutter-far'); ok(folk >= 2 && folk <= 4, 'the homes round it: ' + folk); ok(q.log.every((l) => !/^(folk|shutter)-far/.test(l.n ?? '') || l.v <= 0.5), 'the homes are far away'); await at([land.foes[0].at[0], -116, land.foes[0].at[2]], 90); ok(had('folk-far') + had('shutter-far') === folk, 'not heard in the buried streets'); ok(!had('far-chain') && !had('far-rope'), 'nothing of the first area'); const sink = land.links.find((l) => l.self); if (sink) { ear.tell({ t: 'moved', id: sink.id }); ear.update(DT, false); ok(had('street-sinks') === 1, 'the street sinks'); }
       for (const p of land.foes) { await at(p.at, 6); (airs[ear.air] ??= []).push(p.id.replace('low-', '')); }
     }
     console.log(`  ${id}: ${Object.entries(airs).map(([n, of]) => n + ' at ' + of.join(' ')).join('; ')}`); keep(id, q, t);
   }
+}
+{ // The openings of the Chain, on the real map: the wind outside grows with every step nearer, sinks with his back to it, is gone from the next link; one loop at a time
+  const land = areas.find((a) => a.id === 'chain'), holes = land.props.filter((p) => ['p-round', 'p-oval'].includes(p.model)); ok(holes.length >= 8, 'openings: ' + holes.length);
+  const w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w); let t = 0; w.here = 'chain'; w.foes = []; w.all = [];
+  const at = async (x, y, z, face, s = 4) => { for (let i = 0; i < s * 60; i++) { h.x = x; h.y = y; h.z = z; h.face = face; h.way = 'ground'; h.stance = 'idle'; t += DT; q.at(t); ear.update(DT, false); await null; await null; } return q.loops.find((l) => l.n === 'hole-wind' && l.to === null)?.volume ?? 0; };
+  for (const p of holes) {
+    const yaw = p.yaw / 180 * Math.PI, y = p.at[1] - 0.7; let best = [-1]; for (const s of [1, -1]) { const x = p.at[0] + Math.sin(yaw) * s * 1.5, z = p.at[2] + Math.cos(yaw) * s * 1.5, f = w.ground.floorAt(x, z, y + 0.3); if (f !== null && Math.abs(f - y) < 0.5) best = [s]; }
+    ok(best[0] !== -1 || best.length === 1, 'nowhere to stand at ' + p.at); const s = best[0], go = (d) => [p.at[0] + Math.sin(yaw) * s * d, y, p.at[2] + Math.cos(yaw) * s * d], to = p.yaw + (s > 0 ? 180 : 0);
+    const v = []; for (const d of [5, 3, 1.5]) v.push(await at(...go(d), to)); const back = await at(...go(1.5), to + 180); ok(v[0] < v[1] && v[1] < v[2] && v[2] > 0.35 && back < v[2] * 0.45 && back > 0.05, `${p.model} at ${p.at}: ${v.map((n) => n.toFixed(2)).join(' ')}, back ${back.toFixed(2)}`); console.log(`  ${p.model} ${p.at.map(Math.round)}: at 5, 3, 1.5 m ${v.map((n) => n.toFixed(2)).join(' ')}, with his back to it ${back.toFixed(2)}`);
+  }
+  ok(await at(300, 6, 0, 0, 8) === 0, 'not in the first link'); ok(q.loops.filter((l) => l.n === 'hole-wind' && l.to === null).length === 0, 'and it has ended'); ear.stop(); keep('chain-holes', q, t);
 }
 { // Early Scale Street, made up: every house stops when he comes and goes on when he has passed; a shop puts out its hand
   const none = { next: [], start: [0, 0, 0, 0], walls: [], rests: [], items: [], people: [], doors: [], links: [], rooms: [], signs: [], lamps: [], foes: [] }, homes = ['a', 'b', 'c', 'd', 'e', 'f'];

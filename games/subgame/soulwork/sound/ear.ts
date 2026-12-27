@@ -227,14 +227,14 @@ export function voices(kind: string): string[] { const of = VOICES[kind] ?? []; 
 /** The long ones, by far the biggest: each is fetched when it begins and let go RESTS seconds after it was last heard. */
 /** Seconds between two looks whether everything has come; milliseconds after which a song may have failed (the base engine tries three times more, two seconds apart). */
 const ASKS = 15, LATE = 4000;
-const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower' || n === 'clocks' || n === 'street-behind' || n === 'guide-cloth' || n === 'guide-flame' || n === 'strike-far' || n === 'lead-runs' || n === 'grind' || n === 'rope-down' || n === 'two-chain' || n === 'mat-goes' || n === 'gather-hauls' || n === 'cable-slide' || /^home-[a-f]$/.test(n))], RESTS = 10;
+const LONG = [...Object.keys(MUSIC), ...Object.keys(SOUNDS).filter((n) => n.startsWith('air-') || n === 'lift' || n === 'needle' || n === 'tower' || n === 'clocks' || n === 'street-behind' || n === 'hole-wind' || n === 'guide-cloth' || n === 'guide-flame' || n === 'strike-far' || n === 'lead-runs' || n === 'grind' || n === 'rope-down' || n === 'two-chain' || n === 'mat-goes' || n === 'gather-hauls' || n === 'cable-slide' || /^home-[a-f]$/.test(n))], RESTS = 10;
 /** What is only heard in one area: fetched when the area comes, let go when it goes. */
 const PLACES: Record<string, string[]> = { field: ['gust', 'gust-doors', 'home-in', 'home-out', 'drop-loose', 'drop-fall', 'drop-wardrobe', 'drop-bed', 'drop-chairs', 'drop-mattress', 'drop-clock', 'junk-breaks', 'step-junk', 'step-mud', 'bolt-soft', 'anchor-rope', 'home-cup', 'home-chair', 'home-page', 'drop-far', 'far-chain', 'far-fall'],
   pillar: ['far-chain', 'far-fall', 'above', 'below', 'props-creak', 'plumb-falls', 'bowl-wood'],
   gate: ['far-chain', 'far-fall', 'far-rope', 'paper', 'scale-small', 'step-mud', 'step-rope'],
   foundry: ['lead-step', 'lead-clings', 'lead-cracks', 'lead-drips', 'shelf-1', 'shelf-3', 'shelf-5', 'bucket-pull', 'bucket-pours', 'bucket-sets', 'cast-breaks'],
   street: ['home-stops', 'home-again', 'street-far', 'bell-morning', 'horn', 'door-scale', 'house-sinks', 'house-lighter', 'hand-out', 'hand-takes', 'hand-gives', 'window-shuts', 'grind-stop', 'chute-slide', 'step-slate'],
-  low: ['lead-step', 'lead-clings', 'lead-cracks', 'press-far', 'below-lives', 'street-sinks'],
+  low: ['lead-step', 'lead-clings', 'lead-cracks', 'press-far', 'below-lives', 'street-sinks', 'folk-far', 'shutter-far'],
   high: ['noose-lands', 'noose-tight', 'noose-parts', 'noose-slack', 'knife-slides', 'above-walks', 'rope-hums', 'morning', 'morning-light', 'morning-lost', 'robe-rises', 'mat-stops', 'load-swept', 'step-chalk', 'step-rope'],
   mud: ['step-water', 'step-grass', 'land-grass', 'bed-water', 'far-iron'], beam: ['step-paper', 'step-chalk'],
   chain: ['step-felt', 'step-straw', 'land-felt', 'chain-bears', 'chain-drags', 'joint-padded', 'joint-bare', 'step-link', 'land-link', 'roll-link', 'wall-knock', 'wall-answer', 'crumb-rings', 'two-parted', 'two-freed'] };
@@ -292,6 +292,11 @@ const KNOCK = [0.5, 0.6, 6];
 const ROPE = 24, CLOCKS = 16, BOWL = 3.2, BELL = 9;
 /** The gate at the top of the pillar that nobody opens today: people live behind it. Heard from so near, and only once its keeper is no more. */
 const STREET = { at: [0, 96, 20.6], near: 9, full: 2, after: 'pillar-straightener' };
+/** The round and oval openings in the iron of the Chain: the wind outside is heard from so near, nearly whole at `full`; with his back to it `back` of that is left,
+ *  and `wall` where iron stands between. The part of the map gives the sill, the middle of the opening is `up` above it. */
+const HOLES = { parts: ['p-round', 'p-oval'], near: 15, full: 2.5, up: 2.1, back: 0.35, wall: 0.45, loud: 0.55 };
+/** The homes round the Low Pan: seconds until the first is heard, between two of them, how loud beneath the open sky and under a roof, how often it is voices. */
+const FOLK = { first: 14, waits: [32, 45], open: 0.5, roof: 0.28, talk: 0.6 };
 /** The lamplighter: how near one hears her dress, her small lamp, her cord; how near she turns to him (lamplighter.ts); the seconds between two pulls at the cord. */
 const GUIDE = { cloth: 8, flame: 5, cord: 7, turns: 5, waits: [16, 26] };
 /** Her movements that are heard: so many seconds after each begins, what, and how loud. */
@@ -349,6 +354,7 @@ export class Ear {
   /** Seconds since the last gust began, for the grass and the cloth; it is upon the hero at 2.5 and gone at 6. */
   gust = 99;
   private coming = new Map<string, number>();
+  private hole: Loop | null = null; private holeV = 0; private folkT = FOLK.first;
   private farT = 25; private ropeT = 12; private voiceT = 3;
 
   /** Seconds since each long one was last heard; one that has been let go is not on it. */
@@ -384,7 +390,7 @@ export class Ear {
   private over = false;
   private reel: Loop | null = null; private hold = new Map<string, Loop>(); private bed = { water: 5, iron: 25, whole: 0 }; private drums = false; private void = false; private laid = new Set<number>(); private hangT = { rope: 6, walks: 5, bears: 12, drags: 22 };
   /** Everything running ends: the scene is left. */
-  stop(): void { this.over = true; this.long.end(); this.echoAt = ''; this.rings(0.3); for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart), ...this.hold.values(), this.reel]) l?.stop(0.4); this.hold.clear(); this.reel = null; for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
+  stop(): void { this.over = true; this.long.end(); this.echoAt = ''; this.rings(0.3); for (const l of [this.wind, this.flame, this.lift, this.rush, this.needle, this.tower, this.clock, this.cloth, this.street, this.hole, this.linen, this.wick, this.beats, this.creep, this.stone, ...[...this.lived.values()].map((q) => q.loop), ...this.lies.map((q) => q.heart), ...this.hold.values(), this.reel]) l?.stop(0.4); this.hold.clear(); this.reel = null; for (const o of this.old) o.l.stop(0.2); this.wind = this.flame = this.lift = this.rush = this.needle = this.tower = this.clock = this.cloth = this.hole = null; this.old = []; this.due = []; this.later = []; this.music('', 0.8); }
 
   // ───────── One moment ─────────
   private loud(at: Spot, far = 26): number { const h = this.w.hero, d = Math.hypot(at.x - h.x, (at.y - h.y) * 1.6, at.z - h.z); return Math.max(0, 1 - d / far) ** 1.4; }
@@ -681,7 +687,7 @@ export class Ear {
     if (Object.values(w.deeds.worn).includes('doorbell')) for (const f of w.foes) {
       const key = `bell ${f.id}`; if (f.stance === 'idle' && HIDE.has(f.sort) && !this.aware.has(f.id) && !this.rung.has(key) && Math.hypot(f.x - h.x, f.z - h.z) < BELL && Math.abs(f.y - h.y) < 4) { this.rung.add(key); this.play('doorbell', null, 0.4); }
     }
-    this.sinks(dt); this.sells(); this.houses(dt); this.lane(dt); if (this.song) return;
+    this.sinks(dt); this.outside(dt); this.sells(); this.houses(dt); this.lane(dt); if (this.song) return;
     if (this.got.has('field')) {
       if ((this.ropeIn -= dt) <= 0) { const d = sign('look-rope'); this.ropeIn = d < ROPE ? 28 + Math.random() * 30 : 3; if (d < ROPE) this.play('anchor-rope', null, 1 - d / ROPE * 0.5); }
       // Each home has its neighbours once: a cup, a chair, a page.
@@ -721,7 +727,24 @@ export class Ear {
     if (w.here === 'low' && this.got.has('low')) {
       if ((this.beamT -= dt) <= 0) { this.beamT = 22 + Math.random() * 26; this.play('press-far', null, 0.8); }
       if ((this.livesT -= dt) <= 0) { this.livesT = 35 + Math.random() * 40; this.play('below-lives', null, 0.6); }
+      // The ring of homes round it, far off: a bit of talk, or a window put shut. Never while anybody is after him, and not down in the buried streets.
+      if (h.y > -114 && !w.foes.some((f) => f.stance !== 'idle' && f.stance !== 'dead') && (this.folkT -= dt) <= 0) { this.folkT = FOLK.waits[0] + Math.random() * FOLK.waits[1]; this.play(Math.random() < FOLK.talk ? 'folk-far' : 'shutter-far', null, this.air === 'air-press' ? FOLK.open : FOLK.roof); }
     }
+  }
+  /** The wind at the nearest opening of the Chain. It grows as he comes near and sinks when he turns his back to it. */
+  private outside(dt: number): void {
+    const w = this.w, h = w.hero; let to = 0;
+    if (w.here === 'chain' && !GREAT.has(this.song)) for (const a of w.areas) if (a.id === 'chain') for (const q of (a as { props?: { model: string; at: readonly number[] }[] }).props ?? []) {
+      if (!HOLES.parts.includes(q.model)) continue; const x = q.at[0] - h.x, y = q.at[1] + HOLES.up - (h.y + 1.6), z = q.at[2] - h.z, flat = Math.hypot(x, z), d = Math.hypot(x, y * 1.5, z); if (d > HOLES.near) continue;
+      // Beside the opening it does not matter much where he looks.
+      const near = Math.min(1, (HOLES.near - d) / (HOLES.near - HOLES.full)) ** 1.4, a0 = h.face / 180 * Math.PI, looks = flat < 0.1 ? 1 : (x * Math.sin(a0) + z * Math.cos(a0)) / flat, turned = HOLES.back + (1 - HOLES.back) * (looks + 1) / 2;
+      // A little short of the sill, or the wall round the opening itself would count.
+      const k = Math.max(0, 1 - 0.8 / Math.max(flat, 0.8)), shut = k > 0 && w.ground.ray({ x: h.x, y: h.y + 1.6, z: h.z }, { x: h.x + x * k, y: h.y + 1.6 + y * k, z: h.z + z * k }) < 1;
+      to = Math.max(to, near * turned * (shut ? HOLES.wall : 1));
+    }
+    to *= HOLES.loud * (this.song ? 0.5 : 1);
+    if (to > 0.01 && !this.hole) { this.idle.set('hole-wind', 0); this.hole = this.long.loop('hole-wind', { volume: 0 }); this.holeV = 0; }
+    if (this.hole) { this.holeV += (to - this.holeV) * Math.min(1, dt * 2.5); this.hole.volume = this.holeV; if (to <= 0.01 && this.holeV < 0.012) { this.hole.stop(0.4); this.hole = null; } }
   }
   /** The High Pan and the Chain: what stays taut, what is said through a ceiling, what a joint does as he passes it, and what comes from overhead now and then. */
   private hangs(dt: number): void {
@@ -840,7 +863,7 @@ export class Ear {
   /** Lets the long ones go that nobody hears any more. */
   private rests(dt: number): void {
     if ((this.idleT += dt) < 1) return;
-    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? this.liftOf : '', ...[...this.hold.keys()].map((id) => HELD[id][0]), ...(this.reel ? ['gather-hauls'] : []), ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...(this.beats ? ['strike-far'] : []), ...(this.creep ? ['lead-runs'] : []), ...(this.stone ? ['grind'] : []), ...[...this.lived.values()].filter((q) => q.loop).map((q) => q.air), ...this.old.map((o) => o.name)]);
+    const used = new Set([this.song, this.wind ? this.air : '', this.airLoading, this.lift ? this.liftOf : '', ...[...this.hold.keys()].map((id) => HELD[id][0]), ...(this.reel ? ['gather-hauls'] : []), ...(this.needle ? ['needle', 'tower'] : []), ...(this.clock ? ['clocks'] : []), ...(this.street ? ['street-behind'] : []), ...(this.hole ? ['hole-wind'] : []), ...(this.linen ? ['guide-cloth', 'guide-flame'] : []), ...(this.beats ? ['strike-far'] : []), ...(this.creep ? ['lead-runs'] : []), ...(this.stone ? ['grind'] : []), ...[...this.lived.values()].filter((q) => q.loop).map((q) => q.air), ...this.old.map((o) => o.name)]);
     // Of a great fight's pieces the ones before and after the present one stay.
     for (const n of this.idle.keys()) if (used.has(n) || (GREAT.has(n) && GREAT.has(this.song) && Object.values(SONGS).some((q) => q.includes(n) && q.includes(this.song) && Math.abs(q.indexOf(n) - q.indexOf(this.song)) < 2))) this.idle.set(n, 0);
     for (const [n, t] of this.idle) if (t < RESTS) this.idle.set(n, t + this.idleT); else { this.idle.delete(n); this.ctx.release([n]); }
