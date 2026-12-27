@@ -198,10 +198,10 @@ const pigs = (x, y, z, turn = 0) => { [[-0.32, 0, 0, 12], [0.27, 0, 0.1, -31], [
 const fronts = (l) => { for (const [what, x, y, z, yaw] of l) prop('p-' + what, x, y, z, yaw); };
 // The edge of the old roofs one walks over, seen from the fourth street below.
 for (const [x0, x1, z, y] of [[308, 322, 53, -79], [308, 322, 59, -79], [292, 302, 54, -81], [292, 302, 58, -81]]) { const n = Math.round((x1 - x0) / 3.6), long = (x1 - x0) / n; for (let i = 0; i < n; i++) prop('p-eaves', Math.round((x0 + long * (i + 0.5)) * 1000) / 1000, y - 0.17, z, z < 56 ? 180 : 0, [long / 4, 1, 1]); }
-// The long walls have an edge as well, and halfway up runs that of the street before, broken where doors were cut through it. [along x or z, face, looks to, from, to, height, how many of ten are missing]
-for (const [dir, off, yaw, from, to, y, gone] of [['z', 226.5, 90, 14, 59.4, -70, 0], ['z', 226.5, 90, 31, 53, -73.4, 4], ['x', 59.5, 180, 226.6, 292, -72, 0], ['x', 59.5, 180, 245, 292, -76.6, 4], ['z', 218.5, 90, -14, 14, -68, 0],
-  ['z', 222.5, 90, -60, -14, -93, 0], ['x', -59.5, 0, 222.6, 262, -93, 0], ['x', -14.5, 180, 238, 262, -93, 0]]) {
-  const n = Math.max(1, Math.round((to - from) / 5.8)), long = (to - from) / n; for (let i = 0; i < n; i++) { if ((i * 7 + Math.round(-y) * 3) % 10 < gone) continue; const u = r3(from + long * (i + 0.5)), v = r3(y - 0.17 - ((i * 5) % 3) * 0.05); prop('p-eaves', dir === 'x' ? u : off, v, dir === 'x' ? off : u, yaw, [r3(long / 4 - 0.004), 1, 1]); }
+// The long walls have an edge as well. [along x or z, face, looks to, from, to, height]
+for (const [dir, off, yaw, from, to, y] of [['z', 226.5, 90, 14, 59.4, -70], ['x', 59.5, 180, 226.6, 292, -72], ['z', 218.5, 90, -14, 7.4, -68],
+  ['z', 222.5, 90, -60, -14, -93], ['x', -59.5, 0, 222.6, 262, -93], ['x', -14.5, 180, 238, 262, -93]]) {
+  const n = Math.max(1, Math.round((to - from) / 7)), long = (to - from) / n; for (let i = 0; i < n; i++) { const u = r3(from + long * (i + 0.5)), v = r3(y - 0.17 - ((i * 5) % 3) * 0.05); prop('p-eaves', dir === 'x' ? u : off, v, dir === 'x' ? off : u, yaw, [r3(long / 4 - 0.004), 1, 1]); }
 }
 // What two posts carry together: over the street, and under each floor between.
 for (const [z, y] of [[40, -83.4], [24, -83.4], [-50, -83.4], [12, -88.4], [4, -88.4], [-20, -89.4], [-30, -89.4], [-40, -89.4]]) prop('p-crossbeam', 357, y - 0.43, z + 0.3, z % 20 ? 0 : 180);
@@ -266,7 +266,7 @@ block(294.1, -20.5, 295.5, -19.8, -106, 4.2, HOUSE); block(304.5, -20.5, 305.9, 
 }
 
 // The way out runs through the first street of all: here too somebody has left the light on. And where the boat lands they sat and looked out for it.
-fronts([['halfdoor', 255.5, -116, -8.6, 90], ['lowwindow', 257.5, -116, -13.6, 270], ['lowwindow', 255.5, -116, -18.2, 90]]); seat(19.55, -60, -5.4, 262); pigs(19.35, -60, -8.6, 1);
+fronts([['halfdoor', 255.5, -116, -8.6, 90], ['lowwindow', 257.5, -116, -13.6, 270], ['lowwindow', 255.5, -116, -18.2, 90]]); seat(12.7, -60, -9.4, 262); pigs(15.1, -60, -11.6, 1); // Not in the passage itself: it is built twice (berth.mjs), and what stands in one half is gone at the first step over the line.
 // ───── At the end of every way there is something. Beside the first lamp: what one of them would not take aboard. Under the ladder: he waited till it was let down.
 load(220.2, -75, -12.9); item('crumbs-4', 'crumb', 222.2, -75, -13, { count: 2 }); seat(223.4, -98, -15.8, 60); pigs(224.8, -98, -15.6, 5);
 if (MUD) { pad(-14.6, -21.5, -14, -18.5, -60, 'stone', { thick: 1 }); berth(t, -44.6, 0, -17.5, 'e'); t.data.joins.push({ id: 'low-rootporch', to: 'mud', at: 'mud-rootporch', ...line(-44.6, 0, -17.5) }); }
