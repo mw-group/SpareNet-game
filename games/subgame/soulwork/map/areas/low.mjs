@@ -277,7 +277,7 @@ block(294.1, -20.5, 295.5, -19.8, -106, 4.2, HOUSE); block(304.5, -20.5, 305.9, 
 fronts([['halfdoor', 255.5, -116, -8.6, 90], ['lowwindow', 257.5, -116, -13.6, 270], ['lowwindow', 255.5, -116, -18.2, 90]]); seat(12.7, -60, -9.4, 262); pigs(15.1, -60, -11.6, 1); // Not in the passage itself: it is built twice (berth.mjs), and what stands in one half is gone at the first step over the line.
 // ───── At the end of every way there is something. Beside the first lamp: what one of them would not take aboard. Under the ladder: he waited till it was let down.
 load(220.2, -75, -12.9); item('crumbs-4', 'crumb', 222.2, -75, -13, { count: 2 }); seat(223.4, -98, -15.8, 60); pigs(224.8, -98, -15.6, 5);
-if (MUD) { pad(-14.6, -21.5, -14, -18.5, -60, 'stone', { thick: 1 }); berth(t, -44.6, 0, -17.5, 'e'); t.data.joins.push({ id: 'low-rootporch', to: 'mud', at: 'mud-rootporch', ...line(-44.6, 0, -17.5) }); }
+if (MUD) { pad(-14.6, -21.5, -14, -18.5, -60, 'stone', { thick: 1 }); berth(t, -44.6, 0, -17.5, 'e'); t.data.joins.push({ id: 'low-rootporch', to: 'mud', at: 'mud-rootporch', ...line(-44.6, 0, -17.5) }); t.data.seams.push({ to: 'mud', ...line(-44.6, 0, -17.5), y1: -56.6 }); }
 t.soffits();
 // The head of the lead coat lies beyond the pool with three in it, the legs behind the stairs of the sunken street, where nobody comes who is light.
 // And at the very bottom, beside a door that still stands in its frame, one that was taken off.

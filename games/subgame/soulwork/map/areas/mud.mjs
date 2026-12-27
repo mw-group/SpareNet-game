@@ -206,9 +206,9 @@ foe('rest-2', 'unsettled', ...nest('rest2'), 140); item('crumbs-2', 'crumb', ...
 
 // ───── 6. The foot of the pillar, stone, let into the mud. The door gives from this side; behind it a passage with two bends.
 {
-  const y = -217, H = 60, R = 14; t.walls(-R, -R, R, R, y - 3, H, { look: 'shaft', t: 1.4, gaps: { w: [[-11.5, -8.5, 6.4]] } });
-  // The passage lies in its middle: floor at the height of the mud before the door.
-  const Y = r3(top(-15.6, -10) + 0.12), dx = -13.3 - 14, dz = 2.5; berth(t, dx, Y + 60, dz, 'w'); t.data.joins = [{ id: 'mud-rootporch', to: 'low', at: 'low-rootporch', ...line(dx, Y + 60, dz) }]; pad(-15.4, -11.9, -13.3, -8.1, Y, 'stone', { thick: 2 });
+  const y = -217, H = 60, R = 14; t.walls(-R, -R, R, R, y - 3, H, { look: 'shaft', t: 1.4, gaps: { w: [[-11.5, -8.5, 6.8]] } });
+  // The passage lies in its middle, two steps above the mud before the door: inside, the ground goes on rising, and it would come up through the boards.
+  const Y = r3(top(-15.6, -10) + 0.52), dx = -13.3 - 14, dz = 2.5; berth(t, dx, Y + 60, dz, 'w'); t.data.joins = [{ id: 'mud-rootporch', to: 'low', at: 'low-rootporch', ...line(dx, Y + 60, dz) }]; t.data.seams = [{ to: 'low', ...line(dx, Y + 60, dz), y1: r3(Y + 3.4) }]; pad(-15.4, -11.9, -13.3, -8.1, Y, 'stone', { thick: 2 }); pad(-16.2, -11.6, -15.4, -8.4, r3(Y - 0.26), 'stone', { thick: 2 });
   for (const [a, b, w, d] of [[-15.2, -2, 0.7, 2.2], [-15.6, 7, 0.8, 1.4], [6, -15.4, 1.8, 0.8], [15.4, 4, 0.8, 2.4], [-3, 15.4, 2, 0.8]]) block(a - w, b - d, a + w, b + d, -222, 16, 'rock');
   // Round its foot lie the first stones, rough, half sunk, each turned a little otherwise, with room between them here and there.
   for (const [side, l] of [[270, [-5.2, -0.9, 3.8, 9.6, 13.7]], [0, [-12.4, -8.1, -2.6, 2.1, 9.3]], [90, [-13, -7.4, -3, 1.6, 8.8]], [180, [-13.6, -6.9, -2.2, 3.1, 12.2]]]) for (const [n, u] of l.entries()) {
@@ -232,7 +232,7 @@ foe('rest-3', 'unsettled', ...nest('rest3'), 20); foe('rest-4', 'unsettled', ...
   pad(x - W, z - W, x + W, z - 0.4, L, 'earth', { thick: 0.5 }); wall(x - W, z - 0.8, x + W, z - 0.8, y - 1, 12.6, CLAY); ladder('shaft-1', [x - 0.6, y, z + 0.1], [x - 0.6, L, z - 1.3], 180, { look: 'holes' }); /* a lip, so that nobody steps off it backwards; and trodden clay under the second row of holes */ wall(x - 0.05, z - 0.42, x + W, z - 0.42, L - 0.1, 0.52, { look: 'earth', t: 0.24 }); pad(x + W - 1.5, z - 1.65, x + W - 0.4, z - 0.6, L + 0.012, 'mud', { thick: 0.03 });
   item('flask-more', 'flask-more', x - 1.45, L, z - 1.5);
   const dx = x + W + 0.4 - 14, dz = z - 1.1 + 12.5; ladder('shaft-2', [x + W - 0.9, L, z - 1.1], [x + W + 0.5, T, z - 1.1], 90, { look: 'holes' });
-  pad(x + W - 0.4, z - W, x + W + 0.4, z, T, 'earth', { thick: 1 }); berth(t, dx, T + 60, dz, 'w'); t.data.joins.push({ id: 'mud-pitporch', to: 'gate', at: 'gate-mudporch', ...line(dx, T + 60, dz) });
+  pad(x + W - 0.4, z - W, x + W + 0.4, z, T, 'earth', { thick: 1 }); berth(t, dx, T + 60, dz, 'w'); t.data.joins.push({ id: 'mud-pitporch', to: 'gate', at: 'gate-mudporch', ...line(dx, T + 60, dz) }); t.data.seams.push({ to: 'gate', ...line(dx, T + 60, dz), y1: r3(T + 3.4) });
   // Round the passage the clay goes on: from outside it is one lump.
   const a = x + W + 0.4, b = a + 17.4, c = dz - 15.4, d = dz + 0.6; for (const [p, q, u, v] of [[a, c, b, c], [a, d, b, d], [b, c, b, d]]) wall(p, q, u, v, y - 8, 40, CLAY); wall(a, z + W, a, d, y - 8, 40, CLAY);
 }

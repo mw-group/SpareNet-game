@@ -295,7 +295,7 @@ if (MUD) {
   // Down with whoever is laden enough: two hundred metres.
   t.lift('scale', [-4, -210.4, -208], [-4, 2.3, -208], 90, { needs: 3, self: true, to: 'mud' }); t.data.ways = [...(t.data.ways ?? []), { to: 'mud', at: [-4, -210.4, -208] }];
   // From below: a passage with two bends, and a hatch in the south side of the pit.
-  berth(t, -32.2, 50, -123.5, 'e'); t.data.joins = [{ id: 'gate-mudporch', to: 'mud', at: 'mud-pitporch', ...line(-32.2, 50, -123.5) }];
+  berth(t, -32.2, 50, -123.5, 'e'); t.data.joins = [{ id: 'gate-mudporch', to: 'mud', at: 'mud-pitporch', ...line(-32.2, 50, -123.5) }]; t.data.seams.push({ to: 'mud', ...line(-32.2, 50, -123.5), y1: line(-32.2, 50, -123.5).y0 + 3.4 });
   pad(-2.2, -127.5, 0.4, -122.5, -10, 'mud', THICK); wall(-2.2, -124.5, -2.2, -122.7, -10, 3.4, { look: 'earth' }); wall(0.4, -127.5, 0.4, -122.7, -10, 3.4, { look: 'earth' }); wall(-2.4, -127.7, 0.6, -127.7, -10, 3.4, { look: 'earth' });
   pad(-2.4, -127.9, 0.8, -122.6, -6.6, 'roof'); t.door('mudhatch', -1.9, -122.9, 0.1, -122.9, -10, 1.95, [-0.9, -10, -124.4]);
 }

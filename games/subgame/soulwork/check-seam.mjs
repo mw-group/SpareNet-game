@@ -26,6 +26,8 @@ for (const a of areas) for (const s of a.seams ?? []) {
   const b = areas.find((q) => q.id === s.to), mid = [(s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2], len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), n = [-(s.b[1] - s.a[1]) / len, (s.b[0] - s.a[0]) / len], name = `${a.id} to ${b.id}`;
   // Which side of it is a.
   const alone = calm(open(base({ area: a.id, restArea: a.id, at: [mid[0], s.y0, mid[1], 0] }))), under = (g, k) => g.ground.floorAt(mid[0] + n[0] * k, mid[1] + n[1] * k, s.y0 + (s.one ? 4 : 0.6)), here = (k) => Math.abs((under(alone, k) ?? -99) - s.y0) < (s.one ? 4 : 1), side = here(2) && !here(-2) ? 1 : -1;
+  // Where a ladder comes up at the line, its own side is only a shaft: nobody walks there, and it carries nobody while the other side is not there. From the other side one may step off into it.
+  const ladder = (l) => l.some((q) => q.kind === 'ladder' && q.to && Math.hypot(q.high[0] - mid[0], q.high[1] - s.y0, q.high[2] - mid[1]) < 2); if (ladder(a.links)) continue;
   ok(here(side * 2), `${name}: no floor before the seam`);
   const go = { x: -side * n[0], z: -side * n[1] }, from = [mid[0] + side * n[0] * 3, s.one ? under(alone, side * 3) ?? s.y0 : s.y0, mid[1] + side * n[1] * 3];
   const joined = (a.joins ?? []).some((j) => j.to === b.id); // Then he goes on elsewhere.
@@ -33,7 +35,7 @@ for (const a of areas) for (const s of a.seams ?? []) {
     for (const off of [0, 0.4, -0.4]) for (const more of [{ run: true }, { roll: true }, {}]) { const w = calm(open(base({ area: a.id, restArea: a.id, at: [from[0] - n[1] * off * len, from[1], from[2] + n[0] * off * len, 0] }))); w.areas.length && ok(!w.has(b.id), name + ': alone');
       run(w, 4, (_, i) => ({ ...go, ...more, roll: !!more.roll && i % 50 === 0 })); const past = ((w.hero.x - mid[0]) * n[0] + (w.hero.z - mid[1]) * n[1]) * side; ok(past > 0 && w.hero.way === 'ground', `${name}: went through a shut seam, ${past.toFixed(2)} ${w.hero.way} at ${n1([w.hero.x, w.hero.y, w.hero.z])}`);
       // It arrives while he leans on it.
-      w.add([b]); calm(w); run(w, 1.2, () => go); const on = ((w.hero.x - mid[0]) * n[0] + (w.hero.z - mid[1]) * n[1]) * side; ok((joined ? w.here === b.id : on < -0.5) && w.hero.way === 'ground', `${name}: stuck when the other side arrived, ${on.toFixed(2)} ${w.hero.way} at ${n1([w.hero.x, w.hero.y, w.hero.z])}`); }
+      w.add([b]); calm(w); run(w, 1.2, () => go); const on = ((w.hero.x - mid[0]) * n[0] + (w.hero.z - mid[1]) * n[1]) * side; ok((joined ? w.here === b.id : on < -0.5) && (w.hero.way === 'ground' || ladder(b.links)), `${name}: stuck when the other side arrived, ${on.toFixed(2)} ${w.hero.way} at ${n1([w.hero.x, w.hero.y, w.hero.z])}`); }
   }
   for (const restArea of ['', a.id, b.id, ...areas.map((q) => q.id).filter((q) => q !== a.id && q !== b.id)]) for (const pace of [{}, { run: true }]) {
     const w = calm(open(base({ area: a.id, restArea, at: [...from, 0] }))); w.add([b]); calm(w);
