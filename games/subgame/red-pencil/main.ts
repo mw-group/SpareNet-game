@@ -82,6 +82,7 @@ const key = (label: string, ...keys: string[]): { kind: 'button'; label: string;
 
 export default defineGame({
   screen: { width: W, height: H, orientation: 'portrait' },
+  musicFade: true,
   assets: {
     images: IMAGES, later: LATER, sounds: SOUNDS, music: MUSIC,
     fonts: { print: { ja: 'print-ja.ttf', en: 'print-ja.ttf', zh: 'print-zh.ttf' }, body: 'body.ttf' },
