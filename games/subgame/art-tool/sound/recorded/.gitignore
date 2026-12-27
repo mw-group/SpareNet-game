@@ -1,0 +1,6 @@
+raw/
+__pycache__/
+listen/new/
+listen/old/
+listen/*.wav
+listen/list.json

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新旧音效对照</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#17181a;color:#d9d6cf;font:16px/1.6 -apple-system,"PingFang SC","Hiragino Sans",sans-serif}
+main{max-width:860px;margin:0 auto;padding:36px 20px 80px}h1{font-size:26px;margin:0 0 6px;font-weight:600}h2{font-size:18px;margin:40px 0 4px;font-weight:600}p{margin:0 0 14px;color:#9b978e;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-bottom:1px solid #2a2b2e;text-align:left;font-weight:400}th{color:#9b978e;font-size:13px}td:first-child{white-space:nowrap}
+button{font:inherit;font-size:15px;color:#d9d6cf;background:#26282b;border:1px solid #3a3c40;border-radius:6px;padding:7px 14px;cursor:pointer;min-width:84px}button:hover{background:#303236}button:focus-visible{outline:2px solid #c9a86a;outline-offset:2px}
+button.new{border-color:#80683c;color:#ecd3a0}button.on{background:#4b3f28}.two{display:flex;gap:8px;flex-wrap:wrap}
+.track{position:relative;height:54px;background:#1f2023;border-radius:6px;margin:14px 0 4px;overflow:hidden;cursor:pointer}.track i{position:absolute;bottom:0;width:2px;background:#6f6a60}.track b{position:absolute;top:0;bottom:0;width:2px;background:#ecd3a0;left:0}
+#say{height:24px;color:#ecd3a0;font-size:14px}
+</style><main>
+<h1>新旧音效对照</h1><p>左边是游戏里现在的声音，按游戏里实际的音量放；右边是用真实录音新混的。每点一次换一个，不会连着重复。</p>
+<h2>一段路，打一只怪</h2><p>石头路、木板、泥地、跑起来、打一场、背重走开。两段的时刻完全一样，放的途中点另一个按钮会从同一处接着放。时刻是照游戏的节奏手工排的，不是录下来的一局。</p>
+<div class="two"><button id="so">放旧的</button><button id="sn" class="new">放新的</button><button id="sx">停</button></div><div class="track" id="track"><b id="head"></b></div><div id="say"></div>
+<h2>脚步</h2><p>每种 8 个。“一步”点一下响一下，“连着走”按游戏里的步子快慢走 8 步。</p><table id="steps"><tr><th></th><th>旧</th><th>新</th></tr></table>
+<h2>打斗</h2><table id="fight"><tr><th></th><th>旧</th><th>新</th></tr></table>
+</main><script type="module">
+const N={'stone-walk':'石头，走','stone-run':'石头，跑','stone-laden':'石头，背重','mud-walk':'泥地，走','mud-run':'泥地，跑','mud-laden':'泥地，背重','wood-walk':'木板，走','wood-run':'木板，跑','wood-laden':'木板，背重',swing:'挥剑','swing-heavy':'重挥',hit:'砍中','hit-heavy':'重砍',block:'格挡',parry:'弹开',roll:'翻滚',hurt:'受伤',falls:'怪倒下'}
+const $=i=>document.getElementById(i),L=await(await fetch('list.json')).json(),C=new AudioContext({sampleRate:44100}),bufs={},bag={}
+const buf=u=>bufs[u]??=fetch(u).then(r=>r.arrayBuffer()).then(b=>C.decodeAudioData(b))
+// A shuffled hand is played out before it is dealt again, and never opens with the last one of the hand before.
+const pick=(k,s)=>{const b=bag[k+s]??={q:[],l:''};if(!b.q.length){b.q=[...L.rows[k][s]].sort(()=>Math.random()-.5);if(b.q.at(-1)===b.l)b.q.unshift(b.q.pop())}return b.l=b.q.pop()}
+let live=[],cur=null
+const play=async(u,v,at=0,off=0)=>{const b=await buf(u),n=C.createBufferSource(),g=C.createGain();n.buffer=b;g.gain.value=v;n.connect(g).connect(C.destination);n.start(at,off);live.push(n);n.onended=()=>live=live.filter(x=>x!==n);return n}
+const hush=()=>{live.forEach(n=>{try{n.stop()}catch{}});live=[];cur=null;$('so').classList.remove('on');$('sn').classList.remove('on')}
+const one=async(k,s,at=0,i=0)=>{if(s==='old'&&k.endsWith('laden')&&i%2)play('old/'+pick('gear','old'),L.rows.gear.v,at);return play(s+'/'+pick(k,s),s==='old'?L.rows[k].v:1,at)}
+const walk=async(k,s)=>{await C.resume();hush();await Promise.all([...L.rows[k][s].map(f=>buf(s+'/'+f)),...L.rows.gear.old.map(f=>buf('old/'+f))]);const gap=k.endsWith('run')?.23:k.endsWith('laden')?.72:.61,t=C.currentTime+.05;for(let i=0;i<8;i++)one(k,s,t+i*gap,i)}
+let count=0;const btn=(t,c,f)=>{const b=document.createElement('button');b.textContent=t;if(c==='new')b.className='new';b.onclick=f;return b}
+for(const k of Object.keys(N)){const step=k.includes('-')&&/walk|run|laden/.test(k),r=$(step?'steps':'fight').insertRow();r.insertCell().textContent=N[k]
+ for(const s of['old','new']){const d=document.createElement('div');d.className='two';d.append(btn(step?'一步':s==='old'?'旧的':'新的',s,async()=>{await C.resume();one(k,s,0,count++)}));if(step)d.append(btn('连着走',s,()=>walk(k,s)));r.insertCell().append(d)}}
+const D=L.seconds;for(const[t,k]of L.scene){const i=document.createElement('i');i.style.left=t/D*100+'%';i.style.height=/walk|run|laden/.test(k)?'30%':'75%';$('track').append(i)}
+const scene=async(s,from)=>{await C.resume();const b=await buf('scene-'+s+'.wav');if(from===undefined)from=cur?C.currentTime-cur.t0:0;hush();if(from>=D-.1)from=0;const me=cur={s,t0:C.currentTime-from};$(s==='old'?'so':'sn').classList.add('on');const n=await play('scene-'+s+'.wav',1,0,from);n.addEventListener('ended',()=>{if(cur===me)hush()})}
+$('so').onclick=()=>scene('old');$('sn').onclick=()=>scene('new');$('sx').onclick=()=>{hush();$('head').style.left=0;$('say').textContent=''};$('track').onclick=e=>{const r=$('track').getBoundingClientRect();scene(cur?.s??'new',(e.clientX-r.left)/r.width*D)}
+buf('scene-old.wav');buf('scene-new.wav')
+const tick=()=>{if(cur){const t=C.currentTime-cur.t0;$('head').style.left=t/D*100+'%';const n=L.scene.filter(x=>x[0]<=t).at(-1);$('say').textContent=n?N[n[1]]:''}requestAnimationFrame(tick)};tick()
+</script></html>
