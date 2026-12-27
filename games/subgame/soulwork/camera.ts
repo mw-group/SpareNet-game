@@ -23,13 +23,15 @@ const IN = 40, WAIT = 0.7, WAIT_LIFT = 1, OUT = 3, OUT_MOST = 5;
 const SOON = 0.15;
 /** On a lift the whole way is known: the eye keeps one distance on all of it. What passes between them within so many metres of the way (a landing the lift comes up through, a gallery) goes by like a floor before a lift's door; only what lasts longer counts. */
 const PASSES = 2, EASE = 3.2, LOOKS = 60;
+/** What sinks or rises by itself does so slowly, and the floor it goes through would hide him for a whole second: there the eye stands no farther off than this. */
+const SLOW = 2.2;
 /** Where that distance would be so small that he fills the picture, the way is not all of one kind (a shaft that opens into a yard): there it goes by the next so many seconds only. */
 const TIGHT = 1.4, AHEAD = 1.6;
 /** Nearer than this the point it hangs on goes up a little, by RAISE at the most. */
 const CLOSE = 1.5, RAISE = 0.35;
 
 /** The lift he is on, and which way it goes. */
-export interface Riding { link: { low: readonly number[]; high: readonly number[] }; up: boolean; k: number }
+export interface Riding { link: { low: readonly number[]; high: readonly number[]; self?: true }; up: boolean; k: number }
 export interface Look { eye: { x: number; y: number; z: number }; at: { x: number; y: number; z: number }; fov: number }
 
 export class Eye {
@@ -88,7 +90,7 @@ export class Eye {
       for (let i = 0; i < LOOKS && seen.length <= n; i++) { const m = Math.min(1, seen.length * w.step / long), k = Math.max(0, Math.min(1, w.k + (ride.up ? m : -m))), x = low[0] + (high[0] - low[0]) * k, y = low[1] + (high[1] - low[1]) * k + HEAD, z = low[2] + (high[2] - low[2]) * k; seen.push(ground.ray({ x, y, z }, { x: x + dx * far, y: y + dy * far, z: z + dz * far }, SKIN, true) * far); }
       // Where he comes to stand nothing passes any more.
       w.open = seen.map((_, i) => i === n ? seen[n] : Math.max(...seen.slice(Math.max(0, i - wide), i + wide + 1))); let least = far; for (const q of w.open) least = Math.min(least, q);
-      this.hold = least;
+      this.hold = ride.link.self ? Math.min(least, SLOW) : least;
     }
     const gone = Math.abs(ride.k - w.k) * long, at = Math.min(seen.length - 1, Math.round(gone / w.step)), here = w.open[at]; let { hold } = this;
     if (hold < TIGHT && dt > 0) { const pace = Number.isNaN(this.rode) ? 0 : Math.abs(gone - this.rode) / dt, to = Math.min(seen.length - 1, at + Math.ceil(Math.max(2, pace * AHEAD) / w.step)); hold = far; for (let j = Math.max(0, at - 2); j <= to; j++) hold = Math.min(hold, w.open[j]); }
