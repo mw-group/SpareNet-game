@@ -135,7 +135,7 @@ t.floor(round(-4, -208, 6.4, 6.4, 0).map(([x, z]) => [x, z, DOWN]), 'grass', { t
   const [x, z] = [-4, -208], R = 5.4; for (const [y0, y1, look] of [[-70, 0.9, 'shaft'], [-140, -70, 'earth'], [-201, -140, 'cliff']]) for (const [a, b, c, d] of [[-R, -R, R, -R], [-R, R, R, R], [-R, -R, -R, R], [R, -R, R, R]]) wall(x + a, z + b, x + c, z + d, y0, y1 - y0, { look, t: 0.8 });
   for (const [a, b, w, y] of [[-7, -4, 0.7, -206], [6.6, 5, 0.5, -207.4], [2, -8, 0.4, -205]]) block(x + a - w, z + b - w, x + a + w, z + b + w, y, 40, 'beam');
 }
-const first = snug(-34, -236); sign('look-hollows', ...bed(first, 0.8, 1.2, 40), 220); for (const [a, b, yaw, lean] of [[1.3, 0.4, 20, 14], [1.6, -0.3, 130, -9], [1.0, 1.1, 255, 6]]) { const [x, y, z] = P(first.x + a, first.z + b); t.prop('p-find-scrap', x, y, z, yaw, 1, lean); }
+const first = snug(-34, -236); sign('look-hollows', ...bed(first, 0.8, 1.2, 40), 220); for (const [a, b, yaw, lean] of [[0.3, -2.1, 20, 6]]) { const [x, y, z] = P(first.x + a, first.z + b); t.prop('p-find-scrap', x, y, z, yaw, 1, lean); }
 // Grass has come up at the edge of it, as it does where nobody steps.
 for (const [k, a, b, yaw, size] of [['a', -0.7, 1.75, 70, 1.5], ['a', -0.42, 1.95, 110, 1.3], ['b', -0.95, 1.5, 40, 1.4], ['a', -1.02, 1.92, 85, 1.2], ['b', 1.45, -0.7, 200, 1.5], ['a', 1.62, -0.42, 165, 1.4], ['b', 1.75, -0.95, 230, 1.3]]) { const [x, y, z] = P(r3(first.x + a), r3(first.z + b)); t.prop('p-tuft-' + k, x, y, z, yaw, size); }
 

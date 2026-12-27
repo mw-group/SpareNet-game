@@ -380,7 +380,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     }
     out.gone.add(w);
   }
-  for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, /^p-(pad|tuft)-/.test(p.model) ? [p.scale ?? 1, p.scale ?? 1, p.scale ?? 1] : [1, 1, 1], undefined, p.lean ?? 0); if (p.tint && MODELS[p.model]) (out.parts[out.parts.length - 1].part as { color?: string }).color = p.tint; }
+  for (const q of a.props) { const p = { ...q, model: kit.props?.[q.model] ?? q.model }; if (MODELS[p.model] && p.model !== 'p-highpan') put(p.model, p.at[0], p.at[1], p.at[2], p.yaw ?? 0, Array.isArray(p.scale) ? p.scale : /^p-(pad|tuft)-/.test(p.model) ? [p.scale ?? 1, p.scale ?? 1, p.scale ?? 1] : [1, 1, 1], undefined, p.lean ?? 0); if (p.tint && MODELS[p.model]) (out.parts[out.parts.length - 1].part as { color?: string }).color = p.tint; }
   // No two clocks tell the same time.
   let clocks = 0; for (const { part } of out.parts) { const p = part as { name: string }; if (p.name === 'p-clock') { const c = ' bcdefghi'[clocks++ % 9]; if (c !== ' ' && made('p-clock-' + c)) p.name = 'p-clock-' + c; } }
   const w = kit.tips; if (w) for (const { x, z, part } of out.parts) { const p = part as { name: string; at: [number, number, number]; turn: [number, number, number] }; if (/^p-chair(-far)?$/.test(p.name) && !p.turn[2] && !(x > w[0] && x < w[2] && z > w[1] && z < w[3])) { p.turn = [22, p.turn[1], p.turn[2]]; p.at = [p.at[0], p.at[1] - 0.05, p.at[2]]; } }

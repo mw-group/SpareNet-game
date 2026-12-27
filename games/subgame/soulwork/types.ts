@@ -106,7 +106,7 @@ export interface Area {
   /** Air of its own at a place: its name in sound/ear.ts, the middle and how far it reaches. */
   airs?: { air: string; at: [number, number, number]; r: number }[];
   /** Only for the eye, never in the way: model, place, turn, size. */
-  props: { when?: (number | string)[]; model: string; at: [number, number, number]; yaw?: number; scale?: number; /** Fallen over sideways, in degrees. */ lean?: number; /** The colour of a part that is painted pale so that it can take one. */ tint?: string }[];
+  props: { when?: (number | string)[]; model: string; at: [number, number, number]; yaw?: number; scale?: number | [number, number, number]; /** Fallen over sideways, in degrees. */ lean?: number; /** The colour of a part that is painted pale so that it can take one. */ tint?: string }[];
   /** Painted over the ground, half to be seen through, a finger above it: a part (its picture has the same name without the p-), where it lies, how it is turned, how large it is. */
   lays?: { model: string; at: [number, number, number]; turn: [number, number, number]; size: [number, number, number] }[];
   lamps: { when?: (number | string)[]; at: [number, number, number]; color?: string; radius: number }[];

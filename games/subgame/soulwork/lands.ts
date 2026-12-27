@@ -144,6 +144,8 @@ const OWN: Record<number, Blocks> = {
   ...Object.fromEntries([[6, 1], [7, 3], [8, 5]].map(([k, n]) => { const [x, z] = ROOMS[k % 4], y = 112 + 14 * k, wall = k === 6 ? -1 : 1; return [k, Array.from({ length: n }, (_, c): Blocks => { const X = x + wall * (4.5 - c * 0.75), h = 3.5 + (c % 2) * 0.35; return [{ look: 'beam', size: [0.025, 0.025, 10.5], at: [X, y + h, z] }, ...Array.from({ length: 17 }, (_, i) => i).filter((i) => some(k * 9 + c * 31 + i) > 0.28).map((i): Blocks[number] => ({ look: 'cloth', color: PAGES[(i + c) % 4], size: [0.006, 0.42, 0.3], at: [X, y + h - 0.2, z - 4.4 + i * 0.55], turn: [0, 0, (some(i + c * 7) - 0.5) * 8] }))]; }).flat()]; })),
 };
 export const BEAMS: Blocks = [
+  // One storey under the pan, on the axle: beside the pin that holds everything a small copper plate.
+  { look: 'mark', color: '#a06a3e', size: [0.56, 0.32, 0.03], at: [3.36, 252.17, 11.985] }, ...[0.05, -0.05].map((h, i): Blocks[number] => ({ look: 'mark', color: '#3c2413', size: [i ? 0.3 : 0.4, 0.035, 0.01], at: [3.36, 252.17 + h, 12.004] })), ...[-0.24, 0.24].map((d): Blocks[number] => ({ look: 'mark', color: '#4a2f1b', round: [0.018, 0.018, 0.02], at: [3.36 + d, 252.17, 12.005], turn: [90, 0, 0] })),
   ...Object.values(OWN).flat(),
   // The hips of the roof under the beam.
   ...[45, 135, 225, 315].map((q): Blocks[number] => ({ look: 'iron', size: [49.6, 0.24, 0.5], at: [Math.cos(q / 57.29578) * 25, 248, -Math.sin(q / 57.29578) * 25], turn: [0, q, -3.33] })),
@@ -167,10 +169,8 @@ export const BEAMS: Blocks = [
     for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9, a = s * (-22.5 + 45 * u), h = y + 14 * u + 4.0; l.push({ look, size: along ? [e, e, w * 2 + 0.1] : [w * 2 + 0.1, e, e], at: along ? [a, h, z] : [x, h, a] }); }
     return l;
   }).flat(),
-  // Before the last door: hundreds of years of knees.
-  { look: 'worn', plate: [oval(0.75, 0.5), 0.012], at: [-28, 238.006, 23.62], turn: [90, 0, 0] }, ...[-0.2, 0.2].map((x) => flat('#4d463e', oval(0.11, 0.17), 0.012, [-28 + x, 238.012, 23.66])),
   // What was pushed under it, and what waits before it. As the heaps in the map.
-  ...([[-5.2, 6.4, -1.5, 13], [-5.2, 13.2, -2.2, 21.6], [1.4, 6.4, 5.2, 11], [2.3, 11.2, 5.2, 16.6], [1.6, 16.8, 5.2, 21.6]] as const).flatMap(([a, b, c, d]) => bundles(-28 + a, b, -28 + c, d, 238, 4.85)),
+  ...([[-5.2, 6.4, -1.5, 13], [-5.2, 13.2, -2.2, 21.6], [1.4, 6.4, 5.2, 11], [2.3, 11.2, 5.2, 16.6], [1.6, 16.8, 5.2, 21.6]] as const).flatMap(([a, b, c, d]) => { const p = a < 0 ? c - 0.3 : a, q = a < 0 ? c : a + 0.3; return [...bundles(-28 + (a < 0 ? a : q), b, -28 + (a < 0 ? p : c), d, 238, 4.85), ...bundles(-28 + p, b, -28 + q, b + 0.32, 238, 3.4), ...bundles(-28 + p, d - 0.32, -28 + q, d, 238, 3)]; }),
   ...bundles(-25.4, 31.4, -23.2, 33, 238, 1.5, 0.8), ...bundles(30.8, 30.8, 33.2, 33.2, 224, 2.6, 0.8),
   ...([[-23.6, -32.4, 196, 1.1], [32.4, -23.8, 210, 1.7], [23.6, -32.4, 210, 1.2], [23.6, 32.2, 224, 2.2]] as const).flatMap(([x, z, y, h]) => bundles(x - 0.8, z - 0.8, x + 0.8, z + 0.8, y, h, 0.8)),
   // The axle house: ribs of iron.
@@ -178,14 +178,6 @@ export const BEAMS: Blocks = [
   // The stairs outside hang on it: two stringers under them, and rods up to the beam.
   ...[-8, -6].map((z): Blocks[number] => ({ look: 'iron', size: [30.4, 0.6, 0.2], at: [-49, 245.2, z], turn: [0, 0, -31.61] })),
   ...[-39, -44, -49, -54].map((x): Blocks[number] => { const y = 254 - (x + 62) * 16 / 26, h = 251.4 - y, d = 3.7; return { look: 'iron', size: [0.14, Math.hypot(h, d), 0.14], at: [x, y + h / 2, -5.6 + d / 2], turn: [Math.atan2(d, h) * 57.29578, 0, 0] }; }),
-  // The beam: timber in iron bands, with a strip along each edge. All of it beside and under the way: on top there is nothing.
-  ...[[-300, -73], [-62, -11], [11, 300]].flatMap(([a, b]): Blocks => {
-    const l: Blocks = [], n = Math.round((b - a) / 20), long = (b - a) / n;
-    for (let i = 0; i < n; i++) for (const q of [-1, 1]) for (const [h, t] of [[-0.24, 0.36], [-3.8, 0.5]]) l.push({ look: 'iron', size: [long, t, 0.16], at: [a + long * (i + 0.5), ON + h, q * 2.05] });
-    const m = Math.round((b - a) / 10), step = (b - a) / m;
-    for (let i = 0; i < m; i++) { const x = a + step * (i + 0.5); l.push({ look: 'iron', size: [0.7, 4.05, 4.36], at: [x, ON - 2.08, 0] }); if (Math.abs(x) < 130) for (const q of [-1, 1]) for (const h of [-0.9, -2, -3.1]) l.push({ look: 'bright', size: [0.2, 0.2, 0.1], at: [x, ON + h, q * 2.2], turn: [0, 0, 45] }); }
-    return l;
-  }),
   // Under the pan: eight ribs from the axle to its rim.
   ...Array.from({ length: 8 }, (_, i): Blocks[number] => { const a = (i + 0.5) * Math.PI / 4; return { look: 'iron', size: [8.6, 0.34, 0.3], at: [Math.cos(a) * 6.6, ON - 0.74, -Math.sin(a) * 6.6], turn: [0, a * 57.29578, 0] }; }),
 ];
