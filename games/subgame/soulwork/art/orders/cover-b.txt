@@ -1,0 +1,15 @@
+THE ORDER: the cover picture of the game, landscape 16:9, at least 1672 x 941, saved as cover.png. One strong, simple picture that is understood when it is only 300 pixels wide: few big shapes, a clear order of black, grey and paper,
+one single warm spot of colour. It is a finished painting, not a sketch.
+THE HERO, exactly the one of the game: open refs/hero-180.png (straight from behind), refs/hero-215.png and refs/hero-walk.png, taken from the game's own model. Young grown-up, lean; short black tousled hair, head bare; the hood lies down
+round the neck; a short dark torn shoulder cape with two sewn patches and a pale knotted cloth with two hanging ends in the middle of the back; ONE dented metal plate on the LEFT shoulder; bandaged forearms; a rope as a belt with a small coil of rope at the
+left hip; a torn knee-long skirt of the coat; bandaged shins, low dark boots. In the RIGHT hand, point down, one plain straight short sword as in refs/ink-a.jpg. NO shield, no hood over the head, no cloak to the ground. Seen from behind: the face is not seen.
+THE LAMP, exactly the one of refs/ink-a.jpg: a black iron post with a short cross-arm; on its left end hangs the lantern with amber glass, on its right end a round iron weight; a few paper slips and one red thread tied to the post. Its amber light and what it
+touches is the ONLY colour of the picture. No oil jar, no fire, no candle beside it.
+THE GREAT BALANCE, the one of the horizon of refs/ink-a.jpg: a beam like a mountain ridge on a pillar of rock, on enormous thin chains at its right, raised end a wide bowl with a white, crowded little city, at its left, sunken end chains with links as big as houses.
+PLACE FOR THE TITLE: a program writes the title over the picture afterwards, black on pale paper. Keep the upper left quarter and the middle above the hero, about 55 % of the width and 30 % of the height, quiet bare paper. Do not write anything yourself, draw no frame, seal or signature.
+Nothing gory, no skulls, no graves, no crosses, no other people, no monsters. Not like the cover of any known game.
+THE PICTURE:
+An idea instead of a place: a balance in the shape of the wooden scale of refs/ink-a.jpg, but as big as a gate, stands in empty pale mist, almost flat from the front. On its LEFT pan, which hangs LOW, lies one heavy black iron weight, as tall as the
+hero. On its RIGHT pan, which has gone UP high, stands the hero, back to us, sword down, quite still, one or two loose threads and torn cloth ends of the cape drifting upwards as if they weighed nothing. The lamp hangs from the middle of the scale's post, its amber
+light falls on the inner side of both pans. Very faint behind it all, as if the small thing were the shadow of a big one, the great balance on the horizon, tilted the same way.
+Feeling: this person weighs less than what lies on the other side. Bold, nearly symmetrical, very much paper.
