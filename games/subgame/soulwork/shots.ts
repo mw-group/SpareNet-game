@@ -99,11 +99,16 @@ const nests = (full: boolean) => (s: Stage3D, world: World): Extra => {
   }) };
 };
 /** The greatest chain, out of the underside of the beam below its nail: tight as a plumb line, or slack; and the bright hole where the nail was. */
-const NAIL: V = [296.75, 254, 0], THICK = 4;
+const NAIL: V = [296.75, 254, 0], BIG = 5.5, STEP = 0.5 * BIG, SLACK = [8, -30, 34, -28, 24, -18, 12, -8, 4, -2];
 const chain = (loose: boolean) => (s: Stage3D): Extra => {
+  s.model('end-links', [{ kind: 'glb', name: 'end-link' }], { image: sheetOf('foundry', 'p-chain'), fit: 'file' });
   s.model('end-hole', [{ kind: 'cylinder', radius: 0.34, height: 0.03, sides: 24, color: '#3a352e' }, { kind: 'cylinder', radius: 0.26, height: 0.04, sides: 24, color: '#f4efe2', bright: true }], 'solid');
-  const things: Thing[] = [s.add('end-hole', { x: NAIL[0], y: NAIL[1] + 0.01, z: NAIL[2] })]; let [x, y, z] = NAIL; y -= THICK - 0.3;
-  for (let i = 0; i < 40; i++) { const k = i / 40, lean = loose ? 74 * Math.exp(-k * 3.5) * Math.sin(i * 0.62 + 0.35) : 0, a = lean / DEG; things.push(part(s, 'foundry', 'p-chain', { x, y, z, rx: 180 + lean, ry: loose ? 25 * Math.sin(i * 0.5) : 0 })); y -= Math.cos(a) * 2; z -= Math.sin(a) * 2; }
+  const things: Thing[] = [s.add('end-hole', { x: NAIL[0], y: NAIL[1] + 0.01, z: NAIL[2] })]; let [x, y, z] = NAIL; x -= 0.6; y -= 2;
+  // He has just come up inside it: a link is wider than he is tall, and only a few of them go into the picture. Link by link, so that a slack chain bends where it is seen.
+  for (let i = 0; i < 24; i++) {
+    const lean = loose ? SLACK[i] ?? 0 : 0, dy = Math.cos(lean / DEG) * STEP, dz = Math.sin(lean / DEG) * STEP, it = s.add('end-links', { x, y: y - dy / 2, z: z - dz / 2, ...(i % 2 ? { ry: 90, rz: lean } : { rx: lean }) }); it.scale(BIG);
+    things.push(it); y -= dy; z -= dz;
+  }
   return { things };
 };
 /**
@@ -161,7 +166,7 @@ export const REEL: Record<End, (Shot | null)[]> = {
     { long: 6.2, hero: [0, -0.62, 0], washes: true, bowls: [{ at: [0.42, 0], over: true }, { at: [0.24, 0], over: true }, { at: [-0.1, -0.07], over: true }] },
   ])],
   cut: [
-    { area: 'beam', marks: ['end-cut'], eye: [287.5, 256.2, -7.5], yaw: 52, pitch: -24, fov: 45, parts: ['p-chain'], sides: [{ long: 1.8, extra: chain(false) }, { long: 4.2, extra: chain(true) }] },
+    { area: 'beam', marks: ['end-cut'], eye: [287.5, 256.2, -7.5], yaw: 52, pitch: -24, fov: 45, parts: ['end-link', 'p-chain'], sides: [{ long: 1.8, extra: chain(false) }, { long: 4.2, extra: chain(true) }] },
     { ...CORNER, sides: [{ long: 6.4, extra: pan(true) }] },
     { area: 'gate', eye: [-17, 1.7, -108], yaw: 285, pitch: 22, fov: 58, sides: [{ long: 2.2, scale: 'level' }, { long: 3.8, scale: 'cut' }] }, { area: 'street', eye: DOORS, yaw: 145, pitch: 4, fov: 45, bare: true, parts: ['p-housescale'], sides: [{ long: 6.6, extra: scales(DOORS, 0.42) }] }, table([
     { long: 11, bowls: [...SEVEN, { at: [0.02, 0.14], steams: true }], sit: (d) => [HER, ...met(d)], says: 'cut' },
