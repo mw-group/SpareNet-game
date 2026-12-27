@@ -1,6 +1,7 @@
 // A body from a file (assets.models): it plays the clips of 07 to the clock of the rules. The rules decide when a blow bites; the clip is
 // stretched between its own marks so that the edge passes exactly then. It is used like Puppet and BoxFoe.
 
+import { doing, FIRST } from './chores';
 import { after } from './camera';
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
@@ -80,8 +81,6 @@ export const movesOf = (weapon?: string | null): string[] => { if (!weapon || OW
 /** The places he wears something, and what each shows without it. */
 const COVERS = [['head', 'part-head'], ['body', 'part-body'], ['arms', 'part-hands'], ['legs', 'part-legs']] as const;
 
-/** The areas whose foes stand as they stood: he plays there already. */
-const FIRST = /^(gate|field|pillar)-/;
 /** Clips whose ground is the ceiling. */
 const UPSIDE = new Set(['clings', 'crawls', 'notice', 'drop', 'drop-hold', 'hurt', 'arrives']);
 /** Houses and weights: nothing in them moves like a body. */
@@ -475,6 +474,7 @@ export class Figure {
     this.man.play(clip, { loop: !timed, fade, restart: anew, flow: !timed }); if (!timed && clip !== from) this.enter(b, w.name, from, at, still); this.ran = !timed;
     const pace = w.speed ?? 1; this.man.speed = timed || !go ? 0 : Math.max(0.4, Math.min(QUICK.includes(w.name) ? 2 : 1.7, Math.abs(pace))) * (pace < 0 ? -1 : 1);
     if (this.plate) { this.spread(b.guard || (b.stance === 'hurt' && b.move === 'guard-hit')); const to = BEARING[this.shape.foe ? clip : w.name] ?? BENT, k = 1 - Math.exp(-14 * dt); const sips = !this.shape.foe && w.name === 'drink'; this.pushed += ((sips ? 1 : 0) - this.pushed) * k; const away = sips && this.held.left === 'umbrella'; if (this.plate.visible === away) this.plate.visible = !away; this.bears = this.bears.map((q, i) => q + (to[i] - q) * k); this.bear(); }
+    if (foe && b.stance === 'idle' && !mood.awake && !this.once) { if (chore && this.idles >= 0) doing.set(b, { clip: chore.does, t: this.idles % (chore.every + chore.to / (chore.pace ?? 1) * (chore.back ? 2 : 1)) }); else if (!timed) doing.set(b, { clip, t: this.man.time }); }
     if (timed) this.man.time = w.at as number; this.swing(timed && !w.chore ? clip : '', w.at ?? 0, anew); this.last = w.name; this.lastT = w.at ?? 0;
     if (b.stance === 'dead' && !this.hung && b.sort !== 'hero' && b.t > (this.shape.foe?.die ?? 2.6)) { const up = this.shape.foe?.rises; if (up && !this.sink) this.man.show(up, false); this.sink = Math.min(1, this.sink + dt * 0.5); if (up) this.root.scale(Math.max(0.01, this.size * (1 - this.sink))); }
     // He leans far into a blow. Close before a wall he is drawn a little further back, so that his head does not go into the stone; the rules know nothing of it.

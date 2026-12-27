@@ -12777,6 +12777,420 @@
 ]
 ],
 "loud": 0
+},
+"do-dips": {
+"old": [],
+"new": [
+[
+"do-dips1",
+"sfx/do-dips1.mp3"
+],
+[
+"do-dips2",
+"sfx/do-dips2.mp3"
+],
+[
+"do-dips3",
+"sfx/do-dips3.mp3"
+]
+],
+"loud": 0
+},
+"do-drips": {
+"old": [],
+"new": [
+[
+"do-drips1",
+"sfx/do-drips1.mp3"
+],
+[
+"do-drips2",
+"sfx/do-drips2.mp3"
+],
+[
+"do-drips3",
+"sfx/do-drips3.mp3"
+]
+],
+"loud": 0
+},
+"do-snips": {
+"old": [],
+"new": [
+[
+"do-snips1",
+"sfx/do-snips1.mp3"
+],
+[
+"do-snips2",
+"sfx/do-snips2.mp3"
+],
+[
+"do-snips3",
+"sfx/do-snips3.mp3"
+]
+],
+"loud": 0
+},
+"do-stretches": {
+"old": [],
+"new": [
+[
+"do-stretches1",
+"sfx/do-stretches1.mp3"
+],
+[
+"do-stretches2",
+"sfx/do-stretches2.mp3"
+],
+[
+"do-stretches3",
+"sfx/do-stretches3.mp3"
+]
+],
+"loud": 0
+},
+"do-hitches": {
+"old": [],
+"new": [
+[
+"do-hitches1",
+"sfx/do-hitches1.mp3"
+],
+[
+"do-hitches2",
+"sfx/do-hitches2.mp3"
+],
+[
+"do-hitches3",
+"sfx/do-hitches3.mp3"
+]
+],
+"loud": 0
+},
+"do-settles": {
+"old": [],
+"new": [
+[
+"do-settles1",
+"sfx/do-settles1.mp3"
+],
+[
+"do-settles2",
+"sfx/do-settles2.mp3"
+],
+[
+"do-settles3",
+"sfx/do-settles3.mp3"
+]
+],
+"loud": 0
+},
+"do-heaves": {
+"old": [],
+"new": [
+[
+"do-heaves1",
+"sfx/do-heaves1.mp3"
+],
+[
+"do-heaves2",
+"sfx/do-heaves2.mp3"
+],
+[
+"do-heaves3",
+"sfx/do-heaves3.mp3"
+]
+],
+"loud": 0
+},
+"do-bends": {
+"old": [],
+"new": [
+[
+"do-bends1",
+"sfx/do-bends1.mp3"
+],
+[
+"do-bends2",
+"sfx/do-bends2.mp3"
+],
+[
+"do-bends3",
+"sfx/do-bends3.mp3"
+]
+],
+"loud": 0
+},
+"do-taps": {
+"old": [],
+"new": [
+[
+"do-taps1",
+"sfx/do-taps1.mp3"
+],
+[
+"do-taps2",
+"sfx/do-taps2.mp3"
+],
+[
+"do-taps3",
+"sfx/do-taps3.mp3"
+]
+],
+"loud": 0
+},
+"do-strikes": {
+"old": [],
+"new": [
+[
+"do-strikes1",
+"sfx/do-strikes1.mp3"
+],
+[
+"do-strikes2",
+"sfx/do-strikes2.mp3"
+],
+[
+"do-strikes3",
+"sfx/do-strikes3.mp3"
+]
+],
+"loud": 0
+},
+"do-papers": {
+"old": [],
+"new": [
+[
+"do-papers1",
+"sfx/do-papers1.mp3"
+],
+[
+"do-papers2",
+"sfx/do-papers2.mp3"
+],
+[
+"do-papers3",
+"sfx/do-papers3.mp3"
+]
+],
+"loud": 0
+},
+"do-writes": {
+"old": [],
+"new": [
+[
+"do-writes1",
+"sfx/do-writes1.mp3"
+],
+[
+"do-writes2",
+"sfx/do-writes2.mp3"
+],
+[
+"do-writes3",
+"sfx/do-writes3.mp3"
+]
+],
+"loud": 0
+},
+"do-leans": {
+"old": [],
+"new": [
+[
+"do-leans1",
+"sfx/do-leans1.mp3"
+],
+[
+"do-leans2",
+"sfx/do-leans2.mp3"
+],
+[
+"do-leans3",
+"sfx/do-leans3.mp3"
+]
+],
+"loud": 0
+},
+"do-boards": {
+"old": [],
+"new": [
+[
+"do-boards1",
+"sfx/do-boards1.mp3"
+],
+[
+"do-boards2",
+"sfx/do-boards2.mp3"
+],
+[
+"do-boards3",
+"sfx/do-boards3.mp3"
+]
+],
+"loud": 0
+},
+"do-flutters": {
+"old": [],
+"new": [
+[
+"do-flutters1",
+"sfx/do-flutters1.mp3"
+],
+[
+"do-flutters2",
+"sfx/do-flutters2.mp3"
+],
+[
+"do-flutters3",
+"sfx/do-flutters3.mp3"
+]
+],
+"loud": 0
+},
+"do-sweeps": {
+"old": [],
+"new": [
+[
+"do-sweeps1",
+"sfx/do-sweeps1.mp3"
+],
+[
+"do-sweeps2",
+"sfx/do-sweeps2.mp3"
+],
+[
+"do-sweeps3",
+"sfx/do-sweeps3.mp3"
+]
+],
+"loud": 0
+},
+"do-tugs": {
+"old": [],
+"new": [
+[
+"do-tugs1",
+"sfx/do-tugs1.mp3"
+],
+[
+"do-tugs2",
+"sfx/do-tugs2.mp3"
+],
+[
+"do-tugs3",
+"sfx/do-tugs3.mp3"
+]
+],
+"loud": 0
+},
+"do-clings": {
+"old": [],
+"new": [
+[
+"do-clings1",
+"sfx/do-clings1.mp3"
+],
+[
+"do-clings2",
+"sfx/do-clings2.mp3"
+],
+[
+"do-clings3",
+"sfx/do-clings3.mp3"
+]
+],
+"loud": 0
+},
+"do-scrapes": {
+"old": [],
+"new": [
+[
+"do-scrapes1",
+"sfx/do-scrapes1.mp3"
+],
+[
+"do-scrapes2",
+"sfx/do-scrapes2.mp3"
+],
+[
+"do-scrapes3",
+"sfx/do-scrapes3.mp3"
+]
+],
+"loud": 0
+},
+"do-feels": {
+"old": [],
+"new": [
+[
+"do-feels1",
+"sfx/do-feels1.mp3"
+],
+[
+"do-feels2",
+"sfx/do-feels2.mp3"
+],
+[
+"do-feels3",
+"sfx/do-feels3.mp3"
+]
+],
+"loud": 0
+},
+"do-sways": {
+"old": [],
+"new": [
+[
+"do-sways1",
+"sfx/do-sways1.mp3"
+],
+[
+"do-sways2",
+"sfx/do-sways2.mp3"
+],
+[
+"do-sways3",
+"sfx/do-sways3.mp3"
+]
+],
+"loud": 0
+},
+"do-turns": {
+"old": [],
+"new": [
+[
+"do-turns1",
+"sfx/do-turns1.mp3"
+],
+[
+"do-turns2",
+"sfx/do-turns2.mp3"
+],
+[
+"do-turns3",
+"sfx/do-turns3.mp3"
+]
+],
+"loud": 0
+},
+"do-pats": {
+"old": [],
+"new": [
+[
+"do-pats1",
+"sfx/do-pats1.mp3"
+],
+[
+"do-pats2",
+"sfx/do-pats2.mp3"
+],
+[
+"do-pats3",
+"sfx/do-pats3.mp3"
+]
+],
+"loud": 0
 }
 },
 "music": {

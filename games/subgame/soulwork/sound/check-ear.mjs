@@ -3,7 +3,7 @@
 // what sounded when, and mix.py makes a file out of it that one can listen to.
 import { writeFileSync } from 'node:fs';
 const P = await import('../gear/check-play.mjs'), G = await import('../gear/gear.ts'), F = await import('../fight/index.ts');
-const { Yard } = await import('../fight/yard.ts'), { Pack } = await import('../foes/pack.ts'), { Ear, LATER_HEARD, VOICES, placed, saysOf, voices } = await import(process.env.EAR ?? './ear.ts'), { SOUNDS, MUSIC } = await import('../sounds.ts');
+const { Yard } = await import('../fight/yard.ts'), { Pack } = await import('../foes/pack.ts'), { Ear, LATER_HEARD, VOICES, DOES, placed, saysOf, voices } = await import(process.env.EAR ?? './ear.ts'), { SOUNDS, MUSIC } = await import('../sounds.ts');
 const { parts } = await import('../parts.ts'), { World, fresh, still } = await import('../world.ts');
 const get = async (n) => (await import(`../content/${n}.ts`)).default;
 const [areas, gears, blows, SORTS] = await Promise.all(['areas', 'gear', 'blows', 'foes'].map(get)), DT = 1 / 60, folder = process.argv[2];
@@ -147,6 +147,22 @@ for (const [kind, sort] of Object.entries(SORTS)) for (const move of Object.keys
     ok(air.length === 1 && hits.length && air[0].t < hits[0], `${id} ${move}: air ${air.length}`); ok(bite.length === hits.length && hits.every((x, i) => Math.abs(bite[i].t - x) < 0.02), `${id} ${move}: bites ${bite.map((x) => x.t)} at ${hits}`);
     if (id === 'kindling-axe' && move === 'heavy') ok(hits.length === 2 && palm.length >= 1 && bite[1].v < bite[0].v, `the palm: ${hits.length} ${palm.length}`); ok(s.some((x) => x.n === 'axe-pulls') === (id === 'hook' && move === 'heavy') && s.some((x) => x.n === 'great-falls') === (kin === 'great' && move === 'heavy'), `${id} ${move}: ${s.map((x) => x.n)}`);
   }
+}
+{ // What each is busy with while it knows of nobody, from the fourth area on: heard near by and not all the time, nothing the moment it looks up, and as long as its picture
+  const { foeBody } = await import('../fight/index.ts'), { FIGURES } = await import('../models.ts'), { doing } = await import('../chores.ts'), many = [], base = (n) => n.replace(/\d$/, '');
+  for (const [kind, c] of Object.entries(DOES)) {
+    const ch = FIGURES[kind]?.foe?.chore; if (ch) ok(ch.does === c.clip && Math.abs(ch.every + ch.to / (ch.pace ?? 1) * (ch.back ? 2 : 1) - c.long) < 0.01, `${kind}: a round of ${c.long} s, the picture's is another`);
+    const hears = (key, d, { from = 0, long = 45, seen = false } = {}) => { const q = listener([kind]), f = foeBody(kind, SORTS[kind]), h = { ...foeBody(kind, SORTS[kind]), id: 1, x: 0, y: 0, z: 0, stance: 'idle' }; Object.assign(f, { id: 7, key, x: d, y: 0, z: 0, stance: 'idle' }); for (const n of voices(kind)) q.gone.delete(n);
+      const ear = new Ear(q.ctx, { hero: h, foes: [f], areas: [], deeds: { ...fresh(''), ...G.freshGear() }, boss: null, lifts: new Map(), walk: {}, ground: { under: () => null, floorAt: () => 0 }, parts: { phase: () => 0 }, now: 0 }), line = []; let up = -1;
+      for (let i = 0; i < long * 60; i++) { const t = i * DT; q.at(t); if (seen) doing.set(f, { clip: c.clip, t: (from + t) % c.long }); if (up < 0 && t > long - 10) { up = t; ear.tell({ t: 'notice', who: f }); } ear.does.call(ear, f, c, ear.walks.get(f.id) ?? (ear.walks.set(f.id, { does: -1, round: f.id, x: d, z: 0, far: 0, t: 1 }), ear.walks.get(f.id)), 0, DT); for (const [n, o] of ear.now) if (n.startsWith('do-') && o.volume >= 0.03) line.push([t, n, o.volume]); ear.now.clear(); } return { line, up }; };
+    const near = hears('low-x', 4), far = hears('low-x', 21), sees = hears('low-x', 4, { from: 0.01, seen: true }), n = near.line.length / 3.5; many.push(`${kind} ${n.toFixed(1)}`);
+    ok(near.line.length >= 3 && n <= 12, `${kind}: ${near.line.length} sounds in 35 s`); ok(!near.line.some((l) => l[0] >= near.up), `${kind} goes on although it has seen him`); ok(!far.line.length, `${kind} is heard 21 m off`);
+    for (const [t] of sees.line) ok(c.at.some(([at]) => { const e = ((0.01 + t) % c.long - at + c.long) % c.long; return e < 0.034 || c.long - e < 0.034; }), `${kind}: at ${((0.01 + t) % c.long).toFixed(2)} s of its round nothing is seen`);
+    for (const [, name] of c.at) ok(voices(kind).some((v) => base(v) === name), `${kind}: ${name} is not fetched with it`);
+  }
+  console.log('  busy, sounds in ten seconds: ' + many.join(', '));
+  // In the first three areas everything is as it was.
+  for (const key of ['gate-x', 'field-x', 'pillar-x', 'low-x']) { const f = foeBody('leadback', SORTS.leadback), h = foeBody('leadback', SORTS.leadback), q = listener(['leadback']); Object.assign(f, { id: 7, key, x: 3, y: 0, z: 0, stance: 'idle' }); Object.assign(h, { id: 1, x: 0, y: 0, z: 0 }); const ear = new Ear(q.ctx, { hero: h, foes: [f], areas: [], deeds: { ...fresh(''), ...G.freshGear() }, boss: null, lifts: new Map(), walk: {}, ground: { under: () => null, floorAt: () => 0 }, parts: { phase: () => 0 }, now: 0 }), got = []; for (let i = 0; i < 1800; i++) { ear.goes(DT); got.push(...ear.now.keys()); ear.now.clear(); } ok(got.some((n) => n.startsWith('do-')) === (key === 'low-x'), `${key}: ${got}`); }
 }
 { // The slab that sinks under whoever is heavy: heard from its first moment until it is down
   const land = areas.find((a) => a.id === 'low'), l = land.links.find((x) => x.self), w = new World(parts({ gear: gears, blows, foes: SORTS }), [land], { ...fresh(''), ...G.freshGear() }), h = w.hero, q = listener([]), ear = new Ear(q.ctx, w); let t = 0, down = 0; w.all = []; w.foes = []; await q.ctx.load(['street-sinks']);

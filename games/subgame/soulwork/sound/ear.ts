@@ -7,12 +7,13 @@
 import type { Ctx, Loop } from '../../../../engine/api/core';
 import { hear, MUSIC, soundless, SOUNDS } from '../sounds';
 import type { Area, Body, Deeds, Field, Link, News, Spot } from '../types';
+import { doing, FIRST } from '../chores';
 import { floats } from '../guide';
 import { Lastings } from './lasting';
 import { sill } from '../street';
 
 /** What of the world is looked at. World in world.ts has all of it. */
-export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; /** Where the lamplighter floats, if she is there. */ guest?: readonly number[] | null; /** The movement she makes just now (lamplighter.ts); without it her sounds come by their own clock. */ guestDoes?: string; parts?: { phase(b: Body): number }; lifts: Map<string, number>; /** The rope he is caught in. */ rope?: { taut: boolean; hauls: unknown } | null; /** The area the hero is in. */ here?: string }
+export interface Heard extends Field { areas: Area[]; deeds: Deeds; boss: Body | null; /** Where the lamplighter floats, if she is there. */ guest?: readonly number[] | null; /** The movement she makes just now (lamplighter.ts); without it her sounds come by their own clock. */ guestDoes?: string; parts?: { phase(b: Body): number; awake?(b: Body): boolean }; lifts: Map<string, number>; /** The rope he is caught in. */ rope?: { taut: boolean; hauls: unknown } | null; /** The area the hero is in. */ here?: string }
 /** A place inside an area that sounds of its own: an air, 'doors' (they knock when a gust passes) or 'home' (a room without walls). */
 export interface Air { air: string; at: [number, number, number]; r: number }
 interface Mv { hit: number; reach: number; force?: number; shape?: string; free?: number }
@@ -187,6 +188,22 @@ const DIES: Record<string, string> = { tethered: 'tied-dies', leadback: 'laden-d
   striker: 'strike-dies', ladler: 'ladle-dies', miscast: 'mis-dies', trimmer: 'trim-dies', paving: 'pave-dies', turntaker: 'turn-dies', sunk: 'sunk-dies', weigher: 'weigh-dies', underfloor: 'under-dies', hungout: 'hung-dies', allbearer: 'bear-falls',
   unsettled: 'rest-lies', planted: 'plant-falls', copyist: 'copy-falls', 'copyist-still': 'copy-falls',
   inverted: 'invert-lies', sweeper: 'sweep-falls', knotter: 'knot-falls', gatherer: 'gather-rests', listener: 'listen-falls', linked: 'linked-parts', 'linked-one': 'linked-lets', scraper: 'scrape-falls' };
+/** From the fourth area on they are heard at what one sees them do while they know of nobody (figure.ts, chores.ts), stroke by stroke, so that it is over the moment they look up: that silence is the sign.
+ *  The clip, how long one round of it is, and at which seconds of the round what is heard. `pauses`: a short round is silent every third time. `strolls`: also while it moves. `not`: an area where it is heard otherwise. */
+export const DOES: Record<string, { clip: string; long: number; at: [second: number, name: string, volume?: number][]; pauses?: boolean; strolls?: boolean; not?: string }> = {
+  leadback: { clip: 'heave', long: 8.4, at: [[6.45, 'do-hitches'], [7.95, 'do-settles']] }, leaner: { clip: 'press', long: 8.2, at: [[6.3, 'do-leans'], [7.6, 'do-leans', 0.7]] },
+  ladler: { clip: 'fill', long: 7.833, at: [[5.75, 'do-dips'], [7, 'do-drips']] }, trimmer: { clip: 'snips', long: 1.6, at: [[0.28, 'do-snips'], [0.98, 'do-snips', 0.8]], pauses: true },
+  // In the foundry two of them strike together, and that is heard from far away (HAMMERS).
+  striker: { clip: 'work', long: 3.8, at: [[2.18, 'do-strikes']], not: 'foundry-' }, miscast: { clip: 'melt01', long: 7.143, at: [[4.5, 'do-stretches'], [6, 'do-stretches', 0.7]] },
+  turntaker: { clip: 'bump', long: 7.4, at: [[6.15, 'do-heaves'], [7, 'do-heaves', 0.7]] }, weigher: { clip: 'bend', long: 8.25, at: [[4.15, 'do-bends'], [5.3, 'do-taps'], [5.8, 'do-taps', 0.8], [6.55, 'do-taps', 0.6], [7.6, 'do-bends', 0.8]] },
+  sweeper: { clip: 'nudge', long: 3.375, at: [[2.25, 'do-sweeps'], [3.05, 'do-sweeps', 0.7]] }, knotter: { clip: 'knots', long: 3, at: [[0.12, 'do-tugs', 0.8], [1.25, 'do-tugs'], [1.9, 'do-tugs', 0.6]] },
+  inverted: { clip: 'clings', long: 3.6, at: [[1.8, 'do-clings'], [3, 'do-clings', 0.7]] }, listener: { clip: 'listens', long: 4, at: [[0.9, 'do-feels'], [2.9, 'do-feels', 0.8]] }, linked: { clip: 'hangs', long: 5, at: [[0.2, 'do-sways'], [2.8, 'do-sways', 0.8]] },
+  scraper: { clip: 'scrapes', long: 2.2, at: [[0.02, 'do-scrapes'], [0.98, 'do-scrapes', 0.85]], pauses: true }, unsettled: { clip: 'lies', long: 5, at: [[2.2, 'do-turns']] }, planted: { clip: 'settles', long: 13, at: [[6.6, 'do-pats'], [8.2, 'do-pats', 0.8], [9.9, 'do-pats', 0.7]] },
+  copyist: { clip: 'dries', long: 6.5, at: [[3.52, 'do-papers'], [4, 'do-papers', 0.6], [6.15, 'do-papers', 0.8]] }, 'copyist-still': { clip: 'writes', long: 3.2, at: [[0.75, 'do-writes'], [1.75, 'do-writes'], [2.95, 'do-writes', 0.8]], pauses: true },
+  underfloor: { clip: 'listens', long: 4, at: [[0.4, 'do-boards'], [3.1, 'do-boards', 0.8]], pauses: true }, hungout: { clip: 'hangs', long: 5, at: [[0.5, 'do-flutters'], [2.4, 'do-flutters', 0.8]], strolls: true },
+};
+/** From how near one hears them, in metres. */
+const BUSY = 20;
 /** What only this kind of foe is heard with: its area fetches it and lets it go again. All other sounds are always there. */
 export const VOICES: Record<string, string[]> = {
   tethered: ['tied-near', 'tied-windup', 'tied-stone', 'tied-drag', 'tied-dies'],
@@ -228,7 +245,7 @@ export const VOICES: Record<string, string[]> = {
   trimmer: ['trim-opens', 'trim-cuts', 'trim-shield', 'trim-circles', 'trim-lead', 'trim-sweeps', 'trim-near', 'trim-dies'],
 };
 /** The files of a kind of foe, with all their variants. */
-export function voices(kind: string): string[] { const of = VOICES[kind] ?? []; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); }
+export function voices(kind: string): string[] { const of = [...(VOICES[kind] ?? []), ...(DOES[kind]?.at.map((q) => q[1]) ?? [])]; return Object.keys(SOUNDS).filter((n) => of.includes(n) || of.includes(n.replace(/\d+$/, ''))); }
 /** The long ones, by far the biggest: each is fetched when it begins and let go RESTS seconds after it was last heard. */
 /** Seconds between two looks whether everything has come; milliseconds after which a song may have failed (the base engine tries three times more, two seconds apart). */
 const ASKS = 15, LATE = 4000;
@@ -353,7 +370,7 @@ export class Ear {
   private airLoading = ''; private land = ''; private turn = { t: 1, long: 1 }; private airV = 0;
   private flame: Loop | null = null; private lift: Loop | null = null;
   private song = ''; private resting = false; private steps = 0; private sip = false; private creaks = false; private load = -1;
-  private walks = new Map<number, { x: number; z: number; far: number; t: number }>();
+  private walks = new Map<number, { does: number; round: number; x: number; z: number; far: number; t: number }>();
   private got = new Set<string>(); private home = false; private gustT = 9; private gusts = 0; private doorsIn = -1;
   private toned: '' | 'coming' | 'there' = ''; private second = false; private rush: Loop | null = null; private needle: Loop | null = null; private tower: Loop | null = null; private aware = new Set<number>();
   private clock: Loop | null = null; private cloth: Loop | null = null; private stays = 0; private rung = new Set<string>(); private ropeIn = 5; private hush = false;
@@ -647,15 +664,26 @@ export class Ear {
   /** The feet of the foes: heavy ones are heard at every step, light ones hardly ever. */
   private goes(dt: number): void {
     for (const f of this.w.foes) {
-      let q = this.walks.get(f.id); if (!q) this.walks.set(f.id, q = { x: f.x, z: f.z, far: 0, t: 1 + (f.id % 5) });
+      let q = this.walks.get(f.id); if (!q) this.walks.set(f.id, q = { does: -1, round: f.id, x: f.x, z: f.z, far: 0, t: 1 + (f.id % 5) });
       const d = Math.hypot(f.x - q.x, f.z - q.z); q.x = f.x; q.z = f.z; if (f.sort === 'unsettled') { if (f.stance === 'dead') this.laid.add(f.id); else if (this.laid.delete(f.id)) this.play('rest-rises', f); } if (f.stance === 'dead' || d > 1) continue; q.t -= dt;
       if (f.sort === 'tethered') { if (q.t <= 0) { q.t = 4 + Math.random() * 4; if (f.stance === 'idle') this.play('tied-near', f, 0.9); } continue; }
-      const near = NEAR[f.sort]; if (near && q.t <= 0) { q.t = near[1] + Math.random() * near[2]; if (f.stance === 'idle' && (f.sort === 'rummager' ? d < 0.01 : !this.aware.has(f.id))) this.play(near[0], f, 0.9, 1, near[3]); }
+      const c = FIRST.test(f.key) || DOES[f.sort]?.not && f.key.startsWith(DOES[f.sort].not!) ? undefined : DOES[f.sort]; if (c) this.does(f, c, q, d, dt);
+      const near = c ? undefined : NEAR[f.sort]; if (near && q.t <= 0) { q.t = near[1] + Math.random() * near[2]; if (f.stance === 'idle' && (f.sort === 'rummager' ? d < 0.01 : !this.aware.has(f.id))) this.play(near[0], f, 0.9, 1, near[3]); }
       if (f.stance !== 'idle') continue; q.far += d;
       const feet = f.sort === 'household' && this.second ? undefined : FEET[f.sort] ?? FEET[`${f.sort}.${this.phase(f)}`]; if (feet) { if (q.far > feet[1]) { q.far = 0; this.play(feet[0], f, 0.9); } continue; }
       const big = f.sort === 'swallower'; if (big && f.lift > 0.3) { if (q.far > 6) { q.far = 0; this.play('gate-drift', f, 0.6); } continue; }
       if (q.far > (big ? 1.7 : f.sort === 'leadback' ? 0.95 : 1.3)) { q.far = 0; big ? this.play('gate-step', f) : f.sort === 'leadback' ? this.play('laden-step', f, 0.9) : f.mired === 2 ? this.play('lead-step', f, 0.7) : this.play(this.step(f), f, 0.7); }
     }
+  }
+  /** One that knows of nobody, at its small occupation: by what is drawn of it, or by a clock of its own while a wall or his back hides it. On its way it is heard with the first of its sounds now and then. */
+  private does(f: Body, c: (typeof DOES)[string], q: { does: number; round: number; t: number }, d: number, dt: number): void {
+    const seen = doing.get(f), was = q.does, moves = dt > 0 && d / dt > 0.3; doing.delete(f);
+    if (f.stance !== 'idle' || this.aware.has(f.id) || this.w.parts?.awake?.(f)) { q.does = -1; return; }
+    if (moves && !c.strolls) { q.does = -1; if (q.t <= 0) { q.t = 4 + Math.random() * 4; this.play(c.at[0][1], f, 0.9, 1, BUSY); } return; }
+    let now = seen?.clip === c.clip ? seen.t % c.long : was < 0 ? (f.id * 0.382) % 1 * c.long : was + dt; if (now >= c.long) now -= c.long; q.does = now; if (was < 0) return;
+    // It went on, not somewhere else: a figure that comes into sight again may be at another moment.
+    const on = (now - was + c.long) % c.long; if (on > 0.25) return; if (now < was) q.round++; if (c.pauses && q.round % 3 === 2) return;
+    for (const [at, name, volume = 1] of c.at) if ((at - was + c.long) % c.long < on) this.play(name, f, volume, 1, BUSY);
   }
   /** The Household at its table, until somebody comes in: six knocks, and nothing where the seventh sits. */
   private counts(dt: number): void {
@@ -677,7 +705,7 @@ export class Ear {
     }
     this.lies = this.lies.filter((q) => q.t >= 0); let hammers = 0, busy = false;
     for (const f of this.w.foes) {
-      if (f.sort === 'striker') { if (f.stance !== 'idle' || this.aware.has(f.id)) busy ||= f.stance !== 'dead'; else hammers = Math.max(hammers, this.loud(f, HAMMERS)); }
+      if (f.sort === 'striker' && f.key.startsWith(DOES.striker.not!)) { if (f.stance !== 'idle' || this.aware.has(f.id)) busy ||= f.stance !== 'dead'; else hammers = Math.max(hammers, this.loud(f, HAMMERS)); }
       if (f.sort === 'trimmer' && f.stance === 'idle' && this.aware.has(f.id) && (this.snips -= dt) <= 0) { this.snips = 2.2 + Math.random() * 2.2; this.play('trim-circles', f, 0.8); }
     }
     if (busy) hammers = 0; if (hammers > 0.03 && !this.beats) { this.idle.set('strike-far', 0); this.beats = this.long.loop('strike-far', { volume: 0 }); this.beatsV = 0; }
