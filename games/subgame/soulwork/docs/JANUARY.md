@@ -79,7 +79,7 @@
 | 11 | 长柄勺、撑屋柱、裁铅刀、劈柴斧各自的重击（10 收下以后） | `sw-own-foundry` | 05 | 1 | 1.3% | 好了 | |
 | 12 | 来认领的（低盘大怪门前） | `sw-claimer` | 09 | 1 | 1.3% | 好了 | 8b09cc6b |
 | 13 | 两面盾；然后铺路石盾的动作 | `sw-batch2-shields`、`sw-moves-slab` | 05 | 2 | 2.6% | 好了 | 盾 976b2194，动作还没 |
-| 13.5 | 替众人背的：`press`、`spare`、`quake` 把手放低，站在墙边也看得全（`spare` 到 0.94 秒和 `press` 一样，要一起改；爬着的 `low-press`、`low-spare` 同一回改。量过：背靠墙时离地 2.1 米以上看不见） | `sw-moves-allbearer3` | 02 | 1 | 1.3% | 好了 | |
+| 13.5 | 替众人背的：`press`、`spare`、`quake` 把手放低，站在墙边也看得全（`spare` 到 0.94 秒和 `press` 一样，要一起改；爬着的 `low-press`、`low-spare` 同一回改。量过：背靠墙时离地 2.1 米以上看不见） | `sw-moves-allbearer3` | 02 | 1 | 1.3% | 好了 | 45858c0d；转身的脚步另做一次 `sw-moves-allbearer4` |
 | 14 | 早秤街三种怪的身体：收早秤的、压在底下的、晾着的 | `sw-weigher`、`sw-underfloor`、`sw-hungout` | 07 | 3 | 3.9% | 好了 | 74a2ab0d、0ff2a0c2、b868fe99 |
 | 15 | 早秤街第二套零件 | `sw-street-2` | 06 | 1 | 1.3% | 好了 | 48d7a71f |
 | 16 | 早秤街三种怪的动作，身体收下一个开一个 | `soulwork-streetfoes.py` | 07 | 3 | 3.9% | 好了 | |
