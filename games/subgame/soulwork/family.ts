@@ -6,6 +6,7 @@ import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import type { Mood } from './boxfoe';
 import type { Cut } from './puppet';
 import { DEG, type Body } from './types';
+import { Underfoot } from './underfoot';
 
 /** The files it is made of. */
 export const FAMILY = ['household', 'kin', 'kin-table'];
@@ -31,13 +32,13 @@ interface One { it: Thing; /** Gone from the ring since so many seconds. */ gone
 
 export class Family {
   root: Thing; body: Body | null = null; readonly sort: string; readonly high = 0;
-  private house: Thing; private table: Thing; private ring: One[] = []; private shadow: Thing;
+  private house: Thing; private table: Thing; private ring: One[] = []; readonly shadow: Underfoot;
   private clock = 0; private face = 0; private y = 0; private spin = 0; private apart = false; private lost = 0; private size = wide(6); private told = ''; private toldT = 0; private from = 0; private nod = 0; private nodTo = 0; private bent = 0; private on = true; private since = 9;
 
   constructor(stage: Stage3D, sort: string) {
     this.sort = sort; this.root = stage.add(null); this.house = stage.add('household'); this.table = stage.add('kin-table', { visible: false });
     for (let i = 0; i < 6; i++) { const it = stage.add('kin', { visible: false }); HEADS.forEach((h, k) => it.show(h, k === i % 3)); it.show('skirt', i % 2 === 0); it.show('stumpL', false); it.show('stumpR', false); this.ring.push({ it, gone: 0, x: 0, z: 0, yaw: 0, clip: '' }); }
-    stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#24211e58', bright: true }], 'clear'); this.shadow = stage.add('shadow');
+    this.shadow = new Underfoot(stage);
   }
   get visible(): boolean { return this.on; }
   set visible(v: boolean) { if (this.on === v) return; this.on = v; this.house.visible = v; this.shadow.visible = v; this.people(v && this.apart); }
@@ -69,7 +70,7 @@ export class Family {
     // Whoever was not looking while it came apart finds it so.
     if (mood.phase && !falls && !this.apart) { this.house.x = b.x; this.house.z = b.z; this.house.y = this.y; this.apart = true; this.spin = this.face; this.people(this.on); }
     if (this.apart) { this.pose(this.house, 'collapse', falls ? Math.min(b.t, FLAT) : FLAT, false, 0.2); this.stand(dt, b, v, anew, go); }
-    const q = this.shadow, r = this.apart ? this.size + 0.5 : b.r * 1.3; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(r, 1, r);
+    const q = this.shadow, r = this.apart ? this.size + 0.5 : b.r * 1.3; q.put(dt, b.x, this.y, b.z, r);
   }
 
   private walks(dt: number, b: Body, mood: Mood, v: number, falls: boolean, anew: boolean): void {

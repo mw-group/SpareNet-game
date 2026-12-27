@@ -5,6 +5,7 @@ import type { Part, Stage3D, Thing } from '../../../engine/api/stage3d';
 import type { Body } from './types';
 import { wash } from './tone';
 import { DEG } from './types';
+import { Underfoot } from './underfoot';
 
 /** What the picture has to know of a blow: the times and the shape of its edge. */
 export interface Cut { hit: number; miss: number; free: number; reach: number; arc?: number; shape?: string; path?: readonly [number, number]; force?: number; grab?: boolean; dir?: number }
@@ -63,7 +64,7 @@ function blend(a: Pose, b: Pose, k: number): Pose {
 
 export class Puppet {
   root: Thing; body: Body | null = null; readonly sort: string;
-  private j: Record<string, Thing> = {}; private pose: Pose = REST; private stride = 0; private face = 0; private size = 1; private tool: Thing | null = null; private left: Thing | null = null; private shadow: Thing; private y = 0; private toolName = ''; private leftName = ''; private stage: Stage3D; private lift = 0; private sink = 0;
+  private j: Record<string, Thing> = {}; private pose: Pose = REST; private stride = 0; private face = 0; private size = 1; private tool: Thing | null = null; private left: Thing | null = null; readonly shadow: Underfoot; private y = 0; private toolName = ''; private leftName = ''; private stage: Stage3D; private lift = 0; private sink = 0;
 
   constructor(stage: Stage3D, sort: string, tall: number) {
     this.stage = stage; this.sort = sort;
@@ -82,8 +83,7 @@ export class Puppet {
     for (const [s, k] of [['R', 1], ['L', -1]] as const) { const a = j('leg' + s, mid, 0.1 * w * k, -0.06, 0, thigh); j('shin' + s, a, 0, -0.43, 0, shin); }
     if (b.tool) stage.add(m('tool', b.tool), { parent: this.j.handR });
     if (b.hang) stage.add(m('hang', b.hang), { parent: this.root, z: 0.35 });
-    stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#24211e58', bright: true }], 'clear');
-    this.shadow = stage.add('shadow');
+    this.shadow = new Underfoot(stage);
   }
 
   /** What it holds, by item id. */
@@ -170,7 +170,7 @@ export class Puppet {
       const a = j['arm' + s], t = p[`arm${s}`]; a.rx = t[0]; a.ry = t[1]; a.rz = t[2];
       j['fore' + s].rx = p[`fore${s}`]; j['hand' + s].rx = s === 'L' ? -p.armL[0] - p.foreL : p.handR; j['leg' + s].rx = p[`leg${s}`]; j['shin' + s].rx = p[`shin${s}`];
     }
-    const q = this.shadow, wide = b.r * 1.35 * (1 - Math.min(0.5, this.lift * 0.12)); q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
+    const q = this.shadow, wide = b.r * 1.35 * (1 - Math.min(0.5, this.lift * 0.12)); q.put(dt, b.x, this.y, b.z, wide);
     const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall'; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
   }

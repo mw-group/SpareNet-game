@@ -6,6 +6,7 @@ import { BOXES, putAt, type Figure, type Put } from './foes/boxes';
 import type { Cut } from './puppet';
 import type { Body } from './types';
 import { DEG } from './types';
+import { Underfoot } from './underfoot';
 
 type V = [number, number, number];
 const COLORS: Record<string, string> = { skin: '#a59f94', cloth: '#57524c', lead: '#3f3d3c', stone: '#6d6963', iron: '#85827c', face: '#d8d2c5' };
@@ -29,7 +30,7 @@ const staged = (r: V): V => {
 
 export class BoxFoe {
   root: Thing; body: Body | null = null; readonly sort: string;
-  private f: Figure; private joint: Record<string, Thing> = {}; private block: Record<string, Thing> = {}; private now: Record<string, Required<Put>> = {}; private ropes: Thing[] = []; private shadow: Thing;
+  private f: Figure; private joint: Record<string, Thing> = {}; private block: Record<string, Thing> = {}; private now: Record<string, Required<Put>> = {}; private ropes: Thing[] = []; readonly shadow: Underfoot;
   private pose = ''; private clock = 0; private face = 0; private y = 0; private lift = 0; private sink = 0;
 
   constructor(stage: Stage3D, sort: string) {
@@ -41,7 +42,7 @@ export class BoxFoe {
       const name = `b-${sort}-${p.id}`; stage.model(name, [{ kind: 'box', size: p.size, color: COLORS[p.look], bevel: Math.min(0.05, Math.min(...p.size) * 0.2) }]); this.block[p.id] = stage.add(name, { parent: t });
     }
     stage.model('b-rope', [{ kind: 'box', size: [1, 1, 1], color: '#8c8474' }]); for (const _ of f.ropes ?? []) this.ropes.push(stage.add('b-rope', { parent: this.root }));
-    stage.model('shadow', [{ kind: 'cylinder', radius: 1, height: 0.01, sides: 20, color: '#24211e58', bright: true }], 'clear'); this.shadow = stage.add('shadow');
+    this.shadow = new Underfoot(stage);
   }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; } }
   wear(b: Body): void { this.body = b; this.pose = ''; this.clock = b.id * 0.7; this.now = {}; this.face = b.face; this.y = b.y; this.lift = b.lift; this.sink = 0; }
@@ -87,7 +88,7 @@ export class BoxFoe {
     this.nod *= Math.exp(-14 * dt); const push = (this.nodTo - this.face) / DEG; this.root.rx = this.nod * Math.cos(push); this.root.rz = -this.nod * Math.sin(push);
     // What comes down from above shows its place on the ground, larger and larger.
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null, up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1;
-    const wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.3, q = this.shadow; q.x = b.x; q.z = b.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
+    const wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.3, q = this.shadow; q.put(dt, b.x, this.y, b.z, wide, up >= 0 || b.lift > 0.6);
     const show = this.root.visible && this.sink < 1 && b.way !== 'fall'; if (q.visible !== show) q.visible = show; if (this.sink >= 1) this.visible = false;
   }
   /** Where a point of a part is, seen from the feet. */
