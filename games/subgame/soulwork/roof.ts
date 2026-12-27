@@ -29,6 +29,14 @@ const ROOFS: Record<string, Roof[]> = {
     { at: [113, 52, 24.4], beams: [4, 0.5] }, { at: [85, 52, 17], beams: [4, 0.34] }, { at: [135, 58, 14], beams: [4, 0.3] }, { at: [113, 75, 0], beams: [4, 0.34] }, { at: [91, 66, -0.1], beams: [4, 0.26] }, { at: [86, 48, -7], beams: [4, 0.34] },
     { at: [89, 52, -17], beams: [4, 0.32] }, { at: [112, 30, -24.6], beams: [4, 0.36] }, { at: [152, 36, -30.2], beams: [4, 0.42] }, { at: [211, 41, -36.6], beams: [4, 0.28] }, { at: [80, 28.5, -49.2], beams: [4, 0.24] }, { at: [47.5, 16, -49.2], beams: [4, 0.24] },
   ],
+  // The small houses that stand on the old roofs of the Low Pan.
+  low: [
+    { at: [252.75, 33, -84.7], rise: 0.34, sag: 0.12, plain: true }, { at: [268, 35.75, -84.7], rise: 0.42, sag: 0.2, plain: true }, { at: [253, 24, -84.7], rise: 0.38, sag: 0.08, plain: true, broken: true },
+    { at: [293.5, 39.75, -92.7], rise: 0.3, sag: 0.12, plain: true }, { at: [311, 40.5, -92.7], rise: 0.34, sag: 0.2, plain: true }, { at: [331, 38, -92.7], rise: 0.42, sag: 0.08, plain: true },
+    { at: [336.5, 27.5, -92.7], rise: 0.38, sag: 0.12, plain: true, broken: true }, { at: [338.25, 8.5, -87.7], rise: 0.3, sag: 0.2, plain: true }, { at: [337.5, -8.5, -87.7], rise: 0.34, sag: 0.08, plain: true },
+    { at: [332, -23.25, -87.7], rise: 0.42, sag: 0.12, plain: true }, { at: [245.75, 7.5, -83.7], rise: 0.38, sag: 0.2, plain: true, broken: true }, { at: [268.5, 9, -98.7], rise: 0.3, sag: 0.08, plain: true },
+    { at: [267, -7, -98.7], rise: 0.34, sag: 0.12, plain: true }, { at: [271, -21.25, -98.7], rise: 0.42, sag: 0.2, plain: true },
+  ],
   field: [{ at: [-49, 0, 5.4], high: 'e', broken: true }],
   pillar: [
     { at: [-41, 0, 4.4] }, { at: [-4, -41, 30.4], along: 'z', joins: 's' },

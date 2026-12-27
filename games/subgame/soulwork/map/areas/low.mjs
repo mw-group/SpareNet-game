@@ -19,6 +19,7 @@ const { pad, slope, wall, low, rail, cliff, block, foe, item, sign, sight, prop 
 const THICK = { thick: 1 }, ROCK = { look: 'cliff', t: 1.2 }, HOUSE = 'house', BED = -121;
 t.data.sees = [];
 
+const r3 = (v) => Math.round(v * 1000) / 1000;
 const HERE = [0, 0, 0], THERE = [188, -15, 2.5];
 
 // ───── 1. The foot of the pillar. The oldest stone, rubbed bright at the height of a shoulder.
@@ -169,10 +170,22 @@ for (let i = 0; i < 46; i++) {
 // ───── Who lives here. The first look at all of it: he steps off the boat on to roofs, and light comes out of every one of them.
 for (const [x, z, yaw] of [[221.6, -2.4, 92], [225.8, 1.2, 4], [227.2, -4.8, 85], [231.6, -1.2, 8], [235.6, 1.8, 96], [232.4, 5.4, 0], [227.4, 6.4, 88], [235.2, 9.6, 10], [230.6, 9.4, 95], [230.6, -7.6, 0], [235.4, -9.4, 84], [226.4, -11.8, 6], [231.4, -11.6, 90]]) prop('p-pane', x, -75, z, yaw);
 prop('p-pane-dark', 221.4, -75, 6.4, 2);
+/** Small houses on the old roofs: from, to, and the roof they stand on. */
+const HUTS = [[247.5, 30, 258, 36, -87], [262, 33, 274, 38.5, -87], [250, 20.5, 256, 27.5, -87], [288, 37, 299, 42.5, -95], [306, 38, 316, 43, -95], [325, 35, 337, 41, -95], [333, 23, 340, 32, -95], [335, 3, 341.5, 14, -90], [334, -14, 341, -3, -90], [326, -26, 338, -20.5, -90], [241.5, 4.5, 250, 10.5, -86], [264, 6, 273, 12, -101], [264, -12, 270, -2, -101], [266, -24, 276, -18.5, -101]];
 // And over the railing the roofs go on down to the middle: windows in all of them, two or three to a house, some dark, never a row.
 for (const [x0, z0, x1, z1, y] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -95], [320, -28, 344, 16, -90], [240, -8, 258, 12, -86], [262, -26, 284, 14, -101]]) for (let i = 0; i * 5.2 < x1 - x0 - 3; i++) for (let k = 0; k * 4.7 < z1 - z0 - 3; k++) {
-  const n = (i * 37 + k * 61 + Math.round(x0)) % 23, x = x0 + 2 + i * 5.2 + (n % 5) * 0.32, z = z0 + 1.9 + k * 4.7 + (n % 7) * 0.21; if (n % 4 === 3 || t.data.props.some((q) => /^p-pane/.test(q.model) && Math.abs(q.at[1] - y) < 0.1 && Math.hypot(q.at[0] - x, q.at[2] - z) < 2.4)) continue;
+  const n = (i * 37 + k * 61 + Math.round(x0)) % 23, x = x0 + 2 + i * 5.2 + (n % 5) * 0.32, z = z0 + 1.9 + k * 4.7 + (n % 7) * 0.21; if (n % 4 === 3 || HUTS.some((h) => x > h[0] - 1.2 && x < h[2] + 1.2 && z > h[1] - 1.2 && z < h[3] + 1.2) || t.data.props.some((q) => /^p-pane/.test(q.model) && Math.abs(q.at[1] - y) < 0.1 && Math.hypot(q.at[0] - x, q.at[2] - z) < 2.4)) continue;
   prop(n % 6 === 1 ? 'p-pane-dark' : 'p-pane', x, y, z, (n % 2) * 90 + (n % 3) * 4 - 4);
+}
+// And on the old roofs the next street has already begun: small houses with a roof of their own (roof.ts), none in the way of whoever looks for the middle.
+for (const [i, [x0, z0, x1, z1, y]] of HUTS.entries()) {
+  block(x0, z0, x1, z1, y, 2, HOUSE); pad(x0, z0, x1, z1, y + 2.3, 'roof', { thick: 0.3 }); const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+  for (const [x, z, yaw] of [[mx - 1.2, z0, 180], [mx + 1.6, z1, 0], [x0, mz + 0.9, 270], [x1, mz - 1.1, 90]]) if ((i + yaw / 90) % 3) prop((i + yaw / 90) % 3 > 1 ? 'p-halfdoor' : 'p-lowwindow', x, y + 0.02, z, yaw);
+}
+// Each of them is several streets, one on the other: as often as it was buried, the edge of an old roof goes round it, and over that stand doors and windows of those who moved up.
+for (const [x0, z0, x1, z1, top] of [[246, 18, 282, 40, -87], [286, 20, 344, 44, -95], [320, -28, 344, 16, -90], [240, -8, 258, 12, -86], [262, -26, 284, 14, -101]]) for (const [a, b, off, yaw] of [[x0, x1, z1, 0], [x0, x1, z0, 180], [z0, z1, x1, 90], [z0, z1, x0, 270]]) for (let k = 0, y = top; k < 3 && y > -108; k++, y -= 5.6 + (Math.abs(x0) % 3) * 0.4) {
+  const n = Math.round((b - a) / 5.5), long = (b - a) / n, at = (u, out) => (yaw % 180 ? [off + (yaw === 90 ? out : -out), u] : [u, off + (yaw ? -out : out)]);
+  for (let i = 0; i < n; i++) { const [x, z] = at(r3(a + long * (i + 0.5)), 0); prop('p-eaves', x, r3(y - 0.17), z, yaw, [r3(long / 4), 1, 1]); const m = (i * 7 + k * 5 + yaw / 90 * 3 + Math.round(x0)) % 5; if (k && m < 3) { const [p, q] = at(r3(a + long * (i + 0.3 + m * 0.2)), 0); prop(m === 1 ? 'p-halfdoor' : 'p-lowwindow', p, r3(y + 0.02), q, yaw); } }
 }
 /** A thing with its body: half its width and half its depth as it stands. */
 const put = (what, x, y, z, yaw, w, d, high) => { prop('p-' + what, x, y, z, yaw); block(x - w, z - d, x + w, z + d, y, high, 'unseen'); };
