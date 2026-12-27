@@ -160,7 +160,7 @@ export function needs(a: Area, flat = false): string[] {
   for (const n of landOf(a.id)) out.add(n); for (const q of KITS[kitOf(a)]?.prints ?? []) out.add(q.image); if (!flat) for (const f of a.floors) { const c = CARVED[groundOf(a.id, f.look)]; if (c && SLABS.has(f.look)) out.add(c.height); }
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
-  if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow');
+  if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow'); for (const q of a.lays ?? []) { out.add(q.model); out.add(q.model.slice(2)); }
   if (a.ropes?.some((q) => !q.iron)) for (const n of ['p-robe-a', 'p-robe-b', 'p-knot-taut', 'p-knot-slack']) part(n);
   if (a.links.some((l) => l.floats)) part('p-floatmat'); if (a.links.some((l) => glides(l))) part('p-ropechair'); if (a.doors.some((d) => d.id === 'high-farwindow')) part('p-window-shut');
   { const n = KITS[kitOf(a)]?.board; if (n && a.signs?.some((q) => q.id.startsWith('board-'))) part(n); }
@@ -334,7 +334,7 @@ export class Scene {
       const f: Floor = low?.lower.has(f0) ? { ...f0, p: f0.p.map(([x, z, y]): [number, number, number] => [x, z, y - low.lower.get(f0)!]) } : f0, thick = f.thick ?? 0.4, bed = kit && f.look === 'wood' && thick >= 0.3;
       const one = (q: Floor, over = 0): void => { const p = slab(q, over) as Part & { at: V }; put(p.at[0], p.at[2], p, q.look, q.look === f.look && !low?.lower.has(f0)); if (kit?.even?.looks.includes(q.look.split('-')[0])) p.color = dimmed(p.color ?? '#ffffff', evened(q, kit.even.share)); };
       // Open ground is a net of slabs that lean each their own way: between two of them single points of a dark side would show. So they have no sides there, and a second one a little below, a little larger, shuts the seam.
-      const lay = (q: Floor): void => { if (a.id !== 'mud' || q.p.length !== 3) { one(q); return; } one({ ...q, thick: 1e-5 }); one({ ...q, p: q.p.map(([x, z, y]): [number, number, number] => [x, z, y - 0.05]), thick: 0.05 }, 0.1); };
+      const lay = (q: Floor): void => { if (a.id !== 'mud' || q.p.length !== 3) { one(q); return; } one({ ...q, thick: 1e-5 }); /* small pieces round a hollow lie in one plane with each other: nothing to shut, and it would show in the hollow */ if (q.thick === 1 && q.p.some((c, i) => Math.hypot(c[0] - q.p[(i + 1) % 3][0], c[1] - q.p[(i + 1) % 3][1]) < 1.2)) return; one({ ...q, p: q.p.map(([x, z, y]): [number, number, number] => [x, z, y - 0.05]), thick: 0.05 }, 0.1); };
       // Boards lie on a bed of stone: one dark block of wood would be heavier in the picture than the people on it.
       // Where light falls down a shaft, only the upper edge of a slab takes it.
       if (kit?.tones && f.look === 'ledge' && thick > EDGE * 2) { lay({ ...f, thick: EDGE }); const n = f.p.length, mx = f.p.reduce((q, c) => q + c[0], 0) / n, mz = f.p.reduce((q, c) => q + c[1], 0) / n, wide = 1.006; lay({ ...f, look: 'under', thick: thick - EDGE, p: f.p.map(([x, z, y]): [number, number, number] => [mx + (x - mx) * wide, mz + (z - mz) * wide, y - EDGE]) }); }
@@ -404,6 +404,7 @@ export class Scene {
       s.model('underglow', panes.map((q): Part => ({ kind: 'glb', name: 'p-underglow', at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0], bright: true, color: '#f4f0b870' })), { image: 'lit', fit: 'file', paint: 'clear', twoSided: true });
       const mid = [0, 2].map((i) => panes.reduce((n, q) => n + q.at[i], 0) / panes.length); this.swaps.push({ x: mid[0], z: mid[1], near: s.add('underglow'), far: s.add(null), plain: false, to: Infinity, from: 170 });
     }
+    for (const n of new Set((a.lays ?? []).map((q) => q.model))) { const name = `lays-${a.id}-${n}`; s.model(name, a.lays!.filter((q) => q.model === n).map((q): Part => ({ kind: 'glb', name: n, at: [...q.at] as V, turn: [...q.turn] as V, scale: [...q.size] as V, color: kit?.tints?.grass })), { image: n.slice(2), fit: 'file', paint: 'clear' }); s.add(name); own.models.push(name); }
     for (const q of kit?.prints ?? []) { stage.card('print-' + q.image, { image: q.image, height: q.size, width: q.size, origin: 'middle', paint: 'clear' }); s.add('print-' + q.image, { x: q.at[0], y: q.at[1], z: q.at[2], ry: q.yaw }); }
     if (kit) for (const r of a.rests) {
       // The painted scale lamp: its glass hangs at one end of the beam (files come in with left and right changed over). What it throws on the ground is a soft warm picture.
