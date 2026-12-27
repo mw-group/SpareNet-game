@@ -386,7 +386,7 @@ export class Figure {
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
     // What comes down from above shows its place on the ground, larger and larger.
     const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; q.x = r.x; q.z = r.z; q.y = this.y + 0.03; q.scale(wide, 1, wide);
-    const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall' && !this.still; if (q.visible !== show) q.visible = show;
+    const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall' && !this.still && !this.perch; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
     // Carried, it is where his hands are; then it runs out on the ground, and nothing of it stays.
     if (this.shape.ink) { const c = this.down?.carried, out = c ? c.out : b.stance === 'dead' ? 1 : 0; if (c) { r.x = c.x; r.y = c.y; r.z = c.z; r.ry = c.face; q.x = c.x; q.z = c.z; } r.scale(this.size * (1 + 0.25 * out), this.size * Math.max(0.004, 1 - out), this.size * (1 + 0.25 * out)); q.scale(b.r * 1.35 * (1 - out) + 0.001); if (out >= 1) this.visible = false; }
