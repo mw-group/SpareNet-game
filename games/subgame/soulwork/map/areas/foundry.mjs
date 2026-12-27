@@ -190,4 +190,6 @@ for (const [x, y, z, yaw] of [[58.4, -52, 29.1, 84], [77.2, -52, 27.9, 97], [98.
 // What has gone over the edge of the balcony lies in the pool, square, as ordered.
 squares(102.2, -50, 38, HEAP); squares(102.4, -50, 66, HEAP); item('crumbs-8', 'crumb', 102, -50, 39.8, { count: 4 });
 t.soffits();
+// At the gate the last apron hangs on nobody. And who took the lead coat off, took it off one piece at a time: the arms down in the pool.
+item('apron-arms', 'apron-arms', 130.6, 8, 64.6); item('plate-arms', 'plate-arms', 107, -50, 65.6);
 export default t.data;

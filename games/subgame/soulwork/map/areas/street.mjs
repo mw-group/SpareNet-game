@@ -215,4 +215,6 @@ t.item('flask-more', 'flask-more', 24.6, 104, 49); t.item('flask-better', 'flask
 
 t.data.joins = [{ id: 'street-berth', to: 'low', at: 'low-berth-3', ...line(...GATE), when: [3] }]; t.data.seams.push({ to: 'low', ...line(...GATE), y1: line(...GATE).y0 + 3.4, when: [3] });
 t.soffits();
+// Beside the little scales: here one of the weighers was at home.
+item('apron-head', 'apron-head', 37.4, 56, -5.8);
 export default t.data;

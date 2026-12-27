@@ -220,4 +220,6 @@ frame(-20, -15, -9, 40, T1);
 for (const [x, z, yaw] of [[-7.2, -42.6, 92], [7.2, -31.4, 268]]) { block(x - 0.4, z - 0.4, x + 0.4, z + 0.4, 24, 1, 'unseen'); prop('p-chair', x, 24, z, yaw); }
 // In the far corner of the foot somebody has levelled a chair with bricks, to sit straight for once.
 block(-11, 18.2, -10.2, 19, 24, 1.1, 'unseen'); prop('p-chair', -10.6, 24.13, 18.6, 200); for (const x of [-10.85, -10.35]) prop('p-bricks', x, 24, 18.85, 90); item('crumbs-9', 'crumb', -12.4, 24, 18.6, { count: 3 });
+// What the officers of the needle wore, where they wore it out.
+item('apron-legs', 'apron-legs', 18.6, 46.65, 17.6);
 export default t.data;

@@ -2190,6 +2190,7 @@ const areas: Area[] = [
       {"id":"pillar-flask-more","item":"flask-more","at":[2,42.035,-4]},
       {"id":"pillar-flask-better","item":"flask-better","at":[11.4,96,19.2]},
       {"id":"pillar-crumbs-9","item":"crumb","at":[-12.4,24,18.6],"count":3},
+      {"id":"pillar-apron-legs","item":"apron-legs","at":[18.6,46.65,17.6]},
     ],
     people: [
       {"id":"pillar-measurer","who":"measurer","at":[1.2,24,-1.7],"yaw":320},
@@ -2863,6 +2864,7 @@ const areas: Area[] = [
       {"id":"street-crumbs-9","item":"crumb","at":[27.2,44,50],"count":4},
       {"id":"street-flask-more","item":"flask-more","at":[24.6,104,49]},
       {"id":"street-flask-better","item":"flask-better","at":[-37.5,90.5,41.4]},
+      {"id":"street-apron-head","item":"apron-head","at":[37.4,56,-5.8]},
     ],
     people: [
       {"id":"street-grinder","who":"grinder","at":[-24.5,72.5,-38.8],"yaw":180},
@@ -3537,6 +3539,8 @@ const areas: Area[] = [
       {"id":"foundry-flask-better","item":"flask-better","at":[48.6,-52,-4.6]},
       {"id":"foundry-crumbs-7","item":"crumb","at":[96.6,8,37.4],"count":3},
       {"id":"foundry-crumbs-8","item":"crumb","at":[102,-50,39.8],"count":4},
+      {"id":"foundry-apron-arms","item":"apron-arms","at":[130.6,8,64.6]},
+      {"id":"foundry-plate-arms","item":"plate-arms","at":[107,-50,65.6]},
     ],
     people: [
       {"id":"foundry-ahead","who":"ahead-foundry","at":[206.2,-40,32.4],"yaw":90},
@@ -4266,6 +4270,9 @@ const areas: Area[] = [
       {"id":"low-flask-more","item":"flask-more","at":[-12.6,-60,-32.4]},
       {"id":"low-flask-better","item":"flask-better","at":[290.8,-81,59]},
       {"id":"low-crumbs-4","item":"crumb","at":[222.2,-75,-13],"count":2},
+      {"id":"low-plate-head","item":"plate-head","at":[223.6,-98.25,-46.2]},
+      {"id":"low-plate-legs","item":"plate-legs","at":[348,-90,60.2]},
+      {"id":"low-door","item":"door","at":[256.1,-116,-7.2]},
     ],
     people: [
       {"id":"low-claimer","who":"claimer","at":[308.4,-104,-37.4],"yaw":300},
@@ -5778,6 +5785,7 @@ const areas: Area[] = [
       {"id":"high-rivet-2","item":"rivet","at":[-313,148,-22]},
       {"id":"high-rivet-3","item":"rivet","at":[-238.5,100,-0.5]},
       {"id":"high-own-line","item":"own-line","at":[-291.6,108,-8.8]},
+      {"id":"high-empty-pan","item":"empty-pan","at":[43.2,34,-38.6]},
     ],
     people: [],
     doors: [

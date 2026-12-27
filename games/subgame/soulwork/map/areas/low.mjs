@@ -266,4 +266,7 @@ fronts([['halfdoor', 255.5, -116, -8.6, 90], ['lowwindow', 257.5, -116, -13.6, 2
 load(220.2, -75, -12.9); item('crumbs-4', 'crumb', 222.2, -75, -13, { count: 2 }); seat(223.4, -98, -15.8, 60); pigs(224.8, -98, -15.6, 5);
 if (MUD) { pad(-14.6, -21.5, -14, -18.5, -60, 'stone', { thick: 1 }); berth(t, -44.6, 0, -17.5, 'e'); t.data.joins.push({ id: 'low-rootporch', to: 'mud', at: 'mud-rootporch', ...line(-44.6, 0, -17.5) }); }
 t.soffits();
+// The head of the lead coat lies beyond the pool with three in it, the legs behind the stairs of the sunken street, where nobody comes who is light.
+// And at the very bottom, beside a door that still stands in its frame, one that was taken off.
+item('plate-head', 'plate-head', 223.6, -98.25, -46.2); item('plate-legs', 'plate-legs', 348, -90, 60.2); item('door', 'door', 256.1, -116, -7.2);
 export default t.data;
