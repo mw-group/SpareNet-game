@@ -637,6 +637,24 @@ test('statistics of play: notes are kept without an account, the creator reads t
   assert.deepEqual(r.body.byDevice, [{ device: 'phone', visits: 1 }]);
   assert.deepEqual(r.body.scenes.map((x: any) => x.scene).sort(), ['play', 'title']);
   assert.deepEqual(r.body.events.map((x: any) => x.name).sort(), ['error', 'level_start']);
+  assert.deepEqual(r.body.faults.map((x: any) => [x.message, x.times, x.visits]), [['boom', 1, 1]]);
+});
+
+test('errors from an engine with short names: staff read the real names, the creator the message as it came', async () => {
+  const { db, call, login } = await world();
+  const send = (session: string, d: unknown) => call('POST', '/api/track', { game: 'meteor', session, via: 'frame', events: [{ n: 'error', t: 1, s: 'play', d }] });
+  await db.run(`insert into game_engine_names(engine, names, made_at) values ('abcdef123456.0', ?, '2026-12-27'), ('abcdef123456.1', ?, '2026-12-27')`, JSON.stringify({ $kF: 'paintSmall', $MQ: 'relight' }), JSON.stringify({ $x9: 'paintSmall' }));
+  // The same fault from two mixed files, whose short names differ, and one from an engine nobody has a table for.
+  await send('aaaaaaaa11111111', { message: 'this.$kF is not a function', engine: 'abcdef123456.0' });
+  await send('bbbbbbbb22222222', { message: 'this.$x9 is not a function', engine: 'abcdef123456.1' });
+  await send('cccccccc33333333', { message: 'this.$x9 is not a function', engine: 'abcdef123456.1' });
+  await send('dddddddd44444444', { message: 'e.$zz($kFx) costs $12', engine: '999999999999.3' });
+  const staff = (await call('GET', '/api/studio/games/meteor/stats', undefined, await login('admin@dev.local'))).body.faults;
+  assert.deepEqual(staff.map((x: any) => [x.message, x.times, x.visits]), [['this.paintSmall is not a function', 3, 3], ['e.$zz($kFx) costs $12', 1, 1]]);
+  const nova = await login('nova@dev.local');
+  await db.run(`update game_games set owner_id = (select id from game_users where email = 'nova@dev.local') where id = 'meteor'`);
+  const own = (await call('GET', '/api/studio/games/meteor/stats', undefined, nova)).body.faults;
+  assert.deepEqual(own.map((x: any) => [x.message, x.times]).sort(), [['e.$zz($kFx) costs $12', 1], ['this.$kF is not a function', 1], ['this.$x9 is not a function', 2]]);
 });
 
 test('markup: the site figure is 100 percent, a creator can have an own one, creators see only a share of the standard price', async () => {

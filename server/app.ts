@@ -1464,7 +1464,28 @@ async function route(req: Request, deps: Deps): Promise<Response> {
     // In the order a visit comes by them: the earliest moment any visit reached the scene.
     const scenes = await db.all(`select scene, count(distinct session) as visits from game_play_events where game_id = ? and name = 'scene' and at >= ? group by scene order by min(t), visits desc limit 50`, m[1], since);
     const events = await db.all(`select name, count(*) as times, count(distinct session) as visits from game_play_events where game_id = ? and name != 'scene' and at >= ? group by name order by times desc limit 50`, m[1], since);
-    return json({ days, total, byDay, byDevice, byCountry, scenes, events });
+    // What went wrong in the game's code, the most frequent first. An engine with short names puts them into its
+    // messages; staff get them read back into the real names, the creator sees the message as it came.
+    const staff = u.role === 'admin', tables = new Map<string, Record<string, string>>(), faults = new Map<string, { message: string; times: number; visits: number; last: string }>();
+    for (const r of await db.all(`select data, count(*) as times, count(distinct session) as visits, max(at) as last from game_play_events where game_id = ? and name = 'error' and at >= ? group by data order by times desc limit 60`, m[1], since)) {
+      let d: { message?: unknown; engine?: unknown } = {};
+      try { d = JSON.parse(String(r.data)) as typeof d; } catch { /* a note that cannot be read has no message */ }
+      let message = typeof d.message === 'string' ? d.message : '';
+      const engine = staff && typeof d.engine === 'string' && /^[a-f0-9]{8,40}\.\d{1,3}$/.test(d.engine) ? d.engine : '';
+      if (engine) {
+        if (!tables.has(engine)) {
+          let names: Record<string, string> = {};
+          try { names = JSON.parse(String((await db.get(`select names from game_engine_names where engine = ?`, engine))?.names ?? '{}')) as Record<string, string>; } catch { /* no table: the message stays as it came */ }
+          tables.set(engine, names);
+        }
+        const names = tables.get(engine)!;
+        message = message.replace(/\$[0-9A-Za-z_]{2,3}(?![0-9A-Za-z_$])/g, (short) => (typeof names[short] === 'string' ? names[short] : short));
+      }
+      const f = faults.get(message) ?? { message, times: 0, visits: 0, last: '' };
+      f.times += Number(r.times); f.visits += Number(r.visits); if (String(r.last) > f.last) f.last = String(r.last);
+      faults.set(message, f);
+    }
+    return json({ days, total, byDay, byDevice, byCountry, scenes, events, faults: [...faults.values()].sort((a, b) => b.times - a.times).slice(0, 30) });
   }
   if ((m = match('POST', /^\/api\/studio\/games\/([a-z0-9-]+)\/unlist$/))) {
     const u = creator();

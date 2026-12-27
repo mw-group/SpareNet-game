@@ -17,6 +17,7 @@ interface Stats {
   byCountry: { country: string; visits: number }[];
   scenes: { scene: string; visits: number }[];
   events: { name: string; times: number; visits: number }[];
+  faults?: { message: string; times: number; visits: number; last: string }[];
 }
 
 const DEVICE: Record<string, Key> = { phone: 'stats.phone', tablet: 'stats.tablet', desktop: 'stats.desktop' };
@@ -116,6 +117,17 @@ export function StatsPage({ id }: { id: string }) {
               <Table head={<tr><th>{t('stats.event')}</th><th className="text-right">{t('stats.times')}</th><th className="text-right">{t('stats.inVisits')}</th></tr>}>
                 {s.events.map((e) => (
                   <tr key={e.name}><td className="num">{e.name}</td><td className="num text-right">{compact(e.times)}</td><td className="num text-right">{compact(e.visits)}</td></tr>
+                ))}
+              </Table>
+            </Card>
+          )}
+          {(s.faults?.length ?? 0) > 0 && (
+            <Card>
+              <div className="px-4 pt-4 font-medium">{t('stats.faults')}</div>
+              <p className="px-4 pb-2 pt-1 text-[13px] text-dim">{t('stats.faultsHint')}</p>
+              <Table head={<tr><th>{t('stats.fault')}</th><th className="text-right">{t('stats.times')}</th><th className="text-right">{t('stats.inVisits')}</th></tr>}>
+                {s.faults!.map((f) => (
+                  <tr key={f.message}><td className="num break-all">{f.message}</td><td className="num text-right">{compact(f.times)}</td><td className="num text-right">{compact(f.visits)}</td></tr>
                 ))}
               </Table>
             </Card>

@@ -103,6 +103,10 @@ async function run(game, mode) {
   mkdirSync(join(dist, '.check'), { recursive: true });
   writeFileSync(join(dist, '.check', `${game}-${mode}.jpg`), Buffer.from((await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 })).data, 'base64'));
   const seen = [...new Set(errors)];
+  // Frames are drawn behind the platform's own screen too (it could not be reached, or it did not let this page
+  // play, engine/cocos/gate.ts) and behind the page's word that the engine did not arrive: a game that shows one has not begun.
+  const held = await js(`(function () { var c = document.getElementById('mw-wait'); return c && c.style.display !== 'none' ? c.firstChild.textContent : document.querySelector('body > div > button') ? 'the engine did not arrive' : ''; })()`);
+  if (held) return { ok: false, why: 'held: ' + held, errors: seen };
   return { ok: after > before + 20 && seen.length === 0, why: after > before + 20 ? (seen.length ? 'errors' : '') : 'stopped drawing', errors: seen };
 }
 

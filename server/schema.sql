@@ -373,6 +373,15 @@ create table if not exists game_play_sessions (
 create index if not exists game_play_sessions_game on game_play_sessions(game_id, started_at);
 
 -- ...and one row per moment worth keeping: scene changes, faults, and what the game itself names.
+-- The short names of each mixed engine file (tools/mix.mjs), to read the errors that games report back into words.
+-- `engine` is "<engine hash>.<number>", `names` a JSON object from short name to real name. Only staff ever see what
+-- comes out of it; the table itself is never handed out.
+create table if not exists game_engine_names (
+  engine  text primary key,
+  names   text not null,
+  made_at text not null
+);
+
 create table if not exists game_play_events (
   id      integer primary key autoincrement,
   game_id text not null references game_games(id),
