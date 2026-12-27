@@ -117,10 +117,10 @@ for name in ('bar', 'slab'):
     if name == 'slab':
         for x in (-0.5, 0.5): m.poly([(x, -0.5, 0), (x, 0.5, 0), (x, 0.5, 1), (x, -0.5, 1)], (x, 0, 0), 0.6, n=FRONT)
     m.save(name)
-# The bare stones at the foot of a whitewashed wall, no two alike: X -0.5..0.5 to be drawn about 4.4 m long, in metres up and outwards. Nothing but fronts and tops: there are hundreds of them.
+# The bare stones at the foot of a whitewashed wall, no two alike: X -0.5..0.5 to be drawn about 4.4 m long, in metres up and outwards. No backs: there are hundreds of them.
 for name, stones in (('plinth-a', ((-0.5, -0.24, 0.42, 0.06), (-0.24, 0.12, 0.33, 0.05), (0.12, 0.5, 0.5, 0.07))), ('plinth-b', ((-0.5, -0.08, 0.36, 0.05), (-0.08, 0.17, 0.52, 0.07), (0.17, 0.5, 0.4, 0.06)))):
     m = Mesh()
-    for a, b, h, z in stones: a += 0.003; b -= 0.003; m.poly([(a, 0, z), (b, 0, z), (b - 0.004, h - 0.02, z), (a + 0.005, h, z)], FRONT, [0.3, 0.3, 0.86, 0.86], n=FRONT); m.poly([(a + 0.005, h, z), (b - 0.004, h - 0.02, z), (b, h + 0.01, 0), (a, h + 0.02, 0)], (0, 1, 0.2), [1, 1, 0.3, 0.3], n=FRONT)
+    for a, b, h, z in stones: a += 0.003; b -= 0.003; m.poly([(a, 0, z), (b, 0, z), (b - 0.004, h - 0.02, z), (a + 0.005, h, z)], FRONT, [0.3, 0.3, 0.86, 0.86], n=FRONT); m.poly([(a + 0.005, h, z), (b - 0.004, h - 0.02, z), (b, h + 0.01, 0), (a, h + 0.02, 0)], (0, 1, 0.2), [1, 1, 0.3, 0.3], n=FRONT); [m.poly([(x, 0, 0), (x, 0, z), (x, t, z), (x, t + 0.02, 0)], (x - (a + b) / 2, 0, 0), [0.24, 0.24, 0.6, 0.5], n=FRONT) for x, t in ((a, h), (b, h - 0.01))]  # one looks along the wall, and in behind the taller one
     m.save(name)
 # The broken upper edge of rock: a half of it for each side, up to the middle of the wall (Z -1).
 for name, xs, hs in (('brow-a', [-0.5, -0.24, 0.03, 0.27, 0.5], [0.3, 0.82, 0.42, 1, 0.3]), ('brow-b', [-0.5, -0.31, -0.02, 0.33, 0.5], [0.3, 0.55, 1, 0.38, 0.3])):

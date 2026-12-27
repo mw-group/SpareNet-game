@@ -164,6 +164,10 @@ export function shadeOf(nx: number, nz: number, more = 1): string {
 
 /** Areas where one walks over and under the same spot. */
 const STOREYS = new Set(['high', 'chain', 'beam']);
+/** Their walls stay as they were accepted: where the roof is near, or the gloom begins, the tone may change from one row to the next. */
+const STEPPED = new Set(['gate', 'field', 'pillar']);
+/** No row of a wall may be lighter or darker than the next one by more than this: a change of tone between two rows is a straight line. */
+const SOFT = 1.035;
 /** Everything the painted parts make of an area. `dressing` does it a little at a time, so that a play that is running does not stand still. */
 export function dress(a: Area, kit: Kit): Dressed { const g = dressing(a, kit); for (;;) { const q = g.next(); if (q.done) return q.value; } }
 export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
@@ -256,7 +260,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     for (const w of row) out.gone.add(w);
   }
 
-  yield* flats(a, kit, out, under); if (a.id === 'chain') irons(out); if (a.id === 'high') limed(out);
+  yield* flats(a, kit, out, under); if (a.id === 'chain') irons(out); if (a.id === 'high') limed(a, out);
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -691,7 +695,7 @@ function irons(out: Dressed): void {
   out.faces.push(...more);
 }
 /** The whitewashed walls of the city on the pan, where one walks beside them: the whitewash does not reach down to the floor, there the stones are bare; and at the height of the hands it is rubbed bright, in stretches. */
-function limed(out: Dressed): void {
+function limed(a: Area, out: Dressed): void {
   const more: Dressed['faces'] = [], WASH = 0.88, feet = new Map<string, { on: [number, number, string][]; y: number; yaw: number; off: number }>();
   for (const q of out.faces) {
     const p = q.part; if (q.pic !== 'white' || p.kind !== 'glb' || !/^p-(face|band)-/.test(p.name) || !p.at || !p.scale || !p.color) continue;
@@ -708,6 +712,8 @@ function limed(out: Dressed): void {
     const s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), runs: [number, number, string][] = []; for (const q of on.sort((p, r) => p[0] - r[0])) { const l = runs[runs.length - 1]; if (l && q[0] < l[1] + 0.02) l[1] = Math.max(l[1], q[1]); else runs.push([...q]); }
     for (const [u0, u1, color] of runs) { const long = u1 - u0, n = Math.max(1, Math.round(long / 4.4)); if (long < 1.2) continue; stood.push([yaw, off, y, u0, u1]); for (let i = 0; i < n; i++) { const u = u0 + (i + 0.5) / n * long, x = c * u + s * off, z = c * off - s * u, d = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1; more.push({ x, z, pic: 'whitestone', side: 'near', fine: true, part: { kind: 'glb', name: 'p-plinth-' + (d < 0.5 ? 'a' : 'b'), at: [x, y, z], turn: [0, yaw, 0], scale: [long / n, 0.85 + 0.3 * (d * 7 % 1), 1], color } }); } }
   }
+  // The camera looks down on the wardrobes along the road, and under this sky their light boards on top do not belong to the black sides.
+  for (const w of a.walls) if (w.look === 'wardrobe' && out.gone.has(w)) { const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; more.push({ x, z, pic: 'planks', side: 'near', part: { kind: 'glb', name: 'p-face-1111', at: [x + (w.b[1] - w.a[1]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) * -w.t / 2, w.y1 + 0.006, z + (w.b[0] - w.a[0]) / Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) * w.t / 2], turn: [-90, Math.atan2(-(w.b[1] - w.a[1]), w.b[0] - w.a[0]) * DEG, 0], scale: [Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), w.t, 1], color: '#6a6660' } }); }
   // Behind them nobody sees the dark strip at the foot of the wall.
   out.faces = out.faces.filter(({ part: p }) => { if (p.kind !== 'glb' || !p.name.startsWith('p-band-') || !p.at) return true; const yaw = p.turn?.[1] ?? 0, s = Math.sin(yaw / DEG), c = Math.cos(yaw / DEG), [x, y, z] = p.at, u = x * c - z * s, off = x * s + z * c; return !stood.some((q) => Math.abs(q[1] - off) < 0.02 && u > q[3] && u < q[4] && Math.abs(q[2] - y) < 0.1 && Math.abs(q[0] - yaw) < 0.5); });
   out.faces.push(...more);
@@ -807,9 +813,13 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
       const ex = main ? ux : -oz, ez = main ? uz : ox; sides.push({ w, main, ends: [[cx - ex * size / 2, cz - ez * size / 2], [cx + ex * size / 2, cz + ez * size / 2]], n: [ox, oz], yaw, y0: w.y0, y1: w.y1, pic, wild });
       const light = (c: number, i: number): number => (cols[c][1] && rows[i][1] && !((wild ? i > 0 : stub) && dice(200 + c * 13 + i * 7) < (stub ? 0.45 : 0.3)) ? 1 : 0);
       // One tone for all of a wall that goes through several storeys: else a line would run across it where the roof is no longer near.
-      const roofs = (y: number): number => (under(cx + ox * 0.8, Math.max(w.y0, STOREYS.has(a.id) ? rows[rows.length - 2][0] : y), cz + oz * 0.8) ? 0.86 : 1);
+      const covered = (y: number): boolean => under(cx + ox * 0.8, Math.max(w.y0, y), cz + oz * 0.8), whole = STEPPED.has(a.id) ? undefined : STOREYS.has(a.id) ? covered(rows[rows.length - 2][0]) : rows.slice(1).reduce((n, r, i) => n + (r[0] - rows[i][0]) * (covered(rows[i][0]) ? 1 : -1), 0) > 0;
+      const roofs = (y: number): number => (whole ?? covered(y) ? 0.86 : 1);
+      // The gloom of each row; where two that touch differ too much, they meet half way.
+      const deeps = rows.slice(1).map((r, i) => deep((rows[i][0] + r[0]) / 2));
+      if (!STEPPED.has(a.id)) for (let turn = 0, calm = false; turn < 60 && !calm; turn++) { calm = true; for (let i = 0; i + 1 < deeps.length; i++) { const [p, q] = [deeps[i], deeps[i + 1]]; if (Math.max(p / q, q / p) < SOFT + 0.001) continue; const mid = Math.sqrt(p * q), half = Math.sqrt(SOFT); deeps[i] = p > q ? mid * half : mid / half; deeps[i + 1] = p > q ? mid / half : mid * half; calm = false; } }
       for (let i = 0; i + 1 < rows.length; i++) {
-        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = roofs(y0), color = hex((stub ? Math.min(want, 0.8) * 0.88 : cleft >= 0 ? Math.min(want, 0.86) * 0.9 : want) * dark * deep((y0 + y1) / 2) * (worn ? 1.35 : 1) / k);
+        const y0 = rows[i][0], y1 = rows[i + 1][0], dark = roofs(y0), color = hex((stub ? Math.min(want, 0.8) * 0.88 : cleft >= 0 ? Math.min(want, 0.86) * 0.9 : want) * dark * deeps[i] * (worn ? 1.35 : 1) / k);
         for (let c = 0; c + 1 < cols.length; c++) {
           const u0 = cols[c][0], u1 = cols[c + 1][0], m = (u0 + u1) / 2, x = cx + (main ? ux : 0) * m, z = cz + (main ? uz : 0) * m;
           const [L, R] = yaw === turn || !main ? [c, c + 1] : [c + 1, c], own = wild ? dimmed(color, 0.86 + 0.14 * dice(300 + clefts.filter((q) => q < m).length)) : color;
@@ -819,7 +829,7 @@ function* flats(a: Area, kit: Kit, out: Dressed, under: (x: number, y: number, z
       // Half a metre above each floor it stands on the wall is darker still, unevenly. Above, this strip is as light as the wall behind it.
       if (!wild && !worn) for (const y of some) {
         const foot = real.get(y) ?? y, top = foot + FOOT, i = rows.findIndex((r, k) => k + 1 < rows.length && r[0] <= top && rows[k + 1][0] >= top); if (i < 0 || foot < w.y0 - 0.05) continue;
-        const dark = roofs(rows[i][0]), own = want * dark * deep((rows[i][0] + rows[i + 1][0]) / 2) / k, share = (top - rows[i][0]) / (rows[i + 1][0] - rows[i][0]);
+        const dark = roofs(rows[i][0]), own = want * dark * deeps[i] / k, share = (top - rows[i][0]) / (rows[i + 1][0] - rows[i][0]);
         for (let c = 0; c + 1 < cols.length; c++) {
           const v = [c, c + 1].map((q) => { const [p, r] = [light(q, i), light(q, i + 1)].map((l) => (l ? 1 : SHADOW)); return p + (r - p) * share; }), n = Math.max(1, Math.round((cols[c + 1][0] - cols[c][0]) / 3.4)), all = v[0] + v[1], flat = Math.abs(v[0] - v[1]) < 0.02;
           for (let q = 0; q < n; q++) {
