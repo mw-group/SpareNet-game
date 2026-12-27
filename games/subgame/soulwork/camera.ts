@@ -7,6 +7,8 @@ import { DEG } from './types';
 
 /** From now towards `to`, the same at any frame rate. */
 export const soft = (now: number, to: number, rate: number, dt: number): number => now + (to - now) * (1 - Math.exp(-rate * dt));
+/** The same after something that has gone from `was` to `to` in this time: it stays the same bit behind, however long each frame takes. */
+export const after = (now: number, was: number, to: number, rate: number, dt: number): number => { if (!(dt > 0) || !(Math.abs(to - was) < 1)) return soft(now, to, rate, dt); const lag = (to - was) / dt / rate; return to - lag + (now - was + lag) * Math.exp(-rate * dt); };
 /** The way round from one angle to another, -180 to 180. */
 export const turn = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
@@ -19,9 +21,15 @@ const LIFTED: Record<string, number> = { swallower: 11 };
 const IN = 40, WAIT = 0.7, WAIT_LIFT = 1, OUT = 3, OUT_MOST = 5;
 /** So near that he fills the picture or is not drawn at all, it waits only this long as soon as he walks straight away from the wall: at every corner of a tower's stairs. Not when he goes along it, or the eye would come and go at every post. */
 const SOON = 0.15;
+/** On a lift the whole way is known: the eye keeps one distance on all of it. What passes between them within so many metres of the way (a landing the lift comes up through, a gallery) goes by like a floor before a lift's door; only what lasts longer counts. */
+const PASSES = 2, EASE = 3.2, LOOKS = 60;
+/** Where that distance would be so small that he fills the picture, the way is not all of one kind (a shaft that opens into a yard): there it goes by the next so many seconds only. */
+const TIGHT = 1.4, AHEAD = 1.6;
 /** Nearer than this the point it hangs on goes up a little, by RAISE at the most. */
 const CLOSE = 1.5, RAISE = 0.35;
 
+/** The lift he is on, and which way it goes. */
+export interface Riding { link: { low: readonly number[]; high: readonly number[] }; up: boolean; k: number }
 export interface Look { eye: { x: number; y: number; z: number }; at: { x: number; y: number; z: number }; fov: number }
 
 export class Eye {
@@ -30,24 +38,26 @@ export class Eye {
   look: Look = { eye: { x: 0, y: 0, z: 0 }, at: { x: 0, y: 0, z: 1 }, fov: FOV };
   /** Metres between the eye and the hero's head: very near, the hero is not drawn. */
   room = FAR;
-  private x = 0; private y = 0; private z = 0; private far = FAR; private idle = 9; private wait = 0; private hx = NaN; private hz = 0;
+  private x = 0; private y = 0; private z = 0; private far = FAR; private idle = 9; private wait = 0; private hx = NaN; private hz = 0; private hy = NaN;
+  /** What it has seen of the way of this lift: from where on, which way it looked, and the room at every place of it. */
+  private way: { ride: Riding; k: number; yaw: number; pitch: number; far: number; step: number; n: number; seen: number[]; open: number[] } | null = null; private hold = FAR; private rode = 0;
 
   /** At once behind the hero; `aside`: so many degrees round, where something stands at his back (the lamp he comes to himself at). */
-  behind(h: Body, aside = 0): void { this.yaw = h.face + aside; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.wait = 0; this.idle = 9; this.hx = NaN; }
+  behind(h: Body, aside = 0): void { this.yaw = h.face + aside; this.pitch = 12; this.x = h.x; this.y = h.y + HEAD; this.z = h.z; this.room = this.far = FAR; this.wait = 0; this.idle = 9; this.hx = this.hy = NaN; }
 
   /** He has been moved from one place to another that looks just the same, `turn` degrees round. All it remembers goes along in the same frame, so that nothing is seen of it. */
   pass(from: Spot, to: Spot, turn: number): void {
     const c = Math.cos(turn / DEG), s = Math.sin(turn / DEG), move = (q: Spot): Spot => { const x = q.x - from.x, z = q.z - from.z; return { x: to.x + x * c + z * s, y: q.y + to.y - from.y, z: to.z + z * c - x * s }; };
-    const own = move({ x: this.x, y: this.y, z: this.z }); this.x = own.x; this.y = own.y; this.z = own.z; this.yaw += turn; this.hx = NaN;
+    const own = move({ x: this.x, y: this.y, z: this.z }); this.x = own.x; this.y = own.y; this.z = own.z; this.yaw += turn; this.hx = this.hy = NaN;
     this.look = { eye: move(this.look.eye), at: move(this.look.at), fov: this.look.fov };
   }
 
   /** `high`: how far up a jump has carried the foe; the eye looks up with it. `large`: something large is there to fight, locked on or not. */
-  update(dt: number, h: Body, ground: Ground, foe: Body | null, look: { x: number; y: number }, touch: boolean, high = 0, large = 0): void {
+  update(dt: number, h: Body, ground: Ground, foe: Body | null, look: { x: number; y: number }, touch: boolean, high = 0, large = 0, ride: Riding | null = null): void {
     if (look.x || look.y) this.idle = 0; else this.idle += dt;
     // At once sideways and softly in height, so that steps and ledges stay calm; down a deep fall and on a lift it stays with him.
     const up = h.y + HEAD * (h.way === 'still' ? 0.8 : 1);
-    this.x = soft(this.x, h.x, 14, dt); this.z = soft(this.z, h.z, 14, dt); this.y = soft(this.y, up, Math.max(Math.abs(up - this.y) > 2 ? 16 : 8, h.way === 'fall' ? h.vy * 1.6 : 0, h.way === 'lift' ? 40 : 0), dt);
+    this.x = after(this.x, this.hx, h.x, 14, dt); this.z = after(this.z, Number.isNaN(this.hx) ? NaN : this.hz, h.z, 14, dt); this.y = after(this.y, this.hy, up, Math.max(Math.abs(up - this.y) > 2 ? 16 : 8, h.way === 'fall' ? h.vy * 1.6 : 0, h.way === 'lift' ? 40 : 0), dt); this.hy = up;
     if (foe) this.towards(dt, h, foe, high);
     else { this.yaw += look.x; this.pitch = Math.max(LOWEST, Math.min(HIGHEST, this.pitch - look.y)); if (touch) this.follow(dt, h); }
     // How fast he goes the way it looks, and that he does so more than sideways: then what lies behind the eye is left behind for good.
@@ -56,14 +66,36 @@ export class Eye {
     this.far = soft(this.far, FAR + (large || (foe && foe.tall > 2.6) ? LARGE : 0), 1.6, dt);
 
     const a = this.yaw / DEG, p = this.pitch / DEG, dx = -Math.sin(a) * Math.cos(p), dy = Math.sin(p), dz = -Math.cos(a) * Math.cos(p);
+    if (ride && h.way === 'lift') { this.along(dt, ride, !!foe, ground, dx, dy, dz); this.wait = WAIT; this.set(dx, dy, dz, ground); return; } this.way = null;
     // Asked from where he really is: the point it hangs on comes a little after him and may lie in the corner he has just gone round.
     const clear = ground.ray({ x: h.x, y: this.y, z: h.z }, { x: this.x + dx * this.far, y: this.y + dy * this.far, z: this.z + dz * this.far }, SKIN, true) * this.far;
     if (clear < this.room) { this.room = Math.max(clear, this.room - IN * dt); this.wait = h.way === 'lift' ? WAIT_LIFT : WAIT; }
     else if ((this.wait -= dt) <= 0 || (leaves && this.room < CLOSE && this.wait < WAIT - SOON && clear > this.room + 0.3)) this.room = Math.min(clear, this.room + Math.min(OUT_MOST * dt, (clear - this.room) * (1 - Math.exp(-OUT * dt))));
 
+    this.set(dx, dy, dz, ground);
+  }
+  private set(dx: number, dy: number, dz: number, ground: Ground): void {
     const eye = { x: this.x + dx * this.room, y: this.y + dy * this.room, z: this.z + dz * this.room }, raise = RAISE * Math.max(0, 1 - this.room / CLOSE);
     if (raise > 0) eye.y += raise * ground.ray(eye, { x: eye.x, y: eye.y + raise, z: eye.z }, 0.15, true);
     this.look = { eye, at: { x: eye.x - dx * 4, y: eye.y - dy * 4, z: eye.z - dz * 4 }, fov: FOV };
+  }
+  /** On a lift: one distance for all that is left of the way, reached slowly. It is looked for anew only when the eye is turned. */
+  private along(dt: number, ride: Riding, locked: boolean, ground: Ground, dx: number, dy: number, dz: number): void {
+    const { low, high } = ride.link, long = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) || 1; let w = this.way;
+    if (!w || w.ride !== ride || Math.abs(turn(w.yaw, this.yaw)) > 1.5 || Math.abs(w.pitch - this.pitch) > 1.5) { const step = Math.max(0.4, long / 250); w = this.way = { ride, k: ride.k, yaw: this.yaw, pitch: this.pitch, far: this.far, step, n: Math.ceil((ride.up ? 1 - ride.k : ride.k) * long / step), seen: [], open: [] }; this.rode = NaN; }
+    const { seen, n, far } = w, wide = Math.round(PASSES / 2 / w.step);
+    if (seen.length <= n) {
+      for (let i = 0; i < LOOKS && seen.length <= n; i++) { const m = Math.min(1, seen.length * w.step / long), k = Math.max(0, Math.min(1, w.k + (ride.up ? m : -m))), x = low[0] + (high[0] - low[0]) * k, y = low[1] + (high[1] - low[1]) * k + HEAD, z = low[2] + (high[2] - low[2]) * k; seen.push(ground.ray({ x, y, z }, { x: x + dx * far, y: y + dy * far, z: z + dz * far }, SKIN, true) * far); }
+      // Where he comes to stand nothing passes any more.
+      w.open = seen.map((_, i) => i === n ? seen[n] : Math.max(...seen.slice(Math.max(0, i - wide), i + wide + 1))); let least = far; for (const q of w.open) least = Math.min(least, q);
+      this.hold = least;
+    }
+    const gone = Math.abs(ride.k - w.k) * long, at = Math.min(seen.length - 1, Math.round(gone / w.step)), here = w.open[at]; let { hold } = this;
+    if (hold < TIGHT && dt > 0) { const pace = Number.isNaN(this.rode) ? 0 : Math.abs(gone - this.rode) / dt, to = Math.min(seen.length - 1, at + Math.ceil(Math.max(2, pace * AHEAD) / w.step)); hold = far; for (let j = Math.max(0, at - 2); j <= to; j++) hold = Math.min(hold, w.open[j]); }
+    this.rode = gone;
+    // Turned towards a wall: there it may not stand for a moment. A wall that only leans in as he goes by gets a little more time.
+    if (here < this.room) this.room = Math.max(here, this.room - (this.idle < 0.3 || locked ? IN : 6) * dt);
+    const d = hold - this.room; this.room += Math.sign(d) * Math.min(Math.abs(d), Math.max(Math.abs(d) * (1 - Math.exp(-OUT * dt)), 0.5 * dt), EASE * dt);
   }
   /** Locked on: only the direction, to the foe. */
   private towards(dt: number, h: Body, foe: Body, high: number): void {
