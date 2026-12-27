@@ -153,6 +153,8 @@ const SLABS = new Set(['stone', 'tiles', 'rock', 'ledge', 'lead', 'street', 'tre
 export const flatGround = (ctx: Ctx): boolean => ctx.input?.device === 'touch' || /[?&]flat=1(&|$)/.test((globalThis as { location?: { search: string } }).location?.search ?? '');
 /** A lift that goes aslant hangs from a cable, and one sits in it. Its chair is drawn so much larger than its file; the seat, and the groove of the wheel, are so high. */
 const glides = (l: { kind: string; low: readonly number[]; high: readonly number[]; self?: boolean }): boolean => l.kind === 'lift' && !l.self && Math.hypot(l.high[0] - l.low[0], l.high[2] - l.low[2]) > 20, CHAIR = 1.25, SEAT = 0.55, CABLE = 1.6 * CHAIR;
+/** The second of `stand` at which one is on one's feet. */
+const UP = 2;
 /** The files an area is made of, besides those that always stay. */
 export function needs(a: Area, flat = false): string[] {
   const out = new Set<string>(), low = laid(a), part = (n: string): void => { for (const q of [n, n + '-far']) if (MODELS[q]) { out.add(q); out.add(sheetOf(kitOf(a), n)); } };
@@ -524,7 +526,7 @@ export class Scene {
   private ropes: Thing[] = []; private lead: { it: Thing; rope: Thing } | null = null; private leadOf = ''; private leadAt = 0;
   /** The plumb on its way down beside the lift `id`: 1 above, 0 in its hollow. Without a name it is over. */
   plumb(id: string, k: number): void { this.leadOf = id; this.leadAt = k; }
-  private people: { /** The place he sits or stands at, and himself, once his file is there. */ it: Thing; man?: Thing | null; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number; /** Those who walk up and down: which way, how long they still rest, how fast they are, and whether they stand because of him. */ walks?: Walks; /** The gift is out of the house: he sits otherwise from then on. */ given?: boolean }[] = [];
+  private people: { /** The place he sits or stands at, and himself, once his file is there. */ it: Thing; man?: Thing | null; place: PersonPlace; /** What it does once, and since when. */ clip: string; t: number; /** Seconds since it last did what it does now and then. */ idle?: number; /** Those who walk up and down: which way, how long they still rest, how fast they are, and whether they stand because of him. */ walks?: Walks; /** The gift is out of the house: he sits otherwise from then on. */ given?: boolean; /** On his feet for good. */ up?: boolean }[] = [];
   /** Who is speaking with the hero now, '' if nobody. */
   speaker = '';
   /** The talk is over, to its last word. */
@@ -551,7 +553,9 @@ export class Scene {
       if (this.speaker === p.place.who && p.clip === of?.now?.[0]) p.clip = '';
       if (of?.now && !p.clip) { p.idle = this.speaker === p.place.who ? 0 : (p.idle ?? 0) + dt; if (p.idle > of.now[1]) { p.idle = 0; p.clip = of.now[0]; p.t = 0; } }
       if (p.clip && (p.t += dt) > (ONCE[p.clip] ?? 2.4)) p.clip = '';
-      const clip = p.clip || (of?.rises && w.did(of.rises) ? 'stand' : this.speaker === p.place.who ? 'talk' : b && p.given ? 'holds' : 'stay') + (p.given && !(b && this.speaker !== p.place.who) ? '2' : ''), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: name === 'stand' ? 1 : 0.25 });
+      const clip = p.clip || (of?.rises && w.did(of.rises) ? 'stand' : this.speaker === p.place.who ? 'talk' : b && p.given ? 'holds' : 'stay') + (p.given && !(b && this.speaker !== p.place.who) ? '2' : ''), name = man.clips.includes(clip) ? clip : 'stay'; man.play(name, { loop: !p.clip, fade: 0.25 });
+      // In that clip he gets up, and sits down again: he is left on his feet. Whoever comes back later finds him standing.
+      if (of?.rises) { const up = name === 'stand', first = up && !p.up; if (first && this.speaker !== p.place.who) man.time = UP; p.up = up; if (up && man.time >= UP) { man.time = UP; man.speed = 0; } else man.speed = 1; }
       const g = of?.gift; if (g) man.show(g.mesh, p.clip === g.clip && p.t > g.seen[0] && p.t < g.seen[1]);
       if (b) { const up = !!p.given && (p.clip !== b.clip || p.t >= b.at); man.show(b.block, !up); man.show(b.load, up); }
     }
