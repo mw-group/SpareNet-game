@@ -158,6 +158,10 @@ const places: Record<string, { name?: Words; text?: Words }> = {
   'look-cable': { text: ['A rope as thick as an arm comes in through the roof.\nThe floor below it is strewn with straw, as if for somebody to land on.', '腕ほどの太さの綱が、屋根から入ってきている。\nその下に、藁が敷いてある。誰かが降りてくるかのように。', '一根胳膊粗的绳子，从屋顶上穿进来。\n底下铺着稻草，像是等着谁落下来。'] },
   'look-window': { text: ['A window with no house across from it.\nThe sill is polished, as if people had leaned here to talk across.', '向かいに家のない窓。\n窓台が、磨いたように光っている。ここに寄りかかって、向かいと話していたかのように。', '一扇窗，对面没有人家。\n窗台磨得很亮，像常有人靠在这里，和对面说话。'] },
 
+  // The topmost door, at the head of the long stairs: barred until the scale stands level, then open. Nobody has been up there.
+  'look-topdoor': { text: ['Barred from the inside. It does not give.\nThe sill is like new. No foot has worn it.', '内側から、閂がかかっている。押しても動かない。\n敷居は新しい。踏まれた跡がない。', '从里面闩着，推不动。\n门槛很新，没有人踩过。'] },
+  'look-topdoor-open': { text: ['The bar lies on the floor inside. The door stands open.\nThere is still no mark on the sill.', '閂が、内側の床に落ちている。戸は開いている。\n敷居には、やはり跡がない。', '门闩掉在里面的地上，门开了。\n门槛上还是没有人踩过。'] },
+
   // ═════════ The fifth area, the Cold Foundry: docs/FOUNDRY.md ═════════
   'rest-well': { name: ['Halfway Down the Well', '井戸の中ほど', '井腰'] },
   'foe-ladler': { name: ['The Ladler', '鉛すくい', '舀铅的'] },
