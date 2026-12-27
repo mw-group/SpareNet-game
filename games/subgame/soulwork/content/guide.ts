@@ -142,7 +142,7 @@ const talks: Talk[] = [
   { id: 'guide-by-hungout', by: 'hungout', lines: [
     ['They cannot leave the line they hang on.', '吊られている綱からは、離れられないの。', '晾着的，离不开那根绳子。'],
     ['Stand between two lines, and they cannot reach.', '綱と綱のあいだに立てば、届かない。', '站在两根绳子中间，它够不着。'],
-    ['One heavy blow cuts the line. What comes down after that is only a cloth.', '重い一撃で、綱が切れる。そのあと下りてくるのは、ただの布。', '重重砍一下，绳子就断。飘下来的，只是一块布了。'],
+    ['One heavy blow cuts the line. What comes down after that is only clothes.', '重い一撃で、綱が切れる。そのあと下りてくるのは、ただの服。', '重重砍一下，绳子就断。飘下来的，只是一身衣服了。'],
   ] },
   { id: 'guide-by-ladler', by: 'ladler', lines: [
     ['Once the ladle is poured, it has to go back to the pool.', 'ひしゃくを空けたら、池まで汲みに戻るの。', '泼完那一勺，它得回池边去舀。'],
