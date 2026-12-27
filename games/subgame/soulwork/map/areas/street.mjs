@@ -152,6 +152,9 @@ for (const [x, z] of [[39, -15], [39, -10]]) block(x - 0.3, z - 0.3, x + 0.3, z 
 foe('weigh-2', 'weigher', 42, 56, -8, 180, { patrol: [[42, 56, -8], [42, 56, -18]] }); foe('weigh-3', 'weigher', 46, 56, -14, 180, { patrol: [[46, 56, -14], [46, 56, -4]] }); item('hand-scale', 'hand-scale', 37.2, 56, -21); item('crumbs-4', 'crumb', 48.8, 56, -2, { count: 6 });
 // The house of the rope, for one day.
 road(36, 0, 44, 8, 56); wall(36, 2, 36, 8, 56, 7, HOUSE); wall(36, 8, 44, 8, 56, 7, HOUSE); wall(44, 1, 44, 8, 51, 12, HOUSE); wall(36, 1, 44, 1, 56, 7, { ...HOUSE, gaps: [[4, 7, 3]] }); pad(35.6, 0.6, 44.4, 8.4, 63, 'roof'); sign('look-cable', 40, 56, 5, 0);
+// The rope hangs behind where one lands (chain.mjs, cable), and the straw that they still lay there lies under both.
+for (const y of [55, 59]) t.prop('p-rope-taut', 40, y, 6.5); block(39.88, 6.38, 40.12, 6.62, 56, 3, 'unseen');
+for (const [x, z, yaw] of [[39, 4.1, 3], [40.9, 4.2, -5], [39.1, 4.95, -4], [41, 5, 2], [38.95, 5.8, 6], [40.9, 5.75, -2], [39.05, 6.6, -3], [40.95, 6.55, 5]]) t.prop('p-strawmat', x, 56.01, z, yaw);
 
 // ───── 8. Down to the slide. A scale as large as a house stands before it, and one has to stand on it.
 steps(44, 0, 50, 24, 44, 56, 's'); rail(50, 0, 50, 24, 56, 44, 'low'); rail(44, 8, 44, 24, 52, 44, 'low'); road(36, 24, 50, 48, 44); low(50, 24, 50, 48, 44); low(36, 24, 44, 24, 44); wall(36, 24, 36, 44, 44, 6, HOUSE); wall(36, 48, 50, 48, 44, 6, HOUSE);
