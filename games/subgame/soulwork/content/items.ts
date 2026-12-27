@@ -107,7 +107,7 @@ const items: Record<string, Item> = {
       '鞋底走穿了，补过，又走穿了。\n从关口到城门，只有两百步。',
     ] },
   'apron-head': {
-    name: ["Weigher's Cap", '量り役の頭巾', '验重吏的帽子'],
+    name: ["Weigher's Cap", '量り役の帽子', '验重吏的帽子'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'The flaps come down over both ears and tie under the chin.\nThere was a good deal to hear in the hall.',
@@ -118,9 +118,9 @@ const items: Record<string, Item> = {
     name: ["Weigher's Apron", '量り役の前掛け', '验重吏的皮围裙'],
     use: ['Of middling weight. Hooks find no hold on it.', 'ほどほどの重さ。鉤が引っかからない。', '不轻不重。钩子勾不住你。'],
     text: [
-      'Thick oxhide with a row of loops across the chest, one for each size of weight.\nThe loop for the smallest is worn right through.',
-      '厚い牛革。胸に輪が並び、大きさごとに分銅を下げるようになっている。\nいちばん小さい分銅の輪だけが、擦り切れている。',
-      '厚牛皮，胸口一排皮环，从大到小，每个挂一种砝码。\n挂最小砝码的那个环，已经磨断了。',
+      'Thick oxhide, one board in front and one behind. A weight hangs at the breast on a cord.\nIt is the smallest of the set. The cord has been replaced more than once.',
+      '厚い牛革が、前と後ろに一枚ずつ。胸に、分銅がひとつ下がっている。\nいちばん小さい分銅だ。紐は、何度も替えてある。',
+      '厚牛皮，前后各一片。胸前用细绳挂着一个砝码。\n是最小的那一个。绳子换过不止一次。',
     ] },
   'apron-arms': {
     name: ["Weigher's Cuffs", '量り役の腕貫', '验重吏的袖套'],
@@ -131,7 +131,7 @@ const items: Record<string, Item> = {
       '长长的皮袖套，接长过一次，又接过两次。\n最后那一截，连皮子都不一样了。',
     ] },
   'apron-legs': {
-    name: ["Weigher's Clogs", '量り役の木靴', '验重吏的木鞋'],
+    name: ["Weigher's Clogs", '量り役の木底靴', '验重吏的木底鞋'],
     use: ['Of middling weight.', 'ほどほどの重さ。', '不轻不重。'],
     text: [
       'Wooden soles with the size burnt into them, and beside it their weight, to the ounce.\nIt had to be taken off every reading.',
