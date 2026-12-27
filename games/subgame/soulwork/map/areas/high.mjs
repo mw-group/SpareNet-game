@@ -71,7 +71,7 @@ for (const [n, x, z, h] of [[1, 25, -49, 30], [2, 16, -45, 26], [3, 33, -54, 28]
 item('flask-more', 'flask-more', 25, 34, -48.2); sign('board-ring', 9, 34, -40.2, 180);
 foe('knot-1', 'knotter', 28, 34, -51, 270); foe('up-3', 'inverted', 41.6, 34, -48, 270); pad(39.4, -50.4, 43.8, -45.6, 37.8, 'planks', { thick: 0.2 }); item('push-board', 'push-board', 42, 34, -64); item('loose-end', 'loose-end', 42.6, 40, -64.6);
 // In the darkest corner of the arcade somebody has hidden what he should have thrown down: a cupboard, and a chair turned to the wall.
-block(42.9, -41.3, 43.55, -39.2, 34, 2.2, 'wardrobe'); prop('p-chair', 41.5, 34, -39.1, 20); block(41.1, -39.5, 41.9, -38.7, 34, 1, 'unseen');
+block(42.9, -41.3, 43.55, -39.2, 34, 2.2, 'wardrobe'); prop('p-chair', 41.5, 34, -39.1, 20); block(41.1, -39.5, 41.9, -38.7, 34, 1, 'unseen'); item('empty-pan', 'empty-pan', 42.9, 34, -38.5);
 // Down a rope ladder, back to the first lamp.
 pad(44, -61, 60, -53, 26, 'stone', THICK); cliff(44, -53.6, 60, -53.6, -1.4, 26); low(44, -53, 60, -53, 26); wall(44, -61, 60, -61, 26, 5, HOUSE); block(44, -71, 60, -61.4, 0, 31, 'house');
 ladder('down', [44.55, 26, -56.5], [43, 34, -56.5], 270, { first: 'high' });
@@ -171,6 +171,4 @@ t.soffits();
 // The bridge meets the street's west window; the basket from the plain (map/areas/field.mjs) comes up among the coils of rope.
 t.data.ways = [{ to: 'field', at: [-197.6, 126, -65] }];
 t.data.seams = [{ to: 'street', a: [-54, 14.5], b: [-54, 17.5], y0: 92, y1: 95.4 }];
-// What he hid behind the cupboard he ought to have thrown down.
-item('empty-pan', 'empty-pan', 43.2, 34, -38.6);
 export default t.data;

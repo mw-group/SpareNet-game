@@ -5775,6 +5775,7 @@ const areas: Area[] = [
       {"id":"high-flask-more","item":"flask-more","at":[-245,134,-48.2]},
       {"id":"high-push-board","item":"push-board","at":[-228,134,-64]},
       {"id":"high-loose-end","item":"loose-end","at":[-227.4,140,-64.6]},
+      {"id":"high-empty-pan","item":"empty-pan","at":[-227.1,134,-38.5]},
       {"id":"high-rope-spool","item":"rope-spool","at":[-272.6,148,-36.8]},
       {"id":"high-plain-body","item":"plain-body","at":[-312,148,-36]},
       {"id":"high-plain-arms","item":"plain-arms","at":[-284,148,-36.4]},
@@ -5785,7 +5786,6 @@ const areas: Area[] = [
       {"id":"high-rivet-2","item":"rivet","at":[-313,148,-22]},
       {"id":"high-rivet-3","item":"rivet","at":[-238.5,100,-0.5]},
       {"id":"high-own-line","item":"own-line","at":[-291.6,108,-8.8]},
-      {"id":"high-empty-pan","item":"empty-pan","at":[43.2,34,-38.6]},
     ],
     people: [],
     doors: [
