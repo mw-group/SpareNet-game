@@ -2,6 +2,7 @@
 // stretched between its own marks so that the edge passes exactly then. It is used like Puppet and BoxFoe.
 
 import { doing, FIRST } from './chores';
+import { entry, Fall } from './fall';
 import { after } from './camera';
 import type { Stage3D, Thing } from '../../../engine/api/stage3d';
 import { TOOLS, inked, type Cut } from './puppet';
@@ -10,7 +11,7 @@ import type { Mood } from './boxfoe';
 import type { LiftDown } from './lift-down';
 import { Faint } from './faint';
 import { MODELS, sheetOf, type Shape } from './models';
-import { DEG, type Body } from './types';
+import { DEG, type Body, type Ground } from './types';
 import { Underfoot } from './underfoot';
 
 const CALM: Mood = { phase: 0, awake: true, shed: 0 };
@@ -182,6 +183,8 @@ export class Figure {
       const a = this.root.ry / DEG, toe = floor(x + Math.sin(a) * TOE, z + Math.cos(a) * TOE, b.y + 0.6); return toe === null ? y : y + Math.max(0, Math.min(TOE, toe - y));
     } });
   }
+  /** What a foe lies down on when it dies. */
+  ground: Ground | null = null; private readonly fall = new Fall(); private stabbed = false;
   /** So many times as large as it came. */
   grow(k: number): void { this.root.scale(this.size * k); }
   /** The bones of the lower legs, for what sticks to them. */
@@ -189,7 +192,7 @@ export class Figure {
   private torn(on: boolean): void { const q = this.shape.foe?.swaps; if (!q) return; this.tear = on; this.man.show(q.shows, on); if (q.hides) this.man.show(q.hides, !on); }
   set visible(v: boolean) { if (this.root.visible !== v) { this.root.visible = v; this.shadow.visible = v; if (!v) for (const [, air] of this.junk) air.visible = false; } }
   get visible(): boolean { return this.root.visible; }
-  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.stood = NaN; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; this.top = this.hop = this.ahead = 0; this.wasTop = false; this.armed = 0; if (this.shape.foe?.falls) this.show(this.shape.foe.falls); }
+  wear(b: Body): void { this.body = b; this.face = b.face; this.y = b.y; this.stood = NaN; this.lift = this.shape.foe?.rises ? 0 : b.lift; this.sink = 0; if (this.shape.foe?.rises) { this.man.show(this.shape.foe.rises, true); this.root.scale(this.size); } this.last = ''; this.clasp = this.loose = this.anew = -1; this.rested = false; this.fall.clear(); this.lain = this.ran = false; this.turns = this.pivot = 0; this.once = ''; this.nod = this.bent = this.aside = 0; this.phase = -1; this.woke = false; this.shed = -1; this.top = this.hop = this.ahead = 0; this.wasTop = false; this.armed = 0; if (this.shape.foe?.falls) this.show(this.shape.foe.falls); }
   /** Struck, it leans that way by so many degrees, stays so while the blow holds both, and comes up again at the rate `back`. */
   nudge(to: number, by: number, back = 14): void { this.nod = by; this.nodTo = to; this.nodBack = back; }
   /** A clip that is seen through once as long as it does nothing else: coming down from a height, picking something up. */
@@ -369,7 +372,7 @@ export class Figure {
     const s = list?.[n], own = (c: string): string => { const has = this.man.clips, w = (s?.prefix ?? '') + c + (s?.suffix ?? ''); return has.includes(w) ? w : has.includes(c) ? c : s && has.includes(s.walk) && n ? s.walk : 'idle'; };
     // One that lay already when it died does not stand up first to fall: what flies away is lifted off the ground slowly, the rest goes on from the end of its fall.
     // One with no such clip for the state it is in falls as when it is stabbed.
-    if (b.stance === 'dead') return { name: [own('die'), own('killed')].find((c) => c.endsWith('die') || c.endsWith('killed')) ?? own('die'), at: b.t + (this.lain && !q.rises ? 1 : 0) }; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
+    if (b.stance === 'dead') return { name: [own('die'), own('killed')].find((c) => c.endsWith('die') || c.endsWith('killed')) ?? own('die'), at: b.t + (this.lain && !q.rises ? entry(b, this.stabbed) : 0) }; this.stabbed = b.move === 'killed' || b.move === 'stabbed'; this.lain = b.stance === 'open' || b.stance === 'down' || b.move === 'killed' || b.move === 'stabbed';
     const h = this.holds && b.stance === 'act' ? q.held?.[b.move] : undefined; if (h && b.t >= h[0] && b.t < h[1]) return { name: own(b.move + '-hold'), at: b.t - h[0] };
     // It runs off with whom it has caught in its hands and sets him down where it stops.
     const far = b.stance === 'act' ? q.carries?.[b.move] : undefined, load = own(b.move + '-carry');
@@ -483,11 +486,12 @@ export class Figure {
     if (go) this.nod *= Math.exp(-this.nodBack * dt); this.bent += (this.nod - this.bent) * (1 - Math.exp(-45 * dt)); const push = (this.nodTo - this.face) / DEG; r.rx = this.bent * Math.cos(push); r.rz = -this.bent * Math.sin(push);
     // One whose clip stands like a post sways a little, each in its own time.
     const sways = this.shape.foe?.sways; if (sways) { if (go && b.stance === 'idle') this.swayed += dt; const s = this.swayed + b.id * 1.7; this.calms += ((still ? 1 : 0) - this.calms) * (1 - Math.exp(-4 * dt)); r.rx += Math.sin(s * 1.3) * sways * this.calms; r.rz += Math.sin(s * 0.83 + 1) * sways * this.calms; }
+    const fall = b.stance === 'dead' && foe && this.ground ? this.fall : null; if (fall) { fall.update(go ? dt : 0, this.ground!, b, b.t, this.sink); const q = fall.now; r.x += q.x; r.y += q.y; r.z += q.z; r.rx += q.rx; r.rz += q.rz; }
     const mv = cut as (Cut & { aloft?: readonly [number, number] }) | null;
     // What comes down from above shows its place on the ground, larger and larger.
     const up = b.stance === 'act' && mv?.aloft && b.t < mv.hit + 0.05 ? Math.max(0, Math.min(1, b.t / mv.hit)) : -1, q = this.shadow, wide = up >= 0 && mv ? b.r + (mv.reach - b.r) * up : b.r * 1.35; /* his shadow is what one gets out of the way of */ const c = this.shape.ink ? this.down?.carried : null, out = c ? c.out : this.shape.ink && b.stance === 'dead' ? 1 : 0;
     // One that hangs above or drops keeps the hard round one: it is all that tells of it.
-    const hard = up >= 0 || b.lift > 0.6 || (b.sort === 'hungout' && b.stance === 'act' && b.move === 'drop' && !!mv && b.t < mv.hit); q.put(dt, c ? c.x : b.x - Math.sin(b.face / DEG) * this.away, this.y, c ? c.z : b.z - Math.cos(b.face / DEG) * this.away, wide * (1 - out) + 0.001, hard);
+    const hard = up >= 0 || b.lift > 0.6 || (b.sort === 'hungout' && b.stance === 'act' && b.move === 'drop' && !!mv && b.t < mv.hit); const shade = fall?.shade; q.put(dt, c ? c.x : b.x - Math.sin(b.face / DEG) * this.away + (shade?.x ?? 0), this.y + (shade?.y ?? 0), c ? c.z : b.z - Math.cos(b.face / DEG) * this.away + (shade?.z ?? 0), wide * (1 - out) * (shade?.k ?? 1) + 0.001, hard);
     const show = this.root.visible && this.sink < 1 && b.way !== 'climb' && b.way !== 'fall' && !this.still && !this.perch; if (q.visible !== show) q.visible = show;
     if (this.sink >= 1) this.visible = false;
     // Carried, it is where his hands are; then it runs out on the ground, and nothing of it stays.

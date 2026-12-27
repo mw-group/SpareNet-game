@@ -602,7 +602,7 @@ export class Scene {
   /** A foe whose file has not a clip for every blow yet stays made of blocks: they show the warning before it. */
   private made = new Map<string, boolean>();
   private make(sort: string, tall: number, other = false): Puppet | BoxFoe | Figure | Family {
-    const p = this.shaped(sort, tall, other); p.shadow.floor = (x, z, y) => this.world.ground.floorAt(x, z, y); return p;
+    const p = this.shaped(sort, tall, other); p.shadow.floor = (x, z, y) => this.world.ground.floorAt(x, z, y); if (p instanceof Figure) p.ground = this.world.ground; return p;
   }
   private shaped(sort: string, tall: number, other = false): Puppet | BoxFoe | Figure | Family {
     const own = FIGURES[sort], f = other && own?.twin ? { ...own, model: own.twin } : own;
