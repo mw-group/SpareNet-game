@@ -56,6 +56,7 @@ function titleScene(ctx: Ctx, from?: unknown): void {
 }
 
 export default defineGame({
+  musicFade: true,
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: {
     images: IMAGES,
