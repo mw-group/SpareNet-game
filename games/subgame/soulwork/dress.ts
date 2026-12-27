@@ -264,7 +264,7 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
     for (const w of row) out.gone.add(w);
   }
 
-  yield* flats(a, kit, out, under); if (a.id === 'chain') { bound(a, out); irons(out); } if (a.id === 'high') limed(a, out);
+  yield* flats(a, kit, out, under); if (a.id === 'chain') { const round = mouths(a, out); bound(a, out, round); irons(out); } if (a.id === 'high') limed(a, out);
   // Where a wall ends there is a pier, one for all walls that meet there.
   const piers = new Map<string, { x: number; z: number; y0: number; y1: number; turn: number; t: number; /** The walls that end here, each with the way it comes from and how long it is. */ ends: { w: Wall; ix: number; iz: number; long: number }[] }>();
   const pier = (x: number, z: number, w: Wall, turn: number, end: { w: Wall; ix: number; iz: number; long: number }): void => {
@@ -678,14 +678,31 @@ function* teeth(out: Dressed): Generator<void> {
 const LINK = ['#a09a90', '#cdb2a3', '#cfcbc3', '#968f86', '#b0b5b2', '#c3a596', '#e2d5cb'];
 /** The height at which the lowest link ends, and how far apart the links are. */
 const FLOOR0 = 4.9, STOREY = 23.8;
+/** The round mouths in the walls of the chain: how far the wall is open to each side of the middle, how high, and the half axes of the hole. */
+const MOUTHS: Record<string, { half: number; high: number; hole: [number, number] }> = { 'p-oval': { half: 5, high: 4.1, hole: [4.62, 1.9] }, 'p-round': { half: 2.4, high: 4.2, hole: [1.98, 1.98] } };
+interface Mouth { x: number; y: number; z: number; half: number }
+/** The wall is open there in a square, and the part is only the lip of the hole: what lies between them is wall too, as thick, in the same picture and tone. */
+function mouths(a: Area, out: Dressed): Mouth[] {
+  return a.props.filter((p) => MOUTHS[p.model]).map((p) => {
+    const [x, y, z] = p.at, { half, high, hole: [w, h] } = MOUTHS[p.model], yaw = p.yaw ?? 0, mid = high / 2;
+    const beside = out.faces.flatMap((q) => (q.pic === 'iron' && q.part.kind === 'glb' && q.part.name.startsWith('p-face-') && q.part.at && q.part.color && Math.abs(q.part.at[1] - y) < 4 && !q.part.turn?.[0] && Math.abs(Math.sin(((q.part.turn?.[1] ?? 0) - yaw) / DEG)) < 0.1 ? [{ d: Math.hypot(q.x - x, q.z - z), color: q.part.color }] : [])).sort((p, q) => p.d - q.d)[0];
+    for (const up of [1, -1]) {
+      const rim = Array.from({ length: 13 }, (_, i): [number, number] => { const t = Math.PI * (1 - i / 12); return [Math.cos(t) * w, mid + up * Math.sin(t) * h]; }), edge = up > 0 ? high : 0;
+      out.faces.push({ x, z, pic: 'iron', part: { kind: 'plate', points: [...rim, [half, mid], [half, edge], [-half, edge], [-half, mid]], depth: 0.5, at: [x, y, z], turn: [0, yaw, 0], color: beside?.color ?? '#b0aca6' } });
+    }
+    return { x, y, z, half };
+  });
+}
 /** Where a sheet of iron ends or turns, an upright stands on its edge, and a strip runs along under the ceiling: walls, door and ceiling do not simply run against each other. They are darker than the sheets: the plates' pattern runs on through them, and in the same tone they look like glass. */
-function bound(a: Area, out: Dressed): void {
+function bound(a: Area, out: Dressed, round: Mouth[]): void {
   interface Post { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }
   const posts: Post[] = [], lay = (x: number, y: number, z: number, size: [number, number, number], yaw: number): void => { out.faces.push({ x, z, pic: 'iron', part: { kind: 'box', size, at: [x, y, z], turn: [0, yaw, 0], color: '#7f7a73' } }); };
   for (const w of a.walls) {
     const [ax, az] = w.a, [bx, bz] = w.b, long = Math.hypot(bx - ax, bz - az), high = w.y1 - w.y0; if (w.look !== 'iron' || w.door || w.t < 0.4 || w.t > 1 || long < 1 || high < 1.5) continue;
     lay((ax + bx) / 2, w.y1 - 0.16, (az + bz) / 2, [long, 0.26, w.t + 0.08], Math.atan2(az - bz, bx - ax) * DEG); if (high < 3) continue;
     for (const [x, z] of [w.a, w.b]) {
+      // Beside a round mouth the wall runs on.
+      if (round.some((m) => Math.abs(Math.hypot(x - m.x, z - m.z) - m.half) < 0.3 && w.y0 < m.y + 2 && w.y1 > m.y + 2)) continue;
       const p = posts.find((q) => x > q.x0 - 0.45 && x < q.x1 + 0.45 && z > q.z0 - 0.45 && z < q.z1 + 0.45 && w.y0 < q.y1 && w.y1 > q.y0);
       if (p) Object.assign(p, { x0: Math.min(p.x0, x), x1: Math.max(p.x1, x), z0: Math.min(p.z0, z), z1: Math.max(p.z1, z), y0: Math.min(p.y0, w.y0), y1: Math.max(p.y1, w.y1) }); else posts.push({ x0: x, x1: x, z0: z, z1: z, y0: w.y0, y1: w.y1 });
     }
