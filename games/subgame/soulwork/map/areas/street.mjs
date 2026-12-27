@@ -77,7 +77,7 @@ wall(3, 21.2, 3, 26, 96, 4); wall(-9, 26, 3, 26, 96, 4); wall(-12, 23, -3, 23, 9
 road(-20, 35.6, 2, 50, 96); low(-20, 50, 2, 50, 96); t.rail(1.8, 35.6, 1.8, 38, 96, 96); t.rest('gatehouse', -14, 96, 45, 200, [-15.6, 96, 45.2, 160]);
 block(-4.6, 37, -3.4, 38, 96, 1.2, 'counter'); sign('board-daily', -4, 96, 39, 0);
 // The long stairs go on: up to a skylight that is locked.
-steps(2, 44, 18, 50, 96, 104, 'e'); road(18, 44, 26, 50, 104); rail(2, 50, 18, 50, 96, 104, 'low'); low(18, 50, 26, 50, 104); low(26, 44, 26, 50, 104); row(2, 38, 26, 44, 96, 14, 'a', [[2, 6.4, 0, -3.2], [6.7, 11, 0, 0.2], [11.3, 16.2, 0, -1.7], ...(BEAM ? [] : [[16.5, 26, 0, 0.9]])]); block(...(BEAM ? [22.8, 44.1, 25.8] : [20, 44.1, 23]), 45, 104, 3.4, 'door');
+steps(2, 44, 18, 50, 96, 104, 'e'); road(18, 44, 26, 50, 104); rail(2, 50, 18, 50, 96, 104, 'low'); low(18, 50, 26, 50, 104); low(26, 44, 26, 50, 104); row(2, 38, 26, 44, 96, 14, 'a', [[2, 6.4, 0, -3.2], [6.7, 11, 0, 0.2], [11.3, 16.2, 0, -1.7], ...(BEAM ? [] : [[16.5, 26, 0, 0.9]])]); { /* It stands right before the door the house would have there. */ const x = BEAM ? 22.8 : 18; t.prop('p-skydoor', x + 1.5, 104, 44.1); if (BEAM) t.data.props.at(-1).when = [0, 1, 2]; block(x, 44.1, x + 3, 45, 104, 3.4, 'unseen'); }
 if (BEAM) {
   // The locked skylight: from the third step of the scale on its door stands open to who tries it. Inside a bare room and a ladder up into the pillar.
   t.data.walls.at(-1).when = [0, 1, 2]; t.door('attic', 23, 43.6, 25.6, 43.6, 104, 3.2, null, { when: [3] }); t.data.walls.at(-1).when = [3];
