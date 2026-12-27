@@ -150,6 +150,7 @@ export function needs(a: Area, flat = false): string[] {
   for (const q of low?.faces ?? []) { if (q.part.kind === 'glb') for (const n of [q.part.name, q.part.name + '-far']) if (MODELS[n]) out.add(n); out.add(q.pic); if (!flat && CARVED[q.pic]) out.add(CARVED[q.pic]!.height); }
   if (WALLPICS[kitOf(a)]) for (const n of [...Object.values(WALLPICS[kitOf(a)].looks), ...(WALLPICS[kitOf(a)].hewn ? [WALLPICS[kitOf(a)].hewn!] : [])]) { out.add(n); if (!flat && CARVED[n]) out.add(CARVED[n]!.height); }
   if (a.props.some((q) => q.model === 'p-pane')) part('p-underglow');
+  { const n = KITS[kitOf(a)]?.board; if (n && a.signs?.some((q) => q.id.startsWith('board-'))) part(n); }
   for (const f of a.foes) for (const n of voices(f.kind)) out.add(n); for (const i of a.items) if (FINDS[i.item]?.startsWith('held-')) out.add(FINDS[i.item]);
   for (const p of a.people) { const q = PEOPLE[p.who]; if (q?.lays) out.add(q.lays[0]); }
   return [...out].filter((n) => !ALWAYS.includes(n) );
@@ -362,7 +363,7 @@ export class Scene {
       for (const q of kit?.blocks ?? []) put(q.at[0], q.at[2], { ...(q.round ? { kind: 'cylinder', radius: q.round[0], top: q.round[1], height: q.round[2], sides: 16 } : q.plate ? { kind: 'plate', points: q.plate[0], depth: q.plate[1] } : { kind: 'box', size: q.size ?? [1, 1, 1] }), at: [...q.at], turn: q.turn ?? [0, 0, 0], color: q.color ?? '#ffffff' }, q.look);
       if (!rock) for (const h of holes) lay(h.x, h.z, h.part);
       // Only what somebody has written up stands on a board. What is merely looked at has none: it would point at the answer.
-      if (MODELS['p-sign']) for (const q of a.signs ?? []) { const name = q.id.startsWith('board-') || BOARDS.includes(q.id) ? 'p-sign' : PAPERS.includes(q.id) ? 'p-find-paper' : ''; if (name) lay(q.at[0], q.at[2], { kind: 'glb', name, at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] }); }
+      if (MODELS['p-sign']) for (const q of a.signs ?? []) { const name = q.id.startsWith('board-') || BOARDS.includes(q.id) ? kit?.board ?? 'p-sign' : PAPERS.includes(q.id) ? 'p-find-paper' : ''; if (name) lay(q.at[0], q.at[2], { kind: 'glb', name, at: [...q.at] as V, turn: [0, q.yaw ?? 0, 0] }); }
       const wide = new Map<string, { parts: Part[]; look: { image: string; fit: 'file'; twoSided: boolean; lamps?: (typeof FILL)[] }; of: Swap[] }>();
       for (const [k, parts] of drawn) {
         // Near by the full parts, farther off their simple forms: a whole cell changes at once, where the mist already hides it.

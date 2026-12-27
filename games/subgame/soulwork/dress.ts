@@ -77,6 +77,10 @@ export interface Kit {
   hides?: number;
   /** Stairs are laid of whole slabs that are about this much higher each, instead of the painted piece `steps`. */
   treads?: number;
+  /** What a slide is laid with, 4 by 4 metres a piece, for one that goes down along x. */
+  slide?: string;
+  /** The post something written stands on, if it is not that of area one. */
+  board?: string;
   /** Names in the map (Area.props) that stand for a part. */
   props?: Record<string, string>;
   /** Only inside this piece of the land, x0 z0 x1 z1. Default everywhere. */
@@ -203,6 +207,11 @@ export function* dressing(a: Area, kit: Kit): Generator<void, Dressed> {
 
   yield* furnish(a, kit, out, put, under);
   // The painted plate is walked on 0.32 m above its origin.
+  if (made(kit.slide)) for (const f of a.floors) {
+    const b = f.look === 'slide' ? box(f) : null; if (!b) continue; const long = b.x1 - b.x0, y0 = level(f, b.x0, b.z0), y1 = level(f, b.x1, b.z0), all = Math.hypot(long, y1 - y0), n = Math.max(1, Math.round(all / 4));
+    // The bed lies a finger above the floor of the map, which stays what one slides on.
+    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n; put(kit.slide, b.x0 + long * u, y0 + (y1 - y0) * u - 0.1, (b.z0 + b.z1) / 2, 90, [(b.z1 - b.z0) / 4 * 0.995, 1, all / n / 4], undefined, 0, undefined, Math.atan2(y1 - y0, long) * DEG); }
+  }
   if (made(kit.pan)) for (const f of a.floors) { const b = f.look === 'pan' ? box(f) : null; if (b) { put(kit.pan, (b.x0 + b.x1) / 2, f.p[0][2] - 0.32, (b.z0 + b.z1) / 2, 0, [(b.x1 - b.x0) / 8, 1, (b.z1 - b.z0) / 8]); out.gone.add(f); } }
   // Ladders go on a little above the edge.
   if (made(kit.ladder)) for (const l of a.links) if (l.kind === 'ladder' && !l.look) {
