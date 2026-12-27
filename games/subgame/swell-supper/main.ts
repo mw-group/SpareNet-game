@@ -38,6 +38,7 @@ const stock = (ctx: Ctx): Promise<void> => ctx.load(Object.keys(MODELS));
 let round = 0;
 
 export default defineGame({
+  musicFade: true,
   screen: { width: W, height: H, orientation: 'landscape' },
   assets: { images: IMAGES, models: MODELS, fonts: FONTS, sounds: SOUNDS, music: MUSIC, later: Object.keys(MODELS) },
   actions: {
