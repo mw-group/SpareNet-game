@@ -46,7 +46,9 @@ print(len(M))
 # (first one, files, triangles of the first are kept)
 MORE = [('lh-tallow', 'walker1 walker2 walker3 wick drip crust'), ('lh-windbend', 'rider-olle rider-marta rider-nagi rider-pepa rider-goro rider-kit rider-suzu'),
         ('lh-saltwind', 'pepper walnut'), ('lh-supper', 'cook1 cook2 cook3'), ('lh-bathhouse', 'man1 man2 man3'), ('lh-rumble', 'club1 club2 club3'),
-        ('lh-paperboats', 'crew1 crew2 crew3'), ('lh-blotter', 'kart-wata kart-pim kart-moku kart-nib kart-gomu kart-stub kart-orizu'), ('lh-ebbcourt', 'man1a man2a man3a man4a man5a')]
+        ('lh-paperboats', 'crew1 crew2 crew3'), ('lh-blotter', 'kart-wata kart-pim kart-moku kart-nib kart-gomu kart-stub kart-orizu'), ('lh-ebbcourt', 'man1a man2a man3a man4a man5a'),
+        ('lh-kickabout', 'bakery0 bakery2 bakery3 fish0 fish1 fish2 fish3 flowers0 flowers1 flowers2 flowers3 greens0 greens1 greens2 greens3'),
+        ('lh-answerisle', 'bibi pell maro ines rui teo lune guest')]
 for first, others in MORE:
     old = json.load(open(os.path.join(here, first + '.json'))); was = os.path.basename(old['refs'][0])
     for f in others.split():
