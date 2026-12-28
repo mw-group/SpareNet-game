@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), games = join(here, '..');
 const REFS = [1, 2, 3, 4, 5].map((i) => `soulwork/art/cover/shots/${i}.jpg`).concat('soulwork/art/concepts/ink-a.jpg').filter((f) => existsSync(join(games, f)));
+const BOSS = `The attacks of the great monsters; the hero is 1.7 m tall beside them. The owner asks for effects when the bosses attack. Each effect plays from the moment the blow falls (never before: the raised arm stays clear to read) and shows honestly how far the blow reaches. Each monster has its own material and hand, told apart without seeing the monster. Look at the pictures refs/*-sheet.png of the monsters. Give the arcs and rushes in 512 x 256 and everything that bursts or runs round in 512 x 512. THE MONSTERS: `;
 const SETS = {
   blows: ['What is seen when weapons meet something. The owner says of the present game: "when I hit there is no effect, it feels bare".', [
     ['hit-light', 'a light cut that lands on a foe: ink thrown off in the direction of the cut, a few drops flying ahead (cut goes from left to right)', 8, 0.32],
@@ -44,6 +45,37 @@ const SETS = {
     ['drip', 'one heavy drop of ink falls from above and breaks', 10, 1.2],
     ['wind-lines', 'long thin dry-brush strokes of wind passing', 12, 3],
     ['birds-far', 'three far birds in brush strokes, wings beating slowly', 12, 2]]],
+  // Owner, 12-28 18:10: "add some effects for the attacks of the bosses".
+  'boss-1': [BOSS + `THE SWALLOWER (4.2 m, a bloated body full of swallowed lead weights; heavy at first, later an empty skin that floats) and THE HOUSEHOLD (5.2 m, a walking wooden house on legs; later six people hand in hand round a table).`, [
+    ['belly-fall', 'the swallower throws its whole belly on the ground: a very broad low wave of thick lead dust and wet ink pressed out on both sides, stones hop once; low and wide, not a tall wall', 14, 1.1],
+    ['arm-sweep', 'its huge soft arm sweeps flat from left to right: one very wide heavy smear of a fat wet brush with torn lower rim and dust dragged along the ground', 10, 0.55],
+    ['lead-spew', 'it spits lead: a heavy grey stream with lumps that arcs to the right and falls, seen from the side', 12, 0.8],
+    ['lead-splash', 'a lump of lead hits the paving: a crown of thick dull metal drops that falls back at once and a flat puddle that stays', 10, 0.7],
+    ['skin-swoop', 'the empty body rushes past to the right: long thin veils of dry ink like torn cloth in wind', 10, 0.6],
+    ['skin-billow', 'the twisted skin bursts open: a ring of ragged veils opens in all directions and hangs a moment', 12, 0.8],
+    ['house-kick', 'a beam leg of the house strikes: splinters, wood dust and one hard curved stroke (to the right)', 10, 0.55],
+    ['house-sit', 'the house drops on the ground: dust squirts out flat below on both sides, boards and straw jump up a little', 14, 1.1],
+    ['six-ring', 'seen exactly from above: six people whirl hand in hand, a turning wheel of six dry brush strokes round an empty middle, once round', 12, 0.8]], ['swallower', 'household']],
+  'boss-2': [BOSS + `THE STRAIGHTENER (4.4 m, a stiff crooked figure with a giant ruler; it draws straight lines on the ground and strikes along them) and THE ALLBEARER (3.6 m, an old man bent under a mountain of other people's burdens, stone and lead).`, [
+    ['ruler-line', 'seen exactly from above: a dead straight ink line is drawn along the ground from left to right, wet and dark at the tip, thin and dry behind; the last frame stays as the warning', 12, 0.9],
+    ['ruler-strike', 'the giant ruler falls along that line (left to right, seen from a low side view): a long low hard wall of dust, all at once over the whole length, straight as a rule', 12, 0.8],
+    ['ruler-sweep', 'the ruler sweeps level from left to right: one thin exact very wide arc, sharp outer rim, short tick marks torn off it', 10, 0.45],
+    ['ruler-thrust', 'the point of the ruler thrusts to the right: a narrow straight dry stroke with a square end', 8, 0.35],
+    ['shoulder-rush', 'the old man rams forward to the right: heavy dust thrown up behind and pebbles rolling along', 12, 0.8],
+    ['mountain-sway', 'the mountain on his back swings round from left to right: a broad slow dark arc of stone dust with falling stones and small household shapes too vague to name', 12, 0.8],
+    ['knee-drop', 'his knee strikes: a round low ring of dust, few big slabs tilt up and lie down', 12, 0.9],
+    ['palm-press', 'seen exactly from above: a giant open hand is pressed on the ground; the ink is pushed out round a hand-shaped empty place, the print stays', 10, 0.6],
+    ['quake-ring', 'seen exactly from above: a ring of broken paving and dust runs outward from a small middle to the rim of the frame, thin enough to be rolled through', 14, 0.9]], ['straightener', 'allbearer']],
+  'boss-3': [BOSS + `THE GATHERER (3.4 m, grown together with a winch, throws and pulls ropes in the high pan) and THE SHADOW (1.8 m, the hero's own shadow made of ink, fights with the hero's weapons).`, [
+    ['noose-whirl', 'seen exactly from above: a rope noose whirls round, dry strokes that turn faster; runs round without a seam', 12, 0.6],
+    ['rope-lash', 'a rope end lashes far along the ground to the right: one long snaking whip stroke, straw fibres fly at its end, a line of dust below', 10, 0.5],
+    ['rope-snap', 'a taut rope tears: both ends jump back, fibres burst from the middle, slow falling threads', 10, 0.6],
+    ['spool-sweep', 'the winch arm sweeps half round from left to right: three or four rope strokes side by side in one wide arc', 10, 0.55],
+    ['unwind', 'seen exactly from above: he whirls once all round, ropes stand out like spokes and trail; an even wide ring', 12, 0.8],
+    ['ink-cut-light', 'the light cut of the shadow, left to right: a wet black stroke with a paper-pale rim so that it is seen on dark ground; its tail breaks into drops that hang', 10, 0.4],
+    ['ink-cut-heavy', 'its heavy cut: broad black stroke, slower, the pale rim tears, long threads of ink run down from it', 12, 0.65],
+    ['ink-ward', 'the shadow wards off a blow with its bare hand: ink closes to a small round shield and spreads as ripples', 10, 0.5],
+    ['ink-leap', 'the shadow rushes to the right: its outline pulls out long into threads of ink that find each other again', 10, 0.55]], ['gatherer', 'shadow']],
 };
 const prompt = (set, refs) => `You are the lead effects artist of a small studio. Paint a family of moving effects for a finished game as sheets of frames.
 
@@ -83,6 +115,7 @@ DELIVER in out/
 const run = (set) => new Promise((done) => {
   const dir = join(here, 'build/fx', set); for (const d of ['out', 'refs']) mkdirSync(join(dir, d), { recursive: true });
   const refs = REFS.map((f) => { copyFileSync(join(games, f), join(dir, 'refs', basename(f))); return 'refs/' + basename(f); });
+  for (const m of SETS[set][2] ?? []) { const f = join(here, 'build/codex-model', m === 'shadow' ? 'sw-moves-shadow' : 'sw-' + m, 'out/sheet.png'); if (!existsSync(f)) throw new Error('no picture of ' + m); copyFileSync(f, join(dir, 'refs', m + '-sheet.png')); refs.push(`refs/${m}-sheet.png`); }
   const text = prompt(set, refs); writeFileSync(join(dir, 'prompt.txt'), text);
   const own = join(homedir(), '.local/bin/codex'), env = { ...process.env }; for (const key of ['OPENAI_API_KEY', 'CODEX_API_KEY', 'ANTHROPIC_API_KEY']) delete env[key];
   const child = spawn(existsSync(own) ? own : 'codex', ['exec', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config', '--sandbox', 'workspace-write', '--cd', dir, '--enable', 'image_generation', '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '--effort', 'xhigh', '-'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
