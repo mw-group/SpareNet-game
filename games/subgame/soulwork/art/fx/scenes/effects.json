@@ -1,0 +1,206 @@
+{
+  "mist-low": {
+    "file": "mist-low.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 8,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.775
+    ],
+    "size": 7.6,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "mist-wisp": {
+    "file": "mist-wisp.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 6,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.63
+    ],
+    "size": 3.2,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "dust-light": {
+    "file": "dust-light.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 8,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.57
+    ],
+    "size": 2.1,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "ash": {
+    "file": "ash.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 6,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 2.7,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "paper-scraps": {
+    "file": "paper-scraps.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 5,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 2.35,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "lamp-flame": {
+    "file": "lamp-flame.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 256,
+    "height": 256,
+    "seconds": 2.4,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.883
+    ],
+    "size": 0.235,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "lead-steam": {
+    "file": "lead-steam.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 6,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.88
+    ],
+    "size": 1.7,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "spark-drift": {
+    "file": "spark-drift.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 5,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.87
+    ],
+    "size": 1.16,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "water-ring": {
+    "file": "water-ring.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 256,
+    "height": 256,
+    "seconds": 2.5,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 1.05,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "drip": {
+    "file": "drip.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 256,
+    "height": 256,
+    "seconds": 1.2,
+    "loop": true,
+    "anchor": [
+      0.496,
+      0.816
+    ],
+    "size": 0.74,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "wind-lines": {
+    "file": "wind-lines.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 3,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.53
+    ],
+    "size": 4.8,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "birds-far": {
+    "file": "birds-far.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 256,
+    "height": 256,
+    "seconds": 2,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 6.7,
+    "faces": "camera",
+    "blend": "normal"
+  }
+}
