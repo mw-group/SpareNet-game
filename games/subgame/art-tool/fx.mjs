@@ -76,6 +76,24 @@ const SETS = {
     ['ink-cut-heavy', 'its heavy cut: broad black stroke, slower, the pale rim tears, long threads of ink run down from it', 12, 0.65],
     ['ink-ward', 'the shadow wards off a blow with its bare hand: ink closes to a small round shield and spreads as ripples', 10, 0.5],
     ['ink-leap', 'the shadow rushes to the right: its outline pulls out long into threads of ink that find each other again', 10, 0.55]], ['gatherer', 'shadow']],
+  // Owner, 12-28 19:03: "death of monsters, death of the hero and drinking need effects too". One of each was in "bodies" (death, drink) and stays the ordinary one.
+  fates: [`Three moments that must be felt: a monster dies, the hero dies, the hero drinks. In this world the dead have weight: what leaves a body is ink and dull grey lead that sink; nothing rises to heaven, no souls, no glowing magic, no blood. refs/foe-death.png and refs/hero-drink.png are the finished ordinary versions: the new ones belong to the same family and each must be told from them at a glance. Give all of them in 512 x 512, except drink-mouth and drink-empty. They are laid over and around the real 3D body, which stays visible at the beginning: leave the middle airy.`, [
+    ['foe-small', 'a small light foe dies: it is blown apart to one quick wet blot, three or four flakes of lead tumble down, thin threads run off', 12, 0.9],
+    ['foe-heavy', 'a big armoured foe dies: it sinks to its knees in its own ink, thick lead plates break off on both sides and drop, a low ring of dust when it touches the ground', 16, 1.8],
+    ['foe-executed', 'a foe dies by the execution blow: a long tall brush stroke stands behind it for a moment, tears from the top and falls as rain of ink', 16, 1.6],
+    ['boss-crack', 'a great monster is beaten, first part: dark brush cracks run over a huge body from the middle outward, pieces hang still for a moment', 14, 1.6],
+    ['boss-fall', 'second part: everything it carried comes off, a slow heavy waterfall of ink and lead plates pours down over the whole height and spreads flat on the ground; the greatest and slowest effect of the game', 20, 3.2],
+    ['boss-quiet', 'third part: a few last flakes sink through settling dust, then stillness; ends empty', 16, 3.0],
+    ['hero-falls', 'the hero dies: his own ink runs out of him to the ground in a slow widening pool with soft wet fingers, seen from a low side view', 16, 2.0],
+    ['hero-pool', 'the same pool seen exactly from above: it opens quietly round an empty middle and the last frame stays', 16, 2.4],
+    ['hero-weight', 'the weight he carried leaves him: dull lead pieces roll off to both sides, come to rest and stay lying', 14, 1.4],
+    ['hero-ink-in', 'the picture after his death closes: wet ink creeps in from all four rims towards the middle and leaves a small pale opening, then closes; whole frame used, this one alone may touch the border; one smooth motion, no pulse', 16, 2.4],
+    ['hero-returns', 'he comes back at a lamp: scattered ink on the ground draws together to one dark shape as tall as a man, with one small touch of lamp amber in its heart', 16, 1.8],
+    ['drink-mouth', 'the bottle is at his lips: small warm drops and a short breath of steam beside the mouth', 10, 0.7],
+    ['drink-heal', 'the broth works: from the breast a warm pale wash with a touch of amber spreads slowly through a standing body shape and is drunk up by it; quiet, clear to see from behind at 4 metres', 14, 1.1],
+    ['drink-ground', 'at the same moment on the ground, seen exactly from above: a soft amber-pale ring of wash opens round his feet once and dries', 12, 1.0],
+    ['drink-spilled', 'he is struck while drinking: the broth splashes away to the right in a torn arc of warm drops', 10, 0.6],
+    ['drink-empty', 'the bottle is empty: one single last drop falls and a little grey dust', 8, 0.6]], [], { 'foe-death.png': 'bodies/death.png', 'hero-drink.png': 'bodies/drink.png' }],
 };
 const prompt = (set, refs) => `You are the lead effects artist of a small studio. Paint a family of moving effects for a finished game as sheets of frames.
 
@@ -116,6 +134,7 @@ const run = (set) => new Promise((done) => {
   const dir = join(here, 'build/fx', set); for (const d of ['out', 'refs']) mkdirSync(join(dir, d), { recursive: true });
   const refs = REFS.map((f) => { copyFileSync(join(games, f), join(dir, 'refs', basename(f))); return 'refs/' + basename(f); });
   for (const m of SETS[set][2] ?? []) { const f = join(here, 'build/codex-model', m === 'shadow' ? 'sw-moves-shadow' : 'sw-' + m, 'out/sheet.png'); if (!existsSync(f)) throw new Error('no picture of ' + m); copyFileSync(f, join(dir, 'refs', m + '-sheet.png')); refs.push(`refs/${m}-sheet.png`); }
+  for (const [to, from] of Object.entries(SETS[set][3] ?? {})) { copyFileSync(join(games, 'soulwork/art/fx', from), join(dir, 'refs', to)); refs.push('refs/' + to); }
   const text = prompt(set, refs); writeFileSync(join(dir, 'prompt.txt'), text);
   const own = join(homedir(), '.local/bin/codex'), env = { ...process.env }; for (const key of ['OPENAI_API_KEY', 'CODEX_API_KEY', 'ANTHROPIC_API_KEY']) delete env[key];
   const child = spawn(existsSync(own) ? own : 'codex', ['exec', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config', '--sandbox', 'workspace-write', '--cd', dir, '--enable', 'image_generation', '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '--effort', 'xhigh', '-'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
