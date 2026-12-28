@@ -1,0 +1,155 @@
+{
+  "ruler-line": {
+    "file": "ruler-line.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.9,
+    "loop": false,
+    "anchor": [
+      0.035,
+      0.5
+    ],
+    "size": 6.9,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "ruler-strike": {
+    "file": "ruler-strike.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.8,
+    "loop": false,
+    "anchor": [
+      0.035,
+      0.75
+    ],
+    "size": 6.9,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "ruler-sweep": {
+    "file": "ruler-sweep.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.45,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.25
+    ],
+    "size": 7.6,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "ruler-thrust": {
+    "file": "ruler-thrust.png",
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.35,
+    "loop": false,
+    "anchor": [
+      0.05,
+      0.5
+    ],
+    "size": 5.2,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "shoulder-rush": {
+    "file": "shoulder-rush.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.8,
+    "loop": false,
+    "anchor": [
+      0.83,
+      0.785
+    ],
+    "size": 5.7,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "mountain-sway": {
+    "file": "mountain-sway.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.8,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.25
+    ],
+    "size": 6.6,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "knee-drop": {
+    "file": "knee-drop.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.9,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.57
+    ],
+    "size": 5.4,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "palm-press": {
+    "file": "palm-press.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.6,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.585
+    ],
+    "size": 2.55,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "quake-ring": {
+    "file": "quake-ring.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.9,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 10.8,
+    "faces": "ground",
+    "blend": "normal"
+  }
+}

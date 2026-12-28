@@ -1,0 +1,155 @@
+{
+  "belly-fall": {
+    "file": "belly-fall.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.615234
+    ],
+    "size": 9.0,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "arm-sweep": {
+    "file": "arm-sweep.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.55,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.785156
+    ],
+    "size": 6.2,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "lead-spew": {
+    "file": "lead-spew.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.8,
+    "loop": false,
+    "anchor": [
+      0.058594,
+      0.367188
+    ],
+    "size": 7.2,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "lead-splash": {
+    "file": "lead-splash.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.7,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.644531
+    ],
+    "size": 2.6,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "skin-swoop": {
+    "file": "skin-swoop.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.6,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 7.5,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "skin-billow": {
+    "file": "skin-billow.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.8,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 6.4,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "house-kick": {
+    "file": "house-kick.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.55,
+    "loop": false,
+    "anchor": [
+      0.164062,
+      0.761719
+    ],
+    "size": 5.4,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "house-sit": {
+    "file": "house-sit.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.617188
+    ],
+    "size": 10.4,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "six-ring": {
+    "file": "six-ring.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.8,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 6.8,
+    "faces": "ground",
+    "blend": "normal"
+  }
+}

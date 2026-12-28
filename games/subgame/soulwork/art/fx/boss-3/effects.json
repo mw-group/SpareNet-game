@@ -1,0 +1,155 @@
+{
+  "noose-whirl": {
+    "file": "noose-whirl.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.6,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 5.8,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "rope-lash": {
+    "file": "rope-lash.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.5,
+    "loop": false,
+    "anchor": [
+      0.06,
+      0.69
+    ],
+    "size": 5.5,
+    "faces": "up",
+    "blend": "normal"
+  },
+  "rope-snap": {
+    "file": "rope-snap.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.6,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 3.4,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "spool-sweep": {
+    "file": "spool-sweep.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.55,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.15
+    ],
+    "size": 6.4,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "unwind": {
+    "file": "unwind.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.8,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 8,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "ink-cut-light": {
+    "file": "ink-cut-light.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.54
+    ],
+    "size": 3.3,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "ink-cut-heavy": {
+    "file": "ink-cut-heavy.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.65,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 3.9,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "ink-ward": {
+    "file": "ink-ward.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.5,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 2.25,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "ink-leap": {
+    "file": "ink-leap.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 256,
+    "seconds": 0.55,
+    "loop": false,
+    "anchor": [
+      0.19,
+      0.87
+    ],
+    "size": 4.6,
+    "faces": "up",
+    "blend": "normal"
+  }
+}
