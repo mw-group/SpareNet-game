@@ -1,0 +1,54 @@
+{
+  "game": "ebb-court",
+  "what": "The second team of beach volleyball players. refs/lh-ebbcourt.glb (man0a) and refs/lh-ebbcourt-man1a.glb to man5a.glb are the finished new players of the first team; refs/man0b.glb to man5b.glb are the old players of the second team, the same persons in other clothes. Make man0b to man5b from the finished new ones: the same body, face, hair, skeleton, motions, UVs; only the colours and patterns of the clothes change to those of the old second team, painted with the same care.",
+  "size": "Four at once, seen from behind at 5 to 8 metres; teams must be told apart at a glance.",
+  "thin": "8 mm",
+  "gap": "4 mm",
+  "keep": "- Each file is a copy of the finished one with another picture on it (each keeps a texture of its own, not one for all, other than said above); names of meshes, materials, bones and motions stay. Compare them by a program at the end.",
+  "refs": [
+    "art-tool/build/codex-model/lh-ebbcourt/out/lh-ebbcourt.glb",
+    "art-tool/build/codex-model/lh-ebbcourt-man1a/out/lh-ebbcourt-man1a.glb",
+    "art-tool/build/codex-model/lh-ebbcourt-man2a/out/lh-ebbcourt-man2a.glb",
+    "art-tool/build/codex-model/lh-ebbcourt-man3a/out/lh-ebbcourt-man3a.glb",
+    "art-tool/build/codex-model/lh-ebbcourt-man4a/out/lh-ebbcourt-man4a.glb",
+    "art-tool/build/codex-model/lh-ebbcourt-man5a/out/lh-ebbcourt-man5a.glb",
+    "ebb-court/assets/man0b.glb",
+    "ebb-court/assets/man1b.glb",
+    "ebb-court/assets/man2b.glb",
+    "ebb-court/assets/man3b.glb",
+    "ebb-court/assets/man4b.glb",
+    "ebb-court/assets/man5b.glb"
+  ],
+  "models": [
+    {
+      "name": "man0b",
+      "what": "refs/lh-ebbcourt.glb in the clothes of refs/man0b.glb.",
+      "triangles": 5700
+    },
+    {
+      "name": "man1b",
+      "what": "refs/lh-ebbcourt-man1a.glb in the clothes of refs/man1b.glb.",
+      "triangles": 5700
+    },
+    {
+      "name": "man2b",
+      "what": "refs/lh-ebbcourt-man2a.glb in the clothes of refs/man2b.glb.",
+      "triangles": 5700
+    },
+    {
+      "name": "man3b",
+      "what": "refs/lh-ebbcourt-man3a.glb in the clothes of refs/man3b.glb.",
+      "triangles": 5700
+    },
+    {
+      "name": "man4b",
+      "what": "refs/lh-ebbcourt-man4a.glb in the clothes of refs/man4b.glb.",
+      "triangles": 5700
+    },
+    {
+      "name": "man5b",
+      "what": "refs/lh-ebbcourt-man5a.glb in the clothes of refs/man5b.glb.",
+      "triangles": 5700
+    }
+  ]
+}

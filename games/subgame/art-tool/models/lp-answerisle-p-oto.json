@@ -1,0 +1,14 @@
+{
+  "game": "answer-isle",
+  "what": "Oto, a neighbour on the island. Render refs/p-oto.glb first and look at it: keep who it is, its main colours and its size. refs/sheet.png shows the finished new figure of this game: the same hand and finish. The design is original.",
+  "size": "A small quiet island where a young person gardens, fishes and talks to neighbours, through four seasons (0 spring, 1 summer, 2 autumn, 3 winter at the end of a name). Seen from above at a slant at 6 to 12 metres.",
+  "thin": "8 mm",
+  "gap": "4 mm",
+  "triangles": 3200,
+  "keep": "- refs/p-oto.glb holds the present figure with its skeleton and all its motions. Import it, KEEP the armature, the names and rest pose of all bones and all motions exactly as they are, and bind the new meshes to that skeleton (at most 4 weights per corner, smooth weights at every joint; nothing tears or collapses in any motion). Same total height, joints where the bones are. The new mesh objects have the same names as the old ones and each does the same work (as in the file); materials keep the names of the old ones for the same parts. What the old figure holds, sits on or rides stays at the same place and the same size, because hands and feet meet it in the motions. Export all motions as actions, sampled: at the end compare names and lengths of the motions, names of bones and names of meshes with the reference by reading both files, and write the result into notes.md.",
+  "sheet": ", and below it six moments of its motions",
+  "refs": [
+    "answer-isle/assets/p-oto.glb",
+    "art-tool/build/codex-model/lh-answerisle/out/sheet.png"
+  ]
+}

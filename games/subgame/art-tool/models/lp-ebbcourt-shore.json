@@ -1,0 +1,61 @@
+{
+  "game": "ebb-court",
+  "what": "Things of one place in the game: Beach volleyball at low tide. The court is seen at 5 to 10 metres, the shore behind it up to 80 metres. The ball is drawn about nine times larger than life on purpose or made smaller by the game: keep its size. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "ebb-court/assets/hut.glb",
+    "ebb-court/assets/palm.glb",
+    "ebb-court/assets/palm2.glb",
+    "ebb-court/assets/canoe.glb",
+    "ebb-court/assets/canoe2.glb",
+    "ebb-court/assets/pier.glb",
+    "ebb-court/assets/wreck.glb",
+    "ebb-court/assets/arch.glb",
+    "art-tool/build/codex-model/lh-ebbcourt/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "hut",
+      "what": "the new version of refs/hut.glb.",
+      "triangles": 1600
+    },
+    {
+      "name": "palm",
+      "what": "the new version of refs/palm.glb.",
+      "triangles": 1890
+    },
+    {
+      "name": "palm2",
+      "what": "the new version of refs/palm2.glb.",
+      "triangles": 1890
+    },
+    {
+      "name": "canoe",
+      "what": "the new version of refs/canoe.glb.",
+      "triangles": 880
+    },
+    {
+      "name": "canoe2",
+      "what": "the new version of refs/canoe2.glb.",
+      "triangles": 880
+    },
+    {
+      "name": "pier",
+      "what": "the new version of refs/pier.glb.",
+      "triangles": 1510
+    },
+    {
+      "name": "wreck",
+      "what": "the new version of refs/wreck.glb.",
+      "triangles": 1940
+    },
+    {
+      "name": "arch",
+      "what": "the new version of refs/arch.glb.",
+      "triangles": 1090
+    }
+  ]
+}

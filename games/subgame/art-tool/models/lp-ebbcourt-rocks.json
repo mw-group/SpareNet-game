@@ -1,0 +1,55 @@
+{
+  "game": "ebb-court",
+  "what": "Things of one place in the game: Beach volleyball at low tide. The court is seen at 5 to 10 metres, the shore behind it up to 80 metres. The ball is drawn about nine times larger than life on purpose or made smaller by the game: keep its size. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "ebb-court/assets/rock.glb",
+    "ebb-court/assets/rock2.glb",
+    "ebb-court/assets/rock3.glb",
+    "ebb-court/assets/isle.glb",
+    "ebb-court/assets/isle2.glb",
+    "ebb-court/assets/isle3.glb",
+    "ebb-court/assets/dune.glb",
+    "art-tool/build/codex-model/lh-ebbcourt/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "rock",
+      "what": "the new version of refs/rock.glb.",
+      "triangles": 400
+    },
+    {
+      "name": "rock2",
+      "what": "the new version of refs/rock2.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "rock3",
+      "what": "the new version of refs/rock3.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "isle",
+      "what": "the new version of refs/isle.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "isle2",
+      "what": "the new version of refs/isle2.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "isle3",
+      "what": "the new version of refs/isle3.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "dune",
+      "what": "the new version of refs/dune.glb.",
+      "triangles": 1160
+    }
+  ]
+}

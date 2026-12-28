@@ -1,0 +1,85 @@
+{
+  "game": "blotter-rally",
+  "what": "Things of one place in the game: Toy karts race over a writing desk; everything is an ordinary thing of a desk, huge beside the karts (1 kart is 1.8 metres long here, a pencil 32). Seen at 5 to 80 metres at high speed. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "4 cm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "blotter-rally/assets/pencil.glb",
+    "blotter-rally/assets/pencil2.glb",
+    "blotter-rally/assets/brushes.glb",
+    "blotter-rally/assets/jar.glb",
+    "blotter-rally/assets/inkwell.glb",
+    "blotter-rally/assets/scissors.glb",
+    "blotter-rally/assets/stapler.glb",
+    "blotter-rally/assets/sharpener.glb",
+    "blotter-rally/assets/tape.glb",
+    "blotter-rally/assets/tapeup.glb",
+    "blotter-rally/assets/tube.glb",
+    "blotter-rally/assets/eraser.glb",
+    "art-tool/build/codex-model/lh-blotter/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "pencil",
+      "what": "the new version of refs/pencil.glb.",
+      "triangles": 190
+    },
+    {
+      "name": "pencil2",
+      "what": "the new version of refs/pencil2.glb.",
+      "triangles": 190
+    },
+    {
+      "name": "brushes",
+      "what": "the new version of refs/brushes.glb.",
+      "triangles": 690
+    },
+    {
+      "name": "jar",
+      "what": "the new version of refs/jar.glb.",
+      "triangles": 900
+    },
+    {
+      "name": "inkwell",
+      "what": "the new version of refs/inkwell.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "scissors",
+      "what": "the new version of refs/scissors.glb.",
+      "triangles": 620
+    },
+    {
+      "name": "stapler",
+      "what": "the new version of refs/stapler.glb.",
+      "triangles": 240
+    },
+    {
+      "name": "sharpener",
+      "what": "the new version of refs/sharpener.glb.",
+      "triangles": 250
+    },
+    {
+      "name": "tape",
+      "what": "the new version of refs/tape.glb.",
+      "triangles": 560
+    },
+    {
+      "name": "tapeup",
+      "what": "the new version of refs/tapeup.glb.",
+      "triangles": 730
+    },
+    {
+      "name": "tube",
+      "what": "the new version of refs/tube.glb.",
+      "triangles": 370
+    },
+    {
+      "name": "eraser",
+      "what": "the new version of refs/eraser.glb.",
+      "triangles": 200
+    }
+  ]
+}

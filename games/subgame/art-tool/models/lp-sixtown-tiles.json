@@ -1,0 +1,85 @@
+{
+  "game": "six-sided-town",
+  "what": "Things of one place in the game: A tiny town on the six sides of a cube, like a toy on a table. Seen from above at a slant at 8 to 12 metres. ground, ice, water, pad, bridge, button are tiles of 1 x 1 metre that lie side by side: their edges stay exactly where they are. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "six-sided-town/assets/ground00.glb",
+    "six-sided-town/assets/ground01.glb",
+    "six-sided-town/assets/ground10.glb",
+    "six-sided-town/assets/ground11.glb",
+    "six-sided-town/assets/ground20.glb",
+    "six-sided-town/assets/ground21.glb",
+    "six-sided-town/assets/ground30.glb",
+    "six-sided-town/assets/ground31.glb",
+    "six-sided-town/assets/ground40.glb",
+    "six-sided-town/assets/ground41.glb",
+    "six-sided-town/assets/ground50.glb",
+    "six-sided-town/assets/ground51.glb",
+    "art-tool/build/codex-model/lh-sixtown/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "ground00",
+      "what": "the new version of refs/ground00.glb.",
+      "triangles": 390
+    },
+    {
+      "name": "ground01",
+      "what": "the new version of refs/ground01.glb.",
+      "triangles": 390
+    },
+    {
+      "name": "ground10",
+      "what": "the new version of refs/ground10.glb.",
+      "triangles": 340
+    },
+    {
+      "name": "ground11",
+      "what": "the new version of refs/ground11.glb.",
+      "triangles": 340
+    },
+    {
+      "name": "ground20",
+      "what": "the new version of refs/ground20.glb.",
+      "triangles": 320
+    },
+    {
+      "name": "ground21",
+      "what": "the new version of refs/ground21.glb.",
+      "triangles": 320
+    },
+    {
+      "name": "ground30",
+      "what": "the new version of refs/ground30.glb.",
+      "triangles": 260
+    },
+    {
+      "name": "ground31",
+      "what": "the new version of refs/ground31.glb.",
+      "triangles": 260
+    },
+    {
+      "name": "ground40",
+      "what": "the new version of refs/ground40.glb.",
+      "triangles": 260
+    },
+    {
+      "name": "ground41",
+      "what": "the new version of refs/ground41.glb.",
+      "triangles": 260
+    },
+    {
+      "name": "ground50",
+      "what": "the new version of refs/ground50.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "ground51",
+      "what": "the new version of refs/ground51.glb.",
+      "triangles": 360
+    }
+  ]
+}

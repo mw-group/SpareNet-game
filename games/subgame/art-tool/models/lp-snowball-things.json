@@ -1,0 +1,67 @@
+{
+  "game": "snowball-run",
+  "what": "Things of one place in the game: A snowy mountain slope with a village; a sledge races down it. Seen from behind and above at 5 to 40 metres. Things with \"Go\" in the name are the same thing with a sign that they can be broken: keep that difference clear. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "snowball-run/assets/bell.glb",
+    "snowball-run/assets/goldBell.glb",
+    "snowball-run/assets/ball.glb",
+    "snowball-run/assets/head.glb",
+    "snowball-run/assets/pine.glb",
+    "snowball-run/assets/rock.glb",
+    "snowball-run/assets/twig.glb",
+    "snowball-run/assets/house0.glb",
+    "snowball-run/assets/house1.glb",
+    "art-tool/build/codex-model/lh-snowball/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "bell",
+      "what": "the new version of refs/bell.glb.",
+      "triangles": 1140
+    },
+    {
+      "name": "goldBell",
+      "what": "the new version of refs/goldBell.glb.",
+      "triangles": 1290
+    },
+    {
+      "name": "ball",
+      "what": "the new version of refs/ball.glb.",
+      "triangles": 6840
+    },
+    {
+      "name": "head",
+      "what": "the new version of refs/head.glb.",
+      "triangles": 2740
+    },
+    {
+      "name": "pine",
+      "what": "the new version of refs/pine.glb.",
+      "triangles": 990
+    },
+    {
+      "name": "rock",
+      "what": "the new version of refs/rock.glb.",
+      "triangles": 730
+    },
+    {
+      "name": "twig",
+      "what": "the new version of refs/twig.glb.",
+      "triangles": 360
+    },
+    {
+      "name": "house0",
+      "what": "the new version of refs/house0.glb.",
+      "triangles": 2230
+    },
+    {
+      "name": "house1",
+      "what": "the new version of refs/house1.glb.",
+      "triangles": 2230
+    }
+  ]
+}

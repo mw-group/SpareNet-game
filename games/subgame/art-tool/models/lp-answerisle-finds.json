@@ -1,0 +1,109 @@
+{
+  "game": "answer-isle",
+  "what": "Things of one place in the game: A small quiet island where a young person gardens, fishes and talks to neighbours, through four seasons (0 spring, 1 summer, 2 autumn, 3 winter at the end of a name). Seen from above at a slant at 6 to 12 metres. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "answer-isle/assets/d-clam.glb",
+    "answer-isle/assets/d-crab.glb",
+    "answer-isle/assets/d-curio.glb",
+    "answer-isle/assets/d-glass.glb",
+    "answer-isle/assets/d-kelp.glb",
+    "answer-isle/assets/d-rope.glb",
+    "answer-isle/assets/d-stone.glb",
+    "answer-isle/assets/d-wood.glb",
+    "answer-isle/assets/pebble.glb",
+    "answer-isle/assets/rock.glb",
+    "answer-isle/assets/stump.glb",
+    "answer-isle/assets/mud0.glb",
+    "answer-isle/assets/mud1.glb",
+    "answer-isle/assets/rod.glb",
+    "answer-isle/assets/can.glb",
+    "answer-isle/assets/oranges.glb",
+    "art-tool/build/codex-model/lh-answerisle/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "d-clam",
+      "what": "the new version of refs/d-clam.glb.",
+      "triangles": 270
+    },
+    {
+      "name": "d-crab",
+      "what": "the new version of refs/d-crab.glb.",
+      "triangles": 440
+    },
+    {
+      "name": "d-curio",
+      "what": "the new version of refs/d-curio.glb.",
+      "triangles": 220
+    },
+    {
+      "name": "d-glass",
+      "what": "the new version of refs/d-glass.glb.",
+      "triangles": 230
+    },
+    {
+      "name": "d-kelp",
+      "what": "the new version of refs/d-kelp.glb.",
+      "triangles": 340
+    },
+    {
+      "name": "d-rope",
+      "what": "the new version of refs/d-rope.glb.",
+      "triangles": 700
+    },
+    {
+      "name": "d-stone",
+      "what": "the new version of refs/d-stone.glb.",
+      "triangles": 230
+    },
+    {
+      "name": "d-wood",
+      "what": "the new version of refs/d-wood.glb.",
+      "triangles": 230
+    },
+    {
+      "name": "pebble",
+      "what": "the new version of refs/pebble.glb.",
+      "triangles": 230
+    },
+    {
+      "name": "rock",
+      "what": "the new version of refs/rock.glb.",
+      "triangles": 230
+    },
+    {
+      "name": "stump",
+      "what": "the new version of refs/stump.glb.",
+      "triangles": 260
+    },
+    {
+      "name": "mud0",
+      "what": "the new version of refs/mud0.glb.",
+      "triangles": 1020
+    },
+    {
+      "name": "mud1",
+      "what": "the new version of refs/mud1.glb.",
+      "triangles": 1020
+    },
+    {
+      "name": "rod",
+      "what": "the new version of refs/rod.glb.",
+      "triangles": 130
+    },
+    {
+      "name": "can",
+      "what": "the new version of refs/can.glb.",
+      "triangles": 240
+    },
+    {
+      "name": "oranges",
+      "what": "the new version of refs/oranges.glb.",
+      "triangles": 460
+    }
+  ]
+}

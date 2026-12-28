@@ -1,0 +1,67 @@
+{
+  "game": "six-sided-town",
+  "what": "Things of one place in the game: A tiny town on the six sides of a cube, like a toy on a table. Seen from above at a slant at 8 to 12 metres. ground, ice, water, pad, bridge, button are tiles of 1 x 1 metre that lie side by side: their edges stay exactly where they are. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "six-sided-town/assets/door-a.glb",
+    "six-sided-town/assets/door-b.glb",
+    "six-sided-town/assets/door-c.glb",
+    "six-sided-town/assets/home-a.glb",
+    "six-sided-town/assets/home-b.glb",
+    "six-sided-town/assets/home-c.glb",
+    "six-sided-town/assets/parcel-a.glb",
+    "six-sided-town/assets/parcel-b.glb",
+    "six-sided-town/assets/parcel-c.glb",
+    "art-tool/build/codex-model/lh-sixtown/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "door-a",
+      "what": "the new version of refs/door-a.glb.",
+      "triangles": 930
+    },
+    {
+      "name": "door-b",
+      "what": "the new version of refs/door-b.glb.",
+      "triangles": 870
+    },
+    {
+      "name": "door-c",
+      "what": "the new version of refs/door-c.glb.",
+      "triangles": 820
+    },
+    {
+      "name": "home-a",
+      "what": "the new version of refs/home-a.glb.",
+      "triangles": 880
+    },
+    {
+      "name": "home-b",
+      "what": "the new version of refs/home-b.glb.",
+      "triangles": 830
+    },
+    {
+      "name": "home-c",
+      "what": "the new version of refs/home-c.glb.",
+      "triangles": 780
+    },
+    {
+      "name": "parcel-a",
+      "what": "the new version of refs/parcel-a.glb.",
+      "triangles": 470
+    },
+    {
+      "name": "parcel-b",
+      "what": "the new version of refs/parcel-b.glb.",
+      "triangles": 420
+    },
+    {
+      "name": "parcel-c",
+      "what": "the new version of refs/parcel-c.glb.",
+      "triangles": 380
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "game": "answer-isle",
+  "what": "Things of one place in the game: A small quiet island where a young person gardens, fishes and talks to neighbours, through four seasons (0 spring, 1 summer, 2 autumn, 3 winter at the end of a name). Seen from above at a slant at 6 to 12 metres. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "answer-isle/assets/posy0.glb",
+    "answer-isle/assets/posy1.glb",
+    "answer-isle/assets/posy2.glb",
+    "answer-isle/assets/posy3.glb",
+    "answer-isle/assets/tuft0.glb",
+    "answer-isle/assets/tuft1.glb",
+    "answer-isle/assets/tuft2.glb",
+    "answer-isle/assets/tuft3.glb",
+    "answer-isle/assets/edge0.glb",
+    "answer-isle/assets/edge1.glb",
+    "answer-isle/assets/edge2.glb",
+    "answer-isle/assets/edge3.glb",
+    "answer-isle/assets/bed0.glb",
+    "answer-isle/assets/bed1.glb",
+    "answer-isle/assets/reed.glb",
+    "art-tool/build/codex-model/lh-answerisle/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "posy0",
+      "what": "the new version of refs/posy0.glb.",
+      "triangles": 330
+    },
+    {
+      "name": "posy1",
+      "what": "the new version of refs/posy1.glb.",
+      "triangles": 330
+    },
+    {
+      "name": "posy2",
+      "what": "the new version of refs/posy2.glb.",
+      "triangles": 280
+    },
+    {
+      "name": "posy3",
+      "what": "the new version of refs/posy3.glb.",
+      "triangles": 170
+    },
+    {
+      "name": "tuft0",
+      "what": "the new version of refs/tuft0.glb.",
+      "triangles": 280
+    },
+    {
+      "name": "tuft1",
+      "what": "the new version of refs/tuft1.glb.",
+      "triangles": 280
+    },
+    {
+      "name": "tuft2",
+      "what": "the new version of refs/tuft2.glb.",
+      "triangles": 170
+    },
+    {
+      "name": "tuft3",
+      "what": "the new version of refs/tuft3.glb.",
+      "triangles": 170
+    },
+    {
+      "name": "edge0",
+      "what": "the new version of refs/edge0.glb.",
+      "triangles": 160
+    },
+    {
+      "name": "edge1",
+      "what": "the new version of refs/edge1.glb.",
+      "triangles": 160
+    },
+    {
+      "name": "edge2",
+      "what": "the new version of refs/edge2.glb.",
+      "triangles": 160
+    },
+    {
+      "name": "edge3",
+      "what": "the new version of refs/edge3.glb.",
+      "triangles": 160
+    },
+    {
+      "name": "bed0",
+      "what": "the new version of refs/bed0.glb.",
+      "triangles": 240
+    },
+    {
+      "name": "bed1",
+      "what": "the new version of refs/bed1.glb.",
+      "triangles": 240
+    },
+    {
+      "name": "reed",
+      "what": "the new version of refs/reed.glb.",
+      "triangles": 380
+    }
+  ]
+}

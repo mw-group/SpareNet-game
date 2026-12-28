@@ -1,0 +1,14 @@
+{
+  "game": "tallow-hollow",
+  "what": "The master of the candle makers, the last and greatest foe: huge, made of wax and of the things of the workshop. Eerie, no blood. Render refs/chandler.glb first and look at it: keep who it is, its main colours and its size. refs/sheet.png shows the finished new figure of this game: the same hand and finish. The design is original.",
+  "size": "A town of candle makers at night, drowned in wax; dark, eerie, warm light only from candles. Seen by the player's own eyes from 0.4 to 20 metres. No blood.",
+  "thin": "8 mm",
+  "gap": "4 mm",
+  "triangles": 4400,
+  "keep": "- refs/chandler.glb holds the present figure with its skeleton and all its motions. Import it, KEEP the armature, the names and rest pose of all bones and all motions exactly as they are, and bind the new meshes to that skeleton (at most 4 weights per corner, smooth weights at every joint; nothing tears or collapses in any motion). Same total height, joints where the bones are. The new mesh objects have the same names as the old ones and each does the same work (as in the file); materials keep the names of the old ones for the same parts. What the old figure holds, sits on or rides stays at the same place and the same size, because hands and feet meet it in the motions. Export all motions as actions, sampled: at the end compare names and lengths of the motions, names of bones and names of meshes with the reference by reading both files, and write the result into notes.md.",
+  "sheet": ", and below it six moments of its motions",
+  "refs": [
+    "tallow-hollow/assets/chandler.glb",
+    "art-tool/build/codex-model/lh-tallow/out/sheet.png"
+  ]
+}

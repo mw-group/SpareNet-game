@@ -1,0 +1,61 @@
+{
+  "game": "windbend",
+  "what": "Things of one place in the game: A motorbike race through six lands. Hundreds of these stand beside the road, seen at 5 to 150 metres at high speed: strong silhouettes, very few triangles; never more than said. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "4 cm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "windbend/assets/house.glb",
+    "windbend/assets/farm.glb",
+    "windbend/assets/cabin.glb",
+    "windbend/assets/hut.glb",
+    "windbend/assets/shed.glb",
+    "windbend/assets/shrine.glb",
+    "windbend/assets/lighthouse.glb",
+    "windbend/assets/pump.glb",
+    "art-tool/build/codex-model/lh-windbend/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "house",
+      "what": "the new version of refs/house.glb.",
+      "triangles": 480
+    },
+    {
+      "name": "farm",
+      "what": "the new version of refs/farm.glb.",
+      "triangles": 250
+    },
+    {
+      "name": "cabin",
+      "what": "the new version of refs/cabin.glb.",
+      "triangles": 290
+    },
+    {
+      "name": "hut",
+      "what": "the new version of refs/hut.glb.",
+      "triangles": 340
+    },
+    {
+      "name": "shed",
+      "what": "the new version of refs/shed.glb.",
+      "triangles": 450
+    },
+    {
+      "name": "shrine",
+      "what": "the new version of refs/shrine.glb.",
+      "triangles": 230
+    },
+    {
+      "name": "lighthouse",
+      "what": "the new version of refs/lighthouse.glb.",
+      "triangles": 580
+    },
+    {
+      "name": "pump",
+      "what": "the new version of refs/pump.glb.",
+      "triangles": 250
+    }
+  ]
+}

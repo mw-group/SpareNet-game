@@ -1,0 +1,67 @@
+{
+  "game": "tallow-hollow",
+  "what": "Things of one place in the game: A town of candle makers at night, drowned in wax; dark, eerie, warm light only from candles. Seen by the player's own eyes from 0.4 to 20 metres. No blood. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "5 mm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "tallow-hollow/assets/p-barrel.glb",
+    "tallow-hollow/assets/p-crate.glb",
+    "tallow-hollow/assets/p-cart.glb",
+    "tallow-hollow/assets/p-bench.glb",
+    "tallow-hollow/assets/p-table.glb",
+    "tallow-hollow/assets/p-bed.glb",
+    "tallow-hollow/assets/p-well.glb",
+    "tallow-hollow/assets/p-tree.glb",
+    "tallow-hollow/assets/p-lamppost.glb",
+    "art-tool/build/codex-model/lh-tallow/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "p-barrel",
+      "what": "the new version of refs/p-barrel.glb.",
+      "triangles": 1280
+    },
+    {
+      "name": "p-crate",
+      "what": "the new version of refs/p-crate.glb.",
+      "triangles": 1660
+    },
+    {
+      "name": "p-cart",
+      "what": "the new version of refs/p-cart.glb.",
+      "triangles": 3620
+    },
+    {
+      "name": "p-bench",
+      "what": "the new version of refs/p-bench.glb.",
+      "triangles": 660
+    },
+    {
+      "name": "p-table",
+      "what": "the new version of refs/p-table.glb.",
+      "triangles": 1910
+    },
+    {
+      "name": "p-bed",
+      "what": "the new version of refs/p-bed.glb.",
+      "triangles": 1240
+    },
+    {
+      "name": "p-well",
+      "what": "the new version of refs/p-well.glb.",
+      "triangles": 3010
+    },
+    {
+      "name": "p-tree",
+      "what": "the new version of refs/p-tree.glb.",
+      "triangles": 540
+    },
+    {
+      "name": "p-lamppost",
+      "what": "the new version of refs/p-lamppost.glb.",
+      "triangles": 640
+    }
+  ]
+}

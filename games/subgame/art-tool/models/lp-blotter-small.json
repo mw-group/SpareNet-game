@@ -1,0 +1,91 @@
+{
+  "game": "blotter-rally",
+  "what": "Things of one place in the game: Toy karts race over a writing desk; everything is an ordinary thing of a desk, huge beside the karts (1 kart is 1.8 metres long here, a pencil 32). Seen at 5 to 80 metres at high speed. refs/sheet.png shows the finished new figure of this game: the same hand and the same finish, so that both belong together. The design is original.",
+  "size": "",
+  "thin": "1 cm",
+  "gap": "4 cm",
+  "keep": "- Render the reference files first and look at them: each new model is the SAME thing with the same name, the same colours in general, the same outer size within 2 percent, the same origin and the same direction, because the rules of the game follow the old shapes; but it looks as if a very good artist had designed it: real construction, worn edges, grain, painted light and shade. Each file keeps the names of the mesh objects of its reference (what was several objects stays several, with the same work) and the names of its materials for the same parts; a name ending in -light or a material ending in _shine is what glows. Files that differ only by a number or a colour word are one model in several colours or states: build it once. Triangles are a limit, not a goal. At the end compare every file with its reference (names of meshes and materials, box, origin) by a program and write the result into notes.md.",
+  "refs": [
+    "blotter-rally/assets/button.glb",
+    "blotter-rally/assets/clip.glb",
+    "blotter-rally/assets/coins.glb",
+    "blotter-rally/assets/cookie.glb",
+    "blotter-rally/assets/die.glb",
+    "blotter-rally/assets/die2.glb",
+    "blotter-rally/assets/marble.glb",
+    "blotter-rally/assets/marble2.glb",
+    "blotter-rally/assets/pin.glb",
+    "blotter-rally/assets/mug.glb",
+    "blotter-rally/assets/plant.glb",
+    "blotter-rally/assets/clock.glb",
+    "blotter-rally/assets/lamp.glb",
+    "art-tool/build/codex-model/lh-blotter/out/sheet.png"
+  ],
+  "models": [
+    {
+      "name": "button",
+      "what": "the new version of refs/button.glb.",
+      "triangles": 250
+    },
+    {
+      "name": "clip",
+      "what": "the new version of refs/clip.glb.",
+      "triangles": 280
+    },
+    {
+      "name": "coins",
+      "what": "the new version of refs/coins.glb.",
+      "triangles": 1460
+    },
+    {
+      "name": "cookie",
+      "what": "the new version of refs/cookie.glb.",
+      "triangles": 890
+    },
+    {
+      "name": "die",
+      "what": "the new version of refs/die.glb.",
+      "triangles": 700
+    },
+    {
+      "name": "die2",
+      "what": "the new version of refs/die2.glb.",
+      "triangles": 700
+    },
+    {
+      "name": "marble",
+      "what": "the new version of refs/marble.glb.",
+      "triangles": 180
+    },
+    {
+      "name": "marble2",
+      "what": "the new version of refs/marble2.glb.",
+      "triangles": 180
+    },
+    {
+      "name": "pin",
+      "what": "the new version of refs/pin.glb.",
+      "triangles": 230
+    },
+    {
+      "name": "mug",
+      "what": "the new version of refs/mug.glb.",
+      "triangles": 590
+    },
+    {
+      "name": "plant",
+      "what": "the new version of refs/plant.glb.",
+      "triangles": 820
+    },
+    {
+      "name": "clock",
+      "what": "the new version of refs/clock.glb.",
+      "triangles": 790
+    },
+    {
+      "name": "lamp",
+      "what": "the new version of refs/lamp.glb.",
+      "triangles": 640
+    }
+  ]
+}
