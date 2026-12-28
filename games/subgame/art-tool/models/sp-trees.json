@@ -1,0 +1,52 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. The field is an open meadow of 40 by 28 m in a snowy valley, late afternoon sun from the front left. TREES AND PLANTS round the field and some on it.",
+  "size": "Seen at 4 to 40 metres, up to sixty at once: strong silhouettes, few triangles.",
+  "thin": "3 cm",
+  "gap": "1 cm",
+  "triangles": 0,
+  "refs": [],
+  "models": [
+    {
+      "name": "fir-tall",
+      "triangles": 700,
+      "what": "Tall fir, 6 m high, 2.8 wide: big soft tiers with thick snow, warm green below."
+    },
+    {
+      "name": "fir-round",
+      "triangles": 500,
+      "what": "Small plump fir, 2.6 m high, 1.8 wide."
+    },
+    {
+      "name": "fir-lights",
+      "triangles": 900,
+      "what": "Fir of 4.5 m hung with warm round lamps and ribbons."
+    },
+    {
+      "name": "fir-far",
+      "triangles": 60,
+      "what": "Very simple fir for the distance, 6 m high, 2.8 wide."
+    },
+    {
+      "name": "birch",
+      "triangles": 700,
+      "what": "Birch, 5 m high, cream bark, a few orange leaves left, snow in the forks."
+    },
+    {
+      "name": "berries",
+      "triangles": 400,
+      "what": "Bush with red berries and snow, 1 m high, 1.3 wide."
+    },
+    {
+      "name": "stump",
+      "triangles": 350,
+      "what": "Tree stump with a snow cushion, 0.5 m high, 0.8 wide."
+    },
+    {
+      "name": "rock",
+      "triangles": 350,
+      "what": "Round boulder with a snow cap, 1 m high, 1.6 wide."
+    }
+  ],
+  "keep": "- There are no reference files for this set: the measures given for each model count. The underside that stands in the snow is open and goes 10 cm below the ground, with a small painted collar of snow where it leaves it."
+}

@@ -1,0 +1,52 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. The field is an open meadow of 40 by 28 m in a snowy valley, late afternoon sun from the front left. THINGS TO HIDE BEHIND. Clear simple outlines: from afar one sees at once whether one can look over it (0.8 m high) or not (1.5 m).",
+  "size": "Seen at 2 to 20 metres, many times on the field; close to the camera when a player hides behind it.",
+  "thin": "2 cm",
+  "gap": "1 cm",
+  "triangles": 0,
+  "refs": [],
+  "models": [
+    {
+      "name": "wall-low",
+      "triangles": 700,
+      "what": "Low wall of hand-pressed snow bricks, 2.4 m wide, 0.8 high, 0.5 deep, rounded, two bricks gone at the top."
+    },
+    {
+      "name": "wall-high",
+      "triangles": 900,
+      "what": "High wall of the same bricks, 2.4 m wide, 1.5 high, 0.5 deep, with one round loophole."
+    },
+    {
+      "name": "wall-corner",
+      "triangles": 800,
+      "what": "Corner of the low wall, both legs 1.5 m, 0.8 high."
+    },
+    {
+      "name": "wall-broken",
+      "triangles": 500,
+      "what": "The low wall after many hits: slumped heap, same width, 0.4 high."
+    },
+    {
+      "name": "snowman",
+      "triangles": 1400,
+      "what": "Fat snowman 1.6 m high, 1.1 wide, carrot nose askew, a bucket as hat, twig arms, offended face."
+    },
+    {
+      "name": "hay",
+      "triangles": 500,
+      "what": "Round bale of golden hay with a thick cap of snow, 1.2 m high, 1.3 wide."
+    },
+    {
+      "name": "logs",
+      "triangles": 900,
+      "what": "Stack of cut logs with warm yellow cut faces and snow on top, 2 m wide, 0.8 high, 0.8 deep."
+    },
+    {
+      "name": "crates",
+      "triangles": 700,
+      "what": "Two wooden fruit crates and a half barrel full of oranges, 1.4 m wide, 0.8 high."
+    }
+  ],
+  "keep": "- There are no reference files for this set: the measures given for each model count. The underside that stands in the snow is open and goes 10 cm below the ground, with a small painted collar of snow where it leaves it."
+}

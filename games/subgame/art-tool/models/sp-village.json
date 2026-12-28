@@ -1,0 +1,37 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. The field is an open meadow of 40 by 28 m in a snowy valley, late afternoon sun from the front left. THE EDGE OF THE FIELD: a small winter fair that makes the place feel warm. No chimneys.",
+  "size": "Seen at 8 to 30 metres behind the field, never entered.",
+  "thin": "3 cm",
+  "gap": "1 cm",
+  "triangles": 0,
+  "refs": [],
+  "models": [
+    {
+      "name": "hut",
+      "triangles": 2200,
+      "what": "Small wooden house with a deep roof under thick snow, round door, windows glowing honey yellow, 5 m wide, 4 deep, 4.5 high."
+    },
+    {
+      "name": "hut-tall",
+      "triangles": 2200,
+      "what": "Narrow house of two floors in tomato red wood with a balcony, glowing windows, 4 m wide, 4 deep, 6.5 high."
+    },
+    {
+      "name": "stall",
+      "triangles": 1600,
+      "what": "Stall for hot cocoa with a striped awning in mustard and cream, steaming kettle, cups on the board, 2.6 m wide, 2 deep, 2.6 high."
+    },
+    {
+      "name": "fence",
+      "triangles": 300,
+      "what": "Piece of a low wooden fence with snow, 2.5 m long, 0.8 high, that joins its like at both ends."
+    },
+    {
+      "name": "bridge",
+      "triangles": 900,
+      "what": "Small arched wooden footbridge with snow, 4 m long, 1.6 wide, 1 high."
+    }
+  ],
+  "keep": "- There are no reference files for this set: the measures given for each model count. The underside that stands in the snow is open and goes 10 cm below the ground, with a small painted collar of snow where it leaves it."
+}

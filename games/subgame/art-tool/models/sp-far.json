@@ -1,0 +1,27 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. The field is an open meadow of 40 by 28 m in a snowy valley, late afternoon sun from the front left. WHAT STANDS FAR AWAY.",
+  "size": "Seen at 60 to 200 metres, never near, with very few triangles: painting does the work, in light hazy warm colours.",
+  "thin": "20 cm",
+  "gap": "1 cm",
+  "triangles": 0,
+  "refs": [],
+  "models": [
+    {
+      "name": "peaks",
+      "triangles": 500,
+      "what": "A ring segment of 90 degrees with radius 160 m round the origin: snowy mountains in peach light and lilac shade, 45 m high; four of them turned by 90 degrees close the ring without a visible seam."
+    },
+    {
+      "name": "hills",
+      "triangles": 500,
+      "what": "A ring segment of 90 degrees with radius 80 m: rolling snow hills with painted fir woods, 14 m high; four close the ring."
+    },
+    {
+      "name": "hamlet",
+      "triangles": 700,
+      "what": "A far village of six little houses with glowing windows on a slope, 24 m wide, 8 high."
+    }
+  ],
+  "keep": "- There are no reference files for this set: the measures given for each model count. The underside that stands in the snow is open and goes 10 cm below the ground, with a small painted collar of snow where it leaves it."
+}

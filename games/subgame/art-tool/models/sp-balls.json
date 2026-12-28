@@ -1,0 +1,62 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. The field is an open meadow of 40 by 28 m in a snowy valley, late afternoon sun from the front left. SNOWBALLS and what the animals use.",
+  "size": "Seen at 1 to 15 metres, balls often and flying.",
+  "thin": "1 cm",
+  "gap": "1 cm",
+  "triangles": 0,
+  "refs": [],
+  "models": [
+    {
+      "name": "ball",
+      "triangles": 120,
+      "what": "Snowball, 16 cm across, uneven, with dents of paws."
+    },
+    {
+      "name": "ball-big",
+      "triangles": 260,
+      "what": "Big snowball, 60 cm across, with twigs and a leaf stuck in it."
+    },
+    {
+      "name": "ball-giant",
+      "triangles": 500,
+      "what": "Giant rolled snowball, 1.4 m across, with the rolled layers visible and a lost mitten in it."
+    },
+    {
+      "name": "pile",
+      "triangles": 500,
+      "what": "Pyramid of ready snowballs, 0.8 m wide, 0.6 high."
+    },
+    {
+      "name": "lump-1",
+      "triangles": 60,
+      "what": "Broken piece of a snowball, 7 cm."
+    },
+    {
+      "name": "lump-2",
+      "triangles": 60,
+      "what": "Another broken piece, 5 cm."
+    },
+    {
+      "name": "heap",
+      "triangles": 300,
+      "what": "Heap of loose snow to dig balls from, 1.2 m wide, 0.4 high."
+    },
+    {
+      "name": "bucket",
+      "triangles": 350,
+      "what": "Tin bucket worn as a helmet, dented, 0.55 m wide, open below, sits on a head of 0.5 m."
+    },
+    {
+      "name": "mitts",
+      "triangles": 400,
+      "what": "Pair of giant woollen mittens lying in the snow, 0.6 m wide, a thing to pick up."
+    },
+    {
+      "name": "cocoa",
+      "triangles": 350,
+      "what": "Mug of hot cocoa with marshmallows, 0.35 m high, a thing to pick up."
+    }
+  ],
+  "keep": "- There are no reference files for this set: the measures given for each model count. The underside that stands in the snow is open and goes 10 cm below the ground, with a small painted collar of snow where it leaves it."
+}

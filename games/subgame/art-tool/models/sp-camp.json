@@ -1,0 +1,47 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. The field is an open meadow of 40 by 28 m in a snowy valley, late afternoon sun from the front left. THE BASES of the two teams and the lamps. What shows the team is a separate mesh object named team with a material team in nearly white cloth, because the game multiplies it by the colour of the team.",
+  "size": "Seen at 2 to 20 metres, many times on the field; close to the camera when a player hides behind it.",
+  "thin": "2 cm",
+  "gap": "1 cm",
+  "triangles": 0,
+  "refs": [],
+  "models": [
+    {
+      "name": "flag",
+      "triangles": 500,
+      "what": "Flag pole of a ski with a big soft flag with a paw print, 2.8 m high; the cloth is the object team."
+    },
+    {
+      "name": "arch",
+      "triangles": 1000,
+      "what": "Arch of snow and fir twigs as entrance, 3 m wide inside, 3 high, with a cloth banner (object team)."
+    },
+    {
+      "name": "lamp",
+      "triangles": 500,
+      "what": "Lamp post of wood, 2.4 m high, round honey-coloured lamp, a wreath."
+    },
+    {
+      "name": "bench",
+      "triangles": 450,
+      "what": "Bench with a knitted blanket and snow, 1.6 m wide."
+    },
+    {
+      "name": "fire",
+      "triangles": 600,
+      "what": "Ring of stones with glowing logs, 1 m wide; the flames are painted later as an effect."
+    },
+    {
+      "name": "sledge",
+      "triangles": 600,
+      "what": "Wooden sledge with a rope, 1.2 m long."
+    },
+    {
+      "name": "bunting",
+      "triangles": 300,
+      "what": "String of little pennants, 5 m long, hanging in a bow between two points 2.6 m high; the pennants are the object team."
+    }
+  ],
+  "keep": "- There are no reference files for this set: the measures given for each model count. The underside that stands in the snow is open and goes 10 cm below the ground, with a small painted collar of snow where it leaves it."
+}

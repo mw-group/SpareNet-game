@@ -1,0 +1,15 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. A fox: rust red, white bib, narrow clever eyes, a tail almost as big as itself, a small green cape. Upright on two legs, 1.2 m to the top of the skull (ears, horns and mane go beyond it), about two and a half heads tall: a very large head, short thick arms with mitten paws of a thumb and three stubby fingers, a round belly, short legs with big feet. Large lively eyes, brows that can be read from afar, a mouth. No whole suit of clothes: fur, and one or two winter things of its own. The scarf and the bobble of its hat or ear band (what shows the team) are one separate mesh object named team with a material named team, painted in nearly white wool with light grey folds only, because the game multiplies it by the colour of the team. refs/lineup.png shows all twelve; make this one after it. refs/sheet.png shows the finished first one, the cat: same hand, same finish, same kind of proportions, but told apart at a glance by silhouette alone. The design is original; no resemblance to animals of known films, games or books.",
+  "size": "Seen from behind and above at 5 to 7 metres in play, eight at once; from the front at 2 metres when chosen and when a round is won or lost: face, hands and the whole silhouette must be funny and lovable.",
+  "thin": "15 mm",
+  "gap": "6 mm",
+  "triangles": 5500,
+  "refs": [
+    "art-tool/build/codex-model/sp-moves/out/sp-moves.glb",
+    "art-tool/build/codex-model/sp-cat/out/lineup.png",
+    "art-tool/build/codex-model/sp-moves/out/sheet.png"
+  ],
+  "keep": "- refs/sp-moves.glb holds the shared skeleton and all motions. Import it, remove its meshes, KEEP names and rest pose of all bones and all actions exactly, and bind the new meshes (body, team) to it. Joints sit where the bones are; width of belly, head, ears, muzzle,\n  mane, horns and tail are free and carry the character. Unused ear or tail bones may stay without weights. At most 4 weights per corner, smooth at every joint. Look at the figure in ALL motions: nothing tears, collapses or goes deeper than 2 cm into itself (a big belly or mane: shape it so that arms pass).\n- Export all actions, sampled; compare names and lengths of actions and names of bones with the reference by reading both files, result into notes.md.",
+  "sheet": ", and below it eight moments of its motions: knead, throw, fall-back, fall-front, dizzy, run, glad, sad"
+}

@@ -1,0 +1,11 @@
+{
+  "game": "snowpaws",
+  "what": "A cheerful snowball fight between small animals on a sunny winter afternoon, two teams of four. Everything is round, soft and toy-like, as if sewn and knitted by hand and brought to life: plush fur, chunky wool, thick snow. Colours are rich and WARM: honey sunlight, peach and rose light on the snow, lilac and soft blue shade, tomato red, mustard, teal and pumpkin as accents. Never cold grey, never plain white: painted snow always carries warm light and coloured shade, sparkle and small soft dents. The field is an open meadow of 40 by 28 m in a snowy valley, late afternoon sun from the front left. THE GROUND of the field: one thick blanket of snow with slopes that matter in play: a broad soft hill of 2.2 m in the middle, a hollow of 0.8 m on each side of it, a raised bank of 1.4 m with a ramp at each short end (the bases of the two teams), a frozen pond of 7 m near one long side at the lowest place, trodden paths with small paw prints, a rounded rim of snow 1 m high all round. Fair: the two halves are turned images of each other (180 degrees), except for the pond and the painting. No slope that is walked on is steeper than 28 degrees.",
+  "size": "Seen from 2 to 7 metres above the ground for the whole game, it fills half of the screen: the painted snow must have material and small forms everywhere, no blank or blurred parts.",
+  "thin": "5 cm",
+  "gap": "3 cm",
+  "triangles": 9000,
+  "refs": [],
+  "keep": "- EXCEPTION to the one texture: the ground is one surface cut into four quarters along x = 0 and y = 0, four mesh objects ground-a, ground-b, ground-c, ground-d, each with its own material and its own texture of 1024 x 1024; the cuts have the same corners on both sides and the painting runs through without a seam.\n- The ice of the pond is a fifth object named ice (its place in the snow is open below it). The ground has no underside and nothing stands on it.\n- Also deliver out/heights.json: { step: 0.5, x0, z0, rows } with the height of the ground every 0.5 m, in the axes of the exported file (y up).",
+  "sheet": ", the whole from above, and three views from the eye of a player"
+}
