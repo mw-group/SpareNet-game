@@ -30,9 +30,9 @@ SEEN = 'Seen from behind and above at 5 to 7 metres in play, eight at once; from
 put('sp-cat', what=STYLE + CAST['cat'] + ' ' + ANIMAL + TEAM + 'It is the first of twelve and sets hand, proportions and skeleton for all. BEFORE modelling paint ONE line-up of all twelve side by side with the '
     'built-in image tool, same scale and same hand, each told apart by its silhouette alone, and save it as out/lineup.png: later runs work after it. The twelve: ' + line + ' All designs are original; no resemblance to animals of known films, games or books.',
     size=SEEN, thin='15 mm', gap='6 mm', triangles=5500, refs=[],
-    keep='''- A skeleton that ALL TWELVE animals will share, so make it general and clean, at most 40 bones, in a relaxed A-pose, names exactly:
+    keep='''- A skeleton that ALL TWELVE animals will share, so make it general and clean, at most 44 bones, in a relaxed A-pose, names exactly:
   root, hips, spine, chest, neck, head, jaw, brow.L, brow.R, lid.L, lid.R, ear1.L, ear2.L, ear1.R, ear2.R, shoulder.L, arm1.L, arm2.L, hand.L, fingers.L, thumb.L (and .R),
-  leg1.L, leg2.L, foot.L, toe.L (and .R), tail1, tail2, tail3, and hold.R: a bone in the right palm where a snowball of 16 cm sits.
+  leg1.L, leg2.L, foot.L, toe.L (and .R), tail1, tail2, tail3, mouth.L, mouth.R (corners of the mouth: grin and pout), tongue, and hold.R: a bone in the right palm where a snowball of 16 cm sits.
   The jaw opens the mouth (model the inside of the mouth), the lids close the eyes, the brows move up and down. At most 4 weights per corner, smooth at every joint.
 - Mesh objects: body, team. No motions yet except one action named idle, 2 s, a round loop: breathing, a blink, the tail swings slowly.''',
     sheet=', the closed eyes and the open mouth, and the line-up below')
@@ -57,7 +57,7 @@ for a, t in CAST.items():
     put('sp-' + a, what=STYLE + t + ' ' + ANIMAL + TEAM + 'refs/lineup.png shows all twelve; make this one after it. refs/sheet.png shows the finished first one, the cat: same hand, same finish, same kind of proportions, but told apart at a glance by silhouette alone. The design is original; no resemblance to animals of known films, games or books.',
         size=SEEN, thin='15 mm', gap='6 mm', triangles=5500,
         refs=['art-tool/build/codex-model/sp-moves/out/sp-moves.glb', 'art-tool/build/codex-model/sp-cat/out/lineup.png', 'art-tool/build/codex-model/sp-moves/out/sheet.png'],
-        keep='''- refs/sp-moves.glb holds the shared skeleton and all motions. Import it, remove its meshes, KEEP names and rest pose of all bones and all actions exactly, and bind the new meshes (body, team) to it. Joints sit where the bones are; width of belly, head, ears, muzzle,
+        keep='''- refs/sp-moves.glb holds the shared skeleton and all motions. Import it, remove its meshes, KEEP names and rest pose of all bones and all actions exactly, and bind the new meshes (body, team) to it. The face really uses jaw, lids, brows, mouth.L, mouth.R and tongue: grin, pout and scream must read as clearly as on the reference. Joints sit where the bones are; width of belly, head, ears, muzzle,
   mane, horns and tail are free and carry the character. Unused ear or tail bones may stay without weights. At most 4 weights per corner, smooth at every joint. Look at the figure in ALL motions: nothing tears, collapses or goes deeper than 2 cm into itself (a big belly or mane: shape it so that arms pass).
 - Export all actions, sampled; compare names and lengths of actions and names of bones with the reference by reading both files, result into notes.md.''',
         sheet=', and below it eight moments of its motions: knead, throw, fall-back, fall-front, dizzy, run, glad, sad')
