@@ -1,0 +1,274 @@
+{
+  "foe-small": {
+    "file": "foe-small.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.9,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "size": 2.05,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "foe-heavy": {
+    "file": "foe-heavy.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.8,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "size": 3.65,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "foe-executed": {
+    "file": "foe-executed.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.6,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "size": 3.1,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "boss-crack": {
+    "file": "boss-crack.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.6,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "size": 6.25,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "boss-fall": {
+    "file": "boss-fall.png",
+    "columns": 4,
+    "rows": 5,
+    "frames": 20,
+    "width": 512,
+    "height": 512,
+    "seconds": 3.2,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "size": 6.25,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "boss-quiet": {
+    "file": "boss-quiet.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 3.0,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "size": 6.25,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "hero-falls": {
+    "file": "hero-falls.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 2.0,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.835
+    ],
+    "size": 2.35,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "hero-pool": {
+    "file": "hero-pool.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 2.4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 2.35,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "hero-weight": {
+    "file": "hero-weight.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.85
+    ],
+    "size": 2.35,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "hero-ink-in": {
+    "file": "hero-ink-in.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 2.4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 1.0,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "hero-returns": {
+    "file": "hero-returns.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.8,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.85
+    ],
+    "size": 2.35,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "drink-mouth": {
+    "file": "drink-mouth.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 256,
+    "height": 256,
+    "seconds": 0.7,
+    "loop": false,
+    "anchor": [
+      0.39,
+      0.48
+    ],
+    "size": 0.58,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "drink-heal": {
+    "file": "drink-heal.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.85
+    ],
+    "size": 2.35,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "drink-ground": {
+    "file": "drink-ground.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.0,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 1.76,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "drink-spilled": {
+    "file": "drink-spilled.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 512,
+    "height": 512,
+    "seconds": 0.6,
+    "loop": false,
+    "anchor": [
+      0.18,
+      0.45
+    ],
+    "size": 1.51,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "drink-empty": {
+    "file": "drink-empty.png",
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "width": 256,
+    "height": 256,
+    "seconds": 0.6,
+    "loop": false,
+    "anchor": [
+      0.48,
+      0.3
+    ],
+    "size": 0.48,
+    "faces": "camera",
+    "blend": "normal"
+  }
+}
