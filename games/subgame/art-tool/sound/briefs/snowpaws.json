@@ -1,0 +1,322 @@
+{
+ "title": "Snowball fight of the small animals (working title)",
+ "game": "Eight small plush animals, four against four, fight with snowballs on an open snowy meadow with slopes, snow walls, firs and a village far away. One bends down, digs snow, pats it into a ball, aims, throws, dodges, slides down slopes on the belly. Who is hit falls over in a silly way, or staggers about dizzy. Nobody is ever hurt. A round lasts three minutes.",
+ "player": "Friends and families, on a phone or a computer, laughing out loud. They must hear at once: did I hit, was I hit, is a big ball coming, do I have a ball in my hand.",
+ "mood": "A golden winter afternoon out of doors, warm in spite of the snow: cheeky, tumbling, good-hearted. The thick snow makes everything near soft and round. Slapstick, never mean; the great plop of a snowball is the star of the game. Not a Christmas game.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 70,
+   "what": "Title and waiting room: friends put on their scarves and cannot wait to get outside. The tune of the game is heard here complete. Loops without a seam.",
+   "zh": "标题和等人的房间：大家围好围巾，等不及要出去。首尾相接。"
+  },
+  {
+   "name": "play",
+   "seconds": 120,
+   "what": "The snowball fight: running, hiding, teasing; bouncy and quick, with quieter stretches in which one creeps up behind the snow wall. Leaves room for the plops. Loops without a seam.",
+   "zh": "对战中：跑、躲、逗；有安静的一段像偷偷靠近。首尾相接。"
+  },
+  {
+   "name": "last",
+   "seconds": 60,
+   "what": "The last thirty to sixty seconds of the round: the same tune gets into a tumble, everything faster, one laughs and is out of breath. Loops without a seam.",
+   "zh": "最后一分钟：同一首曲子跑起来了，边笑边喘。首尾相接。"
+  },
+  {
+   "name": "win",
+   "seconds": 14,
+   "what": "We have won: a wild silly dance in the snow, then one last hop.",
+   "zh": "赢了：在雪地里乱跳一场。"
+  },
+  {
+   "name": "lose",
+   "seconds": 12,
+   "what": "We have lost: sulking with hanging ears, so exaggerated that one has to smile; at the end somebody brings cocoa.",
+   "zh": "输了：耷拉着耳朵赌气，夸张得让人想笑，最后有人端来热可可。"
+  }
+ ],
+ "effects": [
+  {
+   "name": "tap",
+   "seconds": 0.1,
+   "often": "often",
+   "what": "A button is pressed.",
+   "zh": "按下"
+  },
+  {
+   "name": "move",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "The choice moves on.",
+   "zh": "移动选择"
+  },
+  {
+   "name": "nope",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "Not possible.",
+   "zh": "不行"
+  },
+  {
+   "name": "pick",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "I have chosen my animal: that is me!",
+   "zh": "选好动物"
+  },
+  {
+   "name": "join",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "Another player has come into the room.",
+   "zh": "有人进房间"
+  },
+  {
+   "name": "count",
+   "seconds": 0.3,
+   "often": "rare",
+   "what": "Three, two, one: each step more eager.",
+   "zh": "倒数",
+   "count": 3
+  },
+  {
+   "name": "go",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "Off we go!",
+   "zh": "开打"
+  },
+  {
+   "name": "step",
+   "seconds": 0.15,
+   "often": "very often",
+   "what": "A small foot in deep snow.",
+   "zh": "踩雪",
+   "count": 6
+  },
+  {
+   "name": "dig",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Both paws dig in the snow.",
+   "zh": "挖雪",
+   "count": 3
+  },
+  {
+   "name": "pat",
+   "seconds": 0.18,
+   "often": "often",
+   "what": "The ball is patted firm.",
+   "zh": "拍雪球",
+   "count": 4
+  },
+  {
+   "name": "ready",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "The ball is finished and lies in my hand.",
+   "zh": "雪球好了"
+  },
+  {
+   "name": "big",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A ball bigger than my own head is lifted, wobbling.",
+   "zh": "举起大雪球"
+  },
+  {
+   "name": "throw",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "The arm whirls, the ball is gone.",
+   "zh": "扔出去",
+   "count": 4
+  },
+  {
+   "name": "heave",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "The great ball is heaved away.",
+   "zh": "扔大雪球",
+   "count": 2
+  },
+  {
+   "name": "fly",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A ball flies close past my ear.",
+   "zh": "从耳边飞过",
+   "count": 3
+  },
+  {
+   "name": "warn",
+   "seconds": 0.6,
+   "often": "sometimes",
+   "what": "A great ball is coming at me: get away!",
+   "zh": "大雪球来了"
+  },
+  {
+   "name": "hit",
+   "seconds": 0.35,
+   "often": "very often",
+   "what": "My ball has hit somebody: a fat happy plop; the best sound of the game.",
+   "zh": "打中别人",
+   "count": 5
+  },
+  {
+   "name": "ouch",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "I am hit: snow in the face, clearly different from hitting.",
+   "zh": "自己被打中",
+   "count": 4
+  },
+  {
+   "name": "boom",
+   "seconds": 0.9,
+   "often": "sometimes",
+   "what": "The great ball bursts on somebody.",
+   "zh": "大雪球炸开",
+   "count": 2
+  },
+  {
+   "name": "wall",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A ball bursts on wood or a snow wall.",
+   "zh": "打在墙上",
+   "count": 3
+  },
+  {
+   "name": "miss",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A ball sinks into the snow.",
+   "zh": "没打中",
+   "count": 3
+  },
+  {
+   "name": "tumble",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "Somebody goes head over heels, feet in the air, and flops into the snow.",
+   "zh": "摔倒",
+   "count": 3
+  },
+  {
+   "name": "dizzy",
+   "seconds": 2.0,
+   "often": "sometimes",
+   "what": "Everything turns slowly round my head; goes round without a seam.",
+   "zh": "头晕",
+   "loop": true
+  },
+  {
+   "name": "up",
+   "seconds": 0.5,
+   "often": "sometimes",
+   "what": "I am up again and shake off the snow.",
+   "zh": "爬起来",
+   "count": 2
+  },
+  {
+   "name": "roll",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A roll out of the way.",
+   "zh": "翻滚",
+   "count": 2
+  },
+  {
+   "name": "slide",
+   "seconds": 2.0,
+   "often": "sometimes",
+   "what": "On the belly down the slope, whee; goes round without a seam.",
+   "zh": "肚皮滑雪",
+   "loop": true
+  },
+  {
+   "name": "ice",
+   "seconds": 2.0,
+   "often": "sometimes",
+   "what": "Feet slip on the frozen pond; goes round without a seam.",
+   "zh": "冰面打滑",
+   "loop": true
+  },
+  {
+   "name": "branch",
+   "seconds": 1.2,
+   "often": "rare",
+   "what": "A load of snow slips off a fir.",
+   "zh": "树上的雪掉下来"
+  },
+  {
+   "name": "cheer",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "A small crowd of animals is delighted, without words.",
+   "zh": "欢呼",
+   "count": 3
+  },
+  {
+   "name": "sulk",
+   "seconds": 1.0,
+   "often": "sometimes",
+   "what": "A small animal is disappointed, without words.",
+   "zh": "失落",
+   "count": 3
+  },
+  {
+   "name": "laugh",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A small animal laughs at its own trick, without words.",
+   "zh": "坏笑",
+   "count": 4
+  },
+  {
+   "name": "point",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "Our team has a point.",
+   "zh": "我方得分"
+  },
+  {
+   "name": "point-them",
+   "seconds": 0.6,
+   "often": "often",
+   "what": "The others have a point.",
+   "zh": "对方得分"
+  },
+  {
+   "name": "minute",
+   "seconds": 1.0,
+   "often": "rare",
+   "what": "Only one minute left.",
+   "zh": "还剩一分钟"
+  },
+  {
+   "name": "over",
+   "seconds": 1.4,
+   "often": "rare",
+   "what": "The round is over: everybody drop your snowballs.",
+   "zh": "时间到"
+  },
+  {
+   "name": "wind",
+   "seconds": 12,
+   "often": "always there, very soft",
+   "what": "Out of doors on a snowy meadow, wide and still, a little wind; goes round without a seam.",
+   "zh": "雪地的风",
+   "loop": true
+  },
+  {
+   "name": "fire-camp",
+   "seconds": 8,
+   "often": "beside the camp fire, soft",
+   "what": "The fire in our camp, cosy; goes round without a seam.",
+   "zh": "营火",
+   "loop": true
+  }
+ ]
+}
