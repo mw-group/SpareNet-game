@@ -1,0 +1,442 @@
+[
+  {
+    "model": "switchgear",
+    "x": 23.6,
+    "y": 0,
+    "z": -3.0,
+    "yaw": 90,
+    "note": "cover-high-outfall. Keep world X × Z footprint 1.6 × 2.6 m and top 1.9 m above base."
+  },
+  {
+    "model": "pump",
+    "x": -11.0,
+    "y": 0,
+    "z": 14.75,
+    "yaw": 0,
+    "note": "cover-low-compressor. Keep world X × Z footprint 2.3 × 1.4 m and top 1 m above base."
+  },
+  {
+    "model": "pallets",
+    "x": 3.0,
+    "y": 0,
+    "z": 15.5,
+    "yaw": 0,
+    "note": "cover-low-pallet. Keep world X × Z footprint 1.75 × 1.8 m and top 1 m above base."
+  },
+  {
+    "model": "crate-steel",
+    "x": -25.65,
+    "y": -2.5,
+    "z": 18.7,
+    "yaw": 0,
+    "note": "cover-low-pipe. Keep world X × Z footprint 1.7 × 1.25 m and top 1 m above base."
+  },
+  {
+    "model": "crate-steel",
+    "x": 24.5,
+    "y": 0,
+    "z": 13.7,
+    "yaw": 180,
+    "note": "cover-high-freight. Keep world X × Z footprint 2.5 × 1.45 m and top 1.9 m above base."
+  },
+  {
+    "model": "barrier",
+    "x": 23.2,
+    "y": 0,
+    "z": 20.0,
+    "yaw": 0,
+    "note": "cover-low-strap. Keep world X × Z footprint 2.8 × 1.3 m and top 1 m above base."
+  },
+  {
+    "model": "cable-drum",
+    "x": 15.5,
+    "y": 0,
+    "z": 12.0,
+    "yaw": 180,
+    "note": "cover-low-winch. Keep world X × Z footprint 2 × 1.7 m and top 1 m above base."
+  },
+  {
+    "model": "camera",
+    "x": -7.98,
+    "y": 2.81,
+    "z": 18.28,
+    "yaw": 137,
+    "note": "Control cage, under the west lintel return. Aim down at the drill pad."
+  },
+  {
+    "model": "siren",
+    "x": -5.5,
+    "y": 3.18,
+    "z": 17.79,
+    "yaw": 0,
+    "note": "Centre on the cage header. Keep the entrance clear."
+  },
+  {
+    "model": "extinguisher",
+    "x": -3.39,
+    "y": 1.07,
+    "z": 21.84,
+    "yaw": 0,
+    "note": "On wall outside the drill circle."
+  },
+  {
+    "model": "pipe-straight",
+    "x": -10.04,
+    "y": 4.7,
+    "z": 21.74,
+    "yaw": 90,
+    "note": "High pressure header. Run 3.6 m east-west over the service gap."
+  },
+  {
+    "model": "pipe-valve",
+    "x": -9.51,
+    "y": 4.7,
+    "z": 21.49,
+    "yaw": 0,
+    "note": "Handwheel facing the hall, spindle to the header."
+  },
+  {
+    "model": "ducts",
+    "x": -2.8,
+    "y": 5.14,
+    "z": 21.64,
+    "yaw": 90,
+    "note": "High return air, 6 m run over the cage."
+  },
+  {
+    "model": "pipe-straight",
+    "x": 2.33,
+    "y": 4.13,
+    "z": 21.72,
+    "yaw": 90,
+    "note": "Return pipe over the built-in generator casing. Limit length to 5.7 m."
+  },
+  {
+    "model": "ladder",
+    "x": 6.23,
+    "y": 0,
+    "z": 21.71,
+    "yaw": 0,
+    "note": "Maintenance access beside the east end. Limit width to 0.6 m and rise to 3.45 m."
+  },
+  {
+    "model": "camera",
+    "x": 6.82,
+    "y": 4.1,
+    "z": 19.34,
+    "yaw": -56,
+    "note": "Machine hall, high on the dock jamb."
+  },
+  {
+    "model": "extinguisher",
+    "x": 6.84,
+    "y": 1.1,
+    "z": 15.23,
+    "yaw": -90,
+    "note": "Dock approach on east wall."
+  },
+  {
+    "model": "pipe-straight",
+    "x": -26.79,
+    "y": -0.34,
+    "z": 17.52,
+    "yaw": 0,
+    "note": "Horizontal return along west wall of sump. Limit length to 4.55 m."
+  },
+  {
+    "model": "pipe-straight",
+    "x": -26.79,
+    "y": -0.75,
+    "z": 17.52,
+    "yaw": 0,
+    "note": "Lower feed above cover. End before the descent."
+  },
+  {
+    "model": "pipe-valve",
+    "x": -26.5,
+    "y": -0.34,
+    "z": 16.92,
+    "yaw": 90,
+    "note": "Operator wheel to east. Centre on upper return."
+  },
+  {
+    "model": "pipe-bend",
+    "x": -26.72,
+    "y": -0.34,
+    "z": 19.78,
+    "yaw": 0,
+    "note": "Upper return elbow into south wall."
+  },
+  {
+    "model": "shutter",
+    "x": 15.925,
+    "y": 0,
+    "z": 21.91,
+    "yaw": 0,
+    "note": "Closed loading bay in front of steel backing, 4.1 m clear span, 3.15 m head."
+  },
+  {
+    "model": "shutter",
+    "x": 20.6,
+    "y": 0,
+    "z": 21.91,
+    "yaw": 0,
+    "note": "Closed loading bay in front of steel backing, 4.1 m clear span, 3.15 m head."
+  },
+  {
+    "model": "shutter",
+    "x": 25.275,
+    "y": 0,
+    "z": 21.91,
+    "yaw": 0,
+    "note": "Closed loading bay in front of steel backing, 4.1 m clear span, 3.15 m head."
+  },
+  {
+    "model": "camera",
+    "x": 21.84,
+    "y": 3.64,
+    "z": 16.62,
+    "yaw": 129,
+    "note": "On the corner of the dispatch pier, above traffic."
+  },
+  {
+    "model": "siren",
+    "x": 19.82,
+    "y": 3.81,
+    "z": 17.14,
+    "yaw": 180,
+    "note": "Dispatch apron warning unit."
+  },
+  {
+    "model": "extinguisher",
+    "x": 13.75,
+    "y": 1.07,
+    "z": 16.15,
+    "yaw": 90,
+    "note": "Under the observation windows."
+  },
+  {
+    "model": "scrub",
+    "x": 29.76,
+    "y": 0,
+    "z": 14.93,
+    "yaw": 80,
+    "note": "Tuft on silt at the end of the retaining wall."
+  },
+  {
+    "model": "scrub",
+    "x": 22.21,
+    "y": 0,
+    "z": 3.32,
+    "yaw": 0,
+    "note": "Dry grass at the foot of the outfall."
+  },
+  {
+    "model": "scrub",
+    "x": 29.79,
+    "y": 0,
+    "z": -7.78,
+    "yaw": 41,
+    "note": "Against the east canal wall, clear of the exit."
+  },
+  {
+    "model": "scrub",
+    "x": 29.71,
+    "y": 0,
+    "z": 6.24,
+    "yaw": 16,
+    "note": "In the silt margin outside the drain."
+  },
+  {
+    "model": "ladder",
+    "x": 22.16,
+    "y": 0,
+    "z": 2.59,
+    "yaw": 90,
+    "note": "West retaining wall access, clear of starting lane."
+  },
+  {
+    "model": "pipe-straight",
+    "x": 22.23,
+    "y": 3.15,
+    "z": -1.46,
+    "yaw": 0,
+    "note": "Run high along the west wall. Keep clear of the ladder and portal. Limit to 7 m."
+  },
+  {
+    "model": "camera",
+    "x": 24.36,
+    "y": 3.31,
+    "z": 8.83,
+    "yaw": 0,
+    "note": "Under the header, looking north up the flume."
+  },
+  {
+    "model": "tube-lamp",
+    "x": -25.65,
+    "y": 2.66,
+    "z": 11.45,
+    "yaw": 0,
+    "note": "Cool green-white service tube. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -23.13,
+    "y": 0.82,
+    "z": 14.2,
+    "yaw": -90,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": -24.5,
+    "y": 0.66,
+    "z": 17.14,
+    "yaw": 90,
+    "note": "Cool green-white service tube. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -21.7,
+    "y": 0.19,
+    "z": 19.86,
+    "yaw": 0,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": -17.91,
+    "y": 2.66,
+    "z": 17.06,
+    "yaw": 90,
+    "note": "Cool green-white service tube. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -15.24,
+    "y": 2.19,
+    "z": 15.13,
+    "yaw": 180,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": -5.55,
+    "y": 2.9,
+    "z": 19.53,
+    "yaw": 0,
+    "note": "Cool green-white service tube. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -11.65,
+    "y": 3.86,
+    "z": 19.85,
+    "yaw": 0,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": -3.96,
+    "y": 6.12,
+    "z": 15.3,
+    "yaw": 0,
+    "note": "Cool green-white service tube. Suspend from the roof frame."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -9.5,
+    "y": 3.27,
+    "z": 10.13,
+    "yaw": 180,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 1.86,
+    "y": 4.5,
+    "z": 21.83,
+    "yaw": 0,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4,
+    "y": 2.51,
+    "z": 11.82,
+    "yaw": 0,
+    "note": "Cool green-white service tube. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 5.3,
+    "y": 5.4,
+    "z": 11.81,
+    "yaw": 90,
+    "note": "Cool green-white service tube. Suspend from the roof frame."
+  },
+  {
+    "model": "tube-lamp",
+    "x": -12.17,
+    "y": 3.02,
+    "z": 14.69,
+    "yaw": 90,
+    "note": "Cool green-white service tube. Suspend from the roof frame."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -7.63,
+    "y": 4.9,
+    "z": 21.84,
+    "yaw": 0,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 7.54,
+    "y": 3.21,
+    "z": 17.65,
+    "yaw": 90,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 11.92,
+    "y": 2.34,
+    "z": 15.2,
+    "yaw": 0,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 20.5,
+    "y": 3.14,
+    "z": 21.53,
+    "yaw": 0,
+    "note": "Cool green-white service tube. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 24.37,
+    "y": 2.49,
+    "z": 9.51,
+    "yaw": 0,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 25,
+    "y": 2.49,
+    "z": -9.54,
+    "yaw": 0,
+    "note": "Cool green-white service tube. Align housing to nearest soffit or wall."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 24.81,
+    "y": 2.71,
+    "z": 3.46,
+    "yaw": 0,
+    "note": "Warm amber guard light. Align housing to nearest soffit or wall."
+  }
+]

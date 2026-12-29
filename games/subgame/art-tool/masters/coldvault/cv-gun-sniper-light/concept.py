@@ -1,0 +1,46 @@
+from PIL import Image, ImageDraw
+paper='#e5dfcf';im=Image.new('RGB',(3200,1350),paper);d=ImageDraw.Draw(im)
+ink='#23282b';slate='#39434b'; sage='#777c61';sun='#a7a78a';russet='#975236';gold='#d5a054'
+def path(c,*p,w=0):
+ ps=[(int((x+350)*3),int((196-y)*3)) for x,y in zip(*[iter(p)]*2)]
+ if w:d.line(ps,c,int(w*3),joint='curve')
+ else:d.polygon(ps,c,outline=ink,width=3)
+def rect(c,x,y,X,Y):path(c,x,y,X,y,X,Y,x,Y)
+def oval(c,x,y,r,h=None):
+ h=h or r
+ d.ellipse(((x+350-r)*3,(196-y-h)*3,(x+350+r)*3,(196-y+h)*3),c,ink,width=3)
+path(ink,-295,88,-274,87,-266,-37,-285,-34,-291,-25)
+for i in range(11):path(slate,-293+i*.65,80-i*10,-278+i*.65,80-i*10,w=4)
+path(sage,-275,87,-130,86,-58,67,-23,71,149,69,179,80,357,80,348,57,333,54,169,54,145,22,70,22,67,45,18,45,14,22,-22,22,-44,48,-62,49,-245,-28,-266,-37)
+path(paper,-252,49,-239,54,-106,53,-231,-5,-249,-5)
+path(russet,-269,89,-260,101,-146,101,-124,92,-114,70,-120,64,-251,64,-263,69)
+path(gold,-261,73,-251,69,-125,69,w=1)
+path(slate,-26,38,12,37,17,12,4,-52,5,-65,-40,-64,-39,-44,-23,13)
+path(ink,10,20,24,15,65,15,75,25,74,15,65,10,12,10)
+path(ink,32,45,41,46,38,32,43,24,32,28)
+path(slate,77,22,144,22,150,-23,79,-23)
+rect(ink,77,-26,152,-19)
+for i in range(3):path(ink,92+16*i,13,94+16*i,-13,w=6)
+path(slate,-45,74,-40,98,-24,106,149,106,176,98,176,78)
+rect('#919597',37,83,125,100)
+path(ink,-29,96,-6,58,w=10);oval(slate,-4,52,12,15)
+path(ink,165,102,241,98,625,96,625,78,241,76,165,74)
+rect(slate,617,75,674,100)
+for x in (623,638,653):rect(ink,x,80,x+9,95)
+for x in (173,258):path(ink,x,65,x+65,65,w=7)
+for x,y in [(-255,44),(-58,57),(25,60),(129,46),(333,68)]:oval(ink,x,y,5);oval(sun,x,y,2)
+path(slate,-107,157,-56,157,-20,150,129,150,166,161,209,161,209,115,166,115,129,126,-20,126,-56,119,-107,119)
+for x in (-95,-70,182):rect(ink,x,118,x+8,158)
+rect(gold,186,115,189,161)
+for x in (-5,104):rect(ink,x,102,x+18,155)
+rect(ink,43,148,71,163);oval(ink,57,138,16);oval(slate,57,138,13)
+for x in (-55,375):
+ path(sage,x-21,-179,x-21,-112,x+21,-112,x+21,-179,x+13,-193,x+8,-220,x-8,-220,x-13,-193)
+ rect(ink,x-12,-116,x+12,-86);oval(slate,x,-74,32);oval(ink,x,-74,28);oval('#36575e',x,-74,23)
+ oval('#89adad',x-10,-65,7,3)
+ path(ink,x+13,-118,x+61,-156,w=11);oval(slate,x+61,-156,13)
+ if x<0:oval(ink,x,-123,17);oval(slate,x,-123,11);oval(ink,x,-123,7)
+ else:
+  oval(russet,x,-139,24,36);oval(ink,x,-168,20,62)
+  for i in range(10):path(slate,x-14,-119-i*11,x+14,-119-i*11,w=4)
+im.resize((1600,675),Image.Resampling.LANCZOS).save("concept.png")

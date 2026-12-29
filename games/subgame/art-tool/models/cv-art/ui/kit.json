@@ -1,0 +1,1625 @@
+[
+  {
+    "name": "button-main",
+    "file": "button-main.png",
+    "width": 520,
+    "height": 120,
+    "margins": [
+      78,
+      43,
+      78,
+      43
+    ],
+    "use": "Primary action · dark type"
+  },
+  {
+    "name": "button-main-down",
+    "file": "button-main-down.png",
+    "width": 520,
+    "height": 120,
+    "margins": [
+      78,
+      43,
+      78,
+      43
+    ],
+    "use": "Primary pressed · dark type"
+  },
+  {
+    "name": "button-plain",
+    "file": "button-plain.png",
+    "width": 520,
+    "height": 120,
+    "margins": [
+      54,
+      39,
+      54,
+      39
+    ],
+    "use": "Secondary action"
+  },
+  {
+    "name": "button-plain-down",
+    "file": "button-plain-down.png",
+    "width": 520,
+    "height": 120,
+    "margins": [
+      54,
+      39,
+      54,
+      39
+    ],
+    "use": "Secondary pressed"
+  },
+  {
+    "name": "button-off",
+    "file": "button-off.png",
+    "width": 520,
+    "height": 120,
+    "margins": [
+      50,
+      30,
+      50,
+      30
+    ],
+    "use": "Disabled action"
+  },
+  {
+    "name": "panel",
+    "file": "panel.png",
+    "width": 860,
+    "height": 540,
+    "margins": [
+      48,
+      48,
+      48,
+      48
+    ],
+    "use": "Menu or loadout surface"
+  },
+  {
+    "name": "panel-small",
+    "file": "panel-small.png",
+    "width": 472,
+    "height": 300,
+    "margins": [
+      36,
+      36,
+      36,
+      36
+    ],
+    "use": "Compact dialog"
+  },
+  {
+    "name": "title-plate",
+    "file": "title-plate.png",
+    "width": 680,
+    "height": 134,
+    "margins": [
+      80,
+      33,
+      80,
+      33
+    ],
+    "use": "Section heading"
+  },
+  {
+    "name": "tab",
+    "file": "tab.png",
+    "width": 352,
+    "height": 104,
+    "margins": [
+      28,
+      27,
+      28,
+      27
+    ],
+    "use": "Category"
+  },
+  {
+    "name": "tab-on",
+    "file": "tab-on.png",
+    "width": 352,
+    "height": 104,
+    "margins": [
+      28,
+      31,
+      28,
+      31
+    ],
+    "use": "Active category"
+  },
+  {
+    "name": "field-input",
+    "file": "field-input.png",
+    "width": 500,
+    "height": 98,
+    "margins": [
+      28,
+      23,
+      28,
+      23
+    ],
+    "use": "Editable field"
+  },
+  {
+    "name": "row",
+    "file": "row.png",
+    "width": 690,
+    "height": 92,
+    "margins": [
+      28,
+      23,
+      28,
+      23
+    ],
+    "use": "Roster or inventory line"
+  },
+  {
+    "name": "row-own",
+    "file": "row-own.png",
+    "width": 690,
+    "height": 92,
+    "margins": [
+      28,
+      40,
+      58,
+      40
+    ],
+    "use": "Local player line"
+  },
+  {
+    "name": "bar-ground",
+    "file": "bar-ground.png",
+    "width": 400,
+    "height": 40,
+    "margins": [
+      18,
+      16,
+      18,
+      16
+    ],
+    "use": "Meter track"
+  },
+  {
+    "name": "bar-fill",
+    "file": "bar-fill.png",
+    "width": 400,
+    "height": 40,
+    "margins": [
+      18,
+      16,
+      18,
+      16
+    ],
+    "use": "Tint white with game colour and clip to value"
+  },
+  {
+    "name": "toast",
+    "file": "toast.png",
+    "width": 620,
+    "height": 120,
+    "margins": [
+      62,
+      32,
+      30,
+      32
+    ],
+    "use": "Brief notice"
+  },
+  {
+    "name": "note-kill",
+    "file": "note-kill.png",
+    "width": 580,
+    "height": 82,
+    "margins": [
+      26,
+      22,
+      26,
+      22
+    ],
+    "use": "Elimination feed"
+  },
+  {
+    "name": "wheel-slice",
+    "file": "wheel-slice.png",
+    "width": 384,
+    "height": 280,
+    "margins": [
+      188,
+      136,
+      188,
+      136
+    ],
+    "use": "Buy wheel · rotate in 45° increments about pivot, scale uniformly to preserve arcs",
+    "pivot": [
+      192,
+      470
+    ],
+    "degrees": 45
+  },
+  {
+    "name": "life-ground",
+    "file": "life-ground.png",
+    "width": 248,
+    "height": 106,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "HUD · life · value begins at x = 106"
+  },
+  {
+    "name": "armour-ground",
+    "file": "armour-ground.png",
+    "width": 248,
+    "height": 106,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "HUD · armour · value begins at x = 106"
+  },
+  {
+    "name": "ammo-ground",
+    "file": "ammo-ground.png",
+    "width": 342,
+    "height": 116,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "HUD · ammo · value begins at x = 106"
+  },
+  {
+    "name": "money-ground",
+    "file": "money-ground.png",
+    "width": 292,
+    "height": 92,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "HUD · money · value begins at x = 106"
+  },
+  {
+    "name": "clock-ground",
+    "file": "clock-ground.png",
+    "width": 218,
+    "height": 100,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "HUD · clock · centre value"
+  },
+  {
+    "name": "score-police",
+    "file": "score-police.png",
+    "width": 148,
+    "height": 100,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "HUD · score police · centre value"
+  },
+  {
+    "name": "score-robbers",
+    "file": "score-robbers.png",
+    "width": 148,
+    "height": 100,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "HUD · score robbers · centre value"
+  },
+  {
+    "name": "radar-ground",
+    "file": "radar-ground.png",
+    "width": 416,
+    "height": 416,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Radar · clip map to radius 164, add markers separately"
+  },
+  {
+    "name": "radar-own",
+    "file": "radar-own.png",
+    "width": 96,
+    "height": 96,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Radar · own"
+  },
+  {
+    "name": "radar-foe",
+    "file": "radar-foe.png",
+    "width": 96,
+    "height": 96,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Radar · foe"
+  },
+  {
+    "name": "radar-goal",
+    "file": "radar-goal.png",
+    "width": 96,
+    "height": 96,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Radar · goal"
+  },
+  {
+    "name": "radar-drill",
+    "file": "radar-drill.png",
+    "width": 96,
+    "height": 96,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Radar · drill"
+  },
+  {
+    "name": "hit-mark",
+    "file": "hit-mark.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Contact · centred, fade once"
+  },
+  {
+    "name": "hit-mark-helmet",
+    "file": "hit-mark-helmet.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Contact · centred, fade once"
+  },
+  {
+    "name": "hurt-direction",
+    "file": "hurt-direction.png",
+    "width": 720,
+    "height": 192,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Incoming direction · rotate around player",
+    "pivot": [
+      360,
+      560
+    ]
+  },
+  {
+    "name": "crosshair-dot",
+    "file": "crosshair-dot.png",
+    "width": 26,
+    "height": 26,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Aim point"
+  },
+  {
+    "name": "crosshair-lines",
+    "file": "crosshair-lines.png",
+    "width": 56,
+    "height": 26,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "One horizontal aim bar · rotate by quarter turns"
+  },
+  {
+    "name": "scope-heavy",
+    "file": "scope-heavy.png",
+    "width": 1920,
+    "height": 1080,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Centred sight · crop 6 px guard at all edges with uniform overscan",
+    "apertureRadius": 424,
+    "center": [
+      960,
+      540
+    ]
+  },
+  {
+    "name": "scope-light",
+    "file": "scope-light.png",
+    "width": 1920,
+    "height": 1080,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Centred sight · crop 6 px guard at all edges with uniform overscan",
+    "apertureRadius": 486,
+    "center": [
+      960,
+      540
+    ]
+  },
+  {
+    "name": "progress-ring",
+    "file": "progress-ring.png",
+    "width": 640,
+    "height": 480,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Clockwise · row major 1/12 through 12/12, blend adjacent cells",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "frameWidth": 160,
+    "frameHeight": 160
+  },
+  {
+    "name": "goal-a",
+    "file": "goal-a.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Vault wheel"
+  },
+  {
+    "name": "goal-b",
+    "file": "goal-b.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Turbine wheel"
+  },
+  {
+    "name": "revive-not",
+    "file": "revive-not.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Revival unavailable"
+  },
+  {
+    "name": "spectate",
+    "file": "spectate.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Spectator"
+  },
+  {
+    "name": "pad-fire",
+    "file": "pad-fire.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · fire · centre anchor"
+  },
+  {
+    "name": "pad-aim",
+    "file": "pad-aim.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · aim · centre anchor"
+  },
+  {
+    "name": "pad-reload",
+    "file": "pad-reload.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · reload · centre anchor"
+  },
+  {
+    "name": "pad-jump",
+    "file": "pad-jump.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · jump · centre anchor"
+  },
+  {
+    "name": "pad-crouch",
+    "file": "pad-crouch.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · crouch · centre anchor"
+  },
+  {
+    "name": "pad-use",
+    "file": "pad-use.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · use · centre anchor"
+  },
+  {
+    "name": "pad-knife",
+    "file": "pad-knife.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · knife · centre anchor"
+  },
+  {
+    "name": "pad-throw",
+    "file": "pad-throw.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · throw · centre anchor"
+  },
+  {
+    "name": "pad-next",
+    "file": "pad-next.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · next · centre anchor"
+  },
+  {
+    "name": "pad-stick-ground",
+    "file": "pad-stick-ground.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · stick ground · centre anchor"
+  },
+  {
+    "name": "pad-stick-knob",
+    "file": "pad-stick-knob.png",
+    "width": 320,
+    "height": 320,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Touch · stick knob · centre anchor"
+  },
+  {
+    "name": "rifle-carbine",
+    "file": "rifle-carbine.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · rifle carbine · white with recessed lines"
+  },
+  {
+    "name": "rifle-bandit",
+    "file": "rifle-bandit.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · rifle bandit · white with recessed lines"
+  },
+  {
+    "name": "rifle-scoped",
+    "file": "rifle-scoped.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · rifle scoped · white with recessed lines"
+  },
+  {
+    "name": "rifle-bullpup",
+    "file": "rifle-bullpup.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · rifle bullpup · white with recessed lines"
+  },
+  {
+    "name": "smg-police",
+    "file": "smg-police.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · smg police · white with recessed lines"
+  },
+  {
+    "name": "smg-box",
+    "file": "smg-box.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · smg box · white with recessed lines"
+  },
+  {
+    "name": "shotgun-pump",
+    "file": "shotgun-pump.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · shotgun pump · white with recessed lines"
+  },
+  {
+    "name": "shotgun-auto",
+    "file": "shotgun-auto.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · shotgun auto · white with recessed lines"
+  },
+  {
+    "name": "sniper-bolt",
+    "file": "sniper-bolt.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · sniper bolt · white with recessed lines"
+  },
+  {
+    "name": "sniper-light",
+    "file": "sniper-light.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · sniper light · white with recessed lines"
+  },
+  {
+    "name": "mg-belt",
+    "file": "mg-belt.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · mg belt · white with recessed lines"
+  },
+  {
+    "name": "pistol-duty",
+    "file": "pistol-duty.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · pistol duty · white with recessed lines"
+  },
+  {
+    "name": "pistol-heavy",
+    "file": "pistol-heavy.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · pistol heavy · white with recessed lines"
+  },
+  {
+    "name": "pistol-old",
+    "file": "pistol-old.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · pistol old · white with recessed lines"
+  },
+  {
+    "name": "knife-police",
+    "file": "knife-police.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · knife police · white with recessed lines"
+  },
+  {
+    "name": "knife-robber",
+    "file": "knife-robber.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · knife robber · white with recessed lines"
+  },
+  {
+    "name": "nade-blast",
+    "file": "nade-blast.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · nade blast · white with recessed lines"
+  },
+  {
+    "name": "nade-smoke",
+    "file": "nade-smoke.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · nade smoke · white with recessed lines"
+  },
+  {
+    "name": "nade-stun",
+    "file": "nade-stun.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · nade stun · white with recessed lines"
+  },
+  {
+    "name": "nade-fire",
+    "file": "nade-fire.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · nade fire · white with recessed lines"
+  },
+  {
+    "name": "drill",
+    "file": "drill.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · drill · white with recessed lines"
+  },
+  {
+    "name": "cutter",
+    "file": "cutter.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · cutter · white with recessed lines"
+  },
+  {
+    "name": "vest",
+    "file": "vest.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · vest · white with recessed lines"
+  },
+  {
+    "name": "helmet",
+    "file": "helmet.png",
+    "width": 640,
+    "height": 240,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Inventory · helmet · white with recessed lines"
+  },
+  {
+    "name": "play",
+    "file": "play.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · play"
+  },
+  {
+    "name": "friends",
+    "file": "friends.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · friends"
+  },
+  {
+    "name": "room",
+    "file": "room.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · room"
+  },
+  {
+    "name": "random",
+    "file": "random.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · random"
+  },
+  {
+    "name": "settings",
+    "file": "settings.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · settings"
+  },
+  {
+    "name": "sound",
+    "file": "sound.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · sound"
+  },
+  {
+    "name": "sound-off",
+    "file": "sound-off.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · sound off"
+  },
+  {
+    "name": "music",
+    "file": "music.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · music"
+  },
+  {
+    "name": "music-off",
+    "file": "music-off.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · music off"
+  },
+  {
+    "name": "language",
+    "file": "language.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · language"
+  },
+  {
+    "name": "back",
+    "file": "back.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · back"
+  },
+  {
+    "name": "close",
+    "file": "close.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · close"
+  },
+  {
+    "name": "ok",
+    "file": "ok.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · ok"
+  },
+  {
+    "name": "no",
+    "file": "no.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · no"
+  },
+  {
+    "name": "buy",
+    "file": "buy.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · buy"
+  },
+  {
+    "name": "money",
+    "file": "money.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · money"
+  },
+  {
+    "name": "clock",
+    "file": "clock.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · clock"
+  },
+  {
+    "name": "trophy",
+    "file": "trophy.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · trophy"
+  },
+  {
+    "name": "medal-gold",
+    "file": "medal-gold.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · medal gold"
+  },
+  {
+    "name": "medal-silver",
+    "file": "medal-silver.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · medal silver"
+  },
+  {
+    "name": "medal-bronze",
+    "file": "medal-bronze.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · medal bronze"
+  },
+  {
+    "name": "star",
+    "file": "star.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · star"
+  },
+  {
+    "name": "helmet-hit",
+    "file": "helmet-hit.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · helmet hit"
+  },
+  {
+    "name": "knocked-out",
+    "file": "knocked-out.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · knocked out"
+  },
+  {
+    "name": "assist",
+    "file": "assist.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · assist"
+  },
+  {
+    "name": "drill-set",
+    "file": "drill-set.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · drill set"
+  },
+  {
+    "name": "drill-off",
+    "file": "drill-off.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · drill off"
+  },
+  {
+    "name": "ping-good",
+    "file": "ping-good.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · ping good"
+  },
+  {
+    "name": "ping-weak",
+    "file": "ping-weak.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · ping weak"
+  },
+  {
+    "name": "ping-bad",
+    "file": "ping-bad.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · ping bad"
+  },
+  {
+    "name": "chat",
+    "file": "chat.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · chat"
+  },
+  {
+    "name": "microphone",
+    "file": "microphone.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · microphone"
+  },
+  {
+    "name": "microphone-off",
+    "file": "microphone-off.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · microphone off"
+  },
+  {
+    "name": "help",
+    "file": "help.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · help"
+  },
+  {
+    "name": "lock",
+    "file": "lock.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · lock"
+  },
+  {
+    "name": "full-screen",
+    "file": "full-screen.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · full screen"
+  },
+  {
+    "name": "share",
+    "file": "share.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · share"
+  },
+  {
+    "name": "mouse",
+    "file": "mouse.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · mouse"
+  },
+  {
+    "name": "keyboard",
+    "file": "keyboard.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · keyboard"
+  },
+  {
+    "name": "gamepad",
+    "file": "gamepad.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · gamepad"
+  },
+  {
+    "name": "police-side",
+    "file": "police-side.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · police side"
+  },
+  {
+    "name": "robbers-side",
+    "file": "robbers-side.png",
+    "width": 160,
+    "height": 160,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Icon · robbers side"
+  },
+  {
+    "name": "back-menu",
+    "file": "back-menu.png",
+    "width": 1920,
+    "height": 1080,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Evening checkpoint · full bleed"
+  },
+  {
+    "name": "back-buy",
+    "file": "back-buy.png",
+    "width": 1920,
+    "height": 1080,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Equipment locker · full bleed"
+  },
+  {
+    "name": "back-police-win",
+    "file": "back-police-win.png",
+    "width": 1920,
+    "height": 1080,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Secured gate, dawn · full bleed"
+  },
+  {
+    "name": "back-robbers-win",
+    "file": "back-robbers-win.png",
+    "width": 1920,
+    "height": 1080,
+    "margins": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "use": "Open gold vault · full bleed"
+  }
+]

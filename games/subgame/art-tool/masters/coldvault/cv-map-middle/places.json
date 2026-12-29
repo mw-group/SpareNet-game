@@ -1,0 +1,474 @@
+[
+  {
+    "model": "barrier",
+    "x": -26.0,
+    "y": 0,
+    "z": -5.0,
+    "yaw": 0,
+    "note": "cover-low-ticket. Match world footprint 2.60 x 1.00 m, height 1.00 m."
+  },
+  {
+    "model": "booth",
+    "x": -23.6,
+    "y": 0,
+    "z": 3.0,
+    "yaw": 90,
+    "note": "cover-high-kiosk. Match world footprint 1.60 x 2.60 m, height 1.90 m."
+  },
+  {
+    "model": "pallets",
+    "x": -19.8,
+    "y": 0,
+    "z": -0.3,
+    "yaw": 90,
+    "note": "cover-low-axle. Match world footprint 1.40 x 2.60 m, height 1.00 m."
+  },
+  {
+    "model": "cable-drum",
+    "x": -15.4,
+    "y": 0,
+    "z": -2.3,
+    "yaw": 90,
+    "note": "cover-high-drum. Match world footprint 1.60 x 1.60 m, height 1.90 m."
+  },
+  {
+    "model": "sandbags",
+    "x": 19.8,
+    "y": 0,
+    "z": 0.3,
+    "yaw": 90,
+    "note": "cover-low-gravel. Match world footprint 1.40 x 2.60 m, height 1.00 m."
+  },
+  {
+    "model": "crate-steel",
+    "x": 15.4,
+    "y": 0,
+    "z": 2.3,
+    "yaw": 90,
+    "note": "cover-high-fork. Match world footprint 1.60 x 1.60 m, height 1.90 m."
+  },
+  {
+    "model": "pallets",
+    "x": -8.8,
+    "y": 0,
+    "z": 1.0,
+    "yaw": 90,
+    "note": "cover-low-hoist. Match world footprint 2.25 x 2.60 m, height 1.00 m."
+  },
+  {
+    "model": "pump",
+    "x": -2.4,
+    "y": 0,
+    "z": -2.8,
+    "yaw": 0,
+    "note": "cover-high-diesel. Match world footprint 2.30 x 2.25 m, height 1.90 m."
+  },
+  {
+    "model": "crate-low",
+    "x": 2.3,
+    "y": 0,
+    "z": 3.5,
+    "yaw": 0,
+    "note": "cover-low-sling. Match world footprint 2.30 x 1.45 m, height 1.00 m."
+  },
+  {
+    "model": "tank",
+    "x": 9.0,
+    "y": 0,
+    "z": -3.6,
+    "yaw": 90,
+    "note": "cover-high-mixer. Match world footprint 2.25 x 2.60 m, height 1.90 m."
+  },
+  {
+    "model": "barrier",
+    "x": 10.0,
+    "y": 0,
+    "z": 2.9,
+    "yaw": 0,
+    "note": "cover-low-chock. Match world footprint 2.20 x 1.35 m, height 1.00 m."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -25,
+    "y": 2.37,
+    "z": -9.48,
+    "yaw": 0,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -25,
+    "y": 2.37,
+    "z": 9.48,
+    "yaw": 0,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -24.1,
+    "y": 3.27,
+    "z": 7.51,
+    "yaw": 0,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -21.45,
+    "y": 3.08,
+    "z": 7.97,
+    "yaw": 0,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp-cage",
+    "x": -13.52,
+    "y": 3.16,
+    "z": -7.24,
+    "yaw": 0,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 13.52,
+    "y": 3.16,
+    "z": 7.21,
+    "yaw": 0,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": -29.64,
+    "y": 3.19,
+    "z": -1.48,
+    "yaw": 90,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": -22.42,
+    "y": 3.46,
+    "z": 0.17,
+    "yaw": 270,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": -16.3,
+    "y": 3.48,
+    "z": 1.66,
+    "yaw": 0,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": 16.3,
+    "y": 3.48,
+    "z": -1.66,
+    "yaw": 180,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": -14.27,
+    "y": 3.4,
+    "z": -3.04,
+    "yaw": 270,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": 14.27,
+    "y": 3.4,
+    "z": 3.04,
+    "yaw": 90,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": 8.64,
+    "y": 3.36,
+    "z": -8.7,
+    "yaw": 180,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": 8.64,
+    "y": 3.36,
+    "z": 8.7,
+    "yaw": 0,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": -8.11,
+    "y": 3.85,
+    "z": -8.6,
+    "yaw": 180,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp",
+    "x": -8.11,
+    "y": 3.85,
+    "z": 8.6,
+    "yaw": 0,
+    "note": "Wall arm. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 4.6,
+    "y": 5.34,
+    "z": -9.38,
+    "yaw": 180,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "lamp-cage",
+    "x": 4.6,
+    "y": 5.34,
+    "z": 9.38,
+    "yaw": 0,
+    "note": "Overhead cage. Warm bulb centre matches bake."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4.61,
+    "y": 5.42,
+    "z": -4.12,
+    "yaw": 0,
+    "note": "Transverse green-white tube below bridge canopy."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4.61,
+    "y": 5.42,
+    "z": 0,
+    "yaw": 0,
+    "note": "Transverse green-white tube below bridge canopy."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4.61,
+    "y": 5.42,
+    "z": 4.12,
+    "yaw": 0,
+    "note": "Transverse green-white tube below bridge canopy."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4.6,
+    "y": 2.34,
+    "z": -4.88,
+    "yaw": 0,
+    "note": "Transverse green-white tube below bridge deck."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4.6,
+    "y": 2.34,
+    "z": 0.0,
+    "yaw": 0,
+    "note": "Transverse green-white tube below bridge deck."
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4.6,
+    "y": 2.34,
+    "z": 4.88,
+    "yaw": 0,
+    "note": "Transverse green-white tube below bridge deck."
+  },
+  {
+    "model": "window",
+    "x": 3.15,
+    "y": 3.92,
+    "z": -4.075,
+    "yaw": 270,
+    "note": "Wired glass. Sill centre, 3.65 m span by 1.2845 m under fixed transom. Fit behind existing stiles. Preserve sightlines and shots."
+  },
+  {
+    "model": "window",
+    "x": 3.15,
+    "y": 3.92,
+    "z": 0.0,
+    "yaw": 270,
+    "note": "Wired glass. Sill centre, 3.90 m span by 1.2845 m under fixed transom. Fit behind existing stiles. Preserve sightlines and shots."
+  },
+  {
+    "model": "window",
+    "x": 3.15,
+    "y": 3.92,
+    "z": 4.075,
+    "yaw": 270,
+    "note": "Wired glass. Sill centre, 3.65 m span by 1.2845 m under fixed transom. Fit behind existing stiles. Preserve sightlines and shots."
+  },
+  {
+    "model": "window",
+    "x": 6.05,
+    "y": 3.92,
+    "z": -4.075,
+    "yaw": 90,
+    "note": "Wired glass. Sill centre, 3.65 m span by 1.2845 m under fixed transom. Fit behind existing stiles. Preserve sightlines and shots."
+  },
+  {
+    "model": "window",
+    "x": 6.05,
+    "y": 3.92,
+    "z": 0.0,
+    "yaw": 90,
+    "note": "Wired glass. Sill centre, 3.90 m span by 1.2845 m under fixed transom. Fit behind existing stiles. Preserve sightlines and shots."
+  },
+  {
+    "model": "window",
+    "x": 6.05,
+    "y": 3.92,
+    "z": 4.075,
+    "yaw": 90,
+    "note": "Wired glass. Sill centre, 3.65 m span by 1.2845 m under fixed transom. Fit behind existing stiles. Preserve sightlines and shots."
+  },
+  {
+    "model": "rail",
+    "x": -1.5,
+    "y": 1.5,
+    "z": -6.27,
+    "yaw": 0,
+    "note": "Inside edge. Follow ramp from x -4.50 to 1.50, rise 3 m. Anchor at mid-run."
+  },
+  {
+    "model": "rail",
+    "x": 2.21,
+    "y": 3,
+    "z": -6.27,
+    "yaw": 0,
+    "note": "Short level return on landing. Stop at bridge post, 1.42 m run."
+  },
+  {
+    "model": "door-double",
+    "x": 4.6,
+    "y": 3,
+    "z": -9.87,
+    "yaw": 180,
+    "note": "Bridge to gallery. Open against return, keep 3.20 m clear."
+  },
+  {
+    "model": "rail",
+    "x": -1.5,
+    "y": 1.5,
+    "z": 6.27,
+    "yaw": 0,
+    "note": "Inside edge. Follow ramp from x -4.50 to 1.50, rise 3 m. Anchor at mid-run."
+  },
+  {
+    "model": "rail",
+    "x": 2.21,
+    "y": 3,
+    "z": 6.27,
+    "yaw": 0,
+    "note": "Short level return on landing. Stop at bridge post, 1.42 m run."
+  },
+  {
+    "model": "door-double",
+    "x": 4.6,
+    "y": 3,
+    "z": 9.87,
+    "yaw": 0,
+    "note": "Bridge to gallery. Open against return, keep 3.20 m clear."
+  },
+  {
+    "model": "shutter",
+    "x": -25,
+    "y": 2.6,
+    "z": -9.51,
+    "yaw": 180,
+    "note": "Rolled above the office opening. Clear span 4 m."
+  },
+  {
+    "model": "gate",
+    "x": -25,
+    "y": 2.6,
+    "z": 9.51,
+    "yaw": 0,
+    "note": "Fully raised over the descent to the pipe tunnel. Clear span 4 m."
+  },
+  {
+    "model": "camera",
+    "x": -22.21,
+    "y": 4.32,
+    "z": 5.29,
+    "yaw": 310,
+    "note": "Look down the parking stalls."
+  },
+  {
+    "model": "siren",
+    "x": -22.19,
+    "y": 4.28,
+    "z": 8.02,
+    "yaw": 270,
+    "note": "Above switch entrance."
+  },
+  {
+    "model": "extinguisher",
+    "x": -14.15,
+    "y": 0.37,
+    "z": -5.27,
+    "yaw": 270,
+    "note": "Wall bracket on the switch side of the opening."
+  },
+  {
+    "model": "extinguisher",
+    "x": 14.15,
+    "y": 0.37,
+    "z": 5.27,
+    "yaw": 90,
+    "note": "Wall bracket on the sluice side of the opening."
+  },
+  {
+    "model": "camera",
+    "x": 6.72,
+    "y": 5.82,
+    "z": -8.23,
+    "yaw": 219,
+    "note": "Survey the hoist and both ramp approaches."
+  },
+  {
+    "model": "scrub",
+    "x": -29.77,
+    "y": 0,
+    "z": -7.7,
+    "yaw": 297,
+    "note": "Sparse dry tufts at retaining wall. Keep inside 0.2 m radius."
+  },
+  {
+    "model": "scrub",
+    "x": -29.78,
+    "y": 0,
+    "z": 3.72,
+    "yaw": 83,
+    "note": "Sparse dry tufts at retaining wall. Keep inside 0.2 m radius."
+  },
+  {
+    "model": "scrub",
+    "x": -29.76,
+    "y": 0,
+    "z": 4.4,
+    "yaw": 66,
+    "note": "Sparse dry tufts at retaining wall. Keep inside 0.2 m radius."
+  },
+  {
+    "model": "scrub",
+    "x": -20.74,
+    "y": 0,
+    "z": 8.76,
+    "yaw": 209,
+    "note": "Sparse dry tufts at retaining wall. Keep inside 0.2 m radius."
+  },
+  {
+    "model": "scrub",
+    "x": 20.69,
+    "y": 0,
+    "z": -8.68,
+    "yaw": 173,
+    "note": "Sparse dry tufts at retaining wall. Keep inside 0.2 m radius."
+  }
+]

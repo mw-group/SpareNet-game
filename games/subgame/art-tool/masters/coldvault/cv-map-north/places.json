@@ -1,0 +1,362 @@
+[
+  {
+    "model": "cabinet",
+    "x": -17.4,
+    "y": 0,
+    "z": -20.0,
+    "yaw": 180,
+    "note": "cover-high-copy | match full X/Y/Z extent 2.0 × 1.9 × 2.0 m, fill with a bank as needed"
+  },
+  {
+    "model": "desk-down",
+    "x": -24.3,
+    "y": 0,
+    "z": -15.5,
+    "yaw": 90,
+    "note": "cover-low-files | match full X/Y/Z extent 1.6 × 1 × 2.0 m, fill with a bank as needed"
+  },
+  {
+    "model": "safe-cage",
+    "x": -9.6,
+    "y": 0,
+    "z": -16.1,
+    "yaw": 90,
+    "note": "cover-high-bullion | match full X/Y/Z extent 2.2 × 1.9 × 1.6 m, fill with a bank as needed"
+  },
+  {
+    "model": "crate-low",
+    "x": -4.0,
+    "y": 0,
+    "z": -15.4,
+    "yaw": 0,
+    "note": "cover-low-pass | match full X/Y/Z extent 3.0 × 1 × 1.35 m, fill with a bank as needed"
+  },
+  {
+    "model": "crate-steel",
+    "x": 1.0,
+    "y": 0,
+    "z": -19.45,
+    "yaw": 270,
+    "note": "cover-high-scanner | match full X/Y/Z extent 2.0 × 1.9 × 2.5 m, fill with a bank as needed"
+  },
+  {
+    "model": "pallets",
+    "x": 4.7,
+    "y": 0,
+    "z": -14.8,
+    "yaw": 0,
+    "note": "cover-low-records | match full X/Y/Z extent 1.8 × 1 × 1.6 m, fill with a bank as needed"
+  },
+  {
+    "model": "bench-lab",
+    "x": 28.0,
+    "y": 0,
+    "z": -12.2,
+    "yaw": 0,
+    "note": "cover-low-sink | match full X/Y/Z extent 2.1 × 1 × 1.35 m, fill with a bank as needed"
+  },
+  {
+    "model": "fume",
+    "x": 17.6,
+    "y": 0,
+    "z": -13.65,
+    "yaw": 90,
+    "note": "cover-high-cooler | match full X/Y/Z extent 1.45 × 1.9 × 2.5 m, fill with a bank as needed"
+  },
+  {
+    "model": "bench-lab",
+    "x": 9.6,
+    "y": 0,
+    "z": -19.7,
+    "yaw": 180,
+    "note": "cover-low-counter | match full X/Y/Z extent 2.2 × 1 × 1.45 m, fill with a bank as needed"
+  },
+  {
+    "model": "vault-door",
+    "x": -5.5,
+    "y": 0,
+    "z": -21.49,
+    "yaw": 180,
+    "note": "Moving leaf and lock only. Axis at y 3.175, radius 2.30. Face into hall. Fixed ring and reinforcement are built in. Keep mechanism behind z -21.21."
+  },
+  {
+    "model": "door-double",
+    "x": -14.5,
+    "y": 0,
+    "z": -16.75,
+    "yaw": 90,
+    "note": "Park open in jamb channels, 3.5 m clear width"
+  },
+  {
+    "model": "door-steel",
+    "x": 7.5,
+    "y": 0,
+    "z": -17.75,
+    "yaw": 270,
+    "note": "Fully retracted sliding leaf, keep 2.5 m clear"
+  },
+  {
+    "model": "shutter",
+    "x": -25,
+    "y": 2.95,
+    "z": -10.1,
+    "yaw": 0,
+    "note": "Rolled above police entrance, leave 2.6 m clear"
+  },
+  {
+    "model": "shutter",
+    "x": 25,
+    "y": 2.95,
+    "z": -10.1,
+    "yaw": 0,
+    "note": "Rolled above east entrance, leave 2.6 m clear"
+  },
+  {
+    "model": "board",
+    "x": -16.45,
+    "y": 1.76,
+    "z": -21.98,
+    "yaw": 180,
+    "note": "Flush pinboard, centre mount, blank papers"
+  },
+  {
+    "model": "extinguisher",
+    "x": -19.94,
+    "y": 0.43,
+    "z": -10.92,
+    "yaw": 90,
+    "note": "Partition clip"
+  },
+  {
+    "model": "camera",
+    "x": -13.86,
+    "y": 4.45,
+    "z": -14.8,
+    "yaw": 303,
+    "note": "Office portal, over reveal, pan into hall"
+  },
+  {
+    "model": "siren",
+    "x": -5.5,
+    "y": 6.6,
+    "z": -21.91,
+    "yaw": 180,
+    "note": "Above vault throat"
+  },
+  {
+    "model": "camera",
+    "x": 6.85,
+    "y": 4.5,
+    "z": -18.91,
+    "yaw": 225,
+    "note": "East portal overlooking goal"
+  },
+  {
+    "model": "extinguisher",
+    "x": 29.92,
+    "y": 0.54,
+    "z": -17.93,
+    "yaw": 270,
+    "note": "East sample corridor wall clip"
+  },
+  {
+    "model": "switchgear",
+    "x": 9.4,
+    "y": 1.28,
+    "z": -21.97,
+    "yaw": 180,
+    "note": "Shallow wall section only, avoid counter"
+  },
+  {
+    "model": "tube-lamp",
+    "x": -26,
+    "y": 3.86,
+    "z": -13,
+    "yaw": 90,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": -22,
+    "y": 4.02,
+    "z": -19.86,
+    "yaw": 90,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": -17.36,
+    "y": 3.73,
+    "z": -16.75,
+    "yaw": 0,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": -28.99,
+    "y": 3.62,
+    "z": -18.58,
+    "yaw": 0,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": -12,
+    "y": 4.82,
+    "z": -16.25,
+    "yaw": 0,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": -6.6,
+    "y": 5.86,
+    "z": -15.4,
+    "yaw": 90,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": 0.55,
+    "y": 5.44,
+    "z": -17,
+    "yaw": 0,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": 4.7,
+    "y": 4.95,
+    "z": -16.08,
+    "yaw": 0,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": 1,
+    "y": 6.24,
+    "z": -11.8,
+    "yaw": 90,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": 10,
+    "y": 3.33,
+    "z": -17.3,
+    "yaw": 0,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": 19.55,
+    "y": 3.64,
+    "z": -20.33,
+    "yaw": 90,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": 25,
+    "y": 3.47,
+    "z": -13.44,
+    "yaw": 90,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "tube-lamp",
+    "x": 29.12,
+    "y": 3.36,
+    "z": -15.64,
+    "yaw": 0,
+    "note": "Green-white twin tube, underside centre, suspend from slab or trunking"
+  },
+  {
+    "model": "lamp-cage",
+    "x": -29.68,
+    "y": 2.62,
+    "z": -11.2,
+    "yaw": 90,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": -19.72,
+    "y": 2.19,
+    "z": -14.1,
+    "yaw": 90,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": -15.35,
+    "y": 2.45,
+    "z": -19.11,
+    "yaw": 270,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": -9.15,
+    "y": 3.14,
+    "z": -20.67,
+    "yaw": 180,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": -1.85,
+    "y": 3.14,
+    "z": -20.67,
+    "yaw": 180,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": -10.24,
+    "y": 2.49,
+    "z": -10.32,
+    "yaw": 0,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": 4.26,
+    "y": 2.45,
+    "z": -20.63,
+    "yaw": 270,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": 6.67,
+    "y": 4.95,
+    "z": -11.46,
+    "yaw": 270,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": 15.97,
+    "y": 2.55,
+    "z": -10.27,
+    "yaw": 0,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": 26.54,
+    "y": 2.65,
+    "z": -20.17,
+    "yaw": 270,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  },
+  {
+    "model": "lamp-cage",
+    "x": 22.24,
+    "y": 2.22,
+    "z": -14.11,
+    "yaw": 90,
+    "note": "Warm tungsten, bulb centre, wall bracket"
+  }
+]
