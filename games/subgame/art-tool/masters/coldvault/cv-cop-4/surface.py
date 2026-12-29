@@ -70,18 +70,30 @@ def gather(mesh,level,do_ao=False):
         tang=get(mesh.loops,'tangent');bs=get(mesh.loops,'bitangent_sign',1)
         joints=np.zeros((len(vert),4),'u1');weight=np.zeros((len(vert),4),'f')
         for i,vt in enumerate(mesh.vertices):
-            for j,g in enumerate(sorted(vt.groups,key=lambda a:-a.weight)[:4]):
+            for j,g in enumerate(sorted([g for g in vt.groups if g.group<len(bodybones)],key=lambda a:-a.weight)[:4]):
                 joints[i,j]=g.group;weight[i,j]=g.weight
         weight/=np.maximum(.00001,weight.sum(1,keepdims=True))
         xtra=dict(tang=tang,bs=bs,joints=joints,weight=weight)
     print(level,len(vert),len(tri))
     np.savez('tmp/'+level,vert=vert,n=n,uv=uv,ids=ids,tri=tri,mat=mat,**xtra)
-def build(body,mode):
+def build(body,mode,revision=False):
+    global bodybones
+    bodybones=list(body.vertex_groups)
     me=body.data;box=pack(0)|pack(1)
+    if revision:
+        # Keep the samples concentrated in the face, including around the eyelids.
+        layout=[(10,2816,2250,556),(10,3392,2250,298),(10,10,4076,1520),
+            (10,3710,828,376),(1706,3710,84,64),(858,3710,828,376),
+            (1810,3710,84,64),(10,1550,4076,1246),(2280,2816,1806,94),
+            (2280,2930,1806,1156),(1914,3710,148,133)]
+        box.update(dict(zip([j for j,c in enumerate(charts) if c[3]],layout)))
     layer=me.uv_layers.new(name='patterns')
     for f,(_,uv,ch) in zip(me.polygons,F):
         x,y,w,h=box[ch]
-        for l,(a,b) in zip(f.loop_indices,uv):layer.data[l].uv=((x+a*w)/4096,(y+b*h)/4096)
+        for l,(a,b) in zip(f.loop_indices,uv):
+            if revision and charts[ch][0]=='face':
+                a+=.096*sin(tau*(a-.5))
+            layer.data[l].uv=((x+a*w)/4096,(y+b*h)/4096)
     for tag in ['body','head']:me.materials.append(bpy.data.materials.new('game '+tag))
     for f,(_,_,ch) in zip(me.polygons,F):f.material_index=charts[ch][3]
     json.dump(dict(charts=charts,box=box,bones=[g.name for g in body.vertex_groups]),open('tmp/pages.json','w'))
@@ -103,8 +115,30 @@ def build(body,mode):
     me.update()
     import fit;fit.finalize(me)
     gather(me,'low')
-    dec=body.modifiers.new('Distance','DECIMATE');dec.ratio=8790/sum(len(p.vertices)-2 for p in me.polygons);dec.use_collapse_triangulate=True
+    if revision:
+        # Decimate only above the throat. Preserve the entire border and stitch it onto
+        # the approved decimated neck using its existing skinned positions.
+        bm=bmesh.new();bm.from_mesh(me)
+        uv=bm.loops.layers.uv.active
+        x,y,w,h=box[53]
+        def neck(f):
+            u,v=f.loops[0][uv].uv*4096
+            return x-.1<=u<=x+w+.1 and y-.1<=v<=y+h+.1
+        bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index==0 or neck(f)],context='FACES')
+        bm.verts.index_update()
+        free=[v.index for v in bm.verts if not v.is_boundary]
+        print("Border",len(bm.verts)-len(free))
+        bm.to_mesh(me);bm.free();me.update()
+        body.vertex_groups.new(name='Collapse').add(free,1.,'REPLACE')
+    dec=body.modifiers.new('Distance' ,'DECIMATE');dec.ratio=(2028 if revision else 8790)/sum(len(p.vertices)-2 for p in me.polygons);dec.use_collapse_triangulate=True
+    if revision:
+        dec.vertex_group='Collapse';dec.vertex_group_factor=1000
     dg=bpy.context.evaluated_depsgraph_get();far=body.evaluated_get(dg).data.copy()
-    fit.finalize(far)
+    if revision:
+        body.vertex_groups.remove(body.vertex_groups['Collapse'])
+    else:fit.finalize(far)
     gather(far,'far')
+    if revision:
+        import preserve
+        preserve.combine('low');preserve.combine('far')
     import spacing

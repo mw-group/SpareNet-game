@@ -6,6 +6,7 @@ os.chdir(folder);sys.path.insert(0,folder)
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 stage=args[0] if args else 'preview'
 from design import *
+if stage!="base":from sculpt import head
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
 def camera(ang,center,span,w,h,up=0):
@@ -31,9 +32,11 @@ def preview():
         f.material_index=me.materials.find('prev'+charts[ch][0])
     for i,a in enumerate([0,90,180,-35]):
         camera(a,(0,0,.89),1.88,435,950);snap('draft'+str(i))
-    for i,a in enumerate([0,50,90]):
-        camera(a,(0,0,1.635),.34,420,528);snap('study'+str(i))
-if stage in ('look','action','sheet','check','far','test','spacing'):
+    for i,a in enumerate([0,42,90,135,180,-70]):
+        camera(a,(0,0,1.633),.326,520,644);snap('study'+str(i))
+if stage=='neckcheck':import neckcheck
+elif stage=='inspecthead':import inspecthead
+elif stage in ('detail','look','action','sheet','check','far','test','spacing'):
     if stage=='spacing':import spacing
     elif stage=='test':
         import motion
@@ -57,6 +60,6 @@ else:
             if q>0:body.vertex_groups[k].add([i],q,'REPLACE')
     body.parent=rig;body.modifiers.new('Skeleton','ARMATURE').object=rig
     if stage=='preview':preview()
-    if stage in ('bake','quick'):
+    if stage in ('bake','quick','base'):
         import surface
-        surface.build(body,stage)
+        surface.build(body,'bake' if stage=='base' else stage,stage!='base')

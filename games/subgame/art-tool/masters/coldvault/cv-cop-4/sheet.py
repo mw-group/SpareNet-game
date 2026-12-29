@@ -26,18 +26,23 @@ def mount(canvas,img,cx,row):
     sha=Image.new('RGBA',img.size,(28,23,22,0));sha.putalpha(Image.fromarray(mask.astype('uint8')))
     canvas.alpha_composite(sha,(x,row));canvas.alpha_composite(img,(x,row))
 def go():
-    sheet=Image.new('RGB',(1600,2392))
+    sheet=Image.new('RGB',(1600,3074))
+    portraits=back(1600,682,(79,77,76),(161,147,131),(116,106,99),5)
+    for k,cx in enumerate([263,804,1341]):
+        im=load('portrait'+str(k),682)
+        portraits.alpha_composite(im,(cx-im.width//2,0))
+    sheet.paste(portraits,(0,0))
     for i,mode in enumerate(['lit','diffuse']):
         bg=back(1200,744,*([((93,101,106),(175,179,180),(144,142,138)),((126,120,117),(195,189,183),(158,150,145))][i]),i)
         for k,cx in enumerate([174,438,706,1033]):
             mount(bg,load(mode+str(k),744),cx,0)
         b=back(400,744,*([((96,82,73),(160,143,127),(104,91,83)),((83,95,104),(142,156,162),(118,130,137))][i]),i)
         b.alpha_composite(load(mode+'4',744))
-        sheet.paste(bg,(0,744*i));sheet.paste(b,(1200,744*i))
+        sheet.paste(bg,(0,682+744*i));sheet.paste(b,(1200,682+744*i))
     for i in range(2):
         bg=back(1600,452,(95,92,91),(167,162,153),(125,119,115),i+2)
         for k in range(4):
             mount(bg,load('pose'+str(i*4+k),452),200+400*k,0)
-        sheet.paste(bg,(0,1488+452*i))
+        sheet.paste(bg,(0,2170+452*i))
     sheet.save('out/sheet.png')
 if __name__=='__main__':go()

@@ -237,6 +237,7 @@ def paint(idx,tag,wmm,hmm,hi,lo,U,V):
     return np.clip(np.concatenate([c,norm*127.5+127.5,orm*255],axis=2),0,255).astype('u1')
 def create(m):
     start=time.time()
+    if m:from complexion import paint as headpaint
     res=np.zeros((4096,4096,10),'u1')
     res[:]=[49,39,34,128,128,255,255,193,0,0]
     for idx,(tag,wmm,hmm,mat) in enumerate(page['charts']):
@@ -249,7 +250,7 @@ def create(m):
             k=mn(j+128,h)
             s=slice(max(0,j-1),min(h,k+1))
             V,U=np.mgrid[s,0:w].astype('f')
-            col=paint(idx,tag,wmm,hmm,hi[s],lo[s],(U+.5)/w,(V+.5)/h)
+            col=(headpaint if m else paint)(idx,tag,wmm,hmm,hi[s],lo[s],(U+.5)/w,(V+.5)/h)
             area[j:k,:,:9]=col[j-s.start:k-s.start]
         mask=(np.linalg.norm(lo[:,:,:3],axis=2)>.1)&(np.linalg.norm(hi[:,:,3:6],axis=2)>.1)
         area[:,:,9]=mask

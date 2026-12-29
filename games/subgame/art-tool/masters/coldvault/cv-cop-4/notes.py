@@ -1,9 +1,14 @@
 """Capture comparison results directly from both exported binaries."""
 from verify import report
+from unchanged import comparebody
 import numpy as np, json
 from PIL import Image
 from pathlib import Path
 t,n,m,tf,nf,mf,bones,actions=report()
+body,bodyfar=comparebody()
+neck=json.load(open('tmp/neckcheck.json'))
+master=neck['master']
+assert not master['crossings']
 samples=json.load(open('tmp/poses.json'))
 close=json.load(open('tmp/spacing.json'))
 high=len(np.load('tmp/high.npz')['tri'])
@@ -17,7 +22,7 @@ assert gap>=16
 def peak(*tags):return max((v[p],k) for k,v in samples['report'].items() for p in tags)
 s,sa=peak('strap','web','sideweb')
 h,ha=peak('blued','tie','knot','band')
-assert Image.open('out/sheet.png').size==(1600,2392)
+assert Image.open('out/sheet.png').size==(1600,3074)
 def table_rows():
     a=list(actions.items())
     for (k,t),(l,u) in zip(a[:len(a)//2],a[len(a)//2:]):
@@ -30,13 +35,21 @@ text=f"""# Canyon vault detective
 | Master | {t:,} | {n} | {m:,} triangles | body and head, 4096 × 4096 each |
 | Far | {tf:,} | {nf} | {mf:,} triangles | one 1024 × 1024 set |
 
-Each GLB has one skinned mesh named `body`, 1.780 m tall. I counted connected components after welding identical positions across UV and material seams. Each count includes the main surface. The separate parts include the knot, ears, collar, webbing, belt cases, watch, laces and eyelets. Each set embeds quality 95 JPEG base colour, tangent normal (+Y) and occlusion / roughness / metallic (RGB). The master UV charts have at least {gap} pixels of separation. The high surface used for baking had {high:,} triangles.
+Each file contains one 1.780 m skinned mesh named `body`. Shell counts include the main surface, with identical positions welded. The ears and knot now share the continuous head and neck surface. The head material accounts for {t-body:,} master triangles and {tf-bodyfar:,} triangles on the far mesh.
 
-## Fit and limitations
+Each set embeds quality 95 JPEG base colour, +Y tangent normal and RGB occlusion, roughness and metalness. Master charts have {gap} px minimum clearance. The bake used a {high:,} triangle surface.
 
-I reviewed one render per action with a temporary rifle on `hold.R`. The GLBs omit the rifle. Its stock crosses the body in some clips meant for other equipment. The hair ends look chunky close up. The watch strap and lace edges lose definition on the far mesh.
+## Preservation and fit
 
-Across {samples['frames']:,} keyed poses, the largest estimated inward distance to the torso for a strap or webbing vertex was {s:.1f} mm in `{sa}`. The largest estimate for the other fittings was {h:.3f} mm at the pale band in `{ha}`. The rest-pose check found {close['close']} master triangle centres within 4 mm of a similarly facing triangle on another shell (normal dot product above 0.9). These are sampled checks. They cannot exclude every hidden sliver or contact between samples.
+`unchanged.py` matched the original body at all triangle corners on both meshes, including positions, normals, UVs, joints and weights. The {body:,} master body triangles and {bodyfar:,} far body triangles are unchanged. The three master body images and the decoded body regions of the three far maps match the originals.
+
+`neckcheck.py` verified coincident positions and equal weights across the collar ({master['seam']} vertices on the master and {neck['far']['seam']} on the far mesh). Across {master['frames']:,} keyed poses, no nonadjacent triangles crossed in the {master['triangles']:,} triangles tested around the throat and jaw. The most compressed triangle retained {master['smallest'][0]:.1%} of its rest area in `{master['smallest'][1]}`.
+
+The largest sampled inward distances were {s:.1f} mm for straps and webbing and {h:.3f} mm for the pale band, both in `{sa}`. The rest check found {close['close']} master triangle centres within 4 mm of another similarly oriented shell. These checks sample the geometry and keyed poses.
+
+## Limitations
+
+Fine wisps are painted into the hairline, so they stay against the skin in profile. The far mesh softens the eyelids. I inspected one frame per action with a temporary rifle attached to `hold.R`. The stock crosses the torso in some non-rifle actions. Neither file includes the rifle.
 
 ## Rig comparison
 

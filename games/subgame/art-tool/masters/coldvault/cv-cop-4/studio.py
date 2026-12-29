@@ -43,3 +43,14 @@ if stage=='far':
         camera(a,(0,0,.89),1.88,300,620);snap('far'+str(i))
 if stage in ('action','sheet','check'):
     exec(compile(open('poses.py').read(),'poses.py','exec'))
+if stage=='detail':
+    sc.world.color=(.345,.373,.434)
+    sc.view_settings.view_transform='Khronos PBR Neutral'
+    sc.cycles.samples=10
+    for a in [0,37,90,161,-65]:
+        camera(a,(0,-.004,1.635),.319,640,736,2)
+        snap('detail'+str(a))
+    flat()
+    for a in [0,44,90,180]:
+        camera(a,(0,-.004,1.635),.319,640,736,2)
+        snap('base'+str(a))

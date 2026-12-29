@@ -86,13 +86,28 @@ if stage=='sheet':
     sc.view_settings.view_transform='Khronos PBR Neutral'
     for light in bpy.data.lights:
         light.energy*=.88
+    rig.data.pose_position='REST'
+    # Same skin shader and textures as in the delivery. Broad high key and low fill.
+    studio_lights=list(bpy.data.lights)
+    initial=[(l.energy,l.size) for l in studio_lights]
+    for l,power,size in zip(studio_lights,[86,38,69,39],[2.6,3.2,1.92,2.4]):
+        l.energy=power;l.size=size
+    sc.world.color=(.40,.412,.438)
+    sc.cycles.samples=24 if quality else 6
+    for k,(angle,tilt,w,span,cy) in enumerate([(0,1.5,526,.337,-.005),(35,2,556,.342,.004),(180,7,518,.348,.006)]):
+        camera(angle,(0,cy,1.624),span,w*scale,682*scale,tilt)
+        snap('portrait'+str(k))
+    for l,(power,size) in zip(studio_lights,initial):
+        l.energy=power;l.size=size
+    sc.cycles.samples=samples
+    sc.world.color=(.315,.346,.405)
     def hero(flatpass=False):
         rig.data.pose_position='REST'
         k='diffuse' if flatpass else 'lit'
         for i,a in enumerate([0,90,180,-35]):
             camera(a,(0,0,.89),1.92,372*scale,744*scale,1.5)
             snap(k+str(i))
-        camera(17,(0,-.022,1.562),.485,400*scale,744*scale,1)
+        camera(-18 if flatpass else -67,(0,0,1.558),.51,400*scale,744*scale,1)
         sc.cycles.samples=(4 if flatpass else 24) if quality else 4
         snap(k+'4')
     hero()

@@ -2,16 +2,24 @@
 
 | Asset | Triangles | Connected shells | Largest shell | Textures |
 | --- | ---: | ---: | ---: | --- |
-| Master | 39,432 | 94 | 28,462 triangles | body and head, 4096 × 4096 each |
-| Far | 8,789 | 94 | 5,634 triangles | one 1024 × 1024 set |
+| Master | 39,880 | 84 | 32,064 triangles | body and head, 4096 × 4096 each |
+| Far | 8,990 | 84 | 6,524 triangles | one 1024 × 1024 set |
 
-Each GLB has one skinned mesh named `body`, 1.780 m tall. I counted connected components after welding identical positions across UV and material seams. Each count includes the main surface. The separate parts include the knot, ears, collar, webbing, belt cases, watch, laces and eyelets. Each set embeds quality 95 JPEG base colour, tangent normal (+Y) and occlusion / roughness / metallic (RGB). The master UV charts have at least 20 pixels of separation. The high surface used for baking had 627,728 triangles.
+Each file contains one 1.780 m skinned mesh named `body`. Shell counts include the main surface, with identical positions welded. The ears and knot now share the continuous head and neck surface. The head material accounts for 15,226 master triangles and 2,094 triangles on the far mesh.
 
-## Fit and limitations
+Each set embeds quality 95 JPEG base colour, +Y tangent normal and RGB occlusion, roughness and metalness. Master charts have 20 px minimum clearance. The bake used a 635,280 triangle surface.
 
-I reviewed one render per action with a temporary rifle on `hold.R`. The GLBs omit the rifle. Its stock crosses the body in some clips meant for other equipment. The hair ends look chunky close up. The watch strap and lace edges lose definition on the far mesh.
+## Preservation and fit
 
-Across 1,551 keyed poses, the largest estimated inward distance to the torso for a strap or webbing vertex was 15.1 mm in `out-front`. The largest estimate for the other fittings was 19.981 mm at the pale band in `out-front`. The rest-pose check found 0 master triangle centres within 4 mm of a similarly facing triangle on another shell (normal dot product above 0.9). These are sampled checks. They cannot exclude every hidden sliver or contact between samples.
+`unchanged.py` matched the original body at all triangle corners on both meshes, including positions, normals, UVs, joints and weights. The 24,654 master body triangles and 6,896 far body triangles are unchanged. The three master body images and the decoded body regions of the three far maps match the originals.
+
+`neckcheck.py` verified coincident positions and equal weights across the collar (36 vertices on the master and 18 on the far mesh). Across 1,551 keyed poses, no nonadjacent triangles crossed in the 1,755 triangles tested around the throat and jaw. The most compressed triangle retained 15.7% of its rest area in `out-side`.
+
+The largest sampled inward distances were 15.1 mm for straps and webbing and 19.981 mm for the pale band, both in `out-front`. The rest check found 0 master triangle centres within 4 mm of another similarly oriented shell. These checks sample the geometry and keyed poses.
+
+## Limitations
+
+Fine wisps are painted into the hairline, so they stay against the skin in profile. The far mesh softens the eyelids. I inspected one frame per action with a temporary rifle attached to `hold.R`. The stock crosses the torso in some non-rifle actions. Neither file includes the rifle.
 
 ## Rig comparison
 
