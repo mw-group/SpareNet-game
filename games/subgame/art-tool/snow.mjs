@@ -173,7 +173,7 @@ DELIVER in out/ also: portraits.json, sheet.jpg (all 48 portraits with red and t
 ` },
 };
 const run = (set) => new Promise((done) => {
-  const s = SETS[set], dir = join(here, 'build/snow', set); for (const d of ['out', 'refs']) mkdirSync(join(dir, d), { recursive: true });
+  const again = SETS[set], s = again.like ? { ...SETS[again.like], text: SETS[again.like].text + again.more } : again, dir = join(here, 'build/snow', again.dir ?? set); for (const d of ['out', 'refs']) mkdirSync(join(dir, d), { recursive: true });
   for (const [to, from] of Object.entries(s.refs)) copyFileSync(join(made, from), join(dir, 'refs', to));
   const stop = s.blender ? serve(dir) : () => {};
   writeFileSync(join(dir, 'prompt.txt'), s.text);
