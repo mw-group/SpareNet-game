@@ -153,7 +153,21 @@ THIS IS THE SECOND ROUND. Your first round is in this folder (out-1/ and the pro
 4. Standing, joke, winning, helping, freeing, arriving were nearly the same wide stance with small arm changes. Every one of these needs its own body: weight on one leg, bent back, twisted shoulders, knees down on the ground, arms high, a jump with the cap thrown. Read each movement as black shapes only: if one cannot say what she does, draw it new.
 5. Scarf in the roll and in the dash was a straight board: it must bend and trail.
 Do not turn or stretch finished pictures by program to win frames: draw key poses new (image tool for design, then true grid) and clean by hand. Fewer in-between frames are better than weak ones.`;
+const finer = (size, n, tall) => ({ refs: { ...NEXT, 'rosa.png': '../snow/ld-rosa/out/sheet.png', 'boss.png': '../snow/ld-boss-a/out/iron-crab.png', 'near-house.png': '../snow/ld-level-1/out/stilt-house.png' }, names: [], files: ['scene.png', 'rosa.png', 'run.png', 'run.gif', 'notes.md'], text: `You are the art director of an arcade studio. The owner likes the chosen pixel style (refs/style-*.png) but asks for a finer one. Draw a SAMPLE by which he can decide.
+
+${TALE}
+
+THE NEW GRID: the picture of the game is ${size} true pixels (the old one was 640 x 360): ${n} times as fine in each direction. Rosa stands ${tall} true pixels high instead of 57. It must be DRAWN at this fineness, not enlarged and not smoothed: new detail that did not fit before: eyelids, freckles, seams, buttons, folds, stitches of the bag, wood grain, nail heads, rust, ropes with strands, shingles, reflections. Still pixel art made by hand: hard edges, clean clusters, alpha 0 or 255, coloured dark outline, no blur, no gradients, no noise, at most 160 colours in all. The same people, clothes, colours, mood and composition as before.
+
+DELIVER in out/
+- scene.png, ${size}: the moment of refs/style-scene.png drawn new on the fine grid: the pier, roofs, lighthouse, the four heroes, eight soldiers, tank, explosion, prisoner.
+- rosa.png: Rosa in her ready stance, true size, transparent.
+- run.png: her run, 10 frames in one row, true size, transparent, each cell ${tall * 3} x ${Math.round(tall * 2.4)}; long strides, trunk leaning forward, same person in each frame, feet on one line; run.gif: the same at 16 frames a second on a plain ground.
+- notes.md, short and honest: what was gained, how hard it is to keep 3000 frames consistent at this fineness.
+${RULES}` });
 export const loudSets = {
+  'ld-hd-2': finer('1280 x 720', 2, 114),
+  'ld-hd-4': finer('2560 x 1440', 4, 228),
   'ld-soldiers-a': { refs: FOLK, names: ['rifleman', 'sergeant', 'shield', 'grenadier', 'bazooka'], files: ['rifleman.png', 'sergeant.png', 'shield.png', 'grenadier.png', 'bazooka.png', 'frames.json', 'test.html', 'sheet.png'], text: soldiers(`- rifleman: rifle, stands, aims long, one shot; also kneeling; stabs clumsily when near
 - sergeant: sabre and moustache, commands with the sabre, spurs the others on, cuts when near
 - shield: tall riveted shield with a slit, walks behind it, pushes, peeps out with a pistol; shield breaks in three steps, then he stands there without it
