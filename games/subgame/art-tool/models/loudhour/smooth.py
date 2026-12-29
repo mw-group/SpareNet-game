@@ -3,7 +3,7 @@
 import sys
 src,dst=sys.argv[1:3]
 s=open(src,encoding='utf8').read()
-R=[('playerX+=move*velocity*(dt-walkDt+after-before);','playerX+=move*velocity*dt;'),
+R=[('aim=crouch?0:ay*(ax?45:90)','aim=crouch?0:ay*(ax||move?45:90)'),('playerX+=move*velocity*(dt-walkDt+after-before);','playerX+=move*velocity*dt;'),
 ('const px=Math.round(playerX),py=302-elevation;','const px=Math.round(playerX*3)/3,py=302-elevation;'),
 ('<canvas id="stage" width="640" height="360"','<canvas id="stage" width="1920" height="1080"'),
 ('const c=screenCtx;c.drawImage(images.pier','const c=screenCtx;c.setTransform(3,0,0,3,0,0);c.drawImage(images.pier'),
