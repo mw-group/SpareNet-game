@@ -7,6 +7,7 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from './blender-serve.mjs';
+import { loudSets } from './loud-sets.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), made = join(here, 'build/codex-model');
 const ANIMALS = ['lion', 'tiger', 'bear', 'rabbit', 'cat', 'dog', 'fox', 'cow', 'mouse', 'monkey', 'pig', 'horse'];
@@ -80,6 +81,7 @@ RULES
 - out/notes.md, short and honest: what this style does well, what is hard when 3000 frames are to be made in it.
 ` });
 const SETS = {
+  ...loudSets,
   'ld-pixel': loud('Dense hand-set pixel art like the finest arcade machines of 1998 to 2003: real square pixels on one single grid (paint at 640 x 360 and enlarge three times without smoothing; the figures about 64 pixels high; cast, foes and run on the same grid), small limited palettes with warm lights and cool violet shades, hand-placed shading, no gradients, no blurred pixels, no mixed pixel sizes. Every plank and barrel has a story.'),
   'ld-ink': loud('A living comic book: brush-and-ink line that swells and thins, flat gouache colour with one shade and dry-brush texture, strong shapes, exaggerated bodies and faces, smoke and splashes drawn as bold ink forms. Backgrounds in loose watercolour without black line. High resolution, no pixels.'),
   'ld-print': loud('A revolutionary poster that moves: linocut and screen print, five inks only (ink blue-black, brick red, mustard, sea green, cream paper), carved white cuts as light, slightly shifted colour plates, grain of paper, big clear shapes. Figures as cut shapes with few inner lines, but lively faces. Not stiff, not a poster: a scene of play. No pixels.'),
