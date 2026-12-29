@@ -1,0 +1,616 @@
+{
+ "title": "Police against robbers in an old research station (working title)",
+ "game": "A tactical first person shooter, four against four. An abandoned research station in a dry canyon holds seized gold. Robbers drill open one of two vaults, police stop them. Rounds of two minutes: buy, sneak, listen, shoot, silence. Ears are half the game: where are the steps, which weapon is that, has the drill started.",
+ "player": "Players who know this kind of game and want to trust what they hear, with headphones or on a phone. A hit, a hit on the helmet, being hit, an empty magazine must each be understood within a tenth of a second.",
+ "mood": "Dry, close, real, tense; dust and metal, long stillness between short violence. Weight and truth, never arcade beeps. Shots have body and the room round them, but do not hurt the ear.",
+ "music": [
+  {
+   "name": "home",
+   "seconds": 80,
+   "what": "Menu: the canyon at evening, something is going to happen tonight. A tune of few notes that one remembers. Loops without a seam.",
+   "zh": "主菜单：傍晚的峡谷，今晚要出事。首尾相接。"
+  },
+  {
+   "name": "buy",
+   "seconds": 30,
+   "what": "The seconds before a round: checking the equipment, pulse rises. Loops without a seam.",
+   "zh": "开局前买装备：心跳加快。首尾相接。"
+  },
+  {
+   "name": "drill",
+   "seconds": 40,
+   "what": "The drill runs, time is short: pressing, leaves the ear free for steps. Loops without a seam.",
+   "zh": "钻机开动，时间紧。首尾相接。"
+  },
+  {
+   "name": "police",
+   "seconds": 10,
+   "what": "The police have won the round: relief, order.",
+   "zh": "警察赢一局"
+  },
+  {
+   "name": "robbers",
+   "seconds": 10,
+   "what": "The robbers have won the round: gone with the gold, a grin.",
+   "zh": "匪徒赢一局"
+  },
+  {
+   "name": "win",
+   "seconds": 20,
+   "what": "We have won the match.",
+   "zh": "整场赢了"
+  },
+  {
+   "name": "lose",
+   "seconds": 16,
+   "what": "We have lost the match; dignified, wants another try.",
+   "zh": "整场输了"
+  }
+ ],
+ "effects": [
+  {
+   "name": "carbine",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, the black police carbine: crisp, controlled.",
+   "zh": "警用卡宾枪",
+   "count": 3
+  },
+  {
+   "name": "bandit",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, the robbers' rifle: rough, heavier, more bark.",
+   "zh": "匪徒步枪",
+   "count": 3
+  },
+  {
+   "name": "scoped",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, the police rifle with a scope: tight and dry.",
+   "zh": "带镜步枪",
+   "count": 3
+  },
+  {
+   "name": "bullpup",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, a burst of three from the short old army rifle.",
+   "zh": "三连发短步枪",
+   "count": 3
+  },
+  {
+   "name": "smgp",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, the police submachine gun: small, quick, precise.",
+   "zh": "警用冲锋枪",
+   "count": 3
+  },
+  {
+   "name": "smgb",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, the box machine pistol: cheap, very fast, rattling.",
+   "zh": "方盒冲锋枪",
+   "count": 3
+  },
+  {
+   "name": "pump",
+   "seconds": 1.4,
+   "often": "very often",
+   "what": "A shot by the player himself, the pump shotgun without the pump: a broad heavy slam.",
+   "zh": "泵动霰弹枪",
+   "count": 3
+  },
+  {
+   "name": "auto",
+   "seconds": 1.4,
+   "often": "very often",
+   "what": "A shot by the player himself, the self-loading shotgun: hard, shorter.",
+   "zh": "半自动霰弹枪",
+   "count": 3
+  },
+  {
+   "name": "heavy",
+   "seconds": 1.4,
+   "often": "very often",
+   "what": "A shot by the player himself, the great bolt rifle: the most frightening sound of the game, rolls away through the canyon.",
+   "zh": "重狙击枪",
+   "count": 3
+  },
+  {
+   "name": "light",
+   "seconds": 1.4,
+   "often": "very often",
+   "what": "A shot by the player himself, the hunting rifle: sharp whip crack.",
+   "zh": "轻狙击枪",
+   "count": 3
+  },
+  {
+   "name": "belt",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, one shot of the belt machine gun, joins into a hammering row.",
+   "zh": "机枪",
+   "count": 3
+  },
+  {
+   "name": "duty",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, the duty pistol.",
+   "zh": "警用手枪",
+   "count": 3
+  },
+  {
+   "name": "hand",
+   "seconds": 1.4,
+   "often": "very often",
+   "what": "A shot by the player himself, the hand cannon: enormous for a pistol.",
+   "zh": "大口径手枪",
+   "count": 3
+  },
+  {
+   "name": "old",
+   "seconds": 0.8,
+   "often": "very often",
+   "what": "A shot by the player himself, the old slim pistol.",
+   "zh": "旧手枪",
+   "count": 3
+  },
+  {
+   "name": "far-shot",
+   "seconds": 1.0,
+   "often": "often",
+   "what": "A shot by somebody else at 40 m behind walls: only body and echo.",
+   "zh": "远处枪声",
+   "count": 4
+  },
+  {
+   "name": "empty",
+   "seconds": 0.12,
+   "often": "sometimes",
+   "what": "The trigger clicks, magazine empty.",
+   "zh": "没子弹"
+  },
+  {
+   "name": "mag-out",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "The magazine comes out.",
+   "zh": "取出弹匣",
+   "count": 3
+  },
+  {
+   "name": "mag-in",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "The full magazine locks in.",
+   "zh": "装上弹匣",
+   "count": 3
+  },
+  {
+   "name": "bolt",
+   "seconds": 0.4,
+   "often": "often",
+   "what": "Slide or bolt runs home: ready.",
+   "zh": "上膛",
+   "count": 3
+  },
+  {
+   "name": "bolt-hand",
+   "seconds": 0.8,
+   "often": "often",
+   "what": "The bolt of the great rifle worked by hand.",
+   "zh": "手拉枪栓",
+   "count": 2
+  },
+  {
+   "name": "pump-hand",
+   "seconds": 0.45,
+   "often": "often",
+   "what": "The pump stroke of the shotgun.",
+   "zh": "拉泵",
+   "count": 2
+  },
+  {
+   "name": "shell",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "One shell is pushed in.",
+   "zh": "塞一发霰弹",
+   "count": 3
+  },
+  {
+   "name": "lid",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "The lid of the machine gun opens, belt in, closed.",
+   "zh": "机枪换弹链"
+  },
+  {
+   "name": "draw",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A weapon is taken up.",
+   "zh": "拿出武器",
+   "count": 3
+  },
+  {
+   "name": "aim",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "The weapon goes to the eye; hardly heard.",
+   "zh": "瞄准"
+  },
+  {
+   "name": "case",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "An empty case falls on concrete, soft.",
+   "zh": "弹壳落地",
+   "count": 5
+  },
+  {
+   "name": "knife",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A blade through the air.",
+   "zh": "挥刀",
+   "count": 3
+  },
+  {
+   "name": "knife-hit",
+   "seconds": 0.35,
+   "often": "sometimes",
+   "what": "The blade meets a vest.",
+   "zh": "刀砍中",
+   "count": 2
+  },
+  {
+   "name": "knife-wall",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "The blade meets a wall.",
+   "zh": "刀砍墙",
+   "count": 2
+  },
+  {
+   "name": "hit",
+   "seconds": 0.15,
+   "often": "often",
+   "what": "I have hit somebody: short, dry, satisfying, only for me.",
+   "zh": "打中",
+   "count": 2
+  },
+  {
+   "name": "hit-helmet",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "I have hit the helmet: unmistakable, bright, small.",
+   "zh": "打中头盔",
+   "count": 2
+  },
+  {
+   "name": "out",
+   "seconds": 0.45,
+   "often": "sometimes",
+   "what": "He is out of the round, only for me: a closed, final little sound.",
+   "zh": "打倒对手"
+  },
+  {
+   "name": "hurt",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "I am hit: dull through my own body, no scream.",
+   "zh": "自己中弹",
+   "count": 3
+  },
+  {
+   "name": "low",
+   "seconds": 2.4,
+   "often": "sometimes",
+   "what": "I have little life left: my own heart, slow, soft; goes round without a seam.",
+   "zh": "快不行了",
+   "loop": true
+  },
+  {
+   "name": "strike-concrete",
+   "seconds": 0.4,
+   "often": "very often",
+   "what": "A shot strikes concrete.",
+   "zh": "打在水泥",
+   "count": 4
+  },
+  {
+   "name": "strike-metal",
+   "seconds": 0.5,
+   "often": "often",
+   "what": "A shot strikes steel.",
+   "zh": "打在钢铁",
+   "count": 4
+  },
+  {
+   "name": "strike-wood",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "A shot strikes wood.",
+   "zh": "打在木头",
+   "count": 3
+  },
+  {
+   "name": "strike-glass",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A pane breaks.",
+   "zh": "玻璃碎",
+   "count": 2
+  },
+  {
+   "name": "strike-sand",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A shot strikes sand.",
+   "zh": "打在沙地",
+   "count": 3
+  },
+  {
+   "name": "whiz",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A shot passes close to the head.",
+   "zh": "子弹擦过",
+   "count": 4
+  },
+  {
+   "name": "step-concrete",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A boot on concrete.",
+   "zh": "水泥地脚步",
+   "count": 6
+  },
+  {
+   "name": "step-metal",
+   "seconds": 0.3,
+   "often": "very often",
+   "what": "A boot on a steel grid.",
+   "zh": "铁格脚步",
+   "count": 6
+  },
+  {
+   "name": "step-sand",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A boot in sand.",
+   "zh": "沙地脚步",
+   "count": 6
+  },
+  {
+   "name": "step-tile",
+   "seconds": 0.25,
+   "often": "very often",
+   "what": "A boot on tiles.",
+   "zh": "瓷砖脚步",
+   "count": 6
+  },
+  {
+   "name": "jump",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Cloth and gear at a jump.",
+   "zh": "起跳",
+   "count": 2
+  },
+  {
+   "name": "land",
+   "seconds": 0.35,
+   "often": "often",
+   "what": "Landing with gear.",
+   "zh": "落地",
+   "count": 3
+  },
+  {
+   "name": "ladder",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "A boot on a rung.",
+   "zh": "爬梯",
+   "count": 3
+  },
+  {
+   "name": "crouch",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "Cloth, very soft.",
+   "zh": "蹲下",
+   "count": 2
+  },
+  {
+   "name": "fall",
+   "seconds": 0.8,
+   "often": "sometimes",
+   "what": "A man with gear goes to the ground.",
+   "zh": "倒地",
+   "count": 3
+  },
+  {
+   "name": "ring",
+   "seconds": 0.35,
+   "often": "sometimes",
+   "what": "The ring of a grenade is pulled.",
+   "zh": "拉环"
+  },
+  {
+   "name": "throw",
+   "seconds": 0.3,
+   "often": "sometimes",
+   "what": "Something is thrown.",
+   "zh": "投掷",
+   "count": 2
+  },
+  {
+   "name": "bounce",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A grenade hops on concrete: a warning.",
+   "zh": "手雷弹跳",
+   "count": 3
+  },
+  {
+   "name": "blast",
+   "seconds": 2.4,
+   "often": "rare",
+   "what": "The grenade bursts: short, deep, with room behind it.",
+   "zh": "手雷爆炸",
+   "count": 2
+  },
+  {
+   "name": "smoke",
+   "seconds": 3.0,
+   "often": "sometimes",
+   "what": "The smoke grenade empties itself.",
+   "zh": "烟雾弹"
+  },
+  {
+   "name": "stun",
+   "seconds": 2.2,
+   "often": "rare",
+   "what": "The stun grenade: a hard clap, then the world is dull as under water and comes back. No whistling tone that hurts.",
+   "zh": "震撼弹"
+  },
+  {
+   "name": "bottle",
+   "seconds": 1.2,
+   "often": "sometimes",
+   "what": "The bottle breaks and fire opens.",
+   "zh": "燃烧瓶"
+  },
+  {
+   "name": "burn",
+   "seconds": 4,
+   "often": "sometimes",
+   "what": "Fire on the floor; goes round without a seam.",
+   "zh": "火在烧",
+   "loop": true
+  },
+  {
+   "name": "drill-set",
+   "seconds": 1.6,
+   "often": "rare",
+   "what": "The drill is clamped to the steel door.",
+   "zh": "装上钻机"
+  },
+  {
+   "name": "drill-run",
+   "seconds": 6,
+   "often": "rare",
+   "what": "The drill eats into steel, heard through half the map; goes round without a seam.",
+   "zh": "钻机在钻",
+   "loop": true
+  },
+  {
+   "name": "drill-beat",
+   "seconds": 0.2,
+   "often": "often",
+   "what": "A beat of the drill that comes faster and faster towards the end: how long still?",
+   "zh": "钻机倒计时"
+  },
+  {
+   "name": "drill-off",
+   "seconds": 1.4,
+   "often": "rare",
+   "what": "The police cut the drill off: silence.",
+   "zh": "拆掉钻机"
+  },
+  {
+   "name": "vault",
+   "seconds": 3.5,
+   "often": "rare",
+   "what": "The great door gives way and swings open.",
+   "zh": "金库门打开"
+  },
+  {
+   "name": "buy",
+   "seconds": 0.3,
+   "often": "often",
+   "what": "Something bought.",
+   "zh": "买到"
+  },
+  {
+   "name": "no",
+   "seconds": 0.2,
+   "often": "sometimes",
+   "what": "Not possible.",
+   "zh": "不行"
+  },
+  {
+   "name": "tap",
+   "seconds": 0.08,
+   "often": "often",
+   "what": "A button.",
+   "zh": "按钮"
+  },
+  {
+   "name": "move",
+   "seconds": 0.06,
+   "often": "very often",
+   "what": "The choice moves on.",
+   "zh": "移动选择"
+  },
+  {
+   "name": "round",
+   "seconds": 1.2,
+   "often": "rare",
+   "what": "The round begins.",
+   "zh": "开局"
+  },
+  {
+   "name": "hurry",
+   "seconds": 0.8,
+   "often": "rare",
+   "what": "Only twenty seconds left.",
+   "zh": "时间不多"
+  },
+  {
+   "name": "join",
+   "seconds": 0.4,
+   "often": "sometimes",
+   "what": "Somebody has come into the room.",
+   "zh": "有人进来"
+  },
+  {
+   "name": "voice-mark",
+   "seconds": 0.25,
+   "often": "often",
+   "what": "A comrade marks a place.",
+   "zh": "队友标记"
+  },
+  {
+   "name": "air-canyon",
+   "seconds": 16,
+   "often": "always there, very soft",
+   "what": "Outside: wide canyon, dry wind; goes round without a seam.",
+   "zh": "峡谷的风",
+   "loop": true
+  },
+  {
+   "name": "air-lab",
+   "seconds": 16,
+   "often": "always there, very soft",
+   "what": "Inside: empty corridors, tired lamps, far pipes; goes round without a seam.",
+   "zh": "走廊",
+   "loop": true
+  },
+  {
+   "name": "air-turbine",
+   "seconds": 16,
+   "often": "always there, very soft",
+   "what": "The turbine hall and tunnels: large, damp, metal; goes round without a seam.",
+   "zh": "机房",
+   "loop": true
+  }
+ ]
+}
