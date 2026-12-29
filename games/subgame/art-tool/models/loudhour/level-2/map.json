@@ -1,0 +1,5484 @@
+{
+  "size": [
+    7040,
+    360
+  ],
+  "viewport": [
+    640,
+    360
+  ],
+  "tileSize": 16,
+  "origin": "top left",
+  "order": [
+    "depths except front",
+    "pieces",
+    "tileRuns",
+    "pieces with aboveTiles",
+    "actors",
+    "front"
+  ],
+  "depths": [
+    {
+      "asset": "sky",
+      "scroll": 0.13,
+      "loopX": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "asset": "sun",
+      "scroll": 0.27,
+      "loopX": false,
+      "x": 1294,
+      "y": 44
+    },
+    {
+      "asset": "far",
+      "scroll": 0.36,
+      "loopX": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "asset": "middle",
+      "scroll": 0.55,
+      "loopX": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "asset": "near-back",
+      "scroll": 0.8,
+      "loopX": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "asset": "front",
+      "scroll": 1.18,
+      "loopX": true,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "assets": {
+    "sky": {
+      "file": "sky.png",
+      "cell": [
+        1280,
+        360
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "far": {
+      "file": "far.png",
+      "cell": [
+        1920,
+        360
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "middle": {
+      "file": "middle.png",
+      "cell": [
+        2560,
+        360
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "sun": {
+      "file": "sun.png",
+      "cell": [
+        43,
+        43
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "front": {
+      "file": "front.png",
+      "cell": [
+        3200,
+        360
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "near-back": {
+      "file": "near-back.png",
+      "cell": [
+        3200,
+        360
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bombard-drive": {
+      "file": "vehicles/bombard-drive.png",
+      "cell": [
+        332,
+        184
+      ],
+      "columns": 3,
+      "frames": 6,
+      "fps": 15,
+      "loop": true
+    },
+    "bombard-hit": {
+      "file": "vehicles/bombard-hit.png",
+      "cell": [
+        332,
+        184
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bombard-wreck": {
+      "file": "vehicles/bombard-wreck.png",
+      "cell": [
+        332,
+        184
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bombard-gun": {
+      "file": "vehicles/bombard-gun.png",
+      "cell": [
+        332,
+        184
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bombard-stacks": {
+      "file": "vehicles/bombard-stacks.png",
+      "cell": [
+        332,
+        184
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "west-gate": {
+      "file": "buildings/west-gate.png",
+      "cell": [
+        322,
+        214
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "melons": {
+      "file": "buildings/melons.png",
+      "cell": [
+        238,
+        148
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "dolphin": {
+      "file": "buildings/dolphin.png",
+      "cell": [
+        244,
+        196
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "victory-arch": {
+      "file": "buildings/victory-arch.png",
+      "cell": [
+        345,
+        268
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "citrus": {
+      "file": "buildings/citrus.png",
+      "cell": [
+        192,
+        219
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "weaver": {
+      "file": "buildings/weaver.png",
+      "cell": [
+        223,
+        248
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "glazier": {
+      "file": "buildings/glazier.png",
+      "cell": [
+        207,
+        224
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "stair-tower": {
+      "file": "buildings/stair-tower.png",
+      "cell": [
+        183,
+        223
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "station": {
+      "file": "buildings/station.png",
+      "cell": [
+        178,
+        151
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "dovecote": {
+      "file": "buildings/dovecote.png",
+      "cell": [
+        104,
+        106
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "loggia": {
+      "file": "buildings/loggia.png",
+      "cell": [
+        256,
+        177
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "rugs": {
+      "file": "buildings/rugs.png",
+      "cell": [
+        221,
+        153
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "tram": {
+      "file": "buildings/tram.png",
+      "cell": [
+        230,
+        148
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "pottery": {
+      "file": "buildings/pottery.png",
+      "cell": [
+        170,
+        121
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bombard": {
+      "file": "vehicles/bombard.png",
+      "cell": [
+        332,
+        184
+      ],
+      "columns": 1,
+      "frames": 1,
+      "drive": "bombard-drive",
+      "damage": [
+        "bombard-hit",
+        "bombard-wreck"
+      ],
+      "detachable": [
+        "bombard-gun",
+        "bombard-stacks"
+      ]
+    },
+    "tribune": {
+      "file": "buildings/tribune.png",
+      "cell": [
+        266,
+        184
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "tun": {
+      "file": "buildings/tun.png",
+      "cell": [
+        174,
+        126
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "cistern": {
+      "file": "buildings/cistern.png",
+      "cell": [
+        175,
+        132
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "citrus-half": {
+      "file": "buildings/citrus-half.png",
+      "cell": [
+        192,
+        219
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "citrus-ruined": {
+      "file": "buildings/citrus-ruined.png",
+      "cell": [
+        192,
+        219
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "weaver-half": {
+      "file": "buildings/weaver-half.png",
+      "cell": [
+        223,
+        248
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "weaver-ruined": {
+      "file": "buildings/weaver-ruined.png",
+      "cell": [
+        223,
+        248
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "glazier-half": {
+      "file": "buildings/glazier-half.png",
+      "cell": [
+        207,
+        224
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "glazier-ruined": {
+      "file": "buildings/glazier-ruined.png",
+      "cell": [
+        207,
+        224
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "terrace": {
+      "file": "buildings/terrace.png",
+      "cell": [
+        272,
+        32
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "vault-0": {
+      "file": "buildings/vault-0.png",
+      "cell": [
+        192,
+        176
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "vault-1": {
+      "file": "buildings/vault-1.png",
+      "cell": [
+        192,
+        176
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "vault-2": {
+      "file": "buildings/vault-2.png",
+      "cell": [
+        192,
+        176
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "crate": {
+      "file": "props/crate.png",
+      "cell": [
+        42,
+        42
+      ],
+      "columns": 1,
+      "frames": 1,
+      "onBreak": "crate-break"
+    },
+    "crate-break": {
+      "file": "props/crate-break.png",
+      "cell": [
+        96,
+        96
+      ],
+      "columns": 8,
+      "frames": 8,
+      "whole": 0,
+      "breaking": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "remains": 7,
+      "pivot": [
+        48,
+        96
+      ],
+      "fps": 14
+    },
+    "barrel": {
+      "file": "props/barrel.png",
+      "cell": [
+        39,
+        47
+      ],
+      "columns": 1,
+      "frames": 1,
+      "onBreak": "barrel-break"
+    },
+    "barrel-break": {
+      "file": "props/barrel-break.png",
+      "cell": [
+        96,
+        96
+      ],
+      "columns": 8,
+      "frames": 8,
+      "whole": 0,
+      "breaking": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "remains": 7,
+      "pivot": [
+        48,
+        96
+      ],
+      "fps": 14
+    },
+    "cover": {
+      "file": "props/cover.png",
+      "cell": [
+        64,
+        38
+      ],
+      "columns": 1,
+      "frames": 1,
+      "onBreak": "cover-break"
+    },
+    "cover-break": {
+      "file": "props/cover-break.png",
+      "cell": [
+        96,
+        96
+      ],
+      "columns": 8,
+      "frames": 8,
+      "whole": 0,
+      "breaking": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "remains": 7,
+      "pivot": [
+        48,
+        96
+      ],
+      "fps": 14
+    },
+    "lamp": {
+      "file": "props/lamp.png",
+      "cell": [
+        50,
+        125
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "lantern": {
+      "file": "props/lantern.png",
+      "cell": [
+        20,
+        30
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "post": {
+      "file": "props/post.png",
+      "cell": [
+        42,
+        87
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "save": {
+      "file": "props/save.png",
+      "cell": [
+        50,
+        83
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "wire": {
+      "file": "props/wire.png",
+      "cell": [
+        102,
+        39
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "wine-sign": {
+      "file": "props/wine-sign.png",
+      "cell": [
+        67,
+        79
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "fruit-sign": {
+      "file": "props/fruit-sign.png",
+      "cell": [
+        67,
+        79
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "melon": {
+      "file": "props/melon.png",
+      "cell": [
+        27,
+        23
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "urn": {
+      "file": "props/urn.png",
+      "cell": [
+        30,
+        43
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "glaze": {
+      "file": "props/glaze.png",
+      "cell": [
+        30,
+        43
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "cactus": {
+      "file": "props/cactus.png",
+      "cell": [
+        58,
+        73
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "kilim": {
+      "file": "props/kilim.png",
+      "cell": [
+        54,
+        75
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "fruit-box": {
+      "file": "props/fruit-box.png",
+      "cell": [
+        82,
+        55
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "pots": {
+      "file": "props/pots.png",
+      "cell": [
+        89,
+        43
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bolts": {
+      "file": "props/bolts.png",
+      "cell": [
+        68,
+        63
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bollard": {
+      "file": "props/bollard.png",
+      "cell": [
+        26,
+        46
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "masonry": {
+      "file": "props/masonry.png",
+      "cell": [
+        79,
+        22
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bottles": {
+      "file": "props/bottles.png",
+      "cell": [
+        90,
+        58
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "wheel": {
+      "file": "props/wheel.png",
+      "cell": [
+        48,
+        48
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "seat": {
+      "file": "props/seat.png",
+      "cell": [
+        99,
+        42
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "chain": {
+      "file": "props/chain.png",
+      "cell": [
+        32,
+        84
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bunting": {
+      "file": "props/bunting.png",
+      "cell": [
+        241,
+        54
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "pole": {
+      "file": "props/pole.png",
+      "cell": [
+        9,
+        264
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "tram-wire": {
+      "file": "props/tram-wire.png",
+      "cell": [
+        265,
+        146
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "grain": {
+      "file": "props/grain.png",
+      "cell": [
+        92,
+        35
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "roof-vent": {
+      "file": "props/roof-vent.png",
+      "cell": [
+        33,
+        50
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "sluice": {
+      "file": "props/sluice.png",
+      "cell": [
+        27,
+        27
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "bracket": {
+      "file": "props/bracket.png",
+      "cell": [
+        144,
+        121
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "pole-foot": {
+      "file": "props/pole-foot.png",
+      "cell": [
+        9,
+        280
+      ],
+      "columns": 1,
+      "frames": 1
+    },
+    "pigeon": {
+      "file": "motion/pigeon.png",
+      "cell": [
+        52,
+        42
+      ],
+      "columns": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "rat": {
+      "file": "motion/rat.png",
+      "cell": [
+        47,
+        21
+      ],
+      "columns": 8,
+      "frames": 8,
+      "fps": 14,
+      "loop": true
+    },
+    "smoke": {
+      "file": "motion/smoke.png",
+      "cell": [
+        58,
+        70
+      ],
+      "columns": 12,
+      "frames": 12,
+      "fps": 9,
+      "loop": true
+    },
+    "light": {
+      "file": "motion/light.png",
+      "cell": [
+        28,
+        44
+      ],
+      "columns": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "water": {
+      "file": "motion/water.png",
+      "cell": [
+        96,
+        22
+      ],
+      "columns": 12,
+      "frames": 12,
+      "fps": 12,
+      "loop": true
+    },
+    "flag": {
+      "file": "motion/flag.png",
+      "cell": [
+        69,
+        86
+      ],
+      "columns": 10,
+      "frames": 10,
+      "fps": 10,
+      "loop": true
+    },
+    "pennon": {
+      "file": "motion/pennon.png",
+      "cell": [
+        69,
+        86
+      ],
+      "columns": 10,
+      "frames": 10,
+      "fps": 10,
+      "loop": true
+    },
+    "spring": {
+      "file": "motion/spring.png",
+      "cell": [
+        144,
+        48
+      ],
+      "columns": 8,
+      "frames": 8,
+      "fps": 18,
+      "loop": true
+    },
+    "spray": {
+      "file": "motion/spray.png",
+      "cell": [
+        244,
+        196
+      ],
+      "columns": 12,
+      "frames": 12,
+      "fps": 12,
+      "loop": true
+    },
+    "glint": {
+      "file": "motion/glint.png",
+      "cell": [
+        18,
+        18
+      ],
+      "columns": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "leak": {
+      "file": "motion/leak.png",
+      "cell": [
+        34,
+        46
+      ],
+      "columns": 8,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "tank": {
+      "file": "vehicles/tank.png",
+      "cell": [
+        128,
+        112
+      ],
+      "columns": 7,
+      "frames": 14,
+      "whole": 0,
+      "drive": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hull": 7,
+      "turret": {
+        "left": 8,
+        "upLeft": 9,
+        "up": 10,
+        "upRight": 11,
+        "right": 12
+      },
+      "damaged": 13,
+      "pivot": [
+        64,
+        112
+      ],
+      "fps": 16
+    }
+  },
+  "pieces": [
+    {
+      "asset": "west-gate",
+      "x": 24,
+      "y": 90
+    },
+    {
+      "asset": "station",
+      "x": 384,
+      "y": 153
+    },
+    {
+      "asset": "tram-wire",
+      "x": 566,
+      "y": 133
+    },
+    {
+      "asset": "tram",
+      "x": 592,
+      "y": 156
+    },
+    {
+      "asset": "masonry",
+      "x": 15,
+      "y": 282
+    },
+    {
+      "asset": "wheel",
+      "x": 50,
+      "y": 256
+    },
+    {
+      "asset": "lamp",
+      "x": 319,
+      "y": 179
+    },
+    {
+      "asset": "cover",
+      "x": 541,
+      "y": 266
+    },
+    {
+      "asset": "cactus",
+      "x": 363,
+      "y": 231
+    },
+    {
+      "asset": "crate",
+      "x": 696,
+      "y": 262
+    },
+    {
+      "asset": "barrel",
+      "x": 742,
+      "y": 257
+    },
+    {
+      "asset": "smoke",
+      "x": 720,
+      "y": 132
+    },
+    {
+      "asset": "pigeon",
+      "x": 342,
+      "y": 83,
+      "frame": 6
+    },
+    {
+      "asset": "pole",
+      "x": 827,
+      "y": 40
+    },
+    {
+      "asset": "pole",
+      "x": 1067,
+      "y": 40
+    },
+    {
+      "asset": "pole",
+      "x": 1307,
+      "y": 40
+    },
+    {
+      "asset": "pole",
+      "x": 1547,
+      "y": 40
+    },
+    {
+      "asset": "pole",
+      "x": 1787,
+      "y": 40
+    },
+    {
+      "asset": "pole-foot",
+      "x": 2027,
+      "y": 40
+    },
+    {
+      "asset": "bunting",
+      "x": 832,
+      "y": 45
+    },
+    {
+      "asset": "bunting",
+      "x": 1072,
+      "y": 45
+    },
+    {
+      "asset": "bunting",
+      "x": 1312,
+      "y": 45
+    },
+    {
+      "asset": "bunting",
+      "x": 1552,
+      "y": 45
+    },
+    {
+      "asset": "bunting",
+      "x": 1792,
+      "y": 45
+    },
+    {
+      "asset": "fruit-sign",
+      "x": 845,
+      "y": 225
+    },
+    {
+      "asset": "melons",
+      "x": 946,
+      "y": 156
+    },
+    {
+      "asset": "bracket",
+      "x": 1296,
+      "y": 183
+    },
+    {
+      "asset": "pottery",
+      "x": 1246,
+      "y": 183
+    },
+    {
+      "asset": "rugs",
+      "x": 1504,
+      "y": 151
+    },
+    {
+      "asset": "lamp",
+      "x": 910,
+      "y": 179
+    },
+    {
+      "asset": "kilim",
+      "x": 1547,
+      "y": 227
+    },
+    {
+      "asset": "fruit-box",
+      "x": 876,
+      "y": 249
+    },
+    {
+      "asset": "melon",
+      "x": 936,
+      "y": 281
+    },
+    {
+      "asset": "grain",
+      "x": 1130,
+      "y": 269
+    },
+    {
+      "asset": "post",
+      "x": 1205,
+      "y": 217,
+      "rescue": true
+    },
+    {
+      "asset": "pots",
+      "x": 1381,
+      "y": 261
+    },
+    {
+      "asset": "bolts",
+      "x": 1694,
+      "y": 241
+    },
+    {
+      "asset": "barrel",
+      "x": 1769,
+      "y": 257
+    },
+    {
+      "asset": "pigeon",
+      "x": 1409,
+      "y": 44,
+      "frame": 5
+    },
+    {
+      "asset": "pigeon",
+      "x": 1483,
+      "y": 21,
+      "frame": 3
+    },
+    {
+      "asset": "wine-sign",
+      "x": 1857,
+      "y": 225
+    },
+    {
+      "asset": "save",
+      "x": 1969,
+      "y": 221,
+      "checkpoint": true
+    },
+    {
+      "asset": "glint",
+      "x": 1986,
+      "y": 227
+    },
+    {
+      "asset": "spring",
+      "x": 1296,
+      "y": 153,
+      "collision": "bounce",
+      "top": 160,
+      "width": 144
+    },
+    {
+      "asset": "vault-0",
+      "x": 2080,
+      "y": 144
+    },
+    {
+      "asset": "vault-1",
+      "x": 2272,
+      "y": 144
+    },
+    {
+      "asset": "vault-0",
+      "x": 2464,
+      "y": 144
+    },
+    {
+      "asset": "vault-2",
+      "x": 2656,
+      "y": 144
+    },
+    {
+      "asset": "vault-1",
+      "x": 2848,
+      "y": 144
+    },
+    {
+      "asset": "vault-2",
+      "x": 3040,
+      "y": 144
+    },
+    {
+      "asset": "vault-0",
+      "x": 3232,
+      "y": 144
+    },
+    {
+      "asset": "vault-1",
+      "x": 3424,
+      "y": 144
+    },
+    {
+      "asset": "vault-0",
+      "x": 3616,
+      "y": 144
+    },
+    {
+      "asset": "chain",
+      "x": 2256,
+      "y": 150
+    },
+    {
+      "asset": "lantern",
+      "x": 2262,
+      "y": 218
+    },
+    {
+      "asset": "light",
+      "x": 2454,
+      "y": 276,
+      "frame": 2
+    },
+    {
+      "asset": "chain",
+      "x": 2640,
+      "y": 150
+    },
+    {
+      "asset": "lantern",
+      "x": 2646,
+      "y": 218
+    },
+    {
+      "asset": "light",
+      "x": 2838,
+      "y": 276,
+      "frame": 4
+    },
+    {
+      "asset": "chain",
+      "x": 3024,
+      "y": 150
+    },
+    {
+      "asset": "lantern",
+      "x": 3030,
+      "y": 218
+    },
+    {
+      "asset": "light",
+      "x": 3222,
+      "y": 276,
+      "frame": 6
+    },
+    {
+      "asset": "chain",
+      "x": 3408,
+      "y": 150
+    },
+    {
+      "asset": "lantern",
+      "x": 3414,
+      "y": 218
+    },
+    {
+      "asset": "light",
+      "x": 3606,
+      "y": 276,
+      "frame": 1
+    },
+    {
+      "asset": "chain",
+      "x": 3792,
+      "y": 150
+    },
+    {
+      "asset": "lantern",
+      "x": 3798,
+      "y": 218
+    },
+    {
+      "asset": "bottles",
+      "x": 2042,
+      "y": 262
+    },
+    {
+      "asset": "bottles",
+      "x": 2180,
+      "y": 262
+    },
+    {
+      "asset": "bottles",
+      "x": 2740,
+      "y": 262
+    },
+    {
+      "asset": "bottles",
+      "x": 3340,
+      "y": 262
+    },
+    {
+      "asset": "tun",
+      "x": 2277,
+      "y": 194
+    },
+    {
+      "asset": "tun",
+      "x": 2569,
+      "y": 194
+    },
+    {
+      "asset": "tun",
+      "x": 3251,
+      "y": 194
+    },
+    {
+      "asset": "cistern",
+      "x": 2933,
+      "y": 188
+    },
+    {
+      "asset": "leak",
+      "x": 2942,
+      "y": 251
+    },
+    {
+      "asset": "sluice",
+      "x": 2792,
+      "y": 333,
+      "aboveTiles": true
+    },
+    {
+      "asset": "sluice",
+      "x": 3197,
+      "y": 333,
+      "aboveTiles": true
+    },
+    {
+      "asset": "water",
+      "x": 2816,
+      "y": 338,
+      "aboveTiles": true
+    },
+    {
+      "asset": "water",
+      "x": 2912,
+      "y": 338,
+      "aboveTiles": true
+    },
+    {
+      "asset": "water",
+      "x": 3008,
+      "y": 338,
+      "aboveTiles": true
+    },
+    {
+      "asset": "water",
+      "x": 3104,
+      "y": 338,
+      "aboveTiles": true
+    },
+    {
+      "asset": "barrel",
+      "x": 2131,
+      "y": 273
+    },
+    {
+      "asset": "barrel",
+      "x": 2241,
+      "y": 273
+    },
+    {
+      "asset": "crate",
+      "x": 2460,
+      "y": 278
+    },
+    {
+      "asset": "barrel",
+      "x": 2496,
+      "y": 273
+    },
+    {
+      "asset": "pots",
+      "x": 3142,
+      "y": 277
+    },
+    {
+      "asset": "post",
+      "x": 3470,
+      "y": 233,
+      "rescue": true
+    },
+    {
+      "asset": "bottles",
+      "x": 3555,
+      "y": 262
+    },
+    {
+      "asset": "rat",
+      "x": 2169,
+      "y": 300
+    },
+    {
+      "asset": "rat",
+      "x": 2410,
+      "y": 300,
+      "frame": 2
+    },
+    {
+      "asset": "rat",
+      "x": 2890,
+      "y": 300,
+      "frame": 4
+    },
+    {
+      "asset": "rat",
+      "x": 3082,
+      "y": 300,
+      "frame": 7
+    },
+    {
+      "asset": "rat",
+      "x": 3420,
+      "y": 300,
+      "frame": 3
+    },
+    {
+      "asset": "rat",
+      "x": 3591,
+      "y": 300,
+      "frame": 1
+    },
+    {
+      "asset": "stair-tower",
+      "x": 3676,
+      "y": 97
+    },
+    {
+      "asset": "dovecote",
+      "x": 2178,
+      "y": 38
+    },
+    {
+      "asset": "terrace",
+      "x": 2496,
+      "y": 112
+    },
+    {
+      "asset": "dovecote",
+      "x": 3087,
+      "y": 38
+    },
+    {
+      "asset": "roof-vent",
+      "x": 3608,
+      "y": 94
+    },
+    {
+      "asset": "barrel",
+      "x": 2079,
+      "y": 97
+    },
+    {
+      "asset": "pennon",
+      "x": 2136,
+      "y": 58
+    },
+    {
+      "asset": "cactus",
+      "x": 2618,
+      "y": 39
+    },
+    {
+      "asset": "pots",
+      "x": 2987,
+      "y": 101
+    },
+    {
+      "asset": "post",
+      "x": 3216,
+      "y": 57,
+      "rescue": true
+    },
+    {
+      "asset": "crate",
+      "x": 3274,
+      "y": 102
+    },
+    {
+      "asset": "pennon",
+      "x": 3512,
+      "y": 58,
+      "frame": 3
+    },
+    {
+      "asset": "masonry",
+      "x": 3600,
+      "y": 122
+    },
+    {
+      "asset": "roof-vent",
+      "x": 2499,
+      "y": 62
+    },
+    {
+      "asset": "smoke",
+      "x": 2506,
+      "y": 1,
+      "frame": 3
+    },
+    {
+      "asset": "pigeon",
+      "x": 2115,
+      "y": 13,
+      "frame": 7
+    },
+    {
+      "asset": "pigeon",
+      "x": 2345,
+      "y": 37,
+      "frame": 6
+    },
+    {
+      "asset": "pigeon",
+      "x": 2746,
+      "y": 4
+    },
+    {
+      "asset": "pigeon",
+      "x": 2810,
+      "y": 38,
+      "frame": 3
+    },
+    {
+      "asset": "pigeon",
+      "x": 3001,
+      "y": 41,
+      "frame": 2
+    },
+    {
+      "asset": "pigeon",
+      "x": 3191,
+      "y": 27,
+      "frame": 5
+    },
+    {
+      "asset": "pigeon",
+      "x": 3253,
+      "y": 9,
+      "frame": 6
+    },
+    {
+      "asset": "pigeon",
+      "x": 3557,
+      "y": 38,
+      "frame": 7
+    },
+    {
+      "asset": "spring",
+      "x": 2352,
+      "y": 137,
+      "collision": "bounce",
+      "top": 144,
+      "width": 144
+    },
+    {
+      "asset": "spring",
+      "x": 2768,
+      "y": 137,
+      "collision": "bounce",
+      "top": 144,
+      "width": 144
+    },
+    {
+      "asset": "spring",
+      "x": 3344,
+      "y": 137,
+      "collision": "bounce",
+      "top": 144,
+      "width": 144
+    },
+    {
+      "asset": "masonry",
+      "x": 3808,
+      "y": 282
+    },
+    {
+      "asset": "lamp",
+      "x": 3895,
+      "y": 179
+    },
+    {
+      "asset": "save",
+      "x": 3944,
+      "y": 221,
+      "checkpoint": true
+    },
+    {
+      "asset": "glint",
+      "x": 3961,
+      "y": 227
+    },
+    {
+      "asset": "loggia",
+      "x": 4042,
+      "y": 127
+    },
+    {
+      "asset": "dolphin",
+      "x": 4346,
+      "y": 108
+    },
+    {
+      "asset": "spray",
+      "x": 4346,
+      "y": 108
+    },
+    {
+      "asset": "loggia",
+      "x": 4662,
+      "y": 127
+    },
+    {
+      "asset": "wire",
+      "x": 4232,
+      "y": 265
+    },
+    {
+      "asset": "seat",
+      "x": 4548,
+      "y": 262
+    },
+    {
+      "asset": "lamp",
+      "x": 4614,
+      "y": 179
+    },
+    {
+      "asset": "crate",
+      "x": 4812,
+      "y": 262
+    },
+    {
+      "asset": "cactus",
+      "x": 4877,
+      "y": 231
+    },
+    {
+      "asset": "pigeon",
+      "x": 4300,
+      "y": 73,
+      "frame": 7
+    },
+    {
+      "asset": "pigeon",
+      "x": 4520,
+      "y": 38,
+      "frame": 4
+    },
+    {
+      "asset": "tank",
+      "x": 4662,
+      "y": 192
+    },
+    {
+      "asset": "smoke",
+      "x": 4750,
+      "y": 197,
+      "frame": 5
+    },
+    {
+      "asset": "lamp",
+      "x": 4981,
+      "y": 179
+    },
+    {
+      "asset": "urn",
+      "x": 5037,
+      "y": 261
+    },
+    {
+      "asset": "glaze",
+      "x": 5012,
+      "y": 261
+    },
+    {
+      "asset": "citrus",
+      "x": 5120,
+      "y": 85
+    },
+    {
+      "asset": "weaver-half",
+      "x": 5360,
+      "y": 56
+    },
+    {
+      "asset": "glazier-ruined",
+      "x": 5616,
+      "y": 80
+    },
+    {
+      "asset": "smoke",
+      "x": 5679,
+      "y": 207,
+      "frame": 3
+    },
+    {
+      "asset": "smoke",
+      "x": 5482,
+      "y": 106,
+      "frame": 7
+    },
+    {
+      "asset": "masonry",
+      "x": 5080,
+      "y": 282
+    },
+    {
+      "asset": "pots",
+      "x": 5282,
+      "y": 261
+    },
+    {
+      "asset": "wire",
+      "x": 5360,
+      "y": 265
+    },
+    {
+      "asset": "wheel",
+      "x": 5593,
+      "y": 256
+    },
+    {
+      "asset": "masonry",
+      "x": 5735,
+      "y": 282
+    },
+    {
+      "asset": "cover",
+      "x": 5843,
+      "y": 266
+    },
+    {
+      "asset": "post",
+      "x": 5932,
+      "y": 217,
+      "rescue": true
+    },
+    {
+      "asset": "save",
+      "x": 6012,
+      "y": 221,
+      "checkpoint": true
+    },
+    {
+      "asset": "glint",
+      "x": 6029,
+      "y": 227
+    },
+    {
+      "asset": "lamp",
+      "x": 6112,
+      "y": 179
+    },
+    {
+      "asset": "flag",
+      "x": 6187,
+      "y": 218
+    },
+    {
+      "asset": "seat",
+      "x": 6214,
+      "y": 262
+    },
+    {
+      "asset": "tribune",
+      "x": 6326,
+      "y": 120
+    },
+    {
+      "asset": "victory-arch",
+      "x": 6660,
+      "y": 36
+    },
+    {
+      "asset": "bollard",
+      "x": 6579,
+      "y": 258
+    },
+    {
+      "asset": "flag",
+      "x": 6952,
+      "y": 218,
+      "frame": 4
+    },
+    {
+      "asset": "flag",
+      "x": 6348,
+      "y": 122,
+      "frame": 3
+    },
+    {
+      "asset": "flag",
+      "x": 6530,
+      "y": 122,
+      "frame": 6
+    },
+    {
+      "asset": "bollard",
+      "x": 6080,
+      "y": 258
+    },
+    {
+      "asset": "bollard",
+      "x": 6261,
+      "y": 258
+    },
+    {
+      "asset": "bombard",
+      "x": 6612,
+      "y": 120
+    },
+    {
+      "asset": "smoke",
+      "x": 6885,
+      "y": 88,
+      "frame": 3
+    },
+    {
+      "asset": "smoke",
+      "x": 6905,
+      "y": 105,
+      "frame": 8
+    }
+  ],
+  "tileRuns": [
+    {
+      "atlas": "street",
+      "x": 0,
+      "y": 304,
+      "ids": [
+        5,
+        5,
+        1,
+        6,
+        1,
+        4,
+        5,
+        5,
+        5,
+        1,
+        1,
+        5,
+        6,
+        6,
+        1,
+        6,
+        6,
+        5,
+        5,
+        1,
+        6,
+        5,
+        1,
+        1,
+        5,
+        4,
+        5,
+        4,
+        6,
+        3,
+        6,
+        1,
+        5,
+        4,
+        5,
+        1,
+        4,
+        5,
+        1,
+        5,
+        1,
+        1,
+        3,
+        3,
+        1,
+        5,
+        1,
+        1,
+        6,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        6,
+        1,
+        6,
+        5,
+        6,
+        6,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        1,
+        3,
+        3,
+        6,
+        3,
+        4,
+        5,
+        1,
+        1,
+        6,
+        5,
+        4,
+        4,
+        1,
+        3,
+        6,
+        6,
+        1,
+        5,
+        1,
+        4,
+        1,
+        4,
+        1,
+        3,
+        4,
+        5,
+        4,
+        1,
+        1,
+        3,
+        5,
+        1,
+        3,
+        6,
+        3,
+        5,
+        4,
+        1,
+        6,
+        5,
+        1,
+        1,
+        1,
+        5,
+        1,
+        1,
+        1,
+        4,
+        6,
+        6,
+        1,
+        6,
+        1,
+        1,
+        5,
+        5
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 0,
+      "y": 320,
+      "ids": [
+        22,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        40,
+        41,
+        32,
+        33,
+        34,
+        35,
+        32,
+        33,
+        34,
+        35,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        32,
+        33,
+        40,
+        41,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41,
+        36,
+        37,
+        34,
+        35,
+        34,
+        35,
+        34,
+        35,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        34,
+        35,
+        40,
+        41,
+        32,
+        33,
+        32,
+        33,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        15
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 0,
+      "y": 336,
+      "ids": [
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        36,
+        37,
+        38,
+        39,
+        32,
+        33,
+        34,
+        35,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        32,
+        33,
+        38,
+        39,
+        32,
+        33,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        38,
+        39,
+        40,
+        41,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        34,
+        35,
+        40,
+        41,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        38,
+        39
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 0,
+      "y": 352,
+      "ids": [
+        9,
+        32,
+        33,
+        32,
+        33,
+        38,
+        39,
+        32,
+        33,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        38,
+        39,
+        36,
+        37,
+        38,
+        39,
+        34,
+        35,
+        36,
+        37,
+        34,
+        35,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        38,
+        39,
+        36,
+        37,
+        34,
+        35,
+        32,
+        33,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        38,
+        39,
+        32,
+        33,
+        34,
+        35,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        38,
+        39,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        32,
+        33,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        38,
+        39,
+        36,
+        37,
+        34,
+        35,
+        9
+      ]
+    },
+    {
+      "atlas": "cellar",
+      "x": 2032,
+      "y": 320,
+      "ids": [
+        1,
+        6,
+        1,
+        1,
+        1,
+        5,
+        1,
+        3,
+        5,
+        5,
+        4,
+        1,
+        4,
+        4,
+        5,
+        3,
+        1,
+        1,
+        5,
+        3,
+        5,
+        5,
+        3,
+        1,
+        1,
+        3,
+        5,
+        5,
+        5,
+        1,
+        4,
+        1,
+        4,
+        5,
+        5,
+        1,
+        4,
+        4,
+        3,
+        1,
+        1,
+        1,
+        3,
+        5,
+        5,
+        6,
+        6,
+        1,
+        3,
+        3,
+        5,
+        1,
+        1,
+        5,
+        6,
+        5,
+        1,
+        6,
+        1,
+        6,
+        1,
+        5,
+        1,
+        1,
+        5,
+        6,
+        6,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        6,
+        1,
+        3,
+        4,
+        1,
+        4,
+        1,
+        1,
+        5,
+        6,
+        4,
+        4,
+        1,
+        1,
+        1,
+        4,
+        5,
+        1,
+        3,
+        1,
+        1,
+        5,
+        1,
+        5,
+        3,
+        6,
+        6,
+        1,
+        3,
+        3,
+        5,
+        1,
+        1,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "atlas": "cellar",
+      "x": 2032,
+      "y": 336,
+      "ids": [
+        8,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        40,
+        41,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        34,
+        35,
+        34,
+        35,
+        36,
+        37,
+        40,
+        41,
+        34,
+        35,
+        32,
+        33,
+        36,
+        37,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        32,
+        33,
+        38,
+        39,
+        36,
+        37,
+        40,
+        41,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        34,
+        35,
+        36,
+        37,
+        11
+      ]
+    },
+    {
+      "atlas": "cellar",
+      "x": 2032,
+      "y": 352,
+      "ids": [
+        36,
+        37,
+        38,
+        39,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        34,
+        35,
+        40,
+        41,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        34,
+        35,
+        40,
+        41,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        36,
+        37,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 3808,
+      "y": 304,
+      "ids": [
+        5,
+        5,
+        6,
+        4,
+        1,
+        4,
+        5,
+        5,
+        1,
+        5,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        3,
+        1,
+        1,
+        3,
+        5,
+        1,
+        1,
+        1,
+        5,
+        1,
+        1,
+        1,
+        5,
+        5,
+        6,
+        1,
+        3,
+        6,
+        1,
+        4,
+        1,
+        3,
+        5,
+        5,
+        5,
+        1,
+        1,
+        4,
+        4,
+        1,
+        1,
+        6,
+        4,
+        1,
+        1,
+        3,
+        1,
+        3,
+        3,
+        5,
+        3,
+        1,
+        5,
+        1,
+        6,
+        1,
+        1,
+        1,
+        6,
+        3,
+        1,
+        5,
+        3,
+        6,
+        6,
+        5
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 3808,
+      "y": 320,
+      "ids": [
+        11,
+        44,
+        45,
+        36,
+        37,
+        36,
+        37,
+        40,
+        41,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        44,
+        45,
+        32,
+        33,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        40,
+        41,
+        36,
+        37,
+        32,
+        33,
+        44,
+        45,
+        32,
+        33,
+        34,
+        35,
+        32,
+        33,
+        38,
+        39,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        44,
+        45,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        44,
+        45
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 3808,
+      "y": 336,
+      "ids": [
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        34,
+        35,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        38,
+        39,
+        40,
+        41,
+        38,
+        39,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        34,
+        35,
+        32,
+        33,
+        8
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 3808,
+      "y": 352,
+      "ids": [
+        13,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        34,
+        35,
+        38,
+        39,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        36,
+        37,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        38,
+        39,
+        32,
+        33
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 5008,
+      "y": 304,
+      "ids": [
+        6,
+        3,
+        6,
+        4,
+        1,
+        1,
+        3,
+        4,
+        5,
+        3,
+        1,
+        5,
+        3,
+        5,
+        3,
+        1,
+        5,
+        5,
+        4,
+        1,
+        3,
+        3,
+        3,
+        5,
+        5,
+        1,
+        4,
+        3,
+        3,
+        1,
+        1,
+        3,
+        3,
+        1,
+        4,
+        4,
+        1,
+        1,
+        1,
+        4,
+        1,
+        5,
+        1,
+        5,
+        3,
+        4,
+        5,
+        1,
+        3,
+        5,
+        1,
+        4,
+        3,
+        4,
+        3,
+        1,
+        1,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        1,
+        1
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 5008,
+      "y": 320,
+      "ids": [
+        14,
+        36,
+        37,
+        38,
+        39,
+        34,
+        35,
+        40,
+        41,
+        38,
+        39,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        36,
+        37,
+        32,
+        33,
+        38,
+        39,
+        38,
+        39,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41,
+        38,
+        39,
+        38,
+        39,
+        34,
+        35,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        40,
+        41,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        10
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 5008,
+      "y": 336,
+      "ids": [
+        38,
+        39,
+        38,
+        39,
+        34,
+        35,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        32,
+        33,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        36,
+        37,
+        40,
+        41,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 5008,
+      "y": 352,
+      "ids": [
+        15,
+        36,
+        37,
+        38,
+        39,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        36,
+        37,
+        36,
+        37,
+        34,
+        35,
+        38,
+        39,
+        34,
+        35,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        10
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 6064,
+      "y": 304,
+      "ids": [
+        3,
+        3,
+        4,
+        1,
+        1,
+        5,
+        1,
+        3,
+        4,
+        5,
+        6,
+        4,
+        3,
+        1,
+        1,
+        4,
+        1,
+        5,
+        4,
+        4,
+        1,
+        3,
+        5,
+        4,
+        6,
+        1,
+        1,
+        6,
+        5,
+        1,
+        5,
+        4,
+        5,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        4,
+        3,
+        6,
+        6,
+        5,
+        5,
+        1,
+        6,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        6,
+        4,
+        4,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 6064,
+      "y": 320,
+      "ids": [
+        15,
+        44,
+        45,
+        32,
+        33,
+        38,
+        39,
+        40,
+        41,
+        38,
+        39,
+        34,
+        35,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        44,
+        45,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        32,
+        33,
+        32,
+        33,
+        40,
+        41,
+        32,
+        33,
+        32,
+        33,
+        44,
+        45,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        32,
+        33,
+        38,
+        39,
+        32,
+        33,
+        36,
+        37,
+        44,
+        45,
+        38,
+        39,
+        34,
+        35
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 6064,
+      "y": 336,
+      "ids": [
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        38,
+        39,
+        40,
+        41,
+        32,
+        33,
+        38,
+        39,
+        36,
+        37,
+        34,
+        35,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        42,
+        43,
+        46,
+        47,
+        32,
+        33,
+        40,
+        41,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        46,
+        47,
+        42,
+        43,
+        42,
+        43,
+        17
+      ]
+    },
+    {
+      "atlas": "marble",
+      "x": 6064,
+      "y": 352,
+      "ids": [
+        9,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        32,
+        33,
+        32,
+        33,
+        32,
+        33,
+        36,
+        37,
+        34,
+        35,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33,
+        34,
+        35,
+        32,
+        33,
+        34,
+        35,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        38,
+        39,
+        32,
+        33,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        36,
+        37,
+        32,
+        33,
+        36,
+        37,
+        32,
+        33,
+        32,
+        33
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 2016,
+      "y": 304,
+      "ids": [
+        24
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 2016,
+      "y": 320,
+      "ids": [
+        25
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 2016,
+      "y": 336,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 2016,
+      "y": 352,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 3792,
+      "y": 304,
+      "ids": [
+        26
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 3792,
+      "y": 320,
+      "ids": [
+        27
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 3792,
+      "y": 336,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "atlas": "street",
+      "x": 3792,
+      "y": 352,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 80,
+      "y": 144,
+      "ids": [
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 144,
+      "ids": [
+        24,
+        25
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 160,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 176,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 192,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 208,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 224,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 240,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 256,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 272,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 256,
+      "y": 288,
+      "ids": [
+        28,
+        29
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 592,
+      "y": 192,
+      "ids": [
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 800,
+      "y": 192,
+      "ids": [
+        24,
+        25
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 800,
+      "y": 208,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 800,
+      "y": 224,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 800,
+      "y": 240,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 800,
+      "y": 256,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 800,
+      "y": 272,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 800,
+      "y": 288,
+      "ids": [
+        28,
+        29
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 944,
+      "y": 176,
+      "ids": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 176,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 192,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 208,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 224,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 240,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 256,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 272,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1168,
+      "y": 288,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1504,
+      "y": 160,
+      "ids": [
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 160,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 176,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 192,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 208,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 224,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 240,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 256,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 272,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1472,
+      "y": 288,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1808,
+      "y": 224,
+      "ids": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 144,
+      "ids": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2496,
+      "y": 112,
+      "ids": [
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2912,
+      "y": 144,
+      "ids": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3488,
+      "y": 144,
+      "ids": [
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        11,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 144,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 160,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 176,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 192,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 208,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 224,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 240,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 256,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 272,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 1936,
+      "y": 288,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 144,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 160,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 176,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 192,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 208,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 224,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 240,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 256,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 272,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 288,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 2048,
+      "y": 304,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3696,
+      "y": 224,
+      "ids": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3856,
+      "y": 224,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3856,
+      "y": 240,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3856,
+      "y": 256,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3856,
+      "y": 272,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3856,
+      "y": 288,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3728,
+      "y": 144,
+      "ids": [
+        0,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3776,
+      "y": 144,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3776,
+      "y": 160,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3776,
+      "y": 176,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3776,
+      "y": 192,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 3776,
+      "y": 208,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4032,
+      "y": 208,
+      "ids": [
+        12,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        14
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4000,
+      "y": 208,
+      "ids": [
+        24,
+        25
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4000,
+      "y": 224,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4000,
+      "y": 240,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4000,
+      "y": 256,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4000,
+      "y": 272,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4000,
+      "y": 288,
+      "ids": [
+        28,
+        29
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4672,
+      "y": 208,
+      "ids": [
+        12,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        14
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4912,
+      "y": 208,
+      "ids": [
+        24,
+        25
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4912,
+      "y": 224,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4912,
+      "y": 240,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4912,
+      "y": 256,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4912,
+      "y": 272,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 4912,
+      "y": 288,
+      "ids": [
+        28,
+        29
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5104,
+      "y": 208,
+      "ids": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        7,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5072,
+      "y": 208,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5072,
+      "y": 224,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5072,
+      "y": 240,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5072,
+      "y": 256,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5072,
+      "y": 272,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5072,
+      "y": 288,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5360,
+      "y": 208,
+      "ids": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5488,
+      "y": 208,
+      "ids": [
+        16,
+        17
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5488,
+      "y": 224,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5488,
+      "y": 240,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5488,
+      "y": 256,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5488,
+      "y": 272,
+      "ids": [
+        18,
+        19
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 5488,
+      "y": 288,
+      "ids": [
+        20,
+        21
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 6320,
+      "y": 208,
+      "ids": [
+        12,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        14
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 6288,
+      "y": 208,
+      "ids": [
+        24,
+        25
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 6288,
+      "y": 224,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 6288,
+      "y": 240,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 6288,
+      "y": 256,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 6288,
+      "y": 272,
+      "ids": [
+        26,
+        27
+      ]
+    },
+    {
+      "atlas": "platform",
+      "x": 6288,
+      "y": 288,
+      "ids": [
+        28,
+        29
+      ]
+    }
+  ],
+  "ground": [
+    {
+      "x0": 0,
+      "x1": 2016,
+      "y0": 304,
+      "y1": 304
+    },
+    {
+      "x0": 2016,
+      "x1": 2032,
+      "y0": 304,
+      "y1": 320
+    },
+    {
+      "x0": 2032,
+      "x1": 3792,
+      "y0": 320,
+      "y1": 320
+    },
+    {
+      "x0": 3792,
+      "x1": 3808,
+      "y0": 320,
+      "y1": 304
+    },
+    {
+      "x0": 3808,
+      "x1": 7040,
+      "y0": 304,
+      "y1": 304
+    }
+  ],
+  "routes": {
+    "fork": [
+      1936,
+      304
+    ],
+    "roof": [
+      [
+        1936,
+        144
+      ],
+      [
+        2352,
+        144
+      ],
+      [
+        2496,
+        112
+      ],
+      [
+        2768,
+        144
+      ],
+      [
+        3344,
+        144
+      ],
+      [
+        3776,
+        144
+      ],
+      [
+        3776,
+        224
+      ],
+      [
+        3856,
+        224
+      ]
+    ],
+    "cellar": [
+      [
+        2032,
+        320
+      ],
+      [
+        3792,
+        320
+      ]
+    ],
+    "merge": [
+      3888,
+      304
+    ]
+  },
+  "prisoners": [
+    [
+      1205,
+      304
+    ],
+    [
+      3470,
+      320
+    ],
+    [
+      3216,
+      144
+    ],
+    [
+      5932,
+      304
+    ]
+  ],
+  "houses": {
+    "citrus": {
+      "x": 5120,
+      "baseline": 304,
+      "states": [
+        "citrus",
+        "citrus-half",
+        "citrus-ruined"
+      ]
+    },
+    "weaver": {
+      "x": 5360,
+      "baseline": 304,
+      "states": [
+        "weaver",
+        "weaver-half",
+        "weaver-ruined"
+      ]
+    },
+    "glazier": {
+      "x": 5616,
+      "baseline": 304,
+      "states": [
+        "glazier",
+        "glazier-half",
+        "glazier-ruined"
+      ]
+    }
+  },
+  "encounters": [
+    {
+      "name": "Last tram",
+      "x": 72,
+      "y": 304,
+      "spawns": [
+        {
+          "actor": "rifle",
+          "x": 140,
+          "y": 144
+        },
+        {
+          "actor": "sabre",
+          "x": 386,
+          "y": 304
+        },
+        {
+          "actor": "shield",
+          "x": 535,
+          "y": 304
+        },
+        {
+          "actor": "officer",
+          "x": 685,
+          "y": 192
+        }
+      ]
+    },
+    {
+      "name": "Melon sellers",
+      "x": 915,
+      "y": 304,
+      "spawns": [
+        {
+          "actor": "rifle",
+          "x": 1022,
+          "y": 176
+        },
+        {
+          "actor": "rifle",
+          "x": 1321,
+          "y": 304
+        },
+        {
+          "actor": "rocket",
+          "x": 1590,
+          "y": 160
+        },
+        {
+          "actor": "sabre",
+          "x": 1531,
+          "y": 304
+        }
+      ]
+    },
+    {
+      "name": "Upper route",
+      "x": 2128,
+      "y": 144,
+      "spawns": [
+        {
+          "actor": "rifle",
+          "x": 2252,
+          "y": 144
+        },
+        {
+          "actor": "sabre",
+          "x": 2545,
+          "y": 112
+        },
+        {
+          "actor": "shield",
+          "x": 3010,
+          "y": 144
+        },
+        {
+          "actor": "rocket",
+          "x": 3580,
+          "y": 144
+        }
+      ],
+      "route": "roof"
+    },
+    {
+      "name": "Lower route",
+      "x": 2096,
+      "y": 320,
+      "spawns": [
+        {
+          "actor": "rifle",
+          "x": 2205,
+          "y": 320
+        },
+        {
+          "actor": "officer",
+          "x": 2456,
+          "y": 320
+        },
+        {
+          "actor": "sabre",
+          "x": 2814,
+          "y": 320
+        },
+        {
+          "actor": "shield",
+          "x": 3110,
+          "y": 320
+        },
+        {
+          "actor": "rifle",
+          "x": 3518,
+          "y": 320
+        }
+      ],
+      "route": "cellar"
+    },
+    {
+      "name": "Fountain ambush",
+      "x": 4060,
+      "y": 304,
+      "spawns": [
+        {
+          "actor": "rocket",
+          "x": 4140,
+          "y": 208
+        },
+        {
+          "actor": "sabre",
+          "x": 4376,
+          "y": 304
+        },
+        {
+          "actor": "officer",
+          "x": 4752,
+          "y": 208
+        }
+      ],
+      "midboss": "armoured column",
+      "vehicle": {
+        "asset": "tank",
+        "x": 4662,
+        "y": 304,
+        "availableAfter": "Fountain ambush"
+      },
+      "arena": [
+        4016,
+        4936
+      ]
+    },
+    {
+      "name": "Breach",
+      "x": 5024,
+      "y": 304,
+      "spawns": [
+        {
+          "actor": "rifle",
+          "x": 5220,
+          "y": 208
+        },
+        {
+          "actor": "officer",
+          "x": 5350,
+          "y": 304
+        },
+        {
+          "actor": "shield",
+          "x": 5580,
+          "y": 304
+        },
+        {
+          "actor": "rocket",
+          "x": 5730,
+          "y": 304
+        }
+      ],
+      "chase": {
+        "asset": "bombard",
+        "from": 6064,
+        "to": 5072,
+        "breakOrder": [
+          "glazier",
+          "weaver",
+          "citrus"
+        ]
+      }
+    },
+    {
+      "name": "Parade ground",
+      "x": 6224,
+      "y": 304,
+      "spawns": [
+        {
+          "actor": "officer",
+          "x": 6460,
+          "y": 208
+        }
+      ],
+      "boss": "bombard",
+      "arena": [
+        6144,
+        7040
+      ],
+      "lockCamera": [
+        6400,
+        0
+      ],
+      "bossPosition": [
+        6612,
+        304
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "x": 0,
+      "actors": [
+        [
+          "rosa",
+          175,
+          304
+        ],
+        [
+          "tech",
+          122,
+          144
+        ],
+        [
+          "sabre",
+          386,
+          304
+        ],
+        [
+          "rifle",
+          470,
+          304
+        ]
+      ]
+    },
+    {
+      "x": 904,
+      "actors": [
+        [
+          "rosa",
+          997,
+          176
+        ],
+        [
+          "guard",
+          1094,
+          304
+        ],
+        [
+          "rifle",
+          1235,
+          304
+        ],
+        [
+          "officer",
+          1335,
+          160
+        ],
+        [
+          "shield",
+          1423,
+          304
+        ]
+      ]
+    },
+    {
+      "x": 1472,
+      "actors": [
+        [
+          "heavy",
+          1772,
+          304
+        ],
+        [
+          "rosa",
+          1600,
+          160
+        ],
+        [
+          "sabre",
+          1888,
+          304
+        ],
+        [
+          "rifle",
+          1856,
+          224
+        ],
+        [
+          "rocket",
+          1985,
+          144
+        ]
+      ]
+    },
+    {
+      "x": 2112,
+      "actors": [
+        [
+          "run2",
+          2290,
+          144
+        ],
+        [
+          "tech",
+          2402,
+          144
+        ],
+        [
+          "rifle",
+          2531,
+          112
+        ],
+        [
+          "sabre",
+          2669,
+          112
+        ],
+        [
+          "heavy",
+          2175,
+          320
+        ],
+        [
+          "shield",
+          2378,
+          320
+        ],
+        [
+          "rifle",
+          2546,
+          320
+        ]
+      ]
+    },
+    {
+      "x": 2864,
+      "actors": [
+        [
+          "guard",
+          2887,
+          320
+        ],
+        [
+          "rosa",
+          2975,
+          320
+        ],
+        [
+          "rifle",
+          3136,
+          320
+        ],
+        [
+          "sabre",
+          3258,
+          320
+        ],
+        [
+          "officer",
+          3376,
+          320
+        ],
+        [
+          "tech",
+          2915,
+          144
+        ],
+        [
+          "rocket",
+          3353,
+          144
+        ]
+      ]
+    },
+    {
+      "x": 4180,
+      "actors": [
+        [
+          "tech",
+          4225,
+          208
+        ],
+        [
+          "run1",
+          4278,
+          304
+        ],
+        [
+          "heavy",
+          4372,
+          304
+        ],
+        [
+          "sabre",
+          4539,
+          304
+        ],
+        [
+          "officer",
+          4720,
+          208
+        ]
+      ]
+    },
+    {
+      "x": 5120,
+      "actors": [
+        [
+          "guard",
+          5144,
+          304
+        ],
+        [
+          "rosa",
+          5251,
+          208
+        ],
+        [
+          "run7",
+          5316,
+          304
+        ],
+        [
+          "rifle",
+          5403,
+          208
+        ],
+        [
+          "shield",
+          5475,
+          304
+        ],
+        [
+          "rocket",
+          5607,
+          304
+        ]
+      ]
+    },
+    {
+      "x": 6400,
+      "actors": [
+        [
+          "tech",
+          6410,
+          304
+        ],
+        [
+          "rosa",
+          6510,
+          304
+        ],
+        [
+          "officer",
+          6464,
+          208
+        ]
+      ]
+    }
+  ]
+}

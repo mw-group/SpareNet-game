@@ -1,0 +1,2937 @@
+{
+  "name": "four-generals",
+  "canvas": [
+    468,
+    210
+  ],
+  "atlas": "four-generals-parts.png",
+  "coordinates": "pixel centres, x right y down. rect = atlas x y w h. xy = top left on canvas. pivot = local to rect. Draw ascending z, no transforms at rest. parent gives linkage, xy is absolute.",
+  "frames": {
+    "worn": [
+      {
+        "id": "tread",
+        "rect": [
+          2,
+          306,
+          464,
+          56
+        ],
+        "xy": [
+          2,
+          153
+        ],
+        "pivot": [
+          38,
+          28
+        ],
+        "z": 0,
+        "motion": "loop",
+        "parent": null
+      },
+      {
+        "id": "axle-bank",
+        "rect": [
+          2,
+          477,
+          429,
+          29
+        ],
+        "xy": [
+          19,
+          164
+        ],
+        "pivot": [
+          214,
+          14
+        ],
+        "z": 1,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "wheel0",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          21,
+          160
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 2,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel1",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          69,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 3,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel2",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          125,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 4,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel3",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          166,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 5,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel4",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          216,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 6,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel5",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          256,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 7,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel6",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          308,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 8,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel7",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          348,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 9,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel8",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          398,
+          166
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 10,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel9",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          427,
+          160
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 11,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "spring1",
+        "rect": [
+          824,
+          182,
+          19,
+          36
+        ],
+        "xy": [
+          200,
+          161
+        ],
+        "pivot": [
+          9,
+          0
+        ],
+        "z": 12,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "spring3",
+        "rect": [
+          824,
+          182,
+          19,
+          36
+        ],
+        "xy": [
+          382,
+          161
+        ],
+        "pivot": [
+          9,
+          0
+        ],
+        "z": 13,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "suspension",
+        "rect": [
+          2,
+          561,
+          434,
+          20
+        ],
+        "xy": [
+          14,
+          155
+        ],
+        "pivot": [
+          217,
+          10
+        ],
+        "z": 14,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "chassis",
+        "rect": [
+          2,
+          624,
+          441,
+          17
+        ],
+        "xy": [
+          15,
+          143
+        ],
+        "pivot": [
+          220,
+          8
+        ],
+        "z": 15,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "lift0",
+        "rect": [
+          627,
+          182,
+          81,
+          46
+        ],
+        "xy": [
+          39,
+          107
+        ],
+        "pivot": [
+          40,
+          43
+        ],
+        "z": 16,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "chairman-lid",
+        "rect": [
+          793,
+          182,
+          29,
+          40
+        ],
+        "xy": [
+          98,
+          67
+        ],
+        "pivot": [
+          16,
+          38
+        ],
+        "z": 17,
+        "motion": "shut",
+        "parent": "cupola0"
+      },
+      {
+        "id": "chairman",
+        "rect": [
+          653,
+          102,
+          71,
+          64
+        ],
+        "xy": [
+          43,
+          54
+        ],
+        "pivot": [
+          32,
+          48
+        ],
+        "z": 18,
+        "motion": "argue",
+        "parent": "cupola0"
+      },
+      {
+        "id": "helm0",
+        "rect": [
+          789,
+          306,
+          27,
+          27
+        ],
+        "xy": [
+          63,
+          92
+        ],
+        "pivot": [
+          13,
+          13
+        ],
+        "z": 19,
+        "motion": "steer",
+        "parent": "cupola0"
+      },
+      {
+        "id": "grip0",
+        "rect": [
+          830,
+          364,
+          15,
+          12
+        ],
+        "xy": [
+          83,
+          94
+        ],
+        "pivot": [
+          -7,
+          11
+        ],
+        "z": 20,
+        "motion": "steer",
+        "parent": "helm0"
+      },
+      {
+        "id": "cupola0",
+        "rect": [
+          675,
+          248,
+          100,
+          44
+        ],
+        "xy": [
+          29,
+          107
+        ],
+        "pivot": [
+          50,
+          38
+        ],
+        "z": 21,
+        "motion": "traverse",
+        "parent": "lift0"
+      },
+      {
+        "id": "port0",
+        "rect": [
+          612,
+          405,
+          24,
+          16
+        ],
+        "xy": [
+          61,
+          110
+        ],
+        "pivot": [
+          12,
+          8
+        ],
+        "z": 22,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "barrel0",
+        "rect": [
+          470,
+          364,
+          53,
+          27
+        ],
+        "xy": [
+          17,
+          105
+        ],
+        "pivot": [
+          48,
+          11
+        ],
+        "z": 23,
+        "motion": "recoil",
+        "parent": "cupola0"
+      },
+      {
+        "id": "lift1",
+        "rect": [
+          248,
+          182,
+          84,
+          57
+        ],
+        "xy": [
+          137,
+          96
+        ],
+        "pivot": [
+          41,
+          54
+        ],
+        "z": 24,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "boiler1",
+        "rect": [
+          666,
+          364,
+          48,
+          25
+        ],
+        "xy": [
+          151,
+          115
+        ],
+        "pivot": [
+          24,
+          12
+        ],
+        "z": 25,
+        "motion": "overheat",
+        "parent": null
+      },
+      {
+        "id": "lift2",
+        "rect": [
+          2,
+          102,
+          86,
+          78
+        ],
+        "xy": [
+          237,
+          75
+        ],
+        "pivot": [
+          42,
+          75
+        ],
+        "z": 26,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "boiler2",
+        "rect": [
+          716,
+          364,
+          49,
+          25
+        ],
+        "xy": [
+          251,
+          115
+        ],
+        "pivot": [
+          24,
+          12
+        ],
+        "z": 27,
+        "motion": "overheat",
+        "parent": null
+      },
+      {
+        "id": "bugler-lid",
+        "rect": [
+          793,
+          182,
+          29,
+          40
+        ],
+        "xy": [
+          301,
+          35
+        ],
+        "pivot": [
+          16,
+          38
+        ],
+        "z": 28,
+        "motion": "shut",
+        "parent": "cupola2"
+      },
+      {
+        "id": "bugler",
+        "rect": [
+          420,
+          182,
+          60,
+          52
+        ],
+        "xy": [
+          243,
+          36
+        ],
+        "pivot": [
+          37,
+          37
+        ],
+        "z": 29,
+        "motion": "argue",
+        "parent": "cupola2"
+      },
+      {
+        "id": "helm2",
+        "rect": [
+          818,
+          306,
+          27,
+          27
+        ],
+        "xy": [
+          264,
+          62
+        ],
+        "pivot": [
+          13,
+          13
+        ],
+        "z": 30,
+        "motion": "steer",
+        "parent": "cupola2"
+      },
+      {
+        "id": "cupola2",
+        "rect": [
+          459,
+          102,
+          105,
+          67
+        ],
+        "xy": [
+          227,
+          75
+        ],
+        "pivot": [
+          52,
+          38
+        ],
+        "z": 31,
+        "motion": "traverse",
+        "parent": "lift2"
+      },
+      {
+        "id": "port2",
+        "rect": [
+          612,
+          405,
+          24,
+          16
+        ],
+        "xy": [
+          263,
+          78
+        ],
+        "pivot": [
+          12,
+          8
+        ],
+        "z": 32,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "barrel2",
+        "rect": [
+          517,
+          405,
+          46,
+          23
+        ],
+        "xy": [
+          226,
+          74
+        ],
+        "pivot": [
+          41,
+          10
+        ],
+        "z": 33,
+        "motion": "recoil",
+        "parent": "cupola2"
+      },
+      {
+        "id": "lift3",
+        "rect": [
+          113,
+          2,
+          109,
+          98
+        ],
+        "xy": [
+          337,
+          55
+        ],
+        "pivot": [
+          54,
+          95
+        ],
+        "z": 34,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "boiler3",
+        "rect": [
+          767,
+          364,
+          61,
+          25
+        ],
+        "xy": [
+          351,
+          115
+        ],
+        "pivot": [
+          30,
+          12
+        ],
+        "z": 35,
+        "motion": "overheat",
+        "parent": null
+      },
+      {
+        "id": "elder-lid",
+        "rect": [
+          793,
+          182,
+          29,
+          40
+        ],
+        "xy": [
+          424,
+          15
+        ],
+        "pivot": [
+          16,
+          38
+        ],
+        "z": 36,
+        "motion": "shut",
+        "parent": "cupola3"
+      },
+      {
+        "id": "elder",
+        "rect": [
+          726,
+          102,
+          86,
+          64
+        ],
+        "xy": [
+          358,
+          2
+        ],
+        "pivot": [
+          25,
+          49
+        ],
+        "z": 37,
+        "motion": "argue",
+        "parent": "cupola3"
+      },
+      {
+        "id": "helm3",
+        "rect": [
+          525,
+          364,
+          27,
+          27
+        ],
+        "xy": [
+          371,
+          40
+        ],
+        "pivot": [
+          13,
+          13
+        ],
+        "z": 38,
+        "motion": "steer",
+        "parent": "cupola3"
+      },
+      {
+        "id": "grip3",
+        "rect": [
+          830,
+          364,
+          15,
+          12
+        ],
+        "xy": [
+          391,
+          42
+        ],
+        "pivot": [
+          -7,
+          11
+        ],
+        "z": 39,
+        "motion": "steer",
+        "parent": "helm3"
+      },
+      {
+        "id": "cupola3",
+        "rect": [
+          463,
+          2,
+          126,
+          87
+        ],
+        "xy": [
+          327,
+          55
+        ],
+        "pivot": [
+          64,
+          38
+        ],
+        "z": 40,
+        "motion": "traverse",
+        "parent": "lift3"
+      },
+      {
+        "id": "port3",
+        "rect": [
+          612,
+          405,
+          24,
+          16
+        ],
+        "xy": [
+          370,
+          58
+        ],
+        "pivot": [
+          12,
+          8
+        ],
+        "z": 41,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "barrel3",
+        "rect": [
+          507,
+          306,
+          59,
+          36
+        ],
+        "xy": [
+          320,
+          41
+        ],
+        "pivot": [
+          54,
+          19
+        ],
+        "z": 42,
+        "motion": "recoil",
+        "parent": "cupola3"
+      },
+      {
+        "id": "manifold0",
+        "rect": [
+          752,
+          405,
+          50,
+          7
+        ],
+        "xy": [
+          117,
+          142
+        ],
+        "pivot": [
+          3,
+          3
+        ],
+        "z": 43,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "manifold1",
+        "rect": [
+          841,
+          248,
+          7,
+          13
+        ],
+        "xy": [
+          154,
+          136
+        ],
+        "pivot": [
+          3,
+          9
+        ],
+        "z": 44,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "manifold2",
+        "rect": [
+          433,
+          446,
+          49,
+          7
+        ],
+        "xy": [
+          181,
+          142
+        ],
+        "pivot": [
+          3,
+          3
+        ],
+        "z": 45,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "manifold3",
+        "rect": [
+          840,
+          2,
+          7,
+          19
+        ],
+        "xy": [
+          223,
+          130
+        ],
+        "pivot": [
+          3,
+          15
+        ],
+        "z": 46,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "manifold4",
+        "rect": [
+          484,
+          446,
+          48,
+          7
+        ],
+        "xy": [
+          296,
+          130
+        ],
+        "pivot": [
+          3,
+          3
+        ],
+        "z": 47,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "apron",
+        "rect": [
+          2,
+          405,
+          466,
+          39
+        ],
+        "xy": [
+          0,
+          140
+        ],
+        "pivot": [
+          245,
+          11
+        ],
+        "z": 48,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare0",
+        "rect": [
+          814,
+          102,
+          31,
+          48
+        ],
+        "xy": [
+          163,
+          59
+        ],
+        "pivot": [
+          15,
+          46
+        ],
+        "z": 49,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip0",
+        "rect": [
+          638,
+          405,
+          33,
+          12
+        ],
+        "xy": [
+          162,
+          104
+        ],
+        "pivot": [
+          16,
+          3
+        ],
+        "z": 50,
+        "motion": "peel",
+        "parent": null
+      }
+    ],
+    "wreck": [
+      {
+        "id": "axle-bank",
+        "rect": [
+          2,
+          508,
+          429,
+          29
+        ],
+        "xy": [
+          19,
+          164
+        ],
+        "pivot": [
+          214,
+          14
+        ],
+        "z": 0,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "wheel0",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          17,
+          167
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 1,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel1",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          72,
+          173
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 2,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel3",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          169,
+          173
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 3,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel4",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          212,
+          173
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 4,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel6",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          304,
+          173
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 5,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel7",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          351,
+          173
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 6,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel9",
+        "rect": [
+          468,
+          306,
+          37,
+          37
+        ],
+        "xy": [
+          430,
+          167
+        ],
+        "pivot": [
+          18,
+          18
+        ],
+        "z": 7,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "spring1",
+        "rect": [
+          824,
+          182,
+          19,
+          36
+        ],
+        "xy": [
+          200,
+          161
+        ],
+        "pivot": [
+          9,
+          0
+        ],
+        "z": 8,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "spring3",
+        "rect": [
+          824,
+          182,
+          19,
+          36
+        ],
+        "xy": [
+          382,
+          161
+        ],
+        "pivot": [
+          9,
+          0
+        ],
+        "z": 9,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "suspension",
+        "rect": [
+          2,
+          583,
+          434,
+          20
+        ],
+        "xy": [
+          14,
+          155
+        ],
+        "pivot": [
+          217,
+          10
+        ],
+        "z": 10,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "chassis",
+        "rect": [
+          2,
+          643,
+          441,
+          17
+        ],
+        "xy": [
+          15,
+          143
+        ],
+        "pivot": [
+          220,
+          8
+        ],
+        "z": 11,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "lift0",
+        "rect": [
+          710,
+          182,
+          81,
+          46
+        ],
+        "xy": [
+          39,
+          107
+        ],
+        "pivot": [
+          40,
+          43
+        ],
+        "z": 12,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "lift1",
+        "rect": [
+          334,
+          182,
+          84,
+          57
+        ],
+        "xy": [
+          137,
+          96
+        ],
+        "pivot": [
+          41,
+          54
+        ],
+        "z": 13,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "boiler1",
+        "rect": [
+          666,
+          364,
+          48,
+          25
+        ],
+        "xy": [
+          151,
+          115
+        ],
+        "pivot": [
+          24,
+          12
+        ],
+        "z": 14,
+        "motion": "overheat",
+        "parent": null
+      },
+      {
+        "id": "lift2",
+        "rect": [
+          90,
+          102,
+          86,
+          78
+        ],
+        "xy": [
+          237,
+          75
+        ],
+        "pivot": [
+          42,
+          75
+        ],
+        "z": 15,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "boiler2",
+        "rect": [
+          716,
+          364,
+          49,
+          25
+        ],
+        "xy": [
+          251,
+          115
+        ],
+        "pivot": [
+          24,
+          12
+        ],
+        "z": 16,
+        "motion": "overheat",
+        "parent": null
+      },
+      {
+        "id": "bugler-lid",
+        "rect": [
+          793,
+          182,
+          29,
+          40
+        ],
+        "xy": [
+          301,
+          35
+        ],
+        "pivot": [
+          16,
+          38
+        ],
+        "z": 17,
+        "motion": "shut",
+        "parent": "cupola2"
+      },
+      {
+        "id": "bugler",
+        "rect": [
+          482,
+          182,
+          60,
+          52
+        ],
+        "xy": [
+          245,
+          39
+        ],
+        "pivot": [
+          35,
+          37
+        ],
+        "z": 18,
+        "motion": "argue",
+        "parent": "cupola2"
+      },
+      {
+        "id": "helm2",
+        "rect": [
+          554,
+          364,
+          27,
+          27
+        ],
+        "xy": [
+          264,
+          62
+        ],
+        "pivot": [
+          13,
+          13
+        ],
+        "z": 19,
+        "motion": "steer",
+        "parent": "cupola2"
+      },
+      {
+        "id": "cupola2",
+        "rect": [
+          245,
+          102,
+          105,
+          69
+        ],
+        "xy": [
+          227,
+          78
+        ],
+        "pivot": [
+          52,
+          39
+        ],
+        "z": 20,
+        "motion": "traverse",
+        "parent": "lift2"
+      },
+      {
+        "id": "port2",
+        "rect": [
+          612,
+          405,
+          24,
+          16
+        ],
+        "xy": [
+          263,
+          78
+        ],
+        "pivot": [
+          12,
+          8
+        ],
+        "z": 21,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "lift3",
+        "rect": [
+          224,
+          2,
+          109,
+          98
+        ],
+        "xy": [
+          337,
+          55
+        ],
+        "pivot": [
+          54,
+          95
+        ],
+        "z": 22,
+        "motion": "rise",
+        "parent": null
+      },
+      {
+        "id": "boiler3",
+        "rect": [
+          767,
+          364,
+          61,
+          25
+        ],
+        "xy": [
+          351,
+          115
+        ],
+        "pivot": [
+          30,
+          12
+        ],
+        "z": 23,
+        "motion": "overheat",
+        "parent": null
+      },
+      {
+        "id": "elder-lid",
+        "rect": [
+          793,
+          182,
+          29,
+          40
+        ],
+        "xy": [
+          424,
+          15
+        ],
+        "pivot": [
+          16,
+          38
+        ],
+        "z": 24,
+        "motion": "shut",
+        "parent": "cupola3"
+      },
+      {
+        "id": "elder",
+        "rect": [
+          2,
+          182,
+          87,
+          64
+        ],
+        "xy": [
+          359,
+          6
+        ],
+        "pivot": [
+          24,
+          48
+        ],
+        "z": 25,
+        "motion": "argue",
+        "parent": "cupola3"
+      },
+      {
+        "id": "helm3",
+        "rect": [
+          583,
+          364,
+          27,
+          27
+        ],
+        "xy": [
+          371,
+          40
+        ],
+        "pivot": [
+          13,
+          13
+        ],
+        "z": 26,
+        "motion": "steer",
+        "parent": "cupola3"
+      },
+      {
+        "id": "grip3",
+        "rect": [
+          711,
+          405,
+          15,
+          11
+        ],
+        "xy": [
+          392,
+          44
+        ],
+        "pivot": [
+          -8,
+          9
+        ],
+        "z": 27,
+        "motion": "steer",
+        "parent": "helm3"
+      },
+      {
+        "id": "cupola3",
+        "rect": [
+          591,
+          2,
+          126,
+          87
+        ],
+        "xy": [
+          327,
+          59
+        ],
+        "pivot": [
+          64,
+          38
+        ],
+        "z": 28,
+        "motion": "traverse",
+        "parent": "lift3"
+      },
+      {
+        "id": "port3",
+        "rect": [
+          612,
+          405,
+          24,
+          16
+        ],
+        "xy": [
+          370,
+          58
+        ],
+        "pivot": [
+          12,
+          8
+        ],
+        "z": 29,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "barrel3",
+        "rect": [
+          777,
+          248,
+          62,
+          38
+        ],
+        "xy": [
+          324,
+          55
+        ],
+        "pivot": [
+          53,
+          9
+        ],
+        "z": 30,
+        "motion": "recoil",
+        "parent": "cupola3"
+      },
+      {
+        "id": "flare0",
+        "rect": [
+          807,
+          2,
+          31,
+          49
+        ],
+        "xy": [
+          163,
+          61
+        ],
+        "pivot": [
+          15,
+          46
+        ],
+        "z": 31,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip0",
+        "rect": [
+          638,
+          405,
+          33,
+          12
+        ],
+        "xy": [
+          162,
+          104
+        ],
+        "pivot": [
+          16,
+          3
+        ],
+        "z": 32,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare1",
+        "rect": [
+          568,
+          306,
+          22,
+          36
+        ],
+        "xy": [
+          73,
+          77
+        ],
+        "pivot": [
+          11,
+          34
+        ],
+        "z": 33,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip1",
+        "rect": [
+          728,
+          405,
+          22,
+          11
+        ],
+        "xy": [
+          73,
+          110
+        ],
+        "pivot": [
+          11,
+          3
+        ],
+        "z": 34,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare2",
+        "rect": [
+          592,
+          306,
+          19,
+          36
+        ],
+        "xy": [
+          321,
+          102
+        ],
+        "pivot": [
+          9,
+          34
+        ],
+        "z": 35,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip2",
+        "rect": [
+          673,
+          405,
+          19,
+          12
+        ],
+        "xy": [
+          321,
+          135
+        ],
+        "pivot": [
+          9,
+          3
+        ],
+        "z": 36,
+        "motion": "peel",
+        "parent": null
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "tread",
+      "rect": [
+        2,
+        248,
+        464,
+        56
+      ],
+      "xy": [
+        2,
+        153
+      ],
+      "pivot": [
+        38,
+        28
+      ],
+      "z": 0,
+      "motion": "loop",
+      "parent": null
+    },
+    {
+      "id": "axle-bank",
+      "rect": [
+        2,
+        446,
+        429,
+        29
+      ],
+      "xy": [
+        19,
+        164
+      ],
+      "pivot": [
+        214,
+        14
+      ],
+      "z": 1,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "wheel0",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        21,
+        160
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 2,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel1",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        69,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 3,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel2",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        125,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 4,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel3",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        166,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 5,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel4",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        216,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 6,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel5",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        256,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 7,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel6",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        308,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 8,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel7",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        348,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 9,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel8",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        398,
+        166
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 10,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel9",
+      "rect": [
+        468,
+        306,
+        37,
+        37
+      ],
+      "xy": [
+        427,
+        160
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "z": 11,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "spring0",
+      "rect": [
+        824,
+        182,
+        19,
+        36
+      ],
+      "xy": [
+        109,
+        161
+      ],
+      "pivot": [
+        9,
+        0
+      ],
+      "z": 12,
+      "motion": "compress",
+      "parent": null
+    },
+    {
+      "id": "spring1",
+      "rect": [
+        824,
+        182,
+        19,
+        36
+      ],
+      "xy": [
+        200,
+        161
+      ],
+      "pivot": [
+        9,
+        0
+      ],
+      "z": 13,
+      "motion": "compress",
+      "parent": null
+    },
+    {
+      "id": "spring2",
+      "rect": [
+        824,
+        182,
+        19,
+        36
+      ],
+      "xy": [
+        291,
+        161
+      ],
+      "pivot": [
+        9,
+        0
+      ],
+      "z": 14,
+      "motion": "compress",
+      "parent": null
+    },
+    {
+      "id": "spring3",
+      "rect": [
+        824,
+        182,
+        19,
+        36
+      ],
+      "xy": [
+        382,
+        161
+      ],
+      "pivot": [
+        9,
+        0
+      ],
+      "z": 15,
+      "motion": "compress",
+      "parent": null
+    },
+    {
+      "id": "suspension",
+      "rect": [
+        2,
+        539,
+        434,
+        20
+      ],
+      "xy": [
+        14,
+        155
+      ],
+      "pivot": [
+        217,
+        10
+      ],
+      "z": 16,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "chassis",
+      "rect": [
+        2,
+        605,
+        441,
+        17
+      ],
+      "xy": [
+        15,
+        143
+      ],
+      "pivot": [
+        220,
+        8
+      ],
+      "z": 17,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "lift0",
+      "rect": [
+        544,
+        182,
+        81,
+        46
+      ],
+      "xy": [
+        39,
+        107
+      ],
+      "pivot": [
+        40,
+        43
+      ],
+      "z": 18,
+      "motion": "rise",
+      "parent": null
+    },
+    {
+      "id": "chairman-lid",
+      "rect": [
+        793,
+        182,
+        29,
+        40
+      ],
+      "xy": [
+        98,
+        67
+      ],
+      "pivot": [
+        16,
+        38
+      ],
+      "z": 19,
+      "motion": "shut",
+      "parent": "cupola0"
+    },
+    {
+      "id": "chairman",
+      "rect": [
+        91,
+        182,
+        69,
+        62
+      ],
+      "xy": [
+        46,
+        56
+      ],
+      "pivot": [
+        29,
+        46
+      ],
+      "z": 20,
+      "motion": "argue",
+      "parent": "cupola0"
+    },
+    {
+      "id": "helm0",
+      "rect": [
+        673,
+        306,
+        27,
+        27
+      ],
+      "xy": [
+        63,
+        92
+      ],
+      "pivot": [
+        13,
+        13
+      ],
+      "z": 21,
+      "motion": "steer",
+      "parent": "cupola0"
+    },
+    {
+      "id": "grip0",
+      "rect": [
+        694,
+        405,
+        15,
+        11
+      ],
+      "xy": [
+        84,
+        97
+      ],
+      "pivot": [
+        -8,
+        8
+      ],
+      "z": 22,
+      "motion": "steer",
+      "parent": "helm0"
+    },
+    {
+      "id": "cupola0",
+      "rect": [
+        468,
+        248,
+        100,
+        44
+      ],
+      "xy": [
+        29,
+        107
+      ],
+      "pivot": [
+        50,
+        38
+      ],
+      "z": 23,
+      "motion": "traverse",
+      "parent": "lift0"
+    },
+    {
+      "id": "port0",
+      "rect": [
+        612,
+        405,
+        24,
+        16
+      ],
+      "xy": [
+        61,
+        110
+      ],
+      "pivot": [
+        12,
+        8
+      ],
+      "z": 24,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "barrel0",
+      "rect": [
+        612,
+        364,
+        52,
+        25
+      ],
+      "xy": [
+        17,
+        104
+      ],
+      "pivot": [
+        48,
+        12
+      ],
+      "z": 25,
+      "motion": "recoil",
+      "parent": "cupola0"
+    },
+    {
+      "id": "lift1",
+      "rect": [
+        162,
+        182,
+        84,
+        57
+      ],
+      "xy": [
+        137,
+        96
+      ],
+      "pivot": [
+        41,
+        54
+      ],
+      "z": 26,
+      "motion": "rise",
+      "parent": null
+    },
+    {
+      "id": "boiler1",
+      "rect": [
+        666,
+        364,
+        48,
+        25
+      ],
+      "xy": [
+        151,
+        115
+      ],
+      "pivot": [
+        24,
+        12
+      ],
+      "z": 27,
+      "motion": "overheat",
+      "parent": null
+    },
+    {
+      "id": "baron-lid",
+      "rect": [
+        793,
+        182,
+        29,
+        40
+      ],
+      "xy": [
+        199,
+        56
+      ],
+      "pivot": [
+        16,
+        38
+      ],
+      "z": 28,
+      "motion": "shut",
+      "parent": "cupola1"
+    },
+    {
+      "id": "baron",
+      "rect": [
+        178,
+        102,
+        65,
+        77
+      ],
+      "xy": [
+        147,
+        31
+      ],
+      "pivot": [
+        33,
+        62
+      ],
+      "z": 29,
+      "motion": "argue",
+      "parent": "cupola1"
+    },
+    {
+      "id": "helm1",
+      "rect": [
+        702,
+        306,
+        27,
+        27
+      ],
+      "xy": [
+        167,
+        82
+      ],
+      "pivot": [
+        13,
+        13
+      ],
+      "z": 30,
+      "motion": "steer",
+      "parent": "cupola1"
+    },
+    {
+      "id": "grip1",
+      "rect": [
+        694,
+        405,
+        15,
+        11
+      ],
+      "xy": [
+        188,
+        87
+      ],
+      "pivot": [
+        -8,
+        8
+      ],
+      "z": 31,
+      "motion": "steer",
+      "parent": "helm1"
+    },
+    {
+      "id": "cupola1",
+      "rect": [
+        570,
+        248,
+        103,
+        44
+      ],
+      "xy": [
+        127,
+        96
+      ],
+      "pivot": [
+        51,
+        38
+      ],
+      "z": 32,
+      "motion": "traverse",
+      "parent": "lift1"
+    },
+    {
+      "id": "port1",
+      "rect": [
+        612,
+        405,
+        24,
+        16
+      ],
+      "xy": [
+        165,
+        99
+      ],
+      "pivot": [
+        12,
+        8
+      ],
+      "z": 33,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "barrel1",
+      "rect": [
+        565,
+        405,
+        45,
+        20
+      ],
+      "xy": [
+        128,
+        91
+      ],
+      "pivot": [
+        41,
+        10
+      ],
+      "z": 34,
+      "motion": "recoil",
+      "parent": "cupola1"
+    },
+    {
+      "id": "lift2",
+      "rect": [
+        719,
+        2,
+        86,
+        78
+      ],
+      "xy": [
+        237,
+        75
+      ],
+      "pivot": [
+        42,
+        75
+      ],
+      "z": 35,
+      "motion": "rise",
+      "parent": null
+    },
+    {
+      "id": "boiler2",
+      "rect": [
+        716,
+        364,
+        49,
+        25
+      ],
+      "xy": [
+        251,
+        115
+      ],
+      "pivot": [
+        24,
+        12
+      ],
+      "z": 36,
+      "motion": "overheat",
+      "parent": null
+    },
+    {
+      "id": "bugler-lid",
+      "rect": [
+        793,
+        182,
+        29,
+        40
+      ],
+      "xy": [
+        301,
+        35
+      ],
+      "pivot": [
+        16,
+        38
+      ],
+      "z": 37,
+      "motion": "shut",
+      "parent": "cupola2"
+    },
+    {
+      "id": "bugler",
+      "rect": [
+        420,
+        182,
+        60,
+        52
+      ],
+      "xy": [
+        243,
+        36
+      ],
+      "pivot": [
+        37,
+        37
+      ],
+      "z": 38,
+      "motion": "argue",
+      "parent": "cupola2"
+    },
+    {
+      "id": "helm2",
+      "rect": [
+        731,
+        306,
+        27,
+        27
+      ],
+      "xy": [
+        264,
+        62
+      ],
+      "pivot": [
+        13,
+        13
+      ],
+      "z": 39,
+      "motion": "steer",
+      "parent": "cupola2"
+    },
+    {
+      "id": "cupola2",
+      "rect": [
+        352,
+        102,
+        105,
+        67
+      ],
+      "xy": [
+        227,
+        75
+      ],
+      "pivot": [
+        52,
+        38
+      ],
+      "z": 40,
+      "motion": "traverse",
+      "parent": "lift2"
+    },
+    {
+      "id": "port2",
+      "rect": [
+        612,
+        405,
+        24,
+        16
+      ],
+      "xy": [
+        263,
+        78
+      ],
+      "pivot": [
+        12,
+        8
+      ],
+      "z": 41,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "barrel2",
+      "rect": [
+        470,
+        405,
+        45,
+        24
+      ],
+      "xy": [
+        226,
+        73
+      ],
+      "pivot": [
+        41,
+        11
+      ],
+      "z": 42,
+      "motion": "recoil",
+      "parent": "cupola2"
+    },
+    {
+      "id": "lift3",
+      "rect": [
+        2,
+        2,
+        109,
+        98
+      ],
+      "xy": [
+        337,
+        55
+      ],
+      "pivot": [
+        54,
+        95
+      ],
+      "z": 43,
+      "motion": "rise",
+      "parent": null
+    },
+    {
+      "id": "boiler3",
+      "rect": [
+        767,
+        364,
+        61,
+        25
+      ],
+      "xy": [
+        351,
+        115
+      ],
+      "pivot": [
+        30,
+        12
+      ],
+      "z": 44,
+      "motion": "overheat",
+      "parent": null
+    },
+    {
+      "id": "elder-lid",
+      "rect": [
+        793,
+        182,
+        29,
+        40
+      ],
+      "xy": [
+        424,
+        15
+      ],
+      "pivot": [
+        16,
+        38
+      ],
+      "z": 45,
+      "motion": "shut",
+      "parent": "cupola3"
+    },
+    {
+      "id": "elder",
+      "rect": [
+        566,
+        102,
+        85,
+        66
+      ],
+      "xy": [
+        357,
+        0
+      ],
+      "pivot": [
+        26,
+        51
+      ],
+      "z": 46,
+      "motion": "argue",
+      "parent": "cupola3"
+    },
+    {
+      "id": "helm3",
+      "rect": [
+        760,
+        306,
+        27,
+        27
+      ],
+      "xy": [
+        371,
+        40
+      ],
+      "pivot": [
+        13,
+        13
+      ],
+      "z": 47,
+      "motion": "steer",
+      "parent": "cupola3"
+    },
+    {
+      "id": "grip3",
+      "rect": [
+        694,
+        405,
+        15,
+        11
+      ],
+      "xy": [
+        392,
+        45
+      ],
+      "pivot": [
+        -8,
+        8
+      ],
+      "z": 48,
+      "motion": "steer",
+      "parent": "helm3"
+    },
+    {
+      "id": "cupola3",
+      "rect": [
+        335,
+        2,
+        126,
+        87
+      ],
+      "xy": [
+        327,
+        55
+      ],
+      "pivot": [
+        64,
+        38
+      ],
+      "z": 49,
+      "motion": "traverse",
+      "parent": "lift3"
+    },
+    {
+      "id": "port3",
+      "rect": [
+        612,
+        405,
+        24,
+        16
+      ],
+      "xy": [
+        370,
+        58
+      ],
+      "pivot": [
+        12,
+        8
+      ],
+      "z": 50,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "barrel3",
+      "rect": [
+        613,
+        306,
+        58,
+        33
+      ],
+      "xy": [
+        320,
+        45
+      ],
+      "pivot": [
+        54,
+        15
+      ],
+      "z": 51,
+      "motion": "recoil",
+      "parent": "cupola3"
+    },
+    {
+      "id": "manifold0",
+      "rect": [
+        752,
+        405,
+        50,
+        7
+      ],
+      "xy": [
+        117,
+        142
+      ],
+      "pivot": [
+        3,
+        3
+      ],
+      "z": 52,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "manifold1",
+      "rect": [
+        841,
+        248,
+        7,
+        13
+      ],
+      "xy": [
+        154,
+        136
+      ],
+      "pivot": [
+        3,
+        9
+      ],
+      "z": 53,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "manifold2",
+      "rect": [
+        433,
+        446,
+        49,
+        7
+      ],
+      "xy": [
+        181,
+        142
+      ],
+      "pivot": [
+        3,
+        3
+      ],
+      "z": 54,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "manifold3",
+      "rect": [
+        840,
+        2,
+        7,
+        19
+      ],
+      "xy": [
+        223,
+        130
+      ],
+      "pivot": [
+        3,
+        15
+      ],
+      "z": 55,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "manifold4",
+      "rect": [
+        484,
+        446,
+        48,
+        7
+      ],
+      "xy": [
+        296,
+        130
+      ],
+      "pivot": [
+        3,
+        3
+      ],
+      "z": 56,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "apron",
+      "rect": [
+        2,
+        364,
+        466,
+        39
+      ],
+      "xy": [
+        0,
+        140
+      ],
+      "pivot": [
+        245,
+        11
+      ],
+      "z": 57,
+      "motion": "peel",
+      "parent": null
+    }
+  ]
+}

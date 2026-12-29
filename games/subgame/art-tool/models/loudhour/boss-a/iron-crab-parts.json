@@ -1,0 +1,1674 @@
+{
+  "atlas": "iron-crab-parts.png",
+  "size": [
+    548,
+    275
+  ],
+  "units": "Pixels from top left, y down. Rect is x, y, width, height. Position is the top left of the part in the sprite. Pivot is local. Attack gives parent-space dx, dy and degrees counterclockwise from rest.",
+  "parts": [
+    {
+      "id": "far 1 hip",
+      "order": 0,
+      "rect": [
+        89,
+        96,
+        30,
+        61
+      ],
+      "pivot": [
+        17,
+        12
+      ],
+      "position": [
+        145,
+        188
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "far 1 ankle",
+      "order": 1,
+      "rect": [
+        204,
+        497,
+        37,
+        34
+      ],
+      "pivot": [
+        18,
+        8
+      ],
+      "position": [
+        139,
+        228
+      ],
+      "parent": "far 1 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        9
+      ],
+      "lost": null
+    },
+    {
+      "id": "far 2 hip",
+      "order": 2,
+      "rect": [
+        123,
+        96,
+        30,
+        61
+      ],
+      "pivot": [
+        17,
+        12
+      ],
+      "position": [
+        241,
+        188
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "far 2 ankle",
+      "order": 3,
+      "rect": [
+        245,
+        497,
+        37,
+        34
+      ],
+      "pivot": [
+        18,
+        8
+      ],
+      "position": [
+        235,
+        228
+      ],
+      "parent": "far 2 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        9
+      ],
+      "lost": null
+    },
+    {
+      "id": "far 3 hip",
+      "order": 4,
+      "rect": [
+        157,
+        96,
+        30,
+        61
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "position": [
+        353,
+        188
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        9
+      ],
+      "lost": null
+    },
+    {
+      "id": "far 3 ankle",
+      "order": 5,
+      "rect": [
+        286,
+        497,
+        37,
+        34
+      ],
+      "pivot": [
+        18,
+        8
+      ],
+      "position": [
+        352,
+        228
+      ],
+      "parent": "far 3 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "far 4 hip",
+      "order": 6,
+      "rect": [
+        191,
+        96,
+        30,
+        61
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "position": [
+        442,
+        188
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        9
+      ],
+      "lost": null
+    },
+    {
+      "id": "far 4 ankle",
+      "order": 7,
+      "rect": [
+        327,
+        497,
+        37,
+        34
+      ],
+      "pivot": [
+        18,
+        8
+      ],
+      "position": [
+        441,
+        228
+      ],
+      "parent": "far 4 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 1 hip",
+      "order": 8,
+      "rect": [
+        208,
+        2,
+        64,
+        67
+      ],
+      "pivot": [
+        46,
+        15
+      ],
+      "position": [
+        92,
+        191
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        10
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 1 boot",
+      "order": 9,
+      "rect": [
+        247,
+        402,
+        55,
+        43
+      ],
+      "pivot": [
+        29,
+        13
+      ],
+      "position": [
+        78,
+        229
+      ],
+      "parent": "near 1 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        -10
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 2 hip",
+      "order": 10,
+      "rect": [
+        276,
+        2,
+        64,
+        67
+      ],
+      "pivot": [
+        46,
+        15
+      ],
+      "position": [
+        188,
+        191
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        10
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 2 boot",
+      "order": 11,
+      "rect": [
+        306,
+        402,
+        55,
+        43
+      ],
+      "pivot": [
+        29,
+        13
+      ],
+      "position": [
+        174,
+        229
+      ],
+      "parent": "near 2 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        -10
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 3 hip",
+      "order": 12,
+      "rect": [
+        344,
+        2,
+        64,
+        67
+      ],
+      "pivot": [
+        17,
+        15
+      ],
+      "position": [
+        372,
+        191
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        -10
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 3 boot",
+      "order": 13,
+      "rect": [
+        365,
+        402,
+        55,
+        43
+      ],
+      "pivot": [
+        29,
+        13
+      ],
+      "position": [
+        391,
+        229
+      ],
+      "parent": "near 3 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        10
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 4 hip",
+      "order": 14,
+      "rect": [
+        412,
+        2,
+        64,
+        67
+      ],
+      "pivot": [
+        17,
+        15
+      ],
+      "position": [
+        461,
+        191
+      ],
+      "parent": null,
+      "motion": "stride",
+      "attack": [
+        0,
+        0,
+        -10
+      ],
+      "lost": null
+    },
+    {
+      "id": "near 4 boot",
+      "order": 15,
+      "rect": [
+        424,
+        402,
+        55,
+        43
+      ],
+      "pivot": [
+        29,
+        13
+      ],
+      "position": [
+        480,
+        229
+      ],
+      "parent": "near 4 hip",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        10
+      ],
+      "lost": null
+    },
+    {
+      "id": "port anchorage",
+      "order": 16,
+      "rect": [
+        202,
+        283,
+        55,
+        55
+      ],
+      "pivot": [
+        23,
+        16
+      ],
+      "position": [
+        160,
+        110
+      ],
+      "parent": null,
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "port boom",
+      "order": 17,
+      "rect": [
+        61,
+        2,
+        55,
+        70
+      ],
+      "pivot": [
+        39,
+        54
+      ],
+      "position": [
+        144,
+        72
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        13
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "port wrist",
+      "order": 18,
+      "rect": [
+        272,
+        96,
+        73,
+        58
+      ],
+      "pivot": [
+        57,
+        42
+      ],
+      "position": [
+        102,
+        45
+      ],
+      "parent": "port boom",
+      "motion": "curl",
+      "attack": [
+        0,
+        0,
+        -7
+      ],
+      "lost": null
+    },
+    {
+      "id": "port cutter",
+      "order": 19,
+      "rect": [
+        180,
+        162,
+        96,
+        56
+      ],
+      "pivot": [
+        88,
+        48
+      ],
+      "position": [
+        28,
+        11
+      ],
+      "parent": "port wrist",
+      "motion": "close",
+      "attack": [
+        0,
+        0,
+        23
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "port hook",
+      "order": 20,
+      "rect": [
+        280,
+        162,
+        96,
+        56
+      ],
+      "pivot": [
+        88,
+        7
+      ],
+      "position": [
+        28,
+        52
+      ],
+      "parent": "port wrist",
+      "motion": "close",
+      "attack": [
+        0,
+        0,
+        -28
+      ],
+      "lost": null
+    },
+    {
+      "id": "port ratchet",
+      "order": 21,
+      "rect": [
+        451,
+        343,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        94,
+        37
+      ],
+      "parent": "port wrist",
+      "motion": "spin",
+      "attack": [
+        0,
+        0,
+        -46
+      ],
+      "lost": null
+    },
+    {
+      "id": "dry dock",
+      "order": 22,
+      "rect": [
+        2,
+        223,
+        471,
+        56
+      ],
+      "pivot": [
+        225,
+        27
+      ],
+      "position": [
+        60,
+        165
+      ],
+      "parent": null,
+      "motion": "heave",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "engine casing",
+      "order": 23,
+      "rect": [
+        2,
+        343,
+        275,
+        55
+      ],
+      "pivot": [
+        143,
+        28
+      ],
+      "position": [
+        212,
+        112
+      ],
+      "parent": null,
+      "motion": "shatter",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "uptake",
+      "order": 24,
+      "rect": [
+        23,
+        2,
+        34,
+        88
+      ],
+      "pivot": [
+        17,
+        87
+      ],
+      "position": [
+        440,
+        27
+      ],
+      "parent": null,
+      "motion": "list",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "exhaust",
+      "order": 25,
+      "rect": [
+        179,
+        2,
+        25,
+        68
+      ],
+      "pivot": [
+        13,
+        67
+      ],
+      "position": [
+        477,
+        67
+      ],
+      "parent": null,
+      "motion": "wobble",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "tower",
+      "order": 26,
+      "rect": [
+        2,
+        96,
+        83,
+        62
+      ],
+      "pivot": [
+        41,
+        58
+      ],
+      "position": [
+        352,
+        59
+      ],
+      "parent": null,
+      "motion": "collapse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "whistle deck",
+      "order": 27,
+      "rect": [
+        74,
+        451,
+        42,
+        39
+      ],
+      "pivot": [
+        26,
+        38
+      ],
+      "position": [
+        379,
+        20
+      ],
+      "parent": "tower",
+      "motion": "break",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "signal mast",
+      "order": 28,
+      "rect": [
+        225,
+        96,
+        43,
+        61
+      ],
+      "pivot": [
+        21,
+        58
+      ],
+      "position": [
+        341,
+        6
+      ],
+      "parent": "tower",
+      "motion": "fold",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "wash",
+      "order": 29,
+      "rect": [
+        368,
+        497,
+        48,
+        34
+      ],
+      "pivot": [
+        2,
+        6
+      ],
+      "position": [
+        413,
+        66
+      ],
+      "parent": "tower",
+      "motion": "sway",
+      "attack": [
+        0,
+        0,
+        6
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "lookout",
+      "order": 30,
+      "rect": [
+        211,
+        539,
+        30,
+        23
+      ],
+      "pivot": [
+        14,
+        2
+      ],
+      "position": [
+        208,
+        67
+      ],
+      "parent": null,
+      "motion": "duck",
+      "attack": [
+        0,
+        -4,
+        -9
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "lookout far glove",
+      "order": 31,
+      "rect": [
+        69,
+        590,
+        21,
+        12
+      ],
+      "pivot": [
+        15,
+        3
+      ],
+      "position": [
+        199,
+        72
+      ],
+      "parent": "lookout",
+      "motion": "grip",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "lookout face",
+      "order": 32,
+      "rect": [
+        420,
+        497,
+        32,
+        30
+      ],
+      "pivot": [
+        17,
+        27
+      ],
+      "position": [
+        205,
+        42
+      ],
+      "parent": "lookout",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        6
+      ],
+      "lost": null
+    },
+    {
+      "id": "lookout sleeve",
+      "order": 33,
+      "rect": [
+        327,
+        539,
+        31,
+        17
+      ],
+      "pivot": [
+        21,
+        6
+      ],
+      "position": [
+        207,
+        69
+      ],
+      "parent": "lookout",
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        -14
+      ],
+      "lost": null
+    },
+    {
+      "id": "high",
+      "order": 34,
+      "rect": [
+        281,
+        343,
+        84,
+        46
+      ],
+      "pivot": [
+        41,
+        24
+      ],
+      "position": [
+        196,
+        74
+      ],
+      "parent": null,
+      "motion": "traverse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "high cannon",
+      "order": 35,
+      "rect": [
+        2,
+        539,
+        69,
+        26
+      ],
+      "pivot": [
+        63,
+        17
+      ],
+      "position": [
+        142,
+        85
+      ],
+      "parent": "high",
+      "motion": "elevate and recoil",
+      "attack": [
+        5,
+        0,
+        2
+      ],
+      "lost": null
+    },
+    {
+      "id": "high bearing",
+      "order": 36,
+      "rect": [
+        75,
+        539,
+        25,
+        25
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "position": [
+        193,
+        90
+      ],
+      "parent": "high",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "bow",
+      "order": 37,
+      "rect": [
+        2,
+        451,
+        68,
+        42
+      ],
+      "pivot": [
+        33,
+        22
+      ],
+      "position": [
+        98,
+        122
+      ],
+      "parent": null,
+      "motion": "traverse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "bow cannon",
+      "order": 38,
+      "rect": [
+        2,
+        590,
+        63,
+        16
+      ],
+      "pivot": [
+        58,
+        8
+      ],
+      "position": [
+        49,
+        140
+      ],
+      "parent": "bow",
+      "motion": "elevate and recoil",
+      "attack": [
+        5,
+        0,
+        2
+      ],
+      "lost": null
+    },
+    {
+      "id": "bow bearing",
+      "order": 39,
+      "rect": [
+        302,
+        539,
+        21,
+        21
+      ],
+      "pivot": [
+        10,
+        10
+      ],
+      "position": [
+        97,
+        138
+      ],
+      "parent": "bow",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "stern",
+      "order": 40,
+      "rect": [
+        369,
+        343,
+        78,
+        46
+      ],
+      "pivot": [
+        38,
+        24
+      ],
+      "position": [
+        442,
+        114
+      ],
+      "parent": null,
+      "motion": "traverse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "stern cannon",
+      "order": 41,
+      "rect": [
+        104,
+        539,
+        74,
+        25
+      ],
+      "pivot": [
+        68,
+        17
+      ],
+      "position": [
+        383,
+        125
+      ],
+      "parent": "stern",
+      "motion": "elevate and recoil",
+      "attack": [
+        5,
+        0,
+        2
+      ],
+      "lost": null
+    },
+    {
+      "id": "stern bearing",
+      "order": 42,
+      "rect": [
+        182,
+        539,
+        25,
+        25
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "position": [
+        439,
+        130
+      ],
+      "parent": "stern",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "forecastle",
+      "order": 43,
+      "rect": [
+        2,
+        162,
+        112,
+        57
+      ],
+      "pivot": [
+        53,
+        33
+      ],
+      "position": [
+        192,
+        105
+      ],
+      "parent": null,
+      "motion": "break",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "lifebelt",
+      "order": 44,
+      "rect": [
+        456,
+        497,
+        27,
+        27
+      ],
+      "pivot": [
+        13,
+        13
+      ],
+      "position": [
+        297,
+        123
+      ],
+      "parent": null,
+      "motion": "shake",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "walkway",
+      "order": 45,
+      "rect": [
+        2,
+        569,
+        483,
+        17
+      ],
+      "pivot": [
+        241,
+        8
+      ],
+      "position": [
+        52,
+        154
+      ],
+      "parent": null,
+      "motion": "drop",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "hull section 0",
+      "order": 46,
+      "rect": [
+        163,
+        451,
+        106,
+        38
+      ],
+      "pivot": [
+        1,
+        1
+      ],
+      "position": [
+        64,
+        168
+      ],
+      "parent": null,
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "hull section 1",
+      "order": 47,
+      "rect": [
+        273,
+        451,
+        94,
+        38
+      ],
+      "pivot": [
+        1,
+        1
+      ],
+      "position": [
+        161,
+        168
+      ],
+      "parent": null,
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "hull section 2",
+      "order": 48,
+      "rect": [
+        371,
+        451,
+        103,
+        38
+      ],
+      "pivot": [
+        1,
+        1
+      ],
+      "position": [
+        246,
+        168
+      ],
+      "parent": null,
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "hull section 3",
+      "order": 49,
+      "rect": [
+        2,
+        497,
+        90,
+        38
+      ],
+      "pivot": [
+        1,
+        1
+      ],
+      "position": [
+        340,
+        168
+      ],
+      "parent": null,
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "hull section 4",
+      "order": 50,
+      "rect": [
+        96,
+        497,
+        104,
+        38
+      ],
+      "pivot": [
+        1,
+        1
+      ],
+      "position": [
+        421,
+        168
+      ],
+      "parent": null,
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "socket 0",
+      "order": 51,
+      "rect": [
+        2,
+        402,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        116,
+        184
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "socket 1",
+      "order": 52,
+      "rect": [
+        51,
+        402,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        212,
+        184
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "socket 2",
+      "order": 53,
+      "rect": [
+        100,
+        402,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        367,
+        184
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "socket 3",
+      "order": 54,
+      "rect": [
+        149,
+        402,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        456,
+        184
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "boarding ladder",
+      "order": 55,
+      "rect": [
+        2,
+        2,
+        17,
+        90
+      ],
+      "pivot": [
+        2,
+        0
+      ],
+      "position": [
+        276,
+        155
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        7
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "starboard boom",
+      "order": 56,
+      "rect": [
+        120,
+        2,
+        55,
+        70
+      ],
+      "pivot": [
+        15,
+        54
+      ],
+      "position": [
+        316,
+        112
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        13
+      ],
+      "lost": null
+    },
+    {
+      "id": "starboard wrist",
+      "order": 57,
+      "rect": [
+        349,
+        96,
+        67,
+        58
+      ],
+      "pivot": [
+        51,
+        42
+      ],
+      "position": [
+        304,
+        85
+      ],
+      "parent": "starboard boom",
+      "motion": "curl",
+      "attack": [
+        0,
+        0,
+        -7
+      ],
+      "lost": null
+    },
+    {
+      "id": "starboard cutter",
+      "order": 58,
+      "rect": [
+        2,
+        283,
+        96,
+        56
+      ],
+      "pivot": [
+        88,
+        48
+      ],
+      "position": [
+        230,
+        51
+      ],
+      "parent": "starboard wrist",
+      "motion": "close",
+      "attack": [
+        0,
+        0,
+        23
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "starboard hook",
+      "order": 59,
+      "rect": [
+        102,
+        283,
+        96,
+        56
+      ],
+      "pivot": [
+        88,
+        7
+      ],
+      "position": [
+        230,
+        92
+      ],
+      "parent": "starboard wrist",
+      "motion": "close",
+      "attack": [
+        0,
+        0,
+        -28
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "starboard ratchet",
+      "order": 60,
+      "rect": [
+        198,
+        402,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        296,
+        77
+      ],
+      "parent": "starboard wrist",
+      "motion": "spin",
+      "attack": [
+        0,
+        0,
+        -46
+      ],
+      "lost": null
+    },
+    {
+      "id": "shoulder",
+      "order": 61,
+      "rect": [
+        120,
+        451,
+        39,
+        39
+      ],
+      "pivot": [
+        19,
+        19
+      ],
+      "position": [
+        312,
+        147
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "davit",
+      "order": 62,
+      "rect": [
+        245,
+        539,
+        53,
+        22
+      ],
+      "pivot": [
+        47,
+        16
+      ],
+      "position": [
+        32,
+        149
+      ],
+      "parent": null,
+      "motion": "buckle",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "skiff",
+      "order": 63,
+      "rect": [
+        118,
+        162,
+        58,
+        57
+      ],
+      "pivot": [
+        30,
+        0
+      ],
+      "position": [
+        9,
+        156
+      ],
+      "parent": "davit",
+      "motion": "sway",
+      "attack": [
+        0,
+        0,
+        14
+      ],
+      "lost": null
+    }
+  ]
+}

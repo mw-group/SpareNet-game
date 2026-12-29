@@ -1,0 +1,1159 @@
+{
+  "name": "marshal",
+  "canvas": [
+    268,
+    232
+  ],
+  "atlas": "marshal-parts.png",
+  "coordinates": "pixel centres, x right y down. rect = atlas x y w h. xy = top left on canvas. pivot = local to rect. Draw ascending z, no transforms at rest. parent gives linkage, xy is absolute.",
+  "frames": {
+    "worn": [
+      {
+        "id": "thigh0",
+        "rect": [
+          296,
+          87,
+          52,
+          63
+        ],
+        "xy": [
+          64,
+          94
+        ],
+        "pivot": [
+          39,
+          10
+        ],
+        "z": 0,
+        "motion": "stride",
+        "parent": "socket"
+      },
+      {
+        "id": "piston0",
+        "rect": [
+          238,
+          2,
+          41,
+          71
+        ],
+        "xy": [
+          43,
+          134
+        ],
+        "pivot": [
+          28,
+          10
+        ],
+        "z": 1,
+        "motion": "stride",
+        "parent": "thigh0"
+      },
+      {
+        "id": "shoe0",
+        "rect": [
+          2,
+          156,
+          61,
+          55
+        ],
+        "xy": [
+          0,
+          174
+        ],
+        "pivot": [
+          50,
+          18
+        ],
+        "z": 2,
+        "motion": "stamp",
+        "parent": "piston0"
+      },
+      {
+        "id": "thigh1",
+        "rect": [
+          227,
+          87,
+          67,
+          67
+        ],
+        "xy": [
+          151,
+          95
+        ],
+        "pivot": [
+          12,
+          10
+        ],
+        "z": 3,
+        "motion": "stride",
+        "parent": "socket"
+      },
+      {
+        "id": "piston1",
+        "rect": [
+          93,
+          2,
+          50,
+          78
+        ],
+        "xy": [
+          195,
+          141
+        ],
+        "pivot": [
+          12,
+          10
+        ],
+        "z": 4,
+        "motion": "stride",
+        "parent": "thigh1"
+      },
+      {
+        "id": "shoe1",
+        "rect": [
+          174,
+          260,
+          70,
+          33
+        ],
+        "xy": [
+          198,
+          199
+        ],
+        "pivot": [
+          36,
+          9
+        ],
+        "z": 5,
+        "motion": "stamp",
+        "parent": "piston1"
+      },
+      {
+        "id": "socket",
+        "rect": [
+          2,
+          329,
+          107,
+          27
+        ],
+        "xy": [
+          83,
+          85
+        ],
+        "pivot": [
+          53,
+          13
+        ],
+        "z": 6,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "back-rim",
+        "rect": [
+          150,
+          213,
+          99,
+          35
+        ],
+        "xy": [
+          89,
+          49
+        ],
+        "pivot": [
+          43,
+          27
+        ],
+        "z": 7,
+        "motion": "shake",
+        "parent": "socket"
+      },
+      {
+        "id": "marshal",
+        "rect": [
+          275,
+          156,
+          81,
+          46
+        ],
+        "xy": [
+          103,
+          37
+        ],
+        "pivot": [
+          42,
+          27
+        ],
+        "z": 8,
+        "motion": "lean",
+        "parent": "back-rim"
+      },
+      {
+        "id": "caped-head",
+        "rect": [
+          76,
+          213,
+          72,
+          44
+        ],
+        "xy": [
+          111,
+          5
+        ],
+        "pivot": [
+          27,
+          39
+        ],
+        "z": 9,
+        "motion": "shout",
+        "parent": "marshal"
+      },
+      {
+        "id": "order",
+        "rect": [
+          267,
+          329,
+          45,
+          23
+        ],
+        "xy": [
+          72,
+          32
+        ],
+        "pivot": [
+          35,
+          7
+        ],
+        "z": 10,
+        "motion": "point",
+        "parent": "marshal"
+      },
+      {
+        "id": "throttle",
+        "rect": [
+          246,
+          297,
+          47,
+          28
+        ],
+        "xy": [
+          138,
+          43
+        ],
+        "pivot": [
+          34,
+          8
+        ],
+        "z": 11,
+        "motion": "pull",
+        "parent": "marshal"
+      },
+      {
+        "id": "boiler",
+        "rect": [
+          2,
+          297,
+          120,
+          30
+        ],
+        "xy": [
+          74,
+          72
+        ],
+        "pivot": [
+          60,
+          15
+        ],
+        "z": 12,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "heart",
+        "rect": [
+          314,
+          329,
+          50,
+          22
+        ],
+        "xy": [
+          109,
+          77
+        ],
+        "pivot": [
+          25,
+          11
+        ],
+        "z": 13,
+        "motion": "stoke",
+        "parent": "boiler"
+      },
+      {
+        "id": "skirt",
+        "rect": [
+          385,
+          213,
+          132,
+          35
+        ],
+        "xy": [
+          76,
+          71
+        ],
+        "pivot": [
+          54,
+          19
+        ],
+        "z": 14,
+        "motion": "fall",
+        "parent": "boiler"
+      },
+      {
+        "id": "coronet",
+        "rect": [
+          327,
+          2,
+          154,
+          68
+        ],
+        "xy": [
+          69,
+          30
+        ],
+        "pivot": [
+          62,
+          47
+        ],
+        "z": 15,
+        "motion": "hinge",
+        "parent": "boiler"
+      }
+    ],
+    "wreck": [
+      {
+        "id": "thigh0",
+        "rect": [
+          483,
+          2,
+          46,
+          68
+        ],
+        "xy": [
+          71,
+          105
+        ],
+        "pivot": [
+          32,
+          10
+        ],
+        "z": 0,
+        "motion": "stride",
+        "parent": "socket"
+      },
+      {
+        "id": "piston0",
+        "rect": [
+          203,
+          2,
+          33,
+          73
+        ],
+        "xy": [
+          52,
+          134
+        ],
+        "pivot": [
+          19,
+          10
+        ],
+        "z": 1,
+        "motion": "stride",
+        "parent": "thigh0"
+      },
+      {
+        "id": "shoe0",
+        "rect": [
+          128,
+          156,
+          61,
+          52
+        ],
+        "xy": [
+          0,
+          175
+        ],
+        "pivot": [
+          50,
+          15
+        ],
+        "z": 2,
+        "motion": "stamp",
+        "parent": "piston0"
+      },
+      {
+        "id": "thigh1",
+        "rect": [
+          145,
+          2,
+          56,
+          77
+        ],
+        "xy": [
+          150,
+          106
+        ],
+        "pivot": [
+          13,
+          10
+        ],
+        "z": 3,
+        "motion": "stride",
+        "parent": "socket"
+      },
+      {
+        "id": "piston1",
+        "rect": [
+          2,
+          2,
+          37,
+          83
+        ],
+        "xy": [
+          194,
+          141
+        ],
+        "pivot": [
+          13,
+          10
+        ],
+        "z": 4,
+        "motion": "stride",
+        "parent": "thigh1"
+      },
+      {
+        "id": "shoe1",
+        "rect": [
+          30,
+          260,
+          70,
+          34
+        ],
+        "xy": [
+          191,
+          197
+        ],
+        "pivot": [
+          36,
+          9
+        ],
+        "z": 5,
+        "motion": "stamp",
+        "parent": "piston1"
+      },
+      {
+        "id": "socket",
+        "rect": [
+          111,
+          329,
+          107,
+          27
+        ],
+        "xy": [
+          83,
+          85
+        ],
+        "pivot": [
+          53,
+          13
+        ],
+        "z": 6,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "back-rim",
+        "rect": [
+          150,
+          213,
+          99,
+          35
+        ],
+        "xy": [
+          89,
+          49
+        ],
+        "pivot": [
+          43,
+          27
+        ],
+        "z": 7,
+        "motion": "shake",
+        "parent": "socket"
+      },
+      {
+        "id": "marshal",
+        "rect": [
+          191,
+          156,
+          82,
+          47
+        ],
+        "xy": [
+          104,
+          43
+        ],
+        "pivot": [
+          43,
+          28
+        ],
+        "z": 8,
+        "motion": "lean",
+        "parent": "back-rim"
+      },
+      {
+        "id": "caped-head",
+        "rect": [
+          2,
+          213,
+          72,
+          45
+        ],
+        "xy": [
+          113,
+          11
+        ],
+        "pivot": [
+          27,
+          40
+        ],
+        "z": 9,
+        "motion": "shout",
+        "parent": "marshal"
+      },
+      {
+        "id": "order",
+        "rect": [
+          220,
+          329,
+          45,
+          24
+        ],
+        "xy": [
+          74,
+          39
+        ],
+        "pivot": [
+          35,
+          7
+        ],
+        "z": 10,
+        "motion": "point",
+        "parent": "marshal"
+      },
+      {
+        "id": "throttle",
+        "rect": [
+          295,
+          297,
+          46,
+          28
+        ],
+        "xy": [
+          141,
+          51
+        ],
+        "pivot": [
+          33,
+          7
+        ],
+        "z": 11,
+        "motion": "pull",
+        "parent": "marshal"
+      },
+      {
+        "id": "boiler",
+        "rect": [
+          124,
+          297,
+          120,
+          30
+        ],
+        "xy": [
+          74,
+          72
+        ],
+        "pivot": [
+          60,
+          15
+        ],
+        "z": 12,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "heart",
+        "rect": [
+          314,
+          329,
+          50,
+          22
+        ],
+        "xy": [
+          109,
+          77
+        ],
+        "pivot": [
+          25,
+          11
+        ],
+        "z": 13,
+        "motion": "stoke",
+        "parent": "boiler"
+      },
+      {
+        "id": "flare0",
+        "rect": [
+          246,
+          260,
+          22,
+          33
+        ],
+        "xy": [
+          175,
+          55
+        ],
+        "pivot": [
+          11,
+          30
+        ],
+        "z": 14,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip0",
+        "rect": [
+          394,
+          329,
+          22,
+          11
+        ],
+        "xy": [
+          175,
+          82
+        ],
+        "pivot": [
+          11,
+          3
+        ],
+        "z": 15,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare1",
+        "rect": [
+          514,
+          156,
+          17,
+          25
+        ],
+        "xy": [
+          79,
+          61
+        ],
+        "pivot": [
+          8,
+          23
+        ],
+        "z": 16,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip1",
+        "rect": [
+          418,
+          329,
+          17,
+          11
+        ],
+        "xy": [
+          79,
+          83
+        ],
+        "pivot": [
+          8,
+          3
+        ],
+        "z": 17,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "leads0",
+        "rect": [
+          270,
+          260,
+          30,
+          31
+        ],
+        "xy": [
+          118,
+          107
+        ],
+        "pivot": [
+          15,
+          0
+        ],
+        "z": 18,
+        "motion": "swing",
+        "parent": null
+      }
+    ],
+    "surrender": [
+      {
+        "id": "boot0",
+        "rect": [
+          498,
+          297,
+          22,
+          16
+        ],
+        "xy": [
+          96,
+          216
+        ],
+        "pivot": [
+          14,
+          1
+        ],
+        "z": 0,
+        "motion": "tremble",
+        "parent": null
+      },
+      {
+        "id": "boot1",
+        "rect": [
+          366,
+          329,
+          26,
+          16
+        ],
+        "xy": [
+          142,
+          216
+        ],
+        "pivot": [
+          11,
+          1
+        ],
+        "z": 1,
+        "motion": "tremble",
+        "parent": null
+      },
+      {
+        "id": "greatcoat",
+        "rect": [
+          407,
+          87,
+          86,
+          61
+        ],
+        "xy": [
+          90,
+          160
+        ],
+        "pivot": [
+          47,
+          39
+        ],
+        "z": 2,
+        "motion": "shake",
+        "parent": null
+      },
+      {
+        "id": "head",
+        "rect": [
+          302,
+          260,
+          44,
+          31
+        ],
+        "xy": [
+          116,
+          137
+        ],
+        "pivot": [
+          17,
+          24
+        ],
+        "z": 3,
+        "motion": "sob",
+        "parent": "greatcoat"
+      },
+      {
+        "id": "raised0",
+        "rect": [
+          2,
+          260,
+          26,
+          35
+        ],
+        "xy": [
+          93,
+          145
+        ],
+        "pivot": [
+          18,
+          21
+        ],
+        "z": 4,
+        "motion": "raise",
+        "parent": "greatcoat"
+      },
+      {
+        "id": "raised1",
+        "rect": [
+          495,
+          87,
+          24,
+          36
+        ],
+        "xy": [
+          156,
+          145
+        ],
+        "pivot": [
+          1,
+          21
+        ],
+        "z": 5,
+        "motion": "raise",
+        "parent": "greatcoat"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "thigh0",
+      "rect": [
+        350,
+        87,
+        55,
+        61
+      ],
+      "xy": [
+        61,
+        94
+      ],
+      "pivot": [
+        42,
+        10
+      ],
+      "z": 0,
+      "motion": "stride",
+      "parent": "socket"
+    },
+    {
+      "id": "piston0",
+      "rect": [
+        281,
+        2,
+        44,
+        69
+      ],
+      "xy": [
+        40,
+        134
+      ],
+      "pivot": [
+        31,
+        10
+      ],
+      "z": 1,
+      "motion": "stride",
+      "parent": "thigh0"
+    },
+    {
+      "id": "shoe0",
+      "rect": [
+        65,
+        156,
+        61,
+        53
+      ],
+      "xy": [
+        0,
+        176
+      ],
+      "pivot": [
+        50,
+        16
+      ],
+      "z": 2,
+      "motion": "stamp",
+      "parent": "piston0"
+    },
+    {
+      "id": "thigh1",
+      "rect": [
+        2,
+        87,
+        67,
+        67
+      ],
+      "xy": [
+        151,
+        95
+      ],
+      "pivot": [
+        12,
+        10
+      ],
+      "z": 3,
+      "motion": "stride",
+      "parent": "socket"
+    },
+    {
+      "id": "piston1",
+      "rect": [
+        41,
+        2,
+        50,
+        78
+      ],
+      "xy": [
+        195,
+        141
+      ],
+      "pivot": [
+        12,
+        10
+      ],
+      "z": 4,
+      "motion": "stride",
+      "parent": "thigh1"
+    },
+    {
+      "id": "shoe1",
+      "rect": [
+        102,
+        260,
+        70,
+        33
+      ],
+      "xy": [
+        198,
+        199
+      ],
+      "pivot": [
+        36,
+        9
+      ],
+      "z": 5,
+      "motion": "stamp",
+      "parent": "piston1"
+    },
+    {
+      "id": "socket",
+      "rect": [
+        343,
+        297,
+        107,
+        27
+      ],
+      "xy": [
+        83,
+        85
+      ],
+      "pivot": [
+        53,
+        13
+      ],
+      "z": 6,
+      "motion": "compress",
+      "parent": null
+    },
+    {
+      "id": "back-rim",
+      "rect": [
+        150,
+        213,
+        99,
+        35
+      ],
+      "xy": [
+        89,
+        49
+      ],
+      "pivot": [
+        43,
+        27
+      ],
+      "z": 7,
+      "motion": "shake",
+      "parent": "socket"
+    },
+    {
+      "id": "marshal",
+      "rect": [
+        358,
+        156,
+        81,
+        45
+      ],
+      "xy": [
+        103,
+        34
+      ],
+      "pivot": [
+        42,
+        27
+      ],
+      "z": 8,
+      "motion": "lean",
+      "parent": "back-rim"
+    },
+    {
+      "id": "caped-head",
+      "rect": [
+        441,
+        156,
+        71,
+        45
+      ],
+      "xy": [
+        110,
+        0
+      ],
+      "pivot": [
+        28,
+        41
+      ],
+      "z": 9,
+      "motion": "shout",
+      "parent": "marshal"
+    },
+    {
+      "id": "order",
+      "rect": [
+        452,
+        297,
+        44,
+        25
+      ],
+      "xy": [
+        73,
+        24
+      ],
+      "pivot": [
+        34,
+        12
+      ],
+      "z": 10,
+      "motion": "point",
+      "parent": "marshal"
+    },
+    {
+      "id": "throttle",
+      "rect": [
+        470,
+        260,
+        47,
+        28
+      ],
+      "xy": [
+        137,
+        39
+      ],
+      "pivot": [
+        35,
+        9
+      ],
+      "z": 11,
+      "motion": "pull",
+      "parent": "marshal"
+    },
+    {
+      "id": "boiler",
+      "rect": [
+        348,
+        260,
+        120,
+        30
+      ],
+      "xy": [
+        74,
+        72
+      ],
+      "pivot": [
+        60,
+        15
+      ],
+      "z": 12,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "heart",
+      "rect": [
+        314,
+        329,
+        50,
+        22
+      ],
+      "xy": [
+        109,
+        77
+      ],
+      "pivot": [
+        25,
+        11
+      ],
+      "z": 13,
+      "motion": "stoke",
+      "parent": "boiler"
+    },
+    {
+      "id": "skirt",
+      "rect": [
+        251,
+        213,
+        132,
+        35
+      ],
+      "xy": [
+        76,
+        71
+      ],
+      "pivot": [
+        54,
+        19
+      ],
+      "z": 14,
+      "motion": "fall",
+      "parent": "boiler"
+    },
+    {
+      "id": "coronet",
+      "rect": [
+        71,
+        87,
+        154,
+        67
+      ],
+      "xy": [
+        68,
+        18
+      ],
+      "pivot": [
+        65,
+        56
+      ],
+      "z": 15,
+      "motion": "hinge",
+      "parent": "boiler"
+    }
+  ]
+}

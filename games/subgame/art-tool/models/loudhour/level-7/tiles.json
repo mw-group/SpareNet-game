@@ -1,0 +1,76 @@
+{
+  "grid": [
+    16,
+    16
+  ],
+  "atlases": {
+    "road": "tiles-road.png",
+    "earth": "tiles-earth.png",
+    "slate": "tiles-slate.png",
+    "steel": "tiles-steel.png",
+    "metro": "tiles-metro.png"
+  },
+  "columns": 8,
+  "indices": {
+    "top-left": 0,
+    "top-a": 1,
+    "top-b": 2,
+    "top-c": 3,
+    "top-right": 4,
+    "cracked-top": 5,
+    "broken-left": 6,
+    "broken-right": 7,
+    "left": 8,
+    "fill-a": 9,
+    "fill-b": 10,
+    "fill-c": 11,
+    "right": 12,
+    "cracked-fill": 13,
+    "inside-left": 14,
+    "inside-right": 15,
+    "bottom-left": 16,
+    "underside-a": 17,
+    "underside-b": 18,
+    "underside-c": 19,
+    "bottom-right": 20,
+    "ladder-top": 21,
+    "ladder": 22,
+    "ladder-end": 23,
+    "ledge-left": 24,
+    "ledge": 25,
+    "ledge-right": 26,
+    "ledge-broken": 27,
+    "rising": 28,
+    "falling": 29,
+    "rising-base": 30,
+    "falling-base": 31
+  },
+  "collision": {
+    "solid": [
+      0,
+      20
+    ],
+    "climb": [
+      21,
+      23
+    ],
+    "oneWay": [
+      24,
+      27
+    ],
+    "slopeSurface": {
+      "28": [
+        15,
+        0
+      ],
+      "29": [
+        0,
+        15
+      ]
+    },
+    "solidBelowSlope": [
+      30,
+      31
+    ]
+  }
+}

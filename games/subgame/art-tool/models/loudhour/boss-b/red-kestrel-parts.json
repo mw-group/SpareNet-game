@@ -1,0 +1,1477 @@
+{
+  "name": "red-kestrel",
+  "canvas": [
+    196,
+    126
+  ],
+  "atlas": "red-kestrel-parts.png",
+  "coordinates": "pixel centres, x right y down. rect = atlas x y w h. xy = top left on canvas. pivot = local to rect. Draw ascending z, no transforms at rest. parent gives linkage, xy is absolute.",
+  "frames": {
+    "worn": [
+      {
+        "id": "tail-strut",
+        "rect": [
+          377,
+          143,
+          15,
+          24
+        ],
+        "xy": [
+          152,
+          83
+        ],
+        "pivot": [
+          2,
+          2
+        ],
+        "z": 0,
+        "motion": "retract",
+        "parent": null
+      },
+      {
+        "id": "tailwheel",
+        "rect": [
+          352,
+          223,
+          17,
+          17
+        ],
+        "xy": [
+          154,
+          93
+        ],
+        "pivot": [
+          4,
+          2
+        ],
+        "z": 1,
+        "motion": "spin",
+        "parent": null
+      },
+      {
+        "id": "far-wheel",
+        "rect": [
+          366,
+          189,
+          21,
+          21
+        ],
+        "xy": [
+          37,
+          104
+        ],
+        "pivot": [
+          10,
+          10
+        ],
+        "z": 2,
+        "motion": "spin",
+        "parent": null
+      },
+      {
+        "id": "fuselage",
+        "rect": [
+          2,
+          85,
+          147,
+          56
+        ],
+        "xy": [
+          39,
+          52
+        ],
+        "pivot": [
+          73,
+          28
+        ],
+        "z": 3,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "elevator",
+        "rect": [
+          307,
+          223,
+          43,
+          20
+        ],
+        "xy": [
+          148,
+          67
+        ],
+        "pivot": [
+          18,
+          9
+        ],
+        "z": 4,
+        "motion": "tilt",
+        "parent": null
+      },
+      {
+        "id": "scarf",
+        "rect": [
+          68,
+          189,
+          88,
+          28
+        ],
+        "xy": [
+          99,
+          29
+        ],
+        "pivot": [
+          5,
+          9
+        ],
+        "z": 5,
+        "motion": "flutter",
+        "parent": "ace"
+      },
+      {
+        "id": "ace",
+        "rect": [
+          2,
+          143,
+          49,
+          44
+        ],
+        "xy": [
+          67,
+          18
+        ],
+        "pivot": [
+          25,
+          34
+        ],
+        "z": 6,
+        "motion": "duck",
+        "parent": null
+      },
+      {
+        "id": "cockpit",
+        "rect": [
+          371,
+          223,
+          22,
+          13
+        ],
+        "xy": [
+          75,
+          72
+        ],
+        "pivot": [
+          11,
+          6
+        ],
+        "z": 7,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "undercarriage",
+        "rect": [
+          80,
+          249,
+          62,
+          15
+        ],
+        "xy": [
+          58,
+          105
+        ],
+        "pivot": [
+          15,
+          3
+        ],
+        "z": 8,
+        "motion": "fold",
+        "parent": null
+      },
+      {
+        "id": "wheel",
+        "rect": [
+          237,
+          189,
+          25,
+          25
+        ],
+        "xy": [
+          62,
+          100
+        ],
+        "pivot": [
+          12,
+          12
+        ],
+        "z": 9,
+        "motion": "spin",
+        "parent": "undercarriage"
+      },
+      {
+        "id": "strut0",
+        "rect": [
+          362,
+          143,
+          13,
+          29
+        ],
+        "xy": [
+          50,
+          28
+        ],
+        "pivot": [
+          2,
+          26
+        ],
+        "z": 10,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "strut1",
+        "rect": [
+          300,
+          85,
+          14,
+          49
+        ],
+        "xy": [
+          105,
+          13
+        ],
+        "pivot": [
+          2,
+          46
+        ],
+        "z": 11,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "strut2",
+        "rect": [
+          57,
+          2,
+          25,
+          66
+        ],
+        "xy": [
+          101,
+          47
+        ],
+        "pivot": [
+          2,
+          63
+        ],
+        "z": 12,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "strut3",
+        "rect": [
+          84,
+          2,
+          17,
+          64
+        ],
+        "xy": [
+          117,
+          49
+        ],
+        "pivot": [
+          2,
+          61
+        ],
+        "z": 13,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "wing0",
+        "rect": [
+          93,
+          223,
+          123,
+          24
+        ],
+        "xy": [
+          34,
+          6
+        ],
+        "pivot": [
+          78,
+          11
+        ],
+        "z": 14,
+        "motion": "bank",
+        "parent": null
+      },
+      {
+        "id": "wing1",
+        "rect": [
+          158,
+          189,
+          77,
+          27
+        ],
+        "xy": [
+          80,
+          46
+        ],
+        "pivot": [
+          29,
+          12
+        ],
+        "z": 15,
+        "motion": "bank",
+        "parent": null
+      },
+      {
+        "id": "cowling",
+        "rect": [
+          301,
+          2,
+          47,
+          56
+        ],
+        "xy": [
+          22,
+          53
+        ],
+        "pivot": [
+          7,
+          28
+        ],
+        "z": 16,
+        "motion": "shake",
+        "parent": null
+      },
+      {
+        "id": "gun0",
+        "rect": [
+          351,
+          249,
+          26,
+          9
+        ],
+        "xy": [
+          40,
+          44
+        ],
+        "pivot": [
+          25,
+          4
+        ],
+        "z": 17,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "gun1",
+        "rect": [
+          2,
+          269,
+          25,
+          9
+        ],
+        "xy": [
+          29,
+          48
+        ],
+        "pivot": [
+          24,
+          4
+        ],
+        "z": 18,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "gun2",
+        "rect": [
+          29,
+          269,
+          28,
+          9
+        ],
+        "xy": [
+          22,
+          57
+        ],
+        "pivot": [
+          27,
+          4
+        ],
+        "z": 19,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "gun4",
+        "rect": [
+          83,
+          269,
+          29,
+          9
+        ],
+        "xy": [
+          37,
+          71
+        ],
+        "pivot": [
+          28,
+          4
+        ],
+        "z": 20,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "gun5",
+        "rect": [
+          59,
+          269,
+          22,
+          9
+        ],
+        "xy": [
+          29,
+          80
+        ],
+        "pivot": [
+          21,
+          4
+        ],
+        "z": 21,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "gun7",
+        "rect": [
+          59,
+          269,
+          22,
+          9
+        ],
+        "xy": [
+          26,
+          96
+        ],
+        "pivot": [
+          21,
+          4
+        ],
+        "z": 22,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "propeller",
+        "rect": [
+          27,
+          2,
+          28,
+          79
+        ],
+        "xy": [
+          0,
+          40
+        ],
+        "pivot": [
+          11,
+          41
+        ],
+        "z": 23,
+        "motion": "spin about thrust axis",
+        "parent": null
+      },
+      {
+        "id": "spinner",
+        "rect": [
+          43,
+          189,
+          23,
+          29
+        ],
+        "xy": [
+          1,
+          69
+        ],
+        "pivot": [
+          10,
+          13
+        ],
+        "z": 24,
+        "motion": "spin",
+        "parent": null
+      },
+      {
+        "id": "flare0",
+        "rect": [
+          53,
+          143,
+          25,
+          43
+        ],
+        "xy": [
+          134,
+          30
+        ],
+        "pivot": [
+          12,
+          41
+        ],
+        "z": 25,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip0",
+        "rect": [
+          174,
+          249,
+          25,
+          11
+        ],
+        "xy": [
+          134,
+          70
+        ],
+        "pivot": [
+          12,
+          3
+        ],
+        "z": 26,
+        "motion": "peel",
+        "parent": null
+      }
+    ],
+    "wreck": [
+      {
+        "id": "fuselage",
+        "rect": [
+          151,
+          85,
+          147,
+          56
+        ],
+        "xy": [
+          39,
+          52
+        ],
+        "pivot": [
+          73,
+          28
+        ],
+        "z": 0,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "scarf",
+        "rect": [
+          131,
+          143,
+          83,
+          38
+        ],
+        "xy": [
+          99,
+          34
+        ],
+        "pivot": [
+          5,
+          4
+        ],
+        "z": 1,
+        "motion": "flutter",
+        "parent": "ace"
+      },
+      {
+        "id": "ace",
+        "rect": [
+          316,
+          85,
+          49,
+          46
+        ],
+        "xy": [
+          69,
+          22
+        ],
+        "pivot": [
+          26,
+          34
+        ],
+        "z": 2,
+        "motion": "duck",
+        "parent": null
+      },
+      {
+        "id": "cockpit",
+        "rect": [
+          371,
+          223,
+          22,
+          13
+        ],
+        "xy": [
+          75,
+          72
+        ],
+        "pivot": [
+          11,
+          6
+        ],
+        "z": 3,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "strut2",
+        "rect": [
+          57,
+          2,
+          25,
+          66
+        ],
+        "xy": [
+          101,
+          47
+        ],
+        "pivot": [
+          2,
+          63
+        ],
+        "z": 4,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "wing1",
+        "rect": [
+          2,
+          249,
+          76,
+          18
+        ],
+        "xy": [
+          81,
+          52
+        ],
+        "pivot": [
+          28,
+          6
+        ],
+        "z": 5,
+        "motion": "bank",
+        "parent": null
+      },
+      {
+        "id": "cowling",
+        "rect": [
+          350,
+          2,
+          47,
+          56
+        ],
+        "xy": [
+          22,
+          53
+        ],
+        "pivot": [
+          7,
+          28
+        ],
+        "z": 6,
+        "motion": "shake",
+        "parent": null
+      },
+      {
+        "id": "gun2",
+        "rect": [
+          144,
+          249,
+          28,
+          12
+        ],
+        "xy": [
+          22,
+          58
+        ],
+        "pivot": [
+          27,
+          3
+        ],
+        "z": 7,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "gun5",
+        "rect": [
+          201,
+          249,
+          22,
+          11
+        ],
+        "xy": [
+          29,
+          81
+        ],
+        "pivot": [
+          21,
+          3
+        ],
+        "z": 8,
+        "motion": "recoil",
+        "parent": "cowling"
+      },
+      {
+        "id": "spinner",
+        "rect": [
+          43,
+          189,
+          23,
+          29
+        ],
+        "xy": [
+          1,
+          69
+        ],
+        "pivot": [
+          10,
+          13
+        ],
+        "z": 9,
+        "motion": "spin",
+        "parent": null
+      },
+      {
+        "id": "flare0",
+        "rect": [
+          367,
+          85,
+          25,
+          44
+        ],
+        "xy": [
+          134,
+          32
+        ],
+        "pivot": [
+          12,
+          41
+        ],
+        "z": 10,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip0",
+        "rect": [
+          174,
+          249,
+          25,
+          11
+        ],
+        "xy": [
+          134,
+          70
+        ],
+        "pivot": [
+          12,
+          3
+        ],
+        "z": 11,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare1",
+        "rect": [
+          216,
+          143,
+          21,
+          36
+        ],
+        "xy": [
+          49,
+          28
+        ],
+        "pivot": [
+          10,
+          34
+        ],
+        "z": 12,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip1",
+        "rect": [
+          225,
+          249,
+          21,
+          11
+        ],
+        "xy": [
+          49,
+          61
+        ],
+        "pivot": [
+          10,
+          3
+        ],
+        "z": 13,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "leads0",
+        "rect": [
+          343,
+          189,
+          21,
+          22
+        ],
+        "xy": [
+          136,
+          92
+        ],
+        "pivot": [
+          10,
+          0
+        ],
+        "z": 14,
+        "motion": "swing",
+        "parent": null
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "tail-strut",
+      "rect": [
+        377,
+        143,
+        15,
+        24
+      ],
+      "xy": [
+        152,
+        83
+      ],
+      "pivot": [
+        2,
+        2
+      ],
+      "z": 0,
+      "motion": "retract",
+      "parent": null
+    },
+    {
+      "id": "tailwheel",
+      "rect": [
+        352,
+        223,
+        17,
+        17
+      ],
+      "xy": [
+        154,
+        93
+      ],
+      "pivot": [
+        4,
+        2
+      ],
+      "z": 1,
+      "motion": "spin",
+      "parent": null
+    },
+    {
+      "id": "fin",
+      "rect": [
+        2,
+        189,
+        39,
+        32
+      ],
+      "xy": [
+        152,
+        45
+      ],
+      "pivot": [
+        22,
+        25
+      ],
+      "z": 2,
+      "motion": "yaw",
+      "parent": null
+    },
+    {
+      "id": "far-wheel",
+      "rect": [
+        366,
+        189,
+        21,
+        21
+      ],
+      "xy": [
+        37,
+        104
+      ],
+      "pivot": [
+        10,
+        10
+      ],
+      "z": 3,
+      "motion": "spin",
+      "parent": null
+    },
+    {
+      "id": "fuselage",
+      "rect": [
+        103,
+        2,
+        147,
+        56
+      ],
+      "xy": [
+        39,
+        52
+      ],
+      "pivot": [
+        73,
+        28
+      ],
+      "z": 4,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "elevator",
+      "rect": [
+        248,
+        249,
+        46,
+        10
+      ],
+      "xy": [
+        150,
+        72
+      ],
+      "pivot": [
+        20,
+        3
+      ],
+      "z": 5,
+      "motion": "tilt",
+      "parent": null
+    },
+    {
+      "id": "scarf",
+      "rect": [
+        2,
+        223,
+        89,
+        24
+      ],
+      "xy": [
+        99,
+        20
+      ],
+      "pivot": [
+        5,
+        18
+      ],
+      "z": 6,
+      "motion": "flutter",
+      "parent": "ace"
+    },
+    {
+      "id": "ace",
+      "rect": [
+        80,
+        143,
+        49,
+        42
+      ],
+      "xy": [
+        70,
+        20
+      ],
+      "pivot": [
+        24,
+        33
+      ],
+      "z": 7,
+      "motion": "duck",
+      "parent": null
+    },
+    {
+      "id": "cockpit",
+      "rect": [
+        371,
+        223,
+        22,
+        13
+      ],
+      "xy": [
+        75,
+        72
+      ],
+      "pivot": [
+        11,
+        6
+      ],
+      "z": 8,
+      "motion": "stoke",
+      "parent": null
+    },
+    {
+      "id": "undercarriage",
+      "rect": [
+        80,
+        249,
+        62,
+        15
+      ],
+      "xy": [
+        58,
+        105
+      ],
+      "pivot": [
+        15,
+        3
+      ],
+      "z": 9,
+      "motion": "fold",
+      "parent": null
+    },
+    {
+      "id": "wheel",
+      "rect": [
+        237,
+        189,
+        25,
+        25
+      ],
+      "xy": [
+        59,
+        101
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "z": 10,
+      "motion": "spin",
+      "parent": "undercarriage"
+    },
+    {
+      "id": "axle-fairing",
+      "rect": [
+        296,
+        249,
+        53,
+        9
+      ],
+      "xy": [
+        78,
+        108
+      ],
+      "pivot": [
+        2,
+        4
+      ],
+      "z": 11,
+      "motion": "rock",
+      "parent": "undercarriage"
+    },
+    {
+      "id": "strut0",
+      "rect": [
+        362,
+        143,
+        13,
+        29
+      ],
+      "xy": [
+        50,
+        28
+      ],
+      "pivot": [
+        2,
+        26
+      ],
+      "z": 12,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "strut1",
+      "rect": [
+        300,
+        85,
+        14,
+        49
+      ],
+      "xy": [
+        105,
+        13
+      ],
+      "pivot": [
+        2,
+        46
+      ],
+      "z": 13,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "strut2",
+      "rect": [
+        57,
+        2,
+        25,
+        66
+      ],
+      "xy": [
+        101,
+        47
+      ],
+      "pivot": [
+        2,
+        63
+      ],
+      "z": 14,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "strut3",
+      "rect": [
+        84,
+        2,
+        17,
+        64
+      ],
+      "xy": [
+        117,
+        49
+      ],
+      "pivot": [
+        2,
+        61
+      ],
+      "z": 15,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "wing0",
+      "rect": [
+        239,
+        143,
+        121,
+        35
+      ],
+      "xy": [
+        35,
+        1
+      ],
+      "pivot": [
+        77,
+        14
+      ],
+      "z": 16,
+      "motion": "bank",
+      "parent": null
+    },
+    {
+      "id": "wing1",
+      "rect": [
+        264,
+        189,
+        77,
+        25
+      ],
+      "xy": [
+        80,
+        45
+      ],
+      "pivot": [
+        29,
+        11
+      ],
+      "z": 17,
+      "motion": "bank",
+      "parent": null
+    },
+    {
+      "id": "wing2",
+      "rect": [
+        218,
+        223,
+        87,
+        20
+      ],
+      "xy": [
+        72,
+        77
+      ],
+      "pivot": [
+        37,
+        10
+      ],
+      "z": 18,
+      "motion": "bank",
+      "parent": null
+    },
+    {
+      "id": "cowling",
+      "rect": [
+        252,
+        2,
+        47,
+        56
+      ],
+      "xy": [
+        22,
+        53
+      ],
+      "pivot": [
+        7,
+        28
+      ],
+      "z": 19,
+      "motion": "shake",
+      "parent": null
+    },
+    {
+      "id": "gun0",
+      "rect": [
+        351,
+        249,
+        26,
+        9
+      ],
+      "xy": [
+        40,
+        44
+      ],
+      "pivot": [
+        25,
+        4
+      ],
+      "z": 20,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun1",
+      "rect": [
+        2,
+        269,
+        25,
+        9
+      ],
+      "xy": [
+        29,
+        48
+      ],
+      "pivot": [
+        24,
+        4
+      ],
+      "z": 21,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun2",
+      "rect": [
+        29,
+        269,
+        28,
+        9
+      ],
+      "xy": [
+        22,
+        57
+      ],
+      "pivot": [
+        27,
+        4
+      ],
+      "z": 22,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun3",
+      "rect": [
+        59,
+        269,
+        22,
+        9
+      ],
+      "xy": [
+        28,
+        65
+      ],
+      "pivot": [
+        21,
+        4
+      ],
+      "z": 23,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun4",
+      "rect": [
+        83,
+        269,
+        29,
+        9
+      ],
+      "xy": [
+        37,
+        71
+      ],
+      "pivot": [
+        28,
+        4
+      ],
+      "z": 24,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun5",
+      "rect": [
+        59,
+        269,
+        22,
+        9
+      ],
+      "xy": [
+        29,
+        80
+      ],
+      "pivot": [
+        21,
+        4
+      ],
+      "z": 25,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun6",
+      "rect": [
+        114,
+        269,
+        23,
+        9
+      ],
+      "xy": [
+        33,
+        89
+      ],
+      "pivot": [
+        22,
+        4
+      ],
+      "z": 26,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun7",
+      "rect": [
+        59,
+        269,
+        22,
+        9
+      ],
+      "xy": [
+        26,
+        96
+      ],
+      "pivot": [
+        21,
+        4
+      ],
+      "z": 27,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "gun8",
+      "rect": [
+        139,
+        269,
+        20,
+        9
+      ],
+      "xy": [
+        19,
+        103
+      ],
+      "pivot": [
+        19,
+        4
+      ],
+      "z": 28,
+      "motion": "recoil",
+      "parent": "cowling"
+    },
+    {
+      "id": "propeller",
+      "rect": [
+        2,
+        2,
+        23,
+        81
+      ],
+      "xy": [
+        0,
+        39
+      ],
+      "pivot": [
+        9,
+        42
+      ],
+      "z": 29,
+      "motion": "spin about thrust axis",
+      "parent": null
+    },
+    {
+      "id": "spinner",
+      "rect": [
+        43,
+        189,
+        23,
+        29
+      ],
+      "xy": [
+        1,
+        69
+      ],
+      "pivot": [
+        10,
+        13
+      ],
+      "z": 30,
+      "motion": "spin",
+      "parent": null
+    }
+  ]
+}

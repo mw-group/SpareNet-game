@@ -1,0 +1,1437 @@
+{
+  "size": [
+    16,
+    16
+  ],
+  "columns": 8,
+  "sets": {
+    "deck": {
+      "file": "tiles-deck.png",
+      "tiles": [
+        {
+          "id": 0,
+          "name": "left",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "edge",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "tread",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "right",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "rising",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 5,
+          "name": "falling",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 6,
+          "name": "broken",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "solo",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "wall-left",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "field",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "panel",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "wall-right",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "inner-left",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "inner-right",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "breach",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "frame",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "corner-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 17,
+          "name": "underside",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 18,
+          "name": "bottom",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 19,
+          "name": "corner-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 20,
+          "name": "thin-left",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 21,
+          "name": "thin",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 22,
+          "name": "thin-right",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 23,
+          "name": "thin-broken",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 24,
+          "name": "end-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "span",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "end-right",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "bridge",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 28,
+          "name": "ladder-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 29,
+          "name": "ladder-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 30,
+          "name": "sag",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 31,
+          "name": "torn",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        }
+      ]
+    },
+    "skin": {
+      "file": "tiles-skin.png",
+      "tiles": [
+        {
+          "id": 0,
+          "name": "left",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "edge",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "tread",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "right",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "rising",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 5,
+          "name": "falling",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 6,
+          "name": "broken",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "solo",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "wall-left",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "field",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "panel",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "wall-right",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "inner-left",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "inner-right",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "breach",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "frame",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "corner-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 17,
+          "name": "underside",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 18,
+          "name": "bottom",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 19,
+          "name": "corner-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 20,
+          "name": "thin-left",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 21,
+          "name": "thin",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 22,
+          "name": "thin-right",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 23,
+          "name": "thin-broken",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 24,
+          "name": "end-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "span",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "end-right",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "bridge",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 28,
+          "name": "ladder-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 29,
+          "name": "ladder-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 30,
+          "name": "sag",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 31,
+          "name": "torn",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        }
+      ]
+    },
+    "basalt": {
+      "file": "tiles-basalt.png",
+      "tiles": [
+        {
+          "id": 0,
+          "name": "left",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "edge",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "tread",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "right",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "rising",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 5,
+          "name": "falling",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 6,
+          "name": "broken",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "solo",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "wall-left",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "field",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "panel",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "wall-right",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "inner-left",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "inner-right",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "breach",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "frame",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "corner-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 17,
+          "name": "underside",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 18,
+          "name": "bottom",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 19,
+          "name": "corner-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 20,
+          "name": "thin-left",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 21,
+          "name": "thin",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 22,
+          "name": "thin-right",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 23,
+          "name": "thin-broken",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 24,
+          "name": "end-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "span",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "end-right",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "bridge",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 28,
+          "name": "ladder-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 29,
+          "name": "ladder-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 30,
+          "name": "sag",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 31,
+          "name": "torn",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        }
+      ]
+    },
+    "brass": {
+      "file": "tiles-brass.png",
+      "tiles": [
+        {
+          "id": 0,
+          "name": "left",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "edge",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "tread",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "right",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "rising",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 5,
+          "name": "falling",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "slope"
+        },
+        {
+          "id": 6,
+          "name": "broken",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "solo",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "wall-left",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "field",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "panel",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "wall-right",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "inner-left",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "inner-right",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "breach",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "frame",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "corner-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 17,
+          "name": "underside",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 18,
+          "name": "bottom",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 19,
+          "name": "corner-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 20,
+          "name": "thin-left",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 21,
+          "name": "thin",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 22,
+          "name": "thin-right",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 23,
+          "name": "thin-broken",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 24,
+          "name": "end-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "span",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "end-right",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "bridge",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 28,
+          "name": "ladder-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 29,
+          "name": "ladder-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "ladder"
+        },
+        {
+          "id": 30,
+          "name": "sag",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 31,
+          "name": "torn",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        }
+      ]
+    }
+  }
+}

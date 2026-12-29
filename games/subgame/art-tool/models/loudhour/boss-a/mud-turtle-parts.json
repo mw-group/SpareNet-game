@@ -1,0 +1,1206 @@
+{
+  "atlas": "mud-turtle-parts.png",
+  "size": [
+    466,
+    234
+  ],
+  "units": "Pixels from top left, y down. Rect is x, y, width, height. Position is the top left of the part in the sprite. Pivot is local. Attack gives parent-space dx, dy and degrees counterclockwise from rest.",
+  "parts": [
+    {
+      "id": "buoyancy tank",
+      "order": 0,
+      "rect": [
+        2,
+        2,
+        326,
+        100
+      ],
+      "pivot": [
+        165,
+        54
+      ],
+      "position": [
+        96,
+        128
+      ],
+      "parent": null,
+      "motion": "rise",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "scum",
+      "order": 1,
+      "rect": [
+        316,
+        366,
+        59,
+        57
+      ],
+      "pivot": [
+        29,
+        54
+      ],
+      "position": [
+        372,
+        127
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "float",
+      "order": 2,
+      "rect": [
+        304,
+        290,
+        135,
+        67
+      ],
+      "pivot": [
+        95,
+        36
+      ],
+      "position": [
+        10,
+        143
+      ],
+      "parent": null,
+      "motion": "ram",
+      "attack": [
+        -15,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "snout",
+      "order": 3,
+      "rect": [
+        58,
+        436,
+        109,
+        53
+      ],
+      "pivot": [
+        101,
+        43
+      ],
+      "position": [
+        4,
+        136
+      ],
+      "parent": "float",
+      "motion": "lift",
+      "attack": [
+        0,
+        0,
+        -8
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "mouth",
+      "order": 4,
+      "rect": [
+        171,
+        436,
+        104,
+        47
+      ],
+      "pivot": [
+        93,
+        10
+      ],
+      "position": [
+        12,
+        169
+      ],
+      "parent": "float",
+      "motion": "open",
+      "attack": [
+        0,
+        0,
+        13
+      ],
+      "lost": null
+    },
+    {
+      "id": "bones",
+      "order": 5,
+      "rect": [
+        2,
+        106,
+        317,
+        92
+      ],
+      "pivot": [
+        155,
+        70
+      ],
+      "position": [
+        99,
+        62
+      ],
+      "parent": null,
+      "motion": "sink",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "conning tower",
+      "order": 6,
+      "rect": [
+        139,
+        496,
+        79,
+        40
+      ],
+      "pivot": [
+        39,
+        31
+      ],
+      "position": [
+        220,
+        37
+      ],
+      "parent": null,
+      "motion": "lift",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "periscope",
+      "order": 7,
+      "rect": [
+        51,
+        496,
+        32,
+        44
+      ],
+      "pivot": [
+        26,
+        39
+      ],
+      "position": [
+        244,
+        6
+      ],
+      "parent": "conning tower",
+      "motion": "dive",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "mortar 0 cradle",
+      "order": 8,
+      "rect": [
+        279,
+        436,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        106,
+        93
+      ],
+      "parent": null,
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "mortar 0",
+      "order": 9,
+      "rect": [
+        2,
+        366,
+        62,
+        66
+      ],
+      "pivot": [
+        49,
+        52
+      ],
+      "position": [
+        79,
+        63
+      ],
+      "parent": "mortar 0 cradle",
+      "motion": "recoil",
+      "attack": [
+        5,
+        7,
+        5
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar 1 cradle",
+      "order": 10,
+      "rect": [
+        328,
+        436,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        159,
+        63
+      ],
+      "parent": null,
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "mortar 1",
+      "order": 11,
+      "rect": [
+        69,
+        290,
+        54,
+        69
+      ],
+      "pivot": [
+        40,
+        57
+      ],
+      "position": [
+        141,
+        28
+      ],
+      "parent": "mortar 1 cradle",
+      "motion": "recoil",
+      "attack": [
+        4,
+        7,
+        5
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar 2 cradle",
+      "order": 12,
+      "rect": [
+        377,
+        436,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        205,
+        49
+      ],
+      "parent": null,
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "mortar 2",
+      "order": 13,
+      "rect": [
+        127,
+        290,
+        46,
+        69
+      ],
+      "pivot": [
+        29,
+        59
+      ],
+      "position": [
+        198,
+        12
+      ],
+      "parent": "mortar 2 cradle",
+      "motion": "recoil",
+      "attack": [
+        2,
+        7,
+        5
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar 3 cradle",
+      "order": 14,
+      "rect": [
+        426,
+        436,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        280,
+        52
+      ],
+      "parent": null,
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "mortar 3",
+      "order": 15,
+      "rect": [
+        443,
+        290,
+        41,
+        67
+      ],
+      "pivot": [
+        16,
+        59
+      ],
+      "position": [
+        286,
+        15
+      ],
+      "parent": "mortar 3 cradle",
+      "motion": "recoil",
+      "attack": [
+        -1,
+        7,
+        5
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar 4 cradle",
+      "order": 16,
+      "rect": [
+        2,
+        496,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        341,
+        77
+      ],
+      "parent": null,
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "mortar 4",
+      "order": 17,
+      "rect": [
+        177,
+        290,
+        53,
+        69
+      ],
+      "pivot": [
+        14,
+        58
+      ],
+      "position": [
+        349,
+        41
+      ],
+      "parent": "mortar 4 cradle",
+      "motion": "recoil",
+      "attack": [
+        -3,
+        7,
+        5
+      ],
+      "lost": null
+    },
+    {
+      "id": "carapace 0",
+      "order": 18,
+      "rect": [
+        87,
+        496,
+        48,
+        43
+      ],
+      "pivot": [
+        2,
+        37
+      ],
+      "position": [
+        85,
+        110
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "carapace 1",
+      "order": 19,
+      "rect": [
+        68,
+        366,
+        67,
+        65
+      ],
+      "pivot": [
+        1,
+        27
+      ],
+      "position": [
+        115,
+        84
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "carapace 2",
+      "order": 20,
+      "rect": [
+        328,
+        202,
+        59,
+        75
+      ],
+      "pivot": [
+        1,
+        15
+      ],
+      "position": [
+        165,
+        70
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "carapace 3",
+      "order": 21,
+      "rect": [
+        391,
+        202,
+        52,
+        75
+      ],
+      "pivot": [
+        1,
+        5
+      ],
+      "position": [
+        215,
+        66
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "carapace 4",
+      "order": 22,
+      "rect": [
+        447,
+        202,
+        54,
+        74
+      ],
+      "pivot": [
+        1,
+        2
+      ],
+      "position": [
+        261,
+        67
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "carapace 5",
+      "order": 23,
+      "rect": [
+        2,
+        290,
+        63,
+        72
+      ],
+      "pivot": [
+        9,
+        1
+      ],
+      "position": [
+        303,
+        72
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "carapace 6",
+      "order": 24,
+      "rect": [
+        2,
+        436,
+        52,
+        56
+      ],
+      "pivot": [
+        12,
+        1
+      ],
+      "position": [
+        351,
+        93
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "carapace 7",
+      "order": 25,
+      "rect": [
+        222,
+        496,
+        44,
+        39
+      ],
+      "pivot": [
+        6,
+        1
+      ],
+      "position": [
+        394,
+        117
+      ],
+      "parent": null,
+      "motion": "peel",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "bog 0",
+      "order": 26,
+      "rect": [
+        459,
+        496,
+        41,
+        18
+      ],
+      "pivot": [
+        9,
+        6
+      ],
+      "position": [
+        111,
+        105
+      ],
+      "parent": null,
+      "motion": "slough",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "bog 1",
+      "order": 27,
+      "rect": [
+        265,
+        202,
+        59,
+        76
+      ],
+      "pivot": [
+        29,
+        54
+      ],
+      "position": [
+        145,
+        35
+      ],
+      "parent": null,
+      "motion": "slough",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "bog 2",
+      "order": 28,
+      "rect": [
+        405,
+        496,
+        50,
+        21
+      ],
+      "pivot": [
+        9,
+        6
+      ],
+      "position": [
+        282,
+        71
+      ],
+      "parent": null,
+      "motion": "slough",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "bog 3",
+      "order": 29,
+      "rect": [
+        234,
+        290,
+        66,
+        69
+      ],
+      "pivot": [
+        29,
+        54
+      ],
+      "position": [
+        316,
+        46
+      ],
+      "parent": null,
+      "motion": "slough",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "bog 4",
+      "order": 30,
+      "rect": [
+        32,
+        545,
+        37,
+        16
+      ],
+      "pivot": [
+        4,
+        4
+      ],
+      "position": [
+        208,
+        134
+      ],
+      "parent": null,
+      "motion": "slough",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "bog 5",
+      "order": 31,
+      "rect": [
+        270,
+        496,
+        44,
+        28
+      ],
+      "pivot": [
+        7,
+        6
+      ],
+      "position": [
+        376,
+        138
+      ],
+      "parent": null,
+      "motion": "slough",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "nest",
+      "order": 32,
+      "rect": [
+        379,
+        366,
+        59,
+        57
+      ],
+      "pivot": [
+        29,
+        54
+      ],
+      "position": [
+        367,
+        70
+      ],
+      "parent": null,
+      "motion": "shed",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "sluice 0",
+      "order": 33,
+      "rect": [
+        323,
+        106,
+        79,
+        84
+      ],
+      "pivot": [
+        39,
+        41
+      ],
+      "position": [
+        143,
+        142
+      ],
+      "parent": null,
+      "motion": "crack",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "sluice 0 gate",
+      "order": 34,
+      "rect": [
+        139,
+        366,
+        55,
+        64
+      ],
+      "pivot": [
+        27,
+        25
+      ],
+      "position": [
+        155,
+        158
+      ],
+      "parent": "sluice 0",
+      "motion": "raise",
+      "attack": [
+        0,
+        -30,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "sluice 0 wheel",
+      "order": 35,
+      "rect": [
+        318,
+        496,
+        25,
+        25
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "position": [
+        170,
+        165
+      ],
+      "parent": "sluice 0 gate",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        55
+      ],
+      "lost": null
+    },
+    {
+      "id": "sluice 1",
+      "order": 36,
+      "rect": [
+        406,
+        106,
+        79,
+        84
+      ],
+      "pivot": [
+        39,
+        41
+      ],
+      "position": [
+        219,
+        142
+      ],
+      "parent": null,
+      "motion": "crack",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "sluice 1 gate",
+      "order": 37,
+      "rect": [
+        198,
+        366,
+        55,
+        64
+      ],
+      "pivot": [
+        27,
+        25
+      ],
+      "position": [
+        231,
+        158
+      ],
+      "parent": "sluice 1",
+      "motion": "raise",
+      "attack": [
+        0,
+        -30,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "sluice 1 wheel",
+      "order": 38,
+      "rect": [
+        347,
+        496,
+        25,
+        25
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "position": [
+        246,
+        165
+      ],
+      "parent": "sluice 1 gate",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        55
+      ],
+      "lost": null
+    },
+    {
+      "id": "sluice 2",
+      "order": 39,
+      "rect": [
+        2,
+        202,
+        79,
+        84
+      ],
+      "pivot": [
+        39,
+        41
+      ],
+      "position": [
+        295,
+        142
+      ],
+      "parent": null,
+      "motion": "crack",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "sluice 2 gate",
+      "order": 40,
+      "rect": [
+        257,
+        366,
+        55,
+        64
+      ],
+      "pivot": [
+        27,
+        25
+      ],
+      "position": [
+        307,
+        158
+      ],
+      "parent": "sluice 2",
+      "motion": "raise",
+      "attack": [
+        0,
+        -30,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "sluice 2 wheel",
+      "order": 41,
+      "rect": [
+        376,
+        496,
+        25,
+        25
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "position": [
+        322,
+        165
+      ],
+      "parent": "sluice 2 gate",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        55
+      ],
+      "lost": null
+    },
+    {
+      "id": "sponson 0",
+      "order": 42,
+      "rect": [
+        85,
+        202,
+        86,
+        79
+      ],
+      "pivot": [
+        53,
+        1
+      ],
+      "position": [
+        58,
+        150
+      ],
+      "parent": null,
+      "motion": "deploy",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "sponson 1",
+      "order": 43,
+      "rect": [
+        175,
+        202,
+        86,
+        79
+      ],
+      "pivot": [
+        32,
+        1
+      ],
+      "position": [
+        372,
+        150
+      ],
+      "parent": null,
+      "motion": "deploy",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "bullrush",
+      "order": 44,
+      "rect": [
+        442,
+        366,
+        59,
+        57
+      ],
+      "pivot": [
+        29,
+        54
+      ],
+      "position": [
+        404,
+        162
+      ],
+      "parent": null,
+      "motion": "sway",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "bucket",
+      "order": 45,
+      "rect": [
+        2,
+        545,
+        26,
+        18
+      ],
+      "pivot": [
+        12,
+        16
+      ],
+      "position": [
+        146,
+        117
+      ],
+      "parent": null,
+      "motion": "slip",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    }
+  ]
+}

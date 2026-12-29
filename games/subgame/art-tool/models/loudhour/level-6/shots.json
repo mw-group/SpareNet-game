@@ -1,0 +1,443 @@
+[
+  {
+    "shot": 1,
+    "camera": [
+      0,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "rosa",
+        "xy": [
+          86,
+          231
+        ],
+        "height": 57,
+        "colors": 23
+      },
+      {
+        "pose": "ivy",
+        "xy": [
+          97,
+          90
+        ],
+        "height": 70,
+        "colors": 21
+      },
+      {
+        "pose": "sword",
+        "xy": [
+          350,
+          226
+        ],
+        "height": 62,
+        "colors": 17
+      },
+      {
+        "pose": "rifle",
+        "xy": [
+          403,
+          153
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "shield",
+        "xy": [
+          456,
+          233
+        ],
+        "height": 55,
+        "colors": 17
+      }
+    ]
+  },
+  {
+    "shot": 2,
+    "camera": [
+      608,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "bear",
+        "xy": [
+          733,
+          94
+        ],
+        "height": 66,
+        "colors": 23
+      },
+      {
+        "pose": "run2",
+        "xy": [
+          768,
+          215
+        ],
+        "height": 57,
+        "colors": 24
+      },
+      {
+        "pose": "grenade",
+        "xy": [
+          986,
+          102
+        ],
+        "height": 58,
+        "colors": 17
+      },
+      {
+        "pose": "sword",
+        "xy": [
+          1030,
+          210
+        ],
+        "height": 62,
+        "colors": 17
+      },
+      {
+        "pose": "rocket",
+        "xy": [
+          1118,
+          217
+        ],
+        "height": 55,
+        "colors": 17
+      }
+    ]
+  },
+  {
+    "shot": 3,
+    "camera": [
+      1328,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "cape",
+        "xy": [
+          1386,
+          80
+        ],
+        "height": 64,
+        "colors": 22
+      },
+      {
+        "pose": "run5",
+        "xy": [
+          1434,
+          201
+        ],
+        "height": 55,
+        "colors": 24
+      },
+      {
+        "pose": "sword",
+        "xy": [
+          1530,
+          194
+        ],
+        "height": 62,
+        "colors": 17
+      },
+      {
+        "pose": "rifle",
+        "xy": [
+          1653,
+          89
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "shield",
+        "xy": [
+          1764,
+          201
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "rocket",
+        "xy": [
+          1877,
+          89
+        ],
+        "height": 55,
+        "colors": 17
+      }
+    ]
+  },
+  {
+    "shot": 4,
+    "camera": [
+      2064,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "run3",
+        "xy": [
+          2226,
+          55
+        ],
+        "height": 54,
+        "colors": 24
+      },
+      {
+        "pose": "ivy",
+        "xy": [
+          2200,
+          234
+        ],
+        "height": 70,
+        "colors": 21
+      },
+      {
+        "pose": "grenade",
+        "xy": [
+          2516,
+          246
+        ],
+        "height": 58,
+        "colors": 17
+      },
+      {
+        "pose": "shield",
+        "xy": [
+          2583,
+          249
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "rifle",
+        "xy": [
+          2612,
+          38
+        ],
+        "height": 55,
+        "colors": 17
+      }
+    ]
+  },
+  {
+    "shot": 5,
+    "camera": [
+      2736,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "rosa",
+        "xy": [
+          2756,
+          247
+        ],
+        "height": 57,
+        "colors": 23
+      },
+      {
+        "pose": "bear",
+        "xy": [
+          2749,
+          28
+        ],
+        "height": 66,
+        "colors": 23
+      },
+      {
+        "pose": "sword",
+        "xy": [
+          3010,
+          242
+        ],
+        "height": 62,
+        "colors": 17
+      },
+      {
+        "pose": "rocket",
+        "xy": [
+          3167,
+          54
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "grenade",
+        "xy": [
+          3269,
+          246
+        ],
+        "height": 58,
+        "colors": 17
+      }
+    ]
+  },
+  {
+    "shot": 6,
+    "camera": [
+      3392,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "cape",
+        "xy": [
+          3405,
+          240
+        ],
+        "height": 64,
+        "colors": 22
+      },
+      {
+        "pose": "run6",
+        "xy": [
+          3572,
+          40
+        ],
+        "height": 57,
+        "colors": 24
+      },
+      {
+        "pose": "rifle",
+        "xy": [
+          3652,
+          249
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "sword",
+        "xy": [
+          3833,
+          194
+        ],
+        "height": 62,
+        "colors": 17
+      },
+      {
+        "pose": "shield",
+        "xy": [
+          3936,
+          53
+        ],
+        "height": 55,
+        "colors": 17
+      }
+    ]
+  },
+  {
+    "shot": 7,
+    "camera": [
+      4512,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "ivy",
+        "xy": [
+          4555,
+          74
+        ],
+        "height": 70,
+        "colors": 21
+      },
+      {
+        "pose": "rosa",
+        "xy": [
+          4537,
+          215
+        ],
+        "height": 57,
+        "colors": 23
+      },
+      {
+        "pose": "sword",
+        "xy": [
+          4741,
+          210
+        ],
+        "height": 62,
+        "colors": 17
+      },
+      {
+        "pose": "grenade",
+        "xy": [
+          4821,
+          214
+        ],
+        "height": 58,
+        "colors": 17
+      },
+      {
+        "pose": "rifle",
+        "xy": [
+          4938,
+          217
+        ],
+        "height": 55,
+        "colors": 17
+      }
+    ]
+  },
+  {
+    "shot": 8,
+    "camera": [
+      6240,
+      0
+    ],
+    "actors": [
+      {
+        "pose": "bear",
+        "xy": [
+          6277,
+          222
+        ],
+        "height": 66,
+        "colors": 23
+      },
+      {
+        "pose": "run2",
+        "xy": [
+          6356,
+          231
+        ],
+        "height": 57,
+        "colors": 24
+      },
+      {
+        "pose": "rocket",
+        "xy": [
+          6519,
+          233
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "shield",
+        "xy": [
+          6661,
+          233
+        ],
+        "height": 55,
+        "colors": 17
+      },
+      {
+        "pose": "sword",
+        "xy": [
+          6773,
+          226
+        ],
+        "height": 62,
+        "colors": 17
+      }
+    ]
+  }
+]

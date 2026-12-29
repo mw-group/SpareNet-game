@@ -1,0 +1,2435 @@
+{
+  "blast_crate": {
+    "name": "木箱爆破",
+    "group": "爆破",
+    "file": "blast_crate.png",
+    "cell": [
+      48,
+      48
+    ],
+    "columns": 10,
+    "frames": 10,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      24,
+      46
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_car": {
+    "name": "汽车爆破",
+    "group": "爆破",
+    "file": "blast_car.png",
+    "cell": [
+      96,
+      96
+    ],
+    "columns": 7,
+    "frames": 14,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      48,
+      94
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_machine": {
+    "name": "战车爆破",
+    "group": "爆破",
+    "file": "blast_machine.png",
+    "cell": [
+      176,
+      176
+    ],
+    "columns": 6,
+    "frames": 18,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      88,
+      174
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_boss_a": {
+    "name": "巨械爆破 · 左浪",
+    "group": "爆破",
+    "file": "blast_boss_a.png",
+    "cell": [
+      320,
+      320
+    ],
+    "columns": 6,
+    "frames": 24,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      160,
+      318
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_boss_b": {
+    "name": "巨械爆破 · 中柱",
+    "group": "爆破",
+    "file": "blast_boss_b.png",
+    "cell": [
+      320,
+      320
+    ],
+    "columns": 6,
+    "frames": 24,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      160,
+      318
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_boss_c": {
+    "name": "巨械爆破 · 右浪",
+    "group": "爆破",
+    "file": "blast_boss_c.png",
+    "cell": [
+      320,
+      320
+    ],
+    "columns": 6,
+    "frames": 24,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      160,
+      318
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_air": {
+    "name": "空中爆破",
+    "group": "爆破",
+    "file": "blast_air.png",
+    "cell": [
+      112,
+      112
+    ],
+    "columns": 7,
+    "frames": 14,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      56,
+      56
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_water": {
+    "name": "水下爆破",
+    "group": "爆破",
+    "file": "blast_water.png",
+    "cell": [
+      104,
+      104
+    ],
+    "columns": 7,
+    "frames": 14,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      52,
+      52
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "blast_dynamite": {
+    "name": "炸药爆破",
+    "group": "爆破",
+    "file": "blast_dynamite.png",
+    "cell": [
+      128,
+      128
+    ],
+    "columns": 8,
+    "frames": 16,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      64,
+      126
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "charge_bram": {
+    "name": "布拉姆 · 重装爆破",
+    "group": "英雄",
+    "file": "charge_bram.png",
+    "cell": [
+      208,
+      208
+    ],
+    "columns": 5,
+    "frames": 20,
+    "ms": [
+      34,
+      38,
+      44,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "loop": false,
+    "anchor": [
+      104,
+      206
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "debris_wood": {
+    "name": "木板翻飞",
+    "group": "碎片",
+    "file": "debris_wood.png",
+    "cell": [
+      36,
+      36
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": true,
+    "anchor": [
+      18,
+      18
+    ],
+    "directions": [
+      "free"
+    ],
+    "variants": 4,
+    "framesPerVariant": 8
+  },
+  "debris_iron": {
+    "name": "铁皮翻飞",
+    "group": "碎片",
+    "file": "debris_iron.png",
+    "cell": [
+      36,
+      36
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": true,
+    "anchor": [
+      18,
+      18
+    ],
+    "directions": [
+      "free"
+    ],
+    "variants": 4,
+    "framesPerVariant": 8
+  },
+  "debris_brick": {
+    "name": "砖块翻飞",
+    "group": "碎片",
+    "file": "debris_brick.png",
+    "cell": [
+      36,
+      36
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": true,
+    "anchor": [
+      18,
+      18
+    ],
+    "directions": [
+      "free"
+    ],
+    "variants": 4,
+    "framesPerVariant": 8
+  },
+  "debris_glass": {
+    "name": "玻璃翻飞",
+    "group": "碎片",
+    "file": "debris_glass.png",
+    "cell": [
+      36,
+      36
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": true,
+    "anchor": [
+      18,
+      18
+    ],
+    "directions": [
+      "free"
+    ],
+    "variants": 4,
+    "framesPerVariant": 8
+  },
+  "debris_earth": {
+    "name": "泥块翻飞",
+    "group": "碎片",
+    "file": "debris_earth.png",
+    "cell": [
+      36,
+      36
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": true,
+    "anchor": [
+      18,
+      18
+    ],
+    "directions": [
+      "free"
+    ],
+    "variants": 4,
+    "framesPerVariant": 8
+  },
+  "fire_small": {
+    "name": "小火",
+    "group": "火与烟",
+    "file": "fire_small.png",
+    "cell": [
+      20,
+      27
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "loop": true,
+    "anchor": [
+      10,
+      25
+    ],
+    "directions": [
+      "up"
+    ]
+  },
+  "fire_medium": {
+    "name": "中火",
+    "group": "火与烟",
+    "file": "fire_medium.png",
+    "cell": [
+      38,
+      41
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+    ],
+    "loop": true,
+    "anchor": [
+      19,
+      39
+    ],
+    "directions": [
+      "up"
+    ]
+  },
+  "fire_large": {
+    "name": "大火",
+    "group": "火与烟",
+    "file": "fire_large.png",
+    "cell": [
+      64,
+      76
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+    ],
+    "loop": true,
+    "anchor": [
+      32,
+      74
+    ],
+    "directions": [
+      "up"
+    ]
+  },
+  "fire_trail": {
+    "name": "火径",
+    "group": "火与烟",
+    "file": "fire_trail.png",
+    "cell": [
+      92,
+      46
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72
+    ],
+    "loop": true,
+    "anchor": [
+      62,
+      44
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "smoke_small": {
+    "name": "细烟柱",
+    "group": "火与烟",
+    "file": "smoke_small.png",
+    "cell": [
+      40,
+      44
+    ],
+    "columns": 10,
+    "frames": 10,
+    "ms": [
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91
+    ],
+    "loop": true,
+    "anchor": [
+      14,
+      42
+    ],
+    "directions": [
+      "up"
+    ]
+  },
+  "smoke_large": {
+    "name": "浓烟柱",
+    "group": "火与烟",
+    "file": "smoke_large.png",
+    "cell": [
+      64,
+      76
+    ],
+    "columns": 10,
+    "frames": 10,
+    "ms": [
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106
+    ],
+    "loop": true,
+    "anchor": [
+      22,
+      74
+    ],
+    "directions": [
+      "up"
+    ]
+  },
+  "steam": {
+    "name": "蒸汽喷流",
+    "group": "火与烟",
+    "file": "steam.png",
+    "cell": [
+      72,
+      42
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55,
+      55
+    ],
+    "loop": true,
+    "anchor": [
+      2,
+      26
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "sparks": {
+    "name": "断铁火花",
+    "group": "火与烟",
+    "file": "sparks.png",
+    "cell": [
+      50,
+      62
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      53,
+      53,
+      53,
+      53,
+      53,
+      53,
+      53,
+      53
+    ],
+    "loop": true,
+    "anchor": [
+      7,
+      31
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "oil": {
+    "name": "滴油",
+    "group": "火与烟",
+    "file": "oil.png",
+    "cell": [
+      24,
+      46
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      155,
+      126,
+      92,
+      65,
+      54,
+      106
+    ],
+    "loop": true,
+    "anchor": [
+      12,
+      6
+    ],
+    "directions": [
+      "down"
+    ]
+  },
+  "dust_run": {
+    "name": "奔跑扬尘",
+    "group": "移动",
+    "file": "dust_run.png",
+    "cell": [
+      46,
+      24
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      52,
+      52,
+      52,
+      52,
+      52,
+      52
+    ],
+    "loop": false,
+    "anchor": [
+      32,
+      22
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "dust_turn": {
+    "name": "急转扬尘",
+    "group": "移动",
+    "file": "dust_turn.png",
+    "cell": [
+      62,
+      32
+    ],
+    "columns": 5,
+    "frames": 5,
+    "ms": [
+      52,
+      52,
+      52,
+      52,
+      52
+    ],
+    "loop": false,
+    "anchor": [
+      44,
+      30
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "dust_land": {
+    "name": "落地扬尘",
+    "group": "移动",
+    "file": "dust_land.png",
+    "cell": [
+      94,
+      28
+    ],
+    "columns": 7,
+    "frames": 7,
+    "ms": [
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52
+    ],
+    "loop": false,
+    "anchor": [
+      47,
+      26
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "dust_slide": {
+    "name": "滑铲扬尘",
+    "group": "移动",
+    "file": "dust_slide.png",
+    "cell": [
+      76,
+      34
+    ],
+    "columns": 7,
+    "frames": 7,
+    "ms": [
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52
+    ],
+    "loop": false,
+    "anchor": [
+      55,
+      32
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "snow_kick": {
+    "name": "踢起积雪",
+    "group": "移动",
+    "file": "snow_kick.png",
+    "cell": [
+      60,
+      36
+    ],
+    "columns": 7,
+    "frames": 7,
+    "ms": [
+      52,
+      52,
+      52,
+      52,
+      52,
+      52,
+      52
+    ],
+    "loop": false,
+    "anchor": [
+      43,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "splash_small": {
+    "name": "小水花",
+    "group": "移动",
+    "file": "splash_small.png",
+    "cell": [
+      64,
+      49
+    ],
+    "columns": 7,
+    "frames": 7,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": false,
+    "anchor": [
+      32,
+      36
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "splash_large": {
+    "name": "大水花",
+    "group": "移动",
+    "file": "splash_large.png",
+    "cell": [
+      98,
+      64
+    ],
+    "columns": 9,
+    "frames": 9,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": false,
+    "anchor": [
+      49,
+      51
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "wade": {
+    "name": "涉水波纹",
+    "group": "移动",
+    "file": "wade.png",
+    "cell": [
+      70,
+      22
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      84,
+      84,
+      84,
+      84,
+      84,
+      84
+    ],
+    "loop": false,
+    "anchor": [
+      35,
+      10
+    ],
+    "directions": [
+      "radial"
+    ]
+  },
+  "bubbles": {
+    "name": "气泡",
+    "group": "移动",
+    "file": "bubbles.png",
+    "cell": [
+      28,
+      58
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      83,
+      83,
+      83,
+      83,
+      83,
+      83,
+      83,
+      83
+    ],
+    "loop": true,
+    "anchor": [
+      14,
+      54
+    ],
+    "directions": [
+      "up"
+    ]
+  },
+  "footprint": {
+    "name": "雪地脚印",
+    "group": "移动",
+    "file": "footprint.png",
+    "cell": [
+      26,
+      16
+    ],
+    "columns": 2,
+    "frames": 2,
+    "ms": [
+      210,
+      210
+    ],
+    "loop": false,
+    "anchor": [
+      13,
+      8
+    ],
+    "directions": [
+      "right"
+    ],
+    "poses": [
+      "left foot",
+      "right foot"
+    ]
+  },
+  "dash_rosa": {
+    "name": "罗莎 · 疾冲",
+    "group": "英雄",
+    "file": "dash_rosa.png",
+    "cell": [
+      80,
+      54
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      42,
+      42,
+      42,
+      42,
+      42,
+      42
+    ],
+    "loop": false,
+    "anchor": [
+      74,
+      52
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "fuse_bram": {
+    "name": "布拉姆 · 引信",
+    "group": "英雄",
+    "file": "fuse_bram.png",
+    "cell": [
+      40,
+      38
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70,
+      70
+    ],
+    "loop": true,
+    "anchor": [
+      20,
+      36
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "turret_build": {
+    "name": "皮科 · 炮台架设",
+    "group": "英雄",
+    "file": "turret_build.png",
+    "cell": [
+      84,
+      56
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58,
+      58
+    ],
+    "loop": false,
+    "anchor": [
+      29,
+      54
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "turret_aim": {
+    "name": "皮科 · 炮台转向",
+    "group": "英雄",
+    "file": "turret_aim.png",
+    "cell": [
+      84,
+      56
+    ],
+    "columns": 5,
+    "frames": 5,
+    "ms": [
+      115,
+      115,
+      115,
+      115,
+      115
+    ],
+    "loop": false,
+    "anchor": [
+      29,
+      54
+    ],
+    "directions": [
+      "right",
+      "up30",
+      "up55",
+      "up",
+      "down26"
+    ]
+  },
+  "turret_fire": {
+    "name": "皮科 · 炮台开火",
+    "group": "英雄",
+    "file": "turret_fire.png",
+    "cell": [
+      84,
+      56
+    ],
+    "columns": 3,
+    "frames": 3,
+    "ms": [
+      58,
+      58,
+      58
+    ],
+    "loop": false,
+    "anchor": [
+      29,
+      54
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "turret_break": {
+    "name": "皮科 · 炮台损毁",
+    "group": "英雄",
+    "file": "turret_break.png",
+    "cell": [
+      98,
+      60
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65
+    ],
+    "loop": false,
+    "anchor": [
+      49,
+      58
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "wall_rise": {
+    "name": "伊内丝 · 盾墙升起",
+    "group": "英雄",
+    "file": "wall_rise.png",
+    "cell": [
+      68,
+      72
+    ],
+    "columns": 7,
+    "frames": 7,
+    "ms": [
+      59,
+      59,
+      59,
+      59,
+      59,
+      59,
+      59
+    ],
+    "loop": false,
+    "anchor": [
+      34,
+      70
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "wall_hit": {
+    "name": "伊内丝 · 盾墙受击",
+    "group": "英雄",
+    "file": "wall_hit.png",
+    "cell": [
+      68,
+      72
+    ],
+    "columns": 3,
+    "frames": 3,
+    "ms": [
+      59,
+      59,
+      59
+    ],
+    "loop": false,
+    "anchor": [
+      34,
+      70
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "wall_crack": {
+    "name": "伊内丝 · 盾墙裂开",
+    "group": "英雄",
+    "file": "wall_crack.png",
+    "cell": [
+      68,
+      72
+    ],
+    "columns": 3,
+    "frames": 3,
+    "ms": [
+      210,
+      210,
+      210
+    ],
+    "loop": false,
+    "anchor": [
+      34,
+      70
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "wall_fall": {
+    "name": "伊内丝 · 盾墙倒塌",
+    "group": "英雄",
+    "file": "wall_fall.png",
+    "cell": [
+      100,
+      72
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      59,
+      59,
+      59,
+      59,
+      59,
+      59,
+      59,
+      59
+    ],
+    "loop": false,
+    "anchor": [
+      50,
+      70
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "smoke_cover": {
+    "name": "伊内丝 · 烟幕",
+    "group": "英雄",
+    "file": "smoke_cover.png",
+    "cell": [
+      162,
+      94
+    ],
+    "columns": 6,
+    "frames": 12,
+    "ms": [
+      48,
+      55,
+      65,
+      87,
+      106,
+      137,
+      152,
+      145,
+      96,
+      87,
+      80,
+      78
+    ],
+    "loop": false,
+    "anchor": [
+      81,
+      92
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "melee_straight": {
+    "name": "近战 · 直击",
+    "group": "英雄",
+    "file": "melee_straight.png",
+    "cell": [
+      76,
+      80
+    ],
+    "columns": 5,
+    "frames": 5,
+    "ms": [
+      46,
+      46,
+      46,
+      46,
+      46
+    ],
+    "loop": false,
+    "anchor": [
+      31,
+      40
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "melee_chop": {
+    "name": "近战 · 劈斩",
+    "group": "英雄",
+    "file": "melee_chop.png",
+    "cell": [
+      76,
+      80
+    ],
+    "columns": 5,
+    "frames": 5,
+    "ms": [
+      46,
+      46,
+      46,
+      46,
+      46
+    ],
+    "loop": false,
+    "anchor": [
+      31,
+      40
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "melee_rising": {
+    "name": "近战 · 上勾",
+    "group": "英雄",
+    "file": "melee_rising.png",
+    "cell": [
+      76,
+      80
+    ],
+    "columns": 5,
+    "frames": 5,
+    "ms": [
+      46,
+      46,
+      46,
+      46,
+      46
+    ],
+    "loop": false,
+    "anchor": [
+      31,
+      40
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "revive": {
+    "name": "搀扶回暖",
+    "group": "英雄",
+    "file": "revive.png",
+    "cell": [
+      64,
+      82
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88
+    ],
+    "loop": false,
+    "anchor": [
+      32,
+      80
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "joy": {
+    "name": "获救欢呼",
+    "group": "英雄",
+    "file": "joy.png",
+    "cell": [
+      64,
+      44
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      83,
+      83,
+      83,
+      83,
+      83,
+      83
+    ],
+    "loop": false,
+    "anchor": [
+      32,
+      38
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_pistol": {
+    "name": "手枪箱",
+    "group": "物品",
+    "file": "crate_pistol.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_smg": {
+    "name": "冲锋枪箱",
+    "group": "物品",
+    "file": "crate_smg.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_shotgun": {
+    "name": "霰弹枪箱",
+    "group": "物品",
+    "file": "crate_shotgun.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_rifle": {
+    "name": "步枪箱",
+    "group": "物品",
+    "file": "crate_rifle.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_machinegun": {
+    "name": "机枪箱",
+    "group": "物品",
+    "file": "crate_machinegun.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_rocket": {
+    "name": "火箭筒箱",
+    "group": "物品",
+    "file": "crate_rocket.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_flamer": {
+    "name": "喷火器箱",
+    "group": "物品",
+    "file": "crate_flamer.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "crate_mortar": {
+    "name": "榴弹枪箱",
+    "group": "物品",
+    "file": "crate_mortar.png",
+    "cell": [
+      48,
+      36
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      600,
+      130,
+      116,
+      116,
+      130,
+      560
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "ammo": {
+    "name": "弹药",
+    "group": "物品",
+    "file": "ammo.png",
+    "cell": [
+      38,
+      28
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      19,
+      24
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "grenades": {
+    "name": "手雷",
+    "group": "物品",
+    "file": "grenades.png",
+    "cell": [
+      38,
+      28
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      19,
+      24
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "letter": {
+    "name": "家书",
+    "group": "物品",
+    "file": "letter.png",
+    "cell": [
+      38,
+      28
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      19,
+      24
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "food_leg": {
+    "name": "鸡腿",
+    "group": "物品",
+    "file": "food_leg.png",
+    "cell": [
+      36,
+      26
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      17,
+      23
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "food_bread": {
+    "name": "面包",
+    "group": "物品",
+    "file": "food_bread.png",
+    "cell": [
+      36,
+      26
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      17,
+      23
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "food_apple": {
+    "name": "苹果",
+    "group": "物品",
+    "file": "food_apple.png",
+    "cell": [
+      36,
+      26
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      17,
+      23
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "food_fish": {
+    "name": "鲜鱼",
+    "group": "物品",
+    "file": "food_fish.png",
+    "cell": [
+      36,
+      26
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      17,
+      23
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "food_cheese": {
+    "name": "奶酪",
+    "group": "物品",
+    "file": "food_cheese.png",
+    "cell": [
+      36,
+      26
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      17,
+      23
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "food_tin": {
+    "name": "罐头",
+    "group": "物品",
+    "file": "food_tin.png",
+    "cell": [
+      36,
+      26
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      17,
+      23
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "medal_small": {
+    "name": "小奖章",
+    "group": "物品",
+    "file": "medal_small.png",
+    "cell": [
+      30,
+      38
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      15,
+      36
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "medal_medium": {
+    "name": "中奖章",
+    "group": "物品",
+    "file": "medal_medium.png",
+    "cell": [
+      30,
+      38
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      15,
+      36
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "medal_large": {
+    "name": "大奖章",
+    "group": "物品",
+    "file": "medal_large.png",
+    "cell": [
+      30,
+      38
+    ],
+    "columns": 1,
+    "frames": 1,
+    "ms": [
+      1000
+    ],
+    "loop": false,
+    "anchor": [
+      15,
+      36
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "pickup": {
+    "name": "拾取提示",
+    "group": "物品",
+    "file": "pickup.png",
+    "cell": [
+      54,
+      54
+    ],
+    "columns": 6,
+    "frames": 6,
+    "ms": [
+      71,
+      71,
+      71,
+      71,
+      71,
+      71
+    ],
+    "loop": true,
+    "anchor": [
+      27,
+      52
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "save": {
+    "name": "存档电台",
+    "group": "物品",
+    "file": "save.png",
+    "cell": [
+      48,
+      52
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114
+    ],
+    "loop": true,
+    "anchor": [
+      24,
+      50
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "go": {
+    "name": "前进木指牌",
+    "group": "物品",
+    "file": "go.png",
+    "cell": [
+      68,
+      36
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": [
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96,
+      96
+    ],
+    "loop": true,
+    "anchor": [
+      34,
+      34
+    ],
+    "directions": [
+      "right"
+    ]
+  },
+  "rain": {
+    "name": "骤雨",
+    "group": "天气",
+    "file": "rain.png",
+    "cell": [
+      160,
+      120
+    ],
+    "columns": 6,
+    "frames": 30,
+    "ms": [
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38
+    ],
+    "loop": true,
+    "anchor": [
+      0,
+      0
+    ],
+    "directions": [
+      "tile"
+    ]
+  },
+  "snow": {
+    "name": "飘雪",
+    "group": "天气",
+    "file": "snow.png",
+    "cell": [
+      160,
+      120
+    ],
+    "columns": 5,
+    "frames": 20,
+    "ms": [
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92,
+      92
+    ],
+    "loop": true,
+    "anchor": [
+      0,
+      0
+    ],
+    "directions": [
+      "tile"
+    ]
+  },
+  "ash": {
+    "name": "飞灰",
+    "group": "天气",
+    "file": "ash.png",
+    "cell": [
+      160,
+      120
+    ],
+    "columns": 7,
+    "frames": 21,
+    "ms": [
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114,
+      114
+    ],
+    "loop": true,
+    "anchor": [
+      0,
+      0
+    ],
+    "directions": [
+      "tile"
+    ]
+  },
+  "mist": {
+    "name": "碎雾",
+    "group": "天气",
+    "file": "mist.png",
+    "cell": [
+      160,
+      120
+    ],
+    "columns": 6,
+    "frames": 24,
+    "ms": [
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170
+    ],
+    "loop": true,
+    "anchor": [
+      0,
+      0
+    ],
+    "directions": [
+      "tile"
+    ]
+  },
+  "leaves": {
+    "name": "落叶",
+    "group": "天气",
+    "file": "leaves.png",
+    "cell": [
+      160,
+      120
+    ],
+    "columns": 6,
+    "frames": 24,
+    "ms": [
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95,
+      95
+    ],
+    "loop": true,
+    "anchor": [
+      0,
+      0
+    ],
+    "directions": [
+      "tile"
+    ]
+  }
+}

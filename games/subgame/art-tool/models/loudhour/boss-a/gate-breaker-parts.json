@@ -1,0 +1,1336 @@
+{
+  "atlas": "gate-breaker-parts.png",
+  "size": [
+    411,
+    299
+  ],
+  "units": "Pixels from top left, y down. Rect is x, y, width, height. Position is the top left of the part in the sprite. Pivot is local. Attack gives parent-space dx, dy and degrees counterclockwise from rest.",
+  "parts": [
+    {
+      "id": "caterpillar",
+      "order": 0,
+      "rect": [
+        181,
+        261,
+        304,
+        67
+      ],
+      "pivot": [
+        150,
+        33
+      ],
+      "position": [
+        89,
+        231
+      ],
+      "parent": null,
+      "motion": "scroll tread",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "bogie 0",
+      "order": 1,
+      "rect": [
+        111,
+        404,
+        43,
+        43
+      ],
+      "pivot": [
+        21,
+        21
+      ],
+      "position": [
+        105,
+        244
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        28
+      ],
+      "lost": null
+    },
+    {
+      "id": "bogie 1",
+      "order": 2,
+      "rect": [
+        2,
+        452,
+        35,
+        35
+      ],
+      "pivot": [
+        17,
+        17
+      ],
+      "position": [
+        147,
+        248
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        28
+      ],
+      "lost": null
+    },
+    {
+      "id": "bogie 2",
+      "order": 3,
+      "rect": [
+        41,
+        452,
+        35,
+        35
+      ],
+      "pivot": [
+        17,
+        17
+      ],
+      "position": [
+        185,
+        248
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        28
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "bogie 3",
+      "order": 4,
+      "rect": [
+        158,
+        404,
+        43,
+        43
+      ],
+      "pivot": [
+        21,
+        21
+      ],
+      "position": [
+        219,
+        244
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        28
+      ],
+      "lost": null
+    },
+    {
+      "id": "bogie 4",
+      "order": 5,
+      "rect": [
+        80,
+        452,
+        35,
+        35
+      ],
+      "pivot": [
+        17,
+        17
+      ],
+      "position": [
+        261,
+        248
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        28
+      ],
+      "lost": null
+    },
+    {
+      "id": "bogie 5",
+      "order": 6,
+      "rect": [
+        119,
+        452,
+        35,
+        35
+      ],
+      "pivot": [
+        17,
+        17
+      ],
+      "position": [
+        299,
+        248
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        28
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "bogie 6",
+      "order": 7,
+      "rect": [
+        205,
+        404,
+        43,
+        43
+      ],
+      "pivot": [
+        21,
+        21
+      ],
+      "position": [
+        333,
+        244
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        28
+      ],
+      "lost": null
+    },
+    {
+      "id": "frame",
+      "order": 8,
+      "rect": [
+        2,
+        2,
+        310,
+        179
+      ],
+      "pivot": [
+        154,
+        71
+      ],
+      "position": [
+        91,
+        65
+      ],
+      "parent": null,
+      "motion": "sink",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "skirt 0",
+      "order": 9,
+      "rect": [
+        72,
+        491,
+        73,
+        24
+      ],
+      "pivot": [
+        10,
+        1
+      ],
+      "position": [
+        77,
+        232
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "skirt 1",
+      "order": 10,
+      "rect": [
+        149,
+        491,
+        73,
+        24
+      ],
+      "pivot": [
+        10,
+        1
+      ],
+      "position": [
+        142,
+        232
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "skirt 2",
+      "order": 11,
+      "rect": [
+        226,
+        491,
+        73,
+        24
+      ],
+      "pivot": [
+        10,
+        1
+      ],
+      "position": [
+        277,
+        232
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "skirt 3",
+      "order": 12,
+      "rect": [
+        303,
+        491,
+        73,
+        24
+      ],
+      "pivot": [
+        10,
+        1
+      ],
+      "position": [
+        338,
+        232
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "return oil",
+      "order": 13,
+      "rect": [
+        466,
+        452,
+        39,
+        28
+      ],
+      "pivot": [
+        22,
+        5
+      ],
+      "position": [
+        238,
+        231
+      ],
+      "parent": null,
+      "motion": "pump",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "annex",
+      "order": 14,
+      "rect": [
+        316,
+        2,
+        97,
+        159
+      ],
+      "pivot": [
+        39,
+        147
+      ],
+      "position": [
+        300,
+        69
+      ],
+      "parent": null,
+      "motion": "crumple",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "chimney",
+      "order": 15,
+      "rect": [
+        2,
+        337,
+        31,
+        63
+      ],
+      "pivot": [
+        16,
+        62
+      ],
+      "position": [
+        334,
+        27
+      ],
+      "parent": "annex",
+      "motion": "lean",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "ladder",
+      "order": 16,
+      "rect": [
+        417,
+        2,
+        17,
+        132
+      ],
+      "pivot": [
+        2,
+        0
+      ],
+      "position": [
+        331,
+        75
+      ],
+      "parent": "annex",
+      "motion": "drop",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "ram cradle",
+      "order": 17,
+      "rect": [
+        37,
+        337,
+        162,
+        62
+      ],
+      "pivot": [
+        72,
+        31
+      ],
+      "position": [
+        110,
+        141
+      ],
+      "parent": null,
+      "motion": "slide",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "ram sleeve",
+      "order": 18,
+      "rect": [
+        252,
+        404,
+        110,
+        40
+      ],
+      "pivot": [
+        56,
+        20
+      ],
+      "position": [
+        75,
+        152
+      ],
+      "parent": "ram cradle",
+      "motion": "extend",
+      "attack": [
+        -42,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "piston",
+      "order": 19,
+      "rect": [
+        287,
+        452,
+        103,
+        30
+      ],
+      "pivot": [
+        62,
+        15
+      ],
+      "position": [
+        26,
+        157
+      ],
+      "parent": "ram sleeve",
+      "motion": "extend",
+      "attack": [
+        -35,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "ram shoe",
+      "order": 20,
+      "rect": [
+        438,
+        2,
+        59,
+        86
+      ],
+      "pivot": [
+        37,
+        43
+      ],
+      "position": [
+        4,
+        129
+      ],
+      "parent": "piston",
+      "motion": "shatter",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "cannon storey",
+      "order": 21,
+      "rect": [
+        2,
+        185,
+        212,
+        72
+      ],
+      "pivot": [
+        15,
+        62
+      ],
+      "position": [
+        119,
+        156
+      ],
+      "parent": null,
+      "motion": "collapse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "cannon lamp",
+      "order": 22,
+      "rect": [
+        366,
+        404,
+        37,
+        37
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "position": [
+        276,
+        175
+      ],
+      "parent": "cannon storey",
+      "motion": "pulse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "cannon shutters",
+      "order": 23,
+      "rect": [
+        282,
+        337,
+        50,
+        50
+      ],
+      "pivot": [
+        25,
+        26
+      ],
+      "position": [
+        269,
+        167
+      ],
+      "parent": "cannon storey",
+      "motion": "burst",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "cannon pivot",
+      "order": 24,
+      "rect": [
+        158,
+        452,
+        39,
+        35
+      ],
+      "pivot": [
+        11,
+        17
+      ],
+      "position": [
+        132,
+        176
+      ],
+      "parent": "cannon storey",
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "cannon barrel 0",
+      "order": 25,
+      "rect": [
+        380,
+        491,
+        75,
+        24
+      ],
+      "pivot": [
+        70,
+        12
+      ],
+      "position": [
+        68,
+        181
+      ],
+      "parent": "cannon pivot",
+      "motion": "kick",
+      "attack": [
+        7,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "cannon rail",
+      "order": 26,
+      "rect": [
+        136,
+        522,
+        134,
+        15
+      ],
+      "pivot": [
+        1,
+        13
+      ],
+      "position": [
+        133,
+        200
+      ],
+      "parent": "cannon storey",
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "chain storey",
+      "order": 27,
+      "rect": [
+        218,
+        185,
+        202,
+        72
+      ],
+      "pivot": [
+        15,
+        62
+      ],
+      "position": [
+        137,
+        84
+      ],
+      "parent": null,
+      "motion": "collapse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "chain lamp",
+      "order": 28,
+      "rect": [
+        407,
+        404,
+        37,
+        37
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "position": [
+        284,
+        103
+      ],
+      "parent": "chain storey",
+      "motion": "pulse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "chain shutters",
+      "order": 29,
+      "rect": [
+        336,
+        337,
+        50,
+        50
+      ],
+      "pivot": [
+        25,
+        26
+      ],
+      "position": [
+        277,
+        95
+      ],
+      "parent": "chain storey",
+      "motion": "burst",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "chain loader",
+      "order": 30,
+      "rect": [
+        459,
+        491,
+        30,
+        23
+      ],
+      "pivot": [
+        14,
+        2
+      ],
+      "position": [
+        210,
+        121
+      ],
+      "parent": "chain storey",
+      "motion": "duck",
+      "attack": [
+        3,
+        0,
+        -10
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "chain loader far glove",
+      "order": 31,
+      "rect": [
+        231,
+        549,
+        21,
+        12
+      ],
+      "pivot": [
+        15,
+        3
+      ],
+      "position": [
+        201,
+        126
+      ],
+      "parent": "chain loader",
+      "motion": "grip",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "chain loader face",
+      "order": 32,
+      "rect": [
+        394,
+        452,
+        32,
+        30
+      ],
+      "pivot": [
+        17,
+        27
+      ],
+      "position": [
+        207,
+        96
+      ],
+      "parent": "chain loader",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        6
+      ],
+      "lost": null
+    },
+    {
+      "id": "chain loader sleeve",
+      "order": 33,
+      "rect": [
+        66,
+        522,
+        31,
+        17
+      ],
+      "pivot": [
+        21,
+        6
+      ],
+      "position": [
+        209,
+        123
+      ],
+      "parent": "chain loader",
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        -14
+      ],
+      "lost": null
+    },
+    {
+      "id": "chain pivot",
+      "order": 34,
+      "rect": [
+        201,
+        452,
+        39,
+        35
+      ],
+      "pivot": [
+        11,
+        17
+      ],
+      "position": [
+        150,
+        104
+      ],
+      "parent": "chain storey",
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "chain barrel 0",
+      "order": 35,
+      "rect": [
+        274,
+        522,
+        92,
+        15
+      ],
+      "pivot": [
+        87,
+        7
+      ],
+      "position": [
+        69,
+        107
+      ],
+      "parent": "chain pivot",
+      "motion": "kick",
+      "attack": [
+        7,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "chain barrel 1",
+      "order": 36,
+      "rect": [
+        370,
+        522,
+        92,
+        15
+      ],
+      "pivot": [
+        87,
+        7
+      ],
+      "position": [
+        69,
+        120
+      ],
+      "parent": "chain pivot",
+      "motion": "kick",
+      "attack": [
+        7,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "chain rail",
+      "order": 37,
+      "rect": [
+        2,
+        549,
+        124,
+        15
+      ],
+      "pivot": [
+        1,
+        13
+      ],
+      "position": [
+        151,
+        128
+      ],
+      "parent": "chain storey",
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "mortar storey",
+      "order": 38,
+      "rect": [
+        2,
+        261,
+        175,
+        72
+      ],
+      "pivot": [
+        15,
+        62
+      ],
+      "position": [
+        160,
+        19
+      ],
+      "parent": null,
+      "motion": "collapse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "mortar lamp",
+      "order": 39,
+      "rect": [
+        448,
+        404,
+        37,
+        37
+      ],
+      "pivot": [
+        18,
+        18
+      ],
+      "position": [
+        280,
+        38
+      ],
+      "parent": "mortar storey",
+      "motion": "pulse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar shutters",
+      "order": 40,
+      "rect": [
+        390,
+        337,
+        50,
+        50
+      ],
+      "pivot": [
+        25,
+        26
+      ],
+      "position": [
+        273,
+        30
+      ],
+      "parent": "mortar storey",
+      "motion": "burst",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "mortar loader",
+      "order": 41,
+      "rect": [
+        2,
+        522,
+        30,
+        23
+      ],
+      "pivot": [
+        14,
+        2
+      ],
+      "position": [
+        206,
+        56
+      ],
+      "parent": "mortar storey",
+      "motion": "duck",
+      "attack": [
+        3,
+        0,
+        -10
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "mortar loader far glove",
+      "order": 42,
+      "rect": [
+        256,
+        549,
+        21,
+        12
+      ],
+      "pivot": [
+        15,
+        3
+      ],
+      "position": [
+        197,
+        61
+      ],
+      "parent": "mortar loader",
+      "motion": "grip",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar loader face",
+      "order": 43,
+      "rect": [
+        430,
+        452,
+        32,
+        30
+      ],
+      "pivot": [
+        17,
+        27
+      ],
+      "position": [
+        203,
+        31
+      ],
+      "parent": "mortar loader",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        6
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar loader sleeve",
+      "order": 44,
+      "rect": [
+        101,
+        522,
+        31,
+        17
+      ],
+      "pivot": [
+        21,
+        6
+      ],
+      "position": [
+        205,
+        58
+      ],
+      "parent": "mortar loader",
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        -14
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar pivot",
+      "order": 45,
+      "rect": [
+        244,
+        452,
+        39,
+        35
+      ],
+      "pivot": [
+        11,
+        17
+      ],
+      "position": [
+        173,
+        39
+      ],
+      "parent": "mortar storey",
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "mortar barrel 0",
+      "order": 46,
+      "rect": [
+        203,
+        337,
+        75,
+        53
+      ],
+      "pivot": [
+        65,
+        42
+      ],
+      "position": [
+        114,
+        14
+      ],
+      "parent": "mortar pivot",
+      "motion": "kick",
+      "attack": [
+        7,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "mortar rail",
+      "order": 47,
+      "rect": [
+        130,
+        549,
+        97,
+        15
+      ],
+      "pivot": [
+        1,
+        13
+      ],
+      "position": [
+        174,
+        63
+      ],
+      "parent": "mortar storey",
+      "motion": "shear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "faceplate",
+      "order": 48,
+      "rect": [
+        2,
+        404,
+        105,
+        44
+      ],
+      "pivot": [
+        56,
+        25
+      ],
+      "position": [
+        141,
+        147
+      ],
+      "parent": null,
+      "motion": "blow out",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "cupola",
+      "order": 49,
+      "rect": [
+        2,
+        491,
+        66,
+        27
+      ],
+      "pivot": [
+        34,
+        24
+      ],
+      "position": [
+        237,
+        4
+      ],
+      "parent": null,
+      "motion": "topple",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "tea",
+      "order": 50,
+      "rect": [
+        36,
+        522,
+        26,
+        18
+      ],
+      "pivot": [
+        12,
+        16
+      ],
+      "position": [
+        190,
+        4
+      ],
+      "parent": null,
+      "motion": "tip",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    }
+  ]
+}

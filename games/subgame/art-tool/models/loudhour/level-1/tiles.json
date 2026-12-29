@@ -1,0 +1,2354 @@
+{
+  "tile_size": [
+    16,
+    16
+  ],
+  "origin": "upper left",
+  "sets": {
+    "pier": {
+      "file": "tiles-pier.png",
+      "columns": 8,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "top-a",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "top-b",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "top-c",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "top-d",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "corner-tl",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 5,
+          "name": "corner-tr",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 6,
+          "name": "left",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "right",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "fill-a",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "fill-b",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "fill-c",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "fill-d",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "corner-bl",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "corner-br",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "inside-left",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "inside-right",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "end-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 17,
+          "name": "span-a",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 18,
+          "name": "span-b",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 19,
+          "name": "end-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 20,
+          "name": "rise",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            16,
+            0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "fall",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": 22,
+          "name": "damaged-top",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 23,
+          "name": "damaged-fill",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 24,
+          "name": "under-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "under-a",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "under-b",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "under-right",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 28,
+          "name": "damaged-end-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 29,
+          "name": "damaged-end-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 30,
+          "name": "single",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 31,
+          "name": "lip",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        }
+      ]
+    },
+    "sand": {
+      "file": "tiles-sand.png",
+      "columns": 8,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "top-a",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "top-b",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "top-c",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "top-d",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "corner-tl",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 5,
+          "name": "corner-tr",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 6,
+          "name": "left",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "right",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "fill-a",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "fill-b",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "fill-c",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "fill-d",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "corner-bl",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "corner-br",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "inside-left",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "inside-right",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "end-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 17,
+          "name": "span-a",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 18,
+          "name": "span-b",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 19,
+          "name": "end-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 20,
+          "name": "rise",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            16,
+            0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "fall",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": 22,
+          "name": "damaged-top",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 23,
+          "name": "damaged-fill",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 24,
+          "name": "under-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "under-a",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "under-b",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "under-right",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 28,
+          "name": "damaged-end-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 29,
+          "name": "damaged-end-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 30,
+          "name": "single",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 31,
+          "name": "lip",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        }
+      ]
+    },
+    "channel": {
+      "file": "tiles-channel.png",
+      "columns": 8,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "top-a",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "top-b",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "top-c",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "top-d",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "corner-tl",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 5,
+          "name": "corner-tr",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 6,
+          "name": "left",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "right",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "fill-a",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "fill-b",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "fill-c",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "fill-d",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "corner-bl",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "corner-br",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "inside-left",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "inside-right",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "end-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 17,
+          "name": "span-a",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 18,
+          "name": "span-b",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 19,
+          "name": "end-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 20,
+          "name": "rise",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            16,
+            0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "fall",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": 22,
+          "name": "damaged-top",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 23,
+          "name": "damaged-fill",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 24,
+          "name": "under-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "under-a",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "under-b",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "under-right",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 28,
+          "name": "damaged-end-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 29,
+          "name": "damaged-end-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 30,
+          "name": "single",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 31,
+          "name": "lip",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        }
+      ]
+    },
+    "stone": {
+      "file": "tiles-stone.png",
+      "columns": 8,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "top-a",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "top-b",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "top-c",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "top-d",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "corner-tl",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 5,
+          "name": "corner-tr",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 6,
+          "name": "left",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "right",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "fill-a",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "fill-b",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "fill-c",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "fill-d",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "corner-bl",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "corner-br",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "inside-left",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "inside-right",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "end-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 17,
+          "name": "span-a",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 18,
+          "name": "span-b",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 19,
+          "name": "end-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 20,
+          "name": "rise",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            16,
+            0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "fall",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": 22,
+          "name": "damaged-top",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 23,
+          "name": "damaged-fill",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 24,
+          "name": "under-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "under-a",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "under-b",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "under-right",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 28,
+          "name": "damaged-end-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 29,
+          "name": "damaged-end-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 30,
+          "name": "single",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 31,
+          "name": "lip",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        }
+      ]
+    },
+    "clay": {
+      "file": "tiles-clay.png",
+      "columns": 8,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "top-a",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "top-b",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "top-c",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "top-d",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "corner-tl",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 5,
+          "name": "corner-tr",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 6,
+          "name": "left",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "right",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "fill-a",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "fill-b",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "fill-c",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "fill-d",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "corner-bl",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "corner-br",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "inside-left",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "inside-right",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "end-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 17,
+          "name": "span-a",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 18,
+          "name": "span-b",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 19,
+          "name": "end-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 20,
+          "name": "rise",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            16,
+            0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "fall",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": 22,
+          "name": "damaged-top",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 23,
+          "name": "damaged-fill",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 24,
+          "name": "under-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "under-a",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "under-b",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "under-right",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 28,
+          "name": "damaged-end-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 29,
+          "name": "damaged-end-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 30,
+          "name": "single",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 31,
+          "name": "lip",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        }
+      ]
+    },
+    "tin": {
+      "file": "tiles-tin.png",
+      "columns": 8,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "top-a",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 1,
+          "name": "top-b",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 2,
+          "name": "top-c",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 3,
+          "name": "top-d",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 4,
+          "name": "corner-tl",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 5,
+          "name": "corner-tr",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 6,
+          "name": "left",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 7,
+          "name": "right",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 8,
+          "name": "fill-a",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 9,
+          "name": "fill-b",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 10,
+          "name": "fill-c",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 11,
+          "name": "fill-d",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 12,
+          "name": "corner-bl",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 13,
+          "name": "corner-br",
+          "rect": [
+            80,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 14,
+          "name": "inside-left",
+          "rect": [
+            96,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 15,
+          "name": "inside-right",
+          "rect": [
+            112,
+            16,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 16,
+          "name": "end-left",
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 17,
+          "name": "span-a",
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 18,
+          "name": "span-b",
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 19,
+          "name": "end-right",
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 20,
+          "name": "rise",
+          "rect": [
+            64,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            16,
+            0
+          ]
+        },
+        {
+          "id": 21,
+          "name": "fall",
+          "rect": [
+            80,
+            32,
+            16,
+            16
+          ],
+          "collision": "slope",
+          "top_y": [
+            0,
+            16
+          ]
+        },
+        {
+          "id": 22,
+          "name": "damaged-top",
+          "rect": [
+            96,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 23,
+          "name": "damaged-fill",
+          "rect": [
+            112,
+            32,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 24,
+          "name": "under-left",
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 25,
+          "name": "under-a",
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 26,
+          "name": "under-b",
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 27,
+          "name": "under-right",
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "collision": "solid"
+        },
+        {
+          "id": 28,
+          "name": "damaged-end-left",
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 29,
+          "name": "damaged-end-right",
+          "rect": [
+            80,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 30,
+          "name": "single",
+          "rect": [
+            96,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        },
+        {
+          "id": 31,
+          "name": "lip",
+          "rect": [
+            112,
+            48,
+            16,
+            16
+          ],
+          "collision": "one-way"
+        }
+      ]
+    },
+    "access": {
+      "file": "tiles-access.png",
+      "columns": 8,
+      "tiles": [
+        {
+          "id": 0,
+          "name": "ladder-l",
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 1,
+          "name": "ladder-r",
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 2,
+          "name": "ladder-top-l",
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 3,
+          "name": "ladder-top-r",
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 4,
+          "name": "ladder-mid-l",
+          "rect": [
+            64,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 5,
+          "name": "ladder-mid-r",
+          "rect": [
+            80,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 6,
+          "name": "ladder-end-l",
+          "rect": [
+            96,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 7,
+          "name": "ladder-end-r",
+          "rect": [
+            112,
+            0,
+            16,
+            16
+          ],
+          "collision": "climb"
+        },
+        {
+          "id": 8,
+          "name": "pile",
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "collision": "none"
+        },
+        {
+          "id": 9,
+          "name": "tied-pile",
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "collision": "none"
+        },
+        {
+          "id": 10,
+          "name": "brace-r",
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "collision": "none"
+        },
+        {
+          "id": 11,
+          "name": "brace-l",
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "collision": "none"
+        },
+        {
+          "id": 12,
+          "name": "chain",
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "collision": "none"
+        }
+      ]
+    }
+  }
+}

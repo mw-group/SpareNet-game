@@ -1,0 +1,634 @@
+{
+  "atlas": "roof-twins-parts.png",
+  "size": [
+    200,
+    121
+  ],
+  "units": "Pixels from top left, y down. Rect is x, y, width, height. Position is the top left of the part in the sprite. Pivot is local. Attack gives parent-space dx, dy and degrees counterclockwise from rest.",
+  "parts": [
+    {
+      "id": "truck",
+      "order": 0,
+      "rect": [
+        2,
+        85,
+        154,
+        19
+      ],
+      "pivot": [
+        77,
+        7
+      ],
+      "position": [
+        40,
+        82
+      ],
+      "parent": null,
+      "motion": "slide",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "runner 0",
+      "order": 1,
+      "rect": [
+        188,
+        2,
+        33,
+        33
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "position": [
+        52,
+        86
+      ],
+      "parent": null,
+      "motion": "spin",
+      "attack": [
+        0,
+        0,
+        34
+      ],
+      "lost": null
+    },
+    {
+      "id": "runner 1",
+      "order": 2,
+      "rect": [
+        225,
+        2,
+        33,
+        33
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "position": [
+        149,
+        86
+      ],
+      "parent": null,
+      "motion": "spin",
+      "attack": [
+        0,
+        0,
+        34
+      ],
+      "lost": null
+    },
+    {
+      "id": "pepper left boot",
+      "order": 3,
+      "rect": [
+        63,
+        54,
+        24,
+        24
+      ],
+      "pivot": [
+        16,
+        7
+      ],
+      "position": [
+        124,
+        65
+      ],
+      "parent": "pepper",
+      "motion": "brace",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "pepper right boot",
+      "order": 4,
+      "rect": [
+        91,
+        54,
+        24,
+        24
+      ],
+      "pivot": [
+        16,
+        7
+      ],
+      "position": [
+        142,
+        65
+      ],
+      "parent": "pepper",
+      "motion": "brace",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "pepper",
+      "order": 5,
+      "rect": [
+        63,
+        2,
+        46,
+        46
+      ],
+      "pivot": [
+        21,
+        5
+      ],
+      "position": [
+        128,
+        39
+      ],
+      "parent": null,
+      "motion": "lean",
+      "attack": [
+        3,
+        0,
+        -7
+      ],
+      "lost": null
+    },
+    {
+      "id": "pepper head",
+      "order": 6,
+      "rect": [
+        262,
+        2,
+        28,
+        27
+      ],
+      "pivot": [
+        17,
+        24
+      ],
+      "position": [
+        129,
+        19
+      ],
+      "parent": "pepper",
+      "motion": "shout",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "pepper tin hat",
+      "order": 7,
+      "rect": [
+        259,
+        54,
+        29,
+        22
+      ],
+      "pivot": [
+        14,
+        31
+      ],
+      "position": [
+        132,
+        12
+      ],
+      "parent": "pepper head",
+      "motion": "fly off",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "pepper rear arm",
+      "order": 8,
+      "rect": [
+        160,
+        85,
+        29,
+        19
+      ],
+      "pivot": [
+        21,
+        7
+      ],
+      "position": [
+        118,
+        47
+      ],
+      "parent": "pepper",
+      "motion": "brace",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "pepper near arm",
+      "order": 9,
+      "rect": [
+        119,
+        54,
+        38,
+        24
+      ],
+      "pivot": [
+        25,
+        10
+      ],
+      "position": [
+        134,
+        45
+      ],
+      "parent": "pepper",
+      "motion": "crank",
+      "attack": [
+        0,
+        0,
+        5
+      ],
+      "lost": null
+    },
+    {
+      "id": "salt left boot",
+      "order": 10,
+      "rect": [
+        161,
+        54,
+        24,
+        24
+      ],
+      "pivot": [
+        16,
+        7
+      ],
+      "position": [
+        75,
+        65
+      ],
+      "parent": "salt",
+      "motion": "brace",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "salt right boot",
+      "order": 11,
+      "rect": [
+        189,
+        54,
+        24,
+        24
+      ],
+      "pivot": [
+        16,
+        7
+      ],
+      "position": [
+        93,
+        65
+      ],
+      "parent": "salt",
+      "motion": "brace",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "salt",
+      "order": 12,
+      "rect": [
+        113,
+        2,
+        46,
+        46
+      ],
+      "pivot": [
+        21,
+        5
+      ],
+      "position": [
+        79,
+        33
+      ],
+      "parent": null,
+      "motion": "lean",
+      "attack": [
+        3,
+        0,
+        -7
+      ],
+      "lost": null
+    },
+    {
+      "id": "salt head",
+      "order": 13,
+      "rect": [
+        2,
+        54,
+        28,
+        27
+      ],
+      "pivot": [
+        17,
+        24
+      ],
+      "position": [
+        80,
+        13
+      ],
+      "parent": "salt",
+      "motion": "shout",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "salt tin hat",
+      "order": 14,
+      "rect": [
+        226,
+        85,
+        29,
+        18
+      ],
+      "pivot": [
+        14,
+        27
+      ],
+      "position": [
+        83,
+        10
+      ],
+      "parent": "salt head",
+      "motion": "fly off",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "salt rear arm",
+      "order": 15,
+      "rect": [
+        193,
+        85,
+        29,
+        19
+      ],
+      "pivot": [
+        21,
+        7
+      ],
+      "position": [
+        69,
+        41
+      ],
+      "parent": "salt",
+      "motion": "brace",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "salt near arm",
+      "order": 16,
+      "rect": [
+        217,
+        54,
+        38,
+        24
+      ],
+      "pivot": [
+        25,
+        10
+      ],
+      "position": [
+        85,
+        39
+      ],
+      "parent": "salt",
+      "motion": "crank",
+      "attack": [
+        0,
+        0,
+        5
+      ],
+      "lost": null
+    },
+    {
+      "id": "brake lever",
+      "order": 17,
+      "rect": [
+        163,
+        2,
+        21,
+        37
+      ],
+      "pivot": [
+        4,
+        32
+      ],
+      "position": [
+        172,
+        52
+      ],
+      "parent": null,
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "platform",
+      "order": 18,
+      "rect": [
+        2,
+        130,
+        157,
+        13
+      ],
+      "pivot": [
+        79,
+        6
+      ],
+      "position": [
+        38,
+        83
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "crank",
+      "order": 19,
+      "rect": [
+        34,
+        54,
+        25,
+        26
+      ],
+      "pivot": [
+        12,
+        13
+      ],
+      "position": [
+        120,
+        60
+      ],
+      "parent": null,
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        46
+      ],
+      "lost": null
+    },
+    {
+      "id": "gun mount",
+      "order": 20,
+      "rect": [
+        2,
+        2,
+        38,
+        48
+      ],
+      "pivot": [
+        23,
+        45
+      ],
+      "position": [
+        53,
+        36
+      ],
+      "parent": null,
+      "motion": "elevate",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "top gun",
+      "order": 21,
+      "rect": [
+        2,
+        108,
+        85,
+        18
+      ],
+      "pivot": [
+        61,
+        9
+      ],
+      "position": [
+        4,
+        35
+      ],
+      "parent": "gun mount",
+      "motion": "kick",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "lower gun",
+      "order": 22,
+      "rect": [
+        91,
+        108,
+        85,
+        18
+      ],
+      "pivot": [
+        61,
+        9
+      ],
+      "position": [
+        4,
+        54
+      ],
+      "parent": "gun mount",
+      "motion": "kick",
+      "attack": [
+        6,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "belt",
+      "order": 23,
+      "rect": [
+        44,
+        2,
+        15,
+        48
+      ],
+      "pivot": [
+        3,
+        0
+      ],
+      "position": [
+        70,
+        36
+      ],
+      "parent": "gun mount",
+      "motion": "feed",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    }
+  ]
+}

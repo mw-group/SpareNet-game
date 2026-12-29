@@ -1,0 +1,4017 @@
+{
+  "name": "iron-crown",
+  "canvas": [
+    1280,
+    330
+  ],
+  "atlas": "iron-crown-parts.png",
+  "coordinates": "pixel centres, x right y down. rect = atlas x y w h. xy = top left on canvas. pivot = local to rect. Draw ascending z, no transforms at rest. parent gives linkage, xy is absolute.",
+  "frames": {
+    "worn": [
+      {
+        "id": "transmission",
+        "rect": [
+          2,
+          705,
+          1001,
+          61
+        ],
+        "xy": [
+          245,
+          265
+        ],
+        "pivot": [
+          22,
+          31
+        ],
+        "z": 0,
+        "motion": "drive",
+        "parent": null
+      },
+      {
+        "id": "belt",
+        "rect": [
+          2,
+          572,
+          1066,
+          68
+        ],
+        "xy": [
+          214,
+          262
+        ],
+        "pivot": [
+          36,
+          34
+        ],
+        "z": 1,
+        "motion": "loop",
+        "parent": null
+      },
+      {
+        "id": "wheel00",
+        "rect": [
+          1518,
+          572,
+          53,
+          53
+        ],
+        "xy": [
+          252,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 2,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel01",
+        "rect": [
+          1479,
+          642,
+          53,
+          53
+        ],
+        "xy": [
+          325,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 3,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel02",
+        "rect": [
+          1534,
+          642,
+          53,
+          53
+        ],
+        "xy": [
+          397,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 4,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel04",
+        "rect": [
+          1455,
+          705,
+          53,
+          53
+        ],
+        "xy": [
+          542,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 5,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel05",
+        "rect": [
+          1510,
+          705,
+          53,
+          53
+        ],
+        "xy": [
+          615,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 6,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel06",
+        "rect": [
+          1005,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          688,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 7,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel07",
+        "rect": [
+          1060,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          760,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 8,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel08",
+        "rect": [
+          1115,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          833,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 9,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel10",
+        "rect": [
+          1225,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          978,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 10,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel11",
+        "rect": [
+          1280,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          1051,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 11,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel12",
+        "rect": [
+          1335,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          1123,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 12,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel13",
+        "rect": [
+          1390,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          1196,
+          266
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 13,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "girder0",
+        "rect": [
+          1277,
+          572,
+          205,
+          61
+        ],
+        "xy": [
+          233,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 14,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire0",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          292,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 15,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder1",
+        "rect": [
+          1277,
+          572,
+          205,
+          61
+        ],
+        "xy": [
+          429,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 16,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire1",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          488,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 17,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder2",
+        "rect": [
+          1277,
+          572,
+          205,
+          61
+        ],
+        "xy": [
+          625,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 18,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire2",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          684,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 19,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder3",
+        "rect": [
+          1277,
+          572,
+          205,
+          61
+        ],
+        "xy": [
+          821,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 20,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire3",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          880,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 21,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder4",
+        "rect": [
+          1277,
+          572,
+          205,
+          61
+        ],
+        "xy": [
+          1017,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 22,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire4",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          1076,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 23,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "skirt0",
+        "rect": [
+          685,
+          427,
+          128,
+          72
+        ],
+        "xy": [
+          216,
+          196
+        ],
+        "pivot": [
+          62,
+          4
+        ],
+        "z": 24,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt2",
+        "rect": [
+          2,
+          427,
+          83,
+          73
+        ],
+        "xy": [
+          457,
+          195
+        ],
+        "pivot": [
+          41,
+          5
+        ],
+        "z": 25,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt3",
+        "rect": [
+          87,
+          427,
+          64,
+          73
+        ],
+        "xy": [
+          539,
+          195
+        ],
+        "pivot": [
+          31,
+          5
+        ],
+        "z": 26,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt4",
+        "rect": [
+          961,
+          342,
+          99,
+          74
+        ],
+        "xy": [
+          602,
+          194
+        ],
+        "pivot": [
+          49,
+          6
+        ],
+        "z": 27,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt5",
+        "rect": [
+          815,
+          427,
+          113,
+          72
+        ],
+        "xy": [
+          700,
+          196
+        ],
+        "pivot": [
+          56,
+          4
+        ],
+        "z": 28,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt7",
+        "rect": [
+          153,
+          427,
+          68,
+          73
+        ],
+        "xy": [
+          891,
+          195
+        ],
+        "pivot": [
+          33,
+          5
+        ],
+        "z": 29,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt8",
+        "rect": [
+          223,
+          427,
+          99,
+          73
+        ],
+        "xy": [
+          958,
+          195
+        ],
+        "pivot": [
+          49,
+          5
+        ],
+        "z": 30,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt9",
+        "rect": [
+          930,
+          427,
+          114,
+          72
+        ],
+        "xy": [
+          1056,
+          196
+        ],
+        "pivot": [
+          56,
+          4
+        ],
+        "z": 31,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt10",
+        "rect": [
+          1062,
+          342,
+          109,
+          74
+        ],
+        "xy": [
+          1169,
+          194
+        ],
+        "pivot": [
+          55,
+          6
+        ],
+        "z": 32,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "bridge-socket",
+        "rect": [
+          1005,
+          705,
+          132,
+          58
+        ],
+        "xy": [
+          692,
+          94
+        ],
+        "pivot": [
+          66,
+          29
+        ],
+        "z": 33,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "communications",
+        "rect": [
+          1460,
+          831,
+          101,
+          48
+        ],
+        "xy": [
+          688,
+          102
+        ],
+        "pivot": [
+          50,
+          24
+        ],
+        "z": 34,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "citadel",
+        "rect": [
+          659,
+          2,
+          655,
+          119
+        ],
+        "xy": [
+          609,
+          80
+        ],
+        "pivot": [
+          316,
+          114
+        ],
+        "z": 35,
+        "motion": "shake",
+        "parent": null
+      },
+      {
+        "id": "funnel0",
+        "rect": [
+          1410,
+          2,
+          92,
+          96
+        ],
+        "xy": [
+          919,
+          4
+        ],
+        "pivot": [
+          38,
+          89
+        ],
+        "z": 36,
+        "motion": "topple",
+        "parent": "citadel"
+      },
+      {
+        "id": "funnel1",
+        "rect": [
+          1173,
+          342,
+          83,
+          74
+        ],
+        "xy": [
+          1010,
+          38
+        ],
+        "pivot": [
+          29,
+          65
+        ],
+        "z": 37,
+        "motion": "topple",
+        "parent": "citadel"
+      },
+      {
+        "id": "crane",
+        "rect": [
+          1440,
+          502,
+          56,
+          59
+        ],
+        "xy": [
+          1180,
+          91
+        ],
+        "pivot": [
+          14,
+          53
+        ],
+        "z": 38,
+        "motion": "lower",
+        "parent": "citadel"
+      },
+      {
+        "id": "dials",
+        "rect": [
+          816,
+          935,
+          59,
+          32
+        ],
+        "xy": [
+          856,
+          90
+        ],
+        "pivot": [
+          30,
+          29
+        ],
+        "z": 39,
+        "motion": "vent",
+        "parent": "citadel"
+      },
+      {
+        "id": "socket",
+        "rect": [
+          111,
+          979,
+          107,
+          27
+        ],
+        "xy": [
+          710,
+          85
+        ],
+        "pivot": [
+          53,
+          13
+        ],
+        "z": 40,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "back-rim",
+        "rect": [
+          409,
+          935,
+          99,
+          35
+        ],
+        "xy": [
+          716,
+          49
+        ],
+        "pivot": [
+          43,
+          27
+        ],
+        "z": 41,
+        "motion": "shake",
+        "parent": "socket"
+      },
+      {
+        "id": "marshal",
+        "rect": [
+          159,
+          885,
+          81,
+          46
+        ],
+        "xy": [
+          730,
+          37
+        ],
+        "pivot": [
+          42,
+          27
+        ],
+        "z": 42,
+        "motion": "lean",
+        "parent": "back-rim"
+      },
+      {
+        "id": "caped-head",
+        "rect": [
+          472,
+          885,
+          72,
+          44
+        ],
+        "xy": [
+          738,
+          5
+        ],
+        "pivot": [
+          27,
+          39
+        ],
+        "z": 43,
+        "motion": "shout",
+        "parent": "marshal"
+      },
+      {
+        "id": "order",
+        "rect": [
+          422,
+          979,
+          45,
+          23
+        ],
+        "xy": [
+          699,
+          32
+        ],
+        "pivot": [
+          35,
+          7
+        ],
+        "z": 44,
+        "motion": "point",
+        "parent": "marshal"
+      },
+      {
+        "id": "throttle",
+        "rect": [
+          1459,
+          935,
+          47,
+          28
+        ],
+        "xy": [
+          765,
+          43
+        ],
+        "pivot": [
+          34,
+          8
+        ],
+        "z": 45,
+        "motion": "pull",
+        "parent": "marshal"
+      },
+      {
+        "id": "boiler",
+        "rect": [
+          1093,
+          935,
+          120,
+          30
+        ],
+        "xy": [
+          701,
+          72
+        ],
+        "pivot": [
+          60,
+          15
+        ],
+        "z": 46,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "heart",
+        "rect": [
+          469,
+          979,
+          50,
+          22
+        ],
+        "xy": [
+          736,
+          77
+        ],
+        "pivot": [
+          25,
+          11
+        ],
+        "z": 47,
+        "motion": "stoke",
+        "parent": "boiler"
+      },
+      {
+        "id": "skirt",
+        "rect": [
+          682,
+          935,
+          132,
+          35
+        ],
+        "xy": [
+          703,
+          71
+        ],
+        "pivot": [
+          54,
+          19
+        ],
+        "z": 48,
+        "motion": "fall",
+        "parent": "boiler"
+      },
+      {
+        "id": "coronet",
+        "rect": [
+          1070,
+          502,
+          154,
+          68
+        ],
+        "xy": [
+          696,
+          30
+        ],
+        "pivot": [
+          62,
+          47
+        ],
+        "z": 49,
+        "motion": "hinge",
+        "parent": "boiler"
+      },
+      {
+        "id": "barbette",
+        "rect": [
+          371,
+          831,
+          367,
+          52
+        ],
+        "xy": [
+          324,
+          148
+        ],
+        "pivot": [
+          151,
+          41
+        ],
+        "z": 50,
+        "motion": "traverse",
+        "parent": null
+      },
+      {
+        "id": "armour0",
+        "rect": [
+          1226,
+          831,
+          115,
+          49
+        ],
+        "xy": [
+          330,
+          150
+        ],
+        "pivot": [
+          56,
+          7
+        ],
+        "z": 51,
+        "motion": "release",
+        "parent": null
+      },
+      {
+        "id": "armour1",
+        "rect": [
+          1226,
+          831,
+          115,
+          49
+        ],
+        "xy": [
+          445,
+          150
+        ],
+        "pivot": [
+          56,
+          7
+        ],
+        "z": 52,
+        "motion": "release",
+        "parent": null
+      },
+      {
+        "id": "recoil-bed",
+        "rect": [
+          1412,
+          885,
+          135,
+          42
+        ],
+        "xy": [
+          320,
+          88
+        ],
+        "pivot": [
+          67,
+          21
+        ],
+        "z": 53,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "main-battery",
+        "rect": [
+          574,
+          244,
+          315,
+          95
+        ],
+        "xy": [
+          81,
+          70
+        ],
+        "pivot": [
+          294,
+          29
+        ],
+        "z": 54,
+        "motion": "recoil and elevate",
+        "parent": "recoil-bed"
+      },
+      {
+        "id": "scope-socket",
+        "rect": [
+          521,
+          979,
+          39,
+          15
+        ],
+        "xy": [
+          528,
+          58
+        ],
+        "pivot": [
+          19,
+          7
+        ],
+        "z": 55,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "mantlet",
+        "rect": [
+          1037,
+          123,
+          376,
+          96
+        ],
+        "xy": [
+          295,
+          56
+        ],
+        "pivot": [
+          168,
+          91
+        ],
+        "z": 56,
+        "motion": "traverse",
+        "parent": "barbette"
+      },
+      {
+        "id": "stoker",
+        "rect": [
+          2,
+          885,
+          71,
+          48
+        ],
+        "xy": [
+          450,
+          25
+        ],
+        "pivot": [
+          34,
+          37
+        ],
+        "z": 57,
+        "motion": "duck",
+        "parent": "mantlet"
+      },
+      {
+        "id": "scope",
+        "rect": [
+          1549,
+          885,
+          44,
+          38
+        ],
+        "xy": [
+          525,
+          35
+        ],
+        "pivot": [
+          18,
+          28
+        ],
+        "z": 58,
+        "motion": "turn",
+        "parent": "mantlet"
+      },
+      {
+        "id": "slide",
+        "rect": [
+          789,
+          885,
+          241,
+          43
+        ],
+        "xy": [
+          125,
+          165
+        ],
+        "pivot": [
+          189,
+          20
+        ],
+        "z": 59,
+        "motion": "extend",
+        "parent": null
+      },
+      {
+        "id": "rod0",
+        "rect": [
+          193,
+          935,
+          99,
+          39
+        ],
+        "xy": [
+          115,
+          141
+        ],
+        "pivot": [
+          78,
+          13
+        ],
+        "z": 60,
+        "motion": "extend",
+        "parent": "slide"
+      },
+      {
+        "id": "jaw0",
+        "rect": [
+          1212,
+          642,
+          131,
+          59
+        ],
+        "xy": [
+          7,
+          138
+        ],
+        "pivot": [
+          111,
+          40
+        ],
+        "z": 61,
+        "motion": "close",
+        "parent": "slide"
+      },
+      {
+        "id": "rod1",
+        "rect": [
+          877,
+          935,
+          92,
+          31
+        ],
+        "xy": [
+          116,
+          177
+        ],
+        "pivot": [
+          77,
+          17
+        ],
+        "z": 62,
+        "motion": "extend",
+        "parent": "slide"
+      },
+      {
+        "id": "cuff",
+        "rect": [
+          845,
+          342,
+          114,
+          74
+        ],
+        "xy": [
+          132,
+          140
+        ],
+        "pivot": [
+          93,
+          31
+        ],
+        "z": 63,
+        "motion": "slide",
+        "parent": "slide"
+      },
+      {
+        "id": "kingpin",
+        "rect": [
+          1495,
+          768,
+          49,
+          50
+        ],
+        "xy": [
+          93,
+          152
+        ],
+        "pivot": [
+          23,
+          25
+        ],
+        "z": 64,
+        "motion": "turn",
+        "parent": "slide"
+      },
+      {
+        "id": "ram-piston",
+        "rect": [
+          891,
+          244,
+          165,
+          95
+        ],
+        "xy": [
+          161,
+          233
+        ],
+        "pivot": [
+          143,
+          47
+        ],
+        "z": 65,
+        "motion": "extend",
+        "parent": null
+      },
+      {
+        "id": "ram",
+        "rect": [
+          2,
+          244,
+          192,
+          96
+        ],
+        "xy": [
+          7,
+          229
+        ],
+        "pivot": [
+          164,
+          53
+        ],
+        "z": 66,
+        "motion": "ram",
+        "parent": "ram-piston"
+      },
+      {
+        "id": "flare0",
+        "rect": [
+          1504,
+          2,
+          43,
+          88
+        ],
+        "xy": [
+          1095,
+          68
+        ],
+        "pivot": [
+          21,
+          86
+        ],
+        "z": 67,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip0",
+        "rect": [
+          686,
+          979,
+          43,
+          11
+        ],
+        "xy": [
+          1095,
+          153
+        ],
+        "pivot": [
+          21,
+          3
+        ],
+        "z": 68,
+        "motion": "peel",
+        "parent": null
+      }
+    ],
+    "wreck": [
+      {
+        "id": "transmission",
+        "rect": [
+          2,
+          768,
+          1001,
+          61
+        ],
+        "xy": [
+          245,
+          265
+        ],
+        "pivot": [
+          22,
+          31
+        ],
+        "z": 0,
+        "motion": "drive",
+        "parent": null
+      },
+      {
+        "id": "wheel00",
+        "rect": [
+          1518,
+          572,
+          53,
+          53
+        ],
+        "xy": [
+          252,
+          274
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 1,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel02",
+        "rect": [
+          1534,
+          642,
+          53,
+          53
+        ],
+        "xy": [
+          403,
+          274
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 2,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel04",
+        "rect": [
+          1455,
+          705,
+          53,
+          53
+        ],
+        "xy": [
+          545,
+          274
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 3,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel06",
+        "rect": [
+          1005,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          688,
+          274
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 4,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel08",
+        "rect": [
+          1115,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          839,
+          274
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 5,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel10",
+        "rect": [
+          1225,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          981,
+          274
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 6,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "wheel12",
+        "rect": [
+          1335,
+          768,
+          53,
+          53
+        ],
+        "xy": [
+          1123,
+          274
+        ],
+        "pivot": [
+          26,
+          26
+        ],
+        "z": 7,
+        "motion": "roll",
+        "parent": null
+      },
+      {
+        "id": "girder0",
+        "rect": [
+          1005,
+          642,
+          205,
+          61
+        ],
+        "xy": [
+          233,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 8,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire0",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          292,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 9,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder1",
+        "rect": [
+          1005,
+          642,
+          205,
+          61
+        ],
+        "xy": [
+          429,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 10,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire1",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          488,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 11,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder2",
+        "rect": [
+          1005,
+          642,
+          205,
+          61
+        ],
+        "xy": [
+          625,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 12,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire2",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          684,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 13,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder3",
+        "rect": [
+          1005,
+          642,
+          205,
+          61
+        ],
+        "xy": [
+          821,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 14,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire3",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          880,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 15,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "girder4",
+        "rect": [
+          1005,
+          642,
+          205,
+          61
+        ],
+        "xy": [
+          1017,
+          201
+        ],
+        "pivot": [
+          102,
+          30
+        ],
+        "z": 16,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "inner-fire4",
+        "rect": [
+          1337,
+          935,
+          71,
+          29
+        ],
+        "xy": [
+          1076,
+          219
+        ],
+        "pivot": [
+          35,
+          14
+        ],
+        "z": 17,
+        "motion": "stoke",
+        "parent": null
+      },
+      {
+        "id": "skirt0",
+        "rect": [
+          297,
+          342,
+          135,
+          80
+        ],
+        "xy": [
+          209,
+          202
+        ],
+        "pivot": [
+          69,
+          5
+        ],
+        "z": 18,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt2",
+        "rect": [
+          125,
+          342,
+          91,
+          81
+        ],
+        "xy": [
+          449,
+          198
+        ],
+        "pivot": [
+          49,
+          9
+        ],
+        "z": 19,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt4",
+        "rect": [
+          1414,
+          244,
+          107,
+          83
+        ],
+        "xy": [
+          594,
+          197
+        ],
+        "pivot": [
+          57,
+          10
+        ],
+        "z": 20,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt7",
+        "rect": [
+          218,
+          342,
+          77,
+          81
+        ],
+        "xy": [
+          891,
+          198
+        ],
+        "pivot": [
+          33,
+          9
+        ],
+        "z": 21,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "skirt10",
+        "rect": [
+          1302,
+          244,
+          110,
+          85
+        ],
+        "xy": [
+          1161,
+          196
+        ],
+        "pivot": [
+          63,
+          11
+        ],
+        "z": 22,
+        "motion": "shear",
+        "parent": null
+      },
+      {
+        "id": "bridge-socket",
+        "rect": [
+          1139,
+          705,
+          132,
+          58
+        ],
+        "xy": [
+          692,
+          94
+        ],
+        "pivot": [
+          66,
+          29
+        ],
+        "z": 23,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "citadel",
+        "rect": [
+          2,
+          123,
+          655,
+          119
+        ],
+        "xy": [
+          609,
+          80
+        ],
+        "pivot": [
+          316,
+          114
+        ],
+        "z": 24,
+        "motion": "shake",
+        "parent": null
+      },
+      {
+        "id": "funnel0",
+        "rect": [
+          2,
+          342,
+          121,
+          83
+        ],
+        "xy": [
+          931,
+          39
+        ],
+        "pivot": [
+          26,
+          58
+        ],
+        "z": 25,
+        "motion": "topple",
+        "parent": "citadel"
+      },
+      {
+        "id": "socket",
+        "rect": [
+          220,
+          979,
+          107,
+          27
+        ],
+        "xy": [
+          710,
+          85
+        ],
+        "pivot": [
+          53,
+          13
+        ],
+        "z": 26,
+        "motion": "compress",
+        "parent": null
+      },
+      {
+        "id": "back-rim",
+        "rect": [
+          409,
+          935,
+          99,
+          35
+        ],
+        "xy": [
+          716,
+          49
+        ],
+        "pivot": [
+          43,
+          27
+        ],
+        "z": 27,
+        "motion": "shake",
+        "parent": "socket"
+      },
+      {
+        "id": "marshal",
+        "rect": [
+          75,
+          885,
+          82,
+          47
+        ],
+        "xy": [
+          731,
+          43
+        ],
+        "pivot": [
+          43,
+          28
+        ],
+        "z": 28,
+        "motion": "lean",
+        "parent": "back-rim"
+      },
+      {
+        "id": "caped-head",
+        "rect": [
+          398,
+          885,
+          72,
+          45
+        ],
+        "xy": [
+          740,
+          11
+        ],
+        "pivot": [
+          27,
+          40
+        ],
+        "z": 29,
+        "motion": "shout",
+        "parent": "marshal"
+      },
+      {
+        "id": "order",
+        "rect": [
+          375,
+          979,
+          45,
+          24
+        ],
+        "xy": [
+          701,
+          39
+        ],
+        "pivot": [
+          35,
+          7
+        ],
+        "z": 30,
+        "motion": "point",
+        "parent": "marshal"
+      },
+      {
+        "id": "throttle",
+        "rect": [
+          1508,
+          935,
+          46,
+          28
+        ],
+        "xy": [
+          768,
+          51
+        ],
+        "pivot": [
+          33,
+          7
+        ],
+        "z": 31,
+        "motion": "pull",
+        "parent": "marshal"
+      },
+      {
+        "id": "boiler",
+        "rect": [
+          1215,
+          935,
+          120,
+          30
+        ],
+        "xy": [
+          701,
+          72
+        ],
+        "pivot": [
+          60,
+          15
+        ],
+        "z": 32,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "heart",
+        "rect": [
+          469,
+          979,
+          50,
+          22
+        ],
+        "xy": [
+          736,
+          77
+        ],
+        "pivot": [
+          25,
+          11
+        ],
+        "z": 33,
+        "motion": "stoke",
+        "parent": "boiler"
+      },
+      {
+        "id": "barbette",
+        "rect": [
+          740,
+          831,
+          367,
+          52
+        ],
+        "xy": [
+          324,
+          148
+        ],
+        "pivot": [
+          151,
+          41
+        ],
+        "z": 34,
+        "motion": "traverse",
+        "parent": null
+      },
+      {
+        "id": "armour0",
+        "rect": [
+          1343,
+          831,
+          115,
+          49
+        ],
+        "xy": [
+          330,
+          150
+        ],
+        "pivot": [
+          56,
+          7
+        ],
+        "z": 35,
+        "motion": "release",
+        "parent": null
+      },
+      {
+        "id": "recoil-bed",
+        "rect": [
+          2,
+          935,
+          135,
+          42
+        ],
+        "xy": [
+          320,
+          88
+        ],
+        "pivot": [
+          67,
+          21
+        ],
+        "z": 36,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "scope-socket",
+        "rect": [
+          521,
+          979,
+          39,
+          15
+        ],
+        "xy": [
+          528,
+          58
+        ],
+        "pivot": [
+          19,
+          7
+        ],
+        "z": 37,
+        "motion": "detach",
+        "parent": null
+      },
+      {
+        "id": "mantlet",
+        "rect": [
+          196,
+          244,
+          376,
+          96
+        ],
+        "xy": [
+          295,
+          56
+        ],
+        "pivot": [
+          168,
+          91
+        ],
+        "z": 38,
+        "motion": "traverse",
+        "parent": "barbette"
+      },
+      {
+        "id": "slide",
+        "rect": [
+          1032,
+          885,
+          241,
+          43
+        ],
+        "xy": [
+          125,
+          165
+        ],
+        "pivot": [
+          189,
+          20
+        ],
+        "z": 39,
+        "motion": "extend",
+        "parent": null
+      },
+      {
+        "id": "flare0",
+        "rect": [
+          1254,
+          244,
+          46,
+          88
+        ],
+        "xy": [
+          1095,
+          71
+        ],
+        "pivot": [
+          21,
+          85
+        ],
+        "z": 40,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip0",
+        "rect": [
+          686,
+          979,
+          43,
+          11
+        ],
+        "xy": [
+          1095,
+          153
+        ],
+        "pivot": [
+          21,
+          3
+        ],
+        "z": 41,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare1",
+        "rect": [
+          1523,
+          244,
+          48,
+          80
+        ],
+        "xy": [
+          425,
+          11
+        ],
+        "pivot": [
+          23,
+          78
+        ],
+        "z": 42,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip1",
+        "rect": [
+          562,
+          979,
+          49,
+          12
+        ],
+        "xy": [
+          424,
+          88
+        ],
+        "pivot": [
+          24,
+          3
+        ],
+        "z": 43,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare2",
+        "rect": [
+          1536,
+          502,
+          31,
+          57
+        ],
+        "xy": [
+          230,
+          126
+        ],
+        "pivot": [
+          15,
+          55
+        ],
+        "z": 44,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip2",
+        "rect": [
+          1556,
+          935,
+          33,
+          12
+        ],
+        "xy": [
+          229,
+          180
+        ],
+        "pivot": [
+          16,
+          3
+        ],
+        "z": 45,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare3",
+        "rect": [
+          1498,
+          502,
+          36,
+          59
+        ],
+        "xy": [
+          828,
+          94
+        ],
+        "pivot": [
+          18,
+          57
+        ],
+        "z": 46,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip3",
+        "rect": [
+          613,
+          979,
+          36,
+          12
+        ],
+        "xy": [
+          828,
+          150
+        ],
+        "pivot": [
+          18,
+          3
+        ],
+        "z": 47,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare4",
+        "rect": [
+          1484,
+          572,
+          32,
+          54
+        ],
+        "xy": [
+          597,
+          128
+        ],
+        "pivot": [
+          15,
+          52
+        ],
+        "z": 48,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip4",
+        "rect": [
+          651,
+          979,
+          33,
+          12
+        ],
+        "xy": [
+          596,
+          179
+        ],
+        "pivot": [
+          16,
+          3
+        ],
+        "z": 49,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "flare5",
+        "rect": [
+          1569,
+          502,
+          24,
+          38
+        ],
+        "xy": [
+          974,
+          206
+        ],
+        "pivot": [
+          12,
+          36
+        ],
+        "z": 50,
+        "motion": "flicker",
+        "parent": null
+      },
+      {
+        "id": "rip5",
+        "rect": [
+          1565,
+          705,
+          24,
+          11
+        ],
+        "xy": [
+          974,
+          241
+        ],
+        "pivot": [
+          12,
+          3
+        ],
+        "z": 51,
+        "motion": "peel",
+        "parent": null
+      },
+      {
+        "id": "leads0",
+        "rect": [
+          1546,
+          768,
+          46,
+          50
+        ],
+        "xy": [
+          139,
+          198
+        ],
+        "pivot": [
+          23,
+          0
+        ],
+        "z": 52,
+        "motion": "swing",
+        "parent": null
+      },
+      {
+        "id": "leads1",
+        "rect": [
+          139,
+          935,
+          52,
+          40
+        ],
+        "xy": [
+          561,
+          198
+        ],
+        "pivot": [
+          26,
+          0
+        ],
+        "z": 53,
+        "motion": "swing",
+        "parent": null
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "transmission",
+      "rect": [
+        2,
+        642,
+        1001,
+        61
+      ],
+      "xy": [
+        245,
+        265
+      ],
+      "pivot": [
+        22,
+        31
+      ],
+      "z": 0,
+      "motion": "drive",
+      "parent": null
+    },
+    {
+      "id": "belt",
+      "rect": [
+        2,
+        502,
+        1066,
+        68
+      ],
+      "xy": [
+        214,
+        262
+      ],
+      "pivot": [
+        36,
+        34
+      ],
+      "z": 1,
+      "motion": "loop",
+      "parent": null
+    },
+    {
+      "id": "wheel00",
+      "rect": [
+        1518,
+        572,
+        53,
+        53
+      ],
+      "xy": [
+        252,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 2,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel01",
+      "rect": [
+        1479,
+        642,
+        53,
+        53
+      ],
+      "xy": [
+        325,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 3,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel02",
+      "rect": [
+        1534,
+        642,
+        53,
+        53
+      ],
+      "xy": [
+        397,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 4,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel03",
+      "rect": [
+        1400,
+        705,
+        53,
+        53
+      ],
+      "xy": [
+        470,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 5,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel04",
+      "rect": [
+        1455,
+        705,
+        53,
+        53
+      ],
+      "xy": [
+        542,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 6,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel05",
+      "rect": [
+        1510,
+        705,
+        53,
+        53
+      ],
+      "xy": [
+        615,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 7,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel06",
+      "rect": [
+        1005,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        688,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 8,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel07",
+      "rect": [
+        1060,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        760,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 9,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel08",
+      "rect": [
+        1115,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        833,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 10,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel09",
+      "rect": [
+        1170,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        905,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 11,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel10",
+      "rect": [
+        1225,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        978,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 12,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel11",
+      "rect": [
+        1280,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        1051,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 13,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel12",
+      "rect": [
+        1335,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        1123,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 14,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "wheel13",
+      "rect": [
+        1390,
+        768,
+        53,
+        53
+      ],
+      "xy": [
+        1196,
+        266
+      ],
+      "pivot": [
+        26,
+        26
+      ],
+      "z": 15,
+      "motion": "roll",
+      "parent": null
+    },
+    {
+      "id": "girder0",
+      "rect": [
+        1070,
+        572,
+        205,
+        61
+      ],
+      "xy": [
+        233,
+        201
+      ],
+      "pivot": [
+        102,
+        30
+      ],
+      "z": 16,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "inner-fire0",
+      "rect": [
+        1337,
+        935,
+        71,
+        29
+      ],
+      "xy": [
+        292,
+        219
+      ],
+      "pivot": [
+        35,
+        14
+      ],
+      "z": 17,
+      "motion": "stoke",
+      "parent": null
+    },
+    {
+      "id": "girder1",
+      "rect": [
+        1070,
+        572,
+        205,
+        61
+      ],
+      "xy": [
+        429,
+        201
+      ],
+      "pivot": [
+        102,
+        30
+      ],
+      "z": 18,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "inner-fire1",
+      "rect": [
+        1337,
+        935,
+        71,
+        29
+      ],
+      "xy": [
+        488,
+        219
+      ],
+      "pivot": [
+        35,
+        14
+      ],
+      "z": 19,
+      "motion": "stoke",
+      "parent": null
+    },
+    {
+      "id": "girder2",
+      "rect": [
+        1070,
+        572,
+        205,
+        61
+      ],
+      "xy": [
+        625,
+        201
+      ],
+      "pivot": [
+        102,
+        30
+      ],
+      "z": 20,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "inner-fire2",
+      "rect": [
+        1337,
+        935,
+        71,
+        29
+      ],
+      "xy": [
+        684,
+        219
+      ],
+      "pivot": [
+        35,
+        14
+      ],
+      "z": 21,
+      "motion": "stoke",
+      "parent": null
+    },
+    {
+      "id": "girder3",
+      "rect": [
+        1070,
+        572,
+        205,
+        61
+      ],
+      "xy": [
+        821,
+        201
+      ],
+      "pivot": [
+        102,
+        30
+      ],
+      "z": 22,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "inner-fire3",
+      "rect": [
+        1337,
+        935,
+        71,
+        29
+      ],
+      "xy": [
+        880,
+        219
+      ],
+      "pivot": [
+        35,
+        14
+      ],
+      "z": 23,
+      "motion": "stoke",
+      "parent": null
+    },
+    {
+      "id": "girder4",
+      "rect": [
+        1070,
+        572,
+        205,
+        61
+      ],
+      "xy": [
+        1017,
+        201
+      ],
+      "pivot": [
+        102,
+        30
+      ],
+      "z": 24,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "inner-fire4",
+      "rect": [
+        1337,
+        935,
+        71,
+        29
+      ],
+      "xy": [
+        1076,
+        219
+      ],
+      "pivot": [
+        35,
+        14
+      ],
+      "z": 25,
+      "motion": "stoke",
+      "parent": null
+    },
+    {
+      "id": "skirt0",
+      "rect": [
+        324,
+        427,
+        128,
+        72
+      ],
+      "xy": [
+        216,
+        196
+      ],
+      "pivot": [
+        62,
+        4
+      ],
+      "z": 26,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt1",
+      "rect": [
+        434,
+        342,
+        115,
+        74
+      ],
+      "xy": [
+        343,
+        194
+      ],
+      "pivot": [
+        57,
+        6
+      ],
+      "z": 27,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt2",
+      "rect": [
+        1258,
+        342,
+        83,
+        73
+      ],
+      "xy": [
+        457,
+        195
+      ],
+      "pivot": [
+        41,
+        5
+      ],
+      "z": 28,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt3",
+      "rect": [
+        1343,
+        342,
+        64,
+        73
+      ],
+      "xy": [
+        539,
+        195
+      ],
+      "pivot": [
+        31,
+        5
+      ],
+      "z": 29,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt4",
+      "rect": [
+        551,
+        342,
+        99,
+        74
+      ],
+      "xy": [
+        602,
+        194
+      ],
+      "pivot": [
+        49,
+        6
+      ],
+      "z": 30,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt5",
+      "rect": [
+        454,
+        427,
+        113,
+        72
+      ],
+      "xy": [
+        700,
+        196
+      ],
+      "pivot": [
+        56,
+        4
+      ],
+      "z": 31,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt6",
+      "rect": [
+        652,
+        342,
+        80,
+        74
+      ],
+      "xy": [
+        812,
+        194
+      ],
+      "pivot": [
+        39,
+        6
+      ],
+      "z": 32,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt7",
+      "rect": [
+        1409,
+        342,
+        68,
+        73
+      ],
+      "xy": [
+        891,
+        195
+      ],
+      "pivot": [
+        33,
+        5
+      ],
+      "z": 33,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt8",
+      "rect": [
+        1479,
+        342,
+        99,
+        73
+      ],
+      "xy": [
+        958,
+        195
+      ],
+      "pivot": [
+        49,
+        5
+      ],
+      "z": 34,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt9",
+      "rect": [
+        569,
+        427,
+        114,
+        72
+      ],
+      "xy": [
+        1056,
+        196
+      ],
+      "pivot": [
+        56,
+        4
+      ],
+      "z": 35,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "skirt10",
+      "rect": [
+        734,
+        342,
+        109,
+        74
+      ],
+      "xy": [
+        1169,
+        194
+      ],
+      "pivot": [
+        55,
+        6
+      ],
+      "z": 36,
+      "motion": "shear",
+      "parent": null
+    },
+    {
+      "id": "bridge-socket",
+      "rect": [
+        1345,
+        642,
+        132,
+        58
+      ],
+      "xy": [
+        692,
+        94
+      ],
+      "pivot": [
+        66,
+        29
+      ],
+      "z": 37,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "communications",
+      "rect": [
+        1460,
+        831,
+        101,
+        48
+      ],
+      "xy": [
+        688,
+        102
+      ],
+      "pivot": [
+        50,
+        24
+      ],
+      "z": 38,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "citadel",
+      "rect": [
+        2,
+        2,
+        655,
+        119
+      ],
+      "xy": [
+        609,
+        80
+      ],
+      "pivot": [
+        316,
+        114
+      ],
+      "z": 39,
+      "motion": "shake",
+      "parent": null
+    },
+    {
+      "id": "funnel0",
+      "rect": [
+        1316,
+        2,
+        92,
+        96
+      ],
+      "xy": [
+        919,
+        4
+      ],
+      "pivot": [
+        38,
+        89
+      ],
+      "z": 40,
+      "motion": "topple",
+      "parent": "citadel"
+    },
+    {
+      "id": "funnel1",
+      "rect": [
+        1364,
+        427,
+        72,
+        69
+      ],
+      "xy": [
+        1010,
+        37
+      ],
+      "pivot": [
+        29,
+        66
+      ],
+      "z": 41,
+      "motion": "topple",
+      "parent": "citadel"
+    },
+    {
+      "id": "funnel2",
+      "rect": [
+        1382,
+        502,
+        56,
+        62
+      ],
+      "xy": [
+        1114,
+        61
+      ],
+      "pivot": [
+        19,
+        59
+      ],
+      "z": 42,
+      "motion": "topple",
+      "parent": "citadel"
+    },
+    {
+      "id": "underwear",
+      "rect": [
+        1445,
+        768,
+        48,
+        50
+      ],
+      "xy": [
+        1071,
+        84
+      ],
+      "pivot": [
+        9,
+        12
+      ],
+      "z": 43,
+      "motion": "flap",
+      "parent": "citadel"
+    },
+    {
+      "id": "crane",
+      "rect": [
+        1440,
+        502,
+        56,
+        59
+      ],
+      "xy": [
+        1180,
+        91
+      ],
+      "pivot": [
+        14,
+        53
+      ],
+      "z": 44,
+      "motion": "lower",
+      "parent": "citadel"
+    },
+    {
+      "id": "anchor",
+      "rect": [
+        1549,
+        2,
+        44,
+        78
+      ],
+      "xy": [
+        1207,
+        104
+      ],
+      "pivot": [
+        23,
+        10
+      ],
+      "z": 45,
+      "motion": "swing",
+      "parent": "citadel"
+    },
+    {
+      "id": "dials",
+      "rect": [
+        816,
+        935,
+        59,
+        32
+      ],
+      "xy": [
+        856,
+        90
+      ],
+      "pivot": [
+        30,
+        29
+      ],
+      "z": 46,
+      "motion": "vent",
+      "parent": "citadel"
+    },
+    {
+      "id": "socket",
+      "rect": [
+        2,
+        979,
+        107,
+        27
+      ],
+      "xy": [
+        710,
+        85
+      ],
+      "pivot": [
+        53,
+        13
+      ],
+      "z": 47,
+      "motion": "compress",
+      "parent": null
+    },
+    {
+      "id": "back-rim",
+      "rect": [
+        409,
+        935,
+        99,
+        35
+      ],
+      "xy": [
+        716,
+        49
+      ],
+      "pivot": [
+        43,
+        27
+      ],
+      "z": 48,
+      "motion": "shake",
+      "parent": "socket"
+    },
+    {
+      "id": "marshal",
+      "rect": [
+        242,
+        885,
+        81,
+        45
+      ],
+      "xy": [
+        730,
+        34
+      ],
+      "pivot": [
+        42,
+        27
+      ],
+      "z": 49,
+      "motion": "lean",
+      "parent": "back-rim"
+    },
+    {
+      "id": "caped-head",
+      "rect": [
+        325,
+        885,
+        71,
+        45
+      ],
+      "xy": [
+        737,
+        0
+      ],
+      "pivot": [
+        28,
+        41
+      ],
+      "z": 50,
+      "motion": "shout",
+      "parent": "marshal"
+    },
+    {
+      "id": "order",
+      "rect": [
+        329,
+        979,
+        44,
+        25
+      ],
+      "xy": [
+        700,
+        24
+      ],
+      "pivot": [
+        34,
+        12
+      ],
+      "z": 51,
+      "motion": "point",
+      "parent": "marshal"
+    },
+    {
+      "id": "throttle",
+      "rect": [
+        1410,
+        935,
+        47,
+        28
+      ],
+      "xy": [
+        764,
+        39
+      ],
+      "pivot": [
+        35,
+        9
+      ],
+      "z": 52,
+      "motion": "pull",
+      "parent": "marshal"
+    },
+    {
+      "id": "boiler",
+      "rect": [
+        971,
+        935,
+        120,
+        30
+      ],
+      "xy": [
+        701,
+        72
+      ],
+      "pivot": [
+        60,
+        15
+      ],
+      "z": 53,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "heart",
+      "rect": [
+        469,
+        979,
+        50,
+        22
+      ],
+      "xy": [
+        736,
+        77
+      ],
+      "pivot": [
+        25,
+        11
+      ],
+      "z": 54,
+      "motion": "stoke",
+      "parent": "boiler"
+    },
+    {
+      "id": "skirt",
+      "rect": [
+        510,
+        935,
+        132,
+        35
+      ],
+      "xy": [
+        703,
+        71
+      ],
+      "pivot": [
+        54,
+        19
+      ],
+      "z": 55,
+      "motion": "fall",
+      "parent": "boiler"
+    },
+    {
+      "id": "coronet",
+      "rect": [
+        1226,
+        502,
+        154,
+        67
+      ],
+      "xy": [
+        695,
+        18
+      ],
+      "pivot": [
+        65,
+        56
+      ],
+      "z": 56,
+      "motion": "hinge",
+      "parent": "boiler"
+    },
+    {
+      "id": "barbette",
+      "rect": [
+        2,
+        831,
+        367,
+        52
+      ],
+      "xy": [
+        324,
+        148
+      ],
+      "pivot": [
+        151,
+        41
+      ],
+      "z": 57,
+      "motion": "traverse",
+      "parent": null
+    },
+    {
+      "id": "armour0",
+      "rect": [
+        1109,
+        831,
+        115,
+        49
+      ],
+      "xy": [
+        330,
+        150
+      ],
+      "pivot": [
+        56,
+        7
+      ],
+      "z": 58,
+      "motion": "release",
+      "parent": null
+    },
+    {
+      "id": "armour1",
+      "rect": [
+        1109,
+        831,
+        115,
+        49
+      ],
+      "xy": [
+        445,
+        150
+      ],
+      "pivot": [
+        56,
+        7
+      ],
+      "z": 59,
+      "motion": "release",
+      "parent": null
+    },
+    {
+      "id": "armour2",
+      "rect": [
+        1109,
+        831,
+        115,
+        49
+      ],
+      "xy": [
+        560,
+        150
+      ],
+      "pivot": [
+        56,
+        7
+      ],
+      "z": 60,
+      "motion": "release",
+      "parent": null
+    },
+    {
+      "id": "recoil-bed",
+      "rect": [
+        1275,
+        885,
+        135,
+        42
+      ],
+      "xy": [
+        320,
+        88
+      ],
+      "pivot": [
+        67,
+        21
+      ],
+      "z": 61,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "main-battery",
+      "rect": [
+        1046,
+        427,
+        316,
+        71
+      ],
+      "xy": [
+        60,
+        64
+      ],
+      "pivot": [
+        295,
+        34
+      ],
+      "z": 62,
+      "motion": "recoil and elevate",
+      "parent": "recoil-bed"
+    },
+    {
+      "id": "scope-socket",
+      "rect": [
+        521,
+        979,
+        39,
+        15
+      ],
+      "xy": [
+        528,
+        58
+      ],
+      "pivot": [
+        19,
+        7
+      ],
+      "z": 63,
+      "motion": "detach",
+      "parent": null
+    },
+    {
+      "id": "mantlet",
+      "rect": [
+        659,
+        123,
+        376,
+        96
+      ],
+      "xy": [
+        295,
+        56
+      ],
+      "pivot": [
+        168,
+        91
+      ],
+      "z": 64,
+      "motion": "traverse",
+      "parent": "barbette"
+    },
+    {
+      "id": "stoker",
+      "rect": [
+        294,
+        935,
+        72,
+        38
+      ],
+      "xy": [
+        449,
+        23
+      ],
+      "pivot": [
+        35,
+        33
+      ],
+      "z": 65,
+      "motion": "duck",
+      "parent": "mantlet"
+    },
+    {
+      "id": "scope",
+      "rect": [
+        368,
+        935,
+        39,
+        36
+      ],
+      "xy": [
+        529,
+        30
+      ],
+      "pivot": [
+        14,
+        27
+      ],
+      "z": 66,
+      "motion": "turn",
+      "parent": "mantlet"
+    },
+    {
+      "id": "light",
+      "rect": [
+        644,
+        935,
+        36,
+        35
+      ],
+      "xy": [
+        404,
+        37
+      ],
+      "pivot": [
+        20,
+        27
+      ],
+      "z": 67,
+      "motion": "turn",
+      "parent": "mantlet"
+    },
+    {
+      "id": "slide",
+      "rect": [
+        546,
+        885,
+        241,
+        43
+      ],
+      "xy": [
+        125,
+        165
+      ],
+      "pivot": [
+        189,
+        20
+      ],
+      "z": 68,
+      "motion": "extend",
+      "parent": null
+    },
+    {
+      "id": "rod0",
+      "rect": [
+        193,
+        935,
+        99,
+        39
+      ],
+      "xy": [
+        115,
+        141
+      ],
+      "pivot": [
+        78,
+        13
+      ],
+      "z": 69,
+      "motion": "extend",
+      "parent": "slide"
+    },
+    {
+      "id": "jaw0",
+      "rect": [
+        1438,
+        427,
+        132,
+        69
+      ],
+      "xy": [
+        4,
+        125
+      ],
+      "pivot": [
+        111,
+        52
+      ],
+      "z": 70,
+      "motion": "close",
+      "parent": "slide"
+    },
+    {
+      "id": "rod1",
+      "rect": [
+        877,
+        935,
+        92,
+        31
+      ],
+      "xy": [
+        116,
+        177
+      ],
+      "pivot": [
+        77,
+        17
+      ],
+      "z": 71,
+      "motion": "extend",
+      "parent": "slide"
+    },
+    {
+      "id": "jaw1",
+      "rect": [
+        1273,
+        705,
+        125,
+        57
+      ],
+      "xy": [
+        4,
+        175
+      ],
+      "pivot": [
+        111,
+        2
+      ],
+      "z": 72,
+      "motion": "close",
+      "parent": "slide"
+    },
+    {
+      "id": "cuff",
+      "rect": [
+        845,
+        342,
+        114,
+        74
+      ],
+      "xy": [
+        132,
+        140
+      ],
+      "pivot": [
+        93,
+        31
+      ],
+      "z": 73,
+      "motion": "slide",
+      "parent": "slide"
+    },
+    {
+      "id": "kingpin",
+      "rect": [
+        1495,
+        768,
+        49,
+        50
+      ],
+      "xy": [
+        93,
+        152
+      ],
+      "pivot": [
+        23,
+        25
+      ],
+      "z": 74,
+      "motion": "turn",
+      "parent": "slide"
+    },
+    {
+      "id": "ram-piston",
+      "rect": [
+        1415,
+        123,
+        165,
+        95
+      ],
+      "xy": [
+        161,
+        233
+      ],
+      "pivot": [
+        143,
+        47
+      ],
+      "z": 75,
+      "motion": "extend",
+      "parent": null
+    },
+    {
+      "id": "ram",
+      "rect": [
+        1058,
+        244,
+        194,
+        94
+      ],
+      "xy": [
+        0,
+        234
+      ],
+      "pivot": [
+        165,
+        53
+      ],
+      "z": 76,
+      "motion": "ram",
+      "parent": "ram-piston"
+    }
+  ]
+}

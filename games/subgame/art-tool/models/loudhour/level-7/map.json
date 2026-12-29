@@ -1,0 +1,7600 @@
+{
+  "level": 7,
+  "world": [
+    7040,
+    360
+  ],
+  "viewport": [
+    640,
+    360
+  ],
+  "grid": 16,
+  "origin": "top-left",
+  "drawOrder": "list",
+  "parallax": {
+    "sky": 0.09,
+    "moon": 0.09,
+    "searchlight": 0.29,
+    "far": 0.29,
+    "middle": 0.49,
+    "near-back": 0.73,
+    "front": 1.16
+  },
+  "wrap": [
+    "sky",
+    "far",
+    "middle",
+    "near-back",
+    "front"
+  ],
+  "pieces": [
+    {
+      "asset": "sky",
+      "x": 0,
+      "y": 0,
+      "frame": 0,
+      "repeat": 6,
+      "dx": 1280
+    },
+    {
+      "asset": "moon",
+      "x": 26,
+      "y": 14,
+      "frame": 0
+    },
+    {
+      "asset": "searchlight",
+      "x": 156,
+      "y": -22,
+      "frame": 2
+    },
+    {
+      "asset": "searchlight",
+      "x": 261,
+      "y": -64,
+      "frame": 9,
+      "parallax": 1
+    },
+    {
+      "asset": "searchlight",
+      "x": 1155,
+      "y": -12,
+      "frame": 1
+    },
+    {
+      "asset": "searchlight",
+      "x": 1506,
+      "y": -66,
+      "frame": 10
+    },
+    {
+      "asset": "searchlight",
+      "x": 1850,
+      "y": -11,
+      "frame": 2
+    },
+    {
+      "asset": "searchlight",
+      "x": 2150,
+      "y": -56,
+      "frame": 8
+    },
+    {
+      "asset": "searchlight",
+      "x": 2660,
+      "y": -90,
+      "frame": 9
+    },
+    {
+      "asset": "searchlight",
+      "x": 2840,
+      "y": -28,
+      "frame": 4
+    },
+    {
+      "asset": "searchlight",
+      "x": 3440,
+      "y": -23,
+      "frame": 2
+    },
+    {
+      "asset": "searchlight",
+      "x": 3952,
+      "y": -24,
+      "frame": 10
+    },
+    {
+      "asset": "searchlight",
+      "x": 4025,
+      "y": -11,
+      "frame": 3
+    },
+    {
+      "asset": "searchlight",
+      "x": 4307,
+      "y": -16,
+      "frame": 10
+    },
+    {
+      "asset": "searchlight",
+      "x": 4760,
+      "y": -42,
+      "frame": 2
+    },
+    {
+      "asset": "searchlight",
+      "x": 5108,
+      "y": -18,
+      "frame": 9
+    },
+    {
+      "asset": "searchlight",
+      "x": 5127,
+      "y": -18,
+      "frame": 1
+    },
+    {
+      "asset": "searchlight",
+      "x": 5496,
+      "y": -11,
+      "frame": 4
+    },
+    {
+      "asset": "searchlight",
+      "x": 5820,
+      "y": -32,
+      "frame": 9
+    },
+    {
+      "asset": "searchlight",
+      "x": 6190,
+      "y": -40,
+      "frame": 2
+    },
+    {
+      "asset": "searchlight",
+      "x": 6380,
+      "y": -55,
+      "frame": 9
+    },
+    {
+      "asset": "searchlight",
+      "x": 6741,
+      "y": -30,
+      "frame": 3
+    },
+    {
+      "asset": "far",
+      "x": 0,
+      "y": 0,
+      "frame": 0,
+      "repeat": 4,
+      "dx": 1920
+    },
+    {
+      "asset": "middle",
+      "x": 0,
+      "y": 0,
+      "frame": 0,
+      "repeat": 3,
+      "dx": 2560
+    },
+    {
+      "asset": "near-back",
+      "x": 0,
+      "y": 0,
+      "frame": 0,
+      "repeat": 3,
+      "dx": 3200
+    },
+    {
+      "asset": "pigeon",
+      "x": 166,
+      "y": 42,
+      "frame": 6,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 216,
+      "y": 76,
+      "frame": 0,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 1204,
+      "y": 30,
+      "frame": 4,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 1233,
+      "y": 46,
+      "frame": 1,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 2185,
+      "y": 77,
+      "frame": 1,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 2758,
+      "y": 47,
+      "frame": 6,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 2814,
+      "y": 27,
+      "frame": 6,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 3635,
+      "y": 31,
+      "frame": 3,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 3658,
+      "y": 62,
+      "frame": 2,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 4218,
+      "y": 49,
+      "frame": 2,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 4270,
+      "y": 89,
+      "frame": 6,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 5174,
+      "y": 73,
+      "frame": 6,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 5535,
+      "y": 13,
+      "frame": 7,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 5572,
+      "y": 30,
+      "frame": 4,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 5616,
+      "y": 17,
+      "frame": 0,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 6290,
+      "y": 49,
+      "frame": 2,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 6424,
+      "y": 49,
+      "frame": 0,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "pigeon",
+      "x": 6854,
+      "y": 42,
+      "frame": 6,
+      "velocity": [
+        23,
+        0
+      ],
+      "patrol": [
+        0,
+        7040
+      ]
+    },
+    {
+      "asset": "rebel-2",
+      "x": 880,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        880,
+        1010
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 906,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        880,
+        1010
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 945,
+      "y": 230,
+      "frame": 3,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        880,
+        1010
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 971,
+      "y": 230,
+      "frame": 1,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        880,
+        1010
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 1009,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        880,
+        1010
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1550,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        1550,
+        1775
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1581,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        1550,
+        1775
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 1618,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        1550,
+        1775
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 1654,
+      "y": 230,
+      "frame": 2,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        1550,
+        1775
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 1694,
+      "y": 230,
+      "frame": 2,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        1550,
+        1775
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 1725,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        1550,
+        1775
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1761,
+      "y": 231,
+      "frame": 0,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        1550,
+        1775
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 5480,
+      "y": 199,
+      "frame": 5,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 5522,
+      "y": 198,
+      "frame": 5,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5551,
+      "y": 198,
+      "frame": 3,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 5583,
+      "y": 199,
+      "frame": 4,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 5618,
+      "y": 198,
+      "frame": 2,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 5655,
+      "y": 199,
+      "frame": 5,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 5681,
+      "y": 199,
+      "frame": 0,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5721,
+      "y": 198,
+      "frame": 2,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        5480,
+        5760
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5880,
+      "y": 199,
+      "frame": 5,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        5880,
+        5990
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5909,
+      "y": 199,
+      "frame": 7,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        5880,
+        5990
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 5951,
+      "y": 199,
+      "frame": 4,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        5880,
+        5990
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 117,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 149,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 191,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 220,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 248,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 276,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 307,
+      "y": 231,
+      "frame": 5,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 333,
+      "y": 230,
+      "frame": 0,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        117,
+        360
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 652,
+      "y": 230,
+      "frame": 2,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        652,
+        793
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 687,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        652,
+        793
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 715,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        652,
+        793
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 751,
+      "y": 231,
+      "frame": 7,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        652,
+        793
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 1050,
+      "y": 231,
+      "frame": 5,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1092,
+      "y": 230,
+      "frame": 4,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 1125,
+      "y": 230,
+      "frame": 4,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 1155,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 1192,
+      "y": 231,
+      "frame": 1,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1220,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 1252,
+      "y": 231,
+      "frame": 5,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1294,
+      "y": 231,
+      "frame": 1,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 1332,
+      "y": 231,
+      "frame": 1,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        1050,
+        1362
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 1700,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        1700,
+        1901
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1731,
+      "y": 230,
+      "frame": 0,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        1700,
+        1901
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1763,
+      "y": 230,
+      "frame": 4,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        1700,
+        1901
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 1794,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        1700,
+        1901
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 1837,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        1700,
+        1901
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1867,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        1700,
+        1901
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 1897,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        1700,
+        1901
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 2065,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        2065,
+        2320
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 2104,
+      "y": 231,
+      "frame": 1,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        2065,
+        2320
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 2144,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        2065,
+        2320
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 2179,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        2065,
+        2320
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 2222,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        2065,
+        2320
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 2262,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        2065,
+        2320
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 2293,
+      "y": 231,
+      "frame": 1,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        2065,
+        2320
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 2770,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 2799,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 2835,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 2870,
+      "y": 230,
+      "frame": 0,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 2909,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 2939,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 2978,
+      "y": 230,
+      "frame": 4,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 3004,
+      "y": 230,
+      "frame": 7,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 3037,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        2770,
+        3060
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 3370,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        3370,
+        3580
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 3408,
+      "y": 231,
+      "frame": 1,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        3370,
+        3580
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 3448,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        3370,
+        3580
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 3488,
+      "y": 231,
+      "frame": 5,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        3370,
+        3580
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 3524,
+      "y": 231,
+      "frame": 0,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        3370,
+        3580
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 3563,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        3370,
+        3580
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 4110,
+      "y": 230,
+      "frame": 2,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 4138,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 4163,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 4195,
+      "y": 230,
+      "frame": 1,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4223,
+      "y": 230,
+      "frame": 3,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 4265,
+      "y": 230,
+      "frame": 2,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 4300,
+      "y": 231,
+      "frame": 5,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4337,
+      "y": 230,
+      "frame": 3,
+      "velocity": [
+        20,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4366,
+      "y": 231,
+      "frame": 7,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 4391,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 4433,
+      "y": 230,
+      "frame": 3,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 4473,
+      "y": 231,
+      "frame": 0,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 4507,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        4110,
+        4520
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4800,
+      "y": 230,
+      "frame": 7,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4838,
+      "y": 230,
+      "frame": 2,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 4869,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 4902,
+      "y": 230,
+      "frame": 7,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4941,
+      "y": 231,
+      "frame": 7,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4970,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 4996,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 5035,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5068,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5098,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5129,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 5169,
+      "y": 230,
+      "frame": 5,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 5202,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 5228,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        4800,
+        5240
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 6310,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6339,
+      "y": 231,
+      "frame": 6,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 6380,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 6420,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 6456,
+      "y": 231,
+      "frame": 3,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6483,
+      "y": 230,
+      "frame": 2,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6519,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6553,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6585,
+      "y": 230,
+      "frame": 3,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 6622,
+      "y": 230,
+      "frame": 4,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6655,
+      "y": 230,
+      "frame": 6,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 6684,
+      "y": 231,
+      "frame": 2,
+      "velocity": [
+        16,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6712,
+      "y": 230,
+      "frame": 0,
+      "velocity": [
+        19,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-2",
+      "x": 6753,
+      "y": 231,
+      "frame": 0,
+      "velocity": [
+        17,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6781,
+      "y": 230,
+      "frame": 1,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-1",
+      "x": 6808,
+      "y": 230,
+      "frame": 1,
+      "velocity": [
+        15,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 6843,
+      "y": 230,
+      "frame": 3,
+      "velocity": [
+        12,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 6876,
+      "y": 230,
+      "frame": 3,
+      "velocity": [
+        14,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 6903,
+      "y": 231,
+      "frame": 0,
+      "velocity": [
+        18,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "rebel-0",
+      "x": 6941,
+      "y": 231,
+      "frame": 4,
+      "velocity": [
+        13,
+        0
+      ],
+      "patrol": [
+        6310,
+        6970
+      ],
+      "depth": "march"
+    },
+    {
+      "asset": "parapet",
+      "x": 1763,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 2096,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 4174,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 4302,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 5041,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 6504,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 6632,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 6760,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "parapet",
+      "x": 6888,
+      "y": 268,
+      "frame": 0
+    },
+    {
+      "asset": "revetment",
+      "x": 0,
+      "y": 242,
+      "frame": 0
+    },
+    {
+      "asset": "revetment",
+      "x": 256,
+      "y": 242,
+      "frame": 0
+    },
+    {
+      "asset": "revetment",
+      "x": 512,
+      "y": 226,
+      "frame": 0
+    },
+    {
+      "asset": "wire",
+      "x": 0,
+      "y": 202,
+      "frame": 0
+    },
+    {
+      "asset": "wire",
+      "x": 128,
+      "y": 202,
+      "frame": 0
+    },
+    {
+      "asset": "wire",
+      "x": 256,
+      "y": 202,
+      "frame": 0
+    },
+    {
+      "asset": "wire",
+      "x": 546,
+      "y": 189,
+      "frame": 0
+    },
+    {
+      "asset": "hedgehog",
+      "x": 6,
+      "y": 247,
+      "frame": 0
+    },
+    {
+      "asset": "hedgehog",
+      "x": 277,
+      "y": 247,
+      "frame": 0
+    },
+    {
+      "asset": "hedgehog",
+      "x": 643,
+      "y": 231,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 86,
+      "y": 68,
+      "frame": 0
+    },
+    {
+      "asset": "pennant",
+      "x": 95,
+      "y": 69,
+      "frame": 3
+    },
+    {
+      "asset": "blockhouse",
+      "x": 346,
+      "y": 135,
+      "frame": 0,
+      "statePair": "blockhouse-ruins"
+    },
+    {
+      "asset": "wall-breach",
+      "x": 726,
+      "y": 42,
+      "frame": 0,
+      "statePair": "wall"
+    },
+    {
+      "asset": "tenements",
+      "x": 1136,
+      "y": 48,
+      "frame": 0,
+      "statePair": "tenements-ruins"
+    },
+    {
+      "asset": "rubble",
+      "x": 668,
+      "y": 254,
+      "frame": 0
+    },
+    {
+      "asset": "rubble",
+      "x": 1076,
+      "y": 254,
+      "frame": 0
+    },
+    {
+      "asset": "rubble",
+      "x": 1399,
+      "y": 254,
+      "frame": 0
+    },
+    {
+      "asset": "rock-warning",
+      "x": 688,
+      "y": 216,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 32,
+      "y": 236,
+      "frame": 0
+    },
+    {
+      "asset": "sandbags",
+      "x": 201,
+      "y": 262,
+      "frame": 0
+    },
+    {
+      "asset": "sandbags",
+      "x": 441,
+      "y": 246,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 578,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "sandbags",
+      "x": 791,
+      "y": 246,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 928,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 1058,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 0,
+      "y": 304,
+      "tiles": [
+        2,
+        3,
+        3,
+        5,
+        2,
+        1,
+        5,
+        1,
+        2,
+        2,
+        5,
+        5,
+        1,
+        3,
+        2,
+        3,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 0,
+      "y": 320,
+      "tiles": [
+        9,
+        9,
+        13,
+        11,
+        11,
+        11,
+        13,
+        11,
+        10,
+        10,
+        9,
+        11,
+        13,
+        10,
+        9,
+        11,
+        9,
+        11,
+        11,
+        10,
+        11,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 0,
+      "y": 336,
+      "tiles": [
+        10,
+        9,
+        9,
+        11,
+        10,
+        10,
+        10,
+        9,
+        9,
+        10,
+        10,
+        13,
+        13,
+        10,
+        10,
+        10,
+        11,
+        11,
+        9,
+        9,
+        11,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 0,
+      "y": 352,
+      "tiles": [
+        10,
+        9,
+        9,
+        11,
+        10,
+        9,
+        10,
+        9,
+        9,
+        9,
+        10,
+        10,
+        9,
+        10,
+        11,
+        9,
+        9,
+        11,
+        9,
+        10,
+        10,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 352,
+      "y": 288,
+      "tiles": [
+        28,
+        2,
+        1,
+        3,
+        1,
+        3,
+        2,
+        3,
+        2,
+        1,
+        5,
+        3,
+        3,
+        5,
+        3,
+        3,
+        5,
+        3,
+        3,
+        2,
+        1
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 352,
+      "y": 304,
+      "tiles": [
+        30,
+        9,
+        9,
+        11,
+        9,
+        11,
+        9,
+        11,
+        9,
+        9,
+        13,
+        9,
+        10,
+        11,
+        11,
+        10,
+        9,
+        11,
+        10,
+        11,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 352,
+      "y": 320,
+      "tiles": [
+        11,
+        10,
+        10,
+        10,
+        11,
+        10,
+        9,
+        13,
+        9,
+        10,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        9,
+        9,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 352,
+      "y": 336,
+      "tiles": [
+        10,
+        11,
+        11,
+        10,
+        10,
+        11,
+        10,
+        9,
+        9,
+        11,
+        11,
+        9,
+        11,
+        10,
+        9,
+        13,
+        13,
+        10,
+        9,
+        9,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 352,
+      "y": 352,
+      "tiles": [
+        10,
+        10,
+        9,
+        10,
+        9,
+        13,
+        9,
+        11,
+        9,
+        11,
+        10,
+        10,
+        11,
+        11,
+        10,
+        9,
+        9,
+        11,
+        10,
+        13,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 688,
+      "y": 288,
+      "tiles": [
+        3,
+        3,
+        2,
+        5,
+        1,
+        3,
+        2,
+        1,
+        3,
+        2,
+        1,
+        3,
+        5,
+        3,
+        3,
+        1,
+        3,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        3,
+        3,
+        2,
+        3,
+        1,
+        1,
+        3,
+        5,
+        1,
+        2,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        3,
+        5,
+        3,
+        2,
+        2,
+        1,
+        1,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        5,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        3
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 688,
+      "y": 304,
+      "tiles": [
+        9,
+        10,
+        10,
+        9,
+        9,
+        11,
+        10,
+        13,
+        10,
+        11,
+        10,
+        9,
+        10,
+        11,
+        13,
+        9,
+        9,
+        9,
+        13,
+        10,
+        9,
+        10,
+        10,
+        9,
+        10,
+        9,
+        9,
+        9,
+        10,
+        10,
+        10,
+        10,
+        11,
+        11,
+        10,
+        10,
+        10,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10,
+        11,
+        11,
+        9,
+        10,
+        9,
+        13,
+        13,
+        11,
+        10,
+        10,
+        13,
+        10,
+        13,
+        10,
+        10,
+        10,
+        9,
+        10,
+        11,
+        10,
+        10,
+        9,
+        10,
+        11,
+        9,
+        10,
+        13,
+        13,
+        9,
+        9,
+        13,
+        9,
+        9,
+        13,
+        9,
+        11,
+        13,
+        10,
+        10,
+        10,
+        10,
+        13,
+        11,
+        9,
+        9,
+        10,
+        10,
+        9,
+        11,
+        11,
+        10,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 688,
+      "y": 320,
+      "tiles": [
+        10,
+        11,
+        9,
+        10,
+        9,
+        10,
+        10,
+        13,
+        10,
+        10,
+        9,
+        10,
+        10,
+        9,
+        9,
+        11,
+        9,
+        9,
+        13,
+        9,
+        9,
+        10,
+        13,
+        10,
+        10,
+        11,
+        9,
+        13,
+        11,
+        10,
+        10,
+        9,
+        9,
+        10,
+        9,
+        10,
+        11,
+        10,
+        13,
+        13,
+        11,
+        9,
+        9,
+        11,
+        11,
+        10,
+        9,
+        11,
+        10,
+        9,
+        11,
+        11,
+        10,
+        9,
+        9,
+        10,
+        9,
+        9,
+        11,
+        11,
+        10,
+        10,
+        10,
+        11,
+        10,
+        11,
+        11,
+        10,
+        13,
+        13,
+        9,
+        10,
+        11,
+        9,
+        11,
+        10,
+        11,
+        10,
+        11,
+        10,
+        13,
+        10,
+        9,
+        9,
+        10,
+        13,
+        9,
+        11,
+        10,
+        13,
+        10,
+        9,
+        10,
+        13,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 688,
+      "y": 336,
+      "tiles": [
+        11,
+        10,
+        11,
+        10,
+        9,
+        9,
+        13,
+        10,
+        11,
+        13,
+        9,
+        11,
+        9,
+        11,
+        9,
+        10,
+        10,
+        9,
+        10,
+        11,
+        13,
+        9,
+        10,
+        11,
+        11,
+        11,
+        10,
+        10,
+        9,
+        10,
+        10,
+        10,
+        11,
+        11,
+        9,
+        10,
+        10,
+        10,
+        9,
+        10,
+        10,
+        9,
+        10,
+        9,
+        10,
+        9,
+        11,
+        10,
+        10,
+        9,
+        10,
+        10,
+        11,
+        10,
+        9,
+        9,
+        10,
+        9,
+        11,
+        11,
+        9,
+        10,
+        9,
+        10,
+        10,
+        9,
+        9,
+        11,
+        10,
+        10,
+        10,
+        10,
+        9,
+        13,
+        11,
+        10,
+        10,
+        11,
+        9,
+        10,
+        11,
+        9,
+        10,
+        11,
+        10,
+        13,
+        10,
+        9,
+        10,
+        13,
+        9,
+        11,
+        10,
+        10,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 688,
+      "y": 352,
+      "tiles": [
+        11,
+        11,
+        13,
+        10,
+        13,
+        10,
+        10,
+        11,
+        10,
+        10,
+        10,
+        11,
+        10,
+        9,
+        13,
+        10,
+        11,
+        10,
+        10,
+        10,
+        10,
+        10,
+        9,
+        10,
+        11,
+        10,
+        11,
+        13,
+        13,
+        9,
+        9,
+        9,
+        11,
+        11,
+        10,
+        9,
+        10,
+        9,
+        13,
+        10,
+        9,
+        9,
+        13,
+        9,
+        11,
+        11,
+        10,
+        9,
+        10,
+        10,
+        9,
+        10,
+        9,
+        9,
+        9,
+        11,
+        11,
+        13,
+        11,
+        10,
+        11,
+        10,
+        10,
+        10,
+        9,
+        10,
+        9,
+        13,
+        10,
+        11,
+        11,
+        9,
+        10,
+        10,
+        9,
+        9,
+        10,
+        11,
+        10,
+        9,
+        9,
+        11,
+        11,
+        10,
+        10,
+        11,
+        13,
+        10,
+        11,
+        10,
+        11,
+        9,
+        9,
+        9,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 320,
+      "y": 208,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 64,
+      "y": 192,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 96,
+      "y": 192,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 304,
+      "y": 208,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-earth",
+      "x": 544,
+      "y": 224,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "munitions",
+      "x": 122,
+      "y": 124,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 507,
+      "y": 212,
+      "frame": 0
+    },
+    {
+      "asset": "tiles-road",
+      "x": 752,
+      "y": 176,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 1008,
+      "y": 192,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 1088,
+      "y": 192,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "crate",
+      "x": 746,
+      "y": 108,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 1038,
+      "y": 124,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 804,
+      "y": 52,
+      "frame": 0
+    },
+    {
+      "asset": "pennant",
+      "x": 813,
+      "y": 53,
+      "frame": 7
+    },
+    {
+      "asset": "prisoner-post",
+      "x": 850,
+      "y": 201,
+      "frame": 0,
+      "role": "prisoner"
+    },
+    {
+      "asset": "save-point",
+      "x": 1169,
+      "y": 205,
+      "frame": 0,
+      "role": "checkpoint"
+    },
+    {
+      "asset": "hydrant",
+      "x": 1232,
+      "y": 227,
+      "frame": 0
+    },
+    {
+      "asset": "tenements-ruins",
+      "x": 1750,
+      "y": 48,
+      "frame": 0,
+      "statePair": "tenements"
+    },
+    {
+      "asset": "general",
+      "x": 1986,
+      "y": 159,
+      "frame": 0,
+      "statePair": "general-ruins"
+    },
+    {
+      "asset": "festoons",
+      "x": 1264,
+      "y": 44,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 1495,
+      "y": 46,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 1495,
+      "y": 164,
+      "frame": 0
+    },
+    {
+      "asset": "festoons",
+      "x": 1749,
+      "y": 24,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 1746,
+      "y": 27,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 1746,
+      "y": 133,
+      "frame": 0
+    },
+    {
+      "asset": "stay",
+      "x": 1746,
+      "y": 228,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 1978,
+      "y": 27,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 1978,
+      "y": 133,
+      "frame": 0
+    },
+    {
+      "asset": "stay",
+      "x": 1978,
+      "y": 228,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 1283,
+      "y": 160,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 1756,
+      "y": 160,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 2102,
+      "y": 160,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 1332,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 1803,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 2120,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "smoke",
+      "x": 1468,
+      "y": 52,
+      "frame": 0,
+      "parent": "tram-wreck"
+    },
+    {
+      "asset": "blaze",
+      "x": 1467,
+      "y": 149,
+      "frame": 8,
+      "parent": "tram-wreck"
+    },
+    {
+      "asset": "smoke",
+      "x": 1543,
+      "y": 38,
+      "frame": 8,
+      "parent": "tram-wreck"
+    },
+    {
+      "asset": "blaze",
+      "x": 1542,
+      "y": 135,
+      "frame": 4,
+      "parent": "tram-wreck"
+    },
+    {
+      "asset": "tram-wreck",
+      "x": 1410,
+      "y": 125,
+      "frame": 0,
+      "statePair": "tram"
+    },
+    {
+      "asset": "blaze",
+      "x": 1484,
+      "y": 178,
+      "frame": 0,
+      "parent": "tram-wreck"
+    },
+    {
+      "asset": "blaze",
+      "x": 1527,
+      "y": 185,
+      "frame": 4,
+      "parent": "tram-wreck"
+    },
+    {
+      "asset": "barricade",
+      "x": 1777,
+      "y": 175,
+      "frame": 0,
+      "statePair": "barricade-ruins"
+    },
+    {
+      "asset": "rubble",
+      "x": 1380,
+      "y": 254,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 1611,
+      "y": 212,
+      "frame": 0
+    },
+    {
+      "asset": "luggage",
+      "x": 1704,
+      "y": 239,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 1904,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "sandbags",
+      "x": 2085,
+      "y": 246,
+      "frame": 0
+    },
+    {
+      "asset": "postbox",
+      "x": 2208,
+      "y": 236,
+      "frame": 0
+    },
+    {
+      "asset": "rat",
+      "x": 1368,
+      "y": 268,
+      "frame": 3,
+      "velocity": [
+        42,
+        0
+      ],
+      "patrol": [
+        1308,
+        1442
+      ]
+    },
+    {
+      "asset": "rat",
+      "x": 1940,
+      "y": 268,
+      "frame": 1,
+      "velocity": [
+        42,
+        0
+      ],
+      "patrol": [
+        1880,
+        2014
+      ]
+    },
+    {
+      "asset": "tiles-road",
+      "x": 1248,
+      "y": 176,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 1344,
+      "y": 176,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-road",
+      "x": 1664,
+      "y": 176,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "crate",
+      "x": 1680,
+      "y": 108,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 1834,
+      "y": 100,
+      "frame": 0
+    },
+    {
+      "asset": "tiles-road",
+      "x": 1968,
+      "y": 176,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2208,
+      "y": 288,
+      "tiles": [
+        29
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2208,
+      "y": 304,
+      "tiles": [
+        31
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2208,
+      "y": 320,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2208,
+      "y": 336,
+      "tiles": [
+        13
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2208,
+      "y": 352,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2224,
+      "y": 304,
+      "tiles": [
+        1,
+        3,
+        3,
+        1,
+        1,
+        3,
+        1,
+        2,
+        1,
+        3,
+        5,
+        1,
+        3,
+        3,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        3,
+        1,
+        3,
+        2,
+        3,
+        2,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3,
+        5,
+        1,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2224,
+      "y": 320,
+      "tiles": [
+        10,
+        10,
+        10,
+        10,
+        9,
+        10,
+        9,
+        10,
+        11,
+        11,
+        9,
+        11,
+        9,
+        10,
+        10,
+        10,
+        9,
+        11,
+        11,
+        11,
+        11,
+        10,
+        10,
+        11,
+        13,
+        11,
+        10,
+        10,
+        13,
+        9,
+        10,
+        10,
+        9,
+        10,
+        10,
+        11,
+        9,
+        11,
+        9,
+        13,
+        13,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2224,
+      "y": 336,
+      "tiles": [
+        13,
+        10,
+        13,
+        9,
+        10,
+        11,
+        10,
+        10,
+        10,
+        13,
+        9,
+        11,
+        10,
+        9,
+        10,
+        11,
+        11,
+        9,
+        11,
+        9,
+        10,
+        10,
+        9,
+        13,
+        10,
+        13,
+        10,
+        11,
+        11,
+        13,
+        9,
+        9,
+        11,
+        13,
+        13,
+        13,
+        10,
+        11,
+        10,
+        9,
+        11,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2224,
+      "y": 352,
+      "tiles": [
+        11,
+        13,
+        13,
+        10,
+        10,
+        10,
+        11,
+        10,
+        9,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10,
+        11,
+        13,
+        9,
+        10,
+        10,
+        9,
+        10,
+        9,
+        11,
+        9,
+        10,
+        9,
+        11,
+        11,
+        9,
+        9,
+        10,
+        13,
+        10,
+        11,
+        11,
+        13,
+        10,
+        13,
+        13,
+        9,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-metro",
+      "x": 2896,
+      "y": 304,
+      "tiles": [
+        1,
+        3,
+        1,
+        1,
+        5,
+        3,
+        1,
+        1,
+        3,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        5,
+        5,
+        3,
+        1,
+        1,
+        3,
+        2,
+        5,
+        3,
+        5,
+        1,
+        3,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        3,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        3,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        5,
+        3,
+        1,
+        1,
+        1,
+        3,
+        1,
+        5,
+        2,
+        3,
+        3
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-metro",
+      "x": 2896,
+      "y": 320,
+      "tiles": [
+        11,
+        10,
+        11,
+        11,
+        9,
+        10,
+        11,
+        11,
+        10,
+        9,
+        9,
+        9,
+        10,
+        13,
+        10,
+        9,
+        11,
+        9,
+        11,
+        10,
+        11,
+        10,
+        10,
+        10,
+        9,
+        13,
+        9,
+        11,
+        9,
+        9,
+        11,
+        9,
+        9,
+        11,
+        10,
+        10,
+        9,
+        13,
+        9,
+        11,
+        13,
+        10,
+        11,
+        13,
+        13,
+        11,
+        9,
+        10,
+        13,
+        10,
+        10,
+        9,
+        10,
+        11,
+        10,
+        10,
+        10,
+        9,
+        10,
+        10,
+        10,
+        9,
+        10,
+        10,
+        9,
+        11,
+        10,
+        10,
+        10,
+        10,
+        10,
+        9,
+        9,
+        11,
+        11,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-metro",
+      "x": 2896,
+      "y": 336,
+      "tiles": [
+        13,
+        11,
+        11,
+        9,
+        10,
+        10,
+        9,
+        10,
+        13,
+        10,
+        9,
+        9,
+        10,
+        13,
+        11,
+        10,
+        10,
+        11,
+        10,
+        9,
+        11,
+        9,
+        11,
+        9,
+        11,
+        9,
+        13,
+        11,
+        11,
+        13,
+        10,
+        9,
+        10,
+        10,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9,
+        13,
+        9,
+        10,
+        13,
+        9,
+        10,
+        10,
+        11,
+        10,
+        10,
+        11,
+        10,
+        11,
+        13,
+        13,
+        10,
+        11,
+        11,
+        10,
+        11,
+        10,
+        10,
+        11,
+        9,
+        9,
+        10,
+        9,
+        11,
+        9,
+        11,
+        11,
+        11,
+        10,
+        11,
+        10,
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-metro",
+      "x": 2896,
+      "y": 352,
+      "tiles": [
+        9,
+        9,
+        11,
+        10,
+        11,
+        10,
+        9,
+        10,
+        11,
+        10,
+        10,
+        10,
+        11,
+        11,
+        13,
+        11,
+        10,
+        10,
+        9,
+        11,
+        9,
+        10,
+        9,
+        10,
+        10,
+        13,
+        9,
+        11,
+        11,
+        11,
+        11,
+        9,
+        10,
+        11,
+        11,
+        9,
+        9,
+        10,
+        9,
+        10,
+        13,
+        9,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10,
+        13,
+        11,
+        11,
+        9,
+        9,
+        13,
+        10,
+        11,
+        9,
+        13,
+        10,
+        10,
+        11,
+        11,
+        10,
+        11,
+        9,
+        10,
+        9,
+        10,
+        10,
+        13,
+        10,
+        13,
+        10,
+        11,
+        11,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4112,
+      "y": 304,
+      "tiles": [
+        3,
+        2,
+        1,
+        1,
+        1,
+        3,
+        2,
+        5,
+        3,
+        3,
+        2,
+        1,
+        5
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4112,
+      "y": 320,
+      "tiles": [
+        13,
+        9,
+        10,
+        10,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10,
+        13,
+        10,
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4112,
+      "y": 336,
+      "tiles": [
+        10,
+        10,
+        11,
+        9,
+        9,
+        10,
+        11,
+        11,
+        11,
+        11,
+        9,
+        10,
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4112,
+      "y": 352,
+      "tiles": [
+        11,
+        11,
+        11,
+        9,
+        13,
+        10,
+        9,
+        11,
+        10,
+        9,
+        13,
+        10,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4320,
+      "y": 288,
+      "tiles": [
+        28,
+        1,
+        1,
+        5,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        5,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        3,
+        5,
+        5,
+        5,
+        3,
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        5,
+        3,
+        1,
+        5,
+        5
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4320,
+      "y": 304,
+      "tiles": [
+        30,
+        9,
+        13,
+        9,
+        9,
+        13,
+        10,
+        11,
+        10,
+        11,
+        10,
+        10,
+        10,
+        9,
+        10,
+        11,
+        10,
+        9,
+        10,
+        10,
+        11,
+        13,
+        13,
+        11,
+        11,
+        11,
+        13,
+        10,
+        13,
+        10,
+        11,
+        9,
+        9,
+        11,
+        10,
+        9,
+        9,
+        10,
+        11,
+        9,
+        9,
+        10,
+        10,
+        10,
+        9,
+        11,
+        10,
+        9,
+        9,
+        11,
+        11,
+        11,
+        10,
+        10,
+        13,
+        10,
+        11,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4320,
+      "y": 320,
+      "tiles": [
+        9,
+        10,
+        9,
+        10,
+        11,
+        10,
+        13,
+        10,
+        13,
+        10,
+        13,
+        9,
+        11,
+        11,
+        10,
+        10,
+        10,
+        13,
+        11,
+        11,
+        9,
+        10,
+        10,
+        9,
+        9,
+        13,
+        9,
+        13,
+        10,
+        11,
+        9,
+        11,
+        10,
+        9,
+        11,
+        9,
+        9,
+        10,
+        13,
+        11,
+        10,
+        11,
+        11,
+        10,
+        9,
+        9,
+        13,
+        10,
+        10,
+        10,
+        9,
+        10,
+        10,
+        9,
+        9,
+        10,
+        11,
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4320,
+      "y": 336,
+      "tiles": [
+        10,
+        9,
+        11,
+        11,
+        9,
+        9,
+        11,
+        10,
+        11,
+        9,
+        9,
+        10,
+        9,
+        11,
+        13,
+        11,
+        11,
+        10,
+        9,
+        10,
+        9,
+        10,
+        10,
+        10,
+        9,
+        9,
+        10,
+        9,
+        10,
+        11,
+        10,
+        11,
+        10,
+        9,
+        13,
+        9,
+        9,
+        10,
+        10,
+        9,
+        10,
+        13,
+        9,
+        10,
+        11,
+        10,
+        13,
+        9,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4320,
+      "y": 352,
+      "tiles": [
+        10,
+        9,
+        9,
+        9,
+        9,
+        11,
+        9,
+        9,
+        9,
+        9,
+        9,
+        11,
+        9,
+        10,
+        11,
+        10,
+        11,
+        13,
+        10,
+        11,
+        11,
+        10,
+        10,
+        11,
+        11,
+        9,
+        9,
+        10,
+        10,
+        9,
+        10,
+        13,
+        11,
+        10,
+        11,
+        13,
+        11,
+        9,
+        11,
+        11,
+        10,
+        13,
+        11,
+        13,
+        10,
+        11,
+        11,
+        9,
+        13,
+        10,
+        10,
+        13,
+        10,
+        11,
+        10,
+        13,
+        10,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "fork-sign",
+      "x": 2154,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "mansard",
+      "x": 2448,
+      "y": 160,
+      "frame": 0,
+      "statePair": "mansard-ruins"
+    },
+    {
+      "asset": "station",
+      "x": 2896,
+      "y": 176,
+      "frame": 0
+    },
+    {
+      "asset": "local",
+      "x": 3057,
+      "y": 215,
+      "frame": 0
+    },
+    {
+      "asset": "culvert",
+      "x": 3472,
+      "y": 176,
+      "frame": 0
+    },
+    {
+      "asset": "arcade",
+      "x": 3135,
+      "y": 14,
+      "frame": 0,
+      "statePair": "arcade-broken"
+    },
+    {
+      "asset": "clock",
+      "x": 3729,
+      "y": 6,
+      "frame": 0,
+      "statePair": "clock-ruins"
+    },
+    {
+      "asset": "flywheel",
+      "x": 3859,
+      "y": 161,
+      "frame": 1,
+      "parent": "clock"
+    },
+    {
+      "asset": "pinion",
+      "x": 3834,
+      "y": 156,
+      "frame": 6,
+      "reverse": true,
+      "parent": "clock"
+    },
+    {
+      "asset": "chimney",
+      "x": 2453,
+      "y": 90,
+      "frame": 0
+    },
+    {
+      "asset": "chimney",
+      "x": 2714,
+      "y": 90,
+      "frame": 0
+    },
+    {
+      "asset": "chimney",
+      "x": 2842,
+      "y": 90,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 2470,
+      "y": 120,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 2550,
+      "y": 120,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 2646,
+      "y": 120,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 2770,
+      "y": 120,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 2949,
+      "y": 136,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 4096,
+      "y": 184,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 4190,
+      "y": 184,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 2643,
+      "y": 58,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 2916,
+      "y": 74,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 3487,
+      "y": 74,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 3680,
+      "y": 42,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 4016,
+      "y": 106,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 4190,
+      "y": 122,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 2576,
+      "y": 236,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 2800,
+      "y": 236,
+      "frame": 0
+    },
+    {
+      "asset": "luggage",
+      "x": 3150,
+      "y": 255,
+      "frame": 0
+    },
+    {
+      "asset": "luggage",
+      "x": 3258,
+      "y": 255,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 4070,
+      "y": 236,
+      "frame": 0
+    },
+    {
+      "asset": "prisoner-post",
+      "x": 2704,
+      "y": 217,
+      "frame": 0,
+      "role": "prisoner"
+    },
+    {
+      "asset": "lantern",
+      "x": 2460,
+      "y": 202,
+      "frame": 0
+    },
+    {
+      "asset": "save-point",
+      "x": 2919,
+      "y": 221,
+      "frame": 0,
+      "role": "checkpoint"
+    },
+    {
+      "asset": "postbox",
+      "x": 3208,
+      "y": 236,
+      "frame": 0
+    },
+    {
+      "asset": "fuel",
+      "x": 3398,
+      "y": 228,
+      "frame": 0
+    },
+    {
+      "asset": "pipe-stack",
+      "x": 3570,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "valve",
+      "x": 3674,
+      "y": 250,
+      "frame": 0
+    },
+    {
+      "asset": "pipe-stack",
+      "x": 3830,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "valve",
+      "x": 3933,
+      "y": 250,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 4153,
+      "y": 202,
+      "frame": 0
+    },
+    {
+      "asset": "roadblock",
+      "x": 4257,
+      "y": 247,
+      "frame": 0
+    },
+    {
+      "asset": "rat",
+      "x": 2552,
+      "y": 284,
+      "frame": 0,
+      "velocity": [
+        32,
+        0
+      ],
+      "patrol": [
+        2492,
+        2626
+      ]
+    },
+    {
+      "asset": "rat",
+      "x": 3016,
+      "y": 284,
+      "frame": 0,
+      "velocity": [
+        32,
+        0
+      ],
+      "patrol": [
+        2956,
+        3090
+      ]
+    },
+    {
+      "asset": "rat",
+      "x": 3172,
+      "y": 284,
+      "frame": 4,
+      "velocity": [
+        32,
+        0
+      ],
+      "patrol": [
+        3112,
+        3246
+      ]
+    },
+    {
+      "asset": "rat",
+      "x": 3536,
+      "y": 284,
+      "frame": 0,
+      "velocity": [
+        32,
+        0
+      ],
+      "patrol": [
+        3476,
+        3610
+      ]
+    },
+    {
+      "asset": "rat",
+      "x": 4035,
+      "y": 284,
+      "frame": 3,
+      "velocity": [
+        32,
+        0
+      ],
+      "patrol": [
+        3975,
+        4109
+      ]
+    },
+    {
+      "asset": "rat",
+      "x": 4235,
+      "y": 284,
+      "frame": 3,
+      "velocity": [
+        32,
+        0
+      ],
+      "patrol": [
+        4175,
+        4309
+      ]
+    },
+    {
+      "asset": "spill",
+      "x": 3718,
+      "y": 249,
+      "frame": 3
+    },
+    {
+      "asset": "spill",
+      "x": 3974,
+      "y": 249,
+      "frame": 3
+    },
+    {
+      "asset": "water",
+      "x": 3472,
+      "y": 276,
+      "frame": 2,
+      "zone": "flood"
+    },
+    {
+      "asset": "water",
+      "x": 3568,
+      "y": 276,
+      "frame": 2,
+      "zone": "flood"
+    },
+    {
+      "asset": "water",
+      "x": 3664,
+      "y": 276,
+      "frame": 2,
+      "zone": "flood"
+    },
+    {
+      "asset": "water",
+      "x": 3760,
+      "y": 276,
+      "frame": 2,
+      "zone": "flood"
+    },
+    {
+      "asset": "water",
+      "x": 3856,
+      "y": 276,
+      "frame": 2,
+      "zone": "flood"
+    },
+    {
+      "asset": "water",
+      "x": 3952,
+      "y": 276,
+      "frame": 2,
+      "zone": "flood"
+    },
+    {
+      "asset": "fan",
+      "x": 3210,
+      "y": 106,
+      "frame": 0
+    },
+    {
+      "asset": "tiles-slate",
+      "x": 2256,
+      "y": 192,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 2256,
+      "y": 192,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-slate",
+      "x": 2432,
+      "y": 160,
+      "tiles": [
+        21,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-slate",
+      "x": 2448,
+      "y": 160,
+      "tiles": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 2896,
+      "y": 176,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-slate",
+      "x": 3504,
+      "y": 144,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 3712,
+      "y": 208,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-slate",
+      "x": 4032,
+      "y": 224,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4160,
+      "y": 224,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "cover",
+      "x": 2538,
+      "y": 92,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 2738,
+      "y": 92,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 2835,
+      "y": 84,
+      "frame": 0
+    },
+    {
+      "asset": "prisoner-post",
+      "x": 3050,
+      "y": 89,
+      "frame": 0,
+      "role": "prisoner"
+    },
+    {
+      "asset": "munitions",
+      "x": 3168,
+      "y": 108,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 3382,
+      "y": 100,
+      "frame": 0
+    },
+    {
+      "asset": "chimney",
+      "x": 3542,
+      "y": 74,
+      "frame": 0
+    },
+    {
+      "asset": "fuel",
+      "x": 3626,
+      "y": 68,
+      "frame": 0
+    },
+    {
+      "asset": "save-point",
+      "x": 3984,
+      "y": 125,
+      "frame": 0,
+      "role": "checkpoint"
+    },
+    {
+      "asset": "crate",
+      "x": 4160,
+      "y": 156,
+      "frame": 0
+    },
+    {
+      "asset": "mast",
+      "x": 2815,
+      "y": 36,
+      "frame": 0
+    },
+    {
+      "asset": "pennant",
+      "x": 2824,
+      "y": 37,
+      "frame": 5
+    },
+    {
+      "asset": "mast",
+      "x": 4122,
+      "y": 100,
+      "frame": 0
+    },
+    {
+      "asset": "pennant",
+      "x": 4131,
+      "y": 101,
+      "frame": 0
+    },
+    {
+      "asset": "tank",
+      "x": 2270,
+      "y": 192,
+      "frame": 0,
+      "role": "vehicle",
+      "seats": 2
+    },
+    {
+      "asset": "opera",
+      "x": 4526,
+      "y": 10,
+      "frame": 0,
+      "statePair": "opera-ruins"
+    },
+    {
+      "asset": "railing",
+      "x": 4324,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 4420,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 4976,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 5072,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 5168,
+      "y": 248,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 4367,
+      "y": 160,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 4503,
+      "y": 160,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 4953,
+      "y": 160,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 5177,
+      "y": 160,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 4396,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 4862,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 5024,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "save-point",
+      "x": 4308,
+      "y": 205,
+      "frame": 0,
+      "role": "checkpoint"
+    },
+    {
+      "asset": "crate",
+      "x": 4432,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 4794,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 5046,
+      "y": 220,
+      "frame": 0
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4352,
+      "y": 192,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4912,
+      "y": 192,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4384,
+      "y": 192,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5136,
+      "y": 192,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-road",
+      "x": 4640,
+      "y": 160,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "barrel",
+      "x": 4462,
+      "y": 116,
+      "frame": 0
+    },
+    {
+      "asset": "prisoner-post",
+      "x": 5030,
+      "y": 105,
+      "frame": 0,
+      "role": "prisoner"
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5248,
+      "y": 272,
+      "tiles": [
+        28
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5248,
+      "y": 288,
+      "tiles": [
+        30
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5248,
+      "y": 304,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5248,
+      "y": 320,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5248,
+      "y": 336,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5248,
+      "y": 352,
+      "tiles": [
+        13
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5264,
+      "y": 256,
+      "tiles": [
+        28
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5264,
+      "y": 272,
+      "tiles": [
+        30
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5264,
+      "y": 288,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5264,
+      "y": 304,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5264,
+      "y": 320,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5264,
+      "y": 336,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5264,
+      "y": 352,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 240,
+      "tiles": [
+        28
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 256,
+      "tiles": [
+        30
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 272,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 288,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 304,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 320,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 336,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 5280,
+      "y": 352,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "bridge",
+      "x": 5295,
+      "y": 76,
+      "frame": 0,
+      "statePair": "bridge-broken"
+    },
+    {
+      "asset": "bridge-broken",
+      "x": 5855,
+      "y": 76,
+      "frame": 0,
+      "statePair": "bridge"
+    },
+    {
+      "asset": "lantern",
+      "x": 5300,
+      "y": 138,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 5822,
+      "y": 138,
+      "frame": 0
+    },
+    {
+      "asset": "lantern",
+      "x": 6392,
+      "y": 138,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 5336,
+      "y": 172,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 5786,
+      "y": 172,
+      "frame": 0
+    },
+    {
+      "asset": "cover",
+      "x": 6305,
+      "y": 172,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 5488,
+      "y": 172,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 5870,
+      "y": 172,
+      "frame": 0
+    },
+    {
+      "asset": "crate",
+      "x": 6252,
+      "y": 172,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 5424,
+      "y": 164,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 5648,
+      "y": 164,
+      "frame": 0
+    },
+    {
+      "asset": "barrel",
+      "x": 5936,
+      "y": 164,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 5296,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 5392,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 5488,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 5584,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 5680,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 5776,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 5872,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 5968,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 6064,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 6160,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 6256,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "water",
+      "x": 6352,
+      "y": 332,
+      "frame": 6
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 5296,
+      "y": 240,
+      "tiles": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        3
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 5856,
+      "y": 240,
+      "tiles": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 6256,
+      "y": 240,
+      "tiles": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 6064,
+      "y": 272,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 6176,
+      "y": 272,
+      "tiles": [
+        24,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 5408,
+      "y": 160,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 5424,
+      "y": 160,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 5744,
+      "y": 160,
+      "tiles": [
+        24,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25,
+        26
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-steel",
+      "x": 5872,
+      "y": 160,
+      "tiles": [
+        21,
+        22,
+        22,
+        22,
+        23
+      ],
+      "vertical": true
+    },
+    {
+      "asset": "munitions",
+      "x": 5782,
+      "y": 92,
+      "frame": 0
+    },
+    {
+      "asset": "rock-warning",
+      "x": 6010,
+      "y": 168,
+      "frame": 0
+    },
+    {
+      "asset": "beacon",
+      "x": 6010,
+      "y": 156,
+      "frame": 4
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 240,
+      "tiles": [
+        29
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 256,
+      "tiles": [
+        31
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 272,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 288,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 304,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 320,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 336,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6448,
+      "y": 352,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6464,
+      "y": 256,
+      "tiles": [
+        29
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6464,
+      "y": 272,
+      "tiles": [
+        31
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6464,
+      "y": 288,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6464,
+      "y": 304,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6464,
+      "y": 320,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6464,
+      "y": 336,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6464,
+      "y": 352,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6480,
+      "y": 272,
+      "tiles": [
+        29
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6480,
+      "y": 288,
+      "tiles": [
+        31
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6480,
+      "y": 304,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6480,
+      "y": 320,
+      "tiles": [
+        9
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6480,
+      "y": 336,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6480,
+      "y": 352,
+      "tiles": [
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6496,
+      "y": 288,
+      "tiles": [
+        29
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6496,
+      "y": 304,
+      "tiles": [
+        31
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6496,
+      "y": 320,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6496,
+      "y": 336,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6496,
+      "y": 352,
+      "tiles": [
+        11
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6512,
+      "y": 304,
+      "tiles": [
+        2,
+        1,
+        1,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        3,
+        5,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        5,
+        5,
+        1,
+        5,
+        5,
+        5,
+        1,
+        3,
+        2,
+        2,
+        3,
+        1
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6512,
+      "y": 320,
+      "tiles": [
+        10,
+        9,
+        10,
+        9,
+        11,
+        9,
+        9,
+        13,
+        10,
+        11,
+        11,
+        10,
+        10,
+        9,
+        9,
+        13,
+        10,
+        11,
+        10,
+        9,
+        13,
+        11,
+        11,
+        10,
+        9,
+        9,
+        10,
+        10,
+        11,
+        9,
+        11,
+        11,
+        13
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6512,
+      "y": 336,
+      "tiles": [
+        9,
+        10,
+        13,
+        9,
+        10,
+        11,
+        10,
+        10,
+        10,
+        10,
+        11,
+        13,
+        10,
+        11,
+        11,
+        9,
+        9,
+        9,
+        11,
+        9,
+        13,
+        10,
+        11,
+        10,
+        11,
+        10,
+        13,
+        11,
+        13,
+        10,
+        13,
+        13,
+        13
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "tiles-road",
+      "x": 6512,
+      "y": 352,
+      "tiles": [
+        10,
+        11,
+        9,
+        10,
+        10,
+        11,
+        11,
+        9,
+        9,
+        11,
+        10,
+        10,
+        13,
+        9,
+        11,
+        10,
+        11,
+        11,
+        9,
+        11,
+        11,
+        11,
+        9,
+        11,
+        10,
+        11,
+        9,
+        10,
+        11,
+        10,
+        10,
+        9,
+        10
+      ],
+      "vertical": false
+    },
+    {
+      "asset": "railing",
+      "x": 6512,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 6608,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 6704,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 6800,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 6896,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "railing",
+      "x": 6944,
+      "y": 264,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 6518,
+      "y": 176,
+      "frame": 0
+    },
+    {
+      "asset": "boulevard-lamp",
+      "x": 6966,
+      "y": 176,
+      "frame": 0
+    },
+    {
+      "asset": "marshal",
+      "x": 6640,
+      "y": 26,
+      "frame": 0,
+      "statePair": "marshal-down"
+    },
+    {
+      "asset": "mast",
+      "x": 6560,
+      "y": 180,
+      "frame": 0
+    },
+    {
+      "asset": "pennant",
+      "x": 6569,
+      "y": 181,
+      "frame": 3
+    },
+    {
+      "asset": "mast",
+      "x": 6912,
+      "y": 180,
+      "frame": 0
+    },
+    {
+      "asset": "pennant",
+      "x": 6921,
+      "y": 181,
+      "frame": 9
+    },
+    {
+      "asset": "sandbags",
+      "x": 6584,
+      "y": 262,
+      "frame": 0
+    },
+    {
+      "asset": "sandbags",
+      "x": 6830,
+      "y": 262,
+      "frame": 0
+    },
+    {
+      "asset": "rubble",
+      "x": 6936,
+      "y": 270,
+      "frame": 0
+    },
+    {
+      "asset": "save-point",
+      "x": 6320,
+      "y": 157,
+      "frame": 0,
+      "role": "checkpoint"
+    },
+    {
+      "asset": "drain",
+      "x": 782,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 910,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 1012,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 1166,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 1294,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 1422,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 1524,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 1678,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 1806,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 2225,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 2353,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 2455,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 2609,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 4168,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 4390,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 4518,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 4620,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 4774,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 4902,
+      "y": 296,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 6594,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "pier",
+      "x": 6722,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 6824,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 2920,
+      "y": 311,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 3144,
+      "y": 311,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 3400,
+      "y": 311,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 3670,
+      "y": 311,
+      "frame": 0
+    },
+    {
+      "asset": "duct",
+      "x": 3902,
+      "y": 311,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 3062,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 3334,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 3577,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 3830,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "drain",
+      "x": 4051,
+      "y": 312,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 88,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 195,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 344,
+      "y": 214,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 550,
+      "y": 230,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 769,
+      "y": 182,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 1066,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 1265,
+      "y": 182,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 1680,
+      "y": 182,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 1856,
+      "y": 182,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 4354,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 4480,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 4680,
+      "y": 166,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 4776,
+      "y": 166,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 4914,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 5080,
+      "y": 198,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 5436,
+      "y": 166,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 5518,
+      "y": 166,
+      "frame": 0
+    },
+    {
+      "asset": "bracket",
+      "x": 5760,
+      "y": 166,
+      "frame": 0
+    },
+    {
+      "asset": "stay",
+      "x": 63,
+      "y": 308,
+      "frame": 0
+    },
+    {
+      "asset": "stay",
+      "x": 302,
+      "y": 308,
+      "frame": 0
+    },
+    {
+      "asset": "stay",
+      "x": 540,
+      "y": 294,
+      "frame": 0
+    },
+    {
+      "asset": "front",
+      "x": 0,
+      "y": 0,
+      "frame": 0,
+      "repeat": 3,
+      "dx": 3200
+    }
+  ],
+  "paths": {
+    "shared": [
+      [
+        0,
+        304
+      ],
+      [
+        352,
+        304
+      ],
+      [
+        368,
+        288
+      ],
+      [
+        2208,
+        288
+      ],
+      [
+        2224,
+        304
+      ]
+    ],
+    "upper": [
+      [
+        2256,
+        304
+      ],
+      [
+        2264,
+        192
+      ],
+      [
+        2440,
+        192
+      ],
+      [
+        2440,
+        160
+      ],
+      [
+        2896,
+        160
+      ],
+      [
+        2896,
+        176
+      ],
+      [
+        3504,
+        176
+      ],
+      [
+        3504,
+        144
+      ],
+      [
+        3712,
+        144
+      ],
+      [
+        3712,
+        208
+      ],
+      [
+        4032,
+        224
+      ],
+      [
+        4168,
+        224
+      ],
+      [
+        4168,
+        304
+      ]
+    ],
+    "lower": [
+      [
+        2256,
+        304
+      ],
+      [
+        2896,
+        304
+      ],
+      [
+        3472,
+        304
+      ],
+      [
+        4048,
+        304
+      ],
+      [
+        4168,
+        304
+      ]
+    ],
+    "rejoin": [
+      [
+        4168,
+        304
+      ],
+      [
+        4320,
+        304
+      ],
+      [
+        4336,
+        288
+      ],
+      [
+        5248,
+        288
+      ],
+      [
+        5296,
+        240
+      ],
+      [
+        6048,
+        240
+      ],
+      [
+        6064,
+        272
+      ],
+      [
+        6144,
+        272
+      ],
+      [
+        6176,
+        272
+      ],
+      [
+        6240,
+        272
+      ],
+      [
+        6256,
+        240
+      ],
+      [
+        6448,
+        240
+      ],
+      [
+        6512,
+        304
+      ],
+      [
+        7040,
+        304
+      ]
+    ]
+  },
+  "events": [
+    {
+      "kind": "fight",
+      "at": [
+        288,
+        304
+      ],
+      "name": "counterfire"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        936,
+        288
+      ],
+      "name": "breach"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        1516,
+        288
+      ],
+      "name": "last tram"
+    },
+    {
+      "kind": "vehicle",
+      "at": [
+        2366,
+        304
+      ],
+      "name": "two seats"
+    },
+    {
+      "kind": "fork",
+      "at": [
+        2256,
+        304
+      ],
+      "name": "avenue or roofs"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        3132,
+        304
+      ],
+      "name": "station"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        3376,
+        176
+      ],
+      "name": "glass"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        3792,
+        304
+      ],
+      "name": "rising water"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        3872,
+        208
+      ],
+      "name": "gears"
+    },
+    {
+      "kind": "merge",
+      "at": [
+        4168,
+        304
+      ],
+      "name": "opera approach"
+    },
+    {
+      "kind": "middle-boss",
+      "at": [
+        4752,
+        288
+      ],
+      "name": "opera steps"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        5600,
+        240
+      ],
+      "name": "bridge"
+    },
+    {
+      "kind": "fight",
+      "at": [
+        6000,
+        240
+      ],
+      "name": "demolition"
+    },
+    {
+      "kind": "boss",
+      "at": [
+        6770,
+        304
+      ],
+      "name": "bronze square"
+    },
+    {
+      "kind": "prisoner",
+      "at": [
+        878,
+        288
+      ]
+    },
+    {
+      "kind": "prisoner",
+      "at": [
+        2732,
+        304
+      ]
+    },
+    {
+      "kind": "prisoner",
+      "at": [
+        3078,
+        176
+      ]
+    },
+    {
+      "kind": "prisoner",
+      "at": [
+        5058,
+        192
+      ]
+    }
+  ],
+  "bossGround": [
+    6400,
+    7040
+  ],
+  "flood": [
+    3472,
+    276,
+    4048,
+    304
+  ],
+  "shots": [
+    [
+      0,
+      [
+        [
+          "heavy",
+          56,
+          304
+        ],
+        [
+          "run2",
+          153,
+          304
+        ],
+        [
+          "grenade",
+          220,
+          192
+        ],
+        [
+          "officer",
+          395,
+          288
+        ],
+        [
+          "gun",
+          587,
+          224
+        ]
+      ]
+    ],
+    [
+      665,
+      [
+        [
+          "heavy",
+          84,
+          288
+        ],
+        [
+          "rosa",
+          146,
+          288
+        ],
+        [
+          "gun",
+          204,
+          176
+        ],
+        [
+          "shield",
+          368,
+          288
+        ],
+        [
+          "rocket",
+          456,
+          192
+        ],
+        [
+          "officer",
+          557,
+          288
+        ]
+      ]
+    ],
+    [
+      1296,
+      [
+        [
+          "run0",
+          91,
+          288
+        ],
+        [
+          "coat",
+          164,
+          288
+        ],
+        [
+          "officer",
+          303,
+          288
+        ],
+        [
+          "grenade",
+          493,
+          176
+        ],
+        [
+          "gun",
+          579,
+          288
+        ]
+      ]
+    ],
+    [
+      2240,
+      [
+        [
+          "climber",
+          113,
+          192
+        ],
+        [
+          "run4",
+          293,
+          160
+        ],
+        [
+          "heavy",
+          279,
+          304
+        ],
+        [
+          "gun",
+          406,
+          304
+        ],
+        [
+          "officer",
+          448,
+          160
+        ],
+        [
+          "shield",
+          550,
+          304
+        ]
+      ]
+    ],
+    [
+      3352,
+      [
+        [
+          "rosa",
+          67,
+          176
+        ],
+        [
+          "climber",
+          233,
+          144
+        ],
+        [
+          "coat",
+          135,
+          304
+        ],
+        [
+          "officer",
+          278,
+          304
+        ],
+        [
+          "rocket",
+          420,
+          208
+        ],
+        [
+          "gun",
+          564,
+          304
+        ]
+      ]
+    ],
+    [
+      4432,
+      [
+        [
+          "rosa",
+          111,
+          288
+        ],
+        [
+          "heavy",
+          193,
+          288
+        ],
+        [
+          "climber",
+          239,
+          160
+        ],
+        [
+          "grenade",
+          398,
+          160
+        ],
+        [
+          "shield",
+          461,
+          288
+        ],
+        [
+          "officer",
+          557,
+          192
+        ]
+      ]
+    ],
+    [
+      5728,
+      [
+        [
+          "run1",
+          94,
+          240
+        ],
+        [
+          "climber",
+          167,
+          160
+        ],
+        [
+          "rocket",
+          245,
+          240
+        ],
+        [
+          "gun",
+          477,
+          272
+        ],
+        [
+          "grenade",
+          575,
+          240
+        ]
+      ]
+    ],
+    [
+      6400,
+      [
+        [
+          "rosa",
+          152,
+          304
+        ],
+        [
+          "heavy",
+          216,
+          304
+        ],
+        [
+          "climber",
+          283,
+          304
+        ],
+        [
+          "coat",
+          343,
+          304
+        ],
+        [
+          "officer",
+          459,
+          304
+        ],
+        [
+          "enemy-tank",
+          568,
+          304
+        ]
+      ]
+    ]
+  ]
+}

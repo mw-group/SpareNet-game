@@ -1,0 +1,6250 @@
+{
+  "size": [
+    7040,
+    360
+  ],
+  "screen": [
+    640,
+    360
+  ],
+  "grid": 16,
+  "origin": "upper left, x right, y down. Draw in z order. Tile ids extend right. Clip to world bounds.",
+  "layers": [
+    {
+      "file": "sky.png",
+      "width": 1280,
+      "z": 0,
+      "repeat_x": true,
+      "scroll": 0.08
+    },
+    {
+      "file": "far.png",
+      "width": 1920,
+      "z": 1,
+      "repeat_x": true,
+      "scroll": 0.19
+    },
+    {
+      "file": "middle.png",
+      "width": 2560,
+      "z": 2,
+      "repeat_x": true,
+      "scroll": 0.41
+    },
+    {
+      "file": "near-back.png",
+      "width": 3200,
+      "z": 3,
+      "repeat_x": true,
+      "scroll": 0.68
+    },
+    {
+      "file": "front.png",
+      "width": 7040,
+      "z": 30,
+      "repeat_x": false,
+      "scroll": 1.12
+    }
+  ],
+  "overview": "Static world registration at scroll 1. Shots use this registration with actors at left x and foot y, before z 23.",
+  "state_swap": "Swap the named sprite in place, hide pieces with matching whole_only, disable surfaces and ladders with matching owner. Leave structural supports in place.",
+  "catalog": {
+    "stilt-house": {
+      "file": "stilt-house.png",
+      "kind": "landmark",
+      "size": [
+        240,
+        200
+      ],
+      "destroyed": "stilt-house-destroyed"
+    },
+    "boarding-house": {
+      "file": "boarding-house.png",
+      "kind": "landmark",
+      "size": [
+        224,
+        248
+      ],
+      "destroyed": "boarding-house-destroyed"
+    },
+    "lighthouse": {
+      "file": "lighthouse.png",
+      "kind": "landmark",
+      "size": [
+        184,
+        304
+      ]
+    },
+    "crane": {
+      "file": "crane.png",
+      "kind": "landmark",
+      "size": [
+        280,
+        280
+      ],
+      "destroyed": "crane-destroyed"
+    },
+    "hull": {
+      "file": "hull.png",
+      "kind": "landmark",
+      "size": [
+        496,
+        224
+      ]
+    },
+    "battleship": {
+      "file": "battleship.png",
+      "kind": "landmark",
+      "size": [
+        600,
+        168
+      ]
+    },
+    "landing-skiff": {
+      "file": "landing-skiff.png",
+      "kind": "landmark",
+      "size": [
+        224,
+        80
+      ]
+    },
+    "fish-hall": {
+      "file": "fish-hall.png",
+      "kind": "landmark",
+      "size": [
+        464,
+        272
+      ],
+      "destroyed": "fish-hall-destroyed"
+    },
+    "rope-bridge": {
+      "file": "rope-bridge.png",
+      "kind": "landmark",
+      "size": [
+        384,
+        176
+      ],
+      "destroyed": "rope-bridge-destroyed"
+    },
+    "drying-shed": {
+      "file": "drying-shed.png",
+      "kind": "landmark",
+      "size": [
+        304,
+        151
+      ]
+    },
+    "trestle": {
+      "file": "trestle.png",
+      "kind": "landmark",
+      "size": [
+        160,
+        176
+      ]
+    },
+    "stilt-house-destroyed": {
+      "file": "stilt-house-destroyed.png",
+      "kind": "landmark",
+      "size": [
+        240,
+        200
+      ]
+    },
+    "boarding-house-destroyed": {
+      "file": "boarding-house-destroyed.png",
+      "kind": "landmark",
+      "size": [
+        224,
+        248
+      ]
+    },
+    "fish-hall-destroyed": {
+      "file": "fish-hall-destroyed.png",
+      "kind": "landmark",
+      "size": [
+        464,
+        272
+      ]
+    },
+    "crane-destroyed": {
+      "file": "crane-destroyed.png",
+      "kind": "landmark",
+      "size": [
+        280,
+        280
+      ]
+    },
+    "rope-bridge-destroyed": {
+      "file": "rope-bridge-destroyed.png",
+      "kind": "landmark",
+      "size": [
+        384,
+        176
+      ]
+    },
+    "harbour-crane": {
+      "file": "harbour-crane.png",
+      "kind": "landmark",
+      "size": [
+        280,
+        280
+      ]
+    },
+    "pier-bay": {
+      "file": "pier-bay.png",
+      "kind": "landmark",
+      "size": [
+        112,
+        56
+      ]
+    },
+    "crate": {
+      "file": "crate.png",
+      "kind": "prop",
+      "size": [
+        40,
+        40
+      ],
+      "break_strip": "crate-break",
+      "remains": "crate-remains"
+    },
+    "barrel": {
+      "file": "barrel.png",
+      "kind": "prop",
+      "size": [
+        36,
+        46
+      ],
+      "break_strip": "barrel-break",
+      "remains": "barrel-remains"
+    },
+    "sandbags": {
+      "file": "sandbags.png",
+      "kind": "prop",
+      "size": [
+        86,
+        34
+      ],
+      "break_strip": "sandbags-break",
+      "remains": "sandbags-remains"
+    },
+    "floatball": {
+      "file": "floatball.png",
+      "kind": "prop",
+      "size": [
+        26,
+        30
+      ]
+    },
+    "floatring": {
+      "file": "floatring.png",
+      "kind": "prop",
+      "size": [
+        46,
+        42
+      ]
+    },
+    "net": {
+      "file": "net.png",
+      "kind": "prop",
+      "size": [
+        102,
+        66
+      ]
+    },
+    "hook": {
+      "file": "hook.png",
+      "kind": "prop",
+      "size": [
+        26,
+        64
+      ]
+    },
+    "post": {
+      "file": "post.png",
+      "kind": "prop",
+      "size": [
+        52,
+        98
+      ]
+    },
+    "savepoint": {
+      "file": "savepoint.png",
+      "kind": "prop",
+      "size": [
+        62,
+        100
+      ]
+    },
+    "lamp": {
+      "file": "lamp.png",
+      "kind": "prop",
+      "size": [
+        50,
+        112
+      ]
+    },
+    "wire": {
+      "file": "wire.png",
+      "kind": "prop",
+      "size": [
+        96,
+        36
+      ]
+    },
+    "sign": {
+      "file": "sign.png",
+      "kind": "prop",
+      "size": [
+        64,
+        70
+      ]
+    },
+    "basket": {
+      "file": "basket.png",
+      "kind": "prop",
+      "size": [
+        58,
+        42
+      ]
+    },
+    "ice": {
+      "file": "ice.png",
+      "kind": "prop",
+      "size": [
+        72,
+        48
+      ]
+    },
+    "scales": {
+      "file": "scales.png",
+      "kind": "prop",
+      "size": [
+        68,
+        80
+      ]
+    },
+    "washing": {
+      "file": "washing.png",
+      "kind": "prop",
+      "size": [
+        202,
+        64
+      ]
+    },
+    "squid": {
+      "file": "squid.png",
+      "kind": "prop",
+      "size": [
+        124,
+        62
+      ]
+    },
+    "mussels": {
+      "file": "mussels.png",
+      "kind": "prop",
+      "size": [
+        30,
+        57
+      ]
+    },
+    "coil": {
+      "file": "coil.png",
+      "kind": "prop",
+      "size": [
+        44,
+        50
+      ]
+    },
+    "bollard": {
+      "file": "bollard.png",
+      "kind": "prop",
+      "size": [
+        42,
+        35
+      ]
+    },
+    "tyre": {
+      "file": "tyre.png",
+      "kind": "prop",
+      "size": [
+        40,
+        48
+      ]
+    },
+    "reed": {
+      "file": "reed.png",
+      "kind": "prop",
+      "size": [
+        52,
+        42
+      ]
+    },
+    "anchor": {
+      "file": "anchor.png",
+      "kind": "prop",
+      "size": [
+        52,
+        65
+      ]
+    },
+    "pot": {
+      "file": "pot.png",
+      "kind": "prop",
+      "size": [
+        58,
+        36
+      ]
+    },
+    "bucket": {
+      "file": "bucket.png",
+      "kind": "prop",
+      "size": [
+        29,
+        30
+      ]
+    },
+    "buoy": {
+      "file": "buoy.png",
+      "kind": "prop",
+      "size": [
+        34,
+        57
+      ]
+    },
+    "landing-mast": {
+      "file": "landing-mast.png",
+      "kind": "prop",
+      "size": [
+        235,
+        211
+      ]
+    },
+    "mooring": {
+      "file": "mooring.png",
+      "kind": "prop",
+      "size": [
+        220,
+        60
+      ]
+    },
+    "bridge-pile": {
+      "file": "bridge-pile.png",
+      "kind": "prop",
+      "size": [
+        48,
+        195
+      ]
+    },
+    "deep-water": {
+      "file": "deep-water.png",
+      "kind": "prop",
+      "size": [
+        288,
+        54
+      ]
+    },
+    "bow-foam": {
+      "file": "bow-foam.png",
+      "kind": "prop",
+      "size": [
+        600,
+        25
+      ]
+    },
+    "fender": {
+      "file": "fender.png",
+      "kind": "prop",
+      "size": [
+        32,
+        66
+      ]
+    },
+    "rigging": {
+      "file": "rigging.png",
+      "kind": "prop",
+      "size": [
+        148,
+        66
+      ]
+    },
+    "crate-remains": {
+      "file": "crate-remains.png",
+      "kind": "prop",
+      "size": [
+        128,
+        96
+      ]
+    },
+    "barrel-remains": {
+      "file": "barrel-remains.png",
+      "kind": "prop",
+      "size": [
+        128,
+        96
+      ]
+    },
+    "sandbags-remains": {
+      "file": "sandbags-remains.png",
+      "kind": "prop",
+      "size": [
+        128,
+        96
+      ]
+    },
+    "water": {
+      "file": "water.png",
+      "kind": "animation",
+      "size": [
+        96,
+        24
+      ]
+    },
+    "smoke": {
+      "file": "smoke.png",
+      "kind": "animation",
+      "size": [
+        80,
+        96
+      ]
+    },
+    "pennant": {
+      "file": "pennant.png",
+      "kind": "animation",
+      "size": [
+        58,
+        32
+      ]
+    },
+    "lamp-light": {
+      "file": "lamp-light.png",
+      "kind": "animation",
+      "size": [
+        18,
+        14
+      ]
+    },
+    "lens": {
+      "file": "lens.png",
+      "kind": "animation",
+      "size": [
+        19,
+        20
+      ]
+    },
+    "gull": {
+      "file": "gull.png",
+      "kind": "animation",
+      "size": [
+        42,
+        38
+      ]
+    },
+    "crab": {
+      "file": "crab.png",
+      "kind": "animation",
+      "size": [
+        42,
+        26
+      ]
+    },
+    "rat": {
+      "file": "rat.png",
+      "kind": "animation",
+      "size": [
+        52,
+        25
+      ]
+    },
+    "leaping-fish": {
+      "file": "leaping-fish.png",
+      "kind": "animation",
+      "size": [
+        112,
+        56
+      ]
+    },
+    "bell-buoy": {
+      "file": "bell-buoy.png",
+      "kind": "animation",
+      "size": [
+        42,
+        68
+      ]
+    },
+    "fishing-boat": {
+      "file": "fishing-boat.png",
+      "kind": "animation",
+      "size": [
+        208,
+        128
+      ]
+    },
+    "crate-break": {
+      "file": "crate-break.png",
+      "kind": "animation",
+      "size": [
+        128,
+        96
+      ]
+    },
+    "barrel-break": {
+      "file": "barrel-break.png",
+      "kind": "animation",
+      "size": [
+        128,
+        96
+      ]
+    },
+    "sandbags-break": {
+      "file": "sandbags-break.png",
+      "kind": "animation",
+      "size": [
+        128,
+        96
+      ]
+    }
+  },
+  "pieces": [
+    {
+      "asset": "gull",
+      "x": 36,
+      "y": 56,
+      "z": 4,
+      "frame": 1
+    },
+    {
+      "asset": "gull",
+      "x": 211,
+      "y": 55,
+      "z": 4,
+      "frame": 6
+    },
+    {
+      "asset": "gull",
+      "x": 450,
+      "y": 30,
+      "z": 4,
+      "frame": 6
+    },
+    {
+      "asset": "gull",
+      "x": 1684,
+      "y": 32,
+      "z": 4,
+      "frame": 6
+    },
+    {
+      "asset": "gull",
+      "x": 2392,
+      "y": 36,
+      "z": 4,
+      "frame": 5
+    },
+    {
+      "asset": "gull",
+      "x": 3080,
+      "y": 20,
+      "z": 4,
+      "frame": 3
+    },
+    {
+      "asset": "gull",
+      "x": 3974,
+      "y": 34,
+      "z": 4,
+      "frame": 0
+    },
+    {
+      "asset": "gull",
+      "x": 4782,
+      "y": 50,
+      "z": 4,
+      "frame": 2
+    },
+    {
+      "asset": "gull",
+      "x": 5176,
+      "y": 48,
+      "z": 4,
+      "frame": 6
+    },
+    {
+      "asset": "gull",
+      "x": 5621,
+      "y": 53,
+      "z": 4,
+      "frame": 5
+    },
+    {
+      "asset": "gull",
+      "x": 6400,
+      "y": 40,
+      "z": 4,
+      "frame": 6
+    },
+    {
+      "asset": "bell-buoy",
+      "x": 224,
+      "y": 213,
+      "z": 4,
+      "frame": 7
+    },
+    {
+      "asset": "bell-buoy",
+      "x": 567,
+      "y": 213,
+      "z": 4,
+      "frame": 2
+    },
+    {
+      "asset": "bell-buoy",
+      "x": 1692,
+      "y": 213,
+      "z": 4,
+      "frame": 6
+    },
+    {
+      "asset": "bell-buoy",
+      "x": 2809,
+      "y": 213,
+      "z": 4,
+      "frame": 2
+    },
+    {
+      "asset": "bell-buoy",
+      "x": 3900,
+      "y": 213,
+      "z": 4,
+      "frame": 5
+    },
+    {
+      "asset": "bell-buoy",
+      "x": 4756,
+      "y": 213,
+      "z": 4,
+      "frame": 1
+    },
+    {
+      "asset": "bell-buoy",
+      "x": 5702,
+      "y": 213,
+      "z": 4,
+      "frame": 7
+    },
+    {
+      "asset": "leaping-fish",
+      "x": 284,
+      "y": 234,
+      "z": 6,
+      "frame": 9
+    },
+    {
+      "asset": "leaping-fish",
+      "x": 913,
+      "y": 234,
+      "z": 6,
+      "frame": 5
+    },
+    {
+      "asset": "leaping-fish",
+      "x": 1968,
+      "y": 234,
+      "z": 6,
+      "frame": 3
+    },
+    {
+      "asset": "leaping-fish",
+      "x": 2748,
+      "y": 234,
+      "z": 6,
+      "frame": 4
+    },
+    {
+      "asset": "leaping-fish",
+      "x": 3812,
+      "y": 234,
+      "z": 6,
+      "frame": 2
+    },
+    {
+      "asset": "leaping-fish",
+      "x": 4668,
+      "y": 234,
+      "z": 6,
+      "frame": 6
+    },
+    {
+      "asset": "leaping-fish",
+      "x": 5250,
+      "y": 234,
+      "z": 6,
+      "frame": 1
+    },
+    {
+      "asset": "smoke",
+      "x": 6760,
+      "y": 15,
+      "z": 7,
+      "frame": 2
+    },
+    {
+      "asset": "smoke",
+      "x": 6819,
+      "y": 15,
+      "z": 7,
+      "frame": 9
+    },
+    {
+      "asset": "pier-bay",
+      "x": 640,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 752,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 864,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 976,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 1088,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 1200,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 1312,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 1424,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 1472,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3088,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3200,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3312,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3424,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3536,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3648,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3760,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3872,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 3984,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 4096,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 4208,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 4320,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 4432,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 4544,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "pier-bay",
+      "x": 4656,
+      "y": 316,
+      "z": 8
+    },
+    {
+      "asset": "trestle",
+      "x": 1510,
+      "y": 169,
+      "z": 8
+    },
+    {
+      "asset": "trestle",
+      "x": 1696,
+      "y": 169,
+      "z": 8
+    },
+    {
+      "asset": "trestle",
+      "x": 2263,
+      "y": 161,
+      "z": 8
+    },
+    {
+      "asset": "trestle",
+      "x": 2418,
+      "y": 161,
+      "z": 8
+    },
+    {
+      "asset": "trestle",
+      "x": 2640,
+      "y": 179,
+      "z": 8
+    },
+    {
+      "asset": "trestle",
+      "x": 2855,
+      "y": 159,
+      "z": 8
+    },
+    {
+      "asset": "battleship",
+      "x": 6422,
+      "y": 93,
+      "z": 8
+    },
+    {
+      "asset": "landing-mast",
+      "x": 3,
+      "y": 104,
+      "z": 9
+    },
+    {
+      "asset": "smoke",
+      "x": 719,
+      "y": 7,
+      "z": 9,
+      "frame": 11,
+      "whole_only": "stilt-house"
+    },
+    {
+      "asset": "smoke",
+      "x": 1260,
+      "y": -41,
+      "z": 9,
+      "frame": 4,
+      "whole_only": "boarding-house"
+    },
+    {
+      "asset": "bridge-pile",
+      "x": 1843,
+      "y": 134,
+      "z": 9
+    },
+    {
+      "asset": "bridge-pile",
+      "x": 2206,
+      "y": 134,
+      "z": 9
+    },
+    {
+      "asset": "rigging",
+      "x": 4406,
+      "y": 87,
+      "z": 9
+    },
+    {
+      "asset": "mooring",
+      "x": 5579,
+      "y": 228,
+      "z": 9
+    },
+    {
+      "asset": "mooring",
+      "x": 6080,
+      "y": 228,
+      "z": 9
+    },
+    {
+      "asset": "bow-foam",
+      "x": 6422,
+      "y": 251,
+      "z": 9
+    },
+    {
+      "asset": "landing-skiff",
+      "x": 12,
+      "y": 240,
+      "z": 10
+    },
+    {
+      "asset": "pennant",
+      "x": 31,
+      "y": 111,
+      "z": 10,
+      "frame": 3
+    },
+    {
+      "asset": "stilt-house",
+      "x": 681,
+      "y": 88,
+      "z": 10
+    },
+    {
+      "asset": "boarding-house",
+      "x": 1088,
+      "y": 40,
+      "z": 10
+    },
+    {
+      "asset": "fender",
+      "x": 1092,
+      "y": 101,
+      "z": 10,
+      "whole_only": "boarding-house"
+    },
+    {
+      "asset": "drying-shed",
+      "x": 2240,
+      "y": 128,
+      "z": 10
+    },
+    {
+      "asset": "fish-hall",
+      "x": 3256,
+      "y": 16,
+      "z": 10
+    },
+    {
+      "asset": "hull",
+      "x": 4128,
+      "y": 64,
+      "z": 10
+    },
+    {
+      "asset": "lighthouse",
+      "x": 4926,
+      "y": 16,
+      "z": 10
+    },
+    {
+      "asset": "crane",
+      "x": 5330,
+      "y": 8,
+      "z": 10
+    },
+    {
+      "asset": "harbour-crane",
+      "x": 5936,
+      "y": 8,
+      "z": 10
+    },
+    {
+      "asset": "fender",
+      "x": 6416,
+      "y": 230,
+      "z": 10
+    },
+    {
+      "asset": "fender",
+      "x": 6498,
+      "y": 230,
+      "z": 10
+    },
+    {
+      "asset": "fender",
+      "x": 6787,
+      "y": 230,
+      "z": 10
+    },
+    {
+      "asset": "fender",
+      "x": 6941,
+      "y": 230,
+      "z": 10
+    },
+    {
+      "asset": "washing",
+      "x": 907,
+      "y": 109,
+      "z": 11,
+      "whole_only": "boarding-house"
+    },
+    {
+      "asset": "washing",
+      "x": 2575,
+      "y": 52,
+      "z": 11
+    },
+    {
+      "asset": "lens",
+      "x": 5005,
+      "y": 58,
+      "z": 11,
+      "frame": 3
+    },
+    {
+      "asset": "bollard",
+      "x": 6410,
+      "y": 253,
+      "z": 11
+    },
+    {
+      "asset": "bollard",
+      "x": 6522,
+      "y": 253,
+      "z": 11
+    },
+    {
+      "asset": "bollard",
+      "x": 6749,
+      "y": 253,
+      "z": 11
+    },
+    {
+      "asset": "bollard",
+      "x": 6981,
+      "y": 253,
+      "z": 11
+    },
+    {
+      "asset": "reed",
+      "x": 9,
+      "y": 279,
+      "z": 12
+    },
+    {
+      "asset": "reed",
+      "x": 190,
+      "y": 279,
+      "z": 12
+    },
+    {
+      "asset": "reed",
+      "x": 483,
+      "y": 279,
+      "z": 12
+    },
+    {
+      "asset": "reed",
+      "x": 575,
+      "y": 279,
+      "z": 12
+    },
+    {
+      "asset": "squid",
+      "x": 1535,
+      "y": 174,
+      "z": 12
+    },
+    {
+      "asset": "net",
+      "x": 1682,
+      "y": 171,
+      "z": 12
+    },
+    {
+      "asset": "floatring",
+      "x": 1801,
+      "y": 174,
+      "z": 12
+    },
+    {
+      "asset": "squid",
+      "x": 2630,
+      "y": 185,
+      "z": 12
+    },
+    {
+      "asset": "net",
+      "x": 2798,
+      "y": 172,
+      "z": 12
+    },
+    {
+      "asset": "hook",
+      "x": 2750,
+      "y": 185,
+      "z": 12
+    },
+    {
+      "asset": "coil",
+      "x": 2959,
+      "y": 168,
+      "z": 12
+    },
+    {
+      "asset": "rope-bridge",
+      "x": 1856,
+      "y": 80,
+      "z": 12
+    },
+    {
+      "asset": "lamp",
+      "x": 625,
+      "y": 177,
+      "z": 13
+    },
+    {
+      "asset": "lamp",
+      "x": 1458,
+      "y": 32,
+      "z": 13
+    },
+    {
+      "asset": "fishing-boat",
+      "x": 1990,
+      "y": 219,
+      "z": 13,
+      "role": "vehicle",
+      "frame": 0
+    },
+    {
+      "asset": "lamp",
+      "x": 2571,
+      "y": 48,
+      "z": 13
+    },
+    {
+      "asset": "lamp",
+      "x": 2774,
+      "y": 48,
+      "z": 13
+    },
+    {
+      "asset": "lamp",
+      "x": 3232,
+      "y": 176,
+      "z": 13
+    },
+    {
+      "asset": "lamp",
+      "x": 3731,
+      "y": 176,
+      "z": 13
+    },
+    {
+      "asset": "lamp",
+      "x": 4038,
+      "y": 176,
+      "z": 13
+    },
+    {
+      "asset": "hook",
+      "x": 4460,
+      "y": 177,
+      "z": 13
+    },
+    {
+      "asset": "lamp",
+      "x": 5220,
+      "y": 208,
+      "z": 13
+    },
+    {
+      "asset": "pennant",
+      "x": 5371,
+      "y": 86,
+      "z": 13,
+      "frame": 5,
+      "whole_only": "crane"
+    },
+    {
+      "asset": "pennant",
+      "x": 6174,
+      "y": 82,
+      "z": 13,
+      "frame": 7
+    },
+    {
+      "asset": "lamp",
+      "x": 5845,
+      "y": 176,
+      "z": 13
+    },
+    {
+      "asset": "lamp",
+      "x": 6350,
+      "y": 176,
+      "z": 13
+    },
+    {
+      "asset": "anchor",
+      "x": 1,
+      "y": 255,
+      "z": 14
+    },
+    {
+      "asset": "crab",
+      "x": 337,
+      "y": 297,
+      "z": 14,
+      "frame": 2
+    },
+    {
+      "asset": "sandbags",
+      "x": 383,
+      "y": 286,
+      "z": 14
+    },
+    {
+      "asset": "sign",
+      "x": 559,
+      "y": 250,
+      "z": 14
+    },
+    {
+      "asset": "barrel",
+      "x": 466,
+      "y": 274,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 545,
+      "y": 280,
+      "z": 14
+    },
+    {
+      "asset": "lamp-light",
+      "x": 653,
+      "y": 210,
+      "z": 14,
+      "frame": 5
+    },
+    {
+      "asset": "pot",
+      "x": 653,
+      "y": 252,
+      "z": 14
+    },
+    {
+      "asset": "barrel",
+      "x": 732,
+      "y": 242,
+      "z": 14
+    },
+    {
+      "asset": "basket",
+      "x": 840,
+      "y": 246,
+      "z": 14
+    },
+    {
+      "asset": "bucket",
+      "x": 925,
+      "y": 258,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 969,
+      "y": 168,
+      "z": 14
+    },
+    {
+      "asset": "pot",
+      "x": 1121,
+      "y": 252,
+      "z": 14
+    },
+    {
+      "asset": "basket",
+      "x": 1174,
+      "y": 246,
+      "z": 14
+    },
+    {
+      "asset": "post",
+      "x": 1284,
+      "y": 190,
+      "z": 14
+    },
+    {
+      "asset": "pot",
+      "x": 1306,
+      "y": 156,
+      "z": 14,
+      "whole_only": "boarding-house"
+    },
+    {
+      "asset": "savepoint",
+      "x": 1399,
+      "y": 188,
+      "z": 14
+    },
+    {
+      "asset": "lamp-light",
+      "x": 1486,
+      "y": 65,
+      "z": 14,
+      "frame": 7
+    },
+    {
+      "asset": "barrel",
+      "x": 1517,
+      "y": 98,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 1653,
+      "y": 104,
+      "z": 14
+    },
+    {
+      "asset": "sandbags",
+      "x": 1726,
+      "y": 110,
+      "z": 14
+    },
+    {
+      "asset": "bucket",
+      "x": 1823,
+      "y": 114,
+      "z": 14
+    },
+    {
+      "asset": "post",
+      "x": 1757,
+      "y": 222,
+      "z": 14
+    },
+    {
+      "asset": "barrel",
+      "x": 2344,
+      "y": 274,
+      "z": 14
+    },
+    {
+      "asset": "crab",
+      "x": 2480,
+      "y": 283,
+      "z": 14,
+      "frame": 0
+    },
+    {
+      "asset": "lamp-light",
+      "x": 2599,
+      "y": 81,
+      "z": 14,
+      "frame": 3
+    },
+    {
+      "asset": "lamp-light",
+      "x": 2802,
+      "y": 81,
+      "z": 14,
+      "frame": 2
+    },
+    {
+      "asset": "pot",
+      "x": 2340,
+      "y": 92,
+      "z": 14
+    },
+    {
+      "asset": "sign",
+      "x": 2478,
+      "y": 58,
+      "z": 14
+    },
+    {
+      "asset": "barrel",
+      "x": 2664,
+      "y": 114,
+      "z": 14
+    },
+    {
+      "asset": "sandbags",
+      "x": 2856,
+      "y": 110,
+      "z": 14
+    },
+    {
+      "asset": "basket",
+      "x": 2600,
+      "y": 278,
+      "z": 14
+    },
+    {
+      "asset": "pot",
+      "x": 2722,
+      "y": 284,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 2899,
+      "y": 280,
+      "z": 14
+    },
+    {
+      "asset": "buoy",
+      "x": 2832,
+      "y": 263,
+      "z": 14
+    },
+    {
+      "asset": "scales",
+      "x": 3488,
+      "y": 208,
+      "z": 14
+    },
+    {
+      "asset": "ice",
+      "x": 3293,
+      "y": 240,
+      "z": 14
+    },
+    {
+      "asset": "ice",
+      "x": 3614,
+      "y": 240,
+      "z": 14
+    },
+    {
+      "asset": "lamp-light",
+      "x": 3260,
+      "y": 209,
+      "z": 14,
+      "frame": 1
+    },
+    {
+      "asset": "lamp-light",
+      "x": 3759,
+      "y": 209,
+      "z": 14,
+      "frame": 1
+    },
+    {
+      "asset": "savepoint",
+      "x": 3173,
+      "y": 188,
+      "z": 14
+    },
+    {
+      "asset": "basket",
+      "x": 3410,
+      "y": 246,
+      "z": 14
+    },
+    {
+      "asset": "bucket",
+      "x": 3392,
+      "y": 258,
+      "z": 14
+    },
+    {
+      "asset": "post",
+      "x": 3758,
+      "y": 190,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 3857,
+      "y": 248,
+      "z": 14
+    },
+    {
+      "asset": "sandbags",
+      "x": 3984,
+      "y": 254,
+      "z": 14
+    },
+    {
+      "asset": "tyre",
+      "x": 4091,
+      "y": 240,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 4191,
+      "y": 248,
+      "z": 14
+    },
+    {
+      "asset": "barrel",
+      "x": 4351,
+      "y": 242,
+      "z": 14
+    },
+    {
+      "asset": "anchor",
+      "x": 4524,
+      "y": 223,
+      "z": 14
+    },
+    {
+      "asset": "pot",
+      "x": 4434,
+      "y": 140,
+      "z": 14
+    },
+    {
+      "asset": "wire",
+      "x": 4604,
+      "y": 252,
+      "z": 14
+    },
+    {
+      "asset": "sign",
+      "x": 4685,
+      "y": 218,
+      "z": 14
+    },
+    {
+      "asset": "bucket",
+      "x": 4270,
+      "y": 258,
+      "z": 14
+    },
+    {
+      "asset": "lamp-light",
+      "x": 4066,
+      "y": 209,
+      "z": 14,
+      "frame": 3
+    },
+    {
+      "asset": "savepoint",
+      "x": 4804,
+      "y": 220,
+      "z": 14
+    },
+    {
+      "asset": "sandbags",
+      "x": 4862,
+      "y": 286,
+      "z": 14
+    },
+    {
+      "asset": "reed",
+      "x": 5096,
+      "y": 278,
+      "z": 14
+    },
+    {
+      "asset": "anchor",
+      "x": 5157,
+      "y": 255,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 5228,
+      "y": 280,
+      "z": 14
+    },
+    {
+      "asset": "lamp-light",
+      "x": 5248,
+      "y": 241,
+      "z": 14,
+      "frame": 1
+    },
+    {
+      "asset": "crate",
+      "x": 5383,
+      "y": 248,
+      "z": 14
+    },
+    {
+      "asset": "wire",
+      "x": 5533,
+      "y": 252,
+      "z": 14
+    },
+    {
+      "asset": "sandbags",
+      "x": 5647,
+      "y": 254,
+      "z": 14
+    },
+    {
+      "asset": "post",
+      "x": 5770,
+      "y": 190,
+      "z": 14
+    },
+    {
+      "asset": "barrel",
+      "x": 5870,
+      "y": 242,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 6000,
+      "y": 248,
+      "z": 14
+    },
+    {
+      "asset": "barrel",
+      "x": 6134,
+      "y": 242,
+      "z": 14
+    },
+    {
+      "asset": "savepoint",
+      "x": 6240,
+      "y": 188,
+      "z": 14
+    },
+    {
+      "asset": "wire",
+      "x": 6302,
+      "y": 252,
+      "z": 14
+    },
+    {
+      "asset": "bollard",
+      "x": 5315,
+      "y": 253,
+      "z": 14
+    },
+    {
+      "asset": "bollard",
+      "x": 5706,
+      "y": 253,
+      "z": 14
+    },
+    {
+      "asset": "bollard",
+      "x": 5907,
+      "y": 253,
+      "z": 14
+    },
+    {
+      "asset": "bollard",
+      "x": 6192,
+      "y": 253,
+      "z": 14
+    },
+    {
+      "asset": "lamp-light",
+      "x": 5873,
+      "y": 209,
+      "z": 14,
+      "frame": 5
+    },
+    {
+      "asset": "lamp-light",
+      "x": 6378,
+      "y": 209,
+      "z": 14,
+      "frame": 5
+    },
+    {
+      "asset": "sandbags",
+      "x": 6649,
+      "y": 254,
+      "z": 14
+    },
+    {
+      "asset": "crate",
+      "x": 6899,
+      "y": 248,
+      "z": 14
+    },
+    {
+      "asset": "rat",
+      "x": 1202,
+      "y": 266,
+      "z": 15,
+      "frame": 6
+    },
+    {
+      "asset": "rat",
+      "x": 3548,
+      "y": 266,
+      "z": 15,
+      "frame": 2
+    },
+    {
+      "tiles": "sand",
+      "x": 0,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 0,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 0,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 608,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        20
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 608,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 608,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 608,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 624,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        20
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 624,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 624,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 624,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "sand",
+      "x": 624,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 640,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 640,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        24,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        27
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1584,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        21
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1584,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1584,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1584,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1584,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1600,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        21
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1600,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1600,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1600,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "channel",
+      "x": 1616,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "tiles": "channel",
+      "x": 1616,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "tiles": "channel",
+      "x": 1616,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3056,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        20
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3056,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3056,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3056,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3072,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        20
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3072,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3072,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3072,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3072,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3088,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3088,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        24,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        27
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4768,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        21
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4768,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4768,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4768,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4768,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4784,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        21
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4784,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4784,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4784,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4800,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4800,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 4800,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5280,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        20
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5280,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5280,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5280,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5296,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        20
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5296,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5296,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5296,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5296,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        9
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5312,
+      "y": 288,
+      "z": 16,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5312,
+      "y": 304,
+      "z": 16,
+      "ids": [
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5312,
+      "y": 320,
+      "z": 16,
+      "ids": [
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5312,
+      "y": 336,
+      "z": 16,
+      "ids": [
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8
+      ]
+    },
+    {
+      "tiles": "stone",
+      "x": 5312,
+      "y": 352,
+      "z": 16,
+      "ids": [
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9,
+        10,
+        11,
+        8,
+        9
+      ]
+    },
+    {
+      "asset": "coil",
+      "x": 959,
+      "y": 214,
+      "z": 16
+    },
+    {
+      "asset": "net",
+      "x": 989,
+      "y": 215,
+      "z": 16
+    },
+    {
+      "asset": "tyre",
+      "x": 676,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 905,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "tyre",
+      "x": 1012,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "mussels",
+      "x": 981,
+      "y": 328,
+      "z": 17
+    },
+    {
+      "asset": "net",
+      "x": 1097,
+      "y": 315,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 1241,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "tyre",
+      "x": 1348,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 1577,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "mussels",
+      "x": 1541,
+      "y": 328,
+      "z": 17
+    },
+    {
+      "asset": "tyre",
+      "x": 3124,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "net",
+      "x": 3097,
+      "y": 315,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 3353,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "tyre",
+      "x": 3460,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "mussels",
+      "x": 3541,
+      "y": 328,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 3689,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "net",
+      "x": 3657,
+      "y": 315,
+      "z": 17
+    },
+    {
+      "asset": "tyre",
+      "x": 3796,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 4025,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "tyre",
+      "x": 4132,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "mussels",
+      "x": 4101,
+      "y": 328,
+      "z": 17
+    },
+    {
+      "asset": "net",
+      "x": 4217,
+      "y": 315,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 4361,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "tyre",
+      "x": 4468,
+      "y": 312,
+      "z": 17
+    },
+    {
+      "asset": "coil",
+      "x": 4697,
+      "y": 310,
+      "z": 17
+    },
+    {
+      "asset": "mussels",
+      "x": 4661,
+      "y": 328,
+      "z": 17
+    },
+    {
+      "tiles": "clay",
+      "x": 656,
+      "y": 144,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "pier",
+      "x": 928,
+      "y": 208,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "tiles": "tin",
+      "x": 1088,
+      "y": 128,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "pier",
+      "x": 1232,
+      "y": 192,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "tin",
+      "x": 1456,
+      "y": 144,
+      "z": 17,
+      "ids": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 1456,
+      "y": 160,
+      "z": 17,
+      "ids": [
+        24,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        27
+      ]
+    },
+    {
+      "tiles": "clay",
+      "x": 2240,
+      "y": 128,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 2560,
+      "y": 160,
+      "z": 17,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 2560,
+      "y": 176,
+      "z": 17,
+      "ids": [
+        24,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "tiles": "tin",
+      "x": 2816,
+      "y": 144,
+      "z": 17,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 2816,
+      "y": 160,
+      "z": 17,
+      "ids": [
+        24,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        26,
+        25,
+        27
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 3056,
+      "y": 208,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 4080,
+      "y": 160,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 4384,
+      "y": 176,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "tiles": "pier",
+      "x": 5344,
+      "y": 192,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        19
+      ],
+      "whole_only": "crane"
+    },
+    {
+      "tiles": "pier",
+      "x": 6032,
+      "y": 192,
+      "z": 17,
+      "ids": [
+        16,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        18,
+        17,
+        19
+      ]
+    },
+    {
+      "asset": "tyre",
+      "x": 5325,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 5533,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 5741,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 5949,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 6157,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 6365,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 6573,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 6781,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "asset": "tyre",
+      "x": 6989,
+      "y": 299,
+      "z": 18
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 144,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 160,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 176,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 896,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ],
+      "whole_only": "stilt-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 128,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 144,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 160,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 176,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1056,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1360,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1360,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1360,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1360,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1360,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1360,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ],
+      "whole_only": "boarding-house"
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 144,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 160,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 176,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 1472,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 128,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 144,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 160,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 176,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 288,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2544,
+      "y": 304,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 144,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 160,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 176,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 288,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 2992,
+      "y": 304,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 3136,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 3136,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 3136,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 3136,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 3136,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 160,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 176,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4096,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4544,
+      "y": 176,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4544,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4544,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4544,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4544,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4544,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 4544,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 5312,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ],
+      "whole_only": "crane"
+    },
+    {
+      "tiles": "access",
+      "x": 5312,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "crane"
+    },
+    {
+      "tiles": "access",
+      "x": 5312,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "crane"
+    },
+    {
+      "tiles": "access",
+      "x": 5312,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "crane"
+    },
+    {
+      "tiles": "access",
+      "x": 5312,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ],
+      "whole_only": "crane"
+    },
+    {
+      "tiles": "access",
+      "x": 5312,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ],
+      "whole_only": "crane"
+    },
+    {
+      "tiles": "access",
+      "x": 6064,
+      "y": 192,
+      "z": 19,
+      "ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 6064,
+      "y": 208,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 6064,
+      "y": 224,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 6064,
+      "y": 240,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 6064,
+      "y": 256,
+      "z": 19,
+      "ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "tiles": "access",
+      "x": 6064,
+      "y": 272,
+      "z": 19,
+      "ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "asset": "deep-water",
+      "x": 0,
+      "y": 344,
+      "z": 23
+    },
+    {
+      "asset": "deep-water",
+      "x": 288,
+      "y": 344,
+      "z": 23
+    },
+    {
+      "asset": "deep-water",
+      "x": 1616,
+      "y": 316,
+      "z": 23
+    },
+    {
+      "asset": "deep-water",
+      "x": 1904,
+      "y": 316,
+      "z": 23
+    },
+    {
+      "asset": "deep-water",
+      "x": 2192,
+      "y": 316,
+      "z": 23
+    },
+    {
+      "asset": "deep-water",
+      "x": 2480,
+      "y": 316,
+      "z": 23
+    },
+    {
+      "asset": "deep-water",
+      "x": 2768,
+      "y": 316,
+      "z": 23
+    },
+    {
+      "asset": "water",
+      "x": 0,
+      "y": 331,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 96,
+      "y": 331,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 192,
+      "y": 331,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 288,
+      "y": 331,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 384,
+      "y": 331,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 480,
+      "y": 331,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 1616,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 1712,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 1808,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 1904,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2000,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2096,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2192,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2288,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2384,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2480,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2576,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2672,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2768,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2864,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 2960,
+      "y": 302,
+      "z": 24,
+      "frame": 0
+    }
+  ],
+  "surfaces": [
+    {
+      "type": "floor",
+      "start": [
+        0,
+        320
+      ],
+      "end": [
+        608,
+        320
+      ],
+      "material": "sand"
+    },
+    {
+      "type": "slope",
+      "start": [
+        608,
+        320
+      ],
+      "end": [
+        640,
+        288
+      ],
+      "material": "sand"
+    },
+    {
+      "type": "floor",
+      "start": [
+        640,
+        288
+      ],
+      "end": [
+        1584,
+        288
+      ],
+      "material": "pier"
+    },
+    {
+      "type": "slope",
+      "start": [
+        1584,
+        288
+      ],
+      "end": [
+        1616,
+        320
+      ],
+      "material": "pier"
+    },
+    {
+      "type": "floor",
+      "start": [
+        1616,
+        320
+      ],
+      "end": [
+        3056,
+        320
+      ],
+      "material": "channel"
+    },
+    {
+      "type": "slope",
+      "start": [
+        3056,
+        320
+      ],
+      "end": [
+        3088,
+        288
+      ],
+      "material": "pier"
+    },
+    {
+      "type": "floor",
+      "start": [
+        3088,
+        288
+      ],
+      "end": [
+        4768,
+        288
+      ],
+      "material": "pier"
+    },
+    {
+      "type": "slope",
+      "start": [
+        4768,
+        288
+      ],
+      "end": [
+        4800,
+        320
+      ],
+      "material": "stone"
+    },
+    {
+      "type": "floor",
+      "start": [
+        4800,
+        320
+      ],
+      "end": [
+        5280,
+        320
+      ],
+      "material": "stone"
+    },
+    {
+      "type": "slope",
+      "start": [
+        5280,
+        320
+      ],
+      "end": [
+        5312,
+        288
+      ],
+      "material": "stone"
+    },
+    {
+      "type": "floor",
+      "start": [
+        5312,
+        288
+      ],
+      "end": [
+        7040,
+        288
+      ],
+      "material": "stone"
+    },
+    {
+      "type": "one-way",
+      "start": [
+        656,
+        144
+      ],
+      "end": [
+        880,
+        144
+      ],
+      "material": "clay",
+      "owner": "stilt-house"
+    },
+    {
+      "type": "one-way",
+      "start": [
+        928,
+        208
+      ],
+      "end": [
+        1088,
+        208
+      ],
+      "material": "pier",
+      "owner": null
+    },
+    {
+      "type": "one-way",
+      "start": [
+        1088,
+        128
+      ],
+      "end": [
+        1248,
+        128
+      ],
+      "material": "tin",
+      "owner": "boarding-house"
+    },
+    {
+      "type": "one-way",
+      "start": [
+        1232,
+        192
+      ],
+      "end": [
+        1392,
+        192
+      ],
+      "material": "pier",
+      "owner": "boarding-house"
+    },
+    {
+      "type": "one-way",
+      "start": [
+        1456,
+        144
+      ],
+      "end": [
+        1856,
+        144
+      ],
+      "material": "tin",
+      "owner": null
+    },
+    {
+      "type": "one-way",
+      "owner": "rope-bridge",
+      "start": [
+        1856,
+        144
+      ],
+      "end": [
+        2240,
+        144
+      ],
+      "top_y": [
+        144,
+        146,
+        147,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        154,
+        155,
+        155,
+        155,
+        155,
+        155,
+        154,
+        154,
+        153,
+        152,
+        151,
+        150,
+        149,
+        147,
+        146
+      ],
+      "step": 16
+    },
+    {
+      "type": "one-way",
+      "start": [
+        2240,
+        128
+      ],
+      "end": [
+        2560,
+        128
+      ],
+      "material": "clay",
+      "owner": "drying-shed"
+    },
+    {
+      "type": "one-way",
+      "start": [
+        2560,
+        160
+      ],
+      "end": [
+        2816,
+        160
+      ],
+      "material": "pier",
+      "owner": null
+    },
+    {
+      "type": "one-way",
+      "start": [
+        2816,
+        144
+      ],
+      "end": [
+        3056,
+        144
+      ],
+      "material": "tin",
+      "owner": null
+    },
+    {
+      "type": "one-way",
+      "start": [
+        3056,
+        208
+      ],
+      "end": [
+        3184,
+        208
+      ],
+      "material": "pier",
+      "owner": null
+    },
+    {
+      "type": "one-way",
+      "start": [
+        4080,
+        160
+      ],
+      "end": [
+        4272,
+        160
+      ],
+      "material": "pier",
+      "owner": null
+    },
+    {
+      "type": "one-way",
+      "start": [
+        4384,
+        176
+      ],
+      "end": [
+        4576,
+        176
+      ],
+      "material": "pier",
+      "owner": null
+    },
+    {
+      "type": "one-way",
+      "start": [
+        5344,
+        192
+      ],
+      "end": [
+        5504,
+        192
+      ],
+      "material": "pier",
+      "owner": "crane"
+    },
+    {
+      "type": "one-way",
+      "start": [
+        6032,
+        192
+      ],
+      "end": [
+        6208,
+        192
+      ],
+      "material": "pier",
+      "owner": "harbour-crane"
+    }
+  ],
+  "ladders": [
+    {
+      "x": 912,
+      "top": 144,
+      "bottom": 288,
+      "owner": "stilt-house"
+    },
+    {
+      "x": 1072,
+      "top": 128,
+      "bottom": 288,
+      "owner": "boarding-house"
+    },
+    {
+      "x": 1376,
+      "top": 192,
+      "bottom": 288,
+      "owner": "boarding-house"
+    },
+    {
+      "x": 1488,
+      "top": 144,
+      "bottom": 288,
+      "owner": null
+    },
+    {
+      "x": 2560,
+      "top": 128,
+      "bottom": 320,
+      "owner": null
+    },
+    {
+      "x": 3008,
+      "top": 144,
+      "bottom": 320,
+      "owner": null
+    },
+    {
+      "x": 3152,
+      "top": 208,
+      "bottom": 288,
+      "owner": null
+    },
+    {
+      "x": 4112,
+      "top": 160,
+      "bottom": 288,
+      "owner": null
+    },
+    {
+      "x": 4560,
+      "top": 176,
+      "bottom": 288,
+      "owner": null
+    },
+    {
+      "x": 5328,
+      "top": 192,
+      "bottom": 288,
+      "owner": "crane"
+    },
+    {
+      "x": 6080,
+      "top": 192,
+      "bottom": 288,
+      "owner": null
+    }
+  ],
+  "paths": {
+    "spawn": [
+      84,
+      320
+    ],
+    "fork": 1472,
+    "upper": [
+      [
+        1488,
+        144
+      ],
+      [
+        1856,
+        144
+      ],
+      [
+        2048,
+        155
+      ],
+      [
+        2240,
+        128
+      ],
+      [
+        2560,
+        160
+      ],
+      [
+        2816,
+        144
+      ],
+      [
+        3056,
+        208
+      ],
+      [
+        3152,
+        288
+      ]
+    ],
+    "lower": [
+      [
+        1584,
+        288
+      ],
+      [
+        1616,
+        320
+      ],
+      [
+        3056,
+        320
+      ],
+      [
+        3088,
+        288
+      ]
+    ],
+    "meet": [
+      3184,
+      288
+    ],
+    "wading": [
+      1616,
+      306,
+      3056,
+      320
+    ]
+  },
+  "prisoners": [
+    [
+      1310,
+      288
+    ],
+    [
+      1783,
+      320
+    ],
+    [
+      3784,
+      288
+    ],
+    [
+      5796,
+      288
+    ]
+  ],
+  "saves": [
+    [
+      1430,
+      288
+    ],
+    [
+      3204,
+      288
+    ],
+    [
+      4835,
+      320
+    ],
+    [
+      6271,
+      288
+    ]
+  ],
+  "vehicle": {
+    "asset": "fishing-boat",
+    "x": 1990,
+    "y": 219,
+    "range": [
+      1616,
+      3056
+    ]
+  },
+  "fights": [
+    {
+      "zone": "landing",
+      "left": 200,
+      "right": 590,
+      "floor": 320
+    },
+    {
+      "zone": "houses",
+      "left": 720,
+      "right": 1408,
+      "floor": 288
+    },
+    {
+      "zone": "roofs",
+      "left": 1460,
+      "right": 3024,
+      "floor": 144
+    },
+    {
+      "zone": "shallows",
+      "left": 1648,
+      "right": 3000,
+      "floor": 320
+    },
+    {
+      "zone": "fish-hall",
+      "left": 3216,
+      "right": 3744,
+      "floor": 288
+    },
+    {
+      "zone": "shipyard",
+      "left": 4016,
+      "right": 4630,
+      "floor": 288
+    },
+    {
+      "zone": "beacon",
+      "left": 4800,
+      "right": 5280,
+      "floor": 320
+    },
+    {
+      "zone": "cranes",
+      "left": 5330,
+      "right": 6192,
+      "floor": 288
+    }
+  ],
+  "middle_boss": {
+    "type": "tank",
+    "x": 4251,
+    "y": 288,
+    "arena": [
+      3904,
+      4544
+    ]
+  },
+  "boss_ground": {
+    "type": "battleship",
+    "left": 6400,
+    "right": 7040,
+    "y": 288,
+    "waterline": 261
+  },
+  "shots": [
+    {
+      "camera": 0,
+      "actors": [
+        [
+          "rosa",
+          142,
+          320
+        ],
+        [
+          "gunner",
+          251,
+          320
+        ],
+        [
+          "rifle",
+          379,
+          320
+        ],
+        [
+          "sabre",
+          495,
+          320
+        ]
+      ]
+    },
+    {
+      "camera": 774,
+      "actors": [
+        [
+          "mechanic",
+          27,
+          144
+        ],
+        [
+          "rosa",
+          161,
+          288
+        ],
+        [
+          "rifle",
+          174,
+          208
+        ],
+        [
+          "sabre",
+          330,
+          288
+        ],
+        [
+          "bomb",
+          334,
+          128
+        ],
+        [
+          "shield",
+          458,
+          288
+        ]
+      ]
+    },
+    {
+      "camera": 1380,
+      "actors": [
+        [
+          "gunner",
+          73,
+          288
+        ],
+        [
+          "mechanic",
+          199,
+          144
+        ],
+        [
+          "rifle",
+          317,
+          144
+        ],
+        [
+          "sabre",
+          282,
+          320
+        ],
+        [
+          "bomb",
+          502,
+          150
+        ]
+      ]
+    },
+    {
+      "camera": 1936,
+      "actors": [
+        [
+          "rosa",
+          36,
+          154
+        ],
+        [
+          "officer",
+          161,
+          155
+        ],
+        [
+          "rifle",
+          321,
+          128
+        ],
+        [
+          "sabre",
+          452,
+          128
+        ],
+        [
+          "mechanic",
+          327,
+          320
+        ],
+        [
+          "shield",
+          452,
+          320
+        ]
+      ]
+    },
+    {
+      "camera": 3160,
+      "actors": [
+        [
+          "rosa",
+          77,
+          288
+        ],
+        [
+          "officer",
+          168,
+          288
+        ],
+        [
+          "sabre",
+          400,
+          288
+        ],
+        [
+          "rifle",
+          506,
+          288
+        ]
+      ]
+    },
+    {
+      "camera": 3900,
+      "actors": [
+        [
+          "gunner",
+          8,
+          288
+        ],
+        [
+          "mechanic",
+          182,
+          160
+        ],
+        [
+          "tank",
+          351,
+          288
+        ],
+        [
+          "launcher",
+          511,
+          176
+        ],
+        [
+          "bomb",
+          529,
+          288
+        ]
+      ]
+    },
+    {
+      "camera": 4880,
+      "actors": [
+        [
+          "rosa",
+          42,
+          320
+        ],
+        [
+          "officer",
+          144,
+          320
+        ],
+        [
+          "rifle",
+          310,
+          320
+        ],
+        [
+          "shield",
+          481,
+          288
+        ],
+        [
+          "bomb",
+          524,
+          192
+        ]
+      ]
+    },
+    {
+      "camera": 6400,
+      "actors": [
+        [
+          "rosa",
+          46,
+          288
+        ],
+        [
+          "mechanic",
+          125,
+          288
+        ],
+        [
+          "gunner",
+          199,
+          288
+        ],
+        [
+          "officer",
+          305,
+          288
+        ],
+        [
+          "rifle",
+          415,
+          288
+        ],
+        [
+          "shield",
+          521,
+          288
+        ]
+      ]
+    }
+  ]
+}

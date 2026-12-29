@@ -1,0 +1,3457 @@
+{
+  "version": 1,
+  "grid": "time across, directions down clockwise from right",
+  "unit": "px",
+  "time_unit": "ms",
+  "effects": {
+    "pistol_muzzle": {
+      "file": "pistol_muzzle.png",
+      "name_zh": "手枪 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        62,
+        62
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        30
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "pistol",
+      "powered": false
+    },
+    "pistol_flight": {
+      "file": "pistol_flight.png",
+      "name_zh": "手枪 · 飞行",
+      "group": "常规",
+      "cell": [
+        22,
+        22
+      ],
+      "frames": 3,
+      "ms": [
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        10,
+        10
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "pistol",
+      "powered": false
+    },
+    "pistol_iron": {
+      "file": "pistol_iron.png",
+      "name_zh": "手枪 · 击铁",
+      "group": "常规",
+      "cell": [
+        38,
+        34
+      ],
+      "frames": 6,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60
+      ],
+      "loop": false,
+      "anchor": [
+        28,
+        20
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "pistol",
+      "powered": false
+    },
+    "pistol_soft": {
+      "file": "pistol_soft.png",
+      "name_zh": "手枪 · 软物",
+      "group": "常规",
+      "cell": [
+        36,
+        26
+      ],
+      "frames": 6,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60
+      ],
+      "loop": false,
+      "anchor": [
+        24,
+        17
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "pistol",
+      "powered": false
+    },
+    "pistol_plus_muzzle": {
+      "file": "pistol_plus_muzzle.png",
+      "name_zh": "强化手枪 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        62,
+        62
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        30
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "pistol",
+      "powered": true
+    },
+    "pistol_plus_flight": {
+      "file": "pistol_plus_flight.png",
+      "name_zh": "强化手枪 · 飞行",
+      "group": "强化",
+      "cell": [
+        38,
+        38
+      ],
+      "frames": 3,
+      "ms": [
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        18,
+        18
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "pistol",
+      "powered": true
+    },
+    "pistol_plus_iron": {
+      "file": "pistol_plus_iron.png",
+      "name_zh": "强化手枪 · 击铁",
+      "group": "强化",
+      "cell": [
+        52,
+        50
+      ],
+      "frames": 6,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60
+      ],
+      "loop": false,
+      "anchor": [
+        38,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "pistol",
+      "powered": true
+    },
+    "pistol_plus_soft": {
+      "file": "pistol_plus_soft.png",
+      "name_zh": "强化手枪 · 软物",
+      "group": "强化",
+      "cell": [
+        58,
+        50
+      ],
+      "frames": 6,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60
+      ],
+      "loop": false,
+      "anchor": [
+        38,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "pistol",
+      "powered": true
+    },
+    "hmg_muzzle": {
+      "file": "hmg_muzzle.png",
+      "name_zh": "重机枪 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        62,
+        62
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        30
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "hmg",
+      "powered": false
+    },
+    "hmg_flight": {
+      "file": "hmg_flight.png",
+      "name_zh": "重机枪 · 飞行",
+      "group": "常规",
+      "cell": [
+        36,
+        36
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        17,
+        17
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "hmg",
+      "powered": false
+    },
+    "hmg_iron": {
+      "file": "hmg_iron.png",
+      "name_zh": "重机枪 · 击铁",
+      "group": "常规",
+      "cell": [
+        50,
+        36
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        20
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "hmg",
+      "powered": false
+    },
+    "hmg_soft": {
+      "file": "hmg_soft.png",
+      "name_zh": "重机枪 · 软物",
+      "group": "常规",
+      "cell": [
+        44,
+        30
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        25,
+        18
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "hmg",
+      "powered": false
+    },
+    "hmg_plus_muzzle": {
+      "file": "hmg_plus_muzzle.png",
+      "name_zh": "强化重机枪 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        62,
+        62
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        30
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "hmg",
+      "powered": true
+    },
+    "hmg_plus_flight": {
+      "file": "hmg_plus_flight.png",
+      "name_zh": "强化重机枪 · 飞行",
+      "group": "强化",
+      "cell": [
+        50,
+        50
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        24,
+        24
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "hmg",
+      "powered": true
+    },
+    "hmg_plus_iron": {
+      "file": "hmg_plus_iron.png",
+      "name_zh": "强化重机枪 · 击铁",
+      "group": "强化",
+      "cell": [
+        60,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "hmg",
+      "powered": true
+    },
+    "hmg_plus_soft": {
+      "file": "hmg_plus_soft.png",
+      "name_zh": "强化重机枪 · 软物",
+      "group": "强化",
+      "cell": [
+        60,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "hmg",
+      "powered": true
+    },
+    "shotgun_muzzle": {
+      "file": "shotgun_muzzle.png",
+      "name_zh": "霰弹枪 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        66,
+        66
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        32,
+        32
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "shotgun",
+      "powered": false
+    },
+    "shotgun_flight": {
+      "file": "shotgun_flight.png",
+      "name_zh": "霰弹枪 · 弹丸散射",
+      "group": "常规",
+      "cell": [
+        42,
+        42
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        20,
+        20
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "shotgun",
+      "powered": false
+    },
+    "shotgun_iron": {
+      "file": "shotgun_iron.png",
+      "name_zh": "霰弹枪 · 击铁",
+      "group": "常规",
+      "cell": [
+        40,
+        36
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        20
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "shotgun",
+      "powered": false
+    },
+    "shotgun_soft": {
+      "file": "shotgun_soft.png",
+      "name_zh": "霰弹枪 · 软物",
+      "group": "常规",
+      "cell": [
+        42,
+        34
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        25,
+        18
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "shotgun",
+      "powered": false
+    },
+    "shotgun_plus_muzzle": {
+      "file": "shotgun_plus_muzzle.png",
+      "name_zh": "强化霰弹枪 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        66,
+        66
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        32,
+        32
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "shotgun",
+      "powered": true
+    },
+    "shotgun_plus_flight": {
+      "file": "shotgun_plus_flight.png",
+      "name_zh": "强化霰弹枪 · 弹丸散射",
+      "group": "强化",
+      "cell": [
+        50,
+        50
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        24,
+        24
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "shotgun",
+      "powered": true
+    },
+    "shotgun_plus_iron": {
+      "file": "shotgun_plus_iron.png",
+      "name_zh": "强化霰弹枪 · 击铁",
+      "group": "强化",
+      "cell": [
+        54,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "shotgun",
+      "powered": true
+    },
+    "shotgun_plus_soft": {
+      "file": "shotgun_plus_soft.png",
+      "name_zh": "强化霰弹枪 · 软物",
+      "group": "强化",
+      "cell": [
+        60,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "shotgun",
+      "powered": true
+    },
+    "flame_muzzle": {
+      "file": "flame_muzzle.png",
+      "name_zh": "喷火器 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        58,
+        58
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        28,
+        28
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "flame",
+      "powered": false
+    },
+    "flame_flight": {
+      "file": "flame_flight.png",
+      "name_zh": "喷火器 · 翻卷火舌",
+      "group": "常规",
+      "cell": [
+        130,
+        130
+      ],
+      "frames": 10,
+      "ms": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "loop": true,
+      "anchor": [
+        64,
+        64
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "flame",
+      "powered": false
+    },
+    "flame_ground": {
+      "file": "flame_ground.png",
+      "name_zh": "喷火器 · 地面燃烧",
+      "group": "常规",
+      "cell": [
+        38,
+        38
+      ],
+      "frames": 8,
+      "ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "anchor": [
+        18,
+        33
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "flame",
+      "powered": false
+    },
+    "flame_iron": {
+      "file": "flame_iron.png",
+      "name_zh": "喷火器 · 击铁",
+      "group": "常规",
+      "cell": [
+        48,
+        38
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        22
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "flame",
+      "powered": false
+    },
+    "flame_soft": {
+      "file": "flame_soft.png",
+      "name_zh": "喷火器 · 软物",
+      "group": "常规",
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        14,
+        22
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "flame",
+      "powered": false
+    },
+    "flame_plus_muzzle": {
+      "file": "flame_plus_muzzle.png",
+      "name_zh": "强化喷火器 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        62,
+        62
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        30
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "flame",
+      "powered": true
+    },
+    "flame_plus_flight": {
+      "file": "flame_plus_flight.png",
+      "name_zh": "强化喷火器 · 翻卷火舌",
+      "group": "强化",
+      "cell": [
+        150,
+        150
+      ],
+      "frames": 10,
+      "ms": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "loop": true,
+      "anchor": [
+        74,
+        74
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "flame",
+      "powered": true
+    },
+    "flame_plus_ground": {
+      "file": "flame_plus_ground.png",
+      "name_zh": "强化喷火器 · 地面燃烧",
+      "group": "强化",
+      "cell": [
+        52,
+        42
+      ],
+      "frames": 8,
+      "ms": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "loop": true,
+      "anchor": [
+        25,
+        38
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "flame",
+      "powered": true
+    },
+    "flame_plus_iron": {
+      "file": "flame_plus_iron.png",
+      "name_zh": "强化喷火器 · 击铁",
+      "group": "强化",
+      "cell": [
+        60,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "flame",
+      "powered": true
+    },
+    "flame_plus_soft": {
+      "file": "flame_plus_soft.png",
+      "name_zh": "强化喷火器 · 软物",
+      "group": "强化",
+      "cell": [
+        60,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "flame",
+      "powered": true
+    },
+    "rocket_muzzle": {
+      "file": "rocket_muzzle.png",
+      "name_zh": "火箭筒 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        72,
+        72
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        35,
+        35
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "rocket",
+      "powered": false
+    },
+    "rocket_flight": {
+      "file": "rocket_flight.png",
+      "name_zh": "火箭筒 · 飞行",
+      "group": "常规",
+      "cell": [
+        46,
+        46
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        22,
+        22
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "rocket",
+      "powered": false
+    },
+    "rocket_trail": {
+      "file": "rocket_trail.png",
+      "name_zh": "火箭筒 · 尾烟",
+      "group": "常规",
+      "cell": [
+        64,
+        64
+      ],
+      "frames": 6,
+      "ms": [
+        59,
+        59,
+        59,
+        59,
+        59,
+        59
+      ],
+      "loop": true,
+      "anchor": [
+        31,
+        31
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "rocket",
+      "powered": false
+    },
+    "rocket_iron": {
+      "file": "rocket_iron.png",
+      "name_zh": "火箭筒 · 击铁",
+      "group": "常规",
+      "cell": [
+        92,
+        58
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        51,
+        42
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "rocket",
+      "powered": false
+    },
+    "rocket_soft": {
+      "file": "rocket_soft.png",
+      "name_zh": "火箭筒 · 软物",
+      "group": "常规",
+      "cell": [
+        84,
+        58
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        51,
+        42
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "rocket",
+      "powered": false
+    },
+    "rocket_plus_muzzle": {
+      "file": "rocket_plus_muzzle.png",
+      "name_zh": "强化火箭筒 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        72,
+        72
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        35,
+        35
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "rocket",
+      "powered": true
+    },
+    "rocket_plus_flight": {
+      "file": "rocket_plus_flight.png",
+      "name_zh": "强化火箭筒 · 飞行",
+      "group": "强化",
+      "cell": [
+        54,
+        54
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        26,
+        26
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "rocket",
+      "powered": true
+    },
+    "rocket_plus_trail": {
+      "file": "rocket_plus_trail.png",
+      "name_zh": "强化火箭筒 · 尾烟",
+      "group": "强化",
+      "cell": [
+        86,
+        86
+      ],
+      "frames": 6,
+      "ms": [
+        59,
+        59,
+        59,
+        59,
+        59,
+        59
+      ],
+      "loop": true,
+      "anchor": [
+        42,
+        42
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "rocket",
+      "powered": true
+    },
+    "rocket_plus_iron": {
+      "file": "rocket_plus_iron.png",
+      "name_zh": "强化火箭筒 · 击铁",
+      "group": "强化",
+      "cell": [
+        92,
+        66
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        51,
+        51
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "rocket",
+      "powered": true
+    },
+    "rocket_plus_soft": {
+      "file": "rocket_plus_soft.png",
+      "name_zh": "强化火箭筒 · 软物",
+      "group": "强化",
+      "cell": [
+        90,
+        66
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        51,
+        51
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "rocket",
+      "powered": true
+    },
+    "laser_muzzle": {
+      "file": "laser_muzzle.png",
+      "name_zh": "激光枪 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        56,
+        56
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        27,
+        27
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": false
+    },
+    "laser_flight": {
+      "file": "laser_flight.png",
+      "name_zh": "激光枪 · 飞行",
+      "group": "常规",
+      "cell": [
+        38,
+        38
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        18,
+        18
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": false
+    },
+    "laser_start": {
+      "file": "laser_start.png",
+      "name_zh": "激光枪 · 起束",
+      "group": "常规",
+      "cell": [
+        50,
+        50
+      ],
+      "frames": 4,
+      "ms": [
+        32,
+        88,
+        45,
+        38
+      ],
+      "loop": false,
+      "anchor": [
+        24,
+        24
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": false,
+      "step_px": 24,
+      "step_xy": [
+        [
+          24,
+          0
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          -17,
+          17
+        ],
+        [
+          -24,
+          0
+        ],
+        [
+          -17,
+          -17
+        ],
+        [
+          0,
+          -24
+        ],
+        [
+          17,
+          -17
+        ]
+      ]
+    },
+    "laser_middle": {
+      "file": "laser_middle.png",
+      "name_zh": "激光枪 · 收束中段",
+      "group": "常规",
+      "cell": [
+        50,
+        50
+      ],
+      "frames": 4,
+      "ms": [
+        32,
+        88,
+        45,
+        38
+      ],
+      "loop": false,
+      "anchor": [
+        24,
+        24
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": false,
+      "step_px": 24,
+      "step_xy": [
+        [
+          24,
+          0
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          -17,
+          17
+        ],
+        [
+          -24,
+          0
+        ],
+        [
+          -17,
+          -17
+        ],
+        [
+          0,
+          -24
+        ],
+        [
+          17,
+          -17
+        ]
+      ]
+    },
+    "laser_end": {
+      "file": "laser_end.png",
+      "name_zh": "激光枪 · 末端",
+      "group": "常规",
+      "cell": [
+        52,
+        52
+      ],
+      "frames": 4,
+      "ms": [
+        32,
+        88,
+        45,
+        38
+      ],
+      "loop": false,
+      "anchor": [
+        25,
+        25
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": false,
+      "step_px": 24,
+      "step_xy": [
+        [
+          24,
+          0
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          -17,
+          17
+        ],
+        [
+          -24,
+          0
+        ],
+        [
+          -17,
+          -17
+        ],
+        [
+          0,
+          -24
+        ],
+        [
+          17,
+          -17
+        ]
+      ]
+    },
+    "laser_iron": {
+      "file": "laser_iron.png",
+      "name_zh": "激光枪 · 击铁",
+      "group": "常规",
+      "cell": [
+        50,
+        40
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        20
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "laser",
+      "powered": false
+    },
+    "laser_soft": {
+      "file": "laser_soft.png",
+      "name_zh": "激光枪 · 软物",
+      "group": "常规",
+      "cell": [
+        46,
+        40
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        25,
+        19
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "laser",
+      "powered": false
+    },
+    "laser_plus_muzzle": {
+      "file": "laser_plus_muzzle.png",
+      "name_zh": "强化激光枪 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        58,
+        58
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        28,
+        28
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": true
+    },
+    "laser_plus_flight": {
+      "file": "laser_plus_flight.png",
+      "name_zh": "强化激光枪 · 飞行",
+      "group": "强化",
+      "cell": [
+        38,
+        38
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        18,
+        18
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": true
+    },
+    "laser_plus_start": {
+      "file": "laser_plus_start.png",
+      "name_zh": "强化激光枪 · 起束",
+      "group": "强化",
+      "cell": [
+        50,
+        50
+      ],
+      "frames": 4,
+      "ms": [
+        32,
+        88,
+        45,
+        38
+      ],
+      "loop": false,
+      "anchor": [
+        24,
+        24
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": true,
+      "step_px": 24,
+      "step_xy": [
+        [
+          24,
+          0
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          -17,
+          17
+        ],
+        [
+          -24,
+          0
+        ],
+        [
+          -17,
+          -17
+        ],
+        [
+          0,
+          -24
+        ],
+        [
+          17,
+          -17
+        ]
+      ]
+    },
+    "laser_plus_middle": {
+      "file": "laser_plus_middle.png",
+      "name_zh": "强化激光枪 · 收束中段",
+      "group": "强化",
+      "cell": [
+        50,
+        50
+      ],
+      "frames": 4,
+      "ms": [
+        32,
+        88,
+        45,
+        38
+      ],
+      "loop": false,
+      "anchor": [
+        24,
+        24
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": true,
+      "step_px": 24,
+      "step_xy": [
+        [
+          24,
+          0
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          -17,
+          17
+        ],
+        [
+          -24,
+          0
+        ],
+        [
+          -17,
+          -17
+        ],
+        [
+          0,
+          -24
+        ],
+        [
+          17,
+          -17
+        ]
+      ]
+    },
+    "laser_plus_end": {
+      "file": "laser_plus_end.png",
+      "name_zh": "强化激光枪 · 末端",
+      "group": "强化",
+      "cell": [
+        52,
+        52
+      ],
+      "frames": 4,
+      "ms": [
+        32,
+        88,
+        45,
+        38
+      ],
+      "loop": false,
+      "anchor": [
+        25,
+        25
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "laser",
+      "powered": true,
+      "step_px": 24,
+      "step_xy": [
+        [
+          24,
+          0
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          -17,
+          17
+        ],
+        [
+          -24,
+          0
+        ],
+        [
+          -17,
+          -17
+        ],
+        [
+          0,
+          -24
+        ],
+        [
+          17,
+          -17
+        ]
+      ]
+    },
+    "laser_plus_iron": {
+      "file": "laser_plus_iron.png",
+      "name_zh": "强化激光枪 · 击铁",
+      "group": "强化",
+      "cell": [
+        60,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "laser",
+      "powered": true
+    },
+    "laser_plus_soft": {
+      "file": "laser_plus_soft.png",
+      "name_zh": "强化激光枪 · 软物",
+      "group": "强化",
+      "cell": [
+        60,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "laser",
+      "powered": true
+    },
+    "grenade_muzzle": {
+      "file": "grenade_muzzle.png",
+      "name_zh": "榴弹枪 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        58,
+        58
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        28,
+        28
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "grenade",
+      "powered": false
+    },
+    "grenade_flight": {
+      "file": "grenade_flight.png",
+      "name_zh": "榴弹枪 · 滚动榴弹",
+      "group": "常规",
+      "cell": [
+        24,
+        24
+      ],
+      "frames": 8,
+      "ms": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "loop": true,
+      "anchor": [
+        11,
+        12
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "grenade",
+      "powered": false
+    },
+    "grenade_iron": {
+      "file": "grenade_iron.png",
+      "name_zh": "榴弹枪 · 击铁",
+      "group": "常规",
+      "cell": [
+        82,
+        58
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        39,
+        50
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "grenade",
+      "powered": false
+    },
+    "grenade_soft": {
+      "file": "grenade_soft.png",
+      "name_zh": "榴弹枪 · 软物",
+      "group": "常规",
+      "cell": [
+        82,
+        58
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        39,
+        50
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "grenade",
+      "powered": false
+    },
+    "grenade_plus_muzzle": {
+      "file": "grenade_plus_muzzle.png",
+      "name_zh": "强化榴弹枪 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        58,
+        58
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        28,
+        28
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "grenade",
+      "powered": true
+    },
+    "grenade_plus_flight": {
+      "file": "grenade_plus_flight.png",
+      "name_zh": "强化榴弹枪 · 滚动榴弹",
+      "group": "强化",
+      "cell": [
+        24,
+        24
+      ],
+      "frames": 8,
+      "ms": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "loop": true,
+      "anchor": [
+        11,
+        12
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "grenade",
+      "powered": true
+    },
+    "grenade_plus_iron": {
+      "file": "grenade_plus_iron.png",
+      "name_zh": "强化榴弹枪 · 击铁",
+      "group": "强化",
+      "cell": [
+        82,
+        68
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        39,
+        59
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "grenade",
+      "powered": true
+    },
+    "grenade_plus_soft": {
+      "file": "grenade_plus_soft.png",
+      "name_zh": "强化榴弹枪 · 软物",
+      "group": "强化",
+      "cell": [
+        82,
+        68
+      ],
+      "frames": 8,
+      "ms": [
+        30,
+        46,
+        56,
+        65,
+        75,
+        85,
+        94,
+        108
+      ],
+      "loop": false,
+      "anchor": [
+        39,
+        59
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "grenade",
+      "powered": true
+    },
+    "sniper_muzzle": {
+      "file": "sniper_muzzle.png",
+      "name_zh": "狙击炮 · 枪口焰",
+      "group": "常规",
+      "cell": [
+        82,
+        82
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        40
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "sniper",
+      "powered": false
+    },
+    "sniper_flight": {
+      "file": "sniper_flight.png",
+      "name_zh": "狙击炮 · 飞行",
+      "group": "常规",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        23,
+        23
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "sniper",
+      "powered": false
+    },
+    "sniper_ring": {
+      "file": "sniper_ring.png",
+      "name_zh": "狙击炮 · 气环",
+      "group": "常规",
+      "cell": [
+        56,
+        56
+      ],
+      "frames": 6,
+      "ms": [
+        32,
+        37,
+        40,
+        44,
+        50,
+        52
+      ],
+      "loop": false,
+      "anchor": [
+        27,
+        27
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "sniper",
+      "powered": false
+    },
+    "sniper_iron": {
+      "file": "sniper_iron.png",
+      "name_zh": "狙击炮 · 击铁",
+      "group": "常规",
+      "cell": [
+        58,
+        42
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        20
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "sniper",
+      "powered": false
+    },
+    "sniper_soft": {
+      "file": "sniper_soft.png",
+      "name_zh": "狙击炮 · 软物",
+      "group": "常规",
+      "cell": [
+        54,
+        42
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        25,
+        20
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "sniper",
+      "powered": false
+    },
+    "sniper_plus_muzzle": {
+      "file": "sniper_plus_muzzle.png",
+      "name_zh": "强化狙击炮 · 枪口焰",
+      "group": "强化",
+      "cell": [
+        84,
+        84
+      ],
+      "frames": 4,
+      "ms": [
+        24,
+        39,
+        33,
+        45
+      ],
+      "loop": false,
+      "anchor": [
+        41,
+        41
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "sniper",
+      "powered": true
+    },
+    "sniper_plus_flight": {
+      "file": "sniper_plus_flight.png",
+      "name_zh": "强化狙击炮 · 飞行",
+      "group": "强化",
+      "cell": [
+        66,
+        66
+      ],
+      "frames": 4,
+      "ms": [
+        46,
+        46,
+        46,
+        46
+      ],
+      "loop": true,
+      "anchor": [
+        32,
+        32
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "sniper",
+      "powered": true
+    },
+    "sniper_plus_ring": {
+      "file": "sniper_plus_ring.png",
+      "name_zh": "强化狙击炮 · 气环",
+      "group": "强化",
+      "cell": [
+        62,
+        62
+      ],
+      "frames": 6,
+      "ms": [
+        32,
+        37,
+        40,
+        44,
+        50,
+        52
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        30
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "weapon": "sniper",
+      "powered": true
+    },
+    "sniper_plus_iron": {
+      "file": "sniper_plus_iron.png",
+      "name_zh": "强化狙击炮 · 击铁",
+      "group": "强化",
+      "cell": [
+        68,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "sniper",
+      "powered": true
+    },
+    "sniper_plus_soft": {
+      "file": "sniper_plus_soft.png",
+      "name_zh": "强化狙击炮 · 软物",
+      "group": "强化",
+      "cell": [
+        68,
+        50
+      ],
+      "frames": 7,
+      "ms": [
+        28,
+        34,
+        42,
+        48,
+        52,
+        60,
+        68
+      ],
+      "loop": false,
+      "anchor": [
+        40,
+        26
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "weapon": "sniper",
+      "powered": true
+    },
+    "case": {
+      "file": "case.png",
+      "name_zh": "黄铜弹壳",
+      "group": "投掷与弹壳",
+      "cell": [
+        34,
+        22
+      ],
+      "frames": 6,
+      "ms": [
+        38,
+        46,
+        52,
+        50,
+        62,
+        126
+      ],
+      "loop": false,
+      "anchor": [
+        29,
+        17
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "bounce": {
+      "file": "bounce.png",
+      "name_zh": "弹跳手雷",
+      "group": "投掷与弹壳",
+      "cell": [
+        28,
+        36
+      ],
+      "frames": 8,
+      "ms": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "loop": true,
+      "anchor": [
+        13,
+        27
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "dynamite": {
+      "file": "dynamite.png",
+      "name_zh": "引信炸药",
+      "group": "投掷与弹壳",
+      "cell": [
+        40,
+        40
+      ],
+      "frames": 8,
+      "ms": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "loop": true,
+      "anchor": [
+        19,
+        19
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "magnetic_bomb": {
+      "file": "magnetic_bomb.png",
+      "name_zh": "磁吸炸弹",
+      "group": "投掷与弹壳",
+      "cell": [
+        20,
+        20
+      ],
+      "frames": 6,
+      "ms": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "loop": true,
+      "anchor": [
+        9,
+        9
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "magnetic_stick": {
+      "file": "magnetic_stick.png",
+      "name_zh": "磁吸贴合",
+      "group": "投掷与弹壳",
+      "cell": [
+        22,
+        36
+      ],
+      "frames": 3,
+      "ms": [
+        44,
+        48,
+        136
+      ],
+      "loop": false,
+      "anchor": [
+        18,
+        17
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "smoke_grenade": {
+      "file": "smoke_grenade.png",
+      "name_zh": "烟雾弹",
+      "group": "投掷与弹壳",
+      "cell": [
+        30,
+        30
+      ],
+      "frames": 6,
+      "ms": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "loop": true,
+      "anchor": [
+        15,
+        15
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "foe_rifle": {
+      "file": "foe_rifle.png",
+      "name_zh": "步枪弹",
+      "group": "敌军",
+      "cell": [
+        12,
+        12
+      ],
+      "frames": 3,
+      "ms": [
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        5,
+        5
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "shootable": false
+    },
+    "foe_machine": {
+      "file": "foe_machine.png",
+      "name_zh": "机枪弹",
+      "group": "敌军",
+      "cell": [
+        14,
+        14
+      ],
+      "frames": 4,
+      "ms": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        6,
+        6
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "shootable": false
+    },
+    "foe_stick": {
+      "file": "foe_stick.png",
+      "name_zh": "长柄手雷",
+      "group": "敌军",
+      "cell": [
+        30,
+        30
+      ],
+      "frames": 8,
+      "ms": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "loop": true,
+      "anchor": [
+        14,
+        14
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "shootable": true
+    },
+    "foe_rocket": {
+      "file": "foe_rocket.png",
+      "name_zh": "火箭弹",
+      "group": "敌军",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "ms": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        23,
+        23
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "shootable": true
+    },
+    "foe_fire": {
+      "file": "foe_fire.png",
+      "name_zh": "烈焰吐息",
+      "group": "敌军",
+      "cell": [
+        152,
+        152
+      ],
+      "frames": 10,
+      "ms": [
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "loop": true,
+      "anchor": [
+        75,
+        75
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "shootable": false
+    },
+    "foe_mortar": {
+      "file": "foe_mortar.png",
+      "name_zh": "迫击炮弹",
+      "group": "敌军",
+      "cell": [
+        36,
+        36
+      ],
+      "frames": 4,
+      "ms": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        17,
+        17
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "shootable": true
+    },
+    "foe_shadow": {
+      "file": "foe_shadow.png",
+      "name_zh": "迫击炮弹落影",
+      "group": "敌军",
+      "cell": [
+        28,
+        10
+      ],
+      "frames": 4,
+      "ms": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "loop": false,
+      "anchor": [
+        13,
+        4
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "shootable": false
+    },
+    "foe_tank": {
+      "file": "foe_tank.png",
+      "name_zh": "坦克炮弹",
+      "group": "敌军",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 3,
+      "ms": [
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        23,
+        23
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "shootable": false
+    },
+    "foe_homing": {
+      "file": "foe_homing.png",
+      "name_zh": "追踪导弹",
+      "group": "敌军",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "ms": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        23,
+        23
+      ],
+      "directions": 16,
+      "angles_deg": [
+        0.0,
+        22.5,
+        45.0,
+        67.5,
+        90.0,
+        112.5,
+        135.0,
+        157.5,
+        180.0,
+        202.5,
+        225.0,
+        247.5,
+        270.0,
+        292.5,
+        315.0,
+        337.5
+      ],
+      "shootable": true
+    },
+    "foe_torpedo": {
+      "file": "foe_torpedo.png",
+      "name_zh": "鱼雷",
+      "group": "敌军",
+      "cell": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "ms": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        23,
+        23
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "shootable": true
+    },
+    "foe_mine": {
+      "file": "foe_mine.png",
+      "name_zh": "地雷",
+      "group": "敌军",
+      "cell": [
+        28,
+        22
+      ],
+      "frames": 6,
+      "ms": [
+        96,
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "loop": true,
+      "anchor": [
+        13,
+        11
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "shootable": true
+    },
+    "foe_scatter": {
+      "file": "foe_scatter.png",
+      "name_zh": "分裂弹",
+      "group": "敌军",
+      "cell": [
+        22,
+        20
+      ],
+      "frames": 4,
+      "ms": [
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        10,
+        9
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ],
+      "shootable": true
+    },
+    "foe_aim": {
+      "file": "foe_aim.png",
+      "name_zh": "瞄准线",
+      "group": "敌军",
+      "cell": [
+        204,
+        204
+      ],
+      "frames": 6,
+      "ms": [
+        53,
+        53,
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        101,
+        101
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "shootable": false
+    },
+    "foe_ap": {
+      "file": "foe_ap.png",
+      "name_zh": "穿甲弹",
+      "group": "敌军",
+      "cell": [
+        66,
+        66
+      ],
+      "frames": 6,
+      "ms": [
+        53,
+        53,
+        53,
+        53,
+        53,
+        53
+      ],
+      "loop": true,
+      "anchor": [
+        32,
+        32
+      ],
+      "directions": 8,
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        180.0,
+        225.0,
+        270.0,
+        315.0
+      ],
+      "shootable": false
+    },
+    "hit_wood": {
+      "file": "hit_wood.png",
+      "name_zh": "木板 · 落弹",
+      "group": "地面",
+      "cell": [
+        60,
+        30
+      ],
+      "frames": 7,
+      "ms": [
+        32,
+        44,
+        53,
+        62,
+        74,
+        82,
+        95
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        25
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "hit_stone": {
+      "file": "hit_stone.png",
+      "name_zh": "石面 · 落弹",
+      "group": "地面",
+      "cell": [
+        58,
+        32
+      ],
+      "frames": 7,
+      "ms": [
+        32,
+        44,
+        53,
+        62,
+        74,
+        82,
+        95
+      ],
+      "loop": false,
+      "anchor": [
+        29,
+        25
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "hit_iron": {
+      "file": "hit_iron.png",
+      "name_zh": "铁板 · 落弹",
+      "group": "地面",
+      "cell": [
+        68,
+        36
+      ],
+      "frames": 7,
+      "ms": [
+        32,
+        44,
+        53,
+        62,
+        74,
+        82,
+        95
+      ],
+      "loop": false,
+      "anchor": [
+        31,
+        31
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "hit_water": {
+      "file": "hit_water.png",
+      "name_zh": "水面 · 落弹",
+      "group": "地面",
+      "cell": [
+        60,
+        38
+      ],
+      "frames": 7,
+      "ms": [
+        32,
+        44,
+        53,
+        62,
+        74,
+        82,
+        95
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        31
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "hit_snow": {
+      "file": "hit_snow.png",
+      "name_zh": "积雪 · 落弹",
+      "group": "地面",
+      "cell": [
+        56,
+        34
+      ],
+      "frames": 7,
+      "ms": [
+        32,
+        44,
+        53,
+        62,
+        74,
+        82,
+        95
+      ],
+      "loop": false,
+      "anchor": [
+        29,
+        27
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    },
+    "hit_mud": {
+      "file": "hit_mud.png",
+      "name_zh": "泥地 · 落弹",
+      "group": "地面",
+      "cell": [
+        60,
+        38
+      ],
+      "frames": 7,
+      "ms": [
+        32,
+        44,
+        53,
+        62,
+        74,
+        82,
+        95
+      ],
+      "loop": false,
+      "anchor": [
+        30,
+        31
+      ],
+      "directions": 1,
+      "angles_deg": [
+        0.0
+      ]
+    }
+  }
+}

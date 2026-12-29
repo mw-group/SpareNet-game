@@ -1,0 +1,212 @@
+{
+  "water": {
+    "frames": 8,
+    "loop": [
+      0,
+      7
+    ],
+    "fps": 10,
+    "file": "water.png",
+    "frame_size": [
+      96,
+      24
+    ],
+    "rows": 1
+  },
+  "smoke": {
+    "frames": 12,
+    "loop": [
+      0,
+      11
+    ],
+    "fps": 12,
+    "file": "smoke.png",
+    "frame_size": [
+      80,
+      96
+    ],
+    "rows": 1
+  },
+  "pennant": {
+    "frames": 8,
+    "loop": [
+      0,
+      7
+    ],
+    "fps": 10,
+    "file": "pennant.png",
+    "frame_size": [
+      58,
+      32
+    ],
+    "rows": 1
+  },
+  "lamp-light": {
+    "frames": 8,
+    "loop": [
+      0,
+      7
+    ],
+    "fps": 10,
+    "file": "lamp-light.png",
+    "frame_size": [
+      18,
+      14
+    ],
+    "rows": 1
+  },
+  "lens": {
+    "frames": 12,
+    "loop": [
+      0,
+      11
+    ],
+    "fps": 12,
+    "file": "lens.png",
+    "frame_size": [
+      19,
+      20
+    ],
+    "rows": 1
+  },
+  "gull": {
+    "frames": 8,
+    "loop": [
+      0,
+      7
+    ],
+    "fps": 10,
+    "file": "gull.png",
+    "frame_size": [
+      42,
+      38
+    ],
+    "rows": 1
+  },
+  "crab": {
+    "frames": 8,
+    "loop": [
+      0,
+      7
+    ],
+    "fps": 10,
+    "file": "crab.png",
+    "frame_size": [
+      42,
+      26
+    ],
+    "rows": 1
+  },
+  "rat": {
+    "frames": 8,
+    "loop": [
+      0,
+      7
+    ],
+    "fps": 10,
+    "file": "rat.png",
+    "frame_size": [
+      52,
+      25
+    ],
+    "rows": 1
+  },
+  "leaping-fish": {
+    "frames": 12,
+    "loop": [
+      0,
+      11
+    ],
+    "fps": 12,
+    "file": "leaping-fish.png",
+    "frame_size": [
+      112,
+      56
+    ],
+    "rows": 1
+  },
+  "bell-buoy": {
+    "frames": 8,
+    "loop": [
+      0,
+      7
+    ],
+    "fps": 10,
+    "file": "bell-buoy.png",
+    "frame_size": [
+      42,
+      68
+    ],
+    "rows": 1
+  },
+  "fishing-boat": {
+    "frames": 8,
+    "whole": 0,
+    "loop": [
+      1,
+      6
+    ],
+    "damaged": 7,
+    "fps": 10,
+    "file": "fishing-boat.png",
+    "frame_size": [
+      208,
+      128
+    ],
+    "rows": 1
+  },
+  "crate-break": {
+    "frames": 6,
+    "fps": 15,
+    "loop": false,
+    "whole": "crate",
+    "remains": "crate-remains",
+    "anchor": [
+      64,
+      92
+    ],
+    "align": "bottom centre of whole",
+    "file": "crate-break.png",
+    "frame_size": [
+      128,
+      96
+    ],
+    "rows": 1
+  },
+  "barrel-break": {
+    "frames": 6,
+    "fps": 15,
+    "loop": false,
+    "whole": "barrel",
+    "remains": "barrel-remains",
+    "anchor": [
+      64,
+      92
+    ],
+    "align": "bottom centre of whole",
+    "file": "barrel-break.png",
+    "frame_size": [
+      128,
+      96
+    ],
+    "rows": 1
+  },
+  "sandbags-break": {
+    "frames": 6,
+    "fps": 15,
+    "loop": false,
+    "whole": "sandbags",
+    "remains": "sandbags-remains",
+    "anchor": [
+      64,
+      92
+    ],
+    "align": "bottom centre of whole",
+    "file": "sandbags-break.png",
+    "frame_size": [
+      128,
+      96
+    ],
+    "rows": 1
+  }
+}

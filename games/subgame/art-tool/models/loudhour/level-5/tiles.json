@@ -1,0 +1,453 @@
+{
+ "tileSize": 16,
+ "origin": "top left",
+ "atlases": {
+  "rock": {
+   "file": "tiles-rock.png",
+   "tiles": [
+    {
+     "id": "cap0",
+     "x": 0,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "cap1",
+     "x": 16,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "cap2",
+     "x": 32,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "cap3",
+     "x": 48,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "cap4",
+     "x": 64,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "cap5",
+     "x": 80,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "cap6",
+     "x": 96,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "cap7",
+     "x": 112,
+     "y": 0,
+     "collision": "solid"
+    },
+    {
+     "id": "face0",
+     "x": 0,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "face1",
+     "x": 16,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "face2",
+     "x": 32,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "face3",
+     "x": 48,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "face4",
+     "x": 64,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "face5",
+     "x": 80,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "face6",
+     "x": 96,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "face7",
+     "x": 112,
+     "y": 16,
+     "collision": "solid"
+    },
+    {
+     "id": "corner-left",
+     "x": 0,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "corner-right",
+     "x": 16,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "edge-left",
+     "x": 32,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "edge-right",
+     "x": 48,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "toe-left",
+     "x": 64,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "toe-right",
+     "x": 80,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "inside-left",
+     "x": 96,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "inside-right",
+     "x": 112,
+     "y": 32,
+     "collision": "solid"
+    },
+    {
+     "id": "underside0",
+     "x": 0,
+     "y": 48,
+     "collision": "solid"
+    },
+    {
+     "id": "underside1",
+     "x": 16,
+     "y": 48,
+     "collision": "solid"
+    },
+    {
+     "id": "underside2",
+     "x": 32,
+     "y": 48,
+     "collision": "solid"
+    },
+    {
+     "id": "underside3",
+     "x": 48,
+     "y": 48,
+     "collision": "solid"
+    },
+    {
+     "id": "damaged0",
+     "x": 64,
+     "y": 48,
+     "collision": "solid"
+    },
+    {
+     "id": "damaged1",
+     "x": 80,
+     "y": 48,
+     "collision": "solid"
+    },
+    {
+     "id": "slope-up",
+     "x": 96,
+     "y": 48,
+     "collision": "slope"
+    },
+    {
+     "id": "slope-down",
+     "x": 112,
+     "y": 48,
+     "collision": "slope"
+    }
+   ]
+  },
+  "platform": {
+   "file": "tiles-platform.png",
+   "tiles": [
+    {
+     "id": "boards0",
+     "x": 0,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "boards1",
+     "x": 16,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "boards2",
+     "x": 32,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "boards3",
+     "x": 48,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "cast0",
+     "x": 64,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "cast1",
+     "x": 80,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "cast2",
+     "x": 96,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "cast3",
+     "x": 112,
+     "y": 0,
+     "collision": "one-way"
+    },
+    {
+     "id": "rail0",
+     "x": 0,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "rail1",
+     "x": 16,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "rail2",
+     "x": 32,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "rail3",
+     "x": 48,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "rail-end-right",
+     "x": 64,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "rail-end-left",
+     "x": 80,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "plank-end-right",
+     "x": 96,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "plank-end-left",
+     "x": 112,
+     "y": 16,
+     "collision": "one-way"
+    },
+    {
+     "id": "steel-end-right",
+     "x": 0,
+     "y": 32,
+     "collision": "one-way"
+    },
+    {
+     "id": "steel-end-left",
+     "x": 16,
+     "y": 32,
+     "collision": "one-way"
+    },
+    {
+     "id": "track-up-top",
+     "x": 32,
+     "y": 32,
+     "collision": "one-way slope"
+    },
+    {
+     "id": "track-up-foot",
+     "x": 48,
+     "y": 32,
+     "collision": "scenery"
+    },
+    {
+     "id": "track-down-top",
+     "x": 64,
+     "y": 32,
+     "collision": "one-way slope"
+    },
+    {
+     "id": "track-down-foot",
+     "x": 80,
+     "y": 32,
+     "collision": "scenery"
+    },
+    {
+     "id": "ledge-up-top",
+     "x": 96,
+     "y": 32,
+     "collision": "one-way slope"
+    },
+    {
+     "id": "ledge-up-foot",
+     "x": 112,
+     "y": 32,
+     "collision": "scenery"
+    },
+    {
+     "id": "ledge-down-top",
+     "x": 0,
+     "y": 48,
+     "collision": "one-way slope"
+    },
+    {
+     "id": "ledge-down-foot",
+     "x": 16,
+     "y": 48,
+     "collision": "scenery"
+    },
+    {
+     "id": "broken0",
+     "x": 32,
+     "y": 48,
+     "collision": "one-way"
+    },
+    {
+     "id": "broken1",
+     "x": 48,
+     "y": 48,
+     "collision": "one-way"
+    },
+    {
+     "id": "broken2",
+     "x": 64,
+     "y": 48,
+     "collision": "one-way"
+    },
+    {
+     "id": "post0",
+     "x": 80,
+     "y": 48,
+     "collision": "scenery"
+    },
+    {
+     "id": "post1",
+     "x": 96,
+     "y": 48,
+     "collision": "scenery"
+    },
+    {
+     "id": "post2",
+     "x": 112,
+     "y": 48,
+     "collision": "scenery"
+    }
+   ]
+  },
+  "ladder": {
+   "file": "tiles-ladder.png",
+   "tiles": [
+    {
+     "id": "ladder0-left",
+     "x": 0,
+     "y": 0,
+     "collision": "climb"
+    },
+    {
+     "id": "ladder0-right",
+     "x": 16,
+     "y": 0,
+     "collision": "climb"
+    },
+    {
+     "id": "ladder1-left",
+     "x": 32,
+     "y": 0,
+     "collision": "climb"
+    },
+    {
+     "id": "ladder1-right",
+     "x": 48,
+     "y": 0,
+     "collision": "climb"
+    },
+    {
+     "id": "ladder2-left",
+     "x": 64,
+     "y": 0,
+     "collision": "climb"
+    },
+    {
+     "id": "ladder2-right",
+     "x": 80,
+     "y": 0,
+     "collision": "climb"
+    },
+    {
+     "id": "chain0",
+     "x": 96,
+     "y": 0,
+     "collision": "climb"
+    },
+    {
+     "id": "chain1",
+     "x": 112,
+     "y": 0,
+     "collision": "climb"
+    }
+   ]
+  }
+ }
+}

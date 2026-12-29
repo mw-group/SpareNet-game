@@ -1,0 +1,3343 @@
+{
+  "size": [
+    7136,
+    360
+  ],
+  "view": [
+    640,
+    360
+  ],
+  "grid": 16,
+  "coordinates": "top-left px, y down, draw by ascending z then list order, repeat counts in cells or frames",
+  "route": {
+    "start": [
+      7040,
+      256
+    ],
+    "finish": [
+      155,
+      154
+    ],
+    "direction": "left",
+    "fork": [
+      6471,
+      256
+    ],
+    "join": [
+      2276,
+      256
+    ],
+    "above": {
+      "surfaces": [
+        "roof",
+        "one-way"
+      ],
+      "duck": [
+        [
+          "semaphore",
+          6263,
+          6342,
+          81
+        ],
+        [
+          "semaphore",
+          5425,
+          5504,
+          81
+        ],
+        [
+          "wire",
+          5910,
+          6134,
+          78
+        ],
+        [
+          "catenary",
+          4656,
+          5008,
+          82
+        ],
+        [
+          "tunnel",
+          3816,
+          4440,
+          88
+        ],
+        [
+          "wire",
+          2709,
+          2933,
+          78
+        ],
+        [
+          "semaphore",
+          2401,
+          2480,
+          81
+        ]
+      ]
+    },
+    "below": {
+      "surfaces": [
+        "deck"
+      ],
+      "doors": [
+        2319,
+        2768,
+        2863,
+        3216,
+        3759,
+        4080,
+        4175,
+        4560,
+        4655,
+        5136,
+        6095,
+        6448
+      ],
+      "racks": [
+        [
+          "passenger",
+          4690,
+          168
+        ],
+        [
+          "passenger",
+          4828,
+          168
+        ],
+        [
+          "passenger",
+          4966,
+          168
+        ],
+        [
+          "sleeper",
+          2358,
+          168
+        ],
+        [
+          "sleeper",
+          2496,
+          168
+        ]
+      ]
+    },
+    "ladders": [
+      [
+        2276,
+        121,
+        265
+      ],
+      [
+        2826,
+        121,
+        265
+      ],
+      [
+        3267,
+        121,
+        265
+      ],
+      [
+        3711,
+        121,
+        265
+      ],
+      [
+        4130,
+        121,
+        265
+      ],
+      [
+        4608,
+        121,
+        265
+      ],
+      [
+        5183,
+        121,
+        265
+      ],
+      [
+        5667,
+        121,
+        265
+      ],
+      [
+        6050,
+        121,
+        265
+      ],
+      [
+        6471,
+        121,
+        265
+      ],
+      [
+        6770,
+        112,
+        256
+      ]
+    ]
+  },
+  "surfaces": [
+    [
+      544,
+      832,
+      256,
+      "boss-1",
+      "deck"
+    ],
+    [
+      832,
+      1120,
+      256,
+      "boss-2",
+      "deck"
+    ],
+    [
+      1120,
+      1408,
+      256,
+      "boss-3",
+      "deck"
+    ],
+    [
+      1408,
+      1696,
+      256,
+      "boss-4",
+      "deck"
+    ],
+    [
+      1696,
+      1984,
+      256,
+      "boss-5",
+      "deck"
+    ],
+    [
+      1984,
+      2272,
+      256,
+      "boss-6",
+      "deck"
+    ],
+    [
+      2272,
+      2816,
+      256,
+      "sleeper",
+      "deck"
+    ],
+    [
+      2284,
+      2804,
+      128,
+      "sleeper",
+      "roof"
+    ],
+    [
+      2816,
+      3264,
+      256,
+      "prison",
+      "deck"
+    ],
+    [
+      2828,
+      3252,
+      128,
+      "prison",
+      "roof"
+    ],
+    [
+      3264,
+      3712,
+      256,
+      "gun",
+      "deck"
+    ],
+    [
+      3712,
+      4128,
+      256,
+      "ammunition",
+      "deck"
+    ],
+    [
+      3724,
+      4116,
+      128,
+      "ammunition",
+      "roof"
+    ],
+    [
+      4128,
+      4608,
+      256,
+      "kitchen",
+      "deck"
+    ],
+    [
+      4140,
+      4596,
+      128,
+      "kitchen",
+      "roof"
+    ],
+    [
+      4608,
+      5184,
+      256,
+      "passenger",
+      "deck"
+    ],
+    [
+      4620,
+      5172,
+      128,
+      "passenger",
+      "roof"
+    ],
+    [
+      5184,
+      5664,
+      256,
+      "flat",
+      "deck"
+    ],
+    [
+      5664,
+      6048,
+      256,
+      "coal",
+      "deck"
+    ],
+    [
+      6048,
+      6496,
+      256,
+      "guard",
+      "deck"
+    ],
+    [
+      6060,
+      6484,
+      128,
+      "guard",
+      "roof"
+    ],
+    [
+      93,
+      407,
+      154,
+      "engine",
+      "boiler"
+    ],
+    [
+      381,
+      511,
+      120,
+      "engine",
+      "cab"
+    ],
+    [
+      494,
+      544,
+      256,
+      "engine",
+      "step"
+    ],
+    [
+      3184,
+      3328,
+      128,
+      "walkway",
+      "one-way"
+    ],
+    [
+      3584,
+      3728,
+      128,
+      "walkway",
+      "one-way"
+    ],
+    [
+      5408,
+      5504,
+      128,
+      "walkway",
+      "one-way"
+    ],
+    [
+      5648,
+      5792,
+      128,
+      "walkway",
+      "one-way"
+    ],
+    [
+      5904,
+      6048,
+      128,
+      "walkway",
+      "one-way"
+    ],
+    [
+      3453,
+      3520,
+      119,
+      "gun",
+      "one-way"
+    ],
+    [
+      5278,
+      5394,
+      131,
+      "flat",
+      "one-way"
+    ],
+    [
+      5511,
+      5621,
+      131,
+      "flat",
+      "one-way"
+    ],
+    [
+      5782,
+      5920,
+      145,
+      "coal",
+      "one-way"
+    ],
+    [
+      6496,
+      7136,
+      256,
+      "station",
+      "platform"
+    ],
+    [
+      6505,
+      6779,
+      101,
+      "station-canopy",
+      "one-way"
+    ]
+  ],
+  "events": [
+    {
+      "kind": "vehicle",
+      "asset": "ski-bike",
+      "position": [
+        6574,
+        256
+      ]
+    },
+    {
+      "kind": "viaduct",
+      "span": [
+        4640,
+        5792
+      ]
+    },
+    {
+      "kind": "tunnel",
+      "span": [
+        3816,
+        4440
+      ]
+    },
+    {
+      "kind": "train-jump",
+      "gap": [
+        3200,
+        3584
+      ],
+      "lift": 40
+    },
+    {
+      "kind": "ice-lake",
+      "span": [
+        544,
+        2272
+      ]
+    },
+    {
+      "kind": "boss-ground",
+      "span": [
+        544,
+        2272
+      ],
+      "destroyFromRear": [
+        "boss-6",
+        "boss-5",
+        "boss-4",
+        "boss-3",
+        "boss-2",
+        "boss-1"
+      ],
+      "swapSuffix": "-destroyed"
+    },
+    {
+      "kind": "save-point",
+      "position": [
+        2364,
+        256
+      ]
+    },
+    {
+      "kind": "save-point",
+      "position": [
+        3685,
+        256
+      ]
+    },
+    {
+      "kind": "save-point",
+      "position": [
+        5156,
+        256
+      ]
+    },
+    {
+      "kind": "prisoner-post",
+      "position": [
+        2756,
+        256
+      ]
+    },
+    {
+      "kind": "prisoner-post",
+      "position": [
+        2949,
+        256
+      ]
+    },
+    {
+      "kind": "prisoner-post",
+      "position": [
+        6502,
+        256
+      ]
+    }
+  ],
+  "fights": [
+    {
+      "trigger": 7030,
+      "kind": "depot",
+      "ground": [
+        6496,
+        7136
+      ],
+      "foes": [
+        "rifle",
+        "sabre",
+        "grenade"
+      ]
+    },
+    {
+      "trigger": 6420,
+      "kind": "guard",
+      "ground": [
+        6048,
+        6496
+      ],
+      "foes": [
+        "shield",
+        "rifle"
+      ]
+    },
+    {
+      "trigger": 5860,
+      "kind": "viaduct",
+      "ground": [
+        5184,
+        6048
+      ],
+      "foes": [
+        "launcher",
+        "rifle"
+      ]
+    },
+    {
+      "trigger": 5160,
+      "kind": "dining",
+      "ground": [
+        4608,
+        5184
+      ],
+      "foes": [
+        "sabre",
+        "rifle"
+      ]
+    },
+    {
+      "trigger": 4500,
+      "kind": "tunnel",
+      "ground": [
+        3816,
+        4440
+      ],
+      "foes": [
+        "shield",
+        "grenade"
+      ]
+    },
+    {
+      "trigger": 3700,
+      "kind": "middle-boss",
+      "ground": [
+        3264,
+        3712
+      ],
+      "foes": [
+        "rail cannon",
+        "gun crew"
+      ]
+    },
+    {
+      "trigger": 3212,
+      "kind": "rescue",
+      "ground": [
+        2816,
+        3264
+      ],
+      "foes": [
+        "rifle",
+        "shield"
+      ]
+    },
+    {
+      "trigger": 2772,
+      "kind": "sleeper",
+      "ground": [
+        2272,
+        2816
+      ],
+      "foes": [
+        "sabre",
+        "grenade"
+      ]
+    },
+    {
+      "trigger": 2272,
+      "kind": "boss",
+      "ground": [
+        544,
+        2272
+      ],
+      "foes": [
+        "armoured pursuer"
+      ]
+    },
+    {
+      "trigger": 543,
+      "kind": "cab",
+      "ground": [
+        0,
+        544
+      ],
+      "foes": [
+        "grenade",
+        "rifle"
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "asset": "sky",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "repeat": [
+        6,
+        1
+      ],
+      "wrapX": true
+    },
+    {
+      "asset": "sun",
+      "x": 1343,
+      "y": 39,
+      "z": 1,
+      "unique": true
+    },
+    {
+      "asset": "far",
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "repeat": [
+        4,
+        1
+      ],
+      "wrapX": true
+    },
+    {
+      "asset": "middle",
+      "x": 0,
+      "y": 0,
+      "z": 4,
+      "repeat": [
+        3,
+        1
+      ],
+      "wrapX": true
+    },
+    {
+      "asset": "sun-reflection",
+      "x": 1333,
+      "y": 166,
+      "z": 5,
+      "unique": true
+    },
+    {
+      "asset": "water",
+      "x": 1160,
+      "y": 188,
+      "z": 5,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 1420,
+      "y": 188,
+      "z": 5,
+      "frame": 4
+    },
+    {
+      "asset": "water",
+      "x": 3056,
+      "y": 320,
+      "z": 5,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 3360,
+      "y": 320,
+      "z": 5,
+      "frame": 0
+    },
+    {
+      "asset": "water",
+      "x": 3500,
+      "y": 320,
+      "z": 5,
+      "frame": 4
+    },
+    {
+      "asset": "water",
+      "x": 5696,
+      "y": 320,
+      "z": 5,
+      "frame": 0
+    },
+    {
+      "asset": "near-back",
+      "x": 0,
+      "y": 0,
+      "z": 6,
+      "repeat": [
+        3,
+        1
+      ],
+      "wrapX": true
+    },
+    {
+      "asset": "magpie",
+      "x": 1209,
+      "y": 31,
+      "z": 7,
+      "frame": 1
+    },
+    {
+      "asset": "magpie",
+      "x": 1468,
+      "y": 50,
+      "z": 7,
+      "frame": 4
+    },
+    {
+      "asset": "magpie",
+      "x": 3202,
+      "y": 24,
+      "z": 7,
+      "frame": 2
+    },
+    {
+      "asset": "magpie",
+      "x": 5229,
+      "y": 51,
+      "z": 7,
+      "frame": 5
+    },
+    {
+      "asset": "magpie",
+      "x": 6520,
+      "y": 22,
+      "z": 7,
+      "frame": 0
+    },
+    {
+      "asset": "magpie",
+      "x": 6700,
+      "y": 42,
+      "z": 7,
+      "frame": 4
+    },
+    {
+      "asset": "viaduct",
+      "x": 4640,
+      "y": 200,
+      "z": 9
+    },
+    {
+      "asset": "viaduct",
+      "x": 4928,
+      "y": 200,
+      "z": 9
+    },
+    {
+      "asset": "viaduct",
+      "x": 5216,
+      "y": 200,
+      "z": 9
+    },
+    {
+      "asset": "viaduct",
+      "x": 5504,
+      "y": 200,
+      "z": 9
+    },
+    {
+      "asset": "bridge-destroyed",
+      "x": 3088,
+      "y": 200,
+      "z": 9,
+      "intact": "bridge"
+    },
+    {
+      "asset": "snowfall",
+      "x": 0,
+      "y": 0,
+      "z": 11,
+      "repeat": [
+        45,
+        3
+      ],
+      "frame": 3
+    },
+    {
+      "asset": "tunnel",
+      "x": 3816,
+      "y": 0,
+      "z": 12
+    },
+    {
+      "asset": "telegraph",
+      "x": 2699,
+      "y": 6,
+      "z": 13
+    },
+    {
+      "asset": "telegraph",
+      "x": 2911,
+      "y": 6,
+      "z": 13
+    },
+    {
+      "asset": "telegraph",
+      "x": 5900,
+      "y": 6,
+      "z": 13
+    },
+    {
+      "asset": "telegraph",
+      "x": 6112,
+      "y": 6,
+      "z": 13
+    },
+    {
+      "asset": "wire",
+      "x": 2709,
+      "y": 43,
+      "z": 14
+    },
+    {
+      "asset": "wire",
+      "x": 5910,
+      "y": 43,
+      "z": 14
+    },
+    {
+      "asset": "semaphore",
+      "x": 2398,
+      "y": 0,
+      "z": 15
+    },
+    {
+      "asset": "semaphore",
+      "x": 5422,
+      "y": 0,
+      "z": 15
+    },
+    {
+      "asset": "semaphore",
+      "x": 6260,
+      "y": 0,
+      "z": 15
+    },
+    {
+      "asset": "semaphore",
+      "x": 921,
+      "y": 0,
+      "z": 15
+    },
+    {
+      "asset": "catenary",
+      "x": 1733,
+      "y": 0,
+      "z": 15
+    },
+    {
+      "asset": "catenary",
+      "x": 4656,
+      "y": 0,
+      "z": 15
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 0,
+      "y": 320,
+      "z": 20,
+      "tile": 24,
+      "repeat": [
+        200,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3072,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3072,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3088,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3088,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3104,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3104,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3120,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3120,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3136,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3136,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3152,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3152,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3168,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3168,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3184,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3184,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 3584,
+      "y": 320,
+      "z": 20,
+      "tile": 24,
+      "repeat": [
+        182,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 6464,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 6464,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 6480,
+      "y": 336,
+      "z": 20,
+      "tile": 26,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "tiles-iron",
+      "x": 6480,
+      "y": 352,
+      "z": 20,
+      "tile": 9,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    {
+      "asset": "rail-span",
+      "x": 0,
+      "y": 320,
+      "z": 21,
+      "repeat": [
+        16,
+        1
+      ]
+    },
+    {
+      "asset": "rail-span",
+      "x": 3584,
+      "y": 320,
+      "z": 21,
+      "repeat": [
+        15,
+        1
+      ]
+    },
+    {
+      "asset": "water-tower",
+      "x": 6701,
+      "y": 43,
+      "z": 22
+    },
+    {
+      "asset": "station-clockhouse",
+      "x": 6799,
+      "y": 0,
+      "z": 24
+    },
+    {
+      "asset": "walk-144",
+      "x": 3184,
+      "y": 128,
+      "z": 27
+    },
+    {
+      "asset": "walk-144",
+      "x": 3584,
+      "y": 128,
+      "z": 27
+    },
+    {
+      "asset": "walk-96",
+      "x": 5408,
+      "y": 128,
+      "z": 27
+    },
+    {
+      "asset": "walk-144",
+      "x": 5648,
+      "y": 128,
+      "z": 27
+    },
+    {
+      "asset": "walk-144",
+      "x": 5904,
+      "y": 128,
+      "z": 27
+    },
+    {
+      "asset": "pennant",
+      "x": 6772,
+      "y": 43,
+      "z": 27,
+      "frame": 3
+    },
+    {
+      "asset": "pennant",
+      "x": 549,
+      "y": 158,
+      "z": 28,
+      "frame": 5,
+      "parent": "boss-1"
+    },
+    {
+      "asset": "pennant",
+      "x": 2204,
+      "y": 158,
+      "z": 28,
+      "frame": 4,
+      "parent": "boss-6"
+    },
+    {
+      "asset": "pennant",
+      "x": 4476,
+      "y": 74,
+      "z": 28,
+      "frame": 4
+    },
+    {
+      "asset": "pennant",
+      "x": 6391,
+      "y": 74,
+      "z": 28,
+      "frame": 7
+    },
+    {
+      "asset": "station-canopy",
+      "x": 6502,
+      "y": 96,
+      "z": 28
+    },
+    {
+      "asset": "steam",
+      "x": 295,
+      "y": 30,
+      "z": 29,
+      "frame": 7
+    },
+    {
+      "asset": "steam",
+      "x": 89,
+      "y": 199,
+      "z": 29,
+      "frame": 0
+    },
+    {
+      "asset": "engine",
+      "x": 0,
+      "y": 96,
+      "z": 30,
+      "interior": "engine-inside"
+    },
+    {
+      "asset": "boss-1",
+      "x": 544,
+      "y": 96,
+      "z": 30,
+      "wreck": "boss-1-destroyed"
+    },
+    {
+      "asset": "boss-2",
+      "x": 832,
+      "y": 96,
+      "z": 30,
+      "wreck": "boss-2-destroyed"
+    },
+    {
+      "asset": "boss-3",
+      "x": 1120,
+      "y": 96,
+      "z": 30,
+      "wreck": "boss-3-destroyed"
+    },
+    {
+      "asset": "boss-4",
+      "x": 1408,
+      "y": 96,
+      "z": 30,
+      "wreck": "boss-4-destroyed"
+    },
+    {
+      "asset": "boss-5",
+      "x": 1696,
+      "y": 96,
+      "z": 30,
+      "wreck": "boss-5-destroyed"
+    },
+    {
+      "asset": "boss-6",
+      "x": 1984,
+      "y": 96,
+      "z": 30,
+      "wreck": "boss-6-destroyed"
+    },
+    {
+      "asset": "sleeper",
+      "x": 2272,
+      "y": 96,
+      "z": 30,
+      "exterior": "sleeper-outside"
+    },
+    {
+      "asset": "prison",
+      "x": 2816,
+      "y": 96,
+      "z": 30,
+      "exterior": "prison-outside"
+    },
+    {
+      "asset": "gun",
+      "x": 3264,
+      "y": 96,
+      "z": 30
+    },
+    {
+      "asset": "ammunition",
+      "x": 3712,
+      "y": 96,
+      "z": 30,
+      "exterior": "ammunition-outside"
+    },
+    {
+      "asset": "kitchen",
+      "x": 4128,
+      "y": 96,
+      "z": 30,
+      "exterior": "kitchen-outside"
+    },
+    {
+      "asset": "passenger",
+      "x": 4608,
+      "y": 96,
+      "z": 30,
+      "exterior": "passenger-outside"
+    },
+    {
+      "asset": "flat",
+      "x": 5184,
+      "y": 96,
+      "z": 30
+    },
+    {
+      "asset": "coal",
+      "x": 5664,
+      "y": 96,
+      "z": 30
+    },
+    {
+      "asset": "guard",
+      "x": 6048,
+      "y": 96,
+      "z": 30,
+      "exterior": "guard-outside"
+    },
+    {
+      "asset": "running-gear",
+      "x": 165,
+      "y": 239,
+      "z": 33,
+      "frame": 0
+    },
+    {
+      "asset": "kettle-steam",
+      "x": 4267,
+      "y": 156,
+      "z": 35,
+      "frame": 3
+    },
+    {
+      "asset": "station-platform",
+      "x": 6496,
+      "y": 256,
+      "z": 39
+    },
+    {
+      "asset": "cover",
+      "x": 636,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-1"
+    },
+    {
+      "asset": "cover",
+      "x": 1173,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-3"
+    },
+    {
+      "asset": "cover",
+      "x": 1860,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-5"
+    },
+    {
+      "asset": "crate",
+      "x": 998,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-2"
+    },
+    {
+      "asset": "crate",
+      "x": 1479,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-4"
+    },
+    {
+      "asset": "crate",
+      "x": 2080,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-6"
+    },
+    {
+      "asset": "barrel",
+      "x": 843,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-2"
+    },
+    {
+      "asset": "barrel",
+      "x": 1708,
+      "y": 208,
+      "z": 40,
+      "parent": "boss-5"
+    },
+    {
+      "asset": "prisoner-post",
+      "x": 2734,
+      "y": 160,
+      "z": 40
+    },
+    {
+      "asset": "prisoner-post",
+      "x": 2927,
+      "y": 160,
+      "z": 40
+    },
+    {
+      "asset": "prisoner-post",
+      "x": 6480,
+      "y": 160,
+      "z": 40
+    },
+    {
+      "asset": "save-point",
+      "x": 2336,
+      "y": 156,
+      "z": 40
+    },
+    {
+      "asset": "save-point",
+      "x": 3657,
+      "y": 156,
+      "z": 40
+    },
+    {
+      "asset": "save-point",
+      "x": 5128,
+      "y": 156,
+      "z": 40
+    },
+    {
+      "asset": "roof-hatch",
+      "x": 2564,
+      "y": 108,
+      "z": 40
+    },
+    {
+      "asset": "roof-hatch",
+      "x": 4886,
+      "y": 108,
+      "z": 40
+    },
+    {
+      "asset": "roof-hatch",
+      "x": 6145,
+      "y": 108,
+      "z": 40
+    },
+    {
+      "asset": "case",
+      "x": 2452,
+      "y": 231,
+      "z": 40
+    },
+    {
+      "asset": "valise",
+      "x": 2710,
+      "y": 103,
+      "z": 40
+    },
+    {
+      "asset": "toolbox",
+      "x": 2786,
+      "y": 231,
+      "z": 40
+    },
+    {
+      "asset": "shell-rack",
+      "x": 3353,
+      "y": 210,
+      "z": 40
+    },
+    {
+      "asset": "barrel",
+      "x": 3765,
+      "y": 208,
+      "z": 40
+    },
+    {
+      "asset": "crate",
+      "x": 3846,
+      "y": 208,
+      "z": 40
+    },
+    {
+      "asset": "milk-can",
+      "x": 4561,
+      "y": 217,
+      "z": 40
+    },
+    {
+      "asset": "milk-can",
+      "x": 4533,
+      "y": 217,
+      "z": 40
+    },
+    {
+      "asset": "case",
+      "x": 5030,
+      "y": 231,
+      "z": 40
+    },
+    {
+      "asset": "valise",
+      "x": 4991,
+      "y": 231,
+      "z": 40
+    },
+    {
+      "asset": "mail-cart",
+      "x": 5194,
+      "y": 195,
+      "z": 40
+    },
+    {
+      "asset": "coal-scuttle",
+      "x": 5840,
+      "y": 221,
+      "z": 40
+    },
+    {
+      "asset": "coal-shovel",
+      "x": 5856,
+      "y": 188,
+      "z": 40
+    },
+    {
+      "asset": "toolbox",
+      "x": 6036,
+      "y": 231,
+      "z": 40
+    },
+    {
+      "asset": "bench",
+      "x": 7015,
+      "y": 214,
+      "z": 40
+    },
+    {
+      "asset": "mail-cart",
+      "x": 6872,
+      "y": 195,
+      "z": 40
+    },
+    {
+      "asset": "case",
+      "x": 6831,
+      "y": 231,
+      "z": 40
+    },
+    {
+      "asset": "yard-lamp",
+      "x": 7100,
+      "y": 148,
+      "z": 40
+    },
+    {
+      "asset": "warning-sign",
+      "x": 6827,
+      "y": 172,
+      "z": 40
+    },
+    {
+      "asset": "switch",
+      "x": 6512,
+      "y": 214,
+      "z": 40
+    },
+    {
+      "asset": "smoke",
+      "x": 99,
+      "y": -5,
+      "z": 42,
+      "frame": 4
+    },
+    {
+      "asset": "ski-bike",
+      "x": 6574,
+      "y": 178,
+      "z": 43,
+      "frame": 2
+    },
+    {
+      "asset": "light",
+      "x": 7114,
+      "y": 157,
+      "z": 44,
+      "frame": 3
+    },
+    {
+      "asset": "sparks",
+      "x": 653,
+      "y": 291,
+      "z": 45,
+      "frame": 2,
+      "parent": "boss-1"
+    },
+    {
+      "asset": "sparks",
+      "x": 783,
+      "y": 291,
+      "z": 45,
+      "frame": 6,
+      "parent": "boss-1"
+    },
+    {
+      "asset": "sparks",
+      "x": 941,
+      "y": 291,
+      "z": 45,
+      "frame": 4,
+      "parent": "boss-2"
+    },
+    {
+      "asset": "sparks",
+      "x": 1071,
+      "y": 291,
+      "z": 45,
+      "frame": 0,
+      "parent": "boss-2"
+    },
+    {
+      "asset": "sparks",
+      "x": 1229,
+      "y": 291,
+      "z": 45,
+      "frame": 6,
+      "parent": "boss-3"
+    },
+    {
+      "asset": "sparks",
+      "x": 1359,
+      "y": 291,
+      "z": 45,
+      "frame": 2,
+      "parent": "boss-3"
+    },
+    {
+      "asset": "sparks",
+      "x": 1517,
+      "y": 291,
+      "z": 45,
+      "frame": 0,
+      "parent": "boss-4"
+    },
+    {
+      "asset": "sparks",
+      "x": 1647,
+      "y": 291,
+      "z": 45,
+      "frame": 4,
+      "parent": "boss-4"
+    },
+    {
+      "asset": "sparks",
+      "x": 1805,
+      "y": 291,
+      "z": 45,
+      "frame": 2,
+      "parent": "boss-5"
+    },
+    {
+      "asset": "sparks",
+      "x": 1935,
+      "y": 291,
+      "z": 45,
+      "frame": 6,
+      "parent": "boss-5"
+    },
+    {
+      "asset": "sparks",
+      "x": 2093,
+      "y": 291,
+      "z": 45,
+      "frame": 4,
+      "parent": "boss-6"
+    },
+    {
+      "asset": "sparks",
+      "x": 2223,
+      "y": 291,
+      "z": 45,
+      "frame": 0,
+      "parent": "boss-6"
+    },
+    {
+      "asset": "sparks",
+      "x": 2381,
+      "y": 291,
+      "z": 45,
+      "frame": 6
+    },
+    {
+      "asset": "sparks",
+      "x": 2767,
+      "y": 291,
+      "z": 45,
+      "frame": 2
+    },
+    {
+      "asset": "sparks",
+      "x": 2925,
+      "y": 291,
+      "z": 45,
+      "frame": 0
+    },
+    {
+      "asset": "sparks",
+      "x": 3215,
+      "y": 291,
+      "z": 45,
+      "frame": 4
+    },
+    {
+      "asset": "sparks",
+      "x": 3821,
+      "y": 291,
+      "z": 45,
+      "frame": 0
+    },
+    {
+      "asset": "sparks",
+      "x": 4079,
+      "y": 291,
+      "z": 45,
+      "frame": 4
+    },
+    {
+      "asset": "sparks",
+      "x": 4237,
+      "y": 291,
+      "z": 45,
+      "frame": 2
+    },
+    {
+      "asset": "sparks",
+      "x": 4559,
+      "y": 291,
+      "z": 45,
+      "frame": 6
+    },
+    {
+      "asset": "sparks",
+      "x": 4717,
+      "y": 291,
+      "z": 45,
+      "frame": 0
+    },
+    {
+      "asset": "sparks",
+      "x": 5135,
+      "y": 291,
+      "z": 45,
+      "frame": 4
+    },
+    {
+      "asset": "sparks",
+      "x": 5293,
+      "y": 291,
+      "z": 45,
+      "frame": 4
+    },
+    {
+      "asset": "sparks",
+      "x": 5615,
+      "y": 291,
+      "z": 45,
+      "frame": 0
+    },
+    {
+      "asset": "sparks",
+      "x": 5773,
+      "y": 291,
+      "z": 45,
+      "frame": 2
+    },
+    {
+      "asset": "sparks",
+      "x": 5999,
+      "y": 291,
+      "z": 45,
+      "frame": 6
+    },
+    {
+      "asset": "sparks",
+      "x": 6157,
+      "y": 291,
+      "z": 45,
+      "frame": 2
+    },
+    {
+      "asset": "sparks",
+      "x": 6447,
+      "y": 291,
+      "z": 45,
+      "frame": 6
+    },
+    {
+      "asset": "ladder",
+      "x": 2260,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 2810,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 3251,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 3695,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 4114,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 4592,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 5167,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 5651,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 6034,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 6455,
+      "y": 121,
+      "z": 48
+    },
+    {
+      "asset": "ladder",
+      "x": 6754,
+      "y": 112,
+      "z": 48
+    },
+    {
+      "asset": "hare",
+      "x": 7066,
+      "y": 178,
+      "z": 50,
+      "frame": 3
+    },
+    {
+      "asset": "snowfall",
+      "x": 0,
+      "y": 12,
+      "z": 59,
+      "frame": 0
+    },
+    {
+      "asset": "snowfall",
+      "x": 253,
+      "y": 12,
+      "z": 59,
+      "frame": 1
+    },
+    {
+      "asset": "snowfall",
+      "x": 506,
+      "y": 12,
+      "z": 59,
+      "frame": 2
+    },
+    {
+      "asset": "snowfall",
+      "x": 759,
+      "y": 12,
+      "z": 59,
+      "frame": 3
+    },
+    {
+      "asset": "snowfall",
+      "x": 1012,
+      "y": 12,
+      "z": 59,
+      "frame": 4
+    },
+    {
+      "asset": "snowfall",
+      "x": 1265,
+      "y": 12,
+      "z": 59,
+      "frame": 5
+    },
+    {
+      "asset": "snowfall",
+      "x": 1518,
+      "y": 12,
+      "z": 59,
+      "frame": 6
+    },
+    {
+      "asset": "snowfall",
+      "x": 1771,
+      "y": 12,
+      "z": 59,
+      "frame": 7
+    },
+    {
+      "asset": "snowfall",
+      "x": 2024,
+      "y": 12,
+      "z": 59,
+      "frame": 8
+    },
+    {
+      "asset": "snowfall",
+      "x": 2277,
+      "y": 12,
+      "z": 59,
+      "frame": 9
+    },
+    {
+      "asset": "snowfall",
+      "x": 2530,
+      "y": 12,
+      "z": 59,
+      "frame": 10
+    },
+    {
+      "asset": "snowfall",
+      "x": 2783,
+      "y": 12,
+      "z": 59,
+      "frame": 11
+    },
+    {
+      "asset": "snowfall",
+      "x": 3036,
+      "y": 12,
+      "z": 59,
+      "frame": 0
+    },
+    {
+      "asset": "snowfall",
+      "x": 3289,
+      "y": 12,
+      "z": 59,
+      "frame": 1
+    },
+    {
+      "asset": "snowfall",
+      "x": 3542,
+      "y": 12,
+      "z": 59,
+      "frame": 2
+    },
+    {
+      "asset": "snowfall",
+      "x": 4554,
+      "y": 12,
+      "z": 59,
+      "frame": 6
+    },
+    {
+      "asset": "snowfall",
+      "x": 4807,
+      "y": 12,
+      "z": 59,
+      "frame": 7
+    },
+    {
+      "asset": "snowfall",
+      "x": 5060,
+      "y": 12,
+      "z": 59,
+      "frame": 8
+    },
+    {
+      "asset": "snowfall",
+      "x": 5313,
+      "y": 12,
+      "z": 59,
+      "frame": 9
+    },
+    {
+      "asset": "snowfall",
+      "x": 5566,
+      "y": 12,
+      "z": 59,
+      "frame": 10
+    },
+    {
+      "asset": "snowfall",
+      "x": 5819,
+      "y": 12,
+      "z": 59,
+      "frame": 11
+    },
+    {
+      "asset": "snowfall",
+      "x": 6072,
+      "y": 12,
+      "z": 59,
+      "frame": 0
+    },
+    {
+      "asset": "snowfall",
+      "x": 6325,
+      "y": 12,
+      "z": 59,
+      "frame": 1
+    },
+    {
+      "asset": "snowfall",
+      "x": 6578,
+      "y": 12,
+      "z": 59,
+      "frame": 2
+    },
+    {
+      "asset": "snowfall",
+      "x": 6831,
+      "y": 12,
+      "z": 59,
+      "frame": 3
+    },
+    {
+      "asset": "snowfall",
+      "x": 7084,
+      "y": 12,
+      "z": 59,
+      "frame": 4
+    },
+    {
+      "asset": "tunnel-lintel",
+      "x": 3816,
+      "y": 0,
+      "z": 60
+    },
+    {
+      "asset": "front",
+      "x": 0,
+      "y": 0,
+      "z": 80,
+      "repeat": [
+        3,
+        1
+      ],
+      "wrapX": true
+    }
+  ],
+  "assets": {
+    "sky": {
+      "size": [
+        1280,
+        360
+      ],
+      "group": "depth",
+      "speed": 0.04
+    },
+    "far": {
+      "size": [
+        1920,
+        360
+      ],
+      "group": "depth",
+      "speed": 0.16
+    },
+    "middle": {
+      "size": [
+        2560,
+        360
+      ],
+      "group": "depth",
+      "speed": 0.33
+    },
+    "near-back": {
+      "size": [
+        3200,
+        360
+      ],
+      "group": "depth",
+      "speed": 0.65
+    },
+    "sun": {
+      "size": [
+        82,
+        60
+      ],
+      "group": "depth"
+    },
+    "sun-reflection": {
+      "size": [
+        96,
+        55
+      ],
+      "group": "depth"
+    },
+    "station-clockhouse": {
+      "size": [
+        304,
+        256
+      ],
+      "group": "landmark"
+    },
+    "station-canopy": {
+      "size": [
+        282,
+        160
+      ],
+      "group": "landmark"
+    },
+    "water-tower": {
+      "size": [
+        146,
+        213
+      ],
+      "group": "landmark"
+    },
+    "semaphore": {
+      "size": [
+        107,
+        320
+      ],
+      "group": "landmark"
+    },
+    "catenary": {
+      "size": [
+        352,
+        320
+      ],
+      "group": "landmark"
+    },
+    "tunnel": {
+      "size": [
+        624,
+        360
+      ],
+      "group": "landmark"
+    },
+    "tunnel-lintel": {
+      "size": [
+        624,
+        96
+      ],
+      "group": "landmark"
+    },
+    "viaduct": {
+      "size": [
+        288,
+        160
+      ],
+      "group": "landmark"
+    },
+    "bridge-west": {
+      "size": [
+        160,
+        128
+      ],
+      "group": "landmark"
+    },
+    "bridge-east": {
+      "size": [
+        160,
+        128
+      ],
+      "group": "landmark"
+    },
+    "bridge-destroyed": {
+      "size": [
+        624,
+        160
+      ],
+      "group": "landmark"
+    },
+    "bridge": {
+      "size": [
+        624,
+        160
+      ],
+      "group": "landmark"
+    },
+    "front": {
+      "size": [
+        3200,
+        360
+      ],
+      "group": "depth",
+      "speed": 1.25
+    },
+    "tiles-iron": {
+      "size": [
+        128,
+        64
+      ],
+      "group": "tiles"
+    },
+    "tiles-timber": {
+      "size": [
+        128,
+        64
+      ],
+      "group": "tiles"
+    },
+    "tiles-snow": {
+      "size": [
+        128,
+        64
+      ],
+      "group": "tiles"
+    },
+    "walk-96": {
+      "size": [
+        96,
+        128
+      ],
+      "group": "landmark"
+    },
+    "walk-112": {
+      "size": [
+        112,
+        128
+      ],
+      "group": "landmark"
+    },
+    "walk-128": {
+      "size": [
+        128,
+        128
+      ],
+      "group": "landmark"
+    },
+    "walk-144": {
+      "size": [
+        144,
+        128
+      ],
+      "group": "landmark"
+    },
+    "walk-160": {
+      "size": [
+        160,
+        128
+      ],
+      "group": "landmark"
+    },
+    "telegraph": {
+      "size": [
+        32,
+        312
+      ],
+      "group": "landmark"
+    },
+    "rail-span": {
+      "size": [
+        192,
+        40
+      ],
+      "group": "landmark"
+    },
+    "station-platform": {
+      "size": [
+        640,
+        104
+      ],
+      "group": "landmark"
+    },
+    "crate": {
+      "size": [
+        48,
+        48
+      ],
+      "group": "prop"
+    },
+    "crate-breaking": {
+      "size": [
+        672,
+        96
+      ],
+      "group": "break",
+      "origin": [
+        56,
+        91
+      ]
+    },
+    "crate-remains": {
+      "size": [
+        112,
+        96
+      ],
+      "group": "debris",
+      "origin": [
+        56,
+        91
+      ]
+    },
+    "cover": {
+      "size": [
+        48,
+        48
+      ],
+      "group": "prop"
+    },
+    "cover-breaking": {
+      "size": [
+        672,
+        96
+      ],
+      "group": "break",
+      "origin": [
+        56,
+        91
+      ]
+    },
+    "cover-remains": {
+      "size": [
+        112,
+        96
+      ],
+      "group": "debris",
+      "origin": [
+        56,
+        91
+      ]
+    },
+    "barrel": {
+      "size": [
+        48,
+        48
+      ],
+      "group": "prop"
+    },
+    "barrel-breaking": {
+      "size": [
+        672,
+        96
+      ],
+      "group": "break",
+      "origin": [
+        56,
+        91
+      ]
+    },
+    "barrel-remains": {
+      "size": [
+        112,
+        96
+      ],
+      "group": "debris",
+      "origin": [
+        56,
+        91
+      ]
+    },
+    "prisoner-post": {
+      "size": [
+        44,
+        96
+      ],
+      "group": "prop"
+    },
+    "save-point": {
+      "size": [
+        56,
+        100
+      ],
+      "group": "prop"
+    },
+    "yard-lamp": {
+      "size": [
+        40,
+        108
+      ],
+      "group": "prop"
+    },
+    "lantern": {
+      "size": [
+        20,
+        28
+      ],
+      "group": "prop"
+    },
+    "wire": {
+      "size": [
+        224,
+        40
+      ],
+      "group": "prop"
+    },
+    "bend-sign": {
+      "size": [
+        40,
+        84
+      ],
+      "group": "prop"
+    },
+    "warning-sign": {
+      "size": [
+        40,
+        84
+      ],
+      "group": "prop"
+    },
+    "case": {
+      "size": [
+        38,
+        25
+      ],
+      "group": "prop"
+    },
+    "valise": {
+      "size": [
+        38,
+        25
+      ],
+      "group": "prop"
+    },
+    "toolbox": {
+      "size": [
+        38,
+        25
+      ],
+      "group": "prop"
+    },
+    "mail-cart": {
+      "size": [
+        84,
+        61
+      ],
+      "group": "prop"
+    },
+    "coal-scuttle": {
+      "size": [
+        38,
+        35
+      ],
+      "group": "prop"
+    },
+    "spare-axle": {
+      "size": [
+        52,
+        50
+      ],
+      "group": "prop"
+    },
+    "hose": {
+      "size": [
+        48,
+        46
+      ],
+      "group": "prop"
+    },
+    "shell-rack": {
+      "size": [
+        62,
+        46
+      ],
+      "group": "prop"
+    },
+    "bench": {
+      "size": [
+        86,
+        42
+      ],
+      "group": "prop"
+    },
+    "step": {
+      "size": [
+        64,
+        21
+      ],
+      "group": "prop"
+    },
+    "ladder": {
+      "size": [
+        32,
+        144
+      ],
+      "group": "prop"
+    },
+    "switch": {
+      "size": [
+        44,
+        42
+      ],
+      "group": "prop"
+    },
+    "pressure-valve": {
+      "size": [
+        48,
+        54
+      ],
+      "group": "prop"
+    },
+    "milk-can": {
+      "size": [
+        28,
+        39
+      ],
+      "group": "prop"
+    },
+    "roof-hatch": {
+      "size": [
+        70,
+        20
+      ],
+      "group": "prop"
+    },
+    "coal-shovel": {
+      "size": [
+        35,
+        68
+      ],
+      "group": "prop"
+    },
+    "baggage-rack": {
+      "size": [
+        112,
+        32
+      ],
+      "group": "prop"
+    },
+    "engine-inside": {
+      "size": [
+        544,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "engine": {
+      "size": [
+        544,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "boss-1-destroyed": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "wreck"
+    },
+    "boss-1": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "boss-2-destroyed": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "wreck"
+    },
+    "boss-2": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "boss-3-destroyed": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "wreck"
+    },
+    "boss-3": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "boss-4-destroyed": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "wreck"
+    },
+    "boss-4": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "boss-5-destroyed": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "wreck"
+    },
+    "boss-5": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "boss-6-destroyed": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "wreck"
+    },
+    "boss-6": {
+      "size": [
+        288,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "sleeper-outside": {
+      "size": [
+        544,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "sleeper": {
+      "size": [
+        544,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "prison-outside": {
+      "size": [
+        448,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "prison": {
+      "size": [
+        448,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "gun": {
+      "size": [
+        448,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "ammunition-outside": {
+      "size": [
+        416,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "ammunition": {
+      "size": [
+        416,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "kitchen-outside": {
+      "size": [
+        480,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "kitchen": {
+      "size": [
+        480,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "passenger-outside": {
+      "size": [
+        576,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "passenger": {
+      "size": [
+        576,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "flat": {
+      "size": [
+        480,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "coal": {
+      "size": [
+        384,
+        224
+      ],
+      "group": "train",
+      "deck": 160
+    },
+    "guard-outside": {
+      "size": [
+        448,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "guard": {
+      "size": [
+        448,
+        224
+      ],
+      "group": "train",
+      "deck": 160,
+      "roof": 32
+    },
+    "ski-bike": {
+      "size": [
+        1280,
+        80
+      ],
+      "group": "vehicle",
+      "seat": [
+        101,
+        24
+      ],
+      "ground": 78
+    },
+    "steam": {
+      "size": [
+        2304,
+        112
+      ],
+      "group": "motion"
+    },
+    "smoke": {
+      "size": [
+        2304,
+        112
+      ],
+      "group": "motion"
+    },
+    "pennant": {
+      "size": [
+        672,
+        54
+      ],
+      "group": "motion"
+    },
+    "light": {
+      "size": [
+        256,
+        36
+      ],
+      "group": "motion"
+    },
+    "water": {
+      "size": [
+        1024,
+        32
+      ],
+      "group": "motion"
+    },
+    "sparks": {
+      "size": [
+        640,
+        32
+      ],
+      "group": "motion"
+    },
+    "magpie": {
+      "size": [
+        352,
+        38
+      ],
+      "group": "motion"
+    },
+    "hare": {
+      "size": [
+        368,
+        40
+      ],
+      "group": "motion"
+    },
+    "snowfall": {
+      "size": [
+        1920,
+        120
+      ],
+      "group": "motion"
+    },
+    "kettle-steam": {
+      "size": [
+        816,
+        54
+      ],
+      "group": "motion"
+    },
+    "running-gear": {
+      "size": [
+        3480,
+        81
+      ],
+      "group": "motion",
+      "replaceRectOnEngine": [
+        165,
+        143,
+        290,
+        81
+      ]
+    }
+  },
+  "animation": {
+    "crate-breaking": {
+      "frame": [
+        112,
+        96
+      ],
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "cover-breaking": {
+      "frame": [
+        112,
+        96
+      ],
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "barrel-breaking": {
+      "frame": [
+        112,
+        96
+      ],
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "ski-bike": {
+      "frame": [
+        160,
+        80
+      ],
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "steam": {
+      "frame": [
+        192,
+        112
+      ],
+      "frames": 12,
+      "fps": 12,
+      "loop": true
+    },
+    "smoke": {
+      "frame": [
+        192,
+        112
+      ],
+      "frames": 12,
+      "fps": 10,
+      "loop": true
+    },
+    "pennant": {
+      "frame": [
+        84,
+        54
+      ],
+      "frames": 8,
+      "fps": 10,
+      "loop": true
+    },
+    "light": {
+      "frame": [
+        32,
+        36
+      ],
+      "frames": 8,
+      "fps": 9,
+      "loop": true
+    },
+    "water": {
+      "frame": [
+        128,
+        32
+      ],
+      "frames": 8,
+      "fps": 7,
+      "loop": true
+    },
+    "sparks": {
+      "frame": [
+        80,
+        32
+      ],
+      "frames": 8,
+      "fps": 18,
+      "loop": true
+    },
+    "magpie": {
+      "frame": [
+        44,
+        38
+      ],
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "hare": {
+      "frame": [
+        46,
+        40
+      ],
+      "frames": 8,
+      "fps": 7,
+      "loop": true
+    },
+    "snowfall": {
+      "frame": [
+        160,
+        120
+      ],
+      "frames": 12,
+      "fps": 15,
+      "loop": true
+    },
+    "kettle-steam": {
+      "frame": [
+        68,
+        54
+      ],
+      "frames": 12,
+      "fps": 12,
+      "loop": true
+    },
+    "running-gear": {
+      "frame": [
+        290,
+        81
+      ],
+      "frames": 12,
+      "fps": 18,
+      "loop": true
+    }
+  },
+  "breakables": {
+    "barrel": {
+      "sequence": "barrel-breaking",
+      "end": "barrel-remains"
+    },
+    "crate": {
+      "sequence": "crate-breaking",
+      "end": "crate-remains"
+    },
+    "cover": {
+      "sequence": "cover-breaking",
+      "end": "cover-remains"
+    }
+  },
+  "shots": [
+    {
+      "camera": 6496,
+      "actors": [
+        [
+          "f1",
+          66,
+          256
+        ],
+        [
+          "f0",
+          138,
+          101
+        ],
+        [
+          "f3",
+          314,
+          256
+        ],
+        [
+          "c1",
+          442,
+          256
+        ],
+        [
+          "c0",
+          542,
+          256
+        ]
+      ]
+    },
+    {
+      "camera": 5864,
+      "actors": [
+        [
+          "f4",
+          83,
+          128
+        ],
+        [
+          "f1",
+          129,
+          256
+        ],
+        [
+          "f0",
+          227,
+          128
+        ],
+        [
+          "f2",
+          271,
+          256
+        ],
+        [
+          "c2",
+          422,
+          256
+        ],
+        [
+          "c0",
+          356,
+          128
+        ],
+        [
+          "c3",
+          545,
+          256
+        ]
+      ]
+    },
+    {
+      "camera": 5050,
+      "actors": [
+        [
+          "f0",
+          69,
+          128
+        ],
+        [
+          "f3",
+          268,
+          131
+        ],
+        [
+          "f2",
+          279,
+          256
+        ],
+        [
+          "c1",
+          408,
+          256
+        ],
+        [
+          "c0",
+          507,
+          131
+        ],
+        [
+          "c3",
+          554,
+          256
+        ]
+      ]
+    },
+    {
+      "camera": 4560,
+      "actors": [
+        [
+          "f4",
+          99,
+          128
+        ],
+        [
+          "f0",
+          113,
+          256
+        ],
+        [
+          "f1",
+          240,
+          256
+        ],
+        [
+          "c2",
+          370,
+          256
+        ],
+        [
+          "c0",
+          545,
+          256
+        ],
+        [
+          "c3",
+          521,
+          128
+        ]
+      ]
+    },
+    {
+      "camera": 3850,
+      "actors": [
+        [
+          "f1",
+          112,
+          256
+        ],
+        [
+          "f2",
+          206,
+          256
+        ],
+        [
+          "c1",
+          376,
+          256
+        ],
+        [
+          "c0",
+          574,
+          256
+        ]
+      ]
+    },
+    {
+      "camera": 3072,
+      "actors": [
+        [
+          "f0",
+          77,
+          128
+        ],
+        [
+          "f3",
+          97,
+          256
+        ],
+        [
+          "f4",
+          223,
+          128
+        ],
+        [
+          "f2",
+          320,
+          256
+        ],
+        [
+          "c3",
+          447,
+          256
+        ],
+        [
+          "c0",
+          565,
+          128
+        ]
+      ]
+    },
+    {
+      "camera": 1088,
+      "actors": [
+        [
+          "f5",
+          118,
+          256
+        ],
+        [
+          "f1",
+          266,
+          256
+        ],
+        [
+          "c1",
+          453,
+          256
+        ],
+        [
+          "c0",
+          550,
+          256
+        ]
+      ]
+    },
+    {
+      "camera": 0,
+      "actors": [
+        [
+          "f0",
+          149,
+          154
+        ],
+        [
+          "f3",
+          245,
+          154
+        ],
+        [
+          "c0",
+          463,
+          120
+        ],
+        [
+          "c1",
+          575,
+          256
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,556 @@
+{
+  "atlas": "twin-car-parts.png",
+  "size": [
+    200,
+    111
+  ],
+  "units": "Pixels from top left, y down. Rect is x, y, width, height. Position is the top left of the part in the sprite. Pivot is local. Attack gives parent-space dx, dy and degrees counterclockwise from rest.",
+  "parts": [
+    {
+      "id": "differential",
+      "order": 0,
+      "rect": [
+        95,
+        53,
+        166,
+        40
+      ],
+      "pivot": [
+        83,
+        22
+      ],
+      "position": [
+        17,
+        52
+      ],
+      "parent": null,
+      "motion": "bounce",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "wheel 0",
+      "order": 1,
+      "rect": [
+        30,
+        2,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        25,
+        64
+      ],
+      "parent": null,
+      "motion": "spin",
+      "attack": [
+        0,
+        0,
+        26
+      ],
+      "lost": null
+    },
+    {
+      "id": "wheel 1",
+      "order": 2,
+      "rect": [
+        79,
+        2,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        78,
+        64
+      ],
+      "parent": null,
+      "motion": "spin",
+      "attack": [
+        0,
+        0,
+        26
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "wheel 2",
+      "order": 3,
+      "rect": [
+        128,
+        2,
+        45,
+        45
+      ],
+      "pivot": [
+        22,
+        22
+      ],
+      "position": [
+        131,
+        64
+      ],
+      "parent": null,
+      "motion": "spin",
+      "attack": [
+        0,
+        0,
+        26
+      ],
+      "lost": null
+    },
+    {
+      "id": "steam",
+      "order": 4,
+      "rect": [
+        2,
+        2,
+        24,
+        47
+      ],
+      "pivot": [
+        12,
+        46
+      ],
+      "position": [
+        88,
+        8
+      ],
+      "parent": null,
+      "motion": "vent",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "nose driver",
+      "order": 5,
+      "rect": [
+        111,
+        100,
+        30,
+        23
+      ],
+      "pivot": [
+        14,
+        2
+      ],
+      "position": [
+        46,
+        32
+      ],
+      "parent": null,
+      "motion": "duck",
+      "attack": [
+        3,
+        0,
+        -9
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "nose driver far glove",
+      "order": 6,
+      "rect": [
+        100,
+        137,
+        21,
+        12
+      ],
+      "pivot": [
+        15,
+        3
+      ],
+      "position": [
+        37,
+        37
+      ],
+      "parent": "nose driver",
+      "motion": "grip",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "nose driver face",
+      "order": 7,
+      "rect": [
+        39,
+        100,
+        32,
+        30
+      ],
+      "pivot": [
+        17,
+        27
+      ],
+      "position": [
+        43,
+        7
+      ],
+      "parent": "nose driver",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        6
+      ],
+      "lost": null
+    },
+    {
+      "id": "nose driver sleeve",
+      "order": 8,
+      "rect": [
+        209,
+        100,
+        31,
+        17
+      ],
+      "pivot": [
+        21,
+        6
+      ],
+      "position": [
+        45,
+        34
+      ],
+      "parent": "nose driver",
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        -14
+      ],
+      "lost": null
+    },
+    {
+      "id": "nose joystick",
+      "order": 9,
+      "rect": [
+        145,
+        100,
+        11,
+        23
+      ],
+      "pivot": [
+        7,
+        19
+      ],
+      "position": [
+        35,
+        32
+      ],
+      "parent": null,
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "nose gun",
+      "order": 10,
+      "rect": [
+        2,
+        137,
+        45,
+        16
+      ],
+      "pivot": [
+        40,
+        8
+      ],
+      "position": [
+        3,
+        46
+      ],
+      "parent": null,
+      "motion": "recoil",
+      "attack": [
+        4,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "nose fender",
+      "order": 11,
+      "rect": [
+        177,
+        2,
+        89,
+        43
+      ],
+      "pivot": [
+        55,
+        27
+      ],
+      "position": [
+        5,
+        38
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "tail driver",
+      "order": 12,
+      "rect": [
+        160,
+        100,
+        30,
+        23
+      ],
+      "pivot": [
+        15,
+        2
+      ],
+      "position": [
+        125,
+        32
+      ],
+      "parent": null,
+      "motion": "duck",
+      "attack": [
+        -3,
+        0,
+        9
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "tail driver far glove",
+      "order": 13,
+      "rect": [
+        125,
+        137,
+        21,
+        12
+      ],
+      "pivot": [
+        5,
+        3
+      ],
+      "position": [
+        143,
+        37
+      ],
+      "parent": "tail driver",
+      "motion": "grip",
+      "attack": [
+        0,
+        0,
+        -9
+      ],
+      "lost": null
+    },
+    {
+      "id": "tail driver face",
+      "order": 14,
+      "rect": [
+        75,
+        100,
+        32,
+        30
+      ],
+      "pivot": [
+        14,
+        27
+      ],
+      "position": [
+        126,
+        7
+      ],
+      "parent": "tail driver",
+      "motion": "turn",
+      "attack": [
+        0,
+        0,
+        6
+      ],
+      "lost": null
+    },
+    {
+      "id": "tail driver sleeve",
+      "order": 15,
+      "rect": [
+        244,
+        100,
+        31,
+        17
+      ],
+      "pivot": [
+        9,
+        6
+      ],
+      "position": [
+        125,
+        34
+      ],
+      "parent": "tail driver",
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        -14
+      ],
+      "lost": null
+    },
+    {
+      "id": "tail joystick",
+      "order": 16,
+      "rect": [
+        194,
+        100,
+        11,
+        23
+      ],
+      "pivot": [
+        3,
+        19
+      ],
+      "position": [
+        155,
+        32
+      ],
+      "parent": null,
+      "motion": "pull",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "tail gun",
+      "order": 17,
+      "rect": [
+        51,
+        137,
+        45,
+        16
+      ],
+      "pivot": [
+        4,
+        8
+      ],
+      "position": [
+        153,
+        46
+      ],
+      "parent": null,
+      "motion": "recoil",
+      "attack": [
+        -4,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "tail fender",
+      "order": 18,
+      "rect": [
+        2,
+        53,
+        89,
+        43
+      ],
+      "pivot": [
+        33,
+        27
+      ],
+      "position": [
+        107,
+        38
+      ],
+      "parent": null,
+      "motion": "tear",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "pressure gauge",
+      "order": 19,
+      "rect": [
+        2,
+        100,
+        33,
+        33
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "position": [
+        84,
+        43
+      ],
+      "parent": null,
+      "motion": "pulse",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "regulator",
+      "order": 20,
+      "rect": [
+        265,
+        53,
+        32,
+        35
+      ],
+      "pivot": [
+        16,
+        17
+      ],
+      "position": [
+        84,
+        42
+      ],
+      "parent": null,
+      "motion": "blow off",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    }
+  ]
+}

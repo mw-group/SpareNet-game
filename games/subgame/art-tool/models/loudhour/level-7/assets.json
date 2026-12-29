@@ -1,0 +1,932 @@
+{
+  "sky": {
+    "file": "sky.png",
+    "size": [
+      1280,
+      360
+    ]
+  },
+  "moon": {
+    "file": "moon.png",
+    "size": [
+      63,
+      63
+    ]
+  },
+  "far": {
+    "file": "far.png",
+    "size": [
+      1920,
+      360
+    ]
+  },
+  "middle": {
+    "file": "middle.png",
+    "size": [
+      2560,
+      360
+    ]
+  },
+  "near-back": {
+    "file": "near-back.png",
+    "size": [
+      3200,
+      360
+    ]
+  },
+  "front": {
+    "file": "front.png",
+    "size": [
+      3200,
+      360
+    ]
+  },
+  "opera-ruins": {
+    "file": "opera-ruins.png",
+    "size": [
+      450,
+      278
+    ],
+    "whole": "opera"
+  },
+  "opera": {
+    "file": "opera.png",
+    "size": [
+      450,
+      278
+    ],
+    "destroyed": "opera-ruins"
+  },
+  "tenements-ruins": {
+    "file": "tenements-ruins.png",
+    "size": [
+      354,
+      240
+    ],
+    "whole": "tenements"
+  },
+  "tenements": {
+    "file": "tenements.png",
+    "size": [
+      354,
+      240
+    ],
+    "destroyed": "tenements-ruins"
+  },
+  "blockhouse-ruins": {
+    "file": "blockhouse-ruins.png",
+    "size": [
+      274,
+      153
+    ],
+    "whole": "blockhouse"
+  },
+  "blockhouse": {
+    "file": "blockhouse.png",
+    "size": [
+      274,
+      153
+    ],
+    "destroyed": "blockhouse-ruins"
+  },
+  "general-ruins": {
+    "file": "general-ruins.png",
+    "size": [
+      136,
+      129
+    ],
+    "whole": "general"
+  },
+  "general": {
+    "file": "general.png",
+    "size": [
+      136,
+      129
+    ],
+    "destroyed": "general-ruins"
+  },
+  "barricade-ruins": {
+    "file": "barricade-ruins.png",
+    "size": [
+      186,
+      113
+    ],
+    "whole": "barricade"
+  },
+  "barricade": {
+    "file": "barricade.png",
+    "size": [
+      186,
+      113
+    ],
+    "destroyed": "barricade-ruins"
+  },
+  "arcade-broken": {
+    "file": "arcade-broken.png",
+    "size": [
+      322,
+      162
+    ],
+    "whole": "arcade"
+  },
+  "arcade": {
+    "file": "arcade.png",
+    "size": [
+      322,
+      162
+    ],
+    "destroyed": "arcade-broken"
+  },
+  "bridge-broken": {
+    "file": "bridge-broken.png",
+    "size": [
+      594,
+      250
+    ],
+    "whole": "bridge"
+  },
+  "bridge": {
+    "file": "bridge.png",
+    "size": [
+      594,
+      250
+    ],
+    "destroyed": "bridge-broken"
+  },
+  "tram-wreck": {
+    "file": "tram-wreck.png",
+    "size": [
+      250,
+      163
+    ],
+    "whole": "tram"
+  },
+  "tram": {
+    "file": "tram.png",
+    "size": [
+      250,
+      163
+    ],
+    "destroyed": "tram-wreck"
+  },
+  "wall": {
+    "file": "wall.png",
+    "size": [
+      420,
+      246
+    ],
+    "destroyed": "wall-breach"
+  },
+  "wall-breach": {
+    "file": "wall-breach.png",
+    "size": [
+      420,
+      246
+    ],
+    "whole": "wall"
+  },
+  "flywheel": {
+    "file": "flywheel.png",
+    "size": [
+      588,
+      49
+    ],
+    "cell": [
+      49,
+      49
+    ],
+    "columns": 12,
+    "frames": 12,
+    "ms": 96,
+    "loop": true
+  },
+  "pinion": {
+    "file": "pinion.png",
+    "size": [
+      420,
+      35
+    ],
+    "cell": [
+      35,
+      35
+    ],
+    "columns": 12,
+    "frames": 12,
+    "ms": 96,
+    "loop": true
+  },
+  "clock-ruins": {
+    "file": "clock-ruins.png",
+    "size": [
+      258,
+      201
+    ],
+    "whole": "clock"
+  },
+  "clock": {
+    "file": "clock.png",
+    "size": [
+      258,
+      201
+    ],
+    "destroyed": "clock-ruins"
+  },
+  "marshal-down": {
+    "file": "marshal-down.png",
+    "size": [
+      256,
+      278
+    ],
+    "whole": "marshal"
+  },
+  "marshal": {
+    "file": "marshal.png",
+    "size": [
+      256,
+      278
+    ],
+    "destroyed": "marshal-down"
+  },
+  "tank": {
+    "file": "tank.png",
+    "size": [
+      768,
+      336
+    ],
+    "cell": [
+      192,
+      112
+    ],
+    "columns": 4,
+    "frames": 12,
+    "ms": 85,
+    "states": {
+      "whole": 0,
+      "driving": [
+        1,
+        8
+      ],
+      "turret": 9,
+      "damaged": 10,
+      "chassis": 11
+    },
+    "pivot": [
+      91,
+      51
+    ],
+    "seats": [
+      [
+        73,
+        18
+      ],
+      [
+        105,
+        18
+      ]
+    ],
+    "muzzle": [
+      182,
+      39
+    ]
+  },
+  "tiles-road": {
+    "file": "tiles-road.png",
+    "size": [
+      128,
+      64
+    ],
+    "cell": [
+      16,
+      16
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": 0,
+    "kind": "tiles"
+  },
+  "tiles-earth": {
+    "file": "tiles-earth.png",
+    "size": [
+      128,
+      64
+    ],
+    "cell": [
+      16,
+      16
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": 0,
+    "kind": "tiles"
+  },
+  "tiles-slate": {
+    "file": "tiles-slate.png",
+    "size": [
+      128,
+      64
+    ],
+    "cell": [
+      16,
+      16
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": 0,
+    "kind": "tiles"
+  },
+  "tiles-steel": {
+    "file": "tiles-steel.png",
+    "size": [
+      128,
+      64
+    ],
+    "cell": [
+      16,
+      16
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": 0,
+    "kind": "tiles"
+  },
+  "tiles-metro": {
+    "file": "tiles-metro.png",
+    "size": [
+      128,
+      64
+    ],
+    "cell": [
+      16,
+      16
+    ],
+    "columns": 8,
+    "frames": 32,
+    "ms": 0,
+    "kind": "tiles"
+  },
+  "crate": {
+    "file": "crate.png",
+    "size": [
+      352,
+      136
+    ],
+    "cell": [
+      88,
+      68
+    ],
+    "columns": 4,
+    "frames": 8,
+    "ms": 76,
+    "loop": false,
+    "states": {
+      "whole": 0,
+      "breaking": [
+        1,
+        6
+      ],
+      "remains": 7
+    },
+    "base": [
+      44,
+      68
+    ]
+  },
+  "munitions": {
+    "file": "munitions.png",
+    "size": [
+      352,
+      136
+    ],
+    "cell": [
+      88,
+      68
+    ],
+    "columns": 4,
+    "frames": 8,
+    "ms": 76,
+    "loop": false,
+    "states": {
+      "whole": 0,
+      "breaking": [
+        1,
+        6
+      ],
+      "remains": 7
+    },
+    "base": [
+      44,
+      68
+    ]
+  },
+  "barrel": {
+    "file": "barrel.png",
+    "size": [
+      288,
+      152
+    ],
+    "cell": [
+      72,
+      76
+    ],
+    "columns": 4,
+    "frames": 8,
+    "ms": 76,
+    "loop": false,
+    "states": {
+      "whole": 0,
+      "breaking": [
+        1,
+        6
+      ],
+      "remains": 7
+    },
+    "base": [
+      36,
+      76
+    ]
+  },
+  "fuel": {
+    "file": "fuel.png",
+    "size": [
+      288,
+      152
+    ],
+    "cell": [
+      72,
+      76
+    ],
+    "columns": 4,
+    "frames": 8,
+    "ms": 76,
+    "loop": false,
+    "states": {
+      "whole": 0,
+      "breaking": [
+        1,
+        6
+      ],
+      "remains": 7
+    },
+    "base": [
+      36,
+      76
+    ]
+  },
+  "cover": {
+    "file": "cover.png",
+    "size": [
+      752,
+      136
+    ],
+    "cell": [
+      188,
+      68
+    ],
+    "columns": 4,
+    "frames": 8,
+    "ms": 76,
+    "loop": false,
+    "states": {
+      "whole": 0,
+      "breaking": [
+        1,
+        6
+      ],
+      "remains": 7
+    },
+    "base": [
+      94,
+      68
+    ]
+  },
+  "sandbags": {
+    "file": "sandbags.png",
+    "size": [
+      65,
+      42
+    ]
+  },
+  "boulevard-lamp": {
+    "file": "boulevard-lamp.png",
+    "size": [
+      64,
+      128
+    ]
+  },
+  "lantern": {
+    "file": "lantern.png",
+    "size": [
+      32,
+      102
+    ]
+  },
+  "wire": {
+    "file": "wire.png",
+    "size": [
+      128,
+      46
+    ]
+  },
+  "hedgehog": {
+    "file": "hedgehog.png",
+    "size": [
+      66,
+      57
+    ]
+  },
+  "fork-sign": {
+    "file": "fork-sign.png",
+    "size": [
+      56,
+      90
+    ]
+  },
+  "rock-warning": {
+    "file": "rock-warning.png",
+    "size": [
+      36,
+      72
+    ]
+  },
+  "prisoner-post": {
+    "file": "prisoner-post.png",
+    "size": [
+      57,
+      87
+    ]
+  },
+  "save-point": {
+    "file": "save-point.png",
+    "size": [
+      54,
+      83
+    ]
+  },
+  "railing": {
+    "file": "railing.png",
+    "size": [
+      96,
+      40
+    ]
+  },
+  "rubble": {
+    "file": "rubble.png",
+    "size": [
+      92,
+      34
+    ]
+  },
+  "hydrant": {
+    "file": "hydrant.png",
+    "size": [
+      36,
+      61
+    ]
+  },
+  "chimney": {
+    "file": "chimney.png",
+    "size": [
+      52,
+      70
+    ]
+  },
+  "fan": {
+    "file": "fan.png",
+    "size": [
+      54,
+      70
+    ]
+  },
+  "roadblock": {
+    "file": "roadblock.png",
+    "size": [
+      62,
+      57
+    ]
+  },
+  "valve": {
+    "file": "valve.png",
+    "size": [
+      52,
+      54
+    ]
+  },
+  "pipe-stack": {
+    "file": "pipe-stack.png",
+    "size": [
+      56,
+      40
+    ]
+  },
+  "luggage": {
+    "file": "luggage.png",
+    "size": [
+      43,
+      49
+    ]
+  },
+  "postbox": {
+    "file": "postbox.png",
+    "size": [
+      36,
+      68
+    ]
+  },
+  "mast": {
+    "file": "mast.png",
+    "size": [
+      18,
+      124
+    ]
+  },
+  "festoons": {
+    "file": "festoons.png",
+    "size": [
+      240,
+      112
+    ]
+  },
+  "revetment": {
+    "file": "revetment.png",
+    "size": [
+      256,
+      62
+    ]
+  },
+  "blaze": {
+    "file": "blaze.png",
+    "size": [
+      840,
+      88
+    ],
+    "cell": [
+      70,
+      88
+    ],
+    "columns": 12,
+    "frames": 12,
+    "ms": 83,
+    "loop": true
+  },
+  "smoke": {
+    "file": "smoke.png",
+    "size": [
+      424,
+      432
+    ],
+    "cell": [
+      106,
+      144
+    ],
+    "columns": 4,
+    "frames": 12,
+    "ms": 130,
+    "loop": true
+  },
+  "pennant": {
+    "file": "pennant.png",
+    "size": [
+      864,
+      44
+    ],
+    "cell": [
+      72,
+      44
+    ],
+    "columns": 12,
+    "frames": 12,
+    "ms": 105,
+    "loop": true
+  },
+  "water": {
+    "file": "water.png",
+    "size": [
+      1152,
+      28
+    ],
+    "cell": [
+      96,
+      28
+    ],
+    "columns": 12,
+    "frames": 12,
+    "ms": 120,
+    "loop": true
+  },
+  "rat": {
+    "file": "rat.png",
+    "size": [
+      336,
+      20
+    ],
+    "cell": [
+      42,
+      20
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": 76,
+    "loop": true
+  },
+  "pigeon": {
+    "file": "pigeon.png",
+    "size": [
+      352,
+      38
+    ],
+    "cell": [
+      44,
+      38
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": 100,
+    "loop": true
+  },
+  "searchlight": {
+    "file": "searchlight.png",
+    "size": [
+      1280,
+      672
+    ],
+    "cell": [
+      320,
+      224
+    ],
+    "columns": 4,
+    "frames": 12,
+    "ms": 520,
+    "loop": true,
+    "sweep": {
+      "periodMs": 6240,
+      "fixedBase": [
+        [
+          156,
+          223
+        ],
+        [
+          163,
+          223
+        ]
+      ],
+      "topY": 0,
+      "topHalfWidth": 41,
+      "centerX": 159,
+      "sineAmplitude": 114
+    }
+  },
+  "beacon": {
+    "file": "beacon.png",
+    "size": [
+      288,
+      36
+    ],
+    "cell": [
+      36,
+      36
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": 135,
+    "loop": true
+  },
+  "rebel-0": {
+    "file": "rebel-0.png",
+    "size": [
+      336,
+      40
+    ],
+    "cell": [
+      42,
+      40
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": 100,
+    "loop": true
+  },
+  "rebel-1": {
+    "file": "rebel-1.png",
+    "size": [
+      336,
+      40
+    ],
+    "cell": [
+      42,
+      40
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": 100,
+    "loop": true
+  },
+  "rebel-2": {
+    "file": "rebel-2.png",
+    "size": [
+      336,
+      40
+    ],
+    "cell": [
+      42,
+      40
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": 100,
+    "loop": true
+  },
+  "station": {
+    "file": "station.png",
+    "size": [
+      576,
+      128
+    ]
+  },
+  "culvert": {
+    "file": "culvert.png",
+    "size": [
+      640,
+      128
+    ]
+  },
+  "mansard": {
+    "file": "mansard.png",
+    "size": [
+      464,
+      144
+    ],
+    "destroyed": "mansard-ruins"
+  },
+  "mansard-ruins": {
+    "file": "mansard-ruins.png",
+    "size": [
+      464,
+      144
+    ],
+    "whole": "mansard"
+  },
+  "local": {
+    "file": "local.png",
+    "size": [
+      110,
+      89
+    ]
+  },
+  "spill": {
+    "file": "spill.png",
+    "size": [
+      256,
+      32
+    ],
+    "cell": [
+      32,
+      32
+    ],
+    "columns": 8,
+    "frames": 8,
+    "ms": 82,
+    "loop": true
+  },
+  "drain": {
+    "file": "drain.png",
+    "size": [
+      80,
+      64
+    ]
+  },
+  "pier": {
+    "file": "pier.png",
+    "size": [
+      44,
+      72
+    ]
+  },
+  "duct": {
+    "file": "duct.png",
+    "size": [
+      138,
+      52
+    ]
+  },
+  "bracket": {
+    "file": "bracket.png",
+    "size": [
+      64,
+      49
+    ]
+  },
+  "stay": {
+    "file": "stay.png",
+    "size": [
+      17,
+      60
+    ]
+  },
+  "parapet": {
+    "file": "parapet.png",
+    "size": [
+      128,
+      38
+    ]
+  }
+}

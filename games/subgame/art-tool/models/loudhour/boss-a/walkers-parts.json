@@ -1,0 +1,868 @@
+{
+  "atlas": "walkers-parts.png",
+  "size": [
+    200,
+    152
+  ],
+  "units": "Pixels from top left, y down. Rect is x, y, width, height. Position is the top left of the part in the sprite. Pivot is local. Attack gives parent-space dx, dy and degrees counterclockwise from rest.",
+  "parts": [
+    {
+      "id": "drum lead thigh",
+      "order": 0,
+      "rect": [
+        148,
+        73,
+        28,
+        30
+      ],
+      "pivot": [
+        20,
+        7
+      ],
+      "position": [
+        25,
+        99
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        -22
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum lead shin",
+      "order": 1,
+      "rect": [
+        68,
+        73,
+        22,
+        33
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "position": [
+        24,
+        113
+      ],
+      "parent": "drum lead thigh",
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        33
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum lead boot",
+      "order": 2,
+      "rect": [
+        211,
+        115,
+        31,
+        20
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "position": [
+        20,
+        131
+      ],
+      "parent": "drum lead shin",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        -11
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum trail thigh",
+      "order": 3,
+      "rect": [
+        180,
+        73,
+        28,
+        30
+      ],
+      "pivot": [
+        7,
+        7
+      ],
+      "position": [
+        64,
+        99
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        22
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum trail shin",
+      "order": 4,
+      "rect": [
+        94,
+        73,
+        22,
+        33
+      ],
+      "pivot": [
+        13,
+        8
+      ],
+      "position": [
+        71,
+        113
+      ],
+      "parent": "drum trail thigh",
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        -33
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum trail boot",
+      "order": 5,
+      "rect": [
+        246,
+        115,
+        31,
+        20
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "position": [
+        58,
+        131
+      ],
+      "parent": "drum trail shin",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        11
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum spine",
+      "order": 6,
+      "rect": [
+        141,
+        2,
+        71,
+        52
+      ],
+      "pivot": [
+        35,
+        23
+      ],
+      "position": [
+        23,
+        61
+      ],
+      "parent": null,
+      "motion": "pitch",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum flue",
+      "order": 7,
+      "rect": [
+        216,
+        2,
+        21,
+        50
+      ],
+      "pivot": [
+        11,
+        49
+      ],
+      "position": [
+        63,
+        22
+      ],
+      "parent": null,
+      "motion": "rock",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "drum tank",
+      "order": 8,
+      "rect": [
+        2,
+        2,
+        73,
+        67
+      ],
+      "pivot": [
+        36,
+        33
+      ],
+      "position": [
+        22,
+        51
+      ],
+      "parent": null,
+      "motion": "burst",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "lid",
+      "order": 9,
+      "rect": [
+        212,
+        73,
+        41,
+        29
+      ],
+      "pivot": [
+        20,
+        21
+      ],
+      "position": [
+        33,
+        39
+      ],
+      "parent": null,
+      "motion": "lift",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "drum jab arm",
+      "order": 10,
+      "rect": [
+        2,
+        115,
+        25,
+        25
+      ],
+      "pivot": [
+        15,
+        15
+      ],
+      "position": [
+        14,
+        65
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        24
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum jab piston",
+      "order": 11,
+      "rect": [
+        159,
+        115,
+        22,
+        21
+      ],
+      "pivot": [
+        12,
+        14
+      ],
+      "position": [
+        8,
+        57
+      ],
+      "parent": "drum jab arm",
+      "motion": "extend",
+      "attack": [
+        -4,
+        0,
+        -36
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum jab mitt",
+      "order": 12,
+      "rect": [
+        37,
+        144,
+        20,
+        19
+      ],
+      "pivot": [
+        11,
+        9
+      ],
+      "position": [
+        2,
+        53
+      ],
+      "parent": "drum jab piston",
+      "motion": "punch",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum hook arm",
+      "order": 13,
+      "rect": [
+        257,
+        73,
+        25,
+        27
+      ],
+      "pivot": [
+        9,
+        9
+      ],
+      "position": [
+        78,
+        71
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        -25
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "drum hook piston",
+      "order": 14,
+      "rect": [
+        67,
+        115,
+        22,
+        23
+      ],
+      "pivot": [
+        9,
+        6
+      ],
+      "position": [
+        87,
+        85
+      ],
+      "parent": "drum hook arm",
+      "motion": "extend",
+      "attack": [
+        4,
+        0,
+        18
+      ],
+      "lost": null
+    },
+    {
+      "id": "drum hook mitt",
+      "order": 15,
+      "rect": [
+        61,
+        144,
+        20,
+        19
+      ],
+      "pivot": [
+        8,
+        9
+      ],
+      "position": [
+        95,
+        93
+      ],
+      "parent": "drum hook piston",
+      "motion": "punch",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "needle lead thigh",
+      "order": 16,
+      "rect": [
+        2,
+        73,
+        29,
+        38
+      ],
+      "pivot": [
+        21,
+        7
+      ],
+      "position": [
+        126,
+        81
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        -22
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle lead shin",
+      "order": 17,
+      "rect": [
+        270,
+        2,
+        21,
+        43
+      ],
+      "pivot": [
+        12,
+        8
+      ],
+      "position": [
+        121,
+        103
+      ],
+      "parent": "needle lead thigh",
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        33
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle lead boot",
+      "order": 18,
+      "rect": [
+        281,
+        115,
+        31,
+        20
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "position": [
+        108,
+        131
+      ],
+      "parent": "needle lead shin",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        -11
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle trail thigh",
+      "order": 19,
+      "rect": [
+        35,
+        73,
+        29,
+        38
+      ],
+      "pivot": [
+        7,
+        7
+      ],
+      "position": [
+        152,
+        81
+      ],
+      "parent": null,
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        22
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle trail shin",
+      "order": 20,
+      "rect": [
+        295,
+        2,
+        21,
+        43
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "position": [
+        165,
+        103
+      ],
+      "parent": "needle trail thigh",
+      "motion": "rotate",
+      "attack": [
+        0,
+        0,
+        -33
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle trail boot",
+      "order": 21,
+      "rect": [
+        2,
+        144,
+        31,
+        20
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "position": [
+        160,
+        131
+      ],
+      "parent": "needle trail shin",
+      "motion": "plant",
+      "attack": [
+        0,
+        0,
+        11
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle spine",
+      "order": 22,
+      "rect": [
+        241,
+        2,
+        25,
+        45
+      ],
+      "pivot": [
+        12,
+        23
+      ],
+      "position": [
+        141,
+        48
+      ],
+      "parent": null,
+      "motion": "pitch",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle flue",
+      "order": 23,
+      "rect": [
+        79,
+        2,
+        19,
+        53
+      ],
+      "pivot": [
+        10,
+        52
+      ],
+      "position": [
+        153,
+        6
+      ],
+      "parent": null,
+      "motion": "rock",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "needle bib",
+      "order": 24,
+      "rect": [
+        120,
+        73,
+        24,
+        31
+      ],
+      "pivot": [
+        12,
+        15
+      ],
+      "position": [
+        141,
+        56
+      ],
+      "parent": null,
+      "motion": "unlatch",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "needle neck",
+      "order": 25,
+      "rect": [
+        102,
+        2,
+        35,
+        53
+      ],
+      "pivot": [
+        22,
+        51
+      ],
+      "position": [
+        131,
+        6
+      ],
+      "parent": null,
+      "motion": "telescope",
+      "attack": [
+        0,
+        -6,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle jab arm",
+      "order": 26,
+      "rect": [
+        31,
+        115,
+        32,
+        25
+      ],
+      "pivot": [
+        22,
+        15
+      ],
+      "position": [
+        121,
+        52
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        24
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle jab piston",
+      "order": 27,
+      "rect": [
+        185,
+        115,
+        22,
+        21
+      ],
+      "pivot": [
+        12,
+        14
+      ],
+      "position": [
+        115,
+        44
+      ],
+      "parent": "needle jab arm",
+      "motion": "extend",
+      "attack": [
+        -4,
+        0,
+        -36
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle jab mitt",
+      "order": 28,
+      "rect": [
+        85,
+        144,
+        20,
+        19
+      ],
+      "pivot": [
+        11,
+        9
+      ],
+      "position": [
+        109,
+        40
+      ],
+      "parent": "needle jab piston",
+      "motion": "punch",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle hook arm",
+      "order": 29,
+      "rect": [
+        286,
+        73,
+        32,
+        27
+      ],
+      "pivot": [
+        9,
+        9
+      ],
+      "position": [
+        154,
+        58
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        -25
+      ],
+      "lost": "wreck"
+    },
+    {
+      "id": "needle hook piston",
+      "order": 30,
+      "rect": [
+        93,
+        115,
+        22,
+        23
+      ],
+      "pivot": [
+        9,
+        6
+      ],
+      "position": [
+        170,
+        72
+      ],
+      "parent": "needle hook arm",
+      "motion": "extend",
+      "attack": [
+        4,
+        0,
+        18
+      ],
+      "lost": null
+    },
+    {
+      "id": "needle hook mitt",
+      "order": 31,
+      "rect": [
+        109,
+        144,
+        20,
+        19
+      ],
+      "pivot": [
+        8,
+        9
+      ],
+      "position": [
+        178,
+        80
+      ],
+      "parent": "needle hook piston",
+      "motion": "punch",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    },
+    {
+      "id": "lunch tin",
+      "order": 32,
+      "rect": [
+        119,
+        115,
+        36,
+        23
+      ],
+      "pivot": [
+        22,
+        16
+      ],
+      "position": [
+        164,
+        41
+      ],
+      "parent": null,
+      "motion": "swing",
+      "attack": [
+        0,
+        0,
+        0
+      ],
+      "lost": "worn"
+    }
+  ]
+}

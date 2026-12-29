@@ -1,0 +1,302 @@
+{
+  "cell": [
+    16,
+    16
+  ],
+  "columns": 8,
+  "sets": [
+    "tiles-timber.png",
+    "tiles-peat.png",
+    "tiles-iron.png"
+  ],
+  "tiles": [
+    {
+      "index": 0,
+      "name": "lip-left",
+      "xy": [
+        0,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 1,
+      "name": "lip-a",
+      "xy": [
+        16,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 2,
+      "name": "lip-b",
+      "xy": [
+        32,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 3,
+      "name": "lip-c",
+      "xy": [
+        48,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 4,
+      "name": "lip-right",
+      "xy": [
+        64,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 5,
+      "name": "lip-broken",
+      "xy": [
+        80,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 6,
+      "name": "lip-solo",
+      "xy": [
+        96,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 7,
+      "name": "lip-bound",
+      "xy": [
+        112,
+        0
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 8,
+      "name": "side-left",
+      "xy": [
+        0,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 9,
+      "name": "face-a",
+      "xy": [
+        16,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 10,
+      "name": "face-b",
+      "xy": [
+        32,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 11,
+      "name": "face-c",
+      "xy": [
+        48,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 12,
+      "name": "side-right",
+      "xy": [
+        64,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 13,
+      "name": "face-broken",
+      "xy": [
+        80,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 14,
+      "name": "inside-left",
+      "xy": [
+        96,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 15,
+      "name": "inside-right",
+      "xy": [
+        112,
+        16
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 16,
+      "name": "corner-sw",
+      "xy": [
+        0,
+        32
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 17,
+      "name": "under-a",
+      "xy": [
+        16,
+        32
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 18,
+      "name": "under-b",
+      "xy": [
+        32,
+        32
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 19,
+      "name": "corner-se",
+      "xy": [
+        48,
+        32
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 20,
+      "name": "rising",
+      "xy": [
+        64,
+        32
+      ],
+      "collision": "rising"
+    },
+    {
+      "index": 21,
+      "name": "falling",
+      "xy": [
+        80,
+        32
+      ],
+      "collision": "falling"
+    },
+    {
+      "index": 22,
+      "name": "damaged-left",
+      "xy": [
+        96,
+        32
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 23,
+      "name": "damaged-right",
+      "xy": [
+        112,
+        32
+      ],
+      "collision": "solid"
+    },
+    {
+      "index": 24,
+      "name": "thin-left",
+      "xy": [
+        0,
+        48
+      ],
+      "collision": "one-way"
+    },
+    {
+      "index": 25,
+      "name": "thin-a",
+      "xy": [
+        16,
+        48
+      ],
+      "collision": "one-way"
+    },
+    {
+      "index": 26,
+      "name": "thin-b",
+      "xy": [
+        32,
+        48
+      ],
+      "collision": "one-way"
+    },
+    {
+      "index": 27,
+      "name": "thin-right",
+      "xy": [
+        48,
+        48
+      ],
+      "collision": "one-way"
+    },
+    {
+      "index": 28,
+      "name": "ladder-l",
+      "xy": [
+        64,
+        48
+      ],
+      "collision": "climb"
+    },
+    {
+      "index": 29,
+      "name": "ladder-r",
+      "xy": [
+        80,
+        48
+      ],
+      "collision": "climb"
+    },
+    {
+      "index": 30,
+      "name": "ladder-head-l",
+      "xy": [
+        96,
+        48
+      ],
+      "collision": "climb"
+    },
+    {
+      "index": 31,
+      "name": "ladder-head-r",
+      "xy": [
+        112,
+        48
+      ],
+      "collision": "climb"
+    }
+  ]
+}

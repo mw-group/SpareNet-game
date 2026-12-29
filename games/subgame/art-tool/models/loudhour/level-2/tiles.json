@@ -1,0 +1,1125 @@
+{
+  "size": [
+    16,
+    16
+  ],
+  "columns": 8,
+  "atlases": {
+    "tiles-street.png": [
+      {
+        "id": 0,
+        "name": "top-left",
+        "collision": "solid"
+      },
+      {
+        "id": 1,
+        "name": "top",
+        "collision": "solid"
+      },
+      {
+        "id": 2,
+        "name": "top-right",
+        "collision": "solid"
+      },
+      {
+        "id": 3,
+        "name": "top-crack",
+        "collision": "solid"
+      },
+      {
+        "id": 4,
+        "name": "top-b",
+        "collision": "solid"
+      },
+      {
+        "id": 5,
+        "name": "top-c",
+        "collision": "solid"
+      },
+      {
+        "id": 6,
+        "name": "top-worn",
+        "collision": "solid"
+      },
+      {
+        "id": 7,
+        "name": "top-broken",
+        "collision": "solid"
+      },
+      {
+        "id": 8,
+        "name": "fill-a",
+        "collision": "solid"
+      },
+      {
+        "id": 9,
+        "name": "fill-b",
+        "collision": "solid"
+      },
+      {
+        "id": 10,
+        "name": "fill-c",
+        "collision": "solid"
+      },
+      {
+        "id": 11,
+        "name": "fill-d",
+        "collision": "solid"
+      },
+      {
+        "id": 12,
+        "name": "cracked",
+        "collision": "solid"
+      },
+      {
+        "id": 13,
+        "name": "brick-a",
+        "collision": "solid"
+      },
+      {
+        "id": 14,
+        "name": "brick-b",
+        "collision": "solid"
+      },
+      {
+        "id": 15,
+        "name": "brick-c",
+        "collision": "solid"
+      },
+      {
+        "id": 16,
+        "name": "left",
+        "collision": "solid"
+      },
+      {
+        "id": 17,
+        "name": "cracked-b",
+        "collision": "solid"
+      },
+      {
+        "id": 18,
+        "name": "right",
+        "collision": "solid"
+      },
+      {
+        "id": 19,
+        "name": "corner-bl",
+        "collision": "solid"
+      },
+      {
+        "id": 20,
+        "name": "corner-br",
+        "collision": "solid"
+      },
+      {
+        "id": 21,
+        "name": "vent",
+        "collision": "solid"
+      },
+      {
+        "id": 22,
+        "name": "rosette",
+        "collision": "solid"
+      },
+      {
+        "id": 23,
+        "name": "underside",
+        "collision": "solid"
+      },
+      {
+        "id": 24,
+        "name": "down",
+        "collision": {
+          "topY": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "name": "down-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 26,
+        "name": "up",
+        "collision": {
+          "topY": [
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "name": "up-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 28,
+        "name": "shallow-down",
+        "collision": {
+          "topY": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "id": 29,
+        "name": "shallow-down-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 30,
+        "name": "shallow-up",
+        "collision": {
+          "topY": [
+            15,
+            15,
+            14,
+            14,
+            13,
+            13,
+            12,
+            12,
+            11,
+            11,
+            10,
+            10,
+            9,
+            9,
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "id": 31,
+        "name": "shallow-up-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 32,
+        "name": "slab-left",
+        "collision": "solid"
+      },
+      {
+        "id": 33,
+        "name": "slab-right",
+        "collision": "solid"
+      },
+      {
+        "id": 34,
+        "name": "split-slab-left",
+        "collision": "solid"
+      },
+      {
+        "id": 35,
+        "name": "split-slab-right",
+        "collision": "solid"
+      },
+      {
+        "id": 36,
+        "name": "ashlar-left",
+        "collision": "solid"
+      },
+      {
+        "id": 37,
+        "name": "ashlar-right",
+        "collision": "solid"
+      },
+      {
+        "id": 38,
+        "name": "course-left",
+        "collision": "solid"
+      },
+      {
+        "id": 39,
+        "name": "course-right",
+        "collision": "solid"
+      },
+      {
+        "id": 40,
+        "name": "drain-left",
+        "collision": "solid"
+      },
+      {
+        "id": 41,
+        "name": "drain-right",
+        "collision": "solid"
+      },
+      {
+        "id": 42,
+        "name": "pipe-left",
+        "collision": "solid"
+      },
+      {
+        "id": 43,
+        "name": "pipe-right",
+        "collision": "solid"
+      },
+      {
+        "id": 44,
+        "name": "diamond-left",
+        "collision": "solid"
+      },
+      {
+        "id": 45,
+        "name": "diamond-right",
+        "collision": "solid"
+      },
+      {
+        "id": 46,
+        "name": "bracket-left",
+        "collision": "solid"
+      },
+      {
+        "id": 47,
+        "name": "bracket-right",
+        "collision": "solid"
+      }
+    ],
+    "tiles-cellar.png": [
+      {
+        "id": 0,
+        "name": "top-left",
+        "collision": "solid"
+      },
+      {
+        "id": 1,
+        "name": "top",
+        "collision": "solid"
+      },
+      {
+        "id": 2,
+        "name": "top-right",
+        "collision": "solid"
+      },
+      {
+        "id": 3,
+        "name": "top-crack",
+        "collision": "solid"
+      },
+      {
+        "id": 4,
+        "name": "top-b",
+        "collision": "solid"
+      },
+      {
+        "id": 5,
+        "name": "top-c",
+        "collision": "solid"
+      },
+      {
+        "id": 6,
+        "name": "top-worn",
+        "collision": "solid"
+      },
+      {
+        "id": 7,
+        "name": "top-broken",
+        "collision": "solid"
+      },
+      {
+        "id": 8,
+        "name": "fill-a",
+        "collision": "solid"
+      },
+      {
+        "id": 9,
+        "name": "fill-b",
+        "collision": "solid"
+      },
+      {
+        "id": 10,
+        "name": "fill-c",
+        "collision": "solid"
+      },
+      {
+        "id": 11,
+        "name": "fill-d",
+        "collision": "solid"
+      },
+      {
+        "id": 12,
+        "name": "cracked",
+        "collision": "solid"
+      },
+      {
+        "id": 13,
+        "name": "brick-a",
+        "collision": "solid"
+      },
+      {
+        "id": 14,
+        "name": "brick-b",
+        "collision": "solid"
+      },
+      {
+        "id": 15,
+        "name": "brick-c",
+        "collision": "solid"
+      },
+      {
+        "id": 16,
+        "name": "left",
+        "collision": "solid"
+      },
+      {
+        "id": 17,
+        "name": "cracked-b",
+        "collision": "solid"
+      },
+      {
+        "id": 18,
+        "name": "right",
+        "collision": "solid"
+      },
+      {
+        "id": 19,
+        "name": "corner-bl",
+        "collision": "solid"
+      },
+      {
+        "id": 20,
+        "name": "corner-br",
+        "collision": "solid"
+      },
+      {
+        "id": 21,
+        "name": "vent",
+        "collision": "solid"
+      },
+      {
+        "id": 22,
+        "name": "rosette",
+        "collision": "solid"
+      },
+      {
+        "id": 23,
+        "name": "underside",
+        "collision": "solid"
+      },
+      {
+        "id": 24,
+        "name": "down",
+        "collision": {
+          "topY": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "name": "down-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 26,
+        "name": "up",
+        "collision": {
+          "topY": [
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "name": "up-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 28,
+        "name": "shallow-down",
+        "collision": {
+          "topY": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "id": 29,
+        "name": "shallow-down-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 30,
+        "name": "shallow-up",
+        "collision": {
+          "topY": [
+            15,
+            15,
+            14,
+            14,
+            13,
+            13,
+            12,
+            12,
+            11,
+            11,
+            10,
+            10,
+            9,
+            9,
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "id": 31,
+        "name": "shallow-up-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 32,
+        "name": "slab-left",
+        "collision": "solid"
+      },
+      {
+        "id": 33,
+        "name": "slab-right",
+        "collision": "solid"
+      },
+      {
+        "id": 34,
+        "name": "split-slab-left",
+        "collision": "solid"
+      },
+      {
+        "id": 35,
+        "name": "split-slab-right",
+        "collision": "solid"
+      },
+      {
+        "id": 36,
+        "name": "ashlar-left",
+        "collision": "solid"
+      },
+      {
+        "id": 37,
+        "name": "ashlar-right",
+        "collision": "solid"
+      },
+      {
+        "id": 38,
+        "name": "course-left",
+        "collision": "solid"
+      },
+      {
+        "id": 39,
+        "name": "course-right",
+        "collision": "solid"
+      },
+      {
+        "id": 40,
+        "name": "drain-left",
+        "collision": "solid"
+      },
+      {
+        "id": 41,
+        "name": "drain-right",
+        "collision": "solid"
+      },
+      {
+        "id": 42,
+        "name": "pipe-left",
+        "collision": "solid"
+      },
+      {
+        "id": 43,
+        "name": "pipe-right",
+        "collision": "solid"
+      },
+      {
+        "id": 44,
+        "name": "diamond-left",
+        "collision": "solid"
+      },
+      {
+        "id": 45,
+        "name": "diamond-right",
+        "collision": "solid"
+      },
+      {
+        "id": 46,
+        "name": "bracket-left",
+        "collision": "solid"
+      },
+      {
+        "id": 47,
+        "name": "bracket-right",
+        "collision": "solid"
+      }
+    ],
+    "tiles-marble.png": [
+      {
+        "id": 0,
+        "name": "top-left",
+        "collision": "solid"
+      },
+      {
+        "id": 1,
+        "name": "top",
+        "collision": "solid"
+      },
+      {
+        "id": 2,
+        "name": "top-right",
+        "collision": "solid"
+      },
+      {
+        "id": 3,
+        "name": "top-crack",
+        "collision": "solid"
+      },
+      {
+        "id": 4,
+        "name": "top-b",
+        "collision": "solid"
+      },
+      {
+        "id": 5,
+        "name": "top-c",
+        "collision": "solid"
+      },
+      {
+        "id": 6,
+        "name": "top-worn",
+        "collision": "solid"
+      },
+      {
+        "id": 7,
+        "name": "top-broken",
+        "collision": "solid"
+      },
+      {
+        "id": 8,
+        "name": "fill-a",
+        "collision": "solid"
+      },
+      {
+        "id": 9,
+        "name": "fill-b",
+        "collision": "solid"
+      },
+      {
+        "id": 10,
+        "name": "fill-c",
+        "collision": "solid"
+      },
+      {
+        "id": 11,
+        "name": "fill-d",
+        "collision": "solid"
+      },
+      {
+        "id": 12,
+        "name": "cracked",
+        "collision": "solid"
+      },
+      {
+        "id": 13,
+        "name": "brick-a",
+        "collision": "solid"
+      },
+      {
+        "id": 14,
+        "name": "brick-b",
+        "collision": "solid"
+      },
+      {
+        "id": 15,
+        "name": "brick-c",
+        "collision": "solid"
+      },
+      {
+        "id": 16,
+        "name": "left",
+        "collision": "solid"
+      },
+      {
+        "id": 17,
+        "name": "cracked-b",
+        "collision": "solid"
+      },
+      {
+        "id": 18,
+        "name": "right",
+        "collision": "solid"
+      },
+      {
+        "id": 19,
+        "name": "corner-bl",
+        "collision": "solid"
+      },
+      {
+        "id": 20,
+        "name": "corner-br",
+        "collision": "solid"
+      },
+      {
+        "id": 21,
+        "name": "vent",
+        "collision": "solid"
+      },
+      {
+        "id": 22,
+        "name": "rosette",
+        "collision": "solid"
+      },
+      {
+        "id": 23,
+        "name": "underside",
+        "collision": "solid"
+      },
+      {
+        "id": 24,
+        "name": "down",
+        "collision": {
+          "topY": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "name": "down-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 26,
+        "name": "up",
+        "collision": {
+          "topY": [
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "name": "up-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 28,
+        "name": "shallow-down",
+        "collision": {
+          "topY": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "id": 29,
+        "name": "shallow-down-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 30,
+        "name": "shallow-up",
+        "collision": {
+          "topY": [
+            15,
+            15,
+            14,
+            14,
+            13,
+            13,
+            12,
+            12,
+            11,
+            11,
+            10,
+            10,
+            9,
+            9,
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "id": 31,
+        "name": "shallow-up-fill",
+        "collision": "solid"
+      },
+      {
+        "id": 32,
+        "name": "slab-left",
+        "collision": "solid"
+      },
+      {
+        "id": 33,
+        "name": "slab-right",
+        "collision": "solid"
+      },
+      {
+        "id": 34,
+        "name": "split-slab-left",
+        "collision": "solid"
+      },
+      {
+        "id": 35,
+        "name": "split-slab-right",
+        "collision": "solid"
+      },
+      {
+        "id": 36,
+        "name": "ashlar-left",
+        "collision": "solid"
+      },
+      {
+        "id": 37,
+        "name": "ashlar-right",
+        "collision": "solid"
+      },
+      {
+        "id": 38,
+        "name": "course-left",
+        "collision": "solid"
+      },
+      {
+        "id": 39,
+        "name": "course-right",
+        "collision": "solid"
+      },
+      {
+        "id": 40,
+        "name": "drain-left",
+        "collision": "solid"
+      },
+      {
+        "id": 41,
+        "name": "drain-right",
+        "collision": "solid"
+      },
+      {
+        "id": 42,
+        "name": "pipe-left",
+        "collision": "solid"
+      },
+      {
+        "id": 43,
+        "name": "pipe-right",
+        "collision": "solid"
+      },
+      {
+        "id": 44,
+        "name": "diamond-left",
+        "collision": "solid"
+      },
+      {
+        "id": 45,
+        "name": "diamond-right",
+        "collision": "solid"
+      },
+      {
+        "id": 46,
+        "name": "bracket-left",
+        "collision": "solid"
+      },
+      {
+        "id": 47,
+        "name": "bracket-right",
+        "collision": "solid"
+      }
+    ],
+    "tiles-platform.png": [
+      {
+        "id": 0,
+        "name": "wood-left",
+        "collision": "one-way"
+      },
+      {
+        "id": 1,
+        "name": "wood-middle",
+        "collision": "one-way"
+      },
+      {
+        "id": 2,
+        "name": "wood-right",
+        "collision": "one-way"
+      },
+      {
+        "id": 3,
+        "name": "wood-broken",
+        "collision": "one-way"
+      },
+      {
+        "id": 4,
+        "name": "red-roof-left",
+        "collision": "one-way"
+      },
+      {
+        "id": 5,
+        "name": "red-roof-middle",
+        "collision": "one-way"
+      },
+      {
+        "id": 6,
+        "name": "red-roof-right",
+        "collision": "one-way"
+      },
+      {
+        "id": 7,
+        "name": "red-roof-broken",
+        "collision": "one-way"
+      },
+      {
+        "id": 8,
+        "name": "blue-roof-left",
+        "collision": "one-way"
+      },
+      {
+        "id": 9,
+        "name": "blue-roof-middle",
+        "collision": "one-way"
+      },
+      {
+        "id": 10,
+        "name": "blue-roof-right",
+        "collision": "one-way"
+      },
+      {
+        "id": 11,
+        "name": "blue-roof-broken",
+        "collision": "one-way"
+      },
+      {
+        "id": 12,
+        "name": "mosaic-left",
+        "collision": "one-way"
+      },
+      {
+        "id": 13,
+        "name": "mosaic-middle",
+        "collision": "one-way"
+      },
+      {
+        "id": 14,
+        "name": "mosaic-right",
+        "collision": "one-way"
+      },
+      {
+        "id": 15,
+        "name": "mosaic-broken",
+        "collision": "one-way"
+      },
+      {
+        "id": 16,
+        "name": "ladder-head-left",
+        "collision": "climb"
+      },
+      {
+        "id": 17,
+        "name": "ladder-head-right",
+        "collision": "climb"
+      },
+      {
+        "id": 18,
+        "name": "ladder-rung-left",
+        "collision": "climb"
+      },
+      {
+        "id": 19,
+        "name": "ladder-rung-right",
+        "collision": "climb"
+      },
+      {
+        "id": 20,
+        "name": "ladder-foot-left",
+        "collision": "climb"
+      },
+      {
+        "id": 21,
+        "name": "ladder-foot-right",
+        "collision": "climb"
+      },
+      {
+        "id": 22,
+        "name": "ladder-damaged-left",
+        "collision": "climb"
+      },
+      {
+        "id": 23,
+        "name": "ladder-damaged-right",
+        "collision": "climb"
+      },
+      {
+        "id": 24,
+        "name": "iron-ladder-head-left",
+        "collision": "climb"
+      },
+      {
+        "id": 25,
+        "name": "iron-ladder-head-right",
+        "collision": "climb"
+      },
+      {
+        "id": 26,
+        "name": "iron-ladder-rung-left",
+        "collision": "climb"
+      },
+      {
+        "id": 27,
+        "name": "iron-ladder-rung-right",
+        "collision": "climb"
+      },
+      {
+        "id": 28,
+        "name": "iron-ladder-foot-left",
+        "collision": "climb"
+      },
+      {
+        "id": 29,
+        "name": "iron-ladder-foot-right",
+        "collision": "climb"
+      },
+      {
+        "id": 30,
+        "name": "iron-ladder-damaged-left",
+        "collision": "climb"
+      },
+      {
+        "id": 31,
+        "name": "iron-ladder-damaged-right",
+        "collision": "climb"
+      }
+    ]
+  }
+}

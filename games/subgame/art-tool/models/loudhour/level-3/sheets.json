@@ -1,0 +1,209 @@
+{
+  "rain": {
+    "cell": [
+      320,
+      112
+    ],
+    "frames": 8,
+    "fps": 18,
+    "loop": true
+  },
+  "water": {
+    "cell": [
+      128,
+      32
+    ],
+    "frames": 8,
+    "fps": 9,
+    "loop": true
+  },
+  "rings": {
+    "cell": [
+      44,
+      20
+    ],
+    "frames": 8,
+    "fps": 12,
+    "loop": true
+  },
+  "leaf-drip": {
+    "cell": [
+      40,
+      50
+    ],
+    "frames": 8,
+    "fps": 8,
+    "loop": true
+  },
+  "fireflies": {
+    "cell": [
+      152,
+      84
+    ],
+    "frames": 12,
+    "fps": 7,
+    "loop": true
+  },
+  "smoke": {
+    "cell": [
+      86,
+      100
+    ],
+    "frames": 10,
+    "fps": 10,
+    "loop": true
+  },
+  "steam": {
+    "cell": [
+      86,
+      100
+    ],
+    "frames": 10,
+    "fps": 14,
+    "loop": true
+  },
+  "pennant": {
+    "cell": [
+      58,
+      56
+    ],
+    "frames": 8,
+    "fps": 11,
+    "loop": true
+  },
+  "lamp-light": {
+    "cell": [
+      27,
+      34
+    ],
+    "frames": 8,
+    "fps": 9,
+    "loop": true
+  },
+  "frog": {
+    "cell": [
+      42,
+      34
+    ],
+    "frames": 8,
+    "fps": 6,
+    "loop": true
+  },
+  "dragonfly": {
+    "cell": [
+      46,
+      36
+    ],
+    "frames": 8,
+    "fps": 15,
+    "loop": true
+  },
+  "conveyor": {
+    "cell": [
+      64,
+      64
+    ],
+    "frames": 8,
+    "fps": 10,
+    "loop": true
+  },
+  "flood": {
+    "cell": [
+      208,
+      120
+    ],
+    "frames": 12,
+    "fps": 2,
+    "loop": true
+  },
+  "walker": {
+    "cell": [
+      160,
+      160
+    ],
+    "frames": 10,
+    "whole": 0,
+    "walk": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "damaged": 9,
+    "fps": 10,
+    "loop": "walk"
+  },
+  "crate-break": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 8,
+    "whole": 0,
+    "breaking": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "remains": 7,
+    "loop": false,
+    "fps": 13,
+    "anchor": [
+      48,
+      96
+    ]
+  },
+  "barrel-break": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 8,
+    "whole": 0,
+    "breaking": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "remains": 7,
+    "loop": false,
+    "fps": 13,
+    "anchor": [
+      48,
+      96
+    ]
+  },
+  "cover-break": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 8,
+    "whole": 0,
+    "breaking": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "remains": 7,
+    "loop": false,
+    "fps": 13,
+    "anchor": [
+      48,
+      96
+    ]
+  }
+}
