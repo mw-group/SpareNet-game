@@ -6,12 +6,13 @@
   "size": "Seen by other players at 2 to 40 metres in motion, at 1.5 metres in the menu. The side (police or robbers) must be clear in a blink at 40 metres by outline and colour; each of the four of a side is told from the others at 15 metres.",
   "thin": "6 mm",
   "gap": "4 mm",
-  "triangles": 7500,
+  "triangles": 40000,
   "refs": [
     "art-tool/build/codex-model/cv-cop-1/out/cv-cop-1.glb",
     "art-tool/build/codex-model/cv-arms/out/w-rifle-carbine.glb",
     "art-tool/build/codex-model/cv-cop-1/out/lineup.png"
   ],
   "keep": "- Deliver the figure with these actions, 30 a second, on the spot, loops close exactly, feet do not slide at the stated speed. LEGS and body (the game lays the arms over them from chest upward): idle, walk-f, walk-b, walk-l, walk-r (1.9 m/s), run-f, run-b, run-l, run-r (5 m/s), crouch, crouch-f, crouch-b, crouch-l, crouch-r (1.5 m/s), jump (0.35 s), air (loop), land (0.3 s), ladder (loop).\n  ARMS over a still standing body: rifle-hold, rifle-fire (0.15 s), rifle-reload (2.4 s), pistol-hold, pistol-fire, pistol-reload (1.9 s), knife-hold, knife-cut (0.45 s), throw (0.6 s, leaves at 0.25 s), carry-low (loop: weapon lowered while running), draw (0.5 s). aim-up and aim-down: single poses 60 degrees up and down by spine, chest and neck.\n  WHOLE body: work (loop, 2 s, kneeling at a steel door with a tool), hit-front, hit-back (0.35 s, a jolt, no pain shown), out-front, out-back, out-side, out-crouch (1.2 to 1.6 s: the figure is out of the round, goes down heavily and lies still; no cruelty), glad (loop, 2.5 s, fist raised, relieved), lost (loop, 2.5 s, hands on the knees), stand-1, stand-2 (loops, 4 s, calm poses for the menu with a rifle).\n- No trembling. notes.md: table of all actions with length, loop, speed; largest foot slip in cm; comparison of bones and rest pose with the reference by a program.",
-  "sheet": ", and below it four moments of EVERY action in a row with its name"
+  "sheet": ", and below it four moments of EVERY action in a row with its name",
+  "hd": "Two texture sets: body and clothes 4096 x 4096, head with hair and headgear 4096 x 4096 (material head)."
 }

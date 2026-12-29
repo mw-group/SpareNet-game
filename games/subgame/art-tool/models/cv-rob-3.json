@@ -6,13 +6,14 @@
   "size": "Seen by other players at 2 to 40 metres in motion, at 1.5 metres in the menu. The side (police or robbers) must be clear in a blink at 40 metres by outline and colour; each of the four of a side is told from the others at 15 metres.",
   "thin": "6 mm",
   "gap": "4 mm",
-  "triangles": 7500,
-  "far": "the same figure with the same skeleton and texture in at most 1800 triangles, without actions.",
+  "triangles": 40000,
+  "far": "the same figure with the same skeleton in at most 9000 triangles, without actions. Its own texture set of 1024 x 1024.",
   "refs": [
     "art-tool/build/codex-model/cv-moves/out/cv-moves.glb",
     "art-tool/build/codex-model/cv-cop-1/out/lineup.png",
     "art-tool/build/codex-model/cv-cop-1/out/sheet.png"
   ],
   "keep": "- refs/cv-moves.glb holds the shared skeleton and all actions. Import it, remove its mesh, KEEP names of all bones and all actions exactly and bind the new mesh (one object, body) to it. For another height scale the whole figure at the root, do not move joints. Look at the figure in ALL actions with a rifle in hold.R: nothing tears or collapses, no strap or coat goes more than 2 cm into the body.\n- Compare names and lengths of actions and names of bones with the reference by a program, result into notes.md.",
-  "sheet": ", face close up, and eight moments: run-f, crouch-f, rifle-fire, rifle-reload, work, out-back, glad, stand-1"
+  "sheet": ", face close up, and eight moments: run-f, crouch-f, rifle-fire, rifle-reload, work, out-back, glad, stand-1",
+  "hd": "Two texture sets: body and clothes 4096 x 4096, head with hair and headgear 4096 x 4096 (material head)."
 }

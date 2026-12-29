@@ -10,42 +10,42 @@
   "models": [
     {
       "name": "vm-nade-blast",
-      "triangles": 1200,
+      "triangles": 6000,
       "what": "Round dark green grenade with a lever and ring. Held before the eyes: skeleton, mesh, actions; without arms."
     },
     {
       "name": "w-nade-blast",
-      "triangles": 500,
+      "triangles": 7000,
       "what": "The same for the world, one mesh object, no skeleton."
     },
     {
       "name": "vm-nade-smoke",
-      "triangles": 1000,
+      "triangles": 5000,
       "what": "Grey can with a pale band. Held before the eyes: skeleton, mesh, actions; without arms."
     },
     {
       "name": "w-nade-smoke",
-      "triangles": 500,
+      "triangles": 7000,
       "what": "The same for the world, one mesh object, no skeleton."
     },
     {
       "name": "vm-nade-stun",
-      "triangles": 1000,
+      "triangles": 5000,
       "what": "Perforated steel cylinder. Held before the eyes: skeleton, mesh, actions; without arms."
     },
     {
       "name": "w-nade-stun",
-      "triangles": 500,
+      "triangles": 7000,
       "what": "The same for the world, one mesh object, no skeleton."
     },
     {
       "name": "vm-nade-fire",
-      "triangles": 1300,
+      "triangles": 6500,
       "what": "Bottle in a wire basket with a cloth wick. Held before the eyes: skeleton, mesh, actions; without arms."
     },
     {
       "name": "w-nade-fire",
-      "triangles": 500,
+      "triangles": 7000,
       "what": "The same for the world, one mesh object, no skeleton."
     }
   ],
@@ -55,5 +55,6 @@
     "art-tool/build/codex-model/cv-arms/out/sheet.png"
   ],
   "keep": "- THE SKELETON of the first person view is shared by all weapons. The eye is the origin, looking along the front. Bones, names exactly: view (root), chest, upper.L, fore.L, hand.L, thumb1-3.L, index1-3.L, middle1-3.L, ring1-3.L, little1-3.L (and .R), gun (child of view), slide, mag, mag2, trigger, hammer, lever, part1, part2, muzzle (where the shot leaves), port (where the case flies out). Hands reach the gun by their own keyed bones (bake every constraint).\n- Actions of each: idle (loop, 2.5 s), run (loop, 0.6 s), draw (0.6 s), pull (0.6 s: ring out, or wick lit), hold (loop, 1 s), throw (0.5 s, leaves the hand at 0.15 s, state it), roll (0.5 s, from below), away (0.3 s). No trembling.\n- draw BEGINS and away ENDS with hands and thing out of sight below the picture; every other action begins and ends in the pose from which it follows.\n- There are no old models to compare with.",
-  "sheet": ", and every action in four moments with the police arms in the view of the game"
+  "sheet": ", and every action in four moments with the police arms in the view of the game",
+  "hd": "One texture set of 4096 x 4096 for the model (for the whole set, where several models share)."
 }

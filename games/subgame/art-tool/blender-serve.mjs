@@ -18,7 +18,7 @@ process.stdout.write(readFileSync(id + '.log', 'utf8'), () => process.exit(Numbe
 `;
 
 /** Answers the requests of one model's folder until the returned function is called. */
-export function serve(dir) {
+export function serve(dir, minutes = 6) {
   const jobs = join(dir, 'jobs'), own = join(dir, 'tmp'), q = JSON.stringify;
   mkdirSync(jobs, { recursive: true }); mkdirSync(own, { recursive: true });
   writeFileSync(join(dir, 'blender.mjs'), ASK);
@@ -36,7 +36,7 @@ export function serve(dir) {
     child.stdout.pipe(log, { end: false }); child.stderr.pipe(log, { end: false });
     // A script that runs into something endless must not hold a place in the queue: the time counts from its first output.
     let late;
-    const begun = () => { late ??= setTimeout(() => { log.write('\nENDED: longer than 6 minutes. Do it in smaller steps, with fewer samples or a coarser mesh.\n'); child?.kill('SIGTERM'); }, 360_000); };
+    const begun = () => { late ??= setTimeout(() => { log.write('\nENDED: longer than ' + minutes + ' minutes. Do it in smaller steps, with fewer samples or a coarser mesh.\n'); child?.kill('SIGTERM'); }, minutes * 60_000); };
     child.stdout.on('data', begun);
     child.on('close', (code) => { clearTimeout(late); child = undefined; log.end(() => writeFileSync(id + '.done', String(code ?? 1))); });
   }, 200);

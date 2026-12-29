@@ -3,7 +3,7 @@
   "genre": "realistic first person shooter",
   "world": "A grounded, believable world on phones and computers",
   "what": "A tactical shooter, police against robbers, four against four, seen by the player's own eyes. THE PLACE: a research station of the 1970s, half built into the red rock of a dry canyon, half of concrete and steel, closed years ago; the state now keeps seized money and gold in its old laboratory vault, and a crew of robbers has come for it. Late afternoon: low amber sun and long blue shade outside; inside worn paint, wired glass, pipes, yellow-black edges, tired greenish tube light beside warm work lamps. The mood of the great story shooters around the year 2000, made with the craft of today. REALISTIC proportions, construction and materials: steel, blued metal, worn paint, polymer, canvas, leather, concrete, rust, dust in the corners, finger marks, scratches where hands and boots touch. Not cartoon, not toy-like, not plastic, no thick outlines. Everything is our own design: no makers' names, no real emblems, flags or badges, no letters that can be read, nothing taken from a known game. No blood. OUTSIDE: gate, yard, canal. refs/concept-*.jpg show the finished place: same colours, light and materials.",
-  "size": "Seen at eye height from 0.5 to 40 metres, often with the face right before it: crisp painting (at least 5 pixels per centimetre on large faces), clear simple outlines; from afar one sees at once whether one can look over it.",
+  "size": "Seen at eye height from 0.5 to 40 metres, often with the face right before it: crisp painting (at least 12 pixels per centimetre on large faces), clear simple outlines; from afar one sees at once whether one can look over it.",
   "thin": "1 cm",
   "gap": "5 mm",
   "triangles": 0,
@@ -15,64 +15,65 @@
   "models": [
     {
       "name": "van-police",
-      "triangles": 2600,
+      "triangles": 20800,
       "what": "Armoured police van, navy with a pale stripe, blue lamps off, no letters, 5.4 x 2.1 m, 2.5 high."
     },
     {
       "name": "truck-robbers",
-      "triangles": 2600,
+      "triangles": 20800,
       "what": "Old flat-bed truck in dusty ochre with canvas and winch, 5.6 x 2.1 m, 2.3 high."
     },
     {
       "name": "car-wreck",
-      "triangles": 1800,
+      "triangles": 14400,
       "what": "Rusted saloon car of the 1970s without wheels, 4.4 x 1.7 m, 1.35 high."
     },
     {
       "name": "gate",
-      "triangles": 900,
+      "triangles": 7200,
       "what": "Sliding gate with barbed wire, 5 m wide, 3 high."
     },
     {
       "name": "fence",
-      "triangles": 300,
+      "triangles": 2400,
       "what": "Fence section with wire mesh (cut out by transparency), 3 m, 2.6 high."
     },
     {
       "name": "lamp",
-      "triangles": 400,
+      "triangles": 3200,
       "what": "Flood lamp mast, 5 m high."
     },
     {
       "name": "lamp-work",
-      "triangles": 500,
+      "triangles": 4000,
       "what": "Work lamp on a tripod, lit, 1.7 m high; the glass a material ending in _shine."
     },
     {
       "name": "rock-a",
-      "triangles": 500,
+      "triangles": 4000,
       "what": "Red canyon rock, 2.6 m wide, 1.9 high."
     },
     {
       "name": "rock-b",
-      "triangles": 400,
+      "triangles": 3200,
       "what": "Low rock, 1.8 m wide, 1.0 high."
     },
     {
       "name": "scrub",
-      "triangles": 200,
+      "triangles": 1600,
       "what": "Dry desert bush, 1 m."
     },
     {
       "name": "barrier-arm",
-      "triangles": 400,
+      "triangles": 3200,
       "what": "Boom barrier with its box, 4 m."
     },
     {
       "name": "booth",
-      "triangles": 1400,
+      "triangles": 11200,
       "what": "Guard booth with wired glass, 1.8 x 1.8 m, 2.6 high."
     }
   ],
-  "keep": "- There are no old models for this set: the measures given for each model count; they decide what one can hide behind. Origin in the middle of the bottom. Painted light is soft and from above, so that a thing may stand turned in any direction, with a darkened foot where it meets the ground."
+  "keep": "- There are no old models for this set: the measures given for each model count; they decide what one can hide behind. Origin in the middle of the bottom. Painted light is soft and from above, so that a thing may stand turned in any direction, with a darkened foot where it meets the ground.",
+  "hd": "One texture set of 4096 x 4096 for the model (for the whole set, where several models share)."
 }

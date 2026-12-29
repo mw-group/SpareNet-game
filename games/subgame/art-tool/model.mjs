@@ -42,8 +42,9 @@ WHAT IT IS
 ${b.what}
 ${list(b)}
 HOW IT IS SEEN
-${b.world ?? 'A bright, friendly 3D world on phones and computers'}, unlit: the engine shows exactly the colours of the file, no lights, no normal
-maps, no roughness. All light, shade, material feel and fine detail must be painted or baked into the colour texture.
+${b.world ?? 'A bright, friendly 3D world on phones and computers'}, ${b.hd ? `HIGH DEFINITION. The engine draws it with colour, normal and roughness/metal maps
+under real lights, and on weak machines with the colour map alone. So deliver all maps, and a colour map that looks finished by itself (soft contact shade and wear in it, no direction of light).` : `unlit: the engine shows exactly the colours of the file, no lights, no normal
+maps, no roughness. All light, shade, material feel and fine detail must be painted or baked into the colour texture.`}
 ${b.size}
 
 HOW IT MUST BE BUILT (checked by a program afterwards)
@@ -51,11 +52,15 @@ HOW IT MUST BE BUILT (checked by a program afterwards)
   begin from separate shapes, fuse them (remesh, sculpt), then make a clean low version with good edge flow and bake onto it.
 - Separate pieces only where the real thing has a separate piece. Two surfaces never lie in the same place, or closer than
   ${b.gap} while facing the same way. No hidden faces inside or underneath others: delete them.
-- Small detail (joints, planks, seams, stitches, buttons, strands of hair) belongs in the texture, not in tiny geometry.
-  Triangles are for the silhouette. Nothing thinner than ${b.thin} in geometry.
-- ${b.models ? 'Triangles: as listed above.' : `At most ${b.triangles} triangles.`} One colour texture (Base Color) of at most 1024 x 1024, JPEG of high quality inside the file (PNG only
+${b.hd ? `- Work like an artist of a big studio: first a HIGH version without a limit of triangles (sculpted folds, bevels, screws, welds, seams, straps, dents, pores), then a clean game version of it that spends its
+  generous triangles on round outlines, bevelled edges, real holes, straps, buckles, rails, knobs and everything one can see from the side; bake normal, occlusion and curvature from the high version onto it.
+  No faceted curves, no painted-on parts where the eye comes near, no shapes merely hinted at. Nothing thinner than ${b.thin} in geometry.` : `- Small detail (joints, planks, seams, stitches, buttons, strands of hair) belongs in the texture, not in tiny geometry.
+  Triangles are for the silhouette. Nothing thinner than ${b.thin} in geometry.`}
+- ${b.models ? 'Triangles: as listed above.' : `At most ${b.triangles} triangles.`} ${b.hd ? `${b.hd} Each set = Base Color, Normal (tangent, +Y) and one Occlusion-Roughness-Metallic picture, all in this full size, JPEG quality 95 inside the file (PNG where
+  something is cut out). Do not reduce, blur or upscale: every pixel carries real painted detail; paint large with the image tool, in several pictures per material, and combine them. At least 16 pixels of margin between islands, little mirroring.
+  This is the master: smaller sizes for weak machines are made from it later by a program.` : `One colour texture (Base Color) of at most 1024 x 1024, JPEG of high quality inside the file (PNG only
   where parts are cut out by transparency), with good
-  use of its area and at least 8 pixels of margin between islands: the engine makes smaller versions of it for far away.
+  use of its area and at least 8 pixels of margin between islands: the engine makes smaller versions of it for far away.`}
 ${b.far ? `- A second file for far away: ${b.far}\n` : ''}- 1 unit = 1 metre, standing on the origin, front towards Blender's -Y, exported as .glb with +Y up, transforms applied, no
   Draco, no lamps, no cameras, no shape keys, with normals and UVs, no vertex colours (they would multiply).
 - Material names decide how the engine draws: a name ending in _shine ignores the colour of the hour; plain names are solid.
@@ -65,7 +70,7 @@ HOW TO WORK
 - Start Blender only like this: node blender.mjs make.py [arguments after --]
   It hands the script to a Blender 5.1 without a window (GPU rendering works there, Workbench and EEVEE), waits for its turn on
   this computer (some minutes are normal), prints Blender's output and gives back its exit code. Blender can write only in this
-  folder. A run longer than 6 minutes is ended: work in steps and save between them. Do not start Blender yourself, it crashes in your sandbox. Install and download nothing, use no network and no other
+  folder. A run longer than ${b.hd ? 20 : 6} minutes is ended: work in steps and save between them. Do not start Blender yourself, it crashes in your sandbox. Install and download nothing, use no network and no other
   folder. numpy is inside Blender's Python.
 - First draw a concept picture with the built-in image tool (front, side and back of one design on a plain ground), look at it,
   and model after it. The image tool may also paint texture material. The design is original: nothing from a known game or film.
@@ -77,7 +82,7 @@ HOW TO WORK
 
 DELIVER in out/
 - ${files(b).join(', ')}
-- sheet.png: one picture, 1600 wide, ${b.models ? 'every model of the set from two sides, with its name' : 'front / side / back / three quarters'}, unlit as in the game${b.sheet ?? ''}
+- sheet.png: one picture, 1600 wide, ${b.models ? 'every model of the set from two sides, with its name' : 'front / side / back / three quarters'}, ${b.hd ? 'under soft lights with all maps, and once with the colour map alone' : 'unlit as in the game'}${b.sheet ?? ''}
 - notes.md: triangles, texture size, number of loose shells, what you are not satisfied with (honest, short)
 `;
 
@@ -92,7 +97,7 @@ const run = (name) => new Promise((done) => {
   const own = join(homedir(), '.local/bin/codex'), codex = existsSync(own) ? own : 'codex';
   const env = { ...process.env };
   for (const key of ['OPENAI_API_KEY', 'CODEX_API_KEY', 'ANTHROPIC_API_KEY']) delete env[key];
-  const stop = serve(dir);
+  const stop = serve(dir, b.hd ? 20 : 6);
   const child = spawn(codex, ['exec', '--ephemeral', '--skip-git-repo-check', '--ignore-user-config', '--sandbox', 'workspace-write', '--cd', dir, '--enable', 'image_generation', '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '--effort', 'xhigh', '-'], { env, stdio: ['pipe', 'pipe', 'pipe'] });
   const log = createWriteStream(join(dir, 'run.log'));
   child.stdout.pipe(log); child.stderr.pipe(log);

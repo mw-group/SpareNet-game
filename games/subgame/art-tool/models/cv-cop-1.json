@@ -6,9 +6,10 @@
   "size": "Seen by other players at 2 to 40 metres in motion, at 1.5 metres in the menu. The side (police or robbers) must be clear in a blink at 40 metres by outline and colour; each of the four of a side is told from the others at 15 metres.",
   "thin": "6 mm",
   "gap": "4 mm",
-  "triangles": 7500,
+  "triangles": 40000,
   "refs": [],
-  "far": "the same figure with the same skeleton and texture in at most 1800 triangles.",
+  "far": "the same figure with the same skeleton in at most 9000 triangles. Its own texture set of 1024 x 1024.",
   "keep": "- A skeleton that ALL EIGHT share, relaxed A-pose, at most 48 bones, names exactly: root, hips, spine, chest, chest2, neck, head, jaw, clavicle.L, arm1.L, arm2.L, hand.L, thumb1-2.L, fingers1-2.L, index1-2.L (and .R), leg1.L, leg2.L, foot.L, toe.L (and .R), hold.R (in the right palm, where the grip of a weapon sits, muzzle forward), hold.L, back (a slung weapon), belt. At most 4 weights per corner, smooth at every joint; hard gear (helmet, plates) follows one bone.\n- One mesh object named body. No actions yet except idle (2 s loop, breathing).",
-  "sheet": ", face close up, and the line-up below"
+  "sheet": ", face close up, and the line-up below",
+  "hd": "Two texture sets: body and clothes 4096 x 4096, head with hair and headgear 4096 x 4096 (material head)."
 }

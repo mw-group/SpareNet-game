@@ -3,7 +3,7 @@
   "genre": "realistic first person shooter",
   "world": "A grounded, believable world on phones and computers",
   "what": "A tactical shooter, police against robbers, four against four, seen by the player's own eyes. THE PLACE: a research station of the 1970s, half built into the red rock of a dry canyon, half of concrete and steel, closed years ago; the state now keeps seized money and gold in its old laboratory vault, and a crew of robbers has come for it. Late afternoon: low amber sun and long blue shade outside; inside worn paint, wired glass, pipes, yellow-black edges, tired greenish tube light beside warm work lamps. The mood of the great story shooters around the year 2000, made with the craft of today. REALISTIC proportions, construction and materials: steel, blued metal, worn paint, polymer, canvas, leather, concrete, rust, dust in the corners, finger marks, scratches where hands and boots touch. Not cartoon, not toy-like, not plastic, no thick outlines. Everything is our own design: no makers' names, no real emblems, flags or badges, no letters that can be read, nothing taken from a known game. No blood. OFFICES AND LABORATORY of the 1970s, left in a hurry. refs/concept-*.jpg show the finished place: same colours, light and materials.",
-  "size": "Seen at eye height from 0.5 to 40 metres, often with the face right before it: crisp painting (at least 5 pixels per centimetre on large faces), clear simple outlines; from afar one sees at once whether one can look over it.",
+  "size": "Seen at eye height from 0.5 to 40 metres, often with the face right before it: crisp painting (at least 12 pixels per centimetre on large faces), clear simple outlines; from afar one sees at once whether one can look over it.",
   "thin": "1 cm",
   "gap": "5 mm",
   "triangles": 0,
@@ -14,64 +14,65 @@
   "models": [
     {
       "name": "desk",
-      "triangles": 700,
+      "triangles": 5600,
       "what": "Steel desk with drawers, 1.6 x 0.8 m, 0.76 high."
     },
     {
       "name": "desk-down",
-      "triangles": 700,
+      "triangles": 5600,
       "what": "The same tipped over as cover, 1.6 m wide, 0.8 high."
     },
     {
       "name": "cabinet",
-      "triangles": 500,
+      "triangles": 4000,
       "what": "Filing cabinet, 0.5 x 0.6 m, 1.35 high, one drawer open."
     },
     {
       "name": "locker",
-      "triangles": 500,
+      "triangles": 4000,
       "what": "Row of three lockers, 1.2 x 0.5 m, 1.9 high."
     },
     {
       "name": "chair",
-      "triangles": 500,
+      "triangles": 4000,
       "what": "Swivel chair with cracked green vinyl."
     },
     {
       "name": "computer",
-      "triangles": 800,
+      "triangles": 6400,
       "what": "Large old computer rack with reels and dead lamps, 1.8 x 0.8 m, 1.9 high."
     },
     {
       "name": "bench-lab",
-      "triangles": 900,
+      "triangles": 7200,
       "what": "Laboratory bench with sink and shelf, 2.4 x 0.8 m, 1.0 high."
     },
     {
       "name": "fume",
-      "triangles": 900,
+      "triangles": 7200,
       "what": "Fume cupboard with wired glass, 1.5 x 0.8 m, 2.2 high."
     },
     {
       "name": "screen",
-      "triangles": 300,
+      "triangles": 2400,
       "what": "Old monitor."
     },
     {
       "name": "board",
-      "triangles": 300,
+      "triangles": 2400,
       "what": "Chalk board on wheels with diagrams nobody can read, 1.8 m wide, 1.9 high."
     },
     {
       "name": "plant-dead",
-      "triangles": 300,
+      "triangles": 2400,
       "what": "Dried office plant in a pot."
     },
     {
       "name": "extinguisher",
-      "triangles": 300,
+      "triangles": 2400,
       "what": "Fire extinguisher on a wall plate."
     }
   ],
-  "keep": "- There are no old models for this set: the measures given for each model count; they decide what one can hide behind. Origin in the middle of the bottom. Painted light is soft and from above, so that a thing may stand turned in any direction, with a darkened foot where it meets the ground."
+  "keep": "- There are no old models for this set: the measures given for each model count; they decide what one can hide behind. Origin in the middle of the bottom. Painted light is soft and from above, so that a thing may stand turned in any direction, with a darkened foot where it meets the ground.",
+  "hd": "One texture set of 4096 x 4096 for the model (for the whole set, where several models share)."
 }
