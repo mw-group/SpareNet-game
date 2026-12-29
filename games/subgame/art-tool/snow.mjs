@@ -52,15 +52,15 @@ const cold = { world: COLD, seen: 'Seen by the player\'s own eyes from 0.5 to 40
 const PLACE = Object.fromEntries(['gate', 'yard', 'lab', 'vault', 'turbine', 'tunnel'].map((c) => [`concept-${c}.jpg`, `cv-grey/out/concept-${c}.jpg`]));
 // Owner, 12-29 17:57: a sideways run and gun for four online; first only pictures of the style, he chooses.
 const LOUD = `THE GAME
-A 2D side-scrolling run and gun for four players online together, eight levels, in the spirit of the great arcade shooters of the late 1990s: crowded, funny, rich in hand-made movement, huge machines that fall apart. Seen exactly from the side.
-THE STORY: on the invented islands of Osseran the Marshal has forbidden every sound but his own loudspeakers: no songs, no bells, no laughing in the street. Four ordinary people bring the noise back and overthrow him.
+A 2D side-scrolling run and gun for four players online together, eight levels, in the spirit of the great arcade war shooters of the late 1990s: crowded, funny, rich in hand-made movement, huge war machines that fall apart. Seen exactly from the side.
+THE STORY: a plain war. On the invented islands of Osseran a general has seized power and rules by fear; the people have risen and four fighters of the resistance push through his army, from a fishing harbour to his palace.
 THE FOUR (all adults, all different in outline even as black shapes):
-- ROSA, 27, postwoman: small, quick, long mustard scarf, slate-blue postal jacket, heavy leather letter bag, short machine pistol.
-- BRAM, 48, miner: huge and round, bald with a grey beard, dented lamp helmet, oxblood vest, sticks of dynamite in the belt, heavy drum-fed gun.
-- PIKO, 22, radio tinkerer: thin and tall, wild black curls, round goggles, green overalls, a home-made radio with a bent aerial and a small horn loudspeaker on the back, two pistols.
-- INES, 36, former captain of the palace guard: upright, silver-white short hair, torn white dress uniform coat with one epaulette, a riot shield on the arm, carbine.
-THE FOE: the Grey Order: stout soldiers in dove-grey long coats with felt ear caps and brass whistles, clumsy and comical; machines of riveted iron hung with loudspeakers.
-THE SCENE OF THE PICTURES: level 1, a poor fishing harbour at dawn: crooked wooden houses on piles, nets, drying squid, boats, a lighthouse, rows of loudspeaker poles, a warm low sun through mist, green-blue water; two layers of far hills and warships.
+- ROSA, 27, scout of the resistance, a postwoman before the war: small, quick, long mustard scarf, slate-blue jacket, leather messenger bag, short machine pistol.
+- BRAM, 48, heavy gunner, a miner before the war: huge and round, bald with a grey beard, dented steel helmet, oxblood vest, sticks of dynamite in the belt, heavy drum-fed gun.
+- PIKO, 22, field engineer: thin and tall, wild black curls, round goggles, green overalls, tool roll and a big wrench, field radio with an aerial on the back, two pistols.
+- INES, 36, former captain of the palace guard who changed sides: upright, silver-white short hair, torn white uniform coat with one epaulette, a riot shield on the arm, carbine.
+THE FOE: the Grey Army: stout soldiers in dove-grey long coats, round steel helmets and brass buckles, clumsy and comical; riveted tanks, half-tracks, gunboats, aeroplanes.
+THE SCENE OF THE PICTURES: level 1, a poor fishing harbour at dawn turned into a battlefield: crooked wooden houses on piles, sandbags, barbed wire, nets, drying squid, boats, a lighthouse with a shell hole, smoke over the roofs, a warm low sun through mist, green-blue water; two layers of far hills and warships.
 `;
 const loud = (hand) => ({ refs: {}, names: [], files: ['scene.png', 'cast.png', 'foes.png', 'run.png', 'notes.md'], text: `You are the art director of a small studio. Show the owner how a game would look in ONE style, so well that he can decide. Others paint the other styles.
 
@@ -69,9 +69,9 @@ YOUR STYLE
 ${hand}
 
 PAINT with the built-in image tool, then finish by hand or with Python:
-- out/scene.png, 1920 x 1080: a true moment of play, no poster: flat side view, the four heroes about 190 pixels high spread over the picture on two heights (pier and roofs), Rosa runs and shoots, Bram throws dynamite, Piko shoots upward from a ladder, Ines holds bullets off with the shield for a friend; eight grey soldiers, one of them runs away in panic, one small comical armoured car with a loudspeaker, an explosion with dark smoke and flying planks, shots as clear small shapes, a caught fisherman tied up waiting for rescue. Heroes and danger must be found at once: ground behind calmer and paler than the plane of play.
+- out/scene.png, 1920 x 1080: a true moment of play, no poster: flat side view, the four heroes about 190 pixels high spread over the picture on two heights (pier and roofs), Rosa runs and shoots, Bram throws dynamite, Piko shoots upward from a ladder, Ines holds bullets off with the shield for a friend; eight grey soldiers, one of them runs away in panic, one small comical tank, an explosion with dark smoke and flying planks, shots as clear small shapes, a caught fisherman tied up waiting for rescue. Heroes and danger must be found at once: ground behind calmer and paler than the plane of play.
 - out/cast.png, 2400 x 1200: the four heroes side by side, whole figure, side view turned to the right with the weapon ready, on a plain ground, below them the same four as black shapes, and each one's face large.
-- out/foes.png, 2400 x 1200: six of the Grey Order in the same scale: rifleman, whistle sergeant, shield bearer, grenade thrower, man with a loudspeaker on the back, the small armoured car.
+- out/foes.png, 2400 x 1200: six of the Grey Order in the same scale: rifleman, sergeant with a sabre, shield bearer, grenade thrower, bazooka man, the small tank.
 - out/run.png: Rosa's run as 8 frames in one row, transparent, 320 x 320 each, feet on one line, same person in every frame, right order of legs, scarf that follows; and out/run.gif of it at 12 frames a second on a plain ground. Check it frame by frame; this shows whether the style can be animated.
 RULES
 - Original. Nothing may resemble the characters, vehicles, logos or lettering of any known game. No real flags, emblems, uniforms, politicians or countries. No words, letters or numbers. No blood. No glaring white flash, no neon.
