@@ -1,0 +1,206 @@
+{
+  "snowfall": {
+    "file": "snowfall.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 6,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 7.2,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "snowfall-near": {
+    "file": "snowfall-near.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 512,
+    "height": 512,
+    "seconds": 6,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 3.6,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "glitter": {
+    "file": "glitter.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 4,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 1.35,
+    "faces": "ground",
+    "blend": "normal"
+  },
+  "breath": {
+    "file": "breath.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 10,
+    "width": 256,
+    "height": 256,
+    "seconds": 1,
+    "loop": false,
+    "anchor": [
+      0.09,
+      0.64
+    ],
+    "size": 0.72,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "drift": {
+    "file": "drift.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 4,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.63
+    ],
+    "size": 2.35,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "branch": {
+    "file": "branch.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 1.4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.13
+    ],
+    "size": 1.95,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "cocoa": {
+    "file": "cocoa.png",
+    "columns": 4,
+    "rows": 3,
+    "frames": 12,
+    "width": 256,
+    "height": 256,
+    "seconds": 3,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.89
+    ],
+    "size": 0.52,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "fire": {
+    "file": "fire.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 2.4,
+    "loop": true,
+    "anchor": [
+      0.5,
+      0.88
+    ],
+    "size": 0.95,
+    "faces": "up",
+    "blend": "normal"
+  },
+  "smoke": {
+    "file": "smoke.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 16,
+    "width": 256,
+    "height": 256,
+    "seconds": 6,
+    "loop": true,
+    "anchor": [
+      0.32,
+      0.9
+    ],
+    "size": 1.85,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "confetti-flag": {
+    "file": "confetti-flag.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 256,
+    "height": 256,
+    "seconds": 1.2,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.86
+    ],
+    "size": 1.28,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "spawn": {
+    "file": "spawn.png",
+    "columns": 4,
+    "rows": 4,
+    "frames": 14,
+    "width": 512,
+    "height": 512,
+    "seconds": 1,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.69
+    ],
+    "size": 1.75,
+    "faces": "camera",
+    "blend": "normal"
+  },
+  "pick": {
+    "file": "pick.png",
+    "columns": 4,
+    "rows": 2,
+    "frames": 8,
+    "width": 256,
+    "height": 256,
+    "seconds": 0.4,
+    "loop": false,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "size": 0.66,
+    "faces": "ground",
+    "blend": "normal"
+  }
+}

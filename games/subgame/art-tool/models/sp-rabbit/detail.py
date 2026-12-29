@@ -37,26 +37,33 @@ def plush(x,y):
 def facepaint(col,x,y,z,f):
  X=abs(x)
  # cheek blush and a downy, heart-shaped pair of muzzle cushions
- blush=ga((X-218)/82)*ga((z-872)/48)
- col=mix(col,'ff746d',blush*.81)
+ blush=ga((X-208)/91)*ga((z-860)/55)
+ col=mix(col,'ff6c77',blush*.83)
  col=tint(col,8*ga((X-217)/92)*ga((z-912)/49)-10*ga((X-286)/89)*ga((z-788)/43))
- col=mix(col,'ffaf8a',ga((X-249)/69)*ga((z-863)/56)*.35)
- m=hypot((X-54)/73,(z-840)/46)
+ col=mix(col,'ffb283',ga((X-249)/69)*ga((z-859)/56)*.26)
+ m=hypot((X-47)/61,(z-851)/34)
  col=mix(col,'ae5145',ga((m-1)/.22)*.46*smooth(z,884,815))
  col=mix(col,mix('efb69d','fff7da',smooth(z,791,865)),smooth(m,1.15,.63)*.92)
  for i in range(4):
   col=mix(col,'ffc699',ga((z-862-i*6)/2.4)*ga((X-212-i*8)/23)*.36)
   col=mix(col,'e75950',ga((z-860-i*6)/1.6)*ga((X-212-i*8)/21)*.45)
  col=tint(col,f*(.91+.15*blush))
+ col=mix(col,'ffdda5',.4*ga((X-162)/45)*ga((z-888+.10*(X-151))/6))
+ # short smile crease and highlight tucked into each cheek
+ dim=hypot((X-95)/20,(z-846+.18*(X-95))/11)
+ col=mix(col,'9f4731',.45*ga(dim))
+ col=mix(col,'ffebbc',.41*ga((dim-1.29)/.33)*smooth(z,849,855))
  for i in range(3):
   t=(X-84-i*8)/(102+i*11)
   arc=(848-10*i)+t*(21-17*i)-15*t*t
   col=mix(col,'9f4938',ga((z-arc)/1.35)*smooth(t,0,.16)*smooth(t,1,.48)*.52)
   col=mix(col,'fff6cd',ga((z-arc-2.1)/1.6)*smooth(t,.05,.32)*smooth(t,1,.48)*.41)
- for i,(xc,zc,r) in enumerate([(57,852,3.7),(83,842,3.3),(46,838,2.8),(71,827,2.3),(202,887,4),(224,880,5),(239,892,3),(192,874,2.7),(180,890,2)]):
+ for i,(xc,zc,r) in enumerate([(52,858,3.6),(70,853,3.1),(45,843,2.6),(61,842,2.2),(196,880,4),(216,873,5),(230,887,3),(189,864,2.7),(178,880,2)]):
   col=mix(col,'a4412d' if i<4 else 'cd4846',smooth(hypot(X-xc,z-zc),r+1,r-1)*(.88 if i<4 else .57))
+ for xc,zc,sz in [(199,887,3.3),(218,879,2.4),(227,888,1.8)]:
+  col=mix(col,'ffdfba',.7*ga(hypot(X-xc,z-zc)/sz))
  # thin philtrum and smile shadow
- col=mix(col,'511d1b',smooth(X,4.6,1.2)*smooth(z,821,830)*smooth(z,860,853))
+ col=mix(col,'511d1b',smooth(X,4.6,1.2)*smooth(z,825,831)*smooth(z,860,853))
  # velvet rose nose
  h=z-870; r=hypot(X/mx(5,39+mn(2,h*.57)),h/21)
  col=mix(col,'862c28',smooth(r,1.49,.9)*.45)
@@ -66,42 +73,55 @@ def facepaint(col,x,y,z,f):
  rose=mix(rose,'8b2423',smooth(hypot((X-23)/7,(h-0.4*(X-23)+4)/3.7),1.1,.76)*.9)
  rose=mix(rose,'ffe5ca',ga((x+9)/10)*ga((h-10)/3.4))
  col=mix(col,rose,smooth(r,.98,.89))
- # espresso eyeliner with an upswept top corner
- ix=X-132;zz=z-943
- ec=zz-.068*ix
- el=hypot(ix/84,ec/45)
- top=21+.217*ix-.00038*ix*ix
- lower=-35+.0048*ix*ix+.067*ix
- border=mx(mx((el-1)*48,zz-top),lower-zz)
- col=mix(col,'a55536',.46*ga((border-1)/11))
- col=mix(col,'753832',smooth(border,4,1))
- scl=mix('c37a4b','fff1cb',smooth(zz-top,0,-23))
- scl=mix(scl,'fffce4',ga((ix+7)/52)*ga((zz+21)/27))
- # iris and limbal ring
- dx=X-116;dy=z-942
- rad=hypot(dx,dy);an=arctan2(dy,dx)
- ir=mix('fbb942','682609',smooth(dy,-33,8))
- ir=tint(ir,(8*sin(31*an+rad*.1)+5*sin(54*an))*smooth(rad,21,37))
- scl=mix(scl,'3d1812',smooth(rad,41,39))
- scl=mix(scl,ir,smooth(rad,36,34))
- scl=mix(scl,'2a0f19',smooth(hypot(dx*.97,dy-2),27,25))
- scl=mix(scl,'6f3632',ga((dy-17)/15)*ga(dx/21)*.55)
- scl=mix(scl,'fffef3',smooth(hypot(x-np.sign(x)*116+11,dy-6),9.2,7.1))
- scl=mix(scl,'fff8c6',smooth(hypot(x-np.sign(x)*116-9,dy+13),4.6,2.4))
- scl=mix(scl,'ffdf7b',.9*ga((dx-15)/8)*ga((dy+26)/3.6))
- col=mix(col,scl,smooth(border,1,-1))
- wing=smooth(ix,51,99)
- line=abs(zz-top-3-8*wing)-(.8+6.4*smooth(ix,-85,-32)+2.9*ga((ix-65)/38))*(1-wing**1.5)
- col=mix(col,'32151a',smooth(line,1.5,-.6)*smooth(ix,-90,-78)*smooth(ix,103,93))
- # eyebrows taper and ruffle at the ends
- b=(X-131)/94
- by=1005+22*b-4*b*b+7*cos(b*2.8)
- half=17*(1-.35*b)*(mx(0,1-b*b)**.49)
- bd=mx(abs(z-by)-half,(abs(b)-.99)*94)
- col=mix(col,'a55333',ga((bd-1)/15)*.41)
- hair=mix('45191a','78321b',smooth(z-by,-11,12))
- hair=tint(hair,noise((X+z)/21,(z-by)/2)*24+ga((z-by-7)/4)*13)
- col=mix(col,hair,smooth(bd+sin(X*.46)*.64,1.5,-1))
+ # Round eyes. Soft socket shadow, reflected cream from the muzzle,
+ # and a narrow espresso lash that broadens over the upper arc.
+ ix=X-122
+ zz=z-952
+ rad=hypot(ix/70,zz/64)
+ rim=(rad-1)*67
+ # Rounded pads hide the low edge of the iris in a shallow arc.
+ edge=-57+.001*ix*ix-zz
+ border=.5*(rim+edge+hypot(rim-edge,10))
+ upper=smooth(zz,-33,44)
+ col=mix(col,'b76047',(.26+.19*upper)*ga((border-1)/13))
+ col=mix(col,'fff8d5',.43*ga((border-11)/6)*smooth(zz,-21,-59))
+ col=mix(col,'742f28',smooth(border,2.7+3*upper,-.1+3*upper)*(.32+.68*upper))
+ col=mix(col,'391621',smooth(border,1.1+4*upper,-1.1+4*upper)*smooth(zz,-45,38))
+ scl=mix('ffeac9','fffcea',smooth(rad,1,.65))
+ scl=mix(scl,'ac593c',ga((zz-64)/22)*.64)
+ scl=mix(scl,'fffef7',ga((ix-43)/22)*ga((zz+11)/26))
+ # Hazel glass. A dark rim and a honey crescent surround a chestnut
+ # pupil. Both eyes catch the same two points of afternoon sun.
+ dx=X-113;dy=z-949
+ h=dy/58
+ r=hypot(dx/57,h)
+ an=arctan2(h,dx/55)
+ iris=mix('fca832','993d16',smooth(h,-.89,-.22))
+ iris=mix(iris,'401a1d',smooth(h,-.32,.66))
+ iris=tint(iris,(6*sin(an*35+3*r)+5*sin(an*57)+4*cos(an*73-5*r))*smooth(r,.59,.96))
+ iris=mix(iris,'ffcb53',.54*ga((r-.83)/.11)*ga((h+.76)/.28))
+ scl=mix(scl,'40161a',smooth(r,1.02,.97))
+ scl=mix(scl,iris,smooth(r,.91,.86))
+ pupil=hypot(dx/41,(dy-5)/42)
+ cocoa=mix('260e1a','49201f',smooth(dy,-5,44))
+ cocoa=mix(cocoa,'6c3c4e',.57*ga((dx+5)/34)*ga((dy-25)/13))
+ scl=mix(scl,cocoa,smooth(pupil,1.05,.97))
+ sx=x-np.sign(x)*113
+ scl=mix(scl,'fff9eb',.16*ga((sx+16)/20)*ga((dy-17)/19))
+ scl=mix(scl,'fffffc',smooth(hypot(sx+16,dy-19),13.5,10.4))
+ scl=mix(scl,'fffae7',smooth(hypot(sx-18,dy-12),8.1,5.8))
+ scl=mix(scl,'fff29a',.91*ga((sx-18)/9)*ga((dy+42)/4))
+ scl=mix(scl,'ffdc9c',.54*ga((r-.77)/.054)*ga((sx-25)/19)*smooth(dy,-14,-30))
+ col=mix(col,scl,smooth(border,.9,-1.1))
+ # Short buff eyebrows. Level at the ends, tufts curve with the arch.
+ t=(X-121)/53
+ by=1071+11*(1-t*t)
+ half=10*(1-.29*t)*mx(0,1-t*t)**.48
+ bd=mx(abs(z-by)-half,(abs(t)-.98)*53)
+ col=mix(col,'b96d4c',ga((bd-1)/9)*.28)
+ hair=mix('8b4828','d79051',smooth(z-by,-9,9))
+ hair=tint(hair,noise(X/14,(z-by+.09*X)/2.5)*37+ga((z-by-4)/2.5)*11)
+ col=mix(col,hair,smooth(bd+sin(X*.52)*.61,2,-.6))
  return col
 def knit(A,B):
  # arcing, interleaved plies of wool, each rib is two loops
@@ -188,7 +208,7 @@ def coat(base,x,y,z,nx,ny,nz,f):
   col=mix(col,'481422',smooth(rad,24,22)*smooth(-y,0,74))
   col=mix(col,wood,smooth(rad,21,20)*smooth(-y,0,74))
  return col
-def shade(k,p,u,v):
+def shade(k,p,u,v,original=False):
  x,y,z,nx,ny,nz,ao=p.T;X=abs(x)
  L=.82*nz-.31*nx-.29*ny
  if k=='keeper':
@@ -228,23 +248,31 @@ def shade(k,p,u,v):
  rim=smooth(-nx+.59*nz+.25*ny,.79,1.15)
  col=mix(col,'ffde83',rim*.76)
  col=tint(col,smooth(-nz,.66,1)*8)
+ if original and k in ('face','lips','teeth','tongue'):
+  from original_face import finish
+  return finish(k,col,x,y,z,nz,v,ao,f)
  if k=='face' or k=='lips':
   col=facepaint(col,x,y,z,f)
   if k=='lips':
    col=mix(col,'963f3d',.45*smooth(v,.19,.31))
-   col=mix(col,mix('5a0e22','270e1a',smooth(z,793,824)),smooth(v,.287,.328))
-   return col
+   col=mix(col,mix('5a0e22','270e1a',smooth(z,770,835)),smooth(v,.287,.328))
+   bounce=ga(x/39)*ga((z-768)/22)*smooth(v,.3,.6)
+   return mix(col,'b73346',bounce*.6)
  elif k=='teeth':
   col=mix('bf7760','fffbe4',smooth(-y,316,336))
-  col=mix(col,'884332',sat(.9*ga(x/2.85)+.39*ga(x/5)))
-  col=tint(col,-21*ga((X-33)/6)+5*ga((X-17)/9))
+  col=mix(col,'884332',sat(.9*ga(x/2.7)+.53*ga(x/6.3)))
+  col=tint(col,-19*ga((X-38)/6)+6*ga((X-19)/12))
+  bevel=hypot((X-20)/23,(z-805)/27)
+  col=mix(col,'b96b56',.67*smooth(bevel,.78,1.13))
+  col=mix(col,'fffff7',.5*ga((X-17)/12)*ga((z-805)/14))
   col=mul(col,1-.17*ga((z-824)/11)-.13*ga((z-774)/5))
   return col
  elif k=='tongue':
   col=mix('6f1025','ff786c',smooth(nz,-.62,.82))
-  col=mix('490e21',col,smooth(v,.08,.65))
-  col=mix(col,'bb2d3c',.52*ga(x/3.3)*smooth(y,-296,-263))
-  return tint(col,ga((x+19)/6)*ga((y+292)/11)*25)
+  col=mix(mix('591021','290d1a',smooth(z,770,835)),col,smooth(v,.06,.64))
+  col=mix(col,'a52736',.45*ga(x/4.1)*smooth(v,.88,.58)*smooth(v,.08,.35))
+  col=mix(col,'fa7267',.54*smooth(v,.93,1))
+  return tint(col,ga((x+14)/6)*ga((y+308)/11)*19)
  elif k in ('sail','lop'):
   if k=='sail':
    q=(v-.574)/.354

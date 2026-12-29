@@ -1,0 +1,949 @@
+{
+  "version": 1,
+  "size": [
+    512,
+    512
+  ],
+  "colorSpace": "sRGB",
+  "alpha": "straight",
+  "mask": "white RGB, alpha is visible scarf coverage",
+  "bounds": "[left, top, right, bottom] in pixels from top left, exclusive right and bottom",
+  "teamColors": {
+    "tomato": "#ee4032",
+    "teal": "#119b9e"
+  },
+  "animals": [
+    "lion",
+    "tiger",
+    "bear",
+    "rabbit",
+    "cat",
+    "dog",
+    "fox",
+    "cow",
+    "mouse",
+    "monkey",
+    "pig",
+    "horse"
+  ],
+  "expressions": [
+    "calm",
+    "glad",
+    "hit",
+    "sad"
+  ],
+  "portraits": [
+    {
+      "id": "lion-calm",
+      "animal": "lion",
+      "expression": "calm",
+      "image": "lion-calm.png",
+      "team": "lion-calm-team.png",
+      "bounds": [
+        14,
+        32,
+        499,
+        501
+      ],
+      "teamBounds": [
+        171,
+        363,
+        380,
+        501
+      ]
+    },
+    {
+      "id": "lion-glad",
+      "animal": "lion",
+      "expression": "glad",
+      "image": "lion-glad.png",
+      "team": "lion-glad-team.png",
+      "bounds": [
+        19,
+        32,
+        498,
+        501
+      ],
+      "teamBounds": [
+        143,
+        355,
+        354,
+        501
+      ]
+    },
+    {
+      "id": "lion-hit",
+      "animal": "lion",
+      "expression": "hit",
+      "image": "lion-hit.png",
+      "team": "lion-hit-team.png",
+      "bounds": [
+        14,
+        32,
+        491,
+        501
+      ],
+      "teamBounds": [
+        187,
+        338,
+        394,
+        501
+      ]
+    },
+    {
+      "id": "lion-sad",
+      "animal": "lion",
+      "expression": "sad",
+      "image": "lion-sad.png",
+      "team": "lion-sad-team.png",
+      "bounds": [
+        17,
+        32,
+        498,
+        501
+      ],
+      "teamBounds": [
+        146,
+        368,
+        355,
+        501
+      ]
+    },
+    {
+      "id": "tiger-calm",
+      "animal": "tiger",
+      "expression": "calm",
+      "image": "tiger-calm.png",
+      "team": "tiger-calm-team.png",
+      "bounds": [
+        63,
+        13,
+        470,
+        501
+      ],
+      "teamBounds": [
+        150,
+        372,
+        361,
+        501
+      ]
+    },
+    {
+      "id": "tiger-glad",
+      "animal": "tiger",
+      "expression": "glad",
+      "image": "tiger-glad.png",
+      "team": "tiger-glad-team.png",
+      "bounds": [
+        35,
+        20,
+        444,
+        501
+      ],
+      "teamBounds": [
+        152,
+        368,
+        363,
+        501
+      ]
+    },
+    {
+      "id": "tiger-hit",
+      "animal": "tiger",
+      "expression": "hit",
+      "image": "tiger-hit.png",
+      "team": "tiger-hit-team.png",
+      "bounds": [
+        46,
+        21,
+        488,
+        501
+      ],
+      "teamBounds": [
+        150,
+        364,
+        360,
+        501
+      ]
+    },
+    {
+      "id": "tiger-sad",
+      "animal": "tiger",
+      "expression": "sad",
+      "image": "tiger-sad.png",
+      "team": "tiger-sad-team.png",
+      "bounds": [
+        35,
+        20,
+        447,
+        501
+      ],
+      "teamBounds": [
+        152,
+        375,
+        362,
+        493
+      ]
+    },
+    {
+      "id": "bear-calm",
+      "animal": "bear",
+      "expression": "calm",
+      "image": "bear-calm.png",
+      "team": "bear-calm-team.png",
+      "bounds": [
+        28,
+        22,
+        455,
+        501
+      ],
+      "teamBounds": [
+        113,
+        350,
+        400,
+        437
+      ]
+    },
+    {
+      "id": "bear-glad",
+      "animal": "bear",
+      "expression": "glad",
+      "image": "bear-glad.png",
+      "team": "bear-glad-team.png",
+      "bounds": [
+        70,
+        32,
+        493,
+        501
+      ],
+      "teamBounds": [
+        114,
+        335,
+        400,
+        435
+      ]
+    },
+    {
+      "id": "bear-hit",
+      "animal": "bear",
+      "expression": "hit",
+      "image": "bear-hit.png",
+      "team": "bear-hit-team.png",
+      "bounds": [
+        14,
+        13,
+        443,
+        501
+      ],
+      "teamBounds": [
+        123,
+        343,
+        407,
+        436
+      ]
+    },
+    {
+      "id": "bear-sad",
+      "animal": "bear",
+      "expression": "sad",
+      "image": "bear-sad.png",
+      "team": "bear-sad-team.png",
+      "bounds": [
+        60,
+        32,
+        489,
+        501
+      ],
+      "teamBounds": [
+        114,
+        323,
+        400,
+        419
+      ]
+    },
+    {
+      "id": "rabbit-calm",
+      "animal": "rabbit",
+      "expression": "calm",
+      "image": "rabbit-calm.png",
+      "team": "rabbit-calm-team.png",
+      "bounds": [
+        85,
+        15,
+        428,
+        501
+      ],
+      "teamBounds": [
+        161,
+        401,
+        350,
+        500
+      ]
+    },
+    {
+      "id": "rabbit-glad",
+      "animal": "rabbit",
+      "expression": "glad",
+      "image": "rabbit-glad.png",
+      "team": "rabbit-glad-team.png",
+      "bounds": [
+        30,
+        33,
+        403,
+        501
+      ],
+      "teamBounds": [
+        163,
+        388,
+        352,
+        496
+      ]
+    },
+    {
+      "id": "rabbit-hit",
+      "animal": "rabbit",
+      "expression": "hit",
+      "image": "rabbit-hit.png",
+      "team": "rabbit-hit-team.png",
+      "bounds": [
+        62,
+        14,
+        446,
+        501
+      ],
+      "teamBounds": [
+        160,
+        388,
+        347,
+        500
+      ]
+    },
+    {
+      "id": "rabbit-sad",
+      "animal": "rabbit",
+      "expression": "sad",
+      "image": "rabbit-sad.png",
+      "team": "rabbit-sad-team.png",
+      "bounds": [
+        30,
+        34,
+        409,
+        501
+      ],
+      "teamBounds": [
+        162,
+        385,
+        352,
+        488
+      ]
+    },
+    {
+      "id": "cat-calm",
+      "animal": "cat",
+      "expression": "calm",
+      "image": "cat-calm.png",
+      "team": "cat-calm-team.png",
+      "bounds": [
+        73,
+        13,
+        459,
+        501
+      ],
+      "teamBounds": [
+        138,
+        364,
+        374,
+        501
+      ]
+    },
+    {
+      "id": "cat-glad",
+      "animal": "cat",
+      "expression": "glad",
+      "image": "cat-glad.png",
+      "team": "cat-glad-team.png",
+      "bounds": [
+        48,
+        15,
+        431,
+        501
+      ],
+      "teamBounds": [
+        138,
+        361,
+        375,
+        501
+      ]
+    },
+    {
+      "id": "cat-hit",
+      "animal": "cat",
+      "expression": "hit",
+      "image": "cat-hit.png",
+      "team": "cat-hit-team.png",
+      "bounds": [
+        45,
+        22,
+        472,
+        501
+      ],
+      "teamBounds": [
+        138,
+        352,
+        374,
+        501
+      ]
+    },
+    {
+      "id": "cat-sad",
+      "animal": "cat",
+      "expression": "sad",
+      "image": "cat-sad.png",
+      "team": "cat-sad-team.png",
+      "bounds": [
+        32,
+        13,
+        444,
+        501
+      ],
+      "teamBounds": [
+        138,
+        366,
+        375,
+        481
+      ]
+    },
+    {
+      "id": "dog-calm",
+      "animal": "dog",
+      "expression": "calm",
+      "image": "dog-calm.png",
+      "team": "dog-calm-team.png",
+      "bounds": [
+        15,
+        21,
+        428,
+        501
+      ],
+      "teamBounds": [
+        145,
+        378,
+        369,
+        431
+      ]
+    },
+    {
+      "id": "dog-glad",
+      "animal": "dog",
+      "expression": "glad",
+      "image": "dog-glad.png",
+      "team": "dog-glad-team.png",
+      "bounds": [
+        28,
+        32,
+        474,
+        501
+      ],
+      "teamBounds": [
+        144,
+        365,
+        367,
+        413
+      ]
+    },
+    {
+      "id": "dog-hit",
+      "animal": "dog",
+      "expression": "hit",
+      "image": "dog-hit.png",
+      "team": "dog-hit-team.png",
+      "bounds": [
+        14,
+        17,
+        471,
+        501
+      ],
+      "teamBounds": [
+        156,
+        372,
+        378,
+        433
+      ]
+    },
+    {
+      "id": "dog-sad",
+      "animal": "dog",
+      "expression": "sad",
+      "image": "dog-sad.png",
+      "team": "dog-sad-team.png",
+      "bounds": [
+        14,
+        32,
+        499,
+        501
+      ],
+      "teamBounds": [
+        133,
+        371,
+        357,
+        415
+      ]
+    },
+    {
+      "id": "fox-calm",
+      "animal": "fox",
+      "expression": "calm",
+      "image": "fox-calm.png",
+      "team": "fox-calm-team.png",
+      "bounds": [
+        67,
+        22,
+        468,
+        501
+      ],
+      "teamBounds": [
+        138,
+        373,
+        371,
+        449
+      ]
+    },
+    {
+      "id": "fox-glad",
+      "animal": "fox",
+      "expression": "glad",
+      "image": "fox-glad.png",
+      "team": "fox-glad-team.png",
+      "bounds": [
+        38,
+        13,
+        438,
+        501
+      ],
+      "teamBounds": [
+        142,
+        367,
+        374,
+        450
+      ]
+    },
+    {
+      "id": "fox-hit",
+      "animal": "fox",
+      "expression": "hit",
+      "image": "fox-hit.png",
+      "team": "fox-hit-team.png",
+      "bounds": [
+        67,
+        21,
+        485,
+        501
+      ],
+      "teamBounds": [
+        137,
+        355,
+        366,
+        450
+      ]
+    },
+    {
+      "id": "fox-sad",
+      "animal": "fox",
+      "expression": "sad",
+      "image": "fox-sad.png",
+      "team": "fox-sad-team.png",
+      "bounds": [
+        14,
+        32,
+        468,
+        501
+      ],
+      "teamBounds": [
+        157,
+        359,
+        390,
+        438
+      ]
+    },
+    {
+      "id": "cow-calm",
+      "animal": "cow",
+      "expression": "calm",
+      "image": "cow-calm.png",
+      "team": "cow-calm-team.png",
+      "bounds": [
+        14,
+        24,
+        499,
+        501
+      ],
+      "teamBounds": [
+        168,
+        380,
+        358,
+        501
+      ]
+    },
+    {
+      "id": "cow-glad",
+      "animal": "cow",
+      "expression": "glad",
+      "image": "cow-glad.png",
+      "team": "cow-glad-team.png",
+      "bounds": [
+        14,
+        21,
+        499,
+        501
+      ],
+      "teamBounds": [
+        147,
+        376,
+        339,
+        501
+      ]
+    },
+    {
+      "id": "cow-hit",
+      "animal": "cow",
+      "expression": "hit",
+      "image": "cow-hit.png",
+      "team": "cow-hit-team.png",
+      "bounds": [
+        14,
+        25,
+        493,
+        501
+      ],
+      "teamBounds": [
+        183,
+        371,
+        375,
+        501
+      ]
+    },
+    {
+      "id": "cow-sad",
+      "animal": "cow",
+      "expression": "sad",
+      "image": "cow-sad.png",
+      "team": "cow-sad-team.png",
+      "bounds": [
+        22,
+        22,
+        498,
+        501
+      ],
+      "teamBounds": [
+        155,
+        379,
+        347,
+        501
+      ]
+    },
+    {
+      "id": "mouse-calm",
+      "animal": "mouse",
+      "expression": "calm",
+      "image": "mouse-calm.png",
+      "team": "mouse-calm-team.png",
+      "bounds": [
+        14,
+        55,
+        494,
+        494
+      ],
+      "teamBounds": [
+        195,
+        337,
+        349,
+        402
+      ]
+    },
+    {
+      "id": "mouse-glad",
+      "animal": "mouse",
+      "expression": "glad",
+      "image": "mouse-glad.png",
+      "team": "mouse-glad-team.png",
+      "bounds": [
+        26,
+        55,
+        498,
+        494
+      ],
+      "teamBounds": [
+        149,
+        343,
+        304,
+        412
+      ]
+    },
+    {
+      "id": "mouse-hit",
+      "animal": "mouse",
+      "expression": "hit",
+      "image": "mouse-hit.png",
+      "team": "mouse-hit-team.png",
+      "bounds": [
+        14,
+        55,
+        488,
+        494
+      ],
+      "teamBounds": [
+        221,
+        339,
+        374,
+        413
+      ]
+    },
+    {
+      "id": "mouse-sad",
+      "animal": "mouse",
+      "expression": "sad",
+      "image": "mouse-sad.png",
+      "team": "mouse-sad-team.png",
+      "bounds": [
+        14,
+        55,
+        499,
+        494
+      ],
+      "teamBounds": [
+        152,
+        331,
+        307,
+        397
+      ]
+    },
+    {
+      "id": "monkey-calm",
+      "animal": "monkey",
+      "expression": "calm",
+      "image": "monkey-calm.png",
+      "team": "monkey-calm-team.png",
+      "bounds": [
+        15,
+        53,
+        498,
+        494
+      ],
+      "teamBounds": [
+        146,
+        337,
+        349,
+        494
+      ]
+    },
+    {
+      "id": "monkey-glad",
+      "animal": "monkey",
+      "expression": "glad",
+      "image": "monkey-glad.png",
+      "team": "monkey-glad-team.png",
+      "bounds": [
+        14,
+        53,
+        499,
+        494
+      ],
+      "teamBounds": [
+        169,
+        316,
+        370,
+        494
+      ]
+    },
+    {
+      "id": "monkey-hit",
+      "animal": "monkey",
+      "expression": "hit",
+      "image": "monkey-hit.png",
+      "team": "monkey-hit-team.png",
+      "bounds": [
+        14,
+        53,
+        498,
+        494
+      ],
+      "teamBounds": [
+        133,
+        338,
+        332,
+        494
+      ]
+    },
+    {
+      "id": "monkey-sad",
+      "animal": "monkey",
+      "expression": "sad",
+      "image": "monkey-sad.png",
+      "team": "monkey-sad-team.png",
+      "bounds": [
+        16,
+        53,
+        480,
+        494
+      ],
+      "teamBounds": [
+        156,
+        304,
+        357,
+        491
+      ]
+    },
+    {
+      "id": "pig-calm",
+      "animal": "pig",
+      "expression": "calm",
+      "image": "pig-calm.png",
+      "team": "pig-calm-team.png",
+      "bounds": [
+        14,
+        14,
+        487,
+        501
+      ],
+      "teamBounds": [
+        158,
+        382,
+        364,
+        501
+      ]
+    },
+    {
+      "id": "pig-glad",
+      "animal": "pig",
+      "expression": "glad",
+      "image": "pig-glad.png",
+      "team": "pig-glad-team.png",
+      "bounds": [
+        27,
+        21,
+        498,
+        501
+      ],
+      "teamBounds": [
+        139,
+        380,
+        347,
+        501
+      ]
+    },
+    {
+      "id": "pig-hit",
+      "animal": "pig",
+      "expression": "hit",
+      "image": "pig-hit.png",
+      "team": "pig-hit-team.png",
+      "bounds": [
+        14,
+        22,
+        479,
+        501
+      ],
+      "teamBounds": [
+        178,
+        368,
+        381,
+        501
+      ]
+    },
+    {
+      "id": "pig-sad",
+      "animal": "pig",
+      "expression": "sad",
+      "image": "pig-sad.png",
+      "team": "pig-sad-team.png",
+      "bounds": [
+        31,
+        19,
+        498,
+        501
+      ],
+      "teamBounds": [
+        147,
+        385,
+        355,
+        501
+      ]
+    },
+    {
+      "id": "horse-calm",
+      "animal": "horse",
+      "expression": "calm",
+      "image": "horse-calm.png",
+      "team": "horse-calm-team.png",
+      "bounds": [
+        111,
+        26,
+        422,
+        501
+      ],
+      "teamBounds": [
+        156,
+        362,
+        352,
+        458
+      ]
+    },
+    {
+      "id": "horse-glad",
+      "animal": "horse",
+      "expression": "glad",
+      "image": "horse-glad.png",
+      "team": "horse-glad-team.png",
+      "bounds": [
+        81,
+        32,
+        416,
+        501
+      ],
+      "teamBounds": [
+        159,
+        357,
+        355,
+        457
+      ]
+    },
+    {
+      "id": "horse-hit",
+      "animal": "horse",
+      "expression": "hit",
+      "image": "horse-hit.png",
+      "team": "horse-hit-team.png",
+      "bounds": [
+        37,
+        32,
+        443,
+        501
+      ],
+      "teamBounds": [
+        155,
+        336,
+        350,
+        438
+      ]
+    },
+    {
+      "id": "horse-sad",
+      "animal": "horse",
+      "expression": "sad",
+      "image": "horse-sad.png",
+      "team": "horse-sad-team.png",
+      "bounds": [
+        86,
+        14,
+        397,
+        501
+      ],
+      "teamBounds": [
+        158,
+        362,
+        355,
+        458
+      ]
+    }
+  ]
+}

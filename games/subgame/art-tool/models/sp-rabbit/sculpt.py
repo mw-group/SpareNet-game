@@ -571,6 +571,10 @@ for s in [-1,1]:
    ratio*=.35+.65*ramp(z,-14,92)
    W[i]=blend(W[i],'leg1'+side(s),ratio*q)
   else: W[i]=blend(W[i],'leg1'+side(s),.42*ramp(v,0,.34)*q)
+from features import sculpt_face
+original_surface=P.copy()
+original_weights=W.copy()
+sculpt_face(P,W,mapping,data,gauss,ramp,blend,side)
 W=[{b:n/sum(w.values()) for b,n in w.items() if n>0} for w in W]
 # Woven tag stitched down back of scarf, on the body material. Split UV border
 # is intact, even where the knitted panels have different counts across them.
@@ -582,4 +586,16 @@ for j,(k,q,uv) in enumerate(F):
   F[j]=('keeper',q,np.stack([np.clip(.5+du*10,0,1),uv[:,1]],1))
 
 N=normals(P)
+fixed={i for k in data if k not in ('face','lips','teeth','tongue') for i in data[k]}
+assert all(np.array_equal(original_surface[i],P[i]) for i in fixed)
+assert np.allclose(N[list(fixed)],normals(original_surface)[list(fixed)],rtol=0,atol=1e-10)
+assert all(W[i]=={b:w/sum(original_weights[i].values()) for b,w in original_weights[i].items() if w>0} for i in fixed)
 if __name__=='__main__':print(len(P),len(F),shells,Counter(k for k,q,u in F))
+
+# Four extra pixels above the lip border keep the muzzle out of the
+# JPEG chroma block shared with the feet. The original UVs are retained
+# separately to reproduce the exact pre-revision appearance in the proof.
+original_charts=charts.copy()
+for k in ('lips','teeth','tongue'):
+ x,y,w,h=charts[k]
+ charts[k]=(x,y+4,w,h-4)

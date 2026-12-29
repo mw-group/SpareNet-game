@@ -72,3 +72,38 @@ star(70,1731,14,tomato)
 label(103,1731,'SAFFRON',15,ink,1,-1,2)
 label(1554,1731,'21 CLIPS    /    42 BONES    /    5,318 TRIANGLES',15,deep,0,1,1)
 canvas.convert('RGB').save('out/sheet.png')
+
+# The same orthographic frustum and plain wool for all six portraits.
+# Keep full bleeds at ear and scarf crops, with captions outside the renders.
+from poses import portraits
+W,H=1600,1140
+y,x=np.mgrid[:H,:W].astype('f')
+background=np.zeros((H,W,3),'f')
+stops=[0,82,83,410,704,705,779,780,1090,1091,1140]
+shades=['fff3d9','ffedd2','ffebcb','ffe8dd','efc8c7','fff0da','fff0da','ffecd3','eed0ce','ffeed5','ffefd7']
+for i in range(3):
+ background[:,:,i]=np.interp(y,stops,[int(c[2*i:2*i+2],16) for c in shades])
+background+=rng.normal(0,1.3,(H,W,1)).astype('f')
+canvas=Image.fromarray(np.clip(background,0,255).astype('uint8')).convert('RGBA')
+draw=ImageDraw.Draw(canvas,'RGBA')
+star(59,41,21,tomato)
+label(98,40,'Saffron',42,ink,1,-1)
+label(1554,41,'SNOWBALL FIGHT     /     FACIAL EXPRESSIONS',18,deep,0,1,2)
+def portrait(key,left,top,w,h):
+ im=Image.open('tmp/face-'+key+'.png').convert('RGBA')
+ assert im.size==(1080,840)
+ canvas.alpha_composite(im.resize((w,h),Image.Resampling.LANCZOS),(left,top))
+for j,key in enumerate(('before','rest')):
+ portrait(key,800*j,83,800,622)
+ label(400+800*j,742,('Before','After')[j],32,deep if not j else ink,1)
+for j,(key,action,f) in enumerate(portraits[1:]):
+ portrait(key,400*j,780,400,311)
+ label(400*j+24,1114,key.capitalize(),24,ink,1,-1)
+ label(400*j+376,1115,action+'   /   F%02d'%f,16,deep,0,1,1)
+for top,bottom,count in [(83,704,2),(780,1090,4)]:
+ for i in range(1,count):
+  q=1600*i//count
+  draw.line((q,top,q,bottom),'#fff2da',4)
+ for pos in [top-1,bottom+1]:
+  draw.line((0,pos,1599,pos),'#dda598',1)
+canvas.convert('RGB').save('out/proof-face.png')

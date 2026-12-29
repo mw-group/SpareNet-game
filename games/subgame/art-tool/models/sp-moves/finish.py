@@ -1,5 +1,5 @@
 """Set the contact prints and check the exact file the game receives."""
-import sys,math,io,json
+import sys,math,io,json,hashlib
 from pathlib import Path
 from functools import lru_cache
 import numpy as np
@@ -30,10 +30,40 @@ def audit(a):
         assert a.doc[key]==ref.doc[key]
     assert np.array_equal(a.inv,ref.inv)
     assert np.array_equal(a.rest,ref.rest)
-    assert a.tex==ref.tex
-    for i in range(13):
+    # Compare against the original delivered motion library as well as the
+    # unanimated source skin. Its approved animation digest is fixed here.
+    old=File('tmp/original.glb')
+    anim_start=old.doc['bufferViews'][14]['byteOffset']
+    assert hashlib.sha256(old.data[anim_start:]).hexdigest()=='f5eea4566893b13598d74059a42b0489f114adf55d54403f6142725260bcba5c'
+    definition=json.dumps(old.doc['animations'],sort_keys=True).encode()
+    assert hashlib.sha256(definition).hexdigest()=='2afab113831d4aaf0b1a1d42ad297f069e6d97d08c660b541dffc8b2c5c612a6'
+    assert a.doc['animations']==old.doc['animations']
+    assert a.doc['accessors']==old.doc['accessors']
+    assert a.doc['nodes']==old.doc['nodes']
+    for i in range(14,len(a.doc['bufferViews'])):
+        assert a.view(i)==old.view(i)
+    for i in range(5,13):
         assert np.array_equal(a.get(i),ref.get(i))
+    assert len(a.pos)==len(ref.pos)
+    mask=np.zeros(len(a.get(0)),dtype=bool)
+    for i in range(5):
+        check=np.any(a.get(i)!=ref.get(i),axis=1)
+        mask|=check
+        assert np.isfinite(a.get(i)).all()
+    x,y,z=ref.get(0)[mask].T
+    assert (abs(x)<.270).all() and (y>.74).all() and (y<1.06).all() and (z>.15).all()
+    assert np.allclose(a.w.sum(axis=1),1,atol=2e-7,rtol=0)
+    assert (a.w>=0).all() and np.allclose(np.linalg.norm(a.get(1),axis=1),1,atol=2e-5)
+    for i in np.flatnonzero(np.any(a.get(0)!=ref.get(0),axis=1)):
+        copies=np.flatnonzero(np.all(ref.pos==ref.pos[i],axis=1))
+        assert np.all(a.pos[copies]==a.pos[i])
+        assert np.all(a.idx[copies]==a.idx[i]) and np.all(a.w[copies]==a.w[i])
+    print('Identical action definitions and samples. Face attributes updated on',mask.sum(),'vertices.')
     img=Image.open(io.BytesIO(a.tex))
+    diff=np.any(np.asarray(img)!=np.asarray(Image.open(io.BytesIO(ref.tex))),axis=2)
+    # Include the one-texel chroma upsampling fringe around the 16px blocks.
+    diff[15:177,63:433]=False
+    assert not diff.any()
     shells=shell_count(a)
     assert len(a.faces)==5500 and shells==1
     assert img.size==(1024,1024) and img.format=='JPEG'
@@ -105,9 +135,17 @@ Move the character forward at **1.4 m/s** for `walk` (1.12 m per loop) and **3.4
 
 Use the existing `hold.R` joint as the centre of a game-supplied snowball. In the sheet the small ball has a radius of 9.1 cm and appears from frame 21 of `knead`. The big one has a radius of 37 cm. Detach on the release frame, before the follow-through. The sheet shows the red team tint, the two sizes of preview ball and soft ground shadows. These are presentation elements. Snow impacts and the kicked lump are game effects.
 
-## Checks on the two binaries
+## Facial expressions
 
-I read `refs/sp-cat.glb` and `out/sp-moves.glb`. All {len(a.bones)} joints match by name and order, including `mouth.L`, `mouth.R` and `tongue`. Parent links, local rest transforms and inverse bind matrices match exactly. Maximum absolute rest-matrix difference is 0. Mesh attributes, indices, weights, materials and JPEG bytes also match. Bone scales stay at 1.
+The raised brows, rounded eye openings and crooked smile use the existing face loops. I adjusted their UVs, local skin weights, normals and paint. The brows pull up the centre of the muzzle a little during the frown. The eye highlights and amber rings are painted. The eyelids still close using their original 58 mm of travel.
+
+`proof-face.png` pairs the previous and current mesh at rest and at six matching frames. Both bust views use the same camera, framing and unlit shader. The tail is omitted from these close-ups. The motion sheet shows the complete figure.
+
+## File checks
+
+I read `refs/sp-cat.glb` and `out/sp-moves.glb`. All {len(a.bones)} joints match by name and order, including `mouth.L`, `mouth.R` and `tongue`. Parent links, local rest transforms and inverse bind matrices match exactly. Maximum absolute rest-matrix difference is 0. Triangle indices, materials, and mesh data outside the face match. The JPEG retains the original compression blocks outside the painted area. A decoded pixel comparison found no differences outside the facial patch. Bone scales stay at 1.
+
+I also compared the export with the previous motion library. All 21 action names, channels, interpolation modes, key times, values and clip metadata match exactly. The rebuild verifies the previous animation data against its saved digest and compares every animation buffer with the new file.
 
 **Largest measured foot slip** was {arc:.4f} cm including interpolation, in `{arcname}`. At the 30 Hz keys the largest cumulative slip during a plant was {drift:.6f} cm. I tracked skinned sole vertices within 2 mm of the ground on consecutive samples and added the game travel given above. For each planted interval I also measured the largest horizontal excursion from the first key at 11 evenly spaced points using glTF rotation interpolation.
 
@@ -115,11 +153,11 @@ Across every action the lowest vertex was {lowest*1000:.5f} mm above the floor a
 
 ## What still bothers me
 
-From high behind the cat, the curled tail can hide a paw during the dance. The whistle is easier to read in close-up than at game distance.
+The fixed lid travel makes the eyes a little wider than tall. On the way into a blink, the painted highlights compress with the eye. The whistle still reads best in close-up.
 
 ## Rebuild
 
-Run `node blender.mjs make.py` from this folder. The script imports the reference, bakes the actions, preserves the original model data, renders the exported poses and assembles the sheet. The layout step uses the installed Python 3, NumPy and Pillow. To rebuild the optional two-view `preview.mp4`, run `node blender.mjs make.py -- reel` after the main build. This step uses the installed FFmpeg.
+Run `node blender.mjs make.py` from this folder. The script imports the reference, bakes the approved actions on the original skin, applies the face revision and renders both sheets from the exported data. The layout step uses the installed Python 3, NumPy and Pillow. To rebuild the optional two-view `preview.mp4`, run `node blender.mjs make.py -- reel` after the main build. This step uses the installed FFmpeg.
 """
     Path('out/notes.md').write_text(text)
 
@@ -238,7 +276,51 @@ def assemble(a):
     board.save('out/sheet.png',compress_level=6)
     board.resize((640,round(board.height*.4)),Image.Resampling.LANCZOS).save('tmp/proof.png')
     board.crop((0,0,1600,head+rh*2)).save('tmp/top.png')
+
+def comparison():
+    global board,draw
+    board=Image.new('RGB',(1600,2208),cream)
+    draw=ImageDraw.Draw(board)
+    sky(0,940,2,55)
+    crystal(68,60,27,red)
+    label(120,54,'Marmalade',56,ink,8)
+    label(1550,56,'FACE STUDY     /     REST POSE',24,ink,8,'rm')
+    def place(atlas,rect,center,y,width,height):
+        tile=atlas.crop(rect).resize((width,height),Image.Resampling.LANCZOS)
+        board.paste(tile,(center-width//2,y),tile)
+    poses=[]
+    for side,prefix in enumerate(['before','after']):
+        cx=407+786*side
+        label(cx,125,prefix.upper(),23,red if side else muted,8,'mm')
+        img=Image.open('tmp/'+prefix+'-face.png')
+        place(img,(12,3,1408,1469),cx,163,740,777)
+        poses.append(Image.open('tmp/'+prefix+'-poses.png'))
+    w,h,n,shots,info=json.loads(Path('tmp/after-poses.json').read_text())
+    assert shots==json.loads(Path('tmp/before-poses.json').read_text())[3]
+    for row in range(3):
+        y=940+row*402
+        sky(y,402,row%2,68+row)
+        rule(y)
+        draw.line((800,y+35,800,y+382),fill='#D7BFC6',width=2)
+        for col in range(2):
+            i=row*2+col
+            cx=405+790*col
+            name,f,_,_=shots[i]
+            label(cx-350,y+40,name,32,ink,'round')
+            label(cx+350,y+41,f'F{f:02d}',18,muted,'mono','rm')
+            x0,y0=i%n*w,i//n*h
+            for side,atlas in enumerate(poses):
+                x=cx+(side*2-1)*186
+                place(atlas,(x0+9,y0+12,x0+w-9,y0+h-12),x,y+78,364,324)
+    rule(2146)
+    label(53,2180,'BEFORE   /   AFTER',18,ink,8)
+    label(1547,2180,'Same frame, camera and scale in each pair.  All 21 clips are unchanged.',20,muted,2,'rm')
+    board.save('out/proof-face.png')
+    board.resize((1000,1380),Image.Resampling.LANCZOS).save('tmp/overall.png')
+
 if __name__=='__main__':
     a=File('out/sp-moves.glb')
     audit(a)
-    if 'verify' not in sys.argv:assemble(a)
+    if 'verify' not in sys.argv:
+        assemble(a)
+        comparison()

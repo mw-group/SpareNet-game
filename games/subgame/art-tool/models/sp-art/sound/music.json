@@ -1,0 +1,32 @@
+{
+  "home": {
+    "bpm": 112,
+    "beats_per_bar": 4,
+    "bars": 32,
+    "seconds": 68.57142857142857
+  },
+  "play": {
+    "bpm": 128,
+    "beats_per_bar": 4,
+    "bars": 64,
+    "seconds": 120.0
+  },
+  "last": {
+    "bpm": 160,
+    "beats_per_bar": 4,
+    "bars": 40,
+    "seconds": 60.0
+  },
+  "win": {
+    "bpm": 140,
+    "beats_per_bar": 4,
+    "bars": 8,
+    "seconds": 13.714285714285714
+  },
+  "lose": {
+    "bpm": 80,
+    "beats_per_bar": 4,
+    "bars": 4,
+    "seconds": 12.0
+  }
+}

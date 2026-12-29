@@ -1,0 +1,707 @@
+{
+  "scale": 2,
+  "alpha": "straight",
+  "marginOrder": [
+    "left",
+    "top",
+    "right",
+    "bottom"
+  ],
+  "marginUnit": "source pixel",
+  "assets": [
+    {
+      "name": "button-main",
+      "file": "button-main.png",
+      "width": 640,
+      "height": 200,
+      "margins": [
+        106,
+        47,
+        106,
+        65
+      ],
+      "use": "Primary action"
+    },
+    {
+      "name": "button-main-down",
+      "file": "button-main-down.png",
+      "width": 640,
+      "height": 200,
+      "margins": [
+        106,
+        66,
+        106,
+        65
+      ],
+      "use": "Pressed state. Move label down by 22 source pixels."
+    },
+    {
+      "name": "button-plain",
+      "file": "button-plain.png",
+      "width": 640,
+      "height": 200,
+      "margins": [
+        106,
+        47,
+        106,
+        65
+      ],
+      "use": "Secondary action"
+    },
+    {
+      "name": "button-plain-down",
+      "file": "button-plain-down.png",
+      "width": 640,
+      "height": 200,
+      "margins": [
+        106,
+        66,
+        106,
+        65
+      ],
+      "use": "Pressed state. Move label down by 22 source pixels."
+    },
+    {
+      "name": "button-off",
+      "file": "button-off.png",
+      "width": 640,
+      "height": 200,
+      "margins": [
+        106,
+        66,
+        106,
+        65
+      ],
+      "use": "Unavailable action"
+    },
+    {
+      "name": "panel",
+      "file": "panel.png",
+      "width": 900,
+      "height": 700,
+      "margins": [
+        202,
+        199,
+        202,
+        138
+      ],
+      "use": "Large dialog. Inset text below the snow."
+    },
+    {
+      "name": "panel-small",
+      "file": "panel-small.png",
+      "width": 600,
+      "height": 400,
+      "margins": [
+        138,
+        118,
+        138,
+        83
+      ],
+      "use": "Compact dialog"
+    },
+    {
+      "name": "title-board",
+      "file": "title-board.png",
+      "width": 900,
+      "height": 220,
+      "margins": [
+        144,
+        87,
+        144,
+        49
+      ],
+      "use": "Sign for a short heading"
+    },
+    {
+      "name": "tab",
+      "file": "tab.png",
+      "width": 400,
+      "height": 150,
+      "margins": [
+        83,
+        54,
+        83,
+        47
+      ],
+      "use": "Inactive tab"
+    },
+    {
+      "name": "tab-on",
+      "file": "tab-on.png",
+      "width": 400,
+      "height": 150,
+      "margins": [
+        83,
+        42,
+        83,
+        47
+      ],
+      "use": "Selected tab"
+    },
+    {
+      "name": "field-input",
+      "file": "field-input.png",
+      "width": 620,
+      "height": 150,
+      "margins": [
+        100,
+        40,
+        100,
+        40
+      ],
+      "use": "Text input well"
+    },
+    {
+      "name": "bar-ground",
+      "file": "bar-ground.png",
+      "width": 600,
+      "height": 80,
+      "margins": [
+        67,
+        26,
+        67,
+        26
+      ],
+      "use": "Meter track"
+    },
+    {
+      "name": "bar-fill",
+      "file": "bar-fill.png",
+      "width": 570,
+      "height": 62,
+      "margins": [
+        46,
+        21,
+        46,
+        23
+      ],
+      "use": "Tint and clip from left",
+      "tint": true
+    },
+    {
+      "name": "bubble",
+      "file": "bubble.png",
+      "width": 534,
+      "height": 212,
+      "margins": [
+        119,
+        49,
+        79,
+        74
+      ],
+      "use": "Speech. Keep tail at lower left."
+    },
+    {
+      "name": "toast",
+      "file": "toast.png",
+      "width": 660,
+      "height": 142,
+      "margins": [
+        103,
+        36,
+        103,
+        46
+      ],
+      "use": "Short notification in light type"
+    },
+    {
+      "name": "score-red",
+      "file": "score-red.png",
+      "width": 420,
+      "height": 160,
+      "margins": null,
+      "use": "Tomato team score"
+    },
+    {
+      "name": "score-teal",
+      "file": "score-teal.png",
+      "width": 420,
+      "height": 160,
+      "margins": null,
+      "use": "Teal team score"
+    },
+    {
+      "name": "clock-board",
+      "file": "clock-board.png",
+      "width": 312,
+      "height": 148,
+      "margins": null,
+      "use": "Match time in dark type"
+    },
+    {
+      "name": "crosshair",
+      "file": "crosshair.png",
+      "width": 128,
+      "height": 128,
+      "margins": null,
+      "use": "Centre on aim point"
+    },
+    {
+      "name": "throw-power",
+      "file": "throw-power.png",
+      "width": 1024,
+      "height": 768,
+      "margins": null,
+      "use": "Clockwise charge, left to right then down. Hide at zero.",
+      "frames": {
+        "width": 256,
+        "height": 256,
+        "columns": 4,
+        "rows": 3,
+        "count": 12,
+        "firstStep": 1
+      }
+    },
+    {
+      "name": "snowball-slot-empty",
+      "file": "snowball-slot-empty.png",
+      "width": 200,
+      "height": 200,
+      "margins": null,
+      "use": "Empty ammunition pocket"
+    },
+    {
+      "name": "snowball-slot",
+      "file": "snowball-slot.png",
+      "width": 200,
+      "height": 200,
+      "margins": null,
+      "use": "One snowball in pocket"
+    },
+    {
+      "name": "hit-direction",
+      "file": "hit-direction.png",
+      "width": 230,
+      "height": 178,
+      "margins": null,
+      "use": "Rotate about the aim point towards incoming snow"
+    },
+    {
+      "name": "name-ground",
+      "file": "name-ground.png",
+      "width": 340,
+      "height": 96,
+      "margins": null,
+      "use": "Backing for light player names"
+    },
+    {
+      "name": "team-arrow",
+      "file": "team-arrow.png",
+      "width": 120,
+      "height": 106,
+      "margins": null,
+      "use": "Tint by team above player",
+      "tint": true
+    },
+    {
+      "name": "play",
+      "file": "play.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for play"
+    },
+    {
+      "name": "friends",
+      "file": "friends.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for friends"
+    },
+    {
+      "name": "room",
+      "file": "room.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for room"
+    },
+    {
+      "name": "random",
+      "file": "random.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for random"
+    },
+    {
+      "name": "settings",
+      "file": "settings.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for settings"
+    },
+    {
+      "name": "sound",
+      "file": "sound.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for sound"
+    },
+    {
+      "name": "sound-off",
+      "file": "sound-off.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for sound off"
+    },
+    {
+      "name": "music",
+      "file": "music.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for music"
+    },
+    {
+      "name": "music-off",
+      "file": "music-off.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for music off"
+    },
+    {
+      "name": "language",
+      "file": "language.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for language"
+    },
+    {
+      "name": "back",
+      "file": "back.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for back"
+    },
+    {
+      "name": "close",
+      "file": "close.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for close"
+    },
+    {
+      "name": "ok",
+      "file": "ok.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for ok"
+    },
+    {
+      "name": "no",
+      "file": "no.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for no"
+    },
+    {
+      "name": "crown",
+      "file": "crown.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for crown"
+    },
+    {
+      "name": "medal-gold",
+      "file": "medal-gold.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for medal gold"
+    },
+    {
+      "name": "medal-silver",
+      "file": "medal-silver.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for medal silver"
+    },
+    {
+      "name": "medal-bronze",
+      "file": "medal-bronze.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for medal bronze"
+    },
+    {
+      "name": "heart",
+      "file": "heart.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for heart"
+    },
+    {
+      "name": "star",
+      "file": "star.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for star"
+    },
+    {
+      "name": "star-empty",
+      "file": "star-empty.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for star empty"
+    },
+    {
+      "name": "snowball",
+      "file": "snowball.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for snowball"
+    },
+    {
+      "name": "big-snowball",
+      "file": "big-snowball.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for big snowball"
+    },
+    {
+      "name": "hit",
+      "file": "hit.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for hit"
+    },
+    {
+      "name": "knocked-down",
+      "file": "knocked-down.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for knocked down"
+    },
+    {
+      "name": "dizzy",
+      "file": "dizzy.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for dizzy"
+    },
+    {
+      "name": "ping-good",
+      "file": "ping-good.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for ping good"
+    },
+    {
+      "name": "ping-weak",
+      "file": "ping-weak.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for ping weak"
+    },
+    {
+      "name": "ping-bad",
+      "file": "ping-bad.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for ping bad"
+    },
+    {
+      "name": "chat",
+      "file": "chat.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for chat"
+    },
+    {
+      "name": "happy-face",
+      "file": "happy-face.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for happy face"
+    },
+    {
+      "name": "sad-face",
+      "file": "sad-face.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for sad face"
+    },
+    {
+      "name": "laugh-face",
+      "file": "laugh-face.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for laugh face"
+    },
+    {
+      "name": "angry-face",
+      "file": "angry-face.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for angry face"
+    },
+    {
+      "name": "help",
+      "file": "help.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for help"
+    },
+    {
+      "name": "lock",
+      "file": "lock.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for lock"
+    },
+    {
+      "name": "unlock",
+      "file": "unlock.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for unlock"
+    },
+    {
+      "name": "full-screen",
+      "file": "full-screen.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for full screen"
+    },
+    {
+      "name": "share",
+      "file": "share.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for share"
+    },
+    {
+      "name": "clock",
+      "file": "clock.png",
+      "width": 192,
+      "height": 192,
+      "margins": null,
+      "use": "Icon for clock"
+    },
+    {
+      "name": "pad-throw",
+      "file": "pad-throw.png",
+      "width": 320,
+      "height": 320,
+      "margins": null,
+      "use": "Throw a snowball"
+    },
+    {
+      "name": "pad-throw-big",
+      "file": "pad-throw-big.png",
+      "width": 320,
+      "height": 320,
+      "margins": null,
+      "use": "Throw a big snowball"
+    },
+    {
+      "name": "pad-knead",
+      "file": "pad-knead.png",
+      "width": 320,
+      "height": 320,
+      "margins": null,
+      "use": "Pack snow"
+    },
+    {
+      "name": "pad-dodge",
+      "file": "pad-dodge.png",
+      "width": 320,
+      "height": 320,
+      "margins": null,
+      "use": "Dodge"
+    },
+    {
+      "name": "pad-slide",
+      "file": "pad-slide.png",
+      "width": 320,
+      "height": 320,
+      "margins": null,
+      "use": "Slide"
+    },
+    {
+      "name": "pad-stick-ground",
+      "file": "pad-stick-ground.png",
+      "width": 320,
+      "height": 320,
+      "margins": null,
+      "use": "Stationary thumbstick well"
+    },
+    {
+      "name": "pad-stick-knob",
+      "file": "pad-stick-knob.png",
+      "width": 320,
+      "height": 320,
+      "margins": null,
+      "use": "Moving thumbstick. Display at about half the well diameter."
+    },
+    {
+      "name": "back-menu",
+      "file": "back-menu.png",
+      "width": 1920,
+      "height": 1080,
+      "margins": null,
+      "use": "Afternoon meadow. Full bleed."
+    },
+    {
+      "name": "back-win",
+      "file": "back-win.png",
+      "width": 1920,
+      "height": 1080,
+      "margins": null,
+      "use": "Victory in the meadow. Full bleed."
+    },
+    {
+      "name": "back-lose",
+      "file": "back-lose.png",
+      "width": 1920,
+      "height": 1080,
+      "margins": null,
+      "use": "Blue hour in the meadow. Full bleed."
+    },
+    {
+      "name": "pattern-knit",
+      "file": "pattern-knit.png",
+      "width": 512,
+      "height": 512,
+      "margins": null,
+      "use": "Repeat on both axes",
+      "tile": true
+    }
+  ]
+}

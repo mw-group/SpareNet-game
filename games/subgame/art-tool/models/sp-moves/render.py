@@ -3,17 +3,30 @@ from stage import *
 # by decoding the final binary's sampled pose and skin, including UV seams.
 def printsheet(file,panels,cols,px,py,dest,samples=3,props=True,distance=None,portrait=False,film=False):
     a=File(file)
-    poses={};sockets={}
+    poses={};sockets={};heads={}
     for clip in a.doc['animations']:
         name=clip['name']
         if any(p[0]==name for p in panels):
             mat,_=sample(a,clip)
             poses[name]=deform(a,mat)
+            head=a.bones.index("head")
+            heads[name]=mat[:,head]@a.inv[head]
             sockets[name]=mat[:,a.bones.index("hold.R"),:3,3]
+    if portrait=='face':
+        # Bust studies omit the distant tail tip that would otherwise be
+        # cut in half at the lateral edge of each crop. Both sides use
+        # the identical triangle filter. The action sheet uses all faces.
+        tail=sum(a.weights(b) for b in a.bones if b.startswith('tail'))
+        a.faces=a.faces[~np.any(tail[a.faces]>.01,axis=1)]
     rows=math.ceil(len(panels)/cols)
     sc=bpy.context.scene
     for o in sc.objects:o.hide_render=True
-    tex=next(i for i in bpy.data.images if i.size[0]==1024)
+    # Each print reads its own base colour, including paired before/after views.
+    import hashlib
+    from pathlib import Path
+    filename=Path('tmp')/(hashlib.sha256(a.tex).hexdigest()[:16]+'.jpg')
+    filename.write_bytes(a.tex)
+    tex=bpy.data.images.load(str(filename.absolute()),check_existing=True)
     mat=[]
     for rgb in [(1,1,1),(.83,.019,.025)]:
         m=bpy.data.materials.new('Ink')
@@ -80,7 +93,14 @@ def printsheet(file,panels,cols,px,py,dest,samples=3,props=True,distance=None,po
         if film:
             scale=px/width
             shift=np.array([px*((j%cols)+.5),0,py*(rows-(j//cols)-.5)])-scale*cam_center
-        if portrait:
+        if portrait=='face':
+            # Track head only. Same centre and magnification for both versions.
+            # Neck and shoulders intentionally continue off the bottom edge.
+            point=(heads[name][f] if name else np.eye(4))@np.array([0,.991 if name else .918,.104 if name else .126,1])
+            anchor=project(np.array([point[0],-point[2],point[1]]))
+            scale=px/(.926 if name else .816)
+            shift=np.array([px*((j%cols)+.5),0,py*(rows-(j//cols)-.5)])-scale*anchor
+        elif portrait:
             mask=a.weights('head')+a.weights('jaw')+a.weights('tongue')>.5
             top=xyz[mask].max(0);bottom=xyz[mask].min(0)
             scale=px/.88

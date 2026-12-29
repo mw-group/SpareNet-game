@@ -1,5 +1,5 @@
 """Build and preview Saffron with node blender.mjs make.py.
-Optional 'all' renders five proof angles per action, 'sheet' builds the
+Optional 'face' renders expression and angle studies. 'all' renders five proof angles per action, 'sheet' builds the
 presentation, 'check' checks non-neighbour triangle intersections at 30 fps.
 The default is to export, check the complete set of clips and make the sheet.
 """
@@ -19,14 +19,17 @@ from anim import A,names
 scene=bpy.context.scene
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 scene.view_settings.view_transform='Standard'
-if 'reuse' not in args:
- paint.ambient()
- T=paint.atlas(1 if 'quick' in args else 2)
+def jpeg(T,file):
  img=bpy.data.images.new('Honey',1024,1024,alpha=False)
  buf=np.ones((1024,1024,4),'f');buf[:,:,:3]=T[::-1]/255
  img.pixels.foreach_set(buf.ravel());img.update()
- img.filepath_raw=os.path.abspath('tmp/paint.jpg')
+ img.filepath_raw=os.path.abspath(file)
  img.file_format='JPEG';img.save(quality=97)
+if 'reuse' not in args:
+ paint.ambient(m.original_surface)
+ after,before=paint.atlas(1 if 'quick' in args else 2)
+ jpeg(after,'tmp/paint.jpg')
+ jpeg(before,'tmp/before.jpg')
 img=bpy.data.images.load(os.path.abspath('tmp/paint.jpg'))
 arm.animation_data_clear()
 objects=[]
@@ -84,7 +87,7 @@ scene.render.engine='BLENDER_WORKBENCH'
 scene.render.film_transparent=True;scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA'
 sh=scene.display.shading;sh.light='FLAT';sh.color_type='TEXTURE';sh.show_specular_highlight=False;sh.show_cavity=False;sh.show_shadows=False;sh.show_object_outline=False
 scene.display.render_aa='16'
-def frame(name,action=None,f=0,angle=0,tilt=0,w=480,h=800,scale=1.81,ctr=(0,0,.82)):
+def frame(name,action=None,f=0,angle=0,tilt=0,w=480,h=800,scale=1.81,ctr=(0,0,.82),track=False):
  if action:
   if not arm.animation_data:arm.animation_data_create()
   arm.animation_data.action=None
@@ -98,10 +101,58 @@ def frame(name,action=None,f=0,angle=0,tilt=0,w=480,h=800,scale=1.81,ctr=(0,0,.8
  a,b=np.radians([angle,tilt])
  cam.location=Vector(ctr)+Vector((np.sin(a)*np.cos(b),-np.cos(a)*np.cos(b),np.sin(b)))*5
  cam.rotation_euler=(Vector(ctr)-cam.location).to_track_quat('-Z','Y').to_euler()
+ if track and action:
+  head=arm.pose.bones['head']
+  delta=arm.matrix_world@head.matrix@head.bone.matrix_local.inverted()@arm.matrix_world.inverted()
+  cam.location=delta@cam.location
+  cam.rotation_euler=(delta.to_quaternion()@cam.rotation_euler.to_quaternion()).to_euler()
  D.type='ORTHO';D.ortho_scale=scale
  scene.render.resolution_x=w;scene.render.resolution_y=h;scene.render.resolution_percentage=100
  scene.render.filepath=os.path.abspath('tmp/'+name+'.png')
  bpy.ops.render.render(write_still=True)
+if 'face' in args or 'sheet' in args or not args:
+ # The old face has exactly the same topology. Swap positions and the
+ # atlas on the reimported, unposed mesh for a matched baseline.
+ ob=scene.objects['body']
+ surface=ob.data
+ oldpos={tuple(p.astype('f')):o for p,o in zip(m.P*.001,m.original_surface*.001)}
+ coords=np.empty((len(surface.vertices),3),'f')
+ surface.vertices.foreach_get('co',coords.ravel())
+ tnode=next(n for n in surface.materials[0].node_tree.nodes if n.type=='TEX_IMAGE')
+ new_image=tnode.image
+ def previous_point(x):
+  p=oldpos.get(tuple(x))
+  if p is not None:return p
+  dist=np.linalg.norm(m.P-1000*x,axis=1)
+  assert dist.min()<.001
+  return m.original_surface[dist.argmin()]*.001
+ old=np.asarray([previous_point(x) for x in coords],dtype='f')
+ layer=surface.uv_layers.active
+ coords_uv=np.empty((len(layer.data),2),'f')
+ layer.data.foreach_get('uv',coords_uv.ravel())
+ old_uv=coords_uv.copy()
+ for key in ('lips','teeth','tongue'):
+  x,y,w,h=m.charts[key]
+  u=old_uv[:,0]*1024
+  v=(1-old_uv[:,1])*1024
+  ids=(u>=x)&(u<=x+w)&(v>=y)&(v<=y+h)
+  _,old_y,_,old_h=m.original_charts[key]
+  old_uv[ids,1]=1-(old_y+old_h*(v[ids]-y)/h)/1024
+ layer.data.foreach_set('uv',old_uv.ravel())
+ tnode.image=bpy.data.images.load(os.path.abspath('tmp/before.jpg'))
+ surface.vertices.foreach_set('co',old.ravel());surface.update()
+ frame('face-before',w=1080,h=840,scale=.855,ctr=(0,0,.947))
+ layer.data.foreach_set('uv',coords_uv.ravel())
+ surface.vertices.foreach_set('co',coords.ravel());surface.update()
+ tnode.image=new_image
+ from poses import portraits
+ for key,act,t in portraits:
+  frame('face-'+key,act,t,w=1080,h=840,scale=.855,ctr=(0,0,.947),track=True)
+ if 'face' in args:
+  for key,act,t in [('aim','aim',10),('blink','idle',36),('squint','glad',20),('walk','walk',8),('carry','carry',0),('knead','knead',29),('rest2','idle',30),('sad2','sad',24)]:
+   frame('face-'+key,act,t,w=640,h=500,scale=.855,ctr=(0,0,.947),track=True)
+  for k,angle in enumerate([-90,32,-38,66]):
+   frame('angle%d'%k,angle=angle,tilt=(8 if k==1 else 0),w=700,h=560,scale=.855,ctr=(0,0,.947))
 frame('a',w=610)
 frame('b',angle=90)
 frame('c',angle=180,w=610)

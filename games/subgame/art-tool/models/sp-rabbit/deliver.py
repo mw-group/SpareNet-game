@@ -114,19 +114,23 @@ def verify(path):
 
 There are {sum(counts)} connected shells when counted per object after welding UV splits. The body has {counts[0]}, and the team mesh has {counts[1]} (scarf and pompom). Their boundaries meet with shared positions and weights. The combined surface has {len(m.shells)} component and no open edges.
 
+Only the facial surface, its local weights and the facial texture charts changed. `proof-face.png` compares both rest faces, then shows `idle` 06, `glad` 05, the scream in `fall-back` 06 and `sad` 17. The camera follows the head.
+
 Rebuild from the project directory with `node blender.mjs make.py`. The turnaround uses neutral team wool. Motion panels preview the team tint.
 
 ## Motion check
 
-Both GLBs were read after writing. All {len(bones)} joint names, local rest transforms, inverse bind matrices and all {len(a)} sampled clips match. The time arrays and animation values compare exactly.
+Compared `refs/sp-moves.glb` with the exported `sp-rabbit.glb`. All {len(bones)} joint names, local rest transforms, inverse bind matrices and all {len(a)} sampled clips match. The time arrays and animation values compare exactly.
 
 | Action | Reference (s) | Rabbit (s) |
 | --- | ---: | ---: |
 '''
  for k,v in a0.items():notes+=f'| {k} | {v:.2f} | {a[k]:.2f} |\n'
  notes+='\nThe two joint lists match in this order.\n\n'+', '.join('`'+n+'`' for n in bones)+'.\n'
- notes+='''\n## Limitations
+ notes+='''\n## Surface checks
 
-The bind pose passed the intersection check. Testing all 876 samples showed clipping at the paw and scarf, tucked feet and haunches in sad, and tongue and incisors in aim. The 2 cm limit is unverified. The tightest elbows pinch, and a fine highlight can remain during blinks.
+No intersections at rest. The facial surface, lips, incisors and tongue had no non-adjacent triangle intersections with each other in 876 samples. Full blinks read as squints.
+
+Existing body contacts exceed 2 cm. At `glad` frame 5 a left upper-arm vertex sits 11.4 cm inside the back of the head in both versions. The paws also clip the scarf and face in some poses, and the legs overlap in `sad`. The body and clips were kept unchanged.
 '''
  Path('out/notes.md').write_text(notes)

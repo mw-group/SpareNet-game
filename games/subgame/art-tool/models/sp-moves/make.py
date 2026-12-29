@@ -24,6 +24,8 @@ import subprocess,shutil
 Path('tmp').mkdir(exist_ok=True)
 Path('out').mkdir(exist_ok=True)
 path='out/sp-moves.glb'
+base='tmp/original.glb'
+py=shutil.which('python3') or '/opt/homebrew/bin/python3'
 if 'reel' in args:
     from reel import take
     take(path)
@@ -33,23 +35,31 @@ if 'study' in args:
     from studies import study
     study(Studio(ref,rig),args)
     sys.exit(0)
-if 'sheet' not in args:
+if 'sheet' not in args or not Path(base).exists():
     studio=Studio(ref,rig)
     assert set(views)==set(clips)
     for name in views:
         n,loop,func=clips[name]
         studio.bake(name,[func(i) for i in range(n+1)],bool(loop))
-    append_actions(ref,studio.clips,path)
+    append_actions(ref,studio.clips,base)
+if 'sheet' not in args:
+    # Sculpt and bake against the original UV atlas. Pillow is available
+    # in system Python for the JPEG codec and the page typography.
+    subprocess.run([py,'face.py',base,path],check=True)
+if 'faces' in args:
+    from portraits import review
+    review(path)
+    sys.exit(0)
 if 'verify' not in args:
+    from portraits import proof
+    proof(base,path)
     # Render at double size for a clean silhouette at mobile resolution.
-    printsheet(path,[('idle',1,0,4),('idle',1,-90,4),('idle',1,180,4),('aim',4,-38,6)],4,800,950,'tmp/turn',10)
+    printsheet(path,[('',0,0,2),('',0,-90,2),('',0,180,2),('',0,-38,4)],4,800,950,'tmp/turn',10)
     printsheet(path,panel_list,8,636,598,'tmp/frames',8)
     printsheet(path,[(name,f,180,34,4.8) for name,f in [('idle',14),('walk',18),('run',12),('knead',11),('aim',0),('throw',8),('slide',21),('glad',57)]],4,320,320,'tmp/play',6,distance=7)
     printsheet(path,[(name,f,angle,5) for name,f,angle in [('idle',50,0),('aim',4,-22),('dizzy',18,12),('glad',18,-22)]],4,420,502,'tmp/close',6,distance=2)
 if 'sheet' not in args:
     from playback import playback
     playback(path,{b.name:np.array(b.matrix_local) for b in rig.data.bones})
-# Blender uses its own Python. Use the workstation's existing Pillow for
-# page layout and typography only, without a second Blender process.
-py=shutil.which('python3') or '/opt/homebrew/bin/python3'
+# Lay out the unlit prints and verify the completed binary.
 subprocess.run([py,'finish.py']+args,check=True)
