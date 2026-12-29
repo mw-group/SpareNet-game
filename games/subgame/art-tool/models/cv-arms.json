@@ -1,0 +1,35 @@
+{
+  "game": "coldvault",
+  "genre": "realistic first person shooter",
+  "world": "A grounded, believable world on phones and computers",
+  "what": "A tactical shooter, police against robbers, four against four, seen by the player's own eyes. THE PLACE: a research station of the 1970s, half built into the red rock of a dry canyon, half of concrete and steel, closed years ago; the state now keeps seized money and gold in its old laboratory vault, and a crew of robbers has come for it. Late afternoon: low amber sun and long blue shade outside; inside worn paint, wired glass, pipes, yellow-black edges, tired greenish tube light beside warm work lamps. The mood of the great story shooters around the year 2000, made with the craft of today. REALISTIC proportions, construction and materials: steel, blued metal, worn paint, polymer, canvas, leather, concrete, rust, dust in the corners, finger marks, scratches where hands and boots touch. Not cartoon, not toy-like, not plastic, no thick outlines. Everything is our own design: no makers' names, no real emblems, flags or badges, no letters that can be read, nothing taken from a known game. No blood. The FIRST weapon with the hands that hold all: the black carbine of the police, 5.56 class, short barrel, telescoping stock, flat top with ring sight, straight-curved magazine. It keeps the kind, size and handling of real weapons of this class, so that a player knows at a glance what it is and does, but it is our own design with its own outline details, wear and colours. The gun is a machine: separate closed parts where the real one has them (slide, bolt, magazine, trigger), everything smaller is painted. ",
+  "size": "The view model fills a third of the screen for the whole game at 30 to 60 cm from the eye: the side towards the player needs the most texture and the finest painting (at least 25 pixels per centimetre). The world model is seen at 1 to 40 metres.",
+  "thin": "2 mm",
+  "gap": "1 mm",
+  "triangles": 6500,
+  "models": [
+    {
+      "name": "vm-rifle-carbine",
+      "triangles": 6500,
+      "what": "the weapon as the player holds it before his eyes: skeleton, weapon mesh objects named gun-*, all actions; without arms."
+    },
+    {
+      "name": "w-rifle-carbine",
+      "triangles": 900,
+      "what": "the same weapon for the world (in the hands of others, on the ground): one mesh object, no skeleton, origin at the grip, muzzle towards -Y."
+    },
+    {
+      "name": "arms-police",
+      "triangles": 5200,
+      "what": "the two arms of the police on the shared skeleton, no actions: navy cloth, black gloves with worn finger tips, watch."
+    },
+    {
+      "name": "arms-robber",
+      "triangles": 5200,
+      "what": "the two arms of the robbers on the same skeleton: rolled rust-brown canvas sleeves, taped knuckles, fingerless leather gloves, a string round the wrist."
+    }
+  ],
+  "refs": [],
+  "keep": "- THE SKELETON of the first person view is shared by all weapons. The eye is the origin, looking along the front. Bones, names exactly: view (root), chest, upper.L, fore.L, hand.L, thumb1-3.L, index1-3.L, middle1-3.L, ring1-3.L, little1-3.L (and .R), gun (child of view), slide, mag, mag2, trigger, hammer, lever, part1, part2, muzzle (where the shot leaves), port (where the case flies out). Hands reach the gun by their own keyed bones (bake every constraint).\n- Actions at 30 a second, all beginning and ending in the pose of idle: idle (loop, 3 s, quiet breath), run (loop, 0.6 s, the weapon is lowered and swings with the steps), draw (0.7 s), away (0.4 s), fire (short sharp kick back and an unhurried return; the working parts move truly), aim-in (0.2 s, sights to the middle of the picture), aim-idle (loop, 2 s), aim-fire, reload (magazine changed, weapon not empty), reload-empty (with the bolt or slide), look (3 s, turns it over and looks at it). Real handling, no fancy tricks; no trembling. notes.md: a table with name, length, loop, and the moments magazine out, magazine in, ready.\n- In the view of the game (camera at the origin, 65 degrees high field of view, 16:9) the weapon stands low on the right, covers at most a third of the picture, the centre is free and no cut end of an arm shows in any frame.\n- EXCEPTION to one texture for the set: weapon files share one 1024 texture, the two pairs of arms share a second one.\n- There are no old models to compare with. Skeleton and weights at most 4 per corner.",
+  "sheet": ", and below them the view of the game with the police arms at eight moments: idle, run, fire, aim, three of the reload, look"
+}

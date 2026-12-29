@@ -23,6 +23,7 @@ if (!args.length) { console.error('Usage: node model.mjs <brief ...> [--again ".
 
 const ALLOWED = ['bramblepost', 'rooftop-encore', 'night-porter', 'soulwork',
   'snowpaws', // 12-29 01:05: a new game, a snowball fight of small animals; material only (models/snowpaws.py).
+  'coldvault', // 12-29 11:50: a new game, police against robbers, first person; material only (models/coldvault.py).
   // 12-28 04:16: the leading model of each of these, made and kept only (models/listed-heroes.py).
   'tidelight', 'snowball-run', 'six-sided-town', 'paper-boats', 'tallow-hollow', 'saltwind', 'windbend', 'rumble-alley', 'upstairs-billiards', 'bathhouse-rally', 'market-kickabout', 'ebb-court', 'blotter-rally', 'swell-supper', 'answer-isle'];
 const brief = (name) => ({ name, ...JSON.parse(readFileSync(join(here, 'models', name + '.json'), 'utf8')) });
@@ -34,14 +35,14 @@ same places in it), so that the engine can draw them together. Each stands alone
 same name, and has the same outer size within 5 percent, because the game's walls and paths follow the old shapes.\n` : '');
 
 const rules = (b, refs) => `You are the lead 3D artist of a small studio. Make one finished game model with Blender, at the quality of a
-polished commercial stylised adventure game. The present model in the game looks like simple solids stuck together; yours must
+polished commercial ${b.genre ?? 'stylised adventure game'}. The present model in the game looks like simple solids stuck together; yours must
 look like one designed, sculpted thing. Look at your own renders and improve until you are proud of it.
 
 WHAT IT IS
 ${b.what}
 ${list(b)}
 HOW IT IS SEEN
-A bright, friendly 3D world on phones and computers, unlit: the engine shows exactly the colours of the file, no lights, no normal
+${b.world ?? 'A bright, friendly 3D world on phones and computers'}, unlit: the engine shows exactly the colours of the file, no lights, no normal
 maps, no roughness. All light, shade, material feel and fine detail must be painted or baked into the colour texture.
 ${b.size}
 

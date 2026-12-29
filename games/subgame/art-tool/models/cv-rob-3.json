@@ -1,0 +1,18 @@
+{
+  "game": "coldvault",
+  "genre": "realistic first person shooter",
+  "world": "A grounded, believable world on phones and computers",
+  "what": "A tactical shooter, police against robbers, four against four, seen by the player's own eyes. THE PLACE: a research station of the 1970s, half built into the red rock of a dry canyon, half of concrete and steel, closed years ago; the state now keeps seized money and gold in its old laboratory vault, and a crew of robbers has come for it. Late afternoon: low amber sun and long blue shade outside; inside worn paint, wired glass, pipes, yellow-black edges, tired greenish tube light beside warm work lamps. The mood of the great story shooters around the year 2000, made with the craft of today. REALISTIC proportions, construction and materials: steel, blued metal, worn paint, polymer, canvas, leather, concrete, rust, dust in the corners, finger marks, scratches where hands and boots touch. Not cartoon, not toy-like, not plastic, no thick outlines. Everything is our own design: no makers' names, no real emblems, flags or badges, no letters that can be read, nothing taken from a known game. No blood. ROBBERS wear ochre, rust and faded burgundy, civil clothes with stolen working gear over them: loose, broken outlines. The STRONG ONE: a huge man of 1.90 m, knitted cap, quilted vest, bare tattooless arms, climbing rope across the body, a full beard. An adult, 1.78 m tall unless said otherwise, natural proportions (seven and a half heads), a real face with character, cloth with believable folds, straps and pouches where they belong. refs/lineup.png shows all eight; make this one after it. refs/sheet.png shows the finished first one: same hand, same finish. The face is invented and resembles no known person.",
+  "size": "Seen by other players at 2 to 40 metres in motion, at 1.5 metres in the menu. The side (police or robbers) must be clear in a blink at 40 metres by outline and colour; each of the four of a side is told from the others at 15 metres.",
+  "thin": "6 mm",
+  "gap": "4 mm",
+  "triangles": 7500,
+  "far": "the same figure with the same skeleton and texture in at most 1800 triangles, without actions.",
+  "refs": [
+    "art-tool/build/codex-model/cv-moves/out/cv-moves.glb",
+    "art-tool/build/codex-model/cv-cop-1/out/lineup.png",
+    "art-tool/build/codex-model/cv-cop-1/out/sheet.png"
+  ],
+  "keep": "- refs/cv-moves.glb holds the shared skeleton and all actions. Import it, remove its mesh, KEEP names of all bones and all actions exactly and bind the new mesh (one object, body) to it. For another height scale the whole figure at the root, do not move joints. Look at the figure in ALL actions with a rifle in hold.R: nothing tears or collapses, no strap or coat goes more than 2 cm into the body.\n- Compare names and lengths of actions and names of bones with the reference by a program, result into notes.md.",
+  "sheet": ", face close up, and eight moments: run-f, crouch-f, rifle-fire, rifle-reload, work, out-back, glad, stand-1"
+}

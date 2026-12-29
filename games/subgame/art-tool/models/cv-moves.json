@@ -1,0 +1,17 @@
+{
+  "game": "coldvault",
+  "genre": "realistic first person shooter",
+  "world": "A grounded, believable world on phones and computers",
+  "what": "A tactical shooter, police against robbers, four against four, seen by the player's own eyes. THE PLACE: a research station of the 1970s, half built into the red rock of a dry canyon, half of concrete and steel, closed years ago; the state now keeps seized money and gold in its old laboratory vault, and a crew of robbers has come for it. Late afternoon: low amber sun and long blue shade outside; inside worn paint, wired glass, pipes, yellow-black edges, tired greenish tube light beside warm work lamps. The mood of the great story shooters around the year 2000, made with the craft of today. REALISTIC proportions, construction and materials: steel, blued metal, worn paint, polymer, canvas, leather, concrete, rust, dust in the corners, finger marks, scratches where hands and boots touch. Not cartoon, not toy-like, not plastic, no thick outlines. Everything is our own design: no makers' names, no real emblems, flags or badges, no letters that can be read, nothing taken from a known game. No blood. The MOTIONS of all eight figures, made on the first of them. refs/cv-cop-1.glb is the finished figure: import it, keep mesh, texture, bone names and rest pose exactly, and animate it. refs/w-rifle-carbine.glb and refs/w-pistol-duty.glb are weapons for the test in hold.R. You are a lead animator of tactical shooters: weight, grounded feet, economy, readable outline at 30 metres.",
+  "size": "Seen by other players at 2 to 40 metres in motion, at 1.5 metres in the menu. The side (police or robbers) must be clear in a blink at 40 metres by outline and colour; each of the four of a side is told from the others at 15 metres.",
+  "thin": "6 mm",
+  "gap": "4 mm",
+  "triangles": 7500,
+  "refs": [
+    "art-tool/build/codex-model/cv-cop-1/out/cv-cop-1.glb",
+    "art-tool/build/codex-model/cv-arms/out/w-rifle-carbine.glb",
+    "art-tool/build/codex-model/cv-cop-1/out/lineup.png"
+  ],
+  "keep": "- Deliver the figure with these actions, 30 a second, on the spot, loops close exactly, feet do not slide at the stated speed. LEGS and body (the game lays the arms over them from chest upward): idle, walk-f, walk-b, walk-l, walk-r (1.9 m/s), run-f, run-b, run-l, run-r (5 m/s), crouch, crouch-f, crouch-b, crouch-l, crouch-r (1.5 m/s), jump (0.35 s), air (loop), land (0.3 s), ladder (loop).\n  ARMS over a still standing body: rifle-hold, rifle-fire (0.15 s), rifle-reload (2.4 s), pistol-hold, pistol-fire, pistol-reload (1.9 s), knife-hold, knife-cut (0.45 s), throw (0.6 s, leaves at 0.25 s), carry-low (loop: weapon lowered while running), draw (0.5 s). aim-up and aim-down: single poses 60 degrees up and down by spine, chest and neck.\n  WHOLE body: work (loop, 2 s, kneeling at a steel door with a tool), hit-front, hit-back (0.35 s, a jolt, no pain shown), out-front, out-back, out-side, out-crouch (1.2 to 1.6 s: the figure is out of the round, goes down heavily and lies still; no cruelty), glad (loop, 2.5 s, fist raised, relieved), lost (loop, 2.5 s, hands on the knees), stand-1, stand-2 (loops, 4 s, calm poses for the menu with a rifle).\n- No trembling. notes.md: table of all actions with length, loop, speed; largest foot slip in cm; comparison of bones and rest pose with the reference by a program.",
+  "sheet": ", and below it four moments of EVERY action in a row with its name"
+}
