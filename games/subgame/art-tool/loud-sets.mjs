@@ -95,6 +95,55 @@ const bossFiles = (l) => [...l.flatMap(([n]) => [`${n}.png`, `${n}-worn.png`, `$
 const NEXT = { ...REFS, 'level-1.png': '../snow/ld-level-1/out/overview.png', 'palette.png': '../snow/ld-level-1/out/palette.png', 'level-1-shot.png': '../snow/ld-level-1/out/shots/2-large.png' };
 const place = (n, what) => ({ refs: NEXT, names: [], files: ['sky.png', 'far.png', 'middle.png', 'near-back.png', 'front.png', 'map.json', 'overview.png', 'shots/1-large.png', 'palette.png', 'notes.md'], text: level(n, what + `
 refs/level-1.png is the finished first level: the same richness, the same quality, but another place, another time of day and other colours, so that a picture from this level is never taken for another level. New landmarks, not the same props again. What is seen once in the sky (sun, moon) must not repeat along the level: give it as a piece of its own.`) });
+const FOLK = { ...NEXT, 'rosa.png': '../snow/ld-rosa/out/sheet.png' };
+const soldiers = (list) => `You are the lead animator of an arcade studio. Draw all movements of these soldiers of the Grey Army.
+
+${TALE}
+
+${GRID}
+refs/style-foes.png and refs/style-scene.png give their look: stout, big round steel helmets, dove-grey long coats, brass buckles, big moustaches and noses, clumsy and comical; about 52 pixels high, clearly wider than the heroes. refs/rosa.png (twice size) is the finished heroine and the measure of movement. The heroes are the lively ones; soldiers have fewer frames, but each frame is a strong pose.
+
+THE SOLDIERS
+${list}
+
+EVERY SOLDIER HAS (frames): wait 4 (with one small human habit of his own: yawns, scratches, drinks coffee, polishes), talk 4, notice 3 (startled, a comic jump), walk 8, run 8, his attack from warning to return 8 to 12 (the warning is one clear pose, held long), hit 2, and three ways to go down of 8 frames each: thrown back with the helmet flying off; blown up high by an explosion, arms and legs rowing; burnt black by fire and running off smoking. No blood, no corpses: at the end he sits dazed or crawls out of the picture; panic-run 8 with arms up; surrender 3. Those with their own rules get what they need more (parachute, diving, crew).
+Do not turn or stretch finished pictures by program to win frames: draw key poses new (image tool for design, then true grid) and clean by hand. Read each movement as black shapes alone: it must be clear.
+
+BUILD: every frame 128 x 112, turned to the LEFT, ground line y = 100, middle of the feet x = 64 (larger cells where needed, said in the json). Weapons are painted in, muzzle point given for the shooting frames.
+DELIVER in out/: <name>.png per soldier (even grid) and frames.json (rectangles, milliseconds, loop, muzzle, frame in which the shot leaves); test.html, one file without network, Chinese names, all movements at three times size with hard pixels, each soldier beside Rosa; sheet.png (all frames twice size); palette.png; notes.md: short and honest.
+${RULES}`;
+const MACHINES = `You are the lead animator of war machines in an arcade studio. Draw these eight machines of the Grey Army, whole and moving.
+
+${TALE}
+
+${GRID}
+refs/boss.png shows the family of machines: riveted violet-grey iron, brass, glowing coal, crews that one can see. These here are small: 70 to 170 pixels wide.
+
+THE MACHINES
+- light-tank (the round comical tank of refs/style-foes.png): drive 6, turret with gun in five directions, fire 5, hatch with a commander who shouts, ducks, flees
+- half-track: lorry with tracks behind, five soldiers on the bench get off (door, ramp), drive 6
+- fixed-gun: concrete dome with a turning gun in seven directions, fire 4, armour shutters open and close 5
+- mortar-car: three short tubes, loads 6, fires 5, drives 6
+- gun-boat: small, bobs 6, bow gun, throws mines 6, sinks 8
+- fighter: single-winged plane, flies 3, rolls 8, dives, drops a bomb 4, burns
+- transport helicopter: early and clumsy, two rotors one above the other 4, rope for soldiers let down 6, rockets 4
+- steam-walker: two legs, arms with saw and gun, walks 8, turns 4, attacks 8
+Each also: hit 2 (pieces darken warmly, no white flash), three states whole, damaged (smoke, plates hanging), burning; and falling apart 10 frames with single wreck pieces as own pictures (at least five each) that fly away.
+BUILD: turned to the LEFT; even grid per machine, cell size in the json; body, wheels or tracks, turret and barrel as separate layers with turning points; muzzle points; place of the crew.
+DELIVER in out/: <name>.png, <name>-pieces.png, frames.json, test.html (one file without network, all movements at three times size, Chinese names, Rosa beside for size), sheet.png, palette.png, notes.md: short and honest.
+${RULES}`;
+const fxs = (what) => `You are the lead effects artist of an arcade studio with twenty years of pixel art behind you.
+
+${TALE}
+
+${GRID}
+Effects are drawn by hand as pixel shapes in this palette, no particles from a program, no transparency, no glow. refs/style-scene.png shows the explosion: orange heart, at once wrapped in thick dark violet-brown smoke with lit rims, thrown planks. Shapes have weight, roll, tear and end in small round rags of smoke that shrink; never a mere fade.
+
+${what}
+
+BUILD: one sheet per effect on an even grid, cells as large as needed, turned to the RIGHT where it has a direction; effects.json: file, cell, frames, milliseconds each, loop, anchor point, directions.
+DELIVER in out/: <name>.png, effects.json, test.html (one file without network: all play over the scene of refs/style-scene.png and over a dark ground, three times size, Chinese names, a button shows all together as in a wild fight of four players), sheet.png, palette.png, notes.md: short and honest.
+${RULES}`;
 // First round of 12-29 18:35 looked at by 00: levels and bosses very good; Rosa lost her charm, so once more.
 const ROSA_AGAIN = `
 THIS IS THE SECOND ROUND. Your first round is in this folder (out-1/ and the programs). The way of building, the file format, the points and the test page were good, keep them. The drawing was NOT good enough beside refs/style-cast.png and refs/style-scene.png:
@@ -105,6 +154,27 @@ THIS IS THE SECOND ROUND. Your first round is in this folder (out-1/ and the pro
 5. Scarf in the roll and in the dash was a straight board: it must bend and trail.
 Do not turn or stretch finished pictures by program to win frames: draw key poses new (image tool for design, then true grid) and clean by hand. Fewer in-between frames are better than weak ones.`;
 export const loudSets = {
+  'ld-soldiers-a': { refs: FOLK, names: ['rifleman', 'sergeant', 'shield', 'grenadier', 'bazooka'], files: ['rifleman.png', 'sergeant.png', 'shield.png', 'grenadier.png', 'bazooka.png', 'frames.json', 'test.html', 'sheet.png'], text: soldiers(`- rifleman: rifle, stands, aims long, one shot; also kneeling; stabs clumsily when near
+- sergeant: sabre and moustache, commands with the sabre, spurs the others on, cuts when near
+- shield: tall riveted shield with a slit, walks behind it, pushes, peeps out with a pistol; shield breaks in three steps, then he stands there without it
+- grenadier: belt full of stick grenades, throws in an arc from standing and from behind cover; now and then drops one before his own feet and looks at it
+- bazooka: long tube on the shoulder, kneels, aims long, one large rocket, falls on his bottom from the recoil, loads`) },
+  'ld-soldiers-b': { refs: FOLK, names: [], files: ['gun-crew.png', 'flamer.png', 'parachute.png', 'diver.png', 'runaway.png', 'frames.json', 'test.html', 'sheet.png'], text: soldiers(`- gun-crew: two men with a machine gun on a tripod: one shoots in three heights, one feeds the belt; they carry it together, set it up, quarrel; each can go down alone
+- flamer: tank on the back, hose, protective apron and goggles; breath of fire with a clear warning; the tank catches fire and he flies off like a rocket
+- parachute: hangs on a patched parachute, shoots from it, lands, gets free; when the parachute is shot he falls with rowing arms
+- diver: round copper helmet, comes up out of water with bubbles as warning, shoots a harpoon, climbs onto the pier, waddles
+- runaway: small thin lad in a coat much too large, trembles, throws rifle and pack away, runs, looks back, waves thankfully`) },
+  'ld-machines': { refs: { ...FOLK, 'boss.png': '../snow/ld-boss-a/out/sheet.png' }, names: [], files: ['light-tank.png', 'half-track.png', 'fixed-gun.png', 'mortar-car.png', 'gun-boat.png', 'fighter.png', 'transport.png', 'steam-walker.png', 'frames.json', 'test.html', 'sheet.png'], text: MACHINES.replace('- transport helicopter:', '- transport (helicopter):') },
+  'ld-fx-shots': { refs: FOLK, names: [], files: ['effects.json', 'test.html', 'sheet.png', 'notes.md'], text: fxs(`SHOTS AND HITS. Law of the game: our shots are slim and yellow, orange or blue-green; hostile shots are always deep crimson with a pale rim, round and fat; hostile shots that can be shot down are larger and carry yellow stripes.
+Ours, for each the fire at the muzzle (3 to 5 frames), the shot in flight (2 to 4, in 8 directions where it is not round), its end on iron and on soft things (5 to 8): pistol, heavy machine gun, shotgun (fan of shot), flamethrower (rolling tongue 10, burning ground 8), rocket (with smoke trail 6), laser (start, middle that closes, end), grenade (rolls 8), sniper cannon (long copper shot, ring of air); each also in its strengthened form. Cases that jump and roll 6. Throws: bouncing grenade 8, dynamite with fuse 8, magnetic bomb 6 with sticking 3, smoke grenade 6.
+Hostile: rifle ball, machine gun ball, stick grenade 8, rocket 4, breath of fire 10, mortar bomb 4 and its shadow on the ground 4, tank shell 3, homing missile 4 in 16 directions, torpedo 4, mine 6, scattering ball 4, aiming line and armour-piercing shot 6.
+Hits on six grounds, 7 frames each: wood, stone, iron, water, snow, mud.`) },
+  'ld-fx-blasts': { refs: FOLK, names: [], files: ['effects.json', 'test.html', 'sheet.png', 'notes.md'], text: fxs(`EXPLOSIONS AND ALL ELSE. Explosions in four sizes: crate 48 pixels 10 frames; car 96 pixels 14 frames; war machine 176 pixels 18 frames; boss 320 pixels 24 frames in three different ones that can be set beside each other; explosion in the air 14; under water 14; dynamite 16; chain of flying pieces: planks, iron plates, bricks, glass, earth, each four pieces turning in 8 frames.
+Fire small, middle, large (loops of 8), smoke column in two sizes (loops of 10), steam jet 8, sparks from broken iron 8, dripping oil 6, burning trail 8.
+Movement: dust at running 6, turning 5, landing 7, sliding 7, splash small 7 and large 9, wading rings 6, bubbles 8, footprints in snow, snow thrown up 7.
+Heroes: Rosa's dash trail 6, Bram's great charge 20 frames and its burning fuse 8, Piko's turret builds up 8, turns in five directions, fires 3, breaks 8, Ines' wall rises 7, takes hits 3, cracks in three steps, falls 8, smoke cover 12; close blow 5 in three kinds; warmth of being helped up 8; freed prisoner's joy 6.
+Things: weapon crates for the eight weapons, each with its weapon as picture 6 frames slow gleam, ammunition, grenades, food in six kinds, medals in three sizes, letter; pick-up sign 6; save point 8; arrow to go on 8 (a painted wooden hand).
+Weather as closed loops: rain, snow, ash, mist rags, leaves.`) },
   'ld-rosa-2': { dir: 'ld-rosa', like: 'ld-rosa', more: ROSA_AGAIN },
   'ld-level-2': place(2, 'The old city of a southern province at noon: street fighting. Blue sky, hard short shade, ochre and white walls, blue shutters, tiled domes. From left to right: broken city gate with a tram stop; market lane with cloth awnings, melons, carpets, pottery; the fork: ABOVE over flat roofs, awnings that spring, pigeon lofts and a half-fallen stair tower; BELOW through wine cellars with great barrels, a cistern and rats; both meet in the arcade square with a fountain; a street of houses that the siege tank breaks (three houses in whole, half and ruined); the wide parade square with a triumphal arch and grandstand as boss ground. Vehicle: a small tank (own sheet: whole, driving 6 frames, turret apart in five directions, damaged).'),
   'ld-level-3': place(3, 'A mangrove swamp in the rain, grey-green light, mist, warm lamps. From left to right: river landing with a broken bridge; roots like arches; a stilt village of fishermen; the fork: ABOVE along rope walks and platforms in the crowns with watch towers; BELOW wading through mud between roots, sunken boats and reeds; both meet at a wire fence with camouflage nets; the secret weapon factory (halls half under water, conveyor with shells, pipes, chimney-free steam vents, crane rail, floodgate with changing water level); a round basin as boss ground. Vehicle: a walking machine on high legs with a gun (own sheet: whole, walking 8 frames, damaged). Rain, drops on leaves, rings on the water, fireflies.'),
