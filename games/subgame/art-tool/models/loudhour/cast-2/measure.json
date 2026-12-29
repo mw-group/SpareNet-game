@@ -1,0 +1,2389 @@
+{
+  "cell": [
+    160,
+    128
+  ],
+  "origin": [
+    72,
+    116
+  ],
+  "order": [
+    "Rosa",
+    "Bram",
+    "Piko",
+    "Ines"
+  ],
+  "units": "Cell-local pixel centres from upper left. Bounds are x,y,width,height. Frame 0 is ready. Frames 1 to 10 are the run.",
+  "widths": "Head is the skull, trunk the clothed torso without arms or gear, legs the entire lower layer with boots. Widths are horizontal extents. headArtBounds includes headwear, loose hair and beard.",
+  "hitMask": "Identical for all four. Start at bounds.y, one row per pixel with inclusive x pairs in cell coordinates. Bounds are for broad phase only.",
+  "weapon": "pistol",
+  "readyUpperMs": 450,
+  "runMs": 560,
+  "heroes": {
+    "Rosa": {
+      "ready": {
+        "frame": 0,
+        "ms": 600,
+        "height": 57,
+        "bounds": [
+          37,
+          59,
+          81,
+          57
+        ],
+        "headWidth": 17,
+        "headArtBounds": [
+          62,
+          59,
+          26,
+          20
+        ],
+        "trunkWidth": 16,
+        "maxTrunkRow": 16,
+        "legsWidth": 48,
+        "legsBounds": [
+          48,
+          86,
+          48,
+          30
+        ],
+        "hip": [
+          72,
+          91
+        ],
+        "head": [
+          74,
+          69
+        ],
+        "hand": [
+          95,
+          82
+        ],
+        "support": [
+          98,
+          83
+        ],
+        "muzzle": [
+          117,
+          77
+        ],
+        "hitBounds": [
+          48,
+          63,
+          48,
+          53
+        ]
+      },
+      "run": [
+        {
+          "frame": 1,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            29,
+            62,
+            96,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            69,
+            62,
+            26,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 2,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            29,
+            64,
+            96,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            64,
+            30,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 3,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            29,
+            63,
+            96,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            63,
+            30,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 4,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            29,
+            61,
+            96,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            61,
+            30,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 5,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            29,
+            60,
+            96,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            60,
+            30,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        },
+        {
+          "frame": 6,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            29,
+            62,
+            96,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            69,
+            62,
+            26,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 7,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            29,
+            64,
+            96,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            67,
+            64,
+            28,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 8,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            29,
+            63,
+            96,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            67,
+            63,
+            28,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 9,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            29,
+            61,
+            96,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            67,
+            61,
+            28,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 10,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            29,
+            60,
+            96,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            67,
+            60,
+            28,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        }
+      ],
+      "colors": 24
+    },
+    "Bram": {
+      "ready": {
+        "frame": 0,
+        "ms": 600,
+        "height": 57,
+        "bounds": [
+          48,
+          59,
+          70,
+          57
+        ],
+        "headWidth": 17,
+        "headArtBounds": [
+          65,
+          59,
+          22,
+          24
+        ],
+        "trunkWidth": 18,
+        "maxTrunkRow": 18,
+        "legsWidth": 48,
+        "legsBounds": [
+          48,
+          86,
+          48,
+          30
+        ],
+        "hip": [
+          72,
+          91
+        ],
+        "head": [
+          74,
+          69
+        ],
+        "hand": [
+          95,
+          82
+        ],
+        "support": [
+          98,
+          83
+        ],
+        "muzzle": [
+          117,
+          77
+        ],
+        "hitBounds": [
+          48,
+          63,
+          48,
+          53
+        ]
+      },
+      "run": [
+        {
+          "frame": 1,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            42,
+            62,
+            83,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            62,
+            22,
+            24
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 2,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            47,
+            64,
+            78,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            64,
+            22,
+            24
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 3,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            49,
+            63,
+            76,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            63,
+            22,
+            24
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 4,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            51,
+            61,
+            74,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            61,
+            22,
+            25
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 5,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            43,
+            60,
+            82,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            60,
+            22,
+            25
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        },
+        {
+          "frame": 6,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            42,
+            62,
+            83,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            62,
+            22,
+            24
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 7,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            49,
+            64,
+            76,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            64,
+            22,
+            24
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 8,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            49,
+            63,
+            76,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            63,
+            22,
+            24
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 9,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            51,
+            61,
+            74,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            61,
+            22,
+            25
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 10,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            43,
+            60,
+            82,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            72,
+            60,
+            22,
+            25
+          ],
+          "trunkWidth": 21,
+          "maxTrunkRow": 18,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        }
+      ],
+      "colors": 19
+    },
+    "Piko": {
+      "ready": {
+        "frame": 0,
+        "ms": 600,
+        "height": 57,
+        "bounds": [
+          47,
+          59,
+          71,
+          57
+        ],
+        "headWidth": 17,
+        "headArtBounds": [
+          60,
+          59,
+          28,
+          21
+        ],
+        "trunkWidth": 16,
+        "maxTrunkRow": 16,
+        "legsWidth": 48,
+        "legsBounds": [
+          48,
+          86,
+          48,
+          30
+        ],
+        "hip": [
+          72,
+          91
+        ],
+        "head": [
+          74,
+          69
+        ],
+        "hand": [
+          95,
+          82
+        ],
+        "support": [
+          98,
+          83
+        ],
+        "muzzle": [
+          117,
+          77
+        ],
+        "hitBounds": [
+          48,
+          63,
+          48,
+          53
+        ]
+      },
+      "run": [
+        {
+          "frame": 1,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            38,
+            62,
+            87,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            67,
+            62,
+            28,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 2,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            34,
+            64,
+            91,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            64,
+            30,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 3,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            33,
+            63,
+            92,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            63,
+            63,
+            32,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 4,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            36,
+            61,
+            89,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            63,
+            61,
+            32,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 5,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            40,
+            60,
+            85,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            60,
+            30,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        },
+        {
+          "frame": 6,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            41,
+            62,
+            84,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            67,
+            62,
+            28,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 7,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            39,
+            64,
+            86,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            67,
+            64,
+            28,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 8,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            36,
+            63,
+            89,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            63,
+            30,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 9,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            35,
+            61,
+            90,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            63,
+            61,
+            32,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 10,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            36,
+            60,
+            89,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            65,
+            60,
+            30,
+            21
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        }
+      ],
+      "colors": 22
+    },
+    "Ines": {
+      "ready": {
+        "frame": 0,
+        "ms": 600,
+        "height": 57,
+        "bounds": [
+          35,
+          59,
+          83,
+          57
+        ],
+        "headWidth": 17,
+        "headArtBounds": [
+          56,
+          59,
+          31,
+          20
+        ],
+        "trunkWidth": 16,
+        "maxTrunkRow": 16,
+        "legsWidth": 48,
+        "legsBounds": [
+          48,
+          86,
+          48,
+          30
+        ],
+        "hip": [
+          72,
+          91
+        ],
+        "head": [
+          74,
+          69
+        ],
+        "hand": [
+          95,
+          82
+        ],
+        "support": [
+          98,
+          83
+        ],
+        "muzzle": [
+          117,
+          77
+        ],
+        "hitBounds": [
+          48,
+          63,
+          48,
+          53
+        ]
+      },
+      "run": [
+        {
+          "frame": 1,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            27,
+            62,
+            98,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            60,
+            62,
+            34,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 2,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            26,
+            64,
+            99,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            60,
+            64,
+            34,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 3,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            26,
+            63,
+            99,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            59,
+            63,
+            35,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 4,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            28,
+            61,
+            97,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            59,
+            61,
+            35,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 5,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            29,
+            60,
+            96,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            59,
+            60,
+            35,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        },
+        {
+          "frame": 6,
+          "ms": 60,
+          "height": 54,
+          "bounds": [
+            28,
+            62,
+            97,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            60,
+            62,
+            34,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 56,
+          "legsBounds": [
+            42,
+            86,
+            56,
+            30
+          ],
+          "hip": [
+            72,
+            92
+          ],
+          "head": [
+            81,
+            72
+          ],
+          "hand": [
+            102,
+            84
+          ],
+          "support": [
+            105,
+            85
+          ],
+          "muzzle": [
+            124,
+            79
+          ],
+          "hitBounds": [
+            42,
+            66,
+            56,
+            50
+          ]
+        },
+        {
+          "frame": 7,
+          "ms": 60,
+          "height": 52,
+          "bounds": [
+            27,
+            64,
+            98,
+            52
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            60,
+            64,
+            34,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 41,
+          "legsBounds": [
+            49,
+            88,
+            41,
+            28
+          ],
+          "hip": [
+            72,
+            94
+          ],
+          "head": [
+            81,
+            74
+          ],
+          "hand": [
+            102,
+            86
+          ],
+          "support": [
+            105,
+            87
+          ],
+          "muzzle": [
+            124,
+            81
+          ],
+          "hitBounds": [
+            49,
+            68,
+            42,
+            48
+          ]
+        },
+        {
+          "frame": 8,
+          "ms": 60,
+          "height": 53,
+          "bounds": [
+            25,
+            63,
+            100,
+            53
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            60,
+            63,
+            34,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 26,
+          "legsBounds": [
+            59,
+            87,
+            26,
+            29
+          ],
+          "hip": [
+            72,
+            93
+          ],
+          "head": [
+            81,
+            73
+          ],
+          "hand": [
+            102,
+            85
+          ],
+          "support": [
+            105,
+            86
+          ],
+          "muzzle": [
+            124,
+            80
+          ],
+          "hitBounds": [
+            59,
+            67,
+            32,
+            49
+          ]
+        },
+        {
+          "frame": 9,
+          "ms": 50,
+          "height": 54,
+          "bounds": [
+            26,
+            61,
+            99,
+            54
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            59,
+            61,
+            35,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 42,
+          "legsBounds": [
+            51,
+            83,
+            42,
+            32
+          ],
+          "hip": [
+            72,
+            91
+          ],
+          "head": [
+            81,
+            71
+          ],
+          "hand": [
+            102,
+            83
+          ],
+          "support": [
+            105,
+            84
+          ],
+          "muzzle": [
+            124,
+            78
+          ],
+          "hitBounds": [
+            51,
+            65,
+            42,
+            50
+          ]
+        },
+        {
+          "frame": 10,
+          "ms": 50,
+          "height": 49,
+          "bounds": [
+            27,
+            60,
+            98,
+            49
+          ],
+          "headWidth": 17,
+          "headArtBounds": [
+            60,
+            60,
+            34,
+            20
+          ],
+          "trunkWidth": 19,
+          "maxTrunkRow": 16,
+          "legsWidth": 61,
+          "legsBounds": [
+            43,
+            84,
+            61,
+            25
+          ],
+          "hip": [
+            72,
+            90
+          ],
+          "head": [
+            81,
+            70
+          ],
+          "hand": [
+            102,
+            82
+          ],
+          "support": [
+            105,
+            83
+          ],
+          "muzzle": [
+            124,
+            77
+          ],
+          "hitBounds": [
+            43,
+            64,
+            61,
+            45
+          ]
+        }
+      ],
+      "colors": 19
+    }
+  },
+  "sharedMasks": [
+    {"bounds":[48,63,48,53],"rows":[[[70,77]],[[69,79]],[[68,80]],[[68,81]],[[67,82]],[[67,83]],[[67,83]],[[67,83]],[[67,83]],[[67,83]],[[67,82]],[[68,81]],[[69,80]],[[69,79]],[[67,79]],[[66,79]],[[65,80]],[[65,80]],[[65,79]],[[66,79]],[[66,79]],[[66,79]],[[65,79]],[[65,79]],[[65,79]],[[65,79]],[[65,79]],[[65,79]],[[64,79]],[[62,80]],[[60,80]],[[59,82]],[[58,83]],[[57,84]],[[57,85]],[[57,86]],[[57,70],[72,87]],[[57,69],[75,87]],[[56,68],[77,87]],[[56,68],[79,86]],[[56,67],[78,89]],[[53,66],[78,89]],[[53,62],[79,89]],[[52,62],[79,89]],[[52,61],[79,89]],[[52,60],[81,89]],[[51,59],[81,92]],[[50,58],[81,93]],[[49,59],[81,93]],[[49,60],[81,93]],[[49,60],[80,95]],[[48,61],[80,95]],[[48,61],[80,95]]]},
+    {"bounds":[42,66,56,50],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[66,81]],[[65,80]],[[65,80]],[[51,53],[65,80]],[[47,47],[49,55],[64,80]],[[46,56],[63,81]],[[45,57],[63,83]],[[44,58],[63,86]],[[43,59],[63,88]],[[42,60],[63,89]],[[42,60],[62,90]],[[42,91]],[[42,92]],[[42,92]],[[42,46],[51,92]],[[42,45],[52,92]],[[42,43],[53,92]],[[53,72],[77,92]],[[54,70],[79,93]],[[55,69],[82,94]],[[55,68],[82,94]],[[56,67],[82,93]],[[57,65],[82,92]],[[58,64],[83,92]],[[59,63],[83,95]],[[83,96]],[[83,96]],[[83,96]],[[82,97]],[[82,97]],[[82,97]]]},
+    {"bounds":[49,68,42,48],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[66,81]],[[65,80]],[[65,80]],[[65,80]],[[64,80]],[[63,81]],[[63,83]],[[63,85]],[[57,59],[63,86]],[[55,60],[63,87]],[[54,60],[64,88]],[[52,61],[65,89]],[[51,89]],[[50,89]],[[49,89]],[[49,89]],[[49,88]],[[50,87]],[[51,86]],[[53,85]],[[55,84]],[[57,58],[60,72],[74,83]],[[61,71],[74,86]],[[62,70],[74,87]],[[63,69],[74,87]],[[64,68],[74,87]],[[73,88]],[[73,88]],[[73,88]]]},
+    {"bounds":[59,67,32,49],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[68,81]],[[67,80]],[[66,80]],[[65,80]],[[64,80]],[[63,81]],[[63,81]],[[63,82]],[[63,82]],[[63,82]],[[64,83]],[[65,83]],[[65,84]],[[63,84]],[[62,84]],[[62,84]],[[61,84]],[[60,84]],[[59,83]],[[59,82]],[[59,81]],[[60,80]],[[61,79]],[[63,77]],[[65,78]],[[65,78]],[[65,78]],[[64,79]],[[64,79]],[[64,79]]]},
+    {"bounds":[51,65,42,50],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82],[84,88]],[[67,89]],[[66,90]],[[65,91]],[[65,92]],[[64,92]],[[63,92]],[[63,92]],[[63,92]],[[63,91]],[[62,90]],[[62,89]],[[62,88]],[[62,87]],[[62,87]],[[62,74],[76,86]],[[60,74],[76,86]],[[57,85]],[[55,85]],[[54,84]],[[54,84]],[[53,73],[75,85]],[[53,72],[77,85]],[[53,71],[79,85]],[[52,70],[81,84]],[[51,69]],[[51,62]],[[51,61]],[[52,62]],[[54,62]],[[56,62]],[[58,61]]]},
+    {"bounds":[43,64,61,45],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[66,81]],[[65,90]],[[65,91]],[[65,92]],[[64,93]],[[62,94]],[[61,94]],[[60,94]],[[59,94]],[[57,95]],[[56,95]],[[54,96]],[[49,96]],[[47,71],[73,97],[100,102]],[[46,69],[85,103]],[[46,68],[86,103]],[[45,67],[86,103]],[[44,66],[87,103]],[[43,64],[87,102]],[[43,63],[88,101]],[[43,62],[89,101]],[[44,55],[57,61],[89,100]],[[45,53],[89,98]],[[47,53],[89,97]],[[49,53],[90,95]],[[51,52],[91,93]]]},
+    {"bounds":[42,66,56,50],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[66,81]],[[65,80]],[[65,80]],[[51,53],[65,80]],[[47,47],[49,55],[64,81]],[[46,56],[63,83]],[[45,57],[63,84]],[[44,58],[62,86]],[[43,59],[61,88]],[[42,89]],[[42,90]],[[42,91]],[[42,92]],[[42,92]],[[42,46],[51,71],[75,92]],[[42,45],[52,70],[77,92]],[[42,43],[53,70],[78,92]],[[53,69],[80,92]],[[54,68],[81,93]],[[55,67],[82,94]],[[55,67],[82,94]],[[56,66],[82,93]],[[57,65],[82,92]],[[58,64],[83,92]],[[59,63],[83,95]],[[83,96]],[[83,96]],[[83,96]],[[82,97]],[[82,97]],[[82,97]]]},
+    {"bounds":[49,68,42,48],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[66,81]],[[65,80]],[[65,80]],[[65,80]],[[64,81]],[[63,82]],[[63,83]],[[63,85]],[[57,59],[63,86]],[[55,60],[62,87]],[[54,60],[62,88]],[[52,89]],[[51,89]],[[50,89]],[[49,73],[75,89]],[[49,73],[75,89]],[[49,88]],[[50,87]],[[51,86]],[[53,85]],[[55,84]],[[57,58],[60,72],[74,83]],[[61,71],[74,86]],[[62,70],[74,87]],[[63,69],[74,87]],[[64,68],[74,87]],[[73,88]],[[73,88]],[[73,88]]]},
+    {"bounds":[59,67,32,49],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[68,81]],[[67,80]],[[66,80]],[[65,80]],[[64,80]],[[63,81]],[[63,81]],[[63,81]],[[63,81]],[[63,82]],[[64,82]],[[65,82]],[[65,83]],[[63,84]],[[62,84]],[[62,84]],[[61,84]],[[60,84]],[[59,83]],[[59,82]],[[59,81]],[[60,80]],[[61,79]],[[63,77]],[[65,78]],[[65,78]],[[65,78]],[[64,79]],[[64,79]],[[64,79]]]},
+    {"bounds":[51,65,42,50],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82],[84,88]],[[67,89]],[[66,90]],[[65,91]],[[65,92]],[[64,92]],[[63,92]],[[63,92]],[[63,92]],[[63,91]],[[63,90]],[[64,89]],[[65,88]],[[64,87]],[[63,87]],[[63,86]],[[60,86]],[[57,85]],[[55,85]],[[54,84]],[[54,84]],[[53,73],[75,85]],[[53,72],[77,85]],[[53,71],[79,85]],[[52,70],[81,84]],[[51,69]],[[51,62]],[[51,61]],[[52,62]],[[54,62]],[[56,62]],[[58,61]]]},
+    {"bounds":[43,64,61,45],"rows":[[[77,84]],[[76,86]],[[75,87]],[[75,88]],[[74,89]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,90]],[[74,89]],[[73,88]],[[72,87]],[[71,86]],[[70,86]],[[69,86]],[[68,83]],[[67,82]],[[67,82]],[[66,81]],[[65,90]],[[65,91]],[[65,92]],[[64,93]],[[63,94]],[[63,94]],[[61,94]],[[59,94]],[[57,95]],[[56,95]],[[54,96]],[[49,96]],[[47,97],[100,102]],[[46,73],[85,103]],[[46,71],[86,103]],[[45,69],[86,103]],[[44,67],[87,103]],[[43,65],[87,102]],[[43,63],[88,101]],[[43,62],[89,101]],[[44,55],[57,61],[89,100]],[[45,53],[89,98]],[[47,53],[89,97]],[[49,53],[90,95]],[[51,52],[91,93]]]}
+  ]
+}
