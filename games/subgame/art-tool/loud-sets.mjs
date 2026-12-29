@@ -179,7 +179,20 @@ WHAT WENT WRONG WITH ROSA AT FIRST, avoid it from the start:
 Do not turn or stretch finished pictures by program to win frames: draw key poses new and clean by hand.` });
 // Owner, 12-30 03:45: the four differ in looks only; same body, same hit area, same abilities.
 const sheetOf = (h) => ({ [`old-${h}.png`]: `../snow/ld-${h}/out/sheet.png` });
+// Third round for Rosa (owner, 12-30 04:23: "向上开枪的姿势画的不好"; 03:45: the run shakes).
+const ROSA_UP = `
+THIS IS THE THIRD ROUND. Everything is in this folder (programs, out/). The owner has tried her out and is content with the rest. Change ONLY what follows, everything else stays pixel for pixel.
+1. SHOOTING UPWARDS IS BADLY DRAWN. Now the gun stands upright before her breast, both arms still point forward, the face looks ahead as if nothing were above. Draw new, for all three ways of holding, standing, running, in the air and crouching, straight up AND up-slant (45 degrees), also down-slant and down where they have the same fault:
+ - straight up: she looks UP. Head tilted back, face and eye towards the sky, chin high, cap sliding back, hair and scarf fall down behind the back. The breast opens and leans back, hips push forward a little, so that the whole body makes one line that ends in the muzzle. Pistol: both arms stretched up, elbows slightly bent beside the head, gun clearly above and a little before the forehead, never hiding the face. Long weapons: stock at the shoulder beside the cheek, front hand high under the barrel, rear elbow out. Shoulder weapons: tube steep on the shoulder, knees bent under the weight, one hand high at the front grip.
+ - up-slant: shoulders turn up, head tilted half as far, arms along the line of fire, the line from rear hand to muzzle is really 45 degrees.
+ - recoil goes down into shoulders and knees: 3 frames, elbows give, cap jumps.
+ - down and down-slant: she bends over and looks down along the gun.
+ The in-between frames must lead over well. As black shapes the five directions must be told apart at a glance even without the gun. Look at how a real person shoots upwards; make a study of key poses first with the image tool, then the true grid.
+2. THE RUN SHAKES: hips and with them head and gun rise and sink by 4 pixels. At most 2 for the upper body (hip rows such as 92, 93, 92, 91, 91); the legs take up the rest.
+3. test.html: the figure must move at EVERY picture of the screen by speed x time on real screen pixels (canvas 1920 x 1080 scaled by 3), never only when the frame of the run changes; a small slide of the sole is all right. Running and up arrow together aim at 45 degrees. Use the real shots, muzzle fires and hits of the folder shots/ (effects.json; <weapon>_muzzle, _flight, _iron, _soft and so on) for each of the eight weapons in place of the little yellow square: each weapon its own shot, its own speed and way as told in shots/notes.md and by their nature: scatter close and wide, flame rolling and short, rocket slow then fast with smoke, laser a straight beam at once, grenade in an arc bouncing, sniper shell very fast; three soldiers from soldiers/rifleman.png (soldiers/frames.json) stand as targets, show their hit, fall and come back.
+Deliver all files of out/ again, complete, and out/up-large.png: all new upward and downward poses five times enlarged on a plain ground, with their black shapes below.`;
 export const loudSets = {
+  'ld-rosa-3': { dir: 'ld-rosa', like: 'ld-rosa', more: ROSA_UP },
   'ld-cast-2': { refs: { ...NEXT, ...ROSA, ...sheetOf('bram'), ...sheetOf('piko'), ...sheetOf('ines') }, names: [], files: ['cast.png', 'cast-large.png', 'overlay.png', 'run.png', 'run.gif', 'measure.json', 'notes.md'], text: `You are the art director of an arcade studio. Four players choose one of four heroes. The owner has decided: as in the classic arcade run and guns THE FOUR DIFFER IN LOOKS ONLY. Same height, same body, same area that can be hit, same movements, same weapons, same abilities. Today they differ: Bram is a giant, Piko lanky with two pistols, Ines carries a shield. Redesign these three upon Rosa's body.
 
 ${TALE}
