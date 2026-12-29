@@ -193,6 +193,8 @@ THIS IS THE THIRD ROUND. Everything is in this folder (programs, out/). The owne
 Deliver all files of out/ again, complete, and out/up-large.png: all new upward and downward poses five times enlarged on a plain ground, with their black shapes below.`;
 // Owner, 12-30 04:24: "我现在只能看到一张背景 给我一个能从官卡头部跑到结尾的演示".
 export const loudSets = {
+  'ld-walk-2': { dir: 'ld-walk', like: 'ld-walk', more: `
+THIS IS THE SECOND ROUND; all is in this folder and works well. ONLY ONE CHANGE: material/rosa is new: other poses for shooting up, slanted and down, for running, standing, air, crouching, with braced legs (brace.png, frames.json "braces", "follow"; viewer.html there shows how the parts fit now). Take her in with your tools, look at all directions with all weapons in the demo, run all your checks again. Nothing else changes.` },
   'ld-walk': { refs: { 'style-scene.png': REFS['style-scene.png'] }, names: [], files: ['index.html', 'notes.md'], text: `You are the lead programmer of an arcade studio and know by heart how the great 2D run and guns feel. Build a WALK-THROUGH DEMO: a web page in which the owner runs with Rosa through each of eight finished levels from the first to the last pixel. It is a demo to judge the pictures and the length, not the game.
 
 ${TALE}
