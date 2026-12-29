@@ -17,28 +17,50 @@
     for (let i=0;i<clip.frames.length;i++) if((ms-=clip.frames[i].ms)<0) return i;
     return clip.frames.length-1;
   };
+  const directions={'-90':'up','-45':'up-slant',0:'forward',45:'down-slant',90:'down'};
+  const transitions={'-67.5':'up-upper','-22.5':'up-lower',22.5:'down-upper',67.5:'down-lower'};
   W.pose=function(h,t) {
     const {movements:m,guns}=W.common.rosa;
     const gun=guns[h.weapon];
     const legs=!h.floor ? (h.vy<-225?'jump-up':h.vy>115?'fall':'air') :
       h.crouch?(h.dir?'crouch-walk':'crouch'):h.dir?'run':'stand';
-    const index=W.frameIndex(m[legs],!h.floor?h.air:h.dir?h.stride:t);
-    const f=m[legs].frames[index];
-    const dir=h.crouch?'crouch':h.aim===-45?'up-slant':h.aim===-90?'up':'forward';
+    // Use the same clock for the leg cel and the boot within it. Account for
+    // accumulated time just below a boundary such as 59.99999999999999 ms.
+    const stride=h.stride+1e-9;
+    const index=W.frameIndex(m[legs],!h.floor?h.air:h.dir?stride:t);
+    const base=m[legs].frames[index];
+    const dir=h.crouch&&!h.aim?'crouch':directions[h.aim];
     const shot=gun.hold+'-fire-'+dir;
     const gesture=h.action && h.action!=='special';
     const shooting=h.fire*1000<duration(m[shot]);
-    const top=gesture?h.action:shooting?shot:!h.dir&&!h.crouch&&!h.aim&&h.floor?
-      gun.hold+'-calm-breath':gun.hold+'-aim-'+dir;
+    let top=gun.hold+'-aim-'+dir;
+    if(gesture) top=h.action;
+    else if(shooting) top=shot;
+    else if(h.between && t-h.aimAt<.05) top=gun.hold+'-between-'+transitions[h.between];
+    else if(!h.dir&&!h.crouch&&!h.aim&&h.floor) top=gun.hold+'-calm-breath';
     const u=m[top].frames[W.frameIndex(m[top],gesture?h.act:shooting?h.fire:t)];
+    // Recoil changes both the standing legs and the hip used by every layer.
+    const f=base.braces?.[u.brace]||base;
     const run=legs==='run'&&u.runRects, follow=u.follow?.[legs]?.[index];
-    const rect=run?u.runRects[index]:follow?.rect||u.rect;
+    const rect=run?run[index]:follow?.rect||u.rect;
     const [ox,oy]=run?u.runOffset:follow?.offset||[0,0];
     const cover=run?u.runOverGun[index]:follow?.overGun||u.overGun;
-    // Compress the supplied four-pixel hip swing to two. The boots retain their full stride.
-    const x=f.hip[0]-u.hip[0],y=(legs==='run'?clamp(f.hip[1],91,93):f.hip[1])-u.hip[1];
+    const head=run?u.runHeads[index]:follow?.head||u.head;
+    const x=f.hip[0]-u.hip[0],y=f.hip[1]-u.hip[1];
     const muzzle=u.muzzles?.[gun.name]||u.hand;
-    return {f,u,rect,cover,x,y,ox,oy,gun,atlas:run||follow?'travel':'upper',
+    let lower=f.file||'legs.png',lowerRect=f.rect;
+    if(legs==='run' && f.plant) {
+      // Each planted leg has nine drawings, one per native pixel of travel.
+      let ms=stride*1000%duration(m.run),row=0;
+      for(let i=0;i<index;i++) {
+        ms-=m.run.frames[i].ms;
+        if(m.run.frames[i].plant) row++;
+      }
+      const column=clamp(Math.floor(ms*W.common.rosa.runSpeed/1000),0,8);
+      lower='contact.png';
+      lowerRect=[column*160,row*128,160,128];
+    }
+    return {f,gun,lower,lowerRect,u,rect,cover,head,x,y,ox,oy,atlas:run||follow?'travel':'upper',
       mx:(muzzle[0]+x+ox-72)*h.face,my:muzzle[1]+y+oy-116};
   };
 
@@ -104,7 +126,9 @@
   function effect(g,name,x,y,row=0,delay=0,flip=false) {
     const art=W.common.fx[name];
     const end=art.ms.reduce((a,b)=>a+b,0)/1000;
-    g.effects.push({name,x,y,row,age:-delay,end,flip});
+    const e={name,x,y,row,age:-delay,end,flip};
+    g.effects.push(e);
+    return e;
   }
   W.effect=effect;
   function damage(g,e,amount,kind,x,y) {
@@ -225,18 +249,29 @@
     h.fire=0;h.cool=cool;
     const pose=W.pose(h,g.time), x=h.x+pose.mx,y=h.drawY+pose.my;
     const dir=W.mod(h.face>0?h.aim/45:4-h.aim/45,8);
-    effect(g,kind+'_muzzle',x,y,dir);
+    // Flash and beam move with the gun during recoil. Bullets and impacts
+    // stay in world coordinates after leaving the muzzle.
+    const mount=h.mount={weapon:h.weapon,aim:h.aim,face:h.face};
+    function attached(name,dx=0,dy=0) {
+      const e=effect(g,name,x+dx,y+dy,dir);
+      e.mount=mount;e.dx=dx;e.dy=dy;
+    }
+    attached(kind+'_muzzle');
     const n=kind==='shotgun'?6:1;
     for(let j=0;j<n;j++) {
       const rad=dir*Math.PI/4+(j-(n-1)*.5)*.086;
       const b={kind,x,y,row:dir,age:0,vx:speed*Math.cos(rad),vy:speed*Math.sin(rad),life:range/speed,
         damage,hits:new Set(),pierce:['flame','laser','sniper'].includes(kind),
         bomb:kind==='rocket'||kind==='grenade'};
-      if(kind==='grenade') {b.vy-=147;b.gravity=567;}
+      if(kind==='grenade') {
+        // Keep the existing lob except when firing down through a platform.
+        if(h.aim<=0) b.vy-=147;
+        b.gravity=567;
+      }
       if(kind==='laser') {
         const [dx,dy]=W.common.fx.laser_middle.step_xy[dir];
         for(let k=0;k<21;k++) {
-          effect(g,'laser_'+(k===0?'start':k===20?'end':'middle'),b.x,b.y,dir);
+          attached('laser_'+(k===0?'start':k===20?'end':'middle'),k*dx,k*dy);
           contact(g,b); b.x+=dx;b.y+=dy;
         }
       } else g.shots.push(b);
@@ -309,6 +344,19 @@
     updateEnemies(g,dt);
     weaponsStep(g,dt,keys);
     g.shots=g.shots.filter(b=>advance(g,b,dt));
-    g.effects=g.effects.filter(e=>(e.age+=dt)<e.end);
+    const h=g.hero;
+    let pose;
+    g.effects=g.effects.filter(e=>{
+      if((e.age+=dt)>=e.end) return false;
+      if(e.mount) {
+        const m=e.mount;
+        if(m!==h.mount || m.weapon!==h.weapon || m.face!==h.face || m.aim!==h.aim ||
+           h.ladder || h.action || h.hurt>0) return false;
+        pose??=W.pose(h,g.time);
+        e.x=h.x+pose.mx+e.dx;
+        e.y=h.drawY+pose.my+e.dy;
+      }
+      return true;
+    });
   };
 })(globalThis.Walk);

@@ -46,6 +46,25 @@ async function ready() {
   tick(0);tick(16);
   fs.writeFileSync('check/harbour.png',nodes.screen.toBuffer('image/png'));
   const down=code=>events.keydown({code,preventDefault(){}});
+  // Observe the pose the page actually submits after keyboard and touch events.
+  const pose=Walk.pose;
+  let drawn;
+  Walk.pose=(h,t)=>drawn=pose(h,t);
+  down('ArrowDown');tick(26);
+  assert.equal(drawn.u.angle,90);
+  assert.equal(drawn.f,Walk.common.rosa.movements.stand.frames[0]);
+  down('KeyS');tick(36);
+  assert.equal(drawn.u.angle,90);
+  assert.equal(drawn.f,Walk.common.rosa.movements.crouch.frames[0]);
+  events.blur();
+  const touch=['crouch','left','up','fire'].map(key=>buttons.find(b=>b.dataset.key===key));
+  touch.forEach((b,pointerId)=>b.onpointerdown({pointerId,preventDefault(){}}));
+  tick(46);
+  assert.equal(drawn.u.angle,-45);assert(drawn.mx<0);
+  assert(Walk.common.rosa.movements['crouch-walk'].frames.includes(drawn.f));
+  touch.forEach((b,pointerId)=>b.onpointerup({pointerId}));
+  Walk.pose=pose;
+  nodes.reset.onclick();tick(50);
   down('Digit6');down('KeyD');down('KeyJ');
   tick(56);
   assert.equal(nodes.weapon.lastElementChild.textContent,'激光枪');

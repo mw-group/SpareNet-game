@@ -7,9 +7,10 @@ const save=(file,content)=>{
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(dir+file+'.js',content+';\n');
 };
-function copy(file) {
+function copy(file,bytes) {
   fs.mkdirSync(path.dirname(dir+file),{recursive:true});
-  fs.copyFileSync('material/'+file,dir+file);
+  if(bytes) fs.writeFileSync(dir+file,bytes);
+  else fs.copyFileSync('material/'+file,dir+file);
   return file;
 }
 function maps(id) {
@@ -29,7 +30,7 @@ function maps(id) {
     console.error(level.errors.slice(0,15).join('\n'),level.errors.length);
     process.exitCode=1;
   }
-  level.files.forEach(copy);
+  level.files.forEach(file=>copy(file));
   console.log(id,level.pieces.length,'placements,',level.files.length,'images');
   return source;
 }

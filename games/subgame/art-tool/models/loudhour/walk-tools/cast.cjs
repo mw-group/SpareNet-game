@@ -1,7 +1,16 @@
 module.exports=function(read,save,copy) {
   const common={rosa:read('rosa/frames'),fx:{},files:[]};
-  for (const file of ['legs','upper','hand','whole','travel','guns'])
-    common.files.push(copy('rosa/'+file+'.png'));
+  for (const file of Object.keys(common.rosa.files))
+    common.files.push(copy('rosa/'+file));
+  // The artist's exact weapon rotations and planted boot frames only ship
+  // inside the offline viewer. Extract the PNGs without running its scripts.
+  const viewer=require('node:fs').readFileSync('material/rosa/test.html','utf8');
+  const files=JSON.parse(viewer.match(/const files=(\{.*?\}), config=/)[1]);
+  common.angles=JSON.parse(viewer.match(/, angles=(\{.*?\});/)[1]);
+  for(const key of ['angles','contact']) {
+    const bytes=Buffer.from(files[key].split(',')[1],'base64');
+    common.files.push(copy('rosa/'+key+'.png',bytes));
+  }
   const shots=read('fx-shots/effects').effects;
   for (const [key,v] of Object.entries(shots)) {
     if(!key.includes('plus') && (/^(pistol|shotgun|hmg|rocket|laser|sniper|grenade|flame)_(muzzle|flight|iron|soft|trail|middle|start|end)$/.test(key)

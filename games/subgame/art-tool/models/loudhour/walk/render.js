@@ -18,19 +18,17 @@
       blit(c,images['rosa/whole.png'],clip.frames[frameIndex(clip,age)].rect);
       return;
     }
-    const {f,u,rect,cover,atlas,gun,x,y,ox,oy}=W.pose(h,t);
+    const {lower,lowerRect,u,rect,cover,atlas,x,y,ox,oy}=W.pose(h,t);
     const upper=images['rosa/'+atlas+'.png'];
-    blit(c,images['rosa/legs.png'],f.rect);
+    blit(c,images['rosa/'+lower],lowerRect);
     blit(c,upper,rect,x,y);
     if(u.hold) {
-      // Rotate on the native grid, then restore the cheek and glove above the grip.
-      c.save();
-      c.translate(u.hand[0]+x+ox+.5,u.hand[1]+y+oy+.5);
-      c.rotate(u.angle*Math.PI/180);
-      blit(c,images['rosa/guns.png'],gun.rect,-gun.grip[0]-.5,-gun.grip[1]-.5);
-      c.restore();
-      const [cx,cy,w,h]=cover;
-      blit(c,upper,[rect[0]+cx,rect[1]+cy,w,h],x+cx,y+cy);
+      // Use the viewer's grip-centred drawings without their baked-in flash.
+      const cell=W.common.angles[h.weapon+'/'+u.angle];
+      blit(c,images['rosa/angles.png'],[cell%16*96,Math.floor(cell/16)*96,96,96],
+        u.hand[0]+x+ox-48,u.hand[1]+y+oy-48);
+      const [cx,cy,width,height]=cover;
+      blit(c,upper,[rect[0]+cx,rect[1]+cy,width,height],x+cx,y+cy);
     }
     blit(c,images['rosa/hand.png'],u.handRect,x+ox,y+oy);
   }
@@ -113,7 +111,8 @@
         c.fillStyle='rgba(31,18,46,.52)';
         c.fillRect(x-16,y,33,2);
       }
-      c.save();c.translate(x,y);c.scale(h.face,1);
+      // Mirror about the centre of pixel 72, keeping the muzzle on its socket.
+      c.save();c.translate(x+(h.face<0?1:0),y);c.scale(h.face,1);
       c.drawImage(actor,-72,-116);c.restore();
       if (h.floor?.kind==='swim') fx(c,images,'wade',x,y-6,t);
       W.paintMap(c,images,level,camera.x,t,s,g,true,g.cellar);

@@ -18,7 +18,7 @@
       this.start=x; this.end=level.width-16;
       this.hero={x,y,drawY:y,vy:0,face:1,dir:0,floor,ladder:null,stride:0,air:0,
         jumpBuffer:0,jumps:0,drop:0,action:'',act:0,immune:0,hurt:0,fire:1,
-        weapon:0,cool:0,dash:0,rest:0,safe:[x,y,floor],rescues:0};
+        weapon:0,aim:0,crouch:false,cool:0,dash:0,rest:0,safe:[x,y,floor],rescues:0};
       W.populate(this);
     }
     at(x,cellar=this.cellar) {
@@ -82,7 +82,10 @@
       const dir=+!!k.right-+!!k.left;
       h.dir=dir;
       if(dir) h.face=dir;
-      if(k.weapon) h.weapon=k.weapon-1;
+      if(k.weapon && k.weapon-1!==h.weapon) {
+        h.weapon=k.weapon-1;
+        h.fire=1; // Don't carry the previous weapon's recoil into the new grip.
+      }
       if(pressed('dash') && !h.action) { h.dash=.21; h.action='special';h.act=0;h.ladder=null; }
       if(pressed('jump')) h.jumpBuffer=.12;
       h.drop=Math.max(0,h.drop-dt);
@@ -93,7 +96,7 @@
         if(k.up && this.cellar && x<800) this.cellar=false;
       }
       const climb=+!!k.down-+!!k.up;
-      if(!h.ladder && !dir && climb && !h.jumpBuffer && !h.drop && !h.dash && !k.fire) {
+      if(!h.ladder && !dir && climb && !h.jumpBuffer && !h.drop && !h.dash && !k.fire && !k.crouch) {
         h.ladder=this.ladders.find(l=>Math.abs((climb>0?l.topX:l.x)-x)<17 && onRoute(l,this.cellar,x) &&
           (climb<0?h.y>l.top+3&&h.y<=l.bottom+12:h.y>=l.top-6&&h.y<l.bottom-4));
       }
@@ -132,8 +135,14 @@
         }
         h.floor=null; h.jumpBuffer=0;
       }
-      h.crouch=!!(k.down && h.floor && !h.dash);
-      h.aim=k.up?(dir?-45:-90):0;
+      h.crouch=!!(k.crouch && h.floor && !h.dash);
+      const aim=climb*(dir?45:90);
+      if(aim!==h.aim) {
+        // Adjacent directions share a single, short in-between drawing.
+        h.between=Math.abs(aim-h.aim)===45 ? (aim+h.aim)/2 : 0;
+        h.aimAt=t;
+        h.aim=aim;
+      }
       const swim=h.floor?.kind==='swim';
       const speed=h.dash?458:h.crouch?62.5:swim?112:150;
       const travel=(h.dash?h.face:dir)*speed*(this.fast?3:1)*dt;
@@ -158,7 +167,7 @@
           // A deliberate drop or a player-initiated jump always wins.
           const gap=!surfaces.some(s=>!s.thin && heightAt(s,h.x,t)>=before &&
             (s.kind!=='swim'||this.level.id===3));
-          if(dir && !k.down && gap && (!edge.thin || edge.kind==='ferry' ||
+          if(dir && !k.crouch && gap && (!edge.thin || edge.kind==='ferry' ||
               this.level.id===7 && edge.y===272)) h.vy=-419;
         }
       }

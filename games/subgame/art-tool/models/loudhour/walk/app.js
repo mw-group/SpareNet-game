@@ -4,7 +4,7 @@
   const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
   const pad2=n=>String(n).padStart(2,'0');
   const clock=t=>pad2(Math.floor(t/60))+':'+pad2(Math.floor(t%60))+'.'+Math.floor(t*10)%10;
-  const keys={KeyA:'left',KeyD:'right',KeyS:'down',ArrowLeft:'left',ArrowRight:'right',
+  const keys={KeyA:'left',KeyD:'right',KeyS:'crouch',ArrowLeft:'left',ArrowRight:'right',
     ArrowUp:'up',ArrowDown:'down',Space:'jump',KeyJ:'fire',KeyK:'throw',KeyU:'strike',KeyL:'dash'};
   const held=new Map(), pending=new Set(), scripts={}, images={};
   let game,paint,selected,request=0,lastTime,weapon=-1,switchTo=0,fast=false;

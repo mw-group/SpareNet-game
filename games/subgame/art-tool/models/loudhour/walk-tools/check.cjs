@@ -90,7 +90,7 @@ function smooth(l,hz) {
     const cam=g.camera.x,world=snap(h.x),screen=snap(h.x-cam);
     if(i>0) deltas.push(world-before);
     if(i>hz*3.15) {pan.push(snap(cam)-prev);relative.push(screen);}
-    if(i>0&&i<hz*.86) {assert(screen>lastDraw);const p=W.pose(h,g.time);heads.push(p.y+p.u.head[1]);}
+    if(i>0&&i<hz*.86) {assert(screen>lastDraw);const p=W.pose(h,g.time);heads.push(p.y+p.head[1]);}
     before=world;prev=snap(cam);lastDraw=screen;
   }
   const span=arr=>[Math.min(...arr),Math.max(...arr)];
@@ -128,7 +128,11 @@ function controls(l) {
   assert.equal(h.y,288);
   step({up:true});assert.equal(h.aim,-90);
   step({up:true,right:true});assert.equal(h.aim,-45);
-  step({down:true});assert(h.crouch);
+  step({down:true});assert.equal(h.aim,90);assert(!h.crouch);
+  step({down:true,right:true});assert.equal(h.aim,45);
+  step({crouch:true});assert(h.crouch);assert.equal(h.aim,0);
+  step({crouch:true,up:true});assert(h.crouch);assert.equal(h.aim,-90);
+  step({crouch:true,down:true});assert(h.crouch);assert.equal(h.aim,90);
   step({throw:true});step({},19);assert(g.shots.some(b=>b.kind==='bounce'));
   step({},45);step({strike:true});step({},10);assert(g.effects.some(e=>e.name==='melee_straight'));
   step({},30);const x=h.x;
